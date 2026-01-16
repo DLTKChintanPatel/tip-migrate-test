@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
@@ -53,28 +53,31 @@ import { SfeClock } from "src/sm_client/app/common/dataservice/domain/sfeClock.m
         FormsModule,
         SfeQueryBuilderComponent,
         TipConditionFormatComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SfeListComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 
+    // Internal properties - keep as properties
     fromState: string;
     formattingConditions: ConditionalFormatItem[];
     stateParams: any;
     currentDate: Date;
     sfeRowData: ShopFloorWorkOrderItem;
-    sfeListGridCustomStore: CustomStore | null = null;
-    sfeTIListGridCustomStore: CustomStore | null = null;
-    sfeRouteListGridCustomStore: CustomStore | null = null;
     customDataFields: { [key: string]: CustomDataFieldDTO };
     sfeClockState: SfeClock;
 
-    @ViewChild(SfeQueryBuilderComponent) sfeQueryBuilderComponet: SfeQueryBuilderComponent;
+    // CustomStore signals - passed to grids
+    sfeListGridCustomStore = signal<CustomStore | null>(null);
+    sfeTIListGridCustomStore = signal<CustomStore | null>(null);
+    sfeRouteListGridCustomStore = signal<CustomStore | null>(null);
 
-    @ViewChild('infoWoGrid') infoWoDataGrid: GridComponent;
-    @ViewChild('infoTiGrid') infoTiDataGrid: GridComponent;
-    @ViewChild('infoWoRouteGrid') infoWoRouteGrid: GridComponent;
-
-    @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
+    // ViewChild as signals
+    sfeQueryBuilderComponet = viewChild<SfeQueryBuilderComponent>(SfeQueryBuilderComponent);
+    infoWoDataGrid = viewChild<GridComponent>('infoWoGrid');
+    infoTiDataGrid = viewChild<GridComponent>('infoTiGrid');
+    infoWoRouteGrid = viewChild<GridComponent>('infoWoRouteGrid');
+    conditionFormatComponent = viewChild<TipConditionFormatComponent>(TipConditionFormatComponent);
 
     constructor(public sfeListService: SfeListService, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, public shopFloorExecutionService: ShopFloorExecutionService, router: Router) {
         super("sfeList", domain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService, router);
@@ -134,7 +137,10 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 this.setGridConfig();
             });
         }
-        this.conditionFormatComponent.setupConditionFormat();
+        const conditionFormat = this.conditionFormatComponent();
+        if (conditionFormat) {
+            conditionFormat.setupConditionFormat();
+        }
         if (this.stateParams.data) {
             const params = this.stateParams.data.params;
             this.domain.QEChoice = (params.QEChoice && params.QEChoice != "NO_COND") ? params.QEChoice : this.domain.QEChoice;
@@ -155,13 +161,22 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
 
     initializeGridHelper(): void {
-        this.domain.infoWO.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.infoWO.gridContainer, this.domain.infoWO.genericName,
-                this.infoWoDataGrid.getGridInstance());
-        this.domain.infoTI.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.infoTI.gridContainer, this.domain.infoTI.genericName,
-                this.infoTiDataGrid.getGridInstance());
-        this.domain.infoWORoute.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.infoWORoute.gridContainer, this.domain.infoWORoute.genericName,
-                this.infoWoRouteGrid.getGridInstance());
+        const infoWoGrid = this.infoWoDataGrid();
+        const infoTiGrid = this.infoTiDataGrid();
+        const infoWoRouteGridRef = this.infoWoRouteGrid();
 
+        if (infoWoGrid) {
+            this.domain.infoWO.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.infoWO.gridContainer, this.domain.infoWO.genericName,
+                    infoWoGrid.getGridInstance());
+        }
+        if (infoTiGrid) {
+            this.domain.infoTI.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.infoTI.gridContainer, this.domain.infoTI.genericName,
+                    infoTiGrid.getGridInstance());
+        }
+        if (infoWoRouteGridRef) {
+            this.domain.infoWORoute.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.infoWORoute.gridContainer, this.domain.infoWORoute.genericName,
+                    infoWoRouteGridRef.getGridInstance());
+        }
     }
 
     setGridConfig(): void {
@@ -351,43 +366,43 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
     getCustomtStoreByQueryType (queryType: string): CustomStore | null {
         if(queryType == "SFE_WO") {
-            return this.sfeListGridCustomStore;
+            return this.sfeListGridCustomStore();
         } else if(queryType == "SFE_TI") {
-            return this.sfeTIListGridCustomStore;
+            return this.sfeTIListGridCustomStore();
         } else if(queryType == "SFE_WO_ROUTE") {
-            return this.sfeRouteListGridCustomStore;
+            return this.sfeRouteListGridCustomStore();
         }
     }
 
     resetCustomtStoreByQueryType (queryType: string): void {
         if(queryType != "SFE_WO") {
-            this.sfeListGridCustomStore = null;
+            this.sfeListGridCustomStore.set(null);
         }
         if(queryType != "SFE_TI") {
-            this.sfeTIListGridCustomStore = null;
+            this.sfeTIListGridCustomStore.set(null);
         }
         if(queryType != "SFE_WO_ROUTE") {
-            this.sfeRouteListGridCustomStore = null;
+            this.sfeRouteListGridCustomStore.set(null);
         }
     }
 
-    getDataGridBasedOnQueryType(queryType: string): dxDataGrid {
+    getDataGridBasedOnQueryType(queryType: string): dxDataGrid | undefined {
         if(queryType == "SFE_WO") {
-            return this.infoWoDataGrid.getGridInstance();
+            return this.infoWoDataGrid()?.getGridInstance();
         } else if(queryType == "SFE_TI") {
-            return this.infoTiDataGrid.getGridInstance();
+            return this.infoTiDataGrid()?.getGridInstance();
         } else if(queryType == "SFE_WO_ROUTE") {
-            return this.infoWoRouteGrid.getGridInstance();
+            return this.infoWoRouteGrid()?.getGridInstance();
         }
     }
 
-    getDataGridComponentBasedOnQueryType(queryType: string): GridComponent {
+    getDataGridComponentBasedOnQueryType(queryType: string): GridComponent | undefined {
         if(queryType == "SFE_WO") {
-            return this.infoWoDataGrid;
+            return this.infoWoDataGrid();
         } else if(queryType == "SFE_TI") {
-            return this.infoTiDataGrid;
+            return this.infoTiDataGrid();
         } else if(queryType == "SFE_WO_ROUTE") {
-            return this.infoWoRouteGrid;
+            return this.infoWoRouteGrid();
         }
     }
 
@@ -411,12 +426,12 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         this.domain.gridStateInfo.listQueryInitiated  = true;
         this.resetCustomtStoreByQueryType(this.domain.current.queryType);
         const dataGrid = this.getDataGridComponentBasedOnQueryType(this.domain.current.queryType);
-        if(this.domain.current.queryType == "SFE_WO") {
-            this.sfeListGridCustomStore = dataGrid.setupCustomStoreForQuery(this.domain.getKeyName(), params, (params) => this.executeQuery(params));
-        } else if(this.domain.current.queryType == "SFE_TI") {
-            this.sfeTIListGridCustomStore = dataGrid.setupCustomStoreForQuery(this.domain.getKeyName(), params, (params) => this.executeQuery(params));
-        } else if(this.domain.current.queryType == "SFE_WO_ROUTE") {
-            this.sfeRouteListGridCustomStore = dataGrid.setupCustomStoreForQuery(this.domain.getKeyName(), params, (params) => this.executeQuery(params));
+        if(dataGrid && this.domain.current.queryType == "SFE_WO") {
+            this.sfeListGridCustomStore.set(dataGrid.setupCustomStoreForQuery(this.domain.getKeyName(), params, (params) => this.executeQuery(params)));
+        } else if(dataGrid && this.domain.current.queryType == "SFE_TI") {
+            this.sfeTIListGridCustomStore.set(dataGrid.setupCustomStoreForQuery(this.domain.getKeyName(), params, (params) => this.executeQuery(params)));
+        } else if(dataGrid && this.domain.current.queryType == "SFE_WO_ROUTE") {
+            this.sfeRouteListGridCustomStore.set(dataGrid.setupCustomStoreForQuery(this.domain.getKeyName(), params, (params) => this.executeQuery(params)));
         }
     }
         
@@ -441,13 +456,15 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 this.domain.current.showRouteOperations = true;
             }
 
-            let dataGrid: dxDataGrid = this.getDataGridBasedOnQueryType(queryType);
-            if (params.showGroupOp === 'T' || params.showRouteOperations) {
-                this.domain.showGroupOperationList = true;
-                dataGrid.option("selection.mode", "multiple");
-            } else {
-                this.domain.showGroupOperationList = false;
-                dataGrid.option("selection.mode", "single");
+            const dataGrid = this.getDataGridBasedOnQueryType(queryType);
+            if (dataGrid) {
+                if (params.showGroupOp === 'T' || params.showRouteOperations) {
+                    this.domain.showGroupOperationList = true;
+                    dataGrid.option("selection.mode", "multiple");
+                } else {
+                    this.domain.showGroupOperationList = false;
+                    dataGrid.option("selection.mode", "single");
+                }
             }
 
             const response$ = this.angularDataService[this.domain.current.query](params) as Observable<HttpResponse<SFEWorkOrderListResponseDTO & SFETraceableItemListResponseDTO>>;
@@ -492,6 +509,9 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         }
 
         const dataGrid = this.getDataGridBasedOnQueryType(queryType);
+        if (!dataGrid) {
+            return;
+        }
         const state = dataGrid.state();
 
         //Start incrementing elapsed time every minute
@@ -709,7 +729,10 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 queryType: this.domain.getQueryType() == "SFE_TI" ? "SFE_TI" : "SFE_WO",
                 doRun: runDefault
             }
-            this.sfeQueryBuilderComponet.defaultSFEQueryPopup(queryParams);
+            const queryBuilder = this.sfeQueryBuilderComponet();
+            if (queryBuilder) {
+                queryBuilder.defaultSFEQueryPopup(queryParams);
+            }
         });
     }
 
@@ -1145,12 +1168,17 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
 
     openConditionalFormattingModal(): void {
-        this.conditionFormatComponent.openConditionFormat();
+        const conditionFormat = this.conditionFormatComponent();
+        if (conditionFormat) {
+            conditionFormat.openConditionFormat();
+        }
     }
 
     formatConditionsUpdated(e: ConditionFormatEvent) {
         this.formattingConditions = e.conditionList;
-        let dataGrid = this.getDataGridBasedOnQueryType(this.domain.current.queryType);
-        dataGrid.refresh();
+        const dataGrid = this.getDataGridBasedOnQueryType(this.domain.current.queryType);
+        if (dataGrid) {
+            dataGrid.refresh();
+        }
     }
 }
