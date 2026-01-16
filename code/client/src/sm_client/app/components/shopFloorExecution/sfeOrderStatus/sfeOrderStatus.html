@@ -4,16 +4,16 @@
         <div class="row">
             <div class="pull-right">
                 <div class="col-md-10">
-                    @if (!showCurrentOperationSelected) {
+                    @if (!showCurrentOperationSelected()) {
                         <button id='sfeOrderStatusButton1' class="btn" title="{{lang().SHOW_CURRENT_OPERATION}}" (click)="toggleShowCurrentOperation()">{{lang().SHOW_CURRENT_OPERATION}}</button>
                     }
-                    @if (showCurrentOperationSelected) {
+                    @if (showCurrentOperationSelected()) {
                         <button id='sfeOrderStatusButton2' class="btn btn-primary" title="{{lang().SHOW_ALL_OPERATIONS}}" (click)="toggleShowCurrentOperation()">{{lang().SHOW_ALL_OPERATIONS}}</button>
                     }
                 </div>
             </div>
         </div>
-        @if (displayIPInspectRecordDetailList && (noListExpanded || ipInspectRecordDetailListExpanded)) {
+        @if (displayIPInspectRecordDetailList() && (noListExpanded() || ipInspectRecordDetailListExpanded())) {
             <div>
                 <div class="row">
                     <div class="col-md-10">
@@ -24,10 +24,11 @@
                     <div class="col-sm-12">
                         <tip-grid #ipInspectRecordDetailGrid
                             [gridContainer]="ipInspectRecordDetailGridContainer"
-                            [gridConfig]="ipInspectRecordDetailGridConfig"
-                            [results]="ipInspectRecordDetailGridData"
+                            [gridConfig]="ipInspectRecordDetailGridConfig()"
+                            [results]="ipInspectRecordDetailGridData()"
                             [stateGenericName]="ipInspectRecordDetailGridGenericName"
                             [gridHelper]="ipInspectRecordDetailGridHelper"
+                            [refreshDataSource]="refreshGrids()"
                             [lang]="lang()">
                         </tip-grid>
                     </div>
@@ -40,7 +41,7 @@
                 </div>
             </div>
         }
-        @if (displayTestInspectRecordDetailList && (noListExpanded || testInspectRecordDetailListExpanded)) {
+        @if (displayTestInspectRecordDetailList() && (noListExpanded() || testInspectRecordDetailListExpanded())) {
             <div>
                 <div class="row">
                     <div class="col-md-10">
@@ -51,10 +52,11 @@
                     <div class="col-sm-12">
                         <tip-grid #testInspectRecordDetailGrid
                             [gridContainer]="testInspectRecordDetailGridContainer"
-                            [gridConfig]="testInspectRecordDetailGridConfig"
-                            [results]="testInspectRecordDetailGridData"
+                            [gridConfig]="testInspectRecordDetailGridConfig()"
+                            [results]="testInspectRecordDetailGridData()"
                             [stateGenericName]="testInspectRecordDetailGridGenericName"
                             [gridHelper]="testInspectRecordDetailGridHelper"
+                            [refreshDataSource]="refreshGrids()"
                             [lang]="lang()">
                         </tip-grid>
                     </div>
@@ -67,7 +69,7 @@
                 </div>
             </div>
         }
-        @if (displayNonconformanceList && (noListExpanded || nonconformanceListExpanded)) {
+        @if (displayNonconformanceList() && (noListExpanded() || nonconformanceListExpanded())) {
             <div>
                 <div class="row">
                     <div class="col-md-10">
@@ -78,10 +80,11 @@
                     <div class="col-sm-12">
                         <tip-grid #nonconformanceGrid
                             [gridContainer]="nonconformanceGridContainer"
-                            [gridConfig]="nonconformanceGridConfig"
-                            [results]="nonconformanceGridData"
+                            [gridConfig]="nonconformanceGridConfig()"
+                            [results]="nonconformanceGridData()"
                             [stateGenericName]="nonconformanceGridGenericName"
                             [gridHelper]="nonconformanceGridHelper"
+                            [refreshDataSource]="refreshGrids()"
                             [lang]="lang()">
                         </tip-grid>
                     </div>
@@ -94,7 +97,7 @@
                 </div>
             </div>
         }
-        @if (displayTraceableConfigurationList && (noListExpanded || traceableConfigurationListExpanded)) {
+        @if (displayTraceableConfigurationList() && (noListExpanded() || traceableConfigurationListExpanded())) {
             <div>
                 <div class="row">
                     <div class="col-md-10">
@@ -105,10 +108,11 @@
                     <div class="col-sm-12">
                         <tip-grid #traceableConfigurationGrid
                             [gridContainer]="traceableConfigurationGridContainer"
-                            [gridConfig]="traceableConfigurationGridConfig"
-                            [results]="traceableConfigurationGridData"
+                            [gridConfig]="traceableConfigurationGridConfig()"
+                            [results]="traceableConfigurationGridData()"
                             [stateGenericName]="traceableConfigurationGridGenericName"
                             [gridHelper]="traceableConfigurationGridHelper"
+                            [refreshDataSource]="refreshGrids()"
                             [lang]="lang()">
                         </tip-grid>
                     </div>

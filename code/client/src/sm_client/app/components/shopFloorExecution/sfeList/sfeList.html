@@ -5,10 +5,10 @@
 <div role="tabpanel" class="tab-pane active">
     <div class="white-bk" [hidden]="domain.getQueryType() != 'SFE_WO'">
         <tip-grid #infoWoGrid
-            [gridContainer]="domain.infoWO.gridContainer" 
+            [gridContainer]="domain.infoWO.gridContainer"
             [gridConfig]="domain.infoWO.gridConfig"
-            [results]="sfeListGridCustomStore" 
-            [stateGenericName]="domain.infoWO.genericName" 
+            [results]="sfeListGridCustomStore()"
+            [stateGenericName]="domain.infoWO.genericName"
             [gridHelper]="domain.infoWO.gridHelper"
             [currentGridState]="domain.gridStateInfo"
             [lang]="lang()">
@@ -16,10 +16,10 @@
     </div>
     <div class="white-bk" [hidden]="domain.getQueryType() != 'SFE_TI'">
         <tip-grid #infoTiGrid
-            [gridContainer]="domain.infoTI.gridContainer" 
+            [gridContainer]="domain.infoTI.gridContainer"
             [gridConfig]="domain.infoTI.gridConfig"
-            [results]="sfeTIListGridCustomStore" 
-            [stateGenericName]="domain.infoTI.genericName" 
+            [results]="sfeTIListGridCustomStore()"
+            [stateGenericName]="domain.infoTI.genericName"
             [gridHelper]="domain.infoTI.gridHelper"
             [currentGridState]="domain.gridStateInfo"
             [lang]="lang()">
@@ -27,10 +27,10 @@
    </div>
    <div class="white-bk" [hidden]="domain.getQueryType() != 'SFE_WO_ROUTE'">
         <tip-grid #infoWoRouteGrid
-            [gridContainer]="domain.infoWORoute.gridContainer" 
+            [gridContainer]="domain.infoWORoute.gridContainer"
             [gridConfig]="domain.infoWORoute.gridConfig"
-            [results]="sfeRouteListGridCustomStore" 
-            [stateGenericName]="domain.infoWORoute.genericName" 
+            [results]="sfeRouteListGridCustomStore()"
+            [stateGenericName]="domain.infoWORoute.genericName"
             [gridHelper]="domain.infoWORoute.gridHelper"
             [currentGridState]="domain.gridStateInfo"
             [lang]="lang()">
