@@ -2,7 +2,7 @@
 
 import * as lodash from 'lodash';
 import { Router } from '@angular/router';
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, effect, ElementRef, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
@@ -24,6 +24,7 @@ import { ExtendedRiTransctDTO, RiTransactDTO } from 'src/sm_client/app/common/da
     selector: 'ri-traceable-element-select-modal',
     templateUrl: './riTraceableElementSelect.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -34,7 +35,6 @@ import { ExtendedRiTransctDTO, RiTransactDTO } from 'src/sm_client/app/common/da
 export class RiTraceableElementSelect extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
     messageDialogBoxService: MessageDialogBoxService;
     parentScope: any;
-    @ViewChild(GridComponent) dataGrid: GridComponent;
     riTraceableElementSelectGridContainer: string;
     riTraceableElementSelectGridGenericName: string;
     uniqueTraceableElementList: ExtendedRiTransctDTO[];
@@ -42,21 +42,30 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
     riTraceableElementSelectGridConfig: TipGridConfig<RiTransactDTO>;
     currentSelectedTraceableElement: RiTransactDTO;
     originalTransactList: RiTransactDTO[];
-    @ViewChild('riTraceableElementSelectId') riTraceableElementSelectId: ElementRef;
     riTraceableElementSelectGridHelper: GridHelper;
     lotCode: string;
     dateCode: string;
     lotQty: number;
-    riSerialNumber = new LazyLoadedChildHelper<RISerialNumber>();
-    @ViewChild(RISerialNumber) set riSerialNumberInit(element: RISerialNumber) {
-        this.riSerialNumber.componentSetter(element);
-    }
     currentScope: RiTraceableElementSelect;
+    refreshDataSource = signal<number>(0);
+
+    dataGrid = viewChild.required<GridComponent>(GridComponent);
+    riTraceableElementSelectId = viewChild.required<ElementRef>('riTraceableElementSelectId');
+
+    riSerialNumber = new LazyLoadedChildHelper<RISerialNumber>();
+    riSerialNumberSignal = viewChild(RISerialNumber);
 
     constructor(public domain: ReceivingInspectionDomain,  public riTraceableElementSelectService: RiTracebleElementSelectService,
         public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, router: Router) {
 		super('riTraceableElementSelect', receivingInspectionService, domain, notificationService, tipSharedService, false, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+
+        effect(() => {
+            const element = this.riSerialNumberSignal();
+            if (element) {
+                this.riSerialNumber.componentSetter(element);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -70,7 +79,7 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
     
     ngAfterViewInit(): void {
         this.riTraceableElementSelectGridHelper = new GridHelper(this.angularDataService, this.riTraceableElementSelectGridContainer, 
-            this.riTraceableElementSelectGridGenericName, this.dataGrid.getGridInstance());
+            this.riTraceableElementSelectGridGenericName, this.dataGrid().getGridInstance());
         this.loadTraceableElementGrid();
     }
     
@@ -86,7 +95,7 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
 
     clickOk() {
         if (this.isSerialAssignedForAllTraceabilityRows()) {
-            hideModal(this.riTraceableElementSelectId.nativeElement);
+            hideModal(this.riTraceableElementSelectId().nativeElement);
             let transactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
             this.updateRiRecordLocally(transactList, true);
             if (this.isFromRiIdentification()) {
@@ -97,7 +106,7 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
 
     clickCancel() {
         this.domain.modifiedRiIdentRec.transactList = lodash.cloneDeep(this.originalTransactList);
-        hideModal(this.riTraceableElementSelectId.nativeElement);
+        hideModal(this.riTraceableElementSelectId().nativeElement);
         if (this.isFromRiIdentification()) {
             this.parentScope.cancelSerialModal();
         }
@@ -208,7 +217,7 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
     }
 
     openTraceableElementSelectModal(pageScope, uniqueTraceableElementList) {
-        showModal(this.riTraceableElementSelectId.nativeElement);
+        showModal(this.riTraceableElementSelectId().nativeElement);
         this.parentScope = pageScope;
         this.uniqueTraceableElementList = uniqueTraceableElementList;
         this.loadTraceableElementGrid();

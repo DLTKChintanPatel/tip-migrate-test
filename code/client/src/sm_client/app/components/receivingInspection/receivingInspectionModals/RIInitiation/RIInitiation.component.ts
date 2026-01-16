@@ -1,5 +1,5 @@
 'use strict';
-import { AfterViewInit, Component, ElementRef, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, effect, ElementRef, EventEmitter, OnDestroy, OnInit, Output, signal, viewChild } from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -43,6 +43,7 @@ import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttribut
     selector: 'ri-initiation-modal',
     templateUrl: './RIInitiation.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -79,50 +80,92 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     originalTransactList: RiTransactDTO[];
     defaultInspectionTypeSet: boolean;
     itemMasterData: ItemMasterDTO;
-    @ViewChild('riinitiationmodal', { static: false }) riinitiationmodal: ElementRef;
+    refreshDataSource = signal<number>(0);
+
+    riinitiationmodal = viewChild.required<ElementRef>('riinitiationmodal');
+
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
-    @ViewChild(LocationFindFormComponent) set locationFindFormInit(e: LocationFindFormComponent) {
-        this.locationFindForm.componentSetter(e);
-    }
-    // @ViewChild(RiSerialMod)
+    locationFindFormSignal = viewChild(LocationFindFormComponent);
 
     manufacturerFindFormComponent = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
-    @ViewChild(ManufacturerFindFormComponent) set manufacturerFindFormComponentInit(element: ManufacturerFindFormComponent) {
-        this.manufacturerFindFormComponent.componentSetter(element);
-    }
+    manufacturerFindFormComponentSignal = viewChild(ManufacturerFindFormComponent);
 
     factoryFindFormComponent = new LazyLoadedChildHelper<FactoryFindFormComponent>();
-    @ViewChild(FactoryFindFormComponent) set factoryFindFormComponentInit(element: FactoryFindFormComponent) {
-        this.factoryFindFormComponent.componentSetter(element);
-    }
+    factoryFindFormComponentSignal = viewChild(FactoryFindFormComponent);
 
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(element);
-    }
+    infoDrillDownSignal = viewChild(TipInfoDrilldownComponent);
 
     subTierModal: LazyLoadedChildHelper<RiAssociatedSubTierSuppliersListing> = new LazyLoadedChildHelper();
-    @ViewChild(RiAssociatedSubTierSuppliersListing) set subTierModalInit(element: RiAssociatedSubTierSuppliersListing) {
-        this.subTierModal.componentSetter(element);
-    }
+    subTierModalSignal = viewChild(RiAssociatedSubTierSuppliersListing);
 
     riSerialNumberModal = new LazyLoadedChildHelper<RISerialNumber>();
-    @ViewChild(RISerialNumber) set riSerialModalInit(e: RISerialNumber) {
-        this.riSerialNumberModal.componentSetter(e);
-    }
+    riSerialNumberModalSignal = viewChild(RISerialNumber);
 
     programCodeFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();
-    @ViewChild(ProgramFindFormComponent) set ProgramCodeFindFormInit(e: ProgramFindFormComponent) {
-        this.programCodeFindForm.componentSetter(e);
-    }
+    programCodeFindFormSignal = viewChild(ProgramFindFormComponent);
 
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
-    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
-        this.projectFindForm.componentSetter(element);
-    }
+    projectFindFormSignal = viewChild(ProjectFindFormComponent);
 
     constructor(public riInitiationService: RIInitiationService, public domain: ReceivingInspectionDomain, public receivingInspectionService:ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router ) {
         super("RIInitiation", receivingInspectionService, domain, notificationService, tipSharedService, true, router);
+
+        effect(() => {
+            const element = this.locationFindFormSignal();
+            if (element) {
+                this.locationFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.manufacturerFindFormComponentSignal();
+            if (element) {
+                this.manufacturerFindFormComponent.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.factoryFindFormComponentSignal();
+            if (element) {
+                this.factoryFindFormComponent.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.infoDrillDownSignal();
+            if (element) {
+                this.infoDrillDown.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.subTierModalSignal();
+            if (element) {
+                this.subTierModal.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.riSerialNumberModalSignal();
+            if (element) {
+                this.riSerialNumberModal.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.programCodeFindFormSignal();
+            if (element) {
+                this.programCodeFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.projectFindFormSignal();
+            if (element) {
+                this.projectFindForm.componentSetter(element);
+            }
+        });
 
     }
     ngOnInit(): void {
@@ -405,11 +448,11 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
 
     hideModal() {
-        hideModal(this.riinitiationmodal.nativeElement);
+        hideModal(this.riinitiationmodal().nativeElement);
     }
 
     clickCancel() {
-        this.domain.riAssociatedSubTierSuppliersGridData = [];
+        this.domain.riAssociatedSubTierSuppliersGridData.set([]);
     }
 
     initUISortingOptions() {
@@ -667,7 +710,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                                 self.inspectionParams.iitype = self.domain.riSetup.inspTypeDflt ? self.domain.riSetup.inspTypeDflt : 'L';
                             } else if (choice == self.enums.MESSAGE_DIALOG_BOX.CANCEL) {
                                 self.cancelChanges();
-                                ($(this.riinitiationmodal.nativeElement) as any).modal('hide');
+                                ($(this.riinitiationmodal().nativeElement) as any).modal('hide');
                             }
                             self.modalHeader = self.lang()[self.headerList[self.inspectionParams.iitype]];
                         });
@@ -1103,14 +1146,14 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
 
     openRiAssociatedSubTierSuppliersModal() {
         this.domain.associatedSubtiersIndices = [];
-        ($(this.riinitiationmodal.nativeElement) as any).modal('hide');
+        ($(this.riinitiationmodal().nativeElement) as any).modal('hide');
         this.subTierModal.loadComponent().then(element=>{
             element.openRIAssociatedSubTierSuppliersListingModal('RIInitiation');
         })
     }
 
     showRIInitiationModal() {
-        ($(this.riinitiationmodal.nativeElement) as any).modal('show');
+        ($(this.riinitiationmodal().nativeElement) as any).modal('show');
     }
 
     disableAddSubTier() {
@@ -1165,7 +1208,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 && this.domain.currentSelectedRI.isLotControlled != 'T';
     }
     openRIInitiationModal() {
-        ($(this.riinitiationmodal.nativeElement) as any).modal('show');
+        ($(this.riinitiationmodal().nativeElement) as any).modal('show');
         this.getMaster();
         this.defaultInspectionTypeSet = false;
         this.initializeUILayout();

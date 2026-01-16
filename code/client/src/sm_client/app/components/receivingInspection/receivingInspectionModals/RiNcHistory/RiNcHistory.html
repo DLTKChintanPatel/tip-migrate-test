@@ -20,11 +20,11 @@
             <div class="modal-body">
                 <div class="row" *ngIf="domain.riSetup.dispRiNcBthHst == 'R' || domain.riSetup.dispRiNcBthHst == 'B'">
                     <div class="col-sm-12">
-                        <tip-grid 
+                        <tip-grid
                         #riHistoryListGrid
-                        [gridContainer]="riHistoryListGridContainer" 
+                        [gridContainer]="riHistoryListGridContainer"
                         [gridConfig]="riHistoryListGridConfig"
-                        [results]="riHistoryListGridData"
+                        [results]="riHistoryListGridData()"
                         [lang]="lang()">
                         </tip-grid>
                     </div>
@@ -35,7 +35,7 @@
                         #ncHistoryListGrid
                         [gridContainer]="riNcHistoryListGridContainer"
                         [gridConfig]="riNcHistoryListGridConfig"
-                        [results]="riNcHistoryListGridData"
+                        [results]="riNcHistoryListGridData()"
                         [templates]="[
                             {templateName: 'navigateToLinkedDocTemplate', template: navigateToLinkedDocTemplate}
                         ]">

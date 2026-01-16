@@ -2,14 +2,14 @@ import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasic
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, OnDestroy, OnInit, QueryList, signal, viewChild, effect, ViewChildren } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { RIResultController } from '../RIResultController';
 import { NonTraceableResultService } from './nonTraceableResult.service';
-import { ExtendedLinkedNcDTO, ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { ExtendedLinkedNcDTO, ReceivingInspectionProcessDomain } from '../../receivingInspectionProcess.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { RiParametersDomain } from '../../../riAdministration/riParameters/riParameters.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
@@ -56,6 +56,7 @@ import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tip
     selector: 'non-traceable-result',
     templateUrl: './nonTraceableResult.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -80,57 +81,45 @@ import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tip
     ]
 })
 export class NonTraceableResult extends RIResultController implements OnInit, OnDestroy, AfterViewInit {
+    refreshDataSource = signal<number>(0);
     previousState: string;
     canCreateConfig: boolean;
     RINonTraceableResultGridContainer: string;
     RINonTraceableResultGenericName: string;
     mapSource: DataSource;
     RINonTraceableResultGridConfig: TipGridConfig<ExtendedLinkedNcDTO>;
-    @ViewChild("RINonTraceableResultGrid") RINonTraceableResultGrid: GridComponent;
+    RINonTraceableResultGrid = viewChild.required<GridComponent>("RINonTraceableResultGrid");
     RINonTraceableResultGridHelper: GridHelper;
     inspectionRemarksLabelElement: TipQaUiElement = {};
     inspectionApprovedLabelElement: TipQaUiElement = {};
     approvedByLabelElement: TipQaUiElement = {};
     dateApprovedLabelElement: TipQaUiElement = {};
     warningModalOpened: boolean;
-    tccTopView: TipQaUiElement[];
-    tccMiddleView: TipQaUiElement[];
-    tccBottomView: TipQaUiElement[];
+    tccTopView = signal<TipQaUiElement[]>([]);
+    tccMiddleView = signal<TipQaUiElement[]>([]);
+    tccBottomView = signal<TipQaUiElement[]>([]);
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
-    @ViewChild('sfeSnCreateConfigModal') sfeSnCreateConfigModal: ElementRef;
-    @ViewChild('warningMess') warningMess: ElementRef;
-    @ViewChild('warningMessYesNoUseDefaultOperation') warningMessYesNoUseDefaultOperation: ElementRef;
-    @ViewChild('noTcBomWarningMessYesNo') noTcBomWarningMessYesNo: ElementRef;
-    @ViewChild('singleTcBomWarningMessYesNo') singleTcBomWarningMessYesNo: ElementRef;
-    @ViewChild('bomPartRevisionModal') bomPartRevisionModal: ElementRef;
-    @ViewChild('warningMessYesNoUseTraceableBom') warningMessYesNoUseTraceableBom: ElementRef;
-    @ViewChild('validationWarningMess') validationWarningMess: ElementRef;
-    @ViewChild('validationWarningMessYesNo') validationWarningMessYesNo: ElementRef;
-    @ViewChild('lotResultEditor') lotResultEditor: DxHtmlEditorComponent;
-    @ViewChild('scopeMemoTextEditor') scopeMemoTextEditor: DxHtmlEditorComponent;
+    sfeSnCreateConfigModal = viewChild.required<ElementRef>('sfeSnCreateConfigModal');
+    warningMess = viewChild.required<ElementRef>('warningMess');
+    warningMessYesNoUseDefaultOperation = viewChild.required<ElementRef>('warningMessYesNoUseDefaultOperation');
+    noTcBomWarningMessYesNo = viewChild.required<ElementRef>('noTcBomWarningMessYesNo');
+    singleTcBomWarningMessYesNo = viewChild.required<ElementRef>('singleTcBomWarningMessYesNo');
+    bomPartRevisionModal = viewChild.required<ElementRef>('bomPartRevisionModal');
+    warningMessYesNoUseTraceableBom = viewChild.required<ElementRef>('warningMessYesNoUseTraceableBom');
+    validationWarningMess = viewChild.required<ElementRef>('validationWarningMess');
+    validationWarningMessYesNo = viewChild.required<ElementRef>('validationWarningMessYesNo');
+    lotResultEditor = viewChild.required<DxHtmlEditorComponent>('lotResultEditor');
     riAuditTrail = new LazyLoadedChildHelper<RiAuditTrail>();
-    @ViewChild(RiAuditTrail) set riAuditTrailInit(element: RiAuditTrail) {
-        this.riAuditTrail.componentSetter(element);
-    }
+    riAuditTrailSignal = viewChild(RiAuditTrail);
     riLabel = new LazyLoadedChildHelper<RiLabel>();
-    @ViewChild(RiLabel) set riLabelInit(element: RiLabel) {
-        this.riLabel.componentSetter(element);
-    }
+    riLabelSignal = viewChild(RiLabel);
     riAssociatedSubTierSuppliersListing = new LazyLoadedChildHelper<RiAssociatedSubTierSuppliersListing>();
-    @ViewChild(RiAssociatedSubTierSuppliersListing) set riAssociatedSubTierSuppliersListingInit(element: RiAssociatedSubTierSuppliersListing) {
-        this.riAssociatedSubTierSuppliersListing.componentSetter(element);
-    }
+    riAssociatedSubTierSuppliersListingSignal = viewChild(RiAssociatedSubTierSuppliersListing);
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
-    @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
-        this.locationFindForm.componentSetter(element);
-    }
+    locationFindFormSignal = viewChild(LocationFindFormComponent);
     operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
-    @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
-        this.operationFindForm.componentSetter(element);
-    }
-    @ViewChild(MemoTextFindFormComponent) set MemoTextFindFormInit(e: MemoTextFindFormComponent) {
-        this.memoTextFindForm.componentSetter(e);
-    }
+    operationFindFormSignal = viewChild(OperationFindFormComponent);
+    memoTextFindFormSignal = viewChild(MemoTextFindFormComponent);
     sortableOptionsRIDrawer: TipUiSortableOptions;
     sortableOptionsCriticalView: TipUiSortableOptions;
     sortableOptionsInspQualityView: TipUiSortableOptions;
@@ -142,17 +131,14 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     enableDefaultOperationCodeForNewTC: boolean;
     promptWhenSNAssignTCCreateIsInited: boolean;
     configurationPartRev: string;
-    partRevWarningMessage: string;
+    partRevWarningMessage = signal<string>('');
     snBOMUpperList: SnBomUpper[];
     multipleTCBom: boolean;
     selectBOMPartRevContainer: string;
-    @ViewChild("selectBOMPartRevGrid") selectBOMPartRevGrid: GridComponent;
-
+    selectBOMPartRevGrid = viewChild.required<GridComponent>("selectBOMPartRevGrid");
     zoomMemo = new LazyLoadedChildHelper<TipZoomMemoFormComponent>();
-    @ViewChild(TipZoomMemoFormComponent) set zoomMemoFormComponentInit(e: TipZoomMemoFormComponent) {
-        this.zoomMemo.componentSetter(e);
-    }
-    @ViewChild("failedCriteriaListGrid") failedCriteriaListGrid: GridComponent;
+    zoomMemoSignal = viewChild(TipZoomMemoFormComponent);
+    failedCriteriaListGrid = viewChild.required<GridComponent>("failedCriteriaListGrid");
     onlyCreateSNUpper: boolean;
     defaultOperationCode: string;
     bomPartRevExits: boolean;
@@ -168,31 +154,104 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     snPwadmin: any;
     tccData: any;
     isConfigurationCreated: boolean;
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element);
-    }
-
+    dataSegmentFindFormSignal = viewChild(DataSegmentFindFormComponent);
     spcResultDetailsComponent = new LazyLoadedChildHelper<SpcPastResultsDetailsStandaloneComponent>();
-    @ViewChild(SpcPastResultsDetailsStandaloneComponent) set standalonewSpcPartResultsDetailsInit(element: SpcPastResultsDetailsStandaloneComponent) {
-        this.spcResultDetailsComponent.componentSetter(element);
-    }
+    spcResultDetailsComponentSignal = viewChild(SpcPastResultsDetailsStandaloneComponent);
+    infoDrillDownSignal = viewChild(TipInfoDrilldownComponent);
+    linkedNcCreationPromptSignal = viewChild(TipLinkedNcCreationPromptComponent);
+    riNcHistoryModalSignal = viewChild(RiNcHistory);
 
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(element);
-    }
-    @ViewChild(TipLinkedNcCreationPromptComponent) set linkedNcCreationPromptComponentInit(element: TipLinkedNcCreationPromptComponent) {
-        this.linkedNcCreationPrompt.componentSetter(element);
-    }
-    @ViewChild(RiNcHistory) set riNcHistoryModalInit(element: RiNcHistory) {
-        this.riNcHistoryModal.componentSetter(element);
-    }
-
-    constructor(public nonTraceableResultService: NonTraceableResultService, public domain: ReceivingInspectionDomain, public receivingInspectionService: ReceivingInspectionService, public riParametersDomain: RiParametersDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, router: Router) {
+    constructor(public nonTraceableResultService: NonTraceableResultService, public domain: ReceivingInspectionProcessDomain, public receivingInspectionService: ReceivingInspectionService, public riParametersDomain: RiParametersDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, router: Router, private cdr: ChangeDetectorRef) {
         super(receivingInspectionService, domain, riParametersDomain, notificationService, tipSharedService, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         // Removed UI-Router reference - replaced with NavigationService
         this.name = 'nonTraceableResultRI';
         this.domain.updateRiSetup = this.updateRINonTraceResult.bind(this);
+
+        // Setup effect() blocks for LazyLoadedChildHelper components
+        effect(() => {
+            const element = this.riAuditTrailSignal();
+            if (element) {
+                this.riAuditTrail.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.riLabelSignal();
+            if (element) {
+                this.riLabel.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.riAssociatedSubTierSuppliersListingSignal();
+            if (element) {
+                this.riAssociatedSubTierSuppliersListing.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.locationFindFormSignal();
+            if (element) {
+                this.locationFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.operationFindFormSignal();
+            if (element) {
+                this.operationFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.memoTextFindFormSignal();
+            if (element) {
+                this.memoTextFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.zoomMemoSignal();
+            if (element) {
+                this.zoomMemo.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.dataSegmentFindFormSignal();
+            if (element) {
+                this.dataSegmentFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.spcResultDetailsComponentSignal();
+            if (element) {
+                this.spcResultDetailsComponent.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.infoDrillDownSignal();
+            if (element) {
+                this.infoDrillDown.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.linkedNcCreationPromptSignal();
+            if (element) {
+                this.linkedNcCreationPrompt.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.riNcHistoryModalSignal();
+            if (element) {
+                this.riNcHistoryModal.componentSetter(element);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -225,6 +284,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
 
         this.getSnSetup().then(() => {
             this.canCreateConfig = this.canCreateConfiguration();
+            this.refreshDataSource.set(this.refreshDataSource() + 1);
         });
 
         if (this.tipSharedService.stateInfoService.getCurrentState().includes('uiconfiguration')) {
@@ -274,10 +334,10 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     ngAfterViewInit(): void {
         this.getRIResultAttachmentSettings();
         this.RINonTraceableResultGridHelper = new GridHelper(this.angularDataService, this.RINonTraceableResultGridContainer,
-            this.RINonTraceableResultGenericName, this.RINonTraceableResultGrid.getGridInstance());
+            this.RINonTraceableResultGenericName, this.RINonTraceableResultGrid().getGridInstance());
 
         this.failedCriteriaListGridHelper = new GridHelper(this.angularDataService, this.failedCriteriaListGridContainer,
-            this.failedCriteriaGenericName, this.failedCriteriaListGrid.getGridInstance());
+            this.failedCriteriaGenericName, this.failedCriteriaListGrid().getGridInstance());
 
         if (this.navigationService.getCurrentParams() && this.navigationService.getCurrentParams().ncsn > 0
         && this.tipSharedService.stateInfoService.getPreviousState().includes("/app/nonconformance")) {
@@ -372,7 +432,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     changeSelectedRow() {
-        let dataGrid = this.RINonTraceableResultGrid.getGridInstance();
+        let dataGrid = this.RINonTraceableResultGrid().getGridInstance();
         dataGrid.selectRows([this.domain.currentRINonTraceableResultRecord], false);
     }
 
@@ -469,7 +529,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     getFilteredCaLinkedDocumentData() {
-        let dataGrid = this.RINonTraceableResultGrid.getGridInstance();
+        let dataGrid = this.RINonTraceableResultGrid().getGridInstance();
         if (dataGrid) {
             let filterExpr = dataGrid.getCombinedFilter();
             let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
@@ -855,7 +915,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             this.lang.set(lang);
         }
 
-        GridHelper.updateGridColumns(this.RINonTraceableResultGrid, this.nonTraceableResultService.getListGridColumns(this.lang()));
+        GridHelper.updateGridColumns(this.RINonTraceableResultGrid(), this.nonTraceableResultService.getListGridColumns(this.lang()));
     }
 
     // change events for quantity view
@@ -998,14 +1058,15 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.riAssociatedSubTierSuppliersGridData = data.subtiers ? data.subtiers : [];
+                    const subtiers = data.subtiers ? data.subtiers : [];
                     this.domain.associatedSubtiersIndices = [];
-                    for (var i = 0; i < this.domain.riAssociatedSubTierSuppliersGridData.length; i++) {
+                    for (var i = 0; i < subtiers.length; i++) {
                         this.domain.associatedSubtiersIndices.push(i);
-                        this.domain.riAssociatedSubTierSuppliersGridData[i].associatedToReceipt = true;
-                        this.domain.riAssociatedSubTierSuppliersGridData[i].supplierNumber = this.domain.riAssociatedSubTierSuppliersGridData[i].subTierNumber;
-                        this.domain.riAssociatedSubTierSuppliersGridData[i].supplierName = this.domain.riAssociatedSubTierSuppliersGridData[i].subTierName;
+                        subtiers[i].associatedToReceipt = true;
+                        subtiers[i].supplierNumber = subtiers[i].subTierNumber;
+                        subtiers[i].supplierName = subtiers[i].subTierName;
                     }
+                    this.domain.riAssociatedSubTierSuppliersGridData.set(subtiers);
                 }
                 this.riAssociatedSubTierSuppliersListing.loadComponent().then(element => {
                     element.openRIAssociatedSubTierSuppliersListingModal();
@@ -1076,7 +1137,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             removeFontOnPasteFromHtml(quillInstane);
         };
 
-        setHtmlConfigToComponent(this.lotResultEditor, editorConfig);
+        setHtmlConfigToComponent(this.lotResultEditor(), editorConfig);
     }
 
     setEditorConfigForScopeFai() {
@@ -1087,7 +1148,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.scopeMemoTextEditor, editorConfig);
+        setHtmlConfigToComponent(this.scopeMemoTextEditor(), editorConfig);
     }
 
     setScreenViewOnly() {
@@ -1240,7 +1301,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                     this.createTc();
                 } else {
                     this.warningMessage = data.message;
-                    showModal(this.warningMess.nativeElement);
+                    showModal(this.warningMess().nativeElement);
                 }
             } else {
                 if ( data.snUpperLevel) {
@@ -1265,14 +1326,15 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
 
     createTc() {
         this.tccData = {};
-        this.tccTopView = this.nonTraceableResultService.getTccTop(this);
-        this.tccMiddleView = this.nonTraceableResultService.getTccMiddle(this);
-        this.tccBottomView = this.nonTraceableResultService.getTccBottom(this);
-        let combinedArrayOfAllSection = [ this.tccTopView, this.tccMiddleView, this.tccBottomView ];
+        this.tccTopView.set(this.nonTraceableResultService.getTccTop(this));
+        this.tccMiddleView.set(this.nonTraceableResultService.getTccMiddle(this));
+        this.tccBottomView.set(this.nonTraceableResultService.getTccBottom(this));
+        let combinedArrayOfAllSection = [ this.tccTopView(), this.tccMiddleView(), this.tccBottomView() ];
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
         this.startCreateConfig();
-        this.assignViewDataSourcesTc(this.tccTopView, this.tccMiddleView, this.tccBottomView);
-        showModal(this.sfeSnCreateConfigModal.nativeElement);
+        this.assignViewDataSourcesTc(this.tccTopView(), this.tccMiddleView(), this.tccBottomView());
+        this.refreshDataSource.set(this.refreshDataSource() + 1);
+        showModal(this.sfeSnCreateConfigModal().nativeElement);
     }
 
     assignViewDataSourcesTc(tccTopView, tccMiddleView, tccBottomView) {
@@ -1297,10 +1359,11 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         this.tccData.ulComments = '';
         let self = this;
         this.defaultOperationWarningMessage = self.lang().USE_DEFAULT_OPERATION_CODE_FOR_TC;
-        this.assignViewDataSourcesTc(this.tccTopView, this.tccMiddleView, this.tccBottomView);
+        this.assignViewDataSourcesTc(this.tccTopView(), this.tccMiddleView(), this.tccBottomView());
+        this.refreshDataSource.set(this.refreshDataSource() + 1);
         this.getUserPreference().then(() => {
             if (self.enableDefaultOperationCodeForNewTC && self.promptWhenSNAssignTCCreateIsInited) {
-                showModal(this.warningMessYesNoUseDefaultOperation.nativeElement);
+                showModal(this.warningMessYesNoUseDefaultOperation().nativeElement);
                 self.defaultOperationWarningMessage = self.lang().USE_DEFAULT_OPERATION_CODE_FOR_TC;
             } else if (self.enableDefaultOperationCodeForNewTC) {
                 self.useDefaultOpCode(true);
@@ -1331,7 +1394,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         if (!this.validateData()) {
             return;
         }
-        hideModal(this.sfeSnCreateConfigModal.nativeElement);
+        hideModal(this.sfeSnCreateConfigModal().nativeElement);
 
         let params = {
             "loginId":      this.userData.loginId,
@@ -1345,19 +1408,20 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             this.domain.modifiedRiIdentRec.riRecord.partRevision : this.snSetup.substPartRev;
             if (data.message) {
                 if (data.message == "NO_TC_BOM_FOUND") {
-                    this.partRevWarningMessage = this.lang().NO_TC_BOM_FIND_WANT_TO_YES_NO;
-                    showModal(this.noTcBomWarningMessYesNo.nativeElement);
+                    this.partRevWarningMessage.set(this.getVariMessage('NO_TC_BOM_FIND_WANT_TO_YES_NO'));
+                    showModal(this.noTcBomWarningMessYesNo().nativeElement);
                 } else if (data.message == "SINGLE_TC_BOM_FOUND") {
-                    this.partRevWarningMessage = this.lang().SINGLE_TC_BOM_FIND_WANT_TO_YES_NO;
-                    this.partRevWarningMessage = this.partRevWarningMessage.replace("%1%", this.configurationPartRev);
-                    showModal(this.singleTcBomWarningMessYesNo.nativeElement);
+                    let warningMessage = this.getVariMessage('SINGLE_TC_BOM_FIND_WANT_TO_YES_NO');
+                    warningMessage = warningMessage.replace("%1%", this.configurationPartRev);
+                    this.partRevWarningMessage.set(warningMessage);
+                    showModal(this.singleTcBomWarningMessYesNo().nativeElement);
                 } else if (data.message == "MULTIPLE_TC_BOM_FOUND") {
                     this.snBOMUpperList = data.snBOMUpperList;
                     this.multipleTCBom = true;
                     if (this.snBOMUpperList.length > 0) {
-                        this.selectBOMPartRevGrid.getGridInstance().selectRows([this.snBOMUpperList[0]], false);
+                        this.selectBOMPartRevGrid().getGridInstance().selectRows([this.snBOMUpperList[0]], false);
                     }
-                    showModal(this.bomPartRevisionModal.nativeElement);
+                    showModal(this.bomPartRevisionModal().nativeElement);
                 } else {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -1373,13 +1437,13 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     noTcBomWarningResponse() {
-        hideModal(this.noTcBomWarningMessYesNo.nativeElement);
-        hideModal(this.sfeSnCreateConfigModal.nativeElement);
+        hideModal(this.noTcBomWarningMessYesNo().nativeElement);
+        hideModal(this.sfeSnCreateConfigModal().nativeElement);
     }
 
     singleTcBomWarningResponse() {
-        hideModal(this.singleTcBomWarningMessYesNo.nativeElement);
-        hideModal(this.sfeSnCreateConfigModal.nativeElement);
+        hideModal(this.singleTcBomWarningMessYesNo().nativeElement);
+        hideModal(this.sfeSnCreateConfigModal().nativeElement);
     }
 
     singleTcBomModalResponseYes() {
@@ -1409,7 +1473,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         } else {
             this.tccData.useTraceBom = "T";
         }
-        hideModal(this.warningMessYesNoUseTraceableBom.nativeElement);
+        hideModal(this.warningMessYesNoUseTraceableBom().nativeElement);
         this.createConfig(true);
     }
 
@@ -1419,8 +1483,9 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         } else {
             this.tccData.operationCode = this.defaultOperationCode;
         }
-        this.assignViewDataSourcesTc(this.tccTopView, this.tccMiddleView, this.tccBottomView);
-        hideModal(this.warningMessYesNoUseDefaultOperation.nativeElement);
+        this.assignViewDataSourcesTc(this.tccTopView(), this.tccMiddleView(), this.tccBottomView());
+        this.refreshDataSource.set(this.refreshDataSource() + 1);
+        hideModal(this.warningMessYesNoUseDefaultOperation().nativeElement);
     }
 
     createTCConfig() {
@@ -1432,7 +1497,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         //Ask user to use traceable config BOM
         if (!useTraceableBomConfirmed) {
             if (this.tccData.useTraceBom === 'F' && this.snPwadmin.promptUserForBom === 'T') {
-                showModal(this.warningMessYesNoUseTraceableBom.nativeElement);
+                showModal(this.warningMessYesNoUseTraceableBom().nativeElement);
                 this.warningMessage = this.lang().DO_YOU_WANT_TO_USE_BOM;
                 return;
             }
@@ -1458,17 +1523,17 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                         self.validationWarningMessage = self.lang().WARNING_ENTER_VALID_OPERATION_CODE;
                         self.tccData.operationCode = "";
                         self.operationCodeField = true;
-                        showModal(this.validationWarningMess.nativeElement);
+                        showModal(this.validationWarningMess().nativeElement);
                     }
                     if (self.snSetup.operationValidate === 'L') {
                         self.validationWarningMessage = self.lang().SOFT_OPERATION_CODE_YES_NO;
                         self.operationCodeField = true;
-                        showModal(this.validationWarningMessYesNo.nativeElement);
+                        showModal(this.validationWarningMessYesNo().nativeElement);
                     }
                 } else if (data.message == "NO_TRACEABLE_BOM_FOR_PN") {
                     self.validationWarningMessage = self.lang().NO_TC_BOM_FIND_WANT_TO_YES_NO;
                     self.NO_TRACEABLE_BOM_FOR_PN = true;
-                    showModal(this.validationWarningMessYesNo.nativeElement);
+                    showModal(this.validationWarningMessYesNo().nativeElement);
                 } else {
                     self.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -1482,13 +1547,14 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
                 }
                 this.isConfigurationCreated = true;
                 self.canCreateConfig = self.canCreateConfiguration();
+                this.refreshDataSource.set(this.refreshDataSource() + 1);
             }
         });
     }
 
     cancelPartRevSelect() {
-        hideModal(this.bomPartRevisionModal.nativeElement);
-        hideModal(this.sfeSnCreateConfigModal.nativeElement);
+        hideModal(this.bomPartRevisionModal().nativeElement);
+        hideModal(this.sfeSnCreateConfigModal().nativeElement);
     }
 
     partRevFromModal() {
@@ -1564,6 +1630,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     isConfigurationCreatedForCurrentRecord() {
         if(!this.domain.currentSelectedRI || isNullOrEmptyString(this.domain.currentSelectedRI.receiverNum)) {
             this.canCreateConfig = false;
+            this.refreshDataSource.set(this.refreshDataSource() + 1);
             return;
         }
 
@@ -1580,6 +1647,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             }
 
             this.canCreateConfig = this.canCreateConfiguration();
+            this.refreshDataSource.set(this.refreshDataSource() + 1);
         });
     }
 }

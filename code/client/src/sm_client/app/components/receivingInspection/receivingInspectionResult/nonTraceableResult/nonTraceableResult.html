@@ -329,10 +329,11 @@
                 <span style="font-size:170%">{{lang().TRACE_CONFIG_CREATE}}</span>
             </div>
             <div class="modal-body">
+                <div [hidden]="true">{{refreshDataSource()}}</div>
                 <div class="row">
                 <div class="col-sm-12">
                     <div class="tipitem margin-betn-divs">
-                        <div *ngFor="let element of tccTopView" class="form-group col-xs-12 col-sm-6">
+                        <div *ngFor="let element of tccTopView()" class="form-group col-xs-12 col-sm-6">
                                 <tip-qa-ui [lang]="lang()" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
@@ -341,7 +342,7 @@
                 <div class="col-sm-12">{{lang().NONSER_TRACE_MSG1}}</div>
                 <div class="col-sm-12">
                     <div class="tipitem margin-betn-divs">
-                        <div *ngFor="let element of tccMiddleView" class="form-group col-xs-12 col-sm-6">
+                        <div *ngFor="let element of tccMiddleView()" class="form-group col-xs-12 col-sm-6">
                             <tip-qa-ui [lang]="lang()" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
@@ -349,7 +350,7 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="tipitem margin-betn-divs">
-                        <div *ngFor="let element of tccBottomView" class="form-group col-xs-12 col-sm-6">
+                        <div *ngFor="let element of tccBottomView()" class="form-group col-xs-12 col-sm-6">
                             <tip-qa-ui [lang]="lang()" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
@@ -412,7 +413,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{partRevWarningMessage}}
+                {{partRevWarningMessage()}}
             </div>
             <div class="modal-footer">
                 <button id='nonTraceableResultButton21' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="noTcBomModalResponseYes()">{{lang().YES}}</button>
@@ -427,7 +428,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{partRevWarningMessage}}
+                {{partRevWarningMessage()}}
             </div>
             <div class="modal-footer">
                 <button id='nonTraceableResultButton23' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="singleTcBomModalResponseYes()">{{lang().YES}}</button>
