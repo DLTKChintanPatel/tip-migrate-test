@@ -127,9 +127,11 @@
                     [lang]="lang()"
                     [(settings)]="instructionAttachSettings"
                 ></tip-attachment-bar>
-                <div *ngFor="let item of instructionImage">
-                    <tip-zoom-zoom-image [lang]="lang()" [fieldName]="item.critAttachPk" [visibleImage]="item.attachment"></tip-zoom-zoom-image>
-                </div>
+                @for (item of instructionImage; track item) {
+                    <div>
+                        <tip-zoom-zoom-image [lang]="lang()" [fieldName]="item.critAttachPk" [visibleImage]="item.attachment"></tip-zoom-zoom-image>
+                    </div>
+                }
             </div>
         </div>
             <!--image-->
@@ -156,8 +158,9 @@
 <!--SFE Machine Modal-->
 <div class="modal" style="z-index: 1200 !important;" id="sfeInstructionMachineModal" tabindex="-2" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" width="20%">
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
-        <div class="modal-content" *ngIf="currentMachineElement">
-            <div class="modal-header">
+        @if (currentMachineElement) {
+            <div class="modal-content">
+                <div class="modal-header">
                 <div class="row">
                     <div class = "col-md-12">
                         <h4 class="modal-title text-center" attr.title="{{lang().MACHINE_DATA_CAPTURE }}"><div class="fixed-length">{{ lang().MACHINE_DATA_CAPTURE }}</div></h4>
@@ -186,20 +189,24 @@
                     <label class="wrap-lablel">{{ lang().DEVICE_ID }}</label>
                     <input id='sfeInstructions5' id ="deviceId" type="text" [(ngModel)]="deviceId" [disabled]="" class="form-control"/>
                 </div>
-                <div *ngIf="currentMachineElement.elementType == 'customDataCalculation'">
-                    <label class="wrap-lablel">{{ lang().VARIABLE_ACTUAL }}</label>
-                    <input id='sfeInstructions6' id ="machineVariableActual" type="number" [(ngModel)]="machineVariableActual" class="form-control" readonly/>
-                </div>
-                <div *ngIf="currentMachineElement.elementType == 'customDataCalculation'">
-                    <div class="col-md-4">
+                @if (currentMachineElement.elementType == 'customDataCalculation') {
+                    <div>
+                        <label class="wrap-lablel">{{ lang().VARIABLE_ACTUAL }}</label>
+                        <input id='sfeInstructions6' id ="machineVariableActual" type="number" [(ngModel)]="machineVariableActual" class="form-control" readonly/>
                     </div>
-                    <div class="col-md-4 text-center" style="margin-top: 10px;">
-                        <button id='sfeInstructionsButton24' type="button" class="btn btn-primary center-block" attr.title="{{lang().OBTAIN}}" (click)="initiateMachineFunctionForCustomInstElement(currentMachineElement)"
-                        [disabled]="(deviceId == null || deviceId.length == 0)"><div class="fixed-length" style="width: 60px;">{{ lang().OBTAIN }}</div></button>
+                }
+                @if (currentMachineElement.elementType == 'customDataCalculation') {
+                    <div>
+                        <div class="col-md-4">
+                        </div>
+                        <div class="col-md-4 text-center" style="margin-top: 10px;">
+                            <button id='sfeInstructionsButton24' type="button" class="btn btn-primary center-block" attr.title="{{lang().OBTAIN}}" (click)="initiateMachineFunctionForCustomInstElement(currentMachineElement)"
+                            [disabled]="(deviceId == null || deviceId.length == 0)"><div class="fixed-length" style="width: 60px;">{{ lang().OBTAIN }}</div></button>
+                        </div>
+                        <div class="col-md-4">
+                        </div>
                     </div>
-                    <div class="col-md-4">
-                    </div>
-                </div>
+                }
             </div>
             <div class="modal-footer">
                 <div class = "row">
@@ -217,7 +224,8 @@
                     </div>
                 </div>
             </div>
-        </div>
+            </div>
+        }
     </div>
 </div>
 
