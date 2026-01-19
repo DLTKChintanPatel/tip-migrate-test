@@ -4179,7 +4179,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
         if (override == true && window.localStorage.getItem('overriddenFor') == this.userData.loginId && this.tempInventoryGridData
             && this.tempInventoryGridData.inventoryItemNumber == inventoryItemNumberFromOverride && overrideComments) {
-            TipAttachmentBarComponent.saveAttachmentBars([ this.domain.parentScope.skillLevelResultAttachmentComponent ]).then(() => {
+            TipAttachmentBarComponent.saveAttachmentBars([ this.domain.parentScope.skillLevelResultAttachmentComponent() ]).then(() => {
                 this.shopFloorExecutionService.getCurrentDBTime().subscribe(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
@@ -4401,7 +4401,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
         this.domain.parentScope.sfeTransactMaterialGridHelper = new GridHelper(this.tipSharedService.angularDataService,
             this.domain.parentScope.sfeTransactMaterialGridContainer, this.domain.parentScope.sfeTransactMaterialGridGenericName,
-            this.domain.parentScope.sfeTransactMaterialDataGrid.getGridInstance());
+            this.domain.parentScope.sfeTransactMaterialDataGrid().getGridInstance());
         gridConfig.stateStoring = this.domain.parentScope.sfeTransactMaterialGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.domain.parentScope.sfeTransactMaterialGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
@@ -4418,7 +4418,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.workingQty = 0;
         this.totalQuantityIssued = 0;
         this.sumOfIssuedQuantity = 0;
-        let selectedRows = this.domain.parentScope.tcLowerLevelGrid.getGridInstance().getSelectedRowsData();
+        let selectedRows = this.domain.parentScope.tcLowerLevelGrid().getGridInstance().getSelectedRowsData();
         selectedRows.forEach(row => {
             this.workingQty += row.ulQuantity;
             this.totalQuantityIssued += row.totalIssuedQuantity;
@@ -4497,7 +4497,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             this.currentLowerLevelTransactionType = this.lowerLevelTransactionTypeList.find(row => {
                 return row.allocStatus === this.lowerLevelTransactionType;
             });
-            let dataGrid = this.domain.parentScope.sfeTransactMaterialDataGrid.getGridInstance();
+            let dataGrid = this.domain.parentScope.sfeTransactMaterialDataGrid().getGridInstance();
             if (!objectIsEmpty(dataGrid) && !objectIsEmpty(dataGrid.getDataSource())) {
                 if (this.currentLowerLevelTransactionType && this.currentLowerLevelTransactionType.transactionType === 'N') {
                     dataGrid.filter(null);
@@ -4527,11 +4527,11 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                     this.domain.currentSelectedBatch = {};
                     this.setCurrentBatchSerialNumbers();
                     this.sfeBatchPartialCompletionGridConfig = this.getSfeBatchPartialCompletionGridConfig();
-                    let dataGrid = this.domain.parentScope.sfeTimeLapseNonSerializedBatchSelectDataGrid.getGridInstance();
+                    let dataGrid = this.domain.parentScope.sfeTimeLapseNonSerializedBatchSelectDataGrid().getGridInstance();
                     if (dataGrid) {
                         dataGrid.deselectAll();
                     }
-                    let dataGrid2 = this.domain.parentScope.sfeBatchPartialCompletionDataGrid.getGridInstance();
+                    let dataGrid2 = this.domain.parentScope.sfeBatchPartialCompletionDataGrid().getGridInstance();
                     if (dataGrid2) {
                         dataGrid2.deselectAll();
                     }
@@ -4640,7 +4640,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
         this.domain.parentScope.sfeBatchPartialCompletionGridHelper = new GridHelper(this.tipSharedService.angularDataService,
             this.domain.parentScope.sfeBatchPartialCompletionGridContainer, this.domain.parentScope.sfeBatchPartialCompletionGridGenericName,
-            this.domain.parentScope.sfeBatchPartialCompletionDataGrid.getGridInstance())
+            this.domain.parentScope.sfeBatchPartialCompletionDataGrid().getGridInstance())
 
         gridConfig.stateStoring = this.domain.parentScope.sfeBatchPartialCompletionGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.domain.parentScope.sfeBatchPartialCompletionGridHelper.getToolBarConfig(gridConfig.columns);

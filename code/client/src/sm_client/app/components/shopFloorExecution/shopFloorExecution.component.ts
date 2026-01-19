@@ -1,5 +1,5 @@
 import { Router, RouterModule } from '@angular/router';
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, signal, viewChild, viewChildren, effect, ChangeDetectionStrategy } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -203,7 +203,8 @@ import { TipNavigationBarComponent, TipNavigationEvent } from '../tipBasicCompon
         NcWorkFlowHoldStatusPromptComponent,
         TipSfeMultiOpClockComponent,
         TipNavigationBarComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ShopFloorExecutionDomain;
@@ -524,164 +525,92 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     oldTcLowerLevel: TcLowerLevel;
     thisContext = this;
 
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    elementComponentList = viewChildren<TipQaUiComponent>(TipQaUiComponent);
 
-    @ViewChild('sfHeaderTextId') sfeHeaderTextContainerComponet: DxHtmlEditorComponent;
-    @ViewChild('woChangeCommentsContainer') woChangeCommentsContainerComponet: DxHtmlEditorComponent;
-    @ViewChild('mfgChangeCommentsContainer') mfgChangeCommentsContainerComponet: DxHtmlEditorComponent;
-    @ViewChild('mfgPlanCommentsContainer') mfgPlanCommentsContainerComponet: DxHtmlEditorComponent;
-    @ViewChild('actionItemHtmlEditor') actionItemTextEditorComponent: DxHtmlEditorComponent;
-    @ViewChild('resolutionTextHtmlEditor') resolutionTextEditorComponent: DxHtmlEditorComponent;
-    @ViewChild('actionItemHistTextHtmlEditor') actionItemHistTextEditorComponent: DxHtmlEditorComponent;
-    @ViewChild('resolutionHistTextHtmlEditor') resolutionHistTextEditorComponent: DxHtmlEditorComponent;
+    sfeHeaderTextContainerComponet = viewChild<DxHtmlEditorComponent>('sfHeaderTextId');
+    woChangeCommentsContainerComponet = viewChild<DxHtmlEditorComponent>('woChangeCommentsContainer');
+    mfgChangeCommentsContainerComponet = viewChild<DxHtmlEditorComponent>('mfgChangeCommentsContainer');
+    mfgPlanCommentsContainerComponet = viewChild<DxHtmlEditorComponent>('mfgPlanCommentsContainer');
+    actionItemTextEditorComponent = viewChild<DxHtmlEditorComponent>('actionItemHtmlEditor');
+    resolutionTextEditorComponent = viewChild<DxHtmlEditorComponent>('resolutionTextHtmlEditor');
+    actionItemHistTextEditorComponent = viewChild<DxHtmlEditorComponent>('actionItemHistTextHtmlEditor');
+    resolutionHistTextEditorComponent = viewChild<DxHtmlEditorComponent>('resolutionHistTextHtmlEditor');
 
-    @ViewChild('workOrderAttachment') workOrderAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild('woChangeCommentsAttachment') woChangeCommentsAttachComponent: TipAttachmentBarComponent;
-    @ViewChild('mfgChangeCommentsAttachment') mfgChangeCommentsAttachComponent: TipAttachmentBarComponent;
-    @ViewChild('mfgPlanCommentsAttachment') mfgPlanCommentsAttachComponent: TipAttachmentBarComponent;
-    @ViewChild('skillLevelResultAttachment') skillLevelResultAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild('dataSegmentResultAttachment') dataSegmentResultAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild('operationNoteAttachment') operationNoteAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild('actionItemAttachment') actionItemAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild('resolutionAttachment') resolutionAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild('actionItemHistAttachment') actionItemHistAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild('resolutionHistAttachment') resolutionHistAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild('witnessCommentAttachment') witnessCommentAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild('witnessHistAttachment')   witnessHistAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild('viewOverrideAttachment')  viewOverrideAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild('lowerLevelAttachment')   lowerLevelAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild('instructionAttachment')   instructionAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild('groupNoteAttachment') groupNoteAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild('sfeOperationQuickGrid') sfeOperationQuickDataGrid: GridComponent;
-    @ViewChild('skillLevelInfoGrid') skillLevelInfoDataGrid: GridComponent;
-    @ViewChild('serialNumberGrid') serialNumbersDataGrid: GridComponent;
-    @ViewChild('viewTimeGrid') viewTimeDataGrid: GridComponent;
+    workOrderAttachmentComponent = viewChild<TipAttachmentBarComponent>('workOrderAttachment');
+    woChangeCommentsAttachComponent = viewChild<TipAttachmentBarComponent>('woChangeCommentsAttachment');
+    mfgChangeCommentsAttachComponent = viewChild<TipAttachmentBarComponent>('mfgChangeCommentsAttachment');
+    mfgPlanCommentsAttachComponent = viewChild<TipAttachmentBarComponent>('mfgPlanCommentsAttachment');
+    skillLevelResultAttachmentComponent = viewChild<TipAttachmentBarComponent>('skillLevelResultAttachment');
+    dataSegmentResultAttachmentComponent = viewChild<TipAttachmentBarComponent>('dataSegmentResultAttachment');
+    operationNoteAttachmentComponent = viewChild<TipAttachmentBarComponent>('operationNoteAttachment');
+    actionItemAttachmentComponent = viewChild<TipAttachmentBarComponent>('actionItemAttachment');
+    resolutionAttachmentComponent = viewChild<TipAttachmentBarComponent>('resolutionAttachment');
+    actionItemHistAttachmentComponent = viewChild<TipAttachmentBarComponent>('actionItemHistAttachment');
+    resolutionHistAttachmentComponent = viewChild<TipAttachmentBarComponent>('resolutionHistAttachment');
+    witnessCommentAttachmentComponent = viewChild<TipAttachmentBarComponent>('witnessCommentAttachment');
+    witnessHistAttachmentComponent = viewChild<TipAttachmentBarComponent>('witnessHistAttachment');
+    viewOverrideAttachmentComponent = viewChild<TipAttachmentBarComponent>('viewOverrideAttachment');
+    lowerLevelAttachmentComponent = viewChild<TipAttachmentBarComponent>('lowerLevelAttachment');
+    instructionAttachmentComponent = viewChild<TipAttachmentBarComponent>('instructionAttachment');
+    groupNoteAttachmentComponent = viewChild<TipAttachmentBarComponent>('groupNoteAttachment');
+    sfeOperationQuickDataGrid = viewChild<GridComponent>('sfeOperationQuickGrid');
+    skillLevelInfoDataGrid = viewChild<GridComponent>('skillLevelInfoGrid');
+    serialNumbersDataGrid = viewChild<GridComponent>('serialNumberGrid');
+    viewTimeDataGrid = viewChild<GridComponent>('viewTimeGrid');
     pieceLevelDataCaptureDataGrid: GridComponent;
-    @ViewChild('pieceLevelDataCaptureGrid') set pieceLevelDataGridInit(element: GridComponent) {
-        if(element) {
-            this.pieceLevelDataCaptureDataGrid = element;
-            this.domain.pieceLevelDataCaptureDataGrid = element;
-        }
-    };
-    @ViewChild('actionItemGrid') actionItemDataGrid: GridComponent;
-    @ViewChild('actionItemHistoryGrid') actionItemHistoryDataGrid: GridComponent;
-    @ViewChild('promptInvItemNumberGrid') promptInvItemNumberDataGrid: GridComponent;
-    @ViewChild('witnessHistGrid') witnessHistDataGrid: GridComponent;
-    @ViewChild('travelerReportGrid') traverReportDataGrid: GridComponent;
-    @ViewChild('materialExpirationViewOverrideGrid') materialExpirationViewOverrideDataGrid: GridComponent;
-    @ViewChild('bomPartRevGrid') selectBOMPartRevDataGrid: GridComponent;
-    @ViewChild('sfeTimeLapseCommencementGrid') sfeTimeLapseCommencementDataGrid: GridComponent;
-    @ViewChild('timeLapseCompletionGrid') timeLapseCompletionDataGrid: GridComponent;
-    @ViewChild('sfeTransactMaterialGrid') sfeTransactMaterialDataGrid: GridComponent;
-    @ViewChild('timeLapseNonSerializedBatchSelectGrid') timeLapseNonSerializedBatchSelectDataGrid: GridComponent;
-    @ViewChild('sfeBatchPartialCompletionGrid') sfeBatchPartialCompletionDataGrid: GridComponent;
-    @ViewChild('sfeTimeLapseNonSerializedBatchSelectGrid') sfeTimeLapseNonSerializedBatchSelectDataGrid: GridComponent;
+    pieceLevelDataGrid = viewChild<GridComponent>('pieceLevelDataCaptureGrid');
+    actionItemDataGrid = viewChild<GridComponent>('actionItemGrid');
+    actionItemHistoryDataGrid = viewChild<GridComponent>('actionItemHistoryGrid');
+    promptInvItemNumberDataGrid = viewChild<GridComponent>('promptInvItemNumberGrid');
+    witnessHistDataGrid = viewChild<GridComponent>('witnessHistGrid');
+    traverReportDataGrid = viewChild<GridComponent>('travelerReportGrid');
+    materialExpirationViewOverrideDataGrid = viewChild<GridComponent>('materialExpirationViewOverrideGrid');
+    selectBOMPartRevDataGrid = viewChild<GridComponent>('bomPartRevGrid');
+    sfeTimeLapseCommencementDataGrid = viewChild<GridComponent>('sfeTimeLapseCommencementGrid');
+    timeLapseCompletionDataGrid = viewChild<GridComponent>('timeLapseCompletionGrid');
+    sfeTransactMaterialDataGrid = viewChild<GridComponent>('sfeTransactMaterialGrid');
+    timeLapseNonSerializedBatchSelectDataGrid = viewChild<GridComponent>('timeLapseNonSerializedBatchSelectGrid');
+    sfeBatchPartialCompletionDataGrid = viewChild<GridComponent>('sfeBatchPartialCompletionGrid');
+    sfeTimeLapseNonSerializedBatchSelectDataGrid = viewChild<GridComponent>('sfeTimeLapseNonSerializedBatchSelectGrid');
     timeLapseSerializedBatchSelectDataGrid: GridComponent;
-    @ViewChild('timeLapseSerializedBatchSelectGrid') set timeLapseSerializedBatchSelectGridInit(element: GridComponent) {
-        if(element) {
-            this.timeLapseSerializedBatchSelectDataGrid = element;
-            this.domain.timeLapseSerializedBatchSelectDataGrid = element;
-        }
-    }
-    @ViewChild('shopToolGrid') shopToolDataGrid: GridComponent;
-    @ViewChild('sfeRequiredToolListingGrid') sfeRequiredToolListingDataGrid: GridComponent;
-    @ViewChild('tcLowerLevelGrid') tcLowerLevelGrid: GridComponent;
-    @ViewChild('sfeSerialListingForGroupCreationGrid') sfeSerialListingForGroupCreationDataGrid: GridComponent;
-    @ViewChild('sfeGroupListingGrid') sfeGroupListingDataGrid: GridComponent;
-    @ViewChild('sfeGroupManagementWoGrid') sfeGroupManagementWoDataGrid: GridComponent;
-    @ViewChild('duplicateInventoryTcLowerGrid') duplicateInventoryTcLowerDataGrid: GridComponent;
-    @ViewChild('serialGroupStepSelectGrid') serialGroupSelectDataGrid: GridComponent;
-    @ViewChild('woBOMGrid') woBOMDataGrid: GridComponent;
-    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-    @ViewChild(TipZoomMemoFormComponent) tipZoomMemoForm: TipZoomMemoFormComponent;
-    @ViewChild(TipInfoDrilldownComponent) tipInfoDrilldownComponent: TipInfoDrilldownComponent;
-    @ViewChild(TipSfeClockComponent) tipSfeClockComponent: TipSfeClockComponent;
+    timeLapseSerializedBatchSelectGrid = viewChild<GridComponent>('timeLapseSerializedBatchSelectGrid');
+    shopToolDataGrid = viewChild<GridComponent>('shopToolGrid');
+    sfeRequiredToolListingDataGrid = viewChild<GridComponent>('sfeRequiredToolListingGrid');
+    tcLowerLevelGrid = viewChild<GridComponent>('tcLowerLevelGrid');
+    sfeSerialListingForGroupCreationDataGrid = viewChild<GridComponent>('sfeSerialListingForGroupCreationGrid');
+    sfeGroupListingDataGrid = viewChild<GridComponent>('sfeGroupListingGrid');
+    sfeGroupManagementWoDataGrid = viewChild<GridComponent>('sfeGroupManagementWoGrid');
+    duplicateInventoryTcLowerDataGrid = viewChild<GridComponent>('duplicateInventoryTcLowerGrid');
+    serialGroupSelectDataGrid = viewChild<GridComponent>('serialGroupStepSelectGrid');
+    woBOMDataGrid = viewChild<GridComponent>('woBOMGrid');
+    tipDownloadFileComponent = viewChild<TipDownloadFileComponent>(TipDownloadFileComponent);
+    tipZoomMemoForm = viewChild<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
+    tipInfoDrilldownComponent = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
+    tipSfeClockComponent = viewChild<TipSfeClockComponent>(TipSfeClockComponent);
     customDatCalcDataGridsOnShopData: QueryList<GridComponent>;
-    @ViewChildren('customDataCalcGridOnShopData') set customDataCalcGridInit(elements: QueryList<GridComponent>) {
-        if(elements && elements.length > 0 ) {
-            this.customDatCalcDataGridsOnShopData = elements;
-            this.domain.customDatCalcDataGridsOnShopData = elements;
-        }
-    };
+    customDataCalcGrid = viewChildren<GridComponent>('customDataCalcGridOnShopData');
     invItemNumberDataGridsOnShopData: QueryList<GridComponent>;
-    @ViewChildren('invItemNumberGridOnShopData') set invItemNumberDataGridInit(elements: QueryList<GridComponent>) {
-        if(elements && elements.length > 0) {
-            this.invItemNumberDataGridsOnShopData = elements;
-            this.domain.invItemNumberDataGridsOnShopData  = elements;
-        }
-    };
+    invItemNumberDataGrid = viewChildren<GridComponent>('invItemNumberGridOnShopData');
     sfeTimeLapseDataGridsOnShopData: QueryList<GridComponent>;
-    @ViewChildren('sfeTimeLapseInfoGridOnShopData') set sfeTimeLapseDataGridInit(elements: QueryList<GridComponent>) {
-        if(elements && elements.length) {
-            this.sfeTimeLapseDataGridsOnShopData = elements;
-            this.domain.sfeTimeLapseDataGridsOnShopData = elements;
-        }
-    };
+    sfeTimeLapseDataGrid = viewChildren<GridComponent>('sfeTimeLapseInfoGridOnShopData');
 
     tipRiTraceSelectComponent = new LazyLoadedChildHelper<TipRiTraceSelectComponent>();
-    @ViewChild(TipRiTraceSelectComponent) set tipRiTraceSelectComponentInit(element: TipRiTraceSelectComponent) {
-        this.tipRiTraceSelectComponent.componentSetter(element);
-    }
-
-    @ViewChild(ItemMasterControlFindFormComponent) set itemMasterControlFindFormInit(element: ItemMasterControlFindFormComponent) {
-        this.domain.itemMasterControlFindFormComponent.componentSetter(element);
-    }
-
-    @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
-        this.domain.workOrderFindFormComponent.componentSetter(element);
-    }
-
-    @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(element: WorkCenterFindFormComponent) {
-        this.domain.workCenterFindFormComponent.componentSetter(element);
-    }
-
-    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
-        this.domain.projectFindFormComponent.componentSetter(element);
-    }
-
-    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
-        this.domain.partNumberFindFormComponent.componentSetter(element);
-    }
-
-    @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
-        this.domain.operationFindFormComponent.componentSetter(element);
-    }
-
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        this.domain.infoDrillDownComponent.componentSetter(element);
-    }
-
-    @ViewChild(InventoryItemNumberFindFormComponent) set inventoryItemNumberFindFormInit(element: InventoryItemNumberFindFormComponent) {
-        this.domain.inventoryItemNumberFindFormComponent.componentSetter(element);
-    }
-
-    @ViewChild(MaterialExpirationWarningMessagesComponent) set materialExpirationWarningMessageInit(element: MaterialExpirationWarningMessagesComponent) {
-        this.domain.materialExpirationWarningMessageComponent.componentSetter(element);
-    }
-
-    @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
-        this.domain.assetNumberFindFormComponent.componentSetter(element);
-    }
-
-    @ViewChild(NcWorkFlowHoldStatusPromptComponent) set ncWorkFlowHoldStatusInit(element: NcWorkFlowHoldStatusPromptComponent) {
-        this.domain.ncWorkFlowHoldStatusComponent.componentSetter(element);
-    }
-
-    @ViewChild(ReassigneeFindFormComponent) set reassigneeFindFromInit(element: ReassigneeFindFormComponent) {
-        this.domain.reassignFindFormComponent.componentSetter(element);
-    }
-
+    tipRiTraceSelectComponentView = viewChild<TipRiTraceSelectComponent>(TipRiTraceSelectComponent);
+    itemMasterControlFindFormComponent = viewChild<ItemMasterControlFindFormComponent>(ItemMasterControlFindFormComponent);
+    workOrderFindFormComponent = viewChild<WorkOrderFindFormComponent>(WorkOrderFindFormComponent);
+    workCenterFindFormComponent = viewChild<WorkCenterFindFormComponent>(WorkCenterFindFormComponent);
+    projectFindFormComponent = viewChild<ProjectFindFormComponent>(ProjectFindFormComponent);
+    partNumberFindFormComponent = viewChild<PartNumberFindFormComponent>(PartNumberFindFormComponent);
+    operationFindFormComponent = viewChild<OperationFindFormComponent>(OperationFindFormComponent);
+    infoDrillDownComponent = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
+    inventoryItemNumberFindFormComponent = viewChild<InventoryItemNumberFindFormComponent>(InventoryItemNumberFindFormComponent);
+    materialExpirationWarningMessageComponent = viewChild<MaterialExpirationWarningMessagesComponent>(MaterialExpirationWarningMessagesComponent);
+    assetNumberFindFormComponent = viewChild<AssetNumberFindFormComponent>(AssetNumberFindFormComponent);
+    ncWorkFlowHoldStatusComponent = viewChild<NcWorkFlowHoldStatusPromptComponent>(NcWorkFlowHoldStatusPromptComponent);
+    reassigneeFindFromComponent = viewChild<ReassigneeFindFormComponent>(ReassigneeFindFormComponent);
     specInstDispalyComponentForGroup: SpecInstComponent;
-    @ViewChild("specInstDispalyForGroup") set specInstComponentViewInit(element: SpecInstComponent) {
-        if(element) {
-            this.specInstDispalyComponentForGroup = element;
-            this.domain.specInstDispalyComponentForGroup = element;
-        }
-    }
-
-    @ViewChild(TipSfeMultiOpClockComponent) set tipSfeMultiOpClockInit(element: TipSfeMultiOpClockComponent) {
-        this.domain.tipSfeMultiOpClockComponent.componentSetter(element);
-    }
+    specInstComponent = viewChild<SpecInstComponent>('specInstDispalyForGroup');
+    tipSfeMultiOpClockComponent = viewChild<TipSfeMultiOpClockComponent>(TipSfeMultiOpClockComponent);
 
     constructor(shopfloorexecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, tipSharedService: TipSharedService, private tcDetailService: TcDetailService, notificationService: NotificationService, router: Router) {
         super("shopFloorExecution", shopfloorexecutiondomain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService, router);
@@ -749,6 +678,161 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
 
         this.woNotes = "";
+
+        // Effect for pieceLevelDataCaptureGrid setter
+        effect(() => {
+            const element = this.pieceLevelDataGrid();
+            if (element) {
+                this.pieceLevelDataCaptureDataGrid = element;
+                this.domain.pieceLevelDataCaptureDataGrid = element;
+            }
+        });
+
+        // Effect for timeLapseSerializedBatchSelectGrid setter
+        effect(() => {
+            const element = this.timeLapseSerializedBatchSelectGrid();
+            if (element) {
+                this.timeLapseSerializedBatchSelectDataGrid = element;
+                this.domain.timeLapseSerializedBatchSelectDataGrid = element;
+            }
+        });
+
+        // Effect for customDataCalcGrid setter
+        effect(() => {
+            const elements = this.customDataCalcGrid();
+            if (elements && elements.length > 0) {
+                this.customDatCalcDataGridsOnShopData = new QueryList<GridComponent>();
+                this.customDatCalcDataGridsOnShopData.reset([...elements]);
+                this.domain.customDatCalcDataGridsOnShopData = this.customDatCalcDataGridsOnShopData;
+            }
+        });
+
+        // Effect for invItemNumberDataGrid setter
+        effect(() => {
+            const elements = this.invItemNumberDataGrid();
+            if (elements && elements.length > 0) {
+                this.invItemNumberDataGridsOnShopData = new QueryList<GridComponent>();
+                this.invItemNumberDataGridsOnShopData.reset([...elements]);
+                this.domain.invItemNumberDataGridsOnShopData = this.invItemNumberDataGridsOnShopData;
+            }
+        });
+
+        // Effect for sfeTimeLapseDataGrid setter
+        effect(() => {
+            const elements = this.sfeTimeLapseDataGrid();
+            if (elements && elements.length) {
+                this.sfeTimeLapseDataGridsOnShopData = new QueryList<GridComponent>();
+                this.sfeTimeLapseDataGridsOnShopData.reset([...elements]);
+                this.domain.sfeTimeLapseDataGridsOnShopData = this.sfeTimeLapseDataGridsOnShopData;
+            }
+        });
+
+        // Effects for Phase 3.4 ViewChild setters
+        effect(() => {
+            const element = this.tipRiTraceSelectComponentView();
+            if (element) {
+                this.tipRiTraceSelectComponent.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.itemMasterControlFindFormComponent();
+            if (element) {
+                this.domain.itemMasterControlFindFormComponent.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.workOrderFindFormComponent();
+            if (element) {
+                this.domain.workOrderFindFormComponent.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.workCenterFindFormComponent();
+            if (element) {
+                this.domain.workCenterFindFormComponent.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.projectFindFormComponent();
+            if (element) {
+                this.domain.projectFindFormComponent.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.partNumberFindFormComponent();
+            if (element) {
+                this.domain.partNumberFindFormComponent.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.operationFindFormComponent();
+            if (element) {
+                this.domain.operationFindFormComponent.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.infoDrillDownComponent();
+            if (element) {
+                this.domain.infoDrillDownComponent.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.inventoryItemNumberFindFormComponent();
+            if (element) {
+                this.domain.inventoryItemNumberFindFormComponent.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.materialExpirationWarningMessageComponent();
+            if (element) {
+                this.domain.materialExpirationWarningMessageComponent.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.assetNumberFindFormComponent();
+            if (element) {
+                this.domain.assetNumberFindFormComponent.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.ncWorkFlowHoldStatusComponent();
+            if (element) {
+                this.domain.ncWorkFlowHoldStatusComponent.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.reassigneeFindFromComponent();
+            if (element) {
+                this.domain.reassignFindFormComponent.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.specInstComponent();
+            if (element) {
+                this.specInstDispalyComponentForGroup = element;
+                this.domain.specInstDispalyComponentForGroup = element;
+            }
+        });
+
+        effect(() => {
+            const element = this.tipSfeMultiOpClockComponent();
+            if (element) {
+                this.domain.tipSfeMultiOpClockComponent.componentSetter(element);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -961,15 +1045,15 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.domain.setCurrentSelectedOp.bind(this.domain),
             this.domain.setCurrentOpIndex.bind(this.domain),
         );
-        this.domain.timeLapseNonSerializedBatchSelectDataGrid = this.timeLapseNonSerializedBatchSelectDataGrid;
+        this.domain.timeLapseNonSerializedBatchSelectDataGrid = this.timeLapseNonSerializedBatchSelectDataGrid();
         this.domain.timeLapseNonSerializedBatchSelectGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.timeLapseNonSerializedBatchSelectGenericName,
             this.domain.timeLapseNonSerializedBatchSelectGenericName, this.domain.timeLapseNonSerializedBatchSelectDataGrid.getGridInstance());
-        this.domain.sfeOperationQuickDataGrid = this.sfeOperationQuickDataGrid;
+        this.domain.sfeOperationQuickDataGrid = this.sfeOperationQuickDataGrid();
         this.domain.sfeOperationQuickGridHelper = new GridHelper(this.tipSharedService.angularDataService,this.domain.sfeOperationQuickGridContainer,
-            this.domain.sfeOperationQuickListGenericName, this.sfeOperationQuickDataGrid.getGridInstance());
+            this.domain.sfeOperationQuickListGenericName, this.sfeOperationQuickDataGrid().getGridInstance());
         this.domain.sfeOperationQuickGridConfig = this.OperationQuickGetGridConfig();
-        this.domain.tipSfeClockComponent = this.tipSfeClockComponent;
-        this.domain.tipDownloadFileComponent = this.tipDownloadFileComponent;
+        this.domain.tipSfeClockComponent = this.tipSfeClockComponent();
+        this.domain.tipDownloadFileComponent = this.tipDownloadFileComponent();
         this.refreshSfeOperationQuickGrid();
         this.setEditorConfigSfeComments();
     }
@@ -1265,7 +1349,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     afterSplitterDrag($event) {
-        this.sfeOperationQuickDataGrid.getGridInstance().refresh();
+        this.sfeOperationQuickDataGrid().getGridInstance().refresh();
         let params: SplitterSettingsDTO = {
             "loginId": this.userData.loginId,
             "moduleId": 'WEB',
@@ -1706,7 +1790,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     cancelClickedFromSkillLevelWarnModal() {
-        TipAttachmentBarComponent.cancelAttachmentBars([ this.skillLevelResultAttachmentComponent ]).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars([ this.skillLevelResultAttachmentComponent() ]).then(() => {
             setTimeout(() => {
                 if (this.expirationWarningFromMaterialAllocationLoad) {
                     this.okShopDataCollection();
@@ -1716,7 +1800,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 }
                 if (this.overConsumptionAuthorizationFromTransactionModal && !this.resumeIssuedQuantity) {
                     this.overConsumptionAuthorizationFromTransactionModal = false;
-                    let selectedData = this.tcLowerLevelGrid.getGridInstance().getSelectedRowsData();
+                    let selectedData = this.tcLowerLevelGrid().getGridInstance().getSelectedRowsData();
                     selectedData[0].issuedQuantity = this.oldIssuedQuantity;
                 } else if (this.overConsumptionAuthorizationFromTransactionModal && this.resumeIssuedQuantity) {
                     this.resumeIssuedQuantity(false);
@@ -1860,7 +1944,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     performOverride(): void {
         let self = this;
         if (this.overrideComments && !this.materialExpirSupOverrideFlag) {
-            TipAttachmentBarComponent.saveAttachmentBars([ this.skillLevelResultAttachmentComponent ]).then(() => {
+            TipAttachmentBarComponent.saveAttachmentBars([ this.skillLevelResultAttachmentComponent() ]).then(() => {
                 let params: SkillLevelOverrideDTO = {
                     "modLinkFrom":           "SN",
                     "modLinkPk":             this.domain.currentOperationInfo.woOperationStepRecord.stepSn,
@@ -1903,7 +1987,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 });
             });
         } else if (this.overrideComments && this.materialExpirSupOverrideFlag === true) {
-            TipAttachmentBarComponent.saveAttachmentBars([ this.skillLevelResultAttachmentComponent ]).then(() => {
+            TipAttachmentBarComponent.saveAttachmentBars([ this.skillLevelResultAttachmentComponent() ]).then(() => {
                 this.shopFloorExecutionService.getCurrentDBTime().subscribe(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
@@ -2049,7 +2133,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                             this.filterTimeGridData();
                         }
 
-                        let dataGrid = this.viewTimeDataGrid.getGridInstance();
+                        let dataGrid = this.viewTimeDataGrid().getGridInstance();
                         setTimeout(function() {
                             dataGrid.refresh();
                         }, 300);
@@ -2068,7 +2152,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            let dataGrid = this.viewTimeDataGrid.getGridInstance();
+            let dataGrid = this.viewTimeDataGrid().getGridInstance();
             if (dataGrid) {
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0) {
@@ -2247,7 +2331,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         if (inventoryList.length > 0) {
                             let pnList: string[] = inventoryList.map(item => item.partNumber);
                             let lotCodeList: string[] = inventoryList.map(item => item.lotCode);
-                            let dataGrid = this.tcLowerLevelGrid.getGridInstance();
+                            let dataGrid = this.tcLowerLevelGrid().getGridInstance();
                             let rows = dataGrid.getSelectedRowsData();
                             for (let row of rows) {
                                 if (pnList.indexOf(row.llPartNumber) == -1) {
@@ -2285,7 +2369,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             return;
         }
 
-        let dataGrid = this.tcLowerLevelGrid.getGridInstance();
+        let dataGrid = this.tcLowerLevelGrid().getGridInstance();
         let rows = dataGrid.getSelectedRowsData();
         const rowsCopy = lodash.cloneDeep(rows);
         for (let row of rows) {
@@ -2318,7 +2402,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     applyInventoryItemNumber(inventoryItem: TCMInventoryListFindFormRecordDTO, fromTransact?: boolean): void {
-        for (let row of this.tcLowerLevelGrid.getGridInstance().getSelectedRowsData()) {
+        for (let row of this.tcLowerLevelGrid().getGridInstance().getSelectedRowsData()) {
             this.handleLotCodeChange(row, fromTransact ? row.lotCode : inventoryItem.lotCode);
             row.lotCode = fromTransact ? row.lotCode : inventoryItem.lotCode;
             row.inventoryItemNumber = inventoryItem.inventoryItemNumber;
@@ -2646,7 +2730,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     setRecordDataCapture(groupManagementInfo?: OperationStepBatchDTO, isFromSfeInstruction: boolean = false): void {
-        TipAttachmentBarComponent.saveAttachmentBars([ this.skillLevelResultAttachmentComponent ]).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars([ this.skillLevelResultAttachmentComponent() ]).then(() => {
             setTimeout(() => {
                 this.domain.currentSelectedBatch = lodash.cloneDeep(this.domain.batchList[this.domain.currentSelectedBatchIndex]);
                 this.checkBatchRecordLockStatus(this.domain.currentSelectedBatch.sfeBatchRecordsPk).then(data => {
@@ -2793,7 +2877,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     deleteTool(): void {
-        let dataGrid = this.shopToolDataGrid.getGridInstance();
+        let dataGrid = this.shopToolDataGrid().getGridInstance();
         let rows = dataGrid.getSelectedRowKeys();
         let toolRow: SFEToolUsageDTO = rows[0];
         if (toolRow) {
@@ -3019,7 +3103,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     cancelDataSegmentOverride(): void {
-        TipAttachmentBarComponent.cancelAttachmentBars([ this.dataSegmentResultAttachmentComponent ]).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars([ this.dataSegmentResultAttachmentComponent() ]).then(() => {
             setTimeout(() => {
                 showModal("#supervisorOverrideForDataSegment");
                 this.resetSupervisorModalValues();
@@ -3030,7 +3114,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     performDataSegmentOverride(): void {
         if (this.overrideComments) {
-            TipAttachmentBarComponent.saveAttachmentBars([ this.dataSegmentResultAttachmentComponent ]).then(() => {
+            TipAttachmentBarComponent.saveAttachmentBars([ this.dataSegmentResultAttachmentComponent() ]).then(() => {
                 let customElement: SfeTipQaUiElement = this.elementToOverride.customElement;
                 let batchRecord: SfeBatchRecords = this.elementToOverride.batchRecord;
                 let params: DataSegmentOverrideRequestDTO = {
@@ -3436,7 +3520,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     cancelAddWitness(): void {
-        TipAttachmentBarComponent.cancelAttachmentBars([ this.witnessCommentAttachmentComponent ]).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars([ this.witnessCommentAttachmentComponent() ]).then(() => {
             setTimeout(() => {
                 hideModal("#witnessModal");
                 this.nonWitnessSerialNumbers = [];
@@ -3452,7 +3536,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     clockOffWitness(): void {
         if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T"
                 && this.witnessClockState && this.witnessClockState.transactType == 'I' && this.isWitnessClockStateCurrentOp()) {
-            this.tipSfeClockComponent.runClockOff(this.witnessLoginId, this.domain, this.userData).then(result => {
+            this.tipSfeClockComponent().runClockOff(this.witnessLoginId, this.domain, this.userData).then(result => {
                 if (result.loggedOff) {
                     this.getClockState(this.witnessLoginId);
                 }
@@ -3465,7 +3549,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.warningMessage = this.lang().WARN_ENTER_WITNESS_COMMENT;
             this.showWarningMessageOk(this.warningMessage);
         } else {
-            TipAttachmentBarComponent.saveAttachmentBars([ this.witnessCommentAttachmentComponent ]).then(() => {
+            TipAttachmentBarComponent.saveAttachmentBars([ this.witnessCommentAttachmentComponent() ]).then(() => {
                 setTimeout(() => {
                     this.validateWitnessSkillLevel();
                 }, 0);
@@ -4017,9 +4101,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     cancelRecordTraceability(): void {
-        const dataGrid =  this.tcLowerLevelGrid.getGridInstance();
+        const dataGrid =  this.tcLowerLevelGrid().getGridInstance();
         dataGrid.cancelEditData();
-        TipAttachmentBarComponent.cancelAttachmentBars([ this.lowerLevelAttachmentComponent ]).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars([ this.lowerLevelAttachmentComponent() ]).then(() => {
             setTimeout(() => {
                 this.issuedQuantityMap.clear();
                 this.isTcLowerUpdated = false;
@@ -4251,7 +4335,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     materialAllocationModalClickOk(): void {
-        let dataGrid = this.promptInvItemNumberDataGrid.getGridInstance();
+        let dataGrid = this.promptInvItemNumberDataGrid().getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         if (selectedRows) {
             let materialRecord = this.customElementMaterialAllocation.get(this.currentElementRecord.id as number);
@@ -4625,7 +4709,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     openZoomMemoFindForm(element: TipQaUiElement) {
         if (element.id == "llComment" || this.witnessAuthenticated) {
-            this.tipZoomMemoForm.openZoomMemoForm(element);
+            this.tipZoomMemoForm().openZoomMemoForm(element);
         }
     }
 
@@ -4639,7 +4723,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     cancelOperationData(): void {
-        TipAttachmentBarComponent.cancelAttachmentBars([ this.operationNoteAttachmentComponent ]).then(() => {
+        TipAttachmentBarComponent.cancelAttachmentBars([ this.operationNoteAttachmentComponent() ]).then(() => {
             setTimeout(() => {
                 this.restorePreviousAttachMentsOnOperationNoteChangeCancel();
                 let groupManagementInfo = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : null;
@@ -4658,7 +4742,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     saveOperationData(): void {
-        TipAttachmentBarComponent.saveAttachmentBars([ this.operationNoteAttachmentComponent ]).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars([ this.operationNoteAttachmentComponent() ]).then(() => {
             let operationStepObj = this.domain.shopDataOpenedFromGroupManagement ? this.domain.selectedGroupManagementWoTabListingRow : this.domain.currentOperationInfo.woOperationStepRecord;
             let request = {
                 "stepSn":                 operationStepObj.stepSn,
@@ -4726,7 +4810,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
         this.tcGridLoaded = true;
         this.sortTraceableGrid();
-        let dataGrid = this.tcLowerLevelGrid.getGridInstance();
+        let dataGrid = this.tcLowerLevelGrid().getGridInstance();
 
         dataGrid.beginUpdate();
         dataGrid.refresh();
@@ -4794,7 +4878,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     getLowerLevelGridConfig(userCanEdit: boolean, isSerialized: boolean, sendWoMaterialTransactToOracle: boolean): TipGridConfig<TcLowerLevel> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.tcLowerLevelGridContainer); //Load default config from Grid Component
         this.tcLowerLevelGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.tcLowerLevelGridContainer,
-            this.tcLowerLevelConfigGenericName, this.tcLowerLevelGrid.getGridInstance());
+            this.tcLowerLevelConfigGenericName, this.tcLowerLevelGrid().getGridInstance());
         gridConfig.columns = this.shopFloorExecutionService.getLowerLevelGridColumns(this, userCanEdit, isSerialized, sendWoMaterialTransactToOracle);
         gridConfig.columnAutoWidth = true;
         gridConfig.keyExpr = "id";
@@ -4814,7 +4898,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             if (e.currentDeselectedRowKeys[0]) {
                 e.component.byKey(e.currentDeselectedRowKeys[0]).then(row => {
                     this.targetRow = row;
-                    TipAttachmentBarComponent.saveAttachmentBars([ this.lowerLevelAttachmentComponent ]).then(() => {
+                    TipAttachmentBarComponent.saveAttachmentBars([ this.lowerLevelAttachmentComponent() ]).then(() => {
                         this.targetRow = null;
                         setTimeout(() => {
                             this.handleOnSelectionChanged(e);
@@ -5089,13 +5173,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     getSelectedRow(): TcLowerLevel {
-        let rows = this.tcLowerLevelGrid.getGridInstance().getSelectedRowsData();
+        let rows = this.tcLowerLevelGrid().getGridInstance().getSelectedRowsData();
         return rows[0];
     }
 
     refreshTcGrid(): void {
         setTimeout(() => {
-            let tcllGrid = this.tcLowerLevelGrid.getGridInstance();
+            let tcllGrid = this.tcLowerLevelGrid().getGridInstance();
             if (tcllGrid) {
                 tcllGrid.columnOption("ulSerialNumber", "visible", this.isSerialized);
                 tcllGrid.columnOption("ulLotCode", "visible", !this.isSerialized);
@@ -5280,7 +5364,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         let tiOnlyFilter = null;
         let comboFilter = [];
 
-        let dataGrid = this.tcLowerLevelGrid.getGridInstance();
+        let dataGrid = this.tcLowerLevelGrid().getGridInstance();
         if (dataGrid) {
             dataGrid.clearFilter("dataSource");
         }
@@ -5450,7 +5534,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             }
         };
         this.domain.traverReportGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.opGridContainer,
-            this.domain.sfeOperationsGenericName, this.traverReportDataGrid.getGridInstance());
+            this.domain.sfeOperationsGenericName, this.traverReportDataGrid().getGridInstance());
         travelerReportGridConfig.stateStoring = this.domain.traverReportGridHelper.initGridStateStoring();
         return travelerReportGridConfig;
     }
@@ -5465,7 +5549,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.messageDialogBoxService.show(this.getVariMessage("MUST_SELECT_A_ROW"), MESSAGE_DIALOG_BOX.OK);
         } else {
             hideModal('#travelerReportModal');
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'workOrderTravelerReport', fields: this.prepParamsForReport()});
+            this.tipDownloadFileComponent().downloadFileFromServer({method: "PUT", name: 'workOrderTravelerReport', fields: this.prepParamsForReport()});
         }
     }
 
@@ -5623,7 +5707,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     clickConfiguration(): void {
-        let dataGrid = this.serialNumbersDataGrid.getGridInstance();
+        let dataGrid = this.serialNumbersDataGrid().getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         if (selectedRows.length > 1) {
             this.createTc();
@@ -5638,7 +5722,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     createTc() {
         this.tccData = {};
-        let dataGrid = this.serialNumbersDataGrid.getGridInstance();;
+        let dataGrid = this.serialNumbersDataGrid().getGridInstance();;
         let selectedRows = dataGrid.getSelectedRowsData();
         this.tccTopView = this.getTccTop();
         this.tccMiddleView = this.getTccMiddle();
@@ -5737,7 +5821,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     this.multipleTCBom = true;
                     showModal('#bomPartRevisionModal');
                     if (this.snBOMUpperList.length > 0) {
-                        this.selectBOMPartRevDataGrid.getGridInstance().selectRows([this.snBOMUpperList[0]], false);
+                        this.selectBOMPartRevDataGrid().getGridInstance().selectRows([this.snBOMUpperList[0]], false);
                     }
                 } else {
                     this.showWarningMessageOk(data.message);
@@ -5892,7 +5976,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
         if (this.serialNumberValidationFailed) {
             //Auto select first row with invalid serial number
-            let dataGrid = this.serialNumbersDataGrid.getGridInstance();
+            let dataGrid = this.serialNumbersDataGrid().getGridInstance();
             let selectedRows = dataGrid.getSelectedRowsData();
             if (this.failedSerialList.length > 0) {
                 for (let i = 0; i < selectedRows.length ; i++) {
@@ -6369,7 +6453,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     selectInventoryItemNumberFind(data?: InventoryItemNumberFindFormEvent): void {
         if (this.itemRowIdx >= 0) {
-            let datagrid = this.tcLowerLevelGrid.getGridInstance();
+            let datagrid = this.tcLowerLevelGrid().getGridInstance();
             datagrid.selectRowsByIndexes([ this.itemRowIdx ]);
             let selectedRowsData = datagrid.getSelectedRowsData();
             let old = selectedRowsData[0].inventoryItemNumber;
@@ -6458,8 +6542,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             if (this.currentLowerRecord.traceByInventoryItemNumber == 'T') { // TODO: what will happen for multiple traceable record with trace by inventory = checked and unchecked
                 this.appliedThroughInventoryItemNumber = true;
                 this.openInventoryItemNumberPrompt();
-            } else if (this.tcLowerLevelGrid.getGridInstance().getSelectedRowsData().filter(item => item.traceBySerialNumber == 'T').length >= 1 && this.userData.businessUnitObj.materialTransaction == 'T') {
-                if (this.tcLowerLevelGrid.getGridInstance().getSelectedRowsData().length == 1) {
+            } else if (this.tcLowerLevelGrid().getGridInstance().getSelectedRowsData().filter(item => item.traceBySerialNumber == 'T').length >= 1 && this.userData.businessUnitObj.materialTransaction == 'T') {
+                if (this.tcLowerLevelGrid().getGridInstance().getSelectedRowsData().length == 1) {
                     this.openTransactMaterialSerialLotCodePrompt();
                 } else {
                     this.messageDialogBoxService.show(this.getVariMessage('ONLY_A_SINGLE_LOWER_LEVEL_CONFIGURATION_CAN_BE_SELECTED_FOR_TRANSACT_MATERIAL_WITH_TRACE_BY_SERIAL'), MESSAGE_DIALOG_BOX.OK);
@@ -6477,7 +6561,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     validateWorkingQty(): void {
         if (this.workingQty && this.workingQty > 0) {
-            let selectedRows = this.tcLowerLevelGrid.getGridInstance().getSelectedRowsData();
+            let selectedRows = this.tcLowerLevelGrid().getGridInstance().getSelectedRowsData();
             let sumOfSelectedWorkOrdersQty = this.getTheSumOfOrderQtyForDistinctWOrkOrders(this.getDistinctUlWorkOrdersForTheSelectedTraceableRecord(selectedRows));
             if (this.workingQty > sumOfSelectedWorkOrdersQty) {
                 this.messageDialogBoxService.show(this.lang().WORKING_QTY_CANNOT_BE_GREATER_THAN_WO_QTY, MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -6676,7 +6760,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     getSelectedUlSerialNumbers(): string[] {
         let serialNumbers: string[] = [];
-        for (let row of this.tcLowerLevelGrid.getGridInstance().getSelectedRowsData()) {
+        for (let row of this.tcLowerLevelGrid().getGridInstance().getSelectedRowsData()) {
             if  (row.ulSerialNumber != null && serialNumbers.indexOf(row.ulSerialNumber) == -1) {
                 serialNumbers.push(row.ulSerialNumber);
             }
@@ -6727,7 +6811,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     getBlankLowerRecords(): TcLowerLevel[] {
         let rows: TcLowerLevel[] = [];
-        for (let row of this.tcLowerLevelGrid.getGridInstance().getSelectedRowsData()) {
+        for (let row of this.tcLowerLevelGrid().getGridInstance().getSelectedRowsData()) {
             row = this.getBlankLowerRecordIfAvailable(row);
             if (rows.indexOf(row) == -1) {
                 rows.push(row);
@@ -7435,7 +7519,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     selectLowerRecordIssuedQuantityById (id: number): void {
         setTimeout(() => {
-            let dataGrid = this.tcLowerLevelGrid.getGridInstance();
+            let dataGrid = this.tcLowerLevelGrid().getGridInstance();
             let rowIndex = dataGrid.getRowIndexByKey(id);
             let cellElement = dataGrid.getCellElement(rowIndex, "issuedQuantity");
             dataGrid.focus(cellElement);
@@ -7749,13 +7833,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     async saveRecordTraceabilityGridChanges(): Promise<void> {
-        if (!await this.tcDetailService.isUpdatingValueValid(this.tcLowerLevelGrid)) {
+        if (!await this.tcDetailService.isUpdatingValueValid(this.tcLowerLevelGrid())) {
             return;
         }
         if (this.domain.snSetup.validateConfigAfterChange == 'T' && this.validateCustomElementRequiredFields()) {
             return;
         }
-        TipAttachmentBarComponent.saveAttachmentBars([ this.lowerLevelAttachmentComponent ]);
+        TipAttachmentBarComponent.saveAttachmentBars([ this.lowerLevelAttachmentComponent() ]);
         this.enableTcLowerApply = true;
         this.isTcLowerUpdated = false;
     }
@@ -7765,7 +7849,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     hasEditData(): boolean {
-        const dataGrid = this.tcLowerLevelGrid?.getGridInstance();
+        const dataGrid = this.tcLowerLevelGrid()?.getGridInstance();
         if (dataGrid) {
             return dataGrid.hasEditData() || this.isTcLowerUpdated;
         } else {
@@ -7933,7 +8017,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (this.userData && this.userData.businessUnitObj && this.userData.businessUnitObj.gBusinessUnitExt &&
             this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()
              && !this.domain.sfeViewOnly) {
-            this.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain, this.userData).then(result => {
+            this.tipSfeClockComponent().runClockOn(this.userData.loginId, this.domain, this.userData).then(result => {
                 if (result.lessSerialValidationFailed) {
                     return;
                 }
@@ -8249,7 +8333,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     populateGroupListing(selectedRows: OperationStepBatchDTO[], afterCreateGroup: boolean, filterOutCompleteGroups: boolean = false,
                          useAllSelectedRowsWithoutFiltering: boolean = false): void {
         this.domain.sfeGroupListingGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.sfeGroupListingGridContainer, this.domain.sfeGroupListingGenericName,
-            this.sfeGroupListingDataGrid.getGridInstance());
+            this.sfeGroupListingDataGrid().getGridInstance());
         this.domain.sfeGroupListingGridConfig = this.getGroupListingGridConfig();
         this.domain.currentlySelectedGroupManagementRow = {};
 
@@ -8420,7 +8504,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     "selectedIdx": this.domain.groupManagementWoTabListingSelectedIdx,
                     "container":   this.domain.sfeGroupManagementWoGridContainer,
                     "gridData":    this.domain.groupManagementWoGridData,
-                    "component":   this.sfeGroupManagementWoDataGrid
+                    "component":   this.sfeGroupManagementWoDataGrid()
                 };
                 if (e.dataField === "workOrder") {
                     e.editorElement.classList.add("uppercase");
@@ -8550,7 +8634,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.instructionDataList = [];
         this.customDataCaptureView = [];
         this.domain.sfeGroupManagementWoGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.sfeGroupManagementWoGridContainer, this.domain.sfeGroupManagementWoGridGenericName,
-            this.sfeGroupManagementWoDataGrid.getGridInstance());
+            this.sfeGroupManagementWoDataGrid().getGridInstance());
         this.domain.sfeGroupManagementWoGridConfig = this.getGroupManagementWoGridConfig();
         this.domain.showGroupManagementFooter = true;
         this.domain.groupManagementWoGridData = [];
@@ -8682,7 +8766,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                             }
                         });
                     } else {
-                        let dataGrid = this.sfeGroupManagementWoDataGrid.getGridInstance();
+                        let dataGrid = this.sfeGroupManagementWoDataGrid().getGridInstance();
                         dataGrid.selectRows([this.domain.selectedGroupManagementWoTabListingRow], false);
                     }
                     // });
@@ -9158,12 +9242,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (param == 'groupListing') {
             this.domain.currentlySelectedGroupManagementRowIndex = 0;
             this.domain.currentlySelectedGroupManagementRow = this.domain.groupListingGridData[this.domain.currentlySelectedGroupManagementRowIndex];
-            let dataGrid = this.sfeGroupListingDataGrid.getGridInstance();
+            let dataGrid = this.sfeGroupListingDataGrid().getGridInstance();
             dataGrid.selectRows([this.domain.currentlySelectedGroupManagementRow], false);
         } else if (param == "groupManagementWo") {
             this.domain.groupManagementWoTabListingSelectedIdx = 0;
             this.domain.selectedGroupManagementWoTabListingRow = this.domain.groupManagementWoGridData[this.domain.groupManagementWoTabListingSelectedIdx];
-            let dataGrid = this.sfeGroupManagementWoDataGrid.getGridInstance();
+            let dataGrid = this.sfeGroupManagementWoDataGrid().getGridInstance();
             dataGrid.selectRows([this.domain.selectedGroupManagementWoTabListingRow], false);
             this.domain.groupInfoSet = true;
             this.setGroupInfo();
@@ -9174,12 +9258,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (param == 'groupListing') {
             this.domain.currentlySelectedGroupManagementRowIndex -= 1;
             this.domain.currentlySelectedGroupManagementRow = this.domain.groupListingGridData[this.domain.currentlySelectedGroupManagementRowIndex];
-            let dataGrid = this.sfeGroupListingDataGrid.getGridInstance();
+            let dataGrid = this.sfeGroupListingDataGrid().getGridInstance();
             dataGrid.selectRows([this.domain.currentlySelectedGroupManagementRow], false);
         } else if (param == "groupManagementWo") {
             this.domain.groupManagementWoTabListingSelectedIdx -= 1;
             this.domain.selectedGroupManagementWoTabListingRow = this.domain.groupManagementWoGridData[this.domain.groupManagementWoTabListingSelectedIdx];
-            let dataGrid = this.sfeGroupManagementWoDataGrid.getGridInstance();
+            let dataGrid = this.sfeGroupManagementWoDataGrid().getGridInstance();
             dataGrid.selectRows([this.domain.selectedGroupManagementWoTabListingRow], false);
             this.domain.groupInfoSet = true;
             this.setGroupInfo();
@@ -9190,12 +9274,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (param == 'groupListing') {
             this.domain.currentlySelectedGroupManagementRowIndex += 1;
             this.domain.currentlySelectedGroupManagementRow = this.domain.groupListingGridData[this.domain.currentlySelectedGroupManagementRowIndex];
-            let dataGrid = this.sfeGroupListingDataGrid.getGridInstance();
+            let dataGrid = this.sfeGroupListingDataGrid().getGridInstance();
             dataGrid.selectRows([this.domain.currentlySelectedGroupManagementRow], false);
         } else if (param == "groupManagementWo") {
             this.domain.groupManagementWoTabListingSelectedIdx += 1;
             this.domain.selectedGroupManagementWoTabListingRow = this.domain.groupManagementWoGridData[this.domain.groupManagementWoTabListingSelectedIdx];
-            let dataGrid = this.sfeGroupManagementWoDataGrid.getGridInstance();
+            let dataGrid = this.sfeGroupManagementWoDataGrid().getGridInstance();
             dataGrid.selectRows([this.domain.selectedGroupManagementWoTabListingRow], false);
             this.domain.groupInfoSet = true;
             this.setGroupInfo();
@@ -9206,12 +9290,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (param == 'groupListing') {
             this.domain.currentlySelectedGroupManagementRowIndex = this.domain.groupListingGridData.length - 1;
             this.domain.currentlySelectedGroupManagementRow = this.domain.groupListingGridData[this.domain.currentlySelectedGroupManagementRowIndex];
-            let dataGrid = this.sfeGroupListingDataGrid.getGridInstance();
+            let dataGrid = this.sfeGroupListingDataGrid().getGridInstance();
             dataGrid.selectRows([this.domain.currentlySelectedGroupManagementRow], false);
         } else if (param == "groupManagementWo") {
             this.domain.groupManagementWoTabListingSelectedIdx = this.domain.groupManagementWoGridData.length - 1;
             this.domain.selectedGroupManagementWoTabListingRow = this.domain.groupManagementWoGridData[this.domain.groupManagementWoTabListingSelectedIdx];
-            let dataGrid = this.sfeGroupManagementWoDataGrid.getGridInstance();
+            let dataGrid = this.sfeGroupManagementWoDataGrid().getGridInstance();
             dataGrid.selectRows([this.domain.selectedGroupManagementWoTabListingRow], false);
             this.domain.groupInfoSet = true;
             this.setGroupInfo();
@@ -9596,7 +9680,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                             if (filteredList && filteredList.length === 1) {
                                 this.currentSetWorkingQuantityParams.opCollectionBatchNumber = this.domain.timeLapseBatchSelectGridData[0].batchNumber;
                             } else {
-                                let dataGrid = this.timeLapseNonSerializedBatchSelectDataGrid.getGridInstance();
+                                let dataGrid = this.timeLapseNonSerializedBatchSelectDataGrid().getGridInstance();
                                 dataGrid.deselectAll();
                                 this.domain.currentSelectedTimeLapseBatchRecord = null;
                                 this.isFromSetQuantity = true;
@@ -9981,7 +10065,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     "selectedIdx": this.domain.currentSelectedSerailListingForGroupCreationIdx,
                     "container":   this.domain.sfeSerialListingForGroupCreationGridContainer,
                     "gridData":    this.domain.sfeSerialListingForGroupCreationGridData,
-                    "component":    this.sfeSerialListingForGroupCreationDataGrid
+                    "component":    this.sfeSerialListingForGroupCreationDataGrid()
                 };
                 if (e.dataField === "workOrder") {
                     e.editorElement.classList.add("uppercase");
@@ -10223,7 +10307,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     serialGroupStepSelectModalOkClicked(): void {
         hideModal('#serialGroupStepSelectModal');
 
-        let stepSelectDataGrid = this.serialGroupSelectDataGrid.getGridInstance();
+        let stepSelectDataGrid = this.serialGroupSelectDataGrid().getGridInstance();
         let stepSelectkeys = stepSelectDataGrid.getSelectedRowKeys();
 
         if (stepSelectkeys && stepSelectkeys.length == 1) {
@@ -10369,7 +10453,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     this.initiateDeleteSerializedGroupCreationGridRow(true);
                 } else {
                     this.domain.currentSelectedSerialListingForGroupCreationRow.serialNumber = changedSerialValue;
-                    this.sfeSerialListingForGroupCreationDataGrid.getGridInstance().selectRows([this.domain.currentSelectedSerialListingForGroupCreationRow], false);
+                    this.sfeSerialListingForGroupCreationDataGrid().getGridInstance().selectRows([this.domain.currentSelectedSerialListingForGroupCreationRow], false);
                 }
             } else {
                 this.serializedGroupGridSerialNumberValidationPassAction(changedSerialValue);
@@ -10507,7 +10591,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         hideModal('#createGroupModal');
         this.initializeOrResetSerializedGroupcreationValues();
         this.domain.sfeSerialListingForGroupCreationGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.sfeSerialListingForGroupCreationGridContainer,
-            this.domain.sfeSerialListingForGroupCreationGenericName, this.sfeSerialListingForGroupCreationDataGrid.getGridInstance());
+            this.domain.sfeSerialListingForGroupCreationGenericName, this.sfeSerialListingForGroupCreationDataGrid().getGridInstance());
         this.domain.sfeSerialListingForGroupCreationGridConfig = this.getSerialListingForGroupCreationGridConfig();
         this.domain.rowIdentifierForGroupCreationRow = 0;
         showModal('#createGroupBySelectSerialModal');
@@ -10559,7 +10643,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.currentSelectedSerialListingForGroupCreationRow = this.domain.sfeSerialListingForGroupCreationGridData[this.domain.currentSelectedSerailListingForGroupCreationIdx];
         this.domain.focusWorkOrderCell = true;
         this.domain.newRowWoCellFocusCount = 0;
-        let dataGrid = this.sfeSerialListingForGroupCreationDataGrid.getGridInstance();
+        let dataGrid = this.sfeSerialListingForGroupCreationDataGrid().getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedSerialListingForGroupCreationRow], false);
         dataGrid.refresh();
     }
@@ -10627,7 +10711,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.newGroupRowCount += 1;
         this.domain.groupManagementWoTabListingSelectedIdx = this.domain.groupManagementWoGridData.length - 1;
         this.domain.selectedGroupManagementWoTabListingRow = this.domain.groupManagementWoGridData[this.domain.groupManagementWoTabListingSelectedIdx];
-        let dataGrid = this.sfeGroupManagementWoDataGrid.getGridInstance();
+        let dataGrid = this.sfeGroupManagementWoDataGrid().getGridInstance();
         dataGrid.refresh();
         dataGrid.selectRowsByIndexes([this.domain.groupManagementWoTabListingSelectedIdx]);
     }
@@ -10638,7 +10722,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.selectedGroupManagementWoTabListingRow = this.domain.groupManagementWoGridData[0];
         this.domain.groupManagementWoTabListingSelectedIdx = 0;
         this.domain.newGroupRowCount = 0;
-        let dataGrid = this.sfeGroupManagementWoDataGrid.getGridInstance();
+        let dataGrid = this.sfeGroupManagementWoDataGrid().getGridInstance();
         dataGrid.selectRows([this.domain.selectedGroupManagementWoTabListingRow], false);
     }
 
@@ -10655,28 +10739,28 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     navForwardInSerializedGroupCreate(): void {
         this.domain.currentSelectedSerailListingForGroupCreationIdx = this.domain.currentSelectedSerailListingForGroupCreationIdx + 1;
         this.domain.currentSelectedSerialListingForGroupCreationRow = this.domain.sfeSerialListingForGroupCreationGridData[this.domain.currentSelectedSerailListingForGroupCreationIdx];
-        let dataGrid = this.sfeSerialListingForGroupCreationDataGrid.getGridInstance();
+        let dataGrid = this.sfeSerialListingForGroupCreationDataGrid().getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedSerialListingForGroupCreationRow], false);
     }
 
     navBackInSerializedGroupCreate(): void {
         this.domain.currentSelectedSerailListingForGroupCreationIdx = this.domain.currentSelectedSerailListingForGroupCreationIdx - 1;
         this.domain.currentSelectedSerialListingForGroupCreationRow = this.domain.sfeSerialListingForGroupCreationGridData[this.domain.currentSelectedSerailListingForGroupCreationIdx];
-        let dataGrid = this.sfeSerialListingForGroupCreationDataGrid.getGridInstance();
+        let dataGrid = this.sfeSerialListingForGroupCreationDataGrid().getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedSerialListingForGroupCreationRow], false);
     }
 
     navToFirstInSerializedGroupCreate(): void {
         this.domain.currentSelectedSerailListingForGroupCreationIdx = 0;
         this.domain.currentSelectedSerialListingForGroupCreationRow = this.domain.sfeSerialListingForGroupCreationGridData[this.domain.currentSelectedSerailListingForGroupCreationIdx];
-        let dataGrid = this.sfeSerialListingForGroupCreationDataGrid.getGridInstance();
+        let dataGrid = this.sfeSerialListingForGroupCreationDataGrid().getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedSerialListingForGroupCreationRow], false);
     }
 
     navToLastInSerializedGroupCreate(): void {
         this.domain.currentSelectedSerailListingForGroupCreationIdx = this.domain.sfeSerialListingForGroupCreationGridData.length - 1;
         this.domain.currentSelectedSerialListingForGroupCreationRow = this.domain.sfeSerialListingForGroupCreationGridData[this.domain.currentSelectedSerailListingForGroupCreationIdx];
-        let dataGrid = this.sfeSerialListingForGroupCreationDataGrid.getGridInstance();
+        let dataGrid = this.sfeSerialListingForGroupCreationDataGrid().getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedSerialListingForGroupCreationRow], false);
     }
 
@@ -10743,7 +10827,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            let dataGrid = this.witnessHistDataGrid.getGridInstance();
+            let dataGrid = this.witnessHistDataGrid().getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
             if ((keys.length == 0 || this.forceSelectFirstRow) && this.witnessHistGridData && this.witnessHistGridData.length > 0) {
                 e.component.selectRowsByIndexes([0]);
@@ -10912,7 +10996,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
         editorConfig.readOnly = !this.canEditActionItem();
 
-        setHtmlConfigToComponent(this.actionItemTextEditorComponent, editorConfig);
+        setHtmlConfigToComponent(this.actionItemTextEditorComponent(), editorConfig);
     }
 
     setEditorConfigForResolutionText(): void {
@@ -10930,7 +11014,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
         editorConfig.readOnly = !this.canEditActionItem();
 
-        setHtmlConfigToComponent(this.resolutionTextEditorComponent, editorConfig);
+        setHtmlConfigToComponent(this.resolutionTextEditorComponent(), editorConfig);
     }
 
     setEditorConfigForActionItemHistText(): void {
@@ -10943,7 +11027,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
         editorConfig.readOnly = true;
 
-        setHtmlConfigToComponent(this.actionItemHistTextEditorComponent, editorConfig);
+        setHtmlConfigToComponent(this.actionItemHistTextEditorComponent(), editorConfig);
     }
 
     setEditorConfigForResolutionHistText(): void {
@@ -10956,13 +11040,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         };
         editorConfig.readOnly = true;
 
-        setHtmlConfigToComponent(this.resolutionHistTextEditorComponent, editorConfig);
+        setHtmlConfigToComponent(this.resolutionHistTextEditorComponent(), editorConfig);
     }
 
     setEditorConfigSfeComments(): void  {
-        setHtmlConfigToComponent(this.woChangeCommentsContainerComponet, this.getEditorConfigSfeComments());
-        setHtmlConfigToComponent(this.mfgChangeCommentsContainerComponet, this.getEditorConfigSfeComments());
-        setHtmlConfigToComponent(this.mfgPlanCommentsContainerComponet, this.getEditorConfigSfeComments());
+        setHtmlConfigToComponent(this.woChangeCommentsContainerComponet(), this.getEditorConfigSfeComments());
+        setHtmlConfigToComponent(this.mfgChangeCommentsContainerComponet(), this.getEditorConfigSfeComments());
+        setHtmlConfigToComponent(this.mfgPlanCommentsContainerComponet(), this.getEditorConfigSfeComments());
     }
 
     getEditorConfigSfeComments()  {
@@ -10999,7 +11083,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         if (data.reversedOperationStatus == "W") {
                             this.domain.currentOperationInfo.woOperationStepRecord.mfgPercentageCmplt = 0;
                         }
-                        let dataGrid = this.sfeOperationQuickDataGrid.getGridInstance();
+                        let dataGrid = this.sfeOperationQuickDataGrid().getGridInstance();
                         dataGrid.selectRows([this.domain.currentOperationInfo.woOperationStepRecord.stepSn], false);
                         this.domain.opQuickGridDoNotSelectRow = true;
                         //To refresh batch records and operation record
@@ -11151,7 +11235,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     triggerProductIdentReport(): void {
-        let dataGrid = this.serialNumbersDataGrid.getGridInstance();
+        let dataGrid = this.serialNumbersDataGrid().getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
 
         this.productIdentReport.barcodeLabelOption = "C";
@@ -11167,7 +11251,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     prepProductIdentReportFunction(): void {
-        this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'sfeProductIdentReport', fields: this.prepParamsForProductIdentReport()});
+        this.tipDownloadFileComponent().downloadFileFromServer({method: "POST", name: 'sfeProductIdentReport', fields: this.prepParamsForProductIdentReport()});
     }
 
     prepParamsForProductIdentReport(): any {
@@ -11178,7 +11262,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         params.barcodeLabelOption = this.productIdentReport.barcodeLabelOption;
         params.labelOption = this.productIdentReport.labelOption;
         params.pdfType = this.productIdentReport.pdfType;
-        let dataGrid = this.serialNumbersDataGrid.getGridInstance();
+        let dataGrid = this.serialNumbersDataGrid().getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         let serialList = [];
         for (let  i = 0; i < selectedRows.length; i++) {
@@ -11391,7 +11475,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.viewTimeGridData = lodash.cloneDeep(this.originalViewTimeGridData);
         }
 
-        let dataGrid = this.viewTimeDataGrid.getGridInstance();
+        let dataGrid = this.viewTimeDataGrid().getGridInstance();
         dataGrid.refresh();
     }
 
@@ -11493,7 +11577,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     addCustomElementColumnsToLowerLevelGrid() {
-        let dataGrid = this.tcLowerLevelGrid.getGridInstance();
+        let dataGrid = this.tcLowerLevelGrid().getGridInstance();
         let columns: TipGridColumn[] = this.shopFloorExecutionService.getLowerLevelGridColumns(this, !this.recordIsViewOnly, this.isSerialized, this.sendWoMaterialTransactToOracle);
         dataGrid.beginUpdate();
         let state = dataGrid.state();
@@ -11660,7 +11744,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             }
         };
         editorConfig.readOnly = true;
-        setHtmlConfigToComponent(this.sfeHeaderTextContainerComponet, editorConfig);
+        setHtmlConfigToComponent(this.sfeHeaderTextContainerComponet(), editorConfig);
     }
 
     disableShopDataFromGroupManagement(): boolean {
@@ -11781,7 +11865,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             }
         };
         this.actionItemGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.actionItemsGridContainer,
-            this.actionItemsListGridGenericName, this.actionItemDataGrid.getGridInstance());
+            this.actionItemsListGridGenericName, this.actionItemDataGrid().getGridInstance());
 
         gridConfig.stateStoring = this.actionItemGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.actionItemGridHelper.getToolBarConfig(gridConfig.columns);
@@ -11813,7 +11897,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             });
         }
         this.createActionItemMapSource();
-        let dataGrid = this.actionItemDataGrid.getGridInstance();
+        let dataGrid = this.actionItemDataGrid().getGridInstance();
         if (dataGrid) {
             dataGrid.refresh();
             dataGrid.repaint();
@@ -11821,7 +11905,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     changeActionItemSelectedRow(): void {
-        let dataGrid = this.actionItemDataGrid.getGridInstance();
+        let dataGrid = this.actionItemDataGrid().getGridInstance();
         dataGrid.selectRows([this.selectedActionItem], false).then(() => {
             GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.currentActionItemIndex);
         });
@@ -12134,7 +12218,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     this.actionItemHistoryListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ACTION_ITEMS_HISTORY_GRID_CONTAINER;
                     this.actionItemHistoryListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.ACTION_ITEMS_HISTORY_GRID_GENERIC_NAME;
                     this.actionItemHistoryListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.actionItemHistoryListGridContainer,
-                        this.actionItemHistoryListGridGenericName, this.actionItemHistoryDataGrid.getGridInstance());
+                        this.actionItemHistoryListGridGenericName, this.actionItemHistoryDataGrid().getGridInstance());
                     this.actionItemHistoryListGridConfig = this.getActionItemHistoryGridConfig();
                     showModal("#actionItemAuditTrailModal");
                 }
@@ -12470,7 +12554,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             drilldownValue: value,
             businessUnit: this.userData.businessUnit
         }
-        this.tipInfoDrilldownComponent.showInfoDrilldown(caption, params);
+        this.tipInfoDrilldownComponent().showInfoDrilldown(caption, params);
     }
 
     getDateToFrmtDate(date: Date): string {
@@ -12537,7 +12621,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "moduleRev":              !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.opcodeRevision : this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
             "forSpecificInstruction": forSpecificInstruction
         };
-        this.tipDownloadFileComponent.downloadFileFromServer({method: 'PUT', name: 'printLabelForBatchData', fields: params});
+        this.tipDownloadFileComponent().downloadFileFromServer({method: 'PUT', name: 'printLabelForBatchData', fields: params});
     }
 
     checkStepQtyDifferent() {
@@ -12565,108 +12649,122 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     updateDmWhereUsedListFromOperationNotesTab(): void {
-        const operationNoteSettings = this.operationNoteAttachmentComponent.settings();
-        this.operationNoteAttachSettings = {
-            ...operationNoteSettings,
-            prevAttachGrp: operationNoteSettings.attachmentGrp,
-            attachmentGrp: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderAttachmentGrp,
-            planNumber: this.domain.currentOperationInfo.woOperationStepRecord.planNumber?.toString(),
-            planRevision: this.domain.currentOperationInfo.woOperationStepRecord.planRevision?.toString(),
-            operationCode: this.getOpStepKey(this.domain.currentOperationInfo.woOperationStepRecord),
-            whereUsedModule: "WO",
-            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.selectedWorkOrderData.partNumber,
-                null, "Operation Notes", this.domain.selectedWorkOrderData.workOrder)
-        };
+        const operationNoteComponent = this.operationNoteAttachmentComponent();
+        if (operationNoteComponent) {
+            const operationNoteSettings = operationNoteComponent.settings();
+            this.operationNoteAttachSettings = {
+                ...operationNoteSettings,
+                prevAttachGrp: operationNoteSettings.attachmentGrp,
+                attachmentGrp: this.domain.currentOperationInfo.woOperationStepRecord.stepOrderAttachmentGrp,
+                planNumber: this.domain.currentOperationInfo.woOperationStepRecord.planNumber?.toString(),
+                planRevision: this.domain.currentOperationInfo.woOperationStepRecord.planRevision?.toString(),
+                operationCode: this.getOpStepKey(this.domain.currentOperationInfo.woOperationStepRecord),
+                whereUsedModule: "WO",
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.selectedWorkOrderData.partNumber,
+                    null, "Operation Notes", this.domain.selectedWorkOrderData.workOrder)
+            };
 
-        // Use new method with settings directly (avoids timing issues)
-        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-            [this.operationNoteAttachSettings],
-            this.operationNoteAttachmentComponent.attachmentService,
-            this.operationNoteAttachmentComponent.lang()
-        );
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.operationNoteAttachSettings],
+                operationNoteComponent.attachmentService,
+                operationNoteComponent.lang()
+            );
+        }
     }
 
     updateDmWhereUsedListFromActionItemsTab(): void {
-        const actionItemSettings = this.actionItemAttachmentComponent.settings();
-        this.actionItemAttachSettings = {
-            ...actionItemSettings,
-            prevAttachGrp: actionItemSettings.attachmentGrp,
-            attachmentGrp: this.selectedActionItem.actionItemAttachmentGrp,
-            planNumber: this.domain.currentOperationInfo.woOperationStepRecord.planNumber?.toString(),
-            planRevision: this.domain.currentOperationInfo.woOperationStepRecord.planRevision?.toString(),
-            operationCode: this.getOpStepKey(this.selectedActionItem),
-            whereUsedModule: "WO",
-            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.selectedWorkOrderData.partNumber,
-                this.selectedActionItem.actionItemNumber, "Action Item", this.domain.selectedWorkOrderData.workOrder)
-        };
+        const actionItemComponent = this.actionItemAttachmentComponent();
+        const resolutionComponent = this.resolutionAttachmentComponent();
 
-        const resolutionSettings = this.resolutionAttachmentComponent.settings();
-        this.resolutionAttachSettings = {
-            ...resolutionSettings,
-            prevAttachGrp: resolutionSettings.attachmentGrp,
-            attachmentGrp: this.selectedActionItem.resolutionAttachmentGrp,
-            planNumber: this.domain.currentOperationInfo.woOperationStepRecord.planNumber?.toString(),
-            planRevision: this.domain.currentOperationInfo.woOperationStepRecord.planRevision?.toString(),
-            operationCode: this.getOpStepKey(this.selectedActionItem),
-            whereUsedModule: "WO",
-            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.selectedWorkOrderData.partNumber,
-                this.selectedActionItem.actionItemNumber, "Resolution", this.domain.selectedWorkOrderData.workOrder)
-        };
+        if (actionItemComponent && resolutionComponent) {
+            const actionItemSettings = actionItemComponent.settings();
+            this.actionItemAttachSettings = {
+                ...actionItemSettings,
+                prevAttachGrp: actionItemSettings.attachmentGrp,
+                attachmentGrp: this.selectedActionItem.actionItemAttachmentGrp,
+                planNumber: this.domain.currentOperationInfo.woOperationStepRecord.planNumber?.toString(),
+                planRevision: this.domain.currentOperationInfo.woOperationStepRecord.planRevision?.toString(),
+                operationCode: this.getOpStepKey(this.selectedActionItem),
+                whereUsedModule: "WO",
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.selectedWorkOrderData.partNumber,
+                    this.selectedActionItem.actionItemNumber, "Action Item", this.domain.selectedWorkOrderData.workOrder)
+            };
 
-        // Use new method with settings directly (avoids timing issues)
-        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-            [this.actionItemAttachSettings, this.resolutionAttachSettings],
-            this.actionItemAttachmentComponent.attachmentService,
-            this.actionItemAttachmentComponent.lang()
-        );
+            const resolutionSettings = resolutionComponent.settings();
+            this.resolutionAttachSettings = {
+                ...resolutionSettings,
+                prevAttachGrp: resolutionSettings.attachmentGrp,
+                attachmentGrp: this.selectedActionItem.resolutionAttachmentGrp,
+                planNumber: this.domain.currentOperationInfo.woOperationStepRecord.planNumber?.toString(),
+                planRevision: this.domain.currentOperationInfo.woOperationStepRecord.planRevision?.toString(),
+                operationCode: this.getOpStepKey(this.selectedActionItem),
+                whereUsedModule: "WO",
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.selectedWorkOrderData.partNumber,
+                    this.selectedActionItem.actionItemNumber, "Resolution", this.domain.selectedWorkOrderData.workOrder)
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.actionItemAttachSettings, this.resolutionAttachSettings],
+                actionItemComponent.attachmentService,
+                actionItemComponent.lang()
+            );
+        }
     }
 
     updateDmWhereUsedListFromGroupNotesModal(row: OperationStepBatchDTO): void {
-        const groupNoteSettings = this.groupNoteAttachmentComponent.settings();
-        this.groupNoteAttachSettings = {
-            ...groupNoteSettings,
-            prevAttachGrp: groupNoteSettings.attachmentGrp,
-            attachmentGrp: row.groupNoteAttachGrp,
-            planNumber: row.planNumber?.toString(),
-            planRevision: row.planRevision?.toString(),
-            operationCode: row.operationCode
-        };
+        const groupNoteComponent = this.groupNoteAttachmentComponent();
+        if (groupNoteComponent) {
+            const groupNoteSettings = groupNoteComponent.settings();
+            this.groupNoteAttachSettings = {
+                ...groupNoteSettings,
+                prevAttachGrp: groupNoteSettings.attachmentGrp,
+                attachmentGrp: row.groupNoteAttachGrp,
+                planNumber: row.planNumber?.toString(),
+                planRevision: row.planRevision?.toString(),
+                operationCode: row.operationCode
+            };
 
-        // Use new method with settings directly (avoids timing issues)
-        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-            [this.groupNoteAttachSettings],
-            this.groupNoteAttachmentComponent.attachmentService,
-            this.groupNoteAttachmentComponent.lang()
-        );
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.groupNoteAttachSettings],
+                groupNoteComponent.attachmentService,
+                groupNoteComponent.lang()
+            );
+        }
     }
 
     updateDmWhereUsedListFromTraceabiltyModal(uppelevel?: TraceableConfigurationUpdateLowerLevelRequestDTO): void {
-        const lowerLevelSettings = this.lowerLevelAttachmentComponent.settings();
-        this.lowerLevelAttachSettings = {
-            ...lowerLevelSettings,
-            prevAttachGrp: lowerLevelSettings.attachmentGrp,
-            dmWhereUsedDTOList: []
-        };
-        for (let savedLowerLevel of uppelevel.lowerConfigurationList) {
-            let prevLowerLevel = this.domain.tcLowerLevelListCopy?.find(row => row.llsn == savedLowerLevel.llsn);
-            if (!prevLowerLevel || savedLowerLevel.attachmentGrp != prevLowerLevel.attachmentGrp) {
-                this.lowerLevelAttachSettings.dmWhereUsedDTOList.push({
-                    prevAttachGrp: prevLowerLevel ? prevLowerLevel.attachmentGrp : 0,
-                    attachmentGrp: savedLowerLevel.attachmentGrp,
-                    moduleType:    this.lowerLevelAttachSettings.moduleType,
-                    businessUnit:  this.lowerLevelAttachSettings.businessUnit,
-                    partAssetNum:  savedLowerLevel.llPartNumber,
-                    attachBarName: "Lower Level Comments",
-                });
+        const lowerLevelComponent = this.lowerLevelAttachmentComponent();
+        if (lowerLevelComponent) {
+            const lowerLevelSettings = lowerLevelComponent.settings();
+            this.lowerLevelAttachSettings = {
+                ...lowerLevelSettings,
+                prevAttachGrp: lowerLevelSettings.attachmentGrp,
+                dmWhereUsedDTOList: []
+            };
+            for (let savedLowerLevel of uppelevel.lowerConfigurationList) {
+                let prevLowerLevel = this.domain.tcLowerLevelListCopy?.find(row => row.llsn == savedLowerLevel.llsn);
+                if (!prevLowerLevel || savedLowerLevel.attachmentGrp != prevLowerLevel.attachmentGrp) {
+                    this.lowerLevelAttachSettings.dmWhereUsedDTOList.push({
+                        prevAttachGrp: prevLowerLevel ? prevLowerLevel.attachmentGrp : 0,
+                        attachmentGrp: savedLowerLevel.attachmentGrp,
+                        moduleType:    this.lowerLevelAttachSettings.moduleType,
+                        businessUnit:  this.lowerLevelAttachSettings.businessUnit,
+                        partAssetNum:  savedLowerLevel.llPartNumber,
+                        attachBarName: "Lower Level Comments",
+                    });
+                }
             }
-        }
 
-        // Use new method with settings directly (avoids timing issues)
-        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-            [this.lowerLevelAttachSettings],
-            this.lowerLevelAttachmentComponent.attachmentService,
-            this.lowerLevelAttachmentComponent.lang()
-        );
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.lowerLevelAttachSettings],
+                lowerLevelComponent.attachmentService,
+                lowerLevelComponent.lang()
+            );
+        }
     }
 
     updateTransactMaterialModalTransactionQuantity(updatedValue: number): void {
@@ -12759,7 +12857,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.pendingShopDataGroupInfo = null;
         this.isShopDataFlow = false;
 
-        this.tipSfeClockComponent.runClockOn(this.userData.loginId, this.domain, this.userData, !objectIsEmpty(groupManagementInfo)).then(result => {
+        this.tipSfeClockComponent().runClockOn(this.userData.loginId, this.domain, this.userData, !objectIsEmpty(groupManagementInfo)).then(result => {
             if (result.lessSerialValidationFailed) {
                 return;
             }
