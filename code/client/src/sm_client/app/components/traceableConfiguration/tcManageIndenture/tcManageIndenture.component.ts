@@ -2,7 +2,7 @@
 
 import { Router, RouterModule } from '@angular/router';
 import * as lodash from 'lodash';
-import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, OnDestroy, AfterViewInit, viewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TcManageIndentureService } from './tcManageIndenture.service';
 import { TcManageIndentureCommmonController } from './tcManageIndentureCommmon.controller';
@@ -61,7 +61,8 @@ export interface TcIndentureGridDTO extends TraceableIndenturedTreeView {
         TipNodeViewComponent,
         TipConditionFormatComponent,
         TipDownloadFileComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TcManageIndentureComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -86,10 +87,10 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     tcManageIndentureTabUrlMap: Map<string, string>;
     isFromShopFloor: boolean;
 
-    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-    @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
-    @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
-    @ViewChild(TipNodeViewComponent) tipNodeViewComponent: TipNodeViewComponent;
+    tipDownloadFileComponent = viewChild<TipDownloadFileComponent>(TipDownloadFileComponent);
+    conditionFormatComponent = viewChild.required<TipConditionFormatComponent>(TipConditionFormatComponent);
+    treeListComponent = viewChild.required<TipTreeListComponent>(TipTreeListComponent);
+    tipNodeViewComponent = viewChild<TipNodeViewComponent>(TipNodeViewComponent);
 
     constructor(public tcManageIndentureService: TcManageIndentureService, public domain: TraceableConfigurationDomain,
         tipSharedService: TipSharedService, public sfeDomain: ShopFloorExecutionDomain, protected router: Router) {
@@ -142,9 +143,11 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     }
 
     ngAfterViewInit(): void {
-        this.tcManageIndentureGridHelper = new TipTreeListHelper(this.angularDataService, this.tcManageIndentureContainer, this.tcManageIndentureGenericName, this.treeListComponent.getTreeListInstance());
+        const treeList = this.treeListComponent();
+        const conditionFormat = this.conditionFormatComponent();
+        this.tcManageIndentureGridHelper = new TipTreeListHelper(this.angularDataService, this.tcManageIndentureContainer, this.tcManageIndentureGenericName, treeList.getTreeListInstance());
         this.treeListOptions = this.getTreeListGridConfig();
-        this.conditionFormatComponent.setupConditionFormat();
+        conditionFormat.setupConditionFormat();
         this.showEventIntervalSegmentsChanged();
         if (this.tcIndenturedNodeList) {
             this.ncNodeView(this.showNc);
@@ -214,7 +217,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
 
     ncNodeView(value: string): void {
         if (value == "show" && !this.traceableItemsOnly) {
-            this.tipNodeViewComponent.updateChart(this.tcIndenturedNodeList as TipChartNode);
+            this.tipNodeViewComponent()?.updateChart(this.tcIndenturedNodeList as TipChartNode);
         } else if (this.tcIndenturedNodeList) {
             this.filterChartViewList(this.tcIndenturedNodeList);
         }
@@ -228,7 +231,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     filterChartViewList(listData: TraceableIndenturedChartView): void {
         let temp: TraceableIndenturedChartView = lodash.cloneDeep(listData);
         this.removeFilteredNodes(temp);
-        this.tipNodeViewComponent.updateChart(temp as TipChartNode);
+        this.tipNodeViewComponent()?.updateChart(temp as TipChartNode);
     }
 
     removeFilteredNodes(nodes: TraceableIndenturedChartView): void {
@@ -348,11 +351,11 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     }
 
     treeListExportExcel() {
-        this.treeListComponent.exportToExcel();
+        this.treeListComponent().exportToExcel();
     }
 
     openConditionalFormattingModal(): void {
-        this.conditionFormatComponent.openConditionFormat();
+        this.conditionFormatComponent().openConditionFormat();
     }
 
     formatRows(e: any): void {
@@ -369,13 +372,13 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         getterMap.set(conditionalFormatMap.get("intervalUseLifeLimit").columnValue, (data) => data.useLifeLimit);
         getterMap.set(conditionalFormatMap.get("intervalUseLifeLimitWarn").columnValue, (data) => data.uselifeLimitWarnAt);
 
-        let styleApplied =  this.conditionFormatComponent.formatGridRows(e, getterMap, CONDITIONAL_FORMAT_MODULE_NAMES.FLEET_MANAGEMENT);
+        let styleApplied =  this.conditionFormatComponent().formatGridRows(e, getterMap, CONDITIONAL_FORMAT_MODULE_NAMES.FLEET_MANAGEMENT);
         e.data.backgroundColor = styleApplied.background;
         e.data.textColor = styleApplied.textColor;
     }
 
     formatConditionsUpdated (e: ConditionFormatEvent): void {
-        let treeList: dxTreeList = this.treeListComponent.getTreeListInstance();
+        let treeList: dxTreeList = this.treeListComponent().getTreeListInstance();
         treeList.refresh();
     }
 
@@ -433,7 +436,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     }
 
     populateGridWithCustomDataSegments(): void {
-        let treeList: dxTreeList = this.treeListComponent.getTreeListInstance();
+        let treeList: dxTreeList = this.treeListComponent().getTreeListInstance();
         treeList.beginUpdate();
         let filteredList: TcIndentureGridDTO[] = this.tcIndenturedGridList.filter(item => !item.segmentName);
         this.tcIndenturedGridList.splice(0, this.tcIndenturedGridList.length, ...filteredList);
@@ -645,7 +648,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
             "printRelatedAttachments":            this.printRelatedAttachments,
             "printRelatedAttachmentsAndLinkedDm": this.printRelatedAttachmentsAndLinkedDm
         };
-        this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT", name: 'tc/traceableConfigurationPrintFunction', fields: params}, null, true);
+        this.tipDownloadFileComponent()?.downloadFileFromServer({method: "PUT", name: 'tc/traceableConfigurationPrintFunction', fields: params}, null, true);
     }
 
     updateLocalStorage(): void {
@@ -712,7 +715,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
 
     filterTreeViewForTracebaleItems(): void {
         let self = this;
-        let treeList: dxTreeList = this.treeListComponent.getTreeListInstance();
+        let treeList: dxTreeList = this.treeListComponent().getTreeListInstance();
         treeList.clearFilter();
         treeList.filter((item: TcIndentureGridDTO) => {
             if (self.traceableItemsOnly) {

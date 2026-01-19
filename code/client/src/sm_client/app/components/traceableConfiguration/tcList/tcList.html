@@ -2,7 +2,7 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 10px">
     <div id="" class="white-bk">
         <div class="pull-right" *ngIf="!massDataEntry">
-            <button id='tcListButton1' class="btn btn-primary" [disabled]="disableMassCompletion() || isScreenViewOnly"
+            <button id='tcListButton1' class="btn btn-primary" [disabled]="disableMassCompletion() || isScreenViewOnly()"
                 (click)="massCompletionClicked()">
                 {{ lang().MASS_COMPLETION }}
             </button>
@@ -40,9 +40,9 @@
         <label style="font-size:1.3em;">{{lang().TRACEABLE_CONFIGURATION}}</label>
         <tip-grid
             #tcListGrid
-            [gridContainer]= "tcListGridContainer" 
-            [gridConfig]= "tcListGridConfig"
-            [gridHelper]= "tcListGridHelper"
+            [gridContainer]= "tcListGridContainer"
+            [gridConfig]= "tcListGridConfig()"
+            [gridHelper]= "tcListGridHelper()"
             [results]= "domain.tcList" 
             [stateGenericName]= "tcListConfigGenericName"
             [lang]= "lang()"
@@ -87,10 +87,10 @@
             <div class="modal-body">
                 <div class="row">
                     <div class='col-xs-12 margin-btn-rows'>
-                        <tip-grid 
+                        <tip-grid
                             #tcCompletionApprovalGrid
-                            [gridContainer]="tcCompletionApprovalGridContainer" 
-                            [gridConfig]="tcCompletionApprovalGridConfig" 
+                            [gridContainer]="tcCompletionApprovalGridContainer"
+                            [gridConfig]="tcCompletionApprovalGridConfig()"
                             [results]="domain.tcCompletionApprovalGridData" 
                             [stateGenericName]="tcCompletionApprovalGridGenericName"
                             [templates]="[

@@ -332,7 +332,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         };
         let hasOriginalOperationSteps = lodash.size(this.domain.originalOperationGridData) > 0;
         if (hasOriginalOperationSteps) {
-            this.navigate(['app/shopfloorexecution/sfeinstructions'],params)
+            this.tipSharedService.navigationService.navigate(['/app/shopfloorexecution/sfeinstructions'], params);
         } else if (!this.domain.operationListModifiedNotApproved?.length) {
             super.noRoutingModal();
         }

@@ -79,6 +79,7 @@ import { TipNavigationBarComponent } from "src/sm_client/app/components/tipBasic
 	selector: 'ip-inspect',
 	templateUrl: './ipInspect.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         RouterModule,

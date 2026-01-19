@@ -6,7 +6,7 @@ import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExec
 import { TraceableConfigurationDomain } from '../traceableConfiguration.domain';
 import DataSource from 'devextreme/data/data_source';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -27,7 +27,9 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
         GridComponent,
         FormsModule,
         TipUiSortableComponent
-    ],})
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
 export class TcMassDataEntry extends TraceableConfigurationCommonController implements OnInit, OnDestroy, AfterViewInit {
    
     tcLowerLevelGridContainer: string;
@@ -39,21 +41,21 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     snLowerLevelEntry: any;
     tcdomain: TraceableConfigurationDomain;
     otherFilter: any;
-    tiOnly: boolean;
-    @ViewChild(GridComponent) dataGrid: GridComponent;
-    tiMissing: boolean;
-    partNumFilter: string;
+    tiOnly = signal<boolean>(false);
+    dataGrid = viewChild.required<GridComponent>(GridComponent);
+    tiMissing = signal<boolean>(false);
+    partNumFilter = signal<string>('');
     massEntrytGridDataSource: TipGridDataSource<any>;
     massEntryGridHelper: GridHelper;
-    userCanEditLower: boolean;
+    userCanEditLower = signal<boolean>(false);
     mapSource: any;
-    upperLevelFilterElements: any;
-    lowerLevelEntryElements: any;
-    isScreenViewOnly: boolean;
-  
+    upperLevelFilterElements = signal<any[]>([]);
+    lowerLevelEntryElements = signal<any[]>([]);
+    isScreenViewOnly = signal<boolean>(false);
+
     lowerRowData: any;
 
-    tcLowerLevelGridConfig: TipGridConfig<any>;
+    tcLowerLevelGridConfig = signal<TipGridConfig<any> | null>(null);
     upperLevelAttachSettings: any;
     lowerLevelAttachSettings: any;
   
@@ -100,9 +102,9 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
         this.otherFilter = {
             "opStepSub": false
         };
-        this.tiOnly = false;
-        this.tiMissing = false;
-        this.partNumFilter = '';
+        this.tiOnly.set(false);
+        this.tiMissing.set(false);
+        this.partNumFilter.set('');
 
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
 
@@ -121,7 +123,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
         }
 
         this.applyMenuItemAccess();
-        this.tcLowerLevelListCanEdit = this.userCanEditLower;
+        this.tcLowerLevelListCanEdit = this.userCanEditLower();
 
         this.defaultUiFields();
 
@@ -138,8 +140,8 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        
-        this.massEntryGridHelper = new GridHelper(this.angularDataService, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName, this.dataGrid.getGridInstance());
+        const dataGrid = this.dataGrid();
+        this.massEntryGridHelper = new GridHelper(this.angularDataService, this.tcLowerLevelGridContainer, this.tcLowerLevelConfigGenericName, dataGrid.getGridInstance());
         this.massEntrytGridDataSource = new TipGridDataSource(
             this.domain.getOriginalMassEntryListGridResults.bind(this.domain),
             this.domain.getCurrentMassEntryListGridResults.bind(this.domain),
@@ -155,7 +157,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     defaultUiFields() {
         let showTraceCodes = this.tcdomain.showTraceCodes;
 
-        this.upperLevelFilterElements = [
+        this.upperLevelFilterElements.set([
             {
                 "id":             1,
                 "elementType":    "sectionHeader",
@@ -235,9 +237,9 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                 "dataSource":  this.snUpperLevelFilter,
                 "bindValue":      "ulPartNumber",
             }
-        ];
+        ]);
 
-        this.lowerLevelEntryElements = [
+        this.lowerLevelEntryElements.set([
             {
                 "id":             10,
                 "elementType":    "sectionHeader",
@@ -303,10 +305,10 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                 "dataSource":  this.snLowerLevelEntry,
                 "bindValue":      "traceCode",
             }
-        ];
+        ]);
 
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.upperLevelFilterElements);
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.lowerLevelEntryElements);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.upperLevelFilterElements());
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.lowerLevelEntryElements());
     }
 
     checkSnUpperLevelFilterChange() {
@@ -396,7 +398,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                 ];
             }
         }
-        if ( self.tiOnly ) {
+        if ( self.tiOnly() ) {
             tiOnlyFilter = [
                 [ "traceByDateCode", "T" ],
                 "or",
@@ -419,7 +421,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                 // [ "traceByPartNumber", "T" ]
             ];
         }
-        if ( self.tiMissing ) {
+        if ( self.tiMissing() ) {
             tiMissingFilter = [
                 [ [ "traceByDateCode", "T" ], [ "dateCode", "" ] ],
                 "or",
@@ -440,9 +442,9 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                 // [ [ "traceByPartNumber", "T" ], [ "partNumber", "" ] ]
             ];
         }
-        if ( self.partNumFilter ) {
-            self.angularDataService.addMRUEntry('partNumberMRU', self.partNumFilter);
-            partFilter = [ "llPartNumber", self.partNumFilter ];
+        if ( self.partNumFilter() ) {
+            self.angularDataService.addMRUEntry('partNumberMRU', self.partNumFilter());
+            partFilter = [ "llPartNumber", self.partNumFilter() ];
         }
 
         if ( opFilter || tiOnlyFilter || tiMissingFilter || partFilter ) {
@@ -464,13 +466,13 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
         if (self.checkSnUpperLevelFilterChange()) {
             self.updateOldSnUpperLevelFilter();
             self.getthis.domain.massEntryLowerLevelList().then(() => {
-                let dataGrid = this.dataGrid.getGridInstance();
+                let dataGrid = this.dataGrid().getGridInstance();
                 if ( dataGrid ) {
                     dataGrid.filter( comboFilter );
                 }
             });
         } else {
-            let dataGrid = this.dataGrid.getGridInstance();
+            let dataGrid = this.dataGrid().getGridInstance();
             if ( dataGrid ) {
                 dataGrid.filter( comboFilter );
             }
@@ -482,11 +484,11 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
             this.warningMessage = this.lang().NOT_AUTHORIZED_TC_CONFIGURATION;
             this.navigate(['/app/error'], { "data": this.warningMessage });
         } else if ( this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType == "E" ) {
-            this.isScreenViewOnly = false;
-            this.userCanEditLower = true;
+            this.isScreenViewOnly.set(false);
+            this.userCanEditLower.set(true);
         } else if ( this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType == "V" ) {
-            this.isScreenViewOnly = true;
-            this.userCanEditLower = false;
+            this.isScreenViewOnly.set(true);
+            this.userCanEditLower.set(false);
         }
     }
 
@@ -596,7 +598,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                        
                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        let dataGrid = this.dataGrid.getGridInstance();
+                        let dataGrid = this.dataGrid().getGridInstance();
                         let i = dataGrid.getRowIndexByKey( e.key );
                         if (data.itemMaster) {
                             dataGrid.cellValue( i, "partDesc", data.itemMaster.partDesc );
@@ -622,7 +624,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     }
 
     removeRowConfirm(key) {
-        let dataGrid = this.dataGrid.getGridInstance();
+        let dataGrid = this.dataGrid().getGridInstance();
         let i = dataGrid.getRowIndexByKey(key);
         dataGrid.cellValue(i, "qaConfirmed", 'F');
         dataGrid.cellValue(i, "whoQaConfirmed", null);
@@ -681,7 +683,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                 //    this.domain.massEntryLowerLevelListCanEdit = this.userCanEditLower;
                 //    this.domain.snUpperLevel = this.snUpperLevel;
                 //}
-                this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig(this.lang());
+                this.tcLowerLevelGridConfig.set(this.getLowerLevelGridConfig(this.lang()));
                 // wait to apply filter so all is prepped before we do
                 setTimeout(this.filterChange, 1000, true, this);
                 return Promise.resolve([]);
@@ -753,7 +755,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     }
 
     changeSelectedRow () {
-        let dataGrid = this.dataGrid.getGridInstance();
+        let dataGrid = this.dataGrid().getGridInstance();
         dataGrid.selectRows( this.domain.massEntrycurrentLowerRecord, false );
     }
 

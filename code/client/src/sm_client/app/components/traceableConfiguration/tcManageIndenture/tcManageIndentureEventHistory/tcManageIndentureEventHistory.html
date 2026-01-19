@@ -10,28 +10,28 @@
             <div class="row">
                 <div class="col-sm-4">
                     <div class="row">
-                        <button id='tcManageIndentureEventHistoryButton1' class="btn btn-md btn-default" type="button" (click)="addLogEvent()" [disabled]="!showGrid" attr.title="{{lang().LOG_EVENT}}">{{lang().LOG_EVENT}}</button>
+                        <button id='tcManageIndentureEventHistoryButton1' class="btn btn-md btn-default" type="button" (click)="addLogEvent()" [disabled]="!showGrid()" attr.title="{{lang().LOG_EVENT}}">{{lang().LOG_EVENT}}</button>
                     </div>
                 </div>
                 <div class="col-sm-8">
                     <div class="row">
                         <div class="col-sm-12">
                             <label attr.title="{{lang().PART_NUMBER}}">{{lang().PART_NUMBER}}</label>
-                            <input id='tcManageIndentureEventHistory1' type="text" class="form-control" ngDefaultControl [ngModel]="selectedRow?.partNumber" readonly name="none" autocomplete="off"/>
+                            <input id='tcManageIndentureEventHistory1' type="text" class="form-control" ngDefaultControl [ngModel]="selectedRow()?.partNumber" readonly name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
                             <label attr.title="{{lang().SERIAL_NUMBER}}">{{lang().SERIAL_NUMBER}}</label>
-                            <input id='tcManageIndentureEventHistory2' type="text" class="form-control" ngDefaultControl [ngModel]="selectedRow?.serialNumber" readonly name="none" autocomplete="off"/>
+                            <input id='tcManageIndentureEventHistory2' type="text" class="form-control" ngDefaultControl [ngModel]="selectedRow()?.serialNumber" readonly name="none" autocomplete="off"/>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <!-- <tcmanageindenturelogevents *ngIf="showGrid"/> -->
-                    <log-events-log-event *ngIf="showGrid"></log-events-log-event>
+                    <!-- <tcmanageindenturelogevents *ngIf="showGrid()"/> -->
+                    <log-events-log-event *ngIf="showGrid()"></log-events-log-event>
                 </div>
             </div>
         </div>
@@ -51,15 +51,15 @@
             <div class="modal-body">
                 <tip-grid
                     [gridContainer]="eventTypeListGridContainer"
-                    [gridConfig]="eventTypeListGridConfig"
-                    [results]="eventTypeListGridData"
+                    [gridConfig]="eventTypeListGridConfig()"
+                    [results]="eventTypeListGridData()"
                     [stateGenericName]="eventTypeListGenericName"
                     [lang]= "lang()">
                 </tip-grid>
             </div>
             <div class="modal-footer">
                 <button id='tcManageIndentureEventHistoryButton2' type="button" class="btn btn-default" attr.title="{{lang().CANCEL}}" data-dismiss="modal">{{lang().CANCEL}}</button>
-                <button id='tcManageIndentureEventHistoryButton3' type="button" class="btn btn-primary" [disabled]="eventTypeOkDisabled" attr.title="{{lang().OK}}" (click)="selectEventType()" data-dismiss="modal">{{lang().OK}}</button>
+                <button id='tcManageIndentureEventHistoryButton3' type="button" class="btn btn-primary" [disabled]="eventTypeOkDisabled()" attr.title="{{lang().OK}}" (click)="selectEventType()" data-dismiss="modal">{{lang().OK}}</button>
             </div>
         </div>
     </div>
