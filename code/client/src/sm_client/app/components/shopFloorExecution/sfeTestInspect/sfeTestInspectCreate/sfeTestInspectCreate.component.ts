@@ -1,4 +1,4 @@
-import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
+import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component, signal, viewChild, effect, ChangeDetectionStrategy } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -60,7 +60,8 @@ const TRANSPARENT_IMAGE = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICR
         FormsModule,
         TipDownloadFileComponent,
         NcWorkFlowHoldStatusPromptComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
@@ -72,21 +73,21 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     findFormLoaded: any;
     multiDefectGridCanEdit: boolean;
     validations: any = {};
-    disableStartingSN: boolean;
-    disOkButton: boolean;
+    disableStartingSN = signal<boolean>(false);
+    disOkButton = signal<boolean>(false);
     hasCanceledAttachmentBars: boolean;
     partNumberMRUValues: any;
     showCustom: boolean;
     showTestInspection: boolean;
     showImgPlus: boolean;
-    showSingleMultiple: boolean;
+    showSingleMultiple = signal<boolean>(false);
     hideSingle: boolean;
     hideGetSupplierBtn: boolean;
-    hideSerialBtn: boolean;
-    hideWorkOrderPartRev: boolean;
-    hidePartRevision: boolean;
-    disallowDefectFreeComments: boolean;
-    disableRetestCheckbox: boolean;
+    hideSerialBtn = signal<boolean>(false);
+    hideWorkOrderPartRev = signal<boolean>(false);
+    hidePartRevision = signal<boolean>(false);
+    disallowDefectFreeComments = signal<boolean>(false);
+    disableRetestCheckbox = signal<boolean>(false);
     disableStandardRemarkButton: boolean;
     disabledNCCreate: boolean;
     service: any;
@@ -121,17 +122,17 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     componentItem: any;
     toolNumEntry: any;
     sfeTestAccess: any;
-    inspectionViewOnly: boolean;
+    inspectionViewOnly = signal<boolean>(false);
     tiBOMRefDesGridConfiguration: any;
     tiBOMPartRevGridConfiguration: any;
     workOrderQty: any;
     BOMulPartRev: any;
     allowPrintLabel: boolean;
-    isOperationFail: boolean;
+    isOperationFail = signal<boolean>(false);
     hideComponentdetail: boolean;
     forceCompDetail: string;
     hideDateCodeEntry: boolean;
-    readOnlyPasswordField: boolean;
+    readOnlyPasswordField = signal<boolean>(false);
     ncCreationDone: boolean;
     selectedRowPartNumber: any;
     lastPartNumber: any;
@@ -167,23 +168,27 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     shopToolsDeleted: SFEToolUsageDTO[];
     isQueryParamsChanged: boolean;
 	standardTextAttachTemplate: number;
-    @ViewChild('multiDefectGrid') multiDefectDataGrid: GridComponent;
-    @ViewChild('shopToolsGrid ') shopToolsDataGrid: GridComponent;
-    @ViewChild('tiBOMPartRevGrid ') tiBOMPartRevGrid: GridComponent;
-    @ViewChild('tiBOMGrid ') tiBOMGrid: GridComponent;
-    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
+    multiDefectDataGrid = viewChild<GridComponent>('multiDefectGrid');
+    shopToolsDataGrid = viewChild<GridComponent>('shopToolsGrid');
+    tiBOMPartRevGrid = viewChild<GridComponent>('tiBOMPartRevGrid');
+    tiBOMGrid = viewChild<GridComponent>('tiBOMGrid');
+    tipDownloadFileComponent = viewChild<TipDownloadFileComponent>(TipDownloadFileComponent);
     ncWorkFlowStatus = new LazyLoadedChildHelper<NcWorkFlowHoldStatusPromptComponent>();
-    @ViewChild(NcWorkFlowHoldStatusPromptComponent) set ncWorkFlowStatusInit(element: NcWorkFlowHoldStatusPromptComponent) {
-        this.ncWorkFlowStatus.componentSetter(element);
-    }
-    @ViewChild("standardRemarkAttachmentComponent") standardRemarkAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild("resultAttachmentComponent") resultAttachmentComponent: TipAttachmentBarComponent;
+    ncWorkFlowStatusComponent = viewChild<NcWorkFlowHoldStatusPromptComponent>(NcWorkFlowHoldStatusPromptComponent);
+    standardRemarkAttachmentComponent = viewChild<TipAttachmentBarComponent>('standardRemarkAttachmentComponent');
+    resultAttachmentComponent = viewChild<TipAttachmentBarComponent>('resultAttachmentComponent');
 
      constructor(shopFloorExecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, tipSharedService: TipSharedService, private sfeTestInspectCreateService: SfeTestInspectCreateService, router: Router) {
-    
+
         super("sfeTestinspectcreate", shopFloorExecutiondomain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService, router);
         this.domain = shopFloorExecutiondomain;
 
+        effect(() => {
+            const component = this.ncWorkFlowStatusComponent();
+            if (component) {
+                this.ncWorkFlowStatus.componentSetter(component);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -205,8 +210,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.validations = this.getValidationOjbect();
         this.initMiscProperties();
         this.initMiscObjects();
-        this.disableStartingSN = false;
-        this.disOkButton = false;
+        this.disableStartingSN.set(false);
+        this.disOkButton.set(false);
         this.hasCanceledAttachmentBars = false;
         this.partNumberMRUValues = this.tipSharedService.angularDataService.getMRUList("partNumberMRU");
         this.updateOperationStepRow();
@@ -228,18 +233,18 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.showCustom = false;
         this.showTestInspection = true;
         this.showImgPlus = false;
-        this.showSingleMultiple = false;
+        this.showSingleMultiple.set(false);
         this.hideSingle = false;
         this.hideGetSupplierBtn = false;
-        this.hideSerialBtn = false;
-        this.hideWorkOrderPartRev = false;
-        this.hidePartRevision = false;
+        this.hideSerialBtn.set(false);
+        this.hideWorkOrderPartRev.set(false);
+        this.hidePartRevision.set(false);
     }
     
     initEnableDisableFlags(): void {
         //Enable/Disable Flags
-        this.disallowDefectFreeComments = false;
-        this.disableRetestCheckbox = false;
+        this.disallowDefectFreeComments.set(false);
+        this.disableRetestCheckbox.set(false);
         this.disableStandardRemarkButton = false;
         this.disabledNCCreate = true;
     }
@@ -315,24 +320,24 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         if (this.domain.currentOperationInfo.woOperationStepRecord.operationStatus !== 'C' && !this.domain.readonlyOpSteps  && !this.domain.readonlyGroupOpStep) {
             if (this.sfeTestAccess) {
                 if (this.sfeTestAccess.accessType == 'V') {
-                    this.inspectionViewOnly = true;
+                    this.inspectionViewOnly.set(true);
                 } else {
                     if (this.domain.sfePwAdmin.shopFloorInspection == 'F') {
-                        this.inspectionViewOnly = true;
+                        this.inspectionViewOnly.set(true);
                     } else {
-                        this.inspectionViewOnly = false;
+                        this.inspectionViewOnly.set(false);
                     }
                 }
             }
         } else {
-            this.inspectionViewOnly = true;
+            this.inspectionViewOnly.set(true);
         }
 
         if (this.priorStepOrdersIncomplete(null, null, true) || this.domain.sfeViewOnly || !this.doesUserHaveSkill()) {
-            this.inspectionViewOnly = true;
+            this.inspectionViewOnly.set(true);
         }
 
-        this.domain.currentOperationInfo.isOperationReadOnly = this.inspectionViewOnly;
+        this.domain.currentOperationInfo.isOperationReadOnly = this.inspectionViewOnly();
         this.setupAttachBars(this.resultAttachSettings);
         this.setupAttachBars(this.standardRemarkAttachSettings);
         this.tiBOMRefDesGridConfiguration = this.gettiBOMRefDesGridConfiguration();
@@ -407,18 +412,18 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         if (!this.dataObject.isTraceBySerialNumber) {
             this.dataObject.inspQty = this.domain.currentOperationInfo.woOperationStepRecord.stepQty;
             this.workOrderQty = this.domain.currentOperationInfo.woOperationStepRecord.stepQty;
-            this.hideSerialBtn = true;
+            this.hideSerialBtn.set(true);
         }
         this.BOMulPartRev = data.snSetup.substPartRev;
         this.showImgPlus = data.snSetup.usingSpecInstructions !== "F";
-        this.showSingleMultiple = data.snSetup.allowMultipleTiEntry === "T" && !data.isFailChain;
+        this.showSingleMultiple.set(data.snSetup.allowMultipleTiEntry === "T" && !data.isFailChain);
         this.showCustom = data.operation.snPopupType === "Custom T/I Pop Up" && data.operationCustomPopup.enablePopup === "T";
         this.showTestInspection = data.operation.snPopupType === "Test / Inspect Pop Up";
-        this.hideWorkOrderPartRev = data.snSetup.showWoInfoOnInspection === 'F' || this.dataObject.isFailChain;
-        this.hidePartRevision = data.snSetup.showItemMasterPartRev === 'F' || this.dataObject.isFailChain;
+        this.hideWorkOrderPartRev.set(data.snSetup.showWoInfoOnInspection === 'F' || this.dataObject.isFailChain);
+        this.hidePartRevision.set(data.snSetup.showItemMasterPartRev === 'F' || this.dataObject.isFailChain);
         this.hideSingle = data.snSetup.disableCompDetails === "T" && data.snSetup.forceCompDetailsByDefect === "F" && data.snSetup.reqCnfmDfctInfo === "F";
         this.allowPrintLabel = this.userData.businessUnitObj.printCsvLblFile === "C";
-        this.isOperationFail = data.operation.passFail === "F";
+        this.isOperationFail.set(data.operation.passFail === "F");
         this.setForceCompDetailParam(data);
         this.hideComponentdetail = (data.snSetup.disableCompDetails === "T" && data.snSetup.reqCnfmDfctInfo === "F" && data.snSetup.useRefdesigCompFromBom === "F" 
                                     && data.snSetup.forceCompDetailsByDefect === "F" && this.forceCompDetail === "F");
@@ -447,15 +452,15 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             }
         }
         this.dataObject.loginId = this.userData.loginId;
-        this.readOnlyPasswordField = true;
+        this.readOnlyPasswordField.set(true);
         if (this.dataObject.isTraceBySerialNumber) {
             this.dataObject.inspQty = this.domain.currentOperationInfo.woOperationStepRecord.stepQty;
             this.workOrderQty = this.domain.currentOperationInfo.woOperationStepRecord.stepQty;
-            this.hideSerialBtn = false;
+            this.hideSerialBtn.set(false);
         } else {
-            this.hideSerialBtn = true;
+            this.hideSerialBtn.set(true);
             if (data.snSetup.showWoInfoOnInspection === 'T') {
-                this.hideWorkOrderPartRev = true;
+                this.hideWorkOrderPartRev.set(true);
             }
         }
         if (this.tipSharedService.stateInfoService.getPreviousState().includes("/app/shopfloorexecution/sfenonconformance") && this.entryStateParams.ncsn) {
@@ -513,7 +518,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         gridConfig.height = 250;
         gridConfig.onEditingStart = (e) => {
             if (e.key) {
-                this.multiDefectDataGrid.getGridInstance().selectRows(e.key, false);
+                this.multiDefectDataGrid()?.getGridInstance().selectRows(e.key, false);
             }
         };
 
@@ -607,7 +612,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         // a modal dialog will prompt the user to select one from a list.
         if (e.parentType == 'dataRow' && e.dataField == 'partNumber' && this.dataObject.snSetup.useRefdesigCompFromBom === 'T') {
             e.editorOptions.onValueChanged = (evt) => {
-                let key = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
+                let key = this.multiDefectDataGrid()?.getGridInstance().getSelectedRowKeys();
                 key[0].partNumber = evt.value;
                 if ((!e.row.data.refDesignator) && (evt.value)) {
                     this.setGridRefDesFromBOM(e);
@@ -618,7 +623,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         // a modal dialog will prompt the user to select one from a list.
         if (e.parentType == 'dataRow' && e.dataField == 'refDesignator' && this.dataObject.snSetup.useRefdesigCompFromBom === 'T') {
             e.editorOptions.onValueChanged = (evt) => {
-                let key = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
+                let key = this.multiDefectDataGrid()?.getGridInstance().getSelectedRowKeys();
                 key[0].refDesignator = evt.value;
                 if ((!e.row.data.partNumber) && (evt.value)) {
                     this.setGridPartFromBOM(e);
@@ -628,7 +633,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
         if (e.parentType == 'dataRow' && e.dataField == 'supplier') {
             e.editorOptions.onValueChanged = (args) => {
-                let key = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
+                let key = this.multiDefectDataGrid()?.getGridInstance().getSelectedRowKeys();
                 key[0].supplier = args.value;
             };
         }
@@ -645,15 +650,15 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.dataObject.component.push(item);
         if (item) {
             if (item.ncRequired == true) {
-                this.multiDefectDataGrid.getGridInstance().columnOption("isNcRequired", "allowEditing", false);
+                this.multiDefectDataGrid()?.getGridInstance().columnOption("isNcRequired", "allowEditing", false);
             } else {
-                this.multiDefectDataGrid.getGridInstance().columnOption("isNcRequired", "allowEditing", true);
+                this.multiDefectDataGrid()?.getGridInstance().columnOption("isNcRequired", "allowEditing", true);
             }
         }
-        this.multiDefectDataGrid.getGridInstance().clearSelection();
-        let pageNum = Math.ceil(this.dataObject.component.length / this.multiDefectDataGrid.getGridInstance().pageSize()) - 1;
-        this.multiDefectDataGrid.getGridInstance().pageIndex(pageNum);
-        this.multiDefectDataGrid.getGridInstance().selectRows(this.multiDefectDataGrid.getGridInstance().keyOf(item), false);
+        this.multiDefectDataGrid()?.getGridInstance().clearSelection();
+        let pageNum = Math.ceil(this.dataObject.component.length / this.multiDefectDataGrid()?.getGridInstance().pageSize()) - 1;
+        this.multiDefectDataGrid()?.getGridInstance().pageIndex(pageNum);
+        this.multiDefectDataGrid()?.getGridInstance().selectRows(this.multiDefectDataGrid()?.getGridInstance().keyOf(item), false);
     }
 
     saveResultAttachments(attachmentGrp: number): void {
@@ -663,11 +668,11 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     saveGridRowChanges(): void {
         //First save puts the data into the grid object 2nd save happens after any case changes are made.
-        this.multiDefectDataGrid.getGridInstance().saveEditData();//! TODO Migrate Latter
-        let keys = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
+        this.multiDefectDataGrid()?.getGridInstance().saveEditData();//! TODO Migrate Latter
+        let keys = this.multiDefectDataGrid()?.getGridInstance().getSelectedRowKeys();
         if (keys[0]) {
             this.defectToCase(keys[0]);
-            this.multiDefectDataGrid.getGridInstance().saveEditData();//! TODO Migrate Latter
+            this.multiDefectDataGrid()?.getGridInstance().saveEditData();//! TODO Migrate Latter
         }
     }
 
@@ -752,7 +757,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     launchTcDetail(): void {
         if (this.isMultiple) {
-            this.multiDefectDataGrid.getGridInstance().saveEditData();
+            this.multiDefectDataGrid()?.getGridInstance().saveEditData();
         }
         let params = {
             "fromState": '/app/testinspect/testinspectcreate',
@@ -922,7 +927,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     createNCButtonClick(): void {
         if (this.isMultiple) {
-            this.multiDefectDataGrid.getGridInstance().saveEditData();
+            this.multiDefectDataGrid()?.getGridInstance().saveEditData();
         }
 
         // Run validation before creating NC
@@ -1082,7 +1087,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     okButtonClick(): void {
         if (this.isMultiple) {
-            this.multiDefectDataGrid.getGridInstance().saveEditData();
+            this.multiDefectDataGrid()?.getGridInstance().saveEditData();
         }
         this.processOkClick();
     }
@@ -1214,7 +1219,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     pre2DoTestInspectComplete(): void {
-        TipAttachmentBarComponent.saveAttachmentBars([this.standardRemarkAttachmentComponent, this.resultAttachmentComponent]).then(() => { 
+        const attachmentBars = [this.standardRemarkAttachmentComponent(), this.resultAttachmentComponent()].filter(c => c != null) as TipAttachmentBarComponent[];
+        TipAttachmentBarComponent.saveAttachmentBars(attachmentBars).then(() => { 
             if ((this.validRtn.createNc || this.getDefectsForceNC()) && !this.ncCreationDone) {
                 if (this.validRtn.message && !this.validRtn.askToContinue) { //A message about Class K / Excessive Rework / Delidding Nonconformance needed.
                     this.warningMessage = this.validRtn.message;
@@ -1310,7 +1316,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     copyDefectButtonClick(): void {
         this.saveGridRowChanges();
-        let keys = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
+        let keys = this.multiDefectDataGrid()?.getGridInstance().getSelectedRowKeys();
         if (keys[0]) {
             this.addRowToGrid(this.newCopiedItem(keys[0]));
         }
@@ -1322,11 +1328,11 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     clickDefectMinus(): void {
 
-        let keys = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys(); 
+        let keys = this.multiDefectDataGrid()?.getGridInstance().getSelectedRowKeys(); 
         if (keys[0]) {
-            this.multiDefectDataGrid.getGridInstance().deleteRow(this.multiDefectDataGrid.getGridInstance().getRowIndexByKey(keys[0]));
+            this.multiDefectDataGrid()?.getGridInstance().deleteRow(this.multiDefectDataGrid()?.getGridInstance().getRowIndexByKey(keys[0]));
         }
-        this.multiDefectDataGrid.getGridInstance().saveEditData();
+        this.multiDefectDataGrid()?.getGridInstance().saveEditData();
     }
 
     resultToggle(selected: string): void {
@@ -1336,13 +1342,13 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             this.isMultiple = false;
             this.dataObject.defectQty = 0;
             this.disabledNCCreate = true;
-            this.disallowDefectFreeComments = this.dataObject.snSetup.allowCommentWithZeroDefect === "F";
+            this.disallowDefectFreeComments.set(this.dataObject.snSetup.allowCommentWithZeroDefect === "F");
         } else {
             this.dataObject.defectQty = 1;  //Defect qty will be 1 for each selected serial number
             this.disabledNCCreate = this.dataObject.snSetup.usingNcTrace !== "T";
-            this.disallowDefectFreeComments = false;
+            this.disallowDefectFreeComments.set(false);
         }
-        this.resultAttachSettings.isViewOnly = this.disallowDefectFreeComments || this.inspectionViewOnly;
+        this.resultAttachSettings.isViewOnly = this.disallowDefectFreeComments() || this.inspectionViewOnly();
     }
 
     defectToggle(e): void {
@@ -1359,8 +1365,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         let tempCode = this.dataObject.selectedDefectCode;
         this.dataObject.defectCodeDesc = tempCode.defLongDesc;
 
-        this.disallowDefectFreeComments = this.dataObject.snSetup.allowCommentWithZeroDefect === "F" && tempCode.defectCode === "0";
-        this.resultAttachSettings.isViewOnly = this.disallowDefectFreeComments || this.inspectionViewOnly;
+        this.disallowDefectFreeComments.set(this.dataObject.snSetup.allowCommentWithZeroDefect === "F" && tempCode.defectCode === "0");
+        this.resultAttachSettings.isViewOnly = this.disallowDefectFreeComments() || this.inspectionViewOnly();
         this.setupRedborders(tempCode);
         if (tempCode) {
             this.setVisibleComponent(tempCode);
@@ -1419,14 +1425,14 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                         this.dataObject.isPass = true;
                         this.isMultiple = false;
                         this.dataObject.isSingleOrMultipleDefect = "single";
-                        this.showSingleMultiple = false;
+                        this.showSingleMultiple.set(false);
                         this.resultToggle("Pass");
                         this.clearComponents();
                         this.clearPopups();
                         this.setRetestReinspect(this.dataObject.selectedSerials);
                         this.dataObject.toolUsageData = [];
-                        this.hidePartRevision = true;
-                        this.hideWorkOrderPartRev = true;
+                        this.hidePartRevision.set(true);
+                        this.hideWorkOrderPartRev.set(true);
                     //clear serial list used to select on the modal screen.
                     } else { //This TI does not need to generate another Fail Chain (FC).  If we are doing multiple FCs then generate the next FC defect.
                         if (this.dataObject.isMultipleDefectFC && this.dataObject.defectFCChildNum < this.dataObject.multipleDefectFCList.length) {
@@ -1448,14 +1454,14 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                             this.dataObject.isPass = true;
                             this.isMultiple = false;
                             this.dataObject.isSingleOrMultipleDefect = "single";
-                            this.showSingleMultiple = false;
+                            this.showSingleMultiple.set(false);
                             this.resultToggle("Pass");
                             this.clearComponents();
                             this.clearPopups();
                             this.setRetestReinspect(this.dataObject.selectedSerials);
                             this.dataObject.toolUsageData = [];
-                            this.hidePartRevision = true;
-                            this.hideWorkOrderPartRev = true;
+                            this.hidePartRevision.set(true);
+                            this.hideWorkOrderPartRev.set(true);
                         } else { //This TI is a single defect or has finished the multiple defects, so clear the domain data and go back to the list view.
                             this.checkClockOff();
                         }
@@ -1646,11 +1652,11 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                             this.dataObject.inspQty = 0;
                         }
                         if (this.domain.assignedSerialNumbers.length == 0 && (!this.dataObject.selectedSerials || this.dataObject.selectedSerials.length == 0)) {
-                            this.disOkButton = true;
+                            this.disOkButton.set(true);
                         }
                     }
                 }
-                this.disableRetestCheckbox = this.isSerialized && this.dataObject.snSetup.setRetstReinspct === "T" && this.dataObject.snSetup.alwRetstReinspct === "T";
+                this.disableRetestCheckbox.set(this.isSerialized && this.dataObject.snSetup.setRetstReinspct === "T" && this.dataObject.snSetup.alwRetstReinspct === "T");
             }
         });
     }
@@ -1672,9 +1678,9 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             }
             this.dataObject.inspQty = this.domain.assignedSerialNumbers.length;
             if (this.domain.assignedSerialNumbers.length == 0) {
-                this.disOkButton = true;
+                this.disOkButton.set(true);
             } else {
-                this.disOkButton = false;
+                this.disOkButton.set(false);
             }
         }
     }
@@ -1738,7 +1744,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     selectedSerialNumberListUpdate(selectedSerialNumbers: string[]): void {
         this.dataObject.inspQty = selectedSerialNumbers.length;
         if (this.dataObject.inspQty > 0) {
-            this.disableStartingSN = true;
+            this.disableStartingSN.set(true);
         }
         this.dataObject.selectedSerials = [];
         for (let i = 0; i < selectedSerialNumbers.length; i++) {
@@ -1909,7 +1915,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     refDesGrid() {
-        return this.tiBOMGrid.getGridInstance();
+        return this.tiBOMGrid()?.getGridInstance();
     }
 
     componentRefDesModalSubmit(): void {
@@ -1930,7 +1936,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     setGridRefDesignator(refDes: any): void {
-        let gridKeys = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys(); // selected keys from primary grid
+        let gridKeys = this.multiDefectDataGrid()?.getGridInstance().getSelectedRowKeys(); // selected keys from primary grid
         if (refDes && gridKeys[0]) {
             gridKeys[0].refDesignator = refDes;
         }
@@ -2067,7 +2073,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.setComponentPartFromBOM();
     }
     partRevGrid() {
-        return this.tiBOMPartRevGrid.getGridInstance()
+        return this.tiBOMPartRevGrid()?.getGridInstance()
     }
 
     componentPartRevModalSubmit(): void {
@@ -2081,7 +2087,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     gridPartRevModalSubmit(): void {
         let keys = this.partRevGrid().getSelectedRowKeys();
-        let gridKeys = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
+        let gridKeys = this.multiDefectDataGrid()?.getGridInstance().getSelectedRowKeys();
         hideModal("#tiBomPartRevision");
         if (keys[0] && gridKeys[0]) {
             gridKeys[0].partNumber = keys[0].partNumber;
@@ -2107,7 +2113,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                         this.initializePartRevision();
                         this.fromGridPartRev = 'false';
                         this.BOMPartRevList = data.componentParts;
-                        this.tiBOMPartRevGrid.getGridInstance().option('dataSource', this.BOMPartRevList);
+                        this.tiBOMPartRevGrid()?.getGridInstance().option('dataSource', this.BOMPartRevList);
                         showModal("#tiBomPartRevision");
                     }
                 }
@@ -2155,7 +2161,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             this.sfeTestInspectCreateService.getComponentPartFromBOM(qryParams).subscribe(data => {
                 if (data && data.componentParts && data.componentParts.length != 0) {
                     if (data.componentParts.length == 1) {
-                        let keys = this.multiDefectDataGrid.getGridInstance().getSelectedRowKeys();
+                        let keys = this.multiDefectDataGrid()?.getGridInstance().getSelectedRowKeys();
                         if (keys[0]) {
                             keys[0].partNumber = data.componentParts[0].partNumber;
                         }
@@ -2163,7 +2169,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                         this.fromGridPartRev = 'true';
                         this.initializePartRevision();
                         this.BOMPartRevList = data.componentParts;
-                        this.tiBOMPartRevGrid.getGridInstance().option('dataSource', this.BOMPartRevList); 
+                        this.tiBOMPartRevGrid()?.getGridInstance().option('dataSource', this.BOMPartRevList); 
                         showModal("#tiBomPartRevision");
                     }
                 }
@@ -2177,7 +2183,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     // Record Tools events/functions
 
     toolGrid() {
-        return this.tiBOMGrid.getGridInstance(); 
+        return this.tiBOMGrid()?.getGridInstance(); 
     }
 
     addTool(): void { //Validate entered Tool Number and save.
@@ -2237,7 +2243,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     deleteTool(): void {
-        let dataGrid = this.shopToolsDataGrid.getGridInstance();
+        let dataGrid = this.shopToolsDataGrid()?.getGridInstance();
         let rows = dataGrid.getSelectedRowKeys();
         let toolRow = rows[0];
         if (toolRow) {
@@ -2293,9 +2299,9 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             this.dataObject.password = "";
         }
         if (this.dataObject.loginId != this.userData.loginId) {
-            this.readOnlyPasswordField = false;
+            this.readOnlyPasswordField.set(false);
         } else {
-            this.readOnlyPasswordField = true;
+            this.readOnlyPasswordField.set(true);
         }
     }
 
@@ -2314,14 +2320,14 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 } else if (data.message) {
                     this.warningMessage = data.message;
                 } else {
-                    this.readOnlyPasswordField = true;
+                    this.readOnlyPasswordField.set(true);
                 }
                 if(this.warningMessage) {
                     this.showOkWarningMessageForTestInspCret(this.warningMessage);
                 }
             });
         } else {
-            if (!this.readOnlyPasswordField) {
+            if (!this.readOnlyPasswordField()) {
                 this.warningMessage = this.lang().INVALID_LOGIN_PASS;
                 this.showOkWarningMessageForTestInspCret(this.warningMessage);
             }
@@ -2389,7 +2395,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     printLabel() {
         this.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), MESSAGE_DIALOG_BOX.OK).then(() => { 
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", 
+            this.tipDownloadFileComponent()?.downloadFileFromServer({method: "POST", 
                 name: 'sn/downloadCSV', 
                 fields: { 'data': JSON.stringify(this.prepParamsForReport()) }});
 
@@ -2414,7 +2420,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     validateInspQty(): void {
         if (this.priorStepOrdersIncomplete()) {
             this.dataObject.inspQty = null;
-            this.inspectionViewOnly = true;
+            this.inspectionViewOnly.set(true);
             return;
         }
         if (this.dataObject.inspQty > this.workOrderQty) {
@@ -2456,9 +2462,9 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     populateOkButtonState() {
         if (this.domain.assignedSerialNumbers.length == 0) {
-            this.disOkButton = true;
+            this.disOkButton.set(true);
         } else {
-            this.disOkButton = false;
+            this.disOkButton.set(false);
         }
     }
 
@@ -2662,7 +2668,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 let goingToState = transitionInfo.goingToState;
                 let goingToStateParams = transitionInfo.goingToStateParams;
                 doLogout = false;
-                TipAttachmentBarComponent.cancelAttachmentBars([this.standardRemarkAttachmentComponent, this.resultAttachmentComponent]).then(() => {
+                const attachmentBars = [this.standardRemarkAttachmentComponent(), this.resultAttachmentComponent()].filter(c => c != null) as TipAttachmentBarComponent[];
+                TipAttachmentBarComponent.cancelAttachmentBars(attachmentBars).then(() => {
                     this.hasCanceledAttachmentBars = true;
                     this.navigate([goingToState], goingToStateParams);
                 });
@@ -2726,21 +2733,24 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     }
 
     updateDmWhereUsedList(): void {
-        const resultSettings = this.resultAttachmentComponent.settings();
-        this.resultAttachSettings = {
-            ...resultSettings,
-            prevAttachGrp: resultSettings.attachmentGrp,
-            attachmentGrp: this.resultAttachSettings.attachmentGrp,
-            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.dataObject.partNumber,
-                null, "Test & Insp Result Comments", null)
-        };
+        const resultAttachment = this.resultAttachmentComponent();
+        if (resultAttachment) {
+            const resultSettings = resultAttachment.settings();
+            this.resultAttachSettings = {
+                ...resultSettings,
+                prevAttachGrp: resultSettings.attachmentGrp,
+                attachmentGrp: this.resultAttachSettings.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.dataObject.partNumber,
+                    null, "Test & Insp Result Comments", null)
+            };
 
-        // Use new method with settings directly (avoids timing issues)
-        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-            [this.resultAttachSettings],
-            this.resultAttachmentComponent.attachmentService,
-            this.resultAttachmentComponent.lang()
-        );
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.resultAttachSettings],
+                resultAttachment.attachmentService,
+                resultAttachment.lang()
+            );
+        }
     }
 
     isSerialNumberScrapped(options) {
