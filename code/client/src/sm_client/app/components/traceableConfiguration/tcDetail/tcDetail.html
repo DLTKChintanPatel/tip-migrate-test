@@ -18,7 +18,7 @@
             <div>
                 <button class="btn btn-primary btn-sm btn-inline" type="button" name="massDataEntry" (click)="selectMassDataEntry()"
                 [disabled]="(domain.externalDomain == null && domain.accessType != 'E' && snUpperLevel.workOrder == null)
-                || isFromUIConfig || isScreenViewOnly"[hidden]="userData.businessUnitObj.materialTransaction == 'T' && userData.businessUnitObj.usePickListCreateConfig == 'T'"
+                || isFromUIConfig || isScreenViewOnly()"[hidden]="userData.businessUnitObj.materialTransaction == 'T' && userData.businessUnitObj.usePickListCreateConfig == 'T'"
                         
                         id="massDataEntry">{{lang().MASS_DATA_ENTRY}}</button>
             </div>
@@ -37,7 +37,7 @@
             <div class="col-md-8 pull-right">
                 <div class="col-sm-4">
                     <div>
-                        <input id='tcDetail1' type="checkbox" [disabled]="true" [(ngModel)]="configurationComplete"
+                        <input id='tcDetail1' type="checkbox" [disabled]="true" [ngModel]="configurationComplete()"
                         (focus)="helpModalListener(lang().CONFIGURATION_COMPLETE, 'CONFIGURATION_COMPLETE', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:0')" />
                         {{lang().CONFIGURATION_COMPLETE}}
                     </div>
@@ -48,31 +48,31 @@
                     </div>
                 </div>
                 <button id='tcDetailButton4' class="btn btn-primary btn-sm" type="button" [disabled]="snUpperLevel.ulOperation == domain.snSetup.dfltScrapOpCode || !allowComplete() || isFromUIConfig || snUpperLevel.rstatus == 'D'" (click)="completeTc()">{{lang().COMPLETE}}</button>
-                <button id='tcDetailButton5' class="btn btn-primary btn-sm" type="button" [disabled]=" snUpperLevel.ulOperation == domain.snSetup.dfltScrapOpCode || snPwadmin.allowDeviceApprConfig == 'F' || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly || isFromUIConfig || snUpperLevel.rstatus == 'D'" (click)="deviceApproveClick()">{{lang().APPROVE}}</button>
+                <button id='tcDetailButton5' class="btn btn-primary btn-sm" type="button" [disabled]=" snUpperLevel.ulOperation == domain.snSetup.dfltScrapOpCode || snPwadmin.allowDeviceApprConfig == 'F' || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly() || isFromUIConfig || snUpperLevel.rstatus == 'D'" (click)="deviceApproveClick()">{{lang().APPROVE}}</button>
                 <button id='tcDetailButton6' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}"  [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
                 <button id='tcDetailButton7' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}"  [hidden]="domain.lockedSn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>            
-                <button id='tcDetailButton8' class="btn btn-default btn-sm" (click)="firstRecord()" [disabled]="isTcDetailFromChange">
+                <button id='tcDetailButton8' class="btn btn-default btn-sm" (click)="firstRecord()" [disabled]="isTcDetailFromChange()">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button id='tcDetailButton9' class="btn btn-default btn-sm" (click)="prevRecord()" [disabled]="isTcDetailFromChange">
+                <button id='tcDetailButton9' class="btn btn-default btn-sm" (click)="prevRecord()" [disabled]="isTcDetailFromChange()">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button id='tcDetailButton10' class="btn btn-default btn-sm" (click)="nextRecord()" [disabled]="isTcDetailFromChange">
+                <button id='tcDetailButton10' class="btn btn-default btn-sm" (click)="nextRecord()" [disabled]="isTcDetailFromChange()">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button id='tcDetailButton11' class="btn btn-default btn-sm" (click)="lastRecord()" [disabled]="isTcDetailFromChange">
+                <button id='tcDetailButton11' class="btn btn-default btn-sm" (click)="lastRecord()" [disabled]="isTcDetailFromChange()">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button id='tcDetailButton12' class="btn btn-default btn-sm" [hidden]="domain.isShopFloorTc || domain.snPwadmin.allowCreateNewConfig == 'F' || snUpperLevel.rstatus == 'D'" [disabled]=" isTcDetailFromChange || domain.accessType != 'E'" (click)="openCreateIndependentTcModal()">
+                <button id='tcDetailButton12' class="btn btn-default btn-sm" [hidden]="domain.isShopFloorTc || domain.snPwadmin.allowCreateNewConfig == 'F' || snUpperLevel.rstatus == 'D'" [disabled]=" isTcDetailFromChange() || domain.accessType != 'E'" (click)="openCreateIndependentTcModal()">
                     <span class="glyphicon glyphicon-plus "></span>
                 </button>
-                <button id='tcDetailButton13' class="btn btn-default btn-sm" [hidden]="domain.isShopFloorTc || domain.snPwadmin.upperConfigDel == 'F' || snUpperLevel.rstatus == 'D'" [disabled]=" isTcDetailFromChange || !domain.tcSelectedRow || domain.tcSelectedRow.isConfigComplete == 'T' || domain.accessType != 'E' || isScreenViewOnly" (click)="promptForDeleteRecord()">
+                <button id='tcDetailButton13' class="btn btn-default btn-sm" [hidden]="domain.isShopFloorTc || domain.snPwadmin.upperConfigDel == 'F' || snUpperLevel.rstatus == 'D'" [disabled]=" isTcDetailFromChange() || !domain.tcSelectedRow || domain.tcSelectedRow.isConfigComplete == 'T' || domain.accessType != 'E' || isScreenViewOnly()" (click)="promptForDeleteRecord()">
                     <span class="glyphicon glyphicon-minus "></span>
                 </button>
-                <button id="saveSFETcDetailFrom" [hidden]="snUpperLevel.rstatus == 'D'" name="saveSFETcDetailFrom" class="btn btn-default btn-sm" [disabled]="!isTcDetailFromChange" (click)="clickSave(snUpperLevel,sfeTcDetailFrom)">
+                <button id="saveSFETcDetailFrom" [hidden]="snUpperLevel.rstatus == 'D'" name="saveSFETcDetailFrom" class="btn btn-default btn-sm" [disabled]="!isTcDetailFromChange()" (click)="clickSave(snUpperLevel,sfeTcDetailFrom)">
                     <span class="glyphicon glyphicon-ok"></span>
                 </button>
-                <button id="cancelSFETcDetailFrom"  [hidden]="snUpperLevel.rstatus == 'D'" name="cancelSFETcDetailFrom" class="btn btn-default btn-sm" [disabled]="!isTcDetailFromChange"  (mousedown)="cancelUpperLevelEdit()">
+                <button id="cancelSFETcDetailFrom"  [hidden]="snUpperLevel.rstatus == 'D'" name="cancelSFETcDetailFrom" class="btn btn-default btn-sm" [disabled]="!isTcDetailFromChange()"  (mousedown)="cancelUpperLevelEdit()">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button> 
                 <button id='tcDetailButton14' class="btn btn-primary" title="Reactivate" [disabled]="domain.isShopFloorTc || domain.snPwadmin.allowCreateNewConfig == 'F' || snUpperLevel.businessUnit != userData.businessUnit" [hidden]="snUpperLevel.rstatus != 'D'" (click)="reactivateTc()"> {{ lang().REACTIVATE }} </button>
@@ -254,15 +254,15 @@
                             <button id='tcDetailButton22' class="btn btn-primary btn-sm btn-inline" type="button" (click)="getDrillDownData()" [disabled]="domain.externalDomain == null && domain.accessType != 'E'">{{lang().DRILL_DOWN}}</button>
                         </div>
                         <div *ngIf="!massDataEntry">
-                            <button id='tcDetailButton23' class="btn btn-primary btn-sm btn-inline" type="button" (click)="confirmRow()" *ngIf="showConfirmRow" [disabled]="!enableConfirmRow || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly">{{lang().CONFIRM_ROW}}</button>
-                            <button id='tcDetailButton24' class="btn btn-primary btn-sm btn-inline" type="button" (click)="unconfirmRow()" *ngIf="showUnconfirmRow" [disabled]="!enableConfirmRow || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly">{{lang().UNCONFIRM_ROW}}</button>
+                            <button id='tcDetailButton23' class="btn btn-primary btn-sm btn-inline" type="button" (click)="confirmRow()" *ngIf="showConfirmRow" [disabled]="!enableConfirmRow || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly()">{{lang().CONFIRM_ROW}}</button>
+                            <button id='tcDetailButton24' class="btn btn-primary btn-sm btn-inline" type="button" (click)="unconfirmRow()" *ngIf="showUnconfirmRow" [disabled]="!enableConfirmRow || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly()">{{lang().UNCONFIRM_ROW}}</button>
                         </div>
                         <div *ngIf="massDataEntry">
                             <button id='tcDetailButton25' class="btn btn-primary btn-sm btn-inline" type="button"
-                                [disabled]="snPwadmin.allowDeviceApprConfig == 'F' || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly"
+                                [disabled]="snPwadmin.allowDeviceApprConfig == 'F' || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly()"
                                 (click)="deviceApproveClick()">{{lang().APPROVE}}</button>
                             <button id='tcDetailButton26' class="btn btn-primary btn-sm btn-inline" type="button"
-                                [disabled]="domain.snPwadmin.allowConfigComplete != 'T' || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly"
+                                [disabled]="domain.snPwadmin.allowConfigComplete != 'T' || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly()"
                                 (click)="completeTc()">{{lang().COMPLETE}}</button>
                         </div>
     
@@ -290,8 +290,8 @@
                     <tip-grid 
                         #tcLowerLevelGrid
                         [gridContainer]="tcLowerLevelGridContainer" 
-                        [gridConfig]="tcLowerLevelGridConfig" 
-                        [gridHelper]="tcLowerLevelListGridHelper"
+                        [gridConfig]="tcLowerLevelGridConfig()" 
+                        [gridHelper]="tcLowerLevelListGridHelper()"
                         [results]="domain.tcLowerLevelList" 
                         [stateGenericName]="tcLowerLevelConfigGenericName"
                         [lang]="lang()"
@@ -335,7 +335,7 @@
                         <tip-grid 
                             #tcLowerAuditGrid
                             [gridContainer]= "tcLowerAuditGridContainer" 
-                            [gridConfig]= "tcLowerAuditGridConfig" 
+                            [gridConfig]= "tcLowerAuditGridConfig()" 
                             [results]= "tcLowerAuditList" 
                             [stateGenericName]= "tcLowerAuditGridGenericName"
                             [lang]= "lang()"
@@ -495,7 +495,7 @@
                         <tip-grid 
                             #tcUpperLevelAuditGrid
                             [gridContainer]= "tcUpperLevelAuditGridContainer" 
-                            [gridConfig]= "tcUpperLevelAuditGridConfig" 
+                            [gridConfig]= "tcUpperLevelAuditGridConfig()" 
                             [results]= "tcUpperLevelAuditList" 
                             
                             [stateGenericName]= "tcUpperLevelAuditGridGenericName"
@@ -531,7 +531,7 @@
                         <tip-grid
                             #tcLowerAuditGrid
                             [gridContainer]= "tcLowerAuditGridContainer" 
-                            [gridConfig]= "tcLowerAuditGridConfig" 
+                            [gridConfig]= "tcLowerAuditGridConfig()" 
                             [results]= "tcLowerAuditList" 
                            
                             [stateGenericName]= "tcLowerAuditGridGenericName"
@@ -608,7 +608,7 @@
                                 <datalist id="partNumberMRUList" >
                                     <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
                                 </datalist>
-                                <span (click)="openPartNumberFindFormModal(true)" *ngIf="!isScreenViewOnly && domain.snPwadmin?.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <span (click)="openPartNumberFindFormModal(true)" *ngIf="!isScreenViewOnly() && domain.snPwadmin?.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -616,7 +616,7 @@
                                 <label >{{ lang().OPERATION_CODE}}</label>
                             </div>
                             <div class="col-md-5 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control" id="modifyTcRecord_ulOperation" (blur)="operationCodeBlurred(false)" [(ngModel)]="modifyTcRecord.ulOperation" [disabled]="isModelKeyDataFieldDisable() || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" type="text" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().OPERATION_CODE, 'Operation_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:34')"> <span (click)="openOperationFindFormModal(true)" *ngIf="!isScreenViewOnly && domain.snPwadmin?.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input class="form-control" id="modifyTcRecord_ulOperation" (blur)="operationCodeBlurred(false)" [(ngModel)]="modifyTcRecord.ulOperation" [disabled]="isModelKeyDataFieldDisable() || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" type="text" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().OPERATION_CODE, 'Operation_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:34')"> <span (click)="openOperationFindFormModal(true)" *ngIf="!isScreenViewOnly() && domain.snPwadmin?.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -691,7 +691,7 @@
                                     <label >{{ lang().RECEIVER_NUMBER}}</label>
                                 </div>
                                 <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                    <input id='tcDetail18' class="form-control uppercase" list="receiverNumberMRUList" [(ngModel)]="modifyTcRecord.ulReceiverNumber" [disabled]="isModelKeyDataFieldDisable() || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" type="text" [ngClass]="{'required-field': itemMasterRec.traceByReceiverNumber == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(lang().RECEIVER_NUMBER, 'Receiver_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:42')"><span (click)="openReceiverFindFormModal(true)" *ngIf="!isScreenViewOnly && domain.snPwadmin?.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <input id='tcDetail18' class="form-control uppercase" list="receiverNumberMRUList" [(ngModel)]="modifyTcRecord.ulReceiverNumber" [disabled]="isModelKeyDataFieldDisable() || domain.snPwadmin?.allowModifyKeyDataConfig != 'T'" type="text" [ngClass]="{'required-field': itemMasterRec.traceByReceiverNumber == 'T' }" name="none" autocomplete="off" (focus)="helpModalListener(lang().RECEIVER_NUMBER, 'Receiver_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:42')"><span (click)="openReceiverFindFormModal(true)" *ngIf="!isScreenViewOnly() && domain.snPwadmin?.allowModifyKeyDataConfig == 'T'" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     <datalist id="receiverNumberMRUList" >
                                         <option *ngFor="let receiverNumberMRUData of receiverNumberMRUValues" value="{{receiverNumberMRUData}}">{{receiverNumberMRUData}}</option>
                                     </datalist>
@@ -963,7 +963,7 @@
                         <tip-grid
                             #selectBOMPartRev
                             [gridContainer]="selectBOMPartRevContainer"
-                            [gridConfig]="bomPartRevGridConfig"
+                            [gridConfig]="bomPartRevGridConfig()"
                             [results]= "snBOMUpperList"
                             [lang]="lang()"
                            >
@@ -993,7 +993,7 @@
                             <tip-grid 
                                 #deviceApprovalListGrid
                                 [gridContainer]="deviceApprovalListGridContainer" 
-                                [gridConfig]="deviceApprovalListGridConfig"
+                                [gridConfig]="deviceApprovalListGridConfig()"
                                 [results]="deviceApprovalListGridData">
                             </tip-grid>
                         </div>

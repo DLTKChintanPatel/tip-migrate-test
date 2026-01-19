@@ -112,7 +112,7 @@ type SplitLetterDataType = {
 	selector: 'nonconformance',
 	templateUrl: './nonconformance.html',
     standalone: true,
-    // changeDetection: ChangeDetectionStrategy.OnPush,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,

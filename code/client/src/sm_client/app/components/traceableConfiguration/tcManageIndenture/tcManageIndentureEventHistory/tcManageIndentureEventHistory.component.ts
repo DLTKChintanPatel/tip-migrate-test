@@ -1,7 +1,7 @@
 
 'use strict';
 import * as lodash from 'lodash';
-import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit, ChangeDetectionStrategy, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -41,18 +41,20 @@ export type TcEventHistoryDTO = {
         FormsModule,
         LogEventsViewEventComponent,
         LogEventsLogEvent
-    ],})
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
 export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     eventTypeListGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     eventTypeListGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    eventTypeListGridConfig: TipGridConfig<SnEvent>;
+    eventTypeListGridConfig = signal<TipGridConfig<SnEvent> | null>(null);
     eventTypeListGridHelper: GridHelper;
-    eventTypeListGridData: SnEvent[];
-    eventTypeOkDisabled: boolean;
-    showGrid: boolean;
-    selectedRow: TcEventHistoryDTO;
-    @ViewChild(GridComponent) eventTypeListGrid: GridComponent;
-    @ViewChild(LogEventsViewEventComponent) logEventsViewModal: LogEventsViewEventComponent;
+    eventTypeListGridData = signal<SnEvent[]>([]);
+    eventTypeOkDisabled = signal<boolean>(true);
+    showGrid = signal<boolean>(false);
+    selectedRow = signal<TcEventHistoryDTO>({});
+    eventTypeListGrid = viewChild.required<GridComponent>(GridComponent);
+    logEventsViewModal = viewChild.required<LogEventsViewEventComponent>(LogEventsViewEventComponent);
 
     constructor(public tcManageIndentureEventHistoryService: TcManageIndentureEventHistoryService, public domain: TraceableConfigurationDomain, tipSharedService: TipSharedService, public logEventsDomain : LogEventsDomain, protected router: Router) {
         super('tcManageIndentureEventHistory', domain, tipSharedService, router);
@@ -62,8 +64,8 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
         super.onInit();
         this.eventTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TC_EVENT_TYPE_LIST_GRID_CONTAINER;
         this.eventTypeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TC_EVENT_TYPE_LIST_GENERIC_NAME;
-        this.eventTypeListGridData = [];
-        this.eventTypeOkDisabled = true;
+        this.eventTypeListGridData.set([]);
+        this.eventTypeOkDisabled.set(true);
 
         $('#eventTypeModal').on('shown.bs.modal', function () {
             $(document).off('focusin.modal');
@@ -87,8 +89,8 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
     }
 
     ngAfterViewInit(): void {
-        this.eventTypeListGridHelper = new GridHelper(this.angularDataService, this.eventTypeListGridContainer, this.eventTypeListGenericName, this.eventTypeListGrid.getGridInstance());
-        this.eventTypeListGridConfig = this.getEventTypeListGridConfig();
+        this.eventTypeListGridHelper = new GridHelper(this.angularDataService, this.eventTypeListGridContainer, this.eventTypeListGenericName, this.eventTypeListGrid().getGridInstance());
+        this.eventTypeListGridConfig.set(this.getEventTypeListGridConfig());
         this.reloadGrid();
     }
 
@@ -96,18 +98,18 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
         if (this.domain.manageIndenturedSelectedRow.partNumber &&
                 this.domain.manageIndenturedSelectedRow.serialNumber &&
                 this.domain.manageIndenturedSelectedRow.businessUnit) {
-            this.selectedRow = this.convertRow(this.domain.manageIndenturedSelectedRow);
-            this.showGrid = true;
+            this.selectedRow.set(this.convertRow(this.domain.manageIndenturedSelectedRow));
+            this.showGrid.set(true);
             // may need to add Lazyloader for log-events-log-events
-            this.logEventsDomain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED, this.selectedRow);
+            this.logEventsDomain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED, this.selectedRow());
         } else {
-            this.selectedRow = {
+            this.selectedRow.set({
                 "partNumber":   null,
                 "serialNumber": null,
                 "workOrder":    null,
                 "businessUnit": null
-            };
-            this.showGrid = false;
+            });
+            this.showGrid.set(false);
         }
     }
 
@@ -135,7 +137,7 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
                 //     "logEvent": logEvent,
                 //     "event":    data.eventAudit
                 // });
-                this.logEventsViewModal.openViewLogEvent({
+                this.logEventsViewModal().openViewLogEvent({
                     "logEvent": logEvent,
                     "event":    data.eventAudit
                 }, false);
@@ -155,26 +157,26 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
-                this.eventTypeListGridData = data.eventList;
-                this.eventTypeOkDisabled = true;
-                this.eventTypeListGrid.getGridInstance().selectRows([], false);
+                this.eventTypeListGridData.set(data.eventList);
+                this.eventTypeOkDisabled.set(true);
+                this.eventTypeListGrid().getGridInstance().selectRows([], false);
                 showModal('#eventTypeModal');
             }
         });
     }
 
     selectEventType(): void {
-        let rows: SnEvent[] = this.eventTypeListGrid.getGridInstance().getSelectedRowKeys();
+        let rows: SnEvent[] = this.eventTypeListGrid().getGridInstance().getSelectedRowKeys();
         if (rows?.length > 0) {
             let arg: any = {
                 "event":        rows[0],
-                "partNumber":   this.selectedRow.partNumber,
-                "serialNumber": this.selectedRow.serialNumber,
-                "workOrder":    this.selectedRow.workOrder
+                "partNumber":   this.selectedRow().partNumber,
+                "serialNumber": this.selectedRow().serialNumber,
+                "workOrder":    this.selectedRow().workOrder
             }
             // There is no subscribed event in LogEventsViewEventComponent
             // this.domain.dispatchEvent('OPEN_NEW_LOG_EVENT', arg);
-            this.logEventsViewModal.openViewLogEvent(arg, true);
+            this.logEventsViewModal().openViewLogEvent(arg, true);
         }
     }
 
@@ -184,7 +186,7 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
         let superOnContentReady: any = gridConfig.onContentReady;
         gridConfig.onContentReady = (e: ContentReadyEvent<SnEvent, SnEvent>) => {
             superOnContentReady(e);
-            if (lodash.size(this.eventTypeListGridData)) {
+            if (lodash.size(this.eventTypeListGridData())) {
                 let selectedKeys: SnEvent[] = e.component.getSelectedRowKeys();
                 if (lodash.size(selectedKeys) == 0) {
                     e.component.selectRowsByIndexes([0]);
@@ -192,7 +194,7 @@ export class TcManageIndentureEventHistoryComponent extends TcManageIndentureCom
             }
         };
         gridConfig.onSelectionChanged = (e: SelectionChangedEvent<SnEvent, SnEvent>) => {
-            this.eventTypeOkDisabled = e.selectedRowsData.length == 0;
+            this.eventTypeOkDisabled.set(e.selectedRowsData.length == 0);
         };
         gridConfig.onRowClick = (e: RowClickEvent<SnEvent, SnEvent>) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {

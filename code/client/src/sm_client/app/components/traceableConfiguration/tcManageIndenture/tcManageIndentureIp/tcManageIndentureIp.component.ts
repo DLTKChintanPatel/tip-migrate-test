@@ -1,6 +1,6 @@
 
 'use strict';
-import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit, ChangeDetectionStrategy, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -22,18 +22,20 @@ import {IPInspectRecord} from "src/sm_client/app/common/dataservice/dto/iPInspec
         CommonModule,
         GridComponent,
         FormsModule
-    ],})
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
 
 export class TcManageIndentureIpComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureIpService : TcManageIndentureIpService;
     domain : TraceableConfigurationDomain;
     gridContainer: string;
     gridGenericName: string;
-    gridConfig: TipGridConfig<IPInspectRecord>;
+    gridConfig = signal<TipGridConfig<IPInspectRecord> | null>(null);
     gridHelper: GridHelper;
-    traceableConfigIpList: IPInspectRecord[];
+    traceableConfigIpList = signal<IPInspectRecord[]>([]);
 
-    @ViewChild(GridComponent) dataGrid: GridComponent;
+    dataGrid = viewChild.required<GridComponent>(GridComponent);
 
     constructor(tcManageIndentureIpService : TcManageIndentureIpService,
                 traceableConfigurationDomain : TraceableConfigurationDomain,tipSharedService: TipSharedService, protected router: Router) {
@@ -46,16 +48,16 @@ export class TcManageIndentureIpComponent extends TcManageIndentureCommmonContro
 
     ngOnInit(): void {
         super.onInit();
-        this.traceableConfigIpList = [];
+        this.traceableConfigIpList.set([]);
 
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.TC_MI_IP_LIST_GRID_CONTAINER;
         this.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.TC_MI_IP_LIST_GENERIC_NAME;
 
         if (this.domain.manageIndenturedListsData) {
-            this.traceableConfigIpList = this.domain.manageIndenturedListsData.ipList;
+            this.traceableConfigIpList.set(this.domain.manageIndenturedListsData.ipList);
         }
         this.subscribeToEventQueueService(this.domain, "tcManageIndentureRowChange", () => {
-            this.traceableConfigIpList = this.domain.manageIndenturedListsData.ipList;
+            this.traceableConfigIpList.set(this.domain.manageIndenturedListsData.ipList);
         });
     }
 
@@ -64,8 +66,8 @@ export class TcManageIndentureIpComponent extends TcManageIndentureCommmonContro
     }
 
     ngAfterViewInit() {
-        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
-        this.gridConfig = this.getIpListGridConfig();
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid().getGridInstance());
+        this.gridConfig.set(this.getIpListGridConfig());
     }
 
     getIpListGridConfig () : TipGridConfig<IPInspectRecord>{

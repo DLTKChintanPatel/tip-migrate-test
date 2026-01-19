@@ -2295,7 +2295,10 @@ export class TcDetailService {
 
         let shouldContinue = await this.checkSnCharsAndDuplicates(e, thisScope);
         if (!shouldContinue) {
-            this.cancelRowUpdating(e, d, thisScope.tcLowerLevelGrid);
+            const grid = (thisScope.tcLowerLevelGrid as any)();
+            if (grid) {
+                this.cancelRowUpdating(e, d, grid);
+            }
             return;
         }
 
@@ -2315,7 +2318,10 @@ export class TcDetailService {
             this.clearLowerLevelValidationFields(e.newData as TcLowerLevel, thisScope);
             d.resolve();
         } else {
-            this.cancelRowUpdating(e, d, thisScope.tcLowerLevelGrid);
+            const grid = (thisScope.tcLowerLevelGrid as any)();
+            if (grid) {
+                this.cancelRowUpdating(e, d, grid);
+            }
         }
     }
 
@@ -2491,7 +2497,10 @@ export class TcDetailService {
     }
 
     async handleInValidSnPnCombination(rowKey: number, thisScope: TcComponent): Promise<boolean> {
-        this.addClassToGridCells(thisScope.tcLowerLevelGrid, rowKey, ["llSerialNumber", "llPartNumber"], "tip-red-background");
+        const grid = (thisScope.tcLowerLevelGrid as any)();
+        if (grid) {
+            this.addClassToGridCells(grid, rowKey, ["llSerialNumber", "llPartNumber"], "tip-red-background");
+        }
         let message = thisScope.getVariMessage('THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_NOT_ON_FILE') + " \n";
         await thisScope.showMessageBox(message, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
         this.focusId = "llSerialNumber";
@@ -2507,7 +2516,10 @@ export class TcDetailService {
         }
         invalidFields = invalidFields.slice(2);
         thisScope.warningMessage = thisScope.getVariMessage('FOLLOWING_FIELDS_ARE_INVALID') + invalidFields;
-        this.showFailedCellRed(invalidFieldsArray, rowKey, thisScope.tcLowerLevelGrid);
+        const grid = (thisScope.tcLowerLevelGrid as any)();
+        if (grid) {
+            this.showFailedCellRed(invalidFieldsArray, rowKey, grid);
+        }
         await thisScope.showMessageBox(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK);
         this.focusId = this.dataFieldMap[invalidFieldsArray[0]];
         return false;
@@ -2537,7 +2549,10 @@ export class TcDetailService {
             this.appendToWarningMessageYesNo(thisScope, 'FOLLOWING_FIELDS_ARE_NOT_FOUND');
             this.focusId = this.focusId ?? this.dataFieldMap[notFoundFieldsArray[0]];
             thisScope.warningMessageYesNo = thisScope.warningMessageYesNo.replace('%1%', notFoundFields);
-            this.showFailedCellYellow(notFoundFieldsArray, rowKey, thisScope.tcLowerLevelGrid);
+            const grid = (thisScope.tcLowerLevelGrid as any)();
+            if (grid) {
+                this.showFailedCellYellow(notFoundFieldsArray, rowKey, grid);
+            }
         } else {
             thisScope.warningMessageYesNo += '\n' + thisScope.getVariMessage('DO_YOU_WISH_TO_CONTINUE');
         }
@@ -2712,7 +2727,10 @@ export class TcDetailService {
             thisScope.warningMessage += '    - ' + item + '\n';
         }
         thisScope.showMessageBox(thisScope.warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            thisScope.tcLowerLevelGrid?.setFocusAndEditCell(cellToFocus.left, cellToFocus.right);
+            const grid = (thisScope.tcLowerLevelGrid as any)();
+            if (grid) {
+                grid.setFocusAndEditCell(cellToFocus.left, cellToFocus.right);
+            }
         });
         return false;
     }
@@ -2742,7 +2760,10 @@ export class TcDetailService {
         let warningMessage = thisScope.getVariMessage('DESIGN_AND_BUILD_REV_MISMATCH');
         warningMessage = warningMessage.replace('%1%', partNumberList.toString());
         thisScope.showMessageBox(warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK).then(()=> {
-            thisScope.tcLowerLevelGrid?.getGridInstance().selectRows([firstFailedRowKey], false);
+            const grid = (thisScope.tcLowerLevelGrid as any)();
+            if (grid) {
+                grid.getGridInstance().selectRows([firstFailedRowKey], false);
+            }
         });
         return false;
     }
@@ -2766,7 +2787,10 @@ export class TcDetailService {
             let warningMessage = thisScope.getVariMessage('TC_SOFTWARE_NAME_AND_VERSION_REQUIRED');
             warningMessage = warningMessage.replace('%1%', partNumberList.toString());
             thisScope.showMessageBox(warningMessage, thisScope.enums.MESSAGE_DIALOG_BOX.OK).then(()=> {
-                thisScope.tcLowerLevelGrid?.getGridInstance().selectRows([firstFailedRowKey], false);
+                const grid = (thisScope.tcLowerLevelGrid as any)();
+                if (grid) {
+                    grid.getGridInstance().selectRows([firstFailedRowKey], false);
+                }
             });
             return false;
     }
@@ -2813,7 +2837,10 @@ export class TcDetailService {
 
     editReceiverNumber(thisScope: TcComponent): void {
         thisScope.evaluatedLowerRecord.receiverNumber = thisScope.oldTcLowerLevel.receiverNumber;
-        thisScope.tcLowerLevelGrid.setFocusAndEditCell(thisScope.evaluatedLowerRecord.id, "receiverNumber");
+        const grid = (thisScope.tcLowerLevelGrid as any)();
+        if (grid) {
+            grid.setFocusAndEditCell(thisScope.evaluatedLowerRecord.id, "receiverNumber");
+        }
         this.rejectRowUpdatingFunc();
     }
 
