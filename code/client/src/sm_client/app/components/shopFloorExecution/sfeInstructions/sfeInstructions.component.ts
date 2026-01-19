@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, signal, viewChild, viewChildren, ChangeDetectionStrategy } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -57,7 +57,8 @@ import { TipQaUiElement } from "src/sm_client/app/components/tipBasicComponents/
         FormsModule,
         SpecInstComponent,
         TipZoomZoomImageComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SfeInstructionsComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 
@@ -71,13 +72,13 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     sfeTimeLapseInfoGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     materialExpirViewOverrideGridConfig: TipGridConfig<DataSegmentSupOverride | MaterialExpirSupOverride>;
     elementIdToCustomInstElemMap: Map<string, SfeTipQaUiElement[]>;
-    operationCode: string;
-    description: string;
-    stepCode: number;
-    subStepCode: number;
-    mfgComplete: number;
-    acceptedQty: number;
-    ncrQty: number;
+    operationCode = signal<string>('');
+    description = signal<string>('');
+    stepCode = signal<number>(0);
+    subStepCode = signal<number>(0);
+    mfgComplete = signal<number>(0);
+    acceptedQty = signal<number>(0);
+    ncrQty = signal<number>(0);
     retrievalMethods: {
         Method: string
     }[];
@@ -87,15 +88,14 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
 
     fillElements: any;
     fillElementsCounter: number;
-    stepQty: number;
+    stepQty = signal<number>(0);
 
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
-    @ViewChild("instructionAttachment") instructionAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild(TipZoomZoomImageComponent)  instructionImageComponent: TipZoomZoomImageComponent;
-    @ViewChild("dataSegmentSupOverrideGrid") dataSegmentSupOverrideDataGrid: GridComponent;
-    @ViewChild("viewOverrideAttachment") viewOverrideAttahmentComponent: GridComponent;
-
-    @ViewChild("specInstDisplayForSfeInt") specInstDisplayComponent: SpecInstComponent;
+    elementComponentList = viewChildren<TipQaUiComponent>(TipQaUiComponent);
+    instructionAttachmentComponent = viewChild<TipAttachmentBarComponent>('instructionAttachment');
+    instructionImageComponent = viewChild<TipZoomZoomImageComponent>(TipZoomZoomImageComponent);
+    dataSegmentSupOverrideDataGrid = viewChild<GridComponent>('dataSegmentSupOverrideGrid');
+    viewOverrideAttahmentComponent = viewChild<GridComponent>('viewOverrideAttachment');
+    specInstDisplayComponent = viewChild<SpecInstComponent>('specInstDisplayForSfeInt');
 
     constructor(public sfeInstructionsService: SfeInstructionsService, public domain: ShopFloorExecutionDomain, public shopFloorExecutionService: ShopFloorExecutionService, public tipSharedService: TipSharedService, router: Router) {
             super("sfeInstructions", domain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService, router);
@@ -172,8 +172,11 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
 
     ngAfterViewInit(): void {
         this.initAttach();
-        this.dataSegmentSupOverrideGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.dataSegmentSupOverrideViewOverrideGridContainer, this.dataSegmentSupOverrideGridGenericName,
-            this.dataSegmentSupOverrideDataGrid.getGridInstance());
+        const dataGrid = this.dataSegmentSupOverrideDataGrid();
+        if (dataGrid) {
+            this.dataSegmentSupOverrideGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.dataSegmentSupOverrideViewOverrideGridContainer, this.dataSegmentSupOverrideGridGenericName,
+                dataGrid.getGridInstance());
+        }
         this.materialExpirViewOverrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this, this.dataSegmentSupOverrideViewOverrideGridContainer);
         this.activate();
         this.initializeCustomDataMeasurementVariables();
@@ -281,7 +284,10 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
 
     setSpecificInstructions(): void {
         //$("#opInstDiv").html("");
-        this.specInstDisplayComponent.clearViewContaienrRef();
+        const specInstDisplay = this.specInstDisplayComponent();
+        if (specInstDisplay) {
+            specInstDisplay.clearViewContaienrRef();
+        }
         // if (document.getElementById('opInstDiv')) {
         //     document.getElementById('opInstDiv').innerHTML = "";
         // }
@@ -335,7 +341,10 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             // div.className = 'col-md-12';
             this.memoText = this.removeDeleteButtonFromSpecInst(this.memoText);
             // div.innerHTML = this.memoText;
-            this.specInstDisplayComponent.clearViewContaienrRef();
+            const specInstDisplay = this.specInstDisplayComponent();
+            if (specInstDisplay) {
+                specInstDisplay.clearViewContaienrRef();
+            }
             // if (document.getElementById('opInstDiv')) {
             //     document.getElementById('opInstDiv').innerHTML = "";
             //     //$("#opInstDiv").html("");
@@ -654,10 +663,12 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 });
             }
             uiLayoutUtils.bindDataSourceToAllUiElements([this.customDataCaptureInstView], this);
-            this.specInstDisplayComponent.buildSpecificInstructionView(this.customDataCaptureInstView, this.memoText);
-
-            this.domain.customDataCalcDataGridsOnInstruction = this.specInstDisplayComponent.getAllCustomDataCalcDataGrids();
-            this.domain.sfeTimeLapseInfoDataGridsOnInstruction = this.specInstDisplayComponent.getAllTimeLapseDataGrids();
+            const specInstDisplay = this.specInstDisplayComponent();
+            if (specInstDisplay) {
+                specInstDisplay.buildSpecificInstructionView(this.customDataCaptureInstView, this.memoText);
+                this.domain.customDataCalcDataGridsOnInstruction = specInstDisplay.getAllCustomDataCalcDataGrids();
+                this.domain.sfeTimeLapseInfoDataGridsOnInstruction = specInstDisplay.getAllTimeLapseDataGrids();
+            }
 
             //Get data grid instances and initialize grid helpers for all the custom data calculation grids
             let customDataCalElements: SfeTipQaUiElement[] = this.customDataCaptureInstView.filter(element => element.elementType == "customDataCalculation");
@@ -906,15 +917,15 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
 
     setInstructionHeader (): void {
         if ( this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord ) {
-            this.operationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
-            this.description = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderDesc;
-            this.stepCode = this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
-            this.subStepCode = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
-            this.mfgComplete = this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg;
-            this.acceptedQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyAccepted;
-            this.ncrQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyNcr;
+            this.operationCode.set(this.domain.currentOperationInfo.woOperationStepRecord.operationCode);
+            this.description.set(this.domain.currentOperationInfo.woOperationStepRecord.stepOrderDesc);
+            this.stepCode.set(this.domain.currentOperationInfo.woOperationStepRecord.stepOrder);
+            this.subStepCode.set(this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub);
+            this.mfgComplete.set(this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg);
+            this.acceptedQty.set(this.domain.currentOperationInfo.woOperationStepRecord.qtyAccepted);
+            this.ncrQty.set(this.domain.currentOperationInfo.woOperationStepRecord.qtyNcr);
             this.domain.scrapQty = this.domain.currentOperationInfo.woOperationStepRecord.qtyScrap;
-            this.stepQty = this.domain.currentOperationInfo.woOperationStepRecord.stepQty;
+            this.stepQty.set(this.domain.currentOperationInfo.woOperationStepRecord.stepQty);
         }
     }
 
@@ -1293,8 +1304,11 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                         this.updateInstView(data.customElementsData, snTransHistSn, this.domain.currentSelectedBatch);
                         //this.updateInstView(this.instructionData.instructionData[this.currentIndex].customElementsData);
                     } else {
-                        this.specInstDisplayComponent.clearViewContaienrRef();
-                        this.specInstDisplayComponent.buildSpecificInstructionView([], this.memoText);
+                        const specInstDisplay = this.specInstDisplayComponent();
+                        if (specInstDisplay) {
+                            specInstDisplay.clearViewContaienrRef();
+                            specInstDisplay.buildSpecificInstructionView([], this.memoText);
+                        }
                     }
                 }
             });
