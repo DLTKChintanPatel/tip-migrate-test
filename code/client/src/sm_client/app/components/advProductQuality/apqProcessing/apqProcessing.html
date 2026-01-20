@@ -13,21 +13,21 @@
             </div>
         </div>
 
-        <tip-admin-ui-drawer 
+        <tip-admin-ui-drawer
             connectWith="#APQProcessingParentId .tipitem"
-            [elementsArray]="adminDrawerView"
+            [elementsArray]="adminDrawerView()"
             [isVisible]="true"
             [lang]="lang()"
             *ngIf="isFromUIConfig && userData.isWebAdmin"
             [sortableOptions]="sortableOptionsAdminDrawer"></tip-admin-ui-drawer>
         <div>
             <tip-ui-sortable
-                connectWith="#APQProcessingParentId .tipitem" 
+                connectWith="#APQProcessingParentId .tipitem"
                 className="row tipitem margin-betn-divs"
                 [(list)]="standardView"
                 [options]="sortableOptionsStandardView"
-                *ngIf="isFromUIConfig || (standardView && standardView.length > 0)">
-                <div *ngFor="let element of standardView"
+                *ngIf="isFromUIConfig || (standardView() && standardView().length > 0)">
+                <div *ngFor="let element of standardView()"
                     class="tip-ui-sortable-item"
                     [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                     <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
@@ -35,12 +35,12 @@
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
             <tip-ui-sortable
-                connectWith="#APQProcessingParentId .tipitem" 
+                connectWith="#APQProcessingParentId .tipitem"
                 className="row tipitem margin-betn-divs"
                 [(list)]="riskAssessmentView"
                 [options]="sortableOptionsRiskAssessmentView"
-                *ngIf="isFromUIConfig || (riskAssessmentView && riskAssessmentView.length > 0)">
-                <div *ngFor="let element of riskAssessmentView"
+                *ngIf="isFromUIConfig || (riskAssessmentView() && riskAssessmentView().length > 0)">
+                <div *ngFor="let element of riskAssessmentView()"
                     class="tip-ui-sortable-item"
                     [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
                     <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>

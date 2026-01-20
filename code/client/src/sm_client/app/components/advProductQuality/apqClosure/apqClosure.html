@@ -10,9 +10,9 @@
             </div>
         </div>
 
-        <tip-admin-ui-drawer 
+        <tip-admin-ui-drawer
             connectWith="#APQClosureParentId .tipitem"
-            [elementsArray]="adminDrawerView"
+            [elementsArray]="adminDrawerView()"
             [isVisible]="true"
             [lang]="lang()"
             *ngIf="isFromUIConfig && userData.isWebAdmin"
@@ -20,12 +20,12 @@
         </tip-admin-ui-drawer>
         <div>
             <tip-ui-sortable
-                connectWith="#APQClosureParentId .tipitem" 
+                connectWith="#APQClosureParentId .tipitem"
                 className="row tipitem margin-betn-divs"
                 [(list)]="generalView"
                 [options]="sortableOptionsGeneralView"
-                *ngIf="isFromUIConfig || (generalView && generalView.length > 0)">
-                <div *ngFor="let element of generalView"
+                *ngIf="isFromUIConfig || (generalView() && generalView().length > 0)">
+                <div *ngFor="let element of generalView()"
                     class="tip-ui-sortable-item {{element.width}}"
                     [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}" >
                     <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
