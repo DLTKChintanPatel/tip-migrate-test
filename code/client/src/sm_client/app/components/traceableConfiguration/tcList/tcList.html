@@ -1,41 +1,47 @@
 <!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 10px">
     <div id="" class="white-bk">
-        <div class="pull-right" *ngIf="!massDataEntry">
-            <button id='tcListButton1' class="btn btn-primary" [disabled]="disableMassCompletion() || isScreenViewOnly()"
-                (click)="massCompletionClicked()">
-                {{ lang().MASS_COMPLETION }}
-            </button>
-            <button id='tcListButton2' class="btn btn-default btn-sm" (click)="firstRecord()" [disabled]="!allowPrev()">
-                <span class="glyphicon glyphicon-step-backward "></span>
-            </button>
-            <button id='tcListButton3' class="btn btn-default btn-sm" (click)="prevRecord()" [disabled]="!allowPrev()">
-                <span class="glyphicon glyphicon-backward "></span>
-            </button>
-            <button id='tcListButton4' class="btn btn-default btn-sm" (click)="nextRecord()" [disabled]="!allowNext()">
-                <span class="glyphicon glyphicon-forward "></span>
-            </button>
-            <button id='tcListButton5' class="btn btn-default btn-sm" (click)="lastRecord()" [disabled]="!allowNext()">
-                <span class="glyphicon glyphicon-step-forward "></span>
-            </button>
-            <button id='tcListButton6' class="btn" title="Report" [disabled]="!allowPrintReport()"
-                (click)="openReportModal()">
-                <i class="glyphicon glyphicon-download-alt noMargin"></i>
-            </button>
-            <button id='tcListButton17' class="btn btn-default btn-sm" type="button" name="button" (click)="onDoneClick()" *ngIf="canClickDone()">{{lang().DONE}}</button>
-        </div>
+        @if (!massDataEntry) {
+            <div class="pull-right">
+                <button id='tcListButton1' class="btn btn-primary" [disabled]="disableMassCompletion() || isScreenViewOnly()"
+                    (click)="massCompletionClicked()">
+                    {{ lang().MASS_COMPLETION }}
+                </button>
+                <button id='tcListButton2' class="btn btn-default btn-sm" (click)="firstRecord()" [disabled]="!allowPrev()">
+                    <span class="glyphicon glyphicon-step-backward "></span>
+                </button>
+                <button id='tcListButton3' class="btn btn-default btn-sm" (click)="prevRecord()" [disabled]="!allowPrev()">
+                    <span class="glyphicon glyphicon-backward "></span>
+                </button>
+                <button id='tcListButton4' class="btn btn-default btn-sm" (click)="nextRecord()" [disabled]="!allowNext()">
+                    <span class="glyphicon glyphicon-forward "></span>
+                </button>
+                <button id='tcListButton5' class="btn btn-default btn-sm" (click)="lastRecord()" [disabled]="!allowNext()">
+                    <span class="glyphicon glyphicon-step-forward "></span>
+                </button>
+                <button id='tcListButton6' class="btn" title="Report" [disabled]="!allowPrintReport()"
+                    (click)="openReportModal()">
+                    <i class="glyphicon glyphicon-download-alt noMargin"></i>
+                </button>
+                @if (canClickDone()) {
+                    <button id='tcListButton17' class="btn btn-default btn-sm" type="button" name="button" (click)="onDoneClick()">{{lang().DONE}}</button>
+                }
+            </div>
+        }
     </div>
-    <div id="" class="white-bk" *ngIf="!domain.externalDomain">
-        <div id="QueryParentId" class="white-bk">
-            <tip-query-builder 
-                [queryBuilderConfig]="queryArg" 
-                [lang]='lang()'
-                [quickFindQuery]='domain.qfQuery'
-                (query)="queryData($event)"
-                ></tip-query-builder>
+    @if (!domain.externalDomain) {
+        <div id="" class="white-bk">
+            <div id="QueryParentId" class="white-bk">
+                <tip-query-builder
+                    [queryBuilderConfig]="queryArg"
+                    [lang]='lang()'
+                    [quickFindQuery]='domain.qfQuery'
+                    (query)="queryData($event)"
+                    ></tip-query-builder>
+            </div>
+            <div style="clear: both;"></div>
         </div>
-        <div style="clear: both;"></div>
-    </div>
+    }
     <div id="" class="white-bk">
         <label style="font-size:1.3em;">{{lang().TRACEABLE_CONFIGURATION}}</label>
         <tip-grid
@@ -221,7 +227,9 @@
                             </div>
                             <div class="col-sm-6">
                                 <select id='tcListDropdown1' [disabled]="reportTypeDisable" class="form-control" [(ngModel)]="processReport.reportSetupType" >
-                                    <option *ngFor="let x of domain.reportTypeList" [value]="x">{{x}}</option>
+                                    @for (x of domain.reportTypeList; track x) {
+                                        <option [value]="x">{{x}}</option>
+                                    }
                                 </select>
                             </div>
                         </div>
@@ -243,7 +251,9 @@
                                 <input id='tcList9' class="no-padding form-control input-sm uppercase" type="text" [(ngModel)]="processReport.partNumber" list="partNumberMRUList"
                                     [disabled]="">
                                 <datalist id="partNumberMRUList">
-                                    <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                    @for (partNumberMRUData of partNumberMRUValues; track partNumberMRUData) {
+                                        <option value="{{partNumberMRUData}}"></option>
+                                    }
                                 </datalist>
                                 <span (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -431,8 +441,12 @@
     </div>
 </div>
 
-<tip-part-number-find-form [lang]="lang()" *ngIf="domain.partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<tip-asset-number-find-form [lang]="lang()" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+@if (domain.partNumberFindForm.componentLoaded) {
+    <tip-part-number-find-form [lang]="lang()" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+}
+@if (assetNumberFindForm.componentLoaded) {
+    <tip-asset-number-find-form [lang]="lang()" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+}
 <ng-template #partNumberViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}

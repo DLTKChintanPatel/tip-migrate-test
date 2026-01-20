@@ -30,8 +30,12 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <!-- <tcmanageindenturelogevents *ngIf="showGrid()"/> -->
-                    <log-events-log-event *ngIf="showGrid()"></log-events-log-event>
+                    <!-- @if (showGrid()) {
+                        <tcmanageindenturelogevents/>
+                    } -->
+                    @if (showGrid()) {
+                        <log-events-log-event></log-events-log-event>
+                    }
                 </div>
             </div>
         </div>

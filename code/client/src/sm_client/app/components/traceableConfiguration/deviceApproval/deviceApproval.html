@@ -34,7 +34,9 @@
                 <label for="txtPartNum" class='input-sm'>{{ lang().PART_NUMBER }}:</label>
                 <input type="text" list="partNumberMRUList" [value]="selectedUpperLevel().ulPartNumber"  class="form-control input-sm  input-xs" id="txtPartNum" readonly name="txtPartNum" name="txtPartNum" autocomplete="off">
                 <datalist id="partNumberMRUList">
-                    <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
+                    @for (partNumberMRUData of partNumberMRUValues; track partNumberMRUData) {
+                        <option value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
+                    }
                 </datalist>
             </div>
         </div>
@@ -134,8 +136,9 @@
 </div>
 
 <!-- Item Master Control Modal -->
-<tip-item-master-control-find-form [lang]="lang()" [loginId]="userData.loginId" [businessUnit]="userData.businessUnit" 
-*ngIf="itemMasterControlForm.componentLoaded" ></tip-item-master-control-find-form>
+@if (itemMasterControlForm.componentLoaded) {
+    <tip-item-master-control-find-form [lang]="lang()" [loginId]="userData.loginId" [businessUnit]="userData.businessUnit"></tip-item-master-control-find-form>
+}
 
 <!-- Upper Level History Modal -->
 <div class="modal " id="upperLevelHistoryModal" tabindex="-1" role="dialog" data-backdrop="static" >
