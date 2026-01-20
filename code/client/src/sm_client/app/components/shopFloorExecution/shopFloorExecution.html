@@ -8,7 +8,7 @@
                     <div>
                         <div class="col-sm-2" style="background-color:red">
                             <label (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:0')" >{{lang().WORK_ORDER}} :</label>
-                            <span>{{woNumber}}</span>
+                            <span>{{woNumber()}}</span>
                         </div>
                     </div>
                 }
@@ -16,27 +16,27 @@
                     <div>
                         <div class="col-sm-2">
                             <label (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:1')" >{{lang().WORK_ORDER}} :</label>
-                            <span [ngClass]="domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' ? 'sfe-change-event-wo' : ''">{{woNumber}}</span>
+                            <span [ngClass]="domain.selectedWorkOrderData.planApprovalStatus != 'APPROVED' ? 'sfe-change-event-wo' : ''">{{woNumber()}}</span>
                         </div>
                     </div>
                 }
 
                 <div class="col-sm-2">
                     <label (focus)="helpModalListener(lang().ORDER_QUANTITY, 'Order_Quantity', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:2')" >{{lang().ORDER_QUANTITY }} :</label>
-                    <span>{{orderQty}}</span>
+                    <span>{{orderQty()}}</span>
                     <div class="hidden-xs" style="display: inline-block;">
                         <a class="open-detail" data-toggle="collapse" data-target=".header-menu">
                             <i class="glyphicon glyphicon-th-list"></i>
                         </a>
                     </div>
                 </div>
-                <div class="col-sm-2" [ngClass]="{'tip-red-background': partIsOnHold}">
+                <div class="col-sm-2" [ngClass]="{'tip-red-background': partIsOnHold()}">
                     <label (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:3')" >{{lang().PART_NUMBER}} :</label>
-                    @if (partIsOnHold) {
-                        <span>{{partNumber}} : {{lang().PART_ON_HOLD}}</span>
+                    @if (partIsOnHold()) {
+                        <span>{{partNumber()}} : {{lang().PART_ON_HOLD}}</span>
                     }
-                    @if (!partIsOnHold) {
-                        <span>{{partNumber}}</span>
+                    @if (!partIsOnHold()) {
+                        <span>{{partNumber()}}</span>
                     }
                 </div>
                 <div class="col-sm-4">
@@ -52,7 +52,7 @@
                             </select>
                         </div>
                         <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5" style="margin-left: 0;margin-right: -10px">
-                            <input id="qeInput" type="text" [(ngModel)]="QEValue" class="form-control" list="mruList" style="text-transform:uppercase" (keydown.enter)="qeQueryBegin()" (keydown.tab)="qeQueryBegin()" autofocus name="qeInput" autocomplete="off"/>
+                            <input id="qeInput" type="text" [ngModel]="QEValue()" (ngModelChange)="QEValue.set($event)" class="form-control" list="mruList" style="text-transform:uppercase" (keydown.enter)="qeQueryBegin()" (keydown.tab)="qeQueryBegin()" autofocus name="qeInput" autocomplete="off"/>
                             <datalist id="mruList">
                                 @for (mruData of mruValues; track mruData) {
                                     <option value="{{mruData}}"></option>
@@ -60,7 +60,7 @@
                             </datalist>
                         </div>
                         <div class="col-xs-1 col-sm-1 col-lg-1 col-md-1" style="margin-left: -20px">
-                            @if (allowQEFind) {
+                            @if (allowQEFind()) {
                                 <button id='shopFloorExecutionButton1' class="btn btn-md btn-default " attr.title="{{lang().QUERY}}" (click)="openQEFind()"> <span class=""><i class="fa fa-ellipsis-v"></i></span></button>
                             }
                         </div>
@@ -91,7 +91,7 @@
             <div class="col-sm-1">
                 <div id="sfHeaderImageDiv" style='height: 72px; width: 100%;'>
                     <div style='display:inline-block;width:100%; height:inherit' >
-                        <img src="data:image/*;base64,{{sfHeaderAttachImage}}" id="sfHeaderAttachImageId" style="height:inherit;display: block; margin-left: auto;margin-right: auto;" />
+                        <img src="data:image/*;base64,{{sfHeaderAttachImage()}}" id="sfHeaderAttachImageId" style="height:inherit;display: block; margin-left: auto;margin-right: auto;" />
                     </div>
                 </div>
             </div>
@@ -99,7 +99,8 @@
         @if (domain.selectedWorkOrderData.shopFloorHeaderEnable === 'T') {
             <div class="col-sm-11">
                 <dx-html-editor id='shopFloorExecutionHTMLEditor1' #sfHeaderTextId
-                    [(value)]="sfHeaderText"
+                    [value]="sfHeaderText()"
+                    (valueChange)="sfHeaderText.set($event)"
                     [readOnly]="true"
                     [disabled]="false"
                 ></dx-html-editor>
@@ -168,43 +169,43 @@
             <div class="col-sm-9">
                 <div class="row">
                     <p class="col-sm-4">{{lang().DATE_ADDED_TO_SYSTEM}}:
-                        <span class="blue-text">{{dateInSystem}}</span>
+                        <span class="blue-text">{{dateInSystem()}}</span>
                     </p>
                     <p class="col-sm-4">{{lang().ROUTING_NUMBER}}:
                         <span class="blue-text">{{routeNumber}}</span>
                     </p>
                     <p class="col-sm-4">{{lang().PLAN_NUMBER}}:
-                        <span class="blue-text">{{planNumber}}</span>
+                        <span class="blue-text">{{planNumber()}}</span>
                     </p>
                 </div>
                 <div class="row">
                     <p class="col-sm-4">{{lang().DATE_RELEASED}}:
-                        <span class="blue-text">{{dateReleased}}</span>
+                        <span class="blue-text">{{dateReleased()}}</span>
                     </p>
                     <p class="col-sm-4">{{lang().ROUTE_CODE}}:
-                        <span class="blue-text">{{routeCode}}</span>
+                        <span class="blue-text">{{routeCode()}}</span>
                     </p>
                     <p class="col-sm-4">{{lang().PLAN_REVISION}}:
-                        <span class="blue-text">{{planRevision}}</span>
+                        <span class="blue-text">{{planRevision()}}</span>
                     </p>
                 </div>
                 <div class="row">
                     <p class="col-sm-4">{{lang().DATE_COMPLETE_SCHED}}:
-                        <span class="blue-text">{{dateCompletionScheduled}}</span>
+                        <span class="blue-text">{{dateCompletionScheduled()}}</span>
                     </p>
                     <p class="col-sm-4">{{lang().AUDIT_TRAIL_REVISION}}:
-                        <span class="blue-text">{{auditTrailRevision}}</span>
+                        <span class="blue-text">{{auditTrailRevision()}}</span>
                     </p>
                     <p class="col-sm-4">{{lang().HIGHEST_CHANGE_EVENT}}:
-                        <span class="blue-text">{{highestChangeEvent}}</span>
+                        <span class="blue-text">{{highestChangeEvent()}}</span>
                     </p>
                 </div>
                 <div class="row">
                     <p class="col-sm-4">{{lang().PART_REVISION}}:
-                        <span class="blue-text">{{partRevision}}</span>
+                        <span class="blue-text">{{partRevision()}}</span>
                     </p>
                     <p class="col-sm-4">{{lang().ALTERNATE}}:
-                        <span class="blue-text">{{alternate}}</span>
+                        <span class="blue-text">{{alternate()}}</span>
                     </p>
                     <p class="col-sm-4">{{lang().WORK_ORDER_STATUS}}:
                         <span class="blue-text">{{workOrderStatus}}</span>
@@ -212,11 +213,11 @@
                 </div>
                 <div class="row">
                     <p class="col-sm-4">{{lang().PART_NUM_DESC}}:
-                        <span class="blue-text">{{partNumberDesc}}</span>
+                        <span class="blue-text">{{partNumberDesc()}}</span>
                     </p>
                     <!-- TFS-2434522 / TFS-2506384: Changed from mrpRevision to routingRevision -->
                     <p class="col-sm-4">{{lang().ROUTING_REVISION}}:
-                        <span class="blue-text">{{routingRevision}}</span>
+                        <span class="blue-text">{{routingRevision()}}</span>
                     </p>
                 </div>
             </div>
@@ -267,7 +268,7 @@
                         {{lang().SFE_OPERATION_NOTES}}
                     </a>
             </li> -->
-            @if (domain.currentOperationInfo?.woOperationStepRecord?.launchExternalType === 'S' && sfeTestAccess) {
+            @if (domain.currentOperationInfo?.woOperationStepRecord?.launchExternalType === 'S' && sfeTestAccess()) {
                 <li id="sfeTestInspect" role="presentation" routerLinkActive="active" style="max-width:19em">
                     <span [routerLink]="['/app/shopfloorexecution/sfetestinspect']" style="display: none"></span>
                     <a id="testInspect" attr.title="{{lang().SFE_TEST_INSPECTION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/shopfloorexecution/sfetestinspect/sfetestinspectlist']"
@@ -276,7 +277,7 @@
                         </a>
                 </li>
             }
-            @if (domain.currentOperationInfo?.woOperationStepRecord?.launchExternalType === 'I' && sfeIPAccess) {
+            @if (domain.currentOperationInfo?.woOperationStepRecord?.launchExternalType === 'I' && sfeIPAccess()) {
                 <li id="sfeIPInspect" role="presentation" routerLinkActive="active" style="max-width:19em">
                     <span [routerLink]="['/app/shopfloorexecution/sfeipinspect']" style="display: none"></span>
                     <a id="ipInspect" attr.title="{{lang().SFE_IP_INSPECTION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/shopfloorexecution/sfeipinspect/sfeipinspectlist']"
@@ -285,7 +286,7 @@
                         </a>
                 </li>
             }
-            @if (sfeNCAccess && sfePwadmin?.allowViewNonconformTab === 'T') {
+            @if (sfeNCAccess() && sfePwadmin?.allowViewNonconformTab === 'T') {
                 <li id="sfeNonconformance" role="presentation" routerLinkActive="active" style="max-width:19em">
                     <span [routerLink]="['/app/shopfloorexecution/sfenonconformance']" style="display: none"></span>
                     <a id="sfe_nonconformance" attr.title="{{lang().NONCONFORMANCE}}" class="inner_tab wrap-lablel" [routerLink]="['/app/shopfloorexecution/sfenonconformance/sfenclist']"
@@ -309,7 +310,7 @@
                         </a>
                 </li>
             }
-            @if (domain.currentOperationInfo?.woOperationStepRecord != undefined && domain.currentOperationInfo?.woOperationStepRecord?.workOrder != undefined && snTcAccess) {
+            @if (domain.currentOperationInfo?.woOperationStepRecord != undefined && domain.currentOperationInfo?.woOperationStepRecord?.workOrder != undefined && snTcAccess()) {
                 <li id="sfeTraceableConfig" role="presentation" routerLinkActive="active" style="max-width:12em">
                     <span [routerLink]="['/app/shopfloorexecution/sfetraceableconfiguration']" style="display: none"></span>
                     <a id="traceableConfig" (click)="navigateToSfeTcListWithState()" attr.title="{{lang().CONFIGURATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/shopfloorexecution/sfetraceableconfiguration/sfetclist']"
@@ -426,13 +427,13 @@
                     @if (expirationWarningFromMaterialAllocationLoad) {
                         <h5 class="modal-title">{{lang().EXPIRED_MATERIAL_AUTHORIZATION_OVERRIDE}}</h5>
                     }
-                    @if (!expirationWarningFromMaterialAllocationLoad && !overConsumptionAuthorizationFromTransactionModal) {
+                    @if (!expirationWarningFromMaterialAllocationLoad && !overConsumptionAuthorizationFromTransactionModal()) {
                         <h5 class="modal-title">{{lang().SUPERVISOR_SKILL_LEVEL_OVERRIDE}}</h5>
                     }
-                    @if (overConsumptionAuthorizationFromTransactionModal) {
+                    @if (overConsumptionAuthorizationFromTransactionModal()) {
                         <h5 class="modal-title">{{lang().OVER_CONSUMPTION_AUTHORIZATION_REQUIRED}}</h5>
                     }
-                    @if (overConsumptionAuthorizationFromTransactionModal && showDetailsForQty) {
+                    @if (overConsumptionAuthorizationFromTransactionModal() && showDetailsForQty()) {
                         <div><span>{{overConsumptionWarningDetail}}</span></div>
                     }
                 </div>
@@ -1095,10 +1096,10 @@
                                 <button id='shopFloorExecutionButton60' class="btn btn-md btn-sm btn-primary" [hidden]="!showPieceDataHistory" (click)="showCurrentPieceLevelData()">{{ lang().SHOW_CURRENT }}</button>
                             </div>
                             <div class="pull-right" style="display:inline-block; margin-left:10px">
-                                @if (domain.currentOperationInfo?.operation?.allowEditPieceLevelData == 'T' && pieceLevelElementsGridCanEdit) {
+                                @if (domain.currentOperationInfo?.operation?.allowEditPieceLevelData == 'T' && pieceLevelElementsGridCanEdit()) {
                                     <button id='shopFloorExecutionButton61' class="btn" title="New" [disabled]="domain.sfeViewOnly || domain.readonlyOpSteps || domain.readonlyGroupOpStep  || showPieceDataHistory || !showActiveCustomElementValue || pieceLevelElementsGridData.length == 0" (click)="addNewPieceData()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                                 }
-                                @if (domain.currentOperationInfo?.operation?.allowEditPieceLevelData == 'T' && pieceLevelElementsGridCanEdit) {
+                                @if (domain.currentOperationInfo?.operation?.allowEditPieceLevelData == 'T' && pieceLevelElementsGridCanEdit()) {
                                     <button id='shopFloorExecutionButton62' class="btn" title= "delete" [disabled]="isCustomElementEdited || domain.isBatchRecordEdited || domain.sfeViewOnly || domain.readonlyOpSteps || domain.readonlyGroupOpStep || showPieceDataHistory || !showActiveCustomElementValue || disableDeletePieceRow" (click)="openDeletePieceDataModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                                 }
                             </div>
@@ -1163,8 +1164,8 @@
                             </div>
                             <div class="col-md-4 col-sm-4" style="margin-top: 20px;">
                                 <div class="pull-right">
-                                    <button id='shopFloorExecutionButton66' class="btn btn-primary" attr.title="{{actionItemLockStatusMessage}}" [hidden]="!actionItemlockedByOther && actionItemLockedNum == 0" [disabled]="isNullOrEmpty(selectedActionItem)"><i class="fa fa-lock fa-lg"></i></button>
-                                    <button id='shopFloorExecutionButton67' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}" [hidden]="actionItemLockedNum != 0 || actionItemlockedByOther" [disabled]="isNullOrEmpty(selectedActionItem)"><i class="fa fa-unlock fa-lg"></i></button>
+                                    <button id='shopFloorExecutionButton66' class="btn btn-primary" attr.title="{{actionItemLockStatusMessage}}" [hidden]="!actionItemlockedByOther && actionItemLockedNum() == 0" [disabled]="isNullOrEmpty(selectedActionItem)"><i class="fa fa-lock fa-lg"></i></button>
+                                    <button id='shopFloorExecutionButton67' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}" [hidden]="actionItemLockedNum() != 0 || actionItemlockedByOther" [disabled]="isNullOrEmpty(selectedActionItem)"><i class="fa fa-unlock fa-lg"></i></button>
                                     <button id='shopFloorExecutionButton68' class="btn" title="Beginning" [disabled]="!allowPrevActionItem()" (click)="firstActionItem()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                                     <button id='shopFloorExecutionButton69' class="btn" title="Back"      [disabled]="!allowPrevActionItem()" (click)="prevActionItem()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                                     <button id='shopFloorExecutionButton70' class="btn" title="Forward"   [disabled]="!allowNextActionitem()" (click)="nextActionItem()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
@@ -1501,11 +1502,11 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label for="serialPartNumber" >{{lang().PART_NUMBER}}</label>
-                            <input type="text" class="form-control " style="width: 250px" id="serialPartNumber" [(ngModel)]="partNumber" readonly capitalize="true" name="serialPartNumber" autocomplete="off" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:17')">
+                            <input type="text" class="form-control " style="width: 250px" id="serialPartNumber" [ngModel]="partNumber()" readonly capitalize="true" name="serialPartNumber" autocomplete="off" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:17')">
                         </div>
                         <div class="col-xs-6">
                             <label for="serialWorkOrder" >{{lang().WORK_ORDER}}</label>
-                            <input type="text" class="form-control " style="width: 250px" id="serialWorkOrder" [(ngModel)]="woNumber" readonly capitalize="true" name="serialWorkOrder" autocomplete="off" (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:18')">
+                            <input type="text" class="form-control " style="width: 250px" id="serialWorkOrder" [ngModel]="woNumber()" readonly capitalize="true" name="serialWorkOrder" autocomplete="off" (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:18')">
                         </div>
                     </div>
                     @if (isFromPartialBatchComplete) {
@@ -2000,11 +2001,11 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label for="serialPartNumber" >{{lang().PART_NUMBER}}</label>
-                            <input type="text" class="form-control " style="width: 250px" id="witnessSerialPartNumber" [(ngModel)]="partNumber" readonly capitalize="true" name="witnessSerialPartNumber" autocomplete="off" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:24')">
+                            <input type="text" class="form-control " style="width: 250px" id="witnessSerialPartNumber" [ngModel]="partNumber()" readonly capitalize="true" name="witnessSerialPartNumber" autocomplete="off" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:24')">
                         </div>
                         <div class="col-xs-6">
                             <label for="serialWorkOrder" >{{lang().WORK_ORDER}}</label>
-                            <input type="text" class="form-control " style="width: 250px" id="witnessSerialWorkOrder" [(ngModel)]="woNumber" readonly capitalize="true" name="witnessSerialWorkOrder" autocomplete="off" (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:25')">
+                            <input type="text" class="form-control " style="width: 250px" id="witnessSerialWorkOrder" [ngModel]="woNumber()" readonly capitalize="true" name="witnessSerialWorkOrder" autocomplete="off" (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:25')">
                         </div>
                     </div>
                     <div class="row" style="padding-top:10px">
@@ -2583,10 +2584,10 @@
                             </tip-grid>
                         </div>
                         <div class='col-sm-3 margin-btn-rows'>
-                            @if (!isSerialized) {
+                            @if (!isSerialized()) {
                                 <button id='shopFloorExecutionButton160' type="button" class="btn btn-sm btn-primary" (click)="openTimeLapseWarningBatchSelectPrompt(false)">{{lang().VIEW_BATCHS}}</button>
                             }
-                            @if (isSerialized) {
+                            @if (isSerialized()) {
                                 <button id='shopFloorExecutionButton161' type="button" class="btn btn-sm btn-primary" (click)="openTimeLapseWarningBatchSelectPrompt(true)">{{lang().VIEW_SERIAL_NUMBER}}</button>
                             }
                         </div>
@@ -2699,7 +2700,7 @@
                 <div class="modal-header">
                     <h5 class="modal-title">{{lang().TRANSACT_MATERIAL}}</h5>
                     <button id='shopFloorExecutionButton163' type="button" class="btn btn-sm btn-primary pull-right" (click)="transactMaterialModalClickCancel()">{{lang().CANCEL}}</button>
-                    <button id='shopFloorExecutionButton164' type="button" class="btn btn-sm btn-primary pull-right" [disabled]="!lowerLevelTransactMaterialRowsSelected && suppressingMatAllocForInventory != true" (click)="checkAllocationPrompt()">{{lang().TRANSACT}}</button>
+                    <button id='shopFloorExecutionButton164' type="button" class="btn btn-sm btn-primary pull-right" [disabled]="!lowerLevelTransactMaterialRowsSelected && suppressingMatAllocForInventory() != true" (click)="checkAllocationPrompt()">{{lang().TRANSACT}}</button>
                 </div>
                 <div class="modal-body">
                     <div class="margin-btn-rows">
@@ -2844,12 +2845,12 @@
                     </div>
 
                     <div class="row">
-                        @if (suppressingMatAllocForInventory == true) {
+                        @if (suppressingMatAllocForInventory() == true) {
                             <div class='col-xs-12 margin-btn-rows'>
                                 <h4 style="text-align:right;">{{lang().PLEASE_ENTER_TOTAL_QTY_TO_ALLOC}}</h4>
                             </div>
                         }
-                        @if (suppressingMatAllocForInventory == false) {
+                        @if (suppressingMatAllocForInventory() == false) {
                             <div class='col-xs-12 margin-btn-rows'>
                                 <tip-grid #sfeTransactMaterialGrid
                                     [gridContainer]="sfeTransactMaterialGridContainer"
@@ -3088,7 +3089,7 @@
                                 <div class="row">
                                     <div class="form-group">
                                         <label >{{lang().WO_QUANTITY}} </label>
-                                        <input id='shopFloorExecution61' type="text" validate-number class="form-control" style="width: 80px; margin-left: 10px;" name="none" [(ngModel)]="orderQty" readonly (focus)="helpModalListener(lang().WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:37')">
+                                        <input id='shopFloorExecution61' type="text" validate-number class="form-control" style="width: 80px; margin-left: 10px;" name="none" [ngModel]="orderQty()" readonly (focus)="helpModalListener(lang().WO_QUANTITY, 'Work_Order_Qty', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:37')">
                                     </div>
                                 </div>
                             </form>
@@ -3424,11 +3425,11 @@
                     </div>
                     <div class="col-md-3">
                         <label>{{lang().PART_NUMBER}} :</label>
-                        <span>{{partNumber}}</span>
+                        <span>{{partNumber()}}</span>
                     </div>
                     <div class="col-md-4">
                         <label>{{lang().DESCRIPTION}} :</label>
-                        <span>{{partNumberDesc}}</span>
+                        <span>{{partNumberDesc()}}</span>
                     </div>
                     <button id='shopFloorExecutionButton184' type="button" class="btn btn-sm btn-primary pull-right ng-binding" (click)="okRecordTraceability()">Ok</button>
                 </div>
@@ -4118,7 +4119,7 @@
     <ng-template #inventoryItemNumberViewTemplate let-options="options">
         <div class="cell-findform-editbox" [ngClass]="{'tip-required-traceability-blue-background': shouldPaintCellBackgroundInBlue(options.data.traceByInventoryItemNumber, options.data.llComponentType)}">
             {{options.value}}
-            @if (options.data.businessUnit == userData.businessUnit && !sendWoMaterialTransactToOracle) {
+            @if (options.data.businessUnit == userData.businessUnit && !sendWoMaterialTransactToOracle()) {
                 <i class="fa fa-ellipsis-v absolute-icon-middle-right"
                     (click)="openItemNumberFindForm(options.rowIndex)"></i>
             }
@@ -4130,7 +4131,7 @@
             <dx-text-box [value]="options.value"
                 [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="inventoryItemNumberChanged($event, options)">
             </dx-text-box>
-            @if (options.data.businessUnit == userData.businessUnit && !sendWoMaterialTransactToOracle) {
+            @if (options.data.businessUnit == userData.businessUnit && !sendWoMaterialTransactToOracle()) {
                 <i class="fa fa-ellipsis-v absolute-icon-middle-right"
                     (click)="openItemNumberFindForm(options.rowIndex)"></i>
             }

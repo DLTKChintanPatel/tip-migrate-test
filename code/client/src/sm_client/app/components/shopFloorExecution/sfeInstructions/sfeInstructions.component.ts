@@ -272,7 +272,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                     this.setSpecificInstructions();
                     this.getSavedElementsInstData();
                     this.loadSnTransHist(null).then( () => {
-                        this.dataCaptureIndex = this.domain.snTransHistSnList.length - 1;
+                        this.dataCaptureIndex.set(this.domain.snTransHistSnList.length - 1);
                     });
                 } );
             this.setInstructionHeader();
@@ -1099,7 +1099,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                         //this.setSpecificInstructions();
                         //this.getSavedElementsInstData();
                         if (this.domain.isNewBatch) {
-                            this.domain.currentSelectedBatchIndex = this.newBatchIndex;
+                            this.domain.currentSelectedBatchIndex = this.newBatchIndex();
                         }
                         this.isCustomElementEdited = false;
                         this.customCalcNeedToBeSaved = false;
@@ -1490,38 +1490,38 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     }
 
     allowPrevInstDataCapture (): boolean {
-        return ( this.domain.snTransHistSnList && !this.domain.customElementsUpdated && this.dataCaptureIndex > 0 ) ? true : false;
+        return ( this.domain.snTransHistSnList && !this.domain.customElementsUpdated && this.dataCaptureIndex() > 0 ) ? true : false;
     }
 
     allowNextInstDataCapture (): boolean {
-        return ( this.domain.snTransHistSnList && !this.domain.customElementsUpdated && this.dataCaptureIndex < ( this.domain.snTransHistSnList.length - 1 ) ) ? true : false;
+        return ( this.domain.snTransHistSnList && !this.domain.customElementsUpdated && this.dataCaptureIndex() < ( this.domain.snTransHistSnList.length - 1 ) ) ? true : false;
     }
 
     prevRecordInstDataCapture(): void {
-        if (this.domain.snTransHistSnList && this.domain.snTransHistSnList.length > 1 && this.dataCaptureIndex > 0) {
-            this.dataCaptureIndex--;
-            this.setRecordInstDataCapture(this.domain.snTransHistSnList[this.dataCaptureIndex]);
+        if (this.domain.snTransHistSnList && this.domain.snTransHistSnList.length > 1 && this.dataCaptureIndex() > 0) {
+            this.dataCaptureIndex.update(v => v - 1);
+            this.setRecordInstDataCapture(this.domain.snTransHistSnList[this.dataCaptureIndex()]);
         }
     }
 
     nextRecordInstDataCapture(): void {
-        if (this.domain.snTransHistSnList && this.domain.snTransHistSnList.length > 1 && this.dataCaptureIndex < this.domain.snTransHistSnList.length - 1) {
-            this.dataCaptureIndex++;
-            this.setRecordInstDataCapture(this.domain.snTransHistSnList[this.dataCaptureIndex]);
+        if (this.domain.snTransHistSnList && this.domain.snTransHistSnList.length > 1 && this.dataCaptureIndex() < this.domain.snTransHistSnList.length - 1) {
+            this.dataCaptureIndex.update(v => v + 1);
+            this.setRecordInstDataCapture(this.domain.snTransHistSnList[this.dataCaptureIndex()]);
         }
     }
 
     firstRecordInstDataCapture() {
         if (this.domain.snTransHistSnList && this.domain.snTransHistSnList.length > 1) {
-            this.dataCaptureIndex = 0;
-            this.setRecordInstDataCapture(this.domain.snTransHistSnList[this.dataCaptureIndex]);
+            this.dataCaptureIndex.set(0);
+            this.setRecordInstDataCapture(this.domain.snTransHistSnList[this.dataCaptureIndex()]);
         }
     }
 
     lastRecordInstDataCapture(): void {
         if (this.domain.snTransHistSnList && this.domain.snTransHistSnList.length > 1) {
-            this.dataCaptureIndex = this.domain.snTransHistSnList.length - 1;
-            this.setRecordInstDataCapture(this.domain.snTransHistSnList[this.dataCaptureIndex]);
+            this.dataCaptureIndex.set(this.domain.snTransHistSnList.length - 1);
+            this.setRecordInstDataCapture(this.domain.snTransHistSnList[this.dataCaptureIndex()]);
         }
     }
 
@@ -1532,7 +1532,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             let readOnlyLogic = ((this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep)
                 && !isStepAlreadyReversedFromComplete) || !this.doesUserHaveSkill();
             this.recordIsViewOnly = (transHistSn == 0) ?  readOnlyLogic : true;
-            this.pieceLevelElementsGridCanEdit = !this.recordIsViewOnly;
+            this.pieceLevelElementsGridCanEdit.set(!this.recordIsViewOnly);
             Promise.all([ promise1 ]).then(data1 => {
                 this.getSavedElementsInstData(transHistSn);
                 this.loadSfeUILayout();
