@@ -32,13 +32,13 @@
     </div>
     <div class="row">
         <div class="col-xs-12">
-            <tip-grid #apqTypeRelApprovalGroupGrid 
-                [gridContainer]="gridContainer" 
+            <tip-grid #apqTypeRelApprovalGroupGrid
+                [gridContainer]="gridContainer"
                 [gridConfig]="gridConfig"
-                [results]="gridData" 
-                [stateGenericName]="gridContainerGenericName" 
+                [results]="gridData"
+                [stateGenericName]="gridContainerGenericName"
                 [gridHelper]="gridHelper"
-                [lang]="lang()" 
+                [lang]="lang()"
                 [templates]="[
                     {templateName: 'groupIdViewTemplate', template: groupIdViewTemplate},
                     {templateName: 'groupIdEditTemplate', template: groupIdEditTemplate},
@@ -58,8 +58,10 @@
 <ng-template #groupIdViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
-            (click)="openGridApprovalGroupFindForm(options.rowIndex)"></i>
+        @if (showFindFormEllipsis(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+                (click)="openGridApprovalGroupFindForm(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
@@ -68,16 +70,20 @@
         <dx-text-box [value]="selectedRelation.groupId" [maxLength]="8"
             [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onGroupIdValueChanged($event)">
         </dx-text-box>
-        <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
-            (click)="openGridApprovalGroupFindForm(options.rowIndex)"></i>
+        @if (showFindFormEllipsis(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+                (click)="openGridApprovalGroupFindForm(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
 <ng-template #locateCodeViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
-            (click)="openLocationCodeFindForm(options.rowIndex)"></i>
+        @if (showFindFormEllipsis(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+                (click)="openLocationCodeFindForm(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
@@ -86,7 +92,9 @@
         <dx-text-box [value]="selectedRelation.locateCode" [inputAttr]="{'style': 'text-transform: uppercase'}"
             (onValueChanged)="onLocateCodeValueChanged($event)">
         </dx-text-box>
-        <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
-            (click)="openLocationCodeFindForm(options.rowIndex)"></i>
+        @if (showFindFormEllipsis(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+                (click)="openLocationCodeFindForm(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>

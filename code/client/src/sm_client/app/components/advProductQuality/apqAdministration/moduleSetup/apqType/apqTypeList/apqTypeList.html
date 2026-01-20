@@ -2,7 +2,7 @@
 <div id="reporting" class="white-bk" style="padding:20px">
     <div class="row eqaul-margin">
         <div class='col-sm-12'>
-            <tip-grid 
+            <tip-grid
                 [gridContainer]="apqTypeListGridContainer"
                 [gridConfig]="apqTypeListCurrentGridConfig"
                 [gridHelper]="apqTypeGridHelper"
@@ -10,7 +10,7 @@
                 [stateGenericName]="apqTypeListGenericName"
                 [lang]="lang()"
                 [templates]="[{templateName: 'downloadModuleTypeSettingsTemplate', template: downloadModuleTypeSettingsTemplate}]">
-            </tip-grid>  
+            </tip-grid>
         </div>
     </div>
 </div>
@@ -18,9 +18,11 @@
 <ng-template #downloadModuleTypeSettingsTemplate let-options="options">
     <div style="display: flex; align-items: center;">
         <div style="flex-grow: 1;">{{options.value}}</div>
-        <span *ngIf="!domain.showHistory" title="Export" (click)="openDownloadModuleTypeSettingsModal(options.data.type, options.data.businessUnit)" style="pointer-events: auto; cursor: pointer; margin-right: 5%;">
-            <i class="glyphicon glyphicon-download-alt noMargin"></i>
-        </span>
+        @if (!domain.showHistory) {
+            <span title="Export" (click)="openDownloadModuleTypeSettingsModal(options.data.type, options.data.businessUnit)" style="pointer-events: auto; cursor: pointer; margin-right: 5%;">
+                <i class="glyphicon glyphicon-download-alt noMargin"></i>
+            </span>
+        }
     </div>
 </ng-template>
 
