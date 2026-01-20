@@ -3964,7 +3964,7 @@ public class InspectionDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select fr.part_number,  \n");
         sql.append("prt.part_desc,  \n");
-        sql.append("fr.SERIAL_NUM,  \n");
+        sql.append("COALESCE(ipt.BEGINNING_SN, fr.SERIAL_NUM) as SERIAL_NUM,  \n");  // Get serial from IP_TRANSACT first, fallback to IP_FIRST_RECEIPT
         sql.append("fr.ipsn,  \n");
         sql.append("fr.PART_REVISION,  \n");
         sql.append("rec.DRAWING_NUMBER,  \n");   // 5
@@ -3996,6 +3996,7 @@ public class InspectionDAO extends BaseDAO {
         sql.append("left join g_item_master prt on prt.part_number = fr.part_number and prt.BUSINESS_UNIT in ( :buList ) \n");
         sql.append("left join ac_ids usr1 on usr1.LOGINID = fr.COMPLETED_BY \n");
         sql.append("left join ac_ids usr2 on usr2.LOGINID = fr.REVIEWED_BY \n");
+        sql.append("left join ip_transact ipt on ipt.WORK_ORDER = rec.WORK_ORDER and ipt.BUSINESS_UNIT = rec.BUSINESS_UNIT and ipt.PART_NUMBER = rec.PART_NUMBER \n");
         sql.append("where fr.business_unit in ( :buList ) \n");
 
         if ( controlInspectionsAtMbu ) {
@@ -4106,12 +4107,14 @@ public class InspectionDAO extends BaseDAO {
                 }
                 dto.setReason((String) item[13]);
                 String complete = (String) item[14];
+                // FAI_COMPLETE = "T" means no nonconformances, should mark "No" checkbox
+                // FAI_COMPLETE != "T" means has nonconformances, should mark "Yes" checkbox
                 if ("T".equals(complete)) {
-                    dto.setCompleteFAI("X");
-                    dto.setIncompleteFAI(" ");
+                    dto.setCompleteFAI(" ");          // Don't mark "Yes" (no nonconformances)
+                    dto.setIncompleteFAI("X");        // Mark "No" (FAI complete, no issues)
                 } else {
-                    dto.setCompleteFAI(" ");
-                    dto.setIncompleteFAI("X");
+                    dto.setCompleteFAI("X");          // Mark "Yes" (has nonconformances)
+                    dto.setIncompleteFAI(" ");        // Don't mark "No"
                 }
                 dto.setCompletedBy((String) item[15]);
                 String name = StringHelper.getConcatenatedString((String) item[16], (String) item[17]);
