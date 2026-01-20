@@ -123,11 +123,15 @@
                         </label>
                         <label attr.title="{{lang().INCLUDE_INSTRUCTIONS}}">{{lang().INCLUDE_INSTRUCTIONS}}</label>
                         <br/>
-                        <label style="margin-right: 8px;" class="switch" *ngIf="userData?.businessUnitObj?.activateTimeCharging == 'T'">
-                            <input id="includeTimeCharges" type="checkbox" [(ngModel)]="includeTimeCharges" (ngModelChange)="updateLocalStorage()" attr.title="{{lang().INCLUDE_TIME_CHARGES}}" />
-                            <span class="slider round"></span>
-                        </label>
-                        <label attr.title="{{lang().INCLUDE_TIME_CHARGES}}" *ngIf="userData?.businessUnitObj?.activateTimeCharging == 'T'">{{lang().INCLUDE_TIME_CHARGES}}</label>
+                        @if (userData?.businessUnitObj?.activateTimeCharging == 'T') {
+                            <label style="margin-right: 8px;" class="switch">
+                                <input id="includeTimeCharges" type="checkbox" [(ngModel)]="includeTimeCharges" (ngModelChange)="updateLocalStorage()" attr.title="{{lang().INCLUDE_TIME_CHARGES}}" />
+                                <span class="slider round"></span>
+                            </label>
+                        }
+                        @if (userData?.businessUnitObj?.activateTimeCharging == 'T') {
+                            <label attr.title="{{lang().INCLUDE_TIME_CHARGES}}">{{lang().INCLUDE_TIME_CHARGES}}</label>
+                        }
                         <br/>
                         <label style="margin-right: 8px;" class="switch">
                             <input id="printRelatedAttachments" type="checkbox" [(ngModel)]="printRelatedAttachments" attr.title="{{lang().PRINT_RELATED_ATTACHMENTS}}"/>
