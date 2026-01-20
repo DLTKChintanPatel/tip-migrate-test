@@ -6,9 +6,9 @@
                 <h4 class="modal-title text-center">{{lang().SET_INSPECTION_PARAMETERS}}</h4>
                 <h5 *ngIf="!isSourceInspRecord()" class="{{ inspectionParams?.iitype == 'L' ? 'text-center' : 'red-color text-center'}}">**{{modalHeader}}**</h5>
             </div>
-            <div *ngIf="!isSourceInspRecord()" id="RIInitiationParentId" class="modal-body">
+            <div *ngIf="!isSourceInspRecord()" id="RIInitiationParentId" class="modal-body" [attr.data-refresh]="refreshDataSource()">
                 <tip-ui-sortable
-                    connectWith="#riinitiationmodal .tipitem" 
+                    connectWith="#riinitiationmodal .tipitem"
                     className="row tipitem margin-betn-divs"
                     [(list)]="criticalView"
                     [options]="sortableOptionsCriticalView"
@@ -21,7 +21,7 @@
                     <div style="clear: both;"></div>
                 </tip-ui-sortable>
             </div>
-            <div *ngIf="isSourceInspRecord()" class="modal-body">
+            <div *ngIf="isSourceInspRecord()" class="modal-body" [attr.data-refresh]="refreshDataSource()">
                 <div class="row">
                     <div class="col-sm-12">
                         <h5><b>{{lang().SOURCE_INSP_TRACEABILITY}}</b></h5>

@@ -5,7 +5,8 @@ import { FormsModule } from '@angular/forms';
 import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { Router } from '@angular/router';
+import { ReceivingInspectionProcessDomain } from '../../receivingInspectionProcess.domain';
 import { RIInventoryMasterService } from './RIInventoryMaster.service';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { AssociatedInventoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/associatedInventoryRequestDTO.model';
@@ -36,7 +37,7 @@ export class RIInventoryMaster extends BaseComponentController implements OnInit
     dataGrid = viewChild.required<GridComponent>(GridComponent);
     riinventorymastermodal = viewChild.required<ElementRef>('riinventorymastermodal');
 
-    constructor(public riInventoryMasterService: RIInventoryMasterService, public domain: ReceivingInspectionDomain, tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router) {
+    constructor(public riInventoryMasterService: RIInventoryMasterService, public domain: ReceivingInspectionProcessDomain, tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router) {
         super("RIInventoryMaster", tipSharedService.angularDataService, navigationService, domain, tipSharedService, router);
 
     }

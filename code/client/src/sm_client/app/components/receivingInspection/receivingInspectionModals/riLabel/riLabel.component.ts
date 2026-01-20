@@ -9,7 +9,7 @@ import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiLabelService } from './riLabel.service';
-import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { ReceivingInspectionProcessDomain } from '../../receivingInspectionProcess.domain';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -47,7 +47,7 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
     rilabeloptionmodal = viewChild.required<ElementRef>('rilabeloptionmodal');
     tipDownloadFileComponent = viewChild.required<TipDownloadFileComponent>(TipDownloadFileComponent);
 
-    constructor(public riLabelService: RiLabelService, public domain: ReceivingInspectionDomain, public receivingInspectionService: ReceivingInspectionService, notificationService: NotificationService, tipSharedService: TipSharedService, router: Router) {
+    constructor(public riLabelService: RiLabelService, public domain: ReceivingInspectionProcessDomain, public receivingInspectionService: ReceivingInspectionService, notificationService: NotificationService, tipSharedService: TipSharedService, router: Router) {
         super("riLabel", receivingInspectionService, domain, notificationService, tipSharedService, true, router);
       
     }

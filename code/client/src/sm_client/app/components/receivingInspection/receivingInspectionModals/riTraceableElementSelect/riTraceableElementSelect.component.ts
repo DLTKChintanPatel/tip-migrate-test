@@ -7,7 +7,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { ReceivingInspectionProcessDomain } from '../../receivingInspectionProcess.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -55,7 +55,7 @@ export class RiTraceableElementSelect extends ReceivingInspectionCommonControlle
     riSerialNumber = new LazyLoadedChildHelper<RISerialNumber>();
     riSerialNumberSignal = viewChild(RISerialNumber);
 
-    constructor(public domain: ReceivingInspectionDomain,  public riTraceableElementSelectService: RiTracebleElementSelectService,
+    constructor(public domain: ReceivingInspectionProcessDomain,  public riTraceableElementSelectService: RiTracebleElementSelectService,
         public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, router: Router) {
 		super('riTraceableElementSelect', receivingInspectionService, domain, notificationService, tipSharedService, false, router);
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
