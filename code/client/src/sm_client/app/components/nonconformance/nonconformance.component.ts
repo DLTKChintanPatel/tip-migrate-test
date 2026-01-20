@@ -1736,12 +1736,15 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     ncTraceableSplit(selected: TraceableElementDTO[]): void {
         let params: NonconformSplitTraceRequestDTO = {};
-        params.ncsn = this.domain.selectedListRow.ncsn;
+        // Bug Fix: Use ncData.ncsn (current NC) instead of selectedListRow.ncsn (list grid)
+        // This matches the pattern used in ncLetterSplit() at line 1782
+        params.ncsn = this.domain.ncData.ncsn;
         params.businessUnit = this.userData.businessUnit;
         params.splitToSingle = this.splitToSingle;
         params.splitList = selected;
         params.copyNcTaskPlan = this.domain.copyNcTaskPlan;
-        if (this.domain.selectedListRow.ncStatus === 'WD') {
+        // Bug Fix: Use ncData.ncStatus (current NC) instead of selectedListRow.ncStatus
+        if (this.domain.ncData.ncStatus === 'WD') {
             params.splitFromDisposition = true;
         } else {
             params.splitFromDisposition = false;
