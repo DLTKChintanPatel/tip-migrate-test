@@ -14,9 +14,9 @@
         <div>
             <tip-grid
                 [gridContainer]="apqApprovalsGridContainer"
-                [gridConfig]="apqApprovalsGridConfig"
+                [gridConfig]="apqApprovalsGridConfig()"
                 [stateGenericName]="apqApprovalsGridGenericName"
-                [results]="apqApprovalsGridData"
+                [results]="apqApprovalsGridData()"
                 [gridHelper]="apqApprovalsGridHelper"
                 [lang]="lang()"
                 [templates]="[
@@ -38,7 +38,7 @@
                 <div class="col-sm-12" id="approvalsContainer">
                     <dx-html-editor id='apqApprovalsHTMLEditor1'
                         #instructionsMemo
-                        [value]="apqData.descriptionText"
+                        [value]="apqData().descriptionText"
                         [readOnly]="true"
                     ></dx-html-editor>
                 </div>
@@ -75,7 +75,7 @@
                     <div class="col-sm-12">
                         <dx-html-editor id='apqApprovalsHTMLEditor2'
                             #instructionsMemoForModal
-                            [(value)]="apqData.descriptionText"
+                            [(value)]="apqData().descriptionText"
                         ></dx-html-editor>
                     </div>
                 </div>

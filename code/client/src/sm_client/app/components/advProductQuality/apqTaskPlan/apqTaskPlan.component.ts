@@ -1,10 +1,10 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild, effect } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import * as lodash from 'lodash';
+import lodash from 'lodash';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -56,6 +56,7 @@ import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controll
 @Component({
     selector: 'apq-task-plan',
     templateUrl: "./apqTaskPlan.html",
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
     imports: [
         CommonModule,
@@ -93,10 +94,10 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     apqTaskPlanGridConfig: TipGridConfig<ApqTaskPlanDTO>;
     apqTaskPlanGridHelper: GridHelper;
     apqTaskPlanGridData: ApqTaskPlanDTO[];
-    @ViewChild('apqTaskPlanGrid') apqTaskPlanGrid: GridComponent;
-    @ViewChild('taskDescriptionComponent') taskDescriptionComponent: DxHtmlEditorComponent;
+    apqTaskPlanGrid = viewChild.required<GridComponent>('apqTaskPlanGrid');
+    taskDescriptionComponent = viewChild<DxHtmlEditorComponent>('taskDescriptionComponent');
     taskDescriptionAttachSettings: TipAttachmentSettings;
-    @ViewChild('taskResultComponent') taskResultComponent: DxHtmlEditorComponent;
+    taskResultComponent = viewChild<DxHtmlEditorComponent>('taskResultComponent');
     taskResultsAttachSettings: TipAttachmentSettings;
     currentSelectedTask: ApqTaskPlanDTO;
     apqTaskTemplateAttachSettings: TipAttachmentSettings;
@@ -105,18 +106,18 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     apqTaskCodeGridData: GTaskCode[];
     apqTaskCodeGridConfig: TipGridConfig<GTaskCode>;
     apqTaskCodeAttachSettings: TipAttachmentSettings;
-    @ViewChild('apqTaskCodeGrid') apqTaskCodeGrid: GridComponent;
+    apqTaskCodeGrid = viewChild.required<GridComponent>('apqTaskCodeGrid');
     apqTaskCodeText: string;
-    @ViewChild('apqTaskCodeTextComponent') apqTaskCodeTextComponent: DxHtmlEditorComponent;
+    apqTaskCodeTextComponent = viewChild<DxHtmlEditorComponent>('apqTaskCodeTextComponent');
 
     taskPlanTemplateUpperGridContainer: string;
     taskPlanTemplateUpper: GTaskPlanTemplateDTO[];
     taskPlanTemplateUpperGridConfig: TipGridConfig<GTaskPlanTemplateDTO>;
-    @ViewChild('taskPlanTemplateUpperGrid') taskPlanTemplateUpperGrid: GridComponent;
+    taskPlanTemplateUpperGrid = viewChild.required<GridComponent>('taskPlanTemplateUpperGrid');
     taskPlanTemplateLowerGridContainer: string;
     taskPlanTemplateLower: GTaskPlanTemplateLowerDetailsDTO[];
     taskPlanTemplateLowerGridConfig: TipGridConfig<GTaskPlanTemplateLowerDetailsDTO>;
-    @ViewChild('taskPlanTemplateLowerGrid') taskPlanTemplateLowerGrid: GridComponent;
+    taskPlanTemplateLowerGrid = viewChild.required<GridComponent>('taskPlanTemplateLowerGrid');
     apqTaskTemplateText: string;
     loginIdFindFormClickIndex: any;
     occurrence: any;
@@ -143,24 +144,20 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         "taskResultsText": ""
     }
 
+    // ✨ NEW: Lazy loaded child helpers
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
-    @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
-        this.reassignFindForm.componentSetter(element);
-    }
+    reassignFindFormView = viewChild(ReassigneeFindFormComponent);
 
-    @ViewChild(DmTaskCodeFindFormComponent) dmTaskCodeFindForm: DmTaskCodeFindFormComponent;
+    dmTaskCodeFindForm = viewChild(DmTaskCodeFindFormComponent);
+
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDownComponent.componentSetter(element);
-    }
-    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    @ViewChild('taskDescriptionAttachmentComponent') taskDescriptionAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild('taskResultAttachmentComponent') taskResultAttachmentComponent: TipAttachmentBarComponent;
+    infoDrillDownComponentView = viewChild(TipInfoDrilldownComponent);
+
+    taskDescriptionAttachmentComponent = viewChild<TipAttachmentBarComponent>('taskDescriptionAttachmentComponent');
+    taskResultAttachmentComponent = viewChild<TipAttachmentBarComponent>('taskResultAttachmentComponent');
 
     taskPlanCommonComponent = new LazyLoadedChildHelper<TipTaskPlanCommonComponent>();
-    @ViewChild(TipTaskPlanCommonComponent) set taskPlanCommonComponentInit(element: TipTaskPlanCommonComponent) {
-        this.taskPlanCommonComponent.componentSetter(element);
-    }
+    taskPlanCommonComponentView = viewChild(TipTaskPlanCommonComponent);
     
     constructor(public angularDataService: AngularDataService, public navigationService: NavigationService, public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public advProductQualityService: AdvProductQualityService, private apqTaskPlanService: ApqTaskPlanService, router: Router) {
         super( 'apqTaskPlan', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService, router);
@@ -176,6 +173,33 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         this.isHeaderTask = false;
         this.forceLoadApqTaskRelatedMemo = false;
         this.thisContext = this;
+        this.setupLazyLoadedComponentEffects();
+    }
+
+    /**
+     * Setup effects to sync lazy-loaded child components when they become available
+     */
+    private setupLazyLoadedComponentEffects(): void {
+        effect(() => {
+            const component = this.reassignFindFormView();
+            if (component) {
+                this.reassignFindForm.componentSetter(component);
+            }
+        });
+
+        effect(() => {
+            const component = this.infoDrillDownComponentView();
+            if (component) {
+                this.infoDrillDownComponent.componentSetter(component);
+            }
+        });
+
+        effect(() => {
+            const component = this.taskPlanCommonComponentView();
+            if (component) {
+                this.taskPlanCommonComponent.componentSetter(component);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -200,7 +224,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     ngAfterViewInit(): void {
-        this.apqTaskPlanGridHelper = new GridHelper(this.angularDataService, this.apqTaskPlanGridContainer, this.apqTaskPlanGridGenericName, this.apqTaskPlanGrid.getGridInstance());
+        this.apqTaskPlanGridHelper = new GridHelper(this.angularDataService, this.apqTaskPlanGridContainer, this.apqTaskPlanGridGenericName, this.apqTaskPlanGrid().getGridInstance());
         this.setEditorConfigTaskCodeText();
         this.setEditorConfigTaskDescription();
         this.setEditorConfigForTaskResults();
@@ -219,7 +243,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     initializeScreen(loadGridData: boolean) {
         if (this.apqTaskPlanGrid) {
-            this.apqTaskPlanGrid.getGridInstance().clearSelection();
+            this.apqTaskPlanGrid().getGridInstance().clearSelection();
         }
         this.apqRecord = this.domain.getApqRecord();
         this.apqTaskCodeList = [];
@@ -270,7 +294,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     getAllEditableAttachmentComponents() {
-        return [this.taskDescriptionAttachmentComponent, this.taskResultAttachmentComponent];
+        return [this.taskDescriptionAttachmentComponent(), this.taskResultAttachmentComponent()];
     }
 
     getApqTaskPlanGridConfig () {
@@ -412,7 +436,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 }
                 this.editableColumns = GridHelper.getEditableColumns(gridConfig.columns);
                 GridHelper.addRemoveReadOnly(e, this.editableColumns, (data) => this.isTaskCompleted(data));
-                let currentSelectedRows: ApqTaskPlanDTO[] = GridHelper.getSelectedRowsData<ApqTaskPlanDTO>(this.apqTaskPlanGrid);
+                let currentSelectedRows: ApqTaskPlanDTO[] = GridHelper.getSelectedRowsData<ApqTaskPlanDTO>(this.apqTaskPlanGrid());
                 GridHelper.disableCheckboxes(
                     e,
                     currentSelectedRows,
@@ -561,8 +585,8 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     focusOnACell(cellName) {
-        let index = this.apqTaskPlanGrid.getGridInstance().getRowIndexByKey(this.currentSelectedTask);
-        this.apqTaskPlanGrid.setFocusOnAParticularCellOfGrid(index, cellName);
+        let index = this.apqTaskPlanGrid().getGridInstance().getRowIndexByKey(this.currentSelectedTask);
+        this.apqTaskPlanGrid().setFocusOnAParticularCellOfGrid(index, cellName);
     }
 
     allowEditDateCompleteAndCompleteBy() {
@@ -597,7 +621,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     deleteTasks() {
         this.lockApqRecord(this.apqRecord.apqsn);
-        let dataGrid = this.apqTaskPlanGrid.getGridInstance();
+        let dataGrid = this.apqTaskPlanGrid().getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         selectedRows.forEach(row => {
             let selectedRowIndex = this.apqTaskPlanGridData.indexOf(row);
@@ -782,8 +806,8 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     refocusGridRow(focusedRowData: ApqTaskPlanDTO, focusedCellKey: string, shouldEditCell: boolean = false): void {
         this.isGridRowForceSelected = true;
-        this.apqTaskPlanGrid.refocusGridRow(focusedRowData, focusedCellKey, shouldEditCell);
-        this.selectedApqTaskPlanRowIndex = this.apqTaskPlanGrid.getSelectedRowIndex(focusedRowData);
+        this.apqTaskPlanGrid().refocusGridRow(focusedRowData, focusedCellKey, shouldEditCell);
+        this.selectedApqTaskPlanRowIndex = this.apqTaskPlanGrid().getSelectedRowIndex(focusedRowData);
     }
 
     setCurrentSelectedTask(newUpdatedTaskList: ApqTaskPlanDTO[]) {
@@ -811,8 +835,8 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.isSelectedTaskViewOnly();
-        
-        setHtmlConfigToComponent(this.taskDescriptionComponent, editorConfig);
+
+        setHtmlConfigToComponent(this.taskDescriptionComponent(), editorConfig);
     }
 
     updateTaskDescriptionText() {
@@ -842,8 +866,8 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             removeFontOnPasteFromHtml(quillInstane);
         };
         editorConfig.readOnly = this.isSelectedTaskViewOnly();
-        
-        setHtmlConfigToComponent(this.taskResultComponent, editorConfig);
+
+        setHtmlConfigToComponent(this.taskResultComponent(), editorConfig);
     }
 
     updateTaskResultsText() {
@@ -949,7 +973,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     openApqTaskCodeGrid() {
         this.apqTaskCodeGridData = lodash.cloneDeep(this.apqTaskCodeList);
-        let dataGrid = this.apqTaskCodeGrid.getGridInstance();
+        let dataGrid = this.apqTaskCodeGrid().getGridInstance();
         if (dataGrid) {
             dataGrid.deselectAll();
         }
@@ -1011,11 +1035,11 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.apqTaskCodeTextComponent, editorConfig);
+        setHtmlConfigToComponent(this.apqTaskCodeTextComponent(), editorConfig);
     }
 
     saveButtonClick() {
-        let dataGrid = this.apqTaskCodeGrid.getGridInstance();
+        let dataGrid = this.apqTaskCodeGrid().getGridInstance();
         dataGrid.saveEditData().then(() => {
             this.triggerTaskPlanSave(true);
         });
@@ -1060,7 +1084,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
             this.lockApq(this.apqRecord.apqsn);
         }
-        let dataGrid = this.apqTaskCodeGrid.getGridInstance();
+        let dataGrid = this.apqTaskCodeGrid().getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         hideModal('#ApqTaskCodeModal');
         let lastSequence = Math.max(this.findLastSequenceNumber(), 1);
@@ -1138,7 +1162,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     getSelectedRow() {
-        let row = this.apqTaskPlanGrid.getGridInstance().getSelectedRowsData()[0];
+        let row = this.apqTaskPlanGrid().getGridInstance().getSelectedRowsData()[0];
         return row as ApqTaskPlanDTO;
     }
 
@@ -1175,7 +1199,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.apqTaskTemplateText = '';
-                let rows = this.taskPlanTemplateUpperGrid.getGridInstance().getSelectedRowsData(); 
+                let rows = this.taskPlanTemplateUpperGrid().getGridInstance().getSelectedRowsData(); 
                 this.taskPlanTemplateLower = rows[0].gtaskPlanTemplateLower;
             }
         };
@@ -1318,7 +1342,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     approvalGroupFindFormGridClickOK(rows: AssigneeRecordDataDTO[]) {
         this.isModified = true;
-        let datagrid = this.apqTaskPlanGrid.getGridInstance();
+        let datagrid = this.apqTaskPlanGrid().getGridInstance();
         let key: ApqTaskPlanDTO = datagrid.getKeyByRowIndex(this.loginIdFindFormClickIndex);
         if (rows && rows[0]) {
             let index = this.apqTaskPlanGridData.findIndex(row => row.apqTaskPlanPk === key.apqTaskPlanPk);
@@ -1336,7 +1360,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     openRiskAssessmentModal(rowIndex) {
-        let dataGrid = this.apqTaskPlanGrid.getGridInstance();
+        let dataGrid = this.apqTaskPlanGrid().getGridInstance();
         let selectedRow = dataGrid.getKeyByRowIndex(rowIndex);
         this.occurrence = selectedRow.occurrence;
         this.effectiveness = selectedRow.effectiveness;
@@ -1433,7 +1457,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     openDmTaskCodeFindForm(rowIndex) {
         this.rowIndexForTaskCodeFindForm = rowIndex;
-        this.dmTaskCodeFindForm.showFindForm("APQ", false);
+        this.dmTaskCodeFindForm().showFindForm("APQ", false);
     }
 
     dmTaskCodeFindFormGridClickOK(data: DmTaskCodeFindFormEvent) {
@@ -1451,7 +1475,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             this.setTaskCodeData(this.apqTaskCodeList[index], rowIndex);
         } else {
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("INVALID_TASK_CODE"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                let dataGrid = this.apqTaskPlanGrid.getGridInstance();
+                let dataGrid = this.apqTaskPlanGrid().getGridInstance();
                 dataGrid.focus(cellElement);
                 dataGrid.editCell(rowIndex, "taskCode");
             });
@@ -1459,7 +1483,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     setTaskCodeData(taskCodeData: GTaskCode, rowIndex) {
-        let datagrid = this.apqTaskPlanGrid.getGridInstance();
+        let datagrid = this.apqTaskPlanGrid().getGridInstance();
         let key = datagrid.getKeyByRowIndex(rowIndex);
         let index = this.apqTaskPlanGridData.findIndex(row => row.apqTaskPlanPk === key.apqTaskPlanPk);
         if (index > -1) {
@@ -1479,7 +1503,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             let cellElement = GridComponent.getCellElement(options);
             let rowIndex = options.rowIndex;
             this.showMessageBox("INVALID_TASK_SEQUENCE", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                let dataGrid = this.apqTaskPlanGrid.getGridInstance();
+                let dataGrid = this.apqTaskPlanGrid().getGridInstance();
                 dataGrid.focus(cellElement);
                 dataGrid.editCell(rowIndex, "taskSequence");
             });
@@ -1496,7 +1520,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     validateDateActionDue(value, rowIndex, cellElement) {
         if (this.domain.getApqType() && this.domain.getApqType().reqTaskActionDueDate && isNullOrEmpty(value)) {
             this.showMessageBox("INVALID_ACTION_DUE_DATE", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                let dataGrid = this.apqTaskPlanGrid.getGridInstance();
+                let dataGrid = this.apqTaskPlanGrid().getGridInstance();
                 dataGrid.focus(cellElement);
                 dataGrid.editCell(rowIndex, "taskSequence");
             });
@@ -1569,13 +1593,13 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     showApqTaskPlanTemplateModal() {
         showModal('#ApqTaskPlanTemplateModal');
         setTimeout(() => {
-            let dataGrid = this.taskPlanTemplateUpperGrid.getGridInstance();
+            let dataGrid = this.taskPlanTemplateUpperGrid().getGridInstance();
             dataGrid.selectRowsByIndexes([0]);
             this.apqTaskTemplateText = '';
             let rows = dataGrid.getSelectedRowsData() as GTaskPlanTemplateDTO[];
             this.taskPlanTemplateLower = rows[0].gtaskPlanTemplateLower;
             // forcefully refreshing the grid so that onContentReady() gets initiated.
-            let lowerDataGrid = this.taskPlanTemplateLowerGrid.getGridInstance();
+            let lowerDataGrid = this.taskPlanTemplateLowerGrid().getGridInstance();
             if (lowerDataGrid) {
                 lowerDataGrid.refresh();
             }
@@ -1587,7 +1611,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         if (this.isScreenViewOnly || this.isHeaderTask) {
             return true;
         }
-        let dataGrid = this.apqTaskPlanGrid?.getGridInstance();
+        let dataGrid = this.apqTaskPlanGrid()?.getGridInstance();
         if (dataGrid) {
             let rows = dataGrid.getSelectedRowsData();
             if (rows.length != 1) {
@@ -1605,7 +1629,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         if (this.isScreenViewOnly || "T" != this.domain.apqPwadmin.allowPerformTaskApproval) {
             btnDisabled = true;
         } else {
-            let dataGrid = this.apqTaskPlanGrid?.getGridInstance();
+            let dataGrid = this.apqTaskPlanGrid()?.getGridInstance();
             if (dataGrid) {
                 let rows = dataGrid.getSelectedRowsData();
                 if (rows.length != 1 || "T" != rows[0].approvalRequired || this.isNullOrEmpty(rows[0].dateCompleted)) {
@@ -1653,8 +1677,8 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     updateDmWhereUsedList(): void {
-        const taskDescCurrentSettings = this.taskDescriptionAttachmentComponent.settings();
-        const taskResultCurrentSettings = this.taskResultAttachmentComponent.settings();
+        const taskDescCurrentSettings = this.taskDescriptionAttachmentComponent().settings();
+        const taskResultCurrentSettings = this.taskResultAttachmentComponent().settings();
 
         const taskDescDmWhereUsedDTOList = [];
         const taskResultDmWhereUsedDTOList = [];
@@ -1701,8 +1725,8 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         // Use new method with settings directly (avoids timing issues)
         TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
             [this.taskDescriptionAttachSettings, this.taskResultsAttachSettings],
-            this.taskDescriptionAttachmentComponent.attachmentService,
-            this.taskDescriptionAttachmentComponent.lang()
+            this.taskDescriptionAttachmentComponent().attachmentService,
+            this.taskDescriptionAttachmentComponent().lang()
         );
     }
 
@@ -1729,7 +1753,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     deleteDisable(): boolean {
-        return TaskPlanUtil.isDeleteDisabledForMultiple(this.apqTaskPlanGrid, this.isScreenViewOnly, (row) => this.isTaskCompleted(row));
+        return TaskPlanUtil.isDeleteDisabledForMultiple(this.apqTaskPlanGrid(), this.isScreenViewOnly, (row) => this.isTaskCompleted(row));
     }
   
     isTaskViewOnly(row: ApqTaskPlanDTO): boolean {
@@ -1737,7 +1761,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
   
     isSelectedTaskViewOnly(): boolean {
-        let isViewOnly: boolean = TaskPlanUtil.isSelectedTaskViewOnly(this.apqTaskPlanGrid, this.isScreenViewOnly, (row) => this.isTaskCompleted(row));
+        let isViewOnly: boolean = TaskPlanUtil.isSelectedTaskViewOnly(this.apqTaskPlanGrid(), this.isScreenViewOnly, (row) => this.isTaskCompleted(row));
         this.syncTaskCommentsAndAttachmentsEditability(isViewOnly);
         return isViewOnly;
     }
