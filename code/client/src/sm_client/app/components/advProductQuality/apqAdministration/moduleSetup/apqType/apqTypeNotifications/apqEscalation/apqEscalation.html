@@ -66,10 +66,11 @@
                     <div class="col-sm-12">
                         <input id="notifiTempltWarnUser" type="text" maxlength="100" class="form-control" [(ngModel)]="domain.currentSelectedRecord.notifiTempltWarnUser"
                             (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" (blur)="validateNotificationTemplate('notifiTempltWarnUser')" (focus)="helpModalListener(lang().NOTIFICATION_TEMPLATE, 'Notification_Template')" />
-                        <span (click)="openNotificationTemplateFindForm('notifiTempltWarnUser')"
-                            *ngIf="!domain.isScreenReadOnly"
-                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        @if (!domain.isScreenReadOnly) {
+                            <span (click)="openNotificationTemplateFindForm('notifiTempltWarnUser')"
+                                style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        }
                     </div>
                 </div> 
             </fieldset>
@@ -134,10 +135,11 @@
                     <div class="col-sm-12">
                         <input id="notifiTempltEscalation" type="text" maxlength="100" class="form-control" [(ngModel)]="domain.currentSelectedRecord.notifiTempltEscalation"
                             (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" (blur)="validateNotificationTemplate('notifiTempltEscalation')" (focus)="helpModalListener(lang().ESCALATION_TEMPLATE, 'Escalation_Template')" />
-                        <span (click)="openNotificationTemplateFindForm('notifiTempltEscalation')"
-                            *ngIf="!domain.isScreenReadOnly"
-                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        @if (!domain.isScreenReadOnly) {
+                            <span (click)="openNotificationTemplateFindForm('notifiTempltEscalation')"
+                                style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        }
                     </div>
                 </div> 
             </fieldset>
@@ -199,10 +201,11 @@
                         <div class="col-md-4">
                             <input id="notifiTempltTaskCompleted" type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.notifiTempltTaskCompleted"
                                 (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" (blur)="validateNotificationTemplate('notifiTempltTaskCompleted')" (focus)="helpModalListener(lang().TASK_PLAN_TEMPLATE, 'Task_Plan_Template')" />
-                            <span (click)="openNotificationTemplateFindForm('notifiTempltTaskCompleted')"
-                                *ngIf="!domain.isScreenReadOnly"
-                                style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                                class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            @if (!domain.isScreenReadOnly) {
+                                <span (click)="openNotificationTemplateFindForm('notifiTempltTaskCompleted')"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            }
                         </div>
                     </div>
                 </fieldset>

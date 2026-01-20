@@ -13,14 +13,16 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-md-12" *ngIf="gridVisible">
-                        <tip-grid
-                            [gridContainer]="apqStatusPresentationContainer"
-                            [gridConfig]="apqStatusPresentationGridConfig"
-                            [results]="headerTaskList"
-                        >
-                        </tip-grid>
-                    </div>
+                    @if (gridVisible) {
+                        <div class="col-md-12">
+                            <tip-grid
+                                [gridContainer]="apqStatusPresentationContainer"
+                                [gridConfig]="apqStatusPresentationGridConfig"
+                                [results]="headerTaskList"
+                            >
+                            </tip-grid>
+                        </div>
+                    }
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
