@@ -227,7 +227,7 @@ export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController imp
 
             // Show duplicate warning if any duplicates were found
             if (duplicateFound) {
-                let warningMessage = this.getVariMessage("DUPLICATE_NC_TYPE_TO_DEFECT_CODE_EXIST");
+                let warningMessage = this.getVariMessage("DUPLICATE_NC_TYPE_TO_DISP_CODE_EXIST");
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
 
@@ -304,7 +304,7 @@ export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController imp
         let error = false;
         for (let i = 0;i < this.gridData.length;i++) {
             if (!this.gridData[i].disCode) {
-                let warningMessage = this.getVariMessage("PLEASE_ENTER_DEFECT_CODE");
+                let warningMessage = this.getVariMessage("PLEASE_ENTER_DISP_CODE");
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 error = true;
                 break;
@@ -314,7 +314,7 @@ export class NcTypeSetupDispCodeRelation extends NcTypeSetupCommonController imp
             for (let i = 0;i < this.gridData.length && !error;i++) {
                 for (let j = 0; i != j && j < this.gridData.length && !error;j++) {
                     if ( this.gridData[j].disCode == this.gridData[i].disCode) {
-                        let warningMessage = this.getVariMessage("DUPLICATE_NC_TYPE_TO_DEFECT_CODE_EXIST");
+                        let warningMessage = this.getVariMessage("DUPLICATE_NC_TYPE_TO_DISP_CODE_EXIST");
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         error = true;
                         break;
