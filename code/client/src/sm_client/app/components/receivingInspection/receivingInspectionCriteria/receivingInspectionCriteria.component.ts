@@ -877,7 +877,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady(e);
 

@@ -564,6 +564,8 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
                 this.formatDate(data.riRecord);
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
+                // Trigger refresh of parent component header data
+                this.domain.riHeaderDataRefreshSignal.set(this.domain.riHeaderDataRefreshSignal() + 1);
             }
         });
     }

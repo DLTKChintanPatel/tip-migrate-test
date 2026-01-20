@@ -90,11 +90,11 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-4 col-sm-4">
+                    <div class="col-md-4 col-sm-4" [attr.data-refresh]="refreshDataSource()">
                         <tip-grid #receivingInspectionGrid
-                            [gridContainer]="RISerialGridContainer" 
-                            [gridConfig]="serialGridConfig" 
-                            [results]="RISerialData" 
+                            [gridContainer]="RISerialGridContainer"
+                            [gridConfig]="serialGridConfig"
+                            [results]="RISerialData"
                             [lang]="lang()">
                         </tip-grid>
                     </div>

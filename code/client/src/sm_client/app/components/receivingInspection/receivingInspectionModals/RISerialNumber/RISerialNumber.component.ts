@@ -7,7 +7,7 @@ import { FormsModule } from '@angular/forms';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { ReceivingInspectionProcessDomain } from '../../receivingInspectionProcess.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -59,7 +59,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     invalidSerialRangeMessage: string;
     disOkRemoveSerialBtn: boolean;
 
-    constructor(public domain: ReceivingInspectionDomain,  public riSerialNumberService: RISerialNumberService,
+    constructor(public domain: ReceivingInspectionProcessDomain,  public riSerialNumberService: RISerialNumberService,
         public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router) {
 		super('RISerialNumber', receivingInspectionService, domain, notificationService, tipSharedService, false, router);
     }
@@ -307,6 +307,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                     this.serialNumberParams.numberOfSn = this.RISerialData.length;
                     this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0;
                     this.invalidInput = false;
+                    this.refreshDataSource.set(this.refreshDataSource() + 1);
                 } else {
                     this.invalidSerialRange = true;
                     this.invalidSerialRangeMessage = this.getVariMessage('SERIAL_NUMBERS_MUST_BE_LESS_THAN_OR_EQUAL_TO_THE_LOT_QUANTITY');
@@ -320,6 +321,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
             this.RISerialData = this.RISerialData.filter(row => row.beginningSn != this.currentSelectedSNRecord.beginningSn);
             this.serialNumberParams.numberOfSn = this.RISerialData.length;
             this.disOkRemoveSerialBtn = this.serialNumberParams.numberOfSn == 0;
+            this.refreshDataSource.set(this.refreshDataSource() + 1);
         }
     }
 

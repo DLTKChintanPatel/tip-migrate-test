@@ -6,7 +6,7 @@ import { FormsModule } from '@angular/forms';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { ReceivingInspectionProcessDomain } from '../../receivingInspectionProcess.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -63,7 +63,7 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
     riTraceability = new LazyLoadedChildHelper<RITraceability>();
     riTraceabilitySignal = viewChild(RITraceability);
 
-    constructor(public domain: ReceivingInspectionDomain,
+    constructor(public domain: ReceivingInspectionProcessDomain,
         public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router) {
 		super('RISkipLot', receivingInspectionService, domain, notificationService, tipSharedService, false, router);
 

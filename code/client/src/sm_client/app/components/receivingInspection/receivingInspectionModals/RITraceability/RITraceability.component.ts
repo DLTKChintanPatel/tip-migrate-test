@@ -3,7 +3,7 @@ import { AfterViewInit, ChangeDetectionStrategy, Component, effect, ElementRef, 
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { ReceivingInspectionProcessDomain } from '../../receivingInspectionProcess.domain';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { RITraceabilityService } from './RITraceability.service';
@@ -44,7 +44,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
     RIAddRemoveTraceabilityGridGenericNameSerialized: string;
     riTraceGridCanEdit: boolean;
     RiTraceCount: number;
-    riDomain: ReceivingInspectionDomain;
+    riDomain: ReceivingInspectionProcessDomain;
     isViewOnly: boolean;
     disableInventoryItemNumberField: boolean;
     riTraceGridData = signal<RiTransact[]>([]);
@@ -75,7 +75,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
     dataGrid = viewChild.required<GridComponent>(GridComponent);
     riTraceabilityModal = viewChild.required<ElementRef>('riTraceabilityModal');
 
-    constructor(public riTraceabilityService: RITraceabilityService,  public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public domain: ReceivingInspectionDomain, public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router ) {
+    constructor(public riTraceabilityService: RITraceabilityService,  public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public domain: ReceivingInspectionProcessDomain, public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router ) {
         super("RITraceability", receivingInspectionService, domain, notificationService, tipSharedService, true, router);
 
         this.riDomain = domain;

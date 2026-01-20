@@ -19,7 +19,7 @@ import { ManufacturerFindFormComponent } from 'src/sm_client/app/components/comm
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { ReceivingInspectionProcessDomain } from '../../receivingInspectionProcess.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { RiAssociatedSubTierSuppliersListing } from '../riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.component';
@@ -108,7 +108,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
     projectFindFormSignal = viewChild(ProjectFindFormComponent);
 
-    constructor(public riInitiationService: RIInitiationService, public domain: ReceivingInspectionDomain, public receivingInspectionService:ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router ) {
+    constructor(public riInitiationService: RIInitiationService, public domain: ReceivingInspectionProcessDomain, public receivingInspectionService:ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router ) {
         super("RIInitiation", receivingInspectionService, domain, notificationService, tipSharedService, true, router);
 
         effect(() => {
@@ -503,6 +503,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                     this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
                     this.initializeUILayout(true);
                 }
+                this.refreshDataSource.set(this.refreshDataSource() + 1);
             });
         }
         if (promise) {
@@ -521,9 +522,11 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                             this.defaultInspectionTypeSet = true;
                             this.setDefaultInspectionType();
                         }
+                        this.refreshDataSource.set(this.refreshDataSource() + 1);
                     }, 100);
                 }
                 this.originalTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+                this.refreshDataSource.set(this.refreshDataSource() + 1);
             });
         } else {
             this.setInspectParams();
@@ -540,9 +543,11 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                         this.defaultInspectionTypeSet = true;
                         this.setDefaultInspectionType();
                     }
+                    this.refreshDataSource.set(this.refreshDataSource() + 1);
                 }, 100);
             }
             this.originalTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+            this.refreshDataSource.set(this.refreshDataSource() + 1);
         }
     }
 
@@ -559,6 +564,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             } else {
                 this.domain.skipMaster = data.riMaster;
             }
+            this.refreshDataSource.set(this.refreshDataSource() + 1);
         });
     }
 
@@ -676,8 +682,8 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         }
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(self.criticalView);
         let params1 = {
-            "businessUnit": self.domain.currentSelectedRI.businessUnit ? self.domain.currentSelectedRI.businessUnit : self.userData.businessUnit,
-            "partNumber":   self.domain.currentSelectedRI.partNumber
+            "businessUnit": self.domain.modifiedRiIdentRec?.riRecord?.businessUnit || self.domain.currentSelectedRI.businessUnit || self.userData.businessUnit,
+            "partNumber":   self.domain.modifiedRiIdentRec?.riRecord?.partNumber || self.domain.currentSelectedRI.partNumber
         };
         firstValueFrom(self.riInitiationService.getItemMaster(params1)).then(result => result).then(data1 => {
             this.itemMasterData = data1.itemMaster;
@@ -1122,8 +1128,8 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
 
     openRIAssociatedSubTierModal() {
-        if (this.domain.riAssociatedSubTierSuppliersGridData && this.domain.riAssociatedSubTierSuppliersGridData.length > 0) {
-
+        const gridData = this.domain.riAssociatedSubTierSuppliersGridData();
+        if (gridData && gridData.length > 0) {
             this.openRiAssociatedSubTierSuppliersModal();
             return;
         }
@@ -1138,7 +1144,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.riAssociatedSubTierSuppliersGridData = data.subtiers ? data.subtiers : [];
+                    this.domain.riAssociatedSubTierSuppliersGridData.set(data.subtiers ? data.subtiers : []);
                     this.openRiAssociatedSubTierSuppliersModal();
                 }
             });
@@ -1214,6 +1220,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         this.initializeUILayout();
         this.okOrCancelClickedInInitiationModal = false;
         this.setOriginalTransactListIfEscapeButtonClicked('riinitiationmodal');
+        this.refreshDataSource.set(this.refreshDataSource() + 1);
     }
 
     locationCodeOrFactoryCodeChanged() {

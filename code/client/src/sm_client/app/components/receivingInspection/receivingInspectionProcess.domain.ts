@@ -36,6 +36,7 @@ export class ReceivingInspectionProcessDomain extends ReceivingInspectionDomain 
     previewCriteriaLoadedSignal = signal<boolean>(false);
     isRecordRefreshingSignal = signal<boolean>(false);
     isPivotGridUpdatedSignal = signal<boolean>(false);
+    riHeaderDataRefreshSignal = signal<number>(0);
 
     // Properties unique to ReceivingInspectionProcessDomain (not in base class)
     isPivotGridUpdated: boolean = false;

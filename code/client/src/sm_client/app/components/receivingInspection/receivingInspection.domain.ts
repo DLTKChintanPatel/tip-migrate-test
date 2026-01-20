@@ -76,9 +76,9 @@ export interface SkipLotModalResultType {
     action: 'cancel' | 'continue' | 'skip' | 'none';
 }
 
-@Injectable({
-    providedIn: 'root'
-})
+// Note: Not using providedIn: 'root' here because ProcessDomain extends this
+// and we want everyone to get the ProcessDomain instance via module provider
+@Injectable()
 export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInspectionRecordDTO, ReceivingInspectionDomainEventTypes > implements DomainInterface{
      private readonly KEY_NAME = 'compositeKey';
     stateToReturn: string;
@@ -192,10 +192,10 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
 
     constructor() {
         super();
+
         this.isScreenReadOnly = true;
         this.riSetup = {};
         this.riFirstArticle = {};
-        this.riAssociatedSubTierSuppliersGridData.set([]);
         this.currentSelectedAssociatedSubTierSuppliers = [];
         this.allowViewEditInspections = false;
         this.lockedSn = 0;

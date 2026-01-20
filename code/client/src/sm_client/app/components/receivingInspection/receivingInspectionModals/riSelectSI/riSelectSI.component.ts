@@ -5,7 +5,7 @@ import { OnInit, OnDestroy, AfterViewInit, Output, EventEmitter, ElementRef, Com
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
-import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { ReceivingInspectionProcessDomain } from '../../receivingInspectionProcess.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { RiSelectSIService } from './riSelectSI.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -40,7 +40,7 @@ export class RiSelectSI extends  ReceivingInspectionCommonController implements 
     dataGrid = viewChild.required<GridComponent>(GridComponent);
     riselectsimodal = viewChild.required<ElementRef>('riselectsimodal');
 
-    constructor(public riSelectSIService: RiSelectSIService , public domain: ReceivingInspectionDomain, public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public router: Router ) {
+    constructor(public riSelectSIService: RiSelectSIService , public domain: ReceivingInspectionProcessDomain, public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public router: Router ) {
         super("riSelectSI", receivingInspectionService, domain, notificationService, tipSharedService, true, router);
      
     }

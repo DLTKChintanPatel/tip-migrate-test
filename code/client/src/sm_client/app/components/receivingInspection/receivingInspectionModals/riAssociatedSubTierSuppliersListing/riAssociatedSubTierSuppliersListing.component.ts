@@ -7,7 +7,7 @@ import { FormsModule } from '@angular/forms';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { SupplierFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/supplierFindForm/supplierFindForm.component';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { ReceivingInspectionProcessDomain } from '../../receivingInspectionProcess.domain';
 import { RIAssociatedSubTierSuppliersListingService } from './riAssociatedSubTierSuppliersListing.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -52,7 +52,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     supplierFindFormSignal = viewChild(SupplierFindFormComponent);
 
-    constructor(public riAssociatedSubTierSuppliersListingService:RIAssociatedSubTierSuppliersListingService, public notificationService: NotificationService, public domain: ReceivingInspectionDomain, receivingInspectionService: ReceivingInspectionService, tipSharedService: TipSharedService, router: Router) {
+    constructor(public riAssociatedSubTierSuppliersListingService:RIAssociatedSubTierSuppliersListingService, public notificationService: NotificationService, public domain: ReceivingInspectionProcessDomain, receivingInspectionService: ReceivingInspectionService, tipSharedService: TipSharedService, router: Router) {
         super("RITraceability", receivingInspectionService, domain, notificationService, tipSharedService, true, router);
 
         effect(() => {
@@ -244,6 +244,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
         if (dataGrid) {
             currentSelectedRecord = dataGrid.getSelectedRowsData();
         }
+
         const gridData = this.domain.riAssociatedSubTierSuppliersGridData();
         return !(gridData && gridData.length > 0 && currentSelectedRecord && currentSelectedRecord.length == 1);
     }

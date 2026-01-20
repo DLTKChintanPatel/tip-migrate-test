@@ -8,7 +8,8 @@ import { RiAuditTrailService } from './RiAuditTrail.service';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { Router } from '@angular/router';
+import { ReceivingInspectionProcessDomain } from '../../receivingInspectionProcess.domain';
 import { dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -51,7 +52,7 @@ export class RiAuditTrail  extends BaseComponentController implements OnInit, On
     riAuditTrailModal = viewChild.required<ElementRef>('riAuditTrailModal');
     editReversalCommentMemoComponent = viewChild.required<DxHtmlEditorComponent>("editReversalCommentMemoContainer");
 
-    constructor(public riAuditTrailService: RiAuditTrailService, public receivingInspectionDomain: ReceivingInspectionDomain, public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router ) {
+    constructor(public riAuditTrailService: RiAuditTrailService, public receivingInspectionDomain: ReceivingInspectionProcessDomain, public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router ) {
         super("RiAuditTrail", tipSharedService.angularDataService, navigationService, receivingInspectionDomain, tipSharedService, router);
        
     }
