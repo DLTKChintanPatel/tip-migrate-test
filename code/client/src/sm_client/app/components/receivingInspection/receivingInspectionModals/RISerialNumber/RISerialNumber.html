@@ -58,9 +58,11 @@
                                     capitalize="true" name="none" autocomplete="off">
                             </div>
                         </div>
-                        <div *ngIf="invalidSerialRange" class="alert alert-danger">
-                            <strong>{{invalidSerialRangeMessage}}</strong>
-                        </div>
+                        @if (invalidSerialRange) {
+                            <div class="alert alert-danger">
+                                <strong>{{invalidSerialRangeMessage}}</strong>
+                            </div>
+                        }
 
                         <div class="row">
                             <div class="col-sm-3">
@@ -90,11 +92,11 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-4 col-sm-4">
+                    <div class="col-md-4 col-sm-4" [attr.data-refresh]="refreshDataSource()">
                         <tip-grid #receivingInspectionGrid
-                            [gridContainer]="RISerialGridContainer" 
-                            [gridConfig]="serialGridConfig" 
-                            [results]="RISerialData" 
+                            [gridContainer]="RISerialGridContainer"
+                            [gridConfig]="serialGridConfig"
+                            [results]="RISerialData"
                             [lang]="lang()">
                         </tip-grid>
                     </div>
