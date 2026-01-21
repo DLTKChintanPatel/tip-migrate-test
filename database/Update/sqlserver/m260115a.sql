@@ -3,9 +3,9 @@
        Quality Database Modification SQL Script
        Copyright (C) TIP Technologies, Inc. 1989-2025
         mods by: TIP Technologies
-           date: 11/24/2025
+           date: 01/15/2026
        versions: 10.20.0
-          issue: 2439453
+          issue: 2334448
            desc: Add FME Style field to FME tables and Query Builder
   */
 
@@ -16,7 +16,7 @@
   DECLARE @opId int;
   DECLARE @opId2 int;
 
-  SELECT @filename = 'm251124a';
+  SELECT @filename = 'm260115a';
 
   EXECUTE @res = update_begin_step @p_update_filename = @filename, @p_version = '10.20';
 
@@ -103,40 +103,94 @@
     -- PART 2: Configure Query Builder
     -- =====================================================================
 
-      -- Step 1: Create Q_OP_GROUP (points to FME_TYPE_HIST for dropdown values)
+      -- Step 1: Create Q_OP_GROUP
       SELECT @cnt = COUNT(*) FROM Q_OP_GROUP WHERE NAME = 'fmeStyle';
       IF @cnt < 1
       BEGIN
           INSERT INTO Q_OP_GROUP (NAME, QUERY)
-          VALUES ('fmeStyle', 'SELECT DISTINCT FME_STYLE AS "VAL" FROM FME_TYPE_HIST WHERE BUSINESS_UNIT IN (:buList) AND FME_STYLE IS NOT NULL ORDER BY FME_STYLE');
+          VALUES ('fmeStyle', NULL);
           PRINT 'Created Q_OP_GROUP for fmeStyle';
       END
       ELSE
       BEGIN
-          -- Update existing Q_OP_GROUP to use FME_TYPE_HIST
+          -- Update existing Q_OP_GROUP to use static list
           UPDATE Q_OP_GROUP
-          SET QUERY = 'SELECT DISTINCT FME_STYLE AS "VAL" FROM FME_TYPE_HIST WHERE BUSINESS_UNIT IN (:buList) AND FME_STYLE IS NOT NULL ORDER BY FME_STYLE'
+          SET QUERY = NULL
           WHERE NAME = 'fmeStyle';
-          PRINT 'Updated Q_OP_GROUP query to use FME_TYPE_HIST';
+          PRINT 'Updated Q_OP_GROUP to use static predefined list';
       END;
 
-      -- Step 2: Create Q_OPERATION - TEXT_CONTAINED_IN_LIST
-      SELECT @opId = ISNULL(MAX(CAST(ID AS INT)), 0) + 1 FROM Q_OPERATION;
+      -- Step 2: Create Q_OPERATION - TEXT_CONTAINED_IN_LIST with Q_CHOICE entries
+      SELECT @opId2 = ISNULL(MAX(CAST(ID AS INT)), 0) + 1 FROM Q_OPERATION;
       SELECT @cnt = COUNT(*) FROM Q_OPERATION WHERE Q_OP_GROUP_NAME = 'fmeStyle' AND DISPLAY_KEY = 'TEXT_CONTAINED_IN_LIST';
       IF @cnt < 1
       BEGIN
           INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED)
-          VALUES (CAST(@opId AS VARCHAR), 'TEXT_CONTAINED_IN_LIST', 'fmeStyle', 'col IN (snip)', 'choicemulti', 'T');
+          VALUES (CAST(@opId2 AS VARCHAR), 'TEXT_CONTAINED_IN_LIST', 'fmeStyle', 'col IN (snip)', 'choicemulti', 'T');
           PRINT 'Created TEXT_CONTAINED_IN_LIST operation for fmeStyle';
+      END
+      ELSE
+      BEGIN
+          SELECT @opId2 = CAST(ID AS INT) FROM Q_OPERATION WHERE Q_OP_GROUP_NAME = 'fmeStyle' AND DISPLAY_KEY = 'TEXT_CONTAINED_IN_LIST';
+      END;
+
+      -- Add Q_CHOICE entries for each FME Style value
+      SELECT @cnt = COUNT(*) FROM Q_CHOICE WHERE OP_ID = CAST(@opId2 AS VARCHAR) AND Q_VALUE = 'DFMEA';
+      IF @cnt < 1
+      BEGIN
+          INSERT INTO Q_CHOICE (OP_ID, Q_ORDER, Q_VALUE, DISPLAY_KEY) VALUES (CAST(@opId2 AS VARCHAR), 1, 'DFMEA', 'DFMEA');
+          PRINT 'Added Q_CHOICE for DFMEA';
+      END;
+
+      SELECT @cnt = COUNT(*) FROM Q_CHOICE WHERE OP_ID = CAST(@opId2 AS VARCHAR) AND Q_VALUE = 'PFMEA';
+      IF @cnt < 1
+      BEGIN
+          INSERT INTO Q_CHOICE (OP_ID, Q_ORDER, Q_VALUE, DISPLAY_KEY) VALUES (CAST(@opId2 AS VARCHAR), 2, 'PFMEA', 'PFMEA');
+          PRINT 'Added Q_CHOICE for PFMEA';
+      END;
+
+      SELECT @cnt = COUNT(*) FROM Q_CHOICE WHERE OP_ID = CAST(@opId2 AS VARCHAR) AND Q_VALUE = 'SFMEA';
+      IF @cnt < 1
+      BEGIN
+          INSERT INTO Q_CHOICE (OP_ID, Q_ORDER, Q_VALUE, DISPLAY_KEY) VALUES (CAST(@opId2 AS VARCHAR), 3, 'SFMEA', 'SFMEA');
+          PRINT 'Added Q_CHOICE for SFMEA';
+      END;
+
+      SELECT @cnt = COUNT(*) FROM Q_CHOICE WHERE OP_ID = CAST(@opId2 AS VARCHAR) AND Q_VALUE = 'SWFMEA';
+      IF @cnt < 1
+      BEGIN
+          INSERT INTO Q_CHOICE (OP_ID, Q_ORDER, Q_VALUE, DISPLAY_KEY) VALUES (CAST(@opId2 AS VARCHAR), 4, 'SWFMEA', 'SWFMEA');
+          PRINT 'Added Q_CHOICE for SWFMEA';
+      END;
+
+      SELECT @cnt = COUNT(*) FROM Q_CHOICE WHERE OP_ID = CAST(@opId2 AS VARCHAR) AND Q_VALUE = 'SEFMEA';
+      IF @cnt < 1
+      BEGIN
+          INSERT INTO Q_CHOICE (OP_ID, Q_ORDER, Q_VALUE, DISPLAY_KEY) VALUES (CAST(@opId2 AS VARCHAR), 5, 'SEFMEA', 'SEFMEA');
+          PRINT 'Added Q_CHOICE for SEFMEA';
+      END;
+
+      SELECT @cnt = COUNT(*) FROM Q_CHOICE WHERE OP_ID = CAST(@opId2 AS VARCHAR) AND Q_VALUE = 'FFMEA';
+      IF @cnt < 1
+      BEGIN
+          INSERT INTO Q_CHOICE (OP_ID, Q_ORDER, Q_VALUE, DISPLAY_KEY) VALUES (CAST(@opId2 AS VARCHAR), 6, 'FFMEA', 'FFMEA');
+          PRINT 'Added Q_CHOICE for FFMEA';
+      END;
+
+      SELECT @cnt = COUNT(*) FROM Q_CHOICE WHERE OP_ID = CAST(@opId2 AS VARCHAR) AND Q_VALUE = 'LFMEA';
+      IF @cnt < 1
+      BEGIN
+          INSERT INTO Q_CHOICE (OP_ID, Q_ORDER, Q_VALUE, DISPLAY_KEY) VALUES (CAST(@opId2 AS VARCHAR), 7, 'LFMEA', 'LFMEA');
+          PRINT 'Added Q_CHOICE for LFMEA';
       END;
 
       -- Step 3: Create Q_OPERATION - WHICH_IS_BLANK
-      SELECT @opId2 = ISNULL(MAX(CAST(ID AS INT)), 0) + 1 FROM Q_OPERATION;
+      SELECT @opId = ISNULL(MAX(CAST(ID AS INT)), 0) + 1 FROM Q_OPERATION;
       SELECT @cnt = COUNT(*) FROM Q_OPERATION WHERE Q_OP_GROUP_NAME = 'fmeStyle' AND DISPLAY_KEY = 'WHICH_IS_BLANK';
       IF @cnt < 1
       BEGIN
           INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED)
-          VALUES (CAST(@opId2 AS VARCHAR), 'WHICH_IS_BLANK', 'fmeStyle', '(col is null or col = '''')', 'text', 'F');
+          VALUES (CAST(@opId AS VARCHAR), 'WHICH_IS_BLANK', 'fmeStyle', '(col is null or col = '''')', 'text', 'F');
           PRINT 'Created WHICH_IS_BLANK operation for fmeStyle';
       END;
 

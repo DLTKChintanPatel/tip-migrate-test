@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 
 import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef, viewChild, effect, signal } from '@angular/core';
 import { PartNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
@@ -1778,12 +1778,15 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     ncTraceableSplit(selected: TraceableElementDTO[]): void {
         let params: NonconformSplitTraceRequestDTO = {};
         let selectedListRow = this.domain.getSelectedListRow();
-        params.ncsn = selectedListRow.ncsn;
+        // Bug Fix: Use ncData.ncsn (current NC) instead of selectedListRow.ncsn (list grid)
+        // This matches the pattern used in ncLetterSplit() at line 1782
+        params.ncsn = this.domain.ncData.ncsn;
         params.businessUnit = this.userData.businessUnit;
         params.splitToSingle = this.splitToSingle;
         params.splitList = selected;
         params.copyNcTaskPlan = this.domain.copyNcTaskPlan();
-        if (selectedListRow.ncStatus === 'WD') {
+        // Bug Fix: Use ncData.ncStatus (current NC) instead of selectedListRow.ncStatus
+        if (this.domain.ncData.ncStatus === 'WD') {
             params.splitFromDisposition = true;
         } else {
             params.splitFromDisposition = false;
