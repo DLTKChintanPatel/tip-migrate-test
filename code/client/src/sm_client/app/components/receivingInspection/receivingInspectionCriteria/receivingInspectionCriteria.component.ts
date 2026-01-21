@@ -204,56 +204,56 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             if (element) {
                 this.infoDrillDown.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.memoTextFindFormSignal();
             if (element) {
                 this.memoTextFindForm.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.skillLevelOverrideModalSignal();
             if (element) {
                 this.skillLevelOverrideModal.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.commonCriteriaFindFormSignal();
             if (element) {
                 this.commonCriteriaFindForm.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.assetNumberFindFormSignal();
             if (element) {
                 this.assetNumberFindForm.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.skillValidationFindFormSignal();
             if (element) {
                 this.skillValidationFindForm.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.critRecMeasurementPopUpSignal();
             if (element) {
                 this.critRecMeasurementPopUp.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.critAssetUsageEntrySignal();
             if (element) {
                 this.critAssetUsageEntry.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
     }
 
     ngOnInit(): void {

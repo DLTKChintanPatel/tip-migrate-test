@@ -1,5 +1,5 @@
 'use strict';
-import { AfterViewInit, ChangeDetectionStrategy, Component, effect, ElementRef, Input, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, effect, ElementRef, input, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -23,7 +23,7 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { RITransactListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rITransactListRequestDTO.model';
 import { RITraceability } from '../RITraceability/RITraceability.component';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 
 @Component({
     selector: 'ri-skip-lot-modal',
@@ -33,7 +33,7 @@ import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponent
     imports: [
         CommonModule,
         FormsModule,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipAttachmentBarComponent,
         TipUiSortableComponent,
         TipInfoDrilldownComponent,
@@ -41,8 +41,8 @@ import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponent
     ]
 })
 export class RISkipLot extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    @Input() fieldReadOnly: boolean;
-    @Input() parentScope: ReceivingInspection;
+    fieldReadOnly = input<boolean>();
+    parentScope = input<ReceivingInspection>();
     messageDialogBoxService: MessageDialogBoxService;
     inspectorsRemarksSettings: TipAttachmentSettings;
     misc: any;
@@ -86,7 +86,7 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
 
     ngOnInit(): void {
         this.inspectorsRemarksSettings = {
-            "isViewOnly":          this.fieldReadOnly,
+            "isViewOnly":          this.fieldReadOnly(),
             "moduleType":          "RI",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -102,7 +102,7 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
 
         this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_SKIPLOT_LAYOUT', () => {
             this.getDefaultUIConfig();
-            this.assignUILayoutDataSources(this.criticalView);
+            this.assignUILayoutDataSources(this.criticalView());
         });
 
     }
@@ -132,7 +132,7 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
             },
             "update": () => {
                 if (this.receiving) {
-                    this.criticalView.map( (i) => {
+                    this.criticalView().map( (i) => {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                             //TODO: declared in RiIdentficaition, suspect no use. Need verification
@@ -192,12 +192,12 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
         } else {
             this.getDefaultUIConfig();
             this.initUISortingOptions();
-            this.assignUILayoutDataSources(this.criticalView);
+            this.assignUILayoutDataSources(this.criticalView());
         }
     }
 
     getDefaultUIConfig() {
-        this.criticalView = [
+        this.criticalView.set([
             {
                 "id":                      "partNumber",
                 "elementType":             "input",
@@ -361,7 +361,7 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             }
-    ];
+    ]);
     }
 
     hideModal() {
@@ -427,7 +427,7 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
             this.domain.skipLotModalResolve({ action: 'skip' });
             this.domain.skipLotModalResolve = null;
         }
-        this.parentScope.doSkipLot(params, false);
+        this.parentScope().doSkipLot(params, false);
     }
 
     openRITraceabilityModal() {

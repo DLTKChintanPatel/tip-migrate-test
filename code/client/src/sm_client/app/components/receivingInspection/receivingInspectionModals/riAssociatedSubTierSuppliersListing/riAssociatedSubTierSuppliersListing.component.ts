@@ -1,7 +1,7 @@
 'use strict';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { Router } from '@angular/router';
-import { AfterViewInit, ChangeDetectionStrategy, Component, effect, ElementRef, EventEmitter, OnDestroy, OnInit, Output, signal, viewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, effect, ElementRef, OnDestroy, OnInit, output, signal, viewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
@@ -32,8 +32,8 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 })
 
 export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    @Output() cancelfunction= new EventEmitter<any>();
-    @Output() okfunction= new EventEmitter<any>();
+    cancelfunction = output<void>();
+    okfunction = output<void>();
     assocaitedSubTierSuppliersGridConfig: TipGridConfig<any>;
     associatedSubTierSuppliersGridContainer: string;
     associatedSubTierSuppliersGridGenericName: string;
@@ -100,10 +100,10 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
                         this.domain.saveRiSubTiersFromInitiation = true;
                         //TODO: don't get this modal.
                         //angular.element('#riinitiationmodal').modal('show');
-                        this.okfunction.emit();
+                        this.okfunction.emit(undefined);
                     } else {
                         this.domain.saveRiSubTiersFromInitiation = false;
-                        this.okfunction.emit();
+                        this.okfunction.emit(undefined);
                     }
                 }
             });
@@ -113,7 +113,7 @@ export class RiAssociatedSubTierSuppliersListing  extends  ReceivingInspectionCo
     clickCancel() {
         this.domain.saveRiSubTiersFromInitiation = false;
         this.domain.riAssociatedSubTierSuppliersGridData.set([]);
-        this.cancelfunction.emit();
+        this.cancelfunction.emit(undefined);
     }
 
     getAssociatedSubTierSupplierGridConfig() {

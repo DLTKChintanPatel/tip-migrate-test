@@ -14,14 +14,17 @@
                     <tip-ui-sortable
                         connectWith="#RISkipLotParentId .tipitem"
                         className="row tipitem margin-betn-divs"
-                        [(list)]="criticalView"
+                        [list]="criticalView()"
                         [options]="sortableOptionsCriticalView">
-                        <div *ngFor="let element of criticalView"
-                                class="tip-ui-sortable-item"
-                                [ngClass]="{'col-xs-12 col-sm-6 col-md-4 col-lg-4': element.isVisible}"
-                                >
-                            <tip-qa-ui [lang]="lang()" [element]="element" *ngIf="element.isVisible && element.dataSource"></tip-qa-ui>
-                        </div>
+                        @for (element of criticalView(); track element.id) {
+                            <div class="tip-ui-sortable-item"
+                                    [ngClass]="{'col-xs-12 col-sm-6 col-md-4 col-lg-4': element.isVisible}"
+                                    >
+                                @if (element.isVisible && element.dataSource) {
+                                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
+                                }
+                            </div>
+                        }
                         <div style="clear: both;"></div>
                     </tip-ui-sortable>
                 </div>
@@ -60,5 +63,9 @@
     </div>
 </div>
 
-<tip-info-drill-down [lang]="lang()" *ngIf="infoDrillDown.componentLoaded" ></tip-info-drill-down>
-<ri-traceability-modal *ngIf="riTraceability.componentLoaded" [lang]="lang()" (saveEvent)="updateTransactList($event)"></ri-traceability-modal>
+@if (infoDrillDown.componentLoaded) {
+    <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+}
+@if (riTraceability.componentLoaded) {
+    <ri-traceability-modal [lang]="lang()" (saveEvent)="updateTransactList($event)"></ri-traceability-modal>
+}

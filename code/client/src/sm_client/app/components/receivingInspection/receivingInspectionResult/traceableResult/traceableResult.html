@@ -50,7 +50,9 @@
                                         <div class="equal-margin has-feedback">
                                             <input id="riApproved" type="checkbox" [disabled]="true" [readOnly]="true" name="riApproved"
                                                 tipTrueFalseValue trueValue="T" falseValue="F" [(ngModel)]="domain.modifiedRiIdentRec.riRecord.riApproved"/>
-                                            <tip-qa-ui-label *ngIf="inspectionApprovedLabelElement" [element]="inspectionApprovedLabelElement" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label tipui-checkbox-label" sibling-selector-to-negate="#riApproved"></tip-qa-ui-label>
+                                            @if (inspectionApprovedLabelElement) {
+                                                <tip-qa-ui-label [element]="inspectionApprovedLabelElement" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label tipui-checkbox-label" sibling-selector-to-negate="#riApproved"></tip-qa-ui-label>
+                                            }
                                         </div>
                                     </div>
                                 </div>
@@ -82,19 +84,21 @@
             </div>
             <div class="col-md-4">
                 <div class="col-xs-12 col-md-12" style="padding-top:10px">
-                    <tip-ui-sortable
-                        connectWith="#RIInspectResultTraceable .tipitem" 
-                        className="row tipitem margin-betn-divs"
-                        [(list)]="criticalView"
-                        [options]="sortableOptionsCriticalView"
-                        *ngIf="criticalView && criticalView.length > 0">
-                        <div *ngFor="let element of criticalView"
-                            class="tip-ui-sortable-item"
-                            [ngClass]="{'form-group col-xs-12': element.isVisible}" >
-                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
-                        </div>
-                        <div style="clear: both;"></div>
-                    </tip-ui-sortable>
+                    @if (criticalView && criticalView.length > 0) {
+                        <tip-ui-sortable
+                            connectWith="#RIInspectResultTraceable .tipitem"
+                            className="row tipitem margin-betn-divs"
+                            [list]="criticalView"
+                            [options]="sortableOptionsCriticalView">
+                            @for (element of criticalView; track element.id) {
+                                <div class="tip-ui-sortable-item"
+                                    [ngClass]="{'form-group col-xs-12': element.isVisible}" >
+                                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
+                                </div>
+                            }
+                            <div style="clear: both;"></div>
+                        </tip-ui-sortable>
+                    }
                     <!-- <div class="tipitem margin-betn-divs" ui-sortable="sortableOptionsCriticalView" style="border:0px" [(ngModel)]="criticalView">
                         <div class="form-group col-xs-12" ng-repeat="element in criticalView">
                             <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
@@ -104,30 +108,33 @@
             </div>
             <div class="col-md-4">
                 <div class="col-xs-12 col-md-12" style="padding-top:10px">
-                    <tip-ui-sortable
-                        connectWith="#RIInspectResultTraceable .tipitem" 
-                        className="row tipitem margin-betn-divs"
-                        [(list)]="quantityView"
-                        [options]="sortableOptionsQualityView"
-                        *ngIf="quantityView && quantityView.length > 0">
-                        <div *ngFor="let element of quantityView"
-                            class="tip-ui-sortable-item"
-                            [ngClass]="{'form-group col-xs-12': element.isVisible}" >
-                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
-                        </div>
-                        <div style="clear: both;"></div>
-                    </tip-ui-sortable>
+                    @if (quantityView && quantityView.length > 0) {
+                        <tip-ui-sortable
+                            connectWith="#RIInspectResultTraceable .tipitem"
+                            className="row tipitem margin-betn-divs"
+                            [list]="quantityView"
+                            [options]="sortableOptionsQualityView">
+                            @for (element of quantityView; track element.id) {
+                                <div class="tip-ui-sortable-item"
+                                    [ngClass]="{'form-group col-xs-12': element.isVisible}" >
+                                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
+                                </div>
+                            }
+                            <div style="clear: both;"></div>
+                        </tip-ui-sortable>
+                    }
                 </div>
             </div>
         </div>
-        <tip-admin-ui-drawer 
-            connectWith="#RIInspectResultTraceable .tipitem"
-            [elementsArray]="RIDrawerView"
-            [isVisible]="true"
-            [lang]="lang()"
-            *ngIf="isFromRiUIConfig && userData.isWebAdmin"
-            [sortableOptions]="sortableOptionsRIDrawer">
-        </tip-admin-ui-drawer>
+        @if (isFromRiUIConfig && userData.isWebAdmin) {
+            <tip-admin-ui-drawer
+                connectWith="#RIInspectResultTraceable .tipitem"
+                [elementsArray]="RIDrawerView"
+                [isVisible]="true"
+                [lang]="lang()"
+                [sortableOptions]="sortableOptionsRIDrawer">
+            </tip-admin-ui-drawer>
+        }
         <div class="row" style="margin-top:5px; margin-bottom:5px;">
             <div class="col-md-12">
                 <button id='traceableResultButton4' type="button" class="btn btn-primary" style="margin: 1px; width:10em" [disabled]="getInspStatus() != 'S' || fieldReadOnly" (click)="openStandardRemarks()"> {{lang().STANDARD_REMARK}} </button>
@@ -157,7 +164,9 @@
                 <button id='traceableResultButton21' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !nonOpenAllowed() || domain.riPwAdmin.allowScrap != 'T' || fieldReadOnly || quantityDisabled()" style="margin: 1px; width:4em" (click)="actionOnTraceable('S', 'qtyScrap')"> {{lang().SHORT_FORM_SCR}} </button>
                 <button id='traceableResultButton22' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !nonOpenAllowed() || domain.riPwAdmin.allowDestroy != 'T' || fieldReadOnly || quantityDisabled()" style="margin: 1px; width:4em" (click)="actionOnTraceable('D', 'qtyDestroyed')"> {{lang().SHORT_FORM_DIT}} </button>
                 <button id='traceableResultButton23' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !openAllowed() || fieldReadOnly || quantityDisabled()" style="margin: 1px; width:4.5em" (click)="openTraceable()"> {{lang().SHORT_FORM_OPEN}} </button>
-                <button id='traceableResultButton24' type="button" class="btn btn-primary"  *ngIf="domain.currentSelectedRI.isSerialized != 'T'" [disabled]="isFromRiUIConfig || !canSplit() || fieldReadOnly || quantityDisabled()" (click)="openSplit()">{{lang().SPLIT}}</button>
+                @if (domain.currentSelectedRI.isSerialized != 'T') {
+                    <button id='traceableResultButton24' type="button" class="btn btn-primary" [disabled]="isFromRiUIConfig || !canSplit() || fieldReadOnly || quantityDisabled()" (click)="openSplit()">{{lang().SPLIT}}</button>
+                }
                 <button id='traceableResultButton25' type="button" class="btn btn-primary" [attr.title]="lang().VIEW_SPC_PAST_RESULTS" [disabled]="isFromRiUIConfig" (click)="viewSpcPastResults()"><div class="fixed-length" style="width: 150px;" style="font-size:12px">{{lang().VIEW_SPC_PAST_RESULTS}}</div></button>
             </div>
         </div>
@@ -178,7 +187,9 @@
                 </tip-grid>
             </div> 
         </div>
-        <tip-validation-type-info [lang]="lang()" *ngIf="userData.isWebAdmin && isFromRiUIConfig"></tip-validation-type-info>
+        @if (userData.isWebAdmin && isFromRiUIConfig) {
+            <tip-validation-type-info [lang]="lang()"></tip-validation-type-info>
+        }
     </div>
 </div>
 <!-- FAI Completion Information-->
@@ -209,7 +220,9 @@
                             <div class="col-sm-8">
                                 <select id='traceableResultDropdown1' [(ngModel)]="riFirstArticle.partType" class="form-control" name="partType"
                                 (focus)="helpModalListener(lang().PART_TYPE, 'Part_Type', '1b26f7d4d2843d9146acb437ab160c448b4774fe0c1697d2f754250ef9d478bb:3')">
-                                <option *ngFor="let select of faiPartTypes" [ngValue]="select.id">{{select.name}}</option>
+                                @for (select of faiPartTypes; track select.id) {
+                                    <option [ngValue]="select.id">{{select.name}}</option>
+                                }
                             </select>
                             </div>
                         </div>
@@ -221,7 +234,9 @@
                             <div id="faiType" class="col-sm-8">
                                 <select id='traceableResultDropdown2' [(ngModel)]="riFirstArticle.faiType" class="form-control" name="faiType"
                                 (focus)="helpModalListener(lang().FAI_TYPE, 'FAI_Type', '1b26f7d4d2843d9146acb437ab160c448b4774fe0c1697d2f754250ef9d478bb:4')" >
-                                <option *ngFor="let select of faiFaiTypes" [ngValue]="select.id">{{select.name}}</option>
+                                @for (select of faiFaiTypes; track select.id) {
+                                    <option [ngValue]="select.id">{{select.name}}</option>
+                                }
                             </select>
                             </div>
                         </div>
@@ -243,7 +258,9 @@
                             <div class="col-sm-8">
                                 <select id='traceableResultDropdown3' [(ngModel)]="riFirstArticle.siteCode" class="form-control" name="siteCode"
                                 (focus)="helpModalListener(lang().SITE_CODE, 'Site_Code', '1b26f7d4d2843d9146acb437ab160c448b4774fe0c1697d2f754250ef9d478bb:6')" >
-                                <option *ngFor="let select of siteCodeList" [ngValue]="select">{{select}}</option>
+                                @for (select of siteCodeList; track select) {
+                                    <option [ngValue]="select">{{select}}</option>
+                                }
                             </select>
                             </div>
                         </div>
@@ -539,29 +556,32 @@
                 <div class="row">
                 <div class="col-sm-12">
                     <div class="tipitem margin-betn-divs">
-                        <div *ngFor="let element of tccTopView()"
-                            [ngClass]="{'form-group col-xs-12 col-sm-6': element.isVisible}" >
-                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
-                        </div>
+                        @for (element of tccTopView(); track element.id) {
+                            <div [ngClass]="{'form-group col-xs-12 col-sm-6': element.isVisible}" >
+                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                            </div>
+                        }
                         <div style="clear: both;"></div>
                     </div>
                 </div>
                 <div class="col-sm-12">{{lang().NONSER_TRACE_MSG1}}</div>
                 <div class="col-sm-12">
                     <div class="tipitem margin-betn-divs">
-                        <div *ngFor="let element of tccMiddleView()"
-                            [ngClass]="{'form-group col-xs-12 col-sm-6': element.isVisible}" >
-                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
-                        </div>
+                        @for (element of tccMiddleView(); track element.id) {
+                            <div [ngClass]="{'form-group col-xs-12 col-sm-6': element.isVisible}" >
+                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                            </div>
+                        }
                         <div style="clear: both;"></div>
                     </div>
                 </div>
                 <div class="col-sm-12">
                     <div class="tipitem margin-betn-divs">
-                        <div *ngFor="let element of tccBottomView()"
-                            [ngClass]="{'form-group col-xs-12': element.isVisible}" >
-                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
-                        </div>
+                        @for (element of tccBottomView(); track element.id) {
+                            <div [ngClass]="{'form-group col-xs-12': element.isVisible}" >
+                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                            </div>
+                        }
                         <div style="clear: both;"></div>
                     </div>
                 </div>
@@ -624,34 +644,25 @@
 <ng-template #navigateToLinkedDocTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="options.value" 
-            class="fa fa-external-link pull-right cell-external-link" 
-            (click)="navigateToLinkedDocument(options.rowIndex)">
-        </i>
+        @if (options.value) {
+            <i class="fa fa-external-link pull-right cell-external-link"
+                (click)="navigateToLinkedDocument(options.rowIndex)">
+            </i>
+        }
     </div>
 </ng-template>
 
-<ri-traceability-modal [lang]="lang()" *ngIf="riTraceabilityModal.componentLoaded" (saveEvent)="riTraceabilitySaveEvent($event)"></ri-traceability-modal>
+<ri-traceability-modal [lang]="lang()" (saveEvent)="riTraceabilitySaveEvent($event)"></ri-traceability-modal>
 <!-- Old RiAuditTrail modal - Commented out as new generic tip-audit-trail component is now used via history icon -->
 <!-- <ri-audit-trail-modal *ngIf="riAuditTrailModal.componentLoaded"></ri-audit-trail-modal> -->
-<tip-operation-find-form *ngIf="operationFindForm.componentLoaded" [lang]="lang()" [lookupParams]="{appliesTo: ['APPLIES_TO_ROUTING']}" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
-<tip-location-find-form *ngIf="locationFindForm.componentLoaded" [lang]="lang()" [moduleType]="'RI'" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
-<ri-label-modal *ngIf="RiLabelModal.componentLoaded"></ri-label-modal>
-
-<tip-memo-text-find-form *ngIf="memoTextFindForm.componentLoaded" [lang]="lang()" [moduleType]="moduleType" [isStandardText]="true" (onOkClicked)="memoTextFindFormGridClickOK($event)"></tip-memo-text-find-form>
-<tip-uid-form
-    [lang]="lang()"
-    *ngIf="uidForm.componentLoaded"
-></tip-uid-form>
-<ri-nc-history-modal
-    *ngIf="riNcHistoryModal.componentLoaded"
-></ri-nc-history-modal>
-
-<tip-data-segment-find-form [lang]="lang()"  *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)">
-</tip-data-segment-find-form>
-
-<spc-past-results-details-standalone *ngIf="spcResultDetailsComponent.componentLoaded" [lang]="lang()"></spc-past-results-details-standalone>
-<tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="lang()">
-</tip-info-drill-down>
-<tip-linked-nc-creation-prompt [lang]="lang()" *ngIf="linkedNcCreationPrompt.componentLoaded"></tip-linked-nc-creation-prompt>
-<tip-zoom-memo-form [lang]='lang()' *ngIf="zoomMemo.componentLoaded"></tip-zoom-memo-form>
+<tip-operation-find-form [lang]="lang()" [lookupParams]="{appliesTo: ['APPLIES_TO_ROUTING']}" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+<tip-location-find-form [lang]="lang()" [moduleType]="'RI'" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<ri-label-modal></ri-label-modal>
+<tip-memo-text-find-form [lang]="lang()" [moduleType]="moduleType" [isStandardText]="true" (onOkClicked)="memoTextFindFormGridClickOK($event)"></tip-memo-text-find-form>
+<tip-uid-form [lang]="lang()"></tip-uid-form>
+<ri-nc-history-modal></ri-nc-history-modal>
+<tip-data-segment-find-form [lang]="lang()" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<spc-past-results-details-standalone [lang]="lang()"></spc-past-results-details-standalone>
+<tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+<tip-linked-nc-creation-prompt [lang]="lang()"></tip-linked-nc-creation-prompt>
+<tip-zoom-memo-form [lang]='lang()'></tip-zoom-memo-form>

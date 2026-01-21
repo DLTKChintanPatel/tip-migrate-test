@@ -1,5 +1,5 @@
 'use strict';
-import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, OnDestroy, OnInit, Output, signal, viewChild } from "@angular/core";
+import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, OnInit, output, signal, viewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import BaseComponentController from '../../../baseComponent.controller';
@@ -27,8 +27,8 @@ import { map } from 'rxjs/operators';
     ]
 })
 export class RIInventoryMaster extends BaseComponentController implements OnInit, OnDestroy {
-    @Output() okfunction= new EventEmitter<any>();
-    @Output() cancelfunction= new EventEmitter<any>();
+    okfunction = output<any>();
+    cancelfunction = output<void>();
     riInventoryListGridContainer: string;
     riInventoryListGridConfig: TipGridConfig<any>;
     riInventoryListGridData: AssociatedInventoryRecordDTO[];
@@ -98,7 +98,7 @@ export class RIInventoryMaster extends BaseComponentController implements OnInit
     }
 
     clickCancel() {
-        this.cancelfunction.emit();
+        this.cancelfunction.emit(undefined);
     }
 
     openRIInventoryMasterModal() {

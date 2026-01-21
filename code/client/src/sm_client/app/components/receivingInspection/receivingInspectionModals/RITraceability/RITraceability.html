@@ -38,14 +38,16 @@
                                     <input id="tHeatCode" type="text" [disabled]="hostHeat || isViewOnly" class="form-control input-sm uppercase" [(ngModel)]="heatCode"  name="tHeatCode" autocomplete="off"/>
                                 </div>
                             </div>
-                            <div class="row" *ngIf="!isSerialized()">
-                                <div class="col-sm-4">
-                                    <label>{{lang().TRACE_CODE}}</label>
+                            @if (!isSerialized()) {
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <label>{{lang().TRACE_CODE}}</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <input id="tTraceCode" type="text" [disabled]="hostTrace || isViewOnly" class="form-control input-sm uppercase" [(ngModel)]="traceCode"  name="tTraceCode" autocomplete="off"/>
+                                    </div>
                                 </div>
-                                <div class="col-sm-8">
-                                    <input id="tTraceCode" type="text" [disabled]="hostTrace || isViewOnly" class="form-control input-sm uppercase" [(ngModel)]="traceCode"  name="tTraceCode" autocomplete="off"/>
-                                </div>
-                            </div>
+                            }
                             <div class="row">
                                 <div class="col-sm-4">
                                     <label>{{lang().SHELF_LIFE_EXPIRATION}}</label>
@@ -59,33 +61,38 @@
                                     </tip-date-field>
                                 </div>
                             </div>
-                            <div class="row" *ngIf="!isSerialized()">
-                                <div class="col-sm-4">
-                                    <label>{{lang().MANUFACTURER}}</label>
+                            @if (!isSerialized()) {
+                                <div class="row">
+                                    <div class="col-sm-4">
+                                        <label>{{lang().MANUFACTURER}}</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <input id="tManufacturer" [disabled]="isViewOnly" type="text" class="form-control input-sm uppercase"
+                                            [(ngModel)]="manufacturer" capitalize="true"/>
+                                        <span
+                                            (click)="openManufacturerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 0px"
+                                            class="form-control-feedback">
+                                            <i class="fa fa-ellipsis-v"></i>
+                                        </span>
+                                    </div>
                                 </div>
-                                <div class="col-sm-8">
-                                    <input id="tManufacturer" [disabled]="isViewOnly" type="text" class="form-control input-sm uppercase"
-                                        [(ngModel)]="manufacturer" capitalize="true"/>
-                                    <span
-                                        (click)="openManufacturerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 0px"
-                                        class="form-control-feedback">
-                                        <i class="fa fa-ellipsis-v"></i>
-                                    </span>
-                                </div>
-                            </div>
+                            }
                         </div>
                     </div>
                     <div class="col-sm-5">
                         <div class="pull-right">
                             <button id='RITraceabilityButton2' class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="clickOK()">{{lang().SAVE}}</button>
                             <button id='RITraceabilityButton3' class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="clickCancel()">{{lang().CANCEL}}</button>
-                            <button id='RITraceabilityButton4' class="btn" [disabled]="isViewOnly" attr.title="{{lang().NEW}}" (click)="addTraceRow()" *ngIf="true || !isSerialized()"> 
-                                <i class="glyphicon glyphicon-plus noMargin"></i>
-                            </button>
-                            <button id='RITraceabilityButton5' class="btn" [disabled]="isViewOnly" attr.title="{{lang().DELETE}}" (click)="removeTraceRow()"
-                                *ngIf="!cantDeleteTrace()">
-                                <i class="glyphicon glyphicon-minus noMargin"></i>
-                            </button>
+                            @if (true || !isSerialized()) {
+                                <button id='RITraceabilityButton4' class="btn" [disabled]="isViewOnly" attr.title="{{lang().NEW}}" (click)="addTraceRow()">
+                                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                                </button>
+                            }
+                            @if (!cantDeleteTrace()) {
+                                <button id='RITraceabilityButton5' class="btn" [disabled]="isViewOnly" attr.title="{{lang().DELETE}}" (click)="removeTraceRow()">
+                                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                                </button>
+                            }
                         </div>
                     </div>
                 </div>
@@ -139,4 +146,6 @@
     </div>
 </ng-template>
 
-<tip-manufacturer-find-form [lang]="lang()" *ngIf="manufacturerFindForm.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
+@if (manufacturerFindForm.componentLoaded) {
+    <tip-manufacturer-find-form [lang]="lang()" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
+}

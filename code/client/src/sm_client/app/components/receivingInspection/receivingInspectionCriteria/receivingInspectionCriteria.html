@@ -30,7 +30,8 @@
         </div>
         <div class="row">
             <!-- left column-->
-            <div class="col-xs-12 col-sm-12 col-md-6" *ngIf="domain.selectedCriteria?.attachmentGrpViewable">
+            @if (domain.selectedCriteria?.attachmentGrpViewable) {
+                <div class="col-xs-12 col-sm-12 col-md-6">
                 <div style="height:400px;">
 
                     <button id='receivingInspectionCriteriaButton3' class="btn btn-md btn-sm btn-default" (click)="zoomOut()" [disabled]="zoom <= 1 || domain.selectedCriteria.inspectionImage == transparentImage"><i class="fa fa-search-minus noMargin"></i></button>
@@ -42,7 +43,8 @@
                         </div>
                     </div>
                 </div>
-            </div>
+                </div>
+            }
             <!-- right column-->
             <div class="col-xs-12 col-sm-12 col-md-12" [ngClass]="{'col-md-6': domain.selectedCriteria?.attachmentGrpViewable }">
                 <div class="row pull-right">
@@ -105,12 +107,16 @@
                 <!-- Result/Traceability No. -->
                 <div [hidden]="domain.riSetup?.activateFaiRslt == 'F' || instructionsExpanded">
                     <div class="row">
-                        <div *ngIf = "criteriaAccountabilityType == 'P'" class="col-sm-12">
-                            <label>{{lang().FAI_CERT_CONFORMANCE_NO}}</label>
-                        </div>
-                        <div *ngIf = "criteriaAccountabilityType != 'P'" class="col-sm-12">
-                            <label>{{lang().FAI_RESULTS}}</label>
-                        </div>
+                        @if (criteriaAccountabilityType == 'P') {
+                            <div class="col-sm-12">
+                                <label>{{lang().FAI_CERT_CONFORMANCE_NO}}</label>
+                            </div>
+                        }
+                        @if (criteriaAccountabilityType != 'P') {
+                            <div class="col-sm-12">
+                                <label>{{lang().FAI_RESULTS}}</label>
+                            </div>
+                        }
                     </div>
                     <div class="row">
                         <div class="col-sm-12" id="traceabilityContainer">
@@ -130,7 +136,9 @@
                 <button id='receivingInspectionCriteriaButton9' class="btn btn-md btn-sm btn-primary" [disabled]="fieldReadOnly" (click)="createTimeStamp()"> {{ lang().TIMESTAMP }}</button>
                 <button id='receivingInspectionCriteriaButton10' class="btn btn-md btn-sm btn-primary" [disabled]="fieldReadOnly" (click)="openStandardRemarks()"> {{ lang().STANDARD_REMARK }}</button>
                 <button id='receivingInspectionCriteriaButton11' class="btn btn-md btn-sm btn-primary" [disabled]="fieldReadOnly || isCriteriaGridEmpty()" (click)="openAssetUsageEntryModal()"> {{ lang().RECORD_TOOLS }}</button>
-                <button id='receivingInspectionCriteriaButton12' class="btn btn-md btn-sm btn-primary" *ngIf="domain.riFirstArticle" [disabled]="fieldReadOnly" (click)="faiDetailOpen()"> {{ lang().FAI_DETAIL }}</button>
+                @if (domain.riFirstArticle) {
+                    <button id='receivingInspectionCriteriaButton12' class="btn btn-md btn-sm btn-primary" [disabled]="fieldReadOnly" (click)="faiDetailOpen()"> {{ lang().FAI_DETAIL }}</button>
+                }
                 <button id='receivingInspectionCriteriaButton13' class="btn btn-md btn-sm btn-primary"  [disabled]="fieldReadOnly || domain.selectedCriteria.toleranceType !='C' || domain.selectedCriteria.measurementType !='V'" (click)="customDataCalc()"> {{ lang().CUSTOM }}</button>
                 <button id='receivingInspectionCriteriaButton14' class="btn btn-md btn-sm btn-primary" [hidden]="domain.riSetup.enableRiCriteriaImport === 'F' || domain.riPwadmin?.allowRiResultsImport === 'F'" [disabled]="fieldReadOnly || domain.selectedCriteria.inspectionLevel === 'S'" (click)="importRiCriteriaResults()">{{lang().IMPORT_CRITERIA_RESULTS}}</button>
                 <button id='receivingInspectionCriteriaButton15' class="btn btn-md btn-sm btn-primary"  [disabled]="fieldReadOnly || disableMachineButton('inspCriteria')" (click)="machine('inspCriteria')" [hidden] = !hideAcceptForMachine()> {{ lang().MACHINE }}</button>
@@ -168,7 +176,9 @@
                             <div class="col-sm-8">
                                 <select id='receivingInspectionCriteriaDropdown1' readonly [(ngModel)]="domain.riFirstArticle.partType" class="form-control"
                                 (focus)="helpModalListener(lang().PART_TYPE, 'Part_Type', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:5')">
-                                    <option *ngFor="let select of faiPartTypes" [ngValue]="select.id">{{select.name}}</option>
+                                    @for (select of faiPartTypes; track select.id) {
+                                        <option [ngValue]="select.id">{{select.name}}</option>
+                                    }
                                 </select>
                             </div>
                         </div>
@@ -180,7 +190,9 @@
                             <div class="col-sm-8">
                                 <select id='receivingInspectionCriteriaDropdown2' readonly [(ngModel)]="domain.riFirstArticle.faiType" class="form-control"
                                 (focus)="helpModalListener(lang().FAI_TYPE, 'FAI_Type', '779ff0cba865eb8af21e119c5acb1be4708ecfeb854897045cb087b2819ae09e:6')" >
-                                    <option *ngFor="let select of faiFaiTypes" [ngValue]="select.id">{{select.name}}</option>
+                                    @for (select of faiFaiTypes; track select.id) {
+                                        <option [ngValue]="select.id">{{select.name}}</option>
+                                    }
                                 </select>
                             </div>
                         </div>
@@ -260,16 +272,18 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-md-12" *ngIf="domain.currentSelectedRI.isSerialized == 'T' || domain.currentSelectedRI.isLotSerial == 'T'">
-                        <tip-grid
-                            #faiDetailGrid
-                            [gridContainer]= "riFaiDetailGridContainer"
-                            [gridConfig]= "riFaiDetailGridConfig"
-                            [results]= "domain.riFirstArticleTransact"
-                            [lang]= "lang()"
-                            >
-                        </tip-grid>
-                    </div>
+                    @if (domain.currentSelectedRI.isSerialized == 'T' || domain.currentSelectedRI.isLotSerial == 'T') {
+                        <div class="col-md-12">
+                            <tip-grid
+                                #faiDetailGrid
+                                [gridContainer]= "riFaiDetailGridContainer"
+                                [gridConfig]= "riFaiDetailGridConfig"
+                                [results]= "domain.riFirstArticleTransact"
+                                [lang]= "lang()"
+                                >
+                            </tip-grid>
+                        </div>
+                    }
                 </div>
                 <br />
             </div>
@@ -519,11 +533,12 @@
                     <label class="wrap-lablel">{{ lang().DEVICE_ID }}</label>
                     <input id='receivingInspectionCriteria14' type="text" [(ngModel)]="currentCritCodeDeviceId" (onValueChanged)="dataModified()" class="form-control" capitalize="true"/>
                 </div>
-                <div *ngIf="customDataMachineFunctioning">
-                    <label class="wrap-lablel">{{ lang().VARIABLE_ACTUAL }}</label>
-                    <input id='receivingInspectionCriteria15' id ="machineVariableActual" type="number" [(ngModel)]="machineVariableActual" class="form-control" readonly/>
-                </div>
-                <div *ngIf="customDataMachineFunctioning">
+                @if (customDataMachineFunctioning) {
+                    <div>
+                        <label class="wrap-lablel">{{ lang().VARIABLE_ACTUAL }}</label>
+                        <input id='receivingInspectionCriteria15' id ="machineVariableActual" type="number" [(ngModel)]="machineVariableActual" class="form-control" readonly/>
+                    </div>
+                    <div>
                     <div class="col-md-4">
                     </div>
                     <div class="col-md-4 text-center" style="margin-top: 10px;">
@@ -532,7 +547,8 @@
                     </div>
                     <div class="col-md-4">
                     </div>
-                </div>
+                    </div>
+                }
             </div>
             <div class="modal-footer">
                 <div class = "row">
@@ -561,23 +577,25 @@
          'tip-green-background': options.data.measure !== null && options.data.measure !== undefined && !options.data.isMeasurementFailed,
          'tip-red-background': options.data.measure !== null && options.data.measure !== undefined  && options.data.isMeasurementFailed}">
         {{ options.value }}
-        <i
-            *ngIf="options.data.measurementType == 'V'
+        @if (options.data.measurementType == 'V'
             && options.data.toleranceType == 'P'
-            && (options.data.charDimProperties != null && options.data.charDimProperties != '')"
-            class="fa fa-ellipsis-v pull-right cell-findform"
-            (click)="openRecordMeasurementPopUp(options.rowIndex)">
-        </i>
+            && (options.data.charDimProperties != null && options.data.charDimProperties != '')) {
+            <i
+                class="fa fa-ellipsis-v pull-right cell-findform"
+                (click)="openRecordMeasurementPopUp(options.rowIndex)">
+            </i>
+        }
     </div>
 </ng-template>
 
 <ng-template #revisedByViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i  *ngIf="options.data.whoModified != null"
-            class="glyphicon glyphicon-info-sign show-pointer"
-            (click)="drilldownRevisedBy(options.rowIndex)">
-        </i>
+        @if (options.data.whoModified != null) {
+            <i class="glyphicon glyphicon-info-sign show-pointer"
+                (click)="drilldownRevisedBy(options.rowIndex)">
+            </i>
+        }
     </div>
 </ng-template>
 
@@ -585,20 +603,22 @@
 <ng-template #reviewedByViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i  *ngIf="options.data.reviewedBy != null"
-            class="glyphicon glyphicon-info-sign show-pointer"
-            (click)="drilldownReviewedBy(options.rowIndex)">
-        </i>
+        @if (options.data.reviewedBy != null) {
+            <i class="glyphicon glyphicon-info-sign show-pointer"
+                (click)="drilldownReviewedBy(options.rowIndex)">
+            </i>
+        }
     </div>
 </ng-template>
 
 <ng-template #completedByViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i  *ngIf="options.data.reviewedBy != null"
-            class="glyphicon glyphicon-info-sign show-pointer"
-            (click)="drilldownCompletedBy(options.rowIndex)">
-        </i>
+        @if (options.data.reviewedBy != null) {
+            <i class="glyphicon glyphicon-info-sign show-pointer"
+                (click)="drilldownCompletedBy(options.rowIndex)">
+            </i>
+        }
     </div>
 </ng-template>
 
@@ -610,18 +630,29 @@
 
 
 <!-- Common Criteria Find Form -->
-<tip-common-criteria-find-form [lang]="lang()" *ngIf="commonCriteriaFindForm.componentLoaded" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
+@if (commonCriteriaFindForm.componentLoaded) {
+    <tip-common-criteria-find-form [lang]="lang()" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
+}
 <tip-memo-text-find-form [lang]="lang()" [moduleType]="moduleType" [isStandardText]="true" (onOkClicked)="memoTextFindFormGridClickOK($event)"></tip-memo-text-find-form>
-<tip-skill-validation [lang]="lang()" *ngIf="skillValidationFindForm.componentLoaded" (onOkClicked)="skillValidationDone($event)"></tip-skill-validation>
-<tip-asset-number-find-form [lang]="lang()" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+@if (skillValidationFindForm.componentLoaded) {
+    <tip-skill-validation [lang]="lang()" (onOkClicked)="skillValidationDone($event)"></tip-skill-validation>
+}
+@if (assetNumberFindForm.componentLoaded) {
+    <tip-asset-number-find-form [lang]="lang()" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+}
 <tip-skill-level-override [lang]="lang()" (onOkClicked)="skillValidationDone($event)"></tip-skill-level-override>
-<tip-info-drill-down [lang]="lang()"  *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
-<tip-crit-rec-measurements-pop-up-angular [lang]="lang()" *ngIf="critRecMeasurementPopUp.componentLoaded" (onOkClicked)="recordMeasurementPopUpOkClicked($event)"></tip-crit-rec-measurements-pop-up-angular>
+@if (infoDrillDown.componentLoaded) {
+    <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+}
+@if (critRecMeasurementPopUp.componentLoaded) {
+    <tip-crit-rec-measurements-pop-up-angular [lang]="lang()" (onOkClicked)="recordMeasurementPopUpOkClicked($event)"></tip-crit-rec-measurements-pop-up-angular>
+}
 
-<crit-asset-usage-entry 
-    *ngIf="critAssetUsageEntry.componentLoaded"
-    [domain]="domain"
-    [riToolUsageData]="riToolUsageData"
-    [inspectionData]="inspectionData"
-></crit-asset-usage-entry>
+@if (critAssetUsageEntry.componentLoaded) {
+    <crit-asset-usage-entry
+        [domain]="domain"
+        [riToolUsageData]="riToolUsageData"
+        [inspectionData]="inspectionData"
+    ></crit-asset-usage-entry>
+}
 

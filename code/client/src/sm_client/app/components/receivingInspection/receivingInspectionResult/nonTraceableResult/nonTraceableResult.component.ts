@@ -38,7 +38,7 @@ import { OperationFindFormComponent, OperationFindFormEvent } from 'src/sm_clien
 import { RiAssociatedSubTierSuppliersListing } from '../../receivingInspectionModals/riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.component';
 import { RiLabel } from '../../receivingInspectionModals/riLabel/riLabel.component';
 import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { getCircularReplacer } from 'src/sm_client/app/utils/tipUtils';
 import { SpcPastResultsDetailsStandaloneComponent, StandaloneSpcPastResultDetailParams } from '../../../statisticalProcessControl/spcProcess/spcPastResults/spcPastResultsDetails/spcPastResultsDetailsStandalone.component';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
@@ -67,7 +67,7 @@ import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tip
         LocationFindFormComponent,
         OperationFindFormComponent,
         DataSegmentFindFormComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         SpcPastResultsDetailsStandaloneComponent,
         TipInfoDrilldownComponent,
         TipLinkedNcCreationPromptComponent,
@@ -77,7 +77,8 @@ import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tip
         TipAdminUiDrawerComponent,
         TipValidationTypeInfoComponent,
         RiNcHistory,
-        RiLabel
+        RiLabel,
+        RiAssociatedSubTierSuppliersListing
     ]
 })
 export class NonTraceableResult extends RIResultController implements OnInit, OnDestroy, AfterViewInit {
@@ -174,84 +175,84 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             if (element) {
                 this.riAuditTrail.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.riLabelSignal();
             if (element) {
                 this.riLabel.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.riAssociatedSubTierSuppliersListingSignal();
             if (element) {
                 this.riAssociatedSubTierSuppliersListing.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.locationFindFormSignal();
             if (element) {
                 this.locationFindForm.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.operationFindFormSignal();
             if (element) {
                 this.operationFindForm.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.memoTextFindFormSignal();
             if (element) {
                 this.memoTextFindForm.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.zoomMemoSignal();
             if (element) {
                 this.zoomMemo.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.dataSegmentFindFormSignal();
             if (element) {
                 this.dataSegmentFindForm.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.spcResultDetailsComponentSignal();
             if (element) {
                 this.spcResultDetailsComponent.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.infoDrillDownSignal();
             if (element) {
                 this.infoDrillDown.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.linkedNcCreationPromptSignal();
             if (element) {
                 this.linkedNcCreationPrompt.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.riNcHistoryModalSignal();
             if (element) {
                 this.riNcHistoryModal.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
     }
 
     ngOnInit(): void {
@@ -545,7 +546,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     getNonTraceableResultUILayoutView() {
-        return [ this.RIDrawerView, this.inspectedQuantityView, this.quantityView, this.criticalView ];
+        return [ this.RIDrawerView(), this.inspectedQuantityView, this.quantityView, this.criticalView() ];
     }
 
     clearNonTraceableResultQuantities() {
@@ -580,7 +581,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     }
 
     defaultNonTraceableResultUiFields() {
-        this.RIDrawerView = [];
+        this.RIDrawerView.set([]);
         this.inspectedQuantityView = [ {
             "id":             "lotQty",
             "elementType":    "number",
@@ -801,7 +802,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "helpdoc_key":    "QUANTITY_STOCKED"
         }
     ];
-        this.criticalView = [ {
+        this.criticalView.set([ {
             "id":                "dateInsp",
             "elementType":       "date",
             "displayLabelID":    "DATE_INSP_STARTED",
@@ -876,9 +877,9 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             "bindValue":           "locationAccept",
             "ngChangeEvent":       this.valueChanged.bind(this),
             "ngClickEvent":        this.getInspStatus() == "C" ? null : this.openLocationCodeFindForm.bind(this)}
-    ];
+    ]);
         if (this.isFromRiUIConfig && this.riParametersDomain) {
-            [ ...this.inspectedQuantityView, ...this.quantityView, ...this.criticalView ].forEach(element => {
+            [ ...this.inspectedQuantityView, ...this.quantityView, ...this.criticalView() ].forEach(element => {
                 if (element) {
                     element.localizationService = this.riParametersDomain.localizationService;
                     element.labelEditEnabled = this.userData.isWebAdmin && !this.riParametersDomain.recordIsEdited;
@@ -887,7 +888,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             if (this.riParametersDomain.isScreenReadOnly) {
                 uiLayoutUtils.disableValidationIcons(this.inspectedQuantityView);
                 uiLayoutUtils.disableValidationIcons(this.quantityView);
-                uiLayoutUtils.disableValidationIcons(this.criticalView);
+                uiLayoutUtils.disableValidationIcons(this.criticalView());
             }
         }
         this.inspectionRemarksLabelElement = this.createTipUiElementForNonUiConfigLabel("INSPECTORS_REMARKS");
@@ -1186,7 +1187,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             },
             "update": () => {
                 if (this.receiving) {
-                    this.RIDrawerView.map(function (i) {
+                    this.RIDrawerView().map(function (i) {
                         return i.id;
                     });
                     this.receiving = false;
@@ -1206,7 +1207,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
             },
             "update": () => {
                 if (this.receiving) {
-                    this.criticalView.map(function (i) {
+                    this.criticalView().map(function (i) {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                         }

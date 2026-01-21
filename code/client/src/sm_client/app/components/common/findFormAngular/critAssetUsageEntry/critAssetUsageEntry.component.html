@@ -90,7 +90,9 @@
     </div>
 </div>
 
-<tip-asset-number-find-form [lang]="lang()" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+@if (assetNumberFindForm.componentLoaded) {
+    <tip-asset-number-find-form [lang]="lang()" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+}
 
 <!-- Audit Trail Modal -->
 <div class="modal" id="recordAssetAuditTrailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
@@ -124,7 +126,11 @@
 <ng-template #reqSatisfiedViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.req_satisfied}}
-        <i *ngIf="options.data.req_satisfied" class="glyphicon glyphicon-ok noMargin pull-right" style="color:green"></i>
-        <i *ngIf="!options.data.req_satisfied" class="glyphicon glyphicon-remove noMargin pull-right" style="color:red"></i>
+        @if (options.data.req_satisfied) {
+            <i class="glyphicon glyphicon-ok noMargin pull-right" style="color:green"></i>
+        }
+        @if (!options.data.req_satisfied) {
+            <i class="glyphicon glyphicon-remove noMargin pull-right" style="color:red"></i>
+        }
     </div>
 </ng-template>

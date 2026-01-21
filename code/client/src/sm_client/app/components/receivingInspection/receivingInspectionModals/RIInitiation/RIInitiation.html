@@ -4,24 +4,31 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h4 class="modal-title text-center">{{lang().SET_INSPECTION_PARAMETERS}}</h4>
-                <h5 *ngIf="!isSourceInspRecord()" class="{{ inspectionParams?.iitype == 'L' ? 'text-center' : 'red-color text-center'}}">**{{modalHeader}}**</h5>
+                @if (!isSourceInspRecord()) {
+                    <h5 class="{{ inspectionParams?.iitype == 'L' ? 'text-center' : 'red-color text-center'}}">**{{modalHeader}}**</h5>
+                }
             </div>
-            <div *ngIf="!isSourceInspRecord()" id="RIInitiationParentId" class="modal-body" [attr.data-refresh]="refreshDataSource()">
-                <tip-ui-sortable
-                    connectWith="#riinitiationmodal .tipitem"
-                    className="row tipitem margin-betn-divs"
-                    [(list)]="criticalView"
-                    [options]="sortableOptionsCriticalView"
-                    *ngIf="isFromUIConfig || (criticalView && criticalView.length > 0)">
-                    <div *ngFor="let element of criticalView"
-                        class="tip-ui-sortable-item"
-                        [ngClass]="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-4': element.isVisible}" >
-                        <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
-                    </div>
-                    <div style="clear: both;"></div>
-                </tip-ui-sortable>
-            </div>
-            <div *ngIf="isSourceInspRecord()" class="modal-body" [attr.data-refresh]="refreshDataSource()">
+            @if (!isSourceInspRecord()) {
+                <div id="RIInitiationParentId" class="modal-body" [attr.data-refresh]="refreshDataSource()">
+                    @if (isFromUIConfig || (criticalView() && criticalView().length > 0)) {
+                        <tip-ui-sortable
+                            connectWith="#riinitiationmodal .tipitem"
+                            className="row tipitem margin-betn-divs"
+                            [list]="criticalView()"
+                            [options]="sortableOptionsCriticalView">
+                            @for (element of criticalView(); track element.id) {
+                                <div class="tip-ui-sortable-item"
+                                    [ngClass]="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-4': element.isVisible}" >
+                                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
+                                </div>
+                            }
+                            <div style="clear: both;"></div>
+                        </tip-ui-sortable>
+                    }
+                </div>
+            }
+            @if (isSourceInspRecord()) {
+                <div class="modal-body" [attr.data-refresh]="refreshDataSource()">
                 <div class="row">
                     <div class="col-sm-12">
                         <h5><b>{{lang().SOURCE_INSP_TRACEABILITY}}</b></h5>
@@ -42,7 +49,8 @@
                         <label>{{lang().TRACEABLE_SOURCE_INSP}}</label>
                     </div>
                 </div>
-            </div>
+                </div>
+            }
             <div class="modal-footer">
                 <div class="row">
                     <div class = "col-sm-12 col-md-2">
@@ -83,20 +91,33 @@
     </div>
 </div>
 
-<tip-location-find-form [lang]="lang()" *ngIf="locationFindForm.componentLoaded" moduleType="RI" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
-<tip-manufacturer-find-form [lang]="lang()" *ngIf="manufacturerFindFormComponent.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
-<tip-factory-find-form [lang]="lang()" *ngIf="factoryFindFormComponent.componentLoaded" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
-<tip-info-drill-down [lang]="lang()" *ngIf="infoDrillDown.componentLoaded" ></tip-info-drill-down>
+@if (locationFindForm.componentLoaded) {
+    <tip-location-find-form [lang]="lang()" moduleType="RI" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+}
+@if (manufacturerFindFormComponent.componentLoaded) {
+    <tip-manufacturer-find-form [lang]="lang()" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
+}
+@if (factoryFindFormComponent.componentLoaded) {
+    <tip-factory-find-form [lang]="lang()" (onOkClicked)="factoryFindFormGridClickOK($event)"></tip-factory-find-form>
+}
+@if (infoDrillDown.componentLoaded) {
+    <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+}
 
-<ri-associated-subtier-suppliers-listing-modal
-*ngIf="subTierModal.componentLoaded"
-[lang]="lang()"
-(okfunction) = "showRIInitiationModal()"
-(cancelfunction) ="showRIInitiationModal()"
-></ri-associated-subtier-suppliers-listing-modal>
+@if (subTierModal.componentLoaded) {
+    <ri-associated-subtier-suppliers-listing-modal
+        [lang]="lang()"
+        (okfunction) = "showRIInitiationModal()"
+        (cancelfunction) ="showRIInitiationModal()"
+    ></ri-associated-subtier-suppliers-listing-modal>
+}
 
-<ri-serial-number-modal *ngIf="riSerialNumberModal.componentLoaded" [parentScope]="parentScope" (saveEvent)="updateSerialList($event)" (confirmModalYesEvent)="reinspectRecord()" (warningModalOkEvent)="reinspectRecord()"></ri-serial-number-modal>
-<tip-program-find-form [lang]="lang()" (onOkClicked)="programFindFormGridClickOK($event)"
- *ngIf="programCodeFindForm.componentLoaded"></tip-program-find-form>
- <tip-project-find-form [lang]="lang()" (onOkClicked)="projectFindFormGridClickOK($event)"
- *ngIf="projectFindForm.componentLoaded"></tip-project-find-form>
+@if (riSerialNumberModal.componentLoaded) {
+    <ri-serial-number-modal [parentScope]="parentScope" (saveEvent)="updateSerialList($event)" (confirmModalYesEvent)="reinspectRecord()" (warningModalOkEvent)="reinspectRecord()"></ri-serial-number-modal>
+}
+@if (programCodeFindForm.componentLoaded) {
+    <tip-program-find-form [lang]="lang()" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
+}
+@if (projectFindForm.componentLoaded) {
+    <tip-project-find-form [lang]="lang()" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
+}
