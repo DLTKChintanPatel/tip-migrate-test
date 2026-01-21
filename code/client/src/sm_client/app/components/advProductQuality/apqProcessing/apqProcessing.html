@@ -5,10 +5,10 @@
             <div class="col-sm-12">
                 <div class="pull-right">
                     <button id='apqProcessingButton1' class="btn btn-primary btn-md" type="button" name="apqTaskPlanButton"
-                        (click)="openTaskPlanning()" [disabled]="isTaskPlanningDisable()" [hidden]="isFromUIConfig">{{vari[0].TASK_PLANNING}}</button>
+                        (click)="openTaskPlanning()" [disabled]="isTaskPlanningDisable()" [hidden]="isFromUIConfig">{{lang().TASK_PLANNING}}</button>
                     <button id='apqProcessingButton2' class="btn btn-sm btn-primary" type="button" name="button"
                         [hidden]="!isFromUIConfig || !userData.isWebAdmin || !apqTypeDomain || apqTypeDomain.isScreenReadOnly"
-                        (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                        (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
                 </div>
             </div>
         </div>
@@ -18,7 +18,7 @@
                 connectWith="#APQProcessingParentId .tipitem"
                 [elementsArray]="adminDrawerView"
                 [isVisible]="true"
-                [lang]="vari[0]"
+                [lang]="lang()"
                 [sortableOptions]="sortableOptionsAdminDrawer"></tip-admin-ui-drawer>
         }
         <div>
@@ -31,7 +31,7 @@
                     @for (element of standardView; track element) {
                         <div class="tip-ui-sortable-item"
                             [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                         </div>
                     }
                     <div style="clear: both;"></div>
@@ -46,7 +46,7 @@
                     @for (element of riskAssessmentView; track element) {
                         <div class="tip-ui-sortable-item"
                             [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                         </div>
                     }
                     <div style="clear: both;"></div>
@@ -59,13 +59,13 @@
     </div>
 </div>
 
-<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
+<tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
 @if (dataSegmentFindForm.componentLoaded) {
-    <tip-data-segment-find-form [lang]="vari[0]" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+    <tip-data-segment-find-form [lang]="lang()" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
 }
 @if (infoDrillDownComponent.componentLoaded) {
-    <tip-info-drill-down [lang]="vari[0]"></tip-info-drill-down>
+    <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
 }
 @if (reassignFindForm.componentLoaded) {
-    <tip-reassignee-find-form [lang]="vari[0]" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="thisContext" ></tip-reassignee-find-form>
+    <tip-reassignee-find-form [lang]="lang()" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="thisContext" ></tip-reassignee-find-form>
 }

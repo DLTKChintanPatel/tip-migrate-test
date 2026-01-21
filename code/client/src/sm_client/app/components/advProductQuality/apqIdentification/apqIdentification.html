@@ -6,7 +6,7 @@
                 <div class="pull-right">
                     <button id='apqIdentificationButton1' class="btn btn-sm btn-primary" type="button" name="button"
                         [hidden]="!isFromUIConfig || !userData.isWebAdmin || !apqTypeDomain || apqTypeDomain.isScreenReadOnly"
-                        (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                        (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
                 </div>
             </div>
         </div>
@@ -15,7 +15,7 @@
                 connectWith="#APQIdentificationParentId .tipitem"
                 [elementsArray]="adminDrawerView"
                 [isVisible]="true"
-                [lang]="vari[0]"
+                [lang]="lang()"
                 [sortableOptions]="sortableOptionsAdminDrawer"></tip-admin-ui-drawer>
         }
         <div>
@@ -28,7 +28,7 @@
                     @for (element of criticalView; track trackByElementId($index, element)) {
                         <div class="tip-ui-sortable-item"
                             [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                         </div>
                     }
                     <div style="clear: both;"></div>
@@ -43,7 +43,7 @@
                     @for (element of partView; track trackByElementId($index, element)) {
                         <div class="tip-ui-sortable-item"
                             [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                         </div>
                     }
                     <div style="clear: both;"></div>
@@ -58,7 +58,7 @@
                     @for (element of standardView; track trackByElementId($index, element)) {
                         <div class="tip-ui-sortable-item"
                             [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                         </div>
                     }
                     <div style="clear: both;"></div>
@@ -70,41 +70,41 @@
         }
     </div>
 </div>
-<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
+<tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
 @if (dataSegmentFindForm.componentLoaded) {
-    <tip-data-segment-find-form [lang]="vari[0]" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+    <tip-data-segment-find-form [lang]="lang()" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
 }
 @if (poNumberFindForm.componentLoaded) {
-    <tip-po-number-find-form [lang]="vari[0]" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
+    <tip-po-number-find-form [lang]="lang()" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
 }
 @if (infoDrillDownComponent.componentLoaded) {
-    <tip-info-drill-down [lang]="vari[0]"></tip-info-drill-down>
+    <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
 }
 @if (supplierFindForm.componentLoaded) {
-    <tip-supplier-find-form [lang]="vari[0]" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+    <tip-supplier-find-form [lang]="lang()" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
 }
 @if (partNumberFindForm.componentLoaded) {
-    <tip-part-number-find-form [lang]="vari[0]" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+    <tip-part-number-find-form [lang]="lang()" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
 }
 @if (programFindForm.componentLoaded) {
-    <tip-program-find-form [lang]="vari[0]" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
+    <tip-program-find-form [lang]="lang()" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
 }
 @if (projectFindFormComponent.componentLoaded) {
-    <tip-project-find-form [lang]="vari[0]" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
+    <tip-project-find-form [lang]="lang()" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
 }
 @if (productGroupFindForm.componentLoaded) {
-    <tip-product-group-find-form [lang]="vari[0]" (onOkClicked)="productGroupFindFormGridClickOK($event)"></tip-product-group-find-form>
+    <tip-product-group-find-form [lang]="lang()" (onOkClicked)="productGroupFindFormGridClickOK($event)"></tip-product-group-find-form>
 }
 @if (productSubGroupFindForm.componentLoaded) {
-    <tip-product-sub-group-find-form [lang]="vari[0]" (onOkClicked)="productSubGroupFindFormGridClickOK($event)"></tip-product-sub-group-find-form>
+    <tip-product-sub-group-find-form [lang]="lang()" (onOkClicked)="productSubGroupFindFormGridClickOK($event)"></tip-product-sub-group-find-form>
 }
 @if (contractFindForm.componentLoaded) {
-    <tip-contract-find-form [lang]="vari[0]" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
+    <tip-contract-find-form [lang]="lang()" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
 }
 @if (customerFindForm.componentLoaded) {
-    <tip-customer-find-form [lang]="vari[0]" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+    <tip-customer-find-form [lang]="lang()" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
 }
 @if (alternateFindForm.componentLoaded) {
-    <tip-alternate-part-find-form [lang]="vari[0]" (onOkClicked)="alternatePartGridClickOK($event)"></tip-alternate-part-find-form>
+    <tip-alternate-part-find-form [lang]="lang()" (onOkClicked)="alternatePartGridClickOK($event)"></tip-alternate-part-find-form>
 }
-<tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-login-id-find-form [lang]="lang()" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
