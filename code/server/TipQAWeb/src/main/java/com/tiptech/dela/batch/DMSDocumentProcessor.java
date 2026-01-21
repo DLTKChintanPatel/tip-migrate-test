@@ -28,6 +28,16 @@ class ProcessingTimeoutException extends Exception {
 }
 
 /**
+ * Exception for document processing failures (empty content, extraction failures, etc.)
+ * This allows Spring Batch skip/retry mechanisms to work correctly.
+ */
+class DocumentProcessingException extends Exception {
+    public DocumentProcessingException(String message) {
+        super(message);
+    }
+}
+
+/**
  * Processes DMS documents: extracts text, chunks, generates embeddings
  *
  * Uses existing TIP services for document retrieval and DELA services
@@ -115,7 +125,7 @@ public class DMSDocumentProcessor implements ItemProcessor<DmsDocument, Processe
             if (content == null || content.length == 0) {
                 errorLogger.log(doc.getDmsn(), doc.getBusinessUnit(), "EMPTY_CONTENT",
                     "No content retrieved from AttachmentsService");
-                return null;
+                throw new DocumentProcessingException("No content retrieved from AttachmentsService");
             }
 
             logger.info("  └─ Retrieved {} bytes", content.length);
@@ -127,7 +137,7 @@ public class DMSDocumentProcessor implements ItemProcessor<DmsDocument, Processe
             if (extractedText == null || extractedText.trim().isEmpty()) {
                 errorLogger.log(doc.getDmsn(), doc.getBusinessUnit(), "EXTRACTION_FAILED",
                     "No text extracted from document");
-                return null;
+                throw new DocumentProcessingException("No text extracted from document");
             }
 
             // Truncate if too long
@@ -147,7 +157,7 @@ public class DMSDocumentProcessor implements ItemProcessor<DmsDocument, Processe
             if (chunks.isEmpty()) {
                 errorLogger.log(doc.getDmsn(), doc.getBusinessUnit(), "CHUNKING_FAILED",
                     "No chunks generated");
-                return null;
+                throw new DocumentProcessingException("No chunks generated");
             }
 
             // 4. Generate embeddings for each chunk
@@ -228,12 +238,12 @@ public class DMSDocumentProcessor implements ItemProcessor<DmsDocument, Processe
     /**
      * Extract text from document bytes using Apache Tika
      */
-    private String extractText(byte[] content) {
+    private String extractText(byte[] content) throws Exception {
         try {
             return tika.parseToString(new ByteArrayInputStream(content));
         } catch (Exception e) {
             logger.error("Text extraction failed: {}", e.getMessage());
-            return null;
+            throw e;
         }
     }
 }

@@ -163,6 +163,15 @@ public class DMSSyncStatusManager {
         init();
 
         try {
+            // Check if record already exists for this job execution
+            String checkSql = "SELECT COUNT(*) FROM DMS_SYNC_STATUS WHERE JOB_EXECUTION_ID = ?";
+            Integer count = jdbcTemplate.queryForObject(checkSql, Integer.class, jobExecutionId);
+
+            if (count != null && count > 0) {
+                logger.warn("⚠ Sync status record already exists for Job Execution ID: {} - skipping INSERT", jobExecutionId);
+                return;
+            }
+
             String sql = """
                 INSERT INTO DMS_SYNC_STATUS (
                     JOB_NAME, JOB_EXECUTION_ID, SYNC_STATUS, START_TIME,
@@ -220,6 +229,46 @@ public class DMSSyncStatusManager {
                     logger.warn("  1. Set dms.sync.enabled=true in dela.properties");
                     logger.warn("  2. Execute SQL: UPDATE DMS_SYNC_STATUS SET SYNC_STATUS='NOT_STARTED' WHERE JOB_NAME='dmsVectorSyncJob'");
                     logger.warn("═══════════════════════════════════════════════════");
+                }
+            } else {
+                // UPDATE affected 0 rows - row doesn't exist, INSERT as fallback
+                // Task 2570169: Fix DMS_SYNC_STATUS table update failure
+                logger.error("⚠ UPDATE affected 0 rows for Job Execution ID: {} - attempting INSERT as fallback", jobExecutionId);
+
+                try {
+                    String insertSql = """
+                        INSERT INTO DMS_SYNC_STATUS (
+                            JOB_NAME, JOB_EXECUTION_ID, SYNC_STATUS,
+                            START_TIME, END_TIME, DURATION_SECONDS,
+                            TOTAL_DOCUMENTS_PROCESSED, SUCCESSFUL_DOCUMENTS, FAILED_DOCUMENTS,
+                            TOTAL_CHUNKS_CREATED, LAST_PROCESSED_DMSN, LAST_PROCESSED_BUSINESS_UNIT,
+                            CHECKPOINT_FILE, ERROR_LOG_FILE, CREATED_BY, CREATED_DATE
+                        ) VALUES (?, ?, ?, GETDATE(), GETDATE(), 0,
+                                 ?, ?, ?, ?, ?, ?,
+                                 'dela_sync_checkpoint.json', 'dela_sync_errors.log',
+                                 'SYSTEM', GETDATE())
+                    """;
+
+                    jdbcTemplate.update(insertSql,
+                        JOB_NAME, jobExecutionId, finalStatus,
+                        totalProcessed, successful, failed,
+                        totalChunks, lastDmsn, lastBU);
+
+                    logger.error("✓ Fallback INSERT completed for Job Execution ID: {}", jobExecutionId);
+
+                    if ("COMPLETED".equals(finalStatus)) {
+                        logger.warn("═══════════════════════════════════════════════════");
+                        logger.warn("  IMPORTANT: One-time sync COMPLETED");
+                        logger.warn("═══════════════════════════════════════════════════");
+                        logger.warn("Future sync executions are now BLOCKED.");
+                        logger.warn("To allow re-execution, you must manually:");
+                        logger.warn("  1. Set dms.sync.enabled=true in dela.properties");
+                        logger.warn("  2. Execute SQL: UPDATE DMS_SYNC_STATUS SET SYNC_STATUS='NOT_STARTED' WHERE JOB_NAME='dmsVectorSyncJob'");
+                        logger.warn("═══════════════════════════════════════════════════");
+                    }
+
+                } catch (Exception insertEx) {
+                    logger.error("Failed to INSERT fallback record: {}", insertEx.getMessage());
                 }
             }
 

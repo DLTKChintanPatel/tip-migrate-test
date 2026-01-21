@@ -31,6 +31,7 @@ import javax.sql.DataSource;
  */
 @Configuration
 @EnableBatchProcessing
+@org.springframework.context.annotation.PropertySource("classpath:dela.properties")
 //@org.springframework.context.annotation.Lazy
 public class BatchConfiguration {
 
