@@ -2,9 +2,9 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2025
     mods by: TIP Technologies
-       date: 11/24/2025
+       date: 01/15/2026
    versions: 10.20.0
-      issue: 2439453
+      issue: 2334448
        desc: Add FME Style field to FME tables and Query Builder
 */
 
@@ -19,7 +19,7 @@ DECLARE
     column_exists EXCEPTION;
     PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-    filename := 'o251124a';
+    filename := 'o260115a';
     res := update_begin_step(filename, '10.20');
 
     IF res = 1 THEN
@@ -123,36 +123,21 @@ BEGIN
         -- PART 2: Configure Query Builder
         -- =====================================================================
 
-        -- Step 1: Create Q_OP_GROUP (points to FME_TYPE_HIST for dropdown values)
+        -- Step 1: Create Q_OP_GROUP 
         SELECT COUNT(*) INTO cnt FROM Q_OP_GROUP WHERE NAME = 'fmeStyle';
         IF cnt < 1 THEN
             INSERT INTO Q_OP_GROUP (NAME, QUERY)
-            VALUES ('fmeStyle', 'SELECT DISTINCT FME_STYLE AS "VAL" FROM FME_TYPE_HIST WHERE BUSINESS_UNIT IN (:buList) AND FME_STYLE IS NOT NULL ORDER BY FME_STYLE');
+            VALUES ('fmeStyle', NULL);
             dbms_output.put_line('Created Q_OP_GROUP for fmeStyle');
         ELSE
-            -- Update existing Q_OP_GROUP to use FME_TYPE_HIST
+            -- Update existing Q_OP_GROUP to use static list 
             UPDATE Q_OP_GROUP
-            SET QUERY = 'SELECT DISTINCT FME_STYLE AS "VAL" FROM FME_TYPE_HIST WHERE BUSINESS_UNIT IN (:buList) AND FME_STYLE IS NOT NULL ORDER BY FME_STYLE'
+            SET QUERY = NULL
             WHERE NAME = 'fmeStyle';
-            dbms_output.put_line('Updated Q_OP_GROUP query to use FME_TYPE_HIST');
+            dbms_output.put_line('Updated Q_OP_GROUP to use static predefined list');
         END IF;
 
-        -- Step 2: Create Q_OPERATION - TEXT_CONTAINED_IN_LIST
-        SELECT COUNT(*) INTO cnt FROM Q_OPERATION WHERE REGEXP_LIKE(ID, '^[0-9]+$');
-        IF cnt > 0 THEN
-            SELECT NVL(MAX(TO_NUMBER(ID)), 0) + 1 INTO opId FROM Q_OPERATION WHERE REGEXP_LIKE(ID, '^[0-9]+$');
-        ELSE
-            opId := 1;
-        END IF;
-
-        SELECT COUNT(*) INTO cnt FROM Q_OPERATION WHERE Q_OP_GROUP_NAME = 'fmeStyle' AND DISPLAY_KEY = 'TEXT_CONTAINED_IN_LIST';
-        IF cnt < 1 THEN
-            INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED)
-            VALUES (TO_CHAR(opId), 'TEXT_CONTAINED_IN_LIST', 'fmeStyle', 'col IN (snip)', 'choicemulti', 'T');
-            dbms_output.put_line('Created TEXT_CONTAINED_IN_LIST operation for fmeStyle');
-        END IF;
-
-        -- Step 3: Create Q_OPERATION - WHICH_IS_BLANK
+        -- Step 2: Create Q_OPERATION - TEXT_CONTAINED_IN_LIST with Q_CHOICE entries
         SELECT COUNT(*) INTO cnt FROM Q_OPERATION WHERE REGEXP_LIKE(ID, '^[0-9]+$');
         IF cnt > 0 THEN
             SELECT NVL(MAX(TO_NUMBER(ID)), 0) + 1 INTO opId2 FROM Q_OPERATION WHERE REGEXP_LIKE(ID, '^[0-9]+$');
@@ -160,10 +145,70 @@ BEGIN
             opId2 := 1;
         END IF;
 
+        SELECT COUNT(*) INTO cnt FROM Q_OPERATION WHERE Q_OP_GROUP_NAME = 'fmeStyle' AND DISPLAY_KEY = 'TEXT_CONTAINED_IN_LIST';
+        IF cnt < 1 THEN
+            INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED)
+            VALUES (TO_CHAR(opId2), 'TEXT_CONTAINED_IN_LIST', 'fmeStyle', 'col IN (snip)', 'choicemulti', 'T');
+            dbms_output.put_line('Created TEXT_CONTAINED_IN_LIST operation for fmeStyle');
+        ELSE
+            SELECT TO_NUMBER(ID) INTO opId2 FROM Q_OPERATION WHERE Q_OP_GROUP_NAME = 'fmeStyle' AND DISPLAY_KEY = 'TEXT_CONTAINED_IN_LIST';
+        END IF;
+
+        -- Add Q_CHOICE entries for each FME Style value
+        SELECT COUNT(*) INTO cnt FROM Q_CHOICE WHERE OP_ID = TO_CHAR(opId2) AND Q_VALUE = 'DFMEA';
+        IF cnt < 1 THEN
+            INSERT INTO Q_CHOICE (OP_ID, Q_ORDER, Q_VALUE, DISPLAY_KEY) VALUES (TO_CHAR(opId2), 1, 'DFMEA', 'DFMEA');
+            dbms_output.put_line('Added Q_CHOICE for DFMEA');
+        END IF;
+
+        SELECT COUNT(*) INTO cnt FROM Q_CHOICE WHERE OP_ID = TO_CHAR(opId2) AND Q_VALUE = 'PFMEA';
+        IF cnt < 1 THEN
+            INSERT INTO Q_CHOICE (OP_ID, Q_ORDER, Q_VALUE, DISPLAY_KEY) VALUES (TO_CHAR(opId2), 2, 'PFMEA', 'PFMEA');
+            dbms_output.put_line('Added Q_CHOICE for PFMEA');
+        END IF;
+
+        SELECT COUNT(*) INTO cnt FROM Q_CHOICE WHERE OP_ID = TO_CHAR(opId2) AND Q_VALUE = 'SFMEA';
+        IF cnt < 1 THEN
+            INSERT INTO Q_CHOICE (OP_ID, Q_ORDER, Q_VALUE, DISPLAY_KEY) VALUES (TO_CHAR(opId2), 3, 'SFMEA', 'SFMEA');
+            dbms_output.put_line('Added Q_CHOICE for SFMEA');
+        END IF;
+
+        SELECT COUNT(*) INTO cnt FROM Q_CHOICE WHERE OP_ID = TO_CHAR(opId2) AND Q_VALUE = 'SWFMEA';
+        IF cnt < 1 THEN
+            INSERT INTO Q_CHOICE (OP_ID, Q_ORDER, Q_VALUE, DISPLAY_KEY) VALUES (TO_CHAR(opId2), 4, 'SWFMEA', 'SWFMEA');
+            dbms_output.put_line('Added Q_CHOICE for SWFMEA');
+        END IF;
+
+        SELECT COUNT(*) INTO cnt FROM Q_CHOICE WHERE OP_ID = TO_CHAR(opId2) AND Q_VALUE = 'SEFMEA';
+        IF cnt < 1 THEN
+            INSERT INTO Q_CHOICE (OP_ID, Q_ORDER, Q_VALUE, DISPLAY_KEY) VALUES (TO_CHAR(opId2), 5, 'SEFMEA', 'SEFMEA');
+            dbms_output.put_line('Added Q_CHOICE for SEFMEA');
+        END IF;
+
+        SELECT COUNT(*) INTO cnt FROM Q_CHOICE WHERE OP_ID = TO_CHAR(opId2) AND Q_VALUE = 'FFMEA';
+        IF cnt < 1 THEN
+            INSERT INTO Q_CHOICE (OP_ID, Q_ORDER, Q_VALUE, DISPLAY_KEY) VALUES (TO_CHAR(opId2), 6, 'FFMEA', 'FFMEA');
+            dbms_output.put_line('Added Q_CHOICE for FFMEA');
+        END IF;
+
+        SELECT COUNT(*) INTO cnt FROM Q_CHOICE WHERE OP_ID = TO_CHAR(opId2) AND Q_VALUE = 'LFMEA';
+        IF cnt < 1 THEN
+            INSERT INTO Q_CHOICE (OP_ID, Q_ORDER, Q_VALUE, DISPLAY_KEY) VALUES (TO_CHAR(opId2), 7, 'LFMEA', 'LFMEA');
+            dbms_output.put_line('Added Q_CHOICE for LFMEA');
+        END IF;
+
+        -- Step 3: Create Q_OPERATION - WHICH_IS_BLANK
+        SELECT COUNT(*) INTO cnt FROM Q_OPERATION WHERE REGEXP_LIKE(ID, '^[0-9]+$');
+        IF cnt > 0 THEN
+            SELECT NVL(MAX(TO_NUMBER(ID)), 0) + 1 INTO opId FROM Q_OPERATION WHERE REGEXP_LIKE(ID, '^[0-9]+$');
+        ELSE
+            opId := 1;
+        END IF;
+
         SELECT COUNT(*) INTO cnt FROM Q_OPERATION WHERE Q_OP_GROUP_NAME = 'fmeStyle' AND DISPLAY_KEY = 'WHICH_IS_BLANK';
         IF cnt < 1 THEN
             INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED)
-            VALUES (TO_CHAR(opId2), 'WHICH_IS_BLANK', 'fmeStyle', '(col is null or col = '''')', 'text', 'F');
+            VALUES (TO_CHAR(opId), 'WHICH_IS_BLANK', 'fmeStyle', '(col is null or col = '''')', 'text', 'F');
             dbms_output.put_line('Created WHICH_IS_BLANK operation for fmeStyle');
         END IF;
 
