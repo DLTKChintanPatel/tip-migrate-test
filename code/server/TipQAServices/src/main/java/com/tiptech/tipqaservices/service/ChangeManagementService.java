@@ -1447,14 +1447,6 @@ public class ChangeManagementService {
                 continue;
             }
 
-            // Bug 2555762 fix: Authorization check for reopening tasks
-            // Prevent unauthorized users from reopening tasks when restrictTaskCompletion is enabled
-            if("T".equals(taskPlanFromReq.getTaskReopening()) && !taskCanBeCompleted){
-                responseTaskPlanList.add(taskPlanToSave);
-                response.setMessage("CM_TASK_PLAN_COMPLETION_FAILED_MSG");
-                continue;
-            }
-
             if (!isNull(taskPlanToSave.getDateCompleted()) && !taskPlanToSave.getPercentComplete().equals(new BigDecimal(100)) && taskCanBeCompleted) {
                 taskPlanToSave.setPercentComplete(BigDecimal.valueOf(100));
                 canSave = true;
