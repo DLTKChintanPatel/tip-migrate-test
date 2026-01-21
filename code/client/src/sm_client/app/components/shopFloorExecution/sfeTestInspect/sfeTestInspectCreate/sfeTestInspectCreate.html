@@ -21,11 +21,11 @@
             </div>
             <div class="col-sm-4">
                 <label class="radio-inline" [hidden]="!showSingleMultiple()">
-                    <input id="sfeTestInspectCreate3" type="radio" name="singleOrMultipleDefect" [disabled]="dataObject.isPass || inspectionViewOnly()" id="single" [value]="false" [(ngModel)]="isMultiple"
+                    <input id="sfeTestInspectCreate3" type="radio" name="singleOrMultipleDefect" [disabled]="dataObject.isPass || inspectionViewOnly()" id="single" [value]="false" [ngModel]="isMultiple()" (ngModelChange)="isMultiple.set($event)"
                         (click)="defectToggle('single')"> {{lang().SINGLE_DEFECT}}
                 </label>
                 <label class="radio-inline" [hidden]="!showSingleMultiple()">
-                    <input id="sfeTestInspectCreate4" type="radio" name="singleOrMultipleDefect" [disabled]="dataObject.isPass || inspectionViewOnly()" id="multiple" [value]="true" [(ngModel)]="isMultiple"
+                    <input id="sfeTestInspectCreate4" type="radio" name="singleOrMultipleDefect" [disabled]="dataObject.isPass || inspectionViewOnly()" id="multiple" [value]="true" [ngModel]="isMultiple()" (ngModelChange)="isMultiple.set($event)"
                         (click)="defectToggle('multiple')"> {{lang().MULTIPLE_DEFECTS}}
                 </label>
                 <label>&nbsp;</label>
@@ -183,17 +183,17 @@
                 <div class="col-sm-12">
                     <button class="btn btn-md btn-sm btn-primary" (click)="clearPartial()" [disabled]="inspectionViewOnly()">{{lang().CLEAR_PARTIAL}}</button>
                     <button class="btn btn-md btn-sm btn-primary" (click)="clearAll()" [disabled]="inspectionViewOnly()">{{lang().CLEAR_ALL}}</button>
-                    <button class="btn btn-md btn-sm btn-primary" (click)="printLabel()" [disabled]="!allowPrintLabel || inspectionViewOnly()" [hidden]="userData.consolidatedSecurityGroup && userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'">{{lang().PRINT_LABEL}}</button>
+                    <button class="btn btn-md btn-sm btn-primary" (click)="printLabel()" [disabled]="!allowPrintLabel() || inspectionViewOnly()" [hidden]="userData.consolidatedSecurityGroup && userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'">{{lang().PRINT_LABEL}}</button>
                     <button class="btn btn-md btn-sm btn-primary" data-toggle="modal" data-target="#standardRemark" style="width:98px" (click)="showStandardText()"
-                        [disabled]="recordIsViewOnly || disableStandardRemarkButton || inspectionViewOnly()">{{lang().STD_REMARK}}</button>
+                        [disabled]="recordIsViewOnly || disableStandardRemarkButton() ||inspectionViewOnly()">{{lang().STD_REMARK}}</button>
                     <button class="btn btn-md btn-sm btn-primary" style="width:98px" (click)="createTimeStamp()" [disabled]="recordIsViewOnly || inspectionViewOnly()">
                         {{lang().TIMESTAMP}}</button>
                     <button class="btn btn-md btn-sm btn-primary" [disabled]="domain.shopDataDisabled || inspectionViewOnly() || disOkButton()" (click)="shopData()">{{lang().RECORD_TOOLS}}</button>
-                    <button class="btn btn-md btn-sm btn-primary" data-toggle="modal" [hidden]="hideDateCodeEntry" [disabled]="!isSerialized || inspectionViewOnly()" data-target="#dateCodeEntry" (click)="openDateCodeEntry()">{{lang().DATE_LOT_HEAT_CODE_ENTRY}}</button>
+                    <button class="btn btn-md btn-sm btn-primary" data-toggle="modal" [hidden]="hideDateCodeEntry()" [disabled]="!isSerialized() || inspectionViewOnly()" data-target="#dateCodeEntry" (click)="openDateCodeEntry()">{{lang().DATE_LOT_HEAT_CODE_ENTRY}}</button>
                 </div>
             </div>
             <!-- Custom Popup -->
-            <div class="row margin-btn-rows form-horizontal panel panel-default" style="border:1px solid black; margin-bottom: 3px" [hidden]="!showCustom"
+            <div class="row margin-btn-rows form-horizontal panel panel-default" style="border:1px solid black; margin-bottom: 3px" [hidden]="!showCustom()"
                 id="custumPopupDiv">
                 <div class="col-sm-12">
                     <span>{{dataObject.operationCustomPopup.popupDescription}}</span>
@@ -231,12 +231,12 @@
                     <div class="form-group">
                         <div class="col-md-3">
                             <label for="defQty" class="control-label col-sm-2 text-right" style="width: 64%; padding-top: 7px;">{{lang().DEFECTQTY}}</label>
-                            <input type="text" style="width: 30%;" validate-number [disabled]="dataObject.isPass || isMultiple || inspectionViewOnly()" class="form-control input-sm" id="defQty" [(ngModel)]="dataObject.defectQty">
+                            <input type="text" style="width: 30%;" validate-number [disabled]="dataObject.isPass || isMultiple() ||inspectionViewOnly()" class="form-control input-sm" id="defQty" [(ngModel)]="dataObject.defectQty">
                         </div>
                         <div class="col-md-4" style="padding-left: 0px; padding-right: 37px; margin-right: -40px;">
                             <label for="defCode" class="control-label col-sm-2 text-right" style="width: 50%; padding-left: 8px; padding-top: 7px;">{{lang().DEFECT_CODE}}</label>
                             <select class="form-control input-sm" id="defCode" style="width: 49%;" [(ngModel)]="dataObject.selectedDefectCode" (ngModelChange)="selectDefectCode()"
-                                [disabled]="(recordIsViewOnly || (dataObject.snSetup.skipDefectNoPF === 'T' && isOperationFail())) || dataObject.isPass || isMultiple || inspectionViewOnly()" [ngClass]="{'required-field': validations.defCode.required}">
+                                [disabled]="(recordIsViewOnly || (dataObject.snSetup.skipDefectNoPF === 'T' && isOperationFail())) || dataObject.isPass || isMultiple() ||inspectionViewOnly()" [ngClass]="{'required-field': validations.defCode.required}">
                                 @for (option of dataObject.defectCodeList; track option) {
                                     <option [ngValue]="option" title="{{option.defLongDesc}}">{{option.defectCode}}</option>
                                 }
@@ -247,16 +247,16 @@
                             <input id="sfeTestInspectCreate20" style="padding-right: 9px;" type="text" class="form-control input-sm" readonly [(ngModel)]="dataObject.defectCodeDesc" name="none" autocomplete="off">      
                         </div>
                         <div class="col-md-2" style="padding-left: 20px;">
-                            <button class="btn btn-md btn-sm btn-primary" type="submit" [disabled]="!isTraceableAndSerialNumberAssigned() || disabledNCCreate || inspectionViewOnly()" (click)="createNCButtonClick()">{{lang().CREATE_NC}}</button>
+                            <button class="btn btn-md btn-sm btn-primary" type="submit" [disabled]="!isTraceableAndSerialNumberAssigned() || disabledNCCreate() ||inspectionViewOnly()" (click)="createNCButtonClick()">{{lang().CREATE_NC}}</button>
                         </div>
                     </div>
                 </div>
             </div>
             <div>
                 <!-- Single Defect -->
-                <div class="form-horizontal" id="singleDefect" [hidden]="!(!isMultiple && !hideSingle)"> 
+                <div class="form-horizontal" id="singleDefect" [hidden]="!(!isMultiple() && !hideSingle())"> 
                     <!-- Adding margin-left and margin-right as inline style to counter effects of .form-horizontal .form group in bootstrap.css file -->
-                    <div class="form-group" style="margin-left: 15px; margin-right: 15px;" [hidden]="hideComponentdetail"> 
+                    <div class="form-group" style="margin-left: 15px; margin-right: 15px;" [hidden]="hideComponentdetail()"> 
                         <div class="row margin-btn-rows">
                             <div class="col-sm-12 col-md-4 col-lg-4">
                                 <label style="font-size:12pt;">{{lang().COMPONENT_DETAILS}}</label> 
@@ -324,19 +324,19 @@
                             <div class="col-sm-12 col-md-4 col-lg-4 dropup">
                                 <label for="siteCode" [hidden]="dataObject.snSetup.supplierValidate === 'D' || userData.businessUnitObj.activateSupplierBySiteCode === 'F' ">{{lang().SITE_CODE}}</label><span [hidden]="!validations.comSiteCode.required" class="required">*</span>
                                 <select class="form-control  input-sm " id="siteCode" [(ngModel)]="componentDetails.siteCode" [hidden]="dataObject.snSetup.supplierValidate === 'D' || userData.businessUnitObj.activateSupplierBySiteCode === 'F' " [disabled]="inspectionViewOnly()" capitalize="true">
-                                    @for (option of siteCodesList; track option) {
+                                    @for (option of siteCodesList(); track option) {
                                         <option value="{{option}}">{{option}}</option>
                                     }
                                 </select>
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4">
-                                <button class="btn btn-md btn-sm btn-primary" [hidden]="hideGetSupplierBtn" type="submit" (click)="clickGetSupplierFromReceiver()" [disabled]="inspectionViewOnly()">{{lang().GET_SUPP_FROM_REC}}</button>
+                                <button class="btn btn-md btn-sm btn-primary" [hidden]="hideGetSupplierBtn()" type="submit" (click)="clickGetSupplierFromReceiver()" [disabled]="inspectionViewOnly()">{{lang().GET_SUPP_FROM_REC}}</button>
                             </div>
                         </div>
                     </div>
                 </div>
                 <!-- Multiple Defect -->
-                <div class="row form-horizontal" id="multipleDefects" [hidden]="!isMultiple">
+                <div class="row form-horizontal" id="multipleDefects" [hidden]="!isMultiple()">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-4 text-right">
                             <label>{{lang().MULTIPLE_DEFECT_ENTRY}}</label>
