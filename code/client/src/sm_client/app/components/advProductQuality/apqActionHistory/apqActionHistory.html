@@ -8,7 +8,7 @@
                 [results]="apqActionHistoryData"
                 [gridConfig]="apqActionHistoryGridConfig"
                 [gridHelper]="apqActionHistoryGridHelper"
-                [lang]="vari[0]"
+                [lang]="lang()"
                 [templates]="[
                     {
                         templateName: 'departmentViewTemplate',
@@ -30,7 +30,7 @@
     <div>
         <div class="row">
             <div class="col-sm-12">
-                {{vari[0].COMMENTS}}
+                {{lang().COMMENTS}}
             </div>
         </div>
         <div class="row">
@@ -52,7 +52,7 @@
     <div class="cell-findform-editbox" [title]="departmentMap.has(options.value) ? departmentMap.get(options.value): ''">
         {{options.value}}
         @if (options.value) {
-            <i class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, vari[0].DEPARTMENT_DETAILS, this.enums.INFO_DRILLDOWN_TYPE.DEPARTMENT)"></i>
+            <i class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, lang().DEPARTMENT_DETAILS, this.enums.INFO_DRILLDOWN_TYPE.DEPARTMENT)"></i>
         }
     </div>
 </ng-template>
@@ -61,7 +61,7 @@
     <div class="cell-findform-editbox">
         {{options.value}}
         @if (options.value) {
-            <i class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, vari[0].ACTION_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
+            <i class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, lang().ACTION_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
         }
     </div>
 </ng-template>
@@ -70,11 +70,11 @@
     <div class="cell-findform-editbox">
         {{options.value}}
         @if (options.value) {
-            <i class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, vari[0].AFTER_RESPONSIBLE, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
+            <i class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, lang().AFTER_RESPONSIBLE, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
         }
     </div>
 </ng-template>
 
 @if (infoDrillDown.componentLoaded) {
-    <tip-info-drill-down [lang]="vari[0]"></tip-info-drill-down>
+    <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
 }
