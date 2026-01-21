@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.IpFirstReceiptAudit;
 import com.tiptech.tipqadatamodel.domain.IpMaster;
 import com.tiptech.tipqadatamodel.domain.IpNumCustDataCalcHist;
 import com.tiptech.tipqadatamodel.domain.IpNumResult;
+import com.tiptech.tipqadatamodel.domain.IpOperationToCrit;
 import com.tiptech.tipqadatamodel.domain.IpPgrpToCrit;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
@@ -1912,6 +1913,21 @@ public class InspectionDAO extends BaseDAO {
             }
             for (IpCommCritIntfc commCrit : commonCriteriaList) {
                 String key = commCrit.getCritCode() + "#" + (isNull(operation) ? "" : operation) + "#" + (isNull(warehouse) ? "" : warehouse);
+                commCrit.setCritCodeOrder(critCodeOrderMap.get(key));
+            }
+        }
+
+        // Getting critCodeOrder if criteriaType = "O"
+        if (commonCriteriaList != null && commonCriteriaList.size() > 0 && !isNullorEmpty(criteriaType) && "O".equals(criteriaType) && !isNullorEmpty(operation)) {
+            List<String> critCodes = commonCriteriaList.stream().map(x -> x.getCritCode()).collect(Collectors.toList());
+            List<IpOperationToCrit> operationCriteriaRel = getOperationCriteriaRelByCritCodes(critCodes, operation, businessUnits);
+            Map<String, Long> critCodeOrderMap = new HashMap<>();
+            for (IpOperationToCrit ipOperationToCrit : operationCriteriaRel) {
+                String key = ipOperationToCrit.getCritCode();
+                critCodeOrderMap.put(key, ipOperationToCrit.getCritCodeOrder());
+            }
+            for (IpCommCritIntfc commCrit : commonCriteriaList) {
+                String key = commCrit.getCritCode();
                 commCrit.setCritCodeOrder(critCodeOrderMap.get(key));
             }
         }
@@ -4449,6 +4465,30 @@ public class InspectionDAO extends BaseDAO {
         if (!isNullorEmpty(warehouse)) {
             query.setParameter("warehouse", warehouse);
         }
+
+        return query.list();
+    }
+
+    public List<IpOperationToCrit> getOperationCriteriaRelByCritCodes(List<String> critCodes, String operationCode, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append(" SELECT iotc.* \n");
+        sql.append(" FROM \n");
+        sql.append("    IP_OPERATION_TO_CRIT iotc \n");
+        sql.append(" LEFT JOIN IP_OPERATION_TO_CRIT_EXT iotce ON \n");
+        sql.append("    iotce.IP_OPERATION_TO_CRIT_PK = iotc.IP_OPERATION_TO_CRIT_PK \n");
+        sql.append(" WHERE \n");
+        sql.append("    iotc.CRIT_CODE IN :critCodes \n");
+        sql.append("    AND iotc.OPERATION_CODE = :operationCode \n");
+        sql.append("    AND iotc.BUSINESS_UNIT IN :businessUnitList \n");
+        sql.append("    AND (iotce.R_STATUS = 'A' OR iotce.R_STATUS IS NULL OR iotce.R_STATUS = '') \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(IpOperationToCrit.class);
+        query.setParameterList("critCodes", critCodes);
+        query.setParameter("operationCode", operationCode);
+        query.setParameterList("businessUnitList", businessUnitList);
 
         return query.list();
     }
