@@ -1780,13 +1780,13 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         let selectedListRow = this.domain.getSelectedListRow();
         // Bug Fix: Use ncData.ncsn (current NC) instead of selectedListRow.ncsn (list grid)
         // This matches the pattern used in ncLetterSplit() at line 1782
-        params.ncsn = this.domain.ncData.ncsn;
+        params.ncsn = this.domain.getNcData().ncsn;
         params.businessUnit = this.userData.businessUnit;
         params.splitToSingle = this.splitToSingle;
         params.splitList = selected;
         params.copyNcTaskPlan = this.domain.copyNcTaskPlan();
         // Bug Fix: Use ncData.ncStatus (current NC) instead of selectedListRow.ncStatus
-        if (this.domain.ncData.ncStatus === 'WD') {
+        if (this.domain.getNcData().ncStatus === 'WD') {
             params.splitFromDisposition = true;
         } else {
             params.splitFromDisposition = false;
