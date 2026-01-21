@@ -95,8 +95,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     fieldReadOnly: boolean;
     inspectedQuantityView: TipQaUiElement[] = [];
     quantityView: TipQaUiElement[] = [];
-    RIDrawerView: TipQaUiElement[] = [];
-    criticalView: TipQaUiElement[] = [];
+    override RIDrawerView = signal<TipQaUiElement[]>([]);
+    override criticalView = signal<TipQaUiElement[]>([]);
     inspectorsRemarksSettings: TipAttachmentSettings;
     faiScopeSettings: TipAttachmentSettings;
     riFirstArticle: RiFirstArticle = {};
@@ -387,23 +387,23 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         let allDefaultElements: Map<string|number, TipQaUiElement>;
         if (this.name == "nonTraceableResultRI") {
             allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.RIDrawerView, uiLayoutObj.inspectedQuantityView, uiLayoutObj.quantityView, uiLayoutObj.criticalView ]);
-            allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.RIDrawerView, this.inspectedQuantityView, this.quantityView, this.criticalView ]);
+            allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.RIDrawerView(), this.inspectedQuantityView, this.quantityView, this.criticalView() ]);
             if (uiLayoutObj.inspectedQuantityView) {
                 this.inspectedQuantityView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.inspectedQuantityView, this.inspectedQuantityView, allSavedElements, allDefaultElements);
             }
         } else {
             allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.RIDrawerView, uiLayoutObj.quantityView, uiLayoutObj.criticalView ]);
-            allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.RIDrawerView, this.quantityView, this.criticalView ]);
+            allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.RIDrawerView(), this.quantityView, this.criticalView() ]);
         }
         if (uiLayoutObj.RIDrawerView) {
-            this.RIDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.RIDrawerView, this.RIDrawerView, allSavedElements, allDefaultElements);
+            this.RIDrawerView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.RIDrawerView, this.RIDrawerView(), allSavedElements, allDefaultElements));
         }
 
         if (uiLayoutObj.quantityView) {
             this.quantityView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.quantityView, this.quantityView, allSavedElements, allDefaultElements);
         }
         if (uiLayoutObj.criticalView) {
-            this.criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+            this.criticalView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView(), allSavedElements, allDefaultElements));
         }
     }
 
@@ -2057,10 +2057,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     saveConfiguration() {
         this.updateRecordsToElementsRelation();
 
-        let RIDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.RIDrawerView, true);
+        let RIDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.RIDrawerView(), true);
         let inspectedQuantityView = uiLayoutUtils.getViewWithoutDataSources(this.inspectedQuantityView, true);
         let quantityView = uiLayoutUtils.getViewWithoutDataSources(this.quantityView, true);
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView(), true);
 
         let uiLayout = { "RIDrawerView": RIDrawerView, "inspectedQuantityView": inspectedQuantityView, "quantityView": quantityView, "criticalView": criticalView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.

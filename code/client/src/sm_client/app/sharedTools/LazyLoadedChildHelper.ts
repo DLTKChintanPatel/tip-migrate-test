@@ -13,11 +13,15 @@ export class LazyLoadedChildHelper<T> {
     }
 
     loadComponent() {
-        if(this.isComponentLoaded() && this.component) {
+        if(this.component) {
+            this.isComponentLoaded.set(true);
             return Promise.resolve(this.component);
         }
+
         this.isComponentLoaded.set(true);
-        return new Promise<T>(resolve => this.contentResolveFn = resolve);
+        return new Promise<T>(resolve => {
+            this.contentResolveFn = resolve;
+        });
     }
 
     componentSetter(e: T) {

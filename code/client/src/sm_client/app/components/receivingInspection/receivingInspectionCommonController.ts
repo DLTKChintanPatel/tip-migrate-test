@@ -57,9 +57,9 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
     hasCustomElement: boolean;
     customDataDivArray: any;
     isFromRiUIConfig: boolean;
-    criticalView: TipQaUiElement[] = [];
-    RIDrawerView: TipQaUiElement[] = [];
-    revisionView: TipQaUiElement[] = [];
+    criticalView = signal<TipQaUiElement[]>([]);
+    RIDrawerView = signal<TipQaUiElement[]>([]);
+    revisionView = signal<TipQaUiElement[]>([]);
     performNextStep: any;
     isModifyKeyDataOkClicked: boolean;
     keyDataOriginalData: RiTransactDTO[];
@@ -133,10 +133,10 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
 
     reinspectRecord() {
         this.domain.modifiedRiIdentRec.riRecord.reinspect = 'T';
-        this.criticalView.forEach(obj => {
+        this.criticalView().forEach(obj => {
             if (obj.bindValue == 'reinspect') obj.isReadOnly = true;
         });
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView());
     }
 
     /**Called when user click on Add Data segment from NC Type setup */
@@ -162,7 +162,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                     let newElementToAdd = lodash.cloneDeep(selectedElements[i]);
                     // newElementToAdd.isRequired = 'T';
                     this.prepareElementToDisplay(newElementToAdd, true);
-                    this.RIDrawerView.push(newElementToAdd);
+                    this.RIDrawerView.update(arr => [...arr, newElementToAdd]);
                     this.domain.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
@@ -320,7 +320,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i], isFieldReadOnly);
-                            this.RIDrawerView.push(data.elements[i]);
+                            this.RIDrawerView.update(arr => [...arr, data.elements[i]]);
                             this.customDataDivArray.push(data.elements[i].id);
                         }
                     }

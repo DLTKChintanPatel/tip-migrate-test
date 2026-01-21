@@ -17,14 +17,16 @@
                         <input id='assetNumberFindForm1' type="text" class="form-control" capitalize="true" [(ngModel)]="findFormData.toolNum"  name="toolNum" autocomplete="off"/>
                     </div>
                 </div>
-                <div class="row margin-btn-rows" *ngIf="!isForTransfer">
-                    <div class="col-sm-3">
-                        <label>{{lang()?.DESCRIPTION}}</label>
+                @if (!isForTransfer) {
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-3">
+                            <label>{{lang()?.DESCRIPTION}}</label>
+                        </div>
+                        <div class="col-sm-9 input-group add-on">
+                            <input id='assetNumberFindForm2' type="text" class="form-control" [(ngModel)]="findFormData.toolNumDesc"  name="toolNumDesc" autocomplete="off"/>
+                        </div>
                     </div>
-                    <div class="col-sm-9 input-group add-on">
-                        <input id='assetNumberFindForm2' type="text" class="form-control" [(ngModel)]="findFormData.toolNumDesc"  name="toolNumDesc" autocomplete="off"/>
-                    </div>
-                </div>
+                }
                 <div class="row margin-btn-rows">
                     <div class="col-sm-3">
                         <label>{{lang()?.TOOL_TYPE}}</label>
@@ -41,7 +43,8 @@
                         <input id="findFormStockRoom" type="text" class="form-control" capitalize="true" [(ngModel)]="findFormData.stockRoom" [disabled]="gtDataReadOnly == true" name="stockRoom" autocomplete="off"/>
                     </div>
                 </div>
-                <div class="row margin-btn-rows" *ngIf="isForTransfer">
+                @if (isForTransfer) {
+                    <div class="row margin-btn-rows">
                     <div class="col-sm-3">
                         <label>{{lang()?.REQUESTING_EMPLOYEE}}</label>
                     </div>
@@ -49,7 +52,9 @@
                         <input id='assetNumberFindForm3' type="text" class="form-control" [(ngModel)]="findFormData.requestingEmployee"  name="requestingEmployee" autocomplete="off"/>
                     </div>
                 </div>
-                <div class="row margin-btn-rows" *ngIf="!isForTransfer">
+                }
+                @if (!isForTransfer) {
+                    <div class="row margin-btn-rows">
                     <div class="col-sm-3">
                         <label>{{lang()?.PART_NUMBER}}</label>
                     </div>
@@ -60,11 +65,15 @@
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                         <datalist id="assetNumberPartNumberMRUList">
-                            <option *ngFor="let mruData of partNumberMRUValues" [value]="mruData"></option>
+                            @for (mruData of partNumberMRUValues; track mruData) {
+                                <option [value]="mruData"></option>
+                            }
                         </datalist>
                     </div>
                 </div>
-                <div class="row margin-btn-rows" *ngIf="!isForTransfer">
+                }
+                @if (!isForTransfer) {
+                    <div class="row margin-btn-rows">
                     <div class="col-sm-3">
                         <label>{{lang()?.CATEGORY_CODE}}</label>
                     </div>
@@ -76,7 +85,9 @@
                         </span>
                     </div>
                 </div>
-                <div class="row margin-btn-rows" *ngIf="!isForTransfer">
+                }
+                @if (!isForTransfer) {
+                    <div class="row margin-btn-rows">
                     <div class="col-sm-3">
                         <label>{{lang()?.LOCATION_CODE}}</label>
                     </div>
@@ -88,7 +99,9 @@
                         </span>
                     </div>
                 </div>
-                <div class="row margin-btn-rows" *ngIf="!isForTransfer">
+                }
+                @if (!isForTransfer) {
+                    <div class="row margin-btn-rows">
                     <div class="col-sm-3">
                         <label>{{lang()?.STOCK_ROOM_LOCATION}}</label>
                     </div>
@@ -100,7 +113,9 @@
                         </span>
                     </div>
                 </div>
-                <div class="row margin-btn-rows" *ngIf="!isForTransfer">
+                }
+                @if (!isForTransfer) {
+                    <div class="row margin-btn-rows">
                     <div class="col-sm-3">
                         <label>{{lang()?.STANDARD_TOOL_NUMBER}}</label>
                     </div>
@@ -108,7 +123,9 @@
                         <dx-check-box id="findFormCalStandard" [(value)]="findFormData.calStandard" (onValueChanged)="checkBoxToggled($event)"></dx-check-box>
                     </div>
                 </div>
-                <div class="row margin-btn-rows" *ngIf="!isForTransfer">
+                }
+                @if (!isForTransfer) {
+                    <div class="row margin-btn-rows">
                     <div class="col-sm-3">
                         <label>{{lang()?.MANUFACTURER_SERIAL_NUMBER}}</label>
                     </div>
@@ -116,7 +133,9 @@
                         <input id='assetNumberFindForm8' type="text" class="form-control" [(ngModel)]="findFormData.manufacturerSn"  name="manufacturerSn" autocomplete="off"/>
                     </div>
                 </div>
-                <div class="row margin-btn-rows" *ngIf="!isForTransfer">
+                }
+                @if (!isForTransfer) {
+                    <div class="row margin-btn-rows">
                     <div class="col-sm-3">
                         <label>{{lang()?.RANGE}}</label>
                     </div>
@@ -124,7 +143,9 @@
                         <input id='assetNumberFindForm9' type="text" class="form-control" [(ngModel)]="findFormData.rangeNum"  name="rangeNum" autocomplete="off"/>
                     </div>
                 </div>
-                <div class="row margin-btn-rows" *ngIf="!isForTransfer">
+                }
+                @if (!isForTransfer) {
+                    <div class="row margin-btn-rows">
                     <div class="col-sm-3">
                         <label>{{lang()?.CALIBRATION_SUPPLIER}}</label>
                     </div>
@@ -133,11 +154,15 @@
                         <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         <datalist id="supplierFindFormMRUList">
-                            <option *ngFor="let mruData of supplierMRUValues" [value]="mruData"></option>
+                            @for (mruData of supplierMRUValues; track mruData) {
+                                <option [value]="mruData"></option>
+                            }
                         </datalist>
                     </div>
                 </div>
-                <div class="row margin-btn-rows" *ngIf="!isForTransfer">
+                }
+                @if (!isForTransfer) {
+                    <div class="row margin-btn-rows">
                     <div class="col-sm-3">
                         <label>{{lang()?.CUSTOMER}}</label>
                     </div>
@@ -146,11 +171,15 @@
                         <span (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         <datalist id="customerFindFormMRUList">
-                            <option *ngFor="let mruData of customerMRUValues" [value]="mruData"></option>
+                            @for (mruData of customerMRUValues; track mruData) {
+                                <option [value]="mruData"></option>
+                            }
                         </datalist>
                     </div>
                 </div>
-                <div class="row margin-btn-rows" *ngIf="!isForTransfer">
+                }
+                @if (!isForTransfer) {
+                    <div class="row margin-btn-rows">
                     <div class="col-sm-3">
                         <label>{{lang()?.ASSET_FAMILY}}</label>
                     </div>
@@ -160,6 +189,7 @@
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
+                }
             </div>
             <div class="col-md-5">
                 <div class="row">
@@ -204,10 +234,22 @@
 
 </find-form>
 
-<tip-asset-category-find-form [lang]="lang()" *ngIf="findFormLoaded?.assetCategoryFindForm" (onOkClicked)="assetCategoryFindFormGridClickOK($event)"></tip-asset-category-find-form>
-<tip-supplier-find-form [lang]="lang()" *ngIf="findFormLoaded?.supplierFindForm" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
-<tip-customer-find-form [lang]="lang()" *ngIf="findFormLoaded?.customerFindForm" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
-<tip-part-number-find-form [lang]="lang()" *ngIf="findFormLoaded?.partNumberFindForm" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<tip-asset-family-find-form [lang]="lang()" *ngIf="findFormLoaded?.assetFamilyFindForm" (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
-<tip-stock-room-loc-find-form [lang]="lang()" *ngIf="findFormLoaded?.stockRoomLocFindForm" (onOkClicked)="stockRoomLocFindFormGridClickOK($event)"></tip-stock-room-loc-find-form>
+@if (findFormLoaded?.assetCategoryFindForm) {
+    <tip-asset-category-find-form [lang]="lang()" (onOkClicked)="assetCategoryFindFormGridClickOK($event)"></tip-asset-category-find-form>
+}
+@if (findFormLoaded?.supplierFindForm) {
+    <tip-supplier-find-form [lang]="lang()" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+}
+@if (findFormLoaded?.customerFindForm) {
+    <tip-customer-find-form [lang]="lang()" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+}
+@if (findFormLoaded?.partNumberFindForm) {
+    <tip-part-number-find-form [lang]="lang()" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+}
+@if (findFormLoaded?.assetFamilyFindForm) {
+    <tip-asset-family-find-form [lang]="lang()" (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
+}
+@if (findFormLoaded?.stockRoomLocFindForm) {
+    <tip-stock-room-loc-find-form [lang]="lang()" (onOkClicked)="stockRoomLocFindFormGridClickOK($event)"></tip-stock-room-loc-find-form>
+}
 

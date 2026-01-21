@@ -1,7 +1,7 @@
 'use strict';
 import * as lodash from 'lodash';
 import { Router } from '@angular/router';
-import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, signal, viewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, input, OnDestroy, OnInit, output, signal, viewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
@@ -39,11 +39,11 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     currentSelectedSNRecord: any;
     itemMaster: any;
     RISerialGridContainer: string;
-    @Input() parentScope: any;
-    @Output() saveEvent= new EventEmitter<any>();
-    @Output() confirmModalYesEvent= new EventEmitter<any>();
-    @Output() confirmModalNoEvent= new EventEmitter<any>();
-    @Output() warningModalOkEvent= new EventEmitter<any>();
+    parentScope = input<any>();
+    saveEvent = output<any>();
+    confirmModalYesEvent = output<void>();
+    confirmModalNoEvent = output<void>();
+    warningModalOkEvent = output<void>();
     serialGridConfig: TipGridConfig<any>;
     RISerialData: any[] = [];
     invalidSerialRange: boolean;
@@ -129,7 +129,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     clickOK() {
         if (this.validateSerialList()) {
             if (this.isFromRiTraceableElementSelectModal()) {
-                this.parentScope.serialNumberModalClickOk(lodash.cloneDeep(this.RISerialData));
+                this.parentScope().serialNumberModalClickOk(lodash.cloneDeep(this.RISerialData));
                 hideModal(this.riSerialNumber().nativeElement);
             } else if (this.domain.initiationRecordsSavedLocally) {
                 this.saveTransactListLocally();
@@ -143,8 +143,8 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
 
     clickCancel() {
         this.RISerialData = this.getRiSerialData();
-        if (this.parentScope.cancelSerialModal && !this.isFromRiTraceableElementSelectModal()) {
-            this.parentScope.cancelSerialModal();
+        if (this.parentScope().cancelSerialModal && !this.isFromRiTraceableElementSelectModal()) {
+            this.parentScope().cancelSerialModal();
         }
     }
 
@@ -347,19 +347,19 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
 
     confirmModalClickYes() {
         if (this.confirmModalYesEvent) {
-            this.confirmModalYesEvent.emit();
+            this.confirmModalYesEvent.emit(undefined);
         }
     }
 
     confirmModalClickNo() {
         if (this.confirmModalNoEvent) {
-            this.confirmModalNoEvent.emit();
+            this.confirmModalNoEvent.emit(undefined);
         }
     }
 
     warningClickOk() {
         if (this.warningModalOkEvent) {
-            this.warningModalOkEvent.emit();
+            this.warningModalOkEvent.emit(undefined);
         }
     }
 
@@ -381,7 +381,7 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     getRiSerialData() {
         let riSerialData = lodash.get(this, 'domain.modifiedRiIdentRec.transactList', []);
         if (this.isFromRiTraceableElementSelectModal()) {
-            let selectedUniqueTraceElement = this.parentScope.currentSelectedTraceableElement;
+            let selectedUniqueTraceElement = this.parentScope().currentSelectedTraceableElement;
             riSerialData = this.getSerialsForCurSelectedUniqueTrace(selectedUniqueTraceElement);
         }
         return riSerialData;
@@ -395,11 +395,11 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
     }
 
     getLotQuantity() {
-        return this.isFromRiTraceableElementSelectModal() ? this.parentScope.lotQty : this.domain.currentSelectedRI.lotQty;
+        return this.isFromRiTraceableElementSelectModal() ? this.parentScope().lotQty : this.domain.currentSelectedRI.lotQty;
     }
 
     isFromRiTraceableElementSelectModal() {
-        return this.parentScope && this.parentScope.name == "riTraceableElementSelect";
+        return this.parentScope() && this.parentScope().name == "riTraceableElementSelect";
     }
     
     openRISerialNumberModal() {

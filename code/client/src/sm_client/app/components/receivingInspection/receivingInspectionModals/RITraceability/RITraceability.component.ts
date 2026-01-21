@@ -1,5 +1,5 @@
 'use strict';
-import { AfterViewInit, ChangeDetectionStrategy, Component, effect, ElementRef, EventEmitter, OnDestroy, OnInit, Output, signal, viewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, effect, ElementRef, OnDestroy, OnInit, output, signal, viewChild } from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -37,8 +37,8 @@ import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDire
     ]
 })
 export class RITraceability extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    @Output() saveEvent= new EventEmitter<any>();
-    @Output() cancelTraceableModal= new EventEmitter<any>();
+    saveEvent = output<any>();
+    cancelTraceableModal = output<void>();
     riTraceabilityGridContainer: string;
     RIAddRemoveTraceabilityGridGenericNameNonSerialized: string;
     RIAddRemoveTraceabilityGridGenericNameSerialized: string;
@@ -289,7 +289,7 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
         let dataGrid = this.dataGrid()?.getGridInstance();
         dataGrid.refresh();
         if (this.cancelTraceableModal && !this.domain.initiationRecordsSavedLocally) {
-            this.cancelTraceableModal.emit();
+            this.cancelTraceableModal.emit(undefined);
         }
     }
 
@@ -568,14 +568,21 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
         return traceFromHost.find(item => item.trim() == "LOT") && this.domain.modifiedRiIdentRec.traceByInventoryItemNumber === "T";
     }
     openRITraceabilityModal(childModal, parentDomain?:any) {
+           console.log('[RITraceability] openRITraceabilityModal called', { childModal, parentDomain });
+           console.log('[RITraceability] riTraceabilityModal signal:', this.riTraceabilityModal());
+
            this.riTraceGridData.set([]);
            if (childModal) {
+               console.log('[RITraceability] Setting modal with backdrop false');
                ($(this.riTraceabilityModal().nativeElement) as any).modal({ "backdrop": false } );
            }
+
+           console.log('[RITraceability] Showing modal');
            ($(this.riTraceabilityModal().nativeElement) as any).modal('show');
-       
+
            this.domain = parentDomain ? parentDomain : this.riDomain;
-       
+
+           console.log('[RITraceability] Loading traceable grid');
            this.loadTraceableGrid();
        }
 }

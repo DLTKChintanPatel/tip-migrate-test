@@ -1,7 +1,7 @@
 'use strict';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { Router } from '@angular/router';
-import { OnInit, OnDestroy, AfterViewInit, Output, EventEmitter, ElementRef, Component, ChangeDetectionStrategy, signal, viewChild } from "@angular/core";
+import { OnInit, OnDestroy, AfterViewInit, output, ElementRef, Component, ChangeDetectionStrategy, signal, viewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
@@ -27,8 +27,8 @@ import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDire
 })
 
 export class RiSelectSI extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit{
-    @Output() okfunction= new EventEmitter<any>();
-    @Output() cancelfunction= new EventEmitter<any>();
+    okfunction = output<any>();
+    cancelfunction = output<void>();
     riSelectSIListGridContainer: string;
     riSelectSIListGenericName: string;
     riSelectSIListGridConfig: TipGridConfig<any>;
@@ -77,7 +77,7 @@ export class RiSelectSI extends  ReceivingInspectionCommonController implements 
             .subscribe(data => {
                 if (data.message || !data.siRecordList || data.siRecordList.length === 0) {
                     //self.parentscope.riSelectSIClickCancel();
-                    this.cancelfunction.emit();
+                    this.cancelfunction.emit(undefined);
                 } else {
                    // angular.element('#riselectsimodal').modal('show');
                    ($(this.riselectsimodal().nativeElement) as any).modal('show');
@@ -146,19 +146,19 @@ export class RiSelectSI extends  ReceivingInspectionCommonController implements 
                       this.okfunction.emit(row);
                     } else {
                         //this.parentscope[this.cancelfunction]();
-                        this.cancelfunction.emit();
+                        this.cancelfunction.emit(undefined);
                     }
                 });
             }
         } else {
             //this.parentscope[this.cancelfunction]();
-            this.cancelfunction.emit();
+            this.cancelfunction.emit(undefined);
         }
     }
 
     clickCancel() {
         //this.parentscope[this.cancelfunction]();
-        this.cancelfunction.emit();
+        this.cancelfunction.emit(undefined);
     }
 
     openRiSelectSIModal() {

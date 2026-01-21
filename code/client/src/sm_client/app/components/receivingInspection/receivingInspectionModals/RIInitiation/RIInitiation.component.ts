@@ -1,5 +1,5 @@
 'use strict';
-import { AfterViewInit, ChangeDetectionStrategy, Component, effect, ElementRef, EventEmitter, OnDestroy, OnInit, Output, signal, viewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, effect, ElementRef, OnDestroy, OnInit, output, signal, viewChild } from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -36,7 +36,7 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterDTO.model';
 import { RiTransact } from 'src/sm_client/app/common/dataservice/domain/riTransact.model';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
@@ -48,7 +48,7 @@ import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttribut
         CommonModule,
         FormsModule,
         TipUiSortableComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         FactoryFindFormComponent,
         LocationFindFormComponent,
         ManufacturerFindFormComponent,
@@ -61,8 +61,8 @@ import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttribut
     ]
 })
 export class RIInitiation extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    @Output() okfunction= new EventEmitter<any>();
-    @Output() RIInitiationClickCancel= new EventEmitter<any>();
+    okfunction = output<void>();
+    RIInitiationClickCancel = output<void>();
     parentScope: RIInitiation;
     modalHeader: string;
     headerList:any;
@@ -71,7 +71,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     inspectionParams: any = {};
     okOrCancelClickedInInitiationModal: boolean;
     sortableOptionsCriticalView: TipUiSortableOptions;
-    criticalView: TipQaUiElement[];
+    override criticalView = signal<TipQaUiElement[]>([]);
     receiving: boolean;
     transactList: RiTransactDTO[];
     isFieldsReadOnly:boolean;
@@ -184,7 +184,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
 
         this.subscribeToEventQueueService(this.domain, "RECEIVING_INSPECTION_INITIALIZE_LAYOUT", () => {
             self.getDefaultUIConfig();
-            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(self.criticalView);
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(self.criticalView());
         });
     }
     ngOnDestroy(): void {
@@ -393,7 +393,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             this.updateRiRecordLocally(res.transactList, hasSerialNumber);
             this.saveRiRecord().then(() => {
                 // This will trigger navigation to criteria tab through parent component
-                this.okfunction.emit();
+                this.okfunction.emit(undefined);
             });
         });
     }
@@ -463,7 +463,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             },
             "update": () => {
                 if (this.receiving) {
-                    this.criticalView.map(function (i) {
+                    this.criticalView().map(function (i) {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                             //TODO: this function is called from here but declared in Indentification
@@ -512,7 +512,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 this.updateSiteCode();
                 this.getDefaultUIConfig();
                 this.initUISortingOptions();
-                uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
+                uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView());
                 if (immediate) {
                     this.defaultInspectionTypeSet = true;
                     this.setDefaultInspectionType();
@@ -533,7 +533,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             this.updateSiteCode();
             this.getDefaultUIConfig();
             this.initUISortingOptions();
-            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView());
             if (immediate) {
                 this.defaultInspectionTypeSet = true;
                 this.setDefaultInspectionType();
@@ -675,12 +675,12 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             self.inspectionParams.iitype = 'O';
         }
         self.inspectionParams.faiIncomplete = 'F';
-        if (self.criticalView) {
-            self.criticalView.forEach(obj => {
+        if (self.criticalView()) {
+            self.criticalView().forEach(obj => {
                 if (obj.bindValue == 'iitype') obj.isReadOnly = false;
             });
         }
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(self.criticalView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(self.criticalView());
         let params1 = {
             "businessUnit": self.domain.modifiedRiIdentRec?.riRecord?.businessUnit || self.domain.currentSelectedRI.businessUnit || self.userData.businessUnit,
             "partNumber":   self.domain.modifiedRiIdentRec?.riRecord?.partNumber || self.domain.currentSelectedRI.partNumber
@@ -815,12 +815,12 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
 
         // Emit cancel event to parent component
         if (this.RIInitiationClickCancel) {
-            this.RIInitiationClickCancel.emit();
+            this.RIInitiationClickCancel.emit(undefined);
         }
     }
 
     getDefaultUIConfig() {
-        this.criticalView = [
+        this.criticalView.set([
             {
                 "id":             "partRevisionInitiation",
                 "elementType":    "input",
@@ -956,7 +956,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "ngClickEvent":   this.openProjectFindForm.bind(this),
                 "helpdoc_key":    "PROJECT"
             },
-        ];
+        ]);
     }
 
     updateSiteCode() {
@@ -1004,12 +1004,12 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
 
     setIITypeRO() {
-        if (this.criticalView) {
-            this.criticalView.forEach(obj => {
+        if (this.criticalView()) {
+            this.criticalView().forEach(obj => {
                 if (obj.bindValue == 'iitype') obj.isReadOnly = true;
             });
         }
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView());
     }
 
     inspectionTypeChanged() {

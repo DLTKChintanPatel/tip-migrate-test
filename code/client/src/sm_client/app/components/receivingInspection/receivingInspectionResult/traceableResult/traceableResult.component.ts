@@ -59,7 +59,7 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
 import { TipLinkedNcCreationPromptComponent } from '../../../tipProcessComponents/linkedNcCreationPrompt/linkedNcCreationPrompt.component';
 import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { TipAdminUiDrawerComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 
@@ -77,7 +77,7 @@ import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tip
         TipZoomMemoFormComponent,
         TipQaUiLabelComponent,
         TipUiSortableComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipAdminUiDrawerComponent,
         TipValidationTypeInfoComponent,
         OperationFindFormComponent,
@@ -88,7 +88,9 @@ import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tip
         TipInfoDrilldownComponent,
         TipLinkedNcCreationPromptComponent,
         RiNcHistory,
-        RiLabel
+        RiLabel,
+        RITraceability,
+        SpcPastResultsDetailsStandaloneComponent
     ]
 })
 export class TraceableResult extends RIResultController implements OnInit, OnDestroy, AfterViewInit {
@@ -195,91 +197,91 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             if (element) {
                 this.riTraceabilityModal.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.riAuditTrailModalSignal();
             if (element) {
                 this.riAuditTrailModal.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.operationFindFormSignal();
             if (element) {
                 this.operationFindForm.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.RiLabelModalSignal();
             if (element) {
                 this.RiLabelModal.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.locationFindFormSignal();
             if (element) {
                 this.locationFindForm.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.uidFormSignal();
             if (element) {
                 this.uidForm.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.riNcHistoryModalSignal();
             if (element) {
                 this.riNcHistoryModal.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.memoTextFindFormSignal();
             if (element) {
                 this.memoTextFindForm.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.spcResultDetailsComponentSignal();
             if (element) {
                 this.spcResultDetailsComponent.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.infoDrillDownSignal();
             if (element) {
                 this.infoDrillDown.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.linkedNcCreationPromptSignal();
             if (element) {
                 this.linkedNcCreationPrompt.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.zoomMemoSignal();
             if (element) {
                 this.zoomMemo.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.dataSegmentFindFormSignal();
             if (element) {
                 this.dataSegmentFindForm.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
     }
 
     ngOnInit(): void {
@@ -304,7 +306,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         this.setRIResultScreenViewOnly = this.setScreenViewOnly.bind(this);
         this.clearQuantities = this.clearTraceableResultQuantities.bind(this);
         this.riFirstArticle = {};
-        this.criticalView = [];
+        this.criticalView.set([]);
         this.quantityView = [];
         if (!this.domain.modifiedRiIdentRec) {
             this.domain.modifiedRiIdentRec = {};
@@ -650,11 +652,11 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     }
 
     getUILayoutViewLocal() {
-        return [ this.RIDrawerView, this.criticalView, this.quantityView ];
+        return [ this.RIDrawerView(), this.criticalView(), this.quantityView ];
     }
 
     defaultUiFieldsLocal() {
-        this.RIDrawerView = [];
+        this.RIDrawerView.set([]);
         this.quantityView = [
             {
                 "id":             "qtyOpen",
@@ -716,7 +718,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             }
         ];
 
-        this.criticalView = [ {
+        this.criticalView.set([ {
             "id":                "additionalChanges",
             "elementType":       "input",
             "displayLabelID":    "ADDITIONAL_CHANGES",
@@ -781,9 +783,9 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "bindValue":           "locationAccept",
             "ngChangeEvent":       this.valueChanged.bind(this),
             "ngClickEvent":        this.getInspStatus() == "C" ? null : this.openLocationCodeFindForm.bind(this)},
-        ];
+        ]);
         if (this.isFromRiUIConfig && this.riParametersDomain) {
-            [ ...this.quantityView, ...this.criticalView ].forEach(element => {
+            [ ...this.quantityView, ...this.criticalView() ].forEach(element => {
                 if (element) {
                     element.localizationService = this.riParametersDomain.localizationService;
                     element.labelEditEnabled = this.userData.isWebAdmin && !this.riParametersDomain.recordIsEdited;
@@ -791,7 +793,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             });
             if (this.riParametersDomain.isScreenReadOnly) {
                 this.disableValidationIcons(this.quantityView);
-                this.disableValidationIcons(this.criticalView);
+                this.disableValidationIcons(this.criticalView());
             }
         }
 
@@ -1799,7 +1801,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             },
             "update": () => {
                 if (receiving) {
-                    this.RIDrawerView.map(i => {
+                    this.RIDrawerView().map(i => {
                         return i.id;
                     });
                     receiving = false;
@@ -1822,7 +1824,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             },
             "update": () => {
                 if (receiving) {
-                    this.criticalView.map(i => {
+                    this.criticalView().map(i => {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                         }
