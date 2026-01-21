@@ -595,6 +595,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         this.stepQty = 0;
         this.allowItemMastertoFlowdata = this.stateParams.fromModule != "RI";
         if (this.stateParams.isCreateFromOtherMod) {
+            // Retrieve ncDataInfo from sessionStorage instead of navigation state to avoid History API cloning issues
+            const storedData = sessionStorage.getItem('ncDataInfo');
+            if (storedData) {
+                this.stateParams.ncDataInfo = JSON.parse(storedData);
+                sessionStorage.removeItem('ncDataInfo'); // Clean up after reading
+            }
             this.handleIncomingDataFromOtherModule();
         }
 

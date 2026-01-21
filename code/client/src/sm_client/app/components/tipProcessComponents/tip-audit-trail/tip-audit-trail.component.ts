@@ -1,4 +1,4 @@
-import { AfterViewChecked, AfterViewInit, Component, ElementRef,Input, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren , input} from '@angular/core';
+import { AfterViewChecked, AfterViewInit, ChangeDetectorRef, Component, ElementRef,Input, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren , input} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Subscription } from 'rxjs';
@@ -104,7 +104,7 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
   allCriteriaAuditData: any[] = [];
   originalCriteriaAuditData: any[] = [];
 
-  constructor(private readonly tipSharedService: TipSharedService, private readonly riAuditTrailService: RiAuditTrailService) {
+  constructor(private readonly tipSharedService: TipSharedService, private readonly riAuditTrailService: RiAuditTrailService, private cdr: ChangeDetectorRef) {
     this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
   }
 
@@ -198,6 +198,9 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
         const risn = typeof moduleParam === 'number' ? moduleParam : parseInt(moduleParam as string, 10);
         this.loadCriteriaCodesList(businessUnit, risn);
       }
+
+      // Trigger change detection after all initialization is complete
+      this.cdr.detectChanges();
     });
   }
   closeAuditTrail() {

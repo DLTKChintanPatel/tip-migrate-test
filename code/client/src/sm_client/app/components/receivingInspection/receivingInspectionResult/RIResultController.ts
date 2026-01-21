@@ -22,7 +22,7 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { RiFirstArticle } from 'src/sm_client/app/common/dataservice/domain/riFirstArticle.model';
 import { RiFirstArticleTransact } from 'src/sm_client/app/common/dataservice/domain/riFirstArticleTransact.model';
 import { SpcSetupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSetupDTO.model';
-import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -78,21 +78,25 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     initUISortingOptions: Function;
     setRIResultScreenViewOnly: Function; //setScreenViewOnly
     initializeFaiCompleteGrid: Function;
-    @ViewChild("failedInventory") failedInventory: ElementRef;
-    @ViewChild("faiCompletionModal") faiCompletionModal: ElementRef;
-    scopeMemoTextEditor: DxHtmlEditorComponent;
+    scopeMemoTextEditor = viewChild<DxHtmlEditorComponent>('scopeMemoTextEditor');
+
+    failedInventory = viewChild.required<ElementRef>("failedInventory");
+    faiCompletionModal = viewChild.required<ElementRef>("faiCompletionModal");
     inventoryGridConfig: TipGridConfig<AssociatedInventoryRecordDTO>;
     inventoryGridData: AssociatedInventoryRecordDTO[];
-    @ViewChild('failedCriteriaModal') failedCriteriaModal: ElementRef;
     selectedFailedCriteria: any;
+
+    failedCriteriaModal = viewChild.required<ElementRef>('failedCriteriaModal');
     getSelectedMrbSerials: Function;
-    @ViewChild("adjustQtysModal") adjustQtysModal: ElementRef;
     editAccessBasedOnModuleSetup: boolean;
+    refreshDataSource = signal<number>(0);
+
+    adjustQtysModal = viewChild.required<ElementRef>("adjustQtysModal");
     fieldReadOnly: boolean;
     inspectedQuantityView: TipQaUiElement[] = [];
     quantityView: TipQaUiElement[] = [];
-    RIDrawerView: TipQaUiElement[] = [];
-    criticalView: TipQaUiElement[] = [];
+    override RIDrawerView = signal<TipQaUiElement[]>([]);
+    override criticalView = signal<TipQaUiElement[]>([]);
     inspectorsRemarksSettings: TipAttachmentSettings;
     faiScopeSettings: TipAttachmentSettings;
     riFirstArticle: RiFirstArticle = {};
@@ -103,8 +107,9 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     actualScopeMemoText: string;
     faiSave: boolean;
     failedCriteriaListGridHelper: GridHelper;
-    @ViewChild('failedCriteriaListGrid') failedCriteriaListGrid: GridComponent;
     failedCriteriaQtyInsp: number;
+
+    failedCriteriaListGrid = viewChild.required<GridComponent>('failedCriteriaListGrid');
     failedCriteriaQtyMrb: number;
     memoTextModuleType: string;
     prevInspectorsAttachGrp: number;
@@ -120,8 +125,9 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     linkedNcCreationPrompt = new LazyLoadedChildHelper<TipLinkedNcCreationPromptComponent>();
     riNcHistoryModal = new LazyLoadedChildHelper<RiNcHistory>();
     memoTextFindForm = new LazyLoadedChildHelper<MemoTextFindFormComponent>();
-    @ViewChild("inspectorsRemarksAttachment") inspectorsRemarksAttachment: TipAttachmentBarComponent;
-    @ViewChild("faiScopeAttachment") faiScopeAttachment: TipAttachmentBarComponent;
+
+    inspectorsRemarksAttachment = viewChild.required<TipAttachmentBarComponent>("inspectorsRemarksAttachment");
+    faiScopeAttachment = viewChild.required<TipAttachmentBarComponent>("faiScopeAttachment");
 
     constructor(public receivingInspectionService: ReceivingInspectionService, public domain: ReceivingInspectionDomain, public riParametersDomain: RiParametersDomain, notificationService: NotificationService, public tipSharedService: TipSharedService, protected router: Router) {
         super('resultRi', receivingInspectionService, domain, notificationService, tipSharedService, true, router);
@@ -381,23 +387,23 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         let allDefaultElements: Map<string|number, TipQaUiElement>;
         if (this.name == "nonTraceableResultRI") {
             allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.RIDrawerView, uiLayoutObj.inspectedQuantityView, uiLayoutObj.quantityView, uiLayoutObj.criticalView ]);
-            allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.RIDrawerView, this.inspectedQuantityView, this.quantityView, this.criticalView ]);
+            allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.RIDrawerView(), this.inspectedQuantityView, this.quantityView, this.criticalView() ]);
             if (uiLayoutObj.inspectedQuantityView) {
                 this.inspectedQuantityView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.inspectedQuantityView, this.inspectedQuantityView, allSavedElements, allDefaultElements);
             }
         } else {
             allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.RIDrawerView, uiLayoutObj.quantityView, uiLayoutObj.criticalView ]);
-            allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.RIDrawerView, this.quantityView, this.criticalView ]);
+            allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.RIDrawerView(), this.quantityView, this.criticalView() ]);
         }
         if (uiLayoutObj.RIDrawerView) {
-            this.RIDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.RIDrawerView, this.RIDrawerView, allSavedElements, allDefaultElements);
+            this.RIDrawerView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.RIDrawerView, this.RIDrawerView(), allSavedElements, allDefaultElements));
         }
 
         if (uiLayoutObj.quantityView) {
             this.quantityView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.quantityView, this.quantityView, allSavedElements, allDefaultElements);
         }
         if (uiLayoutObj.criticalView) {
-            this.criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+            this.criticalView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView(), allSavedElements, allDefaultElements));
         }
     }
 
@@ -1004,9 +1010,9 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         }
 
         this.updateSiteCode();
-        showModal(this.faiCompletionModal.nativeElement);
-        if (lodash.get(this, 'scopeMemoTextEditor.instance', null)) {
-            this.scopeMemoTextEditor.instance.repaint();
+        showModal(this.faiCompletionModal().nativeElement);
+        if (lodash.get(this, 'scopeMemoTextEditor().instance', null)) {
+            this.scopeMemoTextEditor().instance.repaint();
         }
     }
 
@@ -1178,7 +1184,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     self.saveCustomElementsData().then(() => {
                         self.resultAcceptedWarnings = [];
                         // angular.element('#faiCompletionModal').modal('hide');
-                        hideModal(self.faiCompletionModal.nativeElement);
+                        hideModal(self.faiCompletionModal().nativeElement);
                         self.domain.setFlagChange(false);
                         if (self.domain.currentSelectedRI && self.domain.currentSelectedRI.risn > 0) {
                             self.unlockRecord(self.domain.currentSelectedRI.risn);
@@ -1200,11 +1206,11 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     this.warningMessage = this.getVariMessage(data.message);
                     this.inventoryGridConfig = this.getInventoryGridConfig();
                     this.inventoryGridData = data.inventoryList;
-                    showModal(this.failedInventory.nativeElement);
+                    showModal(this.failedInventory().nativeElement);
                     params.riRecord.dateInsp = moment(params.riRecord.dateInsp, "MM/DD/YYYY HH:mm:ss").toDate();
                     params.riRecord.dateCreated = moment(params.riRecord.dateCreated, "MM/DD/YYYY HH:mm:ss").toDate();
                     this.resetQuantitiesAndActionCode();
-                    hideModal(this.faiCompletionModal.nativeElement);
+                    hideModal(this.faiCompletionModal().nativeElement);
                     reject();
                 } else {
                     resolve([
@@ -1335,7 +1341,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     this.resultAcceptedWarnings = [];
                     this.doFocus();
                     this.resetQuantitiesAndActionCode();
-                    hideModal(this.faiCompletionModal.nativeElement);
+                    hideModal(this.faiCompletionModal().nativeElement);
                 }
             });
             return false;
@@ -1502,9 +1508,9 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             }
             Promise.all(promiseList).then(() => {
                 if (this.failedCriteriaListGridData.length > 1) {
-                    this.failedCriteriaListGrid.getGridInstance().selectRows(this.failedCriteriaListGridData, false);
-                    this.failedCriteriaListGrid.getGridInstance().refresh();
-                    showModal(this.failedCriteriaModal.nativeElement);
+                    this.failedCriteriaListGrid().getGridInstance().selectRows(this.failedCriteriaListGridData, false);
+                    this.failedCriteriaListGrid().getGridInstance().refresh();
+                    showModal(this.failedCriteriaModal().nativeElement);
                 } else if (this.failedCriteriaListGridData.length == 1) {
                     this.selectedFailedCriteria = this.failedCriteriaListGridData;
                     this.askAboutQtysForNcGenerate();
@@ -1587,7 +1593,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
 
     generateSelectedNc() {
-        this.selectedFailedCriteria = this.failedCriteriaListGrid.getGridInstance().getSelectedRowsData();
+        this.selectedFailedCriteria = this.failedCriteriaListGrid().getGridInstance().getSelectedRowsData();
         this.askAboutQtysForNcGenerate();
     }
 
@@ -1612,7 +1618,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             this.failedCriteriaQtyInsp = this.domain.riIdentRec.riRecord.lotQty || 0;
             this.failedCriteriaQtyMrb = this.domain.riIdentRec.riRecord.qtyMrb || 0;
             // angular.element('#adjustQtysModal').modal('show');
-            showModal(this.adjustQtysModal.nativeElement);
+            showModal(this.adjustQtysModal().nativeElement);
         } else if (mrbSerials.length > 0) {
             let ncQty = 0;
             for (let row in mrbSerials) {
@@ -1635,7 +1641,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             this.messageDialogBoxService.show(this.lang().QTY_MRB_IS_GREATER_THAN_QTY_INSP, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             // angular.element('#adjustQtysModal').modal('hide');
-            hideModal(this.adjustQtysModal.nativeElement);
+            hideModal(this.adjustQtysModal().nativeElement);
             this.actuallyGenerateNc(this.failedCriteriaQtyInsp, this.failedCriteriaQtyMrb);
         }
     }
@@ -2051,10 +2057,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     saveConfiguration() {
         this.updateRecordsToElementsRelation();
 
-        let RIDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.RIDrawerView, true);
+        let RIDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.RIDrawerView(), true);
         let inspectedQuantityView = uiLayoutUtils.getViewWithoutDataSources(this.inspectedQuantityView, true);
         let quantityView = uiLayoutUtils.getViewWithoutDataSources(this.quantityView, true);
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView(), true);
 
         let uiLayout = { "RIDrawerView": RIDrawerView, "inspectedQuantityView": inspectedQuantityView, "quantityView": quantityView, "criticalView": criticalView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
@@ -2126,7 +2132,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
     }
 
     updateDmWhereUsedList(): void {
-        const inspectorsSettings = this.inspectorsRemarksAttachment.settings();
+        const inspectorsSettings = this.inspectorsRemarksAttachment().settings();
         this.inspectorsRemarksSettings = {
             ...inspectorsSettings,
             prevAttachGrp: this.prevInspectorsAttachGrp,
@@ -2134,7 +2140,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 null, "Inspector Remarks", this.domain.currentSelectedRI.risn)
         };
 
-        const faiSettings = this.faiScopeAttachment.settings();
+        const faiSettings = this.faiScopeAttachment().settings();
         this.faiScopeSettings = {
             ...faiSettings,
             prevAttachGrp: faiSettings.attachmentGrp,
@@ -2146,8 +2152,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         // Use new method with settings directly (avoids timing issues)
         TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
             [this.inspectorsRemarksSettings, this.faiScopeSettings],
-            this.inspectorsRemarksAttachment.attachmentService,
-            this.inspectorsRemarksAttachment.lang()
+            this.inspectorsRemarksAttachment().attachmentService,
+            this.inspectorsRemarksAttachment().lang()
         );
     }
 }
