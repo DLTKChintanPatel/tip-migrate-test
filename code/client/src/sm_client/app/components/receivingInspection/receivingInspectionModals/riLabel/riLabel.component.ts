@@ -1,5 +1,5 @@
 'use strict';
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -9,7 +9,7 @@ import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiLabelService } from './riLabel.service';
-import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { ReceivingInspectionProcessDomain } from '../../receivingInspectionProcess.domain';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { dateToFrmtDate, dateToFrmtDateDetailed } from 'src/sm_client/app/utils/dateUtils';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -19,6 +19,7 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
     selector: 'ri-label-modal',
     templateUrl: './riLabel.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
@@ -38,12 +39,15 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
     riPrintSerialLabelGenericName: string;
     RITraceableResultGridContainer: string;
     gridHelper: GridHelper;
-    @ViewChild(GridComponent) dataGrid: GridComponent;
-    @ViewChild('riqtyperlabelmodal', { static: false }) riqtyperlabelmodal: ElementRef;
-    @ViewChild('riserialmodal', { static: false }) riserialmodal: ElementRef;
-    @ViewChild('rilabeloptionmodal', { static: false }) rilabeloptionmodal: ElementRef;
-    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-    constructor(public riLabelService: RiLabelService, public domain: ReceivingInspectionDomain, public receivingInspectionService: ReceivingInspectionService, notificationService: NotificationService, tipSharedService: TipSharedService, router: Router) {
+    refreshDataSource = signal<number>(0);
+
+    dataGrid = viewChild.required<GridComponent>(GridComponent);
+    riqtyperlabelmodal = viewChild.required<ElementRef>('riqtyperlabelmodal');
+    riserialmodal = viewChild.required<ElementRef>('riserialmodal');
+    rilabeloptionmodal = viewChild.required<ElementRef>('rilabeloptionmodal');
+    tipDownloadFileComponent = viewChild.required<TipDownloadFileComponent>(TipDownloadFileComponent);
+
+    constructor(public riLabelService: RiLabelService, public domain: ReceivingInspectionProcessDomain, public receivingInspectionService: ReceivingInspectionService, notificationService: NotificationService, tipSharedService: TipSharedService, router: Router) {
         super("riLabel", receivingInspectionService, domain, notificationService, tipSharedService, true, router);
       
     }
@@ -54,7 +58,7 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.angularDataService, this.riPrintSerialLabelGridContainer, this.riPrintSerialLabelGenericName, this.dataGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.riPrintSerialLabelGridContainer, this.riPrintSerialLabelGenericName, this.dataGrid().getGridInstance());
     }
 
     createRiLabels(serialList?) {
@@ -81,7 +85,7 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
                 "printSerialLabelOption": '1',
                 "pdfType":                'M',
             };
-            ($(this.rilabeloptionmodal.nativeElement) as any).modal('show');
+            ($(this.rilabeloptionmodal().nativeElement) as any).modal('show');
         } else {
             this.saveLabelData();
         }
@@ -112,7 +116,7 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
             this.form.completeLabelCount = null;
             this.form.qtyPerLabel = 1;
             this.form.oddLabelQty = 0;
-            ($(this.riqtyperlabelmodal.nativeElement) as any).modal('show');
+            ($(this.riqtyperlabelmodal().nativeElement) as any).modal('show');
         } else {
             this.form.qtyAccepted = this.domain.modifiedRiIdentRec.riRecord.qtyAccepted;
             this.form.completeLabelCount = 1;
@@ -158,7 +162,7 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
 
     printLabels (i) {
         if (this.form.riLabelOption === '6') {
-            let dataGrid = this.dataGrid.getGridInstance();
+            let dataGrid = this.dataGrid().getGridInstance();
             if (this.form.printSerialLabelOption === '1' || dataGrid.getSelectedRowsData().length > 0) {
                 if (this.form.printSerialLabelOption === '1') {
                     this.selectedSerialList = this.riPrintSerialLabelData.map(x => x.serialNumber);
@@ -190,14 +194,14 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
                 this.printLabel(this.form.oddLabelQty);
             }
         }
-        let dataGrid = this.dataGrid.getGridInstance();
+        let dataGrid = this.dataGrid().getGridInstance();
         if(dataGrid) {
             dataGrid.deselectAll();
         }
     }
 
     printLabel (qty) {
-       this.tipDownloadFileComponent.downloadFileFromServer({method: "PUT",name:  'ri/downloadLabel', fields: this.prepParamsForLabel(qty)});
+       this.tipDownloadFileComponent().downloadFileFromServer({method: "PUT",name:  'ri/downloadLabel', fields: this.prepParamsForLabel(qty)});
     }
 
     prepParamsForLabel (qty) {
@@ -229,7 +233,7 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
 
     createCsv () {
         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('CSV_CREATED'), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST",
+            this.tipDownloadFileComponent().downloadFileFromServer({method: "POST",
                 name:  'ri/downloadCSV', 
                 fields: { 'data': JSON.stringify(this.prepParamsForCsv()) }});
         });
@@ -268,11 +272,11 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
         this.riPrintSerialLabelGridConfig = this.getRiPrintSerialLabelGridConfig();
         this.riPrintSerialLabelGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_PRINT_SERIAL_LABEL_GRID_CONTAINER;
         this.riPrintSerialLabelGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.RI_PRINT_SERIAL_LABEL_GRID_GENERIC_NAME;
-        ($(this.riserialmodal.nativeElement) as any).modal('show');
+        ($(this.riserialmodal().nativeElement) as any).modal('show');
 
         setTimeout(() => {
-            this.dataGrid.getGridInstance().refresh();
-            this.dataGrid.getGridInstance().repaint();
+            this.dataGrid().getGridInstance().refresh();
+            this.dataGrid().getGridInstance().repaint();
         }, 0);
     }
 
@@ -302,7 +306,7 @@ export class RiLabel extends  ReceivingInspectionCommonController implements OnI
     }
 
     changeSelectedRow(record) {
-        let dataGrid = this.dataGrid.getGridInstance();
+        let dataGrid = this.dataGrid().getGridInstance();
         dataGrid.selectRows(record, false);
     }
 

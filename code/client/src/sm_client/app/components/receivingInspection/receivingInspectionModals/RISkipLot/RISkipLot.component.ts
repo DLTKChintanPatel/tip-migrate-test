@@ -1,12 +1,12 @@
 'use strict';
-import { AfterViewInit, Component, ElementRef, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, effect, ElementRef, input, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { ReceivingInspectionProcessDomain } from '../../receivingInspectionProcess.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
@@ -23,16 +23,17 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { RITransactListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/rITransactListRequestDTO.model';
 import { RITraceability } from '../RITraceability/RITraceability.component';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 
 @Component({
     selector: 'ri-skip-lot-modal',
     templateUrl: './RISkipLot.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipAttachmentBarComponent,
         TipUiSortableComponent,
         TipInfoDrilldownComponent,
@@ -40,38 +41,52 @@ import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponent
     ]
 })
 export class RISkipLot extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    @Input() fieldReadOnly: boolean;
-    @Input() parentScope: ReceivingInspection;
+    fieldReadOnly = input<boolean>();
+    parentScope = input<ReceivingInspection>();
     messageDialogBoxService: MessageDialogBoxService;
     inspectorsRemarksSettings: TipAttachmentSettings;
     misc: any;
-    @ViewChild('riSkipLotModal') riSkipLotModal: ElementRef;
     attachmentGrp: number;
     sortableOptionsCriticalView: TipUiSortableOptions;
     receiving: boolean;
     remarkWarned: boolean;
     printWarned: boolean;
     resultText: string;
-    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(element);
-    }
-    riTraceability = new LazyLoadedChildHelper<RITraceability>();
-    @ViewChild(RITraceability) set riTraceabilityComponentInit(element: RITraceability) {
-        this.riTraceability.componentSetter(element);
-    }
-    @ViewChild("inspectorRemarks") inspectorRemarks: TipAttachmentBarComponent;
+    refreshDataSource = signal<number>(0);
 
-    constructor(public domain: ReceivingInspectionDomain,  
+    riSkipLotModal = viewChild.required<ElementRef>('riSkipLotModal');
+    inspectorRemarks = viewChild.required<TipAttachmentBarComponent>("inspectorRemarks");
+
+    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    infoDrillDownSignal = viewChild(TipInfoDrilldownComponent);
+
+    riTraceability = new LazyLoadedChildHelper<RITraceability>();
+    riTraceabilitySignal = viewChild(RITraceability);
+
+    constructor(public domain: ReceivingInspectionProcessDomain,
         public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router) {
 		super('RISkipLot', receivingInspectionService, domain, notificationService, tipSharedService, false, router);
-        
+
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
+
+        effect(() => {
+            const element = this.infoDrillDownSignal();
+            if (element) {
+                this.infoDrillDown.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.riTraceabilitySignal();
+            if (element) {
+                this.riTraceability.componentSetter(element);
+            }
+        });
     }
 
     ngOnInit(): void {
         this.inspectorsRemarksSettings = {
-            "isViewOnly":          this.fieldReadOnly,
+            "isViewOnly":          this.fieldReadOnly(),
             "moduleType":          "RI",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -87,7 +102,7 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
 
         this.subscribeToEventQueueService(this.domain, 'RECEIVING_INSPECTION_SKIPLOT_LAYOUT', () => {
             this.getDefaultUIConfig();
-            this.assignUILayoutDataSources(this.criticalView);
+            this.assignUILayoutDataSources(this.criticalView());
         });
 
     }
@@ -117,7 +132,7 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
             },
             "update": () => {
                 if (this.receiving) {
-                    this.criticalView.map( (i) => {
+                    this.criticalView().map( (i) => {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                             //TODO: declared in RiIdentficaition, suspect no use. Need verification
@@ -177,12 +192,12 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
         } else {
             this.getDefaultUIConfig();
             this.initUISortingOptions();
-            this.assignUILayoutDataSources(this.criticalView);
+            this.assignUILayoutDataSources(this.criticalView());
         }
     }
 
     getDefaultUIConfig() {
-        this.criticalView = [
+        this.criticalView.set([
             {
                 "id":                      "partNumber",
                 "elementType":             "input",
@@ -346,15 +361,15 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             }
-    ];
+    ]);
     }
 
     hideModal() {
-        hideModal(this.riSkipLotModal.nativeElement);
+        hideModal(this.riSkipLotModal().nativeElement);
     }
 
     clickContinue() {
-        hideModal(this.riSkipLotModal.nativeElement);
+        hideModal(this.riSkipLotModal().nativeElement);
         if (this.domain.skipLotModalResolve) {
             this.domain.skipLotModalResolve({ action: 'continue' });
             this.domain.skipLotModalResolve = null;
@@ -412,7 +427,7 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
             this.domain.skipLotModalResolve({ action: 'skip' });
             this.domain.skipLotModalResolve = null;
         }
-        this.parentScope.doSkipLot(params, false);
+        this.parentScope().doSkipLot(params, false);
     }
 
     openRITraceabilityModal() {
@@ -441,7 +456,7 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
     }
 
     openRISkipLotModal() {
-        showModal(this.riSkipLotModal.nativeElement);
+        showModal(this.riSkipLotModal().nativeElement);
         this.initializeUILayout();
     }
 
@@ -463,7 +478,7 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
     }
 
     updateDmWhereUsedList(): void {
-        const settings = this.inspectorRemarks.settings();
+        const settings = this.inspectorRemarks().settings();
         this.inspectorsRemarksSettings = {
             ...settings,
             prevAttachGrp: settings.attachmentGrp,
@@ -473,8 +488,8 @@ export class RISkipLot extends ReceivingInspectionCommonController implements On
         // Use new method with settings directly (avoids timing issues)
         TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
             [this.inspectorsRemarksSettings],
-            this.inspectorRemarks.attachmentService,
-            this.inspectorRemarks.lang()
+            this.inspectorRemarks().attachmentService,
+            this.inspectorRemarks().lang()
         );
     }
 }
