@@ -39,11 +39,11 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
     queryArg: QueryBuilderConfig;
     qfQuery: QueryBuilderQueryType;
     fmeListGridConfig: TipGridConfig<FmeListResultDTO>;
-    lastClickTime: number = 0;
-    lastClickedRowKey: any = null;
     shouldTriggerSelectionChange: boolean = true;
     fmeListGridHelper: GridHelper;
     @ViewChild(GridComponent) fmeListGridComponent: GridComponent;
+    clickTimer: any = null;
+    lastClickedRowKey: any = null;
 
     constructor(public fmeListService: FmeListService, 
             public domain: FailureModeEffectsDomain, 
@@ -225,43 +225,39 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
 
         gridConfig.onRowClick = ( e ) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                // Clear previous selection and select only the clicked row
-                let dataGrid = this.fmeListGridComponent.getGridInstance();
-                if (dataGrid) {
-                    this.shouldTriggerSelectionChange = false;
-
-                    dataGrid.beginUpdate();
-                    try {
-                        dataGrid.deselectAll();
-                        dataGrid.selectRows([e.data], false);
-                    } finally {
-                        dataGrid.endUpdate();
-                    }
-                }
-                // Update domain to match the single selection
-                this.domain.allSelectedFmeListRows = [e.data];
-
-                // Time-based double-click detection
-                const currentTime = Date.now();
-                const rowKey = e.data.fmesn + '_' + e.data.businessUnit;
-                const timeDiff = currentTime - this.lastClickTime;
-                const isSameRow = this.lastClickedRowKey === rowKey;
-                const isDoubleClick = isSameRow && timeDiff < 300;
-
-                if (isDoubleClick) {
-                    // Double-click detected - navigate to identification tab
-                    this.getDataAndGo(e.data);
-                    // Reset to prevent triple-click from being detected as another double-click
-                    this.lastClickTime = 0;
+                const rowKey = e.key || (e.data.fmesn + '_' + e.data.businessUnit);
+                if (this.clickTimer && this.lastClickedRowKey === rowKey) {
+                    clearTimeout(this.clickTimer);
+                    this.clickTimer = null;
                     this.lastClickedRowKey = null;
+                    this.getDataAndGo(e.data);
                 } else {
-                    // Single click - immediately update current record (no delay)
-                    this.setCurrentRecord(e.data);
-                    if (this.userData.restrictSupplier) {
-                        this.getDefaultContacts(e.data);
-                    }
-                    this.lastClickTime = currentTime;
                     this.lastClickedRowKey = rowKey;
+                    if (this.clickTimer) {
+                        clearTimeout(this.clickTimer);
+                    }
+                    this.clickTimer = setTimeout(() => {
+                        let dataGrid = this.fmeListGridComponent.getGridInstance();
+                        if (dataGrid) {
+                            this.shouldTriggerSelectionChange = false;
+
+                            dataGrid.beginUpdate();
+                            try {
+                                dataGrid.deselectAll();
+                                dataGrid.selectRows([e.data], false);
+                            } finally {
+                                dataGrid.endUpdate();
+                            }
+                        }
+                        this.domain.allSelectedFmeListRows = [e.data];
+
+                        this.setCurrentRecord(e.data);
+                        if (this.userData.restrictSupplier) {
+                            this.getDefaultContacts(e.data);
+                        }
+                        this.clickTimer = null;
+                        this.lastClickedRowKey = null;
+                    }, 400);
                 }
             }
         };
@@ -281,6 +277,7 @@ export class FmeListComponent extends FailureModeEffectsCommonController impleme
             } else if ( data ) {
                 this.domain.currentFmeRecordIndex = this.domain.currentGridResults.findIndex(item => item.fmesn == source.fmesn && item.businessUnit == source.businessUnit);
                 this.domain.selectedFmeListRow = this.domain.currentGridResults[this.domain.currentFmeRecordIndex];
+                this.setOriginalCurrentFmeRecord();
                 this.setFmeDataInScreen(data);
                 if(!this.domain.isRecordRefreshing) {
                     this.navigateToIdentification();

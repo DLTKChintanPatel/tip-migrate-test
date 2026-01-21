@@ -2609,6 +2609,7 @@ public class ReceivingInspectionService {
         RiSetup riSetup = riSetupDAO.getSiConfig(session, businessUnit);
 
         RiRecord riRecord = receivingDAO.getRiRecord(session, businessUnit, req.getRisn(), null);
+        session.evict(riRecord);
         Long originalSrcsn = riRecord.getSrcsn();
         setRiRecordProperties(req, riRecord, riSetup, buList, isFromInterface);
 
@@ -3988,6 +3989,7 @@ public class ReceivingInspectionService {
                             riNumResult.setWhoModified(who);
                             riNumResult.setDateModified(now);
                             session.flush();
+                            session.clear();
                             riResultDAO.saveRiNumResult(session, riNumResult);
 //                        }
 
@@ -5608,7 +5610,7 @@ public class ReceivingInspectionService {
             return response;
         }
 
-
+        session.clear();
 
         if(req.isDeleteMissing()) {
             List<RiTransactDTO> tlist = receivingDAO.getRiTransactList(session, riRecord.getReceiverNum(), buList);
@@ -6698,7 +6700,7 @@ public class ReceivingInspectionService {
         if("T".equals(riRecord.getFromHost())  && !"D365".equals(riRecord.getHostMrpType())) {
             riRecord.setHostInspId(riRecord.getHostInspId() == null ? 1L : riRecord.getHostInspId() + 1);
         }
-    
+        session.clear();
         receivingDAO.saveRiRecord(session, riRecord);
         response.setRiRecord(riRecord);
 
@@ -10601,17 +10603,34 @@ public class ReceivingInspectionService {
                 // regular criteria
                 RiCriteria crit = receivingDAO.getRiCriteria(res.getCritSn(), res.getCritRev(), res.getOriginatingBusinessUnit());
                 if (crit != null) {
-                    dto.setProcessName(crit.getCritCode());
-                    dto3.setCharNo(crit.getCritCode());
-                    dto3.setRefLocation(crit.getReferenceLocation());
-                    dto3.setDesignator(crit.getClassification());
-                    dto3.setRequirement(crit.getCritDesc());
-                    dto3.setResults(res.getFaiResultTrace());
-                    String toolNum = toolList.stream()
-                            .filter(item -> crit.getCritCode().equals(item.getCritCode()) && crit.getCritSn() == item.getCritSn())
-                            .map(obj -> obj.getToolNum())
-                            .findFirst().orElse("");
-                    dto3.setTooling(toolNum);
+                    // Check accountability to determine which form the criteria belongs to
+                    if ("C".equals(crit.getAccountability())) {
+                        // Characteristic criteria -> Form 3 only
+                        dto3.setCharNo(crit.getCritCode());
+                        dto3.setRefLocation(crit.getReferenceLocation());
+                        dto3.setDesignator(crit.getClassification());
+                        dto3.setRequirement(crit.getCritDesc());
+
+                        // Set results - use faiResultTrace if available, otherwise fall back to memo text
+                        String results = res.getFaiResultTrace();
+                        if (isNullorEmpty(results) && res.getResultMtsn() != null) {
+                            String comment = memoService.getMemoText(new MemoRequestDTO("RI", "A", res.getResultMtsn()), res.getBusinessUnit()).getText();
+                            results = StringHelper.filterMemoTextForPdf(comment);
+                        }
+                        dto3.setResults(results);
+
+                        String toolNum = toolList.stream()
+                                .filter(item -> crit.getCritCode().equals(item.getCritCode()) && crit.getCritSn() == item.getCritSn())
+                                .map(obj -> obj.getToolNum())
+                                .findFirst().orElse("");
+                        dto3.setTooling(toolNum);
+                    } else if ("P".equals(crit.getAccountability())) {
+                        // Process criteria -> Form 2 only
+                        dto.setProcessName(crit.getCritDesc());
+                        // Note: RiResult doesn't have processSpec, processCategory fields
+                        // so Form 2 will have limited data for RI (unlike IP)
+                    }
+                    // Functional Test (F) and Acceptance Report (A) handled separately below
                 }
 //                if ("F".equals(crit.getAccountability()) && functionalTest == null) {
 //                    List<RiNumResult> numList = receivingDAO.getRiNumResultByCrit ( risn, res.getBusinessUnit(), res.getCritCode(), res.getCritSn(), res.getCritType() );
@@ -10637,17 +10656,34 @@ public class ReceivingInspectionService {
                 // common criteria
                 RiCommCrit crit = receivingDAO.getRiCommCriteriaRecord(res.getCritCode(), res.getOriginatingBusinessUnit());
                 if (crit != null) {
-                    dto.setProcessName(crit.getCritCode());
-                    dto3.setCharNo(crit.getCritCode());
-                    dto3.setRefLocation(crit.getReferenceLocation());
-                    dto3.setDesignator(crit.getClassification());
-                    dto3.setRequirement(crit.getCritDesc());
-                    dto3.setResults(res.getFaiResultTrace());
-                    String toolNum = toolList.stream()
-                            .filter(item -> crit.getCritCode().equals(item.getCritCode()) && crit.getCritSn() == item.getCritSn())
-                            .map(obj -> obj.getToolNum())
-                            .findFirst().orElse("");
-                    dto3.setTooling(toolNum);
+                    // Check accountability to determine which form the criteria belongs to
+                    if ("C".equals(crit.getAccountability())) {
+                        // Characteristic criteria -> Form 3 only
+                        dto3.setCharNo(crit.getCritCode());
+                        dto3.setRefLocation(crit.getReferenceLocation());
+                        dto3.setDesignator(crit.getClassification());
+                        dto3.setRequirement(crit.getCritDesc());
+
+                        // Set results - use faiResultTrace if available, otherwise fall back to memo text
+                        String results = res.getFaiResultTrace();
+                        if (isNullorEmpty(results) && res.getResultMtsn() != null) {
+                            String comment = memoService.getMemoText(new MemoRequestDTO("RI", "A", res.getResultMtsn()), res.getBusinessUnit()).getText();
+                            results = StringHelper.filterMemoTextForPdf(comment);
+                        }
+                        dto3.setResults(results);
+
+                        String toolNum = toolList.stream()
+                                .filter(item -> crit.getCritCode().equals(item.getCritCode()) && crit.getCritSn() == item.getCritSn())
+                                .map(obj -> obj.getToolNum())
+                                .findFirst().orElse("");
+                        dto3.setTooling(toolNum);
+                    } else if ("P".equals(crit.getAccountability())) {
+                        // Process criteria -> Form 2 only
+                        dto.setProcessName(crit.getCritDesc());
+                        // Note: RiResult doesn't have processSpec, processCategory fields
+                        // so Form 2 will have limited data for RI (unlike IP)
+                    }
+                    // Functional Test (F) and Acceptance Report (A) handled separately below
                 }
 
 //                if ("F".equals(crit.getAccountability()) && functionalTest == null) {
@@ -10672,18 +10708,20 @@ public class ReceivingInspectionService {
 //                }
             }
 
-            dto.setProcessSpec("");
-            dto.setProcessCategory("");
-            dto.setSpecialProcess("");
-            dto.setCustomerApproval("");
-//            dto.setProcessSpec(res.getProcessSpec());
-//            dto.setProcessCategory(res.getProcessCategory());
-//            dto.setSpecialProcess(res.getSpecialProcess());
-//            dto.setCustomerApproval(res.getCustomerApproval());
-            dto.setCertificate(res.getFaiResultTrace());
+            // Only add to form2List if this is a Process criteria (has processName populated)
+            if(dto.getProcessName() != null) {
+                dto.setProcessSpec("");
+                dto.setProcessCategory("");
+                dto.setSpecialProcess("");
+                dto.setCustomerApproval("");
+                dto.setCertificate(res.getFaiResultTrace());
+                form2List.add(dto);
+            }
 
-            form2List.add(dto);
-            form3List.add(dto3);
+            // Only add to form3List if this is a Characteristic criteria (has charNo populated)
+            if(dto3.getCharNo() != null) {
+                form3List.add(dto3);
+            }
         }
         parameters.put("functionalTestNum", functionalTest == null ? "" : functionalTest);
         parameters.put("acceptReportNum", acceptanceReport == null ? "" : acceptanceReport);
