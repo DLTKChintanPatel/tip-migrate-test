@@ -303,12 +303,16 @@ export class GtProcessCommonController extends BaseComponentController {
                 });
                 console.log('DEBUG_INITIATION_FIX: - Using query context key:', identifierKey);
                 this.updateAllSelectedRowsStatus(identifierKey, this.domain.gtSelectRow);
-                
-                this.loadGtProcessData();
-                this.domain.dispatchEvent('GT_PROCESS_CHANGED');
+
                 if (this.isInit) {
+                    // During initiation, we already have all the data from the init response
+                    // Don't reload or dispatch events - just navigate to let the component load fresh
                     this.isInit = false;
                     this.navigateToState('app.gtprocess.gtprocesstoolcriteria', {}, true);
+                } else {
+                    // For other operations (not initiation), reload data and notify components
+                    this.loadGtProcessData();
+                    this.domain.dispatchEvent('GT_PROCESS_CHANGED');
                 }
             }
         });
