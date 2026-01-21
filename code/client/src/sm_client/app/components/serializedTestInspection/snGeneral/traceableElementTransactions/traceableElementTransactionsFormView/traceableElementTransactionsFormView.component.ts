@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, computed, effect, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -54,7 +54,6 @@ import { ShopFloorExecutionDomain } from 'src/sm_client/app/components/shopFloor
 import { TraceElemTransactionsQueryResponseObj } from 'src/sm_client/app/common/dataservice/dto/traceElemTransactionsQueryResponseObj.model';
 import { NavigationService } from '../../../../../services/navigation.service';
 import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
 import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
 import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
@@ -66,7 +65,6 @@ import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttribut
     imports: [
         GenericCodeMaintenanceFormViewComponent,
         FormsModule,
-        CommonModule,
         TipDateFieldComponent,
         TipAttachmentBarComponent,
         GridComponent,
@@ -90,7 +88,8 @@ import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttribut
         CapitalizeDirective,
         ValidateNumber,
         TipTrueFalseValueDirective
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TraceableElementTransactionsFormView extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     traceableElementTransactionsFormViewService: TraceableElementTransactionsFormViewService;
@@ -98,53 +97,67 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     domain: TraceableElementTransactionsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    readOnly: boolean;
 
-    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
+    // Reactive state flags as signals
+    readOnly = signal<boolean>(false);
+    isFromSfe = signal<boolean>(false);
+    isSfeReadOnly = signal<boolean>(false);
+    recordIsViewOnly = signal<boolean>(false);
+
+    // ViewChild as signal
+    codeMaintenanceFormViewComponent = viewChild<GenericCodeMaintenanceFormViewComponent>(GenericCodeMaintenanceFormViewComponent);
 
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
     stateParams: any;
-    isFromSfe: boolean;
     historyListGridContainer: string;
     historyListGenericName: string;
-    @ViewChild("historyListDataGrid") historyListDataGrid: GridComponent;
+    historyListDataGrid = viewChild<GridComponent>('historyListDataGrid');
     historyListGridHelper: GridHelper;
     sfeTimeLapseInfoGridContainer: string;
     sfeTimeLapseInfoGridGenericName : string;
-    @ViewChild("sfeTimeLapseInfoDataGrid") sfeTimeLapseInfoDataGrid: GridComponent;
+    sfeTimeLapseInfoDataGrid = viewChild<GridComponent>('sfeTimeLapseInfoDataGrid');
     sfeTimeLapseInfoGridHelper: GridHelper;
     shopToolsGridContainer: string;
-    historyList: SnTransHistAudit[];
-    shopToolsGridData: SFEToolUsageDTO[];
-    @ViewChild("shopToolsDataGrid") shopToolsDataGrid: GridComponent;
+
+    // Grid data arrays as signals
+    historyList = signal<SnTransHistAudit[]>([]);
+    shopToolsGridData = signal<SFEToolUsageDTO[]>([]);
+
+    shopToolsDataGrid = viewChild<GridComponent>('shopToolsDataGrid');
     toolNumEntry: any;
     tempPercent: number;
-    partNumberMRUValues: string[];
-    workOrderMRUValues: string[];
-    workCenterMRUValues: string[];
-    supplierMRUValues: string[];
+
+    // MRU values arrays as signals
+    partNumberMRUValues = signal<string[]>([]);
+    workOrderMRUValues = signal<string[]>([]);
+    workCenterMRUValues = signal<string[]>([]);
+    supplierMRUValues = signal<string[]>([]);
+
     commentsAttachSettings: TipAttachmentSettings;
     commentsHistAttachSettings: TipAttachmentSettings;
     visibleAttachmentSettings: TipAttachmentSettings;
     snSpecInstAttachSettings: TipAttachmentSettings;
     overrideAttachSettings: TipAttachmentSettings;
 
-    isSfeReadOnly: boolean;
     dateUidConfirmed: string;
     dateModifiedString: string;
     snComments: string;
     snSpecInstText: string;
-    customDataCaptureInstView: any[];
+
+    customDataCaptureInstView = signal<any[]>([]);
     customRecordDetail: GUiCustomRecords;
     snCommentsHist: string;
-    traceElementTransHistoryListGridConfig: TipGridConfig<any>;
+
+    // Grid configs as signals
+    traceElementTransHistoryListGridConfig = signal<TipGridConfig<any> | null>(null);
+    shopToolsGridConfig = signal<TipGridConfig<SFEToolUsageDTO> | null>(null);
+    timeLapseInfoGridConfig = signal<TipGridConfig<any> | null>(null);
+
     selectedHistRec: any;
-    siteCodeList: string[];
+    siteCodeList = signal<string[]>([]);
     focusId: string;
     modalYesEvent: any;
-    shopToolsGridConfig: TipGridConfig<SFEToolUsageDTO>;
     customElementInstData: any;
-    recordIsViewOnly: boolean;
     currentSnCustomData: any;
     customDataCalcGridData: any;
     currentCustomGrid: any;
@@ -157,101 +170,84 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     groupNoToAssetVal: any[];
     groupToRequiredAssetValMap: any;
     timeLapseInfoGridDataCollection: any;
-    timeLapseInfoGridConfig: TipGridConfig<any>;
     record: TraceElemTransactionsQueryResponseObj;
     warningMessOkEvent: any;
-    @ViewChild("snCommentsContainer") snCommentsContainer: DxHtmlEditorComponent;
-    @ViewChild("snCommentsHistContainer") snCommentsHistContainer: DxHtmlEditorComponent;
-    @ViewChild("commentsAttachComponent") commentsAttachComponent: TipAttachmentBarComponent;
-    @ViewChild("snSpecInstAttachComponent") snSpecInstAttachComponent: TipAttachmentBarComponent;
-    @ViewChild("visibleAttachmentComponent") visibleAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild("overrideAttachComponent") overrideAttachComponent: TipAttachmentBarComponent;
-    @ViewChild("commentsHistAttachComponent") commentsHistAttachComponent: TipAttachmentBarComponent;
-    
+
+    // Computed properties
+    isCommentsReadOnlyComputed = computed(() =>
+        this.isSfeReadOnly() || this.recordIsViewOnly()
+    );
+
+    isTraceElemTransactionsViewOnlyComputed = computed(() => {
+        if ((this.domain.accessType() != null && this.domain.accessType() != 'E') ||
+            !this.domain.currentSelectedRecord() ||
+            this.domain.currentSelectedRecord().rstatus != 'A' ||
+            this.domain.currentSelectedRecord().businessUnit != this.userData.businessUnit) {
+            return true;
+        }
+        return false;
+    });
+
+    // ViewChild as signals
+    snCommentsContainer = viewChild<DxHtmlEditorComponent>('snCommentsContainer');
+    snCommentsHistContainer = viewChild<DxHtmlEditorComponent>('snCommentsHistContainer');
+    commentsAttachComponent = viewChild<TipAttachmentBarComponent>('commentsAttachComponent');
+    snSpecInstAttachComponent = viewChild<TipAttachmentBarComponent>('snSpecInstAttachComponent');
+    visibleAttachmentComponent = viewChild<TipAttachmentBarComponent>('visibleAttachmentComponent');
+    overrideAttachComponent = viewChild<TipAttachmentBarComponent>('overrideAttachComponent');
+    commentsHistAttachComponent = viewChild<TipAttachmentBarComponent>('commentsHistAttachComponent');
+
+    // Lazy-loaded find form components with helpers
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(e: PartNumberFindFormComponent) {
-        this.partNumberFindForm.componentSetter(e);
-    }
+    partNumberFindFormComponent = viewChild<PartNumberFindFormComponent>(PartNumberFindFormComponent);
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
-    @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
-        this.workOrderFindForm.componentSetter(element);
-    }
+    workOrderFindFormComponent = viewChild<WorkOrderFindFormComponent>(WorkOrderFindFormComponent);
 
     operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
-    @ViewChild(OperationFindFormComponent) set operationFindFormInit(e: OperationFindFormComponent) {
-        this.operationFindForm.componentSetter(e);
-    }
+    operationFindFormComponent = viewChild<OperationFindFormComponent>(OperationFindFormComponent);
 
     workShiftFindForm = new LazyLoadedChildHelper<WorkShiftFindFormComponent>();
-    @ViewChild(WorkShiftFindFormComponent) set workShiftFindFormInit(element: WorkShiftFindFormComponent) {
-             this.workShiftFindForm.componentSetter(element);
-    }
+    workShiftFindFormComponent = viewChild<WorkShiftFindFormComponent>(WorkShiftFindFormComponent);
 
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
-    @ViewChild(LocationFindFormComponent) set locationFindFormInit(e: LocationFindFormComponent) {
-        this.locationFindForm.componentSetter(e);
-    }
+    locationFindFormComponent = viewChild<LocationFindFormComponent>(LocationFindFormComponent);
 
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
-    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
-        this.projectFindForm.componentSetter(element);
-    }
+    projectFindFormComponent = viewChild<ProjectFindFormComponent>(ProjectFindFormComponent);
 
     workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
-    @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(e: WorkCenterFindFormComponent) {
-        this.workCenterFindForm.componentSetter(e);
-    }
+    workCenterFindFormComponent = viewChild<WorkCenterFindFormComponent>(WorkCenterFindFormComponent);
 
     nextWorkCenterFindFormComponent = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
-    @ViewChild('nextWorkCenterFindFormComponentId') set nextWorkCenterFindFormInit(e: WorkCenterFindFormComponent) {
-        this.nextWorkCenterFindFormComponent.componentSetter(e);
-    }
+    nextWorkCenterFindFormComponentSignal = viewChild<WorkCenterFindFormComponent>('nextWorkCenterFindFormComponentId');
 
     factoryFindFormComponent = new LazyLoadedChildHelper<FactoryFindFormComponent>();
-    @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(element: FactoryFindFormComponent) {
-        this.factoryFindFormComponent.componentSetter(element);
-    }
+    factoryFindFormComponentSignal = viewChild<FactoryFindFormComponent>(FactoryFindFormComponent);
 
     routeCodeFindFormComponent = new LazyLoadedChildHelper<RouteCodeFindFormComponent>();
-    @ViewChild(RouteCodeFindFormComponent) set routeCodeFindFormInit(element: RouteCodeFindFormComponent) {
-        this.routeCodeFindFormComponent.componentSetter(element);
-    }
+    routeCodeFindFormComponentSignal = viewChild<RouteCodeFindFormComponent>(RouteCodeFindFormComponent);
 
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
-    @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
-        this.supplierFindForm.componentSetter(element);
-    }
+    supplierFindFormComponentSignal = viewChild<SupplierFindFormComponent>(SupplierFindFormComponent);
 
     reassignFindForm = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
-    @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
-        this.reassignFindForm.componentSetter(element);
-    }
+    reassignFindFormComponentSignal = viewChild<ReassigneeFindFormComponent>(ReassigneeFindFormComponent);
 
     defectCodeFindFormComponent = new LazyLoadedChildHelper<DefectCodeFindFormComponent>();
-    @ViewChild(DefectCodeFindFormComponent) set defectCodeFindFormInit(element: DefectCodeFindFormComponent) {
-        this.defectCodeFindFormComponent.componentSetter(element);
-    }
+    defectCodeFindFormComponentSignal = viewChild<DefectCodeFindFormComponent>(DefectCodeFindFormComponent);
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
-    @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(e: AssetNumberFindFormComponent) {
-        this.assetNumberFindForm.componentSetter(e);
-    }
+    assetNumberFindFormComponentSignal = viewChild<AssetNumberFindFormComponent>(AssetNumberFindFormComponent);
 
     nonconformanceFindForm = new LazyLoadedChildHelper<NonconformanceFindFormComponent>();
-    @ViewChild(NonconformanceFindFormComponent) set nonconformanceFindFormInit(element: NonconformanceFindFormComponent) {
-        this.nonconformanceFindForm.componentSetter(element);
-    }
+    nonconformanceFindFormComponentSignal = viewChild<NonconformanceFindFormComponent>(NonconformanceFindFormComponent);
 
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(element);
-    }
+    infoDrillDownComponentSignal = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
 
     linkedNcCreationPrompt = new LazyLoadedChildHelper<TipLinkedNcCreationPromptComponent>();
-    @ViewChild(TipLinkedNcCreationPromptComponent) set linkedNcCreationPromptInit(element: TipLinkedNcCreationPromptComponent) {
-        this.linkedNcCreationPrompt.componentSetter(element);
-    }
+    linkedNcCreationPromptComponentSignal = viewChild<TipLinkedNcCreationPromptComponent>(TipLinkedNcCreationPromptComponent);
 
     fldName: string;
     lookupParams: any;
@@ -268,16 +264,107 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         this.sfeDomain = sfeDomain;
 
         // Initialize objects to prevent undefined errors
-        if (!this.domain.currentSelectedRecord) {
-            this.domain.currentSelectedRecord = {};
+        if (!this.domain.currentSelectedRecord()) {
+            this.domain.currentSelectedRecord.set({});
         }
+
+        // Effect handlers for lazy-loaded components
+        effect(() => {
+            const component = this.partNumberFindFormComponent();
+            if (component) this.partNumberFindForm.componentSetter(component);
+        });
+
+        effect(() => {
+            const component = this.workOrderFindFormComponent();
+            if (component) this.workOrderFindForm.componentSetter(component);
+        });
+
+        effect(() => {
+            const component = this.operationFindFormComponent();
+            if (component) this.operationFindForm.componentSetter(component);
+        });
+
+        effect(() => {
+            const component = this.workShiftFindFormComponent();
+            if (component) this.workShiftFindForm.componentSetter(component);
+        });
+
+        effect(() => {
+            const component = this.locationFindFormComponent();
+            if (component) this.locationFindForm.componentSetter(component);
+        });
+
+        effect(() => {
+            const component = this.projectFindFormComponent();
+            if (component) this.projectFindForm.componentSetter(component);
+        });
+
+        effect(() => {
+            const component = this.workCenterFindFormComponent();
+            if (component) this.workCenterFindForm.componentSetter(component);
+        });
+
+        effect(() => {
+            const component = this.nextWorkCenterFindFormComponentSignal();
+            if (component) this.nextWorkCenterFindFormComponent.componentSetter(component);
+        });
+
+        effect(() => {
+            const component = this.factoryFindFormComponentSignal();
+            if (component) this.factoryFindFormComponent.componentSetter(component);
+        });
+
+        effect(() => {
+            const component = this.routeCodeFindFormComponentSignal();
+            if (component) this.routeCodeFindFormComponent.componentSetter(component);
+        });
+
+        effect(() => {
+            const component = this.supplierFindFormComponentSignal();
+            if (component) this.supplierFindForm.componentSetter(component);
+        });
+
+        effect(() => {
+            const component = this.reassignFindFormComponentSignal();
+            if (component) this.reassignFindForm.componentSetter(component);
+        });
+
+        effect(() => {
+            const component = this.defectCodeFindFormComponentSignal();
+            if (component) this.defectCodeFindFormComponent.componentSetter(component);
+        });
+
+        effect(() => {
+            const component = this.assetNumberFindFormComponentSignal();
+            if (component) this.assetNumberFindForm.componentSetter(component);
+        });
+
+        effect(() => {
+            const component = this.nonconformanceFindFormComponentSignal();
+            if (component) this.nonconformanceFindForm.componentSetter(component);
+        });
+
+        effect(() => {
+            const component = this.infoDrillDownComponentSignal();
+            if (component) this.infoDrillDown.componentSetter(component);
+        });
+
+        effect(() => {
+            const component = this.linkedNcCreationPromptComponentSignal();
+            if (component) this.linkedNcCreationPrompt.componentSetter(component);
+        });
     }
 
     ngAfterViewInit(): void {
         let self = this;
-        this.historyListGridHelper = new GridHelper(this.angularDataService, this.historyListGridContainer, this.historyListGenericName, this.historyListDataGrid.getGridInstance());
-        if(this.sfeTimeLapseInfoDataGrid) {
-            this.sfeTimeLapseInfoGridHelper = new GridHelper(this.angularDataService, this.sfeTimeLapseInfoGridContainer, this.sfeTimeLapseInfoGridGenericName, this.sfeTimeLapseInfoDataGrid.getGridInstance());
+        const historyGrid = this.historyListDataGrid();
+        if (historyGrid) {
+            this.historyListGridHelper = new GridHelper(this.angularDataService, this.historyListGridContainer, this.historyListGenericName, historyGrid.getGridInstance());
+        }
+
+        const timeLapseGrid = this.sfeTimeLapseInfoDataGrid();
+        if(timeLapseGrid) {
+            this.sfeTimeLapseInfoGridHelper = new GridHelper(this.angularDataService, this.sfeTimeLapseInfoGridContainer, this.sfeTimeLapseInfoGridGenericName, timeLapseGrid.getGridInstance());
         }
 
         this.setEditorConfigSnComm();
@@ -288,33 +375,39 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         this.setupAttachBars(self.visibleAttachmentSettings);
         this.setupAttachBars(self.commentsHistAttachSettings);
         this.setupAttachBars(self.overrideAttachSettings);
-        this.domain.allAttachmentBarSettings = [
-            this.commentsAttachComponent
+
+        const commentsAttach = this.commentsAttachComponent();
+        this.domain.allAttachmentBarSettings.set([
+            commentsAttach
             // this.snSpecInstAttachSettings,
             // this.visibleAttachmentSettings,
             // this.commentsHistAttachSettings,
             // this.overrideAttachSettings
-        ];
+        ]);
     }
 
     ngOnInit(): void {
         super.onInit();
 
-        this.isFromSfe = this.tipSharedService.stateInfoService.stateInfo.currentState.includes("sfetransaction");
+        // Initialize signals from service/domain state
+        this.isFromSfe.set(this.tipSharedService.stateInfoService.stateInfo.currentState.includes("sfetransaction"));
 
         this.historyListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TRACE_ELEMENT_TRANS_HISTORY_LIST_GRID_CONTAINER;
         this.historyListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.TRACE_ELEMENT_TRANS_HISTORY_LIST_GENERIC_NAME;
         this.sfeTimeLapseInfoGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SFE_TIME_LAPSE_INFO_GRID_CONTAINER;
         this.sfeTimeLapseInfoGridGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SFE_TIME_LAPSE_INFO_GRID_GENERIC_NAME;
         this.shopToolsGridContainer = "shopToolsGridContainer";
-        this.historyList = [];
-        this.shopToolsGridData = [];
+
+        // Initialize signal arrays
+        this.historyList.set([]);
+        this.shopToolsGridData.set([]);
         this.tempPercent = 100.00
 
-        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
-        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
-        this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
-        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
+        // Initialize MRU signals
+        this.partNumberMRUValues.set(this.angularDataService.getMRUList("partNumberMRU"));
+        this.workOrderMRUValues.set(this.angularDataService.getMRUList("workOrderMRU"));
+        this.workCenterMRUValues.set(this.angularDataService.getMRUList("workCenterMRU"));
+        this.supplierMRUValues.set(this.angularDataService.getMRUList("supplierMRU"));
         var self = this;
 
         this.subscribeToEventQueueService(this.domain,  'RECORD_CHANGED', ()=> {
@@ -322,7 +415,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         } );
 
         this.subscribeToEventQueueService(this.sfeDomain,  'OPERATION_CHANGED', () => {
-            if (this.domain.isShopFloorTransaction) {
+            if (this.domain.isShopFloorTransaction()) {
                 this.navigate(['/app/shopfloorexecution/sfetransactions/sfetraceableelementtransactionslist'], {});
             }
         } );
@@ -430,7 +523,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         // record is the record which has been just saved
         //this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
         //this.codeMaintenanceFormViewComponent.changeRecordTo(this.record);
-        this.domain.currentSelectedRecord = lodash.cloneDeep(this.record);
+        this.domain.currentSelectedRecord.set(lodash.cloneDeep(this.record));
         this.domain.clearFlags();
     }
 
@@ -448,7 +541,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         switch (eventType) {
             case "stateChange":
                 super.cleanup()
-                if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
+                if (this.domain.recordEdited() && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
@@ -463,24 +556,24 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     }
 
     recordChanged(record: any) {
-        this.domain.originalRecord = record;
-        this.readOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+        this.domain.originalRecord.set(record);
+        this.readOnly.set(this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()));
     }
 
     loadData() {
-        this.isSfeReadOnly = false;
-        if (this.domain.currentSelectedRecord) {
-            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        this.isSfeReadOnly.set(false);
+        if (this.domain.currentSelectedRecord()) {
+            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord());
             this.commentsAttachSettings.attachmentGrp = this.record.attachmentGrp;
             this.convertDate(this.record);
         } else {
             this.record = {};
             this.commentsAttachSettings.attachmentGrp = 0;
         }
-        if (this.domain.isShopFloorTransaction) {
-            this.isSfeReadOnly = true;
+        if (this.domain.isShopFloorTransaction()) {
+            this.isSfeReadOnly.set(true);
         }
-        this.commentsAttachSettings.isViewOnly = this.isSfeReadOnly || this.isTraceElemTransactionsViewOnly();
+        this.commentsAttachSettings.isViewOnly = this.isSfeReadOnly() || this.isTraceElemTransactionsViewOnlyComputed();
         if (this.record.overrideBy) {
             this.overrideAttachSettings.attachmentGrp = this.record.overrideAttachmentGrp;
         } else {
@@ -590,7 +683,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             this.snSpecInstAttachSettings.attachmentGrpList = specInsData.attachmentGrpList;
             this.visibleAttachmentSettings.attachmentGrpList = specInsData.attachmentGrpViewableList;
             this.snSpecInstText = specInsData.snSpecTextHtml;
-            this.customDataCaptureInstView = specInsData.elements;
+            this.customDataCaptureInstView.set(specInsData.elements);
             this.customRecordDetail = specInsData.customRecordDetail;
             // Set ModuleFk and ModuleRev
             if (this.customRecordDetail) {
@@ -603,10 +696,10 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     }
 
     openAuditTrail() {
-        if (this.domain.currentSelectedRecord) {
+        if (this.domain.currentSelectedRecord()) {
             let params: GetTraceStatusInternCustSnRelHistRequestDTO = {
-                "snsn":         this.domain.currentSelectedRecord.snsn,
-                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                "snsn":         this.domain.currentSelectedRecord().snsn,
+                "businessUnit": this.domain.currentSelectedRecord().businessUnit
             };
             this.traceableElementTransactionsFormViewService.getTraceElementTransactionsAuditTrail(params).subscribe(data =>{
                 if (data.message) {
@@ -616,9 +709,12 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                     showModal("#traceElementTransAuditModal");
                     this.commentsHistAttachSettings.attachmentGrp = 0;
                     this.snCommentsHist = "";
-                    this.traceElementTransHistoryListGridConfig = this.getHistoryListGridConfig();
-                    this.historyList = data.snTransHistAuditList || [];
-                    this.historyListDataGrid.getGridInstance().refresh();
+                    this.traceElementTransHistoryListGridConfig.set(this.getHistoryListGridConfig());
+                    this.historyList.set(data.snTransHistAuditList || []);
+                    const historyGrid = this.historyListDataGrid();
+                    if (historyGrid) {
+                        historyGrid.getGridInstance().refresh();
+                    }
                 }
             });
         }
@@ -858,7 +954,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     updateSiteCode () {
         if (this.record.compvend) {
-            this.siteCodeList = [];
+            this.siteCodeList.set([]);
             this.validateSupplierAndGetSiteCodes();
         }
     }
@@ -870,11 +966,13 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 "supplier":     this.record.compvend
             };
             this.traceableElementTransactionsFormViewService.getSupplierName(params).subscribe(data => {
-                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
-                if (this.siteCodeList && this.record.siteCode && this.siteCodeList.indexOf(this.record.siteCode) < 0) {
+                const siteList = data.siteCodeList ? data.siteCodeList : [];
+                this.siteCodeList.set(siteList);
+                if (this.siteCodeList() && this.record.siteCode && this.siteCodeList().indexOf(this.record.siteCode) < 0) {
                     this.record.siteCode = "";
                 }
-                this.siteCodeList.sort();
+                // Sort the site code list
+                this.siteCodeList.update(list => [...list].sort());
             });
         }
     }
@@ -894,11 +992,10 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             });
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.snCommentsContainer, editorConfig);
-    }
-
-    isCommentsReadOnly() {
-        return this.isSfeReadOnly || this.isTraceElemTransactionsViewOnly();
+        const snCommentsContainerRef = this.snCommentsContainer();
+        if (snCommentsContainerRef) {
+            setHtmlConfigToComponent(snCommentsContainerRef, editorConfig);
+        }
     }
 
     setSpecInst() {
@@ -919,8 +1016,8 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     buildCustomDataElements() {
         this.setSpecInst();
         let addedData = [];
-        if (this.customDataCaptureInstView != null) {
-            this.customDataCaptureInstView.forEach(element => {
+        if (this.customDataCaptureInstView() != null) {
+            this.customDataCaptureInstView().forEach(element => {
                 if (addedData.includes(element.elementId)) {
                     return;
                 }
@@ -929,7 +1026,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 element.id = element.elementId;
                 element.isRequired = element.isRequired === "T" ? true : false;
                 element.mruCapable = element.mruCapable === "T" ? true : false;
-                if (this.domain.sfeViewOnly || this.recordIsViewOnly) {
+                if (this.domain.sfeViewOnly() || this.recordIsViewOnly()) {
                     element.isReadOnly = true;
                 } else {
                     element.isReadOnly = false;
@@ -982,7 +1079,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                     }
                     let sampleSize = element.sampleSize > 1 ? element.sampleSize : 1;
                     if (element.method === '%') {
-                        element.sampleQty = Math.ceil((this.domain.selectedWorkOrderData.orderQty * 100) / sampleSize);
+                        element.sampleQty = Math.ceil((this.domain.selectedWorkOrderData().orderQty * 100) / sampleSize);
                     } else {
                         element.sampleQty = sampleSize;
                     }
@@ -995,7 +1092,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 }
 
                 if (element.elementType === 'timeLapseEvent') {
-                    if (this.isFromSfe && this.sfeDomain.currentOperationInfo) {
+                    if (this.isFromSfe() && this.sfeDomain.currentOperationInfo) {
                         var dataFetchParams = {
                             "businessUnit":   this.userData.businessUnit,
                             "gOperationPk":   this.sfeDomain.currentOperationInfo.operation.goperationPk,
@@ -1028,10 +1125,10 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                                showModal('#sfeInstWarningMess');
                             } else {
                                 if (data.timeLapseOperationDataList && data.timeLapseOperationDataList.length > 0) {
-                                    this.domain.timeLapseOperationBatchData = data;
-                                    this.domain.isTimeLapseElementInStep = true;
-                                    this.domain.timeLapseElementIndex = this.customDataCaptureInstView.indexOf(element);
-                                    this.domain.timeLapseBatchSelectGridData = data.timeLapseBatchSelectList;
+                                    this.domain.timeLapseOperationBatchData.set(data);
+                                    this.domain.isTimeLapseElementInStep.set(true);
+                                    this.domain.timeLapseElementIndex.set(this.customDataCaptureInstView().indexOf(element));
+                                    this.domain.timeLapseBatchSelectGridData.set(data.timeLapseBatchSelectList);
                                     this.setStatusTimeLapseBatchSelectList(data.timeLapseOperationDataList, data.timeLapseBatchSelectList);
                                     this.updateTimeLapseView();
                                 }
@@ -1052,7 +1149,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                     let snCustomDataCalc = {
                         "customDataCalc": gridString,
                         "businessUnit":   this.userData.businessUnit,
-                        "opCodePk":       this.domain.currentOperationInfo.operation.goperationPk,
+                        "opCodePk":       this.domain.currentOperationInfo().operation.goperationPk,
                         "gUiElementsFk":  element.guiElementsPk,
                         "elementId":      element.elementId,
                         "moduleName":     "SN"
@@ -1080,15 +1177,15 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                             this.groupNoToAssetVal = [];
                             this.groupToRequiredAssetValMap = {};
                             if (data.assetSpecData && data.assetSpecData.length > 0) {
-                                this.domain.recordAssetGroupsGridData = data.assetSpecData;
+                                this.domain.recordAssetGroupsGridData.set(data.assetSpecData);
                             } else {
-                                this.domain.recordAssetGroupsGridData = element.recordAssetGroupsGrid ? element.recordAssetGroupsGrid : [];
+                                this.domain.recordAssetGroupsGridData.set(element.recordAssetGroupsGrid ? element.recordAssetGroupsGrid : []);
                             }
                             let subElements = [];
-                            if (this.domain.recordAssetGroupsGridData && this.domain.recordAssetGroupsGridData.length > 0) {
+                            if (this.domain.recordAssetGroupsGridData() && this.domain.recordAssetGroupsGridData().length > 0) {
                                 let groupNames = [];
                                 let groupsToShow = [];
-                                this.domain.recordAssetGroupsGridData.forEach(record => {
+                                this.domain.recordAssetGroupsGridData().forEach(record => {
                                     if (!groupNames.includes(record.groupName)) {
                                         this.groupToRequiredAssetValMap[record.groupNo] = [];
                                         this.groupToRequiredAssetValMap[record.groupNo].push(record.assetValue);
@@ -1185,8 +1282,8 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                     element.append(html);
                 }
             }
-            this.domain.customElementsUpdated = false;
-            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureInstView);
+            this.domain.customElementsUpdated.set(false);
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureInstView());
         }
     }
 
@@ -1355,47 +1452,48 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     updateTimeLapseView() {
         this.timeLapseInfoGridDataCollection =  {};
-        this.timeLapseInfoGridConfig = this.getTimeLapseInfoGridConfig();
+        this.timeLapseInfoGridConfig.set(this.getTimeLapseInfoGridConfig());
         if (this.sfeDomain.copyOfSelectedTimeLapseBatchRec) {
             this.sfeDomain.currentSelectedTimeLapseBatchRecord = lodash.cloneDeep(this.sfeDomain.copyOfSelectedTimeLapseBatchRec);
             this.sfeDomain.copyOfSelectedTimeLapseBatchRec = null;
         }
         let tempTimeLapseBatchData = null;
         if (this.sfeDomain.currentSelectedBatch && this.sfeDomain.currentSelectedBatch.batchNumber) {
-            tempTimeLapseBatchData = this.domain.timeLapseOperationBatchData.timeLapseOperationDataList.find(x => x.batchNumber === this.sfeDomain.currentSelectedBatch.batchNumber);
+            tempTimeLapseBatchData = this.domain.timeLapseOperationBatchData().timeLapseOperationDataList.find(x => x.batchNumber === this.sfeDomain.currentSelectedBatch.batchNumber);
         }
         if (!tempTimeLapseBatchData) {
-            tempTimeLapseBatchData = this.domain.timeLapseOperationBatchData.timeLapseOperationDataList[0];
+            tempTimeLapseBatchData = this.domain.timeLapseOperationBatchData().timeLapseOperationDataList[0];
         }
-        this.customDataCaptureInstView[this.domain.timeLapseElementIndex].dateTimeRow = tempTimeLapseBatchData.dateTimeRow;
+        const customDataView = this.customDataCaptureInstView();
+        customDataView[this.domain.timeLapseElementIndex()].dateTimeRow = tempTimeLapseBatchData.dateTimeRow;
         if (tempTimeLapseBatchData.completionDate) {
-            this.customDataCaptureInstView[this.domain.timeLapseElementIndex].dateTimeRow.completionDate = frmtDateToDate(tempTimeLapseBatchData.completionDate);
+            customDataView[this.domain.timeLapseElementIndex()].dateTimeRow.completionDate = frmtDateToDate(tempTimeLapseBatchData.completionDate);
         }
         if (this.sfeDomain.currentSelectedTimeLapseBatchRecord) {
-            this.customDataCaptureInstView[this.domain.timeLapseElementIndex].dateTimeRow.opCollectionBatchNumber = this.sfeDomain.currentSelectedTimeLapseBatchRecord.batchNumber;
-            this.customDataCaptureInstView[this.domain.timeLapseElementIndex].dateTimeRow.completionDate = frmtDateToDate(this.sfeDomain.currentSelectedTimeLapseBatchRecord.startDateTime);
+            customDataView[this.domain.timeLapseElementIndex()].dateTimeRow.opCollectionBatchNumber = this.sfeDomain.currentSelectedTimeLapseBatchRecord.batchNumber;
+            customDataView[this.domain.timeLapseElementIndex()].dateTimeRow.completionDate = frmtDateToDate(this.sfeDomain.currentSelectedTimeLapseBatchRecord.startDateTime);
             this.sfeDomain.currentSelectedBatch.quantity = this.sfeDomain.currentSelectedTimeLapseBatchRecord.quantity;
             this.sfeDomain.currentSelectedTimeLapseBatchRecord = null;
         }
-        this.setTimeLapseAttributeValuesToGridRows(tempTimeLapseBatchData.gridRows, this.domain.timeLapseOperationBatchData.attribute);
-        this.timeLapseInfoGridDataCollection[this.customDataCaptureInstView[this.domain.timeLapseElementIndex].elementId] = [];
+        this.setTimeLapseAttributeValuesToGridRows(tempTimeLapseBatchData.gridRows, this.domain.timeLapseOperationBatchData().attribute);
+        this.timeLapseInfoGridDataCollection[customDataView[this.domain.timeLapseElementIndex()].elementId] = [];
 
         //if same operation code and same time lapse segment combination being used in multiple instructions, then there will be multiple
         //opTimeLapseData record which needs to be filtered out
         if (tempTimeLapseBatchData.gridRows) {
             let timeLapseGridRow = tempTimeLapseBatchData.gridRows.find(record => record.stepOrder == this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder
                 && record.subStepOrder == this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrderSub
-                && (this.isNullOrEmpty(record.batchNumber) || record.batchNumber == this.domain.currentSelectedBatch.batchNumber));
+                && (this.isNullOrEmpty(record.batchNumber) || record.batchNumber == this.domain.currentSelectedBatch().batchNumber));
             if (!this.objectIsEmpty(timeLapseGridRow)) {
-                this.timeLapseInfoGridDataCollection[this.customDataCaptureInstView[this.domain.timeLapseElementIndex].elementId].push(timeLapseGridRow);
+                this.timeLapseInfoGridDataCollection[customDataView[this.domain.timeLapseElementIndex()].elementId].push(timeLapseGridRow);
             }
         }
         //After rendering time lapse element, need to populate fields with already saved data value
         if (this.sfeDomain.customElementsInstDataFromDb && this.sfeDomain.currentSelectedBatch
             && this.sfeDomain.currentSelectedBatch.batchNumber && this.customElementInstData) {
-            let timeLapseDataSavedValue = this.sfeDomain.customElementsInstDataFromDb.find(item => item.elementId == this.customDataCaptureInstView[this.domain.timeLapseElementIndex].elementId && item.batchNumber == this.sfeDomain.currentSelectedBatch.batchNumber);
+            let timeLapseDataSavedValue = this.sfeDomain.customElementsInstDataFromDb.find(item => item.elementId == customDataView[this.domain.timeLapseElementIndex()].elementId && item.batchNumber == this.sfeDomain.currentSelectedBatch.batchNumber);
             if (timeLapseDataSavedValue) {
-                this.populateTimeLapseSegmentFieldsWithSavedValue(timeLapseDataSavedValue, this.customDataCaptureInstView[this.domain.timeLapseElementIndex], this.customElementInstData);
+                this.populateTimeLapseSegmentFieldsWithSavedValue(timeLapseDataSavedValue, customDataView[this.domain.timeLapseElementIndex()], this.customElementInstData);
             }
         }
     }
@@ -1461,19 +1559,20 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     getSavedElementsInstData(snTransHistSn) {
         let elementIdList = [];
-        if (this.customDataCaptureInstView) {
-            for (let key in this.customDataCaptureInstView) {
-                if (this.customDataCaptureInstView[key] && this.customDataCaptureInstView[key].elementId) {
-                    elementIdList.push(this.customDataCaptureInstView[key].elementId);
+        const customDataView = this.customDataCaptureInstView();
+        if (customDataView) {
+            for (let key in customDataView) {
+                if (customDataView[key] && customDataView[key].elementId) {
+                    elementIdList.push(customDataView[key].elementId);
                 }
             }
         }
 
-        if ((this.isFromSfe && this.sfeDomain.currentOperationInfo.woOperationStepRecord && this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn)
-        || (!this.isFromSfe && this.record.operationStepSn)) {
+        if ((this.isFromSfe() && this.sfeDomain.currentOperationInfo.woOperationStepRecord && this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn)
+        || (!this.isFromSfe() && this.record.operationStepSn)) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "stepSn":       this.isFromSfe ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn : this.record.operationStepSn
+                "stepSn":       this.isFromSfe() ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepSn : this.record.operationStepSn
             };
             return this.traceableElementTransactionsFormViewService.getMinStepSn(params).subscribe(data => {
                 let message = data.message;
@@ -1508,7 +1607,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                     if (data.customElementsData) {
                         // this.customDataCaptureInstView = data.customElementsData;
                         if (data.assetCustomData && data.assetCustomData.length > 0) {
-                            this.domain.recordAssetSavedData = data.assetCustomData;
+                            this.domain.recordAssetSavedData.set(data.assetCustomData);
                         }
                         this.customElementInstData = {};
                         this.buildCustomDataElements();
@@ -1538,11 +1637,12 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     updateInstView(dataFromDb) {
         // this.customElementInstData = {};
+        const customDataView = this.customDataCaptureInstView();
         if (dataFromDb && dataFromDb.length > 0) {
             for (let i = 0; i < dataFromDb.length; i++) {
-                for (let j = 0; j < this.customDataCaptureInstView.length; j++) {
-                    if (dataFromDb[i].elementId == this.customDataCaptureInstView[j].elementId) { //Do this only for operation level elements
-                        switch (this.customDataCaptureInstView[j].elementType) {
+                for (let j = 0; j < customDataView.length; j++) {
+                    if (dataFromDb[i].elementId == customDataView[j].elementId) { //Do this only for operation level elements
+                        switch (customDataView[j].elementType) {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
@@ -1556,13 +1656,13 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                                     this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
                                     this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
                                         this.customElementInstData[dataFromDb[i].elementId] = data.text;
-                                        this.customDataCaptureInstView[j].memoTextOriginal = lodash.cloneDeep(this.customElementInstData[dataFromDb[i].elementId]);
+                                        customDataView[j].memoTextOriginal = lodash.cloneDeep(this.customElementInstData[dataFromDb[i].elementId]);
                                     });
                                 } else {
                                     this.customElementInstData[dataFromDb[i].elementId] = "";
                                 }
                                 if (dataFromDb[i].attachmentGrp) {
-                                    this.customDataCaptureInstView[j].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    customDataView[j].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
                             }
@@ -1571,10 +1671,10 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                                     this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
                                     this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
                                         this.customElementInstData[dataFromDb[i].elementId] = data.text;
-                                        this.customDataCaptureInstView[j].memoTextOriginal = lodash.cloneDeep(this.customElementInstData[dataFromDb[i].elementId]);
+                                        customDataView[j].memoTextOriginal = lodash.cloneDeep(this.customElementInstData[dataFromDb[i].elementId]);
                                         let fields = JSON.parse(data.text);
-                                        this.customDataCaptureInstView[j].showSpcDataEntryGrid = fields.showSpcDataEntryGrid || false;
-                                        this.customDataCaptureInstView[j].spcDataEntryList = fields.spcDataEntryList || [];
+                                        customDataView[j].showSpcDataEntryGrid = fields.showSpcDataEntryGrid || false;
+                                        customDataView[j].spcDataEntryList = fields.spcDataEntryList || [];
                                     });
                                 }
                                 break;
@@ -1602,9 +1702,9 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                             case 'timeLapseEvent': {
                                 var endDate = frmtDateToDate(dataFromDb[i].dateValue);
                                 this.customElementInstData[dataFromDb[i].elementId] = endDate;
-                                if (this.customDataCaptureInstView[i].dateTimeRow && this.customDataCaptureInstView[i].dateTimeRow.completionDate) {
-                                    this.setTimeLapseGridDuration(this.timeLapseInfoGridDataCollection[dataFromDb[i].elementId], endDate, this.customDataCaptureInstView[i].dateTimeRow.completionDate);
-                                } 
+                                if (customDataView[i].dateTimeRow && customDataView[i].dateTimeRow.completionDate) {
+                                    this.setTimeLapseGridDuration(this.timeLapseInfoGridDataCollection[dataFromDb[i].elementId], endDate, customDataView[i].dateTimeRow.completionDate);
+                                }
                                 break;
                             }
                             case 'customDataCalculation': {
@@ -1613,8 +1713,8 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                                 break;
                             }
                             case 'recordAsset': {
-                                if (this.domain.recordAssetSavedData && this.domain.recordAssetSavedData.length > 0) {
-                                    let recordAssetSavedData = this.domain.recordAssetSavedData.filter(record => record.snCustomDataPk == dataFromDb[i].snCustomDataPk);
+                                if (this.domain.recordAssetSavedData() && this.domain.recordAssetSavedData().length > 0) {
+                                    let recordAssetSavedData = this.domain.recordAssetSavedData().filter(record => record.snCustomDataPk == dataFromDb[i].snCustomDataPk);
                                     if (recordAssetSavedData) {
                                         recordAssetSavedData.forEach(row => {
                                             let key = this.formKeyForRecordAssetDataSegment(dataFromDb[i].elementId, row.groupNo);
@@ -1632,9 +1732,9 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                 }
             }
         }
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureInstView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureInstView());
 
-        super.setScreenViewOnly([ this.customDataCaptureInstView ]);
+        super.setScreenViewOnly([ this.customDataCaptureInstView() ]);
 
         // this.customDataCalcIndex = 0;
         // this.customDataCalc();
@@ -1662,7 +1762,10 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.snCommentsHistContainer, editorConfig);
+        const snCommentsHistContainerRef = this.snCommentsHistContainer();
+        if (snCommentsHistContainerRef) {
+            setHtmlConfigToComponent(snCommentsHistContainerRef, editorConfig);
+        }
     }
 
     generateNcStart(record) {
@@ -1710,7 +1813,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             "lotControlled":               false,
             "selectLinesNotSerialNumbers": true,
             "screenName":                  "TRACEABLE_ELEMENT_TRANSACTIONS",
-            "isFromSfe":                   this.isFromSfe
+            "isFromSfe":                   this.isFromSfe()
         };
         setTimeout(() => {
             this.linkedNcCreationPrompt.loadComponent()
@@ -1720,7 +1823,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
 
     updateRecordAndSave(ncsn) {
         this.record.ncsn = ncsn;
-        this.domain.currentSelectedRecord = lodash.cloneDeep(this.record);
+        this.domain.currentSelectedRecord.set(lodash.cloneDeep(this.record));
         this.domain.dispatchEvent('UPDATE_RECORD_AND_SAVE');
     }
 
@@ -1750,18 +1853,18 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                     } else {
                         showModal("#assetUsageModal");
                         if (data.sfeToolUsage) {
-                            this.shopToolsGridData = data.sfeToolUsage;
+                            this.shopToolsGridData.set(data.sfeToolUsage);
                             // this.domain.setSnSetup(data.data.snSetup);
                         } else {
-                            this.shopToolsGridData = [];
+                            this.shopToolsGridData.set([]);
                         }
-                        this.shopToolsGridConfig = this.getShopToolsGridConfig();
+                        this.shopToolsGridConfig.set(this.getShopToolsGridConfig());
                     }
                 });
         } else {
             showModal("#assetUsageModal");
-            this.shopToolsGridData = [];
-            this.shopToolsGridConfig = this.getShopToolsGridConfig();
+            this.shopToolsGridData.set([]);
+            this.shopToolsGridConfig.set(this.getShopToolsGridConfig());
         }
     }
 
@@ -1784,7 +1887,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     validateAndSaveToolNumberEntry() {
         //Check for duplicate entry for this operation.
         this.toolNumEntry.toolBeingValidated = true;
-        this.validateToolNumber(this.toolNumEntry.toolNum, this.shopToolsGridData, this.domain.snSetupObj.gageValidate).subscribe(validation => {
+        this.validateToolNumber(this.toolNumEntry.toolNum, this.shopToolsGridData(), this.domain.snSetupObj().gageValidate).subscribe(validation => {
             this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
             $('#txtToolNumber').focus();
             this.focusId = "txtToolNumber";
@@ -1800,7 +1903,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
                     this.toolNumEntry.toolNumDesc = "";
                 }
             } else {
-                this.saveToolNumEntered(this.toolNumEntry, this.shopToolsGridData);
+                this.saveToolNumEntered(this.toolNumEntry, this.shopToolsGridData());
             }
         });
     }
@@ -1865,11 +1968,14 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     }
 
     deleteTool() {
-        let dataGrid = this.shopToolsDataGrid.getGridInstance();
+        const shopToolsGridRef = this.shopToolsDataGrid();
+        if (!shopToolsGridRef) return;
+
+        let dataGrid = shopToolsGridRef.getGridInstance();
         let rows = dataGrid.getSelectedRowKeys();
         let toolRow = rows[0];
         if (toolRow) {
-            this.deleteToolData(toolRow.toolNum, this.shopToolsGridData);
+            this.deleteToolData(toolRow.toolNum, this.shopToolsGridData());
         }
     }
 
@@ -1930,20 +2036,11 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
     }
 
     setHasCustomElementData(moduleFk, moduleRev, moduleName) {
-        this.domain.hasCustomElement = {
+        this.domain.hasCustomElement.set({
             "moduleFk":   moduleFk,
             "moduleRev":  moduleRev,
             "moduleName": moduleName
-        };
-    }
-
-    isTraceElemTransactionsViewOnly() {
-        let isViewOnly = false;
-        if ((this.domain.accessType != null && this.domain.accessType != 'E') || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.rstatus != 'A'
-            || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit) {
-            isViewOnly = true;
-        }
-        return isViewOnly;
+        });
     }
 
     openNextWorkCenterFindFormModal() {
