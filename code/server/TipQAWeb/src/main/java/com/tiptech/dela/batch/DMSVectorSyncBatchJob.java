@@ -88,9 +88,10 @@ public class DMSVectorSyncBatchJob {
             .writer(documentWriter)
             .faultTolerant()
             .skipLimit(skipLimit)  // Configurable skip limit (default: unlimited)
-            .skip(Exception.class)  // Skip any exception (document-level failures)
+            .skip(Throwable.class)  // Skip any throwable (exceptions and errors like NoClassDefFoundError)
             .noSkip(OutOfMemoryError.class)  // Don't skip critical JVM errors
             .noSkip(StackOverflowError.class)  // Don't skip stack overflow errors
+            .noRetry(Throwable.class)  // Disable retry for all throwables - only skip failed documents
             .listener(new DMSVectorSyncStepListener())
             .build();
     }
@@ -119,6 +120,10 @@ public class DMSVectorSyncBatchJob {
             logger.info("═══════════════════════════════════════════════════════════════");
             logger.info("Job ID: {}", jobExecution.getJobId());
             logger.info("Start Time: {}", jobExecution.getStartTime());
+
+            // Task 2570169: Record sync start in DMS_SYNC_STATUS table
+            // This ensures a row exists for the afterJob() UPDATE to succeed
+            syncStatusManager.recordSyncStart(jobExecution.getId());
         }
 
         @Override

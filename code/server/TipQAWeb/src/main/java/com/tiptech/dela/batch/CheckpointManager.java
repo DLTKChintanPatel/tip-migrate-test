@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
@@ -35,6 +36,14 @@ public class CheckpointManager {
     private CheckpointData checkpoint;
     private final Object lock = new Object();
 
+    // Read checkpoint frequency from properties (default: 5 for testing, can be 10+ for production)
+    @Value("${dms.sync.checkpoint.frequency:5}")
+    private int checkpointFrequency;
+
+    // Auto-reset checkpoint on job start (for testing/reprocessing)
+    @Value("${dms.sync.checkpoint.auto.reset:true}")
+    private boolean autoReset;
+
     public CheckpointManager() {
         this.objectMapper = new ObjectMapper();
         this.objectMapper.enable(SerializationFeature.INDENT_OUTPUT);
@@ -57,9 +66,21 @@ public class CheckpointManager {
             logger.info("DEBUG: CheckpointManager.loadCheckpoint() CALLED");
             logger.info("DEBUG: Checkpoint file path: {}", file.getAbsolutePath());
             logger.info("DEBUG: File exists: {}", file.exists());
+            logger.info("DEBUG: Auto-reset enabled: {}", autoReset);
             logger.info("═══════════════════════════════════════════════════════════════");
 
-            if (file.exists()) {
+            // Auto-reset: Delete checkpoint file if auto-reset is enabled
+            if (autoReset && file.exists()) {
+                logger.warn("⚠ AUTO-RESET ENABLED: Deleting checkpoint file for fresh start");
+                boolean deleted = file.delete();
+                if (deleted) {
+                    logger.info("✓ Checkpoint file deleted successfully");
+                } else {
+                    logger.error("✗ Failed to delete checkpoint file");
+                }
+            }
+
+            if (file.exists() && !autoReset) {
                 try {
                     checkpoint = objectMapper.readValue(file, CheckpointData.class);
                     logger.info("✓ Found checkpoint: {}", CHECKPOINT_FILE);
@@ -103,8 +124,11 @@ public class CheckpointManager {
                     (double) checkpoint.totalChunksCreated / checkpoint.successCount;
             }
 
-            // Save checkpoint every 10 documents
-            if (checkpoint.processedCount % 10 == 0) {
+            // Save checkpoint based on configured frequency
+            // Property: dms.sync.checkpoint.frequency (default: 5)
+            // For testing: Set to 1 to save after every document
+            // For production: Set to 10-50 based on failure rate and performance requirements
+            if (checkpoint.processedCount % checkpointFrequency == 0) {
                 save();
             }
         }

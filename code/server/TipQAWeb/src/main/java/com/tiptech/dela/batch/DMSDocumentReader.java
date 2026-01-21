@@ -45,7 +45,7 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
 
     private JdbcTemplate jdbcTemplate;
 
-    @Value("${dms.sync.page.size:100}")
+    @Value("${dms.sync.page.size:10}")
     private int pageSize;
 
     @Value("${dms.sync.max.file.size.bytes:52428800}")
@@ -98,10 +98,17 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
         }
 
         long lastProcessedDmsn = checkpointManager.getLastProcessedDmsn();
-        int offset = getPage() * getPageSize();
 
-        logger.info("READER: Fetching documents from DMSN {} (page {}, offset {})",
-            lastProcessedDmsn, getPage(), offset);
+        // CRITICAL FIX: Use proper page-based OFFSET calculation
+        // Spring Batch's AbstractPagingItemReader expects: OFFSET = page * pageSize
+        // Removed checkpoint filter (DMSN > ?) to allow processing ALL documents
+        // With auto-reset enabled, each job run starts fresh from DMSN 0
+        // Checkpoint still tracks progress during the run for monitoring
+
+        int pageOffset = getPage() * getPageSize();
+
+        logger.info("READER: Fetching page {} (offset {}, checkpoint at DMSN {})",
+            getPage(), pageOffset, lastProcessedDmsn);
 
         String sql = """
             SELECT
@@ -116,15 +123,13 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
                 AND d.DMRSN = r.DMRSN
             WHERE d.DM_STATUS IN ('REL')
                 AND d.FILENAME IS NOT NULL
-                AND d.DMSN > ?
             ORDER BY d.DMSN ASC
             OFFSET ? ROWS
             FETCH NEXT ? ROWS ONLY
         """;
 
         logger.info("DEBUG: Executing SQL query with parameters:");
-        logger.info("  - lastProcessedDmsn: {}", lastProcessedDmsn);
-        logger.info("  - offset: {}", offset);
+        logger.info("  - offset: {}", pageOffset);
         logger.info("  - pageSize: {}", getPageSize());
 
         long queryStartTime = System.currentTimeMillis();
@@ -133,8 +138,7 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
         List<DmsDocument> documents = jdbcTemplate.query(
             sql,
             new DmsDocumentRowMapper(),
-            lastProcessedDmsn,
-            offset,
+            pageOffset,
             getPageSize()
         );
 
