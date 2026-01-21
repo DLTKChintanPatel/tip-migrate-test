@@ -21,15 +21,16 @@
                 </div>
             </div>
             <div class="modal-body">
+                <div [hidden]="true">{{refreshDataSource()}}</div>
                 <tip-grid
                         [gridContainer]="associatedSubTierSuppliersGridContainer"
                         [gridConfig]="assocaitedSubTierSuppliersGridConfig"
-                        [results]="domain.riAssociatedSubTierSuppliersGridData"
+                        [results]="domain.riAssociatedSubTierSuppliersGridData()"
                         [stateGenericName]= "associatedSubTierSuppliersGridGenericName"
                         [lang]= "lang()"
                         [templates]="[
                         {templateName: 'supplierViewTemplate', template: supplierViewTemplate},
-                        {templateName: 'supplierEditTemplate', template: supplierEditTemplate}]" 
+                        {templateName: 'supplierEditTemplate', template: supplierEditTemplate}]"
                         >
                 </tip-grid>
             </div>
@@ -62,4 +63,6 @@
     </div>
 </ng-template>
 
-<tip-supplier-find-form [lang]="lang()" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+@if (supplierFindForm.componentLoaded) {
+    <tip-supplier-find-form [lang]="lang()" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+}

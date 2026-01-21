@@ -1,6 +1,6 @@
 import $log from 'hlog';
 import lodash from 'lodash';
-import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input, signal } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -55,6 +55,7 @@ import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 })
 export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
 	lang = input<any>();
+    refreshDataSource = signal<number>(0);
     @Output() onOkClicked= new EventEmitter<AssetNumberFindFormResponseType>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -422,6 +423,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
                         item.parentIdExpr = 0;
                     }
                 }
+                this.refreshDataSource.set(this.refreshDataSource() + 1);
                 this.findFormComponent.navigateToListTab();
             }
         });

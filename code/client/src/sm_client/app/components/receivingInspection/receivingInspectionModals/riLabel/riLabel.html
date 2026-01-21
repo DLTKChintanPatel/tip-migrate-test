@@ -53,15 +53,17 @@
                                     </label>
                                 </div>
                             </div>
-                            <div class="row" *ngIf="isTraceableRecord">
-                                <div class="col-md-12">
-                               
-                                    <input id='riLabel6' type="radio" value="6" [(ngModel)]="form.riLabelOption">
-                                    <label attr.title="{{lang().SERIAL_NUMBER_LABEL_VERSION_6_3_X_4}}">
-                                         {{lang().SERIAL_NUMBER_LABEL_VERSION_6_3_X_4}}
-                                    </label>
+                            @if (isTraceableRecord) {
+                                <div class="row">
+                                    <div class="col-md-12">
+
+                                        <input id='riLabel6' type="radio" value="6" [(ngModel)]="form.riLabelOption">
+                                        <label attr.title="{{lang().SERIAL_NUMBER_LABEL_VERSION_6_3_X_4}}">
+                                             {{lang().SERIAL_NUMBER_LABEL_VERSION_6_3_X_4}}
+                                        </label>
+                                    </div>
                                 </div>
-                            </div>
+                            }
                         </fieldset>
                     </div>
                 </div>

@@ -1,11 +1,12 @@
 'use strict';
-import { Component, ElementRef, EventEmitter, OnDestroy, OnInit, Output, ViewChild } from "@angular/core";
+import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, OnInit, output, signal, viewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import BaseComponentController from '../../../baseComponent.controller';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { Router } from '@angular/router';
+import { ReceivingInspectionProcessDomain } from '../../receivingInspectionProcess.domain';
 import { RIInventoryMasterService } from './RIInventoryMaster.service';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { AssociatedInventoryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/associatedInventoryRequestDTO.model';
@@ -18,6 +19,7 @@ import { map } from 'rxjs/operators';
     selector: 'ri-inventory-master',
     templateUrl: './RIInventoryMaster.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
@@ -25,14 +27,17 @@ import { map } from 'rxjs/operators';
     ]
 })
 export class RIInventoryMaster extends BaseComponentController implements OnInit, OnDestroy {
-    @Output() okfunction= new EventEmitter<any>();
-    @Output() cancelfunction= new EventEmitter<any>();
+    okfunction = output<any>();
+    cancelfunction = output<void>();
     riInventoryListGridContainer: string;
     riInventoryListGridConfig: TipGridConfig<any>;
     riInventoryListGridData: AssociatedInventoryRecordDTO[];
-    @ViewChild(GridComponent) dataGrid: GridComponent;
-    @ViewChild('riinventorymastermodal', { static: false }) riinventorymastermodal: ElementRef;
-    constructor(public riInventoryMasterService: RIInventoryMasterService, public domain: ReceivingInspectionDomain, tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router) {
+    refreshDataSource = signal<number>(0);
+
+    dataGrid = viewChild.required<GridComponent>(GridComponent);
+    riinventorymastermodal = viewChild.required<ElementRef>('riinventorymastermodal');
+
+    constructor(public riInventoryMasterService: RIInventoryMasterService, public domain: ReceivingInspectionProcessDomain, tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router) {
         super("RIInventoryMaster", tipSharedService.angularDataService, navigationService, domain, tipSharedService, router);
 
     }
@@ -88,21 +93,21 @@ export class RIInventoryMaster extends BaseComponentController implements OnInit
     }
 
     clickOK() {
-        let dataGrid = this.dataGrid.getGridInstance();
+        let dataGrid = this.dataGrid().getGridInstance();
         this.okfunction.emit(dataGrid.getSelectedRowsData());
     }
 
     clickCancel() {
-        this.cancelfunction.emit();
+        this.cancelfunction.emit(undefined);
     }
 
     openRIInventoryMasterModal() {
-        ($(this.riinventorymastermodal.nativeElement) as any).modal('show');
+        ($(this.riinventorymastermodal().nativeElement) as any).modal('show');
         setTimeout(() => {this.getAssociatedInventory()});
     }
 
     closeRIInventoryMasterModal() {
-        ($(this.riinventorymastermodal.nativeElement) as any).modal('hide');
+        ($(this.riinventorymastermodal().nativeElement) as any).modal('hide');
     }
 }
 
