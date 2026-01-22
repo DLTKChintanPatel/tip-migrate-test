@@ -5,8 +5,8 @@
         <div class="col-md-11 col-sm-11">
             <div class="equal-margin form-group-checkbox pl128 active-box">
                 <dx-check-box id='inventoryMasterListCheckbox1'
-                    [(value)]="domain.containerOpened"
-                    (onValueChanged)="checkBoxToggled($event)"
+                    [value]="containerOpened()"
+                    (onValueChanged)="onContainerOpenedChange($event)"
                     (focus)="helpModalListener(lang().CONTAINER_OPENED, 'Container_Opened')" ></dx-check-box>&nbsp;
                 <label attr.title="{{lang().CONTAINER_OPENED}}">{{lang().CONTAINER_OPENED}}</label>
             </div>
@@ -49,6 +49,6 @@
      - TCM Inventory Master List 'Mass Update' function
      Mass Update button triggers parent modal via domain event system. -->
 
-<tip-condition-format [lang]="lang()" moduleType="TCM_INVENTORY_MASTER" [isQueryViewOnly]="false" [currentDate]="currentDate"
+<tip-condition-format [lang]="lang()" moduleType="TCM_INVENTORY_MASTER" [isQueryViewOnly]="false" [currentDate]="currentDate()"
                         (onContentReady)="formatConditionsUpdated($event)" (onConditionUpdated)="formatConditionsUpdated($event)">
 </tip-condition-format>

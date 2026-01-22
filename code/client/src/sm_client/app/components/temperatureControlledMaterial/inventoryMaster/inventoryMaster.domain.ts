@@ -27,6 +27,78 @@ export interface TCMInventoryRecordDTOExtenedType extends TCMInventoryRecordDTO 
     stagingLifeMinutes?: number;
     newLifeLimitExpDate?: string;
 }
+export interface MassUpdateFormData {
+    // Status and Mode
+    newInvnStatus: string;
+    statusUpdateOnly: boolean;
+    massUpdateType: 'update' | 'requalification';
+
+    // Comments
+    massCommentsText: string;
+
+    // Date Fields
+    newShelfLifeExpirationDate: string | null;
+    newStorageLifeExpirationDate: string | null;
+    newShelfLifeWipExpirationDate: string | null;
+    dateOfInvManRecShi: string | null;
+    newLifeLimitExpDate: string | null;
+    dateOfRequalification: string | null;
+    manufactureDateToCalculateShelfExpDate: string | null;
+
+    // Numeric Fields - Remaining Life
+    newRemainingRoomMinutes: number | null;
+    newRemainingHandlingLifeMinutes: number | null;
+    remainingRoomMinutesUpdate: number | null;
+    remainingHandlingLifeMinutesUpdate: number | null;
+
+    // Numeric Fields - Container
+    newRemainingContainerQty: number | null;
+    remainingContainerQtyUpdate: number | null;
+
+    // Numeric Fields - Enhanced Modal (Bug TFS-2331817)
+    newMechanicalLifeMinutes: number | null;
+    newHandlingLifeMinutes: number | null;
+    newAccumulatedTime: number | null;
+    newStagingLifeMinutes: number | null;
+
+    // Toggle States - Room Minutes
+    increaseRemRoomMins: boolean;
+    decreaseRemRoomMins: boolean;
+
+    // Toggle States - Handling Life
+    increaseRemHandlingLifeMins: boolean;
+    decreaseRemHandlingLifeMins: boolean;
+
+    // Toggle States - Container Qty
+    increaseRemContainerQty: boolean;
+    decreaseRemContainerQty: boolean;
+
+    // Action Type Toggles
+    mechanicalLifeActionType: 'increase' | 'decrease';
+    handlingLifeActionType: 'increase' | 'decrease';
+    containerQtyActionType: 'increase' | 'decrease';
+
+    // Permission Flags
+    allowShelfLifeExpEdit: boolean;
+    allowShelfLifeWipExpEdit: boolean;
+    allowEditRemainingRoomMinutes: boolean;
+    requalificationEnabled: boolean;
+
+    // Mode Flags
+    isRequalificationModeReadOnly: boolean;
+    isUpdateModeReadOnly: boolean;
+    launchedFromHeader: boolean;
+
+    // UI Flags
+    showWarningMsgForRequalification: boolean;
+    dateOfInvManRecShiUpdated: boolean;
+
+    // Text Fields
+    preReleaseNumberUpdate: string | null;
+    clearPreReleaseNumber: string;
+    shelfLifeCalcDateType: string;
+}
+
 
 @Injectable({
     providedIn: 'root'
@@ -92,6 +164,7 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
     allAttachmentBarSettings: any[];
     risn: number;
     moduleSetup: boolean;
+    massUpdateFormData: MassUpdateFormData;
 
     constructor() {
         super();
@@ -138,6 +211,51 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
         this.addCol = { "showLine": { 'val': true, 'display': 'ACTIVE' } };
         this.allAttachmentBarSettingsComponent = [];
         this.containerOpened = undefined;
+        // Initialize Mass Update Form Data
+        this.massUpdateFormData = {
+            newInvnStatus: '',
+            statusUpdateOnly: false,
+            massUpdateType: 'update',
+            massCommentsText: '',
+            newShelfLifeExpirationDate: null,
+            newStorageLifeExpirationDate: null,
+            newShelfLifeWipExpirationDate: null,
+            dateOfInvManRecShi: null,
+            newLifeLimitExpDate: null,
+            dateOfRequalification: null,
+            manufactureDateToCalculateShelfExpDate: null,
+            newRemainingRoomMinutes: null,
+            newRemainingHandlingLifeMinutes: null,
+            remainingRoomMinutesUpdate: null,
+            remainingHandlingLifeMinutesUpdate: null,
+            newRemainingContainerQty: null,
+            remainingContainerQtyUpdate: null,
+            newMechanicalLifeMinutes: null,
+            newHandlingLifeMinutes: null,
+            newAccumulatedTime: null,
+            newStagingLifeMinutes: null,
+            increaseRemRoomMins: false,
+            decreaseRemRoomMins: false,
+            increaseRemHandlingLifeMins: false,
+            decreaseRemHandlingLifeMins: false,
+            increaseRemContainerQty: false,
+            decreaseRemContainerQty: false,
+            mechanicalLifeActionType: 'increase',
+            handlingLifeActionType: 'increase',
+            containerQtyActionType: 'increase',
+            allowShelfLifeExpEdit: false,
+            allowShelfLifeWipExpEdit: false,
+            allowEditRemainingRoomMinutes: false,
+            requalificationEnabled: false,
+            isRequalificationModeReadOnly: true,
+            isUpdateModeReadOnly: false,
+            launchedFromHeader: false,
+            showWarningMsgForRequalification: false,
+            dateOfInvManRecShiUpdated: false,
+            preReleaseNumberUpdate: null,
+            clearPreReleaseNumber: '',
+            shelfLifeCalcDateType: 'I'
+        };
     }
 
     clearCopyModalData() {

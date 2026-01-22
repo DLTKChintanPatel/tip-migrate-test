@@ -539,7 +539,7 @@
                     </div>
                     <div class="col-md-6 text-right">
                         <button type="button" class="btn btn-sm btn-default" style="margin-right: 5px;"
-                                (click)="refreshValues()" title="Refresh values" [disabled]="isModalReadOnly">
+                                (click)="refreshValues()" title="Refresh values" [disabled]="isModalReadOnly()">
                             <i class="fa fa-refresh" style="font-size: 12px;"></i>
                         </button>
                         <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">Cancel</button>
@@ -559,16 +559,18 @@
                                 <div class="col-md-6">
                                     <label style="font-size: 10px; margin-right: 10px;">
                                         <input type="radio" name="modalType" value="requalification"
-                                               [(ngModel)]="modalMode"
-                                               [checked]="modalMode === 'requalification'"
-                                               [disabled]="launchedFromHeader || !allowRequalification()"
+                                               [ngModel]="modalMode()"
+                                               (ngModelChange)="onModalModeChange($event)"
+                                               [checked]="modalMode() === 'requalification'"
+                                               [disabled]="launchedFromHeader() || !allowRequalification()"
                                                style="margin-right: 4px;">{{lang().REQUALIFICATION}}
                                     </label>
                                     <label style="font-size: 10px;">
                                         <input type="radio" name="modalType" value="update"
-                                               [(ngModel)]="modalMode"
-                                               [checked]="modalMode === 'update'"
-                                               [disabled]="launchedFromHeader"
+                                               [ngModel]="modalMode()"
+                                               (ngModelChange)="onModalModeChange($event)"
+                                               [checked]="modalMode() === 'update'"
+                                               [disabled]="launchedFromHeader()"
                                                style="margin-right: 4px;">{{lang().UPDATE}}
                                     </label>
                                 </div>
@@ -585,7 +587,7 @@
                                         <input type="date" class="form-control"
                                                style="font-size: 10px; height: 20px; color: blue !important;"
                                                [(ngModel)]="domain.dateOfRequalification"
-                                               [readonly]="isModalReadOnly">
+                                               [readonly]="isModalReadOnly()">
                                     </div>
                                 </div>
                                 <div class="col-md-6">
@@ -594,7 +596,7 @@
                                         <input type="date" class="form-control"
                                                style="font-size: 10px; height: 20px; color: blue !important;"
                                                [(ngModel)]="domain.newShelfLifeExpirationDate"
-                                               [readonly]="isModalReadOnly">
+                                               [readonly]="isModalReadOnly()">
                                     </div>
                                 </div>
                             </div>
@@ -626,7 +628,7 @@
                                         <input type="date" class="form-control"
                                                style="font-size: 10px; height: 20px; color: blue !important;"
                                                [(ngModel)]="domain.newStorageLifeExpirationDate"
-                                               [readonly]="isModalReadOnly">
+                                               [readonly]="isModalReadOnly()">
                                     </div>
                                 </div>
                                 <div class="col-md-6">
@@ -634,9 +636,9 @@
                                     <div class="input-group">
                                         <input type="date" class="form-control"
                                                style="font-size: 10px; height: 20px; color: blue !important;"
-                                               [(ngModel)]="newLifeLimitExpDate"
-                                               (ngModelChange)="onNewLifeLimitExpDateChange()"
-                                               [readonly]="isModalReadOnly">
+                                               [ngModel]="newLifeLimitExpDate()"
+                                               (ngModelChange)="onNewLifeLimitExpDateChange($event)"
+                                               [readonly]="isModalReadOnly()">
                                     </div>
                                 </div>
                             </div>
@@ -669,14 +671,15 @@
                                         <label class="formText">{{lang().DATE_OF_INV_MANUFACTURE_SHIPPED}}</label>
                                         <div class="input-group" style="width: 80%;">
                                             <tip-date-field
-                                                [(value)]="currentDateOfReceiptCompletion"
+                                                [value]="currentDateOfReceiptCompletion()"
+                                                (valueChange)="onCurrentDateOfReceiptCompletionChange($event)"
                                                 type="datetime"
                                                 showMessageInModal="true"
                                                 [cssClassMap]="{'form-control': true}">
                                             </tip-date-field>
                                             <div class="input-group-btn">
                                                 <button class="btn btn-default" style="height: 20px; padding: 1px 4px; font-size: 10px;"
-                                                        (click)="refreshDateOfInvManRecShi()" attr.title="{{lang().REFRESH}}" [disabled]="isModalReadOnly">
+                                                        (click)="refreshDateOfInvManRecShi()" attr.title="{{lang().REFRESH}}" [disabled]="isModalReadOnly()">
                                                     <i class="fa fa-refresh"></i>
                                                 </button>
                                             </div>
@@ -686,7 +689,7 @@
                             </div>
 
                             <!-- Container Quantity Section (JMW-0001.05: Hidden when modalMode is 'requalification') -->
-                            <div class="row" style="margin-bottom: 4px;" *ngIf="modalMode !== 'requalification'">
+                            <div class="row" style="margin-bottom: 4px;" *ngIf="modalMode() !== 'requalification'">
                                 <fieldset class="scheduler-border" style="padding: 8px; width: 100%;">
                                     <div class="col-md-6">
                                         <label class="formText">{{lang().NEW_REMAINING_CONTAINER_QUANTITY}}</label>
@@ -714,18 +717,18 @@
                                                 <div style="display: flex; align-items: center; gap: 5px;">
                                                     <span style="font-size: 10px; width: 60px;">{{lang().INCREASE}}</span>
                                                     <label class="switch" style="position: relative; display: inline-block; width: 34px; height: 20px;" (click)="selectContainerAction('increase')">
-                                                        <input type="radio" name="containerQtyAction" value="increase" style="opacity: 0; width: 0; height: 0;" [(ngModel)]="containerQtyActionType" [value]="'increase'">
-                                                        <span class="slider" [ngClass]="{'checked': containerQtyActionType === 'increase'}" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; border-radius: 18px; transition: .4s;">
-                                                            <span style="position: absolute; content: ''; height: 14px; width: 14px; left: 2px; bottom: 2px; background-color: white; border-radius: 50%; transition: .4s; transform: translateX(0);" [style.transform]="containerQtyActionType === 'increase' ? 'translateX(16px)' : 'translateX(0)'"></span>
+                                                        <input type="radio" name="containerQtyAction" value="increase" style="opacity: 0; width: 0; height: 0;" [ngModel]="containerQtyActionType()" [value]="'increase'">
+                                                        <span class="slider" [ngClass]="{'checked': containerQtyActionType() === 'increase'}" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; border-radius: 18px; transition: .4s;">
+                                                            <span style="position: absolute; content: ''; height: 14px; width: 14px; left: 2px; bottom: 2px; background-color: white; border-radius: 50%; transition: .4s; transform: translateX(0);" [style.transform]="containerQtyActionType() === 'increase' ? 'translateX(16px)' : 'translateX(0)'"></span>
                                                         </span>
                                                     </label>
                                                 </div>
                                                 <div style="display: flex; align-items: center; gap: 5px;">
                                                     <span style="font-size: 10px; width: 60px;">{{lang().DECREASE}}</span>
                                                     <label class="switch" style="position: relative; display: inline-block; width: 34px; height: 20px;" (click)="selectContainerAction('decrease')">
-                                                        <input type="radio" name="containerQtyAction" value="decrease" style="opacity: 0; width: 0; height: 0;" [(ngModel)]="containerQtyActionType" [value]="'decrease'">
-                                                        <span class="slider" [ngClass]="{'checked': containerQtyActionType === 'decrease'}" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; border-radius: 18px; transition: .4s;">
-                                                            <span style="position: absolute; content: ''; height: 14px; width: 14px; left: 2px; bottom: 2px; background-color: white; border-radius: 50%; transition: .4s; transform: translateX(0);" [style.transform]="containerQtyActionType === 'decrease' ? 'translateX(16px)' : 'translateX(0)'"></span>
+                                                        <input type="radio" name="containerQtyAction" value="decrease" style="opacity: 0; width: 0; height: 0;" [ngModel]="containerQtyActionType()" [value]="'decrease'">
+                                                        <span class="slider" [ngClass]="{'checked': containerQtyActionType() === 'decrease'}" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; border-radius: 18px; transition: .4s;">
+                                                            <span style="position: absolute; content: ''; height: 14px; width: 14px; left: 2px; bottom: 2px; background-color: white; border-radius: 50%; transition: .4s; transform: translateX(0);" [style.transform]="containerQtyActionType() === 'decrease' ? 'translateX(16px)' : 'translateX(0)'"></span>
                                                         </span>
                                                     </label>
                                                 </div>
@@ -736,13 +739,13 @@
                             </div>
 
                             <!-- Reason for Adjustment -->
-                            <div class="row" style="margin-top: 8px; flex: 1;"  *ngIf="modalMode !== 'requalification'">
+                            <div class="row" style="margin-top: 8px; flex: 1;"  *ngIf="modalMode() !== 'requalification'">
                                 <div class="col-md-12">
                                     <label class="formText">{{lang().REASON_FOR_ADJUSTMENT}}</label>
                                     <textarea class="form-control" rows="6"
                                             style="font-size: 10px; resize: vertical; height: 140px;"
-                                            [(ngModel)]="massReasonForAdjustmentOfContainerQty" 
-                                            [readonly]="isModalReadOnly"></textarea>
+                                            [(ngModel)]="massReasonForAdjustmentOfContainerQty"
+                                            [readonly]="isModalReadOnly()"></textarea>
                                 </div>
                             </div>
                         </div>
@@ -758,17 +761,17 @@
                                         <label class="formText">{{lang().NEW_REMAINING_MECHANICAL_LIFE_MINUTES}}</label>
                                         <input type="number" class="form-control"
                                                style="font-size: 10px; height: 20px; color: blue !important;"
-                                               [(ngModel)]="newRemainingMechanicalLifeMinutes"
-                                               (ngModelChange)="onFieldValueChange('newRemainingMechanicalLifeMinutes')"
-                                               [readonly]="isModalReadOnly">
+                                               [ngModel]="newRemainingMechanicalLifeMinutes()"
+                                               (ngModelChange)="onNewRemainingMechanicalLifeMinutesChange($event)"
+                                               [readonly]="isModalReadOnly()">
                                     </div>
                                     <div class="col-md-6">
                                         <label class="formText">{{lang().NEW_MECHANICAL_LIFE_MINUTES}}</label>
                                         <input type="number" class="form-control"
                                                style="font-size: 10px; height: 20px; color: blue !important;"
-                                               [(ngModel)]="mechanicalLifeUpdateValue"
-                                               (ngModelChange)="onFieldValueChange('mechanicalLifeUpdateValue')"
-                                               [readonly]="isModalReadOnly">
+                                               [ngModel]="mechanicalLifeUpdateValue()"
+                                               (ngModelChange)="onMechanicalLifeUpdateValueChange($event)"
+                                               [readonly]="isModalReadOnly()">
                                     </div>
                                 </div>
 
@@ -777,25 +780,25 @@
                                         <label class="formText">{{lang().REMAINING_MECHANICAL_LIFE_MINUTES_UPDATE}}</label>
                                         <div style="display: flex; align-items: center; gap: 10px;">
                                             <input type="number" class="form-control" style="font-size: 10px; height: 20px; width: 50%; color: #333 !important;"
-                                                   [(ngModel)]="mechanicalLifeUpdateAmount"
-                                                   (ngModelChange)="onMechanicalLifeUpdateChange()"
-                                                   [readonly]="isModalReadOnly">
+                                                   [ngModel]="mechanicalLifeUpdateAmount()"
+                                                   (ngModelChange)="onMechanicalLifeUpdateAmountChange($event)"
+                                                   [readonly]="isModalReadOnly()">
                                             <div style="display: flex; flex-direction: column; gap: 3px;">
                                                 <div style="display: flex; align-items: center; gap: 5px;">
                                                     <span style="font-size: 10px; width: 60px;">{{lang().INCREASE}}</span>
                                                     <label class="switch" style="position: relative; display: inline-block; width: 34px; height: 20px;" (click)="selectMechanicalAction('increase')">
-                                                        <input type="radio" name="mechanicalLifeAction" value="increase" style="opacity: 0; width: 0; height: 0;" [(ngModel)]="mechanicalLifeActionType" [value]="'increase'">
-                                                        <span class="slider" [ngClass]="{'checked': mechanicalLifeActionType === 'increase'}" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; border-radius: 18px; transition: .4s;">
-                                                            <span style="position: absolute; content: ''; height: 14px; width: 14px; left: 2px; bottom: 2px; background-color: white; border-radius: 50%; transition: .4s; transform: translateX(0);" [style.transform]="mechanicalLifeActionType === 'increase' ? 'translateX(16px)' : 'translateX(0)'"></span>
+                                                        <input type="radio" name="mechanicalLifeAction" value="increase" style="opacity: 0; width: 0; height: 0;" [ngModel]="mechanicalLifeActionType()" [value]="'increase'">
+                                                        <span class="slider" [ngClass]="{'checked': mechanicalLifeActionType() === 'increase'}" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; border-radius: 18px; transition: .4s;">
+                                                            <span style="position: absolute; content: ''; height: 14px; width: 14px; left: 2px; bottom: 2px; background-color: white; border-radius: 50%; transition: .4s; transform: translateX(0);" [style.transform]="mechanicalLifeActionType() === 'increase' ? 'translateX(16px)' : 'translateX(0)'"></span>
                                                         </span>
                                                     </label>
                                                 </div>
                                                 <div style="display: flex; align-items: center; gap: 5px;">
                                                     <span style="font-size: 10px; width: 60px;">{{lang().DECREASE}}</span>
                                                     <label class="switch" style="position: relative; display: inline-block; width: 34px; height: 20px;" (click)="selectMechanicalAction('decrease')">
-                                                        <input type="radio" name="mechanicalLifeAction" value="decrease" style="opacity: 0; width: 0; height: 0;" [(ngModel)]="mechanicalLifeActionType" [value]="'decrease'">
-                                                        <span class="slider" [ngClass]="{'checked': mechanicalLifeActionType === 'decrease'}" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; border-radius: 18px; transition: .4s;">
-                                                            <span style="position: absolute; content: ''; height: 14px; width: 14px; left: 2px; bottom: 2px; background-color: white; border-radius: 50%; transition: .4s; transform: translateX(0);" [style.transform]="mechanicalLifeActionType === 'decrease' ? 'translateX(16px)' : 'translateX(0)'"></span>
+                                                        <input type="radio" name="mechanicalLifeAction" value="decrease" style="opacity: 0; width: 0; height: 0;" [ngModel]="mechanicalLifeActionType()" [value]="'decrease'">
+                                                        <span class="slider" [ngClass]="{'checked': mechanicalLifeActionType() === 'decrease'}" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; border-radius: 18px; transition: .4s;">
+                                                            <span style="position: absolute; content: ''; height: 14px; width: 14px; left: 2px; bottom: 2px; background-color: white; border-radius: 50%; transition: .4s; transform: translateX(0);" [style.transform]="mechanicalLifeActionType() === 'decrease' ? 'translateX(16px)' : 'translateX(0)'"></span>
                                                         </span>
                                                     </label>
                                                 </div>
@@ -811,17 +814,17 @@
                                         <label class="formText">{{lang().NEW_REMAINING_HANDLING_LIFE_MINUTES}}</label>
                                         <input type="number" class="form-control"
                                                style="font-size: 10px; height: 20px; color: blue !important;"
-                                               [(ngModel)]="newRemainingHandlingLifeMinutes"
-                                               (ngModelChange)="onFieldValueChange('newRemainingHandlingLifeMinutes')"
-                                               [readonly]="isModalReadOnly">
+                                               [ngModel]="newRemainingHandlingLifeMinutes()"
+                                               (ngModelChange)="onNewRemainingHandlingLifeMinutesChange($event)"
+                                               [readonly]="isModalReadOnly()">
                                     </div>
                                     <div class="col-md-6">
                                         <label class="formText">{{lang().NEW_HANDLING_LIFE_MINUTES}}</label>
                                         <input type="number" class="form-control"
                                                style="font-size: 10px; height: 20px; color: blue !important;"
-                                               [(ngModel)]="handlingLifeUpdateValue"
-                                               (ngModelChange)="onFieldValueChange('handlingLifeUpdateValue')"
-                                               [readonly]="isModalReadOnly">
+                                               [ngModel]="handlingLifeUpdateValue()"
+                                               (ngModelChange)="onHandlingLifeUpdateValueChange($event)"
+                                               [readonly]="isModalReadOnly()">
                                     </div>
                                 </div>
 
@@ -834,18 +837,18 @@
                                                 <div style="display: flex; align-items: center; gap: 5px;">
                                                     <span style="font-size: 10px; width: 60px;">{{lang().INCREASE}}</span>
                                                     <label class="switch" style="position: relative; display: inline-block; width: 34px; height: 20px;" (click)="selectHandlingAction('increase')">
-                                                        <input type="radio" name="handlingLifeAction" value="increase" style="opacity: 0; width: 0; height: 0;" [(ngModel)]="handlingLifeActionType" [value]="'increase'">
-                                                        <span class="slider" [ngClass]="{'checked': handlingLifeActionType === 'increase'}" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; border-radius: 18px; transition: .4s;">
-                                                            <span style="position: absolute; content: ''; height: 14px; width: 14px; left: 2px; bottom: 2px; background-color: white; border-radius: 50%; transition: .4s; transform: translateX(0);" [style.transform]="handlingLifeActionType === 'increase' ? 'translateX(16px)' : 'translateX(0)'"></span>
+                                                        <input type="radio" name="handlingLifeAction" value="increase" style="opacity: 0; width: 0; height: 0;" [ngModel]="handlingLifeActionType()" [value]="'increase'">
+                                                        <span class="slider" [ngClass]="{'checked': handlingLifeActionType() === 'increase'}" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; border-radius: 18px; transition: .4s;">
+                                                            <span style="position: absolute; content: ''; height: 14px; width: 14px; left: 2px; bottom: 2px; background-color: white; border-radius: 50%; transition: .4s; transform: translateX(0);" [style.transform]="handlingLifeActionType() === 'increase' ? 'translateX(16px)' : 'translateX(0)'"></span>
                                                         </span>
                                                     </label>
                                                 </div>
                                                 <div style="display: flex; align-items: center; gap: 5px;">
                                                     <span style="font-size: 10px; width: 60px;">{{lang().DECREASE}}</span>
                                                     <label class="switch" style="position: relative; display: inline-block; width: 34px; height: 20px;" (click)="selectHandlingAction('decrease')">
-                                                        <input type="radio" name="handlingLifeAction" value="decrease" style="opacity: 0; width: 0; height: 0;" [(ngModel)]="handlingLifeActionType" [value]="'decrease'">
-                                                        <span class="slider" [ngClass]="{'checked': handlingLifeActionType === 'decrease'}" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; border-radius: 18px; transition: .4s;">
-                                                            <span style="position: absolute; content: ''; height: 14px; width: 14px; left: 2px; bottom: 2px; background-color: white; border-radius: 50%; transition: .4s; transform: translateX(0);" [style.transform]="handlingLifeActionType === 'decrease' ? 'translateX(16px)' : 'translateX(0)'"></span>
+                                                        <input type="radio" name="handlingLifeAction" value="decrease" style="opacity: 0; width: 0; height: 0;" [ngModel]="handlingLifeActionType()" [value]="'decrease'">
+                                                        <span class="slider" [ngClass]="{'checked': handlingLifeActionType() === 'decrease'}" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; border-radius: 18px; transition: .4s;">
+                                                            <span style="position: absolute; content: ''; height: 14px; width: 14px; left: 2px; bottom: 2px; background-color: white; border-radius: 50%; transition: .4s; transform: translateX(0);" [style.transform]="handlingLifeActionType() === 'decrease' ? 'translateX(16px)' : 'translateX(0)'"></span>
                                                         </span>
                                                     </label>
                                                 </div>
@@ -860,14 +863,14 @@
                                     <label class="formText">{{lang().NEW_ACCUMULATED_TIME}}</label>
                                     <input type="number" class="form-control"
                                            style="font-size: 10px; height: 20px; background-color: #f0f0f0; color: blue !important;"
-                                           [(ngModel)]="newAccumulatedTime"
+                                           [value]="newAccumulatedTime()"
                                            readonly>
                                 </div>
                                 <div class="col-md-6">
                                     <label class="formText">{{lang().NEW_STAGING_LIFE_MINUTES}}</label>
                                     <input type="number" class="form-control"
                                            style="font-size: 10px; height: 20px; background-color: #f0f0f0; color: blue !important;"
-                                           [(ngModel)]="newStagingLifeMinutes"
+                                           [value]="newStagingLifeMinutes()"
                                            readonly>
                                 </div>
                             </div>
@@ -876,7 +879,7 @@
                             <div class="row" style="margin-top: 8px; flex: 1;">
                                 <div class="col-md-12">
                                     <label class="formText">{{lang().COMMENTS}}</label>
-                                    <textarea class="form-control" rows="8" style="font-size: 10px; resize: vertical; height: 180px; margin-bottom: 5px;" [(ngModel)]="domain.requalificationCommentText" [readonly]="isModalReadOnly"></textarea>
+                                    <textarea class="form-control" rows="8" style="font-size: 10px; resize: vertical; height: 180px; margin-bottom: 5px;" [(ngModel)]="domain.requalificationCommentText" [readonly]="isModalReadOnly()"></textarea>
                                     <!-- Proper Attachment Bar -->
                                     <tip-attachment-bar #requalificationCommentsAttachment
                                         [lang]="lang()"
@@ -928,7 +931,7 @@
                 <button id='inventoryMassUpdateBtn' type="button" class="btn btn-primary"
                         attr.title="{{lang().UPDATE}}"
                         (click)="saveEnhancedRequalification()"
-                        [disabled]="isModalReadOnly">
+                        [disabled]="isModalReadOnly()">
                     <div class="fixed-length" style="width: 55px;">{{ lang().UPDATE }}</div>
                 </button>
             </div>
@@ -936,6 +939,6 @@
     </div>
 </div>
 
-<tip-login-id-find-form [lang]="lang()" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-login-id-find-form [lang]="lang()" *ngIf="loginIdFindForm.isComponentLoaded()" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
 <tip-download-file [lang]="lang()"></tip-download-file>
 <tip-audit-trail [lang]="lang()"></tip-audit-trail>
