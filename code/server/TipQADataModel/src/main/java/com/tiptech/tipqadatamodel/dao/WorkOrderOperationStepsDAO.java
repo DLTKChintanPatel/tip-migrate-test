@@ -43,7 +43,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         StringBuilder sb = new StringBuilder(1024);
         sb.append("  SELECT DISTINCT G_WORK_ORDERS.WORK_ORDER,\n" +
                     "                  G_WORK_ORDERS.PART_NUMBER,\n" +
-                    "                  G_WORK_ORDERS.ROUTE_REV,\n" +
+                    "                  G_WORK_ORDERS.AUDIT_TRAIL_REVISION,\n" +
                     "                  G_WORK_ORDERS.WORK_ORDER_REVISION,\n" +
                     "                  G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER,\n" +
                     "                  G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_DESC,\n" +
@@ -82,7 +82,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
                     "         AND (G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS IN ('W','A'))\n" +
                     "         AND G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A'\n" +
                     "         AND G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = :operationCode\n" +
-                    "         AND G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV <= G_WORK_ORDERS.ROUTE_REV\n" +
+                    "         AND G_WORK_ORDER_OPERATION_STEPS.AUDIT_TRAIL_REVISION <= G_WORK_ORDERS.AUDIT_TRAIL_REVISION\n" +
                     "ORDER BY G_WORK_ORDERS.WORK_ORDER");
 
         Session session = sessionFactory.getCurrentSession();
