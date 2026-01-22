@@ -2,7 +2,7 @@
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, signal, computed, effect, viewChild, WritableSignal, ChangeDetectionStrategy } from "@angular/core";
 import { Router } from '@angular/router';
 import DataSource from "devextreme/data/data_source";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -23,6 +23,7 @@ import { CommonModule } from '@angular/common';
     selector: 'work-instruction-list',
     templateUrl: './workInstructionList.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent
@@ -30,21 +31,32 @@ import { CommonModule } from '@angular/common';
 })
 export class WorkInstructionListComponent extends WorkInstructionCommonController implements OnInit, AfterViewInit, OnDestroy  {
 
-    firstLoad?: boolean;
+    // Phase 2.1: State tracking properties converted to signals
+    firstLoad = signal<boolean>(false);
+    isGridFirstLoad = signal<boolean>(true);
+    sortOptions = signal<any>(null);
+    filter = signal<any>(null);
+
+    // Phase 2.2: Grid configuration properties converted to signals
+    woListGridConfig = signal<TipGridConfig<WorkOrderQueryResultMod> | null>(null);
+    routeListGridConfig = signal<TipGridConfig<RoutingListDTO> | null>(null);
+
+    // Phase 2.3: Grid helper properties converted to signals
+    woListGridHelper = signal<GridHelper | null>(null);
+    routeListGridHelper = signal<GridHelper | null>(null);
+
+    // Phase 2.4: Grid container names (keep as immutable properties)
     woListGridContainer: string;
     woListGridGenericName: string;
-    woListGridHelper: GridHelper;
-    woListGridConfig: TipGridConfig<WorkOrderQueryResultMod>;
     routeListGridContainer: string;
     routeListGridGenericName: string;
-    routeListGridHelper: GridHelper;
-    routeListGridConfig: TipGridConfig<RoutingListDTO>
-    isGridFirstLoad: boolean;
-    sortOptions: any;
-    filter: any;
-    
-    @ViewChild("woListGrid") woListGridComponent: GridComponent;
-    @ViewChild("routeListGrid") routeListGridComponent: GridComponent;
+
+    // Phase 2.5: Add refreshDataSource signal for DevExtreme OnPush compatibility
+    refreshDataSource = signal<number>(0);
+
+    // Phase 3: ViewChild to viewChild() signal migration
+    woListGridComponent = viewChild<GridComponent>("woListGrid");
+    routeListGridComponent = viewChild<GridComponent>("routeListGrid");
     
     constructor ( private workinstructionService: SfeWorkInstructionListService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, router: Router ) {
         super( 'workInstructionList', domain, tipSharedService, router );
@@ -62,25 +74,32 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
     }
 
     ngAfterViewInit(): void {
+        const woGrid = this.woListGridComponent();
+        const routeGrid = this.routeListGridComponent();
 
-        this.woListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.woListGridContainer, this.woListGridGenericName,
-                                 this.woListGridComponent.getGridInstance());
-        
-        this.routeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.routeListGridContainer, this.routeListGridGenericName,
-                                this.routeListGridComponent.getGridInstance());
-        if (isObjectNullOrEmpty(this.lang())) {   
+        if (woGrid) {
+            this.woListGridHelper.set(new GridHelper(this.tipSharedService.angularDataService, this.woListGridContainer, this.woListGridGenericName,
+                                     woGrid.getGridInstance()));
+        }
+
+        if (routeGrid) {
+            this.routeListGridHelper.set(new GridHelper(this.tipSharedService.angularDataService, this.routeListGridContainer, this.routeListGridGenericName,
+                                    routeGrid.getGridInstance()));
+        }
+
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-                 this.woListGridConfig = this.getWoListGridConfig(this);
-                 this.routeListGridConfig = this.getRouteListGridConfig(this);
+                 this.woListGridConfig.set(this.getWoListGridConfig(this));
+                 this.routeListGridConfig.set(this.getRouteListGridConfig(this));
              })
-         } else { 
-            this.woListGridConfig = this.getWoListGridConfig(this);
-            this.routeListGridConfig = this.getRouteListGridConfig(this);
-         }       
+         } else {
+            this.woListGridConfig.set(this.getWoListGridConfig(this));
+            this.routeListGridConfig.set(this.getRouteListGridConfig(this));
+         }
 
         if(!this.domain.woListGridData || (this.domain.woListGridData && this.domain.woListGridData.length == 0) || isObjectNullOrEmpty(this.domain.workInstructions.selectedWo)) {
             this.domain.planningApprovalType = '';
-        }    
+        }
      }
 
     ngOnDestroy(): void {
@@ -118,12 +137,12 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
         //     }
         // } );
 
-        this.isGridFirstLoad = true;
+        this.isGridFirstLoad.set(true);
         this.activate();
     }
 
     activate() {
-        this.firstLoad = true;
+        this.firstLoad.set(true);
         if (!this.domain.workInstructions.workOrderList) {
             this.domain.workInstructions.workOrderList = [];
         }
@@ -136,17 +155,20 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             "paginate": false
         });
         this.domain.woListGridData = this.domain.mapSource.store() ? (this.domain.mapSource.store() as any)._array : [];
-        this.sortOptions = null;
-        this.filter = null;
+        this.sortOptions.set(null);
+        this.filter.set(null);
     }
 
     clearGridSelection() {
         this.domain.workInstructions.selectedWoIndex = -1;
         this.domain.workInstructions.selectedWo = {};
-        let dataGrid = this.woListGridComponent.getGridInstance();
-        if (dataGrid) {
-            let selectedKeys = dataGrid.getSelectedRowKeys();
-            dataGrid.deselectRows(selectedKeys);
+        const woGrid = this.woListGridComponent();
+        if (woGrid) {
+            let dataGrid = woGrid.getGridInstance();
+            if (dataGrid) {
+                let selectedKeys = dataGrid.getSelectedRowKeys();
+                dataGrid.deselectRows(selectedKeys);
+            }
         }
     }
 
@@ -173,7 +195,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
         };
         gridConfig.onContentReady = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
-            if (self.domain.workInstructions.routingList && self.domain.workInstructions.routingList.length > 0 && this.isGridFirstLoad) {
+            if (self.domain.workInstructions.routingList && self.domain.workInstructions.routingList.length > 0 && this.isGridFirstLoad()) {
                 var keys = e.component.getSelectedRowKeys();
                 if ( keys.length == 0 && !self.domain.workInstructions.selectedRoutingIndex) {
                     e.component.selectRowsByIndexes( [0] );
@@ -183,7 +205,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
                 }
                 self.domain.workInstructions.selectedRouting = self.domain.workInstructions.routingList[self.domain.workInstructions.selectedRoutingIndex];
                 self.setHeader();
-                self.isGridFirstLoad = false;
+                self.isGridFirstLoad.set(false);
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -209,8 +231,11 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             // self.domain.workInstructions.selectedRouting = e.data;
             // self.getRoutingStepRelation(self.domain.workInstructions.selectedRouting);
         };
-        gridConfig.stateStoring = this.routeListGridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.routeListGridHelper.getToolBarConfig(gridConfig.columns);
+        const routeHelper = this.routeListGridHelper();
+        if (routeHelper) {
+            gridConfig.stateStoring = routeHelper.initGridStateStoring();
+            gridConfig.toolbar = routeHelper.getToolBarConfig(gridConfig.columns);
+        }
         return gridConfig;
     }
 
@@ -235,8 +260,8 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             superOnContentReady(e);
             // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             if (self.domain.workInstructions.workOrderList.length > 0) {
-                if (self.firstLoad) {
-                    self.firstLoad = false;
+                if (self.firstLoad()) {
+                    self.firstLoad.set(false);
                     if (!lodash.isEqual(self.domain.gridSettings, {})) {
                         self.domain.gridSettings.selectedRowKeys = [];
                         e.component.state(self.domain.gridSettings);
@@ -254,17 +279,17 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
                 let newFilter = e.component.getCombinedFilter();
                 let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
 
-                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
+                let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter(), newFilter, self.sortOptions(), newSortOptions);
 
                 if (isFilterOrSortChanged) {
-                    self.filter = newFilter;
-                    self.sortOptions = newSortOptions;
-                    self.domain.mapSource.filter(self.filter ? self.filter : null);
-                    self.domain.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.filter.set(newFilter);
+                    self.sortOptions.set(newSortOptions);
+                    self.domain.mapSource.filter(self.filter() ? self.filter() : null);
+                    self.domain.mapSource.sort(self.sortOptions() ? self.sortOptions() : null);
 
                     self.domain.woListGridData = self.domain.mapSource.store()._array.slice();
 
-                    if (self.filter || self.sortOptions) {
+                    if (self.filter() || self.sortOptions()) {
                         self.domain.mapSource.load().done((items) => {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.domain.woListGridData = items;
@@ -308,25 +333,34 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             }
         };
 
-        gridConfig.stateStoring = this.woListGridHelper.initGridStateStoring(undefined, true);
-        gridConfig.toolbar = this.woListGridHelper.getToolBarConfig(gridConfig.columns);
+        const woHelper = this.woListGridHelper();
+        if (woHelper) {
+            gridConfig.stateStoring = woHelper.initGridStateStoring(undefined, true);
+            gridConfig.toolbar = woHelper.getToolBarConfig(gridConfig.columns);
+        }
         return gridConfig;
     }
 
     changeSelectedRow() {
         let dataGrid = this.getDataGrid();
         if (this.domain.workInstructions.queryType == 'routing') {
-            dataGrid.selectRows(this.domain.workInstructions.selectedRouting, false).then(() => {
-                setTimeout(()=> {
-                    GridHelper.scrollToSelectedListRowAndPage(this.routeListGridComponent.getGridInstance(), this.domain.workInstructions.selectedRoutingIndex, this.domain.workInstructions.selectedRouting);
-                }, 300);
-            });
+            const routeGrid = this.routeListGridComponent();
+            if (routeGrid && dataGrid) {
+                dataGrid.selectRows(this.domain.workInstructions.selectedRouting, false).then(() => {
+                    setTimeout(()=> {
+                        GridHelper.scrollToSelectedListRowAndPage(routeGrid.getGridInstance(), this.domain.workInstructions.selectedRoutingIndex, this.domain.workInstructions.selectedRouting);
+                    }, 300);
+                });
+            }
         } else {
-            dataGrid.selectRows(this.domain.workInstructions.selectedWo, false ).then(() => {
-                setTimeout(()=> {
-                    GridHelper.scrollToSelectedListRowAndPage(this.woListGridComponent.getGridInstance(), this.domain.workInstructions.selectedWoIndex, this.domain.workInstructions.selectedWo);
-                }, 300);
-            });
+            const woGrid = this.woListGridComponent();
+            if (woGrid && dataGrid) {
+                dataGrid.selectRows(this.domain.workInstructions.selectedWo, false ).then(() => {
+                    setTimeout(()=> {
+                        GridHelper.scrollToSelectedListRowAndPage(woGrid.getGridInstance(), this.domain.workInstructions.selectedWoIndex, this.domain.workInstructions.selectedWo);
+                    }, 300);
+                });
+            }
         }
         // dataGrid.refresh();
         // this.scrollToSelectedListRow( dataGrid, this.domain.currentCommodityRecordIndex );
@@ -335,9 +369,11 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
     getDataGrid () {
         let dataGrid;
         if (this.domain.workInstructions.queryType == 'routing') {
-            dataGrid = this.routeListGridComponent.getGridInstance();
+            const routeGrid = this.routeListGridComponent();
+            dataGrid = routeGrid ? routeGrid.getGridInstance() : null;
         } else {
-            dataGrid = this.woListGridComponent.getGridInstance();
+            const woGrid = this.woListGridComponent();
+            dataGrid = woGrid ? woGrid.getGridInstance() : null;
         }
         return dataGrid;
     }

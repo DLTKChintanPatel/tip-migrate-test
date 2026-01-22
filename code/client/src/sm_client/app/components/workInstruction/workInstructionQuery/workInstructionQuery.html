@@ -150,7 +150,9 @@
                                 <label class="wrap-lablel" attr.title="{{lang().WORK_CENTER}}" >{{lang().WORK_CENTER}}</label>
                                 <input id='workInstructionQuery16' type="text" class="form-control" list="workCenterMRUList" [(ngModel)]="domain.queryData.workCenter" name="none" autocomplete="off" (focus)="helpModalListener(lang().WORK_CENTER, 'Work_Center', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:19')">
                                 <datalist id="workCenterMRUList">
-                                    <option *ngFor="let workCenterMRUData of workCenterMRUValues" value="{{workCenterMRUData}}"></option>
+                                    @for (workCenterMRUData of workCenterMRUValues(); track workCenterMRUData) {
+                                        <option value="{{workCenterMRUData}}"></option>
+                                    }
                                 </datalist>
                                 <span (click)="openWorkCenter()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -219,7 +221,9 @@
                         <label for="mdWorkOrder" >{{lang().WORK_ORDER}}</label>
                         <input id='workInstructionQuery21' class="form-control   input-sm uppercase" list="workOrderMRUList" [(ngModel)]="domain.dataObject.mdWorkOrder" name="none" capitalize="true" (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:24')">
                         <datalist id="workOrderMRUList">
-                            <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}"></option>
+                            @for (mruData of workOrderMRUValues(); track mruData) {
+                                <option value="{{mruData}}"></option>
+                            }
                         </datalist>
                         <span (click)="queryWorkOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback">
@@ -228,9 +232,11 @@
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdWOStatus" >{{lang().WO_STATUS}}</label>
-                        <select id='workInstructionQueryDropdown1' [(ngModel)]="domain.dataObject.mdWOStatus" name="none" class="form-control input-sm" 
+                        <select id='workInstructionQueryDropdown1' [(ngModel)]="domain.dataObject.mdWOStatus" name="none" class="form-control input-sm"
                         (focus)="helpModalListener(lang().WO_STATUS, 'Work_Order_Status', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:25')">
-                        <option *ngFor="let obj of workOrderStatusList" [value]="obj.key">{{obj.display}}</option>
+                        @for (obj of workOrderStatusList(); track obj.key) {
+                            <option [value]="obj.key">{{obj.display}}</option>
+                        }
                         </select>
                         
                     </div>
@@ -248,7 +254,9 @@
                         <label for="mdPartNumber" >{{lang().PART_NUMBER}}</label>
                         <input id='workInstructionQuery23' class="form-control   input-sm" list="partNumberMRUList" [(ngModel)]="domain.dataObject.mdPartNumber" name="none" capitalize="true" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:27')">
                         <datalist id="partNumberMRUList">
-                            <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                            @for (partNumberMRUData of partNumberMRUValues(); track partNumberMRUData) {
+                                <option value="{{partNumberMRUData}}"></option>
+                            }
                         </datalist>
                         <span (click)="insertPartNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -278,7 +286,9 @@
                         <input id='workInstructionQuery28' class="form-control   input-sm" list="customerNumberMRUList" [(ngModel)]="domain.dataObject.mdCustomerNumber" name="none" capitalize="true"
                         (focus)="helpModalListener(lang().CUSTOMER_NUM, 'CUSTOMER_NUM', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:32')">
                         <datalist id="customerNumberMRUList">
-                            <option *ngFor="let customerNumberMRUData of customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                            @for (customerNumberMRUData of customerNumberMRUValues(); track customerNumberMRUData) {
+                                <option value="{{customerNumberMRUData}}"></option>
+                            }
                         </datalist>
                         <span (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
@@ -437,9 +447,11 @@
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdFracasIdentifier" >{{lang().FRACAS_IDENTIFIER}}</label>
-                        <select id='workInstructionQueryDropdown2' [(ngModel)]="domain.dataObject.mdFracasIdentifier" name="none" class="form-control input-sm" 
+                        <select id='workInstructionQueryDropdown2' [(ngModel)]="domain.dataObject.mdFracasIdentifier" name="none" class="form-control input-sm"
                          (focus)="helpModalListener(lang().FRACAS_IDENTIFIER, 'FRACAS_Identifier', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:50')">
-                            <option *ngFor="let fracasId of fracasIdentifierList" value="{{fracasId}}">{{fracasId}}</option>
+                            @for (fracasId of fracasIdentifierList(); track fracasId) {
+                                <option value="{{fracasId}}">{{fracasId}}</option>
+                            }
                         </select>
                     </div>
                 </div>
@@ -448,7 +460,9 @@
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdWareHouse" >{{lang().WAREHOUSE}}</label>
                         <select id='workInstructionQueryDropdown3' [(ngModel)]="domain.dataObject.mdWareHouse" name="none" class="form-control input-sm" (focus)="helpModalListener(lang().WAREHOUSE, 'Warehouse', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:51')">
-                            <option *ngFor="let warehouseList of gWarehouseList" value="{{warehouseList}}">{{warehouseList}}</option>
+                            @for (warehouseList of gWarehouseList(); track warehouseList) {
+                                <option value="{{warehouseList}}">{{warehouseList}}</option>
+                            }
                         </select>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
@@ -604,24 +618,62 @@
     </div>
 </div>
 
-<tip-work-order-find-form [lang]="lang()"  *ngIf="workOrderFindForm.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
-<tip-part-number-find-form [lang]="lang()"  *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<tip-contract-find-form [lang]="lang()"    *ngIf="contractFindForm.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
-<tip-project-find-form [lang]="lang()"     *ngIf="projectFindForm.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
-<tip-product-group-find-form [lang]="lang()"  *ngIf="productGroupFindForm.componentLoaded" (onOkClicked)="productGroupFindFormGridClickOK($event)"></tip-product-group-find-form>
-<tip-product-sub-group-find-form [lang]="lang()"  *ngIf="productSubGroupFindForm.componentLoaded" (onOkClicked)="productSubGroupFindFormGridClickOK($event)"></tip-product-sub-group-find-form>
-<tip-customer-find-form [lang]="lang()"  *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
-<tip-route-code-find-form [lang]="lang()"  *ngIf="routeCodeFindForm.componentLoaded" [planApprovalStatus]="'APPROVED'" (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
-<tip-nonconformance-find-form [lang]="lang()" *ngIf="nonconformanceFindForm.componentLoaded" (onOkClicked)="nonconformanceFindFormGridClickOK($event)"></tip-nonconformance-find-form>
-<tip-work-center-find-form [lang]="lang()" *ngIf="workCenterFindForm.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
-<tip-department-find-form [lang]="lang()" *ngIf="departmentFindForm.componentLoaded" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>
-<tip-process-find-form [lang]='lang()' *ngIf="processFindForm.componentLoaded" (onOkClicked)="processCodeFindFormGridClickOK($event)"></tip-process-find-form>
-<tip-asset-number-find-form [lang]="lang()" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
-<tip-skill-level-find-form [lang]="lang()" *ngIf="skillLevelFindForm.componentLoaded" (onOkClicked)="skillLevelFindFormGridClickOK($event)"></tip-skill-level-find-form>
-<tip-login-id-find-form [lang]="lang()"  *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
-<tip-repair-order-find-form [lang]="lang()"  *ngIf="repairOrderFindForm.componentLoaded" (onOkClicked)="repairOrderFindFormGridClickOK($event)"></tip-repair-order-find-form>
-<tip-work-order-type-find-form [lang]="lang()"  *ngIf="workOrderTypeFindForm.componentLoaded" (onOkClicked)="workOrderTypeFindFormGridClickOK($event)"></tip-work-order-type-find-form>
-<tip-operation-find-form [lang]="lang()" [lookupParams]="findFormParams" *ngIf="operationFindForm.componentLoaded" (onOkClicked)="operationFindFormGridClickOK($event)"></tip-operation-find-form>
+@if (workOrderFindForm.componentLoaded) {
+    <tip-work-order-find-form [lang]="lang()" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+}
+@if (partNumberFindForm.componentLoaded) {
+    <tip-part-number-find-form [lang]="lang()" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+}
+@if (contractFindForm.componentLoaded) {
+    <tip-contract-find-form [lang]="lang()" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
+}
+@if (projectFindForm.componentLoaded) {
+    <tip-project-find-form [lang]="lang()" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
+}
+@if (productGroupFindForm.componentLoaded) {
+    <tip-product-group-find-form [lang]="lang()" (onOkClicked)="productGroupFindFormGridClickOK($event)"></tip-product-group-find-form>
+}
+@if (productSubGroupFindForm.componentLoaded) {
+    <tip-product-sub-group-find-form [lang]="lang()" (onOkClicked)="productSubGroupFindFormGridClickOK($event)"></tip-product-sub-group-find-form>
+}
+@if (customerFindForm.componentLoaded) {
+    <tip-customer-find-form [lang]="lang()" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+}
+@if (routeCodeFindForm.componentLoaded) {
+    <tip-route-code-find-form [lang]="lang()" [planApprovalStatus]="'APPROVED'" (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
+}
+@if (nonconformanceFindForm.componentLoaded) {
+    <tip-nonconformance-find-form [lang]="lang()" (onOkClicked)="nonconformanceFindFormGridClickOK($event)"></tip-nonconformance-find-form>
+}
+@if (workCenterFindForm.componentLoaded) {
+    <tip-work-center-find-form [lang]="lang()" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+}
+@if (departmentFindForm.componentLoaded) {
+    <tip-department-find-form [lang]="lang()" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>
+}
+@if (processFindForm.componentLoaded) {
+    <tip-process-find-form [lang]='lang()' (onOkClicked)="processCodeFindFormGridClickOK($event)"></tip-process-find-form>
+}
+@if (assetNumberFindForm.componentLoaded) {
+    <tip-asset-number-find-form [lang]="lang()" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+}
+@if (skillLevelFindForm.componentLoaded) {
+    <tip-skill-level-find-form [lang]="lang()" (onOkClicked)="skillLevelFindFormGridClickOK($event)"></tip-skill-level-find-form>
+}
+@if (loginIdFindForm.componentLoaded) {
+    <tip-login-id-find-form [lang]="lang()" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+}
+@if (repairOrderFindForm.componentLoaded) {
+    <tip-repair-order-find-form [lang]="lang()" (onOkClicked)="repairOrderFindFormGridClickOK($event)"></tip-repair-order-find-form>
+}
+@if (workOrderTypeFindForm.componentLoaded) {
+    <tip-work-order-type-find-form [lang]="lang()" (onOkClicked)="workOrderTypeFindFormGridClickOK($event)"></tip-work-order-type-find-form>
+}
+@if (operationFindForm.componentLoaded) {
+    <tip-operation-find-form [lang]="lang()" [lookupParams]="findFormParams()" (onOkClicked)="operationFindFormGridClickOK($event)"></tip-operation-find-form>
+}
 
 
-<tip-info-drill-down [lang]="lang()"  *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
+@if (infoDrillDown.componentLoaded) {
+    <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+}

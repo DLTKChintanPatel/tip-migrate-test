@@ -2,7 +2,7 @@
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit , input} from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, AfterViewInit, input, signal, computed, effect, viewChild, WritableSignal, ChangeDetectionStrategy } from '@angular/core';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
@@ -39,6 +39,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     selector: 'mass-update-work-order',
     templateUrl: './massUpdateWorkOrder.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
@@ -55,37 +56,42 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
     userData: any;
     enums: Enums = new Enums();
     messageDialogBoxService: MessageDialogBoxService;
+
+    // Constants (keep as is)
     upperGridContainer: string;
     lowerGridContainer: string;
-    specificInstruction: any;
-    specificInstructionText: string;
-    instructionData: any;
-    instructionToUpdate: string;
-    attachmentSettings: TipAttachmentSettings;
-    stepOrderAttachmentSettings: TipAttachmentSettings;
-    @ViewChild("specInstEditorContainer") specInstEditorComponent: DxHtmlEditorComponent;
-    @ViewChild("stepOrderEditorContainer") stepOrderEditorComponent: DxHtmlEditorComponent;
-    applyOnce: boolean;
-    upperToLowerMap: any;
-    stepOrderNoteText: string;
-    mtsnToHtmlMap: any;
-    workOrder: string;
-    lowerGridData: WoOpStepResultDTO[];
-    currentStep: WoOpStepResultDTO;
-    currentStepSn: number | null;
-    changeEventMassUpdateData: ChangeEventMassUpdateDTO;
-    upperGridData: any;
-    currentWorkOrder: GWorkOrders;
-    upperGridConfig: any;
-    lowerGridConfig: any;
-    handleUpdatedWorkOrdersInMassUpdate: any;
-    lowerGridHelper: GridHelper;
-    upperGridHelper: GridHelper;
     upperGridGenericName: string;
     lowerGridGenericName: string;
 
-    @ViewChild("upperGrid") upperGridComponent: GridComponent;
-    @ViewChild("lowerGrid") lowerGridComponent: GridComponent;
+    // Phase 2: Property to Signal Conversion
+    specificInstruction = signal<any>({});
+    specificInstructionText = signal<string>("");
+    instructionData = signal<any>(null);
+    instructionToUpdate = signal<string>("");
+    attachmentSettings = signal<TipAttachmentSettings | null>(null);
+    stepOrderAttachmentSettings = signal<TipAttachmentSettings | null>(null);
+    applyOnce = signal<boolean>(false);
+    upperToLowerMap = signal<any>({});
+    stepOrderNoteText = signal<string>("");
+    mtsnToHtmlMap = signal<any>({});
+    workOrder = signal<string>("");
+    lowerGridData = signal<WoOpStepResultDTO[]>([]);
+    currentStep = signal<WoOpStepResultDTO>({});
+    currentStepSn = signal<number | null>(null);
+    changeEventMassUpdateData = signal<ChangeEventMassUpdateDTO | null>(null);
+    upperGridData = signal<any>([]);
+    currentWorkOrder = signal<GWorkOrders | null>(null);
+    upperGridConfig = signal<any>(null);
+    lowerGridConfig = signal<any>(null);
+    handleUpdatedWorkOrdersInMassUpdate = signal<any>(null);
+    lowerGridHelper = signal<GridHelper | null>(null);
+    upperGridHelper = signal<GridHelper | null>(null);
+
+    // Phase 3: ViewChild to viewChild() signal migration
+    specInstEditorComponent = viewChild<DxHtmlEditorComponent>("specInstEditorContainer");
+    stepOrderEditorComponent = viewChild<DxHtmlEditorComponent>("stepOrderEditorContainer");
+    upperGridComponent = viewChild<GridComponent>("upperGrid");
+    lowerGridComponent = viewChild<GridComponent>("lowerGrid");
 
     constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
@@ -95,35 +101,44 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
         this.upperGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_GENERIC_NAME;
         this.lowerGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MASS_UPDATE_WO_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER;
         this.lowerGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MASS_UPDATE_WO_WORK_INSTRUCTION_GRID_GENERIC_NAME;
-        this.specificInstruction = {};
+        this.specificInstruction.set({});
     }
 
     ngAfterViewInit(): void {
-        this.lowerGridHelper = new GridHelper(this.angularDataService, this.lowerGridContainer, this.lowerGridGenericName,
-            this.lowerGridComponent.getGridInstance());
+        const lowerGrid = this.lowerGridComponent();
+        const upperGrid = this.upperGridComponent();
 
-        this.upperGridHelper = new GridHelper(this.angularDataService, this.upperGridContainer, this.upperGridGenericName,
-                this.upperGridComponent.getGridInstance());
+        if (lowerGrid) {
+            this.lowerGridHelper.set(new GridHelper(this.angularDataService, this.lowerGridContainer, this.lowerGridGenericName,
+                lowerGrid.getGridInstance()));
+        }
+
+        if (upperGrid) {
+            this.upperGridHelper.set(new GridHelper(this.angularDataService, this.upperGridContainer, this.upperGridGenericName,
+                    upperGrid.getGridInstance()));
+        }
         this.prepareAttachmentSettings();
         this.setSpecInstEditorConfig();
         this.setStepOrderEditorConfig();
     };
 
     getSpecificInstructions(request, initializing) {
+        const currentStep = this.currentStep();
+        const currentWorkOrder = this.currentWorkOrder();
         let params : SFEInstructionDataRequestDTO = {};
         if (!request) {
             params = {
-                "operationCode":  this.currentStep.operationCode,
-                "partNumber":     this.currentWorkOrder.partNumber,
-                "partRevision":   this.currentWorkOrder.partRevision,
-                "workOrder":      this.currentStep.workOrder,
-                "stepOrder":      this.currentStep.stepOrder,
-                "planNumber":     this.currentStep.planNumber,
-                "planRevision":   this.currentStep.planRevision,
-                "subStepOrder":   this.currentStep.stepOrderSub,
-                "opcodeRevision": this.currentStep.opcodeRevision ? this.currentStep.opcodeRevision : 0,
-                "routeCode":      this.currentWorkOrder.templateRouteCodeUsed,
-                "routeNumber":    this.currentWorkOrder.templateRouteNumberUsed,
+                "operationCode":  currentStep.operationCode,
+                "partNumber":     currentWorkOrder?.partNumber,
+                "partRevision":   currentWorkOrder?.partRevision,
+                "workOrder":      currentStep.workOrder,
+                "stepOrder":      currentStep.stepOrder,
+                "planNumber":     currentStep.planNumber,
+                "planRevision":   currentStep.planRevision,
+                "subStepOrder":   currentStep.stepOrderSub,
+                "opcodeRevision": currentStep.opcodeRevision ? currentStep.opcodeRevision : 0,
+                "routeCode":      currentWorkOrder?.templateRouteCodeUsed,
+                "routeNumber":    currentWorkOrder?.templateRouteNumberUsed,
                 "businessUnit":   this.userData.businessUnit
             };
         } else {
@@ -138,41 +153,43 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                 if (data.message && data.messageType == 'ERROR') {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.instructionConcatenated) {
-                    this.instructionData = data;
+                    this.instructionData.set(data);
                     this.setAttachment();
                     setTimeout(() => {
-                        if (this.changeEventMassUpdateData == null) {
+                        if (this.changeEventMassUpdateData() == null) {
                             if (initializing) {
-                                this.specificInstructionText = this.instructionData.instructionConcatenated.memoText;
-                                this.instructionToUpdate = this.instructionData.instructionConcatenated.memoText;
+                                this.specificInstructionText.set(data.instructionConcatenated.memoText);
+                                this.instructionToUpdate.set(data.instructionConcatenated.memoText);
                             } else {
-                                let instruction = this.instructionData.instructionConcatenated.memoText;
+                                let instruction = data.instructionConcatenated.memoText;
                                 instruction += "<p style=\"margin-bottom:11px;\"><span style=\"font-family:'Open Sans',sans-serif;color:#000000;font-size:14px;\">*************************************************</span></p>";
-                                this.specificInstructionText = instruction + this.instructionToUpdate;
+                                this.specificInstructionText.set(instruction + this.instructionToUpdate());
                             }
                         } else {
-                            this.specificInstructionText = this.instructionData.instructionConcatenated.memoText;
+                            this.specificInstructionText.set(data.instructionConcatenated.memoText);
                         }
                     }, 0);
-                    this.attachmentSettings.attachmentGrp = 0;
-                    this.attachmentSettings.businessUnit = this.userData.businessUnit;
-                    this.attachmentSettings.attachmentGrpList = this.instructionData.instructionConcatenated.attatchmentGrp;
-                    if (this.instructionData.nonViewableAttachments && this.instructionData.nonViewableAttachments.length) {
-                        this.instructionData.nonViewableAttachments.forEach(grp => {
-                            this.attachmentSettings.attachmentGrpList.push(grp);
+                    const settings = this.attachmentSettings();
+                    settings.attachmentGrp = 0;
+                    settings.businessUnit = this.userData.businessUnit;
+                    settings.attachmentGrpList = data.instructionConcatenated.attatchmentGrp;
+                    if (data.nonViewableAttachments && data.nonViewableAttachments.length) {
+                        data.nonViewableAttachments.forEach(grp => {
+                            settings.attachmentGrpList.push(grp);
                         });
                     }
+                    this.attachmentSettings.set(settings);
                 } else {
                     this.setAttachment();
                     setTimeout(() => {
-                        this.specificInstructionText = this.instructionToUpdate;
+                        this.specificInstructionText.set(this.instructionToUpdate());
                     }, 0);
                 }
             });
     }
 
     setAttachment() {
-        this.attachmentSettings = {
+        this.attachmentSettings.set({
             "isViewOnly":          true,
             "moduleType":          "SN",
             "canInsertAttachment": false,
@@ -182,11 +199,11 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
             "businessUnit":        this.userData.businessUnit,
             "attachmentGrp":       0,
             "viewingDoc":          false
-        };
+        });
     }
 
     setStepOrderAttachment(grp, businessUnit) {
-        this.stepOrderAttachmentSettings = {
+        this.stepOrderAttachmentSettings.set({
             "isViewOnly":          true,
             "moduleType":          "G",
             "canInsertAttachment": false,
@@ -196,22 +213,23 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
             "businessUnit":        businessUnit,
             "attachmentGrp":       grp,
             "viewingDoc":          false,
-        };
+        });
     }
 
     initialize() {
-        this.upperGridData = [];
-        this.applyOnce = false;
-        this.upperGridConfig = this.getWorkOrderGridConfig();
-        this.lowerGridData = [];
-        this.lowerGridConfig = this.getWorkOrderOperationStepsGridConfig();
-        this.upperToLowerMap = {};
-        this.mtsnToHtmlMap = {};
-        this.specificInstructionText = "";
-        this.instructionToUpdate = "";
-        if (!this.objectIsEmpty(this.specificInstruction)) {
-            this.workOrder = this.specificInstruction.workOrder;
-            this.getSpecificInstructions(this.specificInstruction, true);
+        this.upperGridData.set([]);
+        this.applyOnce.set(false);
+        this.upperGridConfig.set(this.getWorkOrderGridConfig());
+        this.lowerGridData.set([]);
+        this.lowerGridConfig.set(this.getWorkOrderOperationStepsGridConfig());
+        this.upperToLowerMap.set({});
+        this.mtsnToHtmlMap.set({});
+        this.specificInstructionText.set("");
+        this.instructionToUpdate.set("");
+        const specInst = this.specificInstruction();
+        if (!this.objectIsEmpty(specInst)) {
+            this.workOrder.set(specInst.workOrder);
+            this.getSpecificInstructions(specInst, true);
         }
         this.loadWorkOrder();
         this.setAttachment();
@@ -246,8 +264,8 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
             if (e.data.updated == true) {
                 e.cancel = true;
             }
-            let select = this.upperGridData.filter(r => r.selected == true);
-            let deselect = this.upperGridData.filter(r => r.selected != true);
+            let select = this.upperGridData().filter(r => r.selected == true);
+            let deselect = this.upperGridData().filter(r => r.selected != true);
             if (e.component.getSelectedRowsData().length != select) {
                 e.component.selectRows([select], false);
                 e.component.deselectRows(deselect);
@@ -256,7 +274,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                this.currentWorkOrder = e.data;
+                this.currentWorkOrder.set(e.data);
                 this.loadWorkOrderStepOperations();
             }
         };
@@ -268,22 +286,26 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
     }
 
     loadWorkOrder() {
+        const changeEventData = this.changeEventMassUpdateData();
+        const specificInst = this.specificInstruction();
+        const currentWorkOrder = this.workOrder();
+
         let params : GetWorkOrderOperationStepsForMassUpdateRequestDTO = {};
-        if (this.changeEventMassUpdateData) {
+        if (changeEventData) {
             params = {
                 "businessUnit":             this.userData.businessUnit,
-                "stepOrder":                this.changeEventMassUpdateData.woMaxStepOrder as unknown as string,
-                "stepOrderSub":             this.changeEventMassUpdateData.woMaxStepOrderSub as unknown as string,
-                "planNumber":               this.changeEventMassUpdateData.planNumber,
-                "planRevision":             this.changeEventMassUpdateData.planRevision,
-                "forChangeEventMassUpdate": this.changeEventMassUpdateData != null
+                "stepOrder":                changeEventData.woMaxStepOrder as unknown as string,
+                "stepOrderSub":             changeEventData.woMaxStepOrderSub as unknown as string,
+                "planNumber":               changeEventData.planNumber,
+                "planRevision":             changeEventData.planRevision,
+                "forChangeEventMassUpdate": changeEventData != null
             };
         } else {
             params = {
                 "businessUnit":  this.userData.businessUnit,
-                "stepOrder":     this.specificInstruction.stepOrder ? this.specificInstruction.stepOrder : '0',
-                "stepOrderSub":  this.specificInstruction.stepOrderSub ? this.specificInstruction.stepOrderSub : '0',
-                "operationCode": this.specificInstruction.operationCode,
+                "stepOrder":     specificInst.stepOrder ? specificInst.stepOrder : '0',
+                "stepOrderSub":  specificInst.stepOrderSub ? specificInst.stepOrderSub : '0',
+                "operationCode": specificInst.operationCode,
             };
         }
         return this.angularDataService.getOpenWorkOrdersForWorkInstructionMassUpdate(params).pipe(map(response => response.body))
@@ -291,60 +313,71 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.workOrderList) {
-                    this.upperGridData = [];
-                    if (this.changeEventMassUpdateData) {
+                    const tempUpperGridData: any[] = [];
+                    if (changeEventData) {
                         data.workOrderList.forEach(record => {
                             let row = record;
-                            if (row.workOrder !== this.changeEventMassUpdateData.workOrder && (
+                            if (row.workOrder !== changeEventData.workOrder && (
                                 (row.changeEventParentWorkOrder == null && row.planApprovalStatus == 'APPROVED') ||
-                                (row.changeEventParentWorkOrder == this.changeEventMassUpdateData.workOrder))) {
-                                row.selected = (row.changeEventParentWorkOrder == this.changeEventMassUpdateData.workOrder);
-                                this.upperGridData.push(row);
+                                (row.changeEventParentWorkOrder == changeEventData.workOrder))) {
+                                row.selected = (row.changeEventParentWorkOrder == changeEventData.workOrder);
+                                tempUpperGridData.push(row);
                             }
                         });
                     } else {
                         data.workOrderList.forEach(record => {
-                            if (record.workOrder !== this.workOrder) {
+                            if (record.workOrder !== currentWorkOrder) {
                                 let row = record;
                                 row.selected = false;
                                 row.updated = false;
-                                this.upperGridData.push(row);
+                                tempUpperGridData.push(row);
                             }
                         });
                     }
 
-                    this.upperGridData.sort((a, b) => a.workOrder < b.workOrder ? -1 : 1);
-                    this.lowerGridData = [];
-                    this.upperToLowerMap = {};
+                    tempUpperGridData.sort((a, b) => a.workOrder < b.workOrder ? -1 : 1);
+                    this.upperGridData.set(tempUpperGridData);
+                    this.lowerGridData.set([]);
+                    this.upperToLowerMap.set({});
                 }
             });
     }
 
     loadWorkOrderStepOperations() {
-        if (this.upperToLowerMap[this.currentWorkOrder.workOrder]) {
-            this.lowerGridData = this.upperToLowerMap[this.currentWorkOrder.workOrder];
-        } else {
+        const upperToLower = this.upperToLowerMap();
+        const currentWo = this.currentWorkOrder();
+        const specificInst = this.specificInstruction();
+        const changeEventData = this.changeEventMassUpdateData();
+
+        if (currentWo && upperToLower[currentWo.workOrder]) {
+            this.lowerGridData.set(upperToLower[currentWo.workOrder]);
+        } else if (currentWo) {
             let params : GetWorkOrderOperationStepsForMassUpdateRequestDTO= {
-                "workOrder":                this.currentWorkOrder.workOrder,
-                "stepOrder":                this.specificInstruction.stepOrder,
-                "stepOrderSub":             this.specificInstruction.stepOrderSub,
-                "auditTrailRevision":       this.currentWorkOrder.auditTrailRevision,
-                "operationCode":            this.specificInstruction.operationCode,
+                "workOrder":                currentWo.workOrder,
+                "stepOrder":                specificInst.stepOrder,
+                "stepOrderSub":             specificInst.stepOrderSub,
+                "auditTrailRevision":       currentWo.auditTrailRevision,
+                "operationCode":            specificInst.operationCode,
                 "businessUnit":             this.userData.businessUnit,
-                "forChangeEventMassUpdate": this.changeEventMassUpdateData != null
+                "forChangeEventMassUpdate": changeEventData != null
             };
             this.angularDataService.getWoOpStepRelForWorkInstrcutionMassUpdate(params).pipe(map(response => response.body))
                 .subscribe(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else if (data.workOrderOperationStepList) {
-                        this.lowerGridData = data.workOrderOperationStepList;
-                        this.upperToLowerMap[this.currentWorkOrder.workOrder] = this.lowerGridData;
-                        this.currentStepSn = null;
-                        this.currentStep = {};
+                        this.lowerGridData.set(data.workOrderOperationStepList);
+                        this.upperToLowerMap.update(map => {
+                            if (currentWo) {
+                                map[currentWo.workOrder] = data.workOrderOperationStepList;
+                            }
+                            return map;
+                        });
+                        this.currentStepSn.set(null);
+                        this.currentStep.set({});
                     }
                     setTimeout(() => {
-                        this.specificInstructionText = "";
+                        this.specificInstructionText.set("");
                     }, 0);
                     this.setAttachment();
                 });
@@ -352,10 +385,14 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
     }
 
     refreshDataGrids() {
-        let dataGrid = this.upperGridComponent.getGridInstance();
-        dataGrid.refresh();
-        dataGrid = this.lowerGridComponent.getGridInstance();
-        dataGrid.refresh();
+        const upperGrid = this.upperGridComponent();
+        const lowerGrid = this.lowerGridComponent();
+        if (upperGrid) {
+            upperGrid.getGridInstance().refresh();
+        }
+        if (lowerGrid) {
+            lowerGrid.getGridInstance().refresh();
+        }
     }
 
     getWorkOrderOperationStepsGridConfig() {
@@ -371,8 +408,8 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                this.currentStepSn = e.data.stepSn;
-                this.currentStep = e.data;
+                this.currentStepSn.set(e.data.stepSn);
+                this.currentStep.set(e.data);
                 this.getSpecificInstructions(null, false);
             }
         };
@@ -380,22 +417,27 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
     }
 
     disableStepOrderNotes() {
-        return !this.currentStep || Object.keys(this.currentStep).length == 0;
+        const currentStep = this.currentStep();
+        return !currentStep || Object.keys(currentStep).length == 0;
     }
 
     stepOrderNotes() {
-        if (this.currentStepSn) {
-            this.setStepOrderAttachment(this.currentStep.stepOrderAttachmentGrp, this.currentStep.businessUnit);
-            let stepSn = this.currentStep.stepSn;
-            let mtsn: any = this.currentStep.stepOrderMtsn;
-            let businessUnit = this.currentStep.businessUnit;
+        const currentSn = this.currentStepSn();
+        const currentStep = this.currentStep();
+        const mtsnMap = this.mtsnToHtmlMap();
+
+        if (currentSn) {
+            this.setStepOrderAttachment(currentStep.stepOrderAttachmentGrp, currentStep.businessUnit);
+            let stepSn = currentStep.stepSn;
+            let mtsn: any = currentStep.stepOrderMtsn;
+            let businessUnit = currentStep.businessUnit;
             if (mtsn == 0 || !mtsn) {
                 setTimeout(() => {
-                    this.stepOrderNoteText = "";
+                    this.stepOrderNoteText.set("");
                 }, 0);
-            } else if (this.mtsnToHtmlMap[mtsn]) {
+            } else if (mtsnMap[mtsn]) {
                 setTimeout(() => {
-                    this.stepOrderNoteText = this.mtsnToHtmlMap[mtsn];
+                    this.stepOrderNoteText.set(mtsnMap[mtsn]);
                 }, 0);
             } else {
                 let params = {
@@ -409,10 +451,13 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                         if (data.message) {
                             this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            this.mtsnToHtmlMap[mtsn] = data.memoHtml;
-                            if (this.currentStepSn == stepSn) {
+                            this.mtsnToHtmlMap.update(map => {
+                                map[mtsn] = data.memoHtml;
+                                return map;
+                            });
+                            if (this.currentStepSn() == stepSn) {
                                 setTimeout(() => {
-                                    this.stepOrderNoteText = data.memoHtml;
+                                    this.stepOrderNoteText.set(data.memoHtml);
                                 }, 0);
                             }
                         }
@@ -649,11 +694,15 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
     }
 
     done() {
-        if (this.changeEventMassUpdateData) {
+        const changeEventData = this.changeEventMassUpdateData();
+        const upperGrid = this.upperGridData();
+        const appliedOnce = this.applyOnce();
+
+        if (changeEventData) {
             let selectedRows: any = [];
-            this.upperGridData.forEach(row => {
-                if ((row.selected && row.changeEventParentWorkOrder != this.changeEventMassUpdateData.workOrder) ||
-                    (!row.selected && row.changeEventParentWorkOrder == this.changeEventMassUpdateData.workOrder)) {
+            upperGrid.forEach(row => {
+                if ((row.selected && row.changeEventParentWorkOrder != changeEventData.workOrder) ||
+                    (!row.selected && row.changeEventParentWorkOrder == changeEventData.workOrder)) {
                     selectedRows.push(row);
                 }
             });
@@ -668,7 +717,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
             } else {
                 hideModal('#massUpdateWorkOrderWorkInstruction');
             }
-        } else if (this.applyOnce) {
+        } else if (appliedOnce) {
             hideModal('#massUpdateWorkOrderWorkInstruction');
         } else {
             this.messageDialogBoxService.show(this.getVariMessage('NO_CHANGES_HAVE_BEEN_APPLIED_DO_YOU_WISH_TO_CONTINUE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
@@ -680,35 +729,46 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
     }
 
     selectAll() {
-        this.upperGridData.forEach(row => {
-            if (!row.updated) {
-                row.selected = true;
-            }
+        this.upperGridData.update(data => {
+            data.forEach(row => {
+                if (!row.updated) {
+                    row.selected = true;
+                }
+            });
+            return data;
         });
     }
 
     unSelectAll() {
-        this.upperGridData.forEach(row => {
-            if (!row.updated) {
-                row.selected = false;
-            }
+        this.upperGridData.update(data => {
+            data.forEach(row => {
+                if (!row.updated) {
+                    row.selected = false;
+                }
+            });
+            return data;
         });
     }
 
     applyUpdates(changeEventMassUpdateRows?) {
+        const changeEventData = this.changeEventMassUpdateData();
+        const upperGrid = this.upperGridData();
+        const specificInst = this.specificInstruction();
+        const handleUpdated = this.handleUpdatedWorkOrdersInMassUpdate();
+
         let params : MassUpdateWorkInstructionWorkOrderRequestDTO = {};
         let selectedRows: any = [];
         if (changeEventMassUpdateRows != null) {
             params = {
                 "workOrderList":              changeEventMassUpdateRows,
                 "businessUnit":               this.userData.businessUnit,
-                "changeEventParentWorkOrder": this.changeEventMassUpdateData.workOrder,
+                "changeEventParentWorkOrder": changeEventData?.workOrder,
             };
         } else {
-            selectedRows = this.upperGridData.filter(row => row.selected == true);
+            selectedRows = upperGrid.filter(row => row.selected == true);
             params = {
                 "workOrderList":       selectedRows,
-                "specificInstruction": this.specificInstruction,
+                "specificInstruction": specificInst,
                 "businessUnit":        this.userData.businessUnit
             };
         }
@@ -721,13 +781,13 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                         row.updated = true;
                         row.selected = false;
                     });
-                    this.applyOnce = true;
-                    if (this.handleUpdatedWorkOrdersInMassUpdate) {
-                        this.handleUpdatedWorkOrdersInMassUpdate({
+                    this.applyOnce.set(true);
+                    if (handleUpdated) {
+                        handleUpdated({
                             "updatedWorkOrderList": data.updatedWorkOrderList
                         });
                     }
-                    if (this.changeEventMassUpdateData) {
+                    if (changeEventData) {
                         hideModal('#massUpdateWorkOrderWorkInstruction');
                     }
                 }
@@ -735,15 +795,19 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
     }
 
     allowSelect() {
-        return this.upperGridData && this.upperGridData.length;
+        const upperGrid = this.upperGridData();
+        return upperGrid && upperGrid.length;
     }
 
     allowUpdate() {
-        return this.upperGridData && this.upperGridData.filter(row => row.selected == true).length;
+        const upperGrid = this.upperGridData();
+        return upperGrid && upperGrid.filter(row => row.selected == true).length;
     }
 
     prepareAttachmentSettings() {
-        this.attachmentSettings = {
+        const currentStep = this.currentStep();
+
+        this.attachmentSettings.set({
             "isViewOnly":          true,
             "moduleType":          "SN",
             "canInsertAttachment": false,
@@ -753,29 +817,30 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
             "businessUnit":        this.userData.businessUnit,
             "attachmentGrp":       0,
             "viewingDoc":          false
-        };
-        this.stepOrderAttachmentSettings = {
+        });
+        this.stepOrderAttachmentSettings.set({
             "isViewOnly":          true,
             "moduleType":          "G",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
-            "businessUnit":        (this.currentStep && this.currentStep.businessUnit) ? this.currentStep.businessUnit : "",
-            "attachmentGrp":       (this.currentStep && this.currentStep.stepOrderAttachmentGrp) ? this.currentStep.stepOrderAttachmentGrp: 0,
+            "businessUnit":        (currentStep && currentStep.businessUnit) ? currentStep.businessUnit : "",
+            "attachmentGrp":       (currentStep && currentStep.stepOrderAttachmentGrp) ? currentStep.stepOrderAttachmentGrp: 0,
             "viewingDoc":          false,
-        };
+        });
     }
 
     showFindForm(specificInstruction: any, changeEventMassUpdateData: ChangeEventMassUpdateDTO) {
-        this.specificInstruction = specificInstruction;
-        this.changeEventMassUpdateData = changeEventMassUpdateData;
+        this.specificInstruction.set(specificInstruction);
+        this.changeEventMassUpdateData.set(changeEventMassUpdateData);
         this.initialize();
         showModal('#massUpdateWorkOrderWorkInstruction');
         this.refreshDataGrids();
     }
 
     setSpecInstEditorConfig() {
+        const specInstEditor = this.specInstEditorComponent();
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
@@ -783,10 +848,11 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.specInstEditorComponent, editorConfig);
+        setHtmlConfigToComponent(specInstEditor, editorConfig);
     }
 
     setStepOrderEditorConfig() {
+        const stepOrderEditor = this.stepOrderEditorComponent();
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.onContentReady = (e) => {
@@ -794,7 +860,7 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
             let quillInstane = instance.getQuillInstance();
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.stepOrderEditorComponent, editorConfig);
+        setHtmlConfigToComponent(stepOrderEditor, editorConfig);
     }
 }
 

@@ -17,10 +17,10 @@
                         <tip-grid
                             #upperGrid
                             [gridContainer]="upperGridContainer"
-                            [gridConfig]="upperGridConfig"
-                            [results]="upperGridData"
+                            [gridConfig]="upperGridConfig()"
+                            [results]="upperGridData()"
                             [stateGenericName]="upperGridGenericName"
-                            [gridHelper]="upperGridHelper"
+                            [gridHelper]="upperGridHelper()"
                             [lang]="lang()">
                         </tip-grid> 
                     </div>
@@ -30,10 +30,10 @@
                         <tip-grid
                             #lowerGrid
                             [gridContainer]="lowerGridContainer"
-                            [gridConfig]="lowerGridConfig"
-                            [results]="lowerGridData"
+                            [gridConfig]="lowerGridConfig()"
+                            [results]="lowerGridData()"
                             [stateGenericName]="lowerGridGenericName"
-                            [gridHelper]="lowerGridHelper"
+                            [gridHelper]="lowerGridHelper()"
                             [lang]="lang()">
                         </tip-grid> 
                     </div>

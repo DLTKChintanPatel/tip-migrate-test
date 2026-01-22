@@ -1,7 +1,7 @@
 
 'use strict';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
-import { Component} from "@angular/core";
+import { Component, signal, computed, effect, viewChild, WritableSignal, ChangeDetectionStrategy } from "@angular/core";
 import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import { WorkInstructionDomain } from "../workInstruction.domain";
@@ -15,6 +15,7 @@ import { CommonModule } from '@angular/common';
     selector: 'work-order-approval',
     templateUrl: './workOrderApproval.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GenericApprovalComponent
@@ -22,18 +23,19 @@ import { CommonModule } from '@angular/common';
 })
 export class WorkOrderApprovalComponent extends WorkInstructionCommonController  {
 
-    gridIsViewOnly: boolean;
-    thisContext: any;
-    
+    // Phase 2: Property to Signal Conversion
+    gridIsViewOnly = signal<boolean>(true);
+    thisContext = signal<any>(this);
+
     constructor(public domain: WorkInstructionDomain, tipSharedService: TipSharedService, protected router: Router) {
         super('workOrderApproval', domain, tipSharedService, router);
 
-        this.gridIsViewOnly = true;
+        this.gridIsViewOnly.set(true);
 
         if (this.domain.accessType == 'E') {
-            this.gridIsViewOnly = false;
+            this.gridIsViewOnly.set(false);
         }
-        this.thisContext = this;
+        this.thisContext.set(this);
 
         this.subscribeToEventQueueService(this.domain, "WO_RECORD_CHANGED", () => {
             this.navigateWithReload(this.tipSharedService.navigationService.getCurrentState().url, {});

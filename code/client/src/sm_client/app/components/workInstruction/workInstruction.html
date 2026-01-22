@@ -30,7 +30,9 @@
                         <div [hidden]="domain.workInstructions.queryType != 'routing'" class="input-group add-on" style="width: 100%;">
                             <input id='workInstruction2' type="text" class="form-control input" [disabled]="domain.workInstructions.queryType != 'routing'" list="routeCodeMRUList" [(ngModel)]="domain.workInstructions.header.routeCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().ROUTE_CODE, 'Route_Code', 'a858c3672e37e0922d9fa5fcafab73360aebb26fcda19045b4e5d1a732721bba:1')"/>
                             <datalist id="routeCodeMRUList">
-                                <option *ngFor="let routeCodeMRUData of routeCodeMRUValues" value="{{routeCodeMRUData}}"></option>
+                                @for (routeCodeMRUData of routeCodeMRUValues(); track routeCodeMRUData) {
+                                    <option [value]="routeCodeMRUData">{{routeCodeMRUData}}</option>
+                                }
                             </datalist>
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" (click)="openRouteCodeFindForm()">
                                 <i class="fa fa-ellipsis-v" ></i>
@@ -42,7 +44,9 @@
                         <div class="input-group add-on" style="width: 100%;">
                             <input id='workInstruction3' type="text" class="form-control input" [disabled]="domain.workInstructions.queryType != 'routing'" list="partNumberMRUList" [(ngModel)]="domain.workInstructions.header.partNumber" (blur)="headerPartNumberChanged()" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', 'a858c3672e37e0922d9fa5fcafab73360aebb26fcda19045b4e5d1a732721bba:2')"/>
                             <datalist id="partNumberMRUList">
-                                <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                @for (partNumberMRUData of partNumberMRUValues(); track partNumberMRUData) {
+                                    <option [value]="partNumberMRUData">{{partNumberMRUData}}</option>
+                                }
                             </datalist>
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" (click)="openPartNumberFindForm()">
                                 <i class="fa fa-ellipsis-v" ></i>
@@ -60,9 +64,11 @@
                                 <div class="col-sm-6 has-feedback">
                                     <label >{{lang().STEP_ORDER}}</label>
                                     <input type="text" validate-number class="form-control input" id="holdStepOrder" [disabled]="true" [(ngModel)]="domain.workInstructions.header.holdStepOrder"/>
-                                    <span class="form-control-feedback" *ngIf="isHoldStepEditable()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" (click)="openStepOrderFindForm()">
-                                        <i class="fa fa-ellipsis-v" ></i>
-                                    </span>
+                                    @if (isHoldStepEditable()) {
+                                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" (click)="openStepOrderFindForm()">
+                                            <i class="fa fa-ellipsis-v" ></i>
+                                        </span>
+                                    }
                                 </div>
                                 <div class="col-sm-6">
                                     <label >{{lang().SUB_STEP_ORDER}}</label>
@@ -106,29 +112,34 @@
                                     <button id='workInstructionButton5' class="btn btn-primary" type="button" [disabled]="!massUpdateAllowed()" title="{{lang().MASS_UPDATE}}" (click)="massUpdate()">
                                         {{lang().MASS_UPDATE}}
                                     </button>
-                                    <button id='workInstructionButton6' class="btn btn-primary" [disabled]="changeEventDisabled()" 
-                                        *ngIf="domain.workInstructions.queryType != 'routing' && domain.workInstructions.selectedWo" (click)="changeEvent()">
-                                        {{lang().CHANGE_EVENT}}
-                                    </button>
-                                    <button id='workInstructionButton7' class="btn btn-md btn-primary ng-binding" [disabled]="cancelChangeEventDisabled()"
-                                        *ngIf="domain.workInstructions.queryType != 'routing' && domain.workInstructions.selectedWo" (mousedown)="cancelChangeEvent()"
-                                        attr.title="{{lang().CANCEL_CHANGE_EVENT}}">
-                                        {{lang().CANCEL_CHANGE_EVENT}}
-                                    </button>
-                                    <button id='workInstructionButton8' class="btn btn-primary" [disabled]="changeReportEnabled()" (click)="changeReport()"
-                                        *ngIf="domain.workInstructions.queryType != 'routing' && domain.workInstructions.selectedWo">
-                                        {{lang().CHANGE_REPORT}}
-                                    </button>
-                                    <button id='workInstructionSaveButton' class="btn btn-primary" [disabled]="isCommentsSaveCancelButtonDisabled()" 
-                                        *ngIf="domain.workInstructions.queryType != 'routing'"
-                                        (click)="saveChangeComments()" type="button" title="{{lang().SAVE}}">
-                                        {{lang().SAVE}}
-                                    </button>
-                                    <button id='workInstructionCancelButton' class="btn btn-primary" [disabled]="isCommentsSaveCancelButtonDisabled()" 
-                                        *ngIf="domain.workInstructions.queryType != 'routing'"
-                                        (click)="cancelChangeComments()" type="button" title="{{lang().CANCEL}}">
-                                        {{lang().CANCEL}}
-                                    </button>
+                                    @if (domain.workInstructions.queryType != 'routing' && domain.workInstructions.selectedWo) {
+                                        <button id='workInstructionButton6' class="btn btn-primary" [disabled]="changeEventDisabled()" (click)="changeEvent()">
+                                            {{lang().CHANGE_EVENT}}
+                                        </button>
+                                    }
+                                    @if (domain.workInstructions.queryType != 'routing' && domain.workInstructions.selectedWo) {
+                                        <button id='workInstructionButton7' class="btn btn-md btn-primary ng-binding" [disabled]="cancelChangeEventDisabled()"
+                                            (mousedown)="cancelChangeEvent()" attr.title="{{lang().CANCEL_CHANGE_EVENT}}">
+                                            {{lang().CANCEL_CHANGE_EVENT}}
+                                        </button>
+                                    }
+                                    @if (domain.workInstructions.queryType != 'routing' && domain.workInstructions.selectedWo) {
+                                        <button id='workInstructionButton8' class="btn btn-primary" [disabled]="changeReportEnabled()" (click)="changeReport()">
+                                            {{lang().CHANGE_REPORT}}
+                                        </button>
+                                    }
+                                    @if (domain.workInstructions.queryType != 'routing') {
+                                        <button id='workInstructionSaveButton' class="btn btn-primary" [disabled]="isCommentsSaveCancelButtonDisabled()"
+                                            (click)="saveChangeComments()" type="button" title="{{lang().SAVE}}">
+                                            {{lang().SAVE}}
+                                        </button>
+                                    }
+                                    @if (domain.workInstructions.queryType != 'routing') {
+                                        <button id='workInstructionCancelButton' class="btn btn-primary" [disabled]="isCommentsSaveCancelButtonDisabled()"
+                                            (click)="cancelChangeComments()" type="button" title="{{lang().CANCEL}}">
+                                            {{lang().CANCEL}}
+                                        </button>
+                                    }
                                 </div>
                             </div>
                         </div>
@@ -163,7 +174,9 @@
                         <label>{{lang().PLANNING_APPROVAL_TYPE}}</label>
                         <span>
                             <select [(ngModel)]="domain.planningApprovalType" (change)="planApprovalTypeChanged()" (blur)="planApprovalTypeSave()"  [disabled]="planApprovalTypeDisabled()" class="form-control input" id="approvalTypeList">
-                                <option *ngFor="let approvalType of planApprovalTypes">{{approvalType}}</option>
+                                @for (approvalType of planApprovalTypes(); track approvalType) {
+                                    <option>{{approvalType}}</option>
+                                }
                             </select>
                         </span>
                     </div> 
@@ -264,7 +277,9 @@
                     <label>{{lang().PLEASE_SELECT_A_PLANNING_APPROVAL_TYPE}}</label>
                     <span>
                         <select [(ngModel)]="domain.planningApprovalTypeForChangeEvent" class="form-control input" id="planApprovalTypeChangedList">
-                            <option *ngFor="let approvalType of planApprovalTypes">{{approvalType}}</option>
+                            @for (approvalType of planApprovalTypes(); track approvalType) {
+                                <option>{{approvalType}}</option>
+                            }
                         </select>
                     </span>
                 </div> 
@@ -287,7 +302,9 @@
                         {{lang().CHANGE_EVENT_NUMBER}}
                     </div>
                     <div class="col-md-2">
-                        <select [(ngModel)]="changeEventReportNum"  class="form-control input" id="changeEventSelect" *ngFor="let num of changeEventReportNumList"></select>
+                        @for (num of changeEventReportNumList; track num) {
+                            <select [(ngModel)]="changeEventReportNum"  class="form-control input" id="changeEventSelect"></select>
+                        }
                     </div>
                 </div>
             </div>
@@ -331,7 +348,9 @@
                                     <label >{{lang().PART_NUMBER}}</label>
                                     <input id='workInstruction8' type="text" list="partNumberMRUList" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.workInstructions.selectedWo.partNumber" [readonly]="true" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', 'a858c3672e37e0922d9fa5fcafab73360aebb26fcda19045b4e5d1a732721bba:5')"/>
                                     <datalist id="partNumberMRUList">
-                                        <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                        @for (partNumberMRUData of partNumberMRUValues(); track partNumberMRUData) {
+                                            <option [value]="partNumberMRUData">{{partNumberMRUData}}</option>
+                                        }
                                     </datalist>
                                 </div>
                             </div>
@@ -350,7 +369,9 @@
                                     <label >{{lang().WORK_ORDER}}</label>
                                     <input id='workInstruction10' type="text" list="workOrderMRUList" maxlength="20" class="form-control input-sm" [(ngModel)]="domain.workInstructions.selectedWo.workOrder" [readonly]="true" (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', 'a858c3672e37e0922d9fa5fcafab73360aebb26fcda19045b4e5d1a732721bba:7')"/>
                                     <datalist id="workOrderMRUList">
-                                        <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}"></option>
+                                        @for (mruData of workOrderMRUValues(); track mruData) {
+                                            <option [value]="mruData">{{mruData}}</option>
+                                        }
                                     </datalist>
                                 </div>
                             </div>
