@@ -54,6 +54,9 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
     // Phase 2.5: Add refreshDataSource signal for DevExtreme OnPush compatibility
     refreshDataSource = signal<number>(0);
 
+    // Phase 2.6: Warning message signal for OnPush change detection
+    warningMessage = signal<string>('');
+
     // Phase 3: ViewChild to viewChild() signal migration
     woListGridComponent = viewChild<GridComponent>("woListGrid");
     routeListGridComponent = viewChild<GridComponent>("routeListGrid");
@@ -708,7 +711,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
         };
         this.angularDataService.getPartNumberList( params ).subscribe( data =>{
             if ( data.message ) {
-                this.warningMessage = data.message;
+                this.warningMessage.set(data.message);
                 showModal( '#generalWorkInstructionListWarningModal' );
                 deferred.reject();
             } else {
@@ -721,7 +724,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
                     this.domain.workInstructions.header.partNumber = lodash.cloneDeep(this.domain.workInstructions.selectedRouting.partNumber);
                 } else {
                     // if(this.domain.workInstructions.selectedRouting.partNumber == null || this.domain.workInstructions.selectedRouting.partNumber == "N/A"){
-                    this.warningMessage = this.lang().NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST;
+                    this.warningMessage.set(this.lang().NO_PART_NUMBER_ON_RECORD_FOR_SPEC_INST);
                     showModal('#generalWorkInstructionListWarningModal');
                     // }
                 }

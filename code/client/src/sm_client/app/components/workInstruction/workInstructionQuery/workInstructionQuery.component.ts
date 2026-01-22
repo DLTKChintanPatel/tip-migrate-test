@@ -88,6 +88,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     findFormParams = signal<any>(null);
 
     refreshDataSource = signal<number>(0);
+    warningMessage = signal<string>('');
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
     workOrderFindFormRef = viewChild<WorkOrderFindFormComponent>(WorkOrderFindFormComponent);
@@ -300,7 +301,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
                 // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                     this.domain.workInstructions.disallowApprove = true;
-                    this.warningMessage = data.message;
+                    this.warningMessage.set(this.getVariMessage(data.message));
                     showModal('#generalWorkInstructionQueryWarningModal');
                 } else {
                     this.domain.workInstructions.routingList = data.routeList;
@@ -436,7 +437,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
             // TODO: Fix hlog usage - $log.info( "getWOQueryResult: ", data );
             if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.domain.workInstructions.disallowApprove = true;
-                this.warningMessage = this.getVariMessage( data.message );
+                this.warningMessage.set(this.getVariMessage( data.message ));
                 showModal( '#generalWorkInstructionQueryWarningModal' );
             } else {
                 this.domain.workInstructions.workOrderList = data.workOrderQueryResult;
@@ -679,7 +680,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         };
         this.angularDataService.getFracasIdentifierList(params).pipe(map(response => response.body)).subscribe(data =>{
             if (data.message) {
-                this.warningMessage = data.message;
+                this.warningMessage.set(data.message);
                 showModal("#generalWorkInstructionQueryWarningModal");
             } else {
                 this.fracasIdentifierList.set(data.fracasIdentifierStringList);
@@ -693,7 +694,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         };
         this.angularDataService.findWarehouseListFindForm(params).subscribe(data => {
             if (data.message) {
-                this.warningMessage = data.message;
+                this.warningMessage.set(data.message);
                 showModal("#generalWorkInstructionQueryWarningModal");
             } else {
                 this.gWarehouseList.set(data.warehouseNameList);
