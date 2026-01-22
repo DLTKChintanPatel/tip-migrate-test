@@ -326,13 +326,16 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     }
 
     setHeader () {
-        // this.domain.workInstructions.header = {};
         switch ( this.domain.workInstructions.queryType ) {
             case "routing":
                 if ( this.domain.workInstructions.selectedRouting ) {
                     this.domain.workInstructions.header.routeCode = lodash.cloneDeep(this.domain.workInstructions.selectedRouting.routeCode);
-                    this.domain.workInstructions.header.partRevision = lodash.cloneDeep(this.domain.workInstructions.selectedRouting.partRevision);
-                    this.domain.workInstructions.header.partNumber = lodash.cloneDeep(this.domain.workInstructions.selectedRouting.partNumber);
+                    if (this.domain.workInstructions.selectedRouting.partRevision != null) {
+                        this.domain.workInstructions.header.partRevision = lodash.cloneDeep(this.domain.workInstructions.selectedRouting.partRevision);
+                    }
+                    if (this.domain.workInstructions.selectedRouting.partNumber != null) {
+                        this.domain.workInstructions.header.partNumber = lodash.cloneDeep(this.domain.workInstructions.selectedRouting.partNumber);
+                    }
                     this.domain.workInstructions.header.routingNumber = lodash.cloneDeep(this.domain.workInstructions.selectedRouting.routeNumber);
                     this.domain.workInstructions.header.routingSequenceId = lodash.cloneDeep(this.domain.workInstructions.selectedRouting.routingSequenceId);
                 }
@@ -392,17 +395,34 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     routeCodeFindFormGridClickOK ( row ) {
         hideModal( "#routeCodeQuery" );
-        if ( row ) {
-            this.domain.workInstructions.selectedRouting.routeCode = row.routeCode;
+        if ( row && row.length > 0 ) {
+            this.domain.queryData.routeCode = row[0].routeCode;
+            this.domain.workInstructions.selectedRouting = null;
+            this.domain.workInstructions.routingList = null;
+            this.domain.workInstructions.selectedRoutingIndex = null;
+            this.domain.routeListGridData = [];
+            this.domain.workInstructions.header = {
+                routeCode: row[0].routeCode,
+                workOrder: null,
+                partNumber: null,
+                partRevision: null,
+                routingSequenceId: null,
+                routingNumber: null
+            };
             this.setHeader();
+            this.domain.dispatchEvent('ROUTE_CODE_SELECTED_FROM_FIND_FORM');
         }
     }
 
     partNumberFindFormGridClickOK ( rows ) {
         hideModal( '#partNumberQuery' );
         if ( rows && rows.length > 0 ) {
-            this.domain.workInstructions.selectedRouting.partNumber = rows[0].partNumber;
-            this.domain.workInstructions.selectedRouting.partRevision = rows[0].partRevision;
+            // Set to dataObject so it shows in the UI input field (for work order)
+            this.domain.dataObject.mdPartNumber = rows[0].partNumber;
+            this.domain.dataObject.mdPartRevision = rows[0].partRevision;
+            // Set to header so it's used in the refresh call
+            this.domain.workInstructions.header.partNumber = rows[0].partNumber;
+            this.domain.workInstructions.header.partRevision = rows[0].partRevision;
             this.setHeader();
         }
     }
@@ -428,6 +448,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             "routeNumber":       lodash.cloneDeep( this.domain.workInstructions.header.routingNumber ),
             "businessUnit": ''
         };
+
         this.queryData.set([]);
         this.dataObject.set({});
 
@@ -445,7 +466,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         }
         header.businessUnit = this.userData.businessUnit;
         if (type == "routing") {
-            let getRoutingStepRelationPromise = this.getRoutingStepRelation(this.domain.workInstructions.selectedRouting);
+            let routingData = this.domain.workInstructions.selectedRouting || header;
+            let getRoutingStepRelationPromise = this.getRoutingStepRelation(routingData);
             Promise.all([ getRoutingStepRelationPromise ]).then(() => {
                 this.navigateToSpecificInstructionTab();
             });

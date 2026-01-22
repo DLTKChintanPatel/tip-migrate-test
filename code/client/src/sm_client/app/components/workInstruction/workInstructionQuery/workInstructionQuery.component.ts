@@ -170,6 +170,10 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         effect(() => { const comp = this.skillLevelFindFormRef(); if (comp) this.skillLevelFindForm.componentSetter(comp); });
         effect(() => { const comp = this.workOrderTypeFindFormRef(); if (comp) this.workOrderTypeFindForm.componentSetter(comp); });
         effect(() => { const comp = this.infoDrillDownRef(); if (comp) this.infoDrillDown.componentSetter(comp); });
+
+        this.subscribeToEventQueueService(this.workInstructionDomain, 'ROUTE_CODE_SELECTED_FROM_FIND_FORM', () => {
+            this.queryRouting();
+        });
     }
 
     ngOnInit(): void {
@@ -263,8 +267,13 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         if (this.domain.queryData.workCenter) {
             this.angularDataService.addMRUEntry('workCenterMRU', this.domain.queryData.workCenter);
         }
+        // Preserve the existing header ONLY if it has a route code (set from route code find form)
+        // Don't preserve if user is doing a manual query with dataObject criteria
+        let existingHeader = this.domain.workInstructions.header;
+        let preserveHeader = existingHeader && existingHeader.routeCode && this.domain.queryData.routeCode === existingHeader.routeCode;
+
         this.domain.workInstructions = {
-            header: {},
+            header: preserveHeader ? lodash.cloneDeep(existingHeader) : {},
             selectedWo:{},
         };
         this.domain.workInstructions.queryType = "routing";
@@ -305,8 +314,19 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
                     showModal('#generalWorkInstructionQueryWarningModal');
                 } else {
                     this.domain.workInstructions.routingList = data.routeList;
+                    this.domain.routeListGridData = data.routeList || [];
                     if (!this.domain.workInstructions.routingList || (this.domain.workInstructions.routingList && this.domain.workInstructions.routingList.length == 0)) {
                         this.domain.workInstructions.disallowApprove = true;
+                    }
+                    if (!this.domain.workInstructions.header || !this.domain.workInstructions.header.routeCode) {
+                        this.domain.workInstructions.header = {
+                            routeCode: this.domain.queryData.routeCode || null,
+                            partNumber: null,
+                            partRevision: null,
+                            workOrder: null,
+                            routingSequenceId: null,
+                            routingNumber: null
+                        };
                     }
                     this.navigateToListTab();
                 }
@@ -408,8 +428,13 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     }
 
     queryApply() {
+        // Preserve the existing header ONLY if it has a work order (set from work order find form)
+        // Don't preserve if user is doing a manual query with dataObject criteria
+        let existingHeader = this.domain.workInstructions.header;
+        let preserveHeader = existingHeader && existingHeader.workOrder && this.domain.dataObject.mdWorkOrder === existingHeader.workOrder;
+
         this.domain.workInstructions = {
-            header: {},
+            header: preserveHeader ? lodash.cloneDeep(existingHeader) : {},
             selectedWo:{},
         };
         this.domain.workInstructions.queryType = "workOrder";
@@ -441,8 +466,19 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
                 showModal( '#generalWorkInstructionQueryWarningModal' );
             } else {
                 this.domain.workInstructions.workOrderList = data.workOrderQueryResult;
+                this.domain.woListGridData = data.workOrderQueryResult || [];
                 if (!this.domain.workInstructions.workOrderList || (this.domain.workInstructions.workOrderList && this.domain.workInstructions.workOrderList.length == 0)) {
                     this.domain.workInstructions.disallowApprove = true;
+                }
+                if (!this.domain.workInstructions.header || !this.domain.workInstructions.header.workOrder) {
+                    this.domain.workInstructions.header = {
+                        workOrder: this.domain.dataObject.mdWorkOrder || null,
+                        partNumber: this.domain.dataObject.mdPartNumber || null,
+                        partRevision: this.domain.dataObject.mdPartRevision || null,
+                        routeCode: null,
+                        routingSequenceId: null,
+                        routingNumber: null
+                    };
                 }
                 this.navigateToListTab();
             }
