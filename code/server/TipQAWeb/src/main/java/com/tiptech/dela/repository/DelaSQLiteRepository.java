@@ -134,7 +134,7 @@ public class DelaSQLiteRepository {
             // Create documents metadata table
             jdbcTemplate.execute(
                 "CREATE TABLE IF NOT EXISTS dela_documents (" +
-                "  dmsn TEXT PRIMARY KEY," +
+                "  dmsn TEXT NOT NULL," +
                 "  business_unit TEXT NOT NULL," +
                 "  dept_number TEXT," +
                 "  dm_status TEXT," +
@@ -150,6 +150,7 @@ public class DelaSQLiteRepository {
                 "  last_modified TIMESTAMP," +
                 "  indexing_status TEXT DEFAULT 'pending'," +
                 "  indexing_error TEXT," +
+                "  PRIMARY KEY (dmsn, business_unit)," +
                 "  CONSTRAINT valid_status CHECK (dm_status IN ('R', 'A', 'D', 'V'))" +
                 ")"
             );
