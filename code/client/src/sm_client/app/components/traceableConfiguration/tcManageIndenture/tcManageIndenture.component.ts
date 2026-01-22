@@ -195,7 +195,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
 
     clickOk(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            this.domain.showEventIntervalSegments = false;
+            this.domain.showEventIntervalSegments.set(false);
             this.navigate(['/app/traceableconfiguration/tcdetail']);
         });
     }
@@ -254,7 +254,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
 
     getTreeListGridConfig(): TipTreeListConfig<TcIndentureGridDTO> {
         let gridConfig: TipTreeListConfig<TcIndentureGridDTO> = TipTreeListComponent.getTreeListDefaultConfig();
-        gridConfig.columns = this.tcManageIndentureService.getIndentureGridColumns(this.lang(), this.domain.showEventIntervalSegments, this.hasNonconformanceRows());
+        gridConfig.columns = this.tcManageIndentureService.getIndentureGridColumns(this.lang(), this.domain.showEventIntervalSegments(), this.hasNonconformanceRows());
         gridConfig.height = 550;
         gridConfig.columnChooser = {
             "enabled":        true,

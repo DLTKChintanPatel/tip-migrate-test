@@ -3350,7 +3350,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
     }
 
     checkClockOnAndPriorOperations() {
-        let failedOpCodeList = priorStepOrdersIncomplete(this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData);
+        let failedOpCodeList = priorStepOrdersIncomplete(this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData());
         if (failedOpCodeList) {
             this.priorOpNotCompletedMsg = this.getVariMessage("WARN_COMPLETE_PRIOR_OPERATION_SIMPLE");
             this.failedOpCodeList =  failedOpCodeList;

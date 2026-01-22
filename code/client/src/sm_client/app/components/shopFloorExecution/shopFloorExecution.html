@@ -447,7 +447,7 @@
                         </div>
                         <div class="col-sm-3">
                             <input type="text" id="loginIdInput" [(ngModel)]="supervisorLoginId" class="form-control" name="none" autocomplete="off" (focus)="helpModalListener(lang().LOGIN_ID, 'Login_ID', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:6')">
-                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(supervisorLoginId, lang().LOGIN_ID, 'ASSIGNTO')"><i class="glyphicon glyphicon-info-sign"></i></span>
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(supervisorLoginId(), lang().LOGIN_ID, 'ASSIGNTO')"><i class="glyphicon glyphicon-info-sign"></i></span>
                         </div>
                         <div class="col-sm-2">
                             <label >{{ lang().PASSWORD }}</label>
@@ -502,7 +502,7 @@
                         </div>
                         <div class="col-sm-3">
                             <input type="text" id="loginIdInput" [(ngModel)]="supervisorLoginId" class="form-control" name="none" autocomplete="off" (focus)="helpModalListener(lang().LOGIN_ID, 'Login_ID', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:6')">
-                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(supervisorLoginId, lang().LOGIN_ID, 'ASSIGNTO')"><i class="glyphicon glyphicon-info-sign"></i></span>
+                            <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(supervisorLoginId(), lang().LOGIN_ID, 'ASSIGNTO')"><i class="glyphicon glyphicon-info-sign"></i></span>
                         </div>
                         <div class="col-sm-2">
                             <label >{{ lang().PASSWORD }}</label>
@@ -2710,7 +2710,7 @@
                                     <label (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:34')" >{{lang().PART_NUMBER}}</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    {{currentLowerRecord?.llPartNumber}}
+                                    {{currentLowerRecord()?.llPartNumber}}
                                 </div>
                             </div>
                             <div class="row" style="margin-top:5px;">
@@ -2718,7 +2718,7 @@
                                     <label>{{lang().PART_DESCRIPTION}}</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    {{currentLowerRecord?.partDesc}}
+                                    {{currentLowerRecord()?.partDesc}}
                                 </div>
                             </div>
                             <div class="row" style="margin-top:5px;">
@@ -2733,7 +2733,7 @@
                                     </select>
                                 </div>
                             </div>
-                            @if (currentLowerRecord?.traceByInventoryItemNumber == 'T') {
+                            @if (currentLowerRecord()?.traceByInventoryItemNumber == 'T') {
                                 <div class="row">
                                     <div class="col-sm-4 text-right">
                                         <label>{{lang().INVENTORY_ITEM_NUMBER}}</label>
@@ -2769,7 +2769,7 @@
                                     {{lowerItemMaster?.unitOfMeasure}}
                                 </div>
                             </div>
-                            @if (currentLowerRecord?.traceByInventoryItemNumber == 'T') {
+                            @if (currentLowerRecord()?.traceByInventoryItemNumber == 'T') {
                                 <div class="row">
                                     <div class="col-sm-4 text-right">
                                         <label>{{lang().REMAINING_CONTAINER_QTY}}</label>
@@ -2802,7 +2802,7 @@
                                     <label [hidden]="hideAvailableQuantity">{{lang().TOTAL_QTY_AVAILABLE}}</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='shopFloorExecution56' type="number" class="form-control no-spin" [hidden]="hideAvailableQuantity" [value]="removeTrailingZeros(currentLowerRecord?.availableQuantity)" readonly/>
+                                    <input id='shopFloorExecution56' type="number" class="form-control no-spin" [hidden]="hideAvailableQuantity" [value]="removeTrailingZeros(currentLowerRecord()?.availableQuantity)" readonly/>
                                 </div>
                             </div>
                         </div>
@@ -2883,7 +2883,7 @@
                         <div class="col-md-12" style="white-space:pre-line;">
                             <label>{{lang().REASON_CODE}}</label>
                             <select id='shopFloorExecutionDropdown4' [(ngModel)]="selectedReasonCode" class="form-control">
-                                @for (temp of reasonCodeList; track temp.reasonCode) {
+                                @for (temp of reasonCodeList(); track temp.reasonCode) {
                                     <option [value]="temp.reasonCode">{{temp.reasonCode}}</option>
                                 }
                             </select>
@@ -3857,7 +3857,7 @@
                                     [lang]="lang()"
                                     [(settings)]="instructionAttachSettings"
                                 ></tip-attachment-bar>
-                                @for (item of instructionImage; track item) {
+                                @for (item of instructionImage(); track item) {
                                     <div>
                                         <tip-zoom-zoom-image [fieldname]="item.critAttachPk" [visableimage]="item.attachment" [lang]="lang()"></tip-zoom-zoom-image>
                                     </div>

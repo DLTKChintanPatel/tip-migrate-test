@@ -25,10 +25,8 @@ export class TraceableConfiguration extends TraceableConfigurationCommonControll
 
     partNumberMRUValues: any;
     clockStatePromise: any;
-    
+
     processReport: any;
-    disableLimitInput: boolean;
-    disableDeviceHistoryReportOpt: boolean;
     tcTabUrlMap: Map<string, string>;
 
     tipDownloadFileComponent = viewChild<TipDownloadFileComponent>(TipDownloadFileComponent);
@@ -48,11 +46,11 @@ export class TraceableConfiguration extends TraceableConfigurationCommonControll
         //     showFirstPane("ShopFloorSplitter");
         // }
 
-        this.domain.isShopFloorTc = ( this.tipSharedService.stateInfoService.getCurrentState().includes( 'shopfloorexecution' ) );
-        this.updateTcTabUrls(this.domain.isShopFloorTc);
+        this.domain.isShopFloorTc.set( this.tipSharedService.stateInfoService.getCurrentState().includes( 'shopfloorexecution' ) );
+        this.updateTcTabUrls(this.domain.isShopFloorTc());
         this.imSetup = null;
 
-        this.domain.reportTypeList = [];
+        this.domain.reportTypeList.set([]);
         this.findFormLoaded = {};
         this.getReportTypeList();
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");

@@ -93,7 +93,7 @@
         }
         @if (!massDataEntry && !isFromUIConfig) {
         <ul class="breadcrumb col-md-12 col-sm-12 col-xs-12">
-            @for (item of domain.partList; track item) {
+            @for (item of domain.partList(); track item) {
             <li><a (click)="onGetPart(item)">PN : {{item.partNo}} &nbsp;&nbsp;&nbsp;&nbsp; Desc : {{item.partDesc}}</a></li>
             }
         </ul>
@@ -1216,7 +1216,7 @@
                             </div>
                             <div class="col-sm-6">
                                 <select id='tcDetailDropdown1' [disabled]="reportTypeDisable" class="form-control" [(ngModel)]="processReport.reportSetupType">
-                                    @for (x of domain.reportTypeList; track x) {
+                                    @for (x of domain.reportTypeList(); track x) {
                                     <option value="{{x}}">{{x}}</option>
                                     }
                                 </select>

@@ -1,4 +1,4 @@
-import { Injectable, QueryList } from "@angular/core";
+import { Injectable, QueryList, signal } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
@@ -122,7 +122,11 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     sfePwAdmin: SfePwadmin;
     sfeInstructionData: any;
     sfeOperationNotesData: any;
-    originalOperationGridData: ShopFloorWorkOrderStep[];
+
+    // Arrays used in templates - converted to signals
+    originalOperationGridData = signal<ShopFloorWorkOrderStep[]>([]);
+    tcLowerLevelList = signal<TcLowerLevel[]>([]);
+
     opGridResults: ShopFloorWorkOrderStep[];
     opGridController: string;
     sfeOperationsListGenericName: string;
@@ -136,7 +140,9 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     quickQueryEntry: boolean;
     opGridContainer: string;
     travelerReportGridConfig: TipGridConfig<ShopFloorWorkOrderStep>;
-    sfeOperationsgridCanEdit: boolean;
+
+    // UI state - converted to signals
+    sfeOperationsgridCanEdit = signal<boolean>(false);
     sfeOperationsGenericName: string;
     travelerReportSelectedSteps: any[];
     revisionChangeWarningData: any;
@@ -169,7 +175,13 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     sfeGroupManagementWoGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     sfeSerialListingForGroupCreationGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     sfeSerialListingForGroupCreationGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    sfeViewOnly: boolean;
+
+    // UI state - converted to signals
+    sfeViewOnly = signal<boolean>(false);
+    batchLockedByOther = signal<boolean>(false);
+    customElementsUpdated = signal<boolean>(false);
+    workOrderSerializable = signal<boolean>(false);
+
     witness: {loginId: string};
     disableReverseFunction: boolean;
     showCurrentStepOrderOnlySelected: boolean;
@@ -186,10 +198,12 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     currentGroupManagementModalState: string;
     batchRecordLockStatusMessage: string;
     selectedWoRows: any;
-    currentSelectedBatch: SfeBatchRecords = {};
+
+    // UI binding object - converted to signal
+    currentSelectedBatch = signal<SfeBatchRecords>({});
+
     readonlyOpSteps: boolean;
     readonlyGroupOpStep: boolean;
-    batchLockedByOther: boolean;
     customDataCaptureView: TipQaUiElement[];
     customDataCaptureInstView: TipQaUiElement[];
     clockMode: string;
@@ -203,7 +217,6 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     clockOnDisable: boolean;
     viewTimeDisabled: boolean;
     serialNumbersDisabled: boolean;
-    customElementsUpdated: boolean;
     selectedWoHasLessSerialThanOrderQty: boolean;
     isBatchRecordEdited: boolean;
     headerWorkOrder: string;
@@ -225,7 +238,6 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     orderQty: number;
     sfeOperationQuickGridData: ShopFloorWorkOrderStep[];
     timeLapsePrevCheck: string;
-    workOrderSerializable: boolean;
     preventCompletionInGroup: boolean;
     clockOnValidationPerformedForThisOpStep: boolean;
     groupManagementCompletionStatusAndMsg: GroupManagementCompletionStatus[];
@@ -416,7 +428,6 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     workCenterFindFormComponent = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
     projectFindFormComponent = new LazyLoadedChildHelper<ProjectFindFormComponent>();
 
-    tcLowerLevelList: TcLowerLevel[];
     tcLowerLevelListCopy: TcLowerLevel[];
     firstPaneSize: number;
     secondPaneSize: number;
@@ -490,7 +501,7 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
         this.sfePwAdmin = {};
         this.sfeInstructionData = null;
         this.sfeOperationNotesData = null;
-        this.originalOperationGridData = [];
+        this.originalOperationGridData.set([]);
         this.currentOperationInfo = {};
         this.opGridController = 'sfeOperationsGridContainer';
         this.opGridResults = [];
@@ -507,7 +518,12 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
         this.quickQueryEntry = false;
         this.opGridContainer;
         this.travelerReportGridConfig;
-        this.sfeOperationsgridCanEdit = false;
+        this.sfeOperationsgridCanEdit.set(false);
+        this.sfeViewOnly.set(false);
+        this.batchLockedByOther.set(false);
+        this.customElementsUpdated.set(false);
+        this.workOrderSerializable.set(false);
+        this.currentSelectedBatch.set({});
         this.sfeOperationsGenericName;
         this.travelerReportSelectedSteps = [];
         this.revisionChangeWarningData = {};
@@ -560,7 +576,7 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
         this.sfeOperationNotesData = null;
         this.userHasSkill = false;
         this.current.gridData = [];
-        this.originalOperationGridData = [];
+        this.originalOperationGridData.set([]);
         this.opGridResults = [];
         this.opResIndex = 0;
         this.selectedWorkOrderData = {};
@@ -710,7 +726,7 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     }
 
     getOriginalOperationGridData(): ShopFloorWorkOrderStep[] {
-        return this.originalOperationGridData;
+        return this.originalOperationGridData();
     }
 
     getCurrentSelectedOp(): ShopFloorWorkOrderStep {

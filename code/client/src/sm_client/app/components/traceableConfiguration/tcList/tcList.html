@@ -227,7 +227,7 @@
                             </div>
                             <div class="col-sm-6">
                                 <select id='tcListDropdown1' [disabled]="reportTypeDisable" class="form-control" [(ngModel)]="processReport.reportSetupType" >
-                                    @for (x of domain.reportTypeList; track x) {
+                                    @for (x of domain.reportTypeList(); track x) {
                                         <option [value]="x">{{x}}</option>
                                     }
                                 </select>

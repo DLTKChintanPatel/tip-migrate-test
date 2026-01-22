@@ -1906,8 +1906,8 @@ export class TcDetailService {
             associatedWorkOrder = thisScope.domain.selectedWorkOrderData;
         }
         if (!doNotCleartcLowerLevelList) {
-            while ( thisScope.domain.tcLowerLevelList.length > 0 ) {
-                thisScope.domain.tcLowerLevelList.pop();
+            while ( thisScope.domain.tcLowerLevelList().length > 0 ) {
+                thisScope.domain.tcLowerLevelList.update(arr => { const newArr = [...arr]; newArr.pop(); return newArr; });
             }
         }
         let tcLowerLevelListForResultList: TcLowerLevel[] = [];
@@ -1932,7 +1932,7 @@ export class TcDetailService {
                 }
             }
         }
-        this.nextId = thisScope.domain.tcLowerLevelList.length;
+        this.nextId = thisScope.domain.tcLowerLevelList().length;
         tcLowerLevelListForResultList.forEach( function ( element ) {
             element.id = this.nextId++;
             if (!element.llSerialNumber && associatedWorkOrder && associatedWorkOrder.orderQty > 0 && element.llQtyType === 'I') {
@@ -1950,8 +1950,8 @@ export class TcDetailService {
                 thisScope.tcModifiedLowerLevelList.push( this.convertRow( row, false, false, false ) );
             }
         }
-        thisScope.domain.tcLowerLevelList.push(...tcLowerLevelListForResultList);
-        thisScope.domain.tcLowerLevelListCopy = lodash.cloneDeep(thisScope.domain.tcLowerLevelList);
+        thisScope.domain.tcLowerLevelList.update(arr => [...arr, ...tcLowerLevelListForResultList]);
+        thisScope.domain.tcLowerLevelListCopy = lodash.cloneDeep(thisScope.domain.tcLowerLevelList());
         if (thisScope instanceof TcDetail) {
             thisScope.updateLowerLevelAfterFetchingData();
         }
@@ -2422,7 +2422,7 @@ export class TcDetailService {
 
     async checkDupCount(dupCheckResponse: UlLlDupCheckResponseDTO, rowdData: TcLowerLevel, 
         thisScope: TcComponent, rowUpdating?: boolean): Promise<boolean> {
-        let duplicates = thisScope.domain.tcLowerLevelList.filter(lower => 
+        let duplicates = thisScope.domain.tcLowerLevelList().filter(lower =>
             lower.llSerialNumber == rowdData.llSerialNumber && lower.llPartNumber == rowdData.llPartNumber);
         let allowedMaxDuplicates = 1;
         if (dupCheckResponse.allowDupLlForAQty == 'T' && thisScope.snSetupObj.allowDupLl == 'T') {
@@ -2634,7 +2634,7 @@ export class TcDetailService {
     async validateChanges(thisScope: TcComponent): Promise<boolean> {
         let shouldContinue = true;
         let rows = [];
-        thisScope.domain.tcLowerLevelList.forEach(element => {
+        thisScope.domain.tcLowerLevelList().forEach(element => {
             if ((element.isInserted || element.isModified) && !thisScope.canIgnoreLowerLevel(element.llComponentType)) {
                 let row = lodash.cloneDeep(element);
                 row.llComponentReleaseDate = typeof row.llComponentReleaseDate != 'string' ? dateToFrmtDate(row.llComponentReleaseDate) : row.llComponentReleaseDate;
@@ -2686,7 +2686,7 @@ export class TcDetailService {
         if (thisScope.domain.snSetup.validateConfigAfterChange != 'T') {
             return true;
         }
-        let list = thisScope.domain.tcLowerLevelList.filter(element => !thisScope.canIgnoreLowerLevel(element.llComponentType));
+        let list = thisScope.domain.tcLowerLevelList().filter(element => !thisScope.canIgnoreLowerLevel(element.llComponentType));
         return this.validateTraceByFields(thisScope, list) && this.validateRevDiffernce(thisScope, list) && this.validateSoftwareReq(thisScope, list);
     }
  

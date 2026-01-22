@@ -127,12 +127,12 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
        this.needListRefresh = false;
 
-       if (this.domain.tcListLoadedFromSFE != this.domain.isShopFloorTc) {
-           this.domain.tcList = [];
+       if (this.domain.tcListLoadedFromSFE != this.domain.isShopFloorTc()) {
+           this.domain.tcList.set([]);
            this.domain.tcSelectedRow = {};
            this.domain.allSelectedListRows = [];
            this.domain.currentRecordIndex = -1;
-           this.domain.tcListLoadedFromSFE = this.domain.isShopFloorTc;
+           this.domain.tcListLoadedFromSFE = this.domain.isShopFloorTc();
        }
 
        var self = this;
@@ -140,7 +140,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
        if (!objectIsEmpty(this.domain.snUpperLevelFromModal)) {
            this.openTcCompletionApprovalModal();
        } else {
-           this.domain.tcCompletionApprovalGridData = [];
+           this.domain.tcCompletionApprovalGridData.set([]);
        }
 
 
@@ -184,9 +184,9 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
        if (this.domain.externalDomain) {
            this.getTcList();
-       } else if (this.domain.tcList.length && !this.domain.listRefreshForDetail) {
+       } else if (this.domain.tcList().length && !this.domain.listRefreshForDetail) {
            this.queryArg.autoLoad = false;
-           this.traceableConfigList = this.domain.tcList;
+           this.traceableConfigList = this.domain.tcList();
        } else if (this.domain.lastQuery) {
            this.queryArg.autoLoad = false;
            this.domain.listRefreshForDetail = false;
@@ -235,8 +235,8 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     }
 
     loadMapSource() {
-        if (!this.domain.tcList) {
-            this.domain.tcList = [];
+        if (! this.domain.tcList()) {
+            this.domain.tcList.set([]);
         }
         this.tcListGridDataSource.refreshMapSource();
         this.domain.currentGridResults = this.tcListGridDataSource.getStoredArrayInMapSource();
@@ -284,14 +284,14 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     loadChangedTcRecord() {
         this.domain.tcSelectedRow = this.domain.currentGridResults[this.domain.currentRecordIndex];
         this.domain.partNumberList = [];
-        this.domain.partList = [];
+        this.domain.partList.set([]);
         this.domain.partNumberList.push(this.domain.tcSelectedRow.ulPartNumber);
-        this.domain.partList.push({
+        this.domain.partList.update(arr => [...arr, {
             "partNo":   this.domain.tcSelectedRow.ulPartNumber,
             "ulsn":     this.domain.tcSelectedRow.ulsn,
             "ulRev":    this.domain.tcSelectedRow.ulRev,
             "partDesc": this.domain.tcSelectedRow.partDescription
-        });
+        }]);
         this.changeSelectedRow();
     }
 
@@ -341,15 +341,15 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                     }
                     this.domain.tcSelectedRow = this.domain.currentGridResults[this.domain.currentRecordIndex];
                     this.domain.partNumberList = [];
-                    this.domain.partList = [];
+                    this.domain.partList.set([]);
                     if (this.domain.tcSelectedRow) {
                         this.domain.partNumberList.push(this.domain.tcSelectedRow.ulPartNumber);
-                        this.domain.partList.push({
+                        this.domain.partList.update(arr => [...arr, {
                             "partNo":   this.domain.tcSelectedRow.ulPartNumber,
                             "ulsn":     this.domain.tcSelectedRow.ulsn,
                             "ulRev":    this.domain.tcSelectedRow.ulRev,
                             "partDesc": this.domain.tcSelectedRow.partDescription
-                        });
+                        }]);
                     }
                     this.changeSelectedRow();
                 } else {
@@ -371,16 +371,16 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                     this.navigateDetailsPage();
                 } else {
                     this.domain.partNumberList = [];
-                    this.domain.partList = [];
+                    this.domain.partList.set([]);
                     self.domain.tcSelectedRow = e.key;
                     this.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.tcSelectedRow);
                     this.domain.partNumberList.push( e.key.ulPartNumber );
-                    this.domain.partList.push({
+                    this.domain.partList.update(arr => [...arr, {
                         "partNo":   e.key.ulPartNumber,
                         "ulsn":     e.key.ulsn,
                         "ulRev":    e.key.ulRev,
                         "partDesc": e.key.partDescription
-                    });
+                    }]);
                     e.component.selectRows([e.key], false);
                 }
             }
@@ -412,15 +412,15 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                     }
                     this.domain.tcSelectedRow = this.domain.currentGridResults[this.domain.currentRecordIndex];
                     this.domain.partNumberList = [];
-                    this.domain.partList = [];
+                    this.domain.partList.set([]);
                     if (!objectIsEmpty(this.domain.tcSelectedRow)) {
                         this.domain.partNumberList.push(this.domain.tcSelectedRow.ulPartNumber);
-                        this.domain.partList.push({
+                        this.domain.partList.update(arr => [...arr, {
                             "partNo":   this.domain.tcSelectedRow.ulPartNumber,
                             "ulsn":     this.domain.tcSelectedRow.ulsn,
                             "ulRev":    this.domain.tcSelectedRow.ulRev,
                             "partDesc": this.domain.tcSelectedRow.partDescription
-                        });
+                        }]);
                     }
                     this.changeSelectedRow();
                 } else {
@@ -467,10 +467,10 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                     if (!isNullOrUndefinedOrOnlySpaces(data.message)) {
                         this.warningMessage = this.getVariMessage(data.message);
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
-                        this.domain.tcList = [];
+                        this.domain.tcList.set([]);
                         this.loadMapSource();
                     } else {
-                        this.domain.tcList = data.tcList;
+                        this.domain.tcList.set(data.tcList);
                         this.domain.tcSelectedRow = {};
                         this.domain.allSelectedListRows = [];
                         this.domain.currentRecordIndex = -1;
@@ -488,7 +488,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                         this.warningMessage = this.getVariMessage(data.message);
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.domain.tcList = data.tcList;
+                        this.domain.tcList.set(data.tcList);
                         this.domain.tcSelectedRow = {};
                         this.domain.allSelectedListRows = [];
                         this.domain.currentRecordIndex = -1;
@@ -521,8 +521,8 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         this.tcCompletionApprovalGridConfig.set(this.getTcCompletionApprovalGridConfig());
 
         if (!this.objectIsEmpty(this.domain.snUpperLevelFromModal)) {
-            if (this.domain.tcCompletionApprovalGridData && this.domain.tcCompletionApprovalGridData.length > 0) {
-                let index = this.domain.tcCompletionApprovalGridData.findIndex(row =>
+            if (this.domain.tcCompletionApprovalGridData && this.domain.tcCompletionApprovalGridData().length > 0) {
+                let index = this.domain.tcCompletionApprovalGridData().findIndex(row =>
                     row.ulsn == this.domain.snUpperLevelFromModal.ulsn );
                 if (index > -1) {
                     if (this.domain.tcCompletionApprovalGridData[index].passFail == "FAIL") {
@@ -576,17 +576,17 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.domain.tcCompletionApprovalGridData = data.snUpperLevelHistList ?  data.snUpperLevelHistList : [];
+                this.domain.tcCompletionApprovalGridData.set(data.snUpperLevelHistList ?  data.snUpperLevelHistList : []);
             }
         });
     }
 
     massCompleteEnabled() {
-        return this.domain.tcCompletionApprovalGridData.filter(row => row.isConfigComplete == 'F').length > 0;
+        return this.domain.tcCompletionApprovalGridData().filter(row => row.isConfigComplete == 'F').length > 0;
     }
 
     massApproveEnabled() {
-        return this.domain.tcCompletionApprovalGridData.filter(row => row.deviceApproved == 'F').length > 0;
+        return this.domain.tcCompletionApprovalGridData().filter(row => row.deviceApproved == 'F').length > 0;
     }
 
     massApproveClicked() {
@@ -600,9 +600,9 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     }
 
     massApprove() {
-        if (this.domain.tcCompletionApprovalGridData && this.domain.tcCompletionApprovalGridData.length > 0) {
+        if (this.domain.tcCompletionApprovalGridData && this.domain.tcCompletionApprovalGridData().length > 0) {
             let tcToApproveList = [];
-            this.domain.tcCompletionApprovalGridData.forEach(record => {
+            this.domain.tcCompletionApprovalGridData().forEach(record => {
                 if (record.deviceApproved != 'T') {
                     tcToApproveList.push({
                         "loginId":             this.userData.loginId,
@@ -635,7 +635,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                         let message = this.getVariMessage("APPROVAL_FUNCTION_COMPLETE_PLEASE_REVIEW_ANY_TC_NOT_APPROVED_INDIVIDUALLY");
                         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         data.tcApproveList.forEach(record => {
-                            let index = this.domain.tcCompletionApprovalGridData.findIndex(row => row.ulsn == record.ulsn);
+                            let index = this.domain.tcCompletionApprovalGridData().findIndex(row => row.ulsn == record.ulsn);
                             if (index > -1) {
                                 if (record.passed) {
                                     this.domain.tcCompletionApprovalGridData[index].passFail = "PASS";
@@ -662,10 +662,10 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     }
 
     massComplete() {
-        if (this.domain.tcCompletionApprovalGridData && this.domain.tcCompletionApprovalGridData.length > 0) {
+        if (this.domain.tcCompletionApprovalGridData && this.domain.tcCompletionApprovalGridData().length > 0) {
             let tcToCompleteList = [];
             let validationPromises = [];
-            let listToComplete = this.domain.tcCompletionApprovalGridData.filter(row => row.isConfigComplete != 'T');
+            let listToComplete = this.domain.tcCompletionApprovalGridData().filter(row => row.isConfigComplete != 'T');
 
             this.getLowerLevelListForMassCompleteTc(listToComplete).then(() => {
                 listToComplete.forEach(record => {
@@ -693,7 +693,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                                 let message = this.getVariMessage("COMPLETION_FUNCTION_COMPLETE_PLEASE_REVIEW_ANY_TC_NOT_COMPLETE_INDIVIDUALLY");
                                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 data.tcApproveList.forEach(record => {
-                                    let index = this.domain.tcCompletionApprovalGridData.findIndex(row => row.ulsn == record.ulsn);
+                                    let index = this.domain.tcCompletionApprovalGridData().findIndex(row => row.ulsn == record.ulsn);
                                     if (index > -1) {
                                         if (record.passed) {
                                             this.domain.tcCompletionApprovalGridData[index].passFail = "PASS";
@@ -730,7 +730,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     }
 
     clearPassFailColumn() {
-        this.domain.tcCompletionApprovalGridData.forEach(record => {
+        this.domain.tcCompletionApprovalGridData().forEach(record => {
             record.passFail = null;
         });
     }
