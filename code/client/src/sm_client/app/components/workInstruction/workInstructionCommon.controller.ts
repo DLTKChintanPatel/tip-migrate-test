@@ -19,7 +19,6 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
 
     constructor(name: string, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, protected router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
-        this.activate();
     }
     
     navigateToListTab () {
