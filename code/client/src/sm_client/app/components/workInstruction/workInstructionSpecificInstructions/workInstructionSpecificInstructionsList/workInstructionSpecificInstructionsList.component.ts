@@ -255,4 +255,11 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
             }
         }
     }
+
+    navToSpecificInstructions(): void {
+        const detailsState = this.domain.workInstructions.queryType === 'routing'
+            ? "/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificinstructions/workinstructionstepspecificinstructionsdata"
+            : "/app/workinstruction/workordersteprelation/workorderstepspecificinstructions/workorderstepspecificinstructionsdata";
+        this.navigate([detailsState], {});
+    }
 }
