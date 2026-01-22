@@ -1,17 +1,17 @@
 <div class="white-bk">
     <div class="row">
-        <div class="col-md-2">
+        <div class="col-md-3" style="white-space: nowrap;">
             <input id='workInstructionQuery1' type="radio" (change)="updateQueryData(domain.workInstructions.queryType)" [(ngModel)]="domain.workInstructions.queryType" name="none" value="routing"
             (focus)="helpModalListener(lang().MANAGE_BY_ROUTING, 'MANAGE_BY_ROUTING', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:0')">
-            <label> {{lang().MANAGE_BY_ROUTING}}</label>
+            <label style="display: inline; margin-left: 5px;"> {{lang().MANAGE_BY_ROUTING}}</label>
         </div>
-        <div class="col-md-2">
+        <div class="col-md-3" style="white-space: nowrap;">
             <input id='workInstructionQuery2' type="radio" (change)="updateQueryData(domain.workInstructions.queryType)" [(ngModel)]="domain.workInstructions.queryType" name="none" value="workOrder"
             (focus)="helpModalListener(lang().MANAGE_BY_WORK_ORDER, 'MANAGE_BY_WORK_ORDER', '11212bdd27ffbe8c36c952db99cb24a870a023075fd70a684d2238372b530026:1')">
-            <label> {{lang().MANAGE_BY_WORK_ORDER}}</label>
+            <label style="display: inline; margin-left: 5px;"> {{lang().MANAGE_BY_WORK_ORDER}}</label>
         </div>
-        <div class="col-md-2">
-            <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="changeEventParent" name="changeEventParent" [(value)]="domain.queryData.changeEventParent" 
+        <div class="col-md-3">
+            <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="changeEventParent" name="changeEventParent" [(value)]="domain.queryData.changeEventParent"
                 class="dx-check-box-font-fix">
             </dx-check-box>
             <label>{{lang().CHANGE_EVENT_PARENT}}</label>
