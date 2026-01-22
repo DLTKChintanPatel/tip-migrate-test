@@ -18,28 +18,28 @@
         </div>
     </div>
     <div [hidden]="domain.workInstructions.queryType != 'routing'" class="row">
-        <div class='col-xs-12'>   
+        <div class='col-xs-12'>
             <tip-grid
                 #routeListGrid
                 [gridContainer]="routeListGridContainer"
-                [gridConfig]="routeListGridConfig"
+                [gridConfig]="routeListGridConfig()"
                 [results]="domain.routeListGridData"
                 [stateGenericName]="routeListGridGenericName"
-                [gridHelper]="routeListGridHelper"
+                [gridHelper]="routeListGridHelper()"
                 [lang]="lang()">
-            </tip-grid> 
+            </tip-grid>
         </div>
     </div>
     <div [hidden]="domain.workInstructions.queryType != 'workOrder'" class="row">
         <tip-grid
             #woListGrid
             [gridContainer]="woListGridContainer"
-            [gridConfig]="woListGridConfig"
+            [gridConfig]="woListGridConfig()"
             [results]="domain.woListGridData"
             [stateGenericName]="woListGridGenericName"
-            [gridHelper]="woListGridHelper"
+            [gridHelper]="woListGridHelper()"
             [lang]="lang()">
-        </tip-grid> 
+        </tip-grid>
     </div>
 </div>
 

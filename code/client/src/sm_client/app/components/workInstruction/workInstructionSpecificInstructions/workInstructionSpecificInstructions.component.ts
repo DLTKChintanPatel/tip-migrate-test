@@ -1,7 +1,7 @@
 import { Router, RouterModule } from '@angular/router';
 'use strict';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
-import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Component, ElementRef, OnDestroy, OnInit, signal, computed, effect, viewChild, WritableSignal, ChangeDetectionStrategy } from "@angular/core";
 import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { WorkOrderFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { RouteCodeFindFormComponent  } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
@@ -25,6 +25,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 	selector: 'work-instruction-specific-instructions',
     templateUrl: './workInstructionSpecificInstructions.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         RouterModule,
@@ -40,38 +41,38 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 })
 export class WorkInstructionSpecificInstructionsComponent extends WorkInstructionCommonController implements OnInit, OnDestroy  {
 
-    displaySpecInstDetail: boolean;
-    partNumberMRUValues: string[];
-    workOrderMRUValues: string[];
-    detailsState: string;
-    listState: string;
-    customDataCaptureView: any;
-    elementsToSuppress: any;
-    updatedOpSteps: any;
-    findFormParams: any;
+    // Phase 2: Property to Signal Conversion
+    displaySpecInstDetail = signal<boolean>(false);
+    partNumberMRUValues = signal<string[]>([]);
+    workOrderMRUValues = signal<string[]>([]);
+    detailsState = signal<string>('');
+    listState = signal<string>('');
+    customDataCaptureView = signal<any>(null);
+    elementsToSuppress = signal<any>(null);
+    updatedOpSteps = signal<any>(null);
+    findFormParams = signal<any>(null);
 
+    // Phase 3: ViewChild to viewChild() signal migration
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
-    @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
-        this.workOrderFindForm.componentSetter(element);
-    }
+    workOrderFindFormRef = viewChild<WorkOrderFindFormComponent>(WorkOrderFindFormComponent);
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
-        this.partNumberFindForm.componentSetter(element);
-    }
+    partNumberFindFormRef = viewChild<PartNumberFindFormComponent>(PartNumberFindFormComponent);
 
     operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
-    @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
-        this.operationFindForm.componentSetter(element);
-    }
+    operationFindFormRef = viewChild<OperationFindFormComponent>(OperationFindFormComponent);
 
     routeCodeFindForm = new LazyLoadedChildHelper<RouteCodeFindFormComponent>();
-    @ViewChild(RouteCodeFindFormComponent) set routeCodeFindFormInit(element: RouteCodeFindFormComponent) {
-        this.routeCodeFindForm.componentSetter(element);
-    }
+    routeCodeFindFormRef = viewChild<RouteCodeFindFormComponent>(RouteCodeFindFormComponent);
 
     constructor(public workInstructionSpecificinstructionsService: workInstructionSpecificInstructionsService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, private elementRef: ElementRef, protected router: Router) {
         super( 'workInstructionSpecificinstructions', domain, tipSharedService, router);
+
+        // Phase 3: Effects for lazy-loaded components
+        effect(() => { const comp = this.workOrderFindFormRef(); if (comp) this.workOrderFindForm.componentSetter(comp); });
+        effect(() => { const comp = this.partNumberFindFormRef(); if (comp) this.partNumberFindForm.componentSetter(comp); });
+        effect(() => { const comp = this.operationFindFormRef(); if (comp) this.operationFindForm.componentSetter(comp); });
+        effect(() => { const comp = this.routeCodeFindFormRef(); if (comp) this.routeCodeFindForm.componentSetter(comp); });
     }
 
     ngOnInit(): void {
@@ -90,16 +91,14 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
             this.domain.workInstructions.specificInstructionsHeader = null;
         }
 
-        if (this.displaySpecInstDetail == null) {
-            this.displaySpecInstDetail = false;
-        }
-        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
-        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
+        this.displaySpecInstDetail.set(false);
+        this.partNumberMRUValues.set(this.angularDataService.getMRUList("partNumberMRU"));
+        this.workOrderMRUValues.set(this.angularDataService.getMRUList("workOrderMRU"));
         this.initializeStateVariables();
     }
 
     navToSpecificInstructions(): void {
-        this.navigate([this.detailsState], {});
+        this.navigate([this.detailsState()], {});
     }
 
     //navigation
@@ -183,7 +182,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
             this.domain.workInstructions.specificInstructionsHeaderText = lodash.cloneDeep(this.domain.workInstructions.specificInstructionsText);
             this.domain.workInstructions.recordEdited = false;
             this.domain.workInstructions.textEdited = false;
-            this.displaySpecInstDetail = false;
+            this.displaySpecInstDetail.set(false);
             this.navigateWithReload(this.tipSharedService.navigationService.getCurrentState().url, {});
         });
     }
@@ -216,7 +215,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     createSpecificInstruction(): void {
-        this.displaySpecInstDetail = true;
+        this.displaySpecInstDetail.set(true);
         if (this.domain.workInstructions.queryType == 'routing' || !this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk) {
             this.createSpecInstruction();
         } else {
@@ -288,7 +287,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                         showModal('#generalWorkInstructionDataWarningModal');
                     } else {
                         this.domain.customDataCaptureView = [];
-                        this.elementsToSuppress = [];
+                        this.elementsToSuppress.set([]);
                         if (data.responseDTOList && data.responseDTOList.length > 0) {
                             data.responseDTOList.forEach(response => {
                                 if (response.elements && response.elements.length > 0) {
@@ -300,10 +299,11 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                                         if (this.domain.customDataCaptureView.findIndex(cust => cust.elementId == element.elementId) == -1) {
                                             this.domain.customDataCaptureView.push(element);
                                         } else {
-                                            this.elementsToSuppress.push({
+                                            const currentElements = this.elementsToSuppress();
+                                            this.elementsToSuppress.set([...currentElements, {
                                                 "elementId":          element.elementId,
                                                 "firstInstanceAdded": false
-                                            });
+                                            }]);
                                         }
                                     });
                                 }
@@ -319,7 +319,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     toggleHeader(): void {
-        this.displaySpecInstDetail = !this.displaySpecInstDetail;
+        this.displaySpecInstDetail.set(!this.displaySpecInstDetail());
     }
 
     canEditOrDeleteSpecificInstruction(): boolean {
@@ -556,9 +556,9 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     openOperationFindForm(): void {
-        this.findFormParams =  {
+        this.findFormParams.set({
             "appliesTo": [ "APPLIES_TO_ROUTING" ],
-        }
+        });
         this.operationFindForm.loadComponent().then(element => {
             element.showFindForm();
         });
@@ -591,11 +591,11 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
 
     initializeStateVariables(): void {
         if (this.tipSharedService.navigationService.getCurrentState().name.includes("/app/workinstruction/workinstructionsteprelation")) {
-            this.listState = "/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificinstructions/workinstructionstepspecificinstructionslist";
-            this.detailsState = "/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificinstructions/workinstructionstepspecificinstructionsdata";
+            this.listState.set("/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificinstructions/workinstructionstepspecificinstructionslist");
+            this.detailsState.set("/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificinstructions/workinstructionstepspecificinstructionsdata");
         } else {
-            this.listState = "/app/workinstruction/workordersteprelation/workorderstepspecificinstructions/workorderstepspecificinstructionslist";
-            this.detailsState = "/app/workinstruction/workordersteprelation/workorderstepspecificinstructions/workorderstepspecificinstructionsdata";
+            this.listState.set("/app/workinstruction/workordersteprelation/workorderstepspecificinstructions/workorderstepspecificinstructionslist");
+            this.detailsState.set("/app/workinstruction/workordersteprelation/workorderstepspecificinstructions/workorderstepspecificinstructionsdata");
         }
     }
 
@@ -606,14 +606,16 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     saveOperationStepForChangeEvent(): void {
-        this.updatedOpSteps = [];
+        this.updatedOpSteps.set([]);
         this.domain.workInstructions.selectedOperationStep.changeEventNum = this.domain.workInstructions.selectedWo.changeEventNum;
-        this.updatedOpSteps.push(this.domain.workInstructions.selectedOperationStep);
+        const steps = this.updatedOpSteps();
+        steps.push(this.domain.workInstructions.selectedOperationStep);
+        this.updatedOpSteps.set(steps);
         let params = {
             "businessUnit":         this.userData.businessUnit,
             "isNew":                false,
             "workOrderRecord":      this.convertDatesForServer(lodash.cloneDeep(this.domain.workInstructions.selectedWo)),
-            "woOperationStepsList": this.updatedOpSteps,
+            "woOperationStepsList": this.updatedOpSteps(),
             "skipSpecificRouting":  true,
         };
         params.workOrderRecord.workOrderRevision = -1;
@@ -709,8 +711,9 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     suppressElementIfNeeded(text: any): any {
-        if (this.elementsToSuppress && this.elementsToSuppress.length > 0) {
-            this.elementsToSuppress.forEach(element => {
+        const elementsToSuppress = this.elementsToSuppress();
+        if (elementsToSuppress && elementsToSuppress.length > 0) {
+            elementsToSuppress.forEach(element => {
                 if (this.textIncludesElement(text, element.elementId)) {
                     if (element.firstInstanceAdded) {
                         text = text.replace(this.getHtmlToRemove(element.elementId), "");

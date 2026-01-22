@@ -1,7 +1,7 @@
 import { Router, RouterModule } from '@angular/router';
 'use strict';
 import $log from 'hlog';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, signal, computed, viewChild, WritableSignal, Signal } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { NavigationService } from '../../services/navigation.service';
 import {WorkInstructionCommonController} from "./workInstructionCommon.controller"
@@ -76,36 +76,153 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
   })
 export class WorkInstructionController extends WorkInstructionCommonController implements OnInit, OnDestroy, AfterViewInit{
 
-    workOrderMRUValues: any;
-    routeCodeMRUValues: any;
-    partNumberMRUValues: any;
-    planApprovalTypes: GPlanningApprovalTypeListRequestDTO | undefined[] | string[];
-    messageDialogBoxService: any;
-    travelerReportSelectedSteps: WorkInstChangeEventResponseDTO | undefined[];
-    opGridData: any;
-    pnQueryRouteCode: string;
-    pnData: GItemMaster;
-    queryData: any;
-    dataObject: DataObject;
-    changeEventMassUpdateData: ChangeEventMassUpdateDTO;
-    approvalTypeChanged: boolean;
-    opGridContainer: string;
-    sfeOperationsGenericName: string;
-    travelerReportGridConfig: any;
-    travelerReportGridHelper: GridHelper;
-    printOneReportForEachSerial: boolean;
-    isChangeCommentsEdited: boolean;
-    @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent : WorkOrderFindFormComponent;
-    @ViewChild(PartNumberFindFormComponent) partNumberFindFormComponent : PartNumberFindFormComponent;
-    @ViewChild(RouteCodeFindFormComponent) routeCodeFindFormComponent : RouteCodeFindFormComponent;
-    @ViewChild(StepOrderFindFormComponent) stepOrderFindFormComponent : StepOrderFindFormComponent;
-    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent : TipDownloadFileComponent;
-    @ViewChild(MassUpdateRouteController) massUpdateRouteComponent : MassUpdateRouteController;
-    @ViewChild(MassUpdateWorkOrderController) massUpdateWorkOrderComponent : MassUpdateWorkOrderController;
-    @ViewChild('travelerReportGrid') travelerReportGrid : GridComponent;
-    @ViewChild("changeCommentsContainer") changeCommentsContainerComponent: DxHtmlEditorComponent;
-    @ViewChild('changeCommentsAttachment') changeCommentsAttachmentComponent: TipAttachmentBarComponent;
-    @ViewChild(TipZoomMemoFormComponent) changeCommentsZoomMemoForm: TipZoomMemoFormComponent;
+    workOrderMRUValues = signal<any[]>([]);
+    routeCodeMRUValues = signal<any[]>([]);
+    partNumberMRUValues = signal<any[]>([]);
+    planApprovalTypes = signal<string[]>([]);
+    messageDialogBoxService = signal<any>(null);
+    travelerReportSelectedSteps = signal<WorkInstChangeEventResponseDTO[]>([]);
+    opGridData = signal<any[]>([]);
+    // pnQueryRouteCode and pnData are inherited from WorkInstructionCommonController - kept as regular properties
+    queryData = signal<any>({});
+    dataObject = signal<DataObject>({} as DataObject);
+    changeEventMassUpdateData = signal<ChangeEventMassUpdateDTO | null>(null);
+    approvalTypeChanged = signal<boolean>(false);
+    opGridContainer: string = 'sfeOperationsGridContainer';
+    sfeOperationsGenericName: string = GRID_CONTAINERS_GENERIC_NAMES.SFE_OPERATIONS_LIST_GENERIC_NAME;
+    travelerReportGridConfig = signal<any>(null);
+    travelerReportGridHelper = signal<GridHelper | null>(null);
+    printOneReportForEachSerial = signal<boolean>(false);
+    isChangeCommentsEdited = signal<boolean>(false);
+    workOrderFindFormComponent = viewChild.required<WorkOrderFindFormComponent>(WorkOrderFindFormComponent);
+    partNumberFindFormComponent = viewChild.required<PartNumberFindFormComponent>(PartNumberFindFormComponent);
+    routeCodeFindFormComponent = viewChild.required<RouteCodeFindFormComponent>(RouteCodeFindFormComponent);
+    stepOrderFindFormComponent = viewChild.required<StepOrderFindFormComponent>(StepOrderFindFormComponent);
+    tipDownloadFileComponent = viewChild.required<TipDownloadFileComponent>(TipDownloadFileComponent);
+    massUpdateRouteComponent = viewChild.required<MassUpdateRouteController>(MassUpdateRouteController);
+    massUpdateWorkOrderComponent = viewChild.required<MassUpdateWorkOrderController>(MassUpdateWorkOrderController);
+    travelerReportGrid = viewChild.required<GridComponent>('travelerReportGrid');
+    changeCommentsContainerComponent = viewChild.required<DxHtmlEditorComponent>("changeCommentsContainer");
+    changeCommentsAttachmentComponent = viewChild.required<TipAttachmentBarComponent>('changeCommentsAttachment');
+    changeCommentsZoomMemoForm = viewChild.required<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
+
+    // Computed Signals
+    massUpdateAllowed = computed(() => {
+        const currentState = this.tipSharedService.navigationService.getCurrentState();
+        const specificInstructionsHeader = this.domain.workInstructions.specificInstructionsHeader;
+        const recordEdited = this.domain.workInstructions.recordEdited;
+        const accessType = this.domain.accessType;
+        const selectedWo = this.domain.workInstructions.selectedWo;
+        const queryType = this.domain.workInstructions.queryType;
+        const header = this.domain.workInstructions.header;
+
+        let flag = false;
+
+        if (currentState.name.includes('/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificinstructions') ||
+            currentState.name.includes('/app/workinstruction/workordersteprelation/workorderstepspecificinstructions')) {
+
+            if (!this.objectIsEmpty(specificInstructionsHeader) &&
+                !recordEdited &&
+                accessType == 'E') {
+
+                if (queryType == 'workOrder' &&
+                    !this.isBlankField(specificInstructionsHeader.workOrder)) {
+                    flag = true;
+                } else if (queryType == 'routing' &&
+                    !this.isBlankField(specificInstructionsHeader.routeCode)) {
+                    flag = true;
+                }
+            }
+
+            if (!this.objectIsEmpty(header) &&
+                (header.approvalStatus == 'NEW' || header.planNumber != 0)) {
+                flag = false;
+            }
+
+            // Mass update during Change event
+            if (selectedWo &&
+                queryType == 'workOrder' &&
+                selectedWo.planNumber != 0 &&
+                selectedWo.planApprovalStatus == "NEW" &&
+                selectedWo.manufacturingPlanRequired == "T" &&
+                selectedWo.changeEventParentWorkOrder == null) {
+
+                this.changeEventMassUpdateData.set({
+                    workOrder: selectedWo.workOrder,
+                    planNumber: selectedWo.planNumber,
+                    planRevision: selectedWo.planRevision,
+                    woMaxStepOrder: this.domain.woMaxStepOrder,
+                    woMaxStepOrderSub: this.domain.woMaxStepOrderSub
+                });
+            } else {
+                this.changeEventMassUpdateData.set(null);
+            }
+
+            if (this.changeEventMassUpdateData()) {
+                flag = true;
+            }
+        }
+
+        return flag;
+    });
+
+    changeEventDisabled = computed(() => {
+        const queryType = this.domain.workInstructions.queryType;
+        const selectedWo = this.domain.workInstructions.selectedWo;
+
+        if (queryType != 'routing' &&
+            selectedWo &&
+            selectedWo.planApprovalStatus == "APPROVED") {
+            return false;
+        }
+        return true;
+    });
+
+    cancelChangeEventDisabled = computed(() => {
+        const queryType = this.domain.workInstructions.queryType;
+        const selectedWo = this.domain.workInstructions.selectedWo;
+
+        if (queryType != 'routing' &&
+            selectedWo &&
+            selectedWo.planApprovalStatus == "NEW" &&
+            !this.hasChangeEventParent()) {
+            return false;
+        }
+        return true;
+    });
+
+    changeReportEnabled = computed(() => {
+        const queryType = this.domain.workInstructions.queryType;
+        const selectedWo = this.domain.workInstructions.selectedWo;
+
+        if (queryType != 'routing' &&
+            selectedWo &&
+            selectedWo.changeEventNum > 0) {
+            return false;
+        }
+        return true;
+    });
+
+    planApprovalTypeDisabled = computed(() => {
+        return this.cancelChangeEventDisabled() ||
+               this.domain.sfeSetup.sfePwAdmin.alwEditApprType == 'F';
+    });
+
+    isCommentsSaveCancelButtonDisabled = computed(() => {
+        return this.isChangeCommentsDisabled() || !this.isChangeCommentsEdited();
+    });
+
+    isHoldStepEditable = computed(() => {
+        const screenIsViewOnly = this.domain.screenIsViewOnly;
+        const approvalStatus = this.getCurrentApprovalStatus();
+        const recordEdited = this.domain.recordEdited;
+        const changeEventParentWorkOrder = lodash.get(this, "domain.workInstructions.selectedWo.changeEventParentWorkOrder", null);
+
+        return (!screenIsViewOnly) &&
+               approvalStatus == "NEW" &&
+               !recordEdited &&
+               !changeEventParentWorkOrder;
+    });
 
     constructor(public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, protected router: Router) {
         super( 'workInstruction', domain, tipSharedService, router );
@@ -130,12 +247,12 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         // this.domain = workinstructiondomain;
         //this.workInstructionService = workInstructionService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
-        this.workOrderMRUValues = [];
-        this.routeCodeMRUValues = [];
-        this.partNumberMRUValues = [];
-        this.planApprovalTypes = [];
-        this.travelerReportSelectedSteps = [];
+        this.messageDialogBoxService.set(this.tipSharedService.messageDialogBoxService);
+        this.workOrderMRUValues.set([]);
+        this.routeCodeMRUValues.set([]);
+        this.partNumberMRUValues.set([]);
+        this.planApprovalTypes.set([]);
+        this.travelerReportSelectedSteps.set([]);
 
         if ( !this.domain.workInstructions ) {
             this.domain.workInstructions = {
@@ -182,15 +299,15 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     }
 
     activate () {
-        this.workOrderMRUValues = this.angularDataService.getMRUList( 'workOrderMRU' );
-        this.routeCodeMRUValues = this.angularDataService.getMRUList( 'routeCodeMRU' );
-        this.partNumberMRUValues = this.angularDataService.getMRUList( 'partNumberMRU' );
+        this.workOrderMRUValues.set(this.angularDataService.getMRUList( 'workOrderMRU' ));
+        this.routeCodeMRUValues.set(this.angularDataService.getMRUList( 'routeCodeMRU' ));
+        this.partNumberMRUValues.set(this.angularDataService.getMRUList( 'partNumberMRU' ));
         this.angularDataService.getPlanningApprovalTypeList({
             "businessUnit": this.userData.businessUnit,
             "active":       true
         }).pipe(map(res => res.body))
             .subscribe(data => {
-                this.planApprovalTypes = [''].concat(data.approvalList.map(approval => approval.planningApprovalType).sort());
+                this.planApprovalTypes.set([''].concat(data.approvalList.map(approval => approval.planningApprovalType).sort()));
             });
     }
 
@@ -244,14 +361,14 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     openWorkOrderFindForm () {
         if ( this.domain.workInstructions.queryType == 'workOrder' ) {
             showModal( '#WorkOrderFind' );
-            this.workOrderFindFormComponent.showFindForm();
+            this.workOrderFindFormComponent().showFindForm();
         }
     }
 
     openRouteCodeFindForm () {
         if ( this.domain.workInstructions.queryType == 'routing' ) {
             showModal( "#routeCodeQuery" );
-            this.routeCodeFindFormComponent.showFindForm();
+            this.routeCodeFindFormComponent().showFindForm();
         }
     }
 
@@ -262,7 +379,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 this.pnQueryRouteCode = routeCode;
                 this.pnData = pnData;
             }
-            this.partNumberFindFormComponent.showFindForm(false);
+            this.partNumberFindFormComponent().showFindForm(false);
         }
     }
 
@@ -291,8 +408,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     }
 
     clear ( type ) {
-        this.queryData = [];
-        this.dataObject = {};
+        this.queryData.set([]);
+        this.dataObject.set({});
         this.domain.workInstructions = {
             header: {},
             selectedWo:{},
@@ -311,8 +428,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             "routeNumber":       lodash.cloneDeep( this.domain.workInstructions.header.routingNumber ),
             "businessUnit": ''
         };
-        this.queryData = [];
-        this.dataObject = {};
+        this.queryData.set([]);
+        this.dataObject.set({});
 
         this.domain.workInstructions.queryType = type;
         this.domain.workInstructions.header = header;
@@ -343,62 +460,18 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     // Mass Update
     massUpdate() {
         if (this.domain.workInstructions.queryType == 'workOrder') {
-            this.massUpdateWorkOrderComponent.showFindForm(this.domain.workInstructions.specificInstructionsHeader, this.changeEventMassUpdateData);
+            this.massUpdateWorkOrderComponent().showFindForm(this.domain.workInstructions.specificInstructionsHeader, this.changeEventMassUpdateData());
         } else if (this.domain.workInstructions.queryType == 'routing') {
-            this.routeCodeFindFormComponent.showFindForm(false, true);
+            this.routeCodeFindFormComponent().showFindForm(false, true);
         }
     }
 
     routeCodeFindFormGridMultipleClickOK(data) {
-        this.massUpdateRouteComponent.showFindForm(this.domain.workInstructions.specificInstructionsHeader, data);
+        this.massUpdateRouteComponent().showFindForm(this.domain.workInstructions.specificInstructionsHeader, data);
     }
 
     isBlankField(field) {
         return this.isNullOrEmpty(field) || field == undefined || field == 'N/A';
-    }
-
-    massUpdateAllowed() {
-        let flag = false;
-        if (this.tipSharedService.navigationService.getCurrentState().name.includes('/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificinstructions') || this.tipSharedService.navigationService.getCurrentState().name.includes('/app/workinstruction/workordersteprelation/workorderstepspecificinstructions')) {
-            if (!this.objectIsEmpty(this.domain.workInstructions.specificInstructionsHeader) &&
-                !this.domain.workInstructions.recordEdited &&
-                this.domain.accessType == 'E'
-            ) {
-                if (this.domain.workInstructions.queryType == 'workOrder' &&
-                    !this.isBlankField(this.domain.workInstructions.specificInstructionsHeader.workOrder)) {
-                    flag = true;
-                } else if (this.domain.workInstructions.queryType == 'routing' &&
-                    !this.isBlankField(this.domain.workInstructions.specificInstructionsHeader.routeCode)) {
-                    flag = true;
-                }
-            }
-            if (!this.objectIsEmpty(this.domain.workInstructions.header)
-                    && (this.domain.workInstructions.header.approvalStatus == 'NEW'
-                    || this.domain.workInstructions.header.planNumber != 0)) {
-                flag = false;
-            }
-            // Mass update during Change event
-            if (this.domain.workInstructions.selectedWo &&
-                this.domain.workInstructions.queryType == 'workOrder' &&
-                this.domain.workInstructions.selectedWo.planNumber != 0 &&
-                this.domain.workInstructions.selectedWo.planApprovalStatus == "NEW" &&
-                this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "T" &&
-                this.domain.workInstructions.selectedWo.changeEventParentWorkOrder == null) {
-                this.changeEventMassUpdateData = {
-                    "workOrder":         this.domain.workInstructions.selectedWo.workOrder,
-                    "planNumber":        this.domain.workInstructions.selectedWo.planNumber,
-                    "planRevision":      this.domain.workInstructions.selectedWo.planRevision,
-                    "woMaxStepOrder":    this.domain.woMaxStepOrder,
-                    "woMaxStepOrderSub": this.domain.woMaxStepOrderSub
-                };
-            } else {
-                this.changeEventMassUpdateData = null;
-            }
-            if (this.changeEventMassUpdateData) {
-                flag = true;
-            }
-        }
-        return flag;
     }
 
     setWorkOrderApprovalStatus(status) {
@@ -412,17 +485,9 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         }
     }
 
-    changeEventDisabled() {
-        let disabled = true;
-        if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.planApprovalStatus == "APPROVED")) {
-            disabled = false;
-        }
-        return disabled;
-    }
-
     changeEvent() {
         let warningMessage = this.lang().DO_YOU_WISH_TO_INIT_CHANGE_EVENT;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService().show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     if (this.domain.workInstructions.header.planNumber == 0 && isNullOrEmpty(this.domain.planningApprovalType)) {
@@ -435,17 +500,9 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             });
     }
 
-    cancelChangeEventDisabled() {
-        let disabled = true;
-        if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.planApprovalStatus == "NEW") && !this.hasChangeEventParent()) {
-            disabled = false;
-        }
-        return disabled;
-    }
-
     cancelChangeEvent () {
         let message = this.getVariMessage('DO_YOU_WISH_TO_CANCEL_CHANGE_EVENT');
-        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.messageDialogBoxService().show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 let params = {
                     "planItem":     "WORK ORDER",
@@ -456,7 +513,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 };
                 this.angularDataService.cancelChangeEvent(params).pipe(map(res => res.body)).subscribe(data => {
                     if (data.message) {
-                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService().show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         let fields : string[] = [];
                         for (let field in data.workOrder) {
@@ -556,7 +613,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     cancelEvent() {
         let warningMessage = this.lang().DO_YOU_WISH_TO_CANCEL_CHANGE_EVENT;
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService().show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.initCancelEvent();
@@ -591,14 +648,6 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             } );
     }
 
-    changeReportEnabled() {
-        let disabled = true;
-        if (this.domain.workInstructions.queryType != 'routing' && (this.domain.workInstructions.selectedWo && this.domain.workInstructions.selectedWo.changeEventNum > 0)) {
-            disabled = false;
-        }
-        return disabled;
-    }
-
     changeReport() {
         // this.changeEventReportNumList = [];
         // for (var i = 0;i <= this.domain.workInstructions.selectedWo.changeEventNum; i++) {
@@ -608,9 +657,9 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
         this.opGridContainer = 'sfeOperationsGridContainer';
         this.sfeOperationsGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_OPERATIONS_LIST_GENERIC_NAME;
-        this.opGridData = [];
-        this.travelerReportGridHelper = new GridHelper(this.angularDataService, this.opGridContainer, this.sfeOperationsGenericName, this.travelerReportGrid.getGridInstance());
-        this.travelerReportGridConfig = this.getTravelerReportGridConfig(this);
+        this.opGridData.set([]);
+        this.travelerReportGridHelper.set(new GridHelper(this.angularDataService, this.opGridContainer, this.sfeOperationsGenericName, this.travelerReportGrid().getGridInstance()));
+        this.travelerReportGridConfig.set(this.getTravelerReportGridConfig(this));
         this.getChangeInstReportData();
         showModal( '#travelerReportModal' );
     }
@@ -731,12 +780,12 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         // };
         travelerReportGridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            this.travelerReportSelectedSteps = e.selectedRowsData;
+            this.travelerReportSelectedSteps.set(e.selectedRowsData);
         };
         travelerReportGridConfig.selection = {
             "mode": 'multiple'
         };
-        travelerReportGridConfig.stateStoring = this.travelerReportGridHelper.initGridStateStoring();
+        travelerReportGridConfig.stateStoring = this.travelerReportGridHelper()!.initGridStateStoring();
 
         return travelerReportGridConfig;
     }
@@ -749,7 +798,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         this.angularDataService.getWorkInstructionChangeEvents( params ).pipe(map(res => res.body)).subscribe( data => {
             $log.info( 'workInstruction: ', data );
             if ( data.message ) {
-                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService().show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.opGridData = data.opSteps;
                 // let dataGrid = getGridInstance(this.opGridContainer);
@@ -760,12 +809,12 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     processTravelerReport() {
 
-        let dataGrid = this.travelerReportGrid.getGridInstance();
+        let dataGrid = this.travelerReportGrid().getGridInstance();
         let rows = dataGrid.getSelectedRowsData();
         if (rows && rows.length > 0) {
-            this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'workInstructionChangeEventReport', fields: this.prepParamsForReport()});
+            this.tipDownloadFileComponent().downloadFileFromServer({method: "POST", name: 'workInstructionChangeEventReport', fields: this.prepParamsForReport()});
         } else {
-            this.messageDialogBoxService.show("MUST_SELECT_A_ROW", this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService().show("MUST_SELECT_A_ROW", this.enums.MESSAGE_DIALOG_BOX.OK);
         }
         return;
     }
@@ -782,28 +831,28 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         params.partRevision = this.domain.workInstructions.selectedWo.partRevision ? this.domain.workInstructions.selectedWo.partRevision : "";
         params.project = this.domain.workInstructions.selectedWo.project ? this.domain.workInstructions.selectedWo.project : "";
         params.workCenter = this.domain.workInstructions.selectedWo.workCenter ? this.domain.workInstructions.selectedWo.workCenter : "";
-        params.printOneReportForEachSerial = this.printOneReportForEachSerial ? this.printOneReportForEachSerial : false;
+        params.printOneReportForEachSerial = this.printOneReportForEachSerial() ? this.printOneReportForEachSerial() : false;
         params.workOrderTemplateUsed = this.domain.workInstructions.selectedWo.workOrderTemplateUsed ? this.domain.workInstructions.selectedWo.workOrderTemplateUsed : "";  // TFS-2506375: Renamed from woRoutingTemplate
         params.selectedWorkOrderSteps = this.getSelectedWorkOrderSteps();
         params.changeEventNum = this.domain.workInstructions.selectedWo.changeEventNum;
-        params.allStepCount = this.opGridData.length;
+        params.allStepCount = this.opGridData().length;
         return params;
     }
 
     getSelectedWorkOrderSteps() {
-        let dataGrid = this.travelerReportGrid.getGridInstance();
+        let dataGrid = this.travelerReportGrid().getGridInstance();
         let rows = dataGrid.getSelectedRowsData();
         let workOrderStepsString = JSON.stringify(rows);
         return workOrderStepsString;
     }
 
     planApprovalTypeChanged() {
-        this.approvalTypeChanged = true;
+        this.approvalTypeChanged.set(true);
     }
 
     planApprovalTypeSave() {
         //auto saving aplan approval type
-        if (this.approvalTypeChanged) {
+        if (this.approvalTypeChanged()) {
             this.domain.workInstructions.selectedWo.planningApprovalType = this.domain.planningApprovalType == '' ? null : lodash.cloneDeep(this.domain.planningApprovalType);
             let params = {
                 "businessUnit": this.userData.businessUnit,
@@ -817,7 +866,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                         this.warningMessage = data.message;
                         showModal( '#generalWorkInstructionWarningModal' );
                     } else {
-                        this.approvalTypeChanged = false;
+                        this.approvalTypeChanged.set(false);
                     }
                 } );
         }
@@ -878,7 +927,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             .pipe(map(res => res.body))
             .subscribe(data => {
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService().show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.handleUpdatedWorkOrders(data.updatedWorkOrderList);
                     this.updateCurrentWorkOrderData(data.workOrder);
@@ -926,7 +975,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     }
 
     openStepOrderFindForm() {
-        this.stepOrderFindFormComponent.showFindForm(this.getCurrentWorkOrderCode(), '', null, false, true);
+        this.stepOrderFindFormComponent().showFindForm(this.getCurrentWorkOrderCode(), '', null, false, true);
     }
 
     stepOrderFindFormGridClickOK(selectedRows) {
@@ -936,10 +985,6 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 holdStep.stepOrderSub != this.domain.workInstructions.selectedWo.holdStepOrderSub)) {
             this.updateHoldStep(holdStep.stepOrder, holdStep.stepOrderSub);
         }
-    }
-
-    isHoldStepEditable() {
-        return (!this.domain.screenIsViewOnly) && this.getCurrentApprovalStatus() == "NEW" && !this.domain.recordEdited && !lodash.get(this, "domain.workInstructions.selectedWo.changeEventParentWorkOrder", null);
     }
 
     isOperationStepOnHold(operationStep) {
@@ -960,7 +1005,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         };
         this.workInstructionService.getPartNumberList(params).subscribe(data => {
             if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService().show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.gItemMasterList && data.gItemMasterList.length > 0) {
                 this.domain.workInstructions.header.partRevision = data.gItemMasterList[0].partRevision;
             }
@@ -980,10 +1025,6 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         this.populateChangeComments();
     }
 
-    planApprovalTypeDisabled() {
-        return this.cancelChangeEventDisabled() || this.domain.sfeSetup.sfePwAdmin.alwEditApprType == 'F';
-    }
-
     openZoomMemoFormChangeComments(): void {
         let zoomElement: ZoomElementDataType = {
             "id":            "changeCommentsText",
@@ -992,7 +1033,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             "bindValue":     "changeCommentsText",
             "ngChangeEvent": this.updateChangeComments.bind(this)
         };
-        this.changeCommentsZoomMemoForm.openZoomMemoForm(zoomElement);
+        this.changeCommentsZoomMemoForm().openZoomMemoForm(zoomElement);
     }
 
     initChangeCommentsAttachBar(): void {
@@ -1026,11 +1067,11 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             });
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.changeCommentsContainerComponent, editorConfig);
+        setHtmlConfigToComponent(this.changeCommentsContainerComponent(), editorConfig);
     }
 
     saveChangeComments(): void {
-        if (this.isChangeCommentsEdited) {
+        if (this.isChangeCommentsEdited()) {
             this.copyWorOrder(this.domain.workInstructions.header, this.domain.workInstructions.selectedWo)
             let params: any = {
                 "businessUnit": this.userData.businessUnit,
@@ -1042,7 +1083,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                         this.warningMessage = data.message;
                         showModal( '#generalWorkInstructionWarningModal' );
                     } else {
-                        this.isChangeCommentsEdited = false;
+                        this.isChangeCommentsEdited.set(false);
                         this.domain.workInstructions.selectedWo = data.workOrder;
                         this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
                         this.updateDmWhereUsedList();
@@ -1056,7 +1097,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     cancelChangeComments(): void {
         this.copyWorOrder(this.domain.workInstructions.selectedWo, this.domain.workInstructions.header);
         this.initChangeCommentsAttachBar();
-        this.isChangeCommentsEdited = false;
+        this.isChangeCommentsEdited.set(false);
     }
 
     copyWorOrder(fromWo: any, toWo: any) {
@@ -1066,22 +1107,18 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     }
 
     updateChangeComments(): void {
-        this.isChangeCommentsEdited = true;
+        this.isChangeCommentsEdited.set(true);
     }
 
     saveChangeCommentsAttachments(attachmentGrp: number): void {
         this.domain.workInstructions.header.attachGrpChangeComments = attachmentGrp ? attachmentGrp : 0;
-        this.isChangeCommentsEdited = true;
-    }
-
-    isCommentsSaveCancelButtonDisabled(): boolean {
-        return this.isChangeCommentsDisabled() || !this.isChangeCommentsEdited;
+        this.isChangeCommentsEdited.set(true);
     }
 
     updateDmWhereUsedList(): void {
         let selectedWo: any = this.domain.workInstructions.selectedWo;
         // Get current settings by calling the signal function
-        const currentSettings = this.changeCommentsAttachmentComponent.settings();
+        const currentSettings = this.changeCommentsAttachmentComponent().settings();
 
         // Update the local settings object (source) instead of attachment bar's input signal
         this.domain.changeCommentsAttachSettings = {
@@ -1097,8 +1134,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         // Use new method with settings directly (avoids timing issues)
         TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
             [this.domain.changeCommentsAttachSettings],
-            this.changeCommentsAttachmentComponent.attachmentService,
-            this.changeCommentsAttachmentComponent.lang()
+            this.changeCommentsAttachmentComponent().attachmentService,
+            this.changeCommentsAttachmentComponent().lang()
         );
     }
 

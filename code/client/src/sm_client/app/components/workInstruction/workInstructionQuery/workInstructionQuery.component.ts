@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from "@angular/core";
+import { Component, OnInit, signal, computed, effect, viewChild, WritableSignal, ChangeDetectionStrategy } from "@angular/core";
 import { Router } from '@angular/router';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -43,6 +43,7 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
     selector: 'work-instruction-query',
     templateUrl: './workInstructionQuery.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -71,119 +72,103 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
 })
 export class WorkInstructionQueryComponent extends WorkInstructionCommonController implements OnInit {
 
-    partNumberMRUValues?: string[];
-    workOrderMRUValues?: string[];
-    workCenterMRUValues?: string[];
-    customerNumberMRUValues?: string[];
+    partNumberMRUValues = signal<string[]>([]);
+    workOrderMRUValues = signal<string[]>([]);
+    workCenterMRUValues = signal<string[]>([]);
+    customerNumberMRUValues = signal<string[]>([]);
 
-    workOrderStatusList: WoStatusType[];
-    isFromWo: boolean;
+    workOrderStatusList = signal<WoStatusType[]>([]);
+    isFromWo = signal<boolean>(false);
 
-    fracasIdentifierList: any;
-    gWarehouseList: any[];
-    queryRouteType: any;
+    fracasIdentifierList = signal<any>(null);
+    gWarehouseList = signal<any[]>([]);
+    queryRouteType = signal<any>(null);
     domain: WorkInstructionDomain;
     stateParam: any;
-    findFormParams: any;
+    findFormParams = signal<any>(null);
+
+    refreshDataSource = signal<number>(0);
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
-    @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
-        this.workOrderFindForm.componentSetter(element);
-    }
+    workOrderFindFormRef = viewChild<WorkOrderFindFormComponent>(WorkOrderFindFormComponent);
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
-        this.partNumberFindForm.componentSetter(element);
-    }
+    partNumberFindFormRef = viewChild<PartNumberFindFormComponent>(PartNumberFindFormComponent);
 
     contractFindForm = new LazyLoadedChildHelper<ContractFindFormComponent>();
-    @ViewChild(ContractFindFormComponent) set contractFindFormInit(element: ContractFindFormComponent) {
-        this.contractFindForm.componentSetter(element);
-    }
+    contractFindFormRef = viewChild<ContractFindFormComponent>(ContractFindFormComponent);
 
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
-    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
-        this.projectFindForm.componentSetter(element);
-    }
+    projectFindFormRef = viewChild<ProjectFindFormComponent>(ProjectFindFormComponent);
 
     productGroupFindForm = new LazyLoadedChildHelper<ProductGroupFindFormComponent>();
-    @ViewChild(ProductGroupFindFormComponent) set productGroupFindFormInit(element: ProductGroupFindFormComponent) {
-        this.productGroupFindForm.componentSetter(element);
-    }
+    productGroupFindFormRef = viewChild<ProductGroupFindFormComponent>(ProductGroupFindFormComponent);
 
     productSubGroupFindForm = new LazyLoadedChildHelper<ProductSubGroupFindFormComponent>();
-    @ViewChild(ProductSubGroupFindFormComponent) set productSubGroupFindFormInit(element: ProductSubGroupFindFormComponent) {
-        this.productSubGroupFindForm.componentSetter(element);
-    }
+    productSubGroupFindFormRef = viewChild<ProductSubGroupFindFormComponent>(ProductSubGroupFindFormComponent);
 
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
-    @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
-        this.customerFindForm.componentSetter(element);
-    }
+    customerFindFormRef = viewChild<CustomerFindFormComponent>(CustomerFindFormComponent);
 
     routeCodeFindForm = new LazyLoadedChildHelper<RouteCodeFindFormComponent>();
-    @ViewChild(RouteCodeFindFormComponent) set routeCodeFindFormInit(element: RouteCodeFindFormComponent) {
-        this.routeCodeFindForm.componentSetter(element);
-    }
+    routeCodeFindFormRef = viewChild<RouteCodeFindFormComponent>(RouteCodeFindFormComponent);
 
     nonconformanceFindForm = new LazyLoadedChildHelper<NonconformanceFindFormComponent>();
-    @ViewChild(NonconformanceFindFormComponent) set nonconformanceFindFormInit(element: NonconformanceFindFormComponent) {
-        this.nonconformanceFindForm.componentSetter(element);
-    }
+    nonconformanceFindFormRef = viewChild<NonconformanceFindFormComponent>(NonconformanceFindFormComponent);
 
     operationFindForm = new LazyLoadedChildHelper<OperationFindFormComponent>();
-    @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
-        this.operationFindForm.componentSetter(element);
-    }
+    operationFindFormRef = viewChild<OperationFindFormComponent>(OperationFindFormComponent);
 
     workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
-    @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(element: WorkCenterFindFormComponent) {
-        this.workCenterFindForm.componentSetter(element);
-    }
+    workCenterFindFormRef = viewChild<WorkCenterFindFormComponent>(WorkCenterFindFormComponent);
 
     departmentFindForm = new LazyLoadedChildHelper<DepartmentFindFormComponent>();
-    @ViewChild(DepartmentFindFormComponent) set departmentFindFormInit(element: DepartmentFindFormComponent) {
-        this.departmentFindForm.componentSetter(element);
-    }
+    departmentFindFormRef = viewChild<DepartmentFindFormComponent>(DepartmentFindFormComponent);
 
     processFindForm = new LazyLoadedChildHelper<ProcessFindFormComponent>();
-    @ViewChild(ProcessFindFormComponent) set processFindFormInit(element: ProcessFindFormComponent) {
-        this.processFindForm.componentSetter(element);
-    }
+    processFindFormRef = viewChild<ProcessFindFormComponent>(ProcessFindFormComponent);
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
-        this.loginIdFindForm.componentSetter(element);
-    }
+    loginIdFindFormRef = viewChild<LoginIdFindFormComponent>(LoginIdFindFormComponent);
 
     repairOrderFindForm = new LazyLoadedChildHelper<RepairOrderFindFormComponent>();
-    @ViewChild(RepairOrderFindFormComponent) set repairOrderFindFormInit(element: RepairOrderFindFormComponent) {
-        this.repairOrderFindForm.componentSetter(element);
-    }
+    repairOrderFindFormRef = viewChild<RepairOrderFindFormComponent>(RepairOrderFindFormComponent);
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
-    @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
-        this.assetNumberFindForm.componentSetter(element);
-    }
+    assetNumberFindFormRef = viewChild<AssetNumberFindFormComponent>(AssetNumberFindFormComponent);
 
     skillLevelFindForm = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();
-    @ViewChild(SkillLevelFindFormComponent) set skillLevelFindFormInit(element: SkillLevelFindFormComponent) {
-        this.skillLevelFindForm.componentSetter(element);
-    }
+    skillLevelFindFormRef = viewChild<SkillLevelFindFormComponent>(SkillLevelFindFormComponent);
 
     workOrderTypeFindForm = new LazyLoadedChildHelper<WorkOrderTypeFindFormComponent>();
-    @ViewChild(WorkOrderTypeFindFormComponent) set workOrderTypeFindFormInit(element: WorkOrderTypeFindFormComponent) {
-        this.workOrderTypeFindForm.componentSetter(element);
-    }
+    workOrderTypeFindFormRef = viewChild<WorkOrderTypeFindFormComponent>(WorkOrderTypeFindFormComponent);
 
-    infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(element);
-    }
+    infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    infoDrillDownRef = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
 
     constructor ( public workInstructionService: WorkInstructionQueryService, public workInstructionDomain: WorkInstructionDomain, tipSharedService: TipSharedService, protected router: Router ) {
         super('workinstructionquery', workInstructionDomain, tipSharedService, router);
 
+        // Effects for lazy-loaded find forms
+        effect(() => { const comp = this.workOrderFindFormRef(); if (comp) this.workOrderFindForm.componentSetter(comp); });
+        effect(() => { const comp = this.partNumberFindFormRef(); if (comp) this.partNumberFindForm.componentSetter(comp); });
+        effect(() => { const comp = this.contractFindFormRef(); if (comp) this.contractFindForm.componentSetter(comp); });
+        effect(() => { const comp = this.projectFindFormRef(); if (comp) this.projectFindForm.componentSetter(comp); });
+        effect(() => { const comp = this.productGroupFindFormRef(); if (comp) this.productGroupFindForm.componentSetter(comp); });
+        effect(() => { const comp = this.productSubGroupFindFormRef(); if (comp) this.productSubGroupFindForm.componentSetter(comp); });
+        effect(() => { const comp = this.customerFindFormRef(); if (comp) this.customerFindForm.componentSetter(comp); });
+        effect(() => { const comp = this.routeCodeFindFormRef(); if (comp) this.routeCodeFindForm.componentSetter(comp); });
+        effect(() => { const comp = this.nonconformanceFindFormRef(); if (comp) this.nonconformanceFindForm.componentSetter(comp); });
+        effect(() => { const comp = this.operationFindFormRef(); if (comp) this.operationFindForm.componentSetter(comp); });
+        effect(() => { const comp = this.workCenterFindFormRef(); if (comp) this.workCenterFindForm.componentSetter(comp); });
+        effect(() => { const comp = this.departmentFindFormRef(); if (comp) this.departmentFindForm.componentSetter(comp); });
+        effect(() => { const comp = this.processFindFormRef(); if (comp) this.processFindForm.componentSetter(comp); });
+        effect(() => { const comp = this.loginIdFindFormRef(); if (comp) this.loginIdFindForm.componentSetter(comp); });
+        effect(() => { const comp = this.repairOrderFindFormRef(); if (comp) this.repairOrderFindForm.componentSetter(comp); });
+        effect(() => { const comp = this.assetNumberFindFormRef(); if (comp) this.assetNumberFindForm.componentSetter(comp); });
+        effect(() => { const comp = this.skillLevelFindFormRef(); if (comp) this.skillLevelFindForm.componentSetter(comp); });
+        effect(() => { const comp = this.workOrderTypeFindFormRef(); if (comp) this.workOrderTypeFindForm.componentSetter(comp); });
+        effect(() => { const comp = this.infoDrillDownRef(); if (comp) this.infoDrillDown.componentSetter(comp); });
     }
 
     ngOnInit(): void {
@@ -212,10 +197,10 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         this.loadDropDownInfo();
 
         this.domain.workInstructions.disallowApprove = true;
-        this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
-        this.workOrderMRUValues = this.angularDataService.getMRUList("workOrderMRU");
-        this.workCenterMRUValues = this.angularDataService.getMRUList("workCenterMRU");
-        this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
+        this.partNumberMRUValues.set(this.angularDataService.getMRUList("partNumberMRU"));
+        this.workOrderMRUValues.set(this.angularDataService.getMRUList("workOrderMRU"));
+        this.workCenterMRUValues.set(this.angularDataService.getMRUList("workCenterMRU"));
+        this.customerNumberMRUValues.set(this.angularDataService.getMRUList("customerNumberMRU"));
 
         // this.subscribeToEventQueueService(this.domain, 'tip:logout', () => {
         //     $log.info("OperationCodeController tip:logout");
@@ -240,7 +225,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     }
 
     initializeWorkOrderStatuseLists(): void {
-        this.workOrderStatusList = [
+        this.workOrderStatusList.set([
             {
                 "key":     "REL",
                 "display": this.lang().RELEASED
@@ -257,7 +242,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
                 "key":     "CMP",
                 "display": this.lang().COMPLETE
             }
-        ];
+        ]);
 
     }
 
@@ -329,53 +314,44 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
 
     clearRouting() {
         this.domain.queryData = {};
-        this.queryRouteType = {};
+        this.queryRouteType.set({});
     }
 
     queryRouteTypeChange(type) {
         if (type == 'primary') {
-            this.queryRouteType.standard = false;
-            this.queryRouteType.rework = false;
-            this.queryRouteType.other = false;
-            if (this.queryRouteType.primary == true) {
+            this.queryRouteType.update(val => ({ ...val, standard: false, rework: false, other: false }));
+            if (this.queryRouteType().primary == true) {
                 this.domain.queryData.routeType = "P";
             } else {
-                this.queryRouteType.primary = null;
-                this.queryRouteType = null;
+                this.queryRouteType.set(null);
                 this.domain.queryData.routeType = undefined;
             }
         } else if (type == 'standard') {
-            this.queryRouteType.primary = false;
-            this.queryRouteType.rework = false;
-            this.queryRouteType.other = false;
-            if (this.queryRouteType.standard == true) {
+            this.queryRouteType.update(val => ({ ...val, primary: false, rework: false, other: false }));
+            if (this.queryRouteType().standard == true) {
                 this.domain.queryData.routeType = "S";
             } else {
-                this.queryRouteType = null;
+                this.queryRouteType.set(null);
                 this.domain.queryData.routeType = undefined;
             }
         } else if (type == 'rework') {
-            this.queryRouteType.primary = false;
-            this.queryRouteType.standard = false;
-            this.queryRouteType.other = false;
-            if (this.queryRouteType.rework == true) {
+            this.queryRouteType.update(val => ({ ...val, primary: false, standard: false, other: false }));
+            if (this.queryRouteType().rework == true) {
                 this.domain.queryData.routeType = "R";
             } else {
-                this.queryRouteType = null;
+                this.queryRouteType.set(null);
                 this.domain.queryData.routeType = undefined;
             }
         } else if (type == 'other') {
-            this.queryRouteType.primary = false;
-            this.queryRouteType.rework = false;
-            this.queryRouteType.standard = false;
-            if (this.queryRouteType.other == true) {
+            this.queryRouteType.update(val => ({ ...val, primary: false, rework: false, standard: false }));
+            if (this.queryRouteType().other == true) {
                 this.domain.queryData.routeType = "O";
             } else {
-                this.queryRouteType = null;
+                this.queryRouteType.set(null);
                 this.domain.queryData.routeType = undefined;
             }
         } else {
-            this.queryRouteType = {};
+            this.queryRouteType.set({});
             this.domain.queryData.routeType = undefined;
         }
     }
@@ -529,7 +505,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     }
 
     queryWorkOrder() {
-        this.isFromWo = true;
+        this.isFromWo.set(true);
         this.workOrderFindForm.loadComponent().then(element => {
             element.showFindForm();
         });
@@ -642,10 +618,10 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     }
 
     openOperation() {
-        
-        this.findFormParams =  {
+
+        this.findFormParams.set({
             "appliesTo": [ "APPLIES_TO_ROUTING" ],
-        }
+        });
         this.operationFindForm.loadComponent().then(element => {
             element.showFindForm();
         });
@@ -687,9 +663,9 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
 
     selectWorkOrderFind ( row ) {
         if (row) {
-            if (this.isFromWo) {
+            if (this.isFromWo()) {
                 this.domain.dataObject.mdWorkOrder = row.workOrder;
-                this.isFromWo = false;
+                this.isFromWo.set(false);
             } else {
                 this.domain.dataObject.mdWOTemplateUsed = row.workOrder;
             }
@@ -706,7 +682,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
                 this.warningMessage = data.message;
                 showModal("#generalWorkInstructionQueryWarningModal");
             } else {
-                this.fracasIdentifierList = data.fracasIdentifierStringList;
+                this.fracasIdentifierList.set(data.fracasIdentifierStringList);
             }
         });
     }
@@ -720,7 +696,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
                 this.warningMessage = data.message;
                 showModal("#generalWorkInstructionQueryWarningModal");
             } else {
-                this.gWarehouseList = data.warehouseNameList;
+                this.gWarehouseList.set(data.warehouseNameList);
             }
         });
     }
