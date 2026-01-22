@@ -165,10 +165,13 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
                         });
                     }
                 }
+                // OnPush: Grid may not be initialized when async callback fires
                 let dataGrid = this.assetStatusDataGrid.getGridInstance();
-                dataGrid.refresh();
-                dataGrid.repaint();
-                dataGrid.selectAll();
+                if (dataGrid) {
+                    dataGrid.refresh();
+                    dataGrid.repaint();
+                    dataGrid.selectAll();
+                }
             }
         });
     }
@@ -396,6 +399,10 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
             ...this.findFormData
         };
         let dataGrid = this.assetStatusDataGrid.getGridInstance();
+        if (!dataGrid) {
+            this.messageDialogBoxService.show('Grid not initialized', new Enums().MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
         let selectedRows = dataGrid.getSelectedRowsData();
         params.statusList = selectedRows.map(row => row.gtStatusCode);
         if (params.statusList.length == 0) {
