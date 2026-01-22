@@ -138,10 +138,10 @@
             </column>
         </property>
         <property name="mrpRouteRev" type="string">
-            <column length="20" name="MRP_ROUTE_REV"/>
+            <column length="20" name="ROUTING_REVISION"/>
         </property>
         <property name="woRoutingTemplate" type="string">
-            <column length="50" name="WO_ROUTING_TEMPLATE"/>
+            <column length="50" name="WORK_ORDER_TEMPLATE_USED"/>
         </property>
         <property name="woRoutingTemplateRev" type="java.lang.Long">
             <column name="WO_ROUTING_TEMPLATE_REV" precision="10" scale="0"/>
@@ -153,7 +153,7 @@
             <column length="7" name="DATE_MODIFIED_ROUTING"/>
         </property>
         <property name="routeRev" type="java.lang.Long">
-            <column name="ROUTE_REV" precision="10" scale="0">
+            <column name="AUDIT_TRAIL_REVISION" precision="10" scale="0">
                 <comment>Route Revision: Routing Revision for that part number.</comment>
             </column>
         </property>
