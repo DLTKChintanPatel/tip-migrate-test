@@ -220,7 +220,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.shopToolsGridContainer = "shopToolsGridContainer";
         this.standardTextGridContainer = 'standardTextGridContainer';
         this.domain.step = this.domain.currentOperationInfo.woOperationStepRecord;
-        this.shopToolsGridData = [];
+        this.shopToolsGridData.set([]);
         this.shopToolsAdded = [];
         this.shopToolsDeleted = [];
         this.findFormLoaded = {};
@@ -417,7 +417,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             this.dataObject.operationCustomPopup = {};
         }
 
-        this.dataObject.isTraceBySerialNumber = this.domain.workOrderSerializable;
+        this.dataObject.isTraceBySerialNumber = this.domain.workOrderSerializable();
         this.isMultiple.set(data.isSingleOrMultipleDefect !== 'single' && !data.isFailChain);
         this.inpsectImage = data.attachment;
         this.loadSerials();
@@ -1508,7 +1508,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                     let operationList: WorkOrderOperationsResponseDTO[] = data.workOrderOperationsList;
                     for (let i = 0; i < operationList.length; i++) {
                         if (operationList[i].stepSn == this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
-                            let index: number = this.domain.originalOperationGridData.findIndex(step => step.stepOrder == this.domain.currentOperationInfo.woOperationStepRecord.stepOrder
+                            let index: number = this.domain.originalOperationGridData().findIndex(step => step.stepOrder == this.domain.currentOperationInfo.woOperationStepRecord.stepOrder
                                 && step.stepOrderSub == this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub);
                             if (index > -1) {
                                 this.domain.originalOperationGridData[index] = operationList[i];
@@ -1633,7 +1633,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                 this.warningMessage = data.message;
                 this.showWarningMessageOk(this.warningMessage);
             } else {
-                this.hasDestroyedSerial = false;
+                this.hasDestroyedSerial.set(false);
                 if (data.serializedWorkOrder == true) {
                     this.gSerialAssignList = data.gSerialAssignList;
                     this.gSerialUnassigned = data.gSerialUnassigned;
@@ -1646,7 +1646,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                     for (let rec of data.gSerialAssignList) {
                         this.domain.scrapStatusBySerial.set(rec.serialnum, rec.isScrapped);
                         if (rec.isScrapped) {
-                            this.hasDestroyedSerial = true;
+                            this.hasDestroyedSerial.set(true);
                         }
                     }
                     this.serialNumbersClickOK = this.allocateSerialNumbersCompletions;
@@ -2215,7 +2215,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
     validateAndSaveToolNumberEntry(): void {
         //Check for duplicate entry for this operation.
         this.toolNumEntry.toolBeingValidated = true;
-        this.validateToolNumber(this.toolNumEntry.toolNum, this.shopToolsGridData, this.dataObject.snSetup.gageValidate).then(validation => {
+        this.validateToolNumber(this.toolNumEntry.toolNum, this.shopToolsGridData(), this.dataObject.snSetup.gageValidate).then(validation => {
             this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
             this.doFocus('txtToolNumber');
             this.focusId = "txtToolNumber";
@@ -2255,7 +2255,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         if (assetIndex == -1) {
             this.shopToolsAdded.push(newTool);
         }
-        this.shopToolsGridData.push(newTool);
+        this.shopToolsGridData.update(arr => [...arr, newTool]);
         this.toolNumEntry.toolBeingValidated = false;
         this.doFocus('txtToolNumber');
         this.toolNumEntry.toolNum = "";     //clear tool entered so the user can scan another tool.
@@ -2279,7 +2279,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             }
         }
         if (index > -1) {
-            const deletedAsset: SFEToolUsageDTO[] = this.shopToolsGridData.splice(index, 1); //Delete tool from tool storage array.
+            const deletedAsset: SFEToolUsageDTO[] = [this.shopToolsGridData()[index]]; //Get tool to delete
+            this.shopToolsGridData.update(arr => { const newArr = [...arr]; newArr.splice(index, 1); return newArr; }); //Delete tool from tool storage array.
             const assetIndex = this.shopToolsAdded.findIndex((assetItem) => assetItem.toolNum === deletedAsset[0].toolNum);
             if (assetIndex !== -1) {
                 this.shopToolsAdded.splice(assetIndex, 1);
@@ -2291,7 +2292,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
 
     deleteToolList(): void {
         const deleteAssets: SFEToolUsageDTO[] = this.shopToolsDeleted.filter((deleteAsset) =>
-            !this.shopToolsGridData.some((asset) => asset.toolNum === deleteAsset.toolNum)    
+            !this.shopToolsGridData().some((asset) => asset.toolNum === deleteAsset.toolNum)    
         );
         const params: SnToolUsageListDTO = {
             "snToolUsageList": deleteAssets
@@ -2372,11 +2373,11 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                     } else {
                         showModal("#shopDataModal");
                         if (data.sfeToolUsage) {
-                            this.shopToolsGridData = data.sfeToolUsage;
+                            this.shopToolsGridData.set(data.sfeToolUsage);
                             this.isQueryParamsChanged = false;
                             // this.domain.setSnSetup(data.snSetup); //! TODO no snSetup
                         } else {
-                            this.shopToolsGridData = [];
+                            this.shopToolsGridData.set([]);
                         }
                         this.shopToolsAdded = [];
                         this.shopToolsDeleted = [];

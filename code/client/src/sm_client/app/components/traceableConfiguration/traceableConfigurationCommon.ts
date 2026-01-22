@@ -1,5 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
+import { signal } from '@angular/core';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { Router } from '@angular/router';import { dateToFrmtDate, frmtDateToDate } from '../../utils/dateUtils';
 import { showModal } from '../../utils/htmlComponentUtils';
@@ -17,6 +18,21 @@ import { TcCheckUlValidationRequestDTO } from 'src/sm_client/app/common/dataserv
 //This controller is used by the documentViewer directive.  It just passes the name to documentViewerController
 //Place any required functionality for documentViewer state in documentViewerController, not here.
 export class TraceableConfigurationCommonController extends BaseComponentController {
+
+    // ==================== ANGULAR SIGNALS ====================
+    // All signal declarations grouped by type for better organization
+
+    // Boolean Signals (UI State - used in templates)
+    disableConfigManagementReportOpt = signal<boolean>(false);
+    disableDeviceHistoryReportOpt = signal<boolean>(false);
+    disableLimitInput = signal<boolean>(false);
+    massDataEntry = signal<boolean>(false);
+    printRelAttachDisable = signal<boolean>(false);
+    reportTypeDisable = signal<boolean>(false);
+
+    // ==================== END SIGNALS ====================
+
+    // Regular Properties
     inventoryItems: any;
     uniqueWorkOrders: any;
     workOrderListForShelfLifeUpdateModal: any[];
@@ -27,15 +43,8 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     shelfLifeUpdateModalData: any= {};
     findFormLoaded: any;
     clockStatePromise: any;
-    disableConfigManagementReportOpt: boolean;
-    massDataEntry: boolean;
     partNumberMRUValues: any;
-    printRelAttachDisable: boolean;
-    reportTypeDisable: boolean;
-
     processReport: any;
-    disableLimitInput: boolean;
-    disableDeviceHistoryReportOpt: boolean;
     constructor ( name, public domain: TraceableConfigurationDomain,public  traceableConfigurationService: TraceableConfigurationService, public tipSharedService: TipSharedService, router: Router ) {
        
         super(name,tipSharedService.angularDataService,tipSharedService.navigationService,  domain, tipSharedService, router);
@@ -147,8 +156,8 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     }
 
     getValidationList (): TcLowerLevel[] {
-        if (!this.massDataEntry) {
-            return this.domain.tcLowerLevelList;
+        if (!this.massDataEntry()) {
+            return this.domain.tcLowerLevelList();
         }
         let rows: TcLowerLevel[] = this.domain.tcLowerLevelGrid?.getGridInstance().getSelectedRowsData();
         let allRows: TcLowerLevel[] = [];
@@ -156,7 +165,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         for (let row of rows) {
             if (!ulsnMap.has(row.llUlsn)) {
                 ulsnMap.set(row.llUlsn, true);
-                allRows = allRows.concat(this.domain.tcLowerLevelList.filter(item => item.llUlsn == row.llUlsn));
+                allRows = allRows.concat(this.domain.tcLowerLevelList().filter(item => item.llUlsn == row.llUlsn));
             }
         }
         return allRows;
@@ -164,7 +173,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
 
     getValidationListForUpperLevel (snUpperLevel: SnUpperLevelDTO): TcLowerLevel[] {
         let list: TcLowerLevel[] = [];
-        for (let item of this.domain.tcLowerLevelList) {
+        for (let item of this.domain.tcLowerLevelList()) {
             if (item.llUlsn == snUpperLevel.ulsn) {
                 list.push(item);
             }
@@ -371,7 +380,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         //All lower level configurations are complete
         return new Promise( resolve => {
             if ( this.domain.snSetup.validateLowerLevelComplete == "M" || this.domain.snSetup.validateLowerLevelComplete == "P" ) {
-                if (!this.massDataEntry && !failSilent) {
+                if (!this.massDataEntry() && !failSilent) {
                     let params: TcCheckUlValidationRequestDTO = {
                         "ulsn":         snUpperLevel.ulsn,
                         "businessUnit": this.userData.businessUnit,
@@ -534,7 +543,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                     } else {
                         let stockRoomLocationRelationList = data.assetToStockRoomLocationList.map(row =>
                             row.location + "#" + row.gtype + "#" + row.stockRoom);
-                        this.gtLocationList = this.domain.gtLocationList.filter(row =>
+                        this.gtLocationList = this.domain.gtLocationList().filter(row =>
                             stockRoomLocationRelationList.includes(row.location + "#" + row.gtype + "#" + row.stockRoom));
                         if (this.gtLocationList.length === 1) {
                             this.shelfLifeUpdateModalData.stockRoomLocation = this.gtLocationList[0].location;
@@ -545,7 +554,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                     }
                 });
         } else if (gtMaster) {
-            this.gtLocationList = this.domain.gtLocationList.filter(row => row.gtype == gtMaster.gtype && row.stockRoom == gtMaster.stockRoom);
+            this.gtLocationList = this.domain.gtLocationList().filter(row => row.gtype == gtMaster.gtype && row.stockRoom == gtMaster.stockRoom);
             this.gtLocationList.unshift({});
             this.shelfLifeUpdateModalData.stockRoomLocation = null;
         } else {
@@ -779,19 +788,19 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
 
     triggerLimitInput() {
         if (this.processReport.limitNoOfLvls) {
-            this.disableLimitInput = !(this.processReport.limitNoOfLvls == true);
+            this.disableLimitInput.set(!(this.processReport.limitNoOfLvls == true));
         } else {
-            this.disableLimitInput = true;
+            this.disableLimitInput.set(true);
         }
     }
 
     reportTypeChanged() {
         if (this.processReport.reportType != 'configManagement') {
-            this.disableDeviceHistoryReportOpt = false;
-            this.disableConfigManagementReportOpt = true;
+            this.disableDeviceHistoryReportOpt.set(false);
+            this.disableConfigManagementReportOpt.set(true);
         } else {
-            this.disableDeviceHistoryReportOpt = true;
-            this.disableConfigManagementReportOpt = false;
+            this.disableDeviceHistoryReportOpt.set(true);
+            this.disableConfigManagementReportOpt.set(false);
         }
     }
 
@@ -819,8 +828,8 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                         this.warningMessage = this.getVariMessage(data.message);
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.domain.gtLocationList = data.gtLocationList;
-                        this.domain.gtLocationList.unshift({});
+                        this.domain.gtLocationList.set(data.gtLocationList);
+                        this.domain.gtLocationList.update(list => [{}, ...list]);
                         this.gtLocationList = lodash.cloneDeep(data.gtLocationList);
                     }
                 });
@@ -836,7 +845,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
             this.domain.test = data.reportTypeList;
             if (!data.message) {
                 for (let i = 0; data.reportTypeList && i < data.reportTypeList.length; i++) {
-                    this.domain.reportTypeList.push(data.reportTypeList[i].snRptType);
+                    this.domain.reportTypeList.update(list => [...list, data.reportTypeList[i].snRptType]);
                 }
             }
         });
@@ -856,7 +865,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
             'levelLimit':             10,
             'limitNoOfLvls':          false
         };
-        this.disableLimitInput = true;
+        this.disableLimitInput.set(true);
         this.reportTypeChanged();
         if (!objectIsEmpty(this.domain.tcSelectedRow)) {
             this.initializeUpperLvlValuesForReport();

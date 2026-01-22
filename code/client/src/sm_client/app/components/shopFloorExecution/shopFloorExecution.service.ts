@@ -1318,7 +1318,7 @@ export class ShopFloorExecutionService {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
                     this.defaultSetCellValue( rowData, newValue, currentRowData );
                     if (newValue !== old) {
-                        self.isTcLowerUpdated = true;
+                        self.isTcLowerUpdated.set(true);
                         if (newValue === 'F') {
                             rowData.softwareType = 'N';
                         }

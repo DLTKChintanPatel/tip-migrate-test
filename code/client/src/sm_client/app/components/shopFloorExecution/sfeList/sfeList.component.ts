@@ -311,7 +311,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 this.setQuickQueryEntry(false);
                 this.navigateToInstructionTab(rowData);
             } else if (this.sfeClockState && this.domain.originalOperationGridData?.length > 0) {
-                const matchedOpStep = this.domain.originalOperationGridData.find(opData => 
+                const matchedOpStep = this.domain.originalOperationGridData().find(opData => 
                     opData.operationCode === this.sfeClockState.operationCode 
                     && opData.stepOrder === this.sfeClockState.stepOrder 
                     && opData.stepOrderSub == this.sfeClockState.stepOrderSub)

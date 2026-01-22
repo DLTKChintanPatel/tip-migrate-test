@@ -1458,8 +1458,8 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
             this.sfeDomain.copyOfSelectedTimeLapseBatchRec = null;
         }
         let tempTimeLapseBatchData = null;
-        if (this.sfeDomain.currentSelectedBatch && this.sfeDomain.currentSelectedBatch.batchNumber) {
-            tempTimeLapseBatchData = this.domain.timeLapseOperationBatchData().timeLapseOperationDataList.find(x => x.batchNumber === this.sfeDomain.currentSelectedBatch.batchNumber);
+        if (this.sfeDomain.currentSelectedBatch() && this.sfeDomain.currentSelectedBatch().batchNumber) {
+            tempTimeLapseBatchData = this.domain.timeLapseOperationBatchData().timeLapseOperationDataList.find(x => x.batchNumber === this.sfeDomain.currentSelectedBatch().batchNumber);
         }
         if (!tempTimeLapseBatchData) {
             tempTimeLapseBatchData = this.domain.timeLapseOperationBatchData().timeLapseOperationDataList[0];
@@ -1472,7 +1472,7 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         if (this.sfeDomain.currentSelectedTimeLapseBatchRecord) {
             customDataView[this.domain.timeLapseElementIndex()].dateTimeRow.opCollectionBatchNumber = this.sfeDomain.currentSelectedTimeLapseBatchRecord.batchNumber;
             customDataView[this.domain.timeLapseElementIndex()].dateTimeRow.completionDate = frmtDateToDate(this.sfeDomain.currentSelectedTimeLapseBatchRecord.startDateTime);
-            this.sfeDomain.currentSelectedBatch.quantity = this.sfeDomain.currentSelectedTimeLapseBatchRecord.quantity;
+            this.sfeDomain.currentSelectedBatch().quantity = this.sfeDomain.currentSelectedTimeLapseBatchRecord.quantity;
             this.sfeDomain.currentSelectedTimeLapseBatchRecord = null;
         }
         this.setTimeLapseAttributeValuesToGridRows(tempTimeLapseBatchData.gridRows, this.domain.timeLapseOperationBatchData().attribute);
@@ -1490,8 +1490,8 @@ export class TraceableElementTransactionsFormView extends BaseComponentControlle
         }
         //After rendering time lapse element, need to populate fields with already saved data value
         if (this.sfeDomain.customElementsInstDataFromDb && this.sfeDomain.currentSelectedBatch
-            && this.sfeDomain.currentSelectedBatch.batchNumber && this.customElementInstData) {
-            let timeLapseDataSavedValue = this.sfeDomain.customElementsInstDataFromDb.find(item => item.elementId == customDataView[this.domain.timeLapseElementIndex()].elementId && item.batchNumber == this.sfeDomain.currentSelectedBatch.batchNumber);
+            && this.sfeDomain.currentSelectedBatch().batchNumber && this.customElementInstData) {
+            let timeLapseDataSavedValue = this.sfeDomain.customElementsInstDataFromDb.find(item => item.elementId == customDataView[this.domain.timeLapseElementIndex()].elementId && item.batchNumber == this.sfeDomain.currentSelectedBatch().batchNumber);
             if (timeLapseDataSavedValue) {
                 this.populateTimeLapseSegmentFieldsWithSavedValue(timeLapseDataSavedValue, customDataView[this.domain.timeLapseElementIndex()], this.customElementInstData);
             }
