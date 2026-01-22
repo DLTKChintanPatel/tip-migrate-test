@@ -31,15 +31,17 @@
         </div>
     </div>
     <div [hidden]="domain.workInstructions.queryType != 'workOrder'" class="row">
-        <tip-grid
-            #woListGrid
-            [gridContainer]="woListGridContainer"
-            [gridConfig]="woListGridConfig()"
-            [results]="domain.woListGridData"
-            [stateGenericName]="woListGridGenericName"
-            [gridHelper]="woListGridHelper()"
-            [lang]="lang()">
-        </tip-grid>
+        <div class='col-xs-12'>
+            <tip-grid
+                #woListGrid
+                [gridContainer]="woListGridContainer"
+                [gridConfig]="woListGridConfig()"
+                [results]="domain.woListGridData"
+                [stateGenericName]="woListGridGenericName"
+                [gridHelper]="woListGridHelper()"
+                [lang]="lang()">
+            </tip-grid>
+        </div>
     </div>
 </div>
 
