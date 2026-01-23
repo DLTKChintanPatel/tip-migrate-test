@@ -156,7 +156,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
            });
        }
 
-       if ( this.domain.isShopFloorTc ) {
+       if ( this.domain.isShopFloorTc() ) {
         this.domain.externalDomain = this.sfeDomain;
         if ( this.domain.externalDomain ) {
             this.domain.externalDomain.tab = 'TC';
@@ -328,7 +328,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             e.component.beginUpdate();
             superOnContentReady( e );
 
-            if (self.domain.tcList && self.domain.tcList.length > 0 && self.firstLoad()) {
+            if (self.domain.tcList() && self.domain.tcList().length > 0 && self.firstLoad()) {
                 self.firstLoad.set(false);
                 if (!lodash.isEqual(self.domain.listGridSettings, {})) {
                     self.domain.listGridSettings.selectedRowKeys = [];
@@ -501,7 +501,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     }
 
     navigateDetailsPage() {
-        if (this.domain.isShopFloorTc ) {
+        if (this.domain.isShopFloorTc() ) {
             this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetcdetail']);
         } else {
             this.navigate(['/app/traceableconfiguration/tcdetail']);
@@ -525,11 +525,11 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                 let index = this.domain.tcCompletionApprovalGridData().findIndex(row =>
                     row.ulsn == this.domain.snUpperLevelFromModal.ulsn );
                 if (index > -1) {
-                    if (this.domain.tcCompletionApprovalGridData[index].passFail == "FAIL") {
-                        this.domain.tcCompletionApprovalGridData[index].passFail = null;
+                    if (this.domain.tcCompletionApprovalGridData()[index].passFail == "FAIL") {
+                        this.domain.tcCompletionApprovalGridData()[index].passFail = null;
                     }
-                    this.domain.tcCompletionApprovalGridData[index].deviceApproved = this.domain.snUpperLevelFromModal.deviceApproved;
-                    this.domain.tcCompletionApprovalGridData[index].isConfigComplete = this.domain.snUpperLevelFromModal.isConfigComplete;
+                    this.domain.tcCompletionApprovalGridData()[index].deviceApproved = this.domain.snUpperLevelFromModal.deviceApproved;
+                    this.domain.tcCompletionApprovalGridData()[index].isConfigComplete = this.domain.snUpperLevelFromModal.isConfigComplete;
                 }
                 this.domain.snUpperLevelFromModal = {};
             }

@@ -60,11 +60,11 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     }
 
     isDisabledFromSFE() {
-        return (this.domain.isShopFloorTc && (lodash.get(this, 'domain.externalDomain.sfeViewOnly', true) || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
+        return (this.domain.isShopFloorTc() && (lodash.get(this, 'domain.externalDomain.sfeViewOnly', true) || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
     }
 
     getSnSetup () {
-        if ( this.domain.isShopFloorTc && this.domain.externalDomain && this.domain.externalDomain.snSetup ) {
+        if ( this.domain.isShopFloorTc() && this.domain.externalDomain && this.domain.externalDomain.snSetup ) {
             this.domain.snSetup = this.domain.externalDomain.snSetup;
         }
         if ( !this.domain.snSetup ) {
@@ -87,7 +87,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     }
 
     getSnPwadmin () {
-        if ( this.domain.isShopFloorTc && this.domain.externalDomain && this.domain.externalDomain.snPwadmin ) {
+        if ( this.domain.isShopFloorTc() && this.domain.externalDomain && this.domain.externalDomain.snPwadmin ) {
             this.domain.snPwadmin = this.domain.externalDomain.snPwadmin;
         }
         if ( !this.domain.snPwadmin ) {
@@ -816,7 +816,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     }
 
     loadGtLocationList() {
-        if (!this.domain.gtLocationList || this.domain.gtLocationList.length == 0) {
+        if (!this.domain.gtLocationList() || this.domain.gtLocationList().length == 0) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "status":       "A",
