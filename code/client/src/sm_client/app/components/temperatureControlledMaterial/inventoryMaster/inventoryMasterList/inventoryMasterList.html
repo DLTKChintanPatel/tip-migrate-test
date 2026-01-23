@@ -15,7 +15,7 @@
     <div id="QueryParentId" class="white-bk">
         <tip-query-builder
             [queryBuilderConfig]="queryArg"
-            [quickFindQuery]="domain.qfQuery"
+            [quickFindQuery]="domain.qfQuery()"
             (query)="queryData($event)"
             (barCodeHandle)="barCodeHandleMethod()"
             (clearQuery)="clearQuery()"
@@ -25,7 +25,7 @@
     <div style="clear: both;"></div>
     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
         <div class="pull-right">
-            <button id='inventoryMasterListButton1' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="domain.isScreenReadOnly"
+            <button id='inventoryMasterListButton1' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="domain.isScreenReadOnly()"
                 (click)="massUpdateOpen()" >{{lang().MASS_UPDATE}}</button>
         </div>
     </div>
@@ -34,7 +34,7 @@
             <tip-grid
                 [gridContainer]="inventoryMasterListGridContainer"
                 [gridConfig]="inventoryMasterListGridConfig"
-                [results]="domain.inventoryMasterListGridData"
+                [results]="domain.inventoryMasterListGridData()"
                 [stateGenericName]="inventoryMasterListGenericName"
                 [gridHelper]="inventoryMasterListGridHelper"
                 [lang]="lang()">
