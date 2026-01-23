@@ -384,7 +384,7 @@
                 <div class="col-sm-12">
                     <label for="txtToolNumber">{{lang().TOOL_NUMBER}}</label>
                     <input type="text" class="form-control" style="width: 400px" id="txtToolNumber" [(ngModel)]="toolNumEntry.toolNum" [disabled]="toolNumEntry.toolBeingValidated || recordIsViewOnly()" capitalize="true" name="txtToolNumber" autocomplete="off">
-                    <button type="button" class="btn btn-sm btn-primary" (click)="addTool()" [disabled]="recordIsViewOnly() || domain.sfeViewOnly">Add</button>
+                    <button type="button" class="btn btn-sm btn-primary" (click)="addTool()" [disabled]="recordIsViewOnly() || domain.sfeViewOnly()">Add</button>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -399,7 +399,7 @@
             </div>
         </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" (click)="deleteTool()" [disabled]="recordIsViewOnly() || domain.sfeViewOnly">{{lang().DELETE_SELECTED_TOOLS}}</button>
+                <button type="button" class="btn btn-sm btn-primary" (click)="deleteTool()" [disabled]="recordIsViewOnly() || domain.sfeViewOnly()">{{lang().DELETE_SELECTED_TOOLS}}</button>
                 <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{lang().OK}}</button>
             </div>
         </div>

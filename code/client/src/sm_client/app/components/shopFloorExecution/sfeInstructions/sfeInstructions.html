@@ -39,18 +39,18 @@
                 </div>
                 <div class="row">
                     <div class="col-md-3">
-                        <button id='sfeInstructionsButton1' class="btn btn-md btn-sm btn-primary" [hidden]="customDataCaptureInstView() == null || customDataCaptureInstView().length == 0 || !domain.workOrderSerializable" [disabled] = "disableSelectSerialButton()" (click)="selectSerialClicked()"> {{ lang().SELECT_SERIAL_NUMBERS }}</button>
+                        <button id='sfeInstructionsButton1' class="btn btn-md btn-sm btn-primary" [hidden]="customDataCaptureInstView() == null || customDataCaptureInstView().length == 0 || !domain.workOrderSerializable()" [disabled] = "disableSelectSerialButton()" (click)="selectSerialClicked()"> {{ lang().SELECT_SERIAL_NUMBERS }}</button>
                     </div>
                     <div class="col-md-3">
                         <div class = "row">
                             <div class="col-sm-11" style="margin-left: 0;margin-right: -18px">
-                                <label [hidden]="customDataCaptureInstView() == null || customDataCaptureInstView().length == 0 || !domain.workOrderSerializable" class="ng-binding wrap-lablel"> <strong>{{lang().VIEW_SERIAL_NUMBER}} </strong> </label>
-                                <input id='sfeInstructions1' [hidden]="customDataCaptureInstView() == null || customDataCaptureInstView().length == 0 || !domain.workOrderSerializable" type="text" [ngModel]="viewSerialValue()" (ngModelChange)="viewSerialValue.set($event)" [disabled]="!domain.workOrderSerializable || domain.sfeViewOnly"
+                                <label [hidden]="customDataCaptureInstView() == null || customDataCaptureInstView().length == 0 || !domain.workOrderSerializable()" class="ng-binding wrap-lablel"> <strong>{{lang().VIEW_SERIAL_NUMBER}} </strong> </label>
+                                <input id='sfeInstructions1' [hidden]="customDataCaptureInstView() == null || customDataCaptureInstView().length == 0 || !domain.workOrderSerializable()" type="text" [ngModel]="viewSerialValue()" (ngModelChange)="viewSerialValue.set($event)" [disabled]="!domain.workOrderSerializable() || domain.sfeViewOnly()"
                                     class="form-control"
                                     capitalize = "true">
                             </div>
                             <div class="col-sm-1" style="margin-left: -10px; margin-top: 20px">
-                                <button id='sfeInstructionsButton2' [hidden]="customDataCaptureInstView() == null || customDataCaptureInstView().length == 0 || !domain.workOrderSerializable" class="btn btn-md btn-default " [disabled]="!domain.workOrderSerializable || domain.sfeViewOnly"  attr.title="{{lang().REFRESH_SCREEN}}" (click)="viewSerialNumber()"> <span class="fa fa-refresh"></span></button>
+                                <button id='sfeInstructionsButton2' [hidden]="customDataCaptureInstView() == null || customDataCaptureInstView().length == 0 || !domain.workOrderSerializable()" class="btn btn-md btn-default " [disabled]="!domain.workOrderSerializable() || domain.sfeViewOnly()"  attr.title="{{lang().REFRESH_SCREEN}}" (click)="viewSerialNumber()"> <span class="fa fa-refresh"></span></button>
                             </div>
                         </div>
                     </div>
@@ -80,8 +80,8 @@
                 <div style="display:inline-block; margin-bottom:2px">
                     <div class="row">
                         <div class="col-md-5" style="margin-top: 20px">
-                            <button id='sfeInstructionsButton7' class="btn btn-primary" attr.title="{{domain.batchRecordLockStatusMessage}}" [hidden]="domain.lockedBatchPk == 0 && !domain.batchLockedByOther" [disabled] = "isNullOrEmpty(domain.currentSelectedBatch)"><i class="fa fa-lock fa-lg"></i></button>
-                            <button id='sfeInstructionsButton8' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedBatchPk != 0 || domain.batchLockedByOther" [disabled] = "isNullOrEmpty(domain.currentSelectedBatch)"><i class="fa fa-unlock fa-lg"></i></button>
+                            <button id='sfeInstructionsButton7' class="btn btn-primary" attr.title="{{domain.batchRecordLockStatusMessage}}" [hidden]="domain.lockedBatchPk() == 0 && !domain.batchLockedByOther()" [disabled] = "isNullOrEmpty(domain.currentSelectedBatch())"><i class="fa fa-lock fa-lg"></i></button>
+                            <button id='sfeInstructionsButton8' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedBatchPk() != 0 || domain.batchLockedByOther()" [disabled] = "isNullOrEmpty(domain.currentSelectedBatch())"><i class="fa fa-unlock fa-lg"></i></button>
                             <button id='sfeInstructionsButton9' class="btn btn-md btn-sm btn-default" title="Beginning" [disabled]="!allowPrevDataCapture() || disableInstDataCollectionNavigation()" (click)="firstRecordDataCapture()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                             <button id='sfeInstructionsButton10' class="btn btn-md btn-sm btn-default" title="Back" [disabled]="!allowPrevDataCapture() || disableInstDataCollectionNavigation()" (click)="prevRecordDataCapture()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                             <button id='sfeInstructionsButton11' class="btn btn-md btn-sm btn-default" title="Forward" [disabled]="!allowNextDataCapture() || disableInstDataCollectionNavigation()" (click)="nextRecordDataCapture()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
@@ -112,8 +112,8 @@
                     <button id='sfeInstructionsButton17' class="btn btn-md btn-sm btn-default" [hidden]="!snTransHistSnList" title="Back" [disabled]="!allowPrevInstDataCapture()" (click)="prevRecordInstDataCapture()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                     <button id='sfeInstructionsButton18' class="btn btn-md btn-sm btn-default" [hidden]="!snTransHistSnList" title="Forward" [disabled]="!allowNextInstDataCapture()" (click)="nextRecordInstDataCapture()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                     <button id='sfeInstructionsButton19' class="btn btn-md btn-sm btn-default" [hidden]="!snTransHistSnList" title="End" [disabled]="!allowNextInstDataCapture()" (click)="lastRecordInstDataCapture()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button> --> 
-                    <!-- <button id='sfeInstructionsButton20' class="btn btn-md btn-sm btn-default" title="save" (click)="saveInstCustomElementsData()" [disabled]="domain.sfeViewOnly || !domain.customElementsUpdated"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button id='sfeInstructionsButton21' class="btn btn-md btn-sm btn-default" title="cancel" (mousedown)="cancelInstCustomElementsData()" [disabled]="domain.sfeViewOnly || !domain.customElementsUpdated"><i class="glyphicon glyphicon-remove noMargin"></i></button>           -->
+                    <!-- <button id='sfeInstructionsButton20' class="btn btn-md btn-sm btn-default" title="save" (click)="saveInstCustomElementsData()" [disabled]="domain.sfeViewOnly() || !domain.customElementsUpdated"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button id='sfeInstructionsButton21' class="btn btn-md btn-sm btn-default" title="cancel" (mousedown)="cancelInstCustomElementsData()" [disabled]="domain.sfeViewOnly() || !domain.customElementsUpdated"><i class="glyphicon glyphicon-remove noMargin"></i></button>           -->
                 </div>
             </div>
         </div>

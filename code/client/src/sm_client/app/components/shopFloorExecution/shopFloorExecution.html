@@ -329,43 +329,43 @@
         <!-- <div class="col-md-1 col-sm-1">
         </div> -->
         <div class="col-md-12 col-sm-12 col-xs-12">
-                <button id='shopFloorExecutionButton10' class="btn btn-md btn-sm btn-primary" (click)="sideBar()" [disabled]="domain.originalOperationGridData.length < 1 || tipSharedService.stateInfoService.getCurrentState() == '/app/shopfloorexecution/sfeoperations' || tipSharedService.stateInfoService.getCurrentState() == '/app/shopfloorexecution/sfelist'" [hidden]=""><i class="glyphicon glyphicon-tasks noMargin"></i> </button>
+                <button id='shopFloorExecutionButton10' class="btn btn-md btn-sm btn-primary" (click)="sideBar()" [disabled]="domain.originalOperationGridData().length < 1 || tipSharedService.stateInfoService.getCurrentState() == '/app/shopfloorexecution/sfeoperations' || tipSharedService.stateInfoService.getCurrentState() == '/app/shopfloorexecution/sfelist'" [hidden]=""><i class="glyphicon glyphicon-tasks noMargin"></i> </button>
 
             <i class="tasks"></i>
-            <button id='shopFloorExecutionButton11' style="margin-left: 10px;" class="btn btn-md btn-sm btn-default" [hidden]="tipSharedService.stateInfoService.getCurrentState() == '/app/shopfloorexecution/sfelist'" [disabled]="!allowPrevOp() || domain.customElementsUpdated || domain.isMultipleOperationStepSelected || domain.preventOpStepSelectionChangeDueToLinkedNCInProgress" title="First" (click)="moveToFirstOperation()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button id='shopFloorExecutionButton12' class="btn btn-md btn-sm btn-default" [hidden]="tipSharedService.stateInfoService.getCurrentState() == '/app/shopfloorexecution/sfelist'" [disabled]="!allowPrevOp() || domain.customElementsUpdated || domain.isMultipleOperationStepSelected || domain.preventOpStepSelectionChangeDueToLinkedNCInProgress" title="Previous" (click)="movePrevOperation()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button id='shopFloorExecutionButton13' class="btn btn-md btn-sm btn-default" [hidden]="tipSharedService.stateInfoService.getCurrentState() == '/app/shopfloorexecution/sfelist'" [disabled]="!allowNextOp() || domain.customElementsUpdated || domain.isMultipleOperationStepSelected || domain.preventOpStepSelectionChangeDueToLinkedNCInProgress" title="Next" (click)="moveNextOperation()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button id='shopFloorExecutionButton14' class="btn btn-md btn-sm btn-default" [hidden]="tipSharedService.stateInfoService.getCurrentState() == '/app/shopfloorexecution/sfelist'" [disabled]="!allowNextOp() || domain.customElementsUpdated || domain.isMultipleOperationStepSelected || domain.preventOpStepSelectionChangeDueToLinkedNCInProgress" title="Last" (click)="moveToLastOperation()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button id="completeAllButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableWOButtons || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.completionDisabled || domain.customElementsUpdated" (click)="completeAllClicked()" [hidden]="!completionsVisible || domain.sfeViewOnly"> {{ lang().COMPLETE_ALL }}</button>
-            <button id="completeParialButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableWOButtons || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.completionDisabled || domain.customElementsUpdated || domain.isMultipleOperationStepSelected" (click)="completions(false)" [hidden]="!completionsVisible || domain.sfeViewOnly"> {{ lang().COMPLETE_PARTIAL }}</button>
-            <button id="shopDataButton" class="btn btn-md btn-sm btn-primary" [disabled]="(domain.disableTraceabilityAndShopData && domain.selectedWorkOrderData.workOrderStatus != 'CMP') || domain.selectedWorkOrderData.workOrderStatus == 'CLS' || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.shopDataDisabled || domain.isMultipleOperationStepSelected" (click)="shopData()"> {{ lang().SHOP_DATA }}</button>
+            <button id='shopFloorExecutionButton11' style="margin-left: 10px;" class="btn btn-md btn-sm btn-default" [hidden]="tipSharedService.stateInfoService.getCurrentState() == '/app/shopfloorexecution/sfelist'" [disabled]="!allowPrevOp() || domain.customElementsUpdated() || domain.isMultipleOperationStepSelected() || domain.preventOpStepSelectionChangeDueToLinkedNCInProgress" title="First" (click)="moveToFirstOperation()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button id='shopFloorExecutionButton12' class="btn btn-md btn-sm btn-default" [hidden]="tipSharedService.stateInfoService.getCurrentState() == '/app/shopfloorexecution/sfelist'" [disabled]="!allowPrevOp() || domain.customElementsUpdated() || domain.isMultipleOperationStepSelected() || domain.preventOpStepSelectionChangeDueToLinkedNCInProgress" title="Previous" (click)="movePrevOperation()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button id='shopFloorExecutionButton13' class="btn btn-md btn-sm btn-default" [hidden]="tipSharedService.stateInfoService.getCurrentState() == '/app/shopfloorexecution/sfelist'" [disabled]="!allowNextOp() || domain.customElementsUpdated() || domain.isMultipleOperationStepSelected() || domain.preventOpStepSelectionChangeDueToLinkedNCInProgress" title="Next" (click)="moveNextOperation()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button id='shopFloorExecutionButton14' class="btn btn-md btn-sm btn-default" [hidden]="tipSharedService.stateInfoService.getCurrentState() == '/app/shopfloorexecution/sfelist'" [disabled]="!allowNextOp() || domain.customElementsUpdated() || domain.isMultipleOperationStepSelected() || domain.preventOpStepSelectionChangeDueToLinkedNCInProgress" title="Last" (click)="moveToLastOperation()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button id="completeAllButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableWOButtons() || domain.readonlyOpSteps() || domain.readonlyGroupOpStep() || domain.completionDisabled() || domain.customElementsUpdated()" (click)="completeAllClicked()" [hidden]="!completionsVisible || domain.sfeViewOnly()"> {{ lang().COMPLETE_ALL }}</button>
+            <button id="completeParialButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableWOButtons() || domain.readonlyOpSteps() || domain.readonlyGroupOpStep() || domain.completionDisabled() || domain.customElementsUpdated() || domain.isMultipleOperationStepSelected()" (click)="completions(false)" [hidden]="!completionsVisible || domain.sfeViewOnly()"> {{ lang().COMPLETE_PARTIAL }}</button>
+            <button id="shopDataButton" class="btn btn-md btn-sm btn-primary" [disabled]="(domain.disableTraceabilityAndShopData && domain.selectedWorkOrderData.workOrderStatus != 'CMP') || domain.selectedWorkOrderData.workOrderStatus == 'CLS' || domain.readonlyOpSteps() || domain.readonlyGroupOpStep() || domain.shopDataDisabled || domain.isMultipleOperationStepSelected()" (click)="shopData()"> {{ lang().SHOP_DATA }}</button>
             <button id="assetUsageButton" class="btn btn-md btn-sm btn-primary" [disabled]="disableAssetUsageButton()" (click)="assetUsage()"> {{getVariMessage('ASSET_USAGE')}}</button>
-            <button id="traceabilityButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableTraceabilityAndShopData || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.shopDataDisabled || domain.isMultipleOperationStepSelected" (click)="checkTraceability()"> {{getVariMessage('TRACEABILITY')}}</button>
-            <button id="serialNumberButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.serialNumbersDisabled || domain.readonlyOpSteps || domain.readonlyGroupOpStep || domain.isMultipleOperationStepSelected" (click)="openSerialNumbersModal()"> {{ lang().SERIAL_NUMBERS }}</button>
+            <button id="traceabilityButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableTraceabilityAndShopData || domain.readonlyOpSteps() || domain.readonlyGroupOpStep() || domain.shopDataDisabled || domain.isMultipleOperationStepSelected()" (click)="checkTraceability()"> {{getVariMessage('TRACEABILITY')}}</button>
+            <button id="serialNumberButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.serialNumbersDisabled || domain.readonlyOpSteps() || domain.readonlyGroupOpStep() || domain.isMultipleOperationStepSelected()" (click)="openSerialNumbersModal()"> {{ lang().SERIAL_NUMBERS }}</button>
             <!-- for witness, remove operationStatus== 'S' if not needed-->
-            <button id="witnessButton" class="btn btn-md btn-sm btn-primary" [disabled]="!domain.selectedWorkOrderData || domain.readonlyOpSteps || domain.readonlyGroupOpStep || !domain.selectedWorkOrderData.workOrder || domain.currentOperationInfo?.woOperationStepRecord?.reqSfeWitness =='N' || domain.currentOperationInfo?.woOperationStepRecord?.reqSfeWitness == 'null' || domain.isMultipleOperationStepSelected" [hidden]="userData.businessUnitObj.activateOpWitness != 'T'" (click)="addWitness()"> {{ lang().WITNESS }}</button>
-            <button id="batchManagementButton" class="btn btn-md btn-sm btn-primary" [disabled]="disableGroupManagement() || domain.readonlyOpSteps || domain.isMultipleOperationStepSelected"  (click)="groupManagementClicked()" [hidden]="userData.businessUnitObj.activateWoGroupProcessing != 'T'"> {{ lang().GROUP_MANAGEMENT }}</button>
-            <button id="reverseButton" class="btn btn-md btn-sm btn-primary" [disabled]="disableReverseFunction() || domain.isMultipleOperationStepSelected "  (click)="performReverse()"> {{ lang().REVERSE }}</button>
+            <button id="witnessButton" class="btn btn-md btn-sm btn-primary" [disabled]="!domain.selectedWorkOrderData || domain.readonlyOpSteps() || domain.readonlyGroupOpStep() || !domain.selectedWorkOrderData.workOrder || domain.currentOperationInfo?.woOperationStepRecord?.reqSfeWitness =='N' || domain.currentOperationInfo?.woOperationStepRecord?.reqSfeWitness == 'null' || domain.isMultipleOperationStepSelected()" [hidden]="userData.businessUnitObj.activateOpWitness != 'T'" (click)="addWitness()"> {{ lang().WITNESS }}</button>
+            <button id="batchManagementButton" class="btn btn-md btn-sm btn-primary" [disabled]="disableGroupManagement() || domain.readonlyOpSteps() || domain.isMultipleOperationStepSelected()"  (click)="groupManagementClicked()" [hidden]="userData.businessUnitObj.activateWoGroupProcessing != 'T'"> {{ lang().GROUP_MANAGEMENT }}</button>
+            <button id="reverseButton" class="btn btn-md btn-sm btn-primary" [disabled]="disableReverseFunction() || domain.isMultipleOperationStepSelected() "  (click)="performReverse()"> {{ lang().REVERSE }}</button>
             <div class="pull-right" style="display: -webkit-inline-box">
-                @if (!domain.sfeViewOnly) {
+                @if (!domain.sfeViewOnly()) {
                     <button id="multiTimeClockOnButton" class="btn btn-md btn-sm"
                         [ngClass]="domain.sfeClockState && domain.sfeClockState.transactType == 'I' ? 'btn-primary' : 'btn-default'"
-                        [disabled]="domain.originalOperationGridData.length < 1 || domain.disableWOButtons || !domain.userHasSkill
-                        || domain.readonlyOpSteps || domain.readonlyGroupOpStep || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected"
+                        [disabled]="domain.originalOperationGridData().length < 1 || domain.disableWOButtons() || !domain.userHasSkill
+                        || domain.readonlyOpSteps() || domain.readonlyGroupOpStep() || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected()"
                         [hidden]="userData.businessUnitObj.activateTimeCharging == 'F' || (userData.businessUnitObj.allowMultiTime != 'T' && userData.businessUnitObj.allowClockMultipleOp != 'T')"
                         attr.title="{{domain.sfeClockState && domain.sfeClockState.transactType == 'I' ? lang().CLOCK_OFF : lang().CLOCK_ON}}"
                         (click)="initiateMultiClock()"> <span class="glyphicon glyphicon-time"></span></button>
                 }
-                @if (!domain.sfeViewOnly) {
-                    <button id="clockOffButton" class="btn btn-md btn-sm btn-primary " [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'|| userData.businessUnitObj.allowMultiTime == 'T' ||  userData.businessUnitObj.allowClockMultipleOp == 'T' || !domain.sfeClockState || domain.sfeClockState.transactType == 'O'" attr.title="{{lang().CLOCK_OFF}}" (click)="initiateClockOff()" [disabled]="!domain.userHasSkill || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected"> <span class="glyphicon glyphicon-time"></span></button>
+                @if (!domain.sfeViewOnly()) {
+                    <button id="clockOffButton" class="btn btn-md btn-sm btn-primary " [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'|| userData.businessUnitObj.allowMultiTime == 'T' ||  userData.businessUnitObj.allowClockMultipleOp == 'T' || !domain.sfeClockState || domain.sfeClockState.transactType == 'O'" attr.title="{{lang().CLOCK_OFF}}" (click)="initiateClockOff()" [disabled]="!domain.userHasSkill || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected()"> <span class="glyphicon glyphicon-time"></span></button>
                 }
-                @if (!domain.sfeViewOnly) {
-                    <button id="clockOnButton" class="btn btn-md btn-sm btn-default " [disabled]="domain.originalOperationGridData.length < 1 || domain.disableWOButtons || !domain.userHasSkill || domain.readonlyOpSteps || domain.readonlyGroupOpStep || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected" [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'|| userData.businessUnitObj.allowMultiTime == 'T' ||  userData.businessUnitObj.allowClockMultipleOp == 'T' || (domain.sfeClockState && domain.sfeClockState.transactType != 'O')" attr.title="{{lang().CLOCK_ON}}" (click)="initiateClockOn()"> <span class="glyphicon glyphicon-time"></span></button>
+                @if (!domain.sfeViewOnly()) {
+                    <button id="clockOnButton" class="btn btn-md btn-sm btn-default " [disabled]="domain.originalOperationGridData().length < 1 || domain.disableWOButtons() || !domain.userHasSkill || domain.readonlyOpSteps() || domain.readonlyGroupOpStep() || preventNonHostStepLaborCharging() || domain.isMultipleOperationStepSelected()" [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'|| userData.businessUnitObj.allowMultiTime == 'T' ||  userData.businessUnitObj.allowClockMultipleOp == 'T' || (domain.sfeClockState && domain.sfeClockState.transactType != 'O')" attr.title="{{lang().CLOCK_ON}}" (click)="initiateClockOn()"> <span class="glyphicon glyphicon-time"></span></button>
                 }
-                <button id="viewTimeButton" class="btn btn-md btn-sm btn-primary" [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'" [disabled]="domain.viewTimeDisabled || domain.isMultipleOperationStepSelected" (click)="getViewTimeData()"> {{ lang().VIEW_TIME }}</button>
+                <button id="viewTimeButton" class="btn btn-md btn-sm btn-primary" [hidden]="userData.businessUnitObj.activateTimeCharging == 'F'" [disabled]="domain.viewTimeDisabled || domain.isMultipleOperationStepSelected()" (click)="getViewTimeData()"> {{ lang().VIEW_TIME }}</button>
                 <button id='shopFloorExecutionButton15' class="btn btn-md btn-sm btn-default" attr.title="{{lang().LEGEND}}" (click)="openLegendModal()"> <span class="glyphicon glyphicon-list-alt"></span> </button>
                 <button id='shopFloorExecutionButton16' class="btn btn-md btn-sm btn-default" attr.title="{{lang().FULLSCREEN}}" (click)="fullScreenModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
-                <input id="barCodeInput" type="text" size="1" (keydown)="barCodeInputChanged($event)" name="barCodeInput" [(ngModel)]="barCodeInput" autofocus />
+                <input id="barCodeInput" type="text" size="1" (keydown)="barCodeInputChanged($event)" name="barCodeInput" [ngModel]="barCodeInput()" (ngModelChange)="barCodeInput.set($event)" autofocus />
             </div>
         </div>
     </div>
@@ -412,7 +412,7 @@
                 </div>
                 <div class="modal-footer">
                     <button id='shopFloorExecutionButton19' type="button" class="btn btn-sm btn-primary" (click)="skillLevelValidationCancel()">{{lang().OK}}</button>
-                    <button id='shopFloorExecutionButton20' type="button" class="btn btn-sm btn-primary" [disabled]="domain.sfeViewOnly || domain.readonlyOpSteps || domain.readonlyGroupOpStep || !allowSupervisorOverride()" [hidden]="opValidateSkillFor=='WITNESS'"data-dismiss="modal" (click)="openSupervisorOverrideModal()">{{lang().SUPERVISOR_OVERRIDE}}</button>
+                    <button id='shopFloorExecutionButton20' type="button" class="btn btn-sm btn-primary" [disabled]="domain.sfeViewOnly() || domain.readonlyOpSteps() || domain.readonlyGroupOpStep() || !allowSupervisorOverride()" [hidden]="opValidateSkillFor=='WITNESS'"data-dismiss="modal" (click)="openSupervisorOverrideModal()">{{lang().SUPERVISOR_OVERRIDE}}</button>
                 </div>
             </div>
         </div>
@@ -439,7 +439,7 @@
                 </div>
                 <div class="modal-body">
                     @if (errorMessageShow()) {
-                        <div style="color: red"><span>{{ getVariMessage(authenticateWarningMessage) }}</span></div>
+                        <div style="color: red"><span>{{ getVariMessage(authenticateWarningMessage()) }}</span></div>
                     }
                     <div class="row margin-btn-rows">
                         <div class="col-sm-2">
@@ -494,7 +494,7 @@
                 </div>
                 <div class="modal-body">
                     @if (errorMessageShow()) {
-                        <div style="color: red"><span>{{ getVariMessage(authenticateWarningMessage) }}</span></div>
+                        <div style="color: red"><span>{{ getVariMessage(authenticateWarningMessage()) }}</span></div>
                     }
                     <div class="row margin-btn-rows">
                         <div class="col-sm-2">
@@ -545,7 +545,7 @@
                 <div class="modal-header">
                     <h5 class="modal-title">{{getSerialNumberAssigendLabel()}}</h5>
                     <div class="pull-right">
-                        <input id="barCodeInputSerialModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'serialNumbersModal')" name="none" [(ngModel)]="barCodeInput" autofocus />
+                        <input id="barCodeInputSerialModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'serialNumbersModal')" name="none" [ngModel]="barCodeInput()" (ngModelChange)="barCodeInput.set($event)" autofocus />
                     </div>
                 </div>
                 <div class="modal-body">
@@ -648,7 +648,7 @@
                     <h5 class="modal-title " attr.title="{{lang().VIEW_CLOCKED_TIME}}">
                         <div class="fixed-length" style="width: 270px;"><label>{{lang().VIEW_CLOCKED_TIME}}</label></div>
                         <div class="pull-right">
-                            <input id="barCodeInputViewTimeModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'viewClockedTime')" name="none" [(ngModel)]="barCodeInput" autofocus />
+                            <input id="barCodeInputViewTimeModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'viewClockedTime')" name="none" [ngModel]="barCodeInput()" (ngModelChange)="barCodeInput.set($event)" autofocus />
                         </div>
                     </h5>
                     <div class="pull-right">
@@ -718,7 +718,7 @@
                 <div class="modal-header">
                     <h5 class="modal-title">{{lang().SHOP_DATA_COLLECTION}}</h5>
                     <div class="pull-right">
-                        <input id="barCodeInputShopDataModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'shopDataModal')" name="none" [(ngModel)]="barCodeInput" autofocus />
+                        <input id="barCodeInputShopDataModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'shopDataModal')" name="none" [ngModel]="barCodeInput()" (ngModelChange)="barCodeInput.set($event)" autofocus />
                     </div>
                 </div>
                 <div class="modal-body">
@@ -751,13 +751,13 @@
                         <div class = "row">
                         <div class="col-xs-11 col-sm-11 col-md-11">
                             <div class="pull-right" style="display:inline-block; margin-left:10px">
-                                <button id='shopFloorExecutionButton31' class="btn btn-primary" attr.title="{{domain.batchRecordLockStatusMessage}}" [hidden]="domain.lockedBatchPk == 0 && !domain.batchLockedByOther" [disabled]="isNullOrEmpty(domain.currentSelectedBatch)"><i class="fa fa-lock fa-lg"></i></button>
-                                <button id='shopFloorExecutionButton32' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedBatchPk != 0 || domain.batchLockedByOther" [disabled]="isNullOrEmpty(domain.currentSelectedBatch)"><i class="fa fa-unlock fa-lg"></i></button>
-                                <button id='shopFloorExecutionButton33' class="btn btn-md btn-sm btn-default" title="Beginning" [hidden]="domain.shopDataOpenedFromGroupManagement" [disabled]="!allowPrevDataCapture() || disableShopDataNavigation()" (click)="firstRecordDataCapture()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                                <button id='shopFloorExecutionButton34' class="btn btn-md btn-sm btn-default" title="Back" [hidden]="domain.shopDataOpenedFromGroupManagement" [disabled]="!allowPrevDataCapture() || disableShopDataNavigation()" (click)="prevRecordDataCapture()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                                <button id='shopFloorExecutionButton35' class="btn btn-md btn-sm btn-default" title="Forward" [hidden]="domain.shopDataOpenedFromGroupManagement" [disabled]="!allowNextDataCapture() || disableShopDataNavigation()" (click)="nextRecordDataCapture()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                                <button id='shopFloorExecutionButton36' class="btn btn-md btn-sm btn-default" title="End" [hidden]="domain.shopDataOpenedFromGroupManagement" [disabled]="!allowNextDataCapture() || disableShopDataNavigation()" (click)="lastRecordDataCapture()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                                <button id='shopFloorExecutionButton37' class="btn" title="New" (click)="createBatchClicked()" [hidden]="domain.shopDataOpenedFromGroupManagement" [disabled]="shopDataBatchCreateDisabled()"
+                                <button id='shopFloorExecutionButton31' class="btn btn-primary" attr.title="{{domain.batchRecordLockStatusMessage}}" [hidden]="domain.lockedBatchPk() == 0 && !domain.batchLockedByOther()" [disabled]="isNullOrEmpty(domain.currentSelectedBatch())"><i class="fa fa-lock fa-lg"></i></button>
+                                <button id='shopFloorExecutionButton32' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedBatchPk() != 0 || domain.batchLockedByOther()" [disabled]="isNullOrEmpty(domain.currentSelectedBatch())"><i class="fa fa-unlock fa-lg"></i></button>
+                                <button id='shopFloorExecutionButton33' class="btn btn-md btn-sm btn-default" title="Beginning" [hidden]="domain.shopDataOpenedFromGroupManagement()" [disabled]="!allowPrevDataCapture() || disableShopDataNavigation()" (click)="firstRecordDataCapture()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                                <button id='shopFloorExecutionButton34' class="btn btn-md btn-sm btn-default" title="Back" [hidden]="domain.shopDataOpenedFromGroupManagement()" [disabled]="!allowPrevDataCapture() || disableShopDataNavigation()" (click)="prevRecordDataCapture()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                                <button id='shopFloorExecutionButton35' class="btn btn-md btn-sm btn-default" title="Forward" [hidden]="domain.shopDataOpenedFromGroupManagement()" [disabled]="!allowNextDataCapture() || disableShopDataNavigation()" (click)="nextRecordDataCapture()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                                <button id='shopFloorExecutionButton36' class="btn btn-md btn-sm btn-default" title="End" [hidden]="domain.shopDataOpenedFromGroupManagement()" [disabled]="!allowNextDataCapture() || disableShopDataNavigation()" (click)="lastRecordDataCapture()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                                <button id='shopFloorExecutionButton37' class="btn" title="New" (click)="createBatchClicked()" [hidden]="domain.shopDataOpenedFromGroupManagement()" [disabled]="shopDataBatchCreateDisabled()"
                                  ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                                 <button id='shopFloorExecutionButton38' class="btn btn-md btn-sm btn-default" title="save" (click)="saveInitCustomElementsData()" [disabled]="disableSaveDataCollection(domain.selectedGroupManagementWoTabListingRow)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                                 <button id='shopFloorExecutionButton39' class="btn btn-md btn-sm btn-default" title="cancel" (mousedown)="cancelCustomElementsData(domain.selectedGroupManagementWoTabListingRow, domain.customElementsAssociatedToTheGroupOp)" [disabled]="disableSaveDataCollection(domain.selectedGroupManagementWoTabListingRow)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
@@ -770,16 +770,16 @@
                             <button id='shopFloorExecutionButton41' type="button" class="btn btn-sm btn-primary pull-right" (click)="okShopDataCollection()" [disabled]="unsavedChangesInDataCollectionTab()">{{lang().OK}}</button>
                         </div>
                         </div>
-                        <div class = "row" [hidden]="!domain.shopDataOpenedFromGroupManagement">
+                        <div class = "row" [hidden]="!domain.shopDataOpenedFromGroupManagement()">
                             <div class="col-md-2">
                                 <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().GROUP_NUMBER}}" >{{lang().GROUP_NUMBER}}</label>
                                 <input id='shopFloorExecution11' type="text" class="form-control" [value]="domain.shopDataInfo.groupNumber" readonly />
                             </div>
                         </div>
-                        @if (domain.currentSelectedBatch) {
-                            <div class = "row" [hidden]="domain.shopDataOpenedFromGroupManagement">
+                        @if (domain.currentSelectedBatch()) {
+                            <div class = "row" [hidden]="domain.shopDataOpenedFromGroupManagement()">
                                 <div class="col-md-2">
-                                    <button id='shopFloorExecutionButton42' class="btn btn-md btn-sm btn-primary" [hidden]="!domain.workOrderSerializable" [disabled]="disableSelectSerialButton() || isCustomElementEdited()" (click)="selectSerialClicked()"> {{ lang().SELECT_SERIAL_NUMBERS }}</button>
+                                    <button id='shopFloorExecutionButton42' class="btn btn-md btn-sm btn-primary" [hidden]="!domain.workOrderSerializable()" [disabled]="disableSelectSerialButton() || isCustomElementEdited()" (click)="selectSerialClicked()"> {{ lang().SELECT_SERIAL_NUMBERS }}</button>
                                 </div>
                             <div class="col-md-2">
                                 <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().STEP_QUANTITY}}" >{{lang().STEP_QUANTITY}}</label>
@@ -787,28 +787,28 @@
                             </div>
                             <div class="col-md-2">
                                 <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().WORKING_QUANTITY}}">{{lang().WORKING_QUANTITY}}</label>
-                                <input type="text" validate-number min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" id="workingQty" class="form-control" name="none" [(ngModel)]="domain.currentSelectedBatch.quantity " [disabled]="disableBatchWorkingQuantity()" (ngModelChange)="batchRecordChanged()" />
+                                <input type="text" validate-number min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" id="workingQty" class="form-control" name="none" [(ngModel)]="domain.currentSelectedBatch().quantity " [disabled]="disableBatchWorkingQuantity()" (ngModelChange)="batchRecordChanged()" />
                             </div>
                             <div class="col-md-2">
                                 <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().BATCH_NUMBER}}">{{lang().BATCH_NUMBER}}</label>
-                                <input type="text" id="batchNumber" class="form-control"[value]="domain.currentSelectedBatch.batchNumber" readonly/>
+                                <input type="text" id="batchNumber" class="form-control"[value]="domain.currentSelectedBatch().batchNumber" readonly/>
                             </div>
                             <div class="col-md-3">
                                 <div class = "row">
                                     <div class="col-sm-11" style="margin-left: 0;margin-right: -18px">
                                         <label class="ng-binding wrap-lablel"> <strong>{{lang().VIEW_SERIAL_NUMBER}} </strong> </label>
-                                        <input id='shopFloorExecution12' type="text" name="none" [ngModel]="viewSerialValue()" (ngModelChange)="viewSerialValue.set($event)" [disabled]="!domain.workOrderSerializable || domain.sfeViewOnly"
+                                        <input id='shopFloorExecution12' type="text" name="none" [ngModel]="viewSerialValue()" (ngModelChange)="viewSerialValue.set($event)" [disabled]="!domain.workOrderSerializable()() || domain.sfeViewOnly()()"
                                             class="form-control"
                                             capitalize = "true">
                                     </div>
                                     <div class="col-sm-1" style="margin-left: -10px; margin-top: 20px">
-                                        <button id='shopFloorExecutionButton43' class="btn btn-md btn-default " [disabled]="!domain.workOrderSerializable || domain.sfeViewOnly"  attr.title="{{lang().REFRESH_SCREEN}}" (click)="viewSerialNumber()"> <span class="fa fa-refresh"></span></button>
+                                        <button id='shopFloorExecutionButton43' class="btn btn-md btn-default " [disabled]="!domain.workOrderSerializable()() || domain.sfeViewOnly()()"  attr.title="{{lang().REFRESH_SCREEN}}" (click)="viewSerialNumber()"> <span class="fa fa-refresh"></span></button>
                                     </div>
                                 </div>
                             </div>
                             </div>
                         }
-                        <div class = "row" [hidden]="domain.shopDataOpenedFromGroupManagement">
+                        <div class = "row" [hidden]="domain.shopDataOpenedFromGroupManagement()">
                             <div class="col-md-2">
                             </div>
                             <div class="col-md-2">
@@ -875,8 +875,8 @@
                                                 <button id='shopFloorExecutionButton50' class="btn" attr.title="{{lang().END}}" [disabled]="disableForwardCustom(element)" (click)="goLastCustom(element)">
                                                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                                                 </button>
-                                                <button id='shopFloorExecutionButton51' class="btn" title="Save" [disabled]="!editCustomDataRow.get(element.id) ||objectIsEmpty(domain.currentSelectedBatch)" (click)="saveCustomDataChanges(element)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                                                <button id='shopFloorExecutionButton52' class="btn" title="Cancel" [disabled]="!editCustomDataRow.get(element.id) ||objectIsEmpty(domain.currentSelectedBatch)" (mousedown)="cancelCustomDataChanges(element)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                                                <button id='shopFloorExecutionButton51' class="btn" title="Save" [disabled]="!editCustomDataRow.get(element.id) ||objectIsEmpty(domain.currentSelectedBatch())" (click)="saveCustomDataChanges(element)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                                <button id='shopFloorExecutionButton52' class="btn" title="Cancel" [disabled]="!editCustomDataRow.get(element.id) ||objectIsEmpty(domain.currentSelectedBatch())" (mousedown)="cancelCustomDataChanges(element)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                                                 <!-- <button id='shopFloorExecutionButton53' type="button" class="btn btn-primary center-block" attr.title="{{lang().OK }}" (click) = "customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ lang().OK }}</div></button> -->
                                             </div>
                                             </div>
@@ -1091,17 +1091,17 @@
                                 <label class="wrap-lablel" style="font-size: large;" attr.title="{{lang().PIECE_LEVEL_DATA}}">{{lang().PIECE_LEVEL_DATA}}</label>
                             <hr style="margin-top: 0px;"/>
                             <div  style="display:inline-block; margin-left:10px">
-                                <input id='shopFloorExecution21' type="checkbox" [disabled]="showPieceDataHistory() || isCustomElementEdited() || domain.isBatchRecordEdited" name="none" [ngModel]="showActiveCustomElementValue()"  (ngModelChange)="showActiveCustomElementValue.set($event); getSavedPieceLevelData()"/>
+                                <input id='shopFloorExecution21' type="checkbox" [disabled]="showPieceDataHistory() || isCustomElementEdited() || domain.isBatchRecordEdited()" name="none" [ngModel]="showActiveCustomElementValue()"  (ngModelChange)="showActiveCustomElementValue.set($event); getSavedPieceLevelData()"/>
                                 <label>{{lang().ACTIVE}}</label>
-                                <button id='shopFloorExecutionButton59' class="btn btn-md btn-sm btn-primary" [hidden]="showPieceDataHistory()" [disabled]="!showActiveCustomElementValue() || isCustomElementEdited() || domain.isBatchRecordEdited"  (click)="showPieceLevelDataHistory()">{{ lang().SHOW_HISTORY }}</button>
+                                <button id='shopFloorExecutionButton59' class="btn btn-md btn-sm btn-primary" [hidden]="showPieceDataHistory()" [disabled]="!showActiveCustomElementValue() || isCustomElementEdited() || domain.isBatchRecordEdited()"  (click)="showPieceLevelDataHistory()">{{ lang().SHOW_HISTORY }}</button>
                                 <button id='shopFloorExecutionButton60' class="btn btn-md btn-sm btn-primary" [hidden]="!showPieceDataHistory()" (click)="showCurrentPieceLevelData()">{{ lang().SHOW_CURRENT }}</button>
                             </div>
                             <div class="pull-right" style="display:inline-block; margin-left:10px">
                                 @if (domain.currentOperationInfo?.operation?.allowEditPieceLevelData == 'T' && pieceLevelElementsGridCanEdit()) {
-                                    <button id='shopFloorExecutionButton61' class="btn" title="New" [disabled]="domain.sfeViewOnly || domain.readonlyOpSteps || domain.readonlyGroupOpStep  || showPieceDataHistory() || !showActiveCustomElementValue() || pieceLevelElementsGridData().length == 0" (click)="addNewPieceData()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                                    <button id='shopFloorExecutionButton61' class="btn" title="New" [disabled]="domain.sfeViewOnly()() || domain.readonlyOpSteps() || domain.readonlyGroupOpStep()  || showPieceDataHistory() || !showActiveCustomElementValue() || pieceLevelElementsGridData().length == 0" (click)="addNewPieceData()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                                 }
                                 @if (domain.currentOperationInfo?.operation?.allowEditPieceLevelData == 'T' && pieceLevelElementsGridCanEdit()) {
-                                    <button id='shopFloorExecutionButton62' class="btn" title= "delete" [disabled]="isCustomElementEdited() || domain.isBatchRecordEdited || domain.sfeViewOnly || domain.readonlyOpSteps || domain.readonlyGroupOpStep || showPieceDataHistory() || !showActiveCustomElementValue() || disableDeletePieceRow()" (click)="openDeletePieceDataModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                                    <button id='shopFloorExecutionButton62' class="btn" title= "delete" [disabled]="isCustomElementEdited() || domain.isBatchRecordEdited() || domain.sfeViewOnly()() || domain.readonlyOpSteps() || domain.readonlyGroupOpStep() || showPieceDataHistory() || !showActiveCustomElementValue() || disableDeletePieceRow()" (click)="openDeletePieceDataModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                                 }
                             </div>
                             <div class="col-xs-12 col-sm-12 col-md-12">
@@ -1119,8 +1119,8 @@
                     <div id="operationNotes" class="shopDataTabContent tabcontent" style="display: block;">
                         <div class="col-xs-12 col-sm-12 col-md-12">
                             <div class="pull-right" style='display:inline-block; margin-left:10px'>
-                                <button id='shopFloorExecutionButton63' class="btn btn-md btn-sm btn-default" title="save" (click)="saveOperationData()" [disabled]="domain.sfeViewOnly || !isOperationNotesEdited()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                                <button id='shopFloorExecutionButton64' class="btn btn-md btn-sm btn-default" title="cancel" (click)="cancelOperationData()" [disabled]="domain.sfeViewOnly || !isOperationNotesEdited()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                                <button id='shopFloorExecutionButton63' class="btn btn-md btn-sm btn-default" title="save" (click)="saveOperationData()" [disabled]="domain.sfeViewOnly() || !isOperationNotesEdited()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                <button id='shopFloorExecutionButton64' class="btn btn-md btn-sm btn-default" title="cancel" (click)="cancelOperationData()" [disabled]="domain.sfeViewOnly() || !isOperationNotesEdited()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                             </div>
                         </div>
                         <br/>
@@ -1387,7 +1387,7 @@
                     </div>
                 </div>
                 <!-- <div class="modal-footer">
-                    <button id='shopFloorExecutionButton81' type="button" class="btn btn-sm btn-primary" (click)="deleteTool()" [disabled]="recordIsViewOnly || domain.sfeViewOnly">{{lang().DELETE_SELECTED_TOOLS}}</button>
+                    <button id='shopFloorExecutionButton81' type="button" class="btn btn-sm btn-primary" (click)="deleteTool()" [disabled]="recordIsViewOnly() || domain.sfeViewOnly()">{{lang().DELETE_SELECTED_TOOLS}}</button>
                     <button id='shopFloorExecutionButton82' type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{lang().OK}}</button>
                 </div> -->
             </div>
@@ -1514,7 +1514,7 @@
                         <div class="row">
                             <div class="col-xs-6">
                                 <label for="serialBatchNumber" >{{lang().BATCH_NUMBER}}</label>
-                                <input type="text" class="form-control" style="width: 250px" id="serialBatchNumber" [value]="domain.currentSelectedBatch?.batchNumber" readonly>
+                                <input type="text" class="form-control" style="width: 250px" id="serialBatchNumber" [value]="domain.currentSelectedBatch()?.batchNumber" readonly>
                             </div>
                         </div>
                     }
@@ -1734,13 +1734,13 @@
                             </div>
                         </div>
                         <div class="col-md-3 col-sm-6">
-                            @if (!domain.workOrderSerializable) {
+                            @if (!domain.workOrderSerializable()()) {
                                 <div>
                                     <label >{{lang().ENTER_QUANTITY_TO_COMPLETE}}</label>
                                     <input id='shopFloorExecution40' type="text" validate-number class="form-control" name="none" [(ngModel)]="completionQty">
                                 </div>
                             }
-                            @if (domain.workOrderSerializable) {
+                            @if (domain.workOrderSerializable()()) {
                                 <div>
                                     <label >{{lang().SELECT_SERIAL_NUMBERS_TO_COMPLETE}}</label>
                                     <button id='shopFloorExecutionButton103' type="button" class="btn btn-sm btn-default" (click)="openSelectSerialModal(null, true)">
@@ -1844,7 +1844,7 @@
                 <div class="modal-header">
                     <h5 class="modal-title">{{lang().OPERATION_WITNESS}}</h5>
                     <div class="pull-right">
-                        <input id="barCodeInputWitnessModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'witnessModal')" name="none" [(ngModel)]="barCodeInput" autofocus />
+                        <input id="barCodeInputWitnessModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'witnessModal')" name="none" [ngModel]="barCodeInput()" (ngModelChange)="barCodeInput.set($event)" autofocus />
                     </div>
                 </div>
                 <div class="modal-body">
@@ -1862,29 +1862,29 @@
                     </ul>
                     <div id="witnessAuthenticate" class="tabcontent white-bk" style="display: block;">
                         <div class="tipitem margin-betn-divs">
-                            <div style="padding-bottom:10px;" [hidden]="witnessAuthenticated">
+                            <div style="padding-bottom:10px;" [hidden]="witnessAuthenticated()">
                                 <div class="row margin-btn-rows">
                                     <div class="col-sm-2">
                                         <label >{{ lang().LOGIN_ID }}</label>
                                     </div>
                                     <div class="col-sm-4">
-                                        <input type="text" id="witnessLoginId" class="form-control" [(ngModel)]="witnessLoginId" (blur)="checkWitnessLogin()"  name="witnessLoginId" autocomplete="off">
+                                        <input type="text" id="witnessLoginId" class="form-control" [ngModel]="witnessLoginId()" (ngModelChange)="witnessLoginId.set($event)" (blur)="checkWitnessLogin()"  name="witnessLoginId" autocomplete="off">
                                     </div>
                                     <div class="col-sm-2">
                                         <label >{{ lang().PASSWORD }}</label>
                                     </div>
                                     <div class="col-sm-4">
-                                        <input type="password" id="witnessPassword" name="none" [(ngModel)]="witnessPassword" class="form-control">
+                                        <input type="password" id="witnessPassword" name="none" [ngModel]="witnessPassword()" (ngModelChange)="witnessPassword.set($event)" class="form-control">
                                     </div>
                                 </div>
                             </div>
-                            <div [hidden]="witnessAuthenticated">
+                            <div [hidden]="witnessAuthenticated()">
                                 <iframe><p>remove this line for the real iframe</p>
                                     <!-- THIS IS AN IFRAME PLACEHOLDER..-->
                                     <p>Your browser does not support iframes.</p>
                                 </iframe>
                             </div>
-                            <label [hidden]="!witnessAuthenticated">{{lang().AUTHENTICATION_SUCCESSFUL}}</label>
+                            <label [hidden]="!witnessAuthenticated()">{{lang().AUTHENTICATION_SUCCESSFUL}}</label>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-6">
@@ -1899,9 +1899,9 @@
                             <div class="slimAttachmentBar col-md-12 col-sm-12" id="witnessCommentsArea" >
                                 <span>
                                 <label class="wrap-lablel" style="width:80px;" attr.title="{{lang().WITNESS_COMMENTS}}" >{{lang().WITNESS_COMMENTS}}</label>
-                                    <label [hidden]="!witnessAuthenticated" (click)="openZoomMemoFindForm(witnessCommentsTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                                    <label [hidden]="!witnessAuthenticated()" (click)="openZoomMemoFindForm(witnessCommentsTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                                 </span><span class="required">*</span>
-                                <textarea class="form-control form-control-static" rows="3" name="none" [(ngModel)]="witnessComments" [disabled]="!witnessAuthenticated"></textarea>
+                                <textarea class="form-control form-control-static" rows="3" name="none" [ngModel]="witnessComments()" (ngModelChange)="witnessComments.set($event)" [disabled]="!witnessAuthenticated()"></textarea>
                                 <tip-attachment-bar #witnessCommentAttachment
                                     class="dropup"
                                     [lang]="lang()"
@@ -1912,13 +1912,13 @@
                         <div class="row margin-btn-rows">
                             <div class="col-sm-4">
                                 <label class="ng-binding">{{lang().WITNESS_QUANTITY}}</label>
-                                <input type="text" validate-number id="witnessQuantity" [readOnly]="domain.selectedWorkOrderData.woSerialCount != 0 || !witnessAuthenticated" class="form-control ng-pristine ng-untouched ng-valid ng-empty" name="none" [(ngModel)]="witnessQuantity" (ngModelChange)="checkWitnessQuantity()">
+                                <input type="text" validate-number id="witnessQuantity" [readOnly]="domain.selectedWorkOrderData.woSerialCount != 0 || !witnessAuthenticated()" class="form-control ng-pristine ng-untouched ng-valid ng-empty" name="none" [(ngModel)]="witnessQuantity" (ngModelChange)="checkWitnessQuantity()">
                             </div>
                             <div class="col-sm-4" style="padding-top:25px">
-                                <button id='shopFloorExecutionButton112' type="button" class="btn btn-sm btn-primary" [disabled]="domain.selectedWorkOrderData.woSerialCount == 0 || !witnessAuthenticated" (click)="loadWitnessSNForm()">{{lang().SERIAL_NUMBERS}}</button>
+                                <button id='shopFloorExecutionButton112' type="button" class="btn btn-sm btn-primary" [disabled]="domain.selectedWorkOrderData.woSerialCount == 0 || !witnessAuthenticated()" (click)="loadWitnessSNForm()">{{lang().SERIAL_NUMBERS}}</button>
                             </div>
                             <div class="col-sm-4" style="padding-top:25px">
-                                <button id='shopFloorExecutionButton113' type="button" class="btn btn-sm btn-primary pull-right" [disabled]="!witnessAuthenticated || witnessQuantity <=0" (click)="validateAndCompleteAddWitness()">{{lang().OK}}</button>
+                                <button id='shopFloorExecutionButton113' type="button" class="btn btn-sm btn-primary pull-right" [disabled]="!witnessAuthenticated() || witnessQuantity() <=0" (click)="validateAndCompleteAddWitness()">{{lang().OK}}</button>
                                 <button id='shopFloorExecutionButton114' type="button" class="btn btn-sm btn-primary pull-right" style="margin-right:10px" data-dismiss="modal" (mousedown)="cancelAddWitness()">{{lang().CANCEL}}</button>
                             </div>
                         </div>
@@ -2290,7 +2290,7 @@
                                 <tip-grid #travelerReportGrid
                                     [gridContainer]="domain.opGridContainer"
                                     [gridConfig]="domain.travelerReportGridConfig"
-                                    [results]="domain.originalOperationGridData"
+                                    [results]="domain.originalOperationGridData()"
                                     [stateGenericName]="domain.sfeOperationsGenericName"
                                     [gridHelper]="domain.traverReportGridHelper"
                                     [lang]="lang()">
@@ -3059,7 +3059,7 @@
 
                     <div class="row">
                         <div class="col-md-12">
-                            <input id="selectedTransactMaterialSerialLotCode" type="text" class="form-control" maxlength="50" name="none" [(ngModel)]="selectedLotCode" [disabled]="selectedLotCodeDisabled" capitalize="true" autocomplete="off">
+                            <input id="selectedTransactMaterialSerialLotCode" type="text" class="form-control" maxlength="50" name="none" [(ngModel)]="selectedLotCode" [disabled]="selectedLotCodeDisabled()" capitalize="true" autocomplete="off">
                         </div>
                     </div>
                 </div>
@@ -3126,7 +3126,7 @@
     <!-- Complete Partial Batch Selection Prompt -->
     <div class="modal3" id="sfeCompletePartialBatchSelctionPrompt" tabindex="-1" role="dialog" data-backdrop="static" style="z-index: 1048;">
             <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:60%;">
-                @if (domain.currentOperationInfo && domain.currentOperationInfo.woOperationStepRecord && domain.currentSelectedBatch) {
+                @if (domain.currentOperationInfo && domain.currentOperationInfo.woOperationStepRecord && domain.currentSelectedBatch()) {
                     <div class="modal-content">
                         <div class = "modal-header">
                         <h5 class = "modal-title text-center">{{lang().SHOP_DATA_BATCH_RECORDS}}</h5>
@@ -3134,7 +3134,7 @@
                             <div class = "col-md-6">
                                 <div class="col-md-6">
                                     <button id='shopFloorExecutionButton248' type="button" class="btn btn-primary" style="margin-top: 20px;"
-                                        [disabled]="!domain.workOrderSerializable || !domain.currentSelectedBatch?.batchNumber"
+                                        [disabled]="!domain.workOrderSerializable()() || !domain.currentSelectedBatch()?.batchNumber"
                                         (click)="openSelectSerialModal(null, true, true)">
                                         {{lang().SERIAL_NUMBERS}}
                                     </button>
@@ -3360,7 +3360,7 @@
                 <div class="modal-header">
                     <h5 class="modal-title">{{lang().TOOL_USAGE_ENTRY}}</h5>
                     <div class="pull-right">
-                        <input id="barCodeInputAssetUsageModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'assetUsageModal')" name="none" [(ngModel)]="barCodeInput" autofocus />
+                        <input id="barCodeInputAssetUsageModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'assetUsageModal')" name="none" [ngModel]="barCodeInput()" (ngModelChange)="barCodeInput.set($event)" autofocus />
                     </div>
                 </div>
                 <div class="modal-body">
@@ -3371,7 +3371,7 @@
                             <span (click)="!recordIsViewOnly() && openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-sm-2" style="margin-top:24px;">
-                            <button id='shopFloorExecutionButton181' type="button" class="btn btn-primary" (click)="addTool()" [disabled]="recordIsViewOnly() || domain.sfeViewOnly">Add</button>
+                            <button id='shopFloorExecutionButton181' type="button" class="btn btn-primary" (click)="addTool()" [disabled]="recordIsViewOnly() || domain.sfeViewOnly()">Add</button>
                         </div>
                         <div class="col-sm-5" style="margin-top: 30px;">
                             <label>{{lang().MINIMUM_NUMBER_OF_TOOL_REQUIRED}}: </label> {{domain.currentOperationInfo?.operation?.reqToolUsage == 'F' ? '0' : domain.currentOperationInfo?.operation?.minToolsRequired}}
@@ -3402,7 +3402,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button id='shopFloorExecutionButton182' type="button" class="btn btn-sm btn-primary" (click)="deleteTool()" [disabled]="recordIsViewOnly() || domain.sfeViewOnly">{{lang().DELETE_SELECTED_TOOLS}}</button>
+                    <button id='shopFloorExecutionButton182' type="button" class="btn btn-sm btn-primary" (click)="deleteTool()" [disabled]="recordIsViewOnly() || domain.sfeViewOnly()">{{lang().DELETE_SELECTED_TOOLS}}</button>
                     <button id='shopFloorExecutionButton183' type="button" class="btn btn-sm btn-primary" (click)="assetUsageModalClickOk()">{{lang().OK}}</button>
                 </div>
             </div>
@@ -3420,7 +3420,7 @@
                         }
                         @if (userData.businessUnitObj.materialTransaction != 'T') {
                             <div style="display: inline-block; padding-left: 10px;">
-                                <input id="barCodeInputTraceabilityModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'recordTraceabilityModal')" name="none" [(ngModel)]="barCodeInput" autofocus />
+                                <input id="barCodeInputTraceabilityModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'recordTraceabilityModal')" name="none" [ngModel]="barCodeInput()" (ngModelChange)="barCodeInput.set($event)" autofocus />
                             </div>
                         }
                     </div>
@@ -3446,7 +3446,7 @@
                                 @if (userData.businessUnitObj.materialTransaction != 'T') {
                                     <div class="col-md-6">
                                         <label> {{lang().TRACEABLE_ITEM}}
-                                            <select id='shopFloorExecutionDropdown5' name="none" [(ngModel)]="traceableItemSelected" class="form-control"  [disabled]="domain.sfeViewOnly" [hidden]="!hideTraceableItemAndValue()">
+                                            <select id='shopFloorExecutionDropdown5' name="none" [(ngModel)]="traceableItemSelected" class="form-control"  [disabled]="domain.sfeViewOnly()" [hidden]="!hideTraceableItemAndValue()">
                                                     @for (option of traceableItemOptions; track option.value) {
                                                         <option [value]="option.value">
                                                             {{ option.label }}
@@ -3461,8 +3461,8 @@
                                         <label> {{lang().VALUE}}
                                             <input id='shopFloorExecution71' type="text" class="form-control"
                                                 [hidden]="!hideTraceableItemAndValue()"
-                                                [disabled]="domain.sfeViewOnly || !traceableItemSelected"
-                                                name="none" [(ngModel)]="valueSelected" capitalize="true"/>
+                                                [disabled]="domain.sfeViewOnly()() || !traceableItemSelected()"
+                                                name="none" [ngModel]="valueSelected()" (ngModelChange)="valueSelected.set($event)" capitalize="true"/>
                                         </label>
                                     </div>
                                 }
@@ -3493,11 +3493,11 @@
                         <div [ngClass]="{'col-md-3': userData.businessUnitObj.materialTransaction != 'T', 'col-md-4': userData.businessUnitObj.materialTransaction == 'T'}" style="display: inline-block;">
                             <div class="pull-right">
                                 <button id='shopFloorExecutionButton186' type="button" class="btn btn-sm btn-primary btn-inline"
-                                    [disabled]="domain.sfeViewOnly || !doesUserHaveSkill()"
+                                    [disabled]="domain.sfeViewOnly() || !doesUserHaveSkill()"
                                     (click)="traceabilityMultipleWorkOrderClicked()">{{lang().MULTIPLE_WORK_ORDER}}
                                 </button>
                                 <button id='shopFloorExecutionButton187' type="button" class="btn btn-sm btn-primary btn-inline"
-                                    [disabled]="domain.sfeViewOnly || !valueSelected || !traceableItemSelected || !doesUserHaveSkill()"
+                                    [disabled]="domain.sfeViewOnly() || !valueSelected() || !traceableItemSelected() || !doesUserHaveSkill()"
                                     (click)="applyValue()">{{lang().APPLY_VALUE}}
                                 </button>
                                 @if (userData.businessUnitObj.materialTransaction == 'T') {
@@ -3514,12 +3514,12 @@
                                 </button>
                                 <button id='shopFloorExecutionButton191' class="btn btn-md btn-sm btn-default btn-inline" title="save"
                                     (click)="saveRecordTraceabilityGridChanges()"
-                                    [disabled]="domain.sfeViewOnly || !isTcLowerUpdated() || !doesUserHaveSkill()">
+                                    [disabled]="domain.sfeViewOnly() || !isTcLowerUpdated() || !doesUserHaveSkill()">
                                     <i class="glyphicon glyphicon-ok noMargin"></i>
                                 </button>
                                 <button id='shopFloorExecutionButton192' class="btn btn-md btn-sm btn-default btn-inline" title="cancel"
                                     (mousedown)="cancelRecordTraceability()"
-                                    [disabled]="domain.sfeViewOnly || !isTcLowerUpdated() || !doesUserHaveSkill()">
+                                    [disabled]="domain.sfeViewOnly() || !isTcLowerUpdated() || !doesUserHaveSkill()">
                                     <i class="glyphicon glyphicon-remove noMargin"></i>
                                 </button>
                             </div>
@@ -3530,7 +3530,7 @@
                             <tip-grid #tcLowerLevelGrid
                                 [gridContainer]="tcLowerLevelGridContainer"
                                 [gridConfig]="tcLowerLevelGridConfig"
-                                [results]="domain.tcLowerLevelList"
+                                [results]="domain.tcLowerLevelList()"
                                 [stateGenericName]="tcLowerLevelConfigGenericName"
                                 [gridHelper]="tcLowerLevelGridHelper"
                                 [templates]="[
@@ -3591,7 +3591,7 @@
                 <div class="modal-footer">
                     <div class="row">
                         <div class="col-md-4">
-                            <button id='shopFloorExecutionButton196' type="button" class="btn btn-sm btn-primary" [disabled]="!domain.allowGroupManagementOperation" (click)="openGroupCreationOptionPrompt()">{{lang().CREATE_NEW_GROUP}}</button>
+                            <button id='shopFloorExecutionButton196' type="button" class="btn btn-sm btn-primary" [disabled]="!domain.allowGroupManagementOperation()" (click)="openGroupCreationOptionPrompt()">{{lang().CREATE_NEW_GROUP}}</button>
                         </div>
                         <div class="col-md-4">
                             <button id='shopFloorExecutionButton197' type="button" class="btn btn-sm btn-primary" (click)="viewExistingGroups()">{{lang().VIEW_EXISTING_GROUPS}}</button>
@@ -3706,7 +3706,7 @@
                     <h5 class="modal-title text-left pull-left">{{lang().WORK_ORDER_GROUP_MANAGEMENT}}</h5>
                     <div class="pull-right">
                         <button id="multiTimeClockOnButton" class="btn btn-md btn-sm"
-                        [disabled]="!domain.selectedGroupManagementWoTabListingRow?.startLoginId || !disableSetWorkingQuantity() || domain.serializedGroup"
+                        [disabled]="!domain.selectedGroupManagementWoTabListingRow?.startLoginId || !disableSetWorkingQuantity() || domain.serializedGroup()"
                         [hidden]="userData.businessUnitObj.allowClockMultipleOp != 'T' || !inGroupManagementWoTab"
                         attr.title="{{lang().CLOCK_ON}}"
                         (click)="initiateClockFromGroupManagement()"> <span class="glyphicon glyphicon-time"></span></button>
@@ -3763,8 +3763,8 @@
                                 <button id='shopFloorExecutionButton218' class="btn btn-md btn-sm btn-default" title="Back" [disabled]="disableGroupNavFirst('groupManagementWo')" (click)="navThroughGroupListPrev('groupManagementWo')"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                                 <button id='shopFloorExecutionButton219' class="btn btn-md btn-sm btn-default" title="Forward" [disabled]="disableGroupNavLast('groupManagementWo')" (click)="navThroughGroupListNext('groupManagementWo')"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                                 <button id='shopFloorExecutionButton220' class="btn btn-md btn-sm btn-default" title="End" [disabled]="disableGroupNavLast('groupManagementWo')" (click)="navThroughGroupListLast('groupManagementWo')"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                                <button id='shopFloorExecutionButton221' class="btn btn-md btn-sm btn-default" title="New" [hidden]="!domain.serializedGroup" [disabled]="!domain.allowGroupManagementOperation || disableNewGroupWoRow()" (click)="addNewRowUnderAGroup()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                                <button id='shopFloorExecutionButton222' class="btn btn-md btn-sm btn-default" title="Delete" [disabled]="!domain.allowGroupManagementOperation || disableDeleteGroupWoRow()" (click)="deleteGroupManagementWoRow()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                                <button id='shopFloorExecutionButton221' class="btn btn-md btn-sm btn-default" title="New" [hidden]="!domain.serializedGroup()" [disabled]="!domain.allowGroupManagementOperation() || disableNewGroupWoRow()" (click)="addNewRowUnderAGroup()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                                <button id='shopFloorExecutionButton222' class="btn btn-md btn-sm btn-default" title="Delete" [disabled]="!domain.allowGroupManagementOperation() || disableDeleteGroupWoRow()" (click)="deleteGroupManagementWoRow()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                                 <button id='shopFloorExecutionButton223' class="btn btn-md btn-sm btn-default" title="save" [disabled]="!domain.allowGroupManagementWoGridCellEdit"  (click)="makeParamForSfeWorkOrderGroupCreation('addNewRowUnderGroup')"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                                 <button id='shopFloorExecutionButton224' class="btn btn-md btn-sm btn-default" title="cancel" [disabled]="!domain.allowGroupManagementWoGridCellEdit" (click)="cancelGroupMangementWoGridChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                             </div>
@@ -3788,7 +3788,7 @@
                             <div class="col-md-12">
                                 <div class="row">
                                     <div class="col-md-2">
-                                        <button id='shopFloorExecutionButton225' class="btn btn-md btn-sm btn-primary" [hidden]="!domain.workOrderSerializable" [disabled]="disableSelectSerialButton(domain.selectedGroupManagementWoTabListingRow)" (click)="selectSerialClicked(domain.selectedGroupManagementWoTabListingRow)"> {{ lang().SELECT_SERIAL_NUMBERS }}</button>
+                                        <button id='shopFloorExecutionButton225' class="btn btn-md btn-sm btn-primary" [hidden]="!domain.workOrderSerializable()" [disabled]="disableSelectSerialButton(domain.selectedGroupManagementWoTabListingRow)" (click)="selectSerialClicked(domain.selectedGroupManagementWoTabListingRow)"> {{ lang().SELECT_SERIAL_NUMBERS }}</button>
                                     </div>
                                     <div class="col-md-1">
                                         <button id="shopDataButtonForGroupManagement" class="btn btn-md btn-sm btn-primary" [disabled]="disableShopDataFromGroupManagement()" (click)="shopData(domain.selectedGroupManagementWoTabListingRow)"> {{ lang().SHOP_DATA }}</button>
@@ -3821,8 +3821,8 @@
                                         <div class="row">
                                             <!--TODO: need to update ng-properties according to prev implementation-->
                                             <div class="col-md-3" style="margin-top: 20px">
-                                            <button id='shopFloorExecutionButton230' class="btn btn-primary" attr.title="{{domain.batchRecordLockStatusMessage}}" [hidden]="domain.lockedBatchPk == 0 && !domain.batchLockedByOther" [disabled]="isNullOrEmpty(domain.currentSelectedBatch)"><i class="fa fa-lock fa-lg"></i></button>
-                                            <button id='shopFloorExecutionButton231' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedBatchPk != 0 || domain.batchLockedByOther" [disabled]="isNullOrEmpty(domain.currentSelectedBatch)"><i class="fa fa-unlock fa-lg"></i></button>
+                                            <button id='shopFloorExecutionButton230' class="btn btn-primary" attr.title="{{domain.batchRecordLockStatusMessage}}" [hidden]="domain.lockedBatchPk() == 0 && !domain.batchLockedByOther()" [disabled]="isNullOrEmpty(domain.currentSelectedBatch())"><i class="fa fa-lock fa-lg"></i></button>
+                                            <button id='shopFloorExecutionButton231' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}" [hidden]="domain.lockedBatchPk() != 0 || domain.batchLockedByOther()" [disabled]="isNullOrEmpty(domain.currentSelectedBatch())"><i class="fa fa-unlock fa-lg"></i></button>
                                             <button id='shopFloorExecutionButton232' class="btn" title="New" (click)="createBatchClicked(domain.selectedGroupManagementWoTabListingRow)" [disabled]="groupBatchCreateDisable()"
                                             ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                                            <button id='shopFloorExecutionButton233' class="btn btn-md btn-sm btn-default" title="save" (click)="saveInitCustomElementDataFrmGroupMangement()"    [disabled]="disableSaveDataCollection(domain.selectedGroupManagementWoTabListingRow)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
@@ -3837,11 +3837,11 @@
                                         </div>
                                         <div class="col-md-3">
                                             <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().WORKING_QUANTITY}}">{{lang().WORKING_QUANTITY}}</label>
-                                            <input type="number" id="workingQty" class="form-control" name="quantity" [(ngModel)]="domain.currentSelectedBatch.quantity" [disabled]="!domain.allowGroupManagementOperation || disableBatchWorkingQuantity(domain.selectedGroupManagementWoTabListingRow)" (ngModelChange)="batchRecordChanged()" />
+                                            <input type="number" id="workingQty" class="form-control" name="quantity" [(ngModel)]="domain.currentSelectedBatch().quantity" [disabled]="!domain.allowGroupManagementOperation() || disableBatchWorkingQuantity(domain.selectedGroupManagementWoTabListingRow)" (ngModelChange)="batchRecordChanged()" />
                                         </div>
                                         <div class="col-md-2">
                                             <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().BATCH_NUMBER}}">{{lang().BATCH_NUMBER}}</label>
-                                            <input type="text" id="batchNumber" class="form-control" name="batchNumber" [value]="domain.currentSelectedBatch.batchNumber" readonly/>
+                                            <input type="text" id="batchNumber" class="form-control" name="batchNumber" [value]="domain.currentSelectedBatch().batchNumber" readonly/>
                                         </div>
                                     </div>
                                     }
@@ -3868,7 +3868,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    @if (domain.showGroupManagementFooter) {
+                    @if (domain.showGroupManagementFooter()) {
                         <div class="row" style="margin-bottom: 10px">
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().START_LOGIN_ID}}">{{domain.startLoginId}}</label>
@@ -3885,24 +3885,24 @@
                         </div>
                     </div>
                     }
-                    @if (domain.showGroupManagementFooter) {
+                    @if (domain.showGroupManagementFooter()) {
                         <div class="row" style="margin-top: 10px">
                             <div class="col-md-2">
-                                <button id='shopFloorExecutionButton236' class="btn btn-md btn-sm btn-primary" [hidden]="domain.serializedGroup" [disabled]="!domain.allowGroupManagementOperation || disableSetWorkingQuantity()" (click)="setWorkingQuantity()"> {{ lang().SET_WORKING_QUANTITY }}</button>
+                                <button id='shopFloorExecutionButton236' class="btn btn-md btn-sm btn-primary" [hidden]="domain.serializedGroup()" [disabled]="!domain.allowGroupManagementOperation() || disableSetWorkingQuantity()" (click)="setWorkingQuantity()"> {{ lang().SET_WORKING_QUANTITY }}</button>
                             </div>
                         <div class="col-md-2">
-                            <button id='shopFloorExecutionButton237' class="btn btn-md btn-sm btn-primary" [disabled]="!domain.allowGroupManagementOperation || disableStartGroup()" (click)="startOrStopGroup('start')"> {{ lang().START_GROUP }}</button>
+                            <button id='shopFloorExecutionButton237' class="btn btn-md btn-sm btn-primary" [disabled]="!domain.allowGroupManagementOperation() || disableStartGroup()" (click)="startOrStopGroup('start')"> {{ lang().START_GROUP }}</button>
                         </div>
                         <!--
-                        <div class="col-md-2" *ngIf="!domain.serializedGroup">
-                            <button id='shopFloorExecutionButton238' class="btn btn-md btn-sm btn-primary" [disabled]="!domain.allowGroupManagementOperation || disableStopAndCompleteGroup()" (click)="startOrStopGroup('stop')"> {{ lang().STOP_GROUP }}</button>
+                        <div class="col-md-2" *ngIf="!domain.serializedGroup()">
+                            <button id='shopFloorExecutionButton238' class="btn btn-md btn-sm btn-primary" [disabled]="!domain.allowGroupManagementOperation() || disableStopAndCompleteGroup()" (click)="startOrStopGroup('stop')"> {{ lang().STOP_GROUP }}</button>
                         </div>
                         -->
                         <div class="col-md-2">
                             <button id='shopFloorExecutionButton239' class="btn btn-md btn-sm btn-primary" (click)="openGroupNoteModal()"> {{ lang().GROUP_NOTE }}</button>
                         </div>
                         <div class="col-md-2">
-                            <button id='shopFloorExecutionButton240' class="btn btn-md btn-sm btn-primary" [disabled]="!domain.allowGroupManagementOperation || disableStopAndCompleteGroup()" (click)="confirmCompleteGroup()"> {{ lang().COMPLETE_GROUP }}</button>
+                            <button id='shopFloorExecutionButton240' class="btn btn-md btn-sm btn-primary" [disabled]="!domain.allowGroupManagementOperation() || disableStopAndCompleteGroup()" (click)="confirmCompleteGroup()"> {{ lang().COMPLETE_GROUP }}</button>
                         </div>
                         <div class="col-md-2">
                         </div>
@@ -3930,7 +3930,7 @@
                 <div class="modal-body">
                     <div class="row margin-btn-rows">
                         <div class="slimAttachmentBar col-md-12 col-sm-12">
-                            <textarea  class="form-control" rows="15" name="groupNoteText" [(ngModel)]="groupNoteText" (ngModelChange)="groupTextModified()" [disabled]="!domain.allowGroupManagementOperation"></textarea>
+                            <textarea  class="form-control" rows="15" name="groupNoteText" [(ngModel)]="groupNoteText" (ngModelChange)="groupTextModified()" [disabled]="!domain.allowGroupManagementOperation()"></textarea>
                             <tip-attachment-bar #groupNoteAttachment
                                 [lang]="lang()"
                                 [(settings)]="groupNoteAttachSettings"

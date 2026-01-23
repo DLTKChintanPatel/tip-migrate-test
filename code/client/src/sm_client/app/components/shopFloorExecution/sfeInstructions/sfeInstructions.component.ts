@@ -379,8 +379,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         this.setSpecificInstructions();
         this.allAttachmentBarSettings = [];
         let isStepAlreadyReversedFromComplete = this.getIsStepAlreadyReversedFromComplete(null);
-        this.recordIsViewOnly.set(this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps  || this.domain.readonlyGroupOpStep
-            || (this.domain.currentSelectedBatch && (this.domain.currentSelectedBatch().status == 'C' || this.domain.batchLockedByOther())) || this.domain.sfeViewOnly()
+        this.recordIsViewOnly.set(this.domain.currentOperationInfo.isOperationReadOnly || this.domain.readonlyOpSteps()  || this.domain.readonlyGroupOpStep()
+            || (this.domain.currentSelectedBatch() && (this.domain.currentSelectedBatch().status == 'C' || this.domain.batchLockedByOther())) || this.domain.sfeViewOnly()
             || (this.domain.stepsToDisable && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.stepsToDisable.includes(this.domain.currentOperationInfo.woOperationStepRecord.stepSn))
             || !this.doesUserHaveSkill());
         this.initializeCustomDataMeasurementVariables();
@@ -765,7 +765,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 }
             }
         } else {
-            this.domain.isBatchRecordEdited = true;
+            this.domain.isBatchRecordEdited.set(true);
             this.lockBatchRecord(this.domain.currentSelectedBatch().sfeBatchRecordsPk);
             this.domain.currentSelectedBatch().quantity = this.domain.currentSelectedTimeLapseBatchRecords.length;
             this.domain.batchToSerialNumsMap.set(this.domain.currentSelectedBatch().batchNumber, []);
@@ -888,9 +888,9 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
 
     customeElementDataInstUpdated(): void {
         const isNewBatchRecord = lodash.isEmpty(lodash.get(this, "domain.currentSelectedBatch.sfeBatchRecordsPk", 0));
-        if (!isNewBatchRecord && (this.domain.lockedBatchPk != this.domain.currentSelectedBatch().sfeBatchRecordsPk || this.domain.batchLockedByOther)) {
+        if (!isNewBatchRecord && (this.domain.lockedBatchPk() != this.domain.currentSelectedBatch().sfeBatchRecordsPk || this.domain.batchLockedByOther)) {
             this.lockBatchRecord(this.domain.currentSelectedBatch().sfeBatchRecordsPk).then(data => {
-                if (this.domain.lockedBatchPk == this.domain.currentSelectedBatch().sfeBatchRecordsPk && !this.domain.batchLockedByOther) {
+                if (this.domain.lockedBatchPk() == this.domain.currentSelectedBatch().sfeBatchRecordsPk && !this.domain.batchLockedByOther()) {
                     this.domain.customElementsUpdated.set(true);
                     this.isCustomElementEdited.set(true);
                 }
@@ -1019,7 +1019,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     }
 
     disableInstDataCollectionNavigation(): boolean {
-        return this.domain.customElementsUpdated() || this.domain.isBatchRecordEdited;
+        return this.domain.customElementsUpdated() || this.domain.isBatchRecordEdited();
     }
 
     saveInstCustomElementsData(): void {
@@ -1103,7 +1103,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                         }
                         this.isCustomElementEdited.set(false);
                         this.customCalcNeedToBeSaved = false;
-                        this.domain.isBatchRecordEdited = false;
+                        this.domain.isBatchRecordEdited.set(false);
                         this.unlockBatchRecord(this.domain.currentSelectedBatch().sfeBatchRecordsPk);
                         this.domain.batchInfoFetchedAfterSaving = false;
                         this.getSavedElementsInstData();
@@ -1756,7 +1756,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                     this.manipulateCustomGridData(gridData, customCalcElement);
                 }
                 this.isCustomElementEdited.set(false);
-                this.domain.isBatchRecordEdited = false;
+                this.domain.isBatchRecordEdited.set(false);
                 this.unlockBatchRecord(this.domain.currentSelectedBatch().sfeBatchRecordsPk);
                 this.editCustomDataRow = new Map();
             }
@@ -2148,8 +2148,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     }
 
     batchCreateDisable(): boolean {
-        return this.domain.currentOperationInfo.woOperationStepRecord.stepQty <= 1 || this.domain.isBatchRecordEdited || this.domain.orderQty === this.domain.totalBatchQty
-        || this.domain.sfeViewOnly() || this.domain.readonlyOpSteps || this.domain.readonlyGroupOpStep
+        return this.domain.currentOperationInfo.woOperationStepRecord.stepQty <= 1 || this.domain.isBatchRecordEdited() || this.domain.orderQty === this.domain.totalBatchQty
+        || this.domain.sfeViewOnly() || this.domain.readonlyOpSteps() || this.domain.readonlyGroupOpStep()
         || (this.domain.stepsToDisable && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.stepsToDisable.includes(this.domain.currentOperationInfo.woOperationStepRecord.stepSn))
         || this.domain.currentOperationInfo.isOperationReadOnly || !this.doesUserHaveSkill();
     }

@@ -158,7 +158,7 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     completionsStepSnFetchPromises: Map<string, Promise<number>>;
     operationNotes: any;
     userHasSkill: boolean;
-    disableWOButtons: boolean;
+    disableWOButtons = signal<boolean>(false);
     ncData: any;
     workOrderSerialNumbers: GSerialAssign[];
     preventionMessageForLessSerialInWoThenRequired: string;
@@ -189,9 +189,9 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     opQuickGridDoNotSelectRow: boolean;
     sfeClockWarningShownOnStateChange: boolean;
     completionMemoTextCache: Map<string, MemoResponseDTO> = new Map();
-    isMultipleOperationStepSelected: boolean;
+    isMultipleOperationStepSelected = signal<boolean>(false);
     refreshData: boolean;
-    showGroupManagementFooter: boolean;
+    showGroupManagementFooter = signal<boolean>(false);
     fromSfeInstruction: boolean;
     refreshOpGridOnHoldStepChanged: boolean;
     batchRecordLockNotificationReceived: boolean;
@@ -202,23 +202,23 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     // UI binding object - converted to signal
     currentSelectedBatch = signal<SfeBatchRecords>({});
 
-    readonlyOpSteps: boolean;
-    readonlyGroupOpStep: boolean;
+    readonlyOpSteps = signal<boolean>(false);
+    readonlyGroupOpStep = signal<boolean>(false);
     customDataCaptureView: TipQaUiElement[];
     customDataCaptureInstView: TipQaUiElement[];
     clockMode: string;
     stateChangeGoingState: string;
     stateChangeParam: any;
-    allowGroupManagementOperation: boolean;
+    allowGroupManagementOperation = signal<boolean>(false);
     canInitiateOp: boolean;
     woIsActive: boolean;
-    completionDisabled: boolean;
+    completionDisabled = signal<boolean>(false);
     shopDataDisabled: boolean;
     clockOnDisable: boolean;
     viewTimeDisabled: boolean;
     serialNumbersDisabled: boolean;
     selectedWoHasLessSerialThanOrderQty: boolean;
-    isBatchRecordEdited: boolean;
+    isBatchRecordEdited = signal<boolean>(false);
     headerWorkOrder: string;
     headerOrderQuantity: number;
     headerPartNumber: string;
@@ -248,7 +248,7 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     workOrderActionItemList: ActionItem[];
     timeLapseGridFetchInfo: TimeLapseGridFetchInfo;
     warningMessage: string;
-    lockedBatchPk: number;
+    lockedBatchPk = signal<number>(0);
     selectedGroupManagementWoTabListingRow: OperationStepBatchDTO;
     submitData: any;
     partNumberRecordWithExtention: ItemMasterDTO;
@@ -312,13 +312,13 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     completeGroupListingData: OperationStepBatchDTO[];
     groupListingGridData: OperationStepBatchDTO[];
     groupManagementInfoForSaveCustomData: OperationStepBatchDTO;
-    shopDataOpenedFromGroupManagement: boolean;
+    shopDataOpenedFromGroupManagement = signal<boolean>(false);
     batchInfoFetchedAfterSaving: boolean;
     shopDataInfo: ShopDataInfoType = {};
     snTransHistSnList: number[];
     customElementDtoList: SfeCustomElementsInfo[][];
     groupManagementWoTabListingSelectedIdx: number;
-    serializedGroup: boolean;
+    serializedGroup = signal<boolean>(false);
     focusWoTabWoCell: boolean;
     focusWoTabSerialCell: boolean;
     groupInfoSet: boolean;
@@ -581,7 +581,7 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
         this.opResIndex = 0;
         this.selectedWorkOrderData = {};
         this.currentOperationInfo = {};
-        this.disableWOButtons = true;
+        this.disableWOButtons.set(true);
         this.currentMinStepSn = null;
     }
 

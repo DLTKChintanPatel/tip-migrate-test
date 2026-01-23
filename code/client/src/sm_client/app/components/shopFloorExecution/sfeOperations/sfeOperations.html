@@ -6,7 +6,7 @@
                 <tip-grid #sfeOperationGrid
                     [gridContainer]="domain.opGridController" 
                     [gridConfig]="domain.opGridConfig"
-                    [results]="domain.originalOperationGridData" 
+                    [results]="domain.originalOperationGridData()" 
                     [stateGenericName]="domain.sfeOperationsGenericName" 
                     [gridHelper]="domain.sfeOperationsGridHelper"
                     [lang]="lang()">
