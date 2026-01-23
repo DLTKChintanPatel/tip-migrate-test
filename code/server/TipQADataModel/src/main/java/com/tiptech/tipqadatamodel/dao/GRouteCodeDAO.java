@@ -994,6 +994,7 @@ public class GRouteCodeDAO extends BaseDAO{
         sql.append("rc.G_ROUTE_CODE_PK, ");
         sql.append("rc.PLAN_NUMBER, ");
         sql.append("rc.PLAN_REVISION, ");
+        sql.append("rc.HOST_MANAGED, ");
         sql.append("G_MANUFACTURING_PLAN.PART_NUMBER, ");
         sql.append("G_MANUFACTURING_PLAN.PART_REVISION, ");
         sql.append("rc.HOST_MANAGED ");

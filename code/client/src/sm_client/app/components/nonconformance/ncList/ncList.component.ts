@@ -1136,7 +1136,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
     }
 
     formatConditionsUpdated(e: ConditionFormatEvent) {
-        if(this.needRefreshForFormatting) {
+        if(this.needRefreshForFormatting()) {
             this.ncListGrid()?.getGridInstance().refresh();
         }
     }

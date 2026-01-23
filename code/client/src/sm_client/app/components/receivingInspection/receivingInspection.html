@@ -38,20 +38,21 @@
             <div class="fixed-length" style="width: 70px;">{{lang().INITIATE }}</div>
         </button>
         <button id='receivingInspectionButton6' class="btn btn-primary" type="button" title="{{lang().RECORD_SI }}" attr.title="{{lang().RECORD_SOURCE_INSPECTION }}"
-            [disabled]= "domain.isScreenReadOnly" [hidden]="!canCreateSiModule || !canCreateSiSetup" (click)="openSourceCreateModal()">
+            [disabled]= "domain.isScreenReadOnly" [hidden]="!canCreateSiModule() || !canCreateSiSetup()" (click)="openSourceCreateModal()">
             <div class="fixed-length">{{lang().RECORD_SI }}</div>
         </button>
         <button id='receivingInspectionButton7' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}"  [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
         <button id='receivingInspectionButton8' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}"  [hidden]="domain.lockedSn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
 
-         <tip-nav-bar 
-            *ngIf = "!areNavigationButtonsHidden()"
-            [lang]= "lang()"
-            [currentGridState] = "domain.gridStateInfo"
-            [allowPrevious] = "allowPrev()"
-            [allowNext] = "allowNext()"
-            (onNavigation) = "navigationClicked($event)"
-        ></tip-nav-bar>
+         @if (!areNavigationButtonsHidden()) {
+            <tip-nav-bar
+                [lang]= "lang()"
+                [currentGridState] = "domain.gridStateInfo"
+                [allowPrevious] = "allowPrev()"
+                [allowNext] = "allowNext()"
+                (onNavigation) = "navigationClicked($event)"
+            ></tip-nav-bar>
+        }
 
         <button id='receivingInspectionButton13' class="btn" title="Save" [disabled]="!canSave()" (click)="showEditClosedCommentModalAndInitiateAndSaveChanges()">
             <i class="glyphicon glyphicon-ok noMargin"></i>
@@ -66,13 +67,15 @@
             <i class="fa fa-history"></i>
         </button>
         <button id='receivingInspectionButton15' class="btn" title="Report" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
-        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="onDoneClick()" *ngIf="canClickDone()">
-            {{lang().DONE}}
-        </button>
+        @if (canClickDone()) {
+            <button class="btn btn-sm btn-primary" type="button" name="button" (click)="onDoneClick()">
+                {{lang().DONE}}
+            </button>
+        }
     </div>
 </div>
 
-<div class="row" style="margin-top: 5px;">
+<div class="row" style="margin-top: 5px;" [attr.data-refresh]="domain.riHeaderDataRefreshSignal()">
     <div class="col-sm-12">
         <div class="row">
             <div class="col-sm-2">
@@ -156,18 +159,22 @@
                 {{lang().CRITERIA}}
             </a>
         </li>
-        <li id="auditResult" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="!isTraceControlled()">
-            <a id="tab_3" attr.title="{{lang().RESULTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/receivinginspection/nontraceableresult']"
-                aria-controls="tab_disposition" role="tab">
-                {{lang().RESULTS}}
-            </a>
-        </li>
-        <li id="auditResult" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="isTraceControlled()">
-            <a id="tab_4" attr.title="{{lang().RESULTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/receivinginspection/traceableresult']"
-                aria-controls="tab_disposition" role="tab">
-                {{lang().RESULTS}}
-            </a>
-        </li>
+        @if (!isTraceControlled()) {
+            <li id="auditResult" role="presentation" routerLinkActive="active" style="max-width:12em">
+                <a id="tab_3" attr.title="{{lang().RESULTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/receivinginspection/nontraceableresult']"
+                    aria-controls="tab_disposition" role="tab">
+                    {{lang().RESULTS}}
+                </a>
+            </li>
+        }
+        @if (isTraceControlled()) {
+            <li id="auditResult" role="presentation" routerLinkActive="active" style="max-width:12em">
+                <a id="tab_4" attr.title="{{lang().RESULTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/receivinginspection/traceableresult']"
+                    aria-controls="tab_disposition" role="tab">
+                    {{lang().RESULTS}}
+                </a>
+            </li>
+        }
     </ul>
     <router-outlet></router-outlet>
 </div>
@@ -195,9 +202,11 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{lang().INSPECTION_TYPE}}</label>
-                                <select id='receivingInspectionDropdown1' [(ngModel)]="previewCriteriaFields.iitype" class="form-control" 
+                                <select id='receivingInspectionDropdown1' [(ngModel)]="previewCriteriaFields.iitype" class="form-control"
                                 (focus)="helpModalListener(lang().INSPECTION_TYPE, 'Inspection_Type', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:9')" >
-                                <option *ngFor="let type of inspectionTypeList" value="{{type}}">{{type}}</option>
+                                @for (type of inspectionTypeList(); track type) {
+                                    <option value="{{type}}">{{type}}</option>
+                                }
                             </select>
                             </div>
                         </div>
@@ -210,7 +219,9 @@
                                     class="form-control" capitalize="true"
                                     (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:10')" />
                                     <datalist id="partNumberMRUList">
-                                        <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                        @for (partNumberMRUData of partNumberMRUValues(); track partNumberMRUData) {
+                                            <option value="{{partNumberMRUData}}"></option>
+                                        }
                                     </datalist>
                                     <span (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -512,7 +523,7 @@
                             #purchasingDetails
                             [gridContainer]="RIPurchasingDetailsGridContainer"
                             [gridConfig]="purchasingDetailsConfig"
-                            [results]="clauseList">
+                            [results]="clauseList()">
                         </tip-grid>
                     </div>
                 </div>
@@ -664,9 +675,9 @@
                 <div class="row">
                     <tip-grid
                      #keyDataGrid
-                     [gridContainer]="keyDataGridContainer" 
-                     [gridConfig]="keyDataGridConfig" 
-                     [results]="domain.keyDataCurrentData"
+                     [gridContainer]="keyDataGridContainer"
+                     [gridConfig]="keyDataGridConfig"
+                     [results]="domain.keyDataCurrentData()"
                      [lang]="lang()"
                      [templates]="[
                      {templateName: 'keyDataSerialNumberEditTemplate', template: keyDataSerialNumberEditTemplate},
@@ -793,7 +804,7 @@
                                         <label>{{lang().INCLUDE_DETAILED_MEASUREMENT_RESULTS}}
                                             <input id='receivingInspection31' type="checkbox"
                                                 [(ngModel)]="processReport.includeDetailedMeasurement"
-                                                [disabled]="detailedMeasurementDisable"
+                                                [disabled]="detailedMeasurementDisable()"
                                                 (focus)="helpModalListener(lang().INCLUDE_DETAILED_MEASUREMENT_RESULTS, 'INCLUDE_DETAILED_MEASUREMENT_RESULTS', 'cfcb078ef12299e0dfd6f910ae595b594f321f1e8eacccdf8a31d2aca52da82b:34')"/></label>
                                     </div>
                                 </div>
@@ -804,7 +815,7 @@
                                         <label>{{lang().PRINT_ONLY_CRITERIA}}
                                             <input id='receivingInspection311' type="checkbox"
                                                 [(ngModel)]="processReport.printOnlyCriteria"
-                                                [disabled]="printOnlyCriteriaDisable"
+                                                [disabled]="printOnlyCriteriaDisable()"
                                                 (change)="printOnlyCriteriaChanged()" />
                                         </label>
                                     </div>
@@ -957,45 +968,76 @@
 </ng-template>
 
 
-<ri-traceable-element-select-modal *ngIf="domain.traceableElementSelectModal.componentLoaded"></ri-traceable-element-select-modal>
-<ri-initiation-modal *ngIf="domain.riInitiationModal.componentLoaded" 
-    [lang]="lang()" 
-    (okfunction)="RIInitiationClickOK($event)"
-    (RIInitiationClickCancel)="RIInitiationClickCancel($event)">
-</ri-initiation-modal>
-<ri-select-si-modal [lang]="lang()" *ngIf="domain.riSelectSIModal.componentLoaded" (okfunction)="riSelectSIClickOk($event)" (cancelfunction)="riSelectSIClickCancel()"></ri-select-si-modal>
-<tip-part-number-find-form [lang]="lang()" *ngIf="domain.partNumberFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<tip-part-group-find-form [lang]="lang()" *ngIf="domain.partGroupFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="partGroupFindFormGridClickOK($event)"></tip-part-group-find-form>
-<tip-commodity-find-form [lang]="lang()" *ngIf="domain.commodityFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="commodityFindFormGridClickOK($event)"></tip-commodity-find-form>
-<tip-operation-find-form [lang]="lang()" [lookupParams]="operationFindFormParams" *ngIf="domain.operationFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
-<tip-warehouse-find-form [lang]="lang()" *ngIf="domain.warehouseFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="warehouseFindFormGridClickOK($event)"></tip-warehouse-find-form>
-<tip-supplier-find-form [lang]="lang()" *ngIf="domain.supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
-<tip-customer-find-form [lang]="lang()" *ngIf="domain.customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
-<tip-manufacturer-find-form [lang]="lang()" *ngIf="domain.manufacturerFindForm.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
-<tip-part-family-find-form  [lang]="lang()" *ngIf="domain.partFamilyFindForm.componentLoaded" (onOkClicked)="partFamilyFindFormGridClickOK($event)"></tip-part-family-find-form>
-<ri-inventory-master [lang]="lang()" *ngIf="domain.riInventoryMasterModal.componentLoaded" (okfunction)="riInventoryMasterClickOk($event)" (cancelfunction)="riInventoryMasterClickCancel($event)"></ri-inventory-master>
-<ri-serial-number-modal [lang]="lang()"  
-*ngIf="domain.riSerialModal.componentLoaded" 
-(saveEvent)="updateSerialList($event)"
-(confirmModalYesEvent)="reinspectRecord($event)"
-(warningModalOkEvent)="reinspectRecord($event)"
-></ri-serial-number-modal>
+@if (domain.traceableElementSelectModal.isComponentLoaded()) {
+    <ri-traceable-element-select-modal></ri-traceable-element-select-modal>
+}
+@if (domain.riInitiationModal.isComponentLoaded()) {
+    <ri-initiation-modal
+        [lang]="lang()"
+        (okfunction)="RIInitiationClickOK($event)"
+        (RIInitiationClickCancel)="RIInitiationClickCancel($event)">
+    </ri-initiation-modal>
+}
+@if (domain.riSelectSIModal.isComponentLoaded()) {
+    <ri-select-si-modal [lang]="lang()" (okfunction)="riSelectSIClickOk($event)" (cancelfunction)="riSelectSIClickCancel()"></ri-select-si-modal>
+}
+@if (domain.partNumberFindForm.isComponentLoaded()) {
+    <tip-part-number-find-form [lang]="lang()" style="z-index: 1090;" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+}
+@if (domain.partGroupFindForm.isComponentLoaded()) {
+    <tip-part-group-find-form [lang]="lang()" style="z-index: 1090;" (onOkClicked)="partGroupFindFormGridClickOK($event)"></tip-part-group-find-form>
+}
+@if (domain.commodityFindForm.isComponentLoaded()) {
+    <tip-commodity-find-form [lang]="lang()" style="z-index: 1090;" (onOkClicked)="commodityFindFormGridClickOK($event)"></tip-commodity-find-form>
+}
+@if (domain.operationFindForm.isComponentLoaded()) {
+    <tip-operation-find-form [lang]="lang()" [lookupParams]="operationFindFormParams" style="z-index: 1090;" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+}
+@if (domain.warehouseFindForm.isComponentLoaded()) {
+    <tip-warehouse-find-form [lang]="lang()" style="z-index: 1090;" (onOkClicked)="warehouseFindFormGridClickOK($event)"></tip-warehouse-find-form>
+}
+@if (domain.supplierFindForm.isComponentLoaded()) {
+    <tip-supplier-find-form [lang]="lang()" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+}
+@if (domain.customerFindForm.isComponentLoaded()) {
+    <tip-customer-find-form [lang]="lang()" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+}
+@if (domain.manufacturerFindForm.isComponentLoaded()) {
+    <tip-manufacturer-find-form [lang]="lang()" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
+}
+@if (domain.partFamilyFindForm.isComponentLoaded()) {
+    <tip-part-family-find-form [lang]="lang()" (onOkClicked)="partFamilyFindFormGridClickOK($event)"></tip-part-family-find-form>
+}
+@if (domain.riInventoryMasterModal.isComponentLoaded()) {
+    <ri-inventory-master [lang]="lang()" (okfunction)="riInventoryMasterClickOk($event)" (cancelfunction)="riInventoryMasterClickCancel($event)"></ri-inventory-master>
+}
+@if (domain.riSerialModal.isComponentLoaded()) {
+    <ri-serial-number-modal [lang]="lang()"
+        (saveEvent)="updateSerialList($event)"
+        (confirmModalYesEvent)="reinspectRecord($event)"
+        (warningModalOkEvent)="reinspectRecord($event)"
+    ></ri-serial-number-modal>
+}
 
-<ri-traceability-modal
-[lang]="lang()"
-*ngIf="domain.riTraceabilityModal.componentLoaded" 
-(saveEvent) ="updateTransactList($event)"
+@if (domain.riTraceabilityModal.isComponentLoaded()) {
+    <ri-traceability-modal
+        [lang]="lang()"
+        (saveEvent) ="updateTransactList($event)"
+    ></ri-traceability-modal>
+}
 
-></ri-traceability-modal>
+@if (domain.riSkipLotModal.isComponentLoaded()) {
+    <ri-skip-lot-modal [lang]="lang()" [parentScope]="thisContext"></ri-skip-lot-modal>
+}
 
-<ri-skip-lot-modal [lang]="lang()" *ngIf="domain.riSkipLotModal.componentLoaded" [parentScope]="thisContext"></ri-skip-lot-modal>
-
-<ri-nc-history-modal
-    *ngIf="domain.riNcHistoryModal.componentLoaded"
-></ri-nc-history-modal>
+@if (domain.riNcHistoryModal.isComponentLoaded()) {
+    <ri-nc-history-modal></ri-nc-history-modal>
+}
 
 
-<source-create #sourceCreateModal [lang]="lang()" *ngIf="sourceCreateModal.componentLoaded" [parentScope]="thisContext"></source-create>
+@if (sourceCreateModal.isComponentLoaded()) {
+    <source-create #sourceCreateModal [lang]="lang()" [parentScope]="thisContext"></source-create>
+}
 <tip-email-report [lang]="lang()"></tip-email-report>
 
 <div class="modal" id="riDocumentReversalMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
@@ -1005,8 +1047,8 @@
         </div>
         <div class="modal-content">
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
-                <div class="row">{{documentReversalWarning}}</div>
-                <div class="row" [hidden]="!documentReversalAskComments" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row">{{documentReversalWarning()}}</div>
+                <div class="row" [hidden]="!documentReversalAskComments()" style="margin-left: 15px; margin-right: 15px;">
                     <hr>
                     <div class="row">{{lang().COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
                     <div class="row">
@@ -1018,7 +1060,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='receivingInspectionButton37' type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{lang().CLEAR}}</button>
+                <button id='receivingInspectionButton37' type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments()">{{lang().CLEAR}}</button>
                 <button id='receivingInspectionButton38' type="button" class="btn btn-primary" (click)="documentReversalClickOk()">{{lang().OK}}</button>
                 <button id='receivingInspectionButton39' type="button" class="btn btn-primary" data-dismiss="modal">{{lang().CANCEL}}</button>
             </div>
@@ -1058,6 +1100,7 @@
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row" style="margin-left: 15px; margin-right: 15px;">
                     <div class="row">{{inspectionRequiredModalWarning}}</div>
+                </div>
             </div>
             <div class="modal-footer">
                 <button id='receivingInspectionButton43' type="button" class="btn btn-primary" (click)="startInitiationProcess(true)">{{lang().UPDATE_CONTINUE}}</button>
@@ -1068,5 +1111,7 @@
     </div>
 </div>
 
-<tip-audit-trail [lang]="lang()" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
+@if (auditTrailComponent.isComponentLoaded()) {
+    <tip-audit-trail [lang]="lang()"></tip-audit-trail>
+}
 <tip-download-file [lang]="lang()"></tip-download-file>

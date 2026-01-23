@@ -1,15 +1,22 @@
 <!-- --ignore-html-conversion -->
-<div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
+<div
+    role="tabpanel"
+    class="tab-pane active"
+    id="tab_identification"
+>
     <div id="FMEProcessingParentId" class="white-bk">
-        <div class="row">
-            <div class="col-sm-12">
-                <div class="pull-right">
-                    <button id='fmeProcessingButton1' class="btn btn-primary btn-md" type="button" name="fmeTaskPlanButton" (click)="openTaskPlanning()" 
-                        [hidden]="isFromUIConfig">{{lang().TASK_PLANNING}}</button>
-                    <button id='fmeProcessingButton2' class="btn btn-sm btn-primary" type="button" name="button" 
-                        [hidden]="!isFromUIConfig || !userData.isWebAdmin || !fmeTypeDomain || fmeTypeDomain.isScreenReadOnly"
-                        (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
-                </div>
+        <div class="row margin-btn-rows" style="margin-left: 0px; margin-right: 0px">
+            <div class="pull-right">
+                <button
+                    id="fmeProcessingButton2"
+                    class="btn btn-sm btn-primary"
+                    type="button"
+                    name="button"
+                    [hidden]="!isFromUIConfig || !userData.isWebAdmin || !fmeTypeDomain || fmeTypeDomain.isScreenReadOnly"
+                    (click)="addDataSegment()"
+                >
+                    {{lang().ADD_DATA_SEGMENT}}
+                </button>
             </div>
         </div>
 
@@ -20,6 +27,7 @@
             [sortableOptions]="sortableOptionsAdminDrawer"
             [lang]="lang()"
             *ngIf="isFromUIConfig && userData.isWebAdmin">
+        >
         </tip-admin-ui-drawer>
 
         <div>
@@ -37,8 +45,46 @@
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
         </div>
+
+        <div class="Header-drawable-wrapper" *ngIf="!isFromUIConfig">
+            <ul class="nav nav-tabs" role="tablist">
+                <li
+                    id="failureModeAffects"
+                    role="presentation"
+                    class="active"
+                    style="max-width: 20em"
+                >
+                    <a
+                        id="tab_failure_mode_affects"
+                        [attr.title]="lang().FAILURE_MODE_EFFECTS"
+                        class="inner_tab wrap-lablel"
+                        aria-controls="tab_failure_mode_affects"
+                        role="tab"
+                    >
+                        {{lang().FAILURE_MODE_EFFECTS}}
+                    </a>
+                </li>
+            </ul>
+            <div class="white-bk" style="padding: 15px 0;">
+                <fme-task-plan></fme-task-plan>
+            </div>
+        </div>
+
         <tip-validation-type-info [lang]="lang()" *ngIf="isFromUIConfig && userData.isWebAdmin"></tip-validation-type-info>
     </div>
+
+    <tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
+    <tip-reassignee-find-form
+        [lang]="lang()"
+        *ngIf="reassignFindForm.componentLoaded"
+        fromModuleScreen="LOGIN_OR_APPROVAL_GROUP"
+        [parentScope]="this"
+    ></tip-reassignee-find-form>
+    <tip-data-segment-find-form
+        [lang]="lang()"
+        *ngIf="dataSegmentFindForm.componentLoaded"
+        (onOkClicked)="dataSegmentFindFormGridClickOK($event)"
+    ></tip-data-segment-find-form>
 </div>
 
 <tip-zoom-memo-form [lang]='lang()'></tip-zoom-memo-form>

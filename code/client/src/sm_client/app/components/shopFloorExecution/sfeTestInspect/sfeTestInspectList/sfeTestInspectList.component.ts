@@ -98,9 +98,6 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
 
     operationSetup(): void {
         this.domain.step = this.domain.currentOperationInfo.woOperationStepRecord;
-        if (this.domain.current.gridResults) {
-            this.domain.woInfo = this.domain.current.gridResults[this.domain.current.recordIndex];
-        }
         this.domain.sfeOperation = this.domain.currentOperationInfo;
         if (this.domain.step && this.domain.step.operationStatus !== 'C') {
             if (this.domain.sfePwAdmin.shopFloorInspection == 'F') {

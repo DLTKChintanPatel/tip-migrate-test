@@ -52,7 +52,7 @@
                     <input id='traceableBOM1' type="text" class="form-control" maxlength="50" list="partNumberMRUList"
                         [(ngModel)]="domain.currentSelectedRecord.ulPartNumber" 
                         [disabled]="!domain.newRecord" capitalize="true"
-                        name="none" autocomplete="off" (blurr)="lookupPartNumber()" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:0')">
+                        name="none" autocomplete="off" (blur)="lookupPartNumber()" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:0')">
                     <datalist id="partNumberMRUList">
                         <option *ngFor="let mruData of domain.partNumberMRUValues" value="{{mruData}}"></option>
                     </datalist>

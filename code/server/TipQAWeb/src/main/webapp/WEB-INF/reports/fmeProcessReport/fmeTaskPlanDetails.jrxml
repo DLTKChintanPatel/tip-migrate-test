@@ -5,6 +5,7 @@
 	<property name="ireport.zoom" value="1.4641000000000006"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
+	<parameter name="fmeStyle" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -16,6 +17,9 @@
 			<printWhenExpression><![CDATA[$F{fmeTreeList} != null && !$F{fmeTreeList}.isEmpty()]]></printWhenExpression>
 			<subreport>
 				<reportElement x="0" y="18" width="555" height="18" uuid="187af96e-8fb9-4274-9376-8f5edd968c7e"/>
+				<subreportParameter name="fmeStyle">
+					<subreportParameterExpression><![CDATA[$P{fmeStyle}]]></subreportParameterExpression>
+				</subreportParameter>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{fmeTreeList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["taskPlanSubReport.jasper"]]></subreportExpression>
 			</subreport>
@@ -34,6 +38,9 @@
 			<printWhenExpression><![CDATA[$F{fmeTreeList}!=null  && !$F{fmeTreeList}.isEmpty()]]></printWhenExpression>
 			<subreport>
 				<reportElement x="0" y="18" width="555" height="22" uuid="91171f1a-9958-4fa1-b85c-8a3cd03f8804"/>
+				<subreportParameter name="fmeStyle">
+					<subreportParameterExpression><![CDATA[$P{fmeStyle}]]></subreportParameterExpression>
+				</subreportParameter>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{fmeTreeList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["taskPlanDetailsL1.jasper"]]></subreportExpression>
 			</subreport>
@@ -52,6 +59,9 @@
 			<printWhenExpression><![CDATA[$F{fmeTreeList}!=null  && !$F{fmeTreeList}.isEmpty()]]></printWhenExpression>
 			<subreport>
 				<reportElement x="0" y="18" width="555" height="22" uuid="41a362a2-55f4-4699-8b7e-5042f7d9cc9b"/>
+				<subreportParameter name="fmeStyle">
+					<subreportParameterExpression><![CDATA[$P{fmeStyle}]]></subreportParameterExpression>
+				</subreportParameter>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{fmeTreeList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["taskPlanDetailsL2.jasper"]]></subreportExpression>
 			</subreport>
@@ -60,6 +70,9 @@
 			<printWhenExpression><![CDATA[$F{fmeTreeList}!=null  && !$F{fmeTreeList}.isEmpty()]]></printWhenExpression>
 			<subreport>
 				<reportElement x="0" y="18" width="555" height="22" uuid="6a30f7a2-034b-4143-9bb2-ff2f2bc6c038"/>
+				<subreportParameter name="fmeStyle">
+					<subreportParameterExpression><![CDATA[$P{fmeStyle}]]></subreportParameterExpression>
+				</subreportParameter>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{fmeTreeList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["taskPlanDetailsL3.jasper"]]></subreportExpression>
 			</subreport>
@@ -68,6 +81,9 @@
 			<printWhenExpression><![CDATA[$F{fmeTreeList}!=null  && !$F{fmeTreeList}.isEmpty()]]></printWhenExpression>
 			<subreport>
 				<reportElement x="0" y="18" width="555" height="22" uuid="3ee19342-b551-447c-b3b1-e11840f37c58"/>
+				<subreportParameter name="fmeStyle">
+					<subreportParameterExpression><![CDATA[$P{fmeStyle}]]></subreportParameterExpression>
+				</subreportParameter>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{fmeTreeList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["taskPlanDetailsL4.jasper"]]></subreportExpression>
 			</subreport>

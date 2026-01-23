@@ -554,7 +554,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         this.ncLineItemOrig = lodash.cloneDeep(this.ncLineItem);
         this.domain.currentSelectedLetter = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLetter;
         this.domain.currentSelectedLine = this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.lineNumber;
-        if (this.domain.childNcNotSaved) {
+        if (this.domain.childNcNotSaved()) {
             let message = this.lang()["FAILURE_CHAIN_REQUIRED"];
             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             this.domain.isNcUpdating.set(true);
@@ -1195,6 +1195,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if (row[0] && row[0].canumber && this.ncLineItem) {
             this.ncLineItem.canumber = row[0].canumber;
             this.caChanged.add(this.currentLetterScope.currentNumber);
+            // Trigger OnPush change detection for tip-qa-ui-signal components
+            this.refreshDataSource.update(v => v + 1);
             this.dataModified();
             this.disableCaGenerate();
         }
@@ -1416,6 +1418,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
             this.addDeletedItemToListIfSelected(this.ncLineItem, 'ncDefectLocations', 'defectLocation', ['name', 'id']);
 
+            // Trigger OnPush change detection after populating dropdown data
+            this.refreshDataSource.update(v => v + 1);
         }
     }
 
@@ -2236,7 +2240,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                                             setTimeout(() => {
                                                 this.dataLoading.set(false);
                                             }, 250);
-                                            if (!this.processClick) {
+                                            if (!this.processClick()) {
                                                 this.checkFromState();
                                             }
                                             let isAutoDisplayPopup84 = this.ncType ? (this.ncType.frcDsplyPrePop == 'T' && this.ncType.typePrePopup == 84) : false;
@@ -2944,7 +2948,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                             });
                     }
                 } else {
-                    if (!this.creatingNC) {
+                    if (!this.creatingNC()) {
                         if (this.ncType.autofillNcdescWithSummary == 'T' && this.ncLineItem.ncLetter == 'A' && !this.ncData.nclines[lineIndex].ncDesc) {
                             this.ncData.nclines[lineIndex].ncDesc = this.ncRecord.ncSummary;
                             this.ncData.nclines[lineIndex].isTextRevised = 'T';
@@ -3793,7 +3797,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         }
     }
 
-    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
+    cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean | Promise<boolean> {
         if (this.ncRecord) {
             switch (eventType) {
                 case "stateChange": {
@@ -3805,16 +3809,18 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         }
 
                         //Need to show warning when user wants to navigate to different screen without creating a NC
-                        if (!this.isFromNcUIConfig() && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving() && this.domain.isNcUpdating() && !this.forceNavigate) {
+                        if (!this.isFromNcUIConfig() && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving() && this.domain.isNcUpdating() && !this.forceNavigate()) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             this.warningMessage = this.lang().WARN_ON_NAVIGATION;
-                            this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                            // Return Promise to wait for user confirmation
+                            return this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                                 .then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                         this.contWithoutSave();
+                                        return true; // Allow navigation after cleanup
                                     }
+                                    return false; // Block navigation if user cancels
                                 });
-                            return false;
                         }
                     }
                     super.cleanup();
@@ -3863,11 +3869,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     partNumberFindFormGridClickOK(selectedRow: PartNumberFindFormEvent) {
-        if (this.isFromPopup75) {
+        if (this.isFromPopup75()) {
             this.fillPartNumberInPopup75(selectedRow[0]);
         } else {
             this.ncLineItem.dispPn = selectedRow[0].partNumber;
         }
+        // Trigger OnPush change detection for tip-qa-ui-signal components
+        this.refreshDataSource.update(v => v + 1);
         this.dataModified();
     }
 
@@ -4073,7 +4081,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         };
 
         gridConfig.onCellClick = (e) => {
-            if ((e.data && e.data.businessUnit != this.userData.businessUnit) || this.isPopup75ModalReadOnly) {
+            if ((e.data && e.data.businessUnit != this.userData.businessUnit) || this.isPopup75ModalReadOnly()) {
                 this.disableDeleteButton.set(true);
                 e.component.columnOption("partNumber", "allowEditing", false);
                 e.component.columnOption("serialNumber", "allowEditing", false);
@@ -5185,7 +5193,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     toggleFilterPartNum(): void {
         let dataGrid = this.ncTraceableHistoryGrid().getGridInstance();
-        if (this.ncTraceableHistoryFilterPart) {
+        if (this.ncTraceableHistoryFilterPart()) {
             dataGrid.columnOption("ncPn", {
                 "sortOrder": "desc"
             });
@@ -5196,7 +5204,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     toggleFilterByDisp(): void {
         let dataGrid = this.ncTraceableHistoryGrid().getGridInstance();
-        if (this.ncTraceableHistoryFilterDisp) {
+        if (this.ncTraceableHistoryFilterDisp()) {
             dataGrid.columnOption("wdDisposition", {
                 "sortOrder": "desc"
             });
@@ -5631,7 +5639,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                     this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
                     this.updateNcLineItem();
                     this.updateWithNcRecord(this.ncData.ncRecord);
-                    if (this.forceProcessChildNc) {
+                    if (this.forceProcessChildNc()) {
                         this.processChildNc();
                     } else {
                         this.moveToTaskPlan();
@@ -5689,7 +5697,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     cancelTasksUsingTemplate(): void {
         this.taskTemplateModalOpened.set(false);
-        if (this.forceProcessChildNc) {
+        if (this.forceProcessChildNc()) {
             this.processChildNc();
         }
     }
@@ -5749,6 +5757,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
     loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent) {
         this.ncLineItem.responsibleUser = rows[0].loginId;
+        // Trigger OnPush change detection for tip-qa-ui-signal components
+        this.refreshDataSource.update(v => v + 1);
         this.dataModified();
     }
 

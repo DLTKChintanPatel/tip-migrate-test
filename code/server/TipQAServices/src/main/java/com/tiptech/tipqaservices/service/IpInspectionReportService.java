@@ -303,7 +303,7 @@ public class IpInspectionReportService {
                 if ("A".equals(ipCriteria.getMeasurementType())) {
                     ipCriteriaRecord.setResult(ipCriteria.getAttribute());
                 } else if ("V".equals(ipCriteria.getMeasurementType())) {
-                    ipCriteriaRecord.setResult(ipCriteria.getMeasure() != null ? ipCriteria.getMeasure().toString() : null);
+                    ipCriteriaRecord.setResult(ipCriteria.getMeasure() != null ? ipCriteria.getMeasure().stripTrailingZeros().toPlainString() : null);
                 }
                 // num results
                 List<IpNumResult> ipNumResultRecords = inspectionDAO.getIpNumResultByCrit(ipRecord.getIpsn(),

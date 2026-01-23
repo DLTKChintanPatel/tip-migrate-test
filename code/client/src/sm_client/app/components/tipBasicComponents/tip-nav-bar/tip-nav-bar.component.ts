@@ -13,8 +13,8 @@ export class TipNavigationBarComponent implements OnInit, AfterViewInit {
 
 	lang = input<any>();
 	@Input() currentGridState: TipPaginatedGridStateInfo;
-	@Input() allowPrevious: boolean;
-	@Input() allowNext: boolean;
+	@Input() allowPrevious = true;
+	@Input() allowNext = true;
 	
 	@Output() onNavigation = new EventEmitter<TipNavigationEvent>();
 

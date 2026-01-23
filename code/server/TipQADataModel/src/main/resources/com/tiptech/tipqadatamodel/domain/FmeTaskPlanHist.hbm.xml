@@ -214,6 +214,16 @@
                 <comment>Reason Date Extended: Reason for Date Extension.</comment>
             </column>
         </property>
+        <property name="operation" type="string">
+            <column name="OPERATION" length="255">
+                <comment>PFMEA Operation: An alphanumeric field for PFMEA Operation (used in PFMEA style only).</comment>
+            </column>
+        </property>
+        <property name="step" type="string">
+            <column name="STEP" length="255">
+                <comment>PFMEA Step: An alphanumeric field for PFMEA Step (used in PFMEA style only).</comment>
+            </column>
+        </property>
     </class>
 
     <database-object>

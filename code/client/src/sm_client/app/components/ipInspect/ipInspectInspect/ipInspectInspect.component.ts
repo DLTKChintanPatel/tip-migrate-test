@@ -517,11 +517,12 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                     e.cancel = true;
                     return;
                 }
-                if (e.dataField == "attribute" || e.dataField == "operationStatus" || e.dataField == "defectCode") {
+                if (e.dataField == "attribute" || e.dataField == "operationStatus" || e.dataField == "defectCode" || e.dataField == "causeCode") {
                     e.editorOptions.onFocusIn =  (e1) => {
                         if (!(e1.component.option("opened")) && !this.hasValidationFailed(e.row.data.critCode, e.row.data.pk)) {
                             e1.component.open();
-                            if (!this.hasValidationPassed(e.row.data.critCode, e.row.data.pk) && (this.domain.inspectDetails().ipRec.inspStatus != 'C' || this.domain.inspectDetails().ipPwadmin.editClosedInsp != 'F')) {
+                            // Only check skill validation for non-causeCode fields
+                            if (e.dataField != "causeCode" && !this.hasValidationPassed(e.row.data.critCode, e.row.data.pk) && (this.domain.inspectDetails().ipRec.inspStatus != 'C' || this.domain.inspectDetails().ipPwadmin.editClosedInsp != 'F')) {
                                 let params = {
                                     "value":       e.row.data.critCode,
                                     "valueSn":     e.row.data.pk,
@@ -693,6 +694,16 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                                         updated[i].defectCode = args.value;
                                         return updated;
                                     });
+                                }
+                            }
+                        }
+                        if ( e.dataField == "causeCode" ) {
+                            e.row.data.causeCode = args.value;
+                            this.dataModified(e.row.data);
+                            this.setHasChanged();
+                            for ( let i = 0; i < this.domain.ipInspectInspectionGridData.length; i++ ) {
+                                if ( this.domain.ipInspectInspectionGridData[i].pk == e.row.data.pk ) {
+                                    this.domain.ipInspectInspectionGridData[i].causeCode = args.value;
                                 }
                             }
                         }
