@@ -831,7 +831,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         field: "action",
                         headerName: "Action",
                         width: 150,
-                        spanRows: true,
+                        spanRows: false,
                         columnGroupShow: "open",
                         valueSetter: (params: any) => {
                             return true;
@@ -841,7 +841,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         field: "assignTo",
                         headerName: "Assign To",
                         width: 120,
-                        spanRows: true,
+                        spanRows: false,
                         columnGroupShow: "open",
                         cellRenderer: (params: any) => {
                             if (!params.data) return '';
@@ -888,7 +888,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         field: "dateActionDue",
                         headerName: "Date Action Due",
                         width: 120,
-                        spanRows: true,
+                        spanRows: false,
                         columnGroupShow: "open",
                         cellEditor: 'agDateCellEditor',
                         cellEditorParams: {
@@ -923,7 +923,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         field: "dateExtended",
                         headerName: "Date Extended",
                         width: 120,
-                        spanRows: true,
+                        spanRows: false,
                         columnGroupShow: "open",
                         editable: (params: any) => {
                             return !!params.data.dateActionDue;
@@ -961,7 +961,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         field: "reasonDateExtended",
                         headerName: "Reason Date Extended",
                         width: 150,
-                        spanRows: true,
+                        spanRows: false,
                         editable: false,
                         columnGroupShow: "open",
                         valueSetter: (params: any) => {
@@ -1311,6 +1311,23 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             checkboxes: true,
             headerCheckbox: true
         };
+
+        // Configure filtering with clear button
+        this.fmeTaskPlanGridConfig.filtering = {
+            enableFloatingFilter: true,
+            enableHeaderFilter: true,
+            showClearFilterButton: true
+        };
+
+        // Configure export to Excel
+        this.fmeTaskPlanGridConfig.export = {
+            enabled: true,
+            fileName: `FME${this.fmeRecord.fmenumber || this.fmeRecord.fmesn || ''}`,
+            showExportButton: true
+        };
+
+        // Enable auto-edit on tab navigation (Excel-like behavior)
+        this.fmeTaskPlanGridConfig.enableAutoEditOnTab = true;
 
         // Configure row dragging
         this.fmeTaskPlanGridConfig.rowDragging = {
@@ -2609,8 +2626,13 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     });
                 }
 
-                // Sort by taskSequence to preserve user's drag-and-drop order
-                savedData = lodash.sortBy(savedData, 'taskSequence');
+                // PFMEA: Sort by Operation Code (ascending), then Step (ascending)
+                const isPFMEA = this.domain.getFmeType()?.fmeStyle === 'PFMEA';
+                if (isPFMEA) {
+                    savedData = lodash.orderBy(savedData, ['operation', 'step'], ['asc', 'asc']);
+                } else {
+                    savedData = lodash.sortBy(savedData, 'taskSequence');
+                }
 
                 // Format dates from server for display
                 savedData.forEach(taskPlan => this.formatTaskPlanStringToDate(taskPlan));
@@ -2651,6 +2673,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 }
 
                 }
+                this.evaluateCompleteReopenButtonState();
                 return true;
             }
         }).catch(error => {
@@ -2956,8 +2979,14 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             if (data.message) {
                 this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                // Sort by taskSequence to preserve user's drag-and-drop order
-                let newFmeTaskPlanGridData = lodash.sortBy(data.fmeTaskPlanList, 'taskSequence');
+                // PFMEA: Sort by Operation Code (ascending), then Step (ascending)
+                const isPFMEA = this.domain.getFmeType()?.fmeStyle === 'PFMEA';
+                let newFmeTaskPlanGridData;
+                if (isPFMEA) {
+                    newFmeTaskPlanGridData = lodash.orderBy(data.fmeTaskPlanList, ['operation', 'step'], ['asc', 'asc']);
+                } else {
+                    newFmeTaskPlanGridData = lodash.sortBy(data.fmeTaskPlanList, 'taskSequence');
+                }
 
                 newFmeTaskPlanGridData.forEach(taskPlan => this.formatTaskPlanStringToDate(taskPlan));
                 newFmeTaskPlanGridData.forEach(row => this.updateRpn(row));
@@ -3003,6 +3032,12 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 const gridRecordsWithCA = this.fmeTaskPlanGridData.filter(tp => tp.canumber);
                 // this.updateGridHeight();
                 this.fmeTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.fmeTaskPlanGridData);
+                this.evaluateCompleteReopenButtonState();
+
+                // Update export filename to match current FME record
+                if (this.fmeTaskPlanGridConfig.export) {
+                    this.fmeTaskPlanGridConfig.export.fileName = `FME${this.fmeRecord.fmenumber || this.fmeRecord.fmesn || ''}`;
+                }
             }
         });
     }
@@ -3346,6 +3381,34 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
     isTaskCompleted(row: FmeTaskPlanDTO): boolean {
         return row?.taskComplete === 'T';
+    }
+
+    evaluateCompleteReopenButtonState(): void {
+        let shouldRestrict = false;
+
+        // Check if user has permission
+        if (this.domain.fmeData.fmeType.restrictTaskCompletion === 'T' &&
+            (this.userData.loginId !== this.fmeRecord.fmeWhoResp)) {
+            shouldRestrict = true;
+        }
+
+        // Check if there are no grid records OR if any task is incomplete
+        if (!this.fmeTaskPlanGridData || this.fmeTaskPlanGridData.length === 0) {
+            // No grid records exist - disable button
+            shouldRestrict = true;
+        } else {
+            // Check if ALL tasks are complete
+            const hasIncompleteTask = this.fmeTaskPlanGridData.some(
+                row => row.taskComplete !== 'T'
+            );
+
+            if (hasIncompleteTask) {
+                // One or more tasks are incomplete - disable button
+                shouldRestrict = true;
+            }
+        }
+
+        this.isTaskPlanRestrictToClose = shouldRestrict;
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
