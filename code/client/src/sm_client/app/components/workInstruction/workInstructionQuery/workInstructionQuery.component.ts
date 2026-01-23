@@ -307,7 +307,6 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         };
         this.angularDataService.getRoutingList(params).pipe(map(response => response.body))
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('routingList: ', data);
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                     this.domain.workInstructions.disallowApprove = true;
                     this.warningMessage.set(this.getVariMessage(data.message));
@@ -459,7 +458,6 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         }
 
         this.angularDataService.getWOQueryResult( params ).pipe(map(response => response.body)).subscribe( data => {
-            // TODO: Fix hlog usage - $log.info( "getWOQueryResult: ", data );
             if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.domain.workInstructions.disallowApprove = true;
                 this.warningMessage.set(this.getVariMessage( data.message ));
@@ -675,7 +673,7 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     }
 
     workCenterFindFormGridClickOK(rowData) {
-        this.domain.queryData.workCenter = rowData.workCenter;
+        this.domain.queryData.workCenter = rowData[0].workCenter;
     }
 
     openDepartmentCode() {
@@ -786,27 +784,36 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     }
 
     selectWorkOrderTypeFind(data) {
-        if (data && data.workOrderType) {
-            this.domain.dataObject.mdWOType = data.workOrderType;
+        if (data && data[0] && data[0].workOrderType) {
+            this.domain.dataObject.mdWOType = data[0].workOrderType;
         }
     }
 
     getQueryRoutingTypeList() {
         let queryRouteType: string[] = [];
-        let primary = lodash.get(this, 'queryRouteType.primary');
-        let standard = lodash.get(this, 'queryRouteType.standard');
-        let rework = lodash.get(this, 'queryRouteType.rework');
-        let other = lodash.get(this, 'queryRouteType.other');
-        if (primary === true || this.isNullOrUndefined(primary)) {
+        let primary = lodash.get(this, 'domain.queryData.primary');
+        let standard = lodash.get(this, 'domain.queryData.standard');
+        let rework = lodash.get(this, 'domain.queryData.rework');
+        let other = lodash.get(this, 'domain.queryData.other');
+
+        // Check if any checkbox is explicitly set to true or false
+        let anyExplicitlySet = primary !== null && primary !== undefined ||
+                               standard !== null && standard !== undefined ||
+                               rework !== null && rework !== undefined ||
+                               other !== null && other !== undefined;
+
+        // If any checkbox is explicitly set, only include types that are true
+        // If all are null/undefined (initial state), include all types
+        if (primary === true || (!anyExplicitlySet && this.isNullOrUndefined(primary))) {
             queryRouteType.push("P");
         }
-        if (standard === true || this.isNullOrUndefined(standard)) {
+        if (standard === true || (!anyExplicitlySet && this.isNullOrUndefined(standard))) {
             queryRouteType.push("S");
         }
-        if (rework === true || this.isNullOrUndefined(rework)) {
+        if (rework === true || (!anyExplicitlySet && this.isNullOrUndefined(rework))) {
             queryRouteType.push("R");
         }
-        if (other === true || this.isNullOrUndefined(other)) {
+        if (other === true || (!anyExplicitlySet && this.isNullOrUndefined(other))) {
             queryRouteType.push("O");
         }
         return queryRouteType;

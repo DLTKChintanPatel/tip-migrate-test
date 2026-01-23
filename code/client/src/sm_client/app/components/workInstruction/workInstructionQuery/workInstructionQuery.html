@@ -667,10 +667,10 @@
     <tip-repair-order-find-form [lang]="lang()" (onOkClicked)="repairOrderFindFormGridClickOK($event)"></tip-repair-order-find-form>
 }
 @if (workOrderTypeFindForm.componentLoaded) {
-    <tip-work-order-type-find-form [lang]="lang()" (onOkClicked)="workOrderTypeFindFormGridClickOK($event)"></tip-work-order-type-find-form>
+    <tip-work-order-type-find-form [lang]="lang()" (onOkClicked)="selectWorkOrderTypeFind($event)"></tip-work-order-type-find-form>
 }
 @if (operationFindForm.componentLoaded) {
-    <tip-operation-find-form [lang]="lang()" [lookupParams]="findFormParams()" (onOkClicked)="operationFindFormGridClickOK($event)"></tip-operation-find-form>
+    <tip-operation-find-form [lang]="lang()" [lookupParams]="findFormParams()" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
 }
 
 

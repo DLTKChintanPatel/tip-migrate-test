@@ -197,7 +197,6 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             if (self.domain.workInstructions.routingList && self.domain.workInstructions.routingList.length > 0 && this.isGridFirstLoad()) {
                 var keys = e.component.getSelectedRowKeys();
                 if ( keys.length == 0 && !self.domain.workInstructions.selectedRoutingIndex) {
@@ -212,8 +211,6 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
-            // var currentIndex = self.domain.workInstructions.routingList.indexOf(e.selectedRowsData[0]);
             if (self.domain.routeListGridData.length > 0) {
                 self.domain.workInstructions.selectedRoutingIndex = self.domain.workInstructions.routingList.indexOf(e.selectedRowsData[0]);
                 self.domain.workInstructions.selectedRouting = self.domain.workInstructions.routingList[self.domain.workInstructions.selectedRoutingIndex];
@@ -230,9 +227,6 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
-            // self.domain.workInstructions.selectedRouting = e.data;
-            // self.getRoutingStepRelation(self.domain.workInstructions.selectedRouting);
         };
         const routeHelper = this.routeListGridHelper();
         if (routeHelper) {
@@ -261,7 +255,6 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
         gridConfig.onContentReady = ( e ) => {
             e.component.beginUpdate();
             superOnContentReady(e);
-            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             if (self.domain.workInstructions.workOrderList.length > 0) {
                 if (self.firstLoad()) {
                     self.firstLoad.set(false);
@@ -294,7 +287,6 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
 
                     if (self.filter() || self.sortOptions()) {
                         self.domain.mapSource.load().done((items) => {
-                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.domain.woListGridData = items;
                             self.setRecordAfterSortOrFilterChanged();
                         });
@@ -308,7 +300,6 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
                 self.domain.workInstructions.selectedWo = e.selectedRowsData[0];
                 self.domain.workInstructions.selectedWoIndex = self.domain.woListGridData.indexOf(e.selectedRowsData[0]);
@@ -325,7 +316,6 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
         };
 
         gridConfig.onRowClick = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     self.navigateToSpecificInstructionTab();
