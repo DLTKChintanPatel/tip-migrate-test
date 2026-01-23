@@ -39,6 +39,7 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
     saveDataDisable: boolean;
     historyVisible: boolean;
     latestGsetupSn?: number;
+    originalIndexingOptionFromDB?: string; // Track original value from DB before defaults
 
     constructor() {
         super();
@@ -134,6 +135,7 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
         this.currentSelectedRecord = {};
         this.lastSelectedRecord = {};
         this.allAttachmentBarComponents = [];
+        this.originalIndexingOptionFromDB = undefined;
     }
 
     getOriginalGridData() : GSetupDTO []{

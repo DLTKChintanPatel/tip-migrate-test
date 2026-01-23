@@ -30,4 +30,16 @@ export class GlobalProductParametersService {
             map((response: any) => response.body)
         );
     }
+
+    startDelaBatchJob(): Observable<any> {
+        return this.angularDataService.startDelaBatchJob().pipe(
+            map((response: any) => response.body)
+        );
+    }
+
+    getBatchJobStatus(): Observable<any> {
+        return this.angularDataService.getBatchJobStatus().pipe(
+            map((response: any) => response.body)
+        );
+    }
 }

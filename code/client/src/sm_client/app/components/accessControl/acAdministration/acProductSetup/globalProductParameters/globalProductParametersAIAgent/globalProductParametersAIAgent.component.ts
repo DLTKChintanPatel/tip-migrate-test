@@ -47,6 +47,9 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
         if (!this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.gsetupSn) {
             this.getGSetup();
         } else {
+            // Store the original indexing option from DB before applying defaults
+            this.domain.originalIndexingOptionFromDB = this.domain.currentSelectedRecord.indexingOption;
+
             // If record already exists, initialize defaults
             this.initializeDefaults();
 
@@ -76,6 +79,9 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
                         Array.isArray(this.domain.currentSelectedRecord.clientModuleList)) {
                         this.domain.currentSelectedRecord.clientModuleList.sort((a, b) => a.name.localeCompare(b.name));
                     }
+
+                    // Store the original indexing option from DB before applying defaults
+                    this.domain.originalIndexingOptionFromDB = this.domain.currentSelectedRecord.indexingOption;
 
                     // Initialize defaults BEFORE cloning original
                     this.initializeDefaults();
@@ -216,5 +222,59 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
                 this.testCompletionConnectionInProgress = false;
             }
         });
+    }
+
+    // Document Type helper methods
+    getSelectedDocumentTypes(): string[] {
+        if (!this.domain.currentSelectedRecord.documentTypes) {
+            return [];
+        }
+        // Handle both array and string (JSON) formats
+        if (Array.isArray(this.domain.currentSelectedRecord.documentTypes)) {
+            return this.domain.currentSelectedRecord.documentTypes;
+        }
+        try {
+            return JSON.parse(this.domain.currentSelectedRecord.documentTypes);
+        } catch (e) {
+            return [];
+        }
+    }
+
+    getDocumentTypeLabel(type: string): string {
+        const labels: { [key: string]: string } = {
+            'word': 'Word Processing',
+            'pdf': 'PDF',
+            'images': 'Imaging',
+            'excel': 'XLS',
+            'powerpoint': 'PowerPoint',
+            'text': 'Text Files'
+        };
+        return labels[type] || type;
+    }
+
+    isDocumentTypeSelected(type: string): boolean {
+        return this.getSelectedDocumentTypes().includes(type);
+    }
+
+    onDocumentTypeSelect(event: any): void {
+        const selectedType = event.target.value;
+        if (selectedType && !this.isDocumentTypeSelected(selectedType)) {
+            const currentTypes = this.getSelectedDocumentTypes();
+            currentTypes.push(selectedType);
+            this.domain.currentSelectedRecord.documentTypes = currentTypes;
+            this.onFieldChange();
+        }
+        // Reset dropdown
+        event.target.value = '';
+    }
+
+    removeDocumentType(type: string): void {
+        const currentTypes = this.getSelectedDocumentTypes();
+        const index = currentTypes.indexOf(type);
+        if (index > -1) {
+            currentTypes.splice(index, 1);
+            this.domain.currentSelectedRecord.documentTypes = currentTypes;
+            this.onFieldChange();
+        }
     }
 }
