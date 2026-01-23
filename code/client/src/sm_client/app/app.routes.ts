@@ -45,7 +45,8 @@ const baseRoutes: Routes = [
       },
       {
         path: 'dashboard',
-        loadComponent: () => import('./components/dashboard/dashboard.component').then(m => m.DashboardComponent)
+        loadComponent: () => import('./components/dashboard/dashboard.component').then(m => m.DashboardComponent),
+        data: { preload: true, reuseRoute: true }
       },
       {
         path: 'dashboardchartwizard',
@@ -93,7 +94,12 @@ const baseRoutes: Routes = [
       },
       {
         path: 'nonconformance',
-        loadChildren: () => import('./components/nonconformance/nonconformance.routes').then(m => m.nonconformanceRoute)
+        loadChildren: () => import('./components/nonconformance/nonconformance.routes').then(m => m.nonconformanceRoute),
+        data: {
+          preload: true,
+          preloadDelay: 2000,
+          preloadPermission: 'NC'  // Module-level check: preload if user has access to ANY NC feature
+        }
       },
       {
         path: 'nctypesetup',
@@ -133,7 +139,12 @@ const baseRoutes: Routes = [
       },
       {
         path: 'correctiveaction',
-        loadChildren: () => import('./components/correctiveAction/correctiveAction.routes').then(m => m.correctiveActionRoute)
+        loadChildren: () => import('./components/correctiveAction/correctiveAction.routes').then(m => m.correctiveActionRoute),
+        data: {
+          preload: true,
+          preloadDelay: 2000,
+          preloadPermission: 'CA'  // Module-level check
+        }
       },
       {
         path: 'careports',
@@ -173,7 +184,12 @@ const baseRoutes: Routes = [
       },
       {
         path: 'complainthandling',
-        loadChildren: () => import('./components/complaintHandling/complaintHandling.routes').then(m => m.ComplaintHandlingRoute)
+        loadChildren: () => import('./components/complaintHandling/complaintHandling.routes').then(m => m.ComplaintHandlingRoute),
+        data: {
+          preload: true,
+          preloadDelay: 2000,
+          preloadPermission: 'CH'  // Module-level check
+        }
       },
       {
         path: 'chescalation',
@@ -209,11 +225,19 @@ const baseRoutes: Routes = [
       },
       {
         path: 'documentmanagement',
-        loadChildren: () => import('./components/documentManagement/documentManagement.routes').then(m => m.DocumentManagementRoute)
+        loadChildren: () => import('./components/documentManagement/documentManagement.routes').then(m => m.DocumentManagementRoute),
+        data: {
+          preload: true,
+          preloadPermission: 'DM'  // Module-level check
+        }
       },
       {
         path: 'masterdata',
-        loadChildren: () => import("./components/masterData/masterData.routes").then(m => m.MasterDataRoute)
+        loadChildren: () => import("./components/masterData/masterData.routes").then(m => m.MasterDataRoute),
+        data: {
+          preload: true,
+          preloadPermission: 'MD'  // Module-level check
+        }
       },
       {
         path: 'mdriskassessmentlevel',
@@ -249,15 +273,30 @@ const baseRoutes: Routes = [
       },
       {
         path: 'advproductquality',
-        loadChildren: () => import("./components/advProductQuality/advProductQuality.routes").then(m => m.AdvProductQualityRoute)
+        loadChildren: () => import("./components/advProductQuality/advProductQuality.routes").then(m => m.AdvProductQualityRoute),
+        data: {
+          preload: true,
+          preloadDelay: 3000,
+          preloadPermission: 'APQ'  // Module-level check
+        }
       },
       {
         path: 'auditmanagement',
-        loadChildren: () => import('./components/auditAdministration/auditAdministration.routes').then(m => m.AuditAdministrationRoutes)
+        loadChildren: () => import('./components/auditAdministration/auditAdministration.routes').then(m => m.AuditAdministrationRoutes),
+        data: {
+          preload: true,
+          preloadDelay: 3000,
+          preloadPermission: 'AM'  // Module-level check
+        }
       },
       {
         path: 'changemanagement',
-        loadChildren: () => import('./components/changeManagement/changeManagement.routes').then(m => m.ChangeManagementRoute)
+        loadChildren: () => import('./components/changeManagement/changeManagement.routes').then(m => m.ChangeManagementRoute),
+        data: {
+          preload: true,
+          preloadDelay: 3000,
+          preloadPermission: 'CM'  // Module-level check
+        }
       },
       {
         path: 'cmtype',
@@ -449,7 +488,12 @@ const baseRoutes: Routes = [
       },
       {
         path: 'gtprocess',
-        loadChildren: () => import('./components/gtProcess/gtProcess.routes').then(m => m.gtProcessRoute)
+        loadChildren: () => import('./components/gtProcess/gtProcess.routes').then(m => m.gtProcessRoute),
+        data: {
+          preload: true,
+          preloadDelay: 3000,
+          preloadPermission: 'GT'  // Module-level check
+        }
       },
 
       // GT Notification Template
@@ -564,7 +608,12 @@ const baseRoutes: Routes = [
       },
       {
         path: 'receivinginspection',
-        loadChildren: () => import('./components/receivingInspection/receivingInspection.routes').then(m => m.receivingInspectionRoute)
+        loadChildren: () => import('./components/receivingInspection/receivingInspection.routes').then(m => m.receivingInspectionRoute),
+        data: {
+          preload: true,
+          preloadDelay: 2500,
+          preloadPermission: 'RI'  // Module-level check
+        }
       },
       {
         path: 'riclause',
@@ -660,7 +709,8 @@ const baseRoutes: Routes = [
       },
       {
         path: 'sfedashboard',
-        loadComponent: () => import('./components/sfeDashboard/sfeDashboard.component').then(m => m.SfeDashboard)
+        loadComponent: () => import('./components/sfeDashboard/sfeDashboard.component').then(m => m.SfeDashboard),
+        data: { preload: true, reuseRoute: true }
       },
       {
         path: 'snreports',
@@ -708,7 +758,12 @@ const baseRoutes: Routes = [
       },
       {
         path: 'ipinspect',
-        loadChildren: () => import('./components/ipInspect/ipInspect.routes').then(m => m.IpInspectRoute)
+        loadChildren: () => import('./components/ipInspect/ipInspect.routes').then(m => m.IpInspectRoute),
+        data: {
+          preload: true,
+          preloadDelay: 3000,
+          preloadPermission: 'IP'  // Module-level check
+        }
       },
       {
         path: 'ipglobalparams',
@@ -788,7 +843,12 @@ const baseRoutes: Routes = [
       },
       {
         path: 'shopfloorexecution',
-        loadChildren: () => import('./components/shopFloorExecution/shopFloorExecution.routes').then(m => m.ShopFloorExecutionRoute)
+        loadChildren: () => import('./components/shopFloorExecution/shopFloorExecution.routes').then(m => m.ShopFloorExecutionRoute),
+        data: {
+          preload: true,
+          preloadDelay: 2000,
+          preloadPermission: 'SFE'  // Module-level check
+        }
       },
       {
         path: 'snreports',
@@ -866,7 +926,11 @@ const baseRoutes: Routes = [
 
       {
         path: 'accesscontrol',
-        loadChildren: () => import('./components/accessControl/accessControl.routes').then(m => m.AccessControlRoute)
+        loadChildren: () => import('./components/accessControl/accessControl.routes').then(m => m.AccessControlRoute),
+        data: {
+          preload: true,
+          preloadPermission: 'AC'  // Module-level check
+        }
       },
 
       {
