@@ -443,7 +443,6 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         };
 
         return firstValueFrom(this.angularDataService.saveOperationTimeLapseData(params).pipe(map(response => response.body))).then(data => {
-            // TODO: Fix hlog usage - $log.info('routingList: ', data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 showModal('#generalRoutingOpWarningModal');
@@ -508,10 +507,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             "screenName": "specificInstructions"
         };
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-            // TODO: Fix hlog usage - $log.info("params: ", params);
             const result = await firstValueFrom(this.angularDataService.getAllCustomElements(params));
-            const data = result.body;    
-            // TODO: Fix hlog usage - $log.info("getAllCustomElements: ", data);
+            const data = result.body;
             let message = data.message;
             if (message) {
                 this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
@@ -701,7 +698,6 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         };
 
         return firstValueFrom(this.angularDataService.getSpecInstOperationInfo(params).pipe(map(response => response.body))).then(data => {
-            // TODO: Fix hlog usage - $log.info('routingList: ', data);
             let temp = [];
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
@@ -919,7 +915,6 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         };
 
         gridConfig.onRowUpdating = e => {
-            console.log(e);
             selectedRow.isDataModified = true;
             this.isDataModified = true;
         };
@@ -1125,7 +1120,6 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
     updateRecordsToElementsRelation() {
         var elements = this.tinyMceEditor.editor.getBody().getElementsByClassName("customElement");
-        // TODO: Fix hlog usage - $log.info("elements ===>", elements);
         let elementIds: any = [];
         let elementList: any = [];
         for (var i = 0; i < elements.length; i++) {
@@ -1249,14 +1243,12 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = this.specificInstructionAuditListComponent.getGridInstance();
 
             if (self.specificInstructionAuditTrailListGridData.length > 0  && !this.isAuditTrailGridContentReady) {
                 this.isAuditTrailGridContentReady = true;
                 let filter =  dataGrid.getCombinedFilter();
-                //, TODO: Fix hlog usage - $log.info('filter', filter);
                 let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.specificInstructionAuditTrailSelectedRecord;
@@ -1278,7 +1270,6 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 if (filter || sortOptions) {
                     self.mapSource.load()
                         .done(function (items) {
-                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
                             self.currentSpecificInstructionAuditTrailGridResults = items;
                             if (!self.auditTrailFirstLoad) {
                                 self.currentRecordIndex = 0;
@@ -1293,7 +1284,6 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         };
 
         gridConfig['onRowClick'] = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 this.isAuditTrailGridContentReady = false;
                 this.specificInstructionAuditTrailSelectedRecord = e.data;

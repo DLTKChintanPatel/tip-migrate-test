@@ -43,7 +43,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                     this.domain.planningApprovalType = this.domain.workInstructions.selectedWo.woPlanningApprovalType ? lodash.cloneDeep(this.domain.workInstructions.selectedWo.woPlanningApprovalType) : lodash.cloneDeep(this.domain.workInstructions.selectedWo.planningApprovalType);
                 }
                 break;
-            default: //, TODO: Fix hlog usage - $log.info( "We somehow have not picked a queryType.");
+            default:
                 break;
         }
     }
@@ -162,7 +162,6 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
         };
         this.angularDataService.getWorkInstructionList( params ).pipe(map(response => response.body))
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'workInstruction: ', data );
                 if ( data?.message ) {
                     this.warningMessage = data.message;
                     showModal( '#generalWorkInstructionWarningModal' );
@@ -275,7 +274,6 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     
             this.angularDataService.getWoOpStepRel( params ).pipe(map(response => response.body))
                 .subscribe( data => {
-                    // TODO: Fix hlog usage - $log.info( 'operationList: ', data );
                     if ( data.message ) {
                         this.warningMessage = data.message;
                         showModal( '#generalWorkInstructionWarningModal' );
@@ -299,7 +297,6 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
         };
         this.angularDataService.getWorkinstructionListForWorkOrder( params ).pipe(map(response => response.body))
             .subscribe( data => {
-                // TODO: Fix hlog usage - $log.info( 'workInstruction: ', data );
                 if ( data.message ) {
                     this.warningMessage = data.message;
                     showModal( '#generalWorkInstructionWarningModal' );
@@ -324,7 +321,6 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
             };
             this.angularDataService.getRoutingStepRelation(params)
                 .subscribe( data => {
-                    // TODO: Fix hlog usage - $log.info( 'routingStep: ', data );
                     if ( data.message ) {
                         this.warningMessage = data.message;
                         showModal( '#generalWorkInstructionWarningModal' );

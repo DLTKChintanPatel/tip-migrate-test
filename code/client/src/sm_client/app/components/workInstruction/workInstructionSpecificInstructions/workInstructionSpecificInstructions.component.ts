@@ -278,9 +278,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                 "businessUnit": this.userData.businessUnit
             };
             if (params.requestDTOs && params.requestDTOs.length > 0) {
-                // TODO: Fix hlog usage - $log.info("params: ", params);
                 this.angularDataService.getAllCustomElementsInBatch(params).pipe(map(response => response.body)).subscribe(data => {
-                    // TODO: Fix hlog usage - $log.info("getAllCustomElements: ", data);
                     let message = data.message;
                     if (message) {
                         this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
@@ -425,7 +423,6 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
 
             this.angularDataService.saveOrUpdateSpecificInstructionData(params).pipe(map(response => response.body))
                 .subscribe(data => {
-                    // TODO: Fix hlog usage - $log.info('workInstructionSave: ', data);
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
                         showModal('#generalWorkSpecInstructionWarningModal');
@@ -529,7 +526,6 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         };
         this.angularDataService.deletespecificinstructiondata(params).pipe(map(response => response.body))
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('workInstructiondelete: ', data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     showModal('#generalWorkSpecInstructionWarningModal');

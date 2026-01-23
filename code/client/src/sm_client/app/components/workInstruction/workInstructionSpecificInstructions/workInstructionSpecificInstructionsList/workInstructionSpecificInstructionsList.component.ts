@@ -106,7 +106,6 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
         gridConfig.height = "500";
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -128,7 +127,6 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 self.navToSpecificInstructions();
             }

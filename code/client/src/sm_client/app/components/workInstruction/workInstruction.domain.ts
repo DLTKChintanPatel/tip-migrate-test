@@ -220,11 +220,9 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
     setTiCreateObj ( dto ) {
         this.addData( { "tiCreateObj": null } );
         this.addData( { "tiCreateObj": dto } );
-        // TODO: Fix hlog usage - $log.info( 'ticDomain::tiCreateObj', dto );
     }
 
     dumpToLog () {
-        // TODO: Fix hlog usage - $log.info( 'testInspectCreate', TIC.get( this ) );
     }
 
     // clearDomain () {

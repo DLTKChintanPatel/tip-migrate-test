@@ -88,7 +88,6 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && 
                 (!self.domain.workInstructions.selectedOperationStepIndex || self.domain.workInstructions.selectedOperationStepIndex == -1)) {
@@ -101,7 +100,6 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (self.opListGridData().length > 0) {
                 self.domain.workInstructions.selectedOperationStepIndex = self.domain.workInstructions.opListGridData.indexOf(e.selectedRowsData[0]);
                 self.domain.workInstructions.selectedOperationStep = self.domain.workInstructions.opListGridData[self.domain.workInstructions.selectedOperationStepIndex];
@@ -113,7 +111,6 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
             }
         };
         gridConfig.onRowClick = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.getSpecificInstructionList(self.domain.workInstructions.selectedOperationStep);
