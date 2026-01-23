@@ -31,15 +31,15 @@ BEGIN
 			v_use_new_names NUMBER := 0;
 			routeRevColumn NVARCHAR2(50);
 		BEGIN
-			-- Conditional logic for renamed column: ROUTE_REV → AUDIT_TRAIL_REVISION
+			-- Conditional logic for renamed column: ROUTE_REV -> AUDIT_TRAIL_REVISION
 			SELECT COUNT(*) INTO v_use_new_names
 			FROM user_tab_columns
-			WHERE table_name = ''G_WORK_ORDERS'' AND column_name = ''AUDIT_TRAIL_REVISION'';
+			WHERE table_name = 'G_WORK_ORDERS' AND column_name = 'AUDIT_TRAIL_REVISION';
 
 			IF v_use_new_names > 0 THEN
-				routeRevColumn := ''AUDIT_TRAIL_REVISION'';
+				routeRevColumn := 'AUDIT_TRAIL_REVISION';
 			ELSE
-				routeRevColumn := ''ROUTE_REV'';
+				routeRevColumn := 'ROUTE_REV';
 			END IF;
 
 			critTable := attachmentModule || '_CRIT_ATTACH';
@@ -58,49 +58,49 @@ BEGIN
 					src.' || dateRevisedColumn || ' AS DATE_REVISED,
 					src.' || revisedByColumn || ' AS REVISED_BY,
 					' || CASE
-						WHEN sourceTable = 'G_WORK_ORDERS' THEN 'src.PART_NUMBER'
-						ELSE 'src2.PART_NUMBER'
+						WHEN sourceTable = ''G_WORK_ORDERS'' THEN ''src.PART_NUMBER''
+						ELSE ''src2.PART_NUMBER''
 					END || ',
 					' || CASE
-						WHEN sourceTable = 'ACTION_ITEM' THEN 'src.ACTION_ITEM_NUMBER'
-						ELSE 'NULL'
+						WHEN sourceTable = ''ACTION_ITEM'' THEN ''src.ACTION_ITEM_NUMBER''
+						ELSE ''NULL''
 					END || ' AS CRIT_TASK_SERIAL,
 					src.WORK_ORDER,
 					' || CASE
-						WHEN sourceTable = 'G_WORK_ORDERS' THEN 'NULL'
-						ELSE 'src.OPERATION_CODE || '' '' || CAST(src.STEP_ORDER AS VARCHAR2(10)) || '' '' || CAST(src.STEP_ORDER_SUB AS VARCHAR2(10))'
+						WHEN sourceTable = ''G_WORK_ORDERS'' THEN ''NULL''
+						ELSE ''src.OPERATION_CODE || '''' '''' || CAST(src.STEP_ORDER AS VARCHAR2(10)) || '''' '''' || CAST(src.STEP_ORDER_SUB AS VARCHAR2(10))''
 					END || ' AS OPERATION_CODE,
 					' || CASE
-						WHEN sourceTable = 'G_WORK_ORDER_OPERATION_STEPS' THEN 'src.PLAN_NUMBER'
-						WHEN sourceTable = 'ACTION_ITEM' THEN 'src3.PLAN_NUMBER'
-						ELSE 'NULL'
+						WHEN sourceTable = ''G_WORK_ORDER_OPERATION_STEPS'' THEN ''src.PLAN_NUMBER''
+						WHEN sourceTable = ''ACTION_ITEM'' THEN ''src3.PLAN_NUMBER''
+						ELSE ''NULL''
 					END || ' AS PLAN_NUMBER,
 					' || CASE
-						WHEN sourceTable = 'G_WORK_ORDER_OPERATION_STEPS' THEN 'src.PLAN_REVISION'
-						WHEN sourceTable = 'ACTION_ITEM' THEN 'src3.PLAN_REVISION'
-						ELSE 'NULL'
+						WHEN sourceTable = ''G_WORK_ORDER_OPERATION_STEPS'' THEN ''src.PLAN_REVISION''
+						WHEN sourceTable = ''ACTION_ITEM'' THEN ''src3.PLAN_REVISION''
+						ELSE ''NULL''
 					END || ' AS PLAN_REVISION,
 					ROW_NUMBER() OVER (
 						PARTITION BY grp.AT_SN, grp.BUSINESS_UNIT
 						ORDER BY grp.ATTACHMENT_GRP
 					) AS ROW_NUM
-				FROM ' || sourceTable || ' src ' || 
+				FROM ' || sourceTable || ' src ' ||
 				CASE
-					WHEN sourceTable <> 'G_WORK_ORDERS' THEN '
+					WHEN sourceTable <> ''G_WORK_ORDERS'' THEN ''
 					JOIN G_WORK_ORDERS src2
 					ON src.WORK_ORDER = src2.WORK_ORDER
-						AND src.BUSINESS_UNIT = src2.BUSINESS_UNIT'
-					ELSE ''
-				END || 
+						AND src.BUSINESS_UNIT = src2.BUSINESS_UNIT''
+					ELSE ''''
+				END ||
 				CASE
-					WHEN sourceTable = 'ACTION_ITEM' THEN '
+					WHEN sourceTable = ''ACTION_ITEM'' THEN ''
 					LEFT JOIN G_WORK_ORDER_OPERATION_STEPS src3
 					ON src.WORK_ORDER = src3.WORK_ORDER
 						AND src.STEP_ORDER = src3.STEP_ORDER
 						AND src.STEP_ORDER_SUB = src3.STEP_ORDER_SUB
-						AND src2.' || routeRevColumn || ' = src3.' || routeRevColumn || '
-						AND src.BUSINESS_UNIT = src3.BUSINESS_UNIT'
-					ELSE ''
+						AND src2.'' || routeRevColumn || '' = src3.'' || routeRevColumn || ''
+						AND src.BUSINESS_UNIT = src3.BUSINESS_UNIT''
+					ELSE ''''
 				END || '
 				JOIN ' || grpTable || ' grp
 				ON grp.ATTACHMENT_GRP = src.' || attchmentGrpColumn || '
@@ -144,7 +144,7 @@ BEGIN
 			EXECUTE IMMEDIATE sqlStmt;
 		END;
 	]';
-	EXCEPTION
+EXCEPTION
 	WHEN editionable_error THEN NULL;
 END;
 /
