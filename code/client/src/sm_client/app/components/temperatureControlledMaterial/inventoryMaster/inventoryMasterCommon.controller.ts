@@ -78,8 +78,8 @@ export class InventoryMasterCommonController extends BaseComponentController {
 
     clearFlags() {
         this.domain.recordEdited = false;
-        this.domain.copyRecordWIP = false;
-        this.domain.newRecord = false;
+        this.domain.copyRecordWIP.set(false);
+        this.domain.newRecord.set(false);
     }
 
     loadGtLocationList() {
@@ -129,12 +129,12 @@ export class InventoryMasterCommonController extends BaseComponentController {
             params.inventory.dateRevised = dateToFrmtDateDetailed(new Date());
         }
 
-        if (this.domain.recordEdited && !this.domain.newRecord) {
+        if (this.domain.recordEdited && !this.domain.newRecord()) {
             params.inventory.revision++;
             params.inventory.revisedBy = this.userData.loginId;
         }
 
-        if (this.domain.newRecord) {
+        if (this.domain.newRecord()) {
             if (!params.inventory.dateOfInventory) {
                 params.inventory.dateOfInventory = dateToFrmtDateDetailedWithoutAmPm(new Date());
             }
@@ -155,7 +155,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
 
     createIm() {
         this.domain.recordEdited = true;
-        this.domain.newRecord = true;
+        this.domain.newRecord.set(true);
         this.domain.dispatchEvent('INVENTORY_MASTER_RECORD_CHANGED');
         this.navigate(['/app/inventorymaster/inventory']);
         if (this.qrImage) {

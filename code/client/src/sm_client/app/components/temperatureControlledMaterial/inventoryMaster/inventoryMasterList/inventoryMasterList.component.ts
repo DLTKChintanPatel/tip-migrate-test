@@ -246,11 +246,11 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         this.massAttachmentGrp = 0;
         this.doDeselection = false;
         this.mapSource = new DataSource({
-            "store":    this.domain.inventoryMasterListGridData ? this.domain.inventoryMasterListGridData.slice() : [],
+            "store":    this.domain.inventoryMasterListGridData() ? this.domain.inventoryMasterListGridData().slice() : [],
             "paginate": false
         });
 
-        this.autoLoad = ((this.domain.inventoryMasterListGridData && this.domain.inventoryMasterListGridData.length > 0)) ? false : true;
+        this.autoLoad = ((this.domain.inventoryMasterListGridData() && this.domain.inventoryMasterListGridData().length > 0)) ? false : true;
         this.queryArg = {
             "queryType":           'TCM',
             "accessName":          '',
@@ -316,7 +316,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         return {
             // Status and Mode
             newInvnStatus: '',
-            statusUpdateOnly: this.domain.pwAdmin?.limitChangeInventoryStatusOnly === 'T',
+            statusUpdateOnly: this.domain.pwAdmin()?.limitChangeInventoryStatusOnly === 'T',
             massUpdateType: 'update',
 
             // Comments
@@ -362,11 +362,11 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
             containerQtyActionType: 'decrease',
 
             // Permission Flags
-            allowShelfLifeExpEdit: this.domain.pwAdmin?.allowEntryShelflifeExpdate === 'T',
-            allowShelfLifeWipExpEdit: this.domain.pwAdmin?.allowEntryShelflifeExpdate === 'T',
-            allowEditRemainingRoomMinutes: this.domain.pwAdmin?.allowEntryRemRoomMins === 'T',
-            requalificationEnabled: this.domain.pwAdmin?.limitChangeInventoryStatusOnly !== 'T' &&
-                                this.domain.pwAdmin?.allowInventoryRequalification === 'T',
+            allowShelfLifeExpEdit: this.domain.pwAdmin()?.allowEntryShelflifeExpdate === 'T',
+            allowShelfLifeWipExpEdit: this.domain.pwAdmin()?.allowEntryShelflifeExpdate === 'T',
+            allowEditRemainingRoomMinutes: this.domain.pwAdmin()?.allowEntryRemRoomMins === 'T',
+            requalificationEnabled: this.domain.pwAdmin()?.limitChangeInventoryStatusOnly !== 'T' &&
+                                this.domain.pwAdmin()?.allowInventoryRequalification === 'T',
 
             // Mode Flags
             isRequalificationModeReadOnly: false,
@@ -477,7 +477,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
             params = {};
         }
         if (qsource == 'QF') {
-            this.domain.qfQuery = lodash.cloneDeep(params);
+            this.domain.qfQuery.set(lodash.cloneDeep(params));
         }
         params.businessUnit = this.userData.businessUnit;
         params.rStatus = this.domain.addCol.showLine.val ? 'A' : 'I';
@@ -490,16 +490,16 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                 if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.inventoryMasterListGridData = data.inventoryRecords;
+                    this.domain.inventoryMasterListGridData.set(data.inventoryRecords);
                     this.updateDateGridColumns();
 
                     this.mapSource = new DataSource({
-                        "store":    this.domain.inventoryMasterListGridData ? this.domain.inventoryMasterListGridData : [],
+                        "store":    this.domain.inventoryMasterListGridData() ? this.domain.inventoryMasterListGridData() : [],
                         "paginate": false
                     });
-                    if (this.domain.inventoryMasterListGridData.length) {
+                    if (this.domain.inventoryMasterListGridData().length) {
                         this.domain.currentIMIndex = 0;
-                        this.domain.currentSelectedIM = this.domain.inventoryMasterListGridData[this.domain.currentIMIndex];
+                        this.domain.currentSelectedIM.set(this.domain.inventoryMasterListGridData()[this.domain.currentIMIndex]);
                         this.changeSelectedRow();
                     }
                 }
@@ -530,13 +530,16 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
             }
         }
 
-        for (let j = 0; j < this.domain.inventoryMasterListGridData.length; j++) {
-            for (let k = 0; k < dateFields.length; k++) {
-                if (this.domain.inventoryMasterListGridData[j][dateFields[k]]) {
-                    this.domain.inventoryMasterListGridData[j][dateFields[k]] = new Date(this.domain.inventoryMasterListGridData[j][dateFields[k]]);
+        this.domain.inventoryMasterListGridData.update(data => {
+            for (let j = 0; j < data.length; j++) {
+                for (let k = 0; k < dateFields.length; k++) {
+                    if (data[j][dateFields[k]]) {
+                        data[j][dateFields[k]] = new Date(data[j][dateFields[k]]);
+                    }
                 }
             }
-        }
+            return data;
+        });
     }
 
     changeSelectedRow() {
@@ -544,8 +547,8 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         if (!gridComponent) return;
 
         let dataGrid = gridComponent.getGridInstance();
-        dataGrid.selectRows([this.domain.currentSelectedIM], false);
-        this.updateQRImage(this.domain.currentSelectedIM);
+        dataGrid.selectRows([this.domain.currentSelectedIM()], false);
+        this.updateQRImage(this.domain.currentSelectedIM());
     }
 
     getListGridConfig() {
@@ -575,21 +578,21 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
 
             let dataGrid = gridComponent.getGridInstance();
 
-            if (this.domain.inventoryMasterListGridData.length > 0) {
+            if (this.domain.inventoryMasterListGridData().length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 let sortOptions = dataGrid.getDataSource().sort();
 
-                let lastSelectedRow = this.domain.currentSelectedIM;
+                let lastSelectedRow = this.domain.currentSelectedIM();
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes([0]);
                     let inventoryMasterRowData = e.component.getSelectedRowsData()[0];
                     if (inventoryMasterRowData) {
-                        this.domain.currentSelectedIM = inventoryMasterRowData;
+                        this.domain.currentSelectedIM.set(inventoryMasterRowData);
                     }
                     this.domain.currentIMIndex = 0;
-                } else if (lodash.size(this.domain.curretnlySelectedInventoryMasterRows) > 0) {
-                    e.component.selectRows(this.domain.curretnlySelectedInventoryMasterRows, false);
+                } else if (lodash.size(this.domain.curretnlySelectedInventoryMasterRows()) > 0) {
+                    e.component.selectRows(this.domain.curretnlySelectedInventoryMasterRows(), false);
                 }
                 // else if (lastSelectedRow) {
                 //     this.changeSelectedRow();
@@ -598,16 +601,16 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.currentInventoryMasterListGridResults = (this.mapSource.store() as any)._array.slice();
+                this.domain.currentInventoryMasterListGridResults.set((this.mapSource.store() as any)._array.slice());
 
                 if (filter || sortOptions) {
                     this.mapSource.load()
                         .then((items) => {
-                            this.domain.currentInventoryMasterListGridResults = items;
-                            this.domain.currentIMIndex = this.domain.currentInventoryMasterListGridResults.indexOf(this.domain.currentSelectedIM);
+                            this.domain.currentInventoryMasterListGridResults.set(items);
+                            this.domain.currentIMIndex = this.domain.currentInventoryMasterListGridResults().indexOf(this.domain.currentSelectedIM());
                             if (this.domain.currentIMIndex == -1) {
                                 this.domain.currentIMIndex = 0;
-                                this.domain.currentSelectedIM = this.domain.currentInventoryMasterListGridResults[0];
+                                this.domain.currentSelectedIM.set(this.domain.currentInventoryMasterListGridResults()[0]);
                                 this.changeSelectedRow();
                             }
                         });
@@ -615,7 +618,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            this.domain.curretnlySelectedInventoryMasterRows = e.selectedRowsData;
+            this.domain.curretnlySelectedInventoryMasterRows.set(e.selectedRowsData);
             // Notify parent component about selection changes to update header button state
             this.domain.dispatchEvent('INVENTORY_MASTER_SELECTION_CHANGED', {
                 selectedRowsCount: e.selectedRowsData.length,
@@ -634,8 +637,8 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                 if (gridDoubleClick(e)) {
                     this.navigate(['/app/inventorymaster/inventory']);
                 } else {
-                    this.domain.currentSelectedIM = e.data;
-                    this.domain.currentIMIndex = this.domain.currentInventoryMasterListGridResults.indexOf(e.data);
+                    this.domain.currentSelectedIM.set(e.data);
+                    this.domain.currentIMIndex = this.domain.currentInventoryMasterListGridResults().indexOf(e.data);
                     this.changeSelectedRow();
                 }
             }
@@ -789,7 +792,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         this.selectedRowsDataForMassUpdate.set(lodash.cloneDeep(rows));
 
         // Set selected rows in domain for parent component access (JMW-0001.06)
-        this.domain.curretnlySelectedInventoryMasterRows = this.selectedRowsDataForMassUpdate();
+        this.domain.curretnlySelectedInventoryMasterRows.set(this.selectedRowsDataForMassUpdate());
 
         // Notify parent component to set up enhanced modal for mass update (JMW-0001.04)
         this.domain.dispatchEvent('OPEN_ENHANCED_MASS_UPDATE_MODAL', {
@@ -804,9 +807,9 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         if (this.validateAllStatusTypeEqual(this.selectedRowsDataForMassUpdate())) {
             let outStatus = this.selectedRowsDataForMassUpdate().filter(row => row.statusType == "OUT");
             if (outStatus.length > 0) {
-                this.domain.inventoryStatusListForChangeStatus = this.domain.outStatusListForChangeStatus;
+                this.domain.inventoryStatusListForChangeStatus.set(this.domain.outStatusListForChangeStatus);
             } else {
-                this.domain.inventoryStatusListForChangeStatus = this.domain.statusListForChangeStatus;
+                this.domain.inventoryStatusListForChangeStatus.set(this.domain.statusListForChangeStatus());
             }
             if (this.selectedRowsDataForMassUpdate() && this.selectedRowsDataForMassUpdate().length > 0) {
                 this.processSelectedListForRequalification();
@@ -924,19 +927,25 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     }
 
     updateGridData(updatedInfo: TcmInventoryMassUpdateRespObj[]) {
-        if (this.domain.currentInventoryMasterListGridResults && updatedInfo) {
+        if (this.domain.currentInventoryMasterListGridResults() && updatedInfo) {
             updatedInfo.forEach((element) => {
-                let index = this.domain.currentInventoryMasterListGridResults.findIndex(item => item.tcmInventoryPk == element.tcmInventoryPk);
+                let index = this.domain.currentInventoryMasterListGridResults().findIndex(item => item.tcmInventoryPk == element.tcmInventoryPk);
                 if (index != -1) {
-                    this.assignUpdatedGridData(this.domain.currentInventoryMasterListGridResults[index], element)
+                    this.domain.currentInventoryMasterListGridResults.update(results => {
+                        this.assignUpdatedGridData(results[index], element);
+                        return results;
+                    });
                 }
 
-                index = this.domain.inventoryMasterListGridData.findIndex(item => item.tcmInventoryPk == element.tcmInventoryPk);
+                index = this.domain.inventoryMasterListGridData().findIndex(item => item.tcmInventoryPk == element.tcmInventoryPk);
                 if (index != -1) {
-                    this.assignUpdatedGridData(this.domain.inventoryMasterListGridData[index], element);
-                    if (this.domain.currentSelectedIM.tcmInventoryPk ==  this.domain.inventoryMasterListGridData[index].tcmInventoryPk) {
-                        this.domain.currentSelectedIM = this.domain.inventoryMasterListGridData[index];
-                    }
+                    this.domain.inventoryMasterListGridData.update(data => {
+                        this.assignUpdatedGridData(data[index], element);
+                        if (this.domain.currentSelectedIM().tcmInventoryPk == data[index].tcmInventoryPk) {
+                            this.domain.currentSelectedIM.set(data[index]);
+                        }
+                        return data;
+                    });
                 }
             });
         }
@@ -1097,7 +1106,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
                 dmWhereUsedDTOList: []
             };
             for (let savedRow of updatedInfo) {
-                let prevRow = this.domain.inventoryMasterListGridData.find(row => row.tcmInventoryPk == savedRow.tcmInventoryPk);
+                let prevRow = this.domain.inventoryMasterListGridData().find(row => row.tcmInventoryPk == savedRow.tcmInventoryPk);
                 if (prevRow && savedRow.attachmentGrp != prevRow.attachmentGrp) {
                     this.inventoryMassUpdateAttachSettings.dmWhereUsedDTOList.push({
                         attachmentGrp: savedRow.attachmentGrp ?? 0,

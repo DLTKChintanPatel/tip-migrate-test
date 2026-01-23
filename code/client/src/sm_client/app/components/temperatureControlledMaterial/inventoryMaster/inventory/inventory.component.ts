@@ -157,12 +157,12 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
 
     ngOnInit(): void {
         super.onInit();
-        if (this.domain.newRecord && !this.domain.copyRecordWIP) {
+        if (this.domain.newRecord() && !this.domain.copyRecordWIP()) {
             this.record.set({});
             this.updateRecordField('containerOpened', 'F');
             this.memoText.set('');
             this.memoEdited.set(false);
-            this.domain.partNumberOnly = false;
+            this.domain.partNumberOnly.set(false);
             this.updateRecordField('poReleaseNum', "");
             this.updateRecordField('receivedBy', this.userData.loginId);
             this.updateRecordField('inventoryStatus', this.domain.defaultForNewStatus);
@@ -180,17 +180,17 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.prevInitialContainerQty = 0;
             this.updateShelfLifeCalcDateType();
             showModal('#initContainerQtyModal');
-        } else if (this.domain.newRecord && this.domain.copyRecordWIP) {
+        } else if (this.domain.newRecord() && this.domain.copyRecordWIP()) {
             this.generateCopyRecord();
         } else {
-            this.loadRecord(lodash.cloneDeep(this.domain.currentSelectedIM));
+            this.loadRecord(lodash.cloneDeep(this.domain.currentSelectedIM()));
             this.updateShelfLifeCalcDateType();
             this.findStorageLocationOnBlur();
             this.formatForUi(this.record());
             this.getMemo();
 
-            this.updateQRImage(this.domain.currentSelectedIM);
-            this.domain.partNumberOnly = this.isPartNumberOnly();
+            this.updateQRImage(this.domain.currentSelectedIM());
+            this.domain.partNumberOnly.set(this.isPartNumberOnly());
         }
             this.locationList = [];
             this.locationCodeEdited.set(false);
@@ -199,7 +199,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         this.getLocationCodesList();
 
         this.subscribeToEventQueueService(this.domain, "INVENTORY_MASTER_RECORD_CHANGED", () => {
-            if (this.domain.recordEdited && this.domain.newRecord && !this.domain.copyRecordWIP) {
+            if (this.domain.recordEdited && this.domain.newRecord() && !this.domain.copyRecordWIP()) {
                 this.initContainerQtyFromModal = 1;
                 this.prevInitialContainerQty = 0;
                 showModal('#initContainerQtyModal');
@@ -214,7 +214,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         });
 
         this.subscribeToEventQueueService(this.domain, 'COMMENT_UPDATED', () => {
-            this.memoText.set(this.domain.changeStatusComment);
+            this.memoText.set(this.domain.changeStatusComment());
         });
     }
 
@@ -246,8 +246,8 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
 
     handleInventoryRecordChange() {
         this.poNumChanged.set(false);
-        if (this.domain.newRecord && !this.domain.copyRecordWIP) {
-            this.domain.partNumberOnly = false;
+        if (this.domain.newRecord() && !this.domain.copyRecordWIP()) {
+            this.domain.partNumberOnly.set(false);
             this.record.set({});
             this.updateRecordField('containerOpened', 'F');
             this.memoText.set('');
@@ -264,20 +264,20 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             const dateOfInventory = new Date();
             dateOfInventory.setSeconds(0, 0);
             this.updateRecordField('dateOfInventory', dateOfInventory);
-            this.updateRecordField('stockRoomLocation', this.domain.imSetup.stockRoomLocation);
+            this.updateRecordField('stockRoomLocation', this.domain.imSetup().stockRoomLocation);
             this.gtLocationList = lodash.cloneDeep(this.domain.gtLocationList);
             this.updateRecordField('initialContainerQty', this.initContainerQtyFromModal);
             this.updateRecordField('remainingContainerQty', this.initContainerQtyFromModal);
             this.updateShelfLifeCalcDateType();
-        } else if (this.domain.newRecord && this.domain.copyRecordWIP) {
+        } else if (this.domain.newRecord() && this.domain.copyRecordWIP()) {
             this.generateCopyRecord().then(()=>{
-                this.updateRecordField('container', this.domain.copyRecordGenerateList[0].container);
-                if (this.domain.numberOfCopies > 1) {
+                this.updateRecordField('container', this.domain.copyRecordGenerateList()[0].container);
+                if (this.domain.numberOfCopies() > 1) {
                     this.saveData();
                 }
             });
         } else {
-            this.loadRecord(lodash.cloneDeep(this.domain.currentSelectedIM));
+            this.loadRecord(lodash.cloneDeep(this.domain.currentSelectedIM()));
             this.updateShelfLifeCalcDateType();
             this.formatForUi(this.record());
             this.getMemo();
@@ -285,33 +285,33 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 this.inventoryMasterAttachSettings.attachmentGrp = this.record().attachmentGrp;
             }
             this.loadSideData();
-            this.updateQRImage(this.domain.currentSelectedIM);
-            this.domain.partNumberOnly = this.isPartNumberOnly();
+            this.updateQRImage(this.domain.currentSelectedIM());
+            this.domain.partNumberOnly.set(this.isPartNumberOnly());
             this.findStorageLocationOnBlur();
         }
         this.setAttachmentConfig();
     }
 
     disableField() {
-        return !this.domain.newRecord || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || this.domain.isScreenReadOnly;
+        return !this.domain.newRecord() || this.domain.pwAdmin().limitChangeInventoryStatusOnly === 'T' || this.domain.isScreenReadOnly();
     }
 
     disableFieldAdvanced() {
-        return !this.domain.newRecord || this.domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || this.domain.isScreenReadOnly || this.domain.copyRecordWIP;
+        return !this.domain.newRecord() || this.domain.pwAdmin().limitChangeInventoryStatusOnly === 'T' || this.domain.isScreenReadOnly() || this.domain.copyRecordWIP();
     }
 
     assetNumberRequired() {
         const record = this.record();
-        return (this.domain.imSetup && (this.domain.imSetup.reqToolNum === 'T' || this.domain.imSetup.toolNumValidate == 'V')) &&
+        return (this.domain.imSetup() && (this.domain.imSetup().reqToolNum === 'T' || this.domain.imSetup().toolNumValidate == 'V')) &&
         (!record || record.statusType != "OUT");
     }
 
     allowShelfAndStorageLifeExpirationDate() {
-        return this.domain.pwAdmin.allowEntryShelflifeExpdate == 'T';
+        return this.domain.pwAdmin().allowEntryShelflifeExpdate == 'T';
     }
 
     allowEditRemainingRoomMinsFields() {
-        return this.domain.pwAdmin.allowEntryRemRoomMins == 'T';
+        return this.domain.pwAdmin().allowEntryRemRoomMins == 'T';
     }
 
     getMemo() {
@@ -437,7 +437,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     }
 
     initialContainerQtyChanged(updatedValue: number) {
-        if (this.domain.newRecord) {
+        if (this.domain.newRecord()) {
             this.updateRecordField('remainingContainerQty', updatedValue);
         }
         this.dataChanged();
@@ -581,25 +581,25 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     }
 
     disableEditRecord() {
-        return (this.domain.pwAdmin.limitChangeInventoryStatusOnly == 'T' || this.domain.isScreenReadOnly || !this.domain.currentSelectedIM || (!this.domain.currentSelectedIM.inventoryItemNumber && !this.domain.newRecord));
+        return (this.domain.pwAdmin().limitChangeInventoryStatusOnly == 'T' || this.domain.isScreenReadOnly() || !this.domain.currentSelectedIM() || (!this.domain.currentSelectedIM().inventoryItemNumber && !this.domain.newRecord()));
     }
 
     disableFldBasedOnCondition() {
-        return (this.domain.pwAdmin.limitChangeInventoryStatusOnly == 'T' || this.domain.isScreenReadOnly || !this.domain.currentSelectedIM || this.domain.copyRecordWIP  || (!this.domain.currentSelectedIM.inventoryItemNumber && !this.domain.newRecord));
+        return (this.domain.pwAdmin().limitChangeInventoryStatusOnly == 'T' || this.domain.isScreenReadOnly() || !this.domain.currentSelectedIM() || this.domain.copyRecordWIP()  || (!this.domain.currentSelectedIM().inventoryItemNumber && !this.domain.newRecord()));
     }
 
     disableFldForStorageLocationAssetNumber(){
         const record = this.record();
-        return (this.domain.pwAdmin.limitChangeInventoryStatusOnly == 'T'
-            || this.domain.isScreenReadOnly
-            || !this.domain.currentSelectedIM
-            || this.domain.copyRecordWIP
-            || (!this.domain.currentSelectedIM.inventoryItemNumber && !this.domain.newRecord)
+        return (this.domain.pwAdmin().limitChangeInventoryStatusOnly == 'T'
+            || this.domain.isScreenReadOnly()
+            || !this.domain.currentSelectedIM()
+            || this.domain.copyRecordWIP()
+            || (!this.domain.currentSelectedIM().inventoryItemNumber && !this.domain.newRecord())
             || (record && record.statusType && record.statusType == 'OUT') );
     }
 
     disableFldBasedOnConditionForReceiver() {
-        return (this.domain.pwAdmin.limitChangeInventoryStatusOnly == 'T' || this.domain.isScreenReadOnly || !this.domain.currentSelectedIM || this.record().tcmInventoryPk > 0 || this.domain.copyRecordWIP  || (!this.domain.currentSelectedIM.inventoryItemNumber && !this.domain.newRecord));
+        return (this.domain.pwAdmin().limitChangeInventoryStatusOnly == 'T' || this.domain.isScreenReadOnly() || !this.domain.currentSelectedIM() || this.record().tcmInventoryPk > 0 || this.domain.copyRecordWIP()  || (!this.domain.currentSelectedIM().inventoryItemNumber && !this.domain.newRecord()));
     }
 
     saveInventoryMasterAttachments(attachmentGrp: number) {
@@ -619,8 +619,8 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             ? record.initialContainerQty
             : record.remainingContainerQty;
 
-        let containerQty = this.domain.numberOfCopies > 1
-            ? this.domain.copyRecordGenerateList[0].initialContainerQty
+        let containerQty = this.domain.numberOfCopies() > 1
+            ? this.domain.copyRecordGenerateList()[0].initialContainerQty
             : currentContainerQty;
 
         return containerQty;
@@ -638,21 +638,21 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             return;
         }
 
-        if (this.domain.newRecord && record.workOrder) {
+        if (this.domain.newRecord() && record.workOrder) {
             this.tipSharedService.angularDataService.addMRUEntry('workOrderMRU', record.workOrder);
         }
-        if (this.domain.newRecord && record.partNumber) {
+        if (this.domain.newRecord() && record.partNumber) {
             this.tipSharedService.angularDataService.addMRUEntry('partNumberMRU', record.partNumber);
         }
-        if (this.domain.newRecord && record.toolNum) {
+        if (this.domain.newRecord() && record.toolNum) {
             this.tipSharedService.angularDataService.addMRUEntry('storageLocMRU', record.toolNum);
         }
 
         let params: TCMInventorySaveOrUpdateRequestDTO = {
             "inventory": {
                 ...record,
-                "inventoryItemNumber": this.domain.newRecord ? record.lotCode + '/' + record.container : record.inventoryItemNumber,
-                "rStatus":             this.domain.newRecord ? 'A' : record.rStatus,
+                "inventoryItemNumber": this.domain.newRecord() ? record.lotCode + '/' + record.container : record.inventoryItemNumber,
+                "rStatus":             this.domain.newRecord() ? 'A' : record.rStatus,
                 "initialContainerQty": this.getInventoryParamsContainerQty("initialContainerQty"),
                 "remainingContainerQty": this.getInventoryParamsContainerQty("remainingContainerQty"),
                 "dateOfInventory": dateToFrmtDateDetailed(new Date(record.dateOfInventory)),
@@ -663,13 +663,13 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 "storageLifeExpirationDate": dateToFrmtDate(record.storageLifeExpirationDate),
             },
             "businessUnit":            this.userData.businessUnit,
-            "commentUpdated":          this.isCommentModified() || this.domain.copyRecordWIP,
+            "commentUpdated":          this.isCommentModified() || this.domain.copyRecordWIP(),
             "commentText":             this.removeHeadAndBodyTagsFromHTML(this.memoText()),
-            "isNew":                   this.domain.newRecord,
+            "isNew":                   this.domain.newRecord(),
             "validationSuppress":      validationSuppress ? true : false,
             "acceptedWarn":            acceptedWarn ? true : false,
-            "numberOfCopies":          this.domain.numberOfCopies,
-            "copyInventoryRecordList": this.domain.copyRecordGenerateList,
+            "numberOfCopies":          this.domain.numberOfCopies(),
+            "copyInventoryRecordList": this.domain.copyRecordGenerateList(),
         };
 
         if (this.updateRemQtyFromAdjustModal()) {
@@ -678,7 +678,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         }
 
         this.queryCurrentReceiverNumber(receiverData => {
-            if (this.domain.newRecord && receiverData && receiverData.inspStatus.toUpperCase() == "C") {
+            if (this.domain.newRecord() && receiverData && receiverData.inspStatus.toUpperCase() == "C") {
                 this.completedReceiverWarning();
             } else {
                 this.formateBeforeSaving(params);
@@ -723,12 +723,12 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                                     } else if (data.inventoryList && data.inventoryList.length > 1) {
                                         this.inventoryList = data.inventoryList.map(inventory => ({...inventory, siteCode: this.record().siteCode} as TcmInventoryExtenedType));
                                         if (this.domain.addCol.showLine.val) {
-                                            this.domain.currentInventoryMasterListGridResults.push(...this.inventoryList);
-                                            this.domain.inventoryMasterListGridData.push(...this.inventoryList);
+                                            this.domain.currentInventoryMasterListGridResults.update(results => [...results, ...this.inventoryList]);
+                                            this.domain.inventoryMasterListGridData.update(data => [...data, ...this.inventoryList]);
                                         }
 
                                         data.inventory = this.inventoryList.slice(-1)[0];
-                                        this.domain.numberOfCopies = 1;
+                                        this.domain.numberOfCopies.set(1);
 
 										this.updateDataAfterInventorySaved(data);
                                     }
@@ -770,47 +770,56 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
 		}
 
 		this.handleLastSavedInventory(data);
-		this.domain.partNumberOnly = this.isPartNumberOnly();
+		this.domain.partNumberOnly.set(this.isPartNumberOnly());
 		this.clearAndHideAdjustModalData();
 	}
 
     clearRecordMultipleCopyChanges() {
-        if (this.domain.numberOfCopies != 1 && this.domain.copyRecordWIP) {
+        if (this.domain.numberOfCopies() != 1 && this.domain.copyRecordWIP()) {
             this.clearFlags();
-            this.domain.numberOfCopies = 1;
+            this.domain.numberOfCopies.set(1);
             this.handleInventoryRecordChange();
         }
     }
 
     handleLastSavedInventory(data: TCMInventorySaveOrUpdateResponseDTO) {
         data.inventory = Object.assign(this.record(), data.inventory);
-        this.domain.currentSelectedIM = data.inventory;
-        let index = this.domain.currentInventoryMasterListGridResults.findIndex(item => item.inventoryItemNumber == this.domain.currentSelectedIM.inventoryItemNumber);
+        this.domain.currentSelectedIM.set(data.inventory);
+        let index = this.domain.currentInventoryMasterListGridResults().findIndex(item => item.inventoryItemNumber == this.domain.currentSelectedIM().inventoryItemNumber);
         if (this.domain.addCol.showLine.val) {
             if (index != -1) {
-                this.domain.currentInventoryMasterListGridResults[index] = this.domain.currentSelectedIM;
+                this.domain.currentInventoryMasterListGridResults.update(results => {
+                    results[index] = this.domain.currentSelectedIM();
+                    return results;
+                });
             } else {
-                this.domain.currentInventoryMasterListGridResults.push(this.domain.currentSelectedIM);
+                this.domain.currentInventoryMasterListGridResults.update(results => [...results, this.domain.currentSelectedIM()]);
             }
 
-            index = this.domain.inventoryMasterListGridData.findIndex(item => item.inventoryItemNumber == this.domain.currentSelectedIM.inventoryItemNumber);
+            index = this.domain.inventoryMasterListGridData().findIndex(item => item.inventoryItemNumber == this.domain.currentSelectedIM().inventoryItemNumber);
             if (index != -1) {
-                this.domain.inventoryMasterListGridData[index] = this.domain.currentSelectedIM;
+                this.domain.inventoryMasterListGridData.update(data => {
+                    data[index] = this.domain.currentSelectedIM();
+                    return data;
+                });
             } else {
-                this.domain.inventoryMasterListGridData.push(this.domain.currentSelectedIM);
+                this.domain.inventoryMasterListGridData.update(data => [...data, this.domain.currentSelectedIM()]);
             }
         }
-        this.domain.currentIMIndex = this.domain.currentInventoryMasterListGridResults.findIndex(item => item.inventoryItemNumber == this.domain.currentSelectedIM.inventoryItemNumber);
+        this.domain.currentIMIndex = this.domain.currentInventoryMasterListGridResults().findIndex(item => item.inventoryItemNumber == this.domain.currentSelectedIM().inventoryItemNumber);
         this.clearFlags();
         this.domain.allInventoryStatusList.forEach(row => {
-            if (row.title == this.domain.currentSelectedIM.inventoryStatus) {
-                this.domain.currentSelectedIM.statusType = row.status;
+            if (row.title == this.domain.currentSelectedIM().inventoryStatus) {
+                this.domain.currentSelectedIM.update(im => {
+                    im.statusType = row.status;
+                    return im;
+                });
             }
         });
-        this.loadRecord(lodash.cloneDeep(this.domain.currentSelectedIM));
+        this.loadRecord(lodash.cloneDeep(this.domain.currentSelectedIM()));
         this.updateShelfLifeCalcDateType();
         this.formatForUi(this.record());
-        this.updateQRImage(this.domain.currentSelectedIM);
+        this.updateQRImage(this.domain.currentSelectedIM());
         if (data.message) {
             this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
@@ -873,9 +882,12 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             record.dateContainerOpened = new Date(record.dateContainerOpened);
         }
 
-        self.domain.currentSelectedIM.shelfLifeExpirationDate = record.shelfLifeExpirationDate;
-        self.domain.currentSelectedIM.shelfLifeWipExpirationDate = record.shelfLifeWipExpirationDate;
-        self.domain.currentSelectedIM.lifeLimitExpDate = record.lifeLimitExpDate;
+        self.domain.currentSelectedIM.update(im => {
+            im.shelfLifeExpirationDate = record.shelfLifeExpirationDate;
+            im.shelfLifeWipExpirationDate = record.shelfLifeWipExpirationDate;
+            im.lifeLimitExpDate = record.lifeLimitExpDate;
+            return im;
+        });
     }
 
     testModel(date: any) {
@@ -970,7 +982,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     }
 
     continueValidateBeforeSave (inventory: TcmInventoryRecordType, resolve: any, reject: any) {
-        if (!inventory.workOrder && !inventory.receiverNumber && !this.domain.partNumberOnly) {
+        if (!inventory.workOrder && !inventory.receiverNumber && !this.domain.partNumberOnly()) {
             const poValidationParam: TCMInventoryPoValidationDTO = {
                 "poLine":     inventory.poLine,
                 "releaseNum": inventory.poReleaseNum as number,
@@ -991,10 +1003,10 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 })
                 .then(data => {
                     if (data.valid === false) {
-                        if (this.domain.imSetup.toolNumValidate === 'V') {
+                        if (this.domain.imSetup().toolNumValidate === 'V') {
                             let warningMessage = this.lang().ENTER_A_VALID_STORAGE_LOCATION;
                             resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#toolNumInput' });
-                        } else if (this.domain.imSetup.toolNumValidate === 'O') {
+                        } else if (this.domain.imSetup().toolNumValidate === 'O') {
                             resolve({ "data": true });
                         } else {
                             let warningMessage = this.lang().TOOL_NUM_INVALID_DO_YOU_WANT_TO_CONTINUE;
@@ -1023,10 +1035,10 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 "businessUnit": this.userData.businessUnit
             }).subscribe(data =>{
                 if (data.valid === false) {
-                    if (this.domain.imSetup.toolNumValidate === 'V') {
+                    if (this.domain.imSetup().toolNumValidate === 'V') {
                         let warningMessage = this.lang().ENTER_A_VALID_STORAGE_LOCATION;
                         resolve({ "warningMessage": warningMessage, "data": false, "focusElement": '#toolNumInput' });
-                    } else if (this.domain.imSetup.toolNumValidate === 'O') {
+                    } else if (this.domain.imSetup().toolNumValidate === 'O') {
                         resolve({ "data": true });
                     } else {
                         let warningMessage = this.lang().TOOL_NUM_INVALID_DO_YOU_WANT_TO_CONTINUE;
@@ -1081,8 +1093,8 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
 
     openAssetNumberFindForm() {
         let gtData = {
-            "gtype":     this.domain.imSetup.gtype,
-            "stockRoom": this.domain.imSetup.stockRoom,
+            "gtype":     this.domain.imSetup().gtype,
+            "stockRoom": this.domain.imSetup().stockRoom,
             "readOnly":  false
         };
         this.assetNumberFindForm.loadComponent().then(component => {
@@ -1226,14 +1238,14 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
 
     clearFlags() {
         this.domain.recordEdited = false;
-        this.domain.copyRecordWIP = false;
-        this.domain.newRecord = false;
+        this.domain.copyRecordWIP.set(false);
+        this.domain.newRecord.set(false);
     }
 
     // copyRecord Code start
     generateCopyRecord() {
         this.memoEdited.set(false);
-        this.loadRecord(lodash.cloneDeep(this.domain.currentSelectedIM));
+        this.loadRecord(lodash.cloneDeep(this.domain.currentSelectedIM()));
         this.updateRecordField('inventoryItemNumber', "");
         this.updateRecordField('container', "");
         this.updateRecordField('requalificationPerformed', 0);
@@ -1345,7 +1357,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 receiverQuantity: selectedRow.lotQty,
                 dateOfReceiver: selectedRow.dateRec
             }));
-            this.domain.associatedRecordQty = selectedRow.lotQty  ?? 0;
+            this.domain.associatedRecordQty.set(selectedRow.lotQty  ?? 0);
             this.domain.risn = selectedRow.risn;
             this.getAdditionalPartDataAndSuplierName();
             this.dataChanged();
@@ -1377,7 +1389,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                             receiverQuantity: receiverData.lotQty,
                             dateOfReceiver: receiverData.dateRec
                         }));
-                        this.domain.associatedRecordQty = receiverData.lotQty  ?? 0;
+                        this.domain.associatedRecordQty.set(receiverData.lotQty  ?? 0);
                         this.domain.risn = receiverData.risn;
                         this.getAdditionalPartDataAndSuplierName();
                     }
@@ -1403,7 +1415,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             this.inventoryService.getWorkOrder(params).subscribe(data => {
                 if (data.workOrder) {
                     this.updateRecordField('partNumber', data.workOrder.partNumber);
-                    this.domain.associatedRecordQty =  data.workOrder.orderQty  ?? 0;
+                    this.domain.associatedRecordQty.set(data.workOrder.orderQty  ?? 0);
                     if (data.workOrder.lotCode) {
                         this.updateRecordField('lotCode', data.workOrder.lotCode);
                     }
@@ -1457,7 +1469,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
                 if (!valid) {
                     this.updateRecordField('toolNum', "");
                     this.gtLocationList = [];
-                    if(this.domain.imSetup.toolNumValidate !== 'O') {
+                    if(this.domain.imSetup().toolNumValidate !== 'O') {
                         this.tipSharedService.messageDialogBoxService.show(this.lang().INVALID_TOOL_NUMBER, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
@@ -1497,7 +1509,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         this.updateRecordField('partNumber', selectedRow.partNumber);
         this.updateRecordField('customerId', selectedRow.customerId);
         this.updateRecordField('project', selectedRow.project);
-        this.domain.associatedRecordQty = selectedRow.orderQty  ?? 0;
+        this.domain.associatedRecordQty.set(selectedRow.orderQty  ?? 0);
         if (selectedRow.lotCode) {
             this.updateRecordField('lotCode', selectedRow.lotCode);
         }
@@ -1508,7 +1520,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     }
 
     enableDisableWoRecFld() {
-        if (this.record().poNumber && (this.domain.newRecord && !this.domain.copyRecordWIP)) {
+        if (this.record().poNumber && (this.domain.newRecord() && !this.domain.copyRecordWIP())) {
             this.poNumChanged.set(true);
         } else {
             this.poNumChanged.set(false);
@@ -1647,7 +1659,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
 
     disablePoNumberFields() {
         const record = this.record();
-        return this.disableFldBasedOnCondition() || record.workOrder || record.receiverNumber || !this.domain.newRecord;
+        return this.disableFldBasedOnCondition() || record.workOrder || record.receiverNumber || !this.domain.newRecord();
     }
 
     isOnlyNullOrEmpty(field) {
@@ -1772,7 +1784,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
             for (let inventory of inventoryList) {
                 this.inventoryMasterAttachSettings.dmWhereUsedDTOList.push({
                     attachmentGrp: inventory.attachmentGrp ?? 0,
-                    prevAttachGrp: this.domain.copyRecordWIP ? 0 : inventorySettings.attachmentGrp,
+                    prevAttachGrp: this.domain.copyRecordWIP() ? 0 : inventorySettings.attachmentGrp,
                     moduleType:    this.inventoryMasterAttachSettings.moduleType,
                     businessUnit:  this.inventoryMasterAttachSettings.businessUnit,
                     seqSuppNum:    inventory.inventoryItemNumber,
@@ -1831,15 +1843,15 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     }
 
     isWorkOrderDisabled() {
-        return this.disableFldBasedOnCondition() || this.record().receiverNumber || !isNullOrEmpty(this.record().poNumber) || this.domain.partNumberOnly || this.domain.supplierRestricted;
+        return this.disableFldBasedOnCondition() || this.record().receiverNumber || !isNullOrEmpty(this.record().poNumber) || this.domain.partNumberOnly() || this.domain.supplierRestricted();
     }
 
     isPartNumberDisabled() {
-        return !this.domain.partNumberOnly || (!this.domain.newRecord && this.record().partNumber) || this.disableFldBasedOnCondition();
+        return !this.domain.partNumberOnly() || (!this.domain.newRecord() && this.record().partNumber) || this.disableFldBasedOnCondition();
     }
 
     isPoNumberDisabled() {
-        return this.disablePoNumberFields() || this.domain.partNumberOnly || this.domain.supplierRestricted;
+        return this.disablePoNumberFields() || this.domain.partNumberOnly() || this.domain.supplierRestricted();
     }
 
     printSheetList(transactionSnList: number[]) {
@@ -1852,7 +1864,7 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     }
 
     disableAdjustButton() {
-        return (this.disableEditRecord() || this.domain.newRecord);
+        return (this.disableEditRecord() || this.domain.newRecord());
     }
 
 	onCommentUpdated() {

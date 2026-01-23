@@ -8,10 +8,10 @@
         <div class="col-xs-4">
             <div class="row">
                 <label >{{lang().LOT_CODE}}</label>
-                <span class="required" [hidden]="!domain.newRecord">*</span>
+                <span class="required" [hidden]="!domain.newRecord()">*</span>
             </div>
             <div class="row">
-                <input id="lotCodeInput" class="form-control" [ngClass]="{'required-field': domain.newRecord}"  capitalize="true" [disabled]="!domain.newRecord || domain.copyRecordWIP"
+                <input id="lotCodeInput" class="form-control" [ngClass]="{'required-field': domain.newRecord()}"  capitalize="true" [disabled]="!domain.newRecord() || domain.copyRecordWIP()"
                        type="text" maxlength="50"
                        [ngModel]="record().lotCode" (ngModelChange)="updateRecordField('lotCode', $event)" style="width:80%" name="lotCodeInput" autocomplete="off" (focus)="helpModalListener(lang().LOT_CODE, 'Lot_Code', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:0')">
             </div>
@@ -19,18 +19,20 @@
         <div class="col-xs-4">
             <div class="row">
                 <label>{{lang().CONTAINER}}</label>
-                <span class="required" [hidden]="!domain.newRecord">*</span>
+                <span class="required" [hidden]="!domain.newRecord()">*</span>
             </div>
             <div class="row">
-                <input id="containerInput" class="form-control col-xs-10" [ngClass]="{'required-field': domain.newRecord}" type="text"
+                <input id="containerInput" class="form-control col-xs-10" [ngClass]="{'required-field': domain.newRecord()}" type="text"
                        [ngModel]="record().container" (ngModelChange)="updateRecordField('container', $event); dataChanged()" maxlength="50"
                        [disabled]="disableField()"
                        style="width:70%" name="containerInput" autocomplete="off"
                        (focus)="helpModalListener(lang().CONTAINER, 'CONTAINER', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:1')">
-                <button id='inventoryButton1' class="btn btn-default col-xs-2" *ngIf="record().lotCode && domain.newRecord"
-                        [disabled]="!domain.newRecord"
-                        (click)="getNextContainerValue()" type="button"
-                        style="display:inline-block"><strong>#</strong></button>
+                @if (record().lotCode && domain.newRecord()) {
+                    <button id='inventoryButton1' class="btn btn-default col-xs-2"
+                            [disabled]="!domain.newRecord()"
+                            (click)="getNextContainerValue()" type="button"
+                            style="display:inline-block"><strong>#</strong></button>
+                }
             </div>
         </div>
         <div class="col-xs-4">
@@ -45,7 +47,9 @@
                        style="width:80%" name="toolNumInput" autocomplete="off" list="storageLocMRUList"
                        (focus)="helpModalListener(lang().STORAGE_LOCATION_ASSET_NUMBER, 'STORAGE_LOCATION_ASSET_NUMBER', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:2')">
                 <datalist id="storageLocMRUList">
-                    <option *ngFor="let mruData of storageLocMRUValues" value="{{mruData}}">{{mruData}}</option>
+                    @for (mruData of storageLocMRUValues; track mruData) {
+                        <option [value]="mruData">{{mruData}}</option>
+                    }
                 </datalist>
                 <span [hidden]="disableFldForStorageLocationAssetNumber()"
                 (click)="openAssetNumberFindForm()"
@@ -67,7 +71,9 @@
                         (blur)="findWoOnBlur()"
                         style="width:80%" list="workOrderMRUList" name="woInput" autocomplete="off" (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:3')">
                         <datalist id="workOrderMRUList">
-                            <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}">{{mruData}}</option>
+                            @for (mruData of workOrderMRUValues; track mruData) {
+                                <option [value]="mruData">{{mruData}}</option>
+                            }
                         </datalist>
                         <span
                 [hidden]="isWorkOrderDisabled() || poNumChanged()"
@@ -82,13 +88,13 @@
             </div>
             <div class="row">
                 <input capitalize="true" id="receiverNumberFld"
-                        [disabled]="disableFldBasedOnConditionForReceiver() || record().workOrder || poNumChanged() || domain.partNumberOnly || domain.supplierRestricted"
+                        [disabled]="disableFldBasedOnConditionForReceiver() || record().workOrder || poNumChanged() || domain.partNumberOnly() || domain.supplierRestricted()"
                         class="form-control" type="text"
                         (blur)="findReceiverOnBlur()" maxlength="50"
                         [ngModel]="record().receiverNumber" (ngModelChange)="updateRecordField('receiverNumber', $event); clearReveiverFields()"
                         style="width:80%" name="none" autocomplete="off" (focus)="helpModalListener(lang().RECEIVER_NUMBER, 'Receiver_Number', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:4')">
                         <span
-                            [hidden]="disableFldBasedOnConditionForReceiver() || record().workOrder || poNumChanged() || domain.supplierRestricted"
+                            [hidden]="disableFldBasedOnConditionForReceiver() || record().workOrder || poNumChanged() || domain.supplierRestricted()"
                             (click)="openRecNumberFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -118,7 +124,7 @@
                 <label >{{lang().PO_RELEASE_NUMBER}}</label>
             </div>
             <div class="row">
-                <input id='inventory1' [disabled]="disablePoNumberFields() || domain.supplierRestricted || domain.partNumberOnly" class="form-control"
+                <input id='inventory1' [disabled]="disablePoNumberFields() || domain.supplierRestricted() || domain.partNumberOnly()" class="form-control"
                         type="text" validate-number [ngModel]="record().poReleaseNum" (ngModelChange)="updateRecordField('poReleaseNum', $event); dataChanged()"
                         (blur)="getDataByPoNumber()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
                         style="width:80%"
@@ -130,7 +136,7 @@
                 <label >{{lang().PO_LINE_NUMBER}}</label>
             </div>
             <div class="row">
-                <input id='inventory2' [disabled]="disablePoNumberFields() || domain.supplierRestricted || domain.partNumberOnly"
+                <input id='inventory2' [disabled]="disablePoNumberFields() || domain.supplierRestricted() || domain.partNumberOnly()"
                         class="form-control" type="text" validate-number [ngModel]="record().poLine" (ngModelChange)="updateRecordField('poLine', $event); dataChanged()"
                         (blur)="getDataByPoNumber()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
                         style="width:80%"
@@ -140,18 +146,24 @@
         <div class="col-xs-4">
             <div class="row">
                 <label>{{lang().INVENTORY_STATUS}}</label>
-                <span class="required" [hidden]="!domain.newRecord">*</span>
+                <span class="required" [hidden]="!domain.newRecord()">*</span>
             </div>
             <div class="row">
-                <input id='inventory3' class="form-control" *ngIf="!domain.newRecord || domain.copyRecordWIP" type="text" [ngModel]="record().inventoryStatus" (ngModelChange)="updateRecordField('inventoryStatus', $event)"
-                    [disabled]="disableFieldAdvanced()"
+                @if (!domain.newRecord() || domain.copyRecordWIP()) {
+                    <input id='inventory3' class="form-control" type="text" [ngModel]="record().inventoryStatus" (ngModelChange)="updateRecordField('inventoryStatus', $event)"
+                        [disabled]="disableFieldAdvanced()"
                     style="width:80%" name="none" autocomplete="off" (focus)="helpModalListener(lang().INVENTORY_STATUS, 'INVENTORY_STATUS', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:8')">
-                <select id="inventoryStatusSelect" *ngIf="domain.newRecord && !domain.copyRecordWIP" class="form-control"
-                    [ngClass]="{'required-field': domain.newRecord}" style="width:80%"
-                    [ngModel]="record().inventoryStatus" (ngModelChange)="updateRecordField('inventoryStatus', $event)"
-                    [disabled]="disableFieldAdvanced()">
-                    <option *ngFor="let x of domain.activeStatuses" [value]="x">{{x}}</option>
-                </select>
+                }
+                @if (domain.newRecord() && !domain.copyRecordWIP()) {
+                    <select id="inventoryStatusSelect" class="form-control"
+                        [ngClass]="{'required-field': domain.newRecord()}" style="width:80%"
+                        [ngModel]="record().inventoryStatus" (ngModelChange)="updateRecordField('inventoryStatus', $event)"
+                        [disabled]="disableFieldAdvanced()">
+                        @for (x of domain.activeStatuses(); track x) {
+                            <option [value]="x">{{x}}</option>
+                        }
+                    </select>
+                }
             </div>
         </div>
     </div>
@@ -205,7 +217,7 @@
                         [inputId]="'dateOfInventoryInputId'"
                         [value]="record().dateOfInventory"
                         (onValueChanged)="updateRecordField('dateOfInventory', $event)"
-                        [readOnly]="disableFldBasedOnCondition() || !domain.newRecord"
+                        [readOnly]="disableFldBasedOnCondition() || !domain.newRecord()"
                         min="1900-01-01"
                         max="9999-12-31"
                         type="datetime"
@@ -218,7 +230,7 @@
         </div>
         <div class="col-xs-4">
             <div class="row" style="margin-top:20px">
-                <input id='inventory9' type="checkbox"  [disabled]="disableFldBasedOnCondition() || record().workOrder || record().receiverNumber || record().poNumber || domain.supplierRestricted" [(ngModel)]="domain.partNumberOnly"
+                <input id='inventory9' type="checkbox"  [disabled]="disableFldBasedOnCondition() || record().workOrder || record().receiverNumber || record().poNumber || domain.supplierRestricted()" [ngModel]="domain.partNumberOnly()" (ngModelChange)="domain.partNumberOnly.set($event)"
                 (focus)="helpModalListener(lang().PART_NUMBER_ONLY, 'PART_NUMBER_ONLY', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:15')"/> <label>{{ lang().PART_NUMBER_ONLY }} </label>
             </div>
         </div>
@@ -251,13 +263,15 @@
             <div class="col-xs-4">
                 <div class="row">
                     <label >{{lang().PART_NUMBER}}</label>
-                    <span class="required" [hidden]="!domain.partNumberOnly || (!domain.newRecord && record().partNumber)">*</span>
+                    <span class="required" [hidden]="!domain.partNumberOnly() || (!domain.newRecord() && record().partNumber)">*</span>
                 </div>
                 <div class="row">
                     <input class="form-control" [disabled]="isPartNumberDisabled()" capitalize="true" type="text" [ngModel]="record().partNumber" (ngModelChange)="updateRecordField('partNumber', $event); clearPartNumberFields()"  (blur)="findPartNumberOnBlur()" id="partNumberInput" list="partNumberMRUList" style="width:80%" name="none" autocomplete="off"
-                    [ngClass]="{'required-field': domain.partNumberOnly && (domain.newRecord || !record().partNumber)}" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:16')">
+                    [ngClass]="{'required-field': domain.partNumberOnly() && (domain.newRecord() || !record().partNumber)}" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:16')">
                         <datalist id="partNumberMRUList">
-                            <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
+                            @for (partNumberMRUData of partNumberMRUValues; track partNumberMRUData) {
+                                <option value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
+                            }
                         </datalist>
                         <span [hidden]="isPartNumberDisabled()"
                         (click)="insertPartNumber()"
@@ -488,7 +502,7 @@
                     [value]="record().manufactureDate"
                     (onValueChanged)="updateRecordField('manufactureDate', $event); dataChanged(); updateExpirationDate()"
                     [readOnly]="disableEditRecord()"
-                    [cssClassMap]="{'required-field': domain.newRecord && record().requireManufactureDate == 'T'}"
+                    [cssClassMap]="{'required-field': domain.newRecord() && record().requireManufactureDate == 'T'}"
                     width="80%"
                     (onFocusIn)="helpModalListener(lang().DATE_OF_INV_MANUFACTURE_SHIPPED, 'DATE_OF_INV_MANUFACTURE_SHIPPED', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:30')">
                 </tip-date-field>
@@ -624,7 +638,7 @@
                 <label>{{lang().CERTIFICATE_NUMBER}}</label>
             </div>
             <div class="row">
-                <input id='inventory37' capitalize="true" [disabled]="domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || domain.isScreenReadOnly"
+                <input id='inventory37' capitalize="true" [disabled]="domain.pwAdmin().limitChangeInventoryStatusOnly === 'T' || domain.isScreenReadOnly()"
                        class="form-control" type="text"
                        [ngModel]="record().certificateNumber" (ngModelChange)="updateRecordField('certificateNumber', $event); dataChanged()" maxlength="60"
                        style="width:80%" name="none" autocomplete="off"
@@ -636,7 +650,7 @@
                 <label>{{lang().PRE_RELEASE_NUMBER}}</label>
             </div>
             <div class="row">
-                <input id='inventory38' capitalize="true" [disabled]="domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || domain.isScreenReadOnly"
+                <input id='inventory38' capitalize="true" [disabled]="domain.pwAdmin().limitChangeInventoryStatusOnly === 'T' || domain.isScreenReadOnly()"
                        class="form-control" type="text"
                        [ngModel]="record().preReleaseNumber" (ngModelChange)="updateRecordField('preReleaseNumber', $event); dataChanged()"  maxlength="50"
                        style="width:80%" name="none" autocomplete="off"
@@ -668,11 +682,11 @@
             </div>
             <div class="row">
                 <select id="locationCode" class="form-control" [ngModel]="record().locationCode"
-                    [disabled]="record().statusType != 'OUT' && domain.pwAdmin.limitChangeInventoryStatusOnly == 'F'"
+                    [disabled]="record().statusType != 'OUT' && domain.pwAdmin().limitChangeInventoryStatusOnly == 'F'"
                     (ngModelChange)="updateRecordField('locationCode', $event); locationCodeChanged()" style="width:80%">
-                    <option *ngFor="let location of locationList" value="{{location}}">
-                        {{location}}
-                    </option>
+                    @for (location of locationList; track location) {
+                        <option [value]="location">{{location}}</option>
+                    }
                 </select>
             </div>
         </div>
@@ -697,12 +711,12 @@
             <div class="row">
                 <select id="stockRoomLocation" [ngModel]="record().stockRoomLocation"
                     class="form-control" (ngModelChange)="updateRecordField('stockRoomLocation', $event); dataChanged()"
-                    [ngClass]="{'required-field': domain.imSetup.stockRoomLocationValidate === 'V'}"
+                    [ngClass]="{'required-field': domain.imSetup().stockRoomLocationValidate === 'V'}"
                     [disabled]="disableEditRecord()"
                     style="width:80%" autocomplete="off">
-                    <option *ngFor="let temp of gtLocationList" value="{{temp.location}}">
-                        {{temp.location + (temp.locationDesc ? ' - ' + temp.locationDesc : '')}}
-                    </option>
+                    @for (temp of gtLocationList; track temp.location) {
+                        <option [value]="temp.location">{{temp.location + (temp.locationDesc ? ' - ' + temp.locationDesc : '')}}</option>
+                    }
                 </select>
             </div>
         </div>
@@ -899,10 +913,22 @@
 </div>
 
 <!--findforms-->
-<tip-asset-number-find-form [lang]="lang()" *ngIf="assetNumberFindForm.isComponentLoaded()" (onOkClicked)="assetNumberFindFormGridClickOK($event)" ></tip-asset-number-find-form>
-<tip-po-number-find-form [lang]="lang()" *ngIf="poNumberFindForm.isComponentLoaded()" (onOkClicked)="poNumberFindFormGridClickOK($event)" ></tip-po-number-find-form>
-<tip-receiver-find-form [lang]="lang()" *ngIf="receiverFindForm.isComponentLoaded()" (onOkClicked)="receiverFindFormGridClickOK($event)" ></tip-receiver-find-form>
-<tip-work-order-find-form [lang]="lang()" *ngIf="workOrderFindForm.isComponentLoaded()" (onOkClicked)="selectWorkOrderFind($event)" ></tip-work-order-find-form>
-<tip-part-number-find-form [lang]="lang()" *ngIf="partNumberFindForm.isComponentLoaded()" (onOkClicked)="partNumberFindFormGridClickOK($event)" ></tip-part-number-find-form>
-<tip-info-drill-down [lang]="lang()" *ngIf="infoDrillDown.isComponentLoaded()"></tip-info-drill-down>
+@if (assetNumberFindForm.isComponentLoaded()) {
+    <tip-asset-number-find-form [lang]="lang()" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+}
+@if (poNumberFindForm.isComponentLoaded()) {
+    <tip-po-number-find-form [lang]="lang()" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
+}
+@if (receiverFindForm.isComponentLoaded()) {
+    <tip-receiver-find-form [lang]="lang()" (onOkClicked)="receiverFindFormGridClickOK($event)"></tip-receiver-find-form>
+}
+@if (workOrderFindForm.isComponentLoaded()) {
+    <tip-work-order-find-form [lang]="lang()" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+}
+@if (partNumberFindForm.isComponentLoaded()) {
+    <tip-part-number-find-form [lang]="lang()" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+}
+@if (infoDrillDown.isComponentLoaded()) {
+    <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+}
 <tip-download-file [lang]="lang()"></tip-download-file>
