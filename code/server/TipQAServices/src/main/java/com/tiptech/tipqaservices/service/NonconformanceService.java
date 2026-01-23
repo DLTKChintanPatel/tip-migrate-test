@@ -10237,15 +10237,17 @@ public class NonconformanceService {
             ValidationType validation = ValidationType.fromString(dispPnValidate);
             List<Ncline> ncLines = nonconformanceLineDAO.getOrderedNCLineDiscrepancy(nonconform.getNcsn(), nonconform.getBusinessUnit());
             for(Ncline line : ncLines) {
-                ResultAndMessage resultPair = validationService.validatePart(line.getDispPn(), nonconform.getBusinessUnit(), validation);
-                if (addThisFailure(resultPair, validation, req.getUserAcceptedAllWarnings())) {
-                    if (dispPnValidate.equals("L")) {
-                        response.setMessage("SUBASSY_COMPONENT_PART_NUMBER_WARN");
-                        response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
-                    } else {
-                        response.setMessage("SUBASSY_COMPONENT_PART_NUMBER_INVALID");
+                if (!isNullorEmpty(line.getDispPn())) {
+                    ResultAndMessage resultPair = validationService.validatePart(line.getDispPn(), nonconform.getBusinessUnit(), validation);
+                    if (addThisFailure(resultPair, validation, req.getUserAcceptedAllWarnings())) {
+                        if (dispPnValidate.equals("L")) {
+                            response.setMessage("SUBASSY_COMPONENT_PART_NUMBER_WARN");
+                            response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+                        } else {
+                            response.setMessage("SUBASSY_COMPONENT_PART_NUMBER_INVALID");
+                        }
+                        break;
                     }
-                    break;
                 }
             }
         }
