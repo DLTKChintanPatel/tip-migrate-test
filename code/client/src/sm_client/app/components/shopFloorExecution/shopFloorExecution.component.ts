@@ -284,7 +284,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     selectedLotCodeDisabled = signal<boolean>(true);
     productIdentReport: ProductIdentReportType = {};
     issuedQuantityMap: Map<number, IssuedQuantityMapEntry> = new Map();
-    ignoreActionItemValidationWhenCompleting = signal<boolean>(false);
+    ignoreActionItemValidationWhenCompleting: boolean;
     inventoryCheckCalledInternally = signal<boolean>(false);
     lowerLevelIdToElementMap: Map<number, any>;
     sfeEntryStateParams: any;
@@ -363,12 +363,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     issuedQuantityValidation = signal<boolean>(false);
     serialNumbersGridConfig: TipGridConfig<AssignedSerialNumberForWorkOrderDTO>;
     viewTimeGridConfig: TipGridConfig<SfeClock>;
-    doExtendChecks = signal<boolean>(false);
+    doExtendChecks: boolean;
     ctWoNumber = signal<string>('');
     ctStepOrder = signal<number>(0);
     ctSubStepOrder = signal<number>(0);
     ctOperationCode = signal<string>('');
-    dataCaptureIndex = signal<number>(0);
+    dataCaptureIndex: number;
     invItemNumberGridConfig: TipGridConfig<MaterialAllocationDTO>;
     timeLapseInfoGridConfig: TipGridConfig<any>;
     materialExpirViewOverrideGridConfig: TipGridConfig<any>;
@@ -380,13 +380,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     showPieceDataHistory = signal<boolean>(false);
     pieceLevelElementsConfigGenericName: string;
     pieceLevelElementsGridConfig: TipGridConfig<any>;
-    pieceLevelGridDataChanged = signal<boolean>(false);
+    pieceLevelGridDataChanged: boolean;
     currentSelectedViewOverrideRecord: DataSegmentSupOverride | MaterialExpirSupOverride;
     mapSource: any;
     snSetup: SnSetupDTO;
     snSetupObj: SnSetupDTO;
     groupNoteText = signal<string>('');
-    newBatchIndex = signal<number>(0);
+    newBatchIndex: number;
     enableTcLowerApply = signal<boolean>(false);
     inGroupManagementWoTab = signal<boolean>(false);
     createdGroupNumber = signal<string>('');
@@ -1825,7 +1825,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.supervisorLoginId.set(this.userData.supervisor);
         this.supervisorPassword.set("");
         this.overrideComments.set("");
-        this.supervisorAuthenticateSuccess = false;
+        this.supervisorAuthenticateSuccess.set(false);
         this.skillLevelResultsAttachSettings.attachmentGrp = 0;
         this.drawRedBorder.set(false);
         this.materialExpirSupOverrideFlag = true;
@@ -1856,7 +1856,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.supervisorLoginId.set(this.userData.supervisor);
         this.supervisorPassword.set("");
         this.overrideComments.set("");
-        this.supervisorAuthenticateSuccess = false;
+        this.supervisorAuthenticateSuccess.set(false);
         this.skillLevelResultsAttachSettings.attachmentGrp = 0;
         this.drawRedBorder.set(false);
         this.materialExpirSupOverrideFlag = false;
@@ -1909,7 +1909,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         this.errorMessageShow.set(true);
                     } else {
                         this.errorMessageShow.set(false);
-                        this.supervisorAuthenticateSuccess = true;
+                        this.supervisorAuthenticateSuccess.set(true);
                         this.dataSegmentResultsAttachSettings.isViewOnly = false;
                         this.skillLevelResultsAttachSettings.isViewOnly = false;
                     }
@@ -1925,7 +1925,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         this.errorMessageShow.set(true);
                     } else {
                         this.errorMessageShow.set(false);
-                        this.supervisorAuthenticateSuccess = true;
+                        this.supervisorAuthenticateSuccess.set(true);
                         this.dataSegmentResultsAttachSettings.isViewOnly = false;
                         this.skillLevelResultsAttachSettings.isViewOnly = false;
                     }
@@ -2260,7 +2260,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         let promise2: Promise<number|void> = this.loadSnTransHist(groupManagementInfo);
         let promise3: Promise<void> = this.getWorkOrderSerialNumbers(groupManagementInfo);
         Promise.all([ promise1, promise2, promise3 ]).then(data => {
-            this.dataCaptureIndex.set(this.domain.snTransHistSnList.length - 1);
+            this.dataCaptureIndex = this.domain.snTransHistSnList.length - 1;
             if ( this.domain.workOrderSerializable()) {
                 this.validateNcWorkFlowHoldStatus(groupManagementInfo, this.domain.workOrderSerialNumbers.map(item => item.serialnum)).then(()=> {
                     this.updateShopDataViewOnlyFlag(false);
@@ -2441,12 +2441,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     getSavedPieceLevelData(): void {
-        this.pieceLevelGridDataChanged.set(true);
+        this.pieceLevelGridDataChanged = true;
         this.getSavedElementsData();
     }
 
     showPieceLevelDataHistory(): void {
-        this.pieceLevelGridDataChanged.set(true);
+        this.pieceLevelGridDataChanged = true;
         this.showPieceDataHistory.set(true);
         this.getPieceLevelHistoryData();
     }
@@ -2492,7 +2492,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     updatePieceLevelHistoryElementsData (dataFromDb: SnCustomData[], batchRecord: SfeBatchRecords): void {
-        this.pieceLevelElementsGridData = [];
+        this.pieceLevelElementsGridData.set([]);
         let batchNumber: string = null;
         if (!objectIsEmpty(batchRecord)) {
             batchNumber = batchRecord.batchNumber;
@@ -2567,7 +2567,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     showCurrentPieceLevelData(): void {
-        this.pieceLevelGridDataChanged.set(true);
+        this.pieceLevelGridDataChanged = true;
         this.showPieceDataHistory.set(false);
         this.getSavedElementsData();
     }
@@ -2620,8 +2620,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
         let dataGrid = this.pieceLevelDataCaptureDataGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
-        let rowIndex = this.pieceLevelElementsGridData.indexOf(this.currentSelectedPieceRecord);
-        this.pieceLevelElementsGridData.splice(rowIndex + 1, 0, newPieceDataRow);
+        let rowIndex = this.pieceLevelElementsGridData().indexOf(this.currentSelectedPieceRecord);
+        this.pieceLevelElementsGridData.update(arr => {
+            arr.splice(rowIndex + 1, 0, newPieceDataRow);
+            return arr;
+        });
         this.refreshMapSource();
         this.currentSelectedPieceRecord = newPieceDataRow;
         this.changeSelectedRow();
@@ -2640,7 +2643,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     refreshMapSource(): void {
         this.mapSource = new DataSource({
-            "store":    this.pieceLevelElementsGridData.slice(),
+            "store":    this.pieceLevelElementsGridData().slice(),
             "paginate": false
         });
     }
@@ -2691,8 +2694,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         return;
                     }
                     let dataGrid = this.pieceLevelDataCaptureDataGrid.getGridInstance();
-                    let rowIndex: number = this.pieceLevelElementsGridData.indexOf(this.currentSelectedPieceRecord);
-                    this.pieceLevelElementsGridData.splice(rowIndex, 1);
+                    let rowIndex: number = this.pieceLevelElementsGridData().indexOf(this.currentSelectedPieceRecord);
+                    this.pieceLevelElementsGridData.update(arr => {
+                        arr.splice(rowIndex, 1);
+                        return arr;
+                    });
                     this.refreshMapSource();
                     this.currentSelectedPieceRecord = (this.pieceLevelElementsGridData.length > 0 ? this.pieceLevelElementsGridData[0] : null);
                     this.changeSelectedRow();
@@ -3152,7 +3158,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.overrideComments.set(null);
         this.dataSegmentResultsAttachSettings.attachmentGrp = null;
         this.skillLevelResultsAttachSettings.attachmentGrp = null;
-        this.supervisorAuthenticateSuccess = false;
+        this.supervisorAuthenticateSuccess.set(false);
         this.dataSegmentResultsAttachSettings.isViewOnly = true;
         this.skillLevelResultsAttachSettings.isViewOnly = true;
         this.drawRedBorder.set(false);
@@ -3497,7 +3503,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     this.witnessAuthenticated.set(true);
                     this.witnessCommentAttachSettings.isViewOnly = false;
                     this.getWitnessTransQuantity();
-                    this.doExtendChecks.set(false);
+                    this.doExtendChecks = false;
                     this.loadSnWitnessedList();
                 }
             });
@@ -4027,7 +4033,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             }
             this.initSaveMaterialAllocationCustomData(customElementsDataToSave, lodash.cloneDeep(this.customElementMaterialAllocation), lodash.cloneDeep(this.deletedMaterialAllocation), groupManagementInfo).then(() => {
                 if (this.domain.isNewBatch) {
-                    this.domain.currentSelectedBatchIndex = this.newBatchIndex();
+                    this.domain.currentSelectedBatchIndex = this.newBatchIndex;
                 }
                 if (!objectIsEmpty(groupManagementInfo)) {
                     this.updateAndRefreshGroupManagementInfoAfterCustomDataSave(groupManagementInfo, this.domain.shopDataOpenedFromGroupManagement);
@@ -4138,7 +4144,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     && !specificElemSet.includes(Number(elementId))) {
                     continue;
                 }
-                this.pieceLevelElementsGridData.forEach((rowData) => {
+                this.pieceLevelElementsGridData().forEach((rowData) => {
                     let data: SfeSnCustomElementDataDTO = {};
                     data.elementId = elementId as number;
                     data.guiElementsFk = this.elementMap.get(elementId).guiElementsPk;
@@ -6560,10 +6566,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     validateWorkingQty(): void {
-        if (this.workingQty && this.workingQty > 0) {
+        if (this.workingQty() && this.workingQty() > 0) {
             let selectedRows = this.tcLowerLevelGrid().getGridInstance().getSelectedRowsData();
             let sumOfSelectedWorkOrdersQty = this.getTheSumOfOrderQtyForDistinctWOrkOrders(this.getDistinctUlWorkOrdersForTheSelectedTraceableRecord(selectedRows));
-            if (this.workingQty > sumOfSelectedWorkOrdersQty) {
+            if (this.workingQty() > sumOfSelectedWorkOrdersQty) {
                 this.messageDialogBoxService.show(this.lang().WORKING_QTY_CANNOT_BE_GREATER_THAN_WO_QTY, MESSAGE_DIALOG_BOX.OK).then(() => {
                     $('#workingQty').focus();
                 });

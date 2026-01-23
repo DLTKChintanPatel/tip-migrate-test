@@ -396,7 +396,7 @@
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
             <div class="modal-content">
                 <div class="modal-body">
-                    <span>{{ skillLevelWarning  }}</span>
+                    <span>{{ skillLevelWarning()  }}</span>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12">
                             <tip-grid #skillLevelInfoGrid
@@ -412,7 +412,7 @@
                 </div>
                 <div class="modal-footer">
                     <button id='shopFloorExecutionButton19' type="button" class="btn btn-sm btn-primary" (click)="skillLevelValidationCancel()">{{lang().OK}}</button>
-                    <button id='shopFloorExecutionButton20' type="button" class="btn btn-sm btn-primary" [disabled]="domain.sfeViewOnly || domain.readonlyOpSteps || domain.readonlyGroupOpStep || !allowSupervisorOverride" [hidden]="opValidateSkillFor=='WITNESS'"data-dismiss="modal" (click)="openSupervisorOverrideModal()">{{lang().SUPERVISOR_OVERRIDE}}</button>
+                    <button id='shopFloorExecutionButton20' type="button" class="btn btn-sm btn-primary" [disabled]="domain.sfeViewOnly || domain.readonlyOpSteps || domain.readonlyGroupOpStep || !allowSupervisorOverride()" [hidden]="opValidateSkillFor=='WITNESS'"data-dismiss="modal" (click)="openSupervisorOverrideModal()">{{lang().SUPERVISOR_OVERRIDE}}</button>
                 </div>
             </div>
         </div>
@@ -438,7 +438,7 @@
                     }
                 </div>
                 <div class="modal-body">
-                    @if (errorMessageShow) {
+                    @if (errorMessageShow()) {
                         <div style="color: red"><span>{{ getVariMessage(authenticateWarningMessage) }}</span></div>
                     }
                     <div class="row margin-btn-rows">
@@ -446,14 +446,14 @@
                             <label >{{ lang().LOGIN_ID }}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="text" id="loginIdInput" [(ngModel)]="supervisorLoginId" class="form-control" name="none" autocomplete="off" (focus)="helpModalListener(lang().LOGIN_ID, 'Login_ID', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:6')">
+                            <input type="text" id="loginIdInput" [ngModel]="supervisorLoginId()" (ngModelChange)="supervisorLoginId.set($event)" class="form-control" name="none" autocomplete="off" (focus)="helpModalListener(lang().LOGIN_ID, 'Login_ID', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:6')">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(supervisorLoginId(), lang().LOGIN_ID, 'ASSIGNTO')"><i class="glyphicon glyphicon-info-sign"></i></span>
                         </div>
                         <div class="col-sm-2">
                             <label >{{ lang().PASSWORD }}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="password" id="passwordInput" name="none" [(ngModel)]="supervisorPassword" class="form-control" (focus)="helpModalListener(lang().PASSWORD, 'Password', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:7')">
+                            <input type="password" id="passwordInput" name="none" [ngModel]="supervisorPassword()" (ngModelChange)="supervisorPassword.set($event)" class="form-control" (focus)="helpModalListener(lang().PASSWORD, 'Password', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:7')">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -464,7 +464,7 @@
                     <div class="row margin-btn-rows">
                         <div class="slimAttachmentBar col-md-12 col-sm-12" id="overrideCommentsArea" >
                             <label class="wrap-lablel" style="width:80px;" attr.title="{{lang().OVERRIDE_COMMENTS}}">{{lang().OVERRIDE_COMMENTS}}</label><span class="required">*</span>
-                            <textarea  class="form-control" rows="6" name="none" [(ngModel)]="overrideComments" [disabled]="!supervisorAuthenticateSuccess" [ngClass]="{'required-field': drawRedBorder}"></textarea>
+                            <textarea  class="form-control" rows="6" name="none" [ngModel]="overrideComments()" (ngModelChange)="overrideComments.set($event)" [disabled]="!supervisorAuthenticateSuccess()" [ngClass]="{'required-field': drawRedBorder()}"></textarea>
                             <tip-attachment-bar #skillLevelResultAttachment
                                 class="dropdown"
                                 [lang]="lang()"
@@ -476,7 +476,7 @@
                 </div>
                 <div class="modal-footer">
                     <button id='shopFloorExecutionButton21' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (mousedown)="cancelClickedFromSkillLevelWarnModal()">{{lang().CANCEL}}</button>
-                    <button id='shopFloorExecutionButton22' type="button" class="btn btn-sm btn-primary" [disabled]="!supervisorAuthenticateSuccess" (click)="performOverride()">{{lang().OK}}</button>
+                    <button id='shopFloorExecutionButton22' type="button" class="btn btn-sm btn-primary" [disabled]="!supervisorAuthenticateSuccess()" (click)="performOverride()">{{lang().OK}}</button>
                 </div>
             </div>
         </div>
@@ -493,7 +493,7 @@
                     <h5 class="modal-title">{{lang().DATA_SEGMENT_OVERRIDE_MODAL}}</h5>
                 </div>
                 <div class="modal-body">
-                    @if (errorMessageShow) {
+                    @if (errorMessageShow()) {
                         <div style="color: red"><span>{{ getVariMessage(authenticateWarningMessage) }}</span></div>
                     }
                     <div class="row margin-btn-rows">
@@ -501,14 +501,14 @@
                             <label >{{ lang().LOGIN_ID }}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="text" id="loginIdInput" [(ngModel)]="supervisorLoginId" class="form-control" name="none" autocomplete="off" (focus)="helpModalListener(lang().LOGIN_ID, 'Login_ID', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:6')">
+                            <input type="text" id="loginIdInput" [ngModel]="supervisorLoginId()" (ngModelChange)="supervisorLoginId.set($event)" class="form-control" name="none" autocomplete="off" (focus)="helpModalListener(lang().LOGIN_ID, 'Login_ID', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:6')">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(supervisorLoginId(), lang().LOGIN_ID, 'ASSIGNTO')"><i class="glyphicon glyphicon-info-sign"></i></span>
                         </div>
                         <div class="col-sm-2">
                             <label >{{ lang().PASSWORD }}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="password" id="passwordInput" name="none" [(ngModel)]="supervisorPassword" class="form-control" (focus)="helpModalListener(lang().PASSWORD, 'Password', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:7')">
+                            <input type="password" id="passwordInput" name="none" [ngModel]="supervisorPassword()" (ngModelChange)="supervisorPassword.set($event)" class="form-control" (focus)="helpModalListener(lang().PASSWORD, 'Password', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:7')">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -519,7 +519,7 @@
                     <div class="row margin-btn-rows">
                         <div class="slimAttachmentBar col-md-12 col-sm-12" id="overrideCommentsArea" >
                             <label class="wrap-lablel" style="width:80px;" attr.title="{{lang().OVERRIDE_COMMENTS}}">{{lang().OVERRIDE_COMMENTS}}</label><span class="required">*</span>
-                            <textarea  class="form-control" rows="6" name="none" [(ngModel)]="overrideComments" [disabled]="!supervisorAuthenticateSuccess"  [ngClass]="{'required-field': drawRedBorder}"></textarea>
+                            <textarea  class="form-control" rows="6" name="none" [(ngModel)]="overrideComments" [disabled]="!supervisorAuthenticateSuccess()"  [ngClass]="{'required-field': drawRedBorder()}"></textarea>
                             <tip-attachment-bar #dataSegmentResultAttachment
                                 class="dropdown"
                                 [lang]="lang()"
@@ -531,7 +531,7 @@
                 </div>
                 <div class="modal-footer">
                     <button id='shopFloorExecutionButton23' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (mousedown)="cancelDataSegmentOverride()">{{lang().CANCEL}}</button>
-                    <button id='shopFloorExecutionButton24' type="button" class="btn btn-sm btn-primary" [disabled]="!supervisorAuthenticateSuccess" (click)="performDataSegmentOverride()">{{lang().OK}}</button>
+                    <button id='shopFloorExecutionButton24' type="button" class="btn btn-sm btn-primary" [disabled]="!supervisorAuthenticateSuccess()" (click)="performDataSegmentOverride()">{{lang().OK}}</button>
                 </div>
             </div>
         </div>
@@ -554,14 +554,14 @@
                             <tip-grid #serialNumberGrid
                                 [gridContainer]="serialNumbersGridContainer"
                                 [gridConfig]="serialNumbersGridConfig"
-                                [results]="serialNumbersGridData"
+                                [results]="serialNumbersGridData()"
                                 [stateGenericName]="serialNumberGridGenericName"
                                 [gridHelper]="serialNumberGridHelper"
                                 [lang]="lang()">
                             </tip-grid>
                         </div>
                     </div>
-                    @if (hasDestroyedSerial) {
+                    @if (hasDestroyedSerial()) {
                         <div class="margin-btn-rows red-color">
                             <label>{{lang().RED_DENOTES_SCRAP_DESTROYED_SERIAL}}</label>
                         </div>
@@ -723,8 +723,8 @@
                 </div>
                 <div class="modal-body">
                     <ul class="nav nav-tabs" role="tablist">
-                        @if (enableCustomDataCapture) {
-                            <li id="customElementsTab" role="presentation" class="shopDataTabLink tablinks" (click)="dataCollectionClicked($event)" [ngClass]="{'disabled': isOperationNotesEdited}">
+                        @if (enableCustomDataCapture()) {
+                            <li id="customElementsTab" role="presentation" class="shopDataTabLink tablinks" (click)="dataCollectionClicked($event)" [ngClass]="{'disabled': isOperationNotesEdited()}">
                                 <a id="mtffresult" attr.title="{{lang().DATA_COLLECTION}}" class="inner_tab wrap-lablel " aria-controls="">
                                     {{lang().DATA_COLLECTION}}
                                 </a>
@@ -742,7 +742,7 @@
                         </li>
                     </ul>
                     <div id="customElements" class="shopDataTabContent tabcontent" style="display: none;">
-                        @if (!enableCustomDataCapture) {
+                        @if (!enableCustomDataCapture()) {
                             <div class="col-xs-12 col-sm-12 col-md-12">
                                 {{lang().CUSTOM_ELEMENTS_NOT_FOUND}}
                             </div>
@@ -779,7 +779,7 @@
                         @if (domain.currentSelectedBatch) {
                             <div class = "row" [hidden]="domain.shopDataOpenedFromGroupManagement">
                                 <div class="col-md-2">
-                                    <button id='shopFloorExecutionButton42' class="btn btn-md btn-sm btn-primary" [hidden]="!domain.workOrderSerializable" [disabled]="disableSelectSerialButton() || isCustomElementEdited" (click)="selectSerialClicked()"> {{ lang().SELECT_SERIAL_NUMBERS }}</button>
+                                    <button id='shopFloorExecutionButton42' class="btn btn-md btn-sm btn-primary" [hidden]="!domain.workOrderSerializable" [disabled]="disableSelectSerialButton() || isCustomElementEdited()" (click)="selectSerialClicked()"> {{ lang().SELECT_SERIAL_NUMBERS }}</button>
                                 </div>
                             <div class="col-md-2">
                                 <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().STEP_QUANTITY}}" >{{lang().STEP_QUANTITY}}</label>
@@ -797,7 +797,7 @@
                                 <div class = "row">
                                     <div class="col-sm-11" style="margin-left: 0;margin-right: -18px">
                                         <label class="ng-binding wrap-lablel"> <strong>{{lang().VIEW_SERIAL_NUMBER}} </strong> </label>
-                                        <input id='shopFloorExecution12' type="text" name="none" [(ngModel)]="viewSerialValue" [disabled]="!domain.workOrderSerializable || domain.sfeViewOnly"
+                                        <input id='shopFloorExecution12' type="text" name="none" [ngModel]="viewSerialValue()" (ngModelChange)="viewSerialValue.set($event)" [disabled]="!domain.workOrderSerializable || domain.sfeViewOnly"
                                             class="form-control"
                                             capitalize = "true">
                                     </div>
@@ -834,9 +834,9 @@
                         </div>
                         <label class="wrap-lablel" style="font-size: large;" attr.title="{{lang().OPERATION_LEVEL_DATA}}">{{lang().OPERATION_LEVEL_DATA}}</label>
                         <hr style="margin-top: 0px;"/>
-                        @if (enableCustomDataCapture) {
+                        @if (enableCustomDataCapture()) {
                             <div class="col-xs-12 col-sm-12 col-md-12">
-                            @for (element of customDataCaptureView; track element.id) {
+                            @for (element of customDataCaptureView(); track element.id) {
                                 <div class="form-group {{element.width}}" [ngClass]="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.elementType != 'customDataCalculation', 'col-xs-12 col-sm-12 col-md-12' : element.elementType === 'customDataCalculation'}">
                                     <!--Making data segments readonly based on selected batch-->
                                     <a [hidden]="true">{{setElementReadOnly(element)}}</a>
@@ -902,9 +902,9 @@
                                                 @if (element.elementType === 'timeControlled') {
                                                     <div class="row" style="margin-bottom: 10px;">
                                             <div class="col-sm-6" style="padding-left: 0px">
-                                                <input id='shopFloorExecution15' type="text" name="none" [(ngModel)]="customElementData[element.id+'oven']"
+                                                <input id='shopFloorExecution15' type="text" name="none" [ngModel]="customElementData()[element.id+'oven']"
                                                     class="form-control col-md-6"
-                                                    (ngModelChange)="customeElementDataUpdated()"
+                                                    (ngModelChange)="customElementData()[element.id+'oven'] = $event; customeElementDataUpdated()"
                                                     [disabled]="element.ovenAutoclaveNeeded != 'T'"  name="none" autocomplete="off" (click)="element.ngClickEvent()"/>
                                             </div>
                                             <div class="col-sm-6">
@@ -1041,19 +1041,20 @@
                                                                 type="datetime"
                                                                 max="2999-12-31 11:59 PM"
                                                                 min="1753-01-01 12:00 AM"
-                                                                [(value)]="customElementData[element.id]"
+                                                                [value]="customElementData()[element.id]"
+                                                                (valueChange)="customElementData()[element.id] = $event"
                                                                 className="col-sm-12"
                                                                 [readOnly]="!element.dateTimeRow?.completionDate || element.isReadOnly"
                                                                 (onFocusIn)="helpModalListener(lang().END_TIME, 'End_Time', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:16')">
                                                             </tip-date-field>
                                                         </div>
                                                         <div class="col-sm-1">
-                                                            @if (!customElementData[element.id]) {
+                                                            @if (!customElementData()[element.id]) {
                                                                 <button id='shopFloorExecutionButton57' class="btn btn-default btn-sm" [disabled]="isTimeLapseEndTimeStampDisabled() || !element.dateTimeRow?.completionDate" (click)="element.startStampClickEvent($event, element)">
                                                                     {{lang().STAMP}}
                                                                 </button>
                                                             }
-                                                            @if (customElementData[element.id]) {
+                                                            @if (customElementData()[element.id]) {
                                                                 <button id='shopFloorExecutionButton58' class="btn btn-default btn-sm" [disabled]="isTimeLapseEndTimeStampDisabled()" (click)="element.startStampClickEvent($event, element)">
                                                                     {{lang().UN_STAMP}}
                                                                 </button>
@@ -1085,29 +1086,29 @@
                             </div>
                         }
 
-                        @if (enableCustomDataCapture && pieceLevelElementsGridData  && pieceLevelDataCaptureView && pieceLevelDataCaptureView.length > 0) {
+                        @if (enableCustomDataCapture() && pieceLevelElementsGridData() && pieceLevelElementsGridData().length > 0 && pieceLevelDataCaptureView() && pieceLevelDataCaptureView().length > 0) {
                             <div>
                                 <label class="wrap-lablel" style="font-size: large;" attr.title="{{lang().PIECE_LEVEL_DATA}}">{{lang().PIECE_LEVEL_DATA}}</label>
                             <hr style="margin-top: 0px;"/>
                             <div  style="display:inline-block; margin-left:10px">
-                                <input id='shopFloorExecution21' type="checkbox" [disabled]="showPieceDataHistory || isCustomElementEdited || domain.isBatchRecordEdited" name="none" [(ngModel)]="showActiveCustomElementValue"  (ngModelChange)="getSavedPieceLevelData()"/>
+                                <input id='shopFloorExecution21' type="checkbox" [disabled]="showPieceDataHistory() || isCustomElementEdited() || domain.isBatchRecordEdited" name="none" [ngModel]="showActiveCustomElementValue()"  (ngModelChange)="showActiveCustomElementValue.set($event); getSavedPieceLevelData()"/>
                                 <label>{{lang().ACTIVE}}</label>
-                                <button id='shopFloorExecutionButton59' class="btn btn-md btn-sm btn-primary" [hidden]="showPieceDataHistory" [disabled]="!showActiveCustomElementValue || isCustomElementEdited || domain.isBatchRecordEdited"  (click)="showPieceLevelDataHistory()">{{ lang().SHOW_HISTORY }}</button>
-                                <button id='shopFloorExecutionButton60' class="btn btn-md btn-sm btn-primary" [hidden]="!showPieceDataHistory" (click)="showCurrentPieceLevelData()">{{ lang().SHOW_CURRENT }}</button>
+                                <button id='shopFloorExecutionButton59' class="btn btn-md btn-sm btn-primary" [hidden]="showPieceDataHistory()" [disabled]="!showActiveCustomElementValue() || isCustomElementEdited() || domain.isBatchRecordEdited"  (click)="showPieceLevelDataHistory()">{{ lang().SHOW_HISTORY }}</button>
+                                <button id='shopFloorExecutionButton60' class="btn btn-md btn-sm btn-primary" [hidden]="!showPieceDataHistory()" (click)="showCurrentPieceLevelData()">{{ lang().SHOW_CURRENT }}</button>
                             </div>
                             <div class="pull-right" style="display:inline-block; margin-left:10px">
                                 @if (domain.currentOperationInfo?.operation?.allowEditPieceLevelData == 'T' && pieceLevelElementsGridCanEdit()) {
-                                    <button id='shopFloorExecutionButton61' class="btn" title="New" [disabled]="domain.sfeViewOnly || domain.readonlyOpSteps || domain.readonlyGroupOpStep  || showPieceDataHistory || !showActiveCustomElementValue || pieceLevelElementsGridData.length == 0" (click)="addNewPieceData()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                                    <button id='shopFloorExecutionButton61' class="btn" title="New" [disabled]="domain.sfeViewOnly || domain.readonlyOpSteps || domain.readonlyGroupOpStep  || showPieceDataHistory() || !showActiveCustomElementValue() || pieceLevelElementsGridData().length == 0" (click)="addNewPieceData()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                                 }
                                 @if (domain.currentOperationInfo?.operation?.allowEditPieceLevelData == 'T' && pieceLevelElementsGridCanEdit()) {
-                                    <button id='shopFloorExecutionButton62' class="btn" title= "delete" [disabled]="isCustomElementEdited || domain.isBatchRecordEdited || domain.sfeViewOnly || domain.readonlyOpSteps || domain.readonlyGroupOpStep || showPieceDataHistory || !showActiveCustomElementValue || disableDeletePieceRow" (click)="openDeletePieceDataModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                                    <button id='shopFloorExecutionButton62' class="btn" title= "delete" [disabled]="isCustomElementEdited() || domain.isBatchRecordEdited || domain.sfeViewOnly || domain.readonlyOpSteps || domain.readonlyGroupOpStep || showPieceDataHistory() || !showActiveCustomElementValue() || disableDeletePieceRow()" (click)="openDeletePieceDataModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                                 }
                             </div>
                             <div class="col-xs-12 col-sm-12 col-md-12">
                                 <tip-grid #pieceLevelDataCaptureGrid
                                     [gridContainer]="pieceLevelDataCaptureGridContainer"
                                     [gridConfig]="pieceLevelElementsGridConfig"
-                                    [results]="pieceLevelElementsGridData"
+                                    [results]="pieceLevelElementsGridData()"
                                     [stateGenericName]="pieceLevelElementsConfigGenericName"
                                     [gridHelper]="pieceLevelDataCaptureGridHelper"
                                     [lang]="lang()">
@@ -1118,8 +1119,8 @@
                     <div id="operationNotes" class="shopDataTabContent tabcontent" style="display: block;">
                         <div class="col-xs-12 col-sm-12 col-md-12">
                             <div class="pull-right" style='display:inline-block; margin-left:10px'>
-                                <button id='shopFloorExecutionButton63' class="btn btn-md btn-sm btn-default" title="save" (click)="saveOperationData()" [disabled]="domain.sfeViewOnly || !isOperationNotesEdited"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                                <button id='shopFloorExecutionButton64' class="btn btn-md btn-sm btn-default" title="cancel" (click)="cancelOperationData()" [disabled]="domain.sfeViewOnly || !isOperationNotesEdited"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                                <button id='shopFloorExecutionButton63' class="btn btn-md btn-sm btn-default" title="save" (click)="saveOperationData()" [disabled]="domain.sfeViewOnly || !isOperationNotesEdited()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                <button id='shopFloorExecutionButton64' class="btn btn-md btn-sm btn-default" title="cancel" (click)="cancelOperationData()" [disabled]="domain.sfeViewOnly || !isOperationNotesEdited()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                             </div>
                         </div>
                         <br/>
@@ -1143,7 +1144,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-offset-8 col-md-4">
-                                <button id='shopFloorExecutionButton65' type="button" class="btn btn-sm btn-primary pull-right" (click)="okShopDataCollection()" data-dismiss="modal" [disabled]="isOperationNotesEdited">{{lang().OK}}</button>
+                                <button id='shopFloorExecutionButton65' type="button" class="btn btn-sm btn-primary pull-right" (click)="okShopDataCollection()" data-dismiss="modal" [disabled]="isOperationNotesEdited()">{{lang().OK}}</button>
                             </div>
                         </div>
                     </div>
@@ -1475,7 +1476,7 @@
                             <tip-grid #promptInvItemNumberGrid
                                 [gridContainer]="promptInvItemNumberGridContainer"
                                 [gridConfig]="invItemNumberMultipleSelectGridConfig"
-                                [results]="promptInvItemNumberGridData"
+                                [results]="promptInvItemNumberGridData()"
                                 [stateGenericName]="promptInvItemNumberGridGenericName"
                                 [gridHelper]="promptInvItemNumberGridHelper"
                                 [lang]="lang()">
@@ -1509,7 +1510,7 @@
                             <input type="text" class="form-control " style="width: 250px" id="serialWorkOrder" [ngModel]="woNumber()" readonly capitalize="true" name="serialWorkOrder" autocomplete="off" (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:18')">
                         </div>
                     </div>
-                    @if (isFromPartialBatchComplete) {
+                    @if (isFromPartialBatchComplete()) {
                         <div class="row">
                             <div class="col-xs-6">
                                 <label for="serialBatchNumber" >{{lang().BATCH_NUMBER}}</label>
@@ -1529,22 +1530,22 @@
                             </select>
                         </div>
                         <div class="col-sm-2 text-center" style="margin-top: 100px">
-                            @if (!isFromPartialBatchComplete) {
+                            @if (!isFromPartialBatchComplete()) {
                                 <div>
                                     <button id='shopFloorExecutionButton86' style="width:30px" class="btn btn-md btn-sm btn-default" [disabled]="disableSelectSerialOp()" (click)="snCompletionLeft()"> <i class="fa fa-angle-left"></i></button>
                                 </div>
                             }
-                            @if (!isFromPartialBatchComplete) {
+                            @if (!isFromPartialBatchComplete()) {
                                 <div>
                                     <button id='shopFloorExecutionButton87' style="width:30px" class="btn btn-md btn-sm btn-default" [disabled]="disableSelectSerialOp()" (click)="snCompletionLeftAll()"> <i class="fa fa-angle-double-left"></i></button>
                                 </div>
                             }
-                            @if (!isFromPartialBatchComplete) {
+                            @if (!isFromPartialBatchComplete()) {
                                 <div>
                                     <button id='shopFloorExecutionButton88' style="width:30px" class="btn btn-md btn-sm btn-default" [disabled]="disableSelectSerialOp()" (click)="snCompletionRight()"> <i class="fa fa-angle-right"></i></button>
                                 </div>
                             }
-                            @if (!isFromPartialBatchComplete) {
+                            @if (!isFromPartialBatchComplete()) {
                                 <div>
                                     <button id='shopFloorExecutionButton89' style="width:30px" class="btn btn-md btn-sm btn-default" [disabled]="disableSelectSerialOp()" (click)="snCompletionRightAll()"> <i class="fa fa-angle-double-right"></i></button>
                                 </div>
@@ -1562,14 +1563,14 @@
 
                         </div>
                     </div>
-                    @if (!isFromPartialBatchComplete) {
+                    @if (!isFromPartialBatchComplete()) {
                         <div class="row">
                             <div style="padding-top:10px">
                                 <input id="inputAssignedSerial" (keydown.enter)="inputSerial()" (keydown.tab)="inputSerial()" style="margin-left:auto;margin-right:auto ;display:block;width:40%" class="form-control input-sm" type="text"  name="inputAssignedSerial" autocomplete="off"/>
                             </div>
                         </div>
                     }
-                    @if (hasDestroyedSerial && isObjectNullOrEmpty(domain.failedPreReleaseMaterialSerialNumbers) && isObjectNullOrEmpty(domain.failedOpSerialNumbers) && isObjectNullOrEmpty(domain.openNcSerialNumbers)) {
+                    @if (hasDestroyedSerial() && isObjectNullOrEmpty(domain.failedPreReleaseMaterialSerialNumbers) && isObjectNullOrEmpty(domain.failedOpSerialNumbers) && isObjectNullOrEmpty(domain.openNcSerialNumbers)) {
                         <div class="red-color">
                             <label>{{lang().RED_DENOTES_SCRAP_DESTROYED_SERIAL}}</label>
                         </div>
@@ -1577,9 +1578,9 @@
                 </div>
                 <div class="modal-footer">
                     <button id='shopFloorExecutionButton90' type="button" class="btn btn-sm btn-default" data-dismiss="modal"
-                        (click)="!isFromPartialBatchComplete && serialNumberCompletionModalClickCancel()">{{lang().CANCEL}}</button>
+                        (click)="!isFromPartialBatchComplete() && serialNumberCompletionModalClickCancel()">{{lang().CANCEL}}</button>
                     <button id='shopFloorExecutionButton91' type="button" [disabled]="!domain.assignedSerialNumbers || domain.assignedSerialNumbers.length < 1"
-                        class="btn btn-sm btn-primary" data-dismiss="modal" (click)="!isFromPartialBatchComplete && callAllocateSerialNumbers()">{{lang().OK}}</button>
+                        class="btn btn-sm btn-primary" data-dismiss="modal" (click)="!isFromPartialBatchComplete() && callAllocateSerialNumbers()">{{lang().OK}}</button>
                 </div>
             </div>
         </div>
@@ -2312,7 +2313,7 @@
                             <label>{{lang().OVEN_AUTOCLAVE}}</label>
                         </div>
                         <div class="col-md-6" style="padding-left: 0px">
-                            <input id='shopFloorExecution50' type="text" name="none" [(ngModel)]="ovenAutoclaveModalInput" class="form-control col-md-6"
+                            <input id='shopFloorExecution50' type="text" name="none" [ngModel]="ovenAutoclaveModalInput()" (ngModelChange)="ovenAutoclaveModalInput.set($event)" class="form-control col-md-6"
                              name="none" autocomplete="off" />
                         </div>
                     </div>
@@ -2566,7 +2567,7 @@
                         <div class="col-sm-2 pull-right">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().BATCH_NUMBER}}">{{lang().BATCH_NUMBER}}</label>
                             <input type="text" id="label" class="form-control"
-                                [value]="(timeLapseCommencementGridData && timeLapseCommencementGridData.length > 0) ? timeLapseCommencementGridData[0].batchNumber : ''" readonly>
+                                [value]="(timeLapseCommencementGridData() && timeLapseCommencementGridData().length > 0) ? timeLapseCommencementGridData()[0].batchNumber : ''" readonly>
                         </div>
                     </div>
                     <div class="row">
@@ -2577,7 +2578,7 @@
                             <tip-grid #sfeTimeLapseCommencementGrid
                                 [gridContainer]="sfeTimeLapseCommencementGridContainer"
                                 [gridConfig]="timeLapseCommencementGridConfig"
-                                [results]="timeLapseCommencementGridData"
+                                [results]="timeLapseCommencementGridData()"
                                 [stateGenericName]="sfeTimeLapseCommencementGridGenericName"
                                 [gridHelper]="sfeTimeLapseCommencementGridHelper"
                                 [lang]="lang()">
@@ -2677,7 +2678,7 @@
                             <tip-grid #timeLapseCompletionGrid
                                 [gridContainer]="sfeTimeLapseCompletionGridContainer"
                                 [gridConfig]="timeLapseCompletionGridConfig"
-                                [results]="timeLapseCompletionGridData"
+                                [results]="timeLapseCompletionGridData()"
                                 [stateGenericName]="timeLpaseCompletionGridGenericName"
                                 [gridHelper]="timeLapseCompletionGridHelper"
                                 [lang]="lang()">
@@ -2700,7 +2701,7 @@
                 <div class="modal-header">
                     <h5 class="modal-title">{{lang().TRANSACT_MATERIAL}}</h5>
                     <button id='shopFloorExecutionButton163' type="button" class="btn btn-sm btn-primary pull-right" (click)="transactMaterialModalClickCancel()">{{lang().CANCEL}}</button>
-                    <button id='shopFloorExecutionButton164' type="button" class="btn btn-sm btn-primary pull-right" [disabled]="!lowerLevelTransactMaterialRowsSelected && suppressingMatAllocForInventory() != true" (click)="checkAllocationPrompt()">{{lang().TRANSACT}}</button>
+                    <button id='shopFloorExecutionButton164' type="button" class="btn btn-sm btn-primary pull-right" [disabled]="!lowerLevelTransactMaterialRowsSelected() && suppressingMatAllocForInventory() != true" (click)="checkAllocationPrompt()">{{lang().TRANSACT}}</button>
                 </div>
                 <div class="modal-body">
                     <div class="margin-btn-rows">
@@ -2726,7 +2727,7 @@
                                     <label >{{lang().TRANSACTION_TYPE}}</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    <select id='shopFloorExecutionDropdown3' [(ngModel)]="lowerLevelTransactionType" (ngModelChange)="transactionTypeDropDownChange()">
+                                    <select id='shopFloorExecutionDropdown3' [ngModel]="lowerLevelTransactionType()" (ngModelChange)="lowerLevelTransactionType.set($event); transactionTypeDropDownChange()">
                                         @for (allocationStatus of getOrderedLowerLevelTransactionTypeList(); track allocationStatus.allocStatus) {
                                             <option [value]="allocationStatus.allocStatus" style="text-transform:uppercase">{{allocationStatus.allocStatus}}</option>
                                         }
@@ -2786,7 +2787,7 @@
                                     <label>{{lang().QTY_PER_ASSEMBLY}}</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='shopFloorExecution57' type="number" class="form-control no-spin" [value]="llQuantity" readonly/>
+                                    <input id='shopFloorExecution57' type="number" class="form-control no-spin" [value]="llQuantity()" readonly/>
                                 </div>
                             </div>
                             <div class="row" style="margin-top:5px;">
@@ -2799,10 +2800,10 @@
                             </div>
                             <div class="row" style="margin-top:5px;">
                                 <div class="col-sm-6 text-right">
-                                    <label [hidden]="hideAvailableQuantity">{{lang().TOTAL_QTY_AVAILABLE}}</label>
+                                    <label [hidden]="hideAvailableQuantity()">{{lang().TOTAL_QTY_AVAILABLE}}</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='shopFloorExecution56' type="number" class="form-control no-spin" [hidden]="hideAvailableQuantity" [value]="removeTrailingZeros(currentLowerRecord()?.availableQuantity)" readonly/>
+                                    <input id='shopFloorExecution56' type="number" class="form-control no-spin" [hidden]="hideAvailableQuantity()" [value]="removeTrailingZeros(currentLowerRecord()?.availableQuantity)" readonly/>
                                 </div>
                             </div>
                         </div>
@@ -2855,7 +2856,7 @@
                                 <tip-grid #sfeTransactMaterialGrid
                                     [gridContainer]="sfeTransactMaterialGridContainer"
                                     [gridConfig]="lowerLevelTransactMaterialGridConfig"
-                                    [results]="lowerLevelTransactMaterialGridData"
+                                    [results]="lowerLevelTransactMaterialGridData()"
                                     [stateGenericName]="sfeTransactMaterialGridGenericName"
                                     [gridHelper]="sfeTransactMaterialGridHelper"
                                     [lang]="lang()">
@@ -2882,7 +2883,7 @@
                     <div class="row">
                         <div class="col-md-12" style="white-space:pre-line;">
                             <label>{{lang().REASON_CODE}}</label>
-                            <select id='shopFloorExecutionDropdown4' [(ngModel)]="selectedReasonCode" class="form-control">
+                            <select id='shopFloorExecutionDropdown4' [ngModel]="selectedReasonCode()" (ngModelChange)="selectedReasonCode.set($event)" class="form-control">
                                 @for (temp of reasonCodeList(); track temp.reasonCode) {
                                     <option [value]="temp.reasonCode">{{temp.reasonCode}}</option>
                                 }
@@ -3045,7 +3046,7 @@
 
                     <div class="row">
                         <div class="col-md-12">
-                            <input id="selectedTransactMaterialSerialNumber" type="text" class="form-control" maxlength="50" (ngModelChange)="selectedSerialNumberChanged()" name="none" [(ngModel)]="selectedSerialNumber" capitalize="true" autocomplete="off" [ngClass]="{'required-field': userData.businessUnitObj.materialTransaction == 'T' && userData.businessUnitObj.gBusinessUnitExt &&  userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P'}">
+                            <input id="selectedTransactMaterialSerialNumber" type="text" class="form-control" maxlength="50" [ngModel]="selectedSerialNumber()" (ngModelChange)="selectedSerialNumber.set($event); selectedSerialNumberChanged()" capitalize="true" autocomplete="off" [ngClass]="{'required-field': userData.businessUnitObj.materialTransaction == 'T' && userData.businessUnitObj.gBusinessUnitExt &&  userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P'}">
                         </div>
                     </div>
                 </div>
@@ -3294,7 +3295,7 @@
                 <div class="modal-body">
                     <div>
                         <label class="wrap-lablel">{{ lang().TEST_NAME }}</label>
-                        <input id='shopFloorExecution66' type="text" name="none" [(ngModel)]="testName" class="form-control"/>
+                        <input id='shopFloorExecution66' type="text" name="none" [ngModel]="testName()" (ngModelChange)="testName.set($event)" class="form-control"/>
                     </div>
                     <label>{{ lang().RETRIEVAL_METHOD }}</label>
                     <div class="tipitem margin-betn-divs">
@@ -3311,12 +3312,12 @@
                     </div>
                     <div>
                         <label class="wrap-lablel">{{ lang().DEVICE_ID }}</label>
-                        <input id='shopFloorExecution69' id ="deviceId" type="text" name="none" [(ngModel)]="deviceId" [disabled]="" class="form-control"/>
+                        <input id='shopFloorExecution69' id ="deviceId" type="text" name="none" [ngModel]="deviceId()" (ngModelChange)="deviceId.set($event)" [disabled]="" class="form-control"/>
                     </div>
                     @if (currentMachineElement?.elementType == 'customDataCalculation') {
                         <div>
                             <label class="wrap-lablel">{{ lang().VARIABLE_ACTUAL }}</label>
-                            <input id='shopFloorExecution70' id ="machineVariableActual" type="number" [value]="machineVariableActual" class="form-control" readonly/>
+                            <input id='shopFloorExecution70' id ="machineVariableActual" type="number" [value]="machineVariableActual()" class="form-control" readonly/>
                         </div>
                     }
                     @if (currentMachineElement?.elementType == 'customDataCalculation') {
@@ -3325,7 +3326,7 @@
                             </div>
                             <div class="col-md-4 text-center" style="margin-top: 10px;">
                                 <button id='shopFloorExecutionButton178' type="button" class="btn btn-primary center-block" attr.title="{{lang().OBTAIN}}" (click)="initiateMachineFunctionForCustomElement(currentMachineElement)"
-                                [disabled]="(deviceId == null || deviceId.length == 0)"><div class="fixed-length" style="width: 60px;">{{ lang().OBTAIN }}</div></button>
+                                [disabled]="(deviceId() == null || deviceId().length == 0)"><div class="fixed-length" style="width: 60px;">{{ lang().OBTAIN }}</div></button>
                             </div>
                             <div class="col-md-4">
                             </div>
@@ -3338,7 +3339,7 @@
                         </div>
                         <div class="col-md-2">
                             <button id='shopFloorExecutionButton179' type="button" class="btn btn-primary center-block" attr.title="{{lang().OK }}" (click) = "machineDataPromptClickOk(currentMachineElement)"
-                            [disabled]="disableMachineDataPromptOk(deviceId)"><div class="fixed-length" style="width: 60px;">{{ lang().OK }}</div></button>
+                            [disabled]="disableMachineDataPromptOk(deviceId())"><div class="fixed-length" style="width: 60px;">{{ lang().OK }}</div></button>
                         </div>
                         <div class="col-md-2"></div>
                         <div class="col-md-2">
@@ -3366,11 +3367,11 @@
                     <div class="row">
                         <div class="col-sm-5 form-group has-feedback">
                             <label for="txtToolNumber" >{{lang().TOOL_NUMBER}}</label>
-                            <input type="text" id="txtToolNumber" name="none" [(ngModel)]="toolNumEntry.toolNum" class="form-control" [readOnly]="toolNumEntry.toolBeingValidated || recordIsViewOnly" capitalize="true" name="txtToolNumber" autocomplete="off" (focus)="helpModalListener(lang().TOOL_NUMBER, 'Tool_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:41')"/>
-                            <span (click)="!recordIsViewOnly && openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <input type="text" id="txtToolNumber" name="none" [(ngModel)]="toolNumEntry.toolNum" class="form-control" [readOnly]="toolNumEntry.toolBeingValidated || recordIsViewOnly()" capitalize="true" name="txtToolNumber" autocomplete="off" (focus)="helpModalListener(lang().TOOL_NUMBER, 'Tool_Number', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:41')"/>
+                            <span (click)="!recordIsViewOnly() && openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-sm-2" style="margin-top:24px;">
-                            <button id='shopFloorExecutionButton181' type="button" class="btn btn-primary" (click)="addTool()" [disabled]="recordIsViewOnly || domain.sfeViewOnly">Add</button>
+                            <button id='shopFloorExecutionButton181' type="button" class="btn btn-primary" (click)="addTool()" [disabled]="recordIsViewOnly() || domain.sfeViewOnly">Add</button>
                         </div>
                         <div class="col-sm-5" style="margin-top: 30px;">
                             <label>{{lang().MINIMUM_NUMBER_OF_TOOL_REQUIRED}}: </label> {{domain.currentOperationInfo?.operation?.reqToolUsage == 'F' ? '0' : domain.currentOperationInfo?.operation?.minToolsRequired}}
@@ -3381,7 +3382,7 @@
                             <tip-grid #shopToolGrid
                                 [gridContainer]="shopToolsGridContainer"
                                 [gridConfig]="shopToolsGridConfig"
-                                [results]="shopToolsGridData"
+                                [results]="shopToolsGridData()"
                                 [stateGenericName]="shopToolGridGenericName"
                                 [gridHelper]="shopToolGridHelper"
                                 [lang]="lang()">
@@ -3392,7 +3393,7 @@
                             <tip-grid #sfeRequiredToolListingGrid
                                 [gridContainer]="sfeRequiredToolListingGridContainer"
                                 [gridConfig]="sfeRequiredToolListingGridConfiguration"
-                                [results]="reqToolListingData"
+                                [results]="reqToolListingData()"
                                 [stateGenericName]="sfeRequiredToolListingGridGenericName"
                                 [gridHelper]="sfeRequiredToolListingGridHelper"
                                 [lang]="lang()">
@@ -3401,7 +3402,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button id='shopFloorExecutionButton182' type="button" class="btn btn-sm btn-primary" (click)="deleteTool()" [disabled]="recordIsViewOnly || domain.sfeViewOnly">{{lang().DELETE_SELECTED_TOOLS}}</button>
+                    <button id='shopFloorExecutionButton182' type="button" class="btn btn-sm btn-primary" (click)="deleteTool()" [disabled]="recordIsViewOnly() || domain.sfeViewOnly">{{lang().DELETE_SELECTED_TOOLS}}</button>
                     <button id='shopFloorExecutionButton183' type="button" class="btn btn-sm btn-primary" (click)="assetUsageModalClickOk()">{{lang().OK}}</button>
                 </div>
             </div>
@@ -3513,12 +3514,12 @@
                                 </button>
                                 <button id='shopFloorExecutionButton191' class="btn btn-md btn-sm btn-default btn-inline" title="save"
                                     (click)="saveRecordTraceabilityGridChanges()"
-                                    [disabled]="domain.sfeViewOnly || !isTcLowerUpdated || !doesUserHaveSkill()">
+                                    [disabled]="domain.sfeViewOnly || !isTcLowerUpdated() || !doesUserHaveSkill()">
                                     <i class="glyphicon glyphicon-ok noMargin"></i>
                                 </button>
                                 <button id='shopFloorExecutionButton192' class="btn btn-md btn-sm btn-default btn-inline" title="cancel"
                                     (mousedown)="cancelRecordTraceability()"
-                                    [disabled]="domain.sfeViewOnly || !isTcLowerUpdated || !doesUserHaveSkill()">
+                                    [disabled]="domain.sfeViewOnly || !isTcLowerUpdated() || !doesUserHaveSkill()">
                                     <i class="glyphicon glyphicon-remove noMargin"></i>
                                 </button>
                             </div>
@@ -3552,7 +3553,7 @@
                                     <label class="wrap-lablel" style="width:95px" >{{lang().LOWER_LEVEL_COMMENTS}}</label>
                                     <label (click)="openZoomMemoFindForm(lowerLevelCommentsTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                                 </span>
-                                <textarea id="lowerLevelComments" class="form-control" rows="4" name="none" [(ngModel)]="lowerLevelComments" (ngModelChange)="updateLowerLevelCommentsText()" [readOnly]="configurationComplete || recordIsViewOnly" (focus)="helpModalListener(lang().LOWER_LEVEL_COMMENTS, 'Comments_Global', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:43')"></textarea>
+                                <textarea id="lowerLevelComments" class="form-control" rows="4" name="none" [(ngModel)]="lowerLevelComments" (ngModelChange)="updateLowerLevelCommentsText()" [readOnly]="configurationComplete || recordIsViewOnly()" (focus)="helpModalListener(lang().LOWER_LEVEL_COMMENTS, 'Comments_Global', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:43')"></textarea>
                                 <tip-attachment-bar #lowerLevelAttachment
                                     class="dropdown"
                                     [lang]="lang()"
@@ -3816,7 +3817,7 @@
                             <div id="resultInstructionsContainerGm" class="col-md-12">
                                 <!-- <div id="instructionsMemoContainer" dx-html-editor="getEditorConfigInsMemo()"></div> -->
                                 <div style="display:inline-block; margin-bottom:2px">
-                                    @if (customDataCaptureInstView && customDataCaptureInstView.length > 0) {
+                                    @if (customDataCaptureInstView() && customDataCaptureInstView().length > 0) {
                                         <div class="row">
                                             <!--TODO: need to update ng-properties according to prev implementation-->
                                             <div class="col-md-3" style="margin-top: 20px">

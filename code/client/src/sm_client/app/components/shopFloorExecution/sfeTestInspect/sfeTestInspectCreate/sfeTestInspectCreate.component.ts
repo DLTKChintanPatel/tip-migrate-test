@@ -1118,7 +1118,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         }
         // SFE Action Item validation
         this.checkSerialsForNcHoldStatusWorkflow().then(() => {
-            if (!this.ignoreActionItemValidationWhenCompleting()) {
+            if (!this.ignoreActionItemValidationWhenCompleting) {
                 let actionItem = lodash.find(this.domain.workOrderActionItemList, (record) => {
                     return record.status !== 'CLS' &&
                         record.stepOrder === this.domain.currentOperationInfo.woOperationStepRecord.stepOrder &&
@@ -1132,7 +1132,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                     } else if (this.domain.currentOperationInfo.operation.alwProcOpenActionItem == 'M') {
                         this.messageDialogBoxService.show(this.getVariMessage("ONE_OR_MORE_ACTION_ITEMS_NOT_CLOSED"), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.ignoreActionItemValidationWhenCompleting.set(true);
+                                this.ignoreActionItemValidationWhenCompleting = true;
                                 this.okButtonClick();
                             }
                         });
@@ -1140,7 +1140,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                     }
                 }
             } else {
-                this.ignoreActionItemValidationWhenCompleting.set(false);
+                this.ignoreActionItemValidationWhenCompleting = false;
             }
             this.warningMessage = null;
             if (this.isMissingCompSNPNForFailChain()) {

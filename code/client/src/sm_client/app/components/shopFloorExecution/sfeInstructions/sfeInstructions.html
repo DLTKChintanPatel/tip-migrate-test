@@ -39,18 +39,18 @@
                 </div>
                 <div class="row">
                     <div class="col-md-3">
-                        <button id='sfeInstructionsButton1' class="btn btn-md btn-sm btn-primary" [hidden]="customDataCaptureInstView == null || customDataCaptureInstView.length == 0 || !domain.workOrderSerializable" [disabled] = "disableSelectSerialButton()" (click)="selectSerialClicked()"> {{ lang().SELECT_SERIAL_NUMBERS }}</button>
+                        <button id='sfeInstructionsButton1' class="btn btn-md btn-sm btn-primary" [hidden]="customDataCaptureInstView() == null || customDataCaptureInstView().length == 0 || !domain.workOrderSerializable" [disabled] = "disableSelectSerialButton()" (click)="selectSerialClicked()"> {{ lang().SELECT_SERIAL_NUMBERS }}</button>
                     </div>
                     <div class="col-md-3">
                         <div class = "row">
                             <div class="col-sm-11" style="margin-left: 0;margin-right: -18px">
-                                <label [hidden]="customDataCaptureInstView == null || customDataCaptureInstView.length == 0 || !domain.workOrderSerializable" class="ng-binding wrap-lablel"> <strong>{{lang().VIEW_SERIAL_NUMBER}} </strong> </label>
-                                <input id='sfeInstructions1' [hidden]="customDataCaptureInstView == null || customDataCaptureInstView.length == 0 || !domain.workOrderSerializable" type="text" [(ngModel)]="viewSerialValue" [disabled]="!domain.workOrderSerializable || domain.sfeViewOnly"
+                                <label [hidden]="customDataCaptureInstView() == null || customDataCaptureInstView().length == 0 || !domain.workOrderSerializable" class="ng-binding wrap-lablel"> <strong>{{lang().VIEW_SERIAL_NUMBER}} </strong> </label>
+                                <input id='sfeInstructions1' [hidden]="customDataCaptureInstView() == null || customDataCaptureInstView().length == 0 || !domain.workOrderSerializable" type="text" [ngModel]="viewSerialValue()" (ngModelChange)="viewSerialValue.set($event)" [disabled]="!domain.workOrderSerializable || domain.sfeViewOnly"
                                     class="form-control"
                                     capitalize = "true">
                             </div>
                             <div class="col-sm-1" style="margin-left: -10px; margin-top: 20px">
-                                <button id='sfeInstructionsButton2' [hidden]="customDataCaptureInstView == null || customDataCaptureInstView.length == 0 || !domain.workOrderSerializable" class="btn btn-md btn-default " [disabled]="!domain.workOrderSerializable || domain.sfeViewOnly"  attr.title="{{lang().REFRESH_SCREEN}}" (click)="viewSerialNumber()"> <span class="fa fa-refresh"></span></button>
+                                <button id='sfeInstructionsButton2' [hidden]="customDataCaptureInstView() == null || customDataCaptureInstView().length == 0 || !domain.workOrderSerializable" class="btn btn-md btn-default " [disabled]="!domain.workOrderSerializable || domain.sfeViewOnly"  attr.title="{{lang().REFRESH_SCREEN}}" (click)="viewSerialNumber()"> <span class="fa fa-refresh"></span></button>
                             </div>
                         </div>
                     </div>
@@ -75,7 +75,7 @@
         </div>
         <div class="row">
             <!-- notes-->
-            <div [hidden]="customDataCaptureInstView == null || customDataCaptureInstView.length == 0" id="resultInstructionsContainer" class="col-md-12">
+            <div [hidden]="customDataCaptureInstView() == null || customDataCaptureInstView().length == 0" id="resultInstructionsContainer" class="col-md-12">
                 <!-- <div id="instructionsMemoContainer" dx-html-editor="getEditorConfigInsMemo()"></div> -->
                 <div style="display:inline-block; margin-bottom:2px">
                     <div class="row">
@@ -170,7 +170,7 @@
             <div class="modal-body">
                 <div>
                     <label class="wrap-lablel">{{ lang().TEST_NAME }}</label>
-                    <input id='sfeInstructions2' type="text" [(ngModel)]="testName" class="form-control"/>
+                    <input id='sfeInstructions2' type="text" [ngModel]="testName()" (ngModelChange)="testName.set($event)" class="form-control"/>
                 </div>
                 <label>{{ lang().RETRIEVAL_METHOD }}</label>
                 <div class="tipitem margin-betn-divs">
@@ -187,7 +187,7 @@
                 </div>
                 <div>
                     <label class="wrap-lablel">{{ lang().DEVICE_ID }}</label>
-                    <input id='sfeInstructions5' id ="deviceId" type="text" [(ngModel)]="deviceId" [disabled]="" class="form-control"/>
+                    <input id='sfeInstructions5' id ="deviceId" type="text" [ngModel]="deviceId()" (ngModelChange)="deviceId.set($event)" [disabled]="" class="form-control"/>
                 </div>
                 @if (currentMachineElement.elementType == 'customDataCalculation') {
                     <div>
@@ -201,7 +201,7 @@
                         </div>
                         <div class="col-md-4 text-center" style="margin-top: 10px;">
                             <button id='sfeInstructionsButton24' type="button" class="btn btn-primary center-block" attr.title="{{lang().OBTAIN}}" (click)="initiateMachineFunctionForCustomInstElement(currentMachineElement)"
-                            [disabled]="(deviceId == null || deviceId.length == 0)"><div class="fixed-length" style="width: 60px;">{{ lang().OBTAIN }}</div></button>
+                            [disabled]="(deviceId() == null || deviceId().length == 0)"><div class="fixed-length" style="width: 60px;">{{ lang().OBTAIN }}</div></button>
                         </div>
                         <div class="col-md-4">
                         </div>
@@ -214,7 +214,7 @@
                     </div>
                     <div class="col-md-2">
                         <button id='sfeInstructionsButton25' type="button" class="btn btn-primary center-block" attr.title="{{lang().OK }}" (click) = "machineDataPromptClickOk(currentMachineElement)" 
-                        [disabled] = "disableMachineDataPromptOk(deviceId)"><div class="fixed-length" style="width: 60px;">{{ lang().OK }}</div></button>
+                        [disabled] = "disableMachineDataPromptOk(deviceId())"><div class="fixed-length" style="width: 60px;">{{ lang().OK }}</div></button>
                     </div>
                     <div class="col-md-2"></div>
                     <div class="col-md-2">
