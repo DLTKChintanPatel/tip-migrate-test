@@ -63,7 +63,7 @@
                         <input type="radio" id="showNodeView" name="switchView" [(ngModel)]="showChartView" (ngModelChange)='traceableItemsOnlyChanged()' value="false">
                         <label for="showNodeView">{{lang().SHOW_NODE_VIEW}}</label>
                         <input id='tcManageIndenture1' type="checkbox" [(ngModel)]="traceableItemsOnly" (ngModelChange)="traceableItemsOnlyChanged()" [disabled]="domain.externalDomain == null && domain.accessType != 'E'"/><label>{{lang().TRACEABLE_ITEMS_ONLY}}</label>
-                        <input id='tcManageIndenture2' type="checkbox" [(ngModel)]="domain.showEventIntervalSegments" (ngModelChange)="showEventIntervalSegmentsChanged()"/><label>{{lang().SHOW_EVENT_INTERVAL_SEGMENTS}}</label>
+                        <input id='tcManageIndenture2' type="checkbox" [ngModel]="domain.showEventIntervalSegments()" (ngModelChange)="domain.showEventIntervalSegments.set($event); showEventIntervalSegmentsChanged()"/><label>{{lang().SHOW_EVENT_INTERVAL_SEGMENTS}}</label>
                     </div>
 
                     <div id="showChart" [hidden]="showChartView == 'false'">

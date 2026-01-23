@@ -3117,7 +3117,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             }
         }
         let self = this;
-        if ( this.massDataEntry || this.configurationComplete() != true ) {
+        if ( this.massDataEntry() || this.configurationComplete() != true ) {
             if (! this.massDataEntry()) {
                 this.validateCustomElementRequiredFields(false, false, false, true).then(result => {
                     if (result) {

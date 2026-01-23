@@ -56,8 +56,8 @@
                 </div>
                 <button id='tcDetailButton4' class="btn btn-primary btn-sm" type="button" [disabled]="snUpperLevel.ulOperation == domain.snSetup.dfltScrapOpCode || !allowComplete() || isFromUIConfig || snUpperLevel.rstatus == 'D'" (click)="completeTc()">{{lang().COMPLETE}}</button>
                 <button id='tcDetailButton5' class="btn btn-primary btn-sm" type="button" [disabled]=" snUpperLevel.ulOperation == domain.snSetup.dfltScrapOpCode || snPwadmin.allowDeviceApprConfig == 'F' || (domain.externalDomain == null && domain.accessType != 'E') || isScreenViewOnly() || isFromUIConfig || snUpperLevel.rstatus == 'D'" (click)="deviceApproveClick()">{{lang().APPROVE}}</button>
-                <button id='tcDetailButton6' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}"  [hidden]="domain.lockedSn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
-                <button id='tcDetailButton7' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}"  [hidden]="domain.lockedSn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>            
+                <button id='tcDetailButton6' class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}"  [hidden]="domain.lockedSn == 0 && !domain.lockedByOther()"><i class="fa fa-lock fa-lg"></i></button>
+                <button id='tcDetailButton7' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}"  [hidden]="domain.lockedSn != 0 || domain.lockedByOther()"><i class="fa fa-unlock fa-lg"></i></button>            
                 <button id='tcDetailButton8' class="btn btn-default btn-sm" (click)="firstRecord()" [disabled]="isTcDetailFromChange()">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
@@ -70,10 +70,10 @@
                 <button id='tcDetailButton11' class="btn btn-default btn-sm" (click)="lastRecord()" [disabled]="isTcDetailFromChange()">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
-                <button id='tcDetailButton12' class="btn btn-default btn-sm" [hidden]="domain.isShopFloorTc || domain.snPwadmin.allowCreateNewConfig == 'F' || snUpperLevel.rstatus == 'D'" [disabled]=" isTcDetailFromChange() || domain.accessType != 'E'" (click)="openCreateIndependentTcModal()">
+                <button id='tcDetailButton12' class="btn btn-default btn-sm" [hidden]="domain.isShopFloorTc() || domain.snPwadmin.allowCreateNewConfig == 'F' || snUpperLevel.rstatus == 'D'" [disabled]=" isTcDetailFromChange() || domain.accessType != 'E'" (click)="openCreateIndependentTcModal()">
                     <span class="glyphicon glyphicon-plus "></span>
                 </button>
-                <button id='tcDetailButton13' class="btn btn-default btn-sm" [hidden]="domain.isShopFloorTc || domain.snPwadmin.upperConfigDel == 'F' || snUpperLevel.rstatus == 'D'" [disabled]=" isTcDetailFromChange() || !domain.tcSelectedRow || domain.tcSelectedRow.isConfigComplete == 'T' || domain.accessType != 'E' || isScreenViewOnly()" (click)="promptForDeleteRecord()">
+                <button id='tcDetailButton13' class="btn btn-default btn-sm" [hidden]="domain.isShopFloorTc() || domain.snPwadmin.upperConfigDel == 'F' || snUpperLevel.rstatus == 'D'" [disabled]=" isTcDetailFromChange() || !domain.tcSelectedRow || domain.tcSelectedRow.isConfigComplete == 'T' || domain.accessType != 'E' || isScreenViewOnly()" (click)="promptForDeleteRecord()">
                     <span class="glyphicon glyphicon-minus "></span>
                 </button>
                 <button id="saveSFETcDetailFrom" [hidden]="snUpperLevel.rstatus == 'D'" name="saveSFETcDetailFrom" class="btn btn-default btn-sm" [disabled]="!isTcDetailFromChange()" (click)="clickSave(snUpperLevel,sfeTcDetailFrom)">
@@ -82,7 +82,7 @@
                 <button id="cancelSFETcDetailFrom"  [hidden]="snUpperLevel.rstatus == 'D'" name="cancelSFETcDetailFrom" class="btn btn-default btn-sm" [disabled]="!isTcDetailFromChange()"  (mousedown)="cancelUpperLevelEdit()">
                     <span class="glyphicon glyphicon-remove"></span>
                 </button> 
-                <button id='tcDetailButton14' class="btn btn-primary" title="Reactivate" [disabled]="domain.isShopFloorTc || domain.snPwadmin.allowCreateNewConfig == 'F' || snUpperLevel.businessUnit != userData.businessUnit" [hidden]="snUpperLevel.rstatus != 'D'" (click)="reactivateTc()"> {{ lang().REACTIVATE }} </button>
+                <button id='tcDetailButton14' class="btn btn-primary" title="Reactivate" [disabled]="domain.isShopFloorTc() || domain.snPwadmin.allowCreateNewConfig == 'F' || snUpperLevel.businessUnit != userData.businessUnit" [hidden]="snUpperLevel.rstatus != 'D'" (click)="reactivateTc()"> {{ lang().REACTIVATE }} </button>
                 @if (canClickDone()) {
                 <button id='tcDetailButton15' class="btn btn-default btn-sm" type="button" name="button" (click)="onDoneClick()">{{lang().DONE}}</button>
                 }
@@ -344,7 +344,7 @@
                         [gridContainer]="tcLowerLevelGridContainer"
                         [gridConfig]="tcLowerLevelGridConfig()"
                         [gridHelper]="tcLowerLevelListGridHelper()"
-                        [results]="domain.tcLowerLevelList"
+                        [results]="domain.tcLowerLevelList()"
                         [stateGenericName]="tcLowerLevelConfigGenericName"
                         [lang]="lang()"
                         [templates]="[
@@ -719,7 +719,7 @@
                         </div>
                         <hr style="margin-bottom: 2px">
                         <hr style="margin-top: 2px">
-                        @if (domain.showTraceCodes) {
+                        @if (domain.showTraceCodes()) {
                         <div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-3 col-sm-6 col-xs-6">
@@ -907,7 +907,7 @@
                         </div>
                         <hr style="margin-bottom: 2px">
                         <hr style="margin-top: 2px">
-                        @if (domain.showTraceCodes) {
+                        @if (domain.showTraceCodes()) {
                         <div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-3 col-sm-6 col-xs-6">
