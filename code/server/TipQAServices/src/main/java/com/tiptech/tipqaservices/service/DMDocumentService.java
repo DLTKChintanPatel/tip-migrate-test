@@ -3263,21 +3263,28 @@ public class DMDocumentService {
         
         // For cross-BU access (CBU user accessing MBU document)
         // Check program code access in the document's business unit (where access is configured)
-        if(dmRecord.getProgramCode() != null) {
-            try {
-                // KEY FIX: Check program code access in DOCUMENT'S business unit, not user's BU
-                GBusinessUnit docBusUnit = businessUnitDAO.getGBusinessUnit(req.getRowBu());
-                String programCodeAccess = programAccess.getProgramCodeAccess(docBusUnit, req.getLoginId());
-                
-                if("A".equals(programCodeAccess)) {
-                    return hasSpecificProgramCodeAccess(req.getLoginId(), businessUnits, dmRecord.getProgramCode());
+        try {
+            GBusinessUnit docBusUnit = businessUnitDAO.getGBusinessUnit(req.getRowBu());
+            String programCodeAccess = programAccess.getProgramCodeAccess(docBusUnit, req.getLoginId());
+
+            if(dmRecord.getProgramCode() == null || dmRecord.getProgramCode().trim().isEmpty()) {
+                if("D".equals(programCodeAccess)) {
+                    return true;
+                } else if("A".equals(programCodeAccess)) {
+                    return false;
                 }
-            } catch (SQLException e) {
-                logger.error("Error getting program code access for cross-BU validation", e);
+                return true;
             }
+            if("A".equals(programCodeAccess)) {
+                return hasSpecificProgramCodeAccess(req.getLoginId(), businessUnits, dmRecord.getProgramCode());
+            } else if("D".equals(programCodeAccess)) {
+                return !isProgramCodeDenied(req.getLoginId(), businessUnits, dmRecord.getProgramCode());
+            }
+            return true;
+        } catch (SQLException e) {
+            logger.error("Error getting program code access for cross-BU validation", e);
+            return false;
         }
-        
-        return false; // Deny access for cross-BU scenarios without proper program code access
     }
     
     /**
@@ -3291,6 +3298,33 @@ public class DMDocumentService {
             return false;
         }
     }
+    
+  /**
+   * Used for 'D' (Deny) mode validation where user can see all documents EXCEPT denied program codes
+   */
+  private boolean isProgramCodeDenied(String loginId, List<String> businessUnits, String documentProgramCode) throws SQLException {
+      if (businessUnits == null || businessUnits.isEmpty()) {
+          return false;
+      }
+
+      // Check the first BU for program code access configuration, typically configured at parent BU level
+      GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit(businessUnits.get(0));
+      String programCodeAccess = programAccess.getProgramCodeAccess(busUnit, loginId);
+
+      if (!isNullorEmpty(loginId) && !isNullorEmpty(programCodeAccess) && !isNull(busUnit)
+              && busUnit.getgBusinessUnitExt() != null
+              && "T".equals(busUnit.getgBusinessUnitExt().getActivateAcByProgCode())) {
+
+          // DAO method already handles businessUnits list with IN clause
+          GProgramCode programCodeDenied = programDAO.getProgramCodeDenied(
+              programCodeAccess, loginId, businessUnits.get(0), documentProgramCode, businessUnits);
+
+          if (!isNull(programCodeDenied)) {
+              return true;
+          }
+      }
+      return false;
+  }
 
     public BaseDTO voidDocument(DMVoidDocumentRequestDTO req) throws SQLException, Throwable {
         BaseDTO response = new BaseDTO();
