@@ -59,7 +59,9 @@
                     <div class="col-md-8 text-left">
                         <button id='massUpdateWorkOrderButton2' type="button" class="btn btn-md btn-default" [disabled]="!allowSelect()" (click)="selectAll()">{{ lang().SELECT_ALL}}</button>
                         <button id='massUpdateWorkOrderButton3' type="button" class="btn btn-md btn-default" [disabled]="!allowSelect()" (click)="unSelectAll()">{{lang().UNSELECT_ALL}}</button>
-                        <button id='massUpdateWorkOrderButton4' type="button" class="btn btn-md btn-default" [disabled]="!allowUpdate()" (click)="applyUpdates()" *ngIf="!changeEventMassUpdateData">{{lang().APPLY_UPDATES}}</button>
+                        @if (!changeEventMassUpdateData()) {
+                            <button id='massUpdateWorkOrderButton4' type="button" class="btn btn-md btn-default" [disabled]="!allowUpdate()" (click)="applyUpdates()">{{lang().APPLY_UPDATES}}</button>
+                        }
                     </div>
                     <div class="col-md-4 text-right">
                         <button id='massUpdateWorkOrderButton5' type="button" class="btn btn-md btn-primary" (click)="stepOrderNotes()" [disabled] = "disableStepOrderNotes()">{{lang().STEP_ORDER_NOTES}}</button>

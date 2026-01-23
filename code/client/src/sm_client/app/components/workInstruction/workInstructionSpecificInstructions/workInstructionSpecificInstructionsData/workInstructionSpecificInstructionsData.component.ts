@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, ElementRef, OnInit, ViewChild, Renderer2 } from "@angular/core";
+import { Component, OnDestroy, ElementRef, OnInit, signal, viewChild, computed, Renderer2 } from "@angular/core";
 import BaseComponentController from '../../../baseComponent.controller';
 import { WorkInstructionSpecificInstructionsDataService } from "./workInstructionSpecificInstructionsData.service";
 import { PartitionedHtmlStringsAndSpanIds, WorkInstructionDomain } from "../../workInstruction.domain";
@@ -54,76 +54,76 @@ import { Router } from '@angular/router';
 export class WorkInstructionSpecificInstructionsDataComponent extends BaseComponentController {
 
     workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService;
-    customElementData: any;
+    customElementData = signal<any>(null);
     domain: WorkInstructionDomain;
     recordAssetGroupsGridContainer: string;
-    customDataCaptureView: any;
-    visibleAttachSettings: any;
-    specificAttachSettings: any;
-    auditTrailVisibleAttachmentSettings: any;
-    specificInstructionAuditTrailAttachmentSettings: any;
-    isFromMfgPlan: boolean;
-    specificInstructionAuditTrailSelectedRecord: any;
-    mdManufacturingPlanDomain: any;
-    isDataModified: boolean;
+    customDataCaptureView = signal<any>(null);
+    visibleAttachSettings = signal<any>(null);
+    specificAttachSettings = signal<any>(null);
+    auditTrailVisibleAttachmentSettings = signal<any>(null);
+    specificInstructionAuditTrailAttachmentSettings = signal<any>(null);
+    isFromMfgPlan = signal<boolean>(false);
+    specificInstructionAuditTrailSelectedRecord = signal<any>(null);
+    mdManufacturingPlanDomain = signal<any>(null);
+    isDataModified = signal<boolean>(false);
     messageDialogBoxService: MessageDialogBoxService;
-    originalTimeLapseEvents: any;
-    auditTrailCustomDataCaptureView: any;
-    retrievalMethods: any;
-    assetSegmentRecordToAdd: any;
-    segmentRecord: any;
-    customDataCalcGridData: any;
-    enableCustomDataCaptureOriginal: boolean;
-    enableCustomDataCapture: boolean;
-    dateModified: Date | string;
-    whoModified: string;
-    customRecordRev: number | null;
-    assetTypePromtLabel: string;
-    assetTypePromtHeader: string;
-    assetTypeLabel: string;
-    currentRecordIndex: number;
-    timeLapseEventListData: any;
-    selectedRecordAssetRowIndex: number;
-    currentInstOperation: GOperation;
-    recordAssetGroupsGridConfig: any;
-    htmlElementTemp: any;
-    buildElementsList: any;
+    originalTimeLapseEvents = signal<any>(null);
+    auditTrailCustomDataCaptureView = signal<any>(null);
+    retrievalMethods = signal<any>(null);
+    assetSegmentRecordToAdd = signal<any>(null);
+    segmentRecord = signal<any>(null);
+    customDataCalcGridData = signal<any>(null);
+    enableCustomDataCaptureOriginal = signal<boolean>(false);
+    enableCustomDataCapture = signal<boolean>(false);
+    dateModified = signal<Date | string | null>(null);
+    whoModified = signal<string>('');
+    customRecordRev = signal<number | null>(null);
+    assetTypePromtLabel = signal<string>('');
+    assetTypePromtHeader = signal<string>('');
+    assetTypeLabel = signal<string>('');
+    currentRecordIndex = signal<number>(0);
+    timeLapseEventListData = signal<any>(null);
+    selectedRecordAssetRowIndex = signal<number>(0);
+    currentInstOperation = signal<GOperation | null>(null);
+    recordAssetGroupsGridConfig = signal<any>(null);
+    htmlElementTemp = signal<any>('');
+    buildElementsList = signal<any>(null);
     specificInstructionAuditTrailListGridContainer: string;
     specificInstructionAuditTrailListGenericName: string;
-    specificInstructionAuditTrailListGridData: any;
-    specificInstructionAuditTrailListGridCanEdit: boolean;
-    qyeryButton: boolean;
-    auditTrailFirstLoad: boolean;
-    mapSource: any;
+    specificInstructionAuditTrailListGridData = signal<any>(null);
+    specificInstructionAuditTrailListGridCanEdit = signal<boolean>(false);
+    qyeryButton = signal<boolean>(false);
+    auditTrailFirstLoad = signal<boolean>(true);
+    mapSource = signal<any>(null);
     customDataCalcGridContainer: string;
-    operationCodeCollections: any;
-    currentSpecificInstructionAuditTrailGridResults: any;
-    customDataCalcGridInstance: any;
-    customDataCalcGridConfig: any;
-    specificInstructionAuditListHelper: GridHelper;
-    opCodeCustomDataCalcGridHelper: GridHelper;
+    operationCodeCollections = signal<any>(null);
+    currentSpecificInstructionAuditTrailGridResults = signal<any>(null);
+    customDataCalcGridInstance = signal<any>(null);
+    customDataCalcGridConfig = signal<any>(null);
+    specificInstructionAuditListHelper = signal<GridHelper | null>(null);
+    opCodeCustomDataCalcGridHelper = signal<GridHelper | null>(null);
     customDataCalcGridGenericName: string;
     timeLapseEventListGridConainer: string;
-    specificInstructionAuditTrailListGridConfig: any;
-    partitionedHtmlStringsAndSpanIds: PartitionedHtmlStringsAndSpanIds;
-    tinyMceDisabled: boolean;
-    tinyMceLoaded: boolean;
-    tinyMceConfig: any;
-    tinymceFirstLoad: boolean;
-    isAuditTrailGridContentReady: boolean;
-    isAuditTrailScreen: boolean;
+    specificInstructionAuditTrailListGridConfig = signal<any>(null);
+    partitionedHtmlStringsAndSpanIds = signal<PartitionedHtmlStringsAndSpanIds | null>(null);
+    tinyMceDisabled = signal<boolean>(false);
+    tinyMceLoaded = signal<boolean>(false);
+    tinyMceConfig = signal<any>(null);
+    tinymceFirstLoad = signal<boolean>(true);
+    isAuditTrailGridContentReady = signal<boolean>(false);
+    isAuditTrailScreen = signal<boolean>(false);
 
-    @ViewChild('specificInstructionAuditListComponent') specificInstructionAuditListComponent: GridComponent;
-    @ViewChild('customDataCalcGridComponent') customDataCalcGridComponent: GridComponent;
-    @ViewChild(TipOperationUpdateFormComponent) operationUpdateFormComponent: TipOperationUpdateFormComponent;
-    @ViewChild(DataSegmentFindFormComponent) dataSegmentFindFormComponent: DataSegmentFindFormComponent;
-    @ViewChild(AssetFamilyFindFormComponent) assetFamilyFindFormComponent: AssetFamilyFindFormComponent;
-    @ViewChild(AssetNumberFindFormComponent) assetNumberFindFormComponent: AssetNumberFindFormComponent;
-    @ViewChild('timeLapseEventListGridComponent') timeLapseEventListGridComponent: GridComponent;
-    @ViewChild('recordAssetGroupsGridComponent') recordAssetGroupsGridComponent: GridComponent;
-    @ViewChild("specificAttachment") specificAttachmentBar: TipAttachmentBarComponent;
-    @ViewChild("visibleAttachment") visibleAttachmentBar: TipAttachmentBarComponent;
-    @ViewChild('tinyMceEditor') tinyMceEditor: EditorComponent;
+    specificInstructionAuditListComponent = viewChild.required<GridComponent>('specificInstructionAuditListComponent');
+    customDataCalcGridComponent = viewChild.required<GridComponent>('customDataCalcGridComponent');
+    operationUpdateFormComponent = viewChild.required<TipOperationUpdateFormComponent>(TipOperationUpdateFormComponent);
+    dataSegmentFindFormComponent = viewChild.required<DataSegmentFindFormComponent>(DataSegmentFindFormComponent);
+    assetFamilyFindFormComponent = viewChild.required<AssetFamilyFindFormComponent>(AssetFamilyFindFormComponent);
+    assetNumberFindFormComponent = viewChild.required<AssetNumberFindFormComponent>(AssetNumberFindFormComponent);
+    timeLapseEventListGridComponent = viewChild.required<GridComponent>('timeLapseEventListGridComponent');
+    recordAssetGroupsGridComponent = viewChild.required<GridComponent>('recordAssetGroupsGridComponent');
+    specificAttachmentBar = viewChild.required<TipAttachmentBarComponent>('specificAttachment');
+    visibleAttachmentBar = viewChild.required<TipAttachmentBarComponent>('visibleAttachment');
+    tinyMceEditor = viewChild.required<EditorComponent>('tinyMceEditor');
 
     constructor (workInstructionSpecificInstructionsDataService: WorkInstructionSpecificInstructionsDataService, angularDataService : AngularDataService, workInstructionDomain : WorkInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService,
         private renderer : Renderer2, private elementRef: ElementRef, private sanitizer: DomSanitizer, protected router: Router) {
@@ -133,20 +133,20 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         //this.$scope = $scope;
         //this.$compile = $compile;
-        this.customDataCaptureView = [];
-        this.tinyMceConfig = getDefaultTinyMCEEditorConfig(this, true);
-        this.tinyMceLoaded = false;
-        this.tinymceFirstLoad = true;
-        this.isAuditTrailGridContentReady = false;
-        this.isAuditTrailScreen = false;
+        this.customDataCaptureView.set([]);
+        this.tinyMceConfig.set(getDefaultTinyMCEEditorConfig(this, true));
+        this.tinyMceLoaded.set(false);
+        this.tinymceFirstLoad.set(true);
+        this.isAuditTrailGridContentReady.set(false);
+        this.isAuditTrailScreen.set(false);
 
-        this.customElementData = {};
-        this.buildElementsList = {};
-        this.originalTimeLapseEvents = [];
-        this.customDataCaptureView = [];
-        this.specificInstructionAuditTrailSelectedRecord = {};
-        this.htmlElementTemp = "";
-        this.visibleAttachSettings = {
+        this.customElementData.set({});
+        this.buildElementsList.set({});
+        this.originalTimeLapseEvents.set([]);
+        this.customDataCaptureView.set([]);
+        this.specificInstructionAuditTrailSelectedRecord.set({});
+        this.htmlElementTemp.set("");
+        this.visibleAttachSettings.set({
             "isViewOnly":          !this.canEditOrDeleteSpecificInstruction(),
             "moduleType":          "SN",
             "canInsertAttachment": true,
@@ -158,9 +158,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             "viewingDoc":          false,
             "attachmentGrpList":   null,
             "allowedFileTypes": [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ]
-        };
+        });
 
-        this.specificAttachSettings = {
+        this.specificAttachSettings.set({
             "isViewOnly":              !this.canEditOrDeleteSpecificInstruction(),
             "moduleType":              "SN",
             "canInsertAttachment":     true,
@@ -172,9 +172,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             "viewingDoc":              false,
             "requirePagesForPdfFiles": true,
             "attachmentGrpList":       null
-        };
+        });
 
-        this.auditTrailVisibleAttachmentSettings = {
+        this.auditTrailVisibleAttachmentSettings.set({
             "isViewOnly":          true,
             "moduleType":          "SN",
             "canInsertAttachment": true,
@@ -186,9 +186,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             "viewingDoc":          false,
             "insertFileOnly":      true,
             "allowedFileTypes": [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ]
-        };
+        });
 
-        this.specificInstructionAuditTrailAttachmentSettings = {
+        this.specificInstructionAuditTrailAttachmentSettings.set({
             "isViewOnly":          true,
             "moduleType":          "SN",
             "canInsertAttachment": true,
@@ -198,12 +198,12 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false
-        };
+        });
 
-        this.setupAttachBars(this.visibleAttachSettings);
-        this.setupAttachBars(this.specificAttachSettings);
-        this.setupAttachBars(this.auditTrailVisibleAttachmentSettings);
-        this.setupAttachBars(this.specificInstructionAuditTrailAttachmentSettings);
+        this.setupAttachBars(this.visibleAttachSettings());
+        this.setupAttachBars(this.specificAttachSettings());
+        this.setupAttachBars(this.auditTrailVisibleAttachmentSettings());
+        this.setupAttachBars(this.specificInstructionAuditTrailAttachmentSettings());
         this.setSpecificInstructionData();
         //this.initializeCustomVariable();
         var self = this;
@@ -248,7 +248,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         //$("#workInstructionSpecificInstructions").addClass("active");
 
         this.recordAssetGroupsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER;
-        this.recordAssetGroupsGridConfig = this.getRecordAssetGroupsGridConfig(this);
+        this.recordAssetGroupsGridConfig.set(this.getRecordAssetGroupsGridConfig(this));
     }
 
     ngOnDestroy(): void {
@@ -261,10 +261,10 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
     ngAfterViewInit(): void{
         this.timeLapseEventListGridConainer = GRID_CONTAINERS_GENERIC_NAMES.TIME_LAPSE_EVENT_LIST_GRID_CONTAINER;
-        this.specificInstructionAuditListHelper = new GridHelper(this.angularDataService, this.specificInstructionAuditTrailListGridContainer, this.specificInstructionAuditTrailListGenericName, this.specificInstructionAuditListComponent.getGridInstance());
-        this.opCodeCustomDataCalcGridHelper = new GridHelper(this.angularDataService, this.customDataCalcGridContainer, this.customDataCalcGridGenericName, this.customDataCalcGridComponent.getGridInstance());
+        this.specificInstructionAuditListHelper.set(new GridHelper(this.angularDataService, this.specificInstructionAuditTrailListGridContainer, this.specificInstructionAuditTrailListGenericName, this.specificInstructionAuditListComponent().getGridInstance()));
+        this.opCodeCustomDataCalcGridHelper.set(new GridHelper(this.angularDataService, this.customDataCalcGridContainer, this.customDataCalcGridGenericName, this.customDataCalcGridComponent().getGridInstance()));
         this.initializeCustomVariable();
-        this.domain.allAttachmentBars = [this.specificAttachmentBar, this.visibleAttachmentBar];
+        this.domain.allAttachmentBars = [this.specificAttachmentBar(), this.visibleAttachmentBar()];
     }
 
     canEditOrDeleteSpecificInstruction() {
@@ -282,7 +282,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         this.domain.workInstructions.selectedRouting.planNumber === 0)
         && this.isEditableBasedOnHoldStep()
         && this.isEditableBasedOnOpStep()
-        && !this.isAuditTrailScreen;
+        && !this.isAuditTrailScreen();
     }
 
     isEditableBasedOnHoldStep () {
@@ -306,12 +306,12 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
     loadSpecificInstructionData() {
         setTimeout(() => {
-            this.customDataCaptureView = [];
+            this.customDataCaptureView.set([]);
             this.domain.customDataCaptureView = [];
             this.setSpecificInstructionData();
         }, 50);
-        this.visibleAttachSettings.isViewOnly = !this.canEditOrDeleteSpecificInstruction();
-        this.specificAttachSettings.isViewOnly = !this.canEditOrDeleteSpecificInstruction();
+        this.visibleAttachSettings.update(settings => ({ ...settings, isViewOnly: !this.canEditOrDeleteSpecificInstruction() }));
+        this.specificAttachSettings.update(settings => ({ ...settings, isViewOnly: !this.canEditOrDeleteSpecificInstruction() }));
     }
 
     createNewLineAndMoveCursor() {
@@ -385,12 +385,12 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
     async setSpecificInstructionData() {
         await this.checkIfTinyMceLoaded();
-        this.visibleAttachSettings.businessUnit = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "";
-        this.specificAttachSettings.businessUnit = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "";
+        this.visibleAttachSettings.update(settings => ({ ...settings, businessUnit: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "" }));
+        this.specificAttachSettings.update(settings => ({ ...settings, businessUnit: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "" }));
 
         this.setAttachmentGrps();
-        this.htmlElementTemp = "";
-        this.partitionedHtmlStringsAndSpanIds = divideHtmlStringIntoSegmentsBySpan(this.domain.workInstructions.specificInstructionsHeaderText);
+        this.htmlElementTemp.set("");
+        this.partitionedHtmlStringsAndSpanIds.set(divideHtmlStringIntoSegmentsBySpan(this.domain.workInstructions.specificInstructionsHeaderText));
         //set custom data
         if ((this.domain.workInstructions.specificInstructionsHeaderText && this.domain.workInstructions.specificInstructionsHeaderText != null) || this.domain.workInstructions.recordEdited) {
             if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0) {
@@ -398,26 +398,26 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 let self = this;
                 setTimeout(() => {
                     if (!this.checkEditOrDeleteSpecificInstruction(self)) {
-                        this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'false');
-                        this.tinyMceEditor.editor.nodeChanged();
+                        this.tinyMceEditor().editor.getBody().setAttribute('contenteditable', 'false');
+                        this.tinyMceEditor().editor.nodeChanged();
                     } else {
-                        this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'true');
-                        this.tinyMceEditor.editor.nodeChanged();
+                        this.tinyMceEditor().editor.getBody().setAttribute('contenteditable', 'true');
+                        this.tinyMceEditor().editor.nodeChanged();
                     }
                     this.domain.workInstructions.recordEdited = false;
                 }, 500);
             } else {
                 setTimeout(() => {
-                    this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'true');
-                    this.tinyMceEditor.editor.nodeChanged();
+                    this.tinyMceEditor().editor.getBody().setAttribute('contenteditable', 'true');
+                    this.tinyMceEditor().editor.nodeChanged();
                     this.setCustomDataCaptureView();
                 }, 500);
             }
         } else {
             cleanTinyMCEEditor(this.tinyMceEditor);
             setTimeout(() => {
-                this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'false');
-                this.tinyMceEditor.editor.nodeChanged();
+                this.tinyMceEditor().editor.getBody().setAttribute('contenteditable', 'false');
+                this.tinyMceEditor().editor.nodeChanged();
             }, 500);
         }
     }
@@ -453,11 +453,11 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     updateOperationRevisionForTemplates(operationRecord) {
-        if (this.isFromMfgPlan && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber == operationRecord.planNumber
-            && this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision == operationRecord.planRevision) {
-            if (this.mdManufacturingPlanDomain.currentSelectedRecord.routeCode) {
+        if (this.isFromMfgPlan() && this.mdManufacturingPlanDomain()?.currentSelectedRecord?.planNumber == operationRecord.planNumber
+            && this.mdManufacturingPlanDomain()?.currentSelectedRecord?.planRevision == operationRecord.planRevision) {
+            if (this.mdManufacturingPlanDomain()?.currentSelectedRecord?.routeCode) {
                 let params = {
-                    "routeCodeTemplateList": [ this.mdManufacturingPlanDomain.currentSelectedRecord ],
+                    "routeCodeTemplateList": [ this.mdManufacturingPlanDomain().currentSelectedRecord ],
                     "operationRecord":       operationRecord
                 };
                 this.angularDataService.updateRouteCodeTemplateList( params ).pipe(map(response => response.body)).subscribe( data =>{
@@ -471,13 +471,13 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 "isFromMfgPlan":   this.isFromMfgPlan,
                 "operationRecord": operationRecord
             };
-            this.operationUpdateFormComponent.openOperationUpdateForm(formParams);
+            this.operationUpdateFormComponent().openOperationUpdateForm(formParams);
         }
     }
 
     getOperationTimeLapseDataList (customDataCaptureView) {
         if ( customDataCaptureView.isDataModified ) {
-            this.isDataModified = true;
+            this.isDataModified.set(true);
         }
         let operationTimeLapseDataList: any = [];
         let attributes = customDataCaptureView.attributes;
@@ -498,8 +498,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     async loadElements () {
-        this.originalTimeLapseEvents = [];
-        this.customRecordRev = null;
+        this.originalTimeLapseEvents.set([]);
+        this.customRecordRev.set(null);
         let params = {
             "moduleFk":   this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk,
             "moduleRev":  this.domain.workInstructions.specificInstructionsHeader.specInstRev,
@@ -515,11 +515,11 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 showModal('#generalWorkInstructionDataWarningModal');
             } else {
                 if (data.customRecordDetail) {
-                    this.enableCustomDataCaptureOriginal = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
-                    this.enableCustomDataCapture = data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
-                    this.dateModified = data.customRecordDetail.dateModified;
-                    this.whoModified = data.customRecordDetail.whoModified;
-                    this.customRecordRev = data.customRecordDetail.revision;
+                    this.enableCustomDataCaptureOriginal.set(data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false);
+                    this.enableCustomDataCapture.set(data.customRecordDetail.enableCustomDataCapture === 'T' ? true : false);
+                    this.dateModified.set(data.customRecordDetail.dateModified);
+                    this.whoModified.set(data.customRecordDetail.whoModified);
+                    this.customRecordRev.set(data.customRecordDetail.revision);
                 }
                 if (data.elements && data.elements.length > 0) {
                     data.elements.forEach(element => {
@@ -561,22 +561,26 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                             this.prepareSubElementsForRecordAsset(data.elements[i]);
                         }
                         if (data.elements[i].elementType === 'customDataCalculation') {
+                            const gridData = this.customDataCalcGridData();
                             if (data.elements[i].customGrid) {
-                                this.customDataCalcGridData[data.elements[i].elementId] = data.elements[i].customGrid;
+                                gridData[data.elements[i].elementId] = data.elements[i].customGrid;
                             } else {
-                                this.customDataCalcGridData[data.elements[i].elementId] = [];
+                                gridData[data.elements[i].elementId] = [];
                             }
+                            this.customDataCalcGridData.set(gridData);
                         }
                     }
                     data.elements.forEach(item => this.setAssetRecordTypeElementLabel(item));
-                    this.customDataCaptureView = data.elements;
-                    uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureView);
+                    this.customDataCaptureView.set(data.elements);
+                    const view = this.customDataCaptureView();
+                    uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view);
+                    this.customDataCaptureView.set(view);
                 }
                 this.buildCustomDataElements(false);
                 setTimeout(() => {
-                    this.tinymceFirstLoad = true;
-                    this.tinyMceEditor.editor.save();
-                    this.tinyMceEditor.editor.setDirty(false);
+                    this.tinymceFirstLoad.set(true);
+                    this.tinyMceEditor().editor.save();
+                    this.tinyMceEditor().editor.setDirty(false);
                 }, 100);
             }
         }
@@ -584,9 +588,10 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
     buildCustomDataElements(isAuditTrail) {
         if (isAuditTrail) {
-            addElementsToAuditTrail(this.auditTrailCustomDataCaptureView, this.angularDataService, this.renderer, this, "specificInstructions");
+            addElementsToAuditTrail(this.auditTrailCustomDataCaptureView(), this.angularDataService, this.renderer, this, "specificInstructions");
         } else {
-            addElementsToEditor(this.customDataCaptureView, this.angularDataService, this.renderer, this, "specificInstructions", this.partitionedHtmlStringsAndSpanIds.instructionStringsPartionedBySpan, this.partitionedHtmlStringsAndSpanIds.customElementSpanIds, this.tinyMceEditor.editor);
+            const partitioned = this.partitionedHtmlStringsAndSpanIds();
+            addElementsToEditor(this.customDataCaptureView(), this.angularDataService, this.renderer, this, "specificInstructions", partitioned.instructionStringsPartionedBySpan, partitioned.customElementSpanIds, this.tinyMceEditor().editor);
             this.cancelDataModified(isAuditTrail);
         }
     }
@@ -600,7 +605,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
     openAssetFamilyFindForm () {
         //marker
-        this.assetFamilyFindFormComponent.showFindForm();
+        this.assetFamilyFindFormComponent().showFindForm();
     }
 
     assetFamilyFindFormGridClickOK(selectedRows) {
@@ -612,7 +617,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
     openAssetNumberFindForm() {
         //angular.element( '#assetNumberQuery' ).modal( 'show' );
-        this.assetNumberFindFormComponent.showFindForm();
+        this.assetNumberFindFormComponent().showFindForm();
     }
 
     assetNumberFindFormGridClickOK(rows) {
@@ -623,38 +628,40 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     setAssetSegmentPromptInputLabel() {
-        if (this.segmentRecord.assetInputType === 'assetNumber') {
-            this.assetTypePromtLabel = this.lang().ASSET_NUMBER_TO_CAPTURE;
-            this.assetTypePromtHeader = this.lang().PLEASE_ENTER_ASSET_NUMBERS_TO_CAPTURE;
-        } else if (this.segmentRecord.assetInputType === 'assetFamily') {
-            this.assetTypePromtLabel = this.lang().ASSET_FAMILY_TO_CAPTURE;
-            this.assetTypePromtHeader = this.lang().PLEASE_ENTER_ASSET_FAMILIES_TO_CAPTURE;
+        if (this.segmentRecord().assetInputType === 'assetNumber') {
+            this.assetTypePromtLabel.set(this.lang().ASSET_NUMBER_TO_CAPTURE);
+            this.assetTypePromtHeader.set(this.lang().PLEASE_ENTER_ASSET_NUMBERS_TO_CAPTURE);
+        } else if (this.segmentRecord().assetInputType === 'assetFamily') {
+            this.assetTypePromtLabel.set(this.lang().ASSET_FAMILY_TO_CAPTURE);
+            this.assetTypePromtHeader.set(this.lang().PLEASE_ENTER_ASSET_FAMILIES_TO_CAPTURE);
         } else {
-            this.assetTypeLabel = '';
-            this.assetTypePromtHeader = '';
+            this.assetTypeLabel.set('');
+            this.assetTypePromtHeader.set('');
         }
     }
 
     cancelTimeLapseEventChanges (timeLapseDataSegmentPK) {
-        let originalTimeLapseDataSegment = this.originalTimeLapseEvents.find(x => x.guiElementsPk === timeLapseDataSegmentPK);
+        let originalTimeLapseDataSegment = this.originalTimeLapseEvents().find(x => x.guiElementsPk === timeLapseDataSegmentPK);
 
-        for ( var i = 0;i < this.customDataCaptureView.length;i++ ) {
-            if (this.customDataCaptureView[i].guiElementsPk === timeLapseDataSegmentPK) {
-                this.customDataCaptureView[i].attributes = lodash.cloneDeep(originalTimeLapseDataSegment.attributes);
-                this.customDataCaptureView[i].isDataModified = false;
+        const view = this.customDataCaptureView();
+        for ( var i = 0;i < view.length;i++ ) {
+            if (view[i].guiElementsPk === timeLapseDataSegmentPK) {
+                view[i].attributes = lodash.cloneDeep(originalTimeLapseDataSegment.attributes);
+                view[i].isDataModified = false;
             }
         }
+        this.customDataCaptureView.set(view);
 
         var isModified = false;
-        this.originalTimeLapseEvents.forEach(event => {
-            for ( var i = 0;i < this.customDataCaptureView.length;i++ ) {
-                if (this.customDataCaptureView[i].guiElementsPk === event.guiElementsPk && this.customDataCaptureView[i].isDataModified) {
+        this.originalTimeLapseEvents().forEach(event => {
+            for ( var i = 0;i < view.length;i++ ) {
+                if (view[i].guiElementsPk === event.guiElementsPk && view[i].isDataModified) {
                     isModified = true;
                 }
             }
         });
 
-        this.isDataModified = isModified || this.isDataModified;
+        this.isDataModified.set(isModified || this.isDataModified());
     }
 
     setAssetRecordTypeElementLabel(elementToView) {
@@ -721,7 +728,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     async prepareTimeLapseEvent (timeLapseEvent, isNew) {
         timeLapseEvent.attributes = JSON.parse(timeLapseEvent.attributes);
         let dataSegments: any = [];
-        this.timeLapseEventListData = [];
+        this.timeLapseEventListData.set([]);
 
         const data = await this.getDataSegments();
         //find segments by matching element Id
@@ -750,9 +757,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
         if (dataSegments.length) {
             const data = await this.getOperationCodes();
-            this.operationCodeCollections = data;
-            if (this.currentInstOperation) {
-                this.domain.workInstructions.selectedOperationStep.goperationPk = this.currentInstOperation.goperationPk;
+            this.operationCodeCollections.set(data);
+            if (this.currentInstOperation()) {
+                this.domain.workInstructions.selectedOperationStep.goperationPk = this.currentInstOperation().goperationPk;
             }
 
             if (dataSegments.length > 1) {
@@ -766,7 +773,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 this.prepareTimeLapseGridConfig(timeLapseEvent);
                 this.prepareElementToDisplay( timeLapseEvent );
                 this.createHtml(timeLapseEvent);
-                this.isDataModified = true;
+                this.isDataModified.set(true);
                 //this.customDataCaptureView.push( timeLapseEvent );
             } else {
                 const data = await this.getOperationTimeLapseData(this.domain.workInstructions.selectedOperationStep.goperationPk, timeLapseEvent.guiElementsPk,
@@ -820,7 +827,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     prepareTimeLapseGridConfig(timeLapseEvent) {
-        this.originalTimeLapseEvents.push( lodash.cloneDeep(timeLapseEvent) );
+        const events = this.originalTimeLapseEvents() || [];
+        events.push(lodash.cloneDeep(timeLapseEvent));
+        this.originalTimeLapseEvents.set(events);
         timeLapseEvent.timeLapseEventListGridConainer = GRID_CONTAINERS_GENERIC_NAMES.TIME_LAPSE_EVENT_LIST_GRID_CONTAINER;
         timeLapseEvent.timeLapseEventListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TIME_LAPSE_EVENT_LIST_GENERIC_NAME;
         timeLapseEvent.timeLapseEventListGridConfig = this.getTimeLapseEventListGridConfig(timeLapseEvent);
@@ -864,7 +873,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     col.lookup = {
                         "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                "store": self.operationCodeCollections
+                                "store": self.operationCodeCollections()
                             };
                             return dataSourceConfiguration;
                         },
@@ -875,7 +884,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     col.lookup = {
                         "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                "store": self.operationCodeCollections
+                                "store": self.operationCodeCollections()
                             };
                             return dataSourceConfiguration;
                         },
@@ -916,7 +925,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
         gridConfig.onRowUpdating = e => {
             selectedRow.isDataModified = true;
-            this.isDataModified = true;
+            this.isDataModified.set(true);
         };
 
         gridConfig.onEditingStart = e => {
@@ -952,8 +961,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             return;
         }
         hideModal('#workInstructionAssetTypeDataSegmentModal');
-        let newElementToAdd = lodash.cloneDeep(this.assetSegmentRecordToAdd);
-        newElementToAdd.attributes = JSON.stringify(this.segmentRecord);
+        let newElementToAdd = lodash.cloneDeep(this.assetSegmentRecordToAdd());
+        newElementToAdd.attributes = JSON.stringify(this.segmentRecord());
         this.prepareElementToDisplay(newElementToAdd);
         setTimeout(()=> {
             this.createHtml(newElementToAdd);
@@ -964,7 +973,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         let findFormParams = {
             "appliesTo": "OPERATION"
         };
-        this.dataSegmentFindFormComponent.showFindForm(findFormParams, false, true, true, false);
+        this.dataSegmentFindFormComponent().showFindForm(findFormParams, false, true, true, false);
     }
 
     dataSegmentFindFormGridClickOK(row) {
@@ -976,7 +985,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         let newElementToAdd = lodash.cloneDeep( row[0] );
         if (newElementToAdd.elementType === 'recordAsset') {
             this.processRecordAssetGroupInfo(newElementToAdd);
-            if (this.segmentRecord.assetInputType != "undefined") {
+            if (this.segmentRecord()?.assetInputType != "undefined") {
                 let showAssetTypeDataSegmentModal = this.domain.recordAssetGroupsGridData.some(item => this.isNullOrEmpty(item.assetValue));
                 if (showAssetTypeDataSegmentModal) {
                     this.setAssetSegmentPromptInputLabel();
@@ -1033,34 +1042,36 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     createHtml(elementToView) {
         let allowAdd = true;
         var fillElements = document.getElementsByClassName("customElement");
+        const captureView = this.customDataCaptureView() || [];
         for (var n = 0; n < fillElements.length; n++) {
             if (this.getElementIdFromID(fillElements[n].id) != 0 && fillElements[n].id == elementToView.id) {
-                let correspondingElemInCustomArray = this.customDataCaptureView.find(elem => elem.elementId == elementToView.id);
+                let correspondingElemInCustomArray = captureView.find(elem => elem.elementId == elementToView.id);
                 if (correspondingElemInCustomArray) {
                     allowAdd = false;
                 } else {
-                    removeDataSegmentElementFromEditor(elementToView.id, this.renderer, this.tinyMceEditor.editor);
+                    removeDataSegmentElementFromEditor(elementToView.id, this.renderer, this.tinyMceEditor().editor);
                 }
             }
         }
         if (allowAdd) {
             let existsInCapture = false;
-            this.customDataCaptureView.forEach(element => {
+            captureView.forEach(element => {
                 if (element.id == elementToView.id) {
                     existsInCapture = true;
                 }
             });
             if (!existsInCapture) {
-                this.customDataCaptureView.push(elementToView);
+                captureView.push(elementToView);
+                this.customDataCaptureView.set(captureView);
             }
 
             let customElements = null;
             if (elementToView.elementType === 'recordAsset' && isNaN(elementToView.id as number)) {
-                customElements = this.customDataCaptureView.filter(element => element.id == elementToView.id);
+                customElements = captureView.filter(element => element.id == elementToView.id);
             } else {
-                customElements = this.customDataCaptureView.filter(element => element.elementId == elementToView.elementId);
+                customElements = captureView.filter(element => element.elementId == elementToView.elementId);
             }
-            addSingleCustomElementToEditor(customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "workInstructions", this.tinyMceEditor.editor);
+            addSingleCustomElementToEditor(customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "workInstructions", this.tinyMceEditor().editor);
             this.domain.workInstructions.recordEdited = true;
             this.domain.workInstructions.textEdited = true;
         } else {
@@ -1119,22 +1130,22 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     updateRecordsToElementsRelation() {
-        var elements = this.tinyMceEditor.editor.getBody().getElementsByClassName("customElement");
+        var elements = this.tinyMceEditor().editor.getBody().getElementsByClassName("customElement");
         let elementIds: any = [];
         let elementList: any = [];
         for (var i = 0; i < elements.length; i++) {
             let elementId = Number(this.getElementIdFromID(elements[i].id));
             if (elementIds.indexOf(elementId) === -1 && elementId != 0) {
                 elementIds.push(elementId);
-                var elts = this.customDataCaptureView.filter(x => x.elementId  == elementId);
+                var elts = (this.customDataCaptureView() || []).filter(x => x.elementId  == elementId);
                 elts.forEach(element => {
                     let elementSpecData: any = {};
                     elementSpecData.elementId = elementId;
                     let containerElement;
                     if (element.elementType == "customDataCalculation") {
-                        containerElement = this.tinyMceEditor.editor.dom.get("cdc-"+elementId.toString());
+                        containerElement = this.tinyMceEditor().editor.dom.get("cdc-"+elementId.toString());
                     } else {
-                        containerElement = this.tinyMceEditor.editor.dom.get(elementId.toString());
+                        containerElement = this.tinyMceEditor().editor.dom.get(elementId.toString());
                     }
                     if (containerElement) {
                         const firstCheckbox = containerElement.querySelector('input[type="checkbox"]')  as HTMLInputElement;
@@ -1146,7 +1157,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     } else {
                         elementSpecData.isRequired = element.isRequired ? "T" : "F";
                     }
-                    if (element.elementType == "recordAsset" && this.segmentRecord.assetInputType != "undefined" && element.assetInputType != "undefined")  {
+                    if (element.elementType == "recordAsset" && this.segmentRecord()?.assetInputType != "undefined" && element.assetInputType != "undefined")  {
                         elementSpecData.recordAssetGroupsGrid = element.recordAssetGroupsGrid;
                         elementSpecData.recordAssetGroupsGrid.forEach(item => {
                             item.screenName = "specificInstructions";
@@ -1165,10 +1176,11 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     savespecificAttachments(group) {
-        if (this.specificAttachSettings.attachmentGrpList && this.specificAttachSettings.attachmentGrpList.length > 0) {
-            this.specificAttachSettings.attachmentGrp = 0;
-            if (this.specificAttachSettings.attachmentGrpList.findIndex(grp => grp == group) == -1) {
-                this.specificAttachSettings.attachmentGrpList.push(group);
+        const settings = this.specificAttachSettings();
+        if (settings?.attachmentGrpList && settings.attachmentGrpList.length > 0) {
+            this.specificAttachSettings.update(s => ({ ...s, attachmentGrp: 0 }));
+            if (settings.attachmentGrpList.findIndex(grp => grp == group) == -1) {
+                this.specificAttachSettings.update(s => ({ ...s, attachmentGrpList: [...(s.attachmentGrpList || []), group] }));
             }
         }
         this.domain.workInstructions.specificInstructionsHeader.attachmentGrp = group;
@@ -1176,11 +1188,13 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     saveVisibleAttachments(group) {
-        if (this.visibleAttachSettings.attachmentGrpList && this.visibleAttachSettings.attachmentGrpList.length > 0) {
-            this.visibleAttachSettings.attachmentGrp = 0;
-            if (this.visibleAttachSettings.attachmentGrpList.findIndex(grp => grp == group) == -1) {
-                this.visibleAttachSettings.attachmentGrpList.push(group);
+        const settings = this.visibleAttachSettings();
+        if (settings.attachmentGrpList && settings.attachmentGrpList.length > 0) {
+            settings.attachmentGrp = 0;
+            if (settings.attachmentGrpList.findIndex(grp => grp == group) == -1) {
+                settings.attachmentGrpList.push(group);
             }
+            this.visibleAttachSettings.set(settings);
         }
         this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable = group;
         this.domain.workInstructions.recordEdited = true;
@@ -1191,18 +1205,18 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             let self = this;
             this.specificInstructionAuditTrailListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_CONTAINER;
             this.specificInstructionAuditTrailListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_GENERIC_NAME;
-            this.specificInstructionAuditTrailListGridData = [];
-            this.specificInstructionAuditTrailListGridCanEdit = false;
-            this.specificInstructionAuditTrailSelectedRecord = {};
-            this.currentSpecificInstructionAuditTrailGridResults = [];
-            this.qyeryButton = false;
-            this.auditTrailFirstLoad = true;
-            this.isAuditTrailGridContentReady = false;
-            this.isAuditTrailScreen = true;
-            this.mapSource = new DataSource( {
-                "store":    this.specificInstructionAuditTrailListGridData,
+            this.specificInstructionAuditTrailListGridData.set([]);
+            this.specificInstructionAuditTrailListGridCanEdit.set(false);
+            this.specificInstructionAuditTrailSelectedRecord.set({});
+            this.currentSpecificInstructionAuditTrailGridResults.set([]);
+            this.qyeryButton.set(false);
+            this.auditTrailFirstLoad.set(true);
+            this.isAuditTrailGridContentReady.set(false);
+            this.isAuditTrailScreen.set(true);
+            this.mapSource.set(new DataSource( {
+                "store":    this.specificInstructionAuditTrailListGridData(),
                 "paginate": false
-            });
+            }));
 
             showModal( "#specificInstructionAuditTrailWarningModal" );
             let params = {
@@ -1215,11 +1229,11 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     self.warningMessage = data.message;
                     showModal( "#specificInstructionAuditTrailWarningModal" );
                 } else {
-                    self.specificInstructionAuditTrailListGridConfig = self.listAuditTrailGetGridConfig( self );
+                    self.specificInstructionAuditTrailListGridConfig.set(self.listAuditTrailGetGridConfig( self ));
                     if ( data.specificInstructionList ) {
-                        self.specificInstructionAuditTrailListGridData = data.specificInstructionList;
+                        self.specificInstructionAuditTrailListGridData.set(data.specificInstructionList);
                     } else {
-                        self.specificInstructionAuditTrailListGridData = [];
+                        self.specificInstructionAuditTrailListGridData.set([]);
                     }
                 }
             } );
@@ -1238,26 +1252,26 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             "mode": 'virtual'
         };
         gridConfig.height = 300;
-        gridConfig.stateStoring = this.specificInstructionAuditListHelper.initGridStateStoring();
-        gridConfig.toolbar = this.specificInstructionAuditListHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.stateStoring = this.specificInstructionAuditListHelper()?.initGridStateStoring();
+        gridConfig.toolbar = this.specificInstructionAuditListHelper()?.getToolBarConfig(gridConfig.columns);
 
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             superOnContentReady(e);
-            let dataGrid = this.specificInstructionAuditListComponent.getGridInstance();
+            let dataGrid = this.specificInstructionAuditListComponent().getGridInstance();
 
-            if (self.specificInstructionAuditTrailListGridData.length > 0  && !this.isAuditTrailGridContentReady) {
-                this.isAuditTrailGridContentReady = true;
+            if (self.specificInstructionAuditTrailListGridData().length > 0  && !this.isAuditTrailGridContentReady()) {
+                this.isAuditTrailGridContentReady.set(true);
                 let filter =  dataGrid.getCombinedFilter();
                 let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
-                let lastSelectedRow = self.specificInstructionAuditTrailSelectedRecord;
+                let lastSelectedRow = self.specificInstructionAuditTrailSelectedRecord();
                 let keys = dataGrid.getSelectedRowKeys();
                 if ( keys.length == 0 && (lastSelectedRow == null ||  lodash.isEqual(lastSelectedRow, {}) )) {
                     e.component.selectRowsByIndexes([0]);
                     self.specificInstructionAuditTrailRowData = e.component.getSelectedRowsData()[0];
                     if (self.specificInstructionAuditTrailRowData) {
-                        this.specificInstructionAuditTrailSelectedRecord = self.specificInstructionAuditTrailRowData;
+                        this.specificInstructionAuditTrailSelectedRecord.set(self.specificInstructionAuditTrailRowData);
                     }
                 } else if ( lastSelectedRow ) {
                     this.changeAuditTrailSelectedRow();
@@ -1285,11 +1299,11 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
         gridConfig['onRowClick'] = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                this.isAuditTrailGridContentReady = false;
-                this.specificInstructionAuditTrailSelectedRecord = e.data;
-                this.currentRecordIndex = this.currentSpecificInstructionAuditTrailGridResults.indexOf(e.data);
-                this.auditTrailVisibleAttachmentSettings.attachmentGrp = this.specificInstructionAuditTrailSelectedRecord.attachmentGrpViewable;
-                this.specificInstructionAuditTrailAttachmentSettings.attachmentGrp = this.specificInstructionAuditTrailSelectedRecord.attachmentGrp;
+                this.isAuditTrailGridContentReady.set(false);
+                this.specificInstructionAuditTrailSelectedRecord.set(e.data);
+                this.currentRecordIndex.set(this.currentSpecificInstructionAuditTrailGridResults().indexOf(e.data));
+                this.auditTrailVisibleAttachmentSettings.update(settings => ({ ...settings, attachmentGrp: this.specificInstructionAuditTrailSelectedRecord().attachmentGrpViewable }));
+                this.specificInstructionAuditTrailAttachmentSettings.update(settings => ({ ...settings, attachmentGrp: this.specificInstructionAuditTrailSelectedRecord().attachmentGrp }));
                 this.loadSpecificInstrucionForAuditTrail();
             }
         };
@@ -1298,10 +1312,11 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     async loadCustomElementForAuditTrial() {
-        if (this.specificInstructionAuditTrailSelectedRecord) {
+        const selectedRecord = this.specificInstructionAuditTrailSelectedRecord();
+        if (selectedRecord) {
             let params = {
-                "moduleFk":   this.specificInstructionAuditTrailSelectedRecord.snSpecInstructionsPk,
-                "moduleRev":  this.specificInstructionAuditTrailSelectedRecord.specInstRev,
+                "moduleFk":   selectedRecord.snSpecInstructionsPk,
+                "moduleRev":  selectedRecord.specInstRev,
                 "moduleName": "SNS",
                 "screenName": "specificInstructions"
             };
@@ -1356,16 +1371,18 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                             this.prepareSubElementsForRecordAsset(data.elements[i]);
                         }
                         if (data.elements[i].elementType === 'customDataCalculation') {
+                            const gridData = this.customDataCalcGridData();
                             if (data.elements[i].customGrid) {
-                                this.customDataCalcGridData[data.elements[i].elementId] = data.elements[i].customGrid;
+                                gridData[data.elements[i].elementId] = data.elements[i].customGrid;
                             } else {
-                                this.customDataCalcGridData[data.elements[i].elementId] = [];
+                                gridData[data.elements[i].elementId] = [];
                             }
+                            this.customDataCalcGridData.set(gridData);
                         }
                     }
                     data.elements.forEach(item => this.setAssetRecordTypeElementLabel(item));
-                    this.auditTrailCustomDataCaptureView = data.elements;
-                    uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.auditTrailCustomDataCaptureView);
+                    this.auditTrailCustomDataCaptureView.set(data.elements);
+                    uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.auditTrailCustomDataCaptureView());
                     this.buildCustomDataElements(true);
                 }
             }
@@ -1373,14 +1390,15 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     loadSpecificInstrucionForAuditTrail () {
-        if (this.specificInstructionAuditTrailSelectedRecord) {
+        const selectedRecord = this.specificInstructionAuditTrailSelectedRecord();
+        if (selectedRecord) {
             let self = this;
             let specificInstrucionRequestDto = {
                 "moduleType":   "SN",
                 "rStatus":      "A",
-                "mtsn":         this.specificInstructionAuditTrailSelectedRecord.specInstMtsn,
-                "businessUnit": this.specificInstructionAuditTrailSelectedRecord.businessUnit ? 
-                    this.specificInstructionAuditTrailSelectedRecord.businessUnit :
+                "mtsn":         selectedRecord.specInstMtsn,
+                "businessUnit": selectedRecord.businessUnit ?
+                    selectedRecord.businessUnit :
                     this.userData.businessUnit
             };
             if ( specificInstrucionRequestDto.mtsn != null && specificInstrucionRequestDto.mtsn != 0 ) {
@@ -1392,18 +1410,24 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                             let negativeId = ids[i].replace('="', '="-');
                             data.text = data.text.replace(ids[i], negativeId);
                         }
-                        self.specificInstructionAuditTrailSelectedRecord.specificInstruction = this.sanitizer.bypassSecurityTrustHtml(data.text);
+                        self.specificInstructionAuditTrailSelectedRecord.update(rec => ({
+                            ...rec,
+                            specificInstruction: this.sanitizer.bypassSecurityTrustHtml(data.text)
+                        }));
                         self.loadCustomElementForAuditTrial();
                     } );
             } else {
-                self.specificInstructionAuditTrailSelectedRecord.specificInstruction = '';
+                self.specificInstructionAuditTrailSelectedRecord.update(rec => ({
+                    ...rec,
+                    specificInstruction: ''
+                }));
             }
         }
     }
 
     changeAuditTrailSelectedRow() {
-        let dataGrid = this.specificInstructionAuditListComponent.getGridInstance();
-        dataGrid.selectRows(this.specificInstructionAuditTrailSelectedRecord, false);
+        let dataGrid = this.specificInstructionAuditListComponent().getGridInstance();
+        dataGrid.selectRows([this.specificInstructionAuditTrailSelectedRecord()], false);
     }
 
     getAuditTrailListGridColumns(lang) {
@@ -1470,7 +1494,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     initializeCustomVariable() {
-        this.retrievalMethods = [
+        this.retrievalMethods.set([
             {
                 "method": "Entry"
             },
@@ -1483,11 +1507,11 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             {
                 "method": "Static"
             }
-        ];
-        this.customDataCalcGridData = {};
+        ]);
+        this.customDataCalcGridData.set({});
         this.customDataCalcGridContainer = "opCodeCustomDataCalcGridContainer";
         this.customDataCalcGridGenericName = "opCodeCustomDataCalcGridGenericName";
-        this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig(this);
+        this.customDataCalcGridConfig.set(this.getCustomDataCalcGridConfig(this));
     }
 
     getCustomDataCalcGridConfig(self) {
@@ -1528,7 +1552,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         // gridConfig['editing'] =  { "mode": 'cell' };
 
         gridConfig.onContentReady = ( e ) => {
-            this.customDataCalcGridInstance = e.component;
+            this.customDataCalcGridInstance.set(e.component);
         };
 
         gridConfig['onEditorPreparing'] = (e) => {
@@ -1567,8 +1591,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
         };
 
-        gridConfig.stateStoring = this.opCodeCustomDataCalcGridHelper.initGridStateStoring();
-        gridConfig.toolbar = this.opCodeCustomDataCalcGridHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.stateStoring = this.opCodeCustomDataCalcGridHelper()?.initGridStateStoring();
+        gridConfig.toolbar = this.opCodeCustomDataCalcGridHelper()?.getToolBarConfig(gridConfig.columns);
 
         return gridConfig;
     }
@@ -1665,18 +1689,18 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 "caption":      lang["ASSET_NUMBER_TO_CAPTURE"],
                 "cellTemplate": function(){
                         if (!this.screenIsViewOnly) {
-                            if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber') {
+                            if (this.segmentRecord && this.segmentRecord()?.assetInputType === 'assetNumber') {
                                 return 'assetNumberViewTemplate';
-                            } else if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetFamily') {
+                            } else if (this.segmentRecord && this.segmentRecord()?.assetInputType === 'assetFamily') {
                                 return 'assetFamilyViewTemplate';
                             }
                         }
                     },
                     "editCellTemplate": function() {
                         if (!this.screenIsViewOnly) {
-                            if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber') {
+                            if (this.segmentRecord && this.segmentRecord()?.assetInputType === 'assetNumber') {
                               return 'assetNumberEditTemplate';    
-                            } else if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetFamily') {
+                            } else if (this.segmentRecord && this.segmentRecord()?.assetInputType === 'assetFamily') {
                                 return 'assetFamilyEditTemplate';
                             }
                         }
@@ -1769,7 +1793,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
         gridConfig.onCellClick = (e) => {
             if (e.rowIndex != null) {
-                this.selectedRecordAssetRowIndex = e.rowIndex;
+                this.selectedRecordAssetRowIndex.set(e.rowIndex);
                 e.component.selectRowsByIndexes([e.rowIndex]);
             }
         };
@@ -1797,16 +1821,16 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             "businessUnit": this.userData.businessUnit,
             "elementType":  "recordAsset"
         };
-        if (this.segmentRecord.assetInputType === 'assetNumber') {
+        if (this.segmentRecord()?.assetInputType === 'assetNumber') {
             params.assetNumber = assetValue;
-        } else if (this.segmentRecord.assetInputType === 'assetFamily') {
+        } else if (this.segmentRecord()?.assetInputType === 'assetFamily') {
             params.assetFamily = assetValue;
         }
         this.angularDataService.validateAssetNumberOrFamily(params).pipe(map(response => response.body)).subscribe(data => {
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                this.domain.recordAssetGroupsGridData[this.selectedRecordAssetRowIndex].assetValue = "";
+                this.domain.recordAssetGroupsGridData[this.selectedRecordAssetRowIndex()].assetValue = "";
             }
         });
     }
@@ -1814,15 +1838,16 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     processRecordAssetGroupInfo(newElementToAdd) {
         this.assetSegmentRecordToAdd = newElementToAdd;
         this.segmentRecord = JSON.parse(newElementToAdd.attributes);
-        this.recordAssetGroupsGridConfig = this.getRecordAssetGroupsGridConfig(this);
-        this.domain.recordAssetGroupsGridData = this.segmentRecord.recordAssetGroupsGrid ? this.segmentRecord.recordAssetGroupsGrid : [];
+        this.recordAssetGroupsGridConfig.set(this.getRecordAssetGroupsGridConfig(this));
+        const segRec = this.segmentRecord();
+        this.domain.recordAssetGroupsGridData = segRec?.recordAssetGroupsGrid ? segRec.recordAssetGroupsGrid : [];
     }
 
     prepareSubElementsForRecordAsset(elementToView) {
         let subElements: any = [];
-        if (this.segmentRecord.assetInputType == 'undefined') {
+        if (this.segmentRecord()?.assetInputType == 'undefined') {
             let elem: any = lodash.cloneDeep(elementToView);
-            elem.required = this.segmentRecord.required == 'T';
+            elem.required = this.segmentRecord()?.required == 'T';
             subElements.push(elem);
         } else if (this.domain.recordAssetGroupsGridData && this.domain.recordAssetGroupsGridData.length > 0) {
             let groupNames: any = [];
@@ -1838,9 +1863,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 elem.required = groupsToShow[i].isRequired == 'T';
                 elem.drawRedBorder = elem.required;
                 let label;
-                if (this.segmentRecord.assetInputType == 'assetNumber') {
+                if (this.segmentRecord()?.assetInputType == 'assetNumber') {
                     label = this.lang().RECORD_ASSET_NUMBER_WHEN_USED;
-                } else if (this.segmentRecord.assetInputType == 'assetFamily') {
+                } else if (this.segmentRecord()?.assetInputType == 'assetFamily') {
                     label = this.lang().RECORD_ASSET_FAMILY_WHEN_USED;
                 }
                 elem.label = label.replace('%1%', groupsToShow[i].groupName ? groupsToShow[i].groupName : '');
@@ -1852,13 +1877,18 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     isDuplicateDataSegment(selectedElement) {
-        let duplicateElement = this.customDataCaptureView.find(elem => elem.elementId == selectedElement.elementId);
+        const captureView = this.customDataCaptureView() || [];
+        let duplicateElement = captureView.find(elem => elem.elementId == selectedElement.elementId);
         if (duplicateElement) {
             //If the added segment being cleared by backspace instead of clicking the x button at the top
             //then the segment will be removed from spec inst text but will still be in the data capture array
             //therefore checking only in the array will not be enough, need to double check in spec inst text also
             if (!this.checkForDuplicateCustomElement(duplicateElement.elementId.toString())) {
-                this.customDataCaptureView.splice(this.customDataCaptureView.indexOf(duplicateElement), 1);
+                const idx = captureView.indexOf(duplicateElement);
+                if (idx > -1) {
+                    captureView.splice(idx, 1);
+                    this.customDataCaptureView.set(captureView);
+                }
                 duplicateElement = null;
             }
         }
@@ -1866,12 +1896,12 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     updateAssetValueInGrid(value) {
-        let datagrid = this.recordAssetGroupsGridComponent.getGridInstance();
+        let datagrid = this.recordAssetGroupsGridComponent().getGridInstance();
         let currentSelectedRecordInGrid = datagrid.getSelectedRowsData()[0];
         let actualIndex = this.domain.recordAssetGroupsGridData.findIndex(item => item.rowId == currentSelectedRecordInGrid.rowId);
         if (actualIndex != -1) {
             this.domain.recordAssetGroupsGridData[actualIndex].assetValue = value;
-            datagrid.selectRowsByIndexes([this.selectedRecordAssetRowIndex]);
+            datagrid.selectRowsByIndexes([this.selectedRecordAssetRowIndex()]);
         }
     }
 
@@ -1908,19 +1938,21 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     this.prepareSubElementsForRecordAsset(tempData[i]);
                 }
                 if (tempData[i].elementType === 'customDataCalculation') {
+                    const gridData = this.customDataCalcGridData();
                     if (tempData[i].customGrid) {
-                        this.customDataCalcGridData[tempData[i].elementId] = tempData[i].customGrid;
+                        gridData[tempData[i].elementId] = tempData[i].customGrid;
                     } else {
-                        this.customDataCalcGridData[tempData[i].elementId] = [];
+                        gridData[tempData[i].elementId] = [];
                     }
+                    this.customDataCalcGridData.set(gridData);
                 }
             }
             tempData.forEach(item => this.setAssetRecordTypeElementLabel(item));
-            this.customDataCaptureView = tempData;
+            this.customDataCaptureView.set(tempData);
         } else {
-            this.customDataCaptureView = [];
+            this.customDataCaptureView.set([]);
         }
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.customDataCaptureView());
         this.buildCustomDataElements(false);
         setTimeout(()=> {
         }, 10);
@@ -2036,15 +2068,26 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         this.messageDialogBoxService.show(this.getVariMessage("CONFIRM_CUSTOM_ELEMENT_DELETE"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    let toBeDeletedElems = this.customDataCaptureView.filter(elem => elem.elementId === element.elementId);
+                    const captureView = this.customDataCaptureView() || [];
+                    let toBeDeletedElems = captureView.filter(elem => elem.elementId === element.elementId);
                     toBeDeletedElems.forEach(elem => {
-                        this.customDataCaptureView.splice(this.customDataCaptureView.indexOf(elem), 1);
-                        removeDataSegmentElementFromEditor(elem.id, this.renderer, this.tinyMceEditor.editor);
+                        const idx = captureView.indexOf(elem);
+                        if (idx > -1) {
+                            captureView.splice(idx, 1);
+                        }
+                        removeDataSegmentElementFromEditor(elem.id, this.renderer, this.tinyMceEditor().editor);
                     });
-                    let tempTimeLapseEvents = this.originalTimeLapseEvents.filter(x => x.elementId === element.elementId);
+                    this.customDataCaptureView.set(captureView);
+
+                    const timeLapseEvents = this.originalTimeLapseEvents() || [];
+                    let tempTimeLapseEvents = timeLapseEvents.filter(x => x.elementId === element.elementId);
                     tempTimeLapseEvents.forEach(tempTimeLapseEvent => {
-                        this.originalTimeLapseEvents.splice( this.originalTimeLapseEvents.indexOf(tempTimeLapseEvent), 1 );
+                        const idx = timeLapseEvents.indexOf(tempTimeLapseEvent);
+                        if (idx > -1) {
+                            timeLapseEvents.splice(idx, 1);
+                        }
                     });
+                    this.originalTimeLapseEvents.set(timeLapseEvents);
                     this.updateSpecificInstructionText();
                 }
             });
@@ -2055,40 +2098,42 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             this.domain.workInstructions.specificInstructionList && this.domain.workInstructions.specificInstructionList.length > 0) {
             this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable = 0;
             this.domain.workInstructions.specificInstructionsHeader.attachmentGrp = 0;
-            this.visibleAttachSettings.attachmentGrpList = this.domain.workInstructions.specificInstructionList.flatMap(inst =>
+            const visibleGrpList = this.domain.workInstructions.specificInstructionList.flatMap(inst =>
                 inst.attachmentGrpViewable ? inst.attachmentGrpViewable : []);
-            this.specificAttachSettings.attachmentGrpList = this.domain.workInstructions.specificInstructionList.flatMap(inst =>
+            const specificGrpList = this.domain.workInstructions.specificInstructionList.flatMap(inst =>
                 inst.attachmentGrp ? inst.attachmentGrp : []);
-            this.domain.attachmentGrpList = lodash.cloneDeep(this.specificAttachSettings.attachmentGrpList);
-            this.domain.visibleAttachmentGrpList = lodash.cloneDeep(this.visibleAttachSettings.attachmentGrpList);
+            this.visibleAttachSettings.update(settings => ({ ...settings, attachmentGrpList: visibleGrpList }));
+            this.specificAttachSettings.update(settings => ({ ...settings, attachmentGrpList: specificGrpList }));
+            this.domain.attachmentGrpList = lodash.cloneDeep(specificGrpList);
+            this.domain.visibleAttachmentGrpList = lodash.cloneDeep(visibleGrpList);
         } else {
             this.domain.attachmentGrpList = null;
             this.domain.visibleAttachmentGrpList = null;
-            this.visibleAttachSettings.attachmentGrpList = null;
-            this.specificAttachSettings.attachmentGrpList = null;
+            this.visibleAttachSettings.update(settings => ({ ...settings, attachmentGrpList: null }));
+            this.specificAttachSettings.update(settings => ({ ...settings, attachmentGrpList: null }));
         }
 
-        this.visibleAttachSettings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0;
-        this.specificAttachSettings.attachmentGrp = this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrp : 0;
+        this.visibleAttachSettings.update(settings => ({ ...settings, attachmentGrp: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0 }));
+        this.specificAttachSettings.update(settings => ({ ...settings, attachmentGrp: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrp : 0 }));
     }
 
     updateDmWhereUsedList(): void {
-        let dmAttachmentBarComponents = [this.visibleAttachmentBar, this.specificAttachmentBar];
+        let dmAttachmentBarComponents = [this.visibleAttachmentBar(), this.specificAttachmentBar()];
 
         // Update visible attachment settings
-        const visibleSettings = this.visibleAttachmentBar.settings();
-        this.visibleAttachSettings = {
+        const visibleSettings = this.visibleAttachmentBar().settings();
+        this.visibleAttachSettings.set({
             ...visibleSettings,
             prevAttachGrp: visibleSettings.attachmentGrp,
             attachmentGrp: this.domain.workInstructions.specificInstructionsHeader?.attachmentGrpViewable,
             planNumber: this.domain.workInstructions.specificInstructionsHeader?.planNumber,
             planRevision: this.domain.workInstructions.specificInstructionsHeader?.planRevision,
             operationCode: this.domain.workInstructions.specificInstructionsHeader?.operationCode
-        };
+        });
 
         // Update specific attachment settings
-        const specificSettings = this.specificAttachmentBar.settings();
-        this.specificAttachSettings = {
+        const specificSettings = this.specificAttachmentBar().settings();
+        this.specificAttachSettings.set({
             ...specificSettings,
             prevAttachGrp: specificSettings.attachmentGrp,
             attachmentGrp: this.domain.workInstructions.specificInstructionsHeader?.attachmentGrp,
@@ -2097,18 +2142,18 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             operationCode: this.domain.workInstructions.specificInstructionsHeader?.operationCode,
             additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.workInstructions.specificInstructionsHeader?.partNumber,
                 null, "Instruction", this.domain.workInstructions.specificInstructions.specInstSn)
-        };
+        });
 
         // Use new method with settings directly (avoids timing issues)
         TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-            [this.visibleAttachSettings, this.specificAttachSettings],
+            [this.visibleAttachSettings(), this.specificAttachSettings()],
             dmAttachmentBarComponents[0].attachmentService,
             dmAttachmentBarComponents[0].lang()
         );
     }
 
     checkForDuplicateCustomElement(elementId) {
-        let editorElement = getTinyMCEEditorHtmlElement(this.tinyMceEditor.editor)
+        let editorElement = getTinyMCEEditorHtmlElement(this.tinyMceEditor().editor)
         const idMap = new Map();
         let allElements = editorElement.getElementsByClassName("customElement");
         if (allElements.length > 0) {
@@ -2124,7 +2169,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     checkIfTinyMceLoaded(): Promise<boolean> {
         return new Promise((resolve) => {
             const check = () => {
-                if (this.tinyMceLoaded) {
+                if (this.tinyMceLoaded()) {
                     resolve(true);
                 } else {
                     setTimeout(check, 100); // Adjust the interval as needed
@@ -2135,7 +2180,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     closeAuditModal (): void {
-        this.isAuditTrailScreen = false;
+        this.isAuditTrailScreen.set(false);
         hideModal("#specificInstructionAuditTrailWarningModal");
     }
 

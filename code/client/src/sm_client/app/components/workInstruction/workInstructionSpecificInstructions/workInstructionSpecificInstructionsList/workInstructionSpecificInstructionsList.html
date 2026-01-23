@@ -2,9 +2,9 @@
     <div class="row">
         <div class='col-xs-12'>  
             <tip-grid #specificListGridComponent
-                [gridContainer]="specificListGridContainer" 
-                [gridConfig]="specificListGridConfig" 
-                [results]="specificListGridData"
+                [gridContainer]="specificListGridContainer"
+                [gridConfig]="specificListGridConfig()"
+                [results]="specificListGridData()"
                 [stateGenericName]="specificListGridGenericName"
                 [lang]="lang()"
                 >
