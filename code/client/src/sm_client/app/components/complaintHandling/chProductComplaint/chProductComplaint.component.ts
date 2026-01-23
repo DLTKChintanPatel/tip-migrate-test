@@ -3889,14 +3889,13 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             let chTypeObj = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChTypeObject();
             let useCustomerToPartRel = chTypeObj.useCustomerToPartRel === 'T';
 
-            // Pass customer number and filtering flag to the find form
-            let params = {};
-            if (this.chRecord?.customerNumber) {
-                params = {
-                    "customerNumber": this.chRecord.customerNumber,
-                    "useCustomerToPartRel": useCustomerToPartRel
-                };
-            }
+            // Always pass useCustomerToPartRel flag to ensure proper filtering behavior
+            // When useCustomerToPartRel is true and no customer is selected, the find form will return empty results
+            let params = {
+                "customerNumber": this.chRecord?.customerNumber || null,
+                "useCustomerToPartRel": useCustomerToPartRel
+            };
+
             partNumberFindForm.showFindForm(false, params);
         });
     }
