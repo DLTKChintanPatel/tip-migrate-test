@@ -83,7 +83,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     messageDialogBoxService = signal<any>(null);
     travelerReportSelectedSteps = signal<WorkInstChangeEventResponseDTO[]>([]);
     opGridData = signal<any[]>([]);
-    // pnQueryRouteCode and pnData are inherited from WorkInstructionCommonController - kept as regular properties
+    selectedWoSignal = signal<any>({});
     queryData = signal<any>({});
     dataObject = signal<DataObject>({} as DataObject);
     changeEventMassUpdateData = signal<ChangeEventMassUpdateDTO | null>(null);
@@ -106,13 +106,13 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     changeCommentsAttachmentComponent = viewChild.required<TipAttachmentBarComponent>('changeCommentsAttachment');
     changeCommentsZoomMemoForm = viewChild.required<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
 
-    // Computed Signals
+
     massUpdateAllowed = computed(() => {
         const currentState = this.tipSharedService.navigationService.getCurrentState();
         const specificInstructionsHeader = this.domain.workInstructions.specificInstructionsHeader;
         const recordEdited = this.domain.workInstructions.recordEdited;
         const accessType = this.domain.accessType;
-        const selectedWo = this.domain.workInstructions.selectedWo;
+        const selectedWo = this.selectedWoSignal();
         const queryType = this.domain.workInstructions.queryType;
         const header = this.domain.workInstructions.header;
 
@@ -139,7 +139,6 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 flag = false;
             }
 
-            // Mass update during Change event
             if (selectedWo &&
                 queryType == 'workOrder' &&
                 selectedWo.planNumber != 0 &&
@@ -168,7 +167,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     changeEventDisabled = computed(() => {
         const queryType = this.domain.workInstructions.queryType;
-        const selectedWo = this.domain.workInstructions.selectedWo;
+        const selectedWo = this.selectedWoSignal();
 
         if (queryType != 'routing' &&
             selectedWo &&
@@ -180,7 +179,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     cancelChangeEventDisabled = computed(() => {
         const queryType = this.domain.workInstructions.queryType;
-        const selectedWo = this.domain.workInstructions.selectedWo;
+        const selectedWo = this.selectedWoSignal();
 
         if (queryType != 'routing' &&
             selectedWo &&
@@ -193,7 +192,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     changeReportEnabled = computed(() => {
         const queryType = this.domain.workInstructions.queryType;
-        const selectedWo = this.domain.workInstructions.selectedWo;
+        const selectedWo = this.selectedWoSignal();
 
         if (queryType != 'routing' &&
             selectedWo &&
@@ -214,9 +213,10 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     isHoldStepEditable = computed(() => {
         const screenIsViewOnly = this.domain.screenIsViewOnly;
-        const approvalStatus = this.getCurrentApprovalStatus();
+        const selectedWo = this.selectedWoSignal();
+        const approvalStatus = selectedWo?.planApprovalStatus || null;
         const recordEdited = this.domain.recordEdited;
-        const changeEventParentWorkOrder = lodash.get(this, "domain.workInstructions.selectedWo.changeEventParentWorkOrder", null);
+        const changeEventParentWorkOrder = selectedWo?.changeEventParentWorkOrder || null;
 
         return (!screenIsViewOnly) &&
                approvalStatus == "NEW" &&
@@ -232,6 +232,9 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     ngOnInit(): void {
         super.onInit();
         this.onConstructor();
+        if (this.domain.workInstructions && this.domain.workInstructions.selectedWo) {
+            this.selectedWoSignal.set(this.domain.workInstructions.selectedWo);
+        }
     }
 
     ngAfterViewInit(): void {
@@ -272,7 +275,11 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         this.subscribeToEventQueueService(this.domain, 'OPERATION_CHANGED', () => {
             self.activate();
         } );
-        
+
+        this.subscribeToEventQueueService(this.domain, 'UPDATE_WORK_ORDER_SELECTION', () => {
+            self.selectedWoSignal.set(self.domain.workInstructions.selectedWo);
+        });
+
 
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/workinstruction")) {
             this.getSfeSetup();
@@ -1035,6 +1042,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     }
 
     populateHeaderForWorkOrderType() {
+        console.log('populateHeaderForWorkOrderType called for workOrder:', this.domain.workInstructions.selectedWo?.workOrder);
         this.domain.workInstructions.header.workOrder = lodash.cloneDeep(this.domain.workInstructions.selectedWo.workOrder);
         this.domain.workInstructions.header.partNumber = lodash.cloneDeep(this.domain.workInstructions.selectedWo.partNumber);
         this.domain.workInstructions.header.partRevision = lodash.cloneDeep(this.domain.workInstructions.selectedWo.partRevision);
@@ -1045,6 +1053,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         this.domain.workInstructions.header.holdStepOrder = lodash.cloneDeep(this.domain.workInstructions.selectedWo.holdStepOrder);
         this.domain.workInstructions.header.holdStepOrderSub = lodash.cloneDeep(this.domain.workInstructions.selectedWo.holdStepOrderSub);
         this.populateChangeComments();
+        this.initChangeCommentsAttachBar();
+        this.isChangeCommentsEdited.set(false);
     }
 
     openZoomMemoFormChangeComments(): void {
@@ -1060,8 +1070,9 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     initChangeCommentsAttachBar(): void {
         let attachGrp: number = this.domain.workInstructions.header.attachGrpChangeComments;
+        const isViewOnly = this.isChangeCommentsDisabled();
         this.domain.changeCommentsAttachSettings = {
-            "isViewOnly":          this.isChangeCommentsDisabled(),
+            "isViewOnly": isViewOnly,
             "moduleType":          'G',
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -1139,10 +1150,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     updateDmWhereUsedList(): void {
         let selectedWo: any = this.domain.workInstructions.selectedWo;
-        // Get current settings by calling the signal function
         const currentSettings = this.changeCommentsAttachmentComponent().settings();
 
-        // Update the local settings object (source) instead of attachment bar's input signal
         this.domain.changeCommentsAttachSettings = {
             ...currentSettings,
             prevAttachGrp: currentSettings.attachmentGrp,
@@ -1153,7 +1162,6 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             )
         };
 
-        // Use new method with settings directly (avoids timing issues)
         TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
             [this.domain.changeCommentsAttachSettings],
             this.changeCommentsAttachmentComponent().attachmentService,

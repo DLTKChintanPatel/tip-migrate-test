@@ -302,6 +302,8 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
         gridConfig.onSelectionChanged = ( e ) => {
             if (e.selectedRowsData.length > 0) {
                 self.domain.workInstructions.selectedWo = e.selectedRowsData[0];
+                // Update the signal for reactivity in parent component
+                self.domain.dispatchEvent('UPDATE_WORK_ORDER_SELECTION');
                 self.domain.workInstructions.selectedWoIndex = self.domain.woListGridData.indexOf(e.selectedRowsData[0]);
                 //wipe out step index in domain due to refreshed operation Step
                 self.domain.workInstructions.selectedOperationStepIndex = null;

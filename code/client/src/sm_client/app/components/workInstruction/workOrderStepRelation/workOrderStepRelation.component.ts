@@ -127,8 +127,9 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     prevStepQuantity = signal<number>(0);
     assignedSerialNumbersGridData = signal<AssignedSerialNumberForWorkOrderDTO[]>([]);
     stepsToCopy = signal<any>(null);
+    // Signal wrapper for reactive computed signals
+    selectedWoSignal = signal<any>({});
 
-    // Phase 3: ViewChild to viewChild() signal migration
     workOrderStepGridComponent = viewChild<GridComponent>('workOrderStepGrid');
     selectCopyStepsGridComponent = viewChild<GridComponent>('selectCopyStepsGrid');
     stepOrderAttachComponent = viewChild<TipAttachmentBarComponent>("stepOrderAttachment");
@@ -177,6 +178,11 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 this.setOpStepListGridData(this.domain.workInstructions.opListGridData, false);
             }
         } );
+
+        // Subscribe to work order selection changes to update the signal
+        this.subscribeToEventQueueService(this.domain, 'UPDATE_WORK_ORDER_SELECTION', () => {
+            this.selectedWoSignal.set(this.domain.workInstructions.selectedWo);
+        });
 
         // $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams) {
         //     if (self.domain.recordEdited || self.opRecordedEdited) {
@@ -555,6 +561,11 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     activate(isFromNavigation?: boolean) {
+        // Initialize the signal with current selectedWo
+        if (this.domain.workInstructions && this.domain.workInstructions.selectedWo) {
+            this.selectedWoSignal.set(this.domain.workInstructions.selectedWo);
+        }
+
         if (this.domain.workInstructions.selectedWo) {
             this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
             this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
@@ -2710,11 +2721,13 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         this.domain.recordEdited = true;
     }
 
-    isCopyStepsDisabled() {
+    isCopyStepsDisabled = computed(() => {
+        const selectedWo = this.selectedWoSignal(); // Use signal for reactivity
+        const hasChangeEventParent = selectedWo && !this.isNullOrEmpty(selectedWo.changeEventParentWorkOrder);
         return this.domain.recordEdited == true || this.domain.active == false || this.domain.screenIsViewOnly == true
-            || this.domain.workInstructions.selectedWo.planNumber == 0 || (this.domain.workInstructions.selectedWo.planApprovalStatus
-            && this.domain.workInstructions.selectedWo.planApprovalStatus != 'NEW') || this.hasChangeEventParent();
-    }
+            || selectedWo.planNumber == 0 || (selectedWo.planApprovalStatus
+                && selectedWo.planApprovalStatus != 'NEW') || hasChangeEventParent;
+    });
 
     updateDmWhereUsedList(): void {
         const stepOrderAttach = this.stepOrderAttachComponent();
