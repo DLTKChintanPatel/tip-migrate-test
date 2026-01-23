@@ -111,6 +111,7 @@ BEGIN
       END;
 
       -- Create LATEST_OP_STEPS table (stores the latest operation steps for improved performance)
+      BEGIN
         EXECUTE IMMEDIATE 'CREATE TABLE LATEST_OP_STEPS (
           BUSINESS_UNIT VARCHAR2(3 CHAR),
           STEP_ORDER NUMBER(10,0),
