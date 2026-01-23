@@ -215,7 +215,7 @@
                 </li>
             }
             <li id="ncActionHistory" routerLinkActive="active" role="presentation" style="max-width:12em" 
-                [attr.disabled]="getMenuAccessMatch('NCfrmNcProcess65') == 'N'" [hidden]="(userData.suppliers.length > 0)">
+                [attr.disabled]="getMenuAccessMatch('NCfrmNcProcess65') == 'N'">
                 <a id="tab_8" attr.title="{{lang().ACTION_HISTORY}}" class="inner_tab wrap-lablel" [routerLink]="[ncTabUrlMap.get('ncActionHistory')]"
                     aria-controls="tab_disposition" role="tab">
                     {{lang().ACTION_HISTORY}}

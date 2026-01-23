@@ -123,9 +123,11 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
             this.activate();
         });
 
-        if (!listNullOrEmpty(this.userData.suppliers)) {
-            this.navigate(['/app/nonconformance/nclist']);
-        }
+        // Bug Fix: Commented out to allow users with supplier restrictions (view-only access) to access Action History tab
+        // The tab will still be read-only as canEditActionHistory defaults to false and is controlled by setCanEditActionHistory()
+        // if (!listNullOrEmpty(this.userData.suppliers)) {
+        //     this.navigate(['/app/nonconformance/nclist']);
+        // }
     }
 
     activate() {

@@ -15,6 +15,7 @@ public class FmeType extends DomainBase {
     private String type;
     private long typeRev;
     private String typeDesc;
+    private String fmeStyle;
     private String alwVdFromNew;
     private String alwVdFromWp;
     private String alwVdFromWa;
@@ -302,6 +303,14 @@ public class FmeType extends DomainBase {
 
     public void setTypeDesc(String typeDesc) {
         this.typeDesc = typeDesc;
+    }
+
+    public String getFmeStyle() {
+        return fmeStyle;
+    }
+
+    public void setFmeStyle(String fmeStyle) {
+        this.fmeStyle = fmeStyle;
     }
 
 //    public String getApproveAssignmnt() {

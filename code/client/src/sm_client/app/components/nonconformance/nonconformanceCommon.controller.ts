@@ -650,7 +650,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         let ncData = this.domain.getNcData();
         if (ncData && ncData.ncRecord && ncData.ncRecord.ncsn) {
             this.unlockNc(ncData.ncRecord.ncsn);
-            if (this.dmWhereUsedDataChanged) {
+            if (this.dmWhereUsedDataChanged()) {
                 this.applyDmWhereUsedChanges(this.userData.businessUnit, "NC", ncData.ncRecord.ncsn,
                 ncData.ncRecord.ncsn, ncData.ncRecord.ncPn);
             }
@@ -891,8 +891,8 @@ export class NonconformanceCommonController extends BaseComponentController {
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
                             data.memoText = this.customElementData[key];
-                            if ((data.memoText != this.lookUpUIElementById.get(data.elementId).memoTextOriginal && !this.customElementMemoUpdating
-                                    && (!this.lookUpUIElementById.get(data.elementId).textMtsn || 'memoTextOriginal' in this.lookUpUIElementById.get(data.elementId))) || this.saveCustomDataFromOtherModule) {
+                            if ((data.memoText != this.lookUpUIElementById.get(data.elementId).memoTextOriginal && !this.customElementMemoUpdating()
+                                    && (!this.lookUpUIElementById.get(data.elementId).textMtsn || 'memoTextOriginal' in this.lookUpUIElementById.get(data.elementId))) || this.saveCustomDataFromOtherModule()) {
                                 data.isMemoTextChanged = true;
                             }
                             if (this.lookUpUIElementById.get(data.elementId).attachmentSettings && this.lookUpUIElementById.get(data.elementId).attachmentSettings.attachmentGrp) {
@@ -1422,7 +1422,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                 elementSpecData.push(spec);
             }
         }
-        if (this.hasCustomElement && this.isCustomElementUpdated) {
+        if (this.hasCustomElement() && this.isCustomElementUpdated()) {
             let params: EnableCustomDataCaptureRequestDTO = {
                 "enableDataCapture": true,
                 "moduleFk":          this.ncType.ncTypePk,
@@ -1507,6 +1507,8 @@ export class NonconformanceCommonController extends BaseComponentController {
                     this.ncTypeSetupDomain.saveDataDisable = false;
                 }
             }
+            // Trigger OnPush change detection for tip-qa-ui-signal components
+            this.refreshDataSource.update(v => v + 1);
         }
     }
 
@@ -1537,7 +1539,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                 this.receiving.set(true);
             },
             "update": () => {
-                if (this.receiving) {
+                if (this.receiving()) {
                     view.map((i)=> {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
@@ -1548,7 +1550,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                 this.updating.set(true);
             },
             "stop": () => {
-                if (this.updating) {
+                if (this.updating()) {
                     updateTypeFunc();
                 }
                 this.updating.set(false);
@@ -1883,7 +1885,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                         }
                     } else {
                         this.domain.isNcUpdating.set(false);
-                        if (this.ncWorkflowUpdated) {
+                        if (this.ncWorkflowUpdated()) {
                             this.loadWoOperationsListIfWorkFlowUpdatedFromSFE();
                         }
                     }

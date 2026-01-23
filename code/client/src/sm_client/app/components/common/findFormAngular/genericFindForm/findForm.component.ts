@@ -198,11 +198,11 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 
 			// Calculate list tab height difference for resizing
 			const listTabHeight = $(this.listTabElement.nativeElement).height() || 0;
-			const gridHeight = dataGrid.getGridInstance()?.option('height') as number || 0;
+			const gridHeight = dataGrid?.getGridInstance()?.option('height') as number || 0;
 			this.listTabGridHeightDifference = listTabHeight - gridHeight;
 			this.updateGridHeightOnResize();
 
-			if(this.needCleanUp) {
+			if(this.needCleanUp && dataGrid) {
 				//select first row if user queries and navigates to list tab and no row is selected
 				this.selectFirstRow = !ignoreSelection;
 				const isSingleSelectionMode = !this.isTipTreeList ? dataGrid.getGridInstance().option('selection.mode') !== 'multiple' : true;

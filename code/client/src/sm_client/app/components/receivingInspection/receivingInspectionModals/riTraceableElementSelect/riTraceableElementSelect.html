@@ -59,4 +59,6 @@
     </div>
 </div>
 
-<ri-serial-number-modal *ngIf="riSerialNumber.componentLoaded" [parentScope]="currentScope"></ri-serial-number-modal>
+@if (riSerialNumber.componentLoaded) {
+    <ri-serial-number-modal [parentScope]="currentScope"></ri-serial-number-modal>
+}

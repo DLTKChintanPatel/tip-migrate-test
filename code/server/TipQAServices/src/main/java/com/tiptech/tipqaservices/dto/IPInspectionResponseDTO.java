@@ -41,6 +41,7 @@ public class IPInspectionResponseDTO extends BaseDTO {
     private IpType ipTypeObj;
     private IpPwadmin ipPwadmin;
     private List<DefectCodeSubsetDTO> defectCodeList;
+    private List<CauseCodeSubsetDTO> causeCodeList;
     private List<IpToolUsageDTO> ipToolUsageData;
     private IpSetup ipSetup;
     private List<GSkillsToEmp> gSkillsToEmpList;
@@ -165,6 +166,14 @@ public class IPInspectionResponseDTO extends BaseDTO {
 
     public void setDefectCodeList(List<DefectCodeSubsetDTO> defectCodeList) {
         this.defectCodeList = defectCodeList;
+    }
+
+    public List<CauseCodeSubsetDTO> getCauseCodeList() {
+        return causeCodeList;
+    }
+
+    public void setCauseCodeList(List<CauseCodeSubsetDTO> causeCodeList) {
+        this.causeCodeList = causeCodeList;
     }
 
     public List<IpToolUsageDTO> getIpToolUsageData () {

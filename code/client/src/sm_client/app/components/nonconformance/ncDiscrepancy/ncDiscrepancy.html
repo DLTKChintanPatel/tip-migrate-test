@@ -38,7 +38,7 @@
                         <button id='ncDiscrepancyButton10' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="showStandardDispo()"
                             [disabled]="!canEditThisStatus() || ncRecord?.ncStatus == 'VD' || !domain.relatedNcTypeAllowsEdit() || !domain.userHasEditAccess()">{{lang().STANDARD_DISPOSITION}}</button>
                         <button id='ncDiscrepancyButton11' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openTaskPlanning()"
-                            [hidden]="ncLineItem.detailTaskPlanReq == 'F' || (ncRecord?.ncStatus == 'WPD' && ncType?.activateDis == 'T') || (ncRecord?.ncStatus == 'SPR' && ncType?.activateDis == 'T')"
+                            [hidden]="ncLineItem?.detailTaskPlanReq == 'F' || (ncRecord?.ncStatus == 'WPD' && ncType?.activateDis == 'T') || (ncRecord?.ncStatus == 'SPR' && ncType?.activateDis == 'T')"
                             [disabled]="isStatusViewOnly() || !taskPlanEnable() || isFromNcUIConfig() || !domain.relatedNcTypeAllowsEdit() || !domain.userHasEditAccess()">{{lang().TASK_PLANNING}}</button>
                         <button id='ncDiscrepancyButton12' class="btn btn-sm btn-primary btn-md" type="button" name="button" (click)="openPopup(ncType.typePrePopup)"
                             [ngClass]="{'required-button': isPopupRequired()}"
@@ -131,7 +131,7 @@
                     <div style="clear: both;"></div>
             </tip-ui-sortable>
             }
-            @if ((isFromNcUIConfig() || (childView() && childView().length > 0)) && ncType.activateDis === 'F' && !isNullOrUndefined(ncLineItem.childNc)) {
+            @if ((isFromNcUIConfig() || (childView() && childView().length > 0)) && ncType.activateDis === 'F' && !isNullOrUndefined(ncLineItem?.childNc)) {
                 <tip-ui-sortable
                     connectWith="#NCDiscrepancyParentId .tipitem"
                     className="row tipitem margin-betn-divs"
@@ -499,10 +499,10 @@
                         <fieldset>
                             <legend>
                                 <div class="pull-left">
-                                    <button id='ncDiscrepancyButton33' class="btn" title="New" [disabled]="(!ncLineItem.nclinePk || isPopup75ModalReadOnly || relationDataEdited == true )" (click)="addPopup75Relation()" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                                    <button id='ncDiscrepancyButton34' class="btn" title="Delete" [disabled]="(!ncLineItem.nclinePk || isPopup75ModalReadOnly || relationDataEdited == true  || disableDeleteButton)" (click)="deleteNcPopup75PnRelation()" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                                    <button id='ncDiscrepancyButton35' class="btn" title="Save" [disabled]="!ncLineItem.nclinePk || isPopup75ModalReadOnly || relationDataEdited == false " (click)="saveUpdateNcPopup75PnRelation()" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                                    <button id='ncDiscrepancyButton36' class="btn" title="Cancel" [disabled]="!ncLineItem.nclinePk || isPopup75ModalReadOnly || relationDataEdited == false " (click)="rowCancelChanges()" ><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                                    <button id='ncDiscrepancyButton33' class="btn" title="New" [disabled]="(!ncLineItem?.nclinePk || isPopup75ModalReadOnly() || relationDataEdited() == true )" (click)="addPopup75Relation()" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                                    <button id='ncDiscrepancyButton34' class="btn" title="Delete" [disabled]="(!ncLineItem?.nclinePk || isPopup75ModalReadOnly() || relationDataEdited() == true  || disableDeleteButton())" (click)="deleteNcPopup75PnRelation()" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                                    <button id='ncDiscrepancyButton35' class="btn" title="Save" [disabled]="!ncLineItem?.nclinePk || isPopup75ModalReadOnly() || relationDataEdited() == false " (click)="saveUpdateNcPopup75PnRelation()" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                    <button id='ncDiscrepancyButton36' class="btn" title="Cancel" [disabled]="!ncLineItem?.nclinePk || isPopup75ModalReadOnly() || relationDataEdited() == false " (click)="rowCancelChanges()" ><i class="glyphicon glyphicon-remove noMargin"></i></button>
                                 </div>
                             </legend>
                         </fieldset>
@@ -620,7 +620,7 @@
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin has-feedback">
-                            <dx-check-box (onValueChanged)="toggleFilterPartNum()" id="clearPhysLocation" [(value)]="ncTraceableHistoryFilterPart"
+                            <dx-check-box (onValueChanged)="toggleFilterPartNum()" id="clearPhysLocation" [value]="ncTraceableHistoryFilterPart()"
                                 (focus)="helpModalListener(lang().FILTER_BY_COMPONENT_PART_NUMBER, 'Filter', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:9')">
                             </dx-check-box>
                             <label class="wrap-lablel" attr.title="{{lang().FILTER_BY_COMPONENT_PART_NUMBER}}">{{lang().FILTER_BY_COMPONENT_PART_NUMBER}}</label>
@@ -733,7 +733,7 @@
 <ng-template #partNumberViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.partNumber}}
-        @if (options.data.businessUnit == userData.businessUnit && !isPopup75ModalReadOnly) {
+        @if (options.data.businessUnit == userData.businessUnit && !isPopup75ModalReadOnly()) {
             <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPnFindFormForPopup75(options.rowIndex)"></i>
         }
     </div>
@@ -749,7 +749,7 @@
                 </dxi-validation-rule>
             </dx-validator>
         </dx-text-box>
-        @if (options.data.businessUnit == userData.businessUnit && !isPopup75ModalReadOnly) {
+        @if (options.data.businessUnit == userData.businessUnit && !isPopup75ModalReadOnly()) {
             <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPnFindFormForPopup75(options.rowIndex)"></i>
         }
     </div>

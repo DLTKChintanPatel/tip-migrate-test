@@ -29,12 +29,18 @@
             </div>
         </div>
     </div>
-    <div class="row margin-btn-rows" *ngIf="canReProcessForAutomation() || canMassReassign()" style="margin-bottom: -25px;">
-        <div class="pull-right">
-            <button id='receivingInspectionListButton1' class="btn btn-sm btn-primary" *ngIf="canMassReassign()" type="button" (click)="openReassignModal()" attr.title="{{lang().MASS_REASSIGN}}">{{lang().MASS_REASSIGN}}</button>
-            <button id='receivingInspectionListButton2' class="btn btn-sm btn-primary"  *ngIf="canReProcessForAutomation()" type="button" (click)="reprocessForAutomation()" attr.title="{{lang().RE_PROCESS_FOR_AUTOMATION}}">{{lang().RE_PROCESS_FOR_AUTOMATION}}</button>
+    @if (canReProcessForAutomation() || canMassReassign()) {
+        <div class="row margin-btn-rows" style="margin-bottom: -25px;">
+            <div class="pull-right">
+                @if (canMassReassign()) {
+                    <button id='receivingInspectionListButton1' class="btn btn-sm btn-primary" type="button" (click)="openReassignModal()" attr.title="{{lang().MASS_REASSIGN}}">{{lang().MASS_REASSIGN}}</button>
+                }
+                @if (canReProcessForAutomation()) {
+                    <button id='receivingInspectionListButton2' class="btn btn-sm btn-primary" type="button" (click)="reprocessForAutomation()" attr.title="{{lang().RE_PROCESS_FOR_AUTOMATION}}">{{lang().RE_PROCESS_FOR_AUTOMATION}}</button>
+                }
+            </div>
         </div>
-    </div>
+    }
     <div id="" class="white-bk">
         <div id="QueryParentId" class="white-bk">
             <tip-query-builder 

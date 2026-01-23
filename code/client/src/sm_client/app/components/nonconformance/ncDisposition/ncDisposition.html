@@ -30,8 +30,8 @@
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                         <button id='ncDispositionButton8' class="btn btn-sm btn-primary" type="button" name="button" [hidden]="!isFromNcUIConfig() || !userData.isWebAdmin" [disabled]="ncTypeSetupDomain?.screenIsViewOnly" (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
                         <button id='ncDispositionButton9' class="btn btn-sm btn-primary" [hidden]="isFromNcUIConfig()" [disabled]="disableTraceHist()" type="button" name="button" (click)="traceableHistoryClick()">{{lang().TRACEABLE_HISTORY}}</button>
-                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="!domain.userHasEditAccess() || isNcNonTraceable() || !canEditThisStatus() || !ncLineItem || !ncLineItem.letterAndLine || isMultiWorkWithZeroSplit() || !domain.relatedNcTypeAllowsEdit()">{{lang().ALLOCATE_OR_DEALLOCATE}}</button>
-                        <button id='ncDispositionButton10' class="btn btn-sm btn-primary" type="button" name="button" (click)="showStandardDispo()" [disabled]="!domain.userHasEditAccess() || !canEditThisStatus() || !ncLineItem || !ncLineItem.letterAndLine || !domain.relatedNcTypeAllowsEdit()">{{lang().STANDARD_DISPOSITION}}</button>
+                        <button class="btn btn-sm btn-primary" type="button" name="button" (click)="allocatedDeallocate()" id="allocatedDeallocate" [disabled]="!domain.userHasEditAccess() || isNcNonTraceable() || !canEditThisStatus() || !ncLineItem?.letterAndLine || isMultiWorkWithZeroSplit() || !domain.relatedNcTypeAllowsEdit()">{{lang().ALLOCATE_OR_DEALLOCATE}}</button>
+                        <button id='ncDispositionButton10' class="btn btn-sm btn-primary" type="button" name="button" (click)="showStandardDispo()" [disabled]="!domain.userHasEditAccess() || !canEditThisStatus() || !ncLineItem?.letterAndLine || !domain.relatedNcTypeAllowsEdit()">{{lang().STANDARD_DISPOSITION}}</button>
                         <button id='ncDispositionButton11' class="btn btn-sm btn-primary" type="button" name="button" (click)="openTaskPlanning()"  [hidden]="ncLineItem?.detailTaskPlanReq == 'F'" [disabled]="!taskPlanEnable() || !domain.relatedNcTypeAllowsEdit() || this.domain.isNcUpdating() || this.domain.isNcCreating()">{{lang().TASK_PLANNING}}</button>
                         <button id='ncDispositionButton12' class="btn btn-sm btn-primary" type="button" name="button" (click)="openPopup(ncType.typeDisPopup)"
                             [ngClass]="{'required-button': isPopupRequired()}"
@@ -129,7 +129,7 @@
                             <div style="clear: both;"></div>
                         </tip-ui-sortable>
                     }
-                    @if (isFromNcUIConfig() || (childView() && childView().length > 0) && !isNullOrUndefined(ncLineItem.childNc)) {
+                    @if (isFromNcUIConfig() || (childView() && childView().length > 0) && !isNullOrUndefined(ncLineItem?.childNc)) {
                         <tip-ui-sortable
                             connectWith="#NCDispositionId .tipitem"
                             className="row tipitem margin-betn-divs"
@@ -845,7 +845,7 @@
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin has-feedback">
-                            <dx-check-box (onValueChanged)="toggleFilterPartNum()" id="clearPhysLocation" [(value)]="ncTraceableHistoryFilterPart"
+                            <dx-check-box (onValueChanged)="toggleFilterPartNum()" id="clearPhysLocation" [value]="ncTraceableHistoryFilterPart()"
                                 (focus)="helpModalListener(lang().FILTER_BY_COMPONENT_PART_NUMBER, 'Filter', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:9')">
                             </dx-check-box>
                             <label class="wrap-lablel" attr.title="{{lang().FILTER_BY_COMPONENT_PART_NUMBER}}">{{lang().FILTER_BY_COMPONENT_PART_NUMBER}}</label>
@@ -855,7 +855,7 @@
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin has-feedback">
-                            <dx-check-box (onValueChanged)="toggleFilterByDisp()" id="clearPhysLocation" [(value)]="ncTraceableHistoryFilterDisp"
+                            <dx-check-box (onValueChanged)="toggleFilterByDisp()" id="clearPhysLocation" [value]="ncTraceableHistoryFilterDisp()"
                             (focus)="helpModalListener(lang().FILTER_BY_DISPOSITION_CODE_HISTORY, 'Filter', '290ef7c4e1083633b385e80d79705cc097d58403745ec65d487eb452736a2353:10')">
                             </dx-check-box>
                             <label class="wrap-lablel" attr.title="{{lang().FILTER_BY_DISPOSITION_CODE_HISTORY}}">{{lang().FILTER_BY_DISPOSITION_CODE_HISTORY}}</label>
