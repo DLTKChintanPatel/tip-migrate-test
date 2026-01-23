@@ -246,6 +246,9 @@ export class SupplierFindFormComponent implements OnInit {
                 this.findFormData.mfgOnly = true;
                 this.mfgReadOnly = params.isMfgReadOnly ? true : false;
             }
+            if (params.calibrationSupplier) {
+                this.findFormData.calibrationSupplier = true;
+            }
             if (params.supplierId) {
                 this.findFormData.supplier = params.supplierId;
                 this.findSuppliers();
