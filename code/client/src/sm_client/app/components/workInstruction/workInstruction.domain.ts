@@ -63,8 +63,8 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
     current: any;
     customDataCaptureView: any;
     allowedOpMethods: string[];
-    attachmentGrpList: TipAttachmentSettings | null;
-    visibleAttachmentGrpList: TipAttachmentSettings | null;
+    attachmentGrpList: any[] | null;
+    visibleAttachmentGrpList: any[] | null;
     canEditCurrentOperationStep: boolean;
     saveDataDisable: boolean;
     recordAssetGroupsGridData: any;

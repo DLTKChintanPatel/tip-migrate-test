@@ -610,8 +610,8 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
             console.log('TIP Bug #2372777: TinyMCE image dialog fix loaded and active');
 
             editor.on('input', (event) => {
-                if (self.tinymceFirstLoad) {
-                   self.tinymceFirstLoad = false;
+                if (self.tinymceFirstLoad()) {
+                   self.tinymceFirstLoad.set(false);
                 } else {
                     self.updateSpecificInstructionText();
                 }
@@ -723,9 +723,9 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
             });
         },
         init_instance_callback: (editor) => {
-            self.tinyMceLoaded = true;
+            self.tinyMceLoaded.set(true);
 
-            self.tinyMceEditor.editor.off('blur');
+            self.tinyMceEditor()?.editor?.off('blur');
         },
         content_style: `
             body {
