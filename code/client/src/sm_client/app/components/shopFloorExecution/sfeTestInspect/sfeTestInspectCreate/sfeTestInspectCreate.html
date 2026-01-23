@@ -143,10 +143,10 @@
                         <div>
                             <textarea id="resultsMemo" class="form-control textarea-smaller" rows="3" [(ngModel)]="dataObject.resultRemarks"
                                 [ngClass]="{'required-field': validations.resultRemarks.required}" 
-                                [disabled]="recordIsViewOnly || disallowDefectFreeComments() || inspectionViewOnly()" attr.title="{{validations.resultRemarks.tooltip}}"></textarea>
+                                [disabled]="recordIsViewOnly() || disallowDefectFreeComments() || inspectionViewOnly()" attr.title="{{validations.resultRemarks.tooltip}}"></textarea>
                         </div>
                         <div>
-                            <!-- <attachmentbar settings="resultAttachSettings" save-parent="saveResultAttachments(attachmentGrp)" [disabled]="recordIsViewOnly || disallowDefectFreeComments() || inspectionViewOnly()"></attachmentbar> -->
+                            <!-- <attachmentbar settings="resultAttachSettings" save-parent="saveResultAttachments(attachmentGrp)" [disabled]="recordIsViewOnly() || disallowDefectFreeComments() || inspectionViewOnly()"></attachmentbar> -->
                             <tip-attachment-bar
                                 #resultAttachmentComponent
                                 [lang]="lang()"
@@ -164,7 +164,7 @@
                     <div>
                         <label for="">{{lang().INSPECTION_QTY}}</label>
                         <input type="text" validate-number id="inspQty" class="form-control input-sm" min="0"
-                            [(ngModel)]="dataObject.inspQty" (blur)="validateInspQty()" [disabled]="recordIsViewOnly || dataObject.isTraceBySerialNumber || inspectionViewOnly()">
+                            [(ngModel)]="dataObject.inspQty" (blur)="validateInspQty()" [disabled]="recordIsViewOnly() || dataObject.isTraceBySerialNumber || inspectionViewOnly()">
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-4 col-sm-12">
@@ -185,8 +185,8 @@
                     <button class="btn btn-md btn-sm btn-primary" (click)="clearAll()" [disabled]="inspectionViewOnly()">{{lang().CLEAR_ALL}}</button>
                     <button class="btn btn-md btn-sm btn-primary" (click)="printLabel()" [disabled]="!allowPrintLabel() || inspectionViewOnly()" [hidden]="userData.consolidatedSecurityGroup && userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'">{{lang().PRINT_LABEL}}</button>
                     <button class="btn btn-md btn-sm btn-primary" data-toggle="modal" data-target="#standardRemark" style="width:98px" (click)="showStandardText()"
-                        [disabled]="recordIsViewOnly || disableStandardRemarkButton() ||inspectionViewOnly()">{{lang().STD_REMARK}}</button>
-                    <button class="btn btn-md btn-sm btn-primary" style="width:98px" (click)="createTimeStamp()" [disabled]="recordIsViewOnly || inspectionViewOnly()">
+                        [disabled]="recordIsViewOnly() || disableStandardRemarkButton() ||inspectionViewOnly()">{{lang().STD_REMARK}}</button>
+                    <button class="btn btn-md btn-sm btn-primary" style="width:98px" (click)="createTimeStamp()" [disabled]="recordIsViewOnly() || inspectionViewOnly()">
                         {{lang().TIMESTAMP}}</button>
                     <button class="btn btn-md btn-sm btn-primary" [disabled]="domain.shopDataDisabled || inspectionViewOnly() || disOkButton()" (click)="shopData()">{{lang().RECORD_TOOLS}}</button>
                     <button class="btn btn-md btn-sm btn-primary" data-toggle="modal" [hidden]="hideDateCodeEntry()" [disabled]="!isSerialized() || inspectionViewOnly()" data-target="#dateCodeEntry" (click)="openDateCodeEntry()">{{lang().DATE_LOT_HEAT_CODE_ENTRY}}</button>
@@ -205,7 +205,7 @@
                                 <label class="control-label col-sm-6 text-right"> {{nums.label}} </label>
                                 <div class="col-sm-6">
                                     <input id="sfeTestInspectCreate18" type="text" validate-number class="form-control" [ngClass]="{'required-field': nums.enableStatus === 'R'}" max="9999.999999" [(ngModel)]="nums.value"
-                                        [disabled]="recordIsViewOnly">
+                                        [disabled]="recordIsViewOnly()">
                                 </div>
                             </div>
                         </div>
@@ -218,7 +218,7 @@
                                 <label class="control-label col-sm-6 text-right"> {{str.label}} </label>
                                 <div class="col-sm-6">
                                     <input id="sfeTestInspectCreate19" class="form-control" [ngClass]="{'required-field': str.enableStatus === 'R'}" maxlength="40" size="39" [(ngModel)]="str.value"
-                                        [disabled]="recordIsViewOnly">
+                                        [disabled]="recordIsViewOnly()">
                                 </div>
                             </div>
                         </div>
@@ -236,7 +236,7 @@
                         <div class="col-md-4" style="padding-left: 0px; padding-right: 37px; margin-right: -40px;">
                             <label for="defCode" class="control-label col-sm-2 text-right" style="width: 50%; padding-left: 8px; padding-top: 7px;">{{lang().DEFECT_CODE}}</label>
                             <select class="form-control input-sm" id="defCode" style="width: 49%;" [(ngModel)]="dataObject.selectedDefectCode" (ngModelChange)="selectDefectCode()"
-                                [disabled]="(recordIsViewOnly || (dataObject.snSetup.skipDefectNoPF === 'T' && isOperationFail())) || dataObject.isPass || isMultiple() ||inspectionViewOnly()" [ngClass]="{'required-field': validations.defCode.required}">
+                                [disabled]="(recordIsViewOnly() || (dataObject.snSetup.skipDefectNoPF === 'T' && isOperationFail())) || dataObject.isPass || isMultiple() ||inspectionViewOnly()" [ngClass]="{'required-field': validations.defCode.required}">
                                 @for (option of dataObject.defectCodeList; track option) {
                                     <option [ngValue]="option" title="{{option.defLongDesc}}">{{option.defectCode}}</option>
                                 }
@@ -383,8 +383,8 @@
             <div class="row margin-btn-rows">
                 <div class="col-sm-12">
                     <label for="txtToolNumber">{{lang().TOOL_NUMBER}}</label>
-                    <input type="text" class="form-control" style="width: 400px" id="txtToolNumber" [(ngModel)]="toolNumEntry.toolNum" [disabled]="toolNumEntry.toolBeingValidated || recordIsViewOnly" capitalize="true" name="txtToolNumber" autocomplete="off">
-                    <button type="button" class="btn btn-sm btn-primary" (click)="addTool()" [disabled]="recordIsViewOnly || domain.sfeViewOnly">Add</button>
+                    <input type="text" class="form-control" style="width: 400px" id="txtToolNumber" [(ngModel)]="toolNumEntry.toolNum" [disabled]="toolNumEntry.toolBeingValidated || recordIsViewOnly()" capitalize="true" name="txtToolNumber" autocomplete="off">
+                    <button type="button" class="btn btn-sm btn-primary" (click)="addTool()" [disabled]="recordIsViewOnly() || domain.sfeViewOnly">Add</button>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -392,14 +392,14 @@
                     <tip-grid #shopToolsGrid 
                         [gridContainer]="shopToolsGridContainer" 
                         [gridConfig]="shopToolsGridConfig"
-                        [results]="shopToolsGridData" 
+                        [results]="shopToolsGridData()" 
                         [lang]="lang()">
                     </tip-grid>
                 </div>
             </div>
         </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" (click)="deleteTool()" [disabled]="recordIsViewOnly || domain.sfeViewOnly">{{lang().DELETE_SELECTED_TOOLS}}</button>
+                <button type="button" class="btn btn-sm btn-primary" (click)="deleteTool()" [disabled]="recordIsViewOnly() || domain.sfeViewOnly">{{lang().DELETE_SELECTED_TOOLS}}</button>
                 <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{lang().OK}}</button>
             </div>
         </div>
@@ -509,7 +509,7 @@
                         <label>Serial Number</label><input id="inputAssignedSerial" (keydown)="($event.keyCode == 13 || $event.keyCode == 9) && inputSerial()" class="form-control input-sm" type="text"  name="inputAssignedSerial" autocomplete="off"/>
                     </div>
                 </div>
-                @if (hasDestroyedSerial) {
+                @if (hasDestroyedSerial()) {
                     <div class="red-color">
                         <label>{{lang().RED_DENOTES_SCRAP_DESTROYED_SERIAL}}</label>
                     </div>
