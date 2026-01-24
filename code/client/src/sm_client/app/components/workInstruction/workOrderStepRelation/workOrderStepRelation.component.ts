@@ -969,15 +969,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     applyRequest() {
-        // Save any pending changes in the step order notes textarea
-        // The (change) event only fires on blur, so we need to manually trigger it
-        const currentStep = this.selectedStep();
-        const currentNotes = this.operationNotes();
-        if (currentStep && currentNotes !== undefined && currentNotes !== currentStep.text) {
-            console.log('applyRequest() - Saving pending notes changes before apply');
-            this.updateText();
-        }
-
         this.warningMessage = this.lang().APPLY_SESSION_CHANGES;
         this.continueModel.set(() => this.applyStepRelation());
         showModal('#yesRoutingOpWarningModal');
@@ -996,18 +987,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         }
 
         if (allowSave == true) {
-            // Debug logging
-            console.log('applyStepRelation() - Saving steps:', {
-                updatedOpStepsCount: this.updatedOpSteps().length,
-                updatedOpSteps: this.updatedOpSteps().map(s => ({
-                    stepOrder: s.stepOrder,
-                    stepOrderSub: s.stepOrderSub,
-                    text: s.text,
-                    textEdited: s.textEdited,
-                    groupId: s.groupId
-                }))
-            });
-
             let params = {
                 "businessUnit":                 this.userData.businessUnit,
                 "isNew":                        false,
@@ -1698,33 +1677,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         selectedStepValue.text = this.operationNotes();
         selectedStepValue.textEdited = true;
         this.selectedStep.set(selectedStepValue);
-
-        // Update the step in the grid data array
-        const currentIndex = this.selectedStepIndex();
-        this.opStepListGridData.update(list => {
-            if (currentIndex >= 0 && currentIndex < list.length) {
-                list[currentIndex] = selectedStepValue;
-            }
-            return [...list];
-        });
-
-        this.domain.workInstructions.selectedOperationStep = selectedStepValue;
         this.domain.recordEdited = true;
         this.opRecordedEdited.set(true);
-
-        // Debug logging
-        console.log('updateText() - Step notes updated:', {
-            stepOrder: selectedStepValue.stepOrder,
-            stepOrderSub: selectedStepValue.stepOrderSub,
-            text: selectedStepValue.text,
-            textEdited: selectedStepValue.textEdited,
-            groupId: selectedStepValue.groupId
-        });
-
-        // Add the step to the save list so changes are included when Apply is clicked
-        this.updateSaveStepsList(selectedStepValue);
-
-        console.log('updateText() - updatedOpSteps count:', this.updatedOpSteps().length);
     }
 
     saveAttachments(grp) {
@@ -1737,21 +1691,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         const selectedStepValue = this.selectedStep();
         selectedStepValue.stepOrderAttachmentGrp = grp;
         this.selectedStep.set(selectedStepValue);
-
-        // Update the step in the grid data array
-        const currentIndex = this.selectedStepIndex();
-        this.opStepListGridData.update(list => {
-            if (currentIndex >= 0 && currentIndex < list.length) {
-                list[currentIndex] = selectedStepValue;
-            }
-            return [...list];
-        });
-
-        this.domain.workInstructions.selectedOperationStep = selectedStepValue;
         this.domain.recordEdited = true;
         this.opRecordedEdited.set(true);
-        // Add the step to the save list so changes are included when Apply is clicked
-        this.updateSaveStepsList(selectedStepValue);
     }
 
     workCenterFind(index) {

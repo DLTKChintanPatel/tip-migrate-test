@@ -85,13 +85,13 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
-                            <textarea (blur)="updateText()"
+                            <textarea (change)="updateText()"
                             [disabled]="domain.active == false || domain.screenIsViewOnly == true
                             || (domain.workInstructions.selectedOperationStep && (domain.workInstructions.selectedOperationStep.operationStatus == 'C'
                             || (domain.workInstructions.header.approvalStatus !== 'NEW' && domain.workInstructions.header.planNumber !== 0)))
                             || !canEditOpStep(this, domain.workInstructions.selectedOperationStep)"
                             id="instructionsMemo" class="form-control textarea-smaller" rows="7"
-                            [ngModel]="operationNotes()" (ngModelChange)="operationNotes.set($event)"></textarea>
+                            [ngModel]="operationNotes()" (ngModelChange)="operationNotes.set($event)" [ngModelOptions]="{updateOn: 'change'}"></textarea>
                         </div>
                     </div>
                     <div class="row">
