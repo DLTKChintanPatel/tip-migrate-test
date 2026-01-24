@@ -2,7 +2,7 @@
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
-import { AfterViewInit, Component, OnDestroy, OnInit, signal, computed, effect, viewChild, WritableSignal, ChangeDetectionStrategy } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, signal, viewChild, ChangeDetectionStrategy } from "@angular/core";
 import { Router } from '@angular/router';
 import DataSource from "devextreme/data/data_source";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -31,33 +31,30 @@ import { CommonModule } from '@angular/common';
 })
 export class WorkInstructionListComponent extends WorkInstructionCommonController implements OnInit, AfterViewInit, OnDestroy  {
 
-    // Phase 2.1: State tracking properties converted to signals
+    // State tracking signals
     firstLoad = signal<boolean>(false);
     isGridFirstLoad = signal<boolean>(true);
     sortOptions = signal<any>(null);
     filter = signal<any>(null);
 
-    // Phase 2.2: Grid configuration properties converted to signals
+    // Grid configuration signals
     woListGridConfig = signal<TipGridConfig<WorkOrderQueryResultMod> | null>(null);
     routeListGridConfig = signal<TipGridConfig<RoutingListDTO> | null>(null);
 
-    // Phase 2.3: Grid helper properties converted to signals
+    // Grid helper properties converted to signals
     woListGridHelper = signal<GridHelper | null>(null);
     routeListGridHelper = signal<GridHelper | null>(null);
 
-    // Phase 2.4: Grid container names (keep as immutable properties)
+    // Grid container names (keep as immutable properties)
     woListGridContainer: string;
     woListGridGenericName: string;
     routeListGridContainer: string;
     routeListGridGenericName: string;
 
-    // Phase 2.5: Add refreshDataSource signal for DevExtreme OnPush compatibility
-    refreshDataSource = signal<number>(0);
-
-    // Phase 2.6: Warning message signal for OnPush change detection
+    // Warning message signal for OnPush change detection
     warningMessage = signal<string>('');
 
-    // Phase 3: ViewChild to viewChild() signal migration
+    // ViewChild signals
     woListGridComponent = viewChild<GridComponent>("woListGrid");
     routeListGridComponent = viewChild<GridComponent>("routeListGrid");
     
@@ -110,8 +107,6 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
     }
 
     onConstructor(): void {
-
-        //this.clickTimer = null;
         this.domain.routeListGridData = [];
         this.routeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SFE_WORK_INST_ROUTE_GRID_CONTAINER;
         this.routeListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SFE_WORK_INST_ROUTE_GRID_GENERIC_NAME;
@@ -125,20 +120,6 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
         if ( this.domain.workInstructions.workOrderList) {
             this.domain.woListGridData = this.domain.workInstructions.workOrderList;
         }
-
-        // $scope.$on( 'tip:logout', () => {
-        //     $log.info( " tip:logout" );
-        //     self.removeOrAddListeners( false );
-        //     var doLogout = self.cleanup( "tip:logout" );
-        //     if ( angular.isUndefined( doLogout ) ) {
-        //         doLogout = true;
-        //     }
-        //     if ( doLogout ) {
-        //         self.logout( true );
-        //     } else {
-        //         self.springlogout();
-        //     }
-        // } );
 
         this.isGridFirstLoad.set(true);
         this.activate();

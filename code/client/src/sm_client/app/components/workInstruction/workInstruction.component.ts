@@ -1,7 +1,7 @@
 import { Router, RouterModule } from '@angular/router';
 'use strict';
 import $log from 'hlog';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, signal, computed, viewChild, WritableSignal, Signal } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, signal, computed, viewChild, ChangeDetectionStrategy } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { NavigationService } from '../../services/navigation.service';
 import {WorkInstructionCommonController} from "./workInstructionCommon.controller"
@@ -50,6 +50,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
 	selector: 'work-instruction',
     templateUrl: './workInstruction.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         RouterModule,

@@ -1,7 +1,7 @@
 import { Router, RouterModule } from '@angular/router';
 'use strict';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
-import { Component, ElementRef, OnDestroy, OnInit, signal, computed, effect, viewChild, WritableSignal, ChangeDetectionStrategy } from "@angular/core";
+import { Component, ElementRef, OnDestroy, OnInit, signal, effect, viewChild, ChangeDetectionStrategy } from "@angular/core";
 import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { WorkOrderFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component";
 import { RouteCodeFindFormComponent  } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component";
@@ -41,7 +41,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 })
 export class WorkInstructionSpecificInstructionsComponent extends WorkInstructionCommonController implements OnInit, OnDestroy  {
 
-    // Phase 2: Property to Signal Conversion
     displaySpecInstDetail = signal<boolean>(false);
     partNumberMRUValues = signal<string[]>([]);
     workOrderMRUValues = signal<string[]>([]);
@@ -52,7 +51,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     updatedOpSteps = signal<any>(null);
     findFormParams = signal<any>(null);
 
-    // Phase 3: ViewChild to viewChild() signal migration
+    // Lazy-loaded find forms
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
     workOrderFindFormRef = viewChild<WorkOrderFindFormComponent>(WorkOrderFindFormComponent);
 
@@ -68,7 +67,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     constructor(public workInstructionSpecificinstructionsService: workInstructionSpecificInstructionsService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, private elementRef: ElementRef, protected router: Router) {
         super( 'workInstructionSpecificinstructions', domain, tipSharedService, router);
 
-        // Phase 3: Effects for lazy-loaded components
+        // Effects for lazy-loaded components
         effect(() => { const comp = this.workOrderFindFormRef(); if (comp) this.workOrderFindForm.componentSetter(comp); });
         effect(() => { const comp = this.partNumberFindFormRef(); if (comp) this.partNumberFindForm.componentSetter(comp); });
         effect(() => { const comp = this.operationFindFormRef(); if (comp) this.operationFindForm.componentSetter(comp); });

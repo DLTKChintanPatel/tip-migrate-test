@@ -1,4 +1,4 @@
-import { Component, OnInit, signal, computed, effect, viewChild, WritableSignal, ChangeDetectionStrategy } from "@angular/core";
+import { Component, OnInit, signal, effect, viewChild, ChangeDetectionStrategy } from "@angular/core";
 import { Router } from '@angular/router';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";

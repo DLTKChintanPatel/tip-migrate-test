@@ -407,10 +407,10 @@
                             <tip-grid
                                 #travelerReportGrid
                                 [gridContainer]="opGridContainer"
-                                [gridConfig]="travelerReportGridConfig"
-                                [results]="opGridData"
+                                [gridConfig]="travelerReportGridConfig()"
+                                [results]="opGridData()"
                                 [stateGenericName]="sfeOperationsGenericName"
-                                [gridHelper]="travelerReportGridHelper"
+                                [gridHelper]="travelerReportGridHelper()"
                                 [lang]="lang()">
                             </tip-grid>
                         </div>
@@ -424,7 +424,7 @@
 <tip-work-order-find-form [lang]="lang()" (onOkClicked)="openWorkOrderFindForm()"></tip-work-order-find-form>
 <tip-route-code-find-form [lang]="lang()" (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
 <tip-part-number-find-form [lang]="lang()" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<mass-update-work-order [lang]="lang()" handle-updated-work-orders-in-mass-update="handleUpdat]edWorkOrders(updatedWorkOrderList)"></mass-update-work-order>
+<mass-update-work-order [lang]="lang()" handle-updated-work-orders-in-mass-update="handleUpdatedWorkOrders(updatedWorkOrderList)"></mass-update-work-order>
 <mass-update-route [lang]="lang()"></mass-update-route>
 <!-- <tip-operation-find-form [lang]="lang()" (onOkClicked)="operationFindFormGridClickOK($event)"></tip-operation-find-form> -->
 <tip-step-order-find-form [lang]="lang()" (onOkClicked)="stepOrderFindFormGridClickOK($event)"></tip-step-order-find-form>

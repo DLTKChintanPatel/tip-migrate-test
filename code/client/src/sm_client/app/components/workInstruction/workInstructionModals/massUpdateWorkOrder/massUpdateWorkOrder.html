@@ -42,13 +42,15 @@
                     <div class="col-md-12">
                         <label>{{lang().SPECIFIC_INSTRUCTIONS}}</label>
                         <dx-html-editor id='massUpdateWorkOrderHTMLEditor1' #specInstEditorContainer
-                            [(value)]="specificInstructionText"
+                            [value]="specificInstructionText()"
+                            (valueChange)="specificInstructionText.set($event)"
                             [readOnly]="true"
                             [disabled]="false">
                         </dx-html-editor>
                         <tip-attachment-bar #specInstAttachments
                             [lang]="lang()"
-                            [(settings)]="attachmentSettings">
+                            [settings]="attachmentSettings()"
+                            (settingsChange)="attachmentSettings.set($event)">
                         </tip-attachment-bar>
                     </div>
                 </div>
@@ -81,13 +83,15 @@
             </div>
             <div class="modal-body">
                 <dx-html-editor id='massUpdateWorkOrderHTMLEditor2' #stepOrderEditorContainer
-                    [(value)]="stepOrderNoteText"
+                    [value]="stepOrderNoteText()"
+                    (valueChange)="stepOrderNoteText.set($event)"
                     [readOnly]="true"
                     [disabled]="false">
                 </dx-html-editor>
                 <tip-attachment-bar #stepOrderAttachments
                     [lang]="lang()"
-                    [(settings)]="stepOrderAttachmentSettings">
+                    [settings]="stepOrderAttachmentSettings()"
+                    (settingsChange)="stepOrderAttachmentSettings.set($event)">
                 </tip-attachment-bar>
             </div>
             <div class="modal-footer">

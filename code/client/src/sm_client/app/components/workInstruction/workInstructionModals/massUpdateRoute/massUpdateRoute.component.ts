@@ -1,5 +1,5 @@
 'use strict';
-import { Component, EventEmitter, Input, OnInit, Output, AfterViewInit, input, signal, computed, effect, viewChild, WritableSignal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, AfterViewInit, input, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
