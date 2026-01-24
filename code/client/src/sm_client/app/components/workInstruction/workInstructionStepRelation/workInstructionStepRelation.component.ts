@@ -1,7 +1,7 @@
 import { Router, RouterModule } from '@angular/router';
 'use strict';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
-import { Component, OnInit, signal, computed, effect, viewChild, WritableSignal, ChangeDetectionStrategy } from "@angular/core";
+import { Component, OnInit, signal, viewChild, ChangeDetectionStrategy } from "@angular/core";
 import { RouterOutlet, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AngularSplitModule } from 'angular-split';
@@ -29,14 +29,14 @@ import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/object
 })
 export class WorkInstructionStepRelationComponent extends WorkInstructionCommonController implements OnInit {
 
-    // Phase 2: Property to Signal Conversion
+    // Signal properties
     opListGridData = signal<any>([]);
     opListGridContainer: string;  // Constant - keep as is
     firstPaneVisible = signal<boolean>(false);
     secondPaneVisible = signal<boolean>(false);
     opListGridConfig = signal<any>(null);
 
-    // Phase 3: ViewChild to viewChild() signal migration
+    // ViewChild signals
     opListGridGrid = viewChild<GridComponent>('opListGridGrid');
 
     constructor ( public domain: WorkInstructionDomain, tipSharedService: TipSharedService, protected router: Router ) {

@@ -2,7 +2,7 @@
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
-import { Component, EventEmitter, Input, OnInit, Output, AfterViewInit, input, signal, computed, effect, viewChild, WritableSignal, ChangeDetectionStrategy } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, AfterViewInit, input, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
@@ -399,9 +399,6 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
         let gridConfig = GridComponent.getGridDefaultConfig(this.lowerGridContainer);
         gridConfig.height = 300;
         gridConfig.columns = this.getWorkOrderOperationStepsColumns(this.lang());
-        // gridConfig.bindingOptions = {
-        //     "dataSource": 'vm.results'
-        // };
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superContentReady(e);

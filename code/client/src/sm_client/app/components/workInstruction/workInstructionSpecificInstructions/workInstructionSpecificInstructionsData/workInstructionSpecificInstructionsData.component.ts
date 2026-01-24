@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, ElementRef, OnInit, signal, viewChild, computed, Renderer2 } from "@angular/core";
+import { Component, OnDestroy, ElementRef, OnInit, signal, viewChild, Renderer2, ChangeDetectionStrategy } from "@angular/core";
 import BaseComponentController from '../../../baseComponent.controller';
 import { WorkInstructionSpecificInstructionsDataService } from "./workInstructionSpecificInstructionsData.service";
 import { PartitionedHtmlStringsAndSpanIds, WorkInstructionDomain } from "../../workInstruction.domain";
@@ -37,6 +37,7 @@ import { Router } from '@angular/router';
     selector: 'work-instruction-specific-instruction-data',
     templateUrl: './workinstructionspecificinstructionsdata.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,

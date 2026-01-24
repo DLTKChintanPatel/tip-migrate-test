@@ -13,7 +13,7 @@ import { WorkInstructionDomain } from "../workInstruction.domain"
 import lodash from 'lodash';
 // import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 import { getUserDecisionOnFromHostValue } from '../../masterData/mdManufacturingPlan/mdManufacturingPlanRouting/mdManufacturingPlanRouting.service';
-import { Component, OnDestroy, OnInit, ViewChild, signal, computed, effect, viewChild, WritableSignal, ChangeDetectionStrategy } from "@angular/core";
+import { Component, OnDestroy, OnInit, signal, computed, effect, viewChild, ChangeDetectionStrategy } from "@angular/core";
 import { Router, ActivatedRoute, RouterOutlet, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -37,7 +37,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { AssignedSerialNumberForWorkOrderDTO } from 'src/sm_client/app/common/dataservice/dto/assignedSerialNumberForWorkOrderDTO.model';
 import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
-import NonconformanceService from '../../nonconformance/nonconformance.service';
+import { NonconformanceService } from '../../nonconformance/nonconformance.service';
 import { NonconformanceGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model';
 import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
 
@@ -64,7 +64,7 @@ import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
 })
 export class WorkOrderStepRelationComponent extends WorkInstructionCommonController {
 
-    // Phase 2: Property to Signal Conversion
+    // Signal properties
     deletedStepRelationList = signal<any>([]);
     allAttachmentBarSettings = signal<any>([]);
     firstPaneVisible = signal<boolean>(false);
@@ -757,8 +757,9 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     setStepQuantityWarningMessage() {
         const assignedSerialData = this.assignedSerialNumbersGridData();
+        const stepQty = this.domain.workInstructions.selectedWo?.stepQty;
         if ((this.domain.workInstructions.selectedWo.traceByInventoryItemNumber === "T" || assignedSerialData === null || assignedSerialData.length === 0)
-            && parseInt(this.domain.workInstructions.selectedWo.stepQty.toString()) !== this.domain.workInstructions.selectedWo.stepQty) {
+            && stepQty != null && parseInt(stepQty.toString()) !== stepQty) {
                 this.warningMessage = this.lang().PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_SERIALIZED_WO;
         } else {
             this.warningMessage = this.lang().PLEASE_ENTER_A_VALID_STEP_QUANTITY_FOR_NON_SERIALIZED_WO;
@@ -968,8 +969,17 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     applyRequest() {
+        // Save any pending changes in the step order notes textarea
+        // The (change) event only fires on blur, so we need to manually trigger it
+        const currentStep = this.selectedStep();
+        const currentNotes = this.operationNotes();
+        if (currentStep && currentNotes !== undefined && currentNotes !== currentStep.text) {
+            console.log('applyRequest() - Saving pending notes changes before apply');
+            this.updateText();
+        }
+
         this.warningMessage = this.lang().APPLY_SESSION_CHANGES;
-        this.continueModel.set(this.applyStepRelation);
+        this.continueModel.set(() => this.applyStepRelation());
         showModal('#yesRoutingOpWarningModal');
     }
 
@@ -986,6 +996,18 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         }
 
         if (allowSave == true) {
+            // Debug logging
+            console.log('applyStepRelation() - Saving steps:', {
+                updatedOpStepsCount: this.updatedOpSteps().length,
+                updatedOpSteps: this.updatedOpSteps().map(s => ({
+                    stepOrder: s.stepOrder,
+                    stepOrderSub: s.stepOrderSub,
+                    text: s.text,
+                    textEdited: s.textEdited,
+                    groupId: s.groupId
+                }))
+            });
+
             let params = {
                 "businessUnit":                 this.userData.businessUnit,
                 "isNew":                        false,
@@ -1021,9 +1043,9 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                         this.convertDates(this.domain.workInstructions.selectedWo);
                         this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
                         this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
-                        this.opStepListGridData = data.woOperationStepsList;
-                        this.initOpStepListGridData = lodash.cloneDeep(data.woOperationStepsList);
-                        this.setWorkOrderMaxStepAndSubStep(this.opStepListGridData);
+                        this.opStepListGridData.set(data.woOperationStepsList || []);
+                        this.initOpStepListGridData.set(lodash.cloneDeep(data.woOperationStepsList || []));
+                        this.setWorkOrderMaxStepAndSubStep(this.opStepListGridData());
                         this.setUpdatedWoValuesInWorkOrderList(this.domain.workInstructions.selectedWo);
                         this.domain.newRecord = false;
                         this.domain.recordEdited = false;
@@ -1081,7 +1103,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     cancelRequest() {
         this.warningMessage = this.lang().CANCEL_SESSION_CHANGES;
-        this.continueModel.set(this.cancelStepRelation);
+        this.continueModel.set(() => this.cancelStepRelation());
         showModal('#yesRoutingOpWarningModal');
     }
 
@@ -1568,9 +1590,9 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                         this.warningMessage = data.message;
                         showModal('#generalRoutingOpWarningModal');
                     } else {
-                        this.opStepListGridData.set(data.woOpStepList);
-                        this.initOpStepListGridData.set(lodash.cloneDeep(data.woOpStepList));
-                        this.setWorkOrderMaxStepAndSubStep(data.woOpStepList);
+                        this.opStepListGridData.set(data.woOpStepList || []);
+                        this.initOpStepListGridData.set(lodash.cloneDeep(data.woOpStepList || []));
+                        this.setWorkOrderMaxStepAndSubStep(data.woOpStepList || []);
                         if (data.woOpStepList && data.woOpStepList.length > 0) {
                             this.selectedStepIndex.set(0);
                             this.selectedStep.set(data.woOpStepList[0]);
@@ -1676,8 +1698,33 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         selectedStepValue.text = this.operationNotes();
         selectedStepValue.textEdited = true;
         this.selectedStep.set(selectedStepValue);
+
+        // Update the step in the grid data array
+        const currentIndex = this.selectedStepIndex();
+        this.opStepListGridData.update(list => {
+            if (currentIndex >= 0 && currentIndex < list.length) {
+                list[currentIndex] = selectedStepValue;
+            }
+            return [...list];
+        });
+
+        this.domain.workInstructions.selectedOperationStep = selectedStepValue;
         this.domain.recordEdited = true;
         this.opRecordedEdited.set(true);
+
+        // Debug logging
+        console.log('updateText() - Step notes updated:', {
+            stepOrder: selectedStepValue.stepOrder,
+            stepOrderSub: selectedStepValue.stepOrderSub,
+            text: selectedStepValue.text,
+            textEdited: selectedStepValue.textEdited,
+            groupId: selectedStepValue.groupId
+        });
+
+        // Add the step to the save list so changes are included when Apply is clicked
+        this.updateSaveStepsList(selectedStepValue);
+
+        console.log('updateText() - updatedOpSteps count:', this.updatedOpSteps().length);
     }
 
     saveAttachments(grp) {
@@ -1690,8 +1737,21 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         const selectedStepValue = this.selectedStep();
         selectedStepValue.stepOrderAttachmentGrp = grp;
         this.selectedStep.set(selectedStepValue);
+
+        // Update the step in the grid data array
+        const currentIndex = this.selectedStepIndex();
+        this.opStepListGridData.update(list => {
+            if (currentIndex >= 0 && currentIndex < list.length) {
+                list[currentIndex] = selectedStepValue;
+            }
+            return [...list];
+        });
+
+        this.domain.workInstructions.selectedOperationStep = selectedStepValue;
         this.domain.recordEdited = true;
         this.opRecordedEdited.set(true);
+        // Add the step to the save list so changes are included when Apply is clicked
+        this.updateSaveStepsList(selectedStepValue);
     }
 
     workCenterFind(index) {
@@ -2053,8 +2113,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
                 this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
                 this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
-                this.opStepListGridData.set(data.woOperationStepsList);
-                this.initOpStepListGridData.set(lodash.cloneDeep(data.woOperationStepsList));
+                this.opStepListGridData.set(data.woOperationStepsList || []);
+                this.initOpStepListGridData.set(lodash.cloneDeep(data.woOperationStepsList || []));
                 this.setWorkOrderMaxStepAndSubStep(this.opStepListGridData());
 
                 const opStepList = this.opStepListGridData();

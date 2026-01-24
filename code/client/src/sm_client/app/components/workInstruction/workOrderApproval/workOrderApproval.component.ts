@@ -1,7 +1,7 @@
 
 'use strict';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
-import { Component, signal, computed, effect, viewChild, WritableSignal, ChangeDetectionStrategy } from "@angular/core";
+import { Component, signal, ChangeDetectionStrategy } from "@angular/core";
 import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import { WorkInstructionDomain } from "../workInstruction.domain";
@@ -23,7 +23,7 @@ import { CommonModule } from '@angular/common';
 })
 export class WorkOrderApprovalComponent extends WorkInstructionCommonController  {
 
-    // Phase 2: Property to Signal Conversion
+    // Signal properties
     gridIsViewOnly = signal<boolean>(true);
     thisContext = signal<any>(this);
 

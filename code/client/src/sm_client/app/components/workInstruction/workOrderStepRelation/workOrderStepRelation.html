@@ -85,20 +85,21 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
-                            <textarea (change)="updateText()"
+                            <textarea (blur)="updateText()"
                             [disabled]="domain.active == false || domain.screenIsViewOnly == true
                             || (domain.workInstructions.selectedOperationStep && (domain.workInstructions.selectedOperationStep.operationStatus == 'C'
                             || (domain.workInstructions.header.approvalStatus !== 'NEW' && domain.workInstructions.header.planNumber !== 0)))
                             || !canEditOpStep(this, domain.workInstructions.selectedOperationStep)"
                             id="instructionsMemo" class="form-control textarea-smaller" rows="7"
-                            [(ngModel)]="operationNotes" [ngModelOptions]="{updateOn: 'change'}"></textarea>
+                            [ngModel]="operationNotes()" (ngModelChange)="operationNotes.set($event)"></textarea>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12 col-md-12 col-lg-12">
                             <tip-attachment-bar #stepOrderAttachment
                                 [lang]="lang()"
-                                [(settings)]="stepOrderAttachSettings"
+                                [settings]="stepOrderAttachSettings()"
+                                (settingsChange)="stepOrderAttachSettings.set($event)"
                                 (saveAttachmentGrp)="saveAttachments($event)">
                             </tip-attachment-bar>
                         </div>
@@ -119,14 +120,16 @@
                             {{lang().SPECIFIC_INSTRUCTIONS}}
                         </a>
                     </li>
-                    <li id="workInstructionIpSpecificCriteria" role="presentation" routerLinkActive="active" style="max-width:18em" *ngIf="domain.ipSetup.inclIpSpecCritInSfe == 'T'">
+                    @if (domain.ipSetup.inclIpSpecCritInSfe == 'T') {
+                    <li id="workInstructionIpSpecificCriteria" role="presentation" routerLinkActive="active" style="max-width:18em">
                         <span [routerLink]="['/app/workinstruction/workordersteprelation/workorderstepspecificcriteria']" style="display: none"></span>
                         <a id="sfe_workinstruction_ipspecificcriteria" attr.title="{{lang().IP_SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" [routerLink]="['/app/workinstruction/workordersteprelation/workorderstepspecificcriteria/workorderstepspeccritlist']"
-                            aria-controls="tab_disposition"                                                                                                         
+                            aria-controls="tab_disposition"
                             role="tab">
                             {{lang().IP_SPECIFIC_CRITERIA}}
                         </a>
                     </li>
+                    }
                 </ul>
                 <router-outlet></router-outlet>
             </div>
@@ -171,7 +174,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content" style="min-width: 750px;">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{selectCopyStepsGridModalHeader}}</h5>
+                <h5 class="modal-title text-center">{{selectCopyStepsGridModalHeader()}}</h5>
             </div>
             <div class="modal-header">
                 <div class="row">
@@ -180,8 +183,8 @@
                             <h5 class="text-center">{{lang().STEP_ORDER_AND_SUB_STEP_ORDER_CAN_BE_EDITED}}</h5>
                         </div>
                         <div class="pull-right">
-                            <button id='workOrderStepRelationButton14' class="btn btn-md btn-sm btn-primary" [disabled] = "!enableEditOption" (click)="saveTempCopySteps()">{{lang().SAVE}}</button>
-                            <button id='workOrderStepRelationButton15' class="btn btn-md btn-sm btn-primary" [disabled] = "!enableEditOption" (click)="cancelTempCopySteps()">{{lang().CANCEL}}</button>
+                            <button id='workOrderStepRelationButton14' class="btn btn-md btn-sm btn-primary" [disabled] = "!enableEditOption()" (click)="saveTempCopySteps()">{{lang().SAVE}}</button>
+                            <button id='workOrderStepRelationButton15' class="btn btn-md btn-sm btn-primary" [disabled] = "!enableEditOption()" (click)="cancelTempCopySteps()">{{lang().CANCEL}}</button>
                         </div>
                     </div>
                 </div>
@@ -189,7 +192,7 @@
                     <div class="col-md-12">
                         <div class="pull-left">
                             <label>{{lang().STEP_QUANTITY}}</label>
-                            <input id='workOrderStepRelation3' type="number" (blur)="updateStepQuantity()" [(ngModel)]="stepQuantity" [disabled]="isDisabledStepQuantity()"/>
+                            <input id='workOrderStepRelation3' type="number" (blur)="updateStepQuantity()" [ngModel]="stepQuantity()" (ngModelChange)="stepQuantity.set($event)" [disabled]="isDisabledStepQuantity()"/>
                         </div>
                     </div>
                 </div>
@@ -198,14 +201,14 @@
                 <tip-grid
                     #selectCopyStepsGrid
                     [gridContainer]="selectCopyStepsGridContainer"
-                    [gridConfig]="selectCopyStepsGridConfig"
-                    [results]="selectCopyStepsGridData"
+                    [gridConfig]="selectCopyStepsGridConfig()"
+                    [results]="selectCopyStepsGridData()"
                     [lang]="lang()">
                 </tip-grid>
             </div>
             <div class="modal-footer">
-                <button id='workOrderStepRelationButton16' type="button" class="btn btn-primary" data-dismiss="modal" [disabled] = "enableEditOption">{{lang().CANCEL}}</button>
-                <button id='workOrderStepRelationButton17' type="button" class="btn btn-primary" data-dismiss="modal" (click)="continueCopySteps()" [disabled] = "enableEditOption">{{lang().OK}}</button>
+                <button id='workOrderStepRelationButton16' type="button" class="btn btn-primary" data-dismiss="modal" [disabled] = "enableEditOption()">{{lang().CANCEL}}</button>
+                <button id='workOrderStepRelationButton17' type="button" class="btn btn-primary" data-dismiss="modal" (click)="continueCopySteps()" [disabled] = "enableEditOption()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -224,13 +227,13 @@
                     <div class="row" style="margin-left: 10px;">
                         <div class="row">
                             <div class="col-md-12">
-                                <input id='workOrderStepRelation4' type="radio" [(ngModel)]="copyStepsOption" value="routing"/>
+                                <input id='workOrderStepRelation4' type="radio" [ngModel]="copyStepsOption()" (ngModelChange)="copyStepsOption.set($event)" value="routing"/>
                                 <label>{{lang().ROUTING}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input id='workOrderStepRelation5' type="radio" [(ngModel)]="copyStepsOption" value="workOrder"/>
+                                <input id='workOrderStepRelation5' type="radio" [ngModel]="copyStepsOption()" (ngModelChange)="copyStepsOption.set($event)" value="workOrder"/>
                                 <label>{{lang().WORK_ORDER}}</label>
                             </div>
                         </div>
@@ -261,12 +264,14 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tip-grid #serialNumbersGrid [gridContainer]="serialNumbersGridContainer" [gridConfig]="serialNumbersGridConfig" [results]="assignedSerialNumbersGridData"></tip-grid>
+                        <tip-grid #serialNumbersGrid [gridContainer]="serialNumbersGridContainer" [gridConfig]="serialNumbersGridConfig()" [results]="assignedSerialNumbersGridData()"></tip-grid>
                     </div>
                 </div>
-                <div class="margin-btn-rows red-color" *ngIf="hasDestroyedSerial">
+                @if (hasDestroyedSerial()) {
+                <div class="margin-btn-rows red-color">
                     <label>{{lang().RED_DENOTES_SCRAP_DESTROYED_SERIAL}}</label>
                 </div>
+                }
             </div>
             <div class="modal-footer">
                 <button id='workOrderStepRelationButton18' type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{lang().OK}}</button>
@@ -327,9 +332,11 @@
                         <input id="inputAssignedSerial" (keydown)="($event.keyCode == 13 || $event.keyCode == 9) && inputSerial()" style="margin-left:auto;margin-right:auto ;display:block;width:40%" class="form-control input-sm" type="text"  name="inputAssignedSerial" autocomplete="off"/>
                     </div>
                 </div>
-                <div class="red-color" *ngIf="hasDestroyedSerial && !(domain.failedPreReleaseMaterialSerialNumbers?.keys()?.length > 0 || domain.failedOpSerialNumbers?.keys()?.length > 0 || domain.openNcSerialNumbers?.keys()?.length > 0)">
+                @if (hasDestroyedSerial() && !(domain.failedPreReleaseMaterialSerialNumbers?.keys()?.length > 0 || domain.failedOpSerialNumbers?.keys()?.length > 0 || domain.openNcSerialNumbers?.keys()?.length > 0)) {
+                <div class="red-color">
                     <label>{{lang().RED_DENOTES_SCRAP_DESTROYED_SERIAL}}</label>
                 </div>
+                }
             </div>
             <div class="modal-footer">
                 <button id='workOrderStepRelationButton23' type="button" [disabled]="!domain.assignedSerialNumbers.length" class="btn btn-sm btn-primary" (click)="selectSerialModalClickOk()">{{lang().OK}}</button>
@@ -338,11 +345,21 @@
     </div>
 </div>
 
-<tip-department-find-form [lang]="lang()" *ngIf="departmentFindForm.componentLoaded" (onOkClicked)="departmentFindFormGridClickOK($event)" ></tip-department-find-form>
-<tip-work-center-find-form [lang]="lang()" *ngIf="workCenterFindForm.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
-<tip-operation-find-form [lang]="lang()" *ngIf="operationFindForm.componentLoaded" (onOkClicked)="selectOperationFind($event)" [lookupParams]="lookUpParams"></tip-operation-find-form>
-<tip-route-code-find-form [lang]="lang()" *ngIf="routeCodeFindForm.componentLoaded" (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
-<tip-work-order-find-form [lang]="lang()"  *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+@if (departmentFindForm.componentLoaded) {
+<tip-department-find-form [lang]="lang()" (onOkClicked)="departmentFindFormGridClickOK($event)" ></tip-department-find-form>
+}
+@if (workCenterFindForm.componentLoaded) {
+<tip-work-center-find-form [lang]="lang()" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+}
+@if (operationFindForm.componentLoaded) {
+<tip-operation-find-form [lang]="lang()" (onOkClicked)="selectOperationFind($event)" [lookupParams]="lookUpParams()"></tip-operation-find-form>
+}
+@if (routeCodeFindForm.componentLoaded) {
+<tip-route-code-find-form [lang]="lang()" (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
+}
+@if (workOrderFindFormComponent.componentLoaded) {
+<tip-work-order-find-form [lang]="lang()" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+}
 
 
 <ng-template #findFormDataViewTemplate let-options="options">

@@ -1,6 +1,6 @@
 'use strict';
 import BaseComponentController from '../../../baseComponent.controller';
-import { Component, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -18,6 +18,7 @@ import * as lodash from 'lodash';
 	selector: 'work-instruction-specific-instructions-list',
     templateUrl: './workInstructionSpecificInstructionsList.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
