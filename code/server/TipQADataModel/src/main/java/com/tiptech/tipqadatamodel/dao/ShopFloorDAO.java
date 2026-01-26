@@ -248,13 +248,13 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED, \n" );
         sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED, \n" );
         sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTE_NUMBER_USED, \n" );
-        sb.append( "G_WORK_ORDERS.WORK_ORDER_TEMPLATE_USED, \n" );
+        sb.append( "G_WORK_ORDERS.WO_ROUTING_TEMPLATE, \n" );
         sb.append( "G_WORK_ORDERS.WO_ROUTING_TEMPLATE_REV, \n" );
-        sb.append( "G_WORK_ORDERS.AUDIT_TRAIL_REVISION, \n" );
+        sb.append( "G_WORK_ORDERS.ROUTE_REV, \n" );
         sb.append( "G_WORK_ORDERS.WHO_MODIFIED_ROUTING, \n" );
         sb.append( "G_WORK_ORDERS.DATE_MODIFIED_ROUTING, \n" );
         sb.append( "G_WORK_ORDERS.ROUTING_FROM_HOST, \n" );
-        sb.append( "G_WORK_ORDERS.ROUTING_REVISION, \n" );
+        sb.append( "G_WORK_ORDERS.MRP_ROUTE_REV, \n" );
         sb.append( "G_WORK_ORDERS.REPAIR_NUMBER, \n" );
         sb.append( "G_WORK_ORDERS.HOST_ORGANIZATION, \n" );
         sb.append( "G_WORK_ORDERS.BUSINESS_UNIT, \n" );
@@ -746,7 +746,7 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_ITEM_MASTER.PART_DESC, \n" );
         sb.append( "G_WORK_ORDERS.WORK_ORDER_NOTE_MTSN, \n" );
         sb.append( "G_WORK_ORDERS.TEMPLATE_ROUTING_SEQ_ID_USED, \n" );
-        sb.append( "G_WORK_ORDERS.AUDIT_TRAIL_REVISION, \n" );
+        sb.append( "G_WORK_ORDERS.ROUTE_REV, \n" );
         sb.append( "G_WORK_ORDERS.R_STATUS, \n" );
         sb.append( "(SELECT COUNT(DISTINCT SERIALNUM) \n" );
         sb.append( " FROM G_SERIAL_ASSIGN \n" );
@@ -4325,7 +4325,7 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" SELECT SN_TRANS_HIST.WORK_ORDER, \n"); //0
         sql.append(" SN_TRANS_HIST.PART_NUMBER, \n");
         sql.append(" SN_TRANS_HIST.PART_REV, \n");
-        sql.append(" G_WORK_ORDERS.ROUTING_REVISION, \n");
+        sql.append(" G_WORK_ORDERS.MRP_ROUTE_REV, \n");
         sql.append(" G_WORK_ORDERS.ALTERNATE, \n"); //4
         sql.append(" SN_TRANS_HIST.STEP_ORDER, \n");
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_DESC, \n");
@@ -4381,7 +4381,7 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" FROM G_WORK_ORDER_OPERATION_STEPS mxstep "+getNolockString());
         sql.append(" WHERE     mxstep.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n ");
         sql.append(" AND mxstep.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n ");
-        sql.append(" AND mxstep.ROUTE_REV <= G_WORK_ORDERS.AUDIT_TRAIL_REVISION \n ");
+        sql.append(" AND mxstep.ROUTE_REV <= G_WORK_ORDERS.ROUTE_REV \n ");
         sql.append(" GROUP BY mxstep.GROUP_ID) \n ");
         sql.append(" AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n ");
         sql.append(" JOIN G_OPERATION G_OPERATION ON \n");
@@ -4482,7 +4482,7 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append("        G_WORK_ORDERS.WORK_ORDER, \n");
         sql.append("        G_WORK_ORDERS.PART_NUMBER, \n");
         sql.append("        G_WORK_ORDERS.BUSINESS_UNIT, \n");
-        sql.append("        G_WORK_ORDERS.AUDIT_TRAIL_REVISION \n");
+        sql.append("        G_WORK_ORDERS.ROUTE_REV \n");
         if(hasOperationStepRelatedConditions) {
             sql.append("        , \n");
             sql.append("        G_WORK_ORDER_OPERATION_STEPS.G_WORK_ORDER_OPER_STEPS_PK, \n");
