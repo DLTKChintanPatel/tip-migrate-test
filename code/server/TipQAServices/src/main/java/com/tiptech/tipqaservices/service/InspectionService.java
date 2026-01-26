@@ -2747,6 +2747,8 @@ public class InspectionService {
     }
 
 
+//Add @Transactional to saveInspectionRow for transaction safety    
+    @Transactional
     public SaveInspectionRowRequestDTO saveInspectionRow ( SaveInspectionRowRequestDTO req, boolean isFromInterface ) throws IllegalAccessException, InvocationTargetException, Exception, BeansException {
         if ( isNull(req ) ) {
             throw new IllegalArgumentException( DebugUtility.objToString(req, SaveInspectionRowRequestDTO.class ) );
