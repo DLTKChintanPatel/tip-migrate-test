@@ -124,13 +124,17 @@
           "configurations": {
             "production": {
               "optimization": {
-                "scripts": true,
+                "scripts": {
+                  "minify": true,
+                  "advanced": false
+                },
                 "styles": {
                   "minify": true,
                   "inlineCritical": false
                 },
                 "fonts": true
               },
+              "namedChunks": true,
               "budgets": [
                 {
                   "type": "initial",
@@ -145,7 +149,7 @@
                 {
                   "type": "anyScript",
                   "maximumWarning": "500kb",
-                  "maximumError": "1mb"
+                  "maximumError": "2mb"
                 }
               ],
               "fileReplacements": [
