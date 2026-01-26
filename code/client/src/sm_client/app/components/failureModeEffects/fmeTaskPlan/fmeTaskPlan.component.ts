@@ -298,7 +298,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 headerClass: this.getColumnHeaderClass('taskSequence'),
                 cellClass: "text-center",
                 width: 100,
-                sortable: this.domain.getFmeType()?.fmeStyle != 'PFMEA',
+                sortable: true,
                 spanRows:  this.domain.getFmeType()?.fmeStyle === 'PFMEA',
                 editable: this.domain.getFmeType()?.fmeStyle === 'PFMEA',
                 valueSetter: (params: any) => {
@@ -310,7 +310,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 headerName:  this.getColumnHeaderByFmeStyle('item'),
                 headerClass: this.getColumnHeaderClass('item'),
                 cellClass: "text-center",
-                width: 120,
+                width: 80,
                 sortable: true,
                 valueSetter: (params: any) => {
                     return true;
@@ -422,7 +422,9 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
              {
                 field: "effects",
                 headerName: "Potential Effect(s) of Failure",
-                width: 250,
+                width: 300,
+                // wrapText: true,
+                // autoHeight: true,
                 valueSetter: (params: any) => {
                     return true;
                 },
@@ -480,7 +482,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 field: "klass",
                 headerName: "Classification",
                 headerClass: "vertical-header-centered",
-                width: 80,
+                width: 70,
                 cellClass: "text-center",
                 spanRows: true,
                 cellEditor: 'agSelectCellEditor',
@@ -497,7 +499,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             {
                 field: "causes",
                 headerName: "Potential Cause(s) of Failure",
-                width: 150,
+                width: 300,
                 valueSetter: (params: any) => {
                     return true;
                 },
@@ -833,9 +835,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         width: 150,
                         spanRows: false,
                         columnGroupShow: "open",
-                        valueSetter: (params: any) => {
-                            return true;
-                        },
                     },
                     {
                         field: "assignTo",
@@ -879,10 +878,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                             }
 
                             return container;
-                        },
-                        valueSetter: (params: any) => {
-                            return true;
-                        },
+                        }
                     },
                     {
                         field: "dateActionDue",
@@ -914,10 +910,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                                 }
                             }
                             return params.value;
-                        },
-                        valueSetter: (params: any) => {
-                            return true;
-                        },
+                        }
                     },
                     {
                         field: "dateExtended",
@@ -952,10 +945,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                                 }
                             }
                             return params.value;
-                        },
-                        valueSetter: (params: any) => {
-                            return true;
-                        },
+                        }
                     },
                     {
                         field: "reasonDateExtended",
@@ -963,10 +953,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         width: 150,
                         spanRows: false,
                         editable: false,
-                        columnGroupShow: "open",
-                        valueSetter: (params: any) => {
-                            return true;
-                        },
+                        columnGroupShow: "open"
                     },
                 ]
             },
@@ -2467,35 +2454,19 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
         // Additional validation: Check if any row with Date Extended is missing Reason Date Extended
         if (this.domain.fmeData.fmeType.requireCommentOnDateExtended == 'T') {
-            // Group rows by unique Date Extended values
-            const dateExtendedGroups = new Map<string, number[]>();
             for (let i = 0; i < this.fmeTaskPlanGridData.length; i++) {
                 const row = this.fmeTaskPlanGridData[i];
                 if (row.dateExtended) {
-                    const dateKey = (row.dateExtended as any).toDateString ? (row.dateExtended as any).toDateString() : String(row.dateExtended);
-                    if (!dateExtendedGroups.has(dateKey)) {
-                        dateExtendedGroups.set(dateKey, []);
+                    const reason = row.reasonDateExtended;
+                    // If this row has dateExtended but no reason, prompt for it
+                    if (!reason || reason.trim() === '') {
+                        this.dateExtendedRecordIndex = i;
+                        this.reasonDateExtended = '';
+                        this.taskPlanCommon.loadComponent().then((element) => {
+                            element.showReasonDateExtendedCommentModal();
+                        });
+                        return false;
                     }
-                    dateExtendedGroups.get(dateKey)!.push(i);
-                }
-            }
-
-            // Check each unique Date Extended group for missing reason
-            for (const [dateKey, rowIndices] of dateExtendedGroups.entries()) {
-                // Check if any row in this group has a reason
-                const hasReason = rowIndices.some(idx => {
-                    const reason = this.fmeTaskPlanGridData[idx].reasonDateExtended;
-                    return reason && reason.trim() !== '';
-                });
-
-                // If no row has a reason, prompt for it
-                if (!hasReason) {
-                    this.dateExtendedRecordIndex = rowIndices[0]; // Use first row of the group
-                    this.reasonDateExtended = '';
-                    this.taskPlanCommon.loadComponent().then((element) => {
-                        element.showReasonDateExtendedCommentModal();
-                    });
-                    return false;
                 }
             }
         }
@@ -2510,27 +2481,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
             editedRow.reasonDateExtended = newReason;
             editedRow.isDateExtendedUpdated = false;
-            const editedDateExtended = (editedRow as any).dateExtended;
-            const editedItem = editedRow.item;
-
-            // Propagate to rows in the same contiguous span group (same item + same date + contiguous)
-            this.fmeTaskPlanGridData.forEach((row, index) => {
-                if (index !== this.dateExtendedRecordIndex &&
-                    row.item === editedItem &&
-                    (row as any).dateExtended === editedDateExtended) {
-
-                    // Check if this row is in the same contiguous group as the edited row
-                    if (this.areRowsInSameContiguousGroup(
-                        this.dateExtendedRecordIndex,
-                        index,
-                        'dateExtended',
-                        editedItem,
-                        editedDateExtended
-                    )) {
-                        row.reasonDateExtended = newReason;
-                    }
-                }
-            });
             this.fmeTaskPlanGridData = [...this.fmeTaskPlanGridData];
             this.assignSpanGroupIds();
 
@@ -2626,12 +2576,13 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     });
                 }
 
-                // PFMEA: Sort by Operation Code (ascending), then Step (ascending)
+                // PFMEA: Sort by Operation (asc), Step (asc), taskSequence (asc)
+                // Non-PFMEA: Sort by Item (asc), taskSequence (asc)
                 const isPFMEA = this.domain.getFmeType()?.fmeStyle === 'PFMEA';
                 if (isPFMEA) {
-                    savedData = lodash.orderBy(savedData, ['operation', 'step'], ['asc', 'asc']);
+                    savedData = lodash.orderBy(savedData, ['operation', 'step', 'taskSequence'], ['asc', 'asc', 'asc']);
                 } else {
-                    savedData = lodash.sortBy(savedData, 'taskSequence');
+                    savedData = lodash.orderBy(savedData, ['item', 'taskSequence'], ['asc', 'asc']);
                 }
 
                 // Format dates from server for display
@@ -2979,13 +2930,14 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             if (data.message) {
                 this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                // PFMEA: Sort by Operation Code (ascending), then Step (ascending)
+                // PFMEA: Sort by Operation (asc), Step (asc), taskSequence (asc)
+                // Non-PFMEA: Sort by Item (asc), taskSequence (asc)
                 const isPFMEA = this.domain.getFmeType()?.fmeStyle === 'PFMEA';
                 let newFmeTaskPlanGridData;
                 if (isPFMEA) {
-                    newFmeTaskPlanGridData = lodash.orderBy(data.fmeTaskPlanList, ['operation', 'step'], ['asc', 'asc']);
+                    newFmeTaskPlanGridData = lodash.orderBy(data.fmeTaskPlanList, ['operation', 'step', 'taskSequence'], ['asc', 'asc', 'asc']);
                 } else {
-                    newFmeTaskPlanGridData = lodash.sortBy(data.fmeTaskPlanList, 'taskSequence');
+                    newFmeTaskPlanGridData = lodash.orderBy(data.fmeTaskPlanList, ['item', 'taskSequence'], ['asc', 'asc']);
                 }
 
                 newFmeTaskPlanGridData.forEach(taskPlan => this.formatTaskPlanStringToDate(taskPlan));
@@ -3082,42 +3034,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     approvalGroupFindFormGridClickOK(rows: AssigneeRecordDataDTO[]) {
         if (rows && rows[0] && this.loginIdFindFormClickIndex >= 0) {
             const newValue = rows[0].apprGrp || rows[0].description || rows[0].loginId;
-            const editedRow = this.fmeTaskPlanGridData[this.loginIdFindFormClickIndex];
-            const oldValue = editedRow.assignTo;
-
-            // Apply selection-aware spanning logic (same as text entry)
-            const updatedIndices: number[] = [];
-
-            this.fmeTaskPlanGridData = this.fmeTaskPlanGridData.map((row, index) => {
-                if (this.selectedRowIndicesBeforeEdit && this.selectedRowIndicesBeforeEdit.size > 0) {
-                    // If selected rows exist, ONLY update selected rows that match item and old value
-                    if (
-                        row.item === editedRow.item &&
-                        row.assignTo === oldValue &&
-                        this.selectedRowIndicesBeforeEdit.has(index)
-                    ) {
-                        updatedIndices.push(index);
-                        return { ...row, assignTo: newValue };
-                    }
-                } else {
-                    // No selection: use contiguous propagation (same as text entry)
-                    if (
-                        row.item === editedRow.item &&
-                        row.assignTo === oldValue &&
-                        this.areRowsInSameContiguousGroup(
-                            this.loginIdFindFormClickIndex,
-                            index,
-                            'assignTo',
-                            editedRow.item,
-                            oldValue
-                        )
-                    ) {
-                        updatedIndices.push(index);
-                        return { ...row, assignTo: newValue };
-                    }
-                }
-                return row;
-            });
+            this.fmeTaskPlanGridData[this.loginIdFindFormClickIndex].assignTo = newValue;
 
             // Clear the selection state after use
             this.selectedRowIndicesBeforeEdit = new Set();
@@ -3481,8 +3398,12 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         if (fmeType && fmeType.fmeStyle === 'PFMEA' && event.data) {
             // Skip validation for operation and step fields themselves
             if (this.editedField !== 'operation' && this.editedField !== 'step') {
+                const currentRowData = actualEditedRowIndex >= 0 && actualEditedRowIndex < this.fmeTaskPlanGridData.length
+                    ? this.fmeTaskPlanGridData[actualEditedRowIndex]
+                    : event.data;
+
                 // Check if Operation is missing
-                if (!event.data.operation || event.data.operation.trim() === '') {
+                if (!currentRowData.operation || currentRowData.operation.trim() === '') {
                     this.showMessageBox(this.vari[0].OPERATION_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         setTimeout(() => {
                             this.focusCellByTaskPlan("operation", event.data);
@@ -3493,7 +3414,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 }
 
                 // Check if Step is missing
-                if (!event.data.step || event.data.step.trim() === '') {
+                if (!currentRowData.step || currentRowData.step.trim() === '') {
                     this.showMessageBox(this.vari[0].STEP_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         setTimeout(() => {
                             this.focusCellByTaskPlan("step", event.data);
@@ -3573,38 +3494,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             effects: this.createStepGroupPropagationRule('effects', event, actualOldValue),
             klass: this.createStepGroupPropagationRule('klass', event, actualOldValue),
             causes: this.createStepGroupPropagationRule('causes', event, actualOldValue),
-            action: this.createStepGroupPropagationRule('action', event, actualOldValue),
-            assignTo: this.createStepGroupPropagationRule('assignTo', event, actualOldValue),
-            dateActionDue: this.createStepGroupPropagationRule('dateActionDue', event, actualOldValue),
-            dateExtended: this.createStepGroupPropagationRule('dateExtended', event, actualOldValue),
-            reasonDateExtended: (row) => {
-                // If user has selected multiple rows, propagate only to selected rows
-                if (this.selectedRowIndicesBeforeEdit?.size > 0) {
-                    return this.selectedRowIndicesBeforeEdit.has(this.fmeTaskPlanGridData.indexOf(row));
-                }
-
-                const actualEditedRow = this.lastEditedRowIndex >= 0
-                    ? this.fmeTaskPlanGridData[this.lastEditedRowIndex]
-                    : event.data;
-
-                // Propagate to rows with same item, same dateExtended, same old reason, and in contiguous group
-                if (row.item !== actualEditedRow.item ||
-                    (row as any).dateExtended !== (actualEditedRow as any).dateExtended ||
-                    row.reasonDateExtended !== actualOldValue) {
-                    return false;
-                }
-
-                const changedRowIndex = this.fmeTaskPlanGridData.indexOf(actualEditedRow);
-                const currentRowIndex = this.fmeTaskPlanGridData.indexOf(row);
-
-                return this.areRowsInSameContiguousGroup(
-                    changedRowIndex,
-                    currentRowIndex,
-                    'dateExtended',
-                    actualEditedRow.item,
-                    (actualEditedRow as any).dateExtended
-                );
-            },
             severity: (row) => {
                 if (this.selectedRowIndicesBeforeEdit?.size > 0) {
                     return this.selectedRowIndicesBeforeEdit.has(this.fmeTaskPlanGridData.indexOf(row));
