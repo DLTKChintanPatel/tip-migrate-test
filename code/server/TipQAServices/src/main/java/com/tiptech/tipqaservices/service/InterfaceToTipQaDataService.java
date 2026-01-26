@@ -7505,6 +7505,14 @@ public class InterfaceToTipQaDataService {
     }
 
     private void updateRiRecordDefaults(RiRecord riRecord, Map<String, String> defaultReceiverValues) {
+        // BUG FIX 2508965: Commented out dfltKeyRelVal logic for supplier, manufacturer, partNumber, and partFamily
+        // Per the RI Parameters label: "Substitute value to be used when supplier, manufacturer, part number or
+        // part family is not used IN A RELATION or either is null"
+        // "IN A RELATION" means this value should ONLY be applied to RI_MASTER (relation/template records),
+        // NOT to RI_RECORD (actual receiver/inspection records).
+        // Historically, this parameter was never intended to add N/A values to Receivers or Criteria.
+
+        /*
         String dfltKeyValue = defaultReceiverValues.get("dfltKeyValue");
         if(!isNullorEmpty(dfltKeyValue)) {
             if (isNullorEmpty(riRecord.getSupplier())) {
@@ -7523,6 +7531,7 @@ public class InterfaceToTipQaDataService {
                 riRecord.setPartFamily(dfltKeyValue);
             }
         }
+        */
 
         if(isNullorEmpty(riRecord.getPartGroup())) {
             riRecord.setPartGroup(defaultReceiverValues.get("partGroup"));
