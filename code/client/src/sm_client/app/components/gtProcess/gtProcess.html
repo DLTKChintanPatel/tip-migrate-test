@@ -31,11 +31,11 @@
                 [allowNext]="allowNextGT()"
                 (onNavigation)="navigateGtRecord($event)">
             </tip-nav-bar>
-            <button id='gtProcessButton10' class="btn" title="Save" [disabled]="domain.viewOnlyUser || !domain.recordEdited || (domain.gtSelectRow.businessUnit != userData.businessUnit)"
-                [hidden]="domain.gtSelectRow.status == 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button id='gtProcessButton11' class="btn" title="Cancel" [disabled]="domain.viewOnlyUser || !domain.recordEdited || (domain.gtSelectRow.businessUnit != userData.businessUnit)"
-                [hidden]="domain.gtSelectRow.status == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button id='gtProcessButton12' class="btn" title="Report" (click)="openReportModal()" [disabled]="!domain.gtSelectRow.toolNum"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            <button id='gtProcessButton10' class="btn" title="Save" [disabled]="domain.viewOnlyUser || !domain.recordEdited || (domain.gtSelectRow?.businessUnit != userData.businessUnit)"
+                [hidden]="domain.gtSelectRow?.status == 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button id='gtProcessButton11' class="btn" title="Cancel" [disabled]="domain.viewOnlyUser || !domain.recordEdited || (domain.gtSelectRow?.businessUnit != userData.businessUnit)"
+                [hidden]="domain.gtSelectRow?.status == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button id='gtProcessButton12' class="btn" title="Report" (click)="openReportModal()" [disabled]="!domain.gtSelectRow?.toolNum"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
         </div>
     </h4>
 </div>
