@@ -116,6 +116,7 @@ export class IpInspectDomain extends PaginatedGridDomain<IPInspectRecord, IpDoma
     selectedCriteria: InspectionSaveCritDTO;
     selectedRowIndex: number;
     ipInspectInspectionGridData: InspectionSaveCritDTO[];
+    currentGridRecordPk: number; // TFS-2559328: Track which record the grid data belongs to (persists across component destroy/create)
     displayLabelID: {
         "workOrder":         string,
         "ncRecNum":          string,
