@@ -141,10 +141,10 @@
             </column>
         </property>
         <property name="mrpRouteRev" type="string">
-            <column length="20" name="ROUTING_REVISION"/>
+            <column length="20" name="MRP_ROUTE_REV"/>
         </property>
         <property name="woRoutingTemplate" type="string">
-            <column length="50" name="WORK_ORDER_TEMPLATE_USED"/>
+            <column length="50" name="WO_ROUTING_TEMPLATE"/>
         </property>
         <property name="woRoutingTemplateRev" type="java.lang.Long">
             <column name="WO_ROUTING_TEMPLATE_REV" precision="10" scale="0"/>
