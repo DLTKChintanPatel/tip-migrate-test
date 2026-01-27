@@ -1,5 +1,5 @@
 'use strict';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, viewChild } from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -21,6 +21,7 @@ import { GtMasterHistResponseDTO } from 'src/sm_client/app/common/dataservice/dt
     selector: 'gt-master-revision-history',
     templateUrl: './gtMasterRevisionHistory.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
@@ -34,8 +35,8 @@ export class GtMasterRevisionHistoryComponent extends GtMasterCommonController i
     gridListConfig: TipGridConfig<GtMasterHistResponseDTO>;
     gtMasterRevisionHistoryGridHelper: GridHelper;
     routingListGridData: GtMasterHistResponseDTO[];
-    
-    @ViewChild(GridComponent) gtMasterRevisionHistoryGridComponent: GridComponent;
+
+    gtMasterRevisionHistoryGridComponent = viewChild.required<GridComponent>(GridComponent);
 
     constructor(private gtMasterRevisionHistoryService: GtMasterRevisionHistoryService, public gtMasterService: GtMasterService, 
         public domain: GtMasterDomain, 
@@ -55,7 +56,7 @@ export class GtMasterRevisionHistoryComponent extends GtMasterCommonController i
         });
 
         this.routingListGridData = [];
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+        if (this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().toolNum) {
             this.getGtMasterHist();
         }
     }
@@ -65,13 +66,13 @@ export class GtMasterRevisionHistoryComponent extends GtMasterCommonController i
     }
 
     ngAfterViewInit(): void {
-        this.gtMasterRevisionHistoryGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridListContainer, this.gridListGenericName, this.gtMasterRevisionHistoryGridComponent.getGridInstance());
+        this.gtMasterRevisionHistoryGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridListContainer, this.gridListGenericName, this.gtMasterRevisionHistoryGridComponent().getGridInstance());
         this.gridListConfig = this.getListGridConfigs();
     }
 
     getGtMasterHist() {
         let params: GtMasterHistRequestDTO = {
-            "toolNum":      this.domain.currentSelectedRecord.toolNum,
+            "toolNum":      this.domain.currentSelectedRecord().toolNum,
             "businessUnit": this.userData.businessUnit
         };
         this.gtMasterRevisionHistoryService.getgtMasterRevisiomHistory(params)
@@ -99,6 +100,6 @@ export class GtMasterRevisionHistoryComponent extends GtMasterCommonController i
         gridConfig.stateStoring = this.gtMasterRevisionHistoryGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.gtMasterRevisionHistoryGridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
-    }s
-    
-}// Missing CommonModule export
+    }
+
+}

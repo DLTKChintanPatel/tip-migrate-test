@@ -1,5 +1,5 @@
 'use strict';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, viewChild } from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -20,6 +20,7 @@ import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/g
     selector: 'gt-master-view-transaction',
     templateUrl: './gtMasterViewTransaction.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
@@ -35,8 +36,8 @@ export class GtMasterViewTransactionComponent extends GtMasterCommonController i
     gtMasterViewTransactionGridHelper: GridHelper;
     currentRecordIndex: number;
     currentSelectedRecord: GtTransRecordDTO;
-    
-    @ViewChild(GridComponent) gtMasterViewTransactionGridComponent: GridComponent;
+
+    gtMasterViewTransactionGridComponent = viewChild.required<GridComponent>(GridComponent);
 
     constructor(private gtMasterViewTransactionService: GtMasterViewTransactionService, public gtMasterService: GtMasterService, 
         public domain: GtMasterDomain, 
@@ -67,18 +68,18 @@ export class GtMasterViewTransactionComponent extends GtMasterCommonController i
     }
 
     ngAfterViewInit(): void {
-        this.gtMasterViewTransactionGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridListContainer, this.gridListGenericName, this.gtMasterViewTransactionGridComponent.getGridInstance());
+        this.gtMasterViewTransactionGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridListContainer, this.gridListGenericName, this.gtMasterViewTransactionGridComponent().getGridInstance());
         this.gridListConfig = this.getListGridConfigs();
     }
 
     updateViewTransaction () {
-        if (this.domain.currentSelectedRecord) {
-            this.viewTransactionListGridData = this.domain.viewTransactionListGridData.filter(item => item.toolNum == this.domain.currentSelectedRecord.toolNum);
+        if (this.domain.currentSelectedRecord()) {
+            this.viewTransactionListGridData = this.domain.viewTransactionListGridData.filter(item => item.toolNum == this.domain.currentSelectedRecord().toolNum);
         } else {
             this.viewTransactionListGridData = [];
         }
         setTimeout(() => {
-            this.gtMasterViewTransactionGridComponent.getGridInstance().refresh();
+            this.gtMasterViewTransactionGridComponent().getGridInstance().refresh();
         }, 0);
     }
 

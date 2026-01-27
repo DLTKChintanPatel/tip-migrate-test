@@ -1,6 +1,6 @@
 'use strict';
-import * as lodash from 'lodash'; 
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import * as lodash from 'lodash';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, effect, viewChild } from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -38,6 +38,7 @@ interface ExtendedGtPreventMaintenance extends GtPreventMaintenance {
     selector: 'gt-master-preventive-maintenance',
     templateUrl: './gtMasterPreventiveMaintenance.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
@@ -65,30 +66,48 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
     goingToStateWithoutSaving: string;
     preventiveMaintenanceListGridHelp: GridHelper;
 
-    @ViewChild(GridComponent) preventiveMaintenanceGridCompopnent: GridComponent;
+    preventiveMaintenanceGridCompopnent = viewChild.required<GridComponent>(GridComponent);
 
+    supplierFindFormRef = viewChild<SupplierFindFormComponent>(SupplierFindFormComponent);
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
-    @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
-        this.supplierFindForm.componentSetter(element);
-    } 
 
+    procedureCodeFindFormRef = viewChild<ProcedureCodeFindFormComponent>(ProcedureCodeFindFormComponent);
     procedureCodeFindForm = new LazyLoadedChildHelper<ProcedureCodeFindFormComponent>();
-    @ViewChild(ProcedureCodeFindFormComponent) set procedureCodeFindFormInit(element: ProcedureCodeFindFormComponent) {
-        this.procedureCodeFindForm.componentSetter(element);
-    }
 
+    maintenanceDetailsRef = viewChild<MaintenanceDetailsComponent>(MaintenanceDetailsComponent);
     maintenanceDetails = new LazyLoadedChildHelper<MaintenanceDetailsComponent>();
-    @ViewChild(MaintenanceDetailsComponent) set maintenanceDetailsInit(element: MaintenanceDetailsComponent) {
-        this.maintenanceDetails.componentSetter(element);
-    }
 
-    constructor(private gtMasterPreventiveMaintenanceService: GtMasterPreventiveMaintenanceService, 
-        public gtMasterService: GtMasterService, 
+    constructor(private gtMasterPreventiveMaintenanceService: GtMasterPreventiveMaintenanceService,
+        public gtMasterService: GtMasterService,
         public domain: GtMasterDomain,
         public notificationService: NotificationService,
         public tipSharedService: TipSharedService,
         public gtTypeDomain: GtTypeDomain, router: Router) {
         super("gtMasterPreventiveMaintenance", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain, router);
+        this.setupLazyLoadedComponentEffects();
+    }
+
+    private setupLazyLoadedComponentEffects(): void {
+        effect(() => {
+            const component = this.supplierFindFormRef();
+            if (component) {
+                this.supplierFindForm.componentSetter(component);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const component = this.procedureCodeFindFormRef();
+            if (component) {
+                this.procedureCodeFindForm.componentSetter(component);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const component = this.maintenanceDetailsRef();
+            if (component) {
+                this.maintenanceDetails.componentSetter(component);
+            }
+        }, { allowSignalWrites: true });
     }
 
     ngOnInit(): void {
@@ -100,7 +119,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
         this.gridCanEdit = !this.tabViewOnly;
         this.getIntervalTypes();
         this.preventiveMaintenanceListGridData = [];
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+        if (this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().toolNum) {
             this.getMasterPreventiveMaintenance();
         }
         
@@ -124,7 +143,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
 
     ngAfterViewInit(): void {
         this.preventiveMaintenanceListGridHelp = new GridHelper(this.tipSharedService.angularDataService, this.preventiveMaintenanceGridContainer, 
-            this.preventiveMaintenanceGridGenericName, this.preventiveMaintenanceGridCompopnent.getGridInstance());
+            this.preventiveMaintenanceGridGenericName, this.preventiveMaintenanceGridCompopnent().getGridInstance());
         this.gridPreventiveMaintenanceConfig = this.getPreventiveMaintenanceGridConfigs();
     }
     
@@ -133,13 +152,13 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
     }
 
     updateGridRow() {
-        let dataGrid = this.preventiveMaintenanceGridCompopnent.getGridInstance();
+        let dataGrid = this.preventiveMaintenanceGridCompopnent().getGridInstance();
         dataGrid.selectRows([this.currentSelectedRecord], false);
     }
 
     getMasterPreventiveMaintenance() {
         let params: GtPreventMaintenanceRequestDTO = {
-            "toolNum":      this.domain.currentSelectedRecord.toolNum,
+            "toolNum":      this.domain.currentSelectedRecord().toolNum,
             "businessUnit": this.userData.businessUnit
         };
         let tempCurrentRecordIndex = this.currentRecordIndex ? this.currentRecordIndex : 0;
@@ -154,36 +173,36 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
                     this.currentSelectedRecordCopy = {};
                     this.preventiveMaintenanceListGridData = this.domain.gtMasterPreventMaintenanceData;
                     this.preventiveMaintenanceDataEdited = false;
-                    if (!this.domain.viewOnly) {
+                    if (!this.domain.viewOnly()) {
                         //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-                        this.checkRecordLockStatus(this.domain.currentSelectedRecord.toolNum).then(data => {
+                        this.checkRecordLockStatus(this.domain.currentSelectedRecord().toolNum).then(data => {
                             if (!this.objectIsEmpty(data)) {
                                 if (data.message) {
                                     this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                                 } else if (data.isLocked && this.domain.lockedByOther) {
-                                    this.domain.viewOnly = true;
+                                    this.domain.viewOnly.set(true);
                                     this.tabViewOnly = true;
                                     if (data.lockedBy != this.userData.loginId) {
                                         this.messageDialogBoxService.show(this.generateRecordLockInfoMessage(data), MESSAGE_DIALOG_BOX.OK);
                                     }
                                 } else {
                                     if (this.notificationService) {
-                                        this.manageSubscription("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
+                                        this.manageSubscription("GT" + this.domain.currentSelectedRecord().toolNum + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                                     }
                                 }
                             }
                         });
                     }
 
-                    if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+                    if (this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().toolNum) {
                         if (this.notificationService) {
-                            this.manageSubscription("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
+                            this.manageSubscription("GT" + this.domain.currentSelectedRecord().toolNum + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                         }
                     }
-                    this.preventiveMaintenanceGridCompopnent.getGridInstance().refresh();
+                    this.preventiveMaintenanceGridCompopnent().getGridInstance().refresh();
                     setTimeout(() => {
                         if (data.gtPreventMaintenanceList && data.gtPreventMaintenanceList.length) {
-                            let dataGrid = this.preventiveMaintenanceGridCompopnent.getGridInstance();
+                            let dataGrid = this.preventiveMaintenanceGridCompopnent().getGridInstance();
                             dataGrid.selectRowsByIndexes([ tempCurrentRecordIndex ]);
                         }
                     }, 150);
@@ -204,7 +223,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
         gridConfig.onContentReady = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady( e );
-            let dataGrid = this.preventiveMaintenanceGridCompopnent.getGridInstance();
+            let dataGrid = this.preventiveMaintenanceGridCompopnent().getGridInstance();
             let keys = e.component.getSelectedRowKeys();
             if (this.preventiveMaintenanceListGridData && this.preventiveMaintenanceListGridData.length > 0) {
                 if (keys.length == 0) {
@@ -229,7 +248,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
                 if (!this.preventiveMaintenanceDataEdited) {
                     this.currentSelectedRecordCopy = lodash.cloneDeep(this.currentSelectedRecord);
                 }
-                let dataGrid = this.preventiveMaintenanceGridCompopnent.getGridInstance();
+                let dataGrid = this.preventiveMaintenanceGridCompopnent().getGridInstance();
                 dataGrid.selectRows([this.currentSelectedRecord], false);
                 // this.oldRecord.gtMasterPk = e.data.gtMasterPk;
             }
@@ -252,13 +271,13 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
                     this.currentSelectedRecordCopy = lodash.cloneDeep(this.currentSelectedRecord);
                     this.currentRecordIndex = e.component.getRowIndexByKey(e.key);
                 }
-                let dataGrid = this.preventiveMaintenanceGridCompopnent.getGridInstance();
+                let dataGrid = this.preventiveMaintenanceGridCompopnent().getGridInstance();
                 dataGrid.selectRows([this.currentSelectedRecord], false);
             }
         };
 
         gridConfig.onCellClick = (e) => {
-            if ((e.data && e.data.businessUnit != this.userData.businessUnit) || !this.gridCanEdit || this.domain.isGtMasterRecReadOnly) {
+            if ((e.data && e.data.businessUnit != this.userData.businessUnit) || !this.gridCanEdit || this.domain.isGtMasterRecReadOnly()) {
                 if (e.rowType == 'data' && e.column.dataField == 'pmType') {
                     e.component.columnOption("pmType", "allowEditing", false);
                 }
@@ -471,13 +490,13 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
         this.currentSelectedRecordCopy = lodash.cloneDeep(params);
         this.updateGridRow();
         setTimeout(() => {
-            let dataGrid = this.preventiveMaintenanceGridCompopnent.getGridInstance();
+            let dataGrid = this.preventiveMaintenanceGridCompopnent().getGridInstance();
             this.currentRecordIndex = dataGrid.getRowIndexByKey(params);
         }, 0);
     }
 
     rowCancelChanges() {
-        let dataGrid = this.preventiveMaintenanceGridCompopnent.getGridInstance();
+        let dataGrid = this.preventiveMaintenanceGridCompopnent().getGridInstance();
         this.currentRecordIndex = dataGrid.getRowIndexByKey(this.currentSelectedRecord);
         let index = this.preventiveMaintenanceListGridData.indexOf(this.currentSelectedRecord);
         if (this.preventiveMaintenanceNewRecord == true) {
@@ -496,8 +515,8 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
         }
         this.preventiveMaintenanceDataEdited = false;
         this.preventiveMaintenanceNewRecord = false;
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
-            super.unlockGtMaster(this.domain.currentSelectedRecord.toolNum);
+        if (this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().toolNum) {
+            super.unlockGtMaster(this.domain.currentSelectedRecord().toolNum);
         }
     }
 
@@ -511,7 +530,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
 
     deletePreventiveMaintenance() {
         let params: GtPreventMaintenanceRequestDTO = {
-            "toolNum":      this.domain.currentSelectedRecord.toolNum,
+            "toolNum":      this.domain.currentSelectedRecord().toolNum,
             "businessUnit": this.currentSelectedRecord.businessUnit,
             "pmType":       this.currentSelectedRecord.pmType,
             "gtPmSn":       this.currentSelectedRecord.gtPmSn,
@@ -527,7 +546,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
                 this.preventiveMaintenanceNewRecord = false;
                 this.currentSelectedRecord = this.preventiveMaintenanceListGridData[0] ? this.preventiveMaintenanceListGridData[0] : {};
                 this.currentSelectedRecordCopy = lodash.cloneDeep(this.currentSelectedRecord);
-                let dataGrid = this.preventiveMaintenanceGridCompopnent.getGridInstance();
+                let dataGrid = this.preventiveMaintenanceGridCompopnent().getGridInstance();
                 dataGrid.refresh();
             }
         });
@@ -535,7 +554,7 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
 
     savePreventiveMaintenance() {
         let params: any = {
-            "toolNum":      this.domain.currentSelectedRecord.toolNum,
+            "toolNum":      this.domain.currentSelectedRecord().toolNum,
             "businessUnit": this.currentSelectedRecord.businessUnit,
             "isNew":        this.currentSelectedRecord.isNew ? this.currentSelectedRecord.isNew : false
         };
@@ -598,10 +617,10 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
                     this.preventiveMaintenanceNewRecord = false;
                     this.currentSelectedRecord = this.preventiveMaintenanceListGridData[0] ? this.preventiveMaintenanceListGridData[0] : {};
                     this.currentSelectedRecordCopy = lodash.cloneDeep(this.currentSelectedRecord);
-                    if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
-                        super.unlockGtMaster(this.domain.currentSelectedRecord.toolNum);
+                    if (this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().toolNum) {
+                        super.unlockGtMaster(this.domain.currentSelectedRecord().toolNum);
                     }
-                    let dataGrid = this.preventiveMaintenanceGridCompopnent.getGridInstance();
+                    let dataGrid = this.preventiveMaintenanceGridCompopnent().getGridInstance();
                     dataGrid.refresh();
                 }
             });
@@ -660,20 +679,20 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
     }
 
     dataModified () {
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+        if (this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().toolNum) {
             this.preventiveMaintenanceDataEdited = true;
-            this.lockGtMasterRecord(this.domain.currentSelectedRecord.toolNum);
+            this.lockGtMasterRecord(this.domain.currentSelectedRecord().toolNum);
         }
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
-        if (this.domain.currentSelectedRecord) {
+        if (this.domain.currentSelectedRecord()) {
             switch (eventType) {
                 case "stateChange":
                     if (transitionInfo) {
-                        if (this.preventiveMaintenanceDataEdited && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+                        if (this.preventiveMaintenanceDataEdited && this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().toolNum) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             doLogout = false;
                             this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), MESSAGE_DIALOG_BOX.OK);
@@ -695,10 +714,10 @@ export class GtMasterPreventiveMaintenanceComponent extends GtMasterCommonContro
                 case "tip:logout":
                     // TODO: Fix hlog usage - $log.info("unloadHandler");
                     super.cleanup();
-                    if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+                    if (this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().toolNum) {
                         this.saveGtMasterDataToDb(true);
-                        super.unlockGtMaster(this.domain.currentSelectedRecord.toolNum);
-                        this.notificationService.unsubscribe("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this);
+                        super.unlockGtMaster(this.domain.currentSelectedRecord().toolNum);
+                        this.notificationService.unsubscribe("GT" + this.domain.currentSelectedRecord().toolNum + this.userData.businessUnit, this);
                     }
                     break;
             }

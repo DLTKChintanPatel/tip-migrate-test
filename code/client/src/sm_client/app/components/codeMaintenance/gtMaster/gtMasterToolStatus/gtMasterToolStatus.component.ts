@@ -1,6 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ChangeDetectionStrategy, signal, effect, viewChild, viewChildren} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -15,14 +15,14 @@ import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipUiSortableComponent, TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.types';
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { LocationFindFormComponent, LocationFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/locationFindForm/locationFindForm.component';
 import { AssetLimitationFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/assetLimitationFindForm/assetLimitationFindForm.component';
-import { TipQaDropDownSelectOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaDropDownSelectOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.types';
 import { DepartmentFindFormComponent, DepartmentFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/departmentFindForm/departmentFindForm.component';
 import { DataSegmentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
@@ -32,20 +32,21 @@ import { GtTypeDomain } from '../../gtType/gtType.domain';
 import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { TipAdminUiDrawerComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { AssetCriticalityFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/assetCriticalityFindForm/assetCriticalityFindForm.component';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
 
 @Component({
     selector: 'gt-master-tool-status',
     templateUrl: './gtMasterToolStatus.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
         TipUiSortableComponent,
         TipZoomMemoFormComponent,
         TipAdminUiDrawerComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipValidationTypeInfoComponent,
         LocationFindFormComponent,
         AssetLimitationFindFormComponent,
@@ -62,51 +63,84 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
     sortableOptionsCalibrationDueView: TipUiSortableOptions;
     sortableOptionsCommentView: TipUiSortableOptions;
     sortableOptionsSfeMaterialView: TipUiSortableOptions;
-    criticalView: TipQaUiElement[];
-    calibrationDueView: TipQaUiElement[];
-    commentView: TipQaUiElement[];
-    sfeMaterialView: TipQaUiElement[];
+    readonly criticalView = signal<TipQaUiElement[]>([]);
+    readonly calibrationDueView = signal<TipQaUiElement[]>([]);
+    readonly commentView = signal<TipQaUiElement[]>([]);
+    readonly sfeMaterialView = signal<TipQaUiElement[]>([]);
     receiving: boolean;
     commentAttachSettings: TipAttachmentSettings;
     isStatusViewOnly: boolean;
     goingToStateWithoutSaving: string;
     priorityList: TipQaDropDownSelectOptions[] = this.getPriorityListObjectArray();
-    
+
+    criticalityFindFormRef = viewChild<AssetCriticalityFindFormComponent>(AssetCriticalityFindFormComponent);
     criticalityFindForm = new LazyLoadedChildHelper<AssetCriticalityFindFormComponent>();
-    @ViewChild(AssetCriticalityFindFormComponent) set criticalityFindFormInit(element: AssetCriticalityFindFormComponent) {
-        this.criticalityFindForm.componentSetter(element);
-    }
 
-    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+    zoomMemoForm = viewChild.required<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
+
+    locationFindFormRef = viewChild<LocationFindFormComponent>(LocationFindFormComponent);
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
-    @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
-        this.locationFindForm.componentSetter(element);
-    }
 
+    assetLimitationFindFormRef = viewChild<AssetLimitationFindFormComponent>(AssetLimitationFindFormComponent);
     assetLimitationFindForm = new LazyLoadedChildHelper<AssetLimitationFindFormComponent>();
-    @ViewChild(AssetLimitationFindFormComponent) set assetLimitationFindFormInit(element: AssetLimitationFindFormComponent) {
-        this.assetLimitationFindForm.componentSetter(element);
-    }
 
+    departmentFindFormRef = viewChild<DepartmentFindFormComponent>(DepartmentFindFormComponent);
     departmentFindForm = new LazyLoadedChildHelper<DepartmentFindFormComponent>();
-    @ViewChild(DepartmentFindFormComponent) set departmentFindFormInit(element: DepartmentFindFormComponent) {
-        this.departmentFindForm.componentSetter(element);
-    }
 
-    @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
-        if(element) {
-            element.handleAdminUIPaneOpenClose('GTMasterIdentificationParentId', false);
-        }
-    }   
+    adminUiDrawerRef = viewChild<TipAdminUiDrawerComponent>(TipAdminUiDrawerComponent);
 
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormComponentInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element);
-    }
+    dataSegmentFindFormRef = viewChild<DataSegmentFindFormComponent>(DataSegmentFindFormComponent);
+    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
 
-    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
+    elementComponentList = viewChildren<TipQaUiSignalComponent>(TipQaUiSignalComponent);
 
     constructor(private gtMasterToolStatusService: GtMasterToolStatusService, public gtMasterService: GtMasterService, public domain: GtMasterDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, public gtTypeDomain: GtTypeDomain, router: Router) {
         super("gtMasterToolStatus", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain, router);
+        this.setupLazyLoadedComponentEffects();
+    }
+
+    private setupLazyLoadedComponentEffects(): void {
+        effect(() => {
+            const component = this.criticalityFindFormRef();
+            if (component) {
+                this.criticalityFindForm.componentSetter(component);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const component = this.locationFindFormRef();
+            if (component) {
+                this.locationFindForm.componentSetter(component);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const component = this.assetLimitationFindFormRef();
+            if (component) {
+                this.assetLimitationFindForm.componentSetter(component);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const component = this.departmentFindFormRef();
+            if (component) {
+                this.departmentFindForm.componentSetter(component);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const component = this.adminUiDrawerRef();
+            if (component) {
+                component.handleAdminUIPaneOpenClose('GTMasterIdentificationParentId', false);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const component = this.dataSegmentFindFormRef();
+            if (component) {
+                this.dataSegmentFindForm.componentSetter(component);
+            }
+        }, { allowSignalWrites: true });
     }
 
     ngOnInit(): void {
@@ -131,7 +165,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         });
 
         this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA', () => {
-            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
             this.loadGtMasterIdentificationData();
             this.updateViews();
         });
@@ -149,7 +183,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         });
 
         this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
-            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
             this.navigateWithReload(this.stateName, {});
         });
 
@@ -229,9 +263,9 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
     activate() {
         super.activate();
         this.initAttachmentBars();
-        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
-            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
-        } else if (this.domain.newRecord == true && (!this.domain.gtMaster || !this.domain.gtMaster.isInitilized)) {
+        if (this.domain.currentSelectedRecord() && this.domain.recordEdited() == false) {
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
+        } else if (this.domain.newRecord() == true && (!this.domain.gtMaster || !this.domain.gtMaster.isInitilized)) {
             this.domain.gtMaster = {};
         }
 
@@ -256,7 +290,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
             },
             "update": () => {
                 if (this.receiving) {
-                    this.criticalView.map((i) => {
+                    this.criticalView().map((i) => {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                             this.updateGtType();
@@ -276,7 +310,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
             },
             "update": () => {
                 if (this.receiving) {
-                    this.calibrationDueView.map((i) => {
+                    this.calibrationDueView().map((i) => {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                             this.updateGtType();
@@ -296,7 +330,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
             },
             "update": () => {
                 if (this.receiving) {
-                    this.commentView.map((i) => {
+                    this.commentView().map((i) => {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                             this.updateGtType();
@@ -317,7 +351,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
             },
             "update": () => {
                 if (this.receiving) {
-                    this.sfeMaterialView.map((i) => {
+                    this.sfeMaterialView().map((i) => {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                             this.updateGtType();
@@ -370,13 +404,13 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         this.loadCommentData();
         this.domain.gtMasterOrig = lodash.cloneDeep(this.domain.gtMaster);
         this.commentAttachSettings.attachmentGrp = this.domain.gtMaster.toolLimitationAttachGrp;
-        this.assignViewDataSources(this.criticalView, this.calibrationDueView, this.commentView, this.GTDrawerView, this.sfeMaterialView);
+        this.assignViewDataSources(this.criticalView(), this.calibrationDueView(), this.commentView(), this.GTDrawerView, this.sfeMaterialView());
     }
 
     cancelData() {
         this.domain.gtMaster = lodash.cloneDeep(this.domain.gtMasterOrig);
         this.domain.isGtMasterUpdating = false;
-        this.domain.newRecord = false;
+        this.domain.newRecord.set(false);
         this.updateViews();
         // super.navigateToPage('chlist');
     }
@@ -384,7 +418,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
     /**Set screen in view only mode */
     setScreenViewOnly() {
         this.setIsStatusViewOnly(true);
-        let combinedArrayOfAllSection = [ this.criticalView, this.calibrationDueView, this.commentView, this.GTDrawerView, this.sfeMaterialView ];
+        let combinedArrayOfAllSection = [ this.criticalView(), this.calibrationDueView(), this.commentView(), this.GTDrawerView, this.sfeMaterialView() ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
         this.commentAttachSettings.isViewOnly = true;
         if (this.domain.gtMaster.message) {
@@ -445,19 +479,19 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         this.validData = true;
         this.focusId = "";
 
-        this.criticalView.forEach((element) => {
+        this.criticalView().forEach((element) => {
             this.isElementValid(element);
         });
 
-        this.commentView.forEach((element) => {
+        this.commentView().forEach((element) => {
             this.isElementValid(element);
         });
 
-        this.calibrationDueView.forEach((element) => {
+        this.calibrationDueView().forEach((element) => {
             this.isElementValid(element);
         });
 
-        this.sfeMaterialView.forEach((element) => {
+        this.sfeMaterialView().forEach((element) => {
             this.isElementValid(element);
         });
 
@@ -517,21 +551,21 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                     if (uiLayoutObj) {
                         // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.calibrationDueView, uiLayoutObj.commentView, uiLayoutObj.adminDrawerView, uiLayoutObj.sfeMaterialView ]);
-                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.calibrationDueView, this.commentView, this.GTDrawerView, this.sfeMaterialView ]);
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView(), this.calibrationDueView(), this.commentView(), this.GTDrawerView, this.sfeMaterialView() ]);
                         if (uiLayoutObj.criticalView) {
-                            this.criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+                            this.criticalView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.calibrationDueView) {
-                            this.calibrationDueView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.calibrationDueView, this.calibrationDueView, allSavedElements, allDefaultElements);
+                            this.calibrationDueView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.calibrationDueView, this.calibrationDueView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.commentView) {
-                            this.commentView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.commentView, this.commentView, allSavedElements, allDefaultElements);
+                            this.commentView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.commentView, this.commentView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.adminDrawerView) {
                             this.GTDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.GTDrawerView, allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.sfeMaterialView) {
-                            this.sfeMaterialView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.sfeMaterialView, this.sfeMaterialView, allSavedElements, allDefaultElements);
+                            this.sfeMaterialView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.sfeMaterialView, this.sfeMaterialView(), allSavedElements, allDefaultElements));
                         }
                     }
                 } else {
@@ -540,8 +574,8 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                         // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
-                this.assignViewDataSources(this.criticalView, this.calibrationDueView, this.commentView, this.GTDrawerView, this.sfeMaterialView);
-                let combinedArrayOfAllSection = [ this.criticalView, this.calibrationDueView, this.commentView, this.GTDrawerView, this.sfeMaterialView ];
+                this.assignViewDataSources(this.criticalView(), this.calibrationDueView(), this.commentView(), this.GTDrawerView, this.sfeMaterialView());
+                let combinedArrayOfAllSection = [ this.criticalView(), this.calibrationDueView(), this.commentView(), this.GTDrawerView, this.sfeMaterialView() ];
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.setAccess();
                 if (!this.getIsStatusViewOnly()) {
@@ -564,9 +598,9 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                     });
                 }
                 this.enableDisableFields();
-                if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+                if (this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().toolNum) {
                     if (this.notificationService) {
-                        this.manageSubscription("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
+                        this.manageSubscription("GT" + this.domain.currentSelectedRecord().toolNum + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                     }
                 }
                 $('#toolLimitationComments').attr('contenteditable', `${!this.lookUpUIElementById.get("toolLimitationComments").isReadOnly}`);
@@ -575,28 +609,31 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                 if (this.isFromGtMasterUIConfig) {
                     this.uiConfigSetup(); //Only for GtType maintenance
                     if (!this.isWebAdminAndFromUiConfig() || !this.gtTypeDomain || this.gtTypeDomain.screenIsViewOnly) {
-                        uiLayoutUtils.disableValidationIcons(this.criticalView);
-                        uiLayoutUtils.disableValidationIcons(this.calibrationDueView);
-                        uiLayoutUtils.disableValidationIcons(this.commentView);
+                        uiLayoutUtils.disableValidationIcons(this.criticalView());
+                        uiLayoutUtils.disableValidationIcons(this.calibrationDueView());
+                        uiLayoutUtils.disableValidationIcons(this.commentView());
                         uiLayoutUtils.disableValidationIcons(this.GTDrawerView);
-                        uiLayoutUtils.disableValidationIcons(this.sfeMaterialView);
+                        uiLayoutUtils.disableValidationIcons(this.sfeMaterialView());
                     }
                 }
                 this.loadCustomElementsData();
                 this.updateViews();
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
-                this.domain.toolLimitationAttachment =  uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "toolLimitationComments");
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
+                this.domain.toolLimitationAttachment =  uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "toolLimitationComments");
+
+                // Trigger change detection after data is loaded
+                this.domain.refreshDataSource.update(val => val + 1);
             });
         });
     }
 
     getAllAttachmentBarSettings () {
         let attachmentSettingsArray = [];
-        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.calibrationDueView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.commentView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.sfeMaterialView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.criticalView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.calibrationDueView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.commentView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.sfeMaterialView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
     }
 
@@ -604,7 +641,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         if (this.isFromGtMasterUIConfig) {
             this.setScreenViewOnly();
         } else {
-            if (this.tabViewOnly || this.domain.isGtMasterRecReadOnly) {
+            if (this.tabViewOnly || this.domain.isGtMasterRecReadOnly()) {
                 this.setScreenViewOnly();
             }
         }
@@ -640,18 +677,18 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                 let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
                 this.lookUpUIElementById.delete(element);
                 elmentToMove.isVisible = true;
-                this.criticalView = this.criticalView.filter((el) => {
+                this.criticalView.update(view => view.filter((el) => {
                     return el.id != element;
-                });
-                this.calibrationDueView = this.calibrationDueView.filter((el) => {
+                }));
+                this.calibrationDueView.update(view => view.filter((el) => {
                     return el.id != element;
-                });
-                this.commentView = this.commentView.filter((el) => {
+                }));
+                this.commentView.update(view => view.filter((el) => {
                     return el.id != element;
-                });
-                this.sfeMaterialView = this.sfeMaterialView.filter((el) => {
+                }));
+                this.sfeMaterialView.update(view => view.filter((el) => {
                     return el.id != element;
-                });
+                }));
                 this.GTDrawerView.push(elmentToMove);
                 this.lookUpUIElementById.set(elmentToMove.id, elmentToMove);
             }
@@ -685,13 +722,13 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.criticalView, this.calibrationDueView, this.commentView, this.GTDrawerView, this.sfeMaterialView ];
+        let combinedArrayOfAllSection = [ this.criticalView(), this.calibrationDueView(), this.commentView(), this.GTDrawerView, this.sfeMaterialView() ];
         uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the gtType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.criticalView, this.calibrationDueView, this.commentView, this.GTDrawerView, this.sfeMaterialView ];
+        let combinedArrayOfAllSection = [ this.criticalView(), this.calibrationDueView(), this.commentView(), this.GTDrawerView, this.sfeMaterialView() ];
         uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateGtType.bind(this));
     }
 
@@ -715,7 +752,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
 
         ];
 
-        this.criticalView = [
+        this.criticalView.set([
             {
                 "id":                      "gtStatusCode",
                 "elementType":             "codeWithDescription",
@@ -885,9 +922,9 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                 "isSummaryElement":        true,
                 "helpdoc_key":             "COMMENTS_GLOBAL"
             }
-        ];
+        ]);
 
-        this.calibrationDueView = [
+        this.calibrationDueView.set([
             {
                 "id":                      "recalcCalDue",
                 "elementType":             "checkbox",
@@ -923,9 +960,9 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "RECALCULATE_CALDUEDATE"
             }
-        ];
+        ]);
 
-        this.commentView = [
+        this.commentView.set([
             {
                 "id":                      "toolLimitationComments",
                 "elementType":             "attachmentbarWithTextarea",
@@ -948,8 +985,8 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "COMMENTS_GLOBAL"
             }
-    ];
-        this.sfeMaterialView = [
+    ]);
+        this.sfeMaterialView.set([
             {
                 "id":                      "setAllocMatCureOnOpComp",
                 "elementType":             "checkbox",
@@ -982,12 +1019,12 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             }
-    ];
+    ]);
         if (this.isFromGtMasterUIConfig && this.gtTypeDomain) {
-            [ ...this.criticalView,
-                ...this.calibrationDueView,
-                ...this.commentView,
-                ...this.sfeMaterialView
+            [ ...this.criticalView(),
+                ...this.calibrationDueView(),
+                ...this.commentView(),
+                ...this.sfeMaterialView()
     ]
                 .forEach(element => {
                     if (element) {
@@ -1015,8 +1052,10 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
 
     /** Convert all string date into javascript object to display in UI*/
     formatDate() {
-        this.domain.gtMaster.dueDate = frmtDateToDate(this.domain.gtMaster.dueDate);
-        this.domain.gtMaster.recalcCalStatusDate = frmtDateToDate(this.domain.gtMaster.recalcCalStatusDate);
+        const gt = this.domain.gtMaster;
+        gt.dueDate = frmtDateToDate(gt.dueDate);
+        gt.recalcCalStatusDate = frmtDateToDate(gt.recalcCalStatusDate);
+        this.domain.refreshDataSource.update(val => val + 1);
     }
 
     populateCodes() {
@@ -1034,11 +1073,11 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
     saveConfiguration() {
         this.updateRecordsToElementsRelation();
         let gtType = this.gtTypeDomain.gtType.gtype;
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
-        let calibrationDueView = uiLayoutUtils.getViewWithoutDataSources(this.calibrationDueView, true);
-        let commentView = uiLayoutUtils.getViewWithoutDataSources(this.commentView, true);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView(), true);
+        let calibrationDueView = uiLayoutUtils.getViewWithoutDataSources(this.calibrationDueView(), true);
+        let commentView = uiLayoutUtils.getViewWithoutDataSources(this.commentView(), true);
         let GTDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.GTDrawerView, true);
-        let sfeMaterialView = uiLayoutUtils.getViewWithoutDataSources(this.sfeMaterialView, true);
+        let sfeMaterialView = uiLayoutUtils.getViewWithoutDataSources(this.sfeMaterialView(), true);
 
         let uiLayout = { "criticalView": criticalView, "calibrationDueView": calibrationDueView, "commentView": commentView, "adminDrawerView": GTDrawerView, "sfeMaterialView": sfeMaterialView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
@@ -1082,7 +1121,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
             switch (eventType) {
                 case "stateChange":
                     if (transitionInfo) {
-                        if ((this.domain.recordEdited && this.domain.gtMaster && this.domain.gtMaster.toolNum &&
+                        if ((this.domain.recordEdited() && this.domain.gtMaster && this.domain.gtMaster.toolNum &&
                             (transitionInfo.goingToState != "/app/gtmaster/gtmasterpropertyrecord") &&
                             (transitionInfo.goingToState != "/app/gtmaster/gtmastercalibration") &&
                             (transitionInfo.goingToState != "/app/gtmaster/gtmasteridentification")) ||
@@ -1128,6 +1167,8 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
     departmentFindFormGridClickOK(selectedRows: DepartmentFindFormEvent) {
         if (selectedRows != null && selectedRows[0] != null) {
             this.domain.gtMaster.owningDepartment = selectedRows[0].deptNumber;
+            this.domain.refreshDataSource.update(val => val + 1);
+            this.dataModified();
         }
     }
 
@@ -1139,6 +1180,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
 
     criticalityCodeFindFormGridClickOK(selectedRow: any) {
         this.domain.gtMaster.toolCriticalityCode = selectedRow[0].toolCriticalityCode;
+        this.domain.refreshDataSource.update(val => val + 1);
         this.dataModified();
     }
 
@@ -1154,6 +1196,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
     locationFindFormGridClickOK(selectedRows: LocationFindFormEvent) {
         if (lodash.size(selectedRows)) {
             this.domain.gtMaster.locationCode = selectedRows[0].locateCode;
+            this.domain.refreshDataSource.update(val => val + 1);
             this.dataModified();
         }
     }
@@ -1167,6 +1210,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
     assetLimitaionFindFormGridClickOK(selectedRows: any) {
         if (lodash.size(selectedRows)) {
             this.domain.gtMaster.toolLimitationCode = selectedRows[0].toolLimitationCode;
+            this.domain.refreshDataSource.update(val => val + 1);
             this.dataModified();
         }
     }
