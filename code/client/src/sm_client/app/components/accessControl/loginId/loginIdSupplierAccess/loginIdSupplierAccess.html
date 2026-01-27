@@ -13,8 +13,8 @@
           
             <tip-grid
             [gridContainer]="loginIdSupplierAccessGridContainer"
-            [gridConfig]="loginIdSupplierAccessGridConfig"
-            [results]="loginIdSupplierAccessGridData"
+            [gridConfig]="loginIdSupplierAccessGridConfig()"
+            [results]="loginIdSupplierAccessGridData()"
             [stateGenericName]="loginIdSupplierAccessGenericName"
             [lang]="lang()"
             [gridHelper]="loginIdSupplierAccessGridHelper"
@@ -36,8 +36,8 @@
              
                 <tip-grid
                 [gridContainer]="supplierHistoryGridContainer"
-                [gridConfig]="supplierHistoryGridConfig"
-                [results]="supplierHistoryData"
+                [gridConfig]="supplierHistoryGridConfig()"
+                [results]="supplierHistoryData()"
                 [stateGenericName]="supplierHistoryGenericName"
                 [lang]="lang()"
                 [gridHelper]="supplierHistoryGridHelper"
@@ -61,8 +61,8 @@
             <div class="modal-body">
                 <tip-grid
                 [gridContainer]="allBusinessUnitsGridContainer"
-                [gridConfig]="allBusinessUnitsGridConfig"
-                [results]="allBusinessUnitsData"
+                [gridConfig]="allBusinessUnitsGridConfig()"
+                [results]="allBusinessUnitsData()"
                 [stateGenericName]="allBusinessUnitsGenericName"
                 [lang]="lang()"
                 [gridHelper]="allBusinessUnitsGridHelper"
@@ -78,4 +78,6 @@
 
 <!-- Supplier Find Form -->
 
-<tip-supplier-find-form [lang]="lang()" *ngIf="supplierFindForm.componentLoaded"  (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+@if (supplierFindForm.componentLoaded) {
+  <tip-supplier-find-form [lang]="lang()" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+}

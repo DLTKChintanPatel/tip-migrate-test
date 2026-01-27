@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, signal } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -26,6 +26,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     selector: 'login-id-query',
     templateUrl: './loginIdQuery.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         TipDateFieldModule,
@@ -40,9 +41,9 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ],
 })
 export class LoginIdQueryComponent extends LoginIdCommonController implements OnInit, OnDestroy {
-      
-    customerNumberMRUValues: string[];
-    supplierMRUValues: string[];
+
+    customerNumberMRUValues = signal<string[]>([]);
+    supplierMRUValues = signal<string[]>([]);
 
     securityGroupsFindForm = new LazyLoadedChildHelper<SecurityGroupFindFormComponent>();
     @ViewChild(SecurityGroupFindFormComponent) set securityGroupsFindFormInit(element: SecurityGroupFindFormComponent) {
@@ -88,8 +89,8 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
         }
         this.setMenuItemAccess("ACfrmLoginIdSetup318");
 
-        this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
-        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
+        this.customerNumberMRUValues.set(this.angularDataService.getMRUList("customerNumberMRU"));
+        this.supplierMRUValues.set(this.angularDataService.getMRUList("supplierMRU"));
     }
 
     ngOnDestroy(): void {

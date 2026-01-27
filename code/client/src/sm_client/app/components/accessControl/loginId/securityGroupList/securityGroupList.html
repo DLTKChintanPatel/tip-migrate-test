@@ -18,7 +18,7 @@
         <div class="col-sm-12 col-md-12">
             <tip-grid
             [gridContainer]="securityGroupListGridContainer"
-            [gridConfig]="securityGroupListGridConfig"
+            [gridConfig]="securityGroupListGridConfig()"
             [results]="domain.securityGroupGridData"
             [stateGenericName]="securityGroupListGenericName"
             [lang]="lang()"
@@ -41,13 +41,13 @@
               
                 <tip-grid
                 [gridContainer]="allBusinessUnitsGridContainer"
-                [gridConfig]="allBusinessUnitsGridConfig"
-                [results]="allBusinessUnitsData"
+                [gridConfig]="allBusinessUnitsGridConfig()"
+                [results]="allBusinessUnitsData()"
                 [stateGenericName]="allBusinessUnitsGridGenericName"
                 [lang]="lang()"
                 [gridHelper]="allBusinessUnitsGridHelper"
                 >
-    
+
                 </tip-grid>
             </div>
             <div class="modal-footer">
@@ -79,13 +79,13 @@
                      
                         <tip-grid
                         [gridContainer]="auditTrailGridContainer"
-                        [gridConfig]="auditTrailGridConfig"
-                        [results]="auditTrailData"
+                        [gridConfig]="auditTrailGridConfig()"
+                        [results]="auditTrailData()"
                         [stateGenericName]="auditTrailGenericName"
                         [lang]="lang()"
                         [gridHelper]="auditTrailGridHelper"
                         >
-            
+
                         </tip-grid>
                     </div>
                 </div>
@@ -98,4 +98,6 @@
 </div>
 
 
-<tip-security-group-find-form [lang]="lang()" *ngIf="securityGroupFindForm.componentLoaded" (onOkClicked)="securityGroupFindFormGridClickOK($event)"></tip-security-group-find-form>
+@if (securityGroupFindForm.componentLoaded) {
+  <tip-security-group-find-form [lang]="lang()" (onOkClicked)="securityGroupFindFormGridClickOK($event)"></tip-security-group-find-form>
+}

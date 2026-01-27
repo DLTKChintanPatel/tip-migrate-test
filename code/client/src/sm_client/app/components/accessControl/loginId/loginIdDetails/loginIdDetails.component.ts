@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, signal, viewChild } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -45,39 +45,39 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     loginIdCountryCodeListGridContainer: string;
     loginIdCountryCodeListGenericName: string;
     loginIdCountryCodeListGridHelper: GridHelper;
-    @ViewChild('loginIdCountryCodeListGrid') countryCodeDataGrid: GridComponent;
-    loginIdCountryCodeGridConfig: TipGridConfig<GCountryCode>;
+    countryCodeDataGrid = viewChild.required<GridComponent>('loginIdCountryCodeListGrid');
+    loginIdCountryCodeGridConfig = signal<TipGridConfig<GCountryCode>>(null);
 
     loginIdAssociationListGridContainer: string;
     loginIdAssociationListGenericName: string;
     loginIdAssociationListGridHelper: GridHelper;
-    @ViewChild('loginIdAssociationListGrid') loginIdAssociationDataGrid: GridComponent;
-    loginIdAssociationGridConfig: TipGridConfig<AcIdAssociation>;
+    loginIdAssociationDataGrid = viewChild.required<GridComponent>('loginIdAssociationListGrid');
+    loginIdAssociationGridConfig = signal<TipGridConfig<AcIdAssociation>>(null);
 
     loginIdCountryCodeAuditTrailListGridContainer: string;
     loginIdCountryCodeAuditTrailListGenericName: string;
     countryCodeAuditTrailListGridHelper: GridHelper;
-    @ViewChild('loginIdCountryCodeAuditTrailListGrid') countryCodeAuditTrailDataGrid: GridComponent;
-    loginIdCountryCodeAuditTrailListGridConfig: TipGridConfig<AcIdCountryCodeRelAuditDTO>;
+    countryCodeAuditTrailDataGrid = viewChild.required<GridComponent>('loginIdCountryCodeAuditTrailListGrid');
+    loginIdCountryCodeAuditTrailListGridConfig = signal<TipGridConfig<AcIdCountryCodeRelAuditDTO>>(null);
 
     loginIdAuditTrailListGridContainer: string;
     loginIdAuditTrailListGenericName: string;
     loginIdAuditTrailGridHelper: GridHelper;
-    @ViewChild('loginIdAuditTrailListGrid') loginIdAuditTrailDataGrid: GridComponent;
-    loginIdAuditTrailListGridConfig: TipGridConfig<AcIdsDTO>;
+    loginIdAuditTrailDataGrid = viewChild.required<GridComponent>('loginIdAuditTrailListGrid');
+    loginIdAuditTrailListGridConfig = signal<TipGridConfig<AcIdsDTO>>(null);
 
     loginIdAssociationAuditTrailListGridContainer: string;
     loginIdAssociationAuditTrailListGenericName: string;
     associationAuditTrailGridHelper: GridHelper;
-    @ViewChild('loginIdAssociationAuditTrailListGrid') associationAuditTrailDataGrid: GridComponent;
-    loginIdAssociationAuditTrailListGridConfig: TipGridConfig<AcIdAssociationAudit>;
+    associationAuditTrailDataGrid = viewChild.required<GridComponent>('loginIdAssociationAuditTrailListGrid');
+    loginIdAssociationAuditTrailListGridConfig = signal<TipGridConfig<AcIdAssociationAudit>>(null);
 
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
     }
 
-    @ViewChild("digitalSignatureAttachment") digSignatureAttachmentComponent: TipAttachmentBarComponent;
+    digSignatureAttachmentComponent = viewChild.required<TipAttachmentBarComponent>("digitalSignatureAttachment");
 
     countryCodeFindForm = new LazyLoadedChildHelper<CountryCodeFindFormComponent>();
     @ViewChild(CountryCodeFindFormComponent) set workOrderFindFormInit(element: CountryCodeFindFormComponent) {
@@ -86,14 +86,14 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
 
     isScreenReadOnly: boolean;
     loginIdCountryCodeGridCanEdit: boolean;
- 
+
     loginIdCountryCodeAuditTrailGridCanEdit: boolean;
-    loginIdCountryCodeAuditTrailGridData: AcIdCountryCodeRelAuditDTO[];
+    loginIdCountryCodeAuditTrailGridData = signal<AcIdCountryCodeRelAuditDTO[]>([]);
     qyeryButton: boolean;
     loginIdAuditTrailGridCanEdit: boolean;
-    loginIdAuditTrailGridData: AcIdsDTO[];
+    loginIdAuditTrailGridData = signal<AcIdsDTO[]>([]);
     loginIdAssociationAuditTrailGridCanEdit: boolean;
-    loginIdAssociationAuditTrailGridData: AcIdAssociationAudit[];
+    loginIdAssociationAuditTrailGridData = signal<AcIdAssociationAudit[]>([]);
     selectedAssociation: AcIdAssociation;
 
     constructor(public loginIdDetailsService: LoginIdDetailsService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService,public domSanitizer: DomSanitizer, router: Router) {
@@ -137,36 +137,36 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     setCountryCodeListGrid() {
         this.loginIdCountryCodeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_COUNTRY_CODE_LIST_GRID_CONTAINER;
         this.loginIdCountryCodeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_COUNTRY_CODE_LIST_GENERIC_NAME;
-        this.loginIdCountryCodeListGridHelper = new GridHelper(this.angularDataService, this.loginIdCountryCodeListGridContainer, this.loginIdCountryCodeListGenericName, this.countryCodeDataGrid.getGridInstance());
-        this.loginIdCountryCodeGridConfig = this.getCountryCodeGridConfig();
+        this.loginIdCountryCodeListGridHelper = new GridHelper(this.angularDataService, this.loginIdCountryCodeListGridContainer, this.loginIdCountryCodeListGenericName, this.countryCodeDataGrid().getGridInstance());
+        this.loginIdCountryCodeGridConfig.set(this.getCountryCodeGridConfig());
     }
 
     setAssociationListGrid() {
         this.loginIdAssociationListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_ASSOCIATION_LIST_GRID_CONTAINER;
         this.loginIdAssociationListGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_ASSOCIATION_LIST_GENERIC_NAME;
-        this.loginIdAssociationListGridHelper = new GridHelper(this.angularDataService, this.loginIdAssociationListGridContainer, this.loginIdAssociationListGenericName, this.loginIdAssociationDataGrid.getGridInstance());
-        this.loginIdAssociationGridConfig = this.getAssociationGridConfig();
+        this.loginIdAssociationListGridHelper = new GridHelper(this.angularDataService, this.loginIdAssociationListGridContainer, this.loginIdAssociationListGenericName, this.loginIdAssociationDataGrid().getGridInstance());
+        this.loginIdAssociationGridConfig.set(this.getAssociationGridConfig());
     }
 
     setCountryCodeAuditTrailGrid() {
         this.loginIdCountryCodeAuditTrailListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_COUNTRY_CODE_AUDIT_TRAIL_LIST_GRID_CONTAINER;
         this.loginIdCountryCodeAuditTrailListGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_COUNTRY_CODE_AUDIT_TRAIL_LIST_GENERIC_NAME;
-        this.countryCodeAuditTrailListGridHelper = new GridHelper(this.angularDataService, this.loginIdCountryCodeAuditTrailListGridContainer, this.loginIdCountryCodeAuditTrailListGenericName, this.countryCodeAuditTrailDataGrid.getGridInstance());
-        this.loginIdCountryCodeAuditTrailListGridConfig = this.getCountryCodeAuditTrailGridConfig();
+        this.countryCodeAuditTrailListGridHelper = new GridHelper(this.angularDataService, this.loginIdCountryCodeAuditTrailListGridContainer, this.loginIdCountryCodeAuditTrailListGenericName, this.countryCodeAuditTrailDataGrid().getGridInstance());
+        this.loginIdCountryCodeAuditTrailListGridConfig.set(this.getCountryCodeAuditTrailGridConfig());
     }
 
     setLoginIdAuditTrailGrid() {
         this.loginIdAuditTrailListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_AUDIT_TRAIL_LIST_GRID_CONTAINER;
         this.loginIdAuditTrailListGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_AUDIT_TRAIL_LIST_GENERIC_NAME;
-        this.loginIdAuditTrailGridHelper = new GridHelper(this.angularDataService, this.loginIdAuditTrailListGridContainer, this.loginIdAuditTrailListGenericName, this.loginIdAuditTrailDataGrid.getGridInstance());
-        this.loginIdAuditTrailListGridConfig = this.getLoginIdAuditTrailGridConfig();
+        this.loginIdAuditTrailGridHelper = new GridHelper(this.angularDataService, this.loginIdAuditTrailListGridContainer, this.loginIdAuditTrailListGenericName, this.loginIdAuditTrailDataGrid().getGridInstance());
+        this.loginIdAuditTrailListGridConfig.set(this.getLoginIdAuditTrailGridConfig());
     }
 
     setAssociationAuditTrailGrid() {
         this.loginIdAssociationAuditTrailListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_ASSOCIATION_AUDIT_TRAIL_LIST_GRID_CONTAINER;
         this.loginIdAssociationAuditTrailListGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_ASSOCIATION_AUDIT_TRAIL_LIST_GENERIC_NAME;
-        this.associationAuditTrailGridHelper = new GridHelper(this.angularDataService, this.loginIdAssociationAuditTrailListGridContainer, this.loginIdAssociationAuditTrailListGenericName, this.associationAuditTrailDataGrid.getGridInstance());
-        this.loginIdAssociationAuditTrailListGridConfig = this.getAssociationAuditTrailGridConfig();
+        this.associationAuditTrailGridHelper = new GridHelper(this.angularDataService, this.loginIdAssociationAuditTrailListGridContainer, this.loginIdAssociationAuditTrailListGenericName, this.associationAuditTrailDataGrid().getGridInstance());
+        this.loginIdAssociationAuditTrailListGridConfig.set(this.getAssociationAuditTrailGridConfig());
     }
 
     initiate() : void {
@@ -215,7 +215,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
             this.domain.digitalSignatureAttachmentSettings.attachmentGrp = this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
         }
         this.domain.digitalSignatureAttachmentSettings.isViewOnly = this.domain.isScreenReadOnly;
-        this.domain.allAttachmentBarComponents = [ this.digSignatureAttachmentComponent ];
+        this.domain.allAttachmentBarComponents = [ this.digSignatureAttachmentComponent() ];
         this.domain.allAttachmentSettings = [ this.domain.digitalSignatureAttachmentSettings ];
     }
 
@@ -282,7 +282,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     countryCodeAuditTrail() {
         if (this.domain.currentSelectedLoginIdDetail.loginid) {
             this.loginIdCountryCodeAuditTrailGridCanEdit = false;
-            this.loginIdCountryCodeAuditTrailGridData = [];
+            this.loginIdCountryCodeAuditTrailGridData.set([]);
             this.qyeryButton = false;
             let params: LoginIdRequestDTO = {
                 "loginid": this.domain.currentSelectedLoginIdDetail.loginid
@@ -294,11 +294,11 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
                     hideModal("#loginIdCountryCodeAuditTrailModal");
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.loginIdCountryCodeAuditTrailListGridConfig = this.getCountryCodeAuditTrailGridConfig();
+                    this.loginIdCountryCodeAuditTrailListGridConfig.set(this.getCountryCodeAuditTrailGridConfig());
                     if (data.acIdCountryCodeRelAuditList) {
-                        this.loginIdCountryCodeAuditTrailGridData = data.acIdCountryCodeRelAuditList;
+                        this.loginIdCountryCodeAuditTrailGridData.set(data.acIdCountryCodeRelAuditList);
                     } else {
-                        this.loginIdCountryCodeAuditTrailGridData = [];
+                        this.loginIdCountryCodeAuditTrailGridData.set([]);
                     }
                 }
             });
@@ -308,7 +308,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     loginIdAuditTrail() {
         if (this.domain.currentSelectedLoginIdDetail.loginid) {
             this.loginIdAuditTrailGridCanEdit = false;
-            this.loginIdAuditTrailGridData = [];
+            this.loginIdAuditTrailGridData.set([]);
             this.qyeryButton = false;
             let params: LoginIdRequestDTO = {
                 "loginid": this.domain.currentSelectedLoginIdDetail.loginid
@@ -320,11 +320,11 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
                     hideModal("#loginIdAuditTrailModal");
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.loginIdAuditTrailListGridConfig = this.getLoginIdAuditTrailGridConfig();
+                    this.loginIdAuditTrailListGridConfig.set(this.getLoginIdAuditTrailGridConfig());
                     if (data.acIdsAuditList) {
-                        this.loginIdAuditTrailGridData = data.acIdsAuditList;
+                        this.loginIdAuditTrailGridData.set(data.acIdsAuditList);
                     } else {
-                        this.loginIdAuditTrailGridData = [];
+                        this.loginIdAuditTrailGridData.set([]);
                     }
                 }
             });
@@ -356,7 +356,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     }
 
     deleteCountryCode() {
-        let dataGrid = this.countryCodeDataGrid.getGridInstance();
+        let dataGrid = this.countryCodeDataGrid().getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         let index = this.domain.addedCountryCodeList.findIndex(item => item.countryCode === selectedRows[0].countryCode);
         if (index > -1) {
@@ -550,7 +550,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     createNewAssociation() {
         let warningMessage = this.domain.validateAssociationRowData();
         if (!warningMessage) {
-            let grid = this.loginIdAssociationDataGrid.getGridInstance();
+            let grid = this.loginIdAssociationDataGrid().getGridInstance();
             grid.saveEditData().then(() => {
                 let newRow: any = {};
                 newRow.logId = this.domain.currentSelectedLoginIdDetail.loginid;
@@ -567,7 +567,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     }
 
     deleteAssociation() {
-        let grid = this.loginIdAssociationDataGrid.getGridInstance();
+        let grid = this.loginIdAssociationDataGrid().getGridInstance();
         let selectedRow = grid.getSelectedRowsData() && grid.getSelectedRowsData()[0];
         if (selectedRow) {
             let index = this.domain.addedAssociationList
@@ -599,7 +599,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     associationAuditTrail() {
         if (this.domain.currentSelectedLoginIdDetail.loginid) {
             this.loginIdAssociationAuditTrailGridCanEdit = false;
-            this.loginIdAssociationAuditTrailGridData = [];
+            this.loginIdAssociationAuditTrailGridData.set([]);
             this.qyeryButton = false;
             let params: LoginIdRequestDTO = {
                 "loginid": this.domain.currentSelectedLoginIdDetail.loginid
@@ -611,8 +611,8 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
                     hideModal("#loginIdAssociationAuditTrailModal");
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.loginIdAssociationAuditTrailGridData = data.associationAuditRecords || [];
-                    this.associationAuditTrailDataGrid.getGridInstance().selectRowsByIndexes([0]);
+                    this.loginIdAssociationAuditTrailGridData.set(data.associationAuditRecords || []);
+                    this.associationAuditTrailDataGrid().getGridInstance().selectRowsByIndexes([0]);
                 }
             });
         }

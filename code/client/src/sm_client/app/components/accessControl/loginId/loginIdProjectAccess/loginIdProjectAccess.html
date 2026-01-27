@@ -29,8 +29,8 @@
         <div class="col-sm-12 col-md-12">
             <tip-grid
             [gridContainer]="loginIdProjectAccessGridContainer"
-            [gridConfig]="loginIdProjectAccessGridConfig"
-            [results]="loginIdProjectAccessGridData"
+            [gridConfig]="loginIdProjectAccessGridConfig()"
+            [results]="loginIdProjectAccessGridData()"
             [stateGenericName]="loginIdProjectAccessGenericName"
             [lang]="lang()"
             [gridHelper]="loginIdProjectAccessGridHelper"
@@ -50,8 +50,8 @@
             <div class="modal-body">
                 <tip-grid
                 [gridContainer]="projectHistoryGridContainer"
-                [gridConfig]="projectHistoryGridConfig"
-                [results]="projectHistoryData"
+                [gridConfig]="projectHistoryGridConfig()"
+                [results]="projectHistoryData()"
                 [stateGenericName]="projectHistoryGenericName"
                 [lang]="lang()"
                 [gridHelper]="projectHistoryGridHelper"
@@ -75,8 +75,8 @@
             <div class="modal-body">
                 <tip-grid
                 [gridContainer]="allBusinessUnitsGridContainer"
-                [gridConfig]="allBusinessUnitsGridConfig"
-                [results]="allBusinessUnitsData"
+                [gridConfig]="allBusinessUnitsGridConfig()"
+                [results]="allBusinessUnitsData()"
                 [stateGenericName]="allBusinessUnitsGenericName"
                 [lang]="lang()"
                 [gridHelper]="allBusinessUnitsGridHelper"
@@ -93,4 +93,6 @@
 </div>
 
 <!-- Project Find Form -->
-<tip-project-find-form [lang]="lang()" *ngIf="projectFindForm.componentLoaded"  (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
+@if (projectFindForm.componentLoaded) {
+  <tip-project-find-form [lang]="lang()" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
+}

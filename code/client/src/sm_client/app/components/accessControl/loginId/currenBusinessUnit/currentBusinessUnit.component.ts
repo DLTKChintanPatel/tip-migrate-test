@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, signal, viewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -44,26 +44,26 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
     
     currentBusinessUnitAuditTrailListGridContainer: string;
     currentBusinessUnitAuditTrailListGenericName: string;
-    currentBusinessUnitAuditTrailListGridConfig: TipGridConfig<AcIdsBumAudit>;
+    currentBusinessUnitAuditTrailListGridConfig = signal<TipGridConfig<AcIdsBumAudit>>(null);
     currentBusinessUnitAuditTrailListGridHelper: GridHelper;
 
     currentBusinessUnitAuditTrailGridCanEdit: boolean;
-    currentBusinessUnitAuditTrailGridData: AcIdsBumAudit[];
+    currentBusinessUnitAuditTrailGridData = signal<AcIdsBumAudit[]>([]);
     qyeryButton: boolean;
     allBusinessUnitListGridContainer: string;
     allBusinessUnitListGridGenericName: string;
-    allBusinessUnitGridConfig: TipGridConfig<AcIdsBum>;
+    allBusinessUnitGridConfig = signal<TipGridConfig<AcIdsBum>>(null);
     allBusinessUnitGridHelper: GridHelper;
 
-    allBusinessUnitGridData: AcIdsBum[];
+    allBusinessUnitGridData = signal<AcIdsBum[]>([]);
     allBusinessUnitGridCanEdit: boolean;
-    customerNumberMRUValues: string[];
+    customerNumberMRUValues = signal<string[]>([]);
     isScreenReadOnly: boolean;
     allowEditMode: boolean;
     firstCall: boolean;
 
-    @ViewChild(GridComponent) currentBusinessUnitAuditTrailDataGrid: GridComponent;
-    @ViewChild(GridComponent) allBusinessUnitDataGrid: GridComponent;
+    currentBusinessUnitAuditTrailDataGrid = viewChild.required<GridComponent>(GridComponent);
+    allBusinessUnitDataGrid = viewChild.required<GridComponent>(GridComponent);
 
     departmentFindForm = new LazyLoadedChildHelper<DepartmentFindFormComponent>();
     @ViewChild(DepartmentFindFormComponent) set departmentFindFormInit(element: DepartmentFindFormComponent) {
@@ -93,7 +93,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
     constructor(public currentBusinessUnitService: CurrentBusinessUnitService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
         super("currentBusinessUnit", loginIdService, domain, tipSharedService, router);
 
-        
+
 
         super.activate();
     }
@@ -119,10 +119,10 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
     ngAfterViewInit(): void {
 
         this.currentBusinessUnitAuditTrailListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.currentBusinessUnitAuditTrailListGridContainer,
-             this.currentBusinessUnitAuditTrailListGenericName, this.currentBusinessUnitAuditTrailDataGrid.getGridInstance());
-        
+             this.currentBusinessUnitAuditTrailListGenericName, this.currentBusinessUnitAuditTrailDataGrid().getGridInstance());
+
         this.allBusinessUnitGridHelper = new GridHelper(this.tipSharedService.angularDataService,this.allBusinessUnitListGridContainer,
-             this.allBusinessUnitListGridGenericName, this.allBusinessUnitDataGrid.getGridInstance());
+             this.allBusinessUnitListGridGenericName, this.allBusinessUnitDataGrid().getGridInstance());
        
     }
 
@@ -141,7 +141,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
         } else {
             this.isScreenReadOnly = true;
         }
-        this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
+        this.customerNumberMRUValues.set(this.angularDataService.getMRUList("customerNumberMRU"));
         if (!this.domain.currentSelectedLoginIdDetail.loginid || this.domain.currentSelectedLoginIdRecord.loginid != this.domain.currentSelectedLoginIdDetail.loginid) {
             this.loadLoginIdDetails();
         }
@@ -151,7 +151,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
     currentBusinessUnitAuditTrail() {
         if (this.domain.currentSelectedLoginIdDetail.loginid) {
             this.currentBusinessUnitAuditTrailGridCanEdit = false;
-            this.currentBusinessUnitAuditTrailGridData = [];
+            this.currentBusinessUnitAuditTrailGridData.set([]);
             this.qyeryButton = false;
             let params: LoginIdRequestDTO = {
                 "loginid": this.domain.currentSelectedLoginIdDetail.loginid
@@ -163,11 +163,11 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
                     hideModal("#currentBusinessUnitAuditTrailModal");
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.currentBusinessUnitAuditTrailListGridConfig = this.getCurrentBusinessUnitAuditTrailGridConfig();
+                    this.currentBusinessUnitAuditTrailListGridConfig.set(this.getCurrentBusinessUnitAuditTrailGridConfig());
                     if (data.acIdsBumAuditList) {
-                        this.currentBusinessUnitAuditTrailGridData = data.acIdsBumAuditList;
+                        this.currentBusinessUnitAuditTrailGridData.set(data.acIdsBumAuditList);
                     } else {
-                        this.currentBusinessUnitAuditTrailGridData = [];
+                        this.currentBusinessUnitAuditTrailGridData.set([]);
                     }
                 }
             });
@@ -194,7 +194,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
         gridConfig.onContentReady = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onContentReady' );
             superOnContentReady( e );
-            if ( this.currentBusinessUnitAuditTrailGridData.length > 0 ) {
+            if ( this.currentBusinessUnitAuditTrailGridData().length > 0 ) {
                 e.component.selectRowsByIndexes( [0] );
             }
         };
@@ -216,7 +216,6 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
             this.domain.currentBusinessUnitDataModified = true;
             this.dataModified();
         }
-        this.allowEditMode = true;  
     }
 
     commentTextUpdated() {
@@ -228,8 +227,8 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
         this.allBusinessUnitGridCanEdit = false;
         this.allBusinessUnitListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ALL_BUSINESS_UNIT_LIST_GRID_CONTAINER;
         this.allBusinessUnitListGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.ALL_BUSINESS_UNIT_LIST_GRID_GENERIC_NAME;
-        this.allBusinessUnitGridData = [];
-        this.allBusinessUnitGridConfig = this.getAllBusinessUnitGridConfig();
+        this.allBusinessUnitGridData.set([]);
+        this.allBusinessUnitGridConfig.set(this.getAllBusinessUnitGridConfig());
 
         let params: LoginIdRequestDTO = {
             "loginid": this.domain.currentSelectedLoginIdDetail.loginid
@@ -241,7 +240,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
                 hideModal("#allBusinessUnitModal");
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.allBusinessUnitGridData = data.businessUnitList ? data.businessUnitList : [];
+                this.allBusinessUnitGridData.set(data.businessUnitList ? data.businessUnitList : []);
             }
         });
     }
