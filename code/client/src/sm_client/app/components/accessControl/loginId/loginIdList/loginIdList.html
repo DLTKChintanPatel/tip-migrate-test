@@ -9,7 +9,7 @@
         <div class="col-sm-12 col-md-12">
             <tip-grid
             [gridContainer]="loginIdListGridContainer"
-            [gridConfig]="loginIdListGridConfig"
+            [gridConfig]="loginIdListGridConfig()"
             [results]="customStore"
             [stateGenericName]="loginIdListGenericName"
             [gridHelper]="gridHelper"
@@ -104,8 +104,8 @@
 <tip-pivot-grid
     [pivotGridContainer]="pivotGridContainer"
     [stateGenericName]="pivotGridGenericName"
-    [pivotGridConfig]="pivotGridConfig"
-    [results]="pivotDataSource"
+    [pivotGridConfig]="pivotGridConfig()"
+    [results]="pivotDataSource()"
     [pivotGridHelper]="pivotGridHelper"
     [lang]="lang()">
 </tip-pivot-grid>
@@ -113,5 +113,9 @@
 
 
 
-<tip-login-id-find-form [lang]="lang()" *ngIf="loginIdFindForm.componentLoaded"  (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
-<tip-department-find-form [lang]="lang()" *ngIf="departmentFindForm.componentLoaded" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>
+@if (loginIdFindForm.componentLoaded) {
+  <tip-login-id-find-form [lang]="lang()" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+}
+@if (departmentFindForm.componentLoaded) {
+  <tip-department-find-form [lang]="lang()" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>
+}

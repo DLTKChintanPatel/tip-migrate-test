@@ -131,7 +131,7 @@
                         <div class="equal-margin">
                             <tip-grid #loginIdCountryCodeListGrid
                             [gridContainer]="loginIdCountryCodeListGridContainer"
-                            [gridConfig]="loginIdCountryCodeGridConfig"
+                            [gridConfig]="loginIdCountryCodeGridConfig()"
                             [results]="domain.loginIdCountryCodeGridData"
                             [stateGenericName]="loginIdCountryCodeListGenericName"
                             [gridHelper]="loginIdCountryCodeListGridHelper"
@@ -163,7 +163,7 @@
 
                             <tip-grid #loginIdAssociationListGrid
                             [gridContainer]="loginIdAssociationListGridContainer"
-                            [gridConfig]="loginIdAssociationGridConfig"
+                            [gridConfig]="loginIdAssociationGridConfig()"
                             [results]="domain.loginIdAssociationGridData"
                             [stateGenericName]="loginIdAssociationListGenericName"
                             [gridHelper]="loginIdAssociationListGridHelper"
@@ -472,8 +472,8 @@
                     <div class="col-lg-12 col-sm-12">
                         <tip-grid #loginIdCountryCodeAuditTrailListGrid
                         [gridContainer]="loginIdCountryCodeAuditTrailListGridContainer"
-                        [gridConfig]="loginIdCountryCodeAuditTrailListGridConfig"
-                        [results]="loginIdCountryCodeAuditTrailGridData"
+                        [gridConfig]="loginIdCountryCodeAuditTrailListGridConfig()"
+                        [results]="loginIdCountryCodeAuditTrailGridData()"
                         [stateGenericName]="loginIdCountryCodeAuditTrailListGenericName"
                         [gridHelper]="countryCodeAuditTrailListGridHelper"
                         [lang]="lang()"
@@ -510,8 +510,8 @@
                     <div class="col-lg-12 col-sm-12">
                         <tip-grid #loginIdAuditTrailListGrid
                         [gridContainer]="loginIdAuditTrailListGridContainer"
-                        [gridConfig]="loginIdAuditTrailListGridConfig"
-                        [results]="loginIdAuditTrailGridData"
+                        [gridConfig]="loginIdAuditTrailListGridConfig()"
+                        [results]="loginIdAuditTrailGridData()"
                         [stateGenericName]="loginIdAuditTrailListGenericName"
                         [gridHelper]="loginIdAuditTrailGridHelper"
                         [lang]="lang()"
@@ -549,8 +549,8 @@
 
                         <tip-grid #loginIdAssociationAuditTrailListGrid
                           [gridContainer]="loginIdAssociationAuditTrailListGridContainer"
-                          [gridConfig]="loginIdAssociationAuditTrailListGridConfig"
-                          [results]="loginIdAssociationAuditTrailGridData"
+                          [gridConfig]="loginIdAssociationAuditTrailListGridConfig()"
+                          [results]="loginIdAssociationAuditTrailGridData()"
                           [stateGenericName]="loginIdAssociationAuditTrailListGenericName"
                           [gridHelper]="associationAuditTrailGridHelper"
                           [lang]="lang()"
@@ -568,9 +568,13 @@
 </div>
 
 
-<tip-country-code-find-form [lang]="lang()" *ngIf="countryCodeFindForm.componentLoaded"   (onOkClicked)="countryCodeFindFormGridClickOK($event)"></tip-country-code-find-form>
+@if (countryCodeFindForm.componentLoaded) {
+  <tip-country-code-find-form [lang]="lang()" (onOkClicked)="countryCodeFindFormGridClickOK($event)"></tip-country-code-find-form>
+}
 
-<tip-info-drill-down [lang]="lang()" *ngIf="infoDrillDown.componentLoaded" ></tip-info-drill-down>
+@if (infoDrillDown.componentLoaded) {
+  <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+}
 
 
 

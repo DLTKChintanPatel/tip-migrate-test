@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, signal, viewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -47,12 +47,12 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
     securityGroupGridData: LoginIdSecurityGroupDTO[];
     isLoading: boolean;
     mapSource: DataSource;
-    securityGroupListGridConfig: TipGridConfig<LoginIdSecurityGroupDTO>;
-    currentRecordIndex: number; 
-    allBusinessUnitsGridConfig: TipGridConfig<SecurityGroupAllBusinessUnitsDTO>;
-    allBusinessUnitsData: SecurityGroupAllBusinessUnitsDTO[];
-    auditTrailGridConfig: TipGridConfig<SecurityGroupAuditTrailDTO>;
-    auditTrailData: SecurityGroupAuditTrailDTO[];
+    securityGroupListGridConfig = signal<TipGridConfig<LoginIdSecurityGroupDTO>>(null);
+    currentRecordIndex: number;
+    allBusinessUnitsGridConfig = signal<TipGridConfig<SecurityGroupAllBusinessUnitsDTO>>(null);
+    allBusinessUnitsData = signal<SecurityGroupAllBusinessUnitsDTO[]>([]);
+    auditTrailGridConfig = signal<TipGridConfig<SecurityGroupAuditTrailDTO>>(null);
+    auditTrailData = signal<SecurityGroupAuditTrailDTO[]>([]);
     currentSelectedSecurityGroupRecord: LoginIdSecurityGroupDTO;
     securityGroupListGridHelper: GridHelper;
     auditTrailGridHelper: GridHelper;
@@ -63,9 +63,9 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
     currentSecurityGroupListResults: LoginIdSecurityGroupDTO[];
     firstLoad: boolean;
 
-    @ViewChild(GridComponent) securityGroupListDataGrid: GridComponent;
-    @ViewChild(GridComponent) auditTrailDataGrid: GridComponent;
-    @ViewChild(GridComponent) allBusinessUnitsDataGrid: GridComponent;
+    securityGroupListDataGrid = viewChild.required<GridComponent>(GridComponent);
+    auditTrailDataGrid = viewChild.required<GridComponent>(GridComponent);
+    allBusinessUnitsDataGrid = viewChild.required<GridComponent>(GridComponent);
 
     securityGroupFindForm = new LazyLoadedChildHelper<SecurityGroupFindFormComponent>();
     @ViewChild(SecurityGroupFindFormComponent) set securityGroupFindFormInit(element: SecurityGroupFindFormComponent) {
@@ -102,15 +102,15 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
     }
     ngAfterViewInit(): void {
         this.securityGroupListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.securityGroupListGridContainer, this.securityGroupListGenericName,
-            this.securityGroupListDataGrid.getGridInstance());
+            this.securityGroupListDataGrid().getGridInstance());
 
-        this.securityGroupListGridConfig = this.listGetGridConfig();    
+        this.securityGroupListGridConfig.set(this.listGetGridConfig());    
 
         this.auditTrailGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.auditTrailGridContainer, this.auditTrailGenericName,
-            this.auditTrailDataGrid.getGridInstance());
+            this.auditTrailDataGrid().getGridInstance());
 
         this.allBusinessUnitsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.allBusinessUnitsGridContainer, this.allBusinessUnitsGridGenericName,
-            this.allBusinessUnitsDataGrid.getGridInstance());
+            this.allBusinessUnitsDataGrid().getGridInstance());
     }
 
     ngOnDestroy(): void {
@@ -243,7 +243,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
-            let dataGrid = this.securityGroupListDataGrid.getGridInstance();
+            let dataGrid = this.securityGroupListDataGrid().getGridInstance();
 
             if (this.domain.securityGroupGridData && this.domain.securityGroupGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
@@ -397,11 +397,11 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
     }
 
     openAllBusinessUnits() {
-        this.allBusinessUnitsGridConfig = this.getGridConfigForAllBusinessUnits();
+        this.allBusinessUnitsGridConfig.set(this.getGridConfigForAllBusinessUnits());
         let params: SecurityGroupAllBusinessUnitsRequestDTO = {
             "loginid": this.domain.currentSelectedLoginIdRecord.loginid
         };
-        this.allBusinessUnitsData = [];
+        this.allBusinessUnitsData.set([]);
         this.securityGroupListService.getAllBusinessUnitsData(params).subscribe(data => {
             let message = data.message;
             if (message) {
@@ -409,12 +409,12 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.allBusinessUnitsData) {
-                    this.allBusinessUnitsData = data.allBusinessUnitsData.map(row => {
+                    this.allBusinessUnitsData.set(data.allBusinessUnitsData.map(row => {
                         row.securityDesc = this.lang()[row.securityDesc] ? this.lang()[row.securityDesc] : row.securityDesc;
                         return row;
-                    });
+                    }));
                 } else {
-                    this.allBusinessUnitsData = [];
+                    this.allBusinessUnitsData.set([]);
                 }
             }
         });
@@ -432,11 +432,11 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
     }
 
     openAuditTrails() {
-        this.auditTrailGridConfig = this.getGridConfigForAuditTrail();
+        this.auditTrailGridConfig.set(this.getGridConfigForAuditTrail());
         let params: LoginIdSecurityGroupListRequestDTO = {
             "loginId": this.domain.currentSelectedLoginIdRecord.loginid
         };
-        this.auditTrailData = [];
+        this.auditTrailData.set([]);
         this.securityGroupListService.getAuditTrailData(params).subscribe(data => {
             let message = data.message;
             if (message) {
@@ -449,9 +449,9 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
                         row.managePublicGridSettings = (row.managePublicGridSettings == 'T') ? true : false;
                         return row;
                     });
-                    this.auditTrailData = data.auditTrail;
+                    this.auditTrailData.set(data.auditTrail);
                 } else {
-                    this.auditTrailData = [];
+                    this.auditTrailData.set([]);
                 }
                showModal("#customElementAuditTrail");
             }
@@ -475,7 +475,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
     }
 
     changeSelectedRow() {
-        let dataGrid = this.securityGroupListDataGrid.getGridInstance();
+        let dataGrid = this.securityGroupListDataGrid().getGridInstance();
         dataGrid.selectRows([this.currentSelectedSecurityGroupRecord], false);
     }
 

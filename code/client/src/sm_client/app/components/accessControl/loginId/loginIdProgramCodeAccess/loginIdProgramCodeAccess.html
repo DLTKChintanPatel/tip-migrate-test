@@ -30,8 +30,8 @@
 
             <tip-grid
             [gridContainer]="loginIdProgramCodeAccessGridContainer"
-            [gridConfig]="loginIdProgramCodeAccessGridConfig"
-            [results]="loginIdProgramCodeAccessGridData"
+            [gridConfig]="loginIdProgramCodeAccessGridConfig()"
+            [results]="loginIdProgramCodeAccessGridData()"
             [stateGenericName]="loginIdProgramCodeAccessGenericName"
             [lang]="lang()"
             [gridHelper]="loginIdProgramCodeAccessGridHelper"
@@ -51,8 +51,8 @@
             <div class="modal-body">
                 <tip-grid
                 [gridContainer]="programCodeHistoryGridContainer"
-                [gridConfig]="programCodeHistoryGridConfig"
-                [results]="programCodeHistoryData"
+                [gridConfig]="programCodeHistoryGridConfig()"
+                [results]="programCodeHistoryData()"
                 [stateGenericName]="programCodeHistoryGenericName"
                 [lang]="lang()"
                 [gridHelper]="programCodeHistoryGridHelper"
@@ -77,8 +77,8 @@
                 
                 <tip-grid
                 [gridContainer]="allBusinessUnitsGridContainer"
-                [gridConfig]="allBusinessUnitsGridConfig"
-                [results]="allBusinessUnitsData"
+                [gridConfig]="allBusinessUnitsGridConfig()"
+                [results]="allBusinessUnitsData()"
                 [stateGenericName]="allBusinessUnitsGenericName"
                 [lang]="lang()"
                 [gridHelper]="allBusinessUnitsGridHelper"
@@ -95,4 +95,6 @@
 
 <!-- Program Code Find Form -->
 
-<tip-program-find-form [lang]="lang()" *ngIf="programFindForm.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
+@if (programFindForm.componentLoaded) {
+  <tip-program-find-form [lang]="lang()" (onOkClicked)="programFindFormGridClickOK($event)"></tip-program-find-form>
+}

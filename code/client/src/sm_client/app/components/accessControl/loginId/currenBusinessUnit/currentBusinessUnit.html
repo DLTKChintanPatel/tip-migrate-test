@@ -505,7 +505,9 @@
                             <input id="cbuRestrictCustomerAccess" type="text" class="form-control" list="customerNumberMRUList" maxlength="30" [disabled]="domain.isScreenReadOnly" (ngModelChange)="currentBusinessUnitDataChanged()"
                             [(ngModel)]="domain.currentBusinessUnitDetail.restrictCustomer" name="none" autocomplete="off" (focus)="helpModalListener(lang().RESTRICT_ACCESS_TO_CUSTOMER, 'Restrict_Access_to_Supplier_Customer', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:33')">
                             <datalist id="customerNumberMRUList">
-                                <option *ngFor="let customerNumberMRUData of customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                                @for (customerNumberMRUData of customerNumberMRUValues(); track customerNumberMRUData) {
+                                  <option value="{{customerNumberMRUData}}"></option>
+                                }
                             </datalist>
                             <span (click)="openCustomerFindForm()" [hidden]="domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
@@ -598,8 +600,8 @@
 
                         <tip-grid
                         [gridContainer]="currentBusinessUnitAuditTrailListGridContainer"
-                        [gridConfig]="currentBusinessUnitAuditTrailListGridConfig"
-                        [results]="currentBusinessUnitAuditTrailGridData"
+                        [gridConfig]="currentBusinessUnitAuditTrailListGridConfig()"
+                        [results]="currentBusinessUnitAuditTrailGridData()"
                         [stateGenericName]="currentBusinessUnitAuditTrailListGenericName"
                         [lang]="lang()" 
                         [gridHelper]="currentBusinessUnitAuditTrailListGridHelper"
@@ -633,8 +635,8 @@
 
                                     <tip-grid
                                     [gridContainer]="allBusinessUnitListGridContainer"
-                                    [gridConfig]="allBusinessUnitGridConfig"
-                                    [results]="allBusinessUnitGridData"
+                                    [gridConfig]="allBusinessUnitGridConfig()"
+                                    [results]="allBusinessUnitGridData()"
                                     [stateGenericName]="allBusinessUnitListGridGenericName"
                                     [lang]="lang()"
                                     [gridHelper]="allBusinessUnitGridHelper"
@@ -659,10 +661,20 @@
 
 
 
-<tip-department-find-form [lang]="lang()" *ngIf="departmentFindForm.componentLoaded" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>
-<tip-login-id-find-form [lang]="lang()" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
-<tip-personnel-title-find-form [lang]="lang()" *ngIf="personnelTitleFindForm.componentLoaded" (onOkClicked)="personnelTitleFindFormGridClickOK($event)"></tip-personnel-title-find-form>
-<tip-work-shift-find-form [lang]="lang()" *ngIf="workShiftFindForm.componentLoaded"  (onOkClicked)="workShiftFindFormGridClickOK($event)"></tip-work-shift-find-form>
-<tip-customer-find-form [lang]="lang()" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+@if (departmentFindForm.componentLoaded) {
+  <tip-department-find-form [lang]="lang()" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>
+}
+@if (loginIdFindForm.componentLoaded) {
+  <tip-login-id-find-form [lang]="lang()" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+}
+@if (personnelTitleFindForm.componentLoaded) {
+  <tip-personnel-title-find-form [lang]="lang()" (onOkClicked)="personnelTitleFindFormGridClickOK($event)"></tip-personnel-title-find-form>
+}
+@if (workShiftFindForm.componentLoaded) {
+  <tip-work-shift-find-form [lang]="lang()" (onOkClicked)="workShiftFindFormGridClickOK($event)"></tip-work-shift-find-form>
+}
+@if (customerFindForm.componentLoaded) {
+  <tip-customer-find-form [lang]="lang()" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+}
 
 <!-- buaccesschange -->
