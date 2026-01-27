@@ -115,7 +115,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
             this.disableCreatetest.set(true);
         }
 
-        if (this.domain.sfeViewOnly) {
+        if (this.domain.sfeViewOnly()) {
             this.disableCreatetest.set(true);
         }
     }
@@ -186,7 +186,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
 						})
                     }
 
-                    if ((data.testInspectList && data.testInspectList.length === 0) && (!this.selectedPartOnHold()) && !this.domain.sfeViewOnly) {
+                    if ((data.testInspectList && data.testInspectList.length === 0) && (!this.selectedPartOnHold()) && !this.domain.sfeViewOnly()) {
                         this.navToTestInspectDetail();
                     }
 

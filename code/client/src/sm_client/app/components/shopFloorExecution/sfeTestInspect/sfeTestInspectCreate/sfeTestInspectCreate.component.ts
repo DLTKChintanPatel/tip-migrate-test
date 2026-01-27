@@ -337,7 +337,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         this.userData = this.angularDataService.getUser().getUserData();
         this.sfeTestAccess = this.userData.menuAccessMap.SNfrmSnTestInsp5;
 
-        if (this.domain.currentOperationInfo.woOperationStepRecord.operationStatus !== 'C' && !this.domain.readonlyOpSteps  && !this.domain.readonlyGroupOpStep) {
+        if (this.domain.currentOperationInfo.woOperationStepRecord.operationStatus !== 'C' && !this.domain.readonlyOpSteps()  && !this.domain.readonlyGroupOpStep()) {
             if (this.sfeTestAccess) {
                 if (this.sfeTestAccess.accessType == 'V') {
                     this.inspectionViewOnly.set(true);
@@ -353,7 +353,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             this.inspectionViewOnly.set(true);
         }
 
-        if (this.priorStepOrdersIncomplete(null, null, true) || this.domain.sfeViewOnly || !this.doesUserHaveSkill()) {
+        if (this.priorStepOrdersIncomplete(null, null, true) || this.domain.sfeViewOnly() || !this.doesUserHaveSkill()) {
             this.inspectionViewOnly.set(true);
         }
 
@@ -512,7 +512,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         gridConfig.rowAlternationEnabled = true;
         gridConfig.editing = {
             "mode":                  'batch',
-            'allowUpdating':        this.multiDefectGridCanEdit,
+            'allowUpdating':        this.multiDefectGridCanEdit(),
         };
         gridConfig.selection = {
             "mode": 'single'
@@ -1511,8 +1511,8 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
                             let index: number = this.domain.originalOperationGridData().findIndex(step => step.stepOrder == this.domain.currentOperationInfo.woOperationStepRecord.stepOrder
                                 && step.stepOrderSub == this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub);
                             if (index > -1) {
-                                this.domain.originalOperationGridData[index] = operationList[i];
-                                this.domain.currentOperationInfo.woOperationStepRecord =  this.domain.originalOperationGridData[index];
+                                this.domain.originalOperationGridData()[index] = operationList[i];
+                                this.domain.currentOperationInfo.woOperationStepRecord =  this.domain.originalOperationGridData()[index];
                             }
                         }
                     }
@@ -2685,7 +2685,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
         let doLogout = true;
         if (eventType == "stateChange") {
             super.cleanup();
-            if (!this.hasCanceledAttachmentBars) {
+            if (!this.hasCanceledAttachmentBars()) {
                 let goingToState = transitionInfo.goingToState;
                 let goingToStateParams = transitionInfo.goingToStateParams;
                 doLogout = false;

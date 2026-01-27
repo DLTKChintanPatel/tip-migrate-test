@@ -310,7 +310,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             if ((this.getQuickQueryEntry() && this.domain.current.gridData.length == 1) || navigateToPage) {
                 this.setQuickQueryEntry(false);
                 this.navigateToInstructionTab(rowData);
-            } else if (this.sfeClockState && this.domain.originalOperationGridData?.length > 0) {
+            } else if (this.sfeClockState && this.domain.originalOperationGridData()?.length > 0) {
                 const matchedOpStep = this.domain.originalOperationGridData().find(opData => 
                     opData.operationCode === this.sfeClockState.operationCode 
                     && opData.stepOrder === this.sfeClockState.stepOrder 
@@ -330,7 +330,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             "rowData":   rowData,
             "fromState": this.fromState
         };
-        let hasOriginalOperationSteps = lodash.size(this.domain.originalOperationGridData) > 0;
+        let hasOriginalOperationSteps = lodash.size(this.domain.originalOperationGridData()) > 0;
         if (hasOriginalOperationSteps) {
             this.tipSharedService.navigationService.navigate(['/app/shopfloorexecution/sfeinstructions'], params);
         } else if (!this.domain.operationListModifiedNotApproved?.length) {
