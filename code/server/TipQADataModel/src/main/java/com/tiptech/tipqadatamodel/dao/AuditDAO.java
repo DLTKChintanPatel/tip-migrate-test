@@ -2307,7 +2307,7 @@ public class AuditDAO extends BaseDAO{
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "amsn", amSn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        return queryList(AmResult.class, conditions);
+        return queryList(AmResult.class, conditions, List.of(new OrderCondition(OrderType.ORDER_BY_ASC, "critCodeOrder")));
     }
     
     public AmResult getAmResult(Session session, long amResultPk) {
@@ -2526,21 +2526,13 @@ public class AuditDAO extends BaseDAO{
         return response;
     }
     
-    public AmResult getCriteriaByCritSn(long amSn, long critSn, String critCode, String critType, String businessUnit, String blankCritDesc, long critCodeOrder){
+    public AmResult getAmResultByPk(long amResultPk){
         List<QueryCondition> conditions = new ArrayList<>();
-        List<AmResult> amResultList = new ArrayList<>();
+        List<AmResult> amResultList;
         AmResult amResult = null;
-        conditions.add(new QueryCondition(ConditionType.EQ,"amsn", amSn));
-        conditions.add(new QueryCondition(ConditionType.EQ,"critSn", critSn));
-        conditions.add(new QueryCondition(ConditionType.EQ,"critCode", critCode));
-        conditions.add(new QueryCondition(ConditionType.EQ,"critType", critType));
-        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
-        if("X".equals(critType)) {
-            conditions.add(new QueryCondition(ConditionType.EQ,"blankCritDesc", blankCritDesc));
-            conditions.add(new QueryCondition(ConditionType.EQ,"critCodeOrder", critCodeOrder));
-        }
+        conditions.add(new QueryCondition(ConditionType.EQ,"amResultPk", amResultPk));
         amResultList = queryList(AmResult.class, conditions);
-        if (amResultList.size() > 0) {
+        if (!amResultList.isEmpty()) {
             amResult = amResultList.get(0);
         }
         return amResult;
