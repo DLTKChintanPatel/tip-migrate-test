@@ -2050,15 +2050,35 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                         }
                         if (rowData && originalGridRowReferences) {
                             if (lodash.isArray(result.ipCrit)) {
+                                // TFS-2559328: Apply RI selective field update pattern with index-based matching
+                                // Update ONLY server-calculated fields, PRESERVE user-entered data (measure, passQty, failQty, attribute)
                                 for (let i = 0; i < result.ipCrit.length && i < originalGridRowReferences.length; i++) {
-                                    lodash.merge(originalGridRowReferences[i], result.ipCrit[i]);
+                                    const row = originalGridRowReferences[i];
+                                    const serverData = result.ipCrit[i];
+
+                                    // Update ONLY server-calculated fields (RI pattern from receivingInspectionCriteria.ts:2802-2817)
+                                    row.resultMtsn = serverData.resultMtsn;
+                                    row.resultAttachmentGrp = serverData.resultAttachmentGrp;
+                                    row.kQualityIndex = serverData.kQualityIndex;
+                                    row.fValue = serverData.fValue;
+                                    row.critIs100PctRequired = serverData.critIs100PctRequired;
+                                    row.mean = serverData.mean;
+
+                                    // Update PKs and SNs for new records
+                                    if (serverData.ipNumResultPk) {
+                                        row.ipNumResultPk = serverData.ipNumResultPk;
+                                    }
+                                    if (serverData.numResultSn) {
+                                        row.numResultSn = serverData.numResultSn;
+                                    }
+
                                     // Reset save state flags - row is now persisted
-                                    originalGridRowReferences[i].isNewCriteriaRow = false;
-                                    originalGridRowReferences[i].isNewMeasurement = false;
-                                    originalGridRowReferences[i].isTextRevised = false;
-                                    originalGridRowReferences[i].isBlankInstRevised = false;
-                                    originalGridRowReferences[i].isSuppressedCriteriaClearing = false;
-                                    originalGridRowReferences[i].isCriteriaDataModified = false;
+                                    row.isNewCriteriaRow = false;
+                                    row.isNewMeasurement = false;
+                                    row.isTextRevised = false;
+                                    row.isBlankInstRevised = false;
+                                    row.isSuppressedCriteriaClearing = false;
+                                    row.isCriteriaDataModified = false;
                                 }
                                
                                 this.inspectionData.specificCriteriaDTOList = lodash.cloneDeep(this.domain.ipInspectInspectionGridData);
