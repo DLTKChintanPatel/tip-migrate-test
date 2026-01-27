@@ -339,12 +339,12 @@ public class GVendorDAO extends BaseDAO{
             }
         }
 
-        // Handle mfgOnly and calibrationSupplier with OR logic when both are present
+        // Handle mfgOnly and calibrationSupplier with AND logic when both are present
         boolean hasMfgOnly = !StringHelper.isNullorEmpty(req.getMfgOnly());
         boolean hasCalibrationSupplier = !StringHelper.isNullorEmpty(req.getCalibrationSupplier());
 
         if (hasMfgOnly && hasCalibrationSupplier) {
-            // Both parameters present - use OR logic
+            // Both parameters present - use AND logic to find vendors matching both conditions
             sqlParamsStr.append(" AND ((G_VENDOR.TOOL_MFG_ONLY = :mfgOnly) AND (G_VENDOR.CALIBRATION_SUPPLIER = :calibrationSupplier)) \n");
         } else if (hasMfgOnly) {
             // Only mfgOnly
@@ -458,7 +458,7 @@ public class GVendorDAO extends BaseDAO{
             sqlParamsStr.append(" AND G_VENDOR.SUBTIER_TYPE IN ('B', 'P') ");
         }
 
-        // calibrationSupplier condition has been moved up to be combined with mfgOnly using OR logic (around line 342)
+        // calibrationSupplier condition has been moved up to be combined with mfgOnly using AND logic (around line 342)
 
         sqlParamsStr.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "G_VENDOR_SITES", "V_NUMBER", "SITE_CODE", isActiveBySiteCode));
         sqlParamsStr.append(" AND G_VENDOR.R_STATUS = 'A' \n")
