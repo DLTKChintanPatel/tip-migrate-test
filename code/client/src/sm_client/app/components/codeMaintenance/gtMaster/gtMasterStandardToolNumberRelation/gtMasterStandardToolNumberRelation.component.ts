@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, effect, viewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -40,6 +40,7 @@ export interface GtStdUsedResponeDTOExtendedType extends GtStdUsedResponeDTO {
     selector: 'gt-master-standard-tool-number-relation',
     templateUrl: './gtMasterStandardToolNumberRelation.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
@@ -72,11 +73,10 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
     warningForAssetStandard: String;
     duplicateWarningMessage: String;
 
-    @ViewChild(GridComponent) gridStandardListGridComponent: GridComponent;
+    gridStandardListGridComponent = viewChild.required<GridComponent>(GridComponent);
+
+    assetNumberFindFormRef = viewChild<AssetNumberFindFormComponent>(AssetNumberFindFormComponent);
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
-    @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(e: AssetNumberFindFormComponent) {
-        this.assetNumberFindForm.componentSetter(e);
-    }
 
     constructor(private gtMasterStandardToolNumberRelationService: GtMasterStandardToolNumberRelationService, public gtMasterService: GtMasterService,
         public domain: GtMasterDomain,
@@ -85,6 +85,16 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
         public gtTypeDomain: GtTypeDomain,
         router: Router) {
         super("gtMasterStandardToolNumberRelation", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain, router);
+        this.setupLazyLoadedComponentEffects();
+    }
+
+    private setupLazyLoadedComponentEffects(): void {
+        effect(() => {
+            const component = this.assetNumberFindFormRef();
+            if (component) {
+                this.assetNumberFindForm.componentSetter(component);
+            }
+        }, { allowSignalWrites: true });
     }
 
     ngOnInit(): void {
@@ -99,7 +109,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
         this.oldRecord = {};
 
         this.standardToolNumListGridData = [];
-        if (this.domain.currentSelectedRecord) {
+        if (this.domain.currentSelectedRecord()) {
             this.getStandardToolNumberData();
         } else {
             this.useAsStandardToolNum = false;
@@ -111,25 +121,25 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
         });
 
         this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA', () => {
-            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
         });
 
         this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
-            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
             this.getStandardToolNumberData();
         });
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
-            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
             this.getStandardToolNumberData();
         });
 
-        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
-            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        if (this.domain.currentSelectedRecord() && this.domain.recordEdited() == false) {
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
         }
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
-            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
             this.getStandardToolNumberData();
         });
     }
@@ -139,20 +149,20 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
     }
 
     ngAfterViewInit(): void {
-        this.gridStandardListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridStandardListContainer, this.gridListGenericName, this.gridStandardListGridComponent.getGridInstance());
+        this.gridStandardListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridStandardListContainer, this.gridListGenericName, this.gridStandardListGridComponent().getGridInstance());
         this.gridStandardListConfig = this.getListGridConfigs();
     }
 
     dataModified() {
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+        if (this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().toolNum) {
             this.relationDataEdited = true;
-            this.lockGtMasterRecord(this.domain.currentSelectedRecord.toolNum);
+            this.lockGtMasterRecord(this.domain.currentSelectedRecord().toolNum);
         }
     }
 
     getStandardToolNumberData() {
         let params: GtStdUsedRequestDTO = {
-            "toolNum":      this.domain.currentSelectedRecord.toolNum,
+            "toolNum":      this.domain.currentSelectedRecord().toolNum,
             "businessUnit": this.userData.businessUnit
         };
         this.gtMasterStandardToolNumberRelationService.getgtMasterStnToolRelation(params)
@@ -168,15 +178,15 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                     this.stnCurrentSelectedRecord = (this.standardToolNumListGridData && this.standardToolNumListGridData.length > 0) ? this.standardToolNumListGridData[0] : {};
                     this.useAsStandardToolNum = true;
                     this.relationDataEdited = false;
-                    if (!this.domain.viewOnly) {
+                    if (!this.domain.viewOnly()) {
                         //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-                        this.checkRecordLockStatus(this.domain.currentSelectedRecord.toolNum).then(data => {
+                        this.checkRecordLockStatus(this.domain.currentSelectedRecord().toolNum).then(data => {
                             if (objectIsEmpty(data)) {
                                 if (data.message) {
                                     this.warningMessage = this.getVariMessage(data.message);
                                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else if (data.isLocked && this.domain.lockedByOther) {
-                                    this.domain.viewOnly = true;
+                                    this.domain.viewOnly.set(true);
                                     this.tabViewOnly = true;
                                     if (data.lockedBy != this.userData.loginId) {
                                         this.warningMessage = this.generateRecordLockInfoMessage(data);
@@ -184,15 +194,15 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                                     }
                                 } else {
                                     if (this.notificationService) {
-                                        this.manageSubscription("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
+                                        this.manageSubscription("GT" + this.domain.currentSelectedRecord().toolNum + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                                     }
                                 }
                             }
                         });
                     }
-                    if (this.domain.gtMaster && this.domain.currentSelectedRecord.toolNum) {
+                    if (this.domain.gtMaster && this.domain.currentSelectedRecord().toolNum) {
                         if (this.notificationService) {
-                            this.manageSubscription("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
+                            this.manageSubscription("GT" + this.domain.currentSelectedRecord().toolNum + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                         }
                     }
                 }
@@ -212,7 +222,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
-            let dataGrid = this.gridStandardListGridComponent.getGridInstance();
+            let dataGrid = this.gridStandardListGridComponent().getGridInstance();
             let keys = e.component.getSelectedRowKeys();
             if (this.standardToolNumListGridData && this.standardToolNumListGridData.length > 0) {
                 if (keys.length == 0) {
@@ -240,7 +250,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                     this.stnCurrentSelectedRecord = e.data;
                     this.currentRecordIndex = this.standardToolNumListGridData.indexOf(e.data);
                 }
-                let dataGrid = this.gridStandardListGridComponent.getGridInstance();
+                let dataGrid = this.gridStandardListGridComponent().getGridInstance();
                 dataGrid.selectRows([this.stnCurrentSelectedRecord], false);
                 if ((this.stnCurrentSelectedRecord.businessUnit != this.userData.businessUnit)) {
                     this.disableDeleteButton = true;
@@ -258,11 +268,11 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                     this.stnCurrentSelectedRecord = e.data;
                     this.currentRecordIndex = this.standardToolNumListGridData.indexOf(e.data);
                 }
-                let dataGrid = this.gridStandardListGridComponent.getGridInstance();
+                let dataGrid = this.gridStandardListGridComponent().getGridInstance();
                 dataGrid.selectRows([this.stnCurrentSelectedRecord], false);
             }
 
-            if ((e.data && e.data.businessUnit != this.userData.businessUnit) || !this.gridCanEdit || this.domain.isGtMasterRecReadOnly) {
+            if ((e.data && e.data.businessUnit != this.userData.businessUnit) || !this.gridCanEdit || this.domain.isGtMasterRecReadOnly()) {
                 this.disableDeleteButton = true;
                 e.component.columnOption("stdToolNum", "allowEditing", false);
                 e.component.columnOption("appliesToPm", "allowEditing", false);
@@ -293,13 +303,13 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                     }
                     this.dataModified();
                 };
-            }
 
-            if (e.dataField == "appliesToCalibration") {
-                e.row.data.appliesToCalibration = e.value;
-            }
-            if (e.dataField == "appliesToPm") {
-                e.row.data.appliesToPm = e.value;
+                if (e.dataField == "appliesToCalibration") {
+                    e.row.data.appliesToCalibration = e.value;
+                }
+                if (e.dataField == "appliesToPm") {
+                    e.row.data.appliesToPm = e.value;
+                }
             }
         };
 
@@ -328,7 +338,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
     }
 
     saveStandardToolNum() {
-        let dataGrid = this.gridStandardListGridComponent.getGridInstance();
+        let dataGrid = this.gridStandardListGridComponent().getGridInstance();
         dataGrid.saveEditData().then(() =>{
             let data = [];
             let param = {
@@ -351,7 +361,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
     saveUpdateStandardToolNum(data) {
         let params: GtStdUsedRequestListDTO = {
             "gtStdUsedRequestList": [],
-            "toolNum":              this.domain.currentSelectedRecord.toolNum,
+            "toolNum":              this.domain.currentSelectedRecord().toolNum,
             "businessUnit":         this.userData.businessUnit
         };
 
@@ -437,7 +447,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                     this.domain.GtMasterStnRelationData = data.gtStdUsedResponeList;
                     this.standardToolNumListGridData = this.domain.GtMasterStnRelationData ? this.domain.GtMasterStnRelationData : [];
                     this.stnCurrentSelectedRecord = this.standardToolNumListGridData[0] ? this.standardToolNumListGridData[0] : {};
-                    this.gridStandardListGridComponent.getGridInstance().refresh();
+                    this.gridStandardListGridComponent().getGridInstance().refresh();
                     this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.standardToolNumListGridData);
                 }
             });
@@ -455,7 +465,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                     this.currentRecordIndex--;
                     this.stnCurrentSelectedRecord = this.standardToolNumListGridData[this.currentRecordIndex];
                 }
-                let dataGrid = this.gridStandardListGridComponent.getGridInstance();
+                let dataGrid = this.gridStandardListGridComponent().getGridInstance();
                 dataGrid.selectRows([this.stnCurrentSelectedRecord], false);
             }
         } else {
@@ -467,8 +477,8 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
         this.relationDataEdited = false;
         this.relationNewRecord = false;
 
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
-            super.unlockGtMaster(this.domain.currentSelectedRecord.toolNum);
+        if (this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().toolNum) {
+            super.unlockGtMaster(this.domain.currentSelectedRecord().toolNum);
         }
     }
 
@@ -486,12 +496,12 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
     deleteTestStation() {
         let params: GtStdUsedRequestListDTO = {
             "gtStdUsedRequestList": [],
-            "toolNum":              this.domain.currentSelectedRecord.toolNum,
+            "toolNum":              this.domain.currentSelectedRecord().toolNum,
             "businessUnit":         this.userData.businessUnit
         };
         let gtStandardToolRequest = {
             "gtMasterPk":   this.stnCurrentSelectedRecord.gtMasterPk,
-            "toolNum":      this.domain.currentSelectedRecord.toolNum,
+            "toolNum":      this.domain.currentSelectedRecord().toolNum,
             "stdToolNum":   this.stnCurrentSelectedRecord.stdToolNum,
             "businessUnit": this.stnCurrentSelectedRecord.businessUnit,
             "isDeleted":    true
@@ -505,7 +515,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                 this.domain.GtMasterStnRelationData = data.gtStdUsedResponeList;
                 this.standardToolNumListGridData = this.domain.GtMasterStnRelationData ? this.domain.GtMasterStnRelationData : [];
                 this.stnCurrentSelectedRecord = this.standardToolNumListGridData[0] ? this.standardToolNumListGridData[0] : {};
-                this.gridStandardListGridComponent.getGridInstance().refresh();
+                this.gridStandardListGridComponent().getGridInstance().refresh();
             }
         });
     }
@@ -517,7 +527,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
     openGridAssetNumberFindForm(index) {
         if (this.gridCanEdit) {
             this.multiSelectProgramFindForm = false;
-            let datagrid = this.gridStandardListGridComponent.getGridInstance();
+            let datagrid = this.gridStandardListGridComponent().getGridInstance();
             this.LocationGridkey = datagrid.getKeyByRowIndex(index);
             this.gridDataCopyBeforeInserting = lodash.cloneDeep(this.standardToolNumListGridData);
             this.oldRecord = this.LocationGridkey;
@@ -536,7 +546,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                     "stockRoom": this.userData.gtData.stockRoom,
                     "readOnly":  true,
                     "screenName":    "gtMasterStandardToolNumberRelation",
-                    "currentToolNum":     this.domain.currentSelectedRecord.toolNum
+                    "currentToolNum":     this.domain.currentSelectedRecord().toolNum
                 };
 
                 datagrid.byKey(key).then(data => {
@@ -557,7 +567,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
             "stockRoom": this.userData.gtData.stockRoom,
             "readOnly":  true,
             "screenName":    "gtMasterStandardToolNumberRelation",
-            "currentToolNum":     this.domain.currentSelectedRecord.toolNum
+            "currentToolNum":     this.domain.currentSelectedRecord().toolNum
         };
         setTimeout(() => {
             this.assetNumberFindForm.loadComponent().then(component => {
@@ -589,7 +599,7 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                         this.LocationGridkey.gtype = selectedRows[0].gtype;
                         this.LocationGridkey.stockRoom = selectedRows[0].stockRoom;
                         this.LocationGridkey.location = selectedRows[0].location;
-                        this.LocationGridkey.toolNum = this.domain.currentSelectedRecord.toolNum;
+                        this.LocationGridkey.toolNum = this.domain.currentSelectedRecord().toolNum;
                         this.LocationGridkey.calDueDate = selectedRows[0].calDueDate;
                         this.LocationGridkey.gtStatusCode = selectedRows[0].gtStatusCode;
                         this.LocationGridkey.manufacturerSn = selectedRows[0].manufacturerSn;
@@ -620,11 +630,11 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {
         $log.info("cleanup eventType =" + eventType);
         let doLogout = true;
-        if (this.domain.currentSelectedRecord) {
+        if (this.domain.currentSelectedRecord()) {
             switch (eventType) {
                 case "stateChange":
                     if (transitionInfo) {
-                        if (this.relationDataEdited && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+                        if (this.relationDataEdited && this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().toolNum) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
                             doLogout = false;
                             this.warningMessage = this.lang().SAVE_DATA_WARNING;
@@ -648,10 +658,10 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
                 case "tip:logout":
                     $log.info("unloadHandler");
                     super.cleanup();
-                    if (this.domain.gtMaster && this.domain.currentSelectedRecord.toolNum) {
+                    if (this.domain.gtMaster && this.domain.currentSelectedRecord().toolNum) {
                         this.saveGtMasterDataToDb(true);
-                        super.unlockGtMaster(this.domain.currentSelectedRecord.toolNum);
-                        this.notificationService.unsubscribe("GT" + this.domain.currentSelectedRecord.toolNum + this.userData.businessUnit, this);
+                        super.unlockGtMaster(this.domain.currentSelectedRecord().toolNum);
+                        this.notificationService.unsubscribe("GT" + this.domain.currentSelectedRecord().toolNum + this.userData.businessUnit, this);
                     }
                     doLogout = false;
                     break;
@@ -661,18 +671,24 @@ export class GtMasterStandardToolNumberRelationComponent extends GtMasterCommonC
     }
 
     updateStdAssetToolNum() {
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+        if (this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().toolNum) {
             this.domain.recordIsEdited();
             this.gridCanEdit = !this.tabViewOnly;
-            this.lockGtMasterRecord(this.domain.currentSelectedRecord.toolNum);
+            this.lockGtMasterRecord(this.domain.currentSelectedRecord().toolNum);
         }
     }
 
     isSaveAndCancelButtonDisabled(): boolean {
-        return this.relationDataEdited || this.tabViewOnly || this.domain.isGtMasterRecReadOnly || !this.useAsStandardToolNum;
+        return this.relationDataEdited || this.tabViewOnly || this.domain.isGtMasterRecReadOnly() || !this.useAsStandardToolNum;
     }
 
     isAddAndDeleteButtonDisabled(): boolean {
         return this.tabViewOnly || !this.relationDataEdited || !this.relationDataEdited;
+    }
+
+    updateCalStandard(value: string): void {
+        this.domain.gtMaster.calStandard = value;
+        this.domain.refreshDataSource.update(val => val + 1);
+        this.updateStdAssetToolNum();
     }
 }
