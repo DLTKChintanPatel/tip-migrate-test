@@ -215,11 +215,40 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     downloadReport(reportType: string) {
         if (this.validateRequestData()) {
             let selectedInventoryList = this.prepParamsForReport();
-            let params: TCMInventoryReportRequestDTO =  {
-                "inventoryList": selectedInventoryList,
-                "businessUnit":  this.userData.businessUnit
-            };
-            this.tipDownloadFileComponent().downloadFileFromServer({method: 'PUT', name: 'tcm/get' + reportType, fields: params});
+            
+            let inStatusItems = selectedInventoryList.filter(item => item.statusType !== 'OUT');
+            let outStatusItems = selectedInventoryList.filter(item => item.statusType === 'OUT');
+
+            if (inStatusItems.length > 0) {
+                let params: TCMInventoryReportRequestDTO = {
+                    "inventoryList": inStatusItems,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.tipDownloadFileComponent().downloadFileFromServer({
+                    method: 'PUT',
+                    name: 'tcm/get' + reportType,
+                    fields: params
+                });
+            }
+
+            if (outStatusItems.length > 0) {
+                // Extract transaction SNs from selected inventory items
+                let transactionSnList = this.selectedInventoryData
+                    .filter(item => item.statusType === 'OUT' && item.transactionSn)
+                    .map(item => item.transactionSn.toString());
+
+                if (transactionSnList.length > 0) {
+                    let params = {
+                        "transactionSnList": transactionSnList,
+                        "businessUnit": this.userData.businessUnit
+                    };
+                    this.tipDownloadFileComponent().downloadFileFromServer({
+                        method: 'PUT',
+                        name: 'label/printBondingMaterialLabel',
+                        fields: params
+                    });
+                }
+            }
         }
     }
 
@@ -265,7 +294,8 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                 "remainingHandlingLifeMinutes": this.selectedInventoryData[inventoryItem].remainingHandlingLifeMinutes ? this.selectedInventoryData[inventoryItem].remainingHandlingLifeMinutes.toString() : '',
                 "remainingContainerQty":        this.selectedInventoryData[inventoryItem].remainingContainerQty ? this.selectedInventoryData[inventoryItem].remainingContainerQty.toString() : '',
                 "handlingLifeMinutes":          this.selectedInventoryData[inventoryItem].handlingLifeMinutes ? this.selectedInventoryData[inventoryItem].handlingLifeMinutes.toString() : '',
-                "shelfLifeCalcDateType":        this.selectedInventoryData[inventoryItem].shelfLifeCalcDateType ? this.selectedInventoryData[inventoryItem].shelfLifeCalcDateType : ''
+                "shelfLifeCalcDateType":        this.selectedInventoryData[inventoryItem].shelfLifeCalcDateType ? this.selectedInventoryData[inventoryItem].shelfLifeCalcDateType : '',
+                "statusType":                   this.selectedInventoryData[inventoryItem].statusType ?? ''
                // "dateOfReceiptCompletion": this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion ? moment(this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion).format("MM/DD/YYYY").toString() : ''
             };
             inventoryList.push(params);
