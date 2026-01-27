@@ -1061,7 +1061,8 @@ public class AttachmentsDAO extends BaseDAO {
         if (aRequest.getAtRev() != 0) {
             sql.append(" AND ((T.ALW_VIEW_OBS_DOC <> 'P') OR (D.DM_STATUS <> 'VD'))  ");
             sql.append(" AND ((T.ALW_VIEW_EXP_REVIEW_DATE_DOC <> 'P') OR "
-                    + "(D.DOC_REVIEW_DATE < CURRENT_TIMESTAMP)) ");
+                    + "(D.DOC_REVIEW_DATE < CURRENT_TIMESTAMP) "
+                    + "OR ((D.DOC_REVIEW_DATE IS NULL) AND (T.REQ_REVIEW_SCHEDULED = 'F'))) ");
             sql.append(" AND ((T.ALW_VIEW_SUPERSEDED_DOC <> 'P') OR (D.DOC_SUPERSEDED = 'F')) ");
         } else {
             sql.append(" AND (R.DOC_REV_INDEX = ( SELECT MAX(DOC_REV_INDEX) FROM "
@@ -1075,7 +1076,8 @@ public class AttachmentsDAO extends BaseDAO {
                     + "AND BUSINESS_UNIT = D.BUSINESS_UNIT AND DENY_VIEW_EDIT = 'T' ) ");
             sql.append(" AND ((T.ALW_VIEW_OBS_DOC <> 'P') OR (D.DM_STATUS <> 'OBS' "
                     + "AND D.DM_STATUS <> 'VD')) AND ((T.ALW_VIEW_EXP_REVIEW_DATE_DOC <> 'P') "
-                    + "OR (D.DOC_REVIEW_DATE < CURRENT_TIMESTAMP)) AND "
+                    + "OR (D.DOC_REVIEW_DATE < CURRENT_TIMESTAMP) "
+                    + "OR ((D.DOC_REVIEW_DATE IS NULL) AND (T.REQ_REVIEW_SCHEDULED = 'F'))) AND "
                     + "((T.ALW_VIEW_SUPERSEDED_DOC <> 'P') OR (D.DOC_SUPERSEDED = 'F')) ");
             //AND R.DOC_REV = :DOC_REV 
         }
