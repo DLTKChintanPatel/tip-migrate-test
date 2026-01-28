@@ -114,6 +114,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     private selectedRowIndicesBeforeEdit: Set<number> = new Set();
     private oldValueBeforeEdit: any = null;
     private editedField: string = '';
+    private isShowingValidationMessage: boolean = false;
 
     // @ViewChild('fmeTaskPlanGrid') fmeTaskPlanGridComponent: GridComponent;
     @ViewChild('fmeTaskPlanGrid') fmeTaskPlanGrid: TipAgGridComponent;
@@ -2580,9 +2581,24 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 // Non-PFMEA: Sort by Item (asc), taskSequence (asc)
                 const isPFMEA = this.domain.getFmeType()?.fmeStyle === 'PFMEA';
                 if (isPFMEA) {
-                    savedData = lodash.orderBy(savedData, ['operation', 'step', 'taskSequence'], ['asc', 'asc', 'asc']);
+                    savedData = lodash.orderBy(savedData, [
+                        'operation',
+                        (row) => {
+                            const val = row.step || '';
+                            const num = Number(val);
+                            return isNaN(num) ? val : num;
+                        },
+                        'taskSequence'
+                    ], ['asc', 'asc', 'asc']);
                 } else {
-                    savedData = lodash.orderBy(savedData, ['item', 'taskSequence'], ['asc', 'asc']);
+                    savedData = lodash.orderBy(savedData, [
+                        (row) => {
+                            const val = row.item || '';
+                            const num = Number(val);
+                            return isNaN(num) ? val : num;
+                        },
+                        'taskSequence'
+                    ], ['asc', 'asc']);
                 }
 
                 // Format dates from server for display
@@ -2935,9 +2951,24 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 const isPFMEA = this.domain.getFmeType()?.fmeStyle === 'PFMEA';
                 let newFmeTaskPlanGridData;
                 if (isPFMEA) {
-                    newFmeTaskPlanGridData = lodash.orderBy(data.fmeTaskPlanList, ['operation', 'step', 'taskSequence'], ['asc', 'asc', 'asc']);
+                    newFmeTaskPlanGridData = lodash.orderBy(data.fmeTaskPlanList, [
+                        'operation',
+                        (row) => {
+                            const val = row.step || '';
+                            const num = Number(val);
+                            return isNaN(num) ? val : num;
+                        },
+                        'taskSequence'
+                    ], ['asc', 'asc', 'asc']);
                 } else {
-                    newFmeTaskPlanGridData = lodash.orderBy(data.fmeTaskPlanList, ['item', 'taskSequence'], ['asc', 'asc']);
+                    newFmeTaskPlanGridData = lodash.orderBy(data.fmeTaskPlanList, [
+                        (row) => {
+                            const val = row.item || '';
+                            const num = Number(val);
+                            return isNaN(num) ? val : num;
+                        },
+                        'taskSequence'
+                    ], ['asc', 'asc']);
                 }
 
                 newFmeTaskPlanGridData.forEach(taskPlan => this.formatTaskPlanStringToDate(taskPlan));
@@ -3395,7 +3426,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
         // Validate Operation and Step before allowing editing of other fields (PFMEA only)
         const fmeType = this.domain.getFmeType();
-        if (fmeType && fmeType.fmeStyle === 'PFMEA' && event.data) {
+        if (fmeType && fmeType.fmeStyle === 'PFMEA' && event.data && !this.isShowingValidationMessage) {
             // Skip validation for operation and step fields themselves
             if (this.editedField !== 'operation' && this.editedField !== 'step') {
                 const currentRowData = actualEditedRowIndex >= 0 && actualEditedRowIndex < this.fmeTaskPlanGridData.length
@@ -3404,9 +3435,13 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
                 // Check if Operation is missing
                 if (!currentRowData.operation || currentRowData.operation.trim() === '') {
+                    this.isShowingValidationMessage = true;
                     this.showMessageBox(this.vari[0].OPERATION_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         setTimeout(() => {
-                            this.focusCellByTaskPlan("operation", event.data);
+                            this.focusCellByTaskPlan("operation", currentRowData);
+                            setTimeout(() => {
+                                this.isShowingValidationMessage = false;
+                            }, 200);
                         }, 100);
                     });
                     gridApi.stopEditing(true);
@@ -3415,9 +3450,13 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
                 // Check if Step is missing
                 if (!currentRowData.step || currentRowData.step.trim() === '') {
+                    this.isShowingValidationMessage = true;
                     this.showMessageBox(this.vari[0].STEP_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         setTimeout(() => {
-                            this.focusCellByTaskPlan("step", event.data);
+                            this.focusCellByTaskPlan("step", currentRowData);
+                            setTimeout(() => {
+                                this.isShowingValidationMessage = false;
+                            }, 200);
                         }, 100);
                     });
                     gridApi.stopEditing(true);
