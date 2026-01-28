@@ -310,7 +310,19 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.drawRedBorderRiIdent = {};
         this.savedDataConfirmMsgs = [];
         if (this.modifiedRiIdentRec) {
+            // COMMENTED OUT: First fix attempt - this did NOT solve the serial number deletion issue
+            // The actual fix was in initializeRiIdentificationFields() which skips processIdentificationData() during initiation
+            // Keeping this commented out as documentation of what was tried
+            // const preservedTransactList = this.isInitiationStarted || this.isPendingInitialization
+            //     ? lodash.cloneDeep(this.modifiedRiIdentRec.transactList)
+            //     : null;
+
             lodash.merge(this.modifiedRiIdentRec, lodash.cloneDeep(this.riIdentRec));
+
+            // COMMENTED OUT: Restore logic corresponding to preservation above
+            // if (preservedTransactList !== null) {
+            //     this.modifiedRiIdentRec.transactList = preservedTransactList;
+            // }
         } else {
             this.modifiedRiIdentRec = lodash.cloneDeep(this.riIdentRec);
         }

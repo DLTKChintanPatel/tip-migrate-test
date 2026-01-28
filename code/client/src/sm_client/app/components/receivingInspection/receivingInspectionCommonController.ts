@@ -999,18 +999,23 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                 "deleteMissing":        deleteMissing,
                 "doValidation":         doValidation
             };
+
             this.receivingInspectionService.saveRITransactList(params).subscribe(data => {
                 if (data.message) {
                     return this.handleTransactListValidation(data.message, serialOnly).then((res:any) => {
                         res.yes = this.reinspectionConfirmed;
                         resolve(res);
-                    }).catch(err => reject(err));
+                    }).catch(err => {
+                        reject(err);
+                    });
                 } else {
                     this.domain.modifiedRiIdentRec.transactList = data.transactList;
                     this.domain.modifiedRiIdentRec.userAcceptedWarnings = this.userAcceptedWarnings;
                     this.userAcceptedWarnings = [];
+
                     resolve(data);
                 }
+            }, error => {
             });
         });
     }

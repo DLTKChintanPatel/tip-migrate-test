@@ -547,12 +547,30 @@ public class CustomDataCaptureService {
     private void updateQueryBuilder(Session session, long elementID, String module, String screenName, Long maxRev, String businessUnit) throws Throwable {
         GUiElements elem;
         if(maxRev != null) {
-            elem = customElementDao.getGUiElementOfSpecificRevision(elementID, maxRev);
+            // Pass session to use the correct transaction context and see uncommitted changes
+            elem = customElementDao.getGUiElementOfSpecificRevision(session, elementID, maxRev);
+
+            // Validate business unit matches to catch data inconsistencies
+            // Since G_UI_ELEMENTS001 unique index is on (ELEMENT_ID, REVISION) without BUSINESS_UNIT,
+            // an element revision should only exist in one business unit
+            if(elem != null && !businessUnit.equals(elem.getBusinessUnit())) {
+                LOGGER.warn("Element {} revision {} belongs to BU '{}' but expected '{}'. Skipping query builder update.",
+                           elementID, maxRev, elem.getBusinessUnit(), businessUnit);
+                return;
+            }
         } else {
-            elem = customElementDao.getUiElementByElementIdAndBusinessUnit(elementID, businessUnit);
+            elem = customElementDao.getUiElementByElementIdAndBusinessUnit(session, elementID, businessUnit);
         }
 
         LOGGER.debug("The element retrieved for the session is : "+ elem);
+
+        // Check for null element - may have been deleted (R_STATUS='D') or doesn't exist
+        if(elem == null) {
+            LOGGER.warn("UI Element not found for elementID: {}, module: {}, screenName: {}, maxRev: {}, businessUnit: {}. " +
+                       "Element may have been deleted or doesn't exist. Skipping query builder update.",
+                       elementID, module, screenName, maxRev, businessUnit);
+            return;
+        }
 
         String fieldName = buildFieldName(elem, module, screenName);
         LOGGER.debug("The field name built is : "+ fieldName);
