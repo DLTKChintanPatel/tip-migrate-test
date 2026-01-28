@@ -25,7 +25,7 @@
                     <div class="tipitem margin-betn-divs" style="border:none">
                         @for (element of snRelation(); track $index; let i = $index) {
                             <div class="form-group col-xs-12 col-sm-6 col-md-4">
-                                <tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>
+                                <tip-qa-ui [element]="element" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                             </div>
                         }
                     </div>
@@ -37,7 +37,7 @@
                     <div class="tipitem margin-betn-divs" style="border:none">
                         @for (element of securityControlled(); track $index; let i = $index) {
                             <div class="form-group col-xs-12 col-sm-6 col-md-4">
-                                <tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>
+                                <tip-qa-ui [element]="element" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                             </div>
                         }
                     </div>
@@ -88,7 +88,7 @@
                     <div class="tipitem margin-betn-divs">
                         @for (element of detailView(); track $index; let i = $index) {
                             <div class="form-group col-xs-12 col-sm-6 col-md-4">
-                                <tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>
+                                <tip-qa-ui [element]="element" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                             </div>
                         }
                     </div>

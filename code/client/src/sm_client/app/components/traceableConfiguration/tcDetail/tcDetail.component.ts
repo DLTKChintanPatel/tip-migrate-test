@@ -5,7 +5,7 @@ import { TraceableConfigurationService } from '../traceableConfiguration.service
 import { TraceableConfigurationDomain } from '../traceableConfiguration.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { TraceableConfigurationCommonController } from '../traceableConfigurationCommon';
-import { AfterViewInit, ChangeDetectionStrategy, Component, effect, ElementRef, OnDestroy, OnInit, QueryList, viewChild, ViewChildren, signal } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, effect, ElementRef, OnDestroy, OnInit, QueryList, viewChild, viewChildren, signal } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -36,7 +36,7 @@ import { TipAdminUiDrawerComponent } from 'src/sm_client/app/components/tipBasic
 import { ShopFloorExecutionDomain } from '../../shopFloorExecution/shopFloorExecution.domain';
 import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { SnParamsDomain } from '../../serializedTestInspection/snModuleSetup/snParams/snParams.domain';
 import { DataSegmentFindFormComponent, DataSegmentFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/dataSegmentFindForm/dataSegmentFindForm.component';
 import { LowerLevelResponseDTO } from 'src/sm_client/app/common/dataservice/dto/lowerLevelResponseDTO.model';
@@ -85,7 +85,7 @@ import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components
         WorkOrderFindFormComponent,
         ReceiverFindFormComponent,
         TipSfeIncompleteOperationComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipUiSortableComponent,
         TipUidFormComponent,
         TipRiTraceSelectComponent,
@@ -227,7 +227,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     thisContext = this;
     recordLockIsProcessing: boolean = false;
 
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
+    elementComponentList = viewChildren<TipQaUiSignalComponent>(TipQaUiSignalComponent);
     tcLowerLevelGrid = viewChild.required<GridComponent>('tcLowerLevelGrid');
     tcLowerAuditGrid = viewChild.required<GridComponent>('tcLowerAuditGrid');
     incompOpGrid = viewChild.required<GridComponent>('incompOpGrid');
@@ -5348,7 +5348,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
             if (this.isTcDetailViewOnly()) {
                 this.setUiConfigScreenViewOnly();
             }
-            this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+            this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
             if(this.domain.allAttachmentBarComponents == null){
                 this.domain.allAttachmentBarComponents = [];
             }
@@ -6329,7 +6329,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     updateDmWhereUsedListForUpperLevel(): void {
-        let upperLevelAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "upperLevelComments");
+        let upperLevelAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "upperLevelComments");
         if (upperLevelAttachment) {
             const upperSettings = upperLevelAttachment.settings();
             this.upperLevelAttachSettings = {
@@ -6350,7 +6350,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     updateDmWhereUsedListForLowerLevel(): void{
-        let lowerLevelAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "lowerLevelComments");
+        let lowerLevelAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "lowerLevelComments");
         if (lowerLevelAttachment) {
             const lowerSettings = lowerLevelAttachment.settings();
             this.lowerLevelAttachSettings = {

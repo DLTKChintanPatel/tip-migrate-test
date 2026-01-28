@@ -898,7 +898,7 @@
                                         }
                                         @if (element.elementType != 'customDataCalculation') {
                                             <div class="col-sm-12 tipqaui-dotted-border">
-                                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                                                <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                                                 @if (element.elementType === 'timeControlled') {
                                                     <div class="row" style="margin-bottom: 10px;">
                                             <div class="col-sm-6" style="padding-left: 0px">
@@ -2372,7 +2372,7 @@
                         <div class="tipitem margin-betn-divs">
                             @for (element of tccTopView; track element.id) {
                                 <div class="form-group col-xs-12 col-sm-6">
-                                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                                 </div>
                             }
                             <div style="clear: both;"></div>
@@ -2383,7 +2383,7 @@
                         <div class="tipitem margin-betn-divs" name="none">
                             @for (element of tccMiddleView; track element.id) {
                                 <div class="form-group col-xs-12 col-sm-6">
-                                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                                 </div>
                             }
                             <div style="clear: both;"></div>
@@ -2393,7 +2393,7 @@
                         <div class="tipitem margin-betn-divs" name="none">
                             @for (element of tccBottomView; track element.id) {
                                 <div class="form-group col-xs-12">
-                                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                                 </div>
                             }
                             <div style="clear: both;"></div>
