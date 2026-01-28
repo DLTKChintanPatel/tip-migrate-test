@@ -1,5 +1,5 @@
 'use strict';
-import { Injectable } from '@angular/core';
+import { Injectable, signal, WritableSignal } from '@angular/core';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { IpSetup } from "src/sm_client/app/common/dataservice/domain/ipSetup.model";
 import { RoutingListDTO } from "src/sm_client/app/common/dataservice/dto/routingListDTO.model";
@@ -39,151 +39,63 @@ export type PartitionedHtmlStringsAndSpanIds = {
 })
 export class WorkInstructionDomain extends EventQueueService<WorkInstructionDomainEventTypes, any> implements DomainInterface {
 
-    queryData: QueryType;
-    isOperationAccesible: boolean;
-    fullScreenDisable: boolean;
-    dataObject: DataObject;
-    screenIsViewOnly: boolean;
-    workInstructions: WorkInstructionsDTO;
-    ipSetup: IpSetup;
-    moduleSetupCanEdit: boolean;
-    planningApprovalType: string;
-    sfeSetup: any;
-    alwEditRouteInspStepOnly: boolean;
-    recordEdited: boolean;
-    accessType: string;
-    woMaxStepOrder: number;
-    woMaxStepOrderSub: number;
-    selectedRouting: RoutingListDTO;
-    queryRouteType: any;
-    mapSource: DataSource;
-    specificInstructionAttachmentBarSettings: any;
-    specificInstructionAttachmentBars: TipAttachmentBarComponent[];
-    allAttachmentBars: TipAttachmentBarComponent[];
-    current: any;
-    customDataCaptureView: any;
-    allowedOpMethods: string[];
-    attachmentGrpList: any[] | null;
-    visibleAttachmentGrpList: any[] | null;
-    canEditCurrentOperationStep: boolean;
-    saveDataDisable: boolean;
-    recordAssetGroupsGridData: any;
-    newRecord: boolean;
-    active: boolean;
-    gridSettings: any;
-    woListGridData: WorkOrderQueryResult[];
-    routeListGridData: RoutingListDTO[];
-    auditTrailRouteRev: number | null;
-    maxRouteRev: number | null;
-    planningApprovalTypeForChangeEvent: string;
+    // REACTIVE PROPERTIES (used in computed signals and templates)
+    queryData = signal<QueryType>({});
+    dataObject = signal<DataObject>({});
+    screenIsViewOnly = signal<boolean>(false);
+    workInstructions = signal<WorkInstructionsDTO>({ header: {}, selectedWo: {} });
+    planningApprovalType = signal<string>('');
+    sfeSetup = signal<any>({ sfePwAdmin: {} });
+    alwEditRouteInspStepOnly = signal<boolean>(false);
+    recordEdited = signal<boolean>(false);
+    accessType = signal<string>('');
+    woMaxStepOrder = signal<number>(0);
+    woMaxStepOrderSub = signal<number>(0);
+    woListGridData = signal<WorkOrderQueryResult[]>([]);
+    routeListGridData = signal<RoutingListDTO[]>([]);
+    planningApprovalTypeForChangeEvent = signal<string>('');
+    changeCommentsAttachSettings = signal<TipAttachmentSettings | null>(null);
 
-    // 4619
-    serialNumbers: any;
-    failedPreReleaseMaterialSerialNumbers: any;
-    failedOpSerialNumbers: any;
-    assignedSerialNumbers: any;
-    scrapStatusBySerial: Map<any,any>;
-    openNcSerialNumbers: any;
-    changeCommentsAttachSettings: TipAttachmentSettings;
+    // NON-REACTIVE PROPERTIES (used only in component logic, not in computed/templates)
+    isOperationAccesible: boolean = true;
+    fullScreenDisable: boolean = true;
+    ipSetup: IpSetup = {};
+    moduleSetupCanEdit: boolean = false;
+    selectedRouting: RoutingListDTO | null = null;
+    queryRouteType: any = null;
+    mapSource: DataSource | null = null;
+    specificInstructionAttachmentBarSettings: any = [];
+    specificInstructionAttachmentBars: TipAttachmentBarComponent[] = [];
+    allAttachmentBars: TipAttachmentBarComponent[] = [];
+    current: any = { gridResults: [] };
+    customDataCaptureView: any = [];
+    allowedOpMethods: string[] = ["I", "S"];
+    attachmentGrpList: any[] | null = null;
+    visibleAttachmentGrpList: any[] | null = null;
+    canEditCurrentOperationStep: boolean = true;
+    saveDataDisable: boolean = false;
+    recordAssetGroupsGridData: any = null;
+    newRecord: boolean = false;
+    active: boolean = true;
+    gridSettings: any = {};
+    auditTrailRouteRev: number | null = null;
+    maxRouteRev: number | null = null;
+
+    // 4619 - Serial number tracking (non-reactive)
+    serialNumbers: any = null;
+    failedPreReleaseMaterialSerialNumbers: any = null;
+    failedOpSerialNumbers: any = null;
+    assignedSerialNumbers: any = null;
+    scrapStatusBySerial: Map<any,any> = new Map();
+    openNcSerialNumbers: any = null;
 
     constructor () {
         super();
         TIC.set( this, {} );
         AP.set( this, {} );
 
-        this.queryData = {};
-        this.dataObject = {};
-
-        this.isOperationAccesible = true;
-        this.fullScreenDisable = true;
-        this.sfeSetup = {
-            sfePwAdmin: {}
-        }
-        //this.currentOperationInfo = {};
-        //this.selectedWorkOrderData = {};
-
-        //this.ncType = {};
-        //this.ncSerailMasterList = {};
-        //this.isNcNonTraceble = false;
-        //this.isNcLotControlled = false;
-        //this.isNcSerialized = false;
-        //this.highestLetter = '';
-        // this.originalOperationGridData = []; // This hold the pure data which comes from the DB (without sorting or filterting). This is needed to check prior operation are complete or not
-
-        // this.enums = new Enums();
-        this.planningApprovalType = '';
-        this.gridSettings = {};
-
-        // this.infoTI = {
-        //     "queryType":      'SFE_TI',
-        //     "query":          'getSFETraceableItemList',
-        //     "recordIndex":    0,
-        //     "gridController": "sfeListGridContainerTI",
-        //     "gridConfig":     {},
-        //     "gridData":       [],
-        //     "gridContainer":  'gridContainerTI',
-        //     "gridResults":    [],
-        //     "genericName":    this.enums.SFE_LIST_GENERIC_NAME_TI
-        // };
-
-        // this.infoWO = {
-        //     "queryType":      'SFE_WO',
-        //     "query":          'getSFEWorkOrderList',
-        //     "recordIndex":    0,
-        //     "gridController": "sfeListGridContainerWO",
-        //     "gridConfig":     {},
-        //     "gridData":       [],
-        //     "gridContainer":  'gridContainerWO',
-        //     "gridResults":    [],
-        //     "genericName":    this.enums.SFE_LIST_GENERIC_NAME_WO
-        // };
-
-        // this.snSetup = {};
-        // this.current = this.infoWO;
-        // this.sfePwAdmin = {};
-        // this.sfeList = null;
-        // this.sfeInstructionData = null;
-        // this.sfeOperationNotesData = null;
-        // this.originalOperationGridData = [];
-        // this.currentOperationInfo = {};
-        // this.opGridController = 'sfeOperationsGridContainer';
-        // this.opGridResults = [];
-        // this.sfeOperationsListGenericName = "";
-        // this.opResIndex;
-
-        // this.ipInspectionRecordGridData = [];
-        // this.testInspectRecordGridData = [];
-        // this.nonconformanceGridData = [];
-        // this.traceableConfigGridData = [];
-        // this.currentGridResults = [];
-        // this.selectedListRow = null;
-
-        // this.QEChoices = [];
-
-        // this.quickQueryEntry = false;
-
-        // // wo step relation
-        // this.newRecord = false;
-        this.recordEdited = false;
-        // this.screenIsViewOnly = false;
-        this.workInstructions = {
-            header: {},
-            selectedWo:{},
-        };
-        this.active = true;
-        this.moduleSetupCanEdit = false;
-        this.canEditCurrentOperationStep = true;
-        this.ipSetup = {};
-        this.alwEditRouteInspStepOnly = false;
-        this.allowedOpMethods = [ "I", "S" ];
-
-        this.specificInstructionAttachmentBarSettings = [];
-        this.specificInstructionAttachmentBars = [];
-        this.allAttachmentBars = [];
-        this.current = {
-            gridResults: []
-        }
-        this.customDataCaptureView = [];
+        // All signal initializations are done inline above
+        // No need to reinitialize them here
     }
 
     clear () {

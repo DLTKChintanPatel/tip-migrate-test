@@ -32,7 +32,7 @@ export class WorkOrderApprovalComponent extends WorkInstructionCommonController 
 
         this.gridIsViewOnly.set(true);
 
-        if (this.domain.accessType == 'E') {
+        if (this.domain.accessType() == 'E') {
             this.gridIsViewOnly.set(false);
         }
         this.thisContext.set(this);
@@ -58,17 +58,20 @@ export class WorkOrderApprovalComponent extends WorkInstructionCommonController 
 
     refreshWorkOrder(updatedWorkOrder, updatedWorkOrderList) {
         if (updatedWorkOrder) {
-            lodash.merge(this.domain.workInstructions.selectedWo, updatedWorkOrder);
-            this.domain.workInstructions.selectedWo.woplanningApprovalType = updatedWorkOrder.planningApprovalType;
-            this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
-            this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
-            this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
+            this.domain.workInstructions.update(wi => {
+                lodash.merge(wi.selectedWo, updatedWorkOrder);
+                wi.selectedWo.woplanningApprovalType = updatedWorkOrder.planningApprovalType;
+                this.domain.auditTrailRouteRev = wi.selectedWo.auditTrailRevision;
+                this.domain.maxRouteRev = wi.selectedWo.auditTrailRevision;
+                wi.workOrderList[wi.selectedWoIndex] = wi.selectedWo;
+                return wi;
+            });
             this.setHeader();
             this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
         } else {
             var params = {
                 "businessUnit": this.userData.businessUnit,
-                "workOrder":    this.domain.workInstructions.selectedWo.workOrder
+                "workOrder":    this.domain.workInstructions().selectedWo.workOrder
             };
 
             this.angularDataService.getWOQueryResult( params ).pipe(map(response => response.body)).subscribe( data => {

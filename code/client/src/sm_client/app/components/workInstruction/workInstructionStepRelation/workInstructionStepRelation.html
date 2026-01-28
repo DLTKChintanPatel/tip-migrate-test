@@ -59,8 +59,8 @@
                     </li>
                     <li id="workInstructionIpSpecificCriteria" role="presentation" routerLinkActive="active" style="max-width:18em" *ngIf="domain.ipSetup.inclIpSpecCritInSfe == 'T'">
                         <span [routerLink]="['/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificcriteria']" style="display: none"></span>
-                        <a id="sfe_workinstruction_ipspecificcriteria" attr.title="{{lang().IP_SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" [routerLink]="['/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificcriteria/workinstructionstepspeccritlist']" [queryParams]="{accessType: domain.accessType}"
-                            aria-controls="tab_disposition"                                                                                                         
+                        <a id="sfe_workinstruction_ipspecificcriteria" attr.title="{{lang().IP_SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" [routerLink]="['/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificcriteria/workinstructionstepspeccritlist']" [queryParams]="{accessType: domain.accessType()}"
+                            aria-controls="tab_disposition"
                             role="tab">
                             {{lang().IP_SPECIFIC_CRITERIA}}
                         </a>

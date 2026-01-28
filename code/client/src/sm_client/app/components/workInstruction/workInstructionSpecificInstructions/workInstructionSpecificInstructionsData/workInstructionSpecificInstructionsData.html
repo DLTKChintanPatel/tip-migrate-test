@@ -2,19 +2,19 @@
     <div class="row">
         <div class="col-md-4">
             <label class="wrap-lablel" attr.title="{{lang().DATE_REVISED}}" >{{lang().DATE_REVISED}}</label>
-            <input id='workInstructionSpecificInstructionsData1' type="text" [(ngModel)]="domain.workInstructions.specificInstructionsHeader.dateModified" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '84a067a2f3d31f61cd53496276794254a54e5825e04db7494915f14ec3d984fd:0')">
+            <input id='workInstructionSpecificInstructionsData1' type="text" [(ngModel)]="domain.workInstructions().specificInstructionsHeader.dateModified" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '84a067a2f3d31f61cd53496276794254a54e5825e04db7494915f14ec3d984fd:0')">
         </div>
         <div class="col-md-4">
             <label class="wrap-lablel" attr.title="{{lang().REVISED_BY}}" >{{lang().REVISED_BY}}</label>
-            <input id='workInstructionSpecificInstructionsData2' type="text" [(ngModel)]="domain.workInstructions.specificInstructionsHeader.whoModified" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', '84a067a2f3d31f61cd53496276794254a54e5825e04db7494915f14ec3d984fd:1')">
+            <input id='workInstructionSpecificInstructionsData2' type="text" [(ngModel)]="domain.workInstructions().specificInstructionsHeader.whoModified" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', '84a067a2f3d31f61cd53496276794254a54e5825e04db7494915f14ec3d984fd:1')">
         </div>
         <div class="col-md-2">
             <label class="wrap-lablel" attr.title="{{lang().REVISION}}" >{{lang().REVISION}}</label>
-            <input id='workInstructionSpecificInstructionsData3' type="text" [(ngModel)]="domain.workInstructions.specificInstructionsHeader.specInstRev" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().REVISION, 'Revision', '84a067a2f3d31f61cd53496276794254a54e5825e04db7494915f14ec3d984fd:2')">
+            <input id='workInstructionSpecificInstructionsData3' type="text" [(ngModel)]="domain.workInstructions().specificInstructionsHeader.specInstRev" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().REVISION, 'Revision', '84a067a2f3d31f61cd53496276794254a54e5825e04db7494915f14ec3d984fd:2')">
         </div>
         <div class="col-md-2">
             <label class="wrap-lablel" attr.title="{{lang().DISPLAY_ORDER}}" >{{lang().DISPLAY_ORDER}}</label>
-            <input id='workInstructionSpecificInstructionsData4' type="text" validate-number [disabled]="!canEditOrDeleteSpecificInstruction()" (change)="editRecord()" [(ngModel)]="domain.workInstructions.specificInstructionsHeader.specInstOrder" class="form-control" (focus)="helpModalListener(lang().DISPLAY_ORDER, 'Display_Order_global', '84a067a2f3d31f61cd53496276794254a54e5825e04db7494915f14ec3d984fd:3')">
+            <input id='workInstructionSpecificInstructionsData4' type="text" validate-number [disabled]="!canEditOrDeleteSpecificInstruction()" (change)="editRecord()" [(ngModel)]="domain.workInstructions().specificInstructionsHeader.specInstOrder" class="form-control" (focus)="helpModalListener(lang().DISPLAY_ORDER, 'Display_Order_global', '84a067a2f3d31f61cd53496276794254a54e5825e04db7494915f14ec3d984fd:3')">
         </div>
     </div>
     <div class="row">
@@ -200,7 +200,7 @@
                 <label > {{lang().CUSTOM_DATA_CALCULATION}} </label>
             </div>
             <div class = "col-md-3">
-                <input id='workInstructionSpecificInstructionsData5' type="checkbox" [disabled]="screenIsViewOnly" [(ngModel)]="element.isRequired" />
+                <input id='workInstructionSpecificInstructionsData5' type="checkbox" [disabled]="domain.screenIsViewOnly()" [(ngModel)]="element.isRequired" />
                 <label>{{lang().REQUIRED}}</label>
             </div>
             <div class='col-xs-12' >
