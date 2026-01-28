@@ -31,7 +31,7 @@ public class SyncRiToolUsage {
     * This method syncs those old data.
     * */
     public void syncOldData(ConnectionSettings connectionSettings) throws Exception {
-        sessionFactory = new GetSessionFactoryForConfiguration().getSessionFactoryForConfiguration(connectionSettings);
+        sessionFactory = new GetSessionFactoryForConfiguration().getSessionFactoryForReadCommittedConfiguration(connectionSettings);
         try {
             session = sessionFactory.openSession();
             session.doWork(connection -> connection.setTransactionIsolation(Connection.TRANSACTION_READ_COMMITTED)); // Set lower isolation level
