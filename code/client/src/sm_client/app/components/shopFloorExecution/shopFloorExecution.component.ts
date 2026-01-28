@@ -172,6 +172,7 @@ import { TipNavigationBarComponent, TipNavigationEvent } from '../tipBasicCompon
     selector: 'shop-floor-execution',
     templateUrl: './shopFloorExecution.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         RouterModule,
@@ -203,8 +204,7 @@ import { TipNavigationBarComponent, TipNavigationEvent } from '../tipBasicCompon
         NcWorkFlowHoldStatusPromptComponent,
         TipSfeMultiOpClockComponent,
         TipNavigationBarComponent
-    ],
-    changeDetection: ChangeDetectionStrategy.OnPush
+    ]
 })
 export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ShopFloorExecutionDomain;

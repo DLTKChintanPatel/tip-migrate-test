@@ -180,7 +180,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         this.materialExpirViewOverrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this, this.dataSegmentSupOverrideViewOverrideGridContainer);
         this.activate();
         this.initializeCustomDataMeasurementVariables();
-        let gOperationPk = lodash.get(this, "domain.currentSelectedBatch.sfeBatchRecordsPk", null);
+        let gOperationPk = lodash.get(this.domain.currentSelectedBatch(), "sfeBatchRecordsPk", null);
         if (gOperationPk === null && !this.domain.customElementsUpdated()) {
             this.createDefferForSingleQuantity().then((customDataCaptureInstView) =>  {
                 this.triggerAutomaticBatchCreationForSingleQtyWO(customDataCaptureInstView, true);
@@ -745,7 +745,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             }
         }
         //After rendering time lapse element, need to populate fields with already saved data value
-        if (this.domain.customElementsInstDataFromDb && this.domain.currentSelectedBatch
+        if (this.domain.customElementsInstDataFromDb && this.domain.currentSelectedBatch()
             && this.domain.currentSelectedBatch().batchNumber && this.customElementInstData) {
             let timeLapseDataSavedValue = this.domain.customElementsInstDataFromDb.find(item => item.elementId == this.customDataCaptureInstView[this.domain.timeLapseElementIndex].elementId && item.batchNumber == this.domain.currentSelectedBatch().batchNumber);
             if (timeLapseDataSavedValue) {
@@ -887,7 +887,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     }
 
     customeElementDataInstUpdated(): void {
-        const isNewBatchRecord = lodash.isEmpty(lodash.get(this, "domain.currentSelectedBatch.sfeBatchRecordsPk", 0));
+        const isNewBatchRecord = lodash.isEmpty(lodash.get(this.domain.currentSelectedBatch(), "sfeBatchRecordsPk", 0));
         if (!isNewBatchRecord && (this.domain.lockedBatchPk() != this.domain.currentSelectedBatch().sfeBatchRecordsPk || this.domain.batchLockedByOther())) {
             this.lockBatchRecord(this.domain.currentSelectedBatch().sfeBatchRecordsPk).then(data => {
                 if (this.domain.lockedBatchPk() == this.domain.currentSelectedBatch().sfeBatchRecordsPk && !this.domain.batchLockedByOther()) {
