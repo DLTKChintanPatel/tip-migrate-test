@@ -4052,54 +4052,54 @@
     </div>
 
     <!--TODO: Migrate: need to check controller method and add onOkClicked property if needed-->
-    @if (domain.itemMasterControlFindFormComponent.componentLoaded) {
+    @if (domain.itemMasterControlFindFormComponent.isComponentLoaded()) {
         <tip-item-master-control-find-form [lang]="lang()" [loginId]="userData.loginId" [businessUnit]="userData.businessUnit"></tip-item-master-control-find-form>
     }
 
     <!-- Work Order Find Form -->
-    @if (domain.workOrderFindFormComponent.componentLoaded) {
+    @if (domain.workOrderFindFormComponent.isComponentLoaded()) {
         <tip-work-order-find-form [lang]="lang()" (onOkClicked)="selectWorkOrderFind($event)" (onOkClickedMultiple)="selectWorkOrderFind($event)"></tip-work-order-find-form>
     }
 
-    @if (domain.workCenterFindFormComponent.componentLoaded) {
+    @if (domain.workCenterFindFormComponent.isComponentLoaded()) {
         <tip-work-center-find-form [lang]="lang()" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
     }
-    @if (domain.projectFindFormComponent.componentLoaded) {
+    @if (domain.projectFindFormComponent.isComponentLoaded()) {
         <tip-project-find-form [lang]="lang()" (onOkClicked)="projectFindFormOkClicked($event)"></tip-project-find-form>
     }
     <!-- Part Number Find Form -->
-    @if (domain.partNumberFindFormComponent.componentLoaded) {
+    @if (domain.partNumberFindFormComponent.isComponentLoaded()) {
         <tip-part-number-find-form [lang]="lang()" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
     }
 
     <!-- Operation Find Form -->
-    @if (domain.operationFindFormComponent.componentLoaded) {
+    @if (domain.operationFindFormComponent.isComponentLoaded()) {
         <tip-operation-find-form [lang]="lang()" [lookupParams]="domain.operationFindFormParams" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
     }
 
-    @if (domain.infoDrillDownComponent.componentLoaded) {
+    @if (domain.infoDrillDownComponent.isComponentLoaded()) {
         <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
     }
     <tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
-    @if (domain.inventoryItemNumberFindFormComponent.componentLoaded) {
+    @if (domain.inventoryItemNumberFindFormComponent.isComponentLoaded()) {
         <tip-inventory-item-number-find-form [lang]="lang()" (onOkClicked)="selectInventoryItemNumberFind($event)"></tip-inventory-item-number-find-form>
     }
     <!--TODO: Migration: Dependency: Spc past result details not yet migrated -->
     <!-- <tipspcpastresultsdetails lang='lang()' *ngIf="domain.spcModalLoaded" pagescope='vm'></tipspcpastresultsdetails> -->
-    @if (domain.materialExpirationWarningMessageComponent.componentLoaded) {
+    @if (domain.materialExpirationWarningMessageComponent.isComponentLoaded()) {
         <tip-material-expiration-warning-messages [lang]="lang()"
             (onOverrideClicked)="openMaterialExpirSupervisorOverrideModal($event)"
             (onCancelClicked)="cancelClickedFromWarnModal($event)">
         </tip-material-expiration-warning-messages>
     }
-    @if (domain.assetNumberFindFormComponent.componentLoaded) {
+    @if (domain.assetNumberFindFormComponent.isComponentLoaded()) {
         <tip-asset-number-find-form [lang]="lang()" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
     }
 
-    @if (domain.ncWorkFlowHoldStatusComponent.componentLoaded) {
+    @if (domain.ncWorkFlowHoldStatusComponent.isComponentLoaded()) {
         <nc-work-flow-hold-status-prompt (promptOkClicked)="ncWorkFlowHoldStatusPromptOkClicked()"></nc-work-flow-hold-status-prompt>
     }
-    @if (tipRiTraceSelectComponent.componentLoaded) {
+    @if (tipRiTraceSelectComponent.isComponentLoaded()) {
         <tip-ri-trace-select [lang]="lang()"
             (onOkClicked)="thisContext.tcDetailService.riTraceSelectGridClickOK($event, thisContext)"
             (onCancelClicked)="thisContext.tcDetailService.riTraceSelectGridClickCancel($event, thisContext)"
@@ -4107,7 +4107,7 @@
         </tip-ri-trace-select>
     }
 
-    @if (domain.reassignFindFormComponent.componentLoaded) {
+    @if (domain.reassignFindFormComponent.isComponentLoaded()) {
         <tip-reassignee-find-form [lang]="lang()"
             [fromModuleScreen]="domain.reassignFindFormSettings.fromModule"
             [approvalOnly]="domain.reassignFindFormSettings.approvalOnly"
@@ -4143,6 +4143,6 @@
     <tip-download-file [lang]="lang()"></tip-download-file>
     <tip-sfe-clock [lang]="lang()" (refreshMultiClockState)="refreshMultiClockState()"
         (startOperationIfNotStarted)="startOperationIfNotStarted()"></tip-sfe-clock>
-    @if (domain.tipSfeMultiOpClockComponent.componentLoaded) {
+    @if (domain.tipSfeMultiOpClockComponent.isComponentLoaded()) {
         <tip-sfe-multi-op-clock [parentScope]="this" [lang]="lang()"></tip-sfe-multi-op-clock>
     }
