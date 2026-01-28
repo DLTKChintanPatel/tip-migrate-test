@@ -6,7 +6,7 @@
         <div class="col-md-8">
             <div class="pull-right">
                 <button id='workInstructionSpecificInstructionsButton1' class="btn btn-md" [ngClass]="{'btn-default': displaySpecInstDetail() == false, 'btn-primary': displaySpecInstDetail() == true}" (click)="toggleHeader()">{{lang().HEADER}}</button>
-                <button id='workInstructionSpecificInstructionsButton2' class="btn btn-md btn-primary" [disabled]="domain.workInstructions.recordEdited == true || domain.accessType != 'E' || !canEditOrDeleteSpecificInstruction()"  (click)="copyHeaderSpecificInstruction()" >{{lang().COPY_HEADER}}</button> 
+                <button id='workInstructionSpecificInstructionsButton2' class="btn btn-md btn-primary" [disabled]="domain.recordEdited() == true || domain.accessType() != 'E' || !canEditOrDeleteSpecificInstruction()"  (click)="copyHeaderSpecificInstruction()" >{{lang().COPY_HEADER}}</button> 
                 <button id='workInstructionSpecificInstructionsButton3' class="btn" attr.title="{{lang().BEGINNING}}" [disabled]="!allowFirst()" (click)="firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
@@ -27,80 +27,80 @@
                 <button id='workInstructionSpecificInstructionsButton8' class="btn" attr.title="{{lang().DELETE}}" [disabled]="isSpecificInstructionDeleteDisabled()" (click)="deleteSpecificInstruction()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='workInstructionSpecificInstructionsButton9' class="btn" attr.title="{{lang().SAVE}}" [disabled]="domain.workInstructions.recordEdited != true || domain.accessType != 'E' " (click)="saveSpecificInstruction()">
+                <button id='workInstructionSpecificInstructionsButton9' class="btn" attr.title="{{lang().SAVE}}" [disabled]="domain.workInstructions().recordEdited != true || domain.accessType() != 'E' " (click)="saveSpecificInstruction()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='workInstructionSpecificInstructionsButton10' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="domain.workInstructions.recordEdited != true || domain.accessType != 'E' " (mousedown)="cancelChanges()">
+                <button id='workInstructionSpecificInstructionsButton10' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="domain.recordEdited() != true || domain.accessType() != 'E' " (mousedown)="cancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>
         </div>
     </div>
-    @if (displaySpecInstDetail() && domain.workInstructions.specificInstructionsHeader) {
+    @if (displaySpecInstDetail() && domain.workInstructions().specificInstructionsHeader) {
     <div>
         <div class="row">
             <div class="col-md-4 has-feedback">
                 <label class="wrap-lablel" attr.title="{{lang().OPERATION_CODE}}" >{{lang().OPERATION_CODE}}</label>
-                <input id='workInstructionSpecificInstructions1' type="text" [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" capitalize="true" (change)="domain.workInstructions.recordEdited = true" [(ngModel)]="domain.workInstructions.specificInstructionsHeader.operationCode" class="form-control" name="none" autocomplete="off" readonly (focus)="helpModalListener(lang().OPERATION_CODE, 'Operation_Code', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:1')">
-                <span (click)="openOperationFindForm()" [hidden]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input id='workInstructionSpecificInstructions1' type="text" [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions().specificInstructionsHeader.snSpecInstructionsPk > 0" capitalize="true" (change)="domain.recordEdited.set(true)" [(ngModel)]="domain.workInstructions().specificInstructionsHeader.operationCode" class="form-control" name="none" autocomplete="off" readonly (focus)="helpModalListener(lang().OPERATION_CODE, 'Operation_Code', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:1')">
+                <span (click)="openOperationFindForm()" [hidden]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions().specificInstructionsHeader.snSpecInstructionsPk > 0" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="col-md-4">
                 <label class="wrap-lablel" attr.title="{{lang().STEP_ORDER}}" >{{lang().STEP_ORDER}}</label>
                 <input id='workInstructionSpecificInstructions2' type="text" validate-number max="9999999999" min="1"
-                [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" (change)="domain.workInstructions.recordEdited = true" 
-                [(ngModel)]="domain.workInstructions.specificInstructionsHeader.stepOrder" makeValidFloatingPointData [integerLen]="10" [floatLen]="0"
+                [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions().specificInstructionsHeader.snSpecInstructionsPk > 0" (change)="domain.recordEdited.set(true)" 
+                [(ngModel)]="domain.workInstructions().specificInstructionsHeader.stepOrder" makeValidFloatingPointData [integerLen]="10" [floatLen]="0"
                 class="form-control" name="none" autocomplete="off" (focus)="helpModalListener(lang().STEP_ORDER, 'Step_Order_Sub_Step_Order', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:2')">
             </div>
             <div class="col-md-4">
                 <label class="wrap-lablel" attr.title="{{lang().SUB_STEP_ORDER}}" >{{lang().SUB_STEP_ORDER}}</label>
                 <input id='workInstructionSpecificInstructions3' type="text" validate-number max="9999999999" min="1"
-                [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" (change)="domain.workInstructions.recordEdited = true" 
-                [(ngModel)]="domain.workInstructions.specificInstructionsHeader.stepOrderSub" makeValidFloatingPointData [integerLen]="10" [floatLen]="0"
+                [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions().specificInstructionsHeader.snSpecInstructionsPk > 0" (change)="domain.recordEdited.set(true)" 
+                [(ngModel)]="domain.workInstructions().specificInstructionsHeader.stepOrderSub" makeValidFloatingPointData [integerLen]="10" [floatLen]="0"
                 class="form-control" name="none" autocomplete="off" (focus)="helpModalListener(lang().SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:3')">
             </div>
         </div>
         <div class="row">
             <div class="col-md-4 has-feedback">
                 <label class="wrap-lablel" attr.title="{{lang().PART_NUMBER}}" >{{lang().PART_NUMBER}}</label>
-                <input id='workInstructionSpecificInstructions4' type="text" list="partNumberMRUList" [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" capitalize="true" (change)="domain.workInstructions.recordEdited = true" [(ngModel)]="domain.workInstructions.specificInstructionsHeader.partNumber" class="form-control" name="none" autocomplete="off" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:4')">
-                <datalist id="partNumberMRUList" [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0">
+                <input id='workInstructionSpecificInstructions4' type="text" list="partNumberMRUList" [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions().specificInstructionsHeader.snSpecInstructionsPk > 0" capitalize="true" (change)="domain.recordEdited.set(true)" [(ngModel)]="domain.workInstructions().specificInstructionsHeader.partNumber" class="form-control" name="none" autocomplete="off" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:4')">
+                <datalist id="partNumberMRUList" [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions().specificInstructionsHeader.snSpecInstructionsPk > 0">
                     @for (partNumberMRUData of partNumberMRUValues(); track partNumberMRUData) {
                         <option value="{{partNumberMRUData}}"></option>
                     }
                 </datalist>
-                <span (click)="openPartNumber()" [hidden]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <span (click)="openPartNumber()" [hidden]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions().specificInstructionsHeader.snSpecInstructionsPk > 0" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="col-md-4">
                 <label class="wrap-lablel" attr.title="{{lang().PART_REVISION}}" >{{lang().PART_REVISION}}</label>
-                <input id='workInstructionSpecificInstructions5' type="text" [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" (change)="domain.workInstructions.recordEdited = true" [(ngModel)]="domain.workInstructions.specificInstructionsHeader.partRevision" class="form-control" maxlength = "20" name="none" autocomplete="off" (focus)="helpModalListener(lang().PART_REVISION, 'Part_Revision', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:5')">
+                <input id='workInstructionSpecificInstructions5' type="text" [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions().specificInstructionsHeader.snSpecInstructionsPk > 0" (change)="domain.recordEdited.set(true)" [(ngModel)]="domain.workInstructions().specificInstructionsHeader.partRevision" class="form-control" maxlength = "20" name="none" autocomplete="off" (focus)="helpModalListener(lang().PART_REVISION, 'Part_Revision', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:5')">
             </div>
             <div class="col-md-4 has-feedback">
                 <label class="wrap-lablel" attr.title="{{lang().WORK_ORDER}}" >{{lang().WORK_ORDER}}</label>
-                <input id='workInstructionSpecificInstructions6' type="text" list="workOrderMRUList" [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" capitalize="true" (change)="domain.workInstructions.recordEdited = true" [(ngModel)]="domain.workInstructions.specificInstructionsHeader.workOrder" class="form-control" name="none" autocomplete="off" (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:6')">
-                <datalist id="workOrderMRUList" [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0">
+                <input id='workInstructionSpecificInstructions6' type="text" list="workOrderMRUList" [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions().specificInstructionsHeader.snSpecInstructionsPk > 0" capitalize="true" (change)="domain.recordEdited.set(true)" [(ngModel)]="domain.workInstructions().specificInstructionsHeader.workOrder" class="form-control" name="none" autocomplete="off" (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:6')">
+                <datalist id="workOrderMRUList" [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions().specificInstructionsHeader.snSpecInstructionsPk > 0">
                     @for (mruData of workOrderMRUValues(); track mruData) {
                         <option value="{{mruData}}"></option>
                     }
                 </datalist>
-                <span (click)="openWorkOrderFindForm()" [hidden]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <span (click)="openWorkOrderFindForm()" [hidden]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions().specificInstructionsHeader.snSpecInstructionsPk > 0" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
         <div class="row margin-btn-rows">
             <div class="col-md-4 col-sm-4">
                 <div class="equal-margin has-feedback" >
                     <label >{{ lang().ROUTE_CODE}}</label>
-                    <input type="text" id="workInstructionSpecificInstructionRouteCode" maxlength="50" [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" (change)="domain.workInstructions.recordEdited = true" capitalize="true" [(ngModel)]="domain.workInstructions.specificInstructionsHeader.routeCode" class="form-control" name="none" autocomplete="off" (focus)="helpModalListener(lang().ROUTE_CODE, 'Route_Code', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:7')">
-                    <span (click)="openRouteCodeFindForm()" [hidden]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" id="workInstructionSpecificInstructionRouteCode" maxlength="50" [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions().specificInstructionsHeader.snSpecInstructionsPk > 0" (change)="domain.recordEdited.set(true)" capitalize="true" [(ngModel)]="domain.workInstructions().specificInstructionsHeader.routeCode" class="form-control" name="none" autocomplete="off" (focus)="helpModalListener(lang().ROUTE_CODE, 'Route_Code', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:7')">
+                    <span (click)="openRouteCodeFindForm()" [hidden]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions().specificInstructionsHeader.snSpecInstructionsPk > 0" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="col-md-4 col-sm-4">
                 <label >{{ lang().ROUTING_NUMBER}}</label>
-                <input id='workInstructionSpecificInstructions7' type="text" validate-number [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" (change)="domain.workInstructions.recordEdited = true" [(ngModel)]="domain.workInstructions.specificInstructionsHeader.routeNumber" class="form-control" (focus)="helpModalListener(lang().ROUTING_NUMBER, 'Routing_Number', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:8')">
+                <input id='workInstructionSpecificInstructions7' type="text" validate-number [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions().specificInstructionsHeader.snSpecInstructionsPk > 0" (change)="domain.recordEdited.set(true)" [(ngModel)]="domain.workInstructions().specificInstructionsHeader.routeNumber" class="form-control" (focus)="helpModalListener(lang().ROUTING_NUMBER, 'Routing_Number', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:8')">
             </div>
             <div class="col-md-4 col-sm-4  has-feedback">
                 <label>{{lang().PLAN_NUMBER}}</label>
                 <div class="input-group add-on" style="width: 100%;">
-                    <input id='workInstructionSpecificInstructions8' type="text" validate-number class="form-control input" [(ngModel)]="domain.workInstructions.specificInstructionsHeader.planNumber" [disabled]="true" 
+                    <input id='workInstructionSpecificInstructions8' type="text" validate-number class="form-control input" [(ngModel)]="domain.workInstructions().specificInstructionsHeader.planNumber" [disabled]="true" 
                     (focus)="helpModalListener(lang().PLAN_NUMBER, 'PLAN_NUMBER', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:9')"/>
                 </div>
             </div>
@@ -109,7 +109,7 @@
             <div class="col-md-4 col-sm-4  has-feedback">
                 <label>{{lang().PLAN_REVISION}}</label>
                 <div class="input-group add-on" style="width: 100%;">
-                    <input id='workInstructionSpecificInstructions9' type="text" validate-number class="form-control input" [(ngModel)]="domain.workInstructions.specificInstructionsHeader.planRevision" [disabled]="true"
+                    <input id='workInstructionSpecificInstructions9' type="text" validate-number class="form-control input" [(ngModel)]="domain.workInstructions().specificInstructionsHeader.planRevision" [disabled]="true"
                     (focus)="helpModalListener(lang().PLAN_REVISION, 'PLAN_REVISION', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:10')"/>
                 </div>
             </div>

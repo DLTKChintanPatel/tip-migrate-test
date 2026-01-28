@@ -16,7 +16,7 @@
 <div style="height: 900px; width: 100%">
 
     <as-split direction="horizontal">
-        <as-split-area minSize="10" [order]="0">
+        <as-split-area minSize="10" [order]="0" [visible]="firstPaneVisible()">
     <!-- <tip-splitter orientation="horizontal" pagescope="vm" id="workOrderStepSplitter" after-drag="afterSplitterDrag()"> -->
         
         <!-- <tip-pane min-size="0"> -->
@@ -25,37 +25,37 @@
                     <div class="row">
                         <div class="col-sm-12 col-md-4 col-lg-4">
                             <label for="mdRoutingNum">{{lang().CURR_AUDIT_TRAIL_REVISION}}</label>  <!-- TFS-2506375: Re-labeled from "Current Routing Header Revision" to "Current Audit Trail Revision" -->
-                            <input id='workOrderStepRelation1' class="form-control   input-sm" [(ngModel)]="domain.workInstructions.selectedWo.auditTrailRevision" readonly capitalize="true"> 
+                            <input id='workOrderStepRelation1' class="form-control   input-sm" [ngModel]="domain.workInstructions().selectedWo.auditTrailRevision" readonly capitalize="true">
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
                             <label for="mdRoutingNum">{{lang().AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>
-                            <input id='workOrderStepRelation2' type="text" validateNumber class="form-control input-sm" [(ngModel)]="domain.auditTrailRouteRev" [disabled]="domain.screenIsViewOnly" (change)="getRouteCodeData()" min="1" max="{{domain.maxRouteRev}}">
+                            <input id='workOrderStepRelation2' type="text" validateNumber class="form-control input-sm" [(ngModel)]="domain.auditTrailRouteRev" [disabled]="domain.screenIsViewOnly()" (change)="getRouteCodeData()" min="1" max="{{domain.maxRouteRev}}">
                         </div>  
                         <div class="col-sm-12 col-md-4 col-lg-4">
                             <div style="padding-bottom: 10px" class="pull-right">
                                 <button id='workOrderStepRelationButton4' class="btn btn-md btn-primary" [disabled]="isCopyStepsDisabled()" (click)="chooseCopyStepsOption()">{{lang().COPY_STEPS}}</button>
                                 <button id="serialNumberButton" class="btn btn-md btn-sm btn-primary" [disabled]="isDisabledSerialNumber()" (click)="showSerialNumbersModal()"> {{ lang().SERIAL_NUMBERS }}</button>
-                                <button id='workOrderStepRelationButton5' class="btn btn-md btn-primary" [disabled]="!domain.recordEdited == true || domain.active == false || domain.screenIsViewOnly == true || opRecordedEdited() == true" (mousedown)="cancelRequest()">{{lang().CANCEL}}</button>
-                                <button id='workOrderStepRelationButton6' class="btn btn-md btn-primary" [disabled]="!domain.recordEdited == true || domain.active == false || domain.screenIsViewOnly == true || opRecordedEdited() == true" (click)="applyRequest()">{{lang().APPLY}}</button>
-                                <button id='workOrderStepRelationButton7' class="btn" attr.title="{{lang().NEW}}" [disabled]="domain.workInstructions.selectedWo.planApprovalStatus != 'NEW' || opRecordedEdited() == true || domain.active == false || domain.screenIsViewOnly == true || hasChangeEventParent()"
+                                <button id='workOrderStepRelationButton5' class="btn btn-md btn-primary" [disabled]="!domain.recordEdited() == true || domain.active == false || domain.screenIsViewOnly() == true || opRecordedEdited() == true" (mousedown)="cancelRequest()">{{lang().CANCEL}}</button>
+                                <button id='workOrderStepRelationButton6' class="btn btn-md btn-primary" [disabled]="!domain.recordEdited() == true || domain.active == false || domain.screenIsViewOnly() == true || opRecordedEdited() == true" (click)="applyRequest()">{{lang().APPLY}}</button>
+                                <button id='workOrderStepRelationButton7' class="btn" attr.title="{{lang().NEW}}" [disabled]="domain.workInstructions().selectedWo.planApprovalStatus != 'NEW' || opRecordedEdited() == true || domain.active == false || domain.screenIsViewOnly() == true || hasChangeEventParent()"
                                     (click)="addStepRelation()">
                                     <i class="glyphicon glyphicon-plus noMargin"></i>
                                 </button>
                                 <button id='workOrderStepRelationButton8' class="btn" attr.title="{{lang().DELETE}}"
-                                    [disabled]="domain.workInstructions.selectedWo.planApprovalStatus != 'NEW'
-                                    || opRecordedEdited() == true || domain.active == false || domain.screenIsViewOnly == true
-                                    || (domain.workInstructions.selectedOperationStep && (domain.workInstructions.selectedOperationStep.operationStatus == 'C'))
+                                    [disabled]="domain.workInstructions().selectedWo.planApprovalStatus != 'NEW'
+                                    || opRecordedEdited() == true || domain.active == false || domain.screenIsViewOnly() == true
+                                    || (domain.workInstructions().selectedOperationStep && (domain.workInstructions().selectedOperationStep.operationStatus == 'C'))
                                     || hasChangeEventParent()
-                                    || isStepOnHold(domain.workInstructions.selectedOperationStep, true)
-                                    || !canEditOpStep(this, domain.workInstructions.selectedOperationStep)"
+                                    || isStepOnHold(domain.workInstructions().selectedOperationStep, true)
+                                    || !canEditOpStep(this, domain.workInstructions().selectedOperationStep)"
                                     (click)="deleteStepRelation()">
                                     <i class="glyphicon glyphicon-minus noMargin"></i>
                                 </button>
-                                <button id='workOrderStepRelationButton9' class="btn" attr.title="{{lang().SAVE}}" [disabled]="opRecordedEdited() == false || domain.active == false || domain.screenIsViewOnly == true"
+                                <button id='workOrderStepRelationButton9' class="btn" attr.title="{{lang().SAVE}}" [disabled]="opRecordedEdited() == false || domain.active == false || domain.screenIsViewOnly() == true"
                                     (click)="saveStepRelation(null)">
                                     <i class="glyphicon glyphicon-ok noMargin"></i>
                                 </button>
-                                <button id='workOrderStepRelationButton10' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="opRecordedEdited() == false || domain.active == false || domain.screenIsViewOnly == true"
+                                <button id='workOrderStepRelationButton10' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="opRecordedEdited() == false || domain.active == false || domain.screenIsViewOnly() == true"
                                     (click)="rowCancelChanges()">
                                     <i class="glyphicon glyphicon-remove noMargin"></i>
                                 </button>
@@ -86,10 +86,10 @@
                     <div class="row">
                         <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
                             <textarea (change)="updateText()"
-                            [disabled]="domain.active == false || domain.screenIsViewOnly == true
-                            || (domain.workInstructions.selectedOperationStep && (domain.workInstructions.selectedOperationStep.operationStatus == 'C'
-                            || (domain.workInstructions.header.approvalStatus !== 'NEW' && domain.workInstructions.header.planNumber !== 0)))
-                            || !canEditOpStep(this, domain.workInstructions.selectedOperationStep)"
+                            [disabled]="domain.active == false || domain.screenIsViewOnly() == true
+                            || (domain.workInstructions().selectedOperationStep && (domain.workInstructions().selectedOperationStep.operationStatus == 'C'
+                            || (domain.workInstructions().header.approvalStatus !== 'NEW' && domain.workInstructions().header.planNumber !== 0)))
+                            || !canEditOpStep(this, domain.workInstructions().selectedOperationStep)"
                             id="instructionsMemo" class="form-control textarea-smaller" rows="7"
                             [ngModel]="operationNotes()" (ngModelChange)="operationNotes.set($event)" [ngModelOptions]="{updateOn: 'change'}"></textarea>
                         </div>
@@ -109,7 +109,7 @@
         </as-split-area>
         <!-- </tip-pane>
         <tip-pane min-size="10"> -->
-        <as-split-area minSize="10" [order]="2">
+        <as-split-area minSize="10" [order]="2" [visible]="secondPaneVisible()">
             <div class="Header-drawable-wrapper">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="workInstructionSpecificInstructions" role="presentation" routerLinkActive="active" style="max-width:18em">
@@ -291,11 +291,11 @@
                 <div class="row">
                     <div class="col-sm-6">
                         <label for="serialPartNumber" >{{lang().PART_NUMBER}}</label>
-                        <input type="text" class="form-control " style="width: 250px" id="serialPartNumber" [(ngModel)]="domain.workInstructions.selectedWo.partNumber" readonly capitalize="true" name="serialPartNumber" autocomplete="off">
+                        <input type="text" class="form-control " style="width: 250px" id="serialPartNumber" [ngModel]="domain.workInstructions().selectedWo.partNumber" readonly capitalize="true" name="serialPartNumber" autocomplete="off">
                     </div>
                     <div class="col-xs-6">
                         <label for="serialWorkOrder" >{{lang().WORK_ORDER}}</label>
-                        <input type="text" class="form-control " style="width: 250px" id="serialWorkOrder" [(ngModel)]="domain.workInstructions.selectedWo.workOrder" readonly capitalize="true" name="serialWorkOrder" autocomplete="off" (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:18')">
+                        <input type="text" class="form-control " style="width: 250px" id="serialWorkOrder" [ngModel]="domain.workInstructions().selectedWo.workOrder" readonly capitalize="true" name="serialWorkOrder" autocomplete="off" (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:18')">
                     </div>
                 </div>
                 <div class="row" style="padding-top:10px">

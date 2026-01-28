@@ -147,6 +147,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         this.customDataCaptureView.set([]);
         this.specificInstructionAuditTrailSelectedRecord.set({});
         this.htmlElementTemp.set("");
+        const wi = this.domain.workInstructions();
         this.visibleAttachSettings.set({
             "isViewOnly":          !this.canEditOrDeleteSpecificInstruction(),
             "moduleType":          "SN",
@@ -154,8 +155,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
-            "businessUnit":        this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "",
-            "attachmentGrp":       this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0,
+            "businessUnit":        wi.specificInstructionsHeader ? wi.specificInstructionsHeader.businessUnit : "",
+            "attachmentGrp":       wi.specificInstructionsHeader ? wi.specificInstructionsHeader.attachmentGrpViewable : 0,
             "viewingDoc":          false,
             "attachmentGrpList":   null,
             "allowedFileTypes": [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ]
@@ -168,8 +169,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             "maxAttachmentSize":       0,
             "allowProprietary":        false,
             "canShowProprietary":      false,
-            "businessUnit":            this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "",
-            "attachmentGrp":           this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrp : 0,
+            "businessUnit":            wi.specificInstructionsHeader ? wi.specificInstructionsHeader.businessUnit : "",
+            "attachmentGrp":           wi.specificInstructionsHeader ? wi.specificInstructionsHeader.attachmentGrp : 0,
             "viewingDoc":              false,
             "requirePagesForPdfFiles": true,
             "attachmentGrpList":       null
@@ -269,30 +270,32 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     canEditOrDeleteSpecificInstruction() {
-        let record = this.domain.workInstructions.specificInstructionsHeader;
-        let header = this.domain.workInstructions.header;
-        let clonedRecord = this.domain.workInstructions.specificInstructions;
-        return !this.domain.screenIsViewOnly && !this.objectIsEmpty(record) && (record.snSpecInstructionsPk == 0
-        || (this.domain.workInstructions.queryType == 'routing'
+        const wi = this.domain.workInstructions();
+        let record = wi.specificInstructionsHeader;
+        let header = wi.header;
+        let clonedRecord = wi.specificInstructions;
+        return !this.domain.screenIsViewOnly() && !this.objectIsEmpty(record) && (record.snSpecInstructionsPk == 0
+        || (wi.queryType == 'routing'
         && clonedRecord.routeCode == header.routeCode && clonedRecord.routeNumber == header.routingNumber)
-        || (this.domain.workInstructions.queryType == 'workOrder'
+        || (wi.queryType == 'workOrder'
         && (record.workOrder == header.workOrder))
-        && (this.domain.workInstructions.selectedOperationStep && ((this.domain.workInstructions.selectedOperationStep.operationStatus == 'W' || this.domain.workInstructions.selectedOperationStep.operationStatus == 'A') && this.domain.canEditCurrentOperationStep)
-        && (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")))
-        ) && (this.domain.workInstructions.queryType != 'routing' || !this.domain.workInstructions.selectedRouting ||
-        this.domain.workInstructions.selectedRouting.planNumber === 0)
+        && (wi.selectedOperationStep && ((wi.selectedOperationStep.operationStatus == 'W' || wi.selectedOperationStep.operationStatus == 'A') && this.domain.canEditCurrentOperationStep)
+        && (wi.selectedWo && (wi.selectedWo.manufacturingPlanRequired == "F" || wi.selectedWo.planApprovalStatus != "APPROVED")))
+        ) && (wi.queryType != 'routing' || !wi.selectedRouting ||
+        wi.selectedRouting.planNumber === 0)
         && this.isEditableBasedOnHoldStep()
         && this.isEditableBasedOnOpStep()
         && !this.isAuditTrailScreen();
     }
 
     isEditableBasedOnHoldStep () {
-        return this.domain.workInstructions.queryType == 'routing' || (this.domain.workInstructions && !this.isOperationStepOnHold(this.domain.workInstructions.selectedOperationStep));
+        const wi = this.domain.workInstructions();
+        return wi.queryType == 'routing' || (wi && !this.isOperationStepOnHold(wi.selectedOperationStep));
     }
 
     isOperationStepOnHold(operationStep) {
-        let holdStepOrder = lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrder", null);
-        let holdStepOrderSub = lodash.get(this, "domain.workInstructions.selectedWo.holdStepOrderSub", null);
+        let holdStepOrder = lodash.get(this.domain.workInstructions(), "selectedWo.holdStepOrder", null);
+        let holdStepOrderSub = lodash.get(this.domain.workInstructions(), "selectedWo.holdStepOrderSub", null);
         return holdStepOrder != null &&
             holdStepOrderSub != null &&
             operationStep &&
@@ -302,7 +305,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     isEditableBasedOnOpStep() {
-        return !this.domain.alwEditRouteInspStepOnly || this.domain.allowedOpMethods.includes(lodash.get(this.domain, "workInstructions.selectedOperationStep.launchExternalType", ""));
+        return !this.domain.alwEditRouteInspStepOnly() || this.domain.allowedOpMethods.includes(lodash.get(this.domain.workInstructions(), "selectedOperationStep.launchExternalType", ""));
     }
 
     loadSpecificInstructionData() {
@@ -380,21 +383,25 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     editRecord() {
-        this.domain.workInstructions.recordEdited = true;
-        this.domain.workInstructions.textEdited = true;
+        this.domain.workInstructions.update(wi => {
+            wi.recordEdited = true;
+            wi.textEdited = true;
+            return wi;
+        });
     }
 
     async setSpecificInstructionData() {
         await this.checkIfTinyMceLoaded();
-        this.visibleAttachSettings.update(settings => ({ ...settings, businessUnit: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "" }));
-        this.specificAttachSettings.update(settings => ({ ...settings, businessUnit: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.businessUnit : "" }));
+        const wi = this.domain.workInstructions();
+        this.visibleAttachSettings.update(settings => ({ ...settings, businessUnit: wi.specificInstructionsHeader ? wi.specificInstructionsHeader.businessUnit : "" }));
+        this.specificAttachSettings.update(settings => ({ ...settings, businessUnit: wi.specificInstructionsHeader ? wi.specificInstructionsHeader.businessUnit : "" }));
 
         this.setAttachmentGrps();
         this.htmlElementTemp.set("");
-        this.partitionedHtmlStringsAndSpanIds.set(divideHtmlStringIntoSegmentsBySpan(this.domain.workInstructions.specificInstructionsHeaderText));
+        this.partitionedHtmlStringsAndSpanIds.set(divideHtmlStringIntoSegmentsBySpan(wi.specificInstructionsHeaderText));
         //set custom data
-        if ((this.domain.workInstructions.specificInstructionsHeaderText && this.domain.workInstructions.specificInstructionsHeaderText != null) || this.domain.workInstructions.recordEdited) {
-            if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0) {
+        if ((wi.specificInstructionsHeaderText && wi.specificInstructionsHeaderText != null) || wi.recordEdited) {
+            if (wi.specificInstructionsHeader.snSpecInstructionsPk != 0) {
                 await this.loadElements();
                 let self = this;
                 setTimeout(() => {
@@ -405,7 +412,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                         this.tinyMceEditor().editor.getBody().setAttribute('contenteditable', 'true');
                         this.tinyMceEditor().editor.nodeChanged();
                     }
-                    this.domain.workInstructions.recordEdited = false;
+                    this.domain.recordEdited.set(false);
                 }, 500);
             } else {
                 setTimeout(() => {
@@ -424,16 +431,17 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     checkEditOrDeleteSpecificInstruction(self) {
-        let record = self.domain.workInstructions.specificInstructionsHeader;
-        let header = self.domain.workInstructions.header;
-        let clonedRecord = self.domain.workInstructions.specificInstructions;
-        return !self.domain.screenIsViewOnly && !self.objectIsEmpty(record) && (record.snSpecInstructionsPk == 0
-        || (self.domain.workInstructions.queryType == 'routing'
+        const wi = self.domain.workInstructions();
+        let record = wi.specificInstructionsHeader;
+        let header = wi.header;
+        let clonedRecord = wi.specificInstructions;
+        return !self.domain.screenIsViewOnly() && !self.objectIsEmpty(record) && (record.snSpecInstructionsPk == 0
+        || (wi.queryType == 'routing'
         && clonedRecord.routeCode == header.routeCode && clonedRecord.routeNumber == header.routingNumber)
-        || (self.domain.workInstructions.queryType == 'workOrder'
+        || (wi.queryType == 'workOrder'
         && (record.workOrder == header.workOrder))
-        && (self.domain.workInstructions.selectedOperationStep && (self.domain.workInstructions.selectedOperationStep.operationStatus == 'W' && self.domain.canEditCurrentOperationStep)
-        && (self.domain.workInstructions.selectedWo && (self.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || self.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")))
+        && (wi.selectedOperationStep && (wi.selectedOperationStep.operationStatus == 'W' && self.domain.canEditCurrentOperationStep)
+        && (wi.selectedWo && (wi.selectedWo.manufacturingPlanRequired == "F" || wi.selectedWo.planApprovalStatus != "APPROVED")))
         ) && self.isEditableBasedOnHoldStep()
         && self.isEditableBasedOnOpStep();
     }
@@ -484,14 +492,14 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         let attributes = customDataCaptureView.attributes;
         for (let i = 0; i < attributes.length; i++) {
             let operationTimeLapseObj: any = {
-                "gOperationPk":              this.domain.workInstructions.selectedOperationStep.goperationPk,
+                "gOperationPk":              this.domain.workInstructions().selectedOperationStep.goperationPk,
                 "gUiElementPk":              customDataCaptureView.guiElementsPk,
                 "dataSegmentPk":             attributes[i].guiElementsPk,
                 "operationCodeCollectionPk": attributes[i].operationCodeCollectionPk,
                 "stepOrder":                 attributes[i].stepOrder,
                 "subStepOrder":              attributes[i].subStepOrder,
                 "opCodeRevision":            this.customRecordRev,
-                "modulePk":                  this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk
+                "modulePk":                  this.domain.workInstructions().specificInstructionsHeader.snSpecInstructionsPk
             };
             operationTimeLapseDataList.push(operationTimeLapseObj);
         }
@@ -501,9 +509,10 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     async loadElements () {
         this.originalTimeLapseEvents.set([]);
         this.customRecordRev.set(null);
+        const wi = this.domain.workInstructions();
         let params = {
-            "moduleFk":   this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk,
-            "moduleRev":  this.domain.workInstructions.specificInstructionsHeader.specInstRev,
+            "moduleFk":   wi.specificInstructionsHeader.snSpecInstructionsPk,
+            "moduleRev":  wi.specificInstructionsHeader.specInstRev,
             "moduleName": "SNS",
             "screenName": "specificInstructions"
         };
@@ -598,9 +607,13 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     cancelDataModified(isAuditTrail) {
-        if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0 && !isAuditTrail) {
-            this.domain.workInstructions.recordEdited = false;
-            this.domain.workInstructions.textEdited = false;
+        const wi = this.domain.workInstructions();
+        if (wi.specificInstructionsHeader.snSpecInstructionsPk != 0 && !isAuditTrail) {
+            this.domain.workInstructions.update(w => {
+                w.recordEdited = false;
+                w.textEdited = false;
+                return w;
+            });
         }
     }
 
@@ -698,11 +711,12 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     getOperationCodes() {
+        const wi = this.domain.workInstructions();
         let params = {
             "businessUnit":  this.userData.businessUnit,
-            "operationCode": this.domain.workInstructions.specificInstructionsHeader.operationCode,
-            "planNumber":    this.domain.workInstructions.specificInstructionsHeader.planNumber,
-            "planRevision":  this.domain.workInstructions.specificInstructionsHeader.planRevision
+            "operationCode": wi.specificInstructionsHeader.operationCode,
+            "planNumber":    wi.specificInstructionsHeader.planNumber,
+            "planRevision":  wi.specificInstructionsHeader.planRevision
         };
 
         return firstValueFrom(this.angularDataService.getSpecInstOperationInfo(params).pipe(map(response => response.body))).then(data => {
@@ -750,7 +764,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 segment.stepOrder = null;
                 segment.subStepOrder = null;
                 segment.operationCodeEvaluated = null;
-                segment.operationCodeCollectionPk = i > 0 ? this.domain.workInstructions.selectedOperationStep.goperationPk : null;
+                segment.operationCodeCollectionPk = i > 0 ? this.domain.workInstructions().selectedOperationStep.goperationPk : null;
                 segment.attributes = typeof segment.attributes == 'string' ? JSON.parse(segment.attributes) : segment.attributes;
                 dataSegments.push(segment);
             }
@@ -760,12 +774,12 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             const data = await this.getOperationCodes();
             this.operationCodeCollections.set(data);
             if (this.currentInstOperation()) {
-                this.domain.workInstructions.selectedOperationStep.goperationPk = this.currentInstOperation().goperationPk;
+                this.domain.workInstructions().selectedOperationStep.goperationPk = this.currentInstOperation().goperationPk;
             }
 
             if (dataSegments.length > 1) {
                 //TWJ-5248: Last time lapse row should have the current operation code
-                dataSegments[dataSegments.length - 1].operationCodeCollectionPk = this.domain.workInstructions.selectedOperationStep.goperationPk;
+                dataSegments[dataSegments.length - 1].operationCodeCollectionPk = this.domain.workInstructions().selectedOperationStep.goperationPk;
             }
 
             timeLapseEvent.attributes = dataSegments;
@@ -777,14 +791,14 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 this.isDataModified.set(true);
                 //this.customDataCaptureView.push( timeLapseEvent );
             } else {
-                const data = await this.getOperationTimeLapseData(this.domain.workInstructions.selectedOperationStep.goperationPk, timeLapseEvent.guiElementsPk,
-                this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk);//.then(data=>{
+                const data = await this.getOperationTimeLapseData(this.domain.workInstructions().selectedOperationStep.goperationPk, timeLapseEvent.guiElementsPk,
+                this.domain.workInstructions().specificInstructionsHeader.snSpecInstructionsPk);//.then(data=>{
                 let attributes = timeLapseEvent.attributes;
 
                 data.sort((a, b) => a.operationTimeLapseDataPk > b.operationTimeLapseDataPk ? -1 : 1);
 
                 for (let i = 0; i < attributes.length; i++) {
-                    let segment = data.find(x => x.dataSegmentPk === attributes[i].guiElementsPk && (this.isNullOrEmpty(x.modulePk) || x.modulePk == this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk));
+                    let segment = data.find(x => x.dataSegmentPk === attributes[i].guiElementsPk && (this.isNullOrEmpty(x.modulePk) || x.modulePk == this.domain.workInstructions().specificInstructionsHeader.snSpecInstructionsPk));
                     if (segment) {
                         attributes[i].stepOrder = segment.stepOrder;
                         attributes[i].subStepOrder = segment.subStepOrder;
@@ -808,12 +822,13 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     getOperationTimeLapseData(gOperationPk, gUiElementPk, specInstPk) {
+        const wi = this.domain.workInstructions();
         let params = {
             "gOperationPk": gOperationPk,
             "gUiElementPk": gUiElementPk,
             "modulePk":     specInstPk,
-            "planNumber":   this.domain.workInstructions.specificInstructionsHeader.planNumber,
-            "planRevision": this.domain.workInstructions.specificInstructionsHeader.planRevision,
+            "planNumber":   wi.specificInstructionsHeader.planNumber,
+            "planRevision": wi.specificInstructionsHeader.planRevision,
             "businessUnit": this.userData.businessUnit
         };
 
@@ -1073,8 +1088,11 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 customElements = captureView.filter(element => element.elementId == elementToView.elementId);
             }
             addSingleCustomElementToEditor(customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "workInstructions", this.tinyMceEditor().editor);
-            this.domain.workInstructions.recordEdited = true;
-            this.domain.workInstructions.textEdited = true;
+            this.domain.recordEdited.set(true);
+            this.domain.workInstructions.update(wi => {
+                wi.textEdited = true;
+                return wi;
+            });
         } else {
             this.warningMessage = this.lang().DUPLICATE_CUSTOM_ELEMENT_ADDED;
             showModal( '#generalWorkInstructionDataWarningModal' );
@@ -1084,10 +1102,11 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     saveUpdateElementsRelation() {
         let operationTimeLapseDataList = [];
         let elementSpecs = this.updateRecordsToElementsRelation();
+        const wi = this.domain.workInstructions();
         let params = {
             "enableDataCapture": true,
-            "moduleFk":          this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk,
-            "moduleRev":         this.domain.workInstructions.specificInstructionsHeader.specInstRev,
+            "moduleFk":          wi.specificInstructionsHeader.snSpecInstructionsPk,
+            "moduleRev":         wi.specificInstructionsHeader.specInstRev,
             "moduleName":        "SNS",
             "loginId":           this.userData.loginId,
             "elementSpecData":   elementSpecs,
@@ -1113,7 +1132,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     this.saveTimeLapseEventChanges(operationTimeLapseDataList).then( timLapseData => {
                         this.domain.saveDataDisable = true;
                         if (data.operationUpdated) {
-                            this.updateOperationRevisionForTemplates(this.domain.workInstructions.selectedOperationStep);
+                            this.updateOperationRevisionForTemplates(this.domain.workInstructions().selectedOperationStep);
                             // let formParams = {
                             //     "operationRecord": this.operationRecord
                             // };
@@ -1123,7 +1142,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     });
                 } else {
                     if (data.operationUpdated) {
-                        this.updateOperationRevisionForTemplates(this.domain.workInstructions.selectedOperationStep);
+                        this.updateOperationRevisionForTemplates(this.domain.workInstructions().selectedOperationStep);
                     }
                 }
             }
@@ -1184,8 +1203,11 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 this.specificAttachSettings.update(s => ({ ...s, attachmentGrpList: [...(s.attachmentGrpList || []), group] }));
             }
         }
-        this.domain.workInstructions.specificInstructionsHeader.attachmentGrp = group;
-        this.domain.workInstructions.recordEdited = true;
+        this.domain.workInstructions.update(wi => {
+            wi.specificInstructionsHeader.attachmentGrp = group;
+            wi.recordEdited = true;
+            return wi;
+        });
     }
 
     saveVisibleAttachments(group) {
@@ -1197,12 +1219,16 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             }
             this.visibleAttachSettings.set(settings);
         }
-        this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable = group;
-        this.domain.workInstructions.recordEdited = true;
+        this.domain.workInstructions.update(wi => {
+            wi.specificInstructionsHeader.attachmentGrpViewable = group;
+            wi.recordEdited = true;
+            return wi;
+        });
     }
 
     openAuditTrailModal () {
-        if (this.domain.workInstructions.specificInstructions.specInstSn && this.domain.workInstructions.specificInstructions.specInstSn > 0 ) {
+        const wi = this.domain.workInstructions();
+        if (wi.specificInstructions.specInstSn && wi.specificInstructions.specInstSn > 0 ) {
             let self = this;
             this.specificInstructionAuditTrailListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_CONTAINER;
             this.specificInstructionAuditTrailListGenericName = GRID_CONTAINERS_GENERIC_NAMES.SPECIFIC_INSTRUCTION_AUDIT_TRAIL_GENERIC_NAME;
@@ -1221,8 +1247,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
             showModal( "#specificInstructionAuditTrailWarningModal" );
             let params = {
-                "businessUnit":       this.domain.workInstructions.specificInstructions.businessUnit,
-                "specInstSn":         this.domain.workInstructions.specificInstructions.specInstSn,
+                "businessUnit":       wi.specificInstructions.businessUnit,
+                "specInstSn":         wi.specificInstructions.specInstSn,
                 "includeAllRevision": true
             };
             this.angularDataService.getSpecificInstructionQueryResult( params ).pipe(map(response => response.body)).subscribe( data =>{
@@ -2095,13 +2121,13 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     setAttachmentGrps() {
-        if (this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk == 0 &&
-            this.domain.workInstructions.specificInstructionList && this.domain.workInstructions.specificInstructionList.length > 0) {
-            this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable = 0;
-            this.domain.workInstructions.specificInstructionsHeader.attachmentGrp = 0;
-            const visibleGrpList = this.domain.workInstructions.specificInstructionList.flatMap(inst =>
+        if (this.domain.workInstructions().specificInstructionsHeader.snSpecInstructionsPk == 0 &&
+            this.domain.workInstructions().specificInstructionList && this.domain.workInstructions().specificInstructionList.length > 0) {
+            this.domain.workInstructions().specificInstructionsHeader.attachmentGrpViewable = 0;
+            this.domain.workInstructions().specificInstructionsHeader.attachmentGrp = 0;
+            const visibleGrpList = this.domain.workInstructions().specificInstructionList.flatMap(inst =>
                 inst.attachmentGrpViewable ? inst.attachmentGrpViewable : []);
-            const specificGrpList = this.domain.workInstructions.specificInstructionList.flatMap(inst =>
+            const specificGrpList = this.domain.workInstructions().specificInstructionList.flatMap(inst =>
                 inst.attachmentGrp ? inst.attachmentGrp : []);
             this.visibleAttachSettings.update(settings => ({ ...settings, attachmentGrpList: visibleGrpList }));
             this.specificAttachSettings.update(settings => ({ ...settings, attachmentGrpList: specificGrpList }));
@@ -2114,8 +2140,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             this.specificAttachSettings.update(settings => ({ ...settings, attachmentGrpList: null }));
         }
 
-        this.visibleAttachSettings.update(settings => ({ ...settings, attachmentGrp: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable : 0 }));
-        this.specificAttachSettings.update(settings => ({ ...settings, attachmentGrp: this.domain.workInstructions.specificInstructionsHeader ? this.domain.workInstructions.specificInstructionsHeader.attachmentGrp : 0 }));
+        this.visibleAttachSettings.update(settings => ({ ...settings, attachmentGrp: this.domain.workInstructions().specificInstructionsHeader ? this.domain.workInstructions().specificInstructionsHeader.attachmentGrpViewable : 0 }));
+        this.specificAttachSettings.update(settings => ({ ...settings, attachmentGrp: this.domain.workInstructions().specificInstructionsHeader ? this.domain.workInstructions().specificInstructionsHeader.attachmentGrp : 0 }));
     }
 
     updateDmWhereUsedList(): void {
@@ -2126,10 +2152,10 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         this.visibleAttachSettings.set({
             ...visibleSettings,
             prevAttachGrp: visibleSettings.attachmentGrp,
-            attachmentGrp: this.domain.workInstructions.specificInstructionsHeader?.attachmentGrpViewable,
-            planNumber: this.domain.workInstructions.specificInstructionsHeader?.planNumber,
-            planRevision: this.domain.workInstructions.specificInstructionsHeader?.planRevision,
-            operationCode: this.domain.workInstructions.specificInstructionsHeader?.operationCode
+            attachmentGrp: this.domain.workInstructions().specificInstructionsHeader?.attachmentGrpViewable,
+            planNumber: this.domain.workInstructions().specificInstructionsHeader?.planNumber,
+            planRevision: this.domain.workInstructions().specificInstructionsHeader?.planRevision,
+            operationCode: this.domain.workInstructions().specificInstructionsHeader?.operationCode
         });
 
         // Update specific attachment settings
@@ -2137,12 +2163,12 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         this.specificAttachSettings.set({
             ...specificSettings,
             prevAttachGrp: specificSettings.attachmentGrp,
-            attachmentGrp: this.domain.workInstructions.specificInstructionsHeader?.attachmentGrp,
-            planNumber: this.domain.workInstructions.specificInstructionsHeader?.planNumber,
-            planRevision: this.domain.workInstructions.specificInstructionsHeader?.planRevision,
-            operationCode: this.domain.workInstructions.specificInstructionsHeader?.operationCode,
-            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.workInstructions.specificInstructionsHeader?.partNumber,
-                null, "Instruction", this.domain.workInstructions.specificInstructions.specInstSn)
+            attachmentGrp: this.domain.workInstructions().specificInstructionsHeader?.attachmentGrp,
+            planNumber: this.domain.workInstructions().specificInstructionsHeader?.planNumber,
+            planRevision: this.domain.workInstructions().specificInstructionsHeader?.planRevision,
+            operationCode: this.domain.workInstructions().specificInstructionsHeader?.operationCode,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.workInstructions().specificInstructionsHeader?.partNumber,
+                null, "Instruction", this.domain.workInstructions().specificInstructions.specInstSn)
         });
 
         // Use new method with settings directly (avoids timing issues)
