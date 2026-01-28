@@ -9,6 +9,8 @@ import { OperationFindFormComponent } from "src/sm_client/app/components/common/
 import { workInstructionSpecificInstructionsService } from "./workInstructionSpecificInstructions.service";
 import { WorkInstructionDomain } from "../workInstruction.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { workInstructionService } from "../workInstruction.service";
+import { NotificationService } from "../../../common/notification/notification.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { getFirstTinyMCEEditorHtmlElement, removeSpanElementIfRedundant, shouldRemoveSpanElementIfRedundant, showModal } from "../../../utils/htmlComponentUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -70,8 +72,8 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         this.routeCodeFindForm.componentSetter(element);
     }
 
-    constructor(public workInstructionSpecificinstructionsService: workInstructionSpecificInstructionsService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, private elementRef: ElementRef, protected router: Router) {
-        super( 'workInstructionSpecificinstructions', domain, tipSharedService, router);
+    constructor(public workInstructionSpecificinstructionsService: workInstructionSpecificInstructionsService, public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, private elementRef: ElementRef, public notificationService: NotificationService, protected router: Router) {
+        super( 'workInstructionSpecificinstructions', domain, tipSharedService, workInstructionService, notificationService, router);
     }
 
     ngOnInit(): void {

@@ -7,6 +7,7 @@ import {SpecificCriteriaDomain} from './specificCriteria.domain';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { SpecificCriteriaService } from './specificCriteria.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
+import { WorkInstructionDomain } from '../../workInstruction/workInstruction.domain';
 import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component';
 import * as lodash from 'lodash';
 import { SpecificCriteriaCommonController } from './specificCriteriaCommon.controller';
@@ -695,5 +696,23 @@ export class SpecificCriteria extends SpecificCriteriaCommonController implement
 					});
                 }
             });
+    }
+
+    getWorkInstructionLockedByOther(): boolean | undefined {
+        if (!this.domain.fromWorkInstruction) {
+            return undefined;
+        }
+
+        // Try to access WorkInstructionDomain directly through the injector
+        try {
+            const workInstructionDomain = this.tipSharedService.injector?.get(WorkInstructionDomain);
+            if (workInstructionDomain && workInstructionDomain.wiLockState.lockedByOther !== undefined) {
+                return workInstructionDomain.wiLockState.lockedByOther;
+            }
+        } catch (e) {
+            // WorkInstructionDomain not accessible
+        }
+
+        return undefined;
     }
 }// Missing CommonModule export

@@ -276,6 +276,17 @@ export class GenericApprovalComponent extends BaseComponentController implements
         return this.viewOnly || objectIsEmpty(this.parentObject) || this.planApprovalStatus == "APPROVED";
     }
 
+    hasUnsavedChanges(): boolean {
+        if (this.screenName === "workInstruction" && this.parentVm?.domain) {
+            // For Module 5 (Approval), only check if record is locked by another user
+            // Same user should be able to use approval buttons even with unsaved changes
+            if (this.parentVm.domain.wiLockState.lockedByOther === true) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     loadGAApprovalsGrid (): void {
         let param: GPlanApprListRequestDTO = {
             "planItem":     this.planItem,
@@ -377,28 +388,44 @@ export class GenericApprovalComponent extends BaseComponentController implements
             if (this.hasPlanRevisionOrApprovalStatusChanged()) {
                 return;
             }
-            this.lockGenericRecord();
-            let params: UpdateReadyForApprovalStatusRequestDTO = {
-                "specInstSn":            this.specInstSn,
-                "planItem":              this.planItem,
-                "planNumber":            this.planNumber,
-                "planRevision":          this.planRevision,
-                "businessUnit":          this.businessUnit,
-                "itemValue":             this.itemValue,
-                "gPlanningApprovalType": this.planApprovalType,
-                "screenName":            this.screenName
-            };
-            this.dateCompleted = null;
-            this.whoCompleted = null;
-            this.gaApprovalsService.readyForApproval(params).subscribe(data => {
-                this.unlockGenericRecord();
-                if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else {
-                    this.reload(data);
-                }
-            });
+
+            // For Work Instructions, lock is handled asynchronously
+            if (this.parentVm?.domain?.wiLockModuleCode == MODULE_NAME.WO && this.parentVm.lockWorkInstruction) {
+                this.parentVm.lockWorkInstruction(this.parentObject.workOrder).then(() => {
+                    this.executeReadyForApproval();
+                });
+            } else {
+                this.lockGenericRecord();
+                this.executeReadyForApproval();
+            }
         }
+    }
+
+    private executeReadyForApproval(): void {
+        let params: UpdateReadyForApprovalStatusRequestDTO = {
+            "specInstSn":            this.specInstSn,
+            "planItem":              this.planItem,
+            "planNumber":            this.planNumber,
+            "planRevision":          this.planRevision,
+            "businessUnit":          this.businessUnit,
+            "itemValue":             this.itemValue,
+            "gPlanningApprovalType": this.planApprovalType,
+            "screenName":            this.screenName
+        };
+        this.dateCompleted = null;
+        this.whoCompleted = null;
+        this.gaApprovalsService.readyForApproval(params).subscribe(data => {
+            this.unlockGenericRecord();
+            if (data.message) {
+                this.showWarningMessage(data.message);
+            } else {
+                // Send notification after successful approval for Work Instructions
+                if (this.screenName === "workInstruction" && this.parentVm) {
+                    this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions.selectedWo?.workOrder, this.parentVm.domain.wiLockModuleCode);
+                }
+                this.reload(data);
+            }
+        });
     }
 
     lockGenericRecord () {
@@ -408,6 +435,11 @@ export class GenericApprovalComponent extends BaseComponentController implements
             this.lockRecord(this.parentObject.goperationPk, this.parentVm.domain);
         } else if (this.parentVm?.mfgRoutingDomain?.recordLockModuleCode == MODULE_NAME.RO) {
             this.lockRecord(this.parentObject.grouteCodePk, this.parentVm.mfgRoutingDomain);
+        } else if (this.parentVm?.domain?.wiLockModuleCode == MODULE_NAME.WO) {
+            // Work Instructions use a different locking system with lockWorkInstruction
+            if (this.parentVm.lockWorkInstruction) {
+                this.parentVm.lockWorkInstruction(this.parentObject.workOrder);
+            }
         }
     }
 
@@ -429,6 +461,11 @@ export class GenericApprovalComponent extends BaseComponentController implements
             this.unlockRecord(this.parentObject.goperationPk, this.parentVm.domain);
         } else if (this.parentVm?.mfgRoutingDomain?.recordLockModuleCode == MODULE_NAME.RO) {
             this.unlockRecord(this.parentObject.grouteCodePk, this.parentVm.mfgRoutingDomain);
+        } else if (this.parentVm?.domain?.wiLockModuleCode == MODULE_NAME.WO) {
+            // Work Instructions use unlockAndResetState instead of unlockRecord
+            if (this.parentVm.unlockAndResetState) {
+                this.parentVm.unlockAndResetState(this.parentObject.workOrder);
+            }
         }
     }
 
@@ -439,38 +476,54 @@ export class GenericApprovalComponent extends BaseComponentController implements
                 if (this.hasPlanRevisionOrApprovalStatusChanged()) {
                     return;
                 }
-                this.lockGenericRecord();
-                let params: CancelPlanApprovalRequestDTO = {
-                    "planItem":                  this.planItem,
-                    "itemValue":                 this.itemValue,
-                    "specInstSn":                this.specInstSn,
-                    "planNumber":                this.planNumber,
-                    "businessUnit":              this.businessUnit,
-                    "planRevision":              this.planRevision,
-                    "gPlanningApprovalType":     this.planningApprovalType,
-                    "revisionForCancelApproval": this.stateName.includes("workinstruction") ? this.revision : null,
-                };
-                this.gaApprovalsService.cancelApproval(params).subscribe(data => {
-                    if (data.message) {
-                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        if (this.planItem == 'WORK ORDER') {
-                            let params1: WorkOrderRequestDTO = {
-                                "workOrder":    this.itemValue,
-                                "businessUnit": this.businessUnit
-                            };
-                            this.gaApprovalsService.getWorkOrder(params1).subscribe(data1 => {
-                                if (data.message) {
-                                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                                } else {
-                                    this.reload(data1.workOrder);
-                                }
-                            });
-                        }
-                    }
-                    this.unlockGenericRecord();
-                });
+
+                // For Work Instructions, lock is handled asynchronously
+                if (this.parentVm?.domain?.wiLockModuleCode == MODULE_NAME.WO && this.parentVm.lockWorkInstruction) {
+                    this.parentVm.lockWorkInstruction(this.parentObject.workOrder).then(() => {
+                        this.executeCancelApproval();
+                    });
+                } else {
+                    this.lockGenericRecord();
+                    this.executeCancelApproval();
+                }
             }
+        });
+    }
+
+    private executeCancelApproval(): void {
+        let params: CancelPlanApprovalRequestDTO = {
+            "planItem":                  this.planItem,
+            "itemValue":                 this.itemValue,
+            "specInstSn":                this.specInstSn,
+            "planNumber":                this.planNumber,
+            "businessUnit":              this.businessUnit,
+            "planRevision":              this.planRevision,
+            "gPlanningApprovalType":     this.planningApprovalType,
+            "revisionForCancelApproval": this.stateName.includes("workinstruction") ? this.revision : null,
+        };
+        this.gaApprovalsService.cancelApproval(params).subscribe(data => {
+            if (data.message) {
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if (this.planItem == 'WORK ORDER') {
+                    let params1: WorkOrderRequestDTO = {
+                        "workOrder":    this.itemValue,
+                        "businessUnit": this.businessUnit
+                    };
+                    this.gaApprovalsService.getWorkOrder(params1).subscribe(data1 => {
+                        if (data.message) {
+                            this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            // Send notification after successful cancel approval for Work Instructions
+                            if (this.screenName === "workInstruction" && this.parentVm) {
+                                this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions.selectedWo?.workOrder, this.parentVm.domain.wiLockModuleCode);
+                            }
+                            this.reload(data1.workOrder);
+                        }
+                    });
+                }
+            }
+            this.unlockGenericRecord();
         });
     }
 
@@ -504,10 +557,20 @@ export class GenericApprovalComponent extends BaseComponentController implements
             return;
         }
         this.addApprovalGrp = true;
-        this.lockGenericRecord();
-        this.reassigneeFindForm.loadComponent().then(element => {
-            element.showPersonApprovalFindForm();
-        })
+
+        // For Work Instructions, lock is handled asynchronously
+        if (this.parentVm?.domain?.wiLockModuleCode == MODULE_NAME.WO && this.parentVm.lockWorkInstruction) {
+            this.parentVm.lockWorkInstruction(this.parentObject.workOrder).then(() => {
+                this.reassigneeFindForm.loadComponent().then(element => {
+                    element.showPersonApprovalFindForm();
+                });
+            });
+        } else {
+            this.lockGenericRecord();
+            this.reassigneeFindForm.loadComponent().then(element => {
+                element.showPersonApprovalFindForm();
+            });
+        }
     }
 
     createCAApprovalGroup(newWhoResp: string): void {
@@ -535,6 +598,10 @@ export class GenericApprovalComponent extends BaseComponentController implements
             if (message) {
                 this.showWarningMessage(message);
             } else {
+                // Send notification after successful add requirement for Work Instructions
+                if (this.screenName === "workInstruction" && this.parentVm) {
+                    this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions.selectedWo?.workOrder, this.parentVm.domain.wiLockModuleCode);
+                }
                 this.loadGAApprovalsGrid();
             }
             this.unlockGenericRecord();
@@ -626,7 +693,19 @@ export class GenericApprovalComponent extends BaseComponentController implements
         if (this.hasPlanRevisionOrApprovalStatusChanged()) {
             return;
         }
-        this.lockGenericRecord();
+
+        // For Work Instructions, lock is handled asynchronously
+        if (this.parentVm?.domain?.wiLockModuleCode == MODULE_NAME.WO && this.parentVm.lockWorkInstruction) {
+            this.parentVm.lockWorkInstruction(this.parentObject.workOrder).then(() => {
+                this.executeValidateApproval(status);
+            });
+        } else {
+            this.lockGenericRecord();
+            this.executeValidateApproval(status);
+        }
+    }
+
+    private executeValidateApproval(status: string): void {
         let params: ValidateApprovedGrpRequestDTO = {
             "loginid":            this.userData.loginId,
             "businessUnit":       this.userData.businessUnit,
@@ -695,7 +774,26 @@ export class GenericApprovalComponent extends BaseComponentController implements
         if (this.hasPlanRevisionOrApprovalStatusChanged()) {
             return;
         }
-        this.lockGenericRecord();
+
+        // For Work Instructions, lock is handled asynchronously (only if not already locked from validateApproval)
+        if (this.parentVm?.domain?.wiLockModuleCode == MODULE_NAME.WO &&
+            this.parentVm.lockWorkInstruction &&
+            !this.parentVm.domain.wiLockState.lockedWorkOrder) {
+            this.parentVm.lockWorkInstruction(this.parentObject.workOrder).then(() => {
+                this.executeMarkApprovalAsConfirmation(status, message);
+            });
+        } else if (!this.parentVm?.domain?.wiLockState?.lockedWorkOrder) {
+            this.lockGenericRecord();
+            this.executeMarkApprovalAsConfirmation(status, message);
+        } else {
+            // Lock already acquired from validateApproval
+            this.executeMarkApprovalAsConfirmation(status, message);
+        }
+
+        this.validationFinish = false;
+    }
+
+    private executeMarkApprovalAsConfirmation(status: string, message: string): void {
         message = message.replace("%1%", this.selectedRowData.approvedBy);
         this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
@@ -705,8 +803,6 @@ export class GenericApprovalComponent extends BaseComponentController implements
                     this.unlockGenericRecord();
                 }
             });
-
-        this.validationFinish = false;
     }
 
     continueMarkApprovalAs(status: string): void {
@@ -736,6 +832,10 @@ export class GenericApprovalComponent extends BaseComponentController implements
                         if (approved) {
                             this.notifyParentToUpdateData(data);
                         }
+                    }
+                    // Send notification after successful mark approval for Work Instructions
+                    if (this.screenName === "workInstruction" && this.parentVm) {
+                        this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions.selectedWo?.workOrder, this.parentVm.domain.wiLockModuleCode);
                     }
                     this.loadGAApprovalsGrid();
                 }
@@ -832,9 +932,18 @@ export class GenericApprovalComponent extends BaseComponentController implements
         if (this.hasPlanRevisionOrApprovalStatusChanged()) {
             return;
         }
-        this.lockGenericRecord();
-        showModal( '#approvalCommentsModel');
-        this.previousMemoAttachement = this.parentObject.attachGrpAppr;
+
+        // For Work Instructions, lock is handled asynchronously
+        if (this.parentVm?.domain?.wiLockModuleCode == MODULE_NAME.WO && this.parentVm.lockWorkInstruction) {
+            this.parentVm.lockWorkInstruction(this.parentObject.workOrder).then(() => {
+                showModal( '#approvalCommentsModel');
+                this.previousMemoAttachement = this.parentObject.attachGrpAppr;
+            });
+        } else {
+            this.lockGenericRecord();
+            showModal( '#approvalCommentsModel');
+            this.previousMemoAttachement = this.parentObject.attachGrpAppr;
+        }
     }
 
     saveComments (): void {
@@ -864,6 +973,10 @@ export class GenericApprovalComponent extends BaseComponentController implements
                                 "snSpecInstructionsResponse": data.snSpecInstructions
                             };
                             this.notifyParentToUpdateData(refreshData);
+                            // Send notification after successful save comments for Work Instructions
+                            if (this.screenName === "workInstruction" && this.parentVm) {
+                                this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions.selectedWo?.workOrder, this.parentVm.domain.wiLockModuleCode);
+                            }
                             this.unlockGenericRecord();
                             this.updateDmWhereUsedList();
                         }, 0);
