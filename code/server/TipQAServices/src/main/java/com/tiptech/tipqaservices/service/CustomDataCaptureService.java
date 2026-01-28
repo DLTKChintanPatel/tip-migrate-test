@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
+import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.UiLayoutDAO;
@@ -93,6 +94,7 @@ import com.tiptech.tipqadatamodel.dto.OperationStepBatchDTO;
 import com.tiptech.tipqadatamodel.dto.RiCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.TcGetLowerRequestDTO;
 import com.tiptech.tipqadatamodel.interfaces.CustomData;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -260,6 +262,9 @@ public class CustomDataCaptureService {
 
     @Autowired
     private QueryService queryService;
+
+    @Autowired
+    private SnSetupDAO snSetUpDAO;
 
     @Autowired
     private SnSpecInstDAO snSpecInstDAO;
@@ -861,6 +866,7 @@ public class CustomDataCaptureService {
 
                         // Automatically create specific instructions for each data segment added
                         // This allows data segments to appear in the Specific Instructions tab
+                        SnSetupDTO snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
                         for(ElementSpecificDataDTO specData : request.getElementSpecData()) {
                             try {
                                 // Get the element details
@@ -871,8 +877,8 @@ public class CustomDataCaptureService {
                                     specInstruction.setSpecInstSn(0L); // 0 indicates new record
                                     specInstruction.setOperationCode(operation.getOperationCode());
                                     specInstruction.setBusinessUnit(operation.getBusinessUnit());
-                                    specInstruction.setPartNumber("N/A"); // Generic - not part-specific
-                                    specInstruction.setPartRevision("");
+                                    specInstruction.setPartNumber(snSetup.getSubstPartNumber()); // Generic - not part-specific
+                                    specInstruction.setPartRevision(snSetup.getSubstPartRevSpecInst());
                                     specInstruction.setRStatus("A");
                                     specInstruction.setWhoModified(request.getLoginId());
                                     specInstruction.setDateModified(currentDate);
@@ -881,7 +887,7 @@ public class CustomDataCaptureService {
                                     specInstruction.setAttachmentGrp(0L);
                                     specInstruction.setAttachmentGrpViewable(0L);
                                     specInstruction.setSpecInstRev(1L);
-                                    specInstruction.setWorkOrder("");
+                                    specInstruction.setWorkOrder(snSetup.getSubstWorkOrder());
 
                                     // Set plan fields - the DAO will copy these to SnSpecInstructionsExt automatically
                                     specInstruction.setPlanNumber(operation.getPlanNumber());
