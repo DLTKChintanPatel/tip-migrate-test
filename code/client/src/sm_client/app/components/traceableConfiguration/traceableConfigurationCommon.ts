@@ -30,6 +30,9 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     printRelAttachDisable = signal<boolean>(false);
     reportTypeDisable = signal<boolean>(false);
 
+    // DevExtreme Refresh Signal (Required for OnPush + Signals)
+    refreshDataSource = signal<number>(0);
+
     // ==================== END SIGNALS ====================
 
     // Regular Properties

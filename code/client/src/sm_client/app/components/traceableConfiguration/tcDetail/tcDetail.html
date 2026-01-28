@@ -132,7 +132,7 @@
                                 class="tip-ui-sortable-item form-group"
                                 [ngClass]="(upperLevelView[i].width == null )? ' col-xs-12 col-sm-6 col-md-4 col-lg-3':
                                             upperLevelView[i].width" >
-                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                                <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                             </div>
                             }
                             <div style="clear: both;"></div>
@@ -158,7 +158,7 @@
                                 class="tip-ui-sortable-item {{element.width}}"
                                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null,
                                 'form-group {{element.width}}': element.width != null && element.isVisible}">
-                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                                <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                             </div>
                             }
                             <div style="clear: both;"></div>
@@ -216,7 +216,7 @@
                                 <div
                                     class="tip-ui-sortable-item {{element.width}}"
                                     [ngClass]="{'form-group': element.isVisible, 'col-xs-6 col-sm-4': element.isVisible && element.width == null}" >
-                                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                                 </div>
                                 }
                                 <div style="clear: both;"></div>
@@ -249,7 +249,7 @@
                                 <div
                                     class="tip-ui-sortable-item {{element.width}}"
                                     [ngClass]="{'form-group': element.isVisible, 'col-xs-6 col-sm-4': element.isVisible && element.width == null}" >
-                                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                                 </div>
                                 }
                                 <div style="clear: both;"></div>

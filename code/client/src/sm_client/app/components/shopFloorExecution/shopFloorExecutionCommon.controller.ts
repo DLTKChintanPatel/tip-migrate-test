@@ -150,6 +150,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     supervisorAuthenticateSuccess = signal<boolean>(false);
     hideAvailableQuantity = signal<boolean>(false);
 
+    // DevExtreme Refresh Signal (Required for OnPush + Signals)
+    refreshDataSource = signal<number>(0);
+
     // Regular Properties (Not used in templates - internal state only)
     dataCaptureIndex: number = 0;
     doExtendChecks: boolean = false;

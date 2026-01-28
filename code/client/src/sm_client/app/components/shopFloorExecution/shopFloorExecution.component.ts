@@ -40,7 +40,7 @@ import { MaterialExpirationWarningMessagesComponent } from 'src/sm_client/app/co
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { NcWorkFlowHoldStatusPromptComponent } from '../tipCommonComponents/nc-work-flow-hold-status-prompt/nc-work-flow-hold-status-prompt.component';
 import { ReassigneeFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/reassigneeFindForm/reassigneeFindForm.component';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { UserSkillLevelAccessInfo } from 'src/sm_client/app/common/dataservice/dto/userSkillLevelAccessInfo.model';
 import { SupervisorAuthenticateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supervisorAuthenticateRequestDTO.model';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../utils/dxUtils/dxHtmlUtils';
@@ -198,7 +198,7 @@ import { TipNavigationBarComponent, TipNavigationEvent } from '../tipBasicCompon
         TipSfeClockComponent,
         SpecInstComponent,
         TipSfeIncompleteOperationComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipRiTraceSelectComponent,
         MaterialExpirationWarningMessagesComponent,
         NcWorkFlowHoldStatusPromptComponent,
@@ -525,7 +525,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     oldTcLowerLevel: TcLowerLevel;
     thisContext = this;
 
-    elementComponentList = viewChildren<TipQaUiComponent>(TipQaUiComponent);
+    elementComponentList = viewChildren<TipQaUiSignalComponent>(TipQaUiSignalComponent);
 
     sfeHeaderTextContainerComponet = viewChild<DxHtmlEditorComponent>('sfHeaderTextId');
     woChangeCommentsContainerComponet = viewChild<DxHtmlEditorComponent>('woChangeCommentsContainer');
@@ -686,7 +686,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.pieceLevelDataCaptureDataGrid = element;
                 this.domain.pieceLevelDataCaptureDataGrid = element;
             }
-        });
+        }, { allowSignalWrites: true });
 
         // Effect for timeLapseSerializedBatchSelectGrid setter
         effect(() => {
@@ -695,7 +695,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.timeLapseSerializedBatchSelectDataGrid = element;
                 this.domain.timeLapseSerializedBatchSelectDataGrid = element;
             }
-        });
+        }, { allowSignalWrites: true });
 
         // Effect for customDataCalcGrid setter
         effect(() => {
@@ -705,7 +705,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.customDatCalcDataGridsOnShopData.reset([...elements]);
                 this.domain.customDatCalcDataGridsOnShopData = this.customDatCalcDataGridsOnShopData;
             }
-        });
+        }, { allowSignalWrites: true });
 
         // Effect for invItemNumberDataGrid setter
         effect(() => {
@@ -715,7 +715,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.invItemNumberDataGridsOnShopData.reset([...elements]);
                 this.domain.invItemNumberDataGridsOnShopData = this.invItemNumberDataGridsOnShopData;
             }
-        });
+        }, { allowSignalWrites: true });
 
         // Effect for sfeTimeLapseDataGrid setter
         effect(() => {
@@ -725,7 +725,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.sfeTimeLapseDataGridsOnShopData.reset([...elements]);
                 this.domain.sfeTimeLapseDataGridsOnShopData = this.sfeTimeLapseDataGridsOnShopData;
             }
-        });
+        }, { allowSignalWrites: true });
 
         // Effects for Phase 3.4 ViewChild setters
         effect(() => {
@@ -733,91 +733,91 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             if (element) {
                 this.tipRiTraceSelectComponent.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.itemMasterControlFindFormComponent();
             if (element) {
                 this.domain.itemMasterControlFindFormComponent.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.workOrderFindFormComponent();
             if (element) {
                 this.domain.workOrderFindFormComponent.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.workCenterFindFormComponent();
             if (element) {
                 this.domain.workCenterFindFormComponent.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.projectFindFormComponent();
             if (element) {
                 this.domain.projectFindFormComponent.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.partNumberFindFormComponent();
             if (element) {
                 this.domain.partNumberFindFormComponent.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.operationFindFormComponent();
             if (element) {
                 this.domain.operationFindFormComponent.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.infoDrillDownComponent();
             if (element) {
                 this.domain.infoDrillDownComponent.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.inventoryItemNumberFindFormComponent();
             if (element) {
                 this.domain.inventoryItemNumberFindFormComponent.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.materialExpirationWarningMessageComponent();
             if (element) {
                 this.domain.materialExpirationWarningMessageComponent.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.assetNumberFindFormComponent();
             if (element) {
                 this.domain.assetNumberFindFormComponent.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.ncWorkFlowHoldStatusComponent();
             if (element) {
                 this.domain.ncWorkFlowHoldStatusComponent.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.reassigneeFindFromComponent();
             if (element) {
                 this.domain.reassignFindFormComponent.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.specInstComponent();
@@ -825,14 +825,14 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.specInstDispalyComponentForGroup = element;
                 this.domain.specInstDispalyComponentForGroup = element;
             }
-        });
+        }, { allowSignalWrites: true });
 
         effect(() => {
             const element = this.tipSfeMultiOpClockComponent();
             if (element) {
                 this.domain.tipSfeMultiOpClockComponent.componentSetter(element);
             }
-        });
+        }, { allowSignalWrites: true });
     }
 
     ngOnInit(): void {
