@@ -503,9 +503,15 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         });
     }
 
-    updateHtml5ToSave(): void {
+    updateHtml5ToSave(): any {
         let saveHtml: any = "";
-        let editorElement = getFirstTinyMCEEditorHtmlElement();//getSummernoteEditorHtmlElement(this.elementRef); 
+        let editorElement = getFirstTinyMCEEditorHtmlElement();//getSummernoteEditorHtmlElement(this.elementRef);
+
+        // Check if editor element exists
+        if (!editorElement) {
+            // Editor not initialized yet, return existing text or empty string
+            return lodash.cloneDeep(this.domain.workInstructions.specificInstructionsHeaderText) || "";
+        }
 
         saveHtml = this.getInstructionHtmlAfterRemovingSpecInstDataSegmentTag(editorElement);
         if (saveHtml == null || saveHtml == "" || !lodash.isString(saveHtml)) {
@@ -819,12 +825,19 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         return promiseList;
     }
     getInstructionHtmlAfterRemovingSpecInstDataSegmentTag(editorElement: any): any {
+        // Safety check: return empty string if editorElement is null/undefined
+        if (!editorElement) {
+            return "";
+        }
+
         let editorElementCopy = $(editorElement).clone(true);
         if ($(editorElementCopy).find('spec-inst-with-ds-element').length > 0) {
             $(editorElementCopy).find('spec-inst-with-ds-element').remove();
         }
         $(editorElementCopy).removeClass('specInstWithDataSegments');
-        return editorElementCopy[0].innerHTML;
+
+        // Safety check: return empty string if clone failed
+        return editorElementCopy[0]?.innerHTML || "";
     }
 
     // ========== PHASE 1: Lock Infrastructure Methods ==========

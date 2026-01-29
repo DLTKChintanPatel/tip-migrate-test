@@ -402,18 +402,28 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 await this.loadElements();
                 let self = this;
                 setTimeout(() => {
+                    const editorBody = this.tinyMceEditor?.editor?.getBody();
+                    if (!editorBody) {
+                        return; // Editor not ready yet
+                    }
+
                     if (!this.checkEditOrDeleteSpecificInstruction(self)) {
-                        this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'false');
+                        editorBody.setAttribute('contenteditable', 'false');
                         this.tinyMceEditor.editor.nodeChanged();
                     } else {
-                        this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'true');
+                        editorBody.setAttribute('contenteditable', 'true');
                         this.tinyMceEditor.editor.nodeChanged();
                     }
                     this.domain.workInstructions.recordEdited = false;
                 }, 500);
             } else {
                 setTimeout(() => {
-                    this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'true');
+                    const editorBody = this.tinyMceEditor?.editor?.getBody();
+                    if (!editorBody) {
+                        return; // Editor not ready yet
+                    }
+
+                    editorBody.setAttribute('contenteditable', 'true');
                     this.tinyMceEditor.editor.nodeChanged();
                     this.setCustomDataCaptureView();
                 }, 500);
@@ -421,7 +431,12 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         } else {
             cleanTinyMCEEditor(this.tinyMceEditor);
             setTimeout(() => {
-                this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'false');
+                const editorBody = this.tinyMceEditor?.editor?.getBody();
+                if (!editorBody) {
+                    return; // Editor not ready yet
+                }
+
+                editorBody.setAttribute('contenteditable', 'false');
                 this.tinyMceEditor.editor.nodeChanged();
             }, 500);
         }
