@@ -36,11 +36,11 @@
         <h2-version>2.2.224</h2-version>
 
         <!-- PDF Processing Versions - Force compatibility -->
-        <pdfbox.version>2.0.27</pdfbox.version>
-        <tika.version>1.28.5</tika.version>
+        <pdfbox.version>2.0.31</pdfbox.version>
+        <tika.version>2.9.1</tika.version>
     </properties>
 
-    <!-- Dependency Management: Force PDFBox 2.0.27 to avoid conflicts -->
+    <!-- Dependency Management: Force PDFBox 2.0.31 to avoid conflicts -->
     <dependencyManagement>
         <dependencies>
             <dependency>
@@ -274,7 +274,7 @@
             <version>2.0.1</version>
         </dependency>
         <!-- Apache Tika for document text extraction (PDF, Word, Excel, etc.) -->
-        <!-- Using Tika 1.28.5 with PDFBox 2.0.27 for compatibility -->
+        <!-- Using Tika 2.9.1 with PDFBox 2.0.31 for compatibility -->
         <dependency>
             <groupId>org.apache.tika</groupId>
             <artifactId>tika-core</artifactId>
@@ -282,7 +282,7 @@
         </dependency>
         <dependency>
             <groupId>org.apache.tika</groupId>
-            <artifactId>tika-parsers</artifactId>
+            <artifactId>tika-parsers-standard-package</artifactId>
             <version>${tika.version}</version>
             <exclusions>
                 <!-- Exclude PDFBox to use version from dependencyManagement -->
@@ -301,7 +301,7 @@
             </exclusions>
         </dependency>
 
-        <!-- PDFBox 2.0.27 - Compatible with Tika 1.28.5 -->
+        <!-- PDFBox 2.0.31 - Compatible with Tika 2.9.1 -->
         <!-- Version controlled by dependencyManagement -->
         <dependency>
             <groupId>org.apache.pdfbox</groupId>

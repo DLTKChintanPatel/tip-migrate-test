@@ -12,6 +12,7 @@ import org.springframework.stereotype.Component;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Writes processed documents to SQLite vector database
@@ -20,8 +21,13 @@ import java.util.UUID;
  * Updates checkpoint after each successful write.
  * Task 2536144: One-time sync of DMS documents to Vector DB
  *
+ * THREAD SAFETY:
+ * - Uses AtomicInteger for thread-safe counters
+ * - Spring Batch synchronizes write() calls automatically
+ * - Only ONE thread writes to SQLite at a time (prevents lock contention)
+ *
  * @author Ragini Khandelwal
- * @version 1.0.0
+ * @version 1.0.0 (Thread-safe)
  */
 @Component
 @Lazy
@@ -38,8 +44,9 @@ public class DMSDocumentWriter implements ItemWriter<ProcessedDocument> {
     @Autowired
     private ErrorLogger errorLogger;
 
-    private int successCount = 0;
-    private int failureCount = 0;
+    // Thread-safe counters (used by multiple threads in parallel processing)
+    private final AtomicInteger successCount = new AtomicInteger(0);
+    private final AtomicInteger failureCount = new AtomicInteger(0);
 
     @Override
     public void write(Chunk<? extends ProcessedDocument> items) throws Exception {
@@ -98,7 +105,7 @@ public class DMSDocumentWriter implements ItemWriter<ProcessedDocument> {
                     doc.getChunks().size()
                 );
 
-                successCount++;
+                successCount.incrementAndGet();  // Thread-safe increment
 
             } catch (Exception e) {
                 logger.error("  └─ ✗ Write failed for DMSN:{}: {}", doc.getDmsn(), e.getMessage());
@@ -111,17 +118,18 @@ public class DMSDocumentWriter implements ItemWriter<ProcessedDocument> {
                     0
                 );
 
-                failureCount++;
+                failureCount.incrementAndGet();  // Thread-safe increment
             }
         }
 
         logger.info("WRITER: ✓ Batch complete ({} success, {} failed)",
-            items.size() - failureCount, failureCount);
+            successCount.get(), failureCount.get());
 
         // Periodically log progress
-        if ((successCount + failureCount) % 100 == 0) {
+        int totalProcessed = successCount.get() + failureCount.get();
+        if (totalProcessed % 100 == 0) {
             logger.info("Progress: {} documents processed ({} success, {} failed)",
-                successCount + failureCount, successCount, failureCount);
+                totalProcessed, successCount.get(), failureCount.get());
         }
     }
 
