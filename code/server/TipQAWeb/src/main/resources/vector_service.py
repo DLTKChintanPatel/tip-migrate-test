@@ -97,8 +97,9 @@ def init_database_with_dimension(db_path, table_name, dimension):
         elif dimension <= 1536:
             max_elements = 5000000   # 5M vectors = 30GB storage, 500MB RAM
         else:  # 3072d and larger dimensions
-            max_elements = 2000000   # 2M vectors = 24GB storage, 200MB RAM
-            # For 14TB with 3072d: Need ~700 shards of 2M vectors each
+            max_elements = 1000000   # 1M vectors = 11.4GB storage, 100MB RAM (Windows-safe)
+            # Reduced from 2M to 1M due to Windows memory allocation limits during HNSW operations
+            # For 14TB with 3072d: Need ~1400 shards of 1M vectors each
             # Sharding implementation in Phase 2 (Q1 2026)
 
         print(f"[INIT] Executing CREATE VIRTUAL TABLE command...", file=sys.stderr)

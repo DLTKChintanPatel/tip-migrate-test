@@ -82,21 +82,35 @@ public class ImageOCRParser implements DocumentParser {
             // Apply OCR to the image
             String text = ocrEngine.extractText(content, fileName);
 
+            // FIXED: Allow images with no text - set placeholder text instead of throwing error
+            // Some images may genuinely have no text content (diagrams, photos, etc.)
             if (text == null || text.trim().isEmpty()) {
-                logger.warn("OCR extracted no text from image: {}", fileName);
-                throw new ParseException("Image contains no recognizable text: " + fileName);
+                logger.warn("OCR extracted no text from image: {} - using placeholder", fileName);
+                text = "[Image file: " + fileName + " - No text content detected by OCR]";
+                doc.addMetadata("ocr_no_text_found", "true");
+            } else {
+                doc.addMetadata("ocr_text_found", "true");
+                logger.info("Successfully OCR'd image {} - extracted {} chars",
+                    fileName, text.length());
             }
 
             doc.setRawText(text);
             doc.addMetadata("ocr_applied", "true");
             doc.addMetadata("file_type", getFileType(fileName));
-
-            logger.info("Successfully OCR'd image {} - extracted {} chars",
-                fileName, text.length());
+            doc.addMetadata("file_name", fileName);
 
         } catch (OCRException e) {
             logger.error("OCR failed for image: {}", fileName, e);
-            throw new ParseException("Failed to perform OCR on image: " + e.getMessage(), e);
+            // FIXED: Don't fail completely - create document with error message
+            // This allows the upload to succeed even if OCR fails
+            String errorText = "[Image file: " + fileName + " - OCR failed: " + e.getMessage() + "]";
+            doc.setRawText(errorText);
+            doc.addMetadata("ocr_applied", "false");
+            doc.addMetadata("ocr_error", e.getMessage());
+            doc.addMetadata("file_type", getFileType(fileName));
+            doc.addMetadata("file_name", fileName);
+
+            logger.warn("OCR failed for {}, created document with placeholder text", fileName);
         } catch (Exception e) {
             logger.error("Unexpected error during image OCR: {}", fileName, e);
             throw new ParseException("Unexpected error processing image: " + fileName, e);
