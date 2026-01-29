@@ -2299,6 +2299,7 @@ COULD_NOT_CLOCK_ONTO_ALREADY_CLOCKED_IN_STEP=Could not clock onto the following 
 COULD_NOT_CLOCK_ONTO_NON_HOST_STEP=Could not clock onto the following row due to the step being a non-host step in\:
 COULD_NOT_MOVE_TO_NEXT_CH_STATUS=Complaint could not move to next status. Check server logs.
 COULD_NOT_MOVE_TO_NEXT_NC_STATUS=Nonconformance could not move to next status. Check server logs.
+DEPT_RESP_00_DEPT_WARNING=00 DEPT is the default and must be modified before continuing.
 COUNTRY=Country
 COUNTRY_CODE=Country Code
 COUNTRY_CODE_AUDIT_TRAIL=Country Code Audit Trail
