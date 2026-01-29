@@ -618,6 +618,22 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                 }
                 this.loadCustomElementsData();
                 this.updateViews();
+
+                // Create new attachmentSettings objects so wrapper detects changes
+                [this.criticalView(), this.calibrationDueView(), this.commentView(), this.sfeMaterialView()].forEach(view => {
+                    view.forEach(el => {
+                        if (el.attachmentSettings) {
+                            el.attachmentSettings = { ...el.attachmentSettings };
+                        }
+                    });
+                });
+
+                // Force view signals to emit new values after attachmentSettings are updated
+                this.criticalView.set([...this.criticalView()]);
+                this.calibrationDueView.set([...this.calibrationDueView()]);
+                this.commentView.set([...this.commentView()]);
+                this.sfeMaterialView.set([...this.sfeMaterialView()]);
+
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
                 this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
                 this.domain.toolLimitationAttachment =  uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "toolLimitationComments");
