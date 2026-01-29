@@ -1643,6 +1643,7 @@
 		<div class="col-sm-12">
 			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
+			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
 			<tip-date-field 
 			inputId="{{element.id}}"
 			type="date"
