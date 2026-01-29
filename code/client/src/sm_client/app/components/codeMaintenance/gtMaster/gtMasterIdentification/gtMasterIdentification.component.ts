@@ -771,6 +771,24 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
                 }
                 this.loadCustomElementsData();
                 this.updateViews();
+
+                // Create new attachmentSettings objects so wrapper detects changes
+                [this.criticalView(), this.poDetailView(), this.contractView(), this.inventoryView(), this.commentsView(), this.revisionHistoryView()].forEach(view => {
+                    view.forEach(el => {
+                        if (el.attachmentSettings) {
+                            el.attachmentSettings = { ...el.attachmentSettings };
+                        }
+                    });
+                });
+
+                // Force view signals to emit new values after attachmentSettings are updated
+                this.criticalView.set([...this.criticalView()]);
+                this.poDetailView.set([...this.poDetailView()]);
+                this.contractView.set([...this.contractView()]);
+                this.inventoryView.set([...this.inventoryView()]);
+                this.commentsView.set([...this.commentsView()]);
+                this.revisionHistoryView.set([...this.revisionHistoryView()]);
+
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
                 this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
                 this.domain.commentAttachment =  uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "commentText");
