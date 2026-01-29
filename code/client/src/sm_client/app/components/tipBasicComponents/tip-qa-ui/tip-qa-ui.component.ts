@@ -84,6 +84,7 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
     }
 
     ngOnInit(): void {
+        console.log('🔵 TipQaUiComponent (OLD): ngOnInit called', { elementId: this.element?.id });
         if (this.element) {
             this.updatePreviousState();
             this.cdr.markForCheck();

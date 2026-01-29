@@ -71,6 +71,7 @@ export class TipQaUiSignalComponent implements AfterViewInit, OnInit, OnDestroy 
     }
 
     ngOnInit(): void {
+        console.log('🟢 TipQaUiSignalComponent (NEW): ngOnInit called', { elementId: this.element()?.id });
         // Signal-based initialization - effect() handles all change detection
         const el = this.element();
         if (el) {
