@@ -1575,6 +1575,11 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             if (data.message) {
                 this.tipShardService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                // BUGFIX: Invalidate riIdentRec cache after reversal completes
+                // This forces components to fetch fresh data from server on next reload
+                // Fixes issue where header and tabs don't reflect reversed status
+                this.domain.riIdentRecCacheInvalidated = true;
+
                 this.domain.dispatchEvent('RECEIVING_INSPECTION_RECORD_CHANGED');
             }
         });

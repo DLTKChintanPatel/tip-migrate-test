@@ -654,10 +654,11 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             // Performance optimization: Only fetch getRIIdent if data is not already cached in domain (saves 50-500ms per call)
             // The identification data is already loaded by parent/list/identification components and stored in domain.riIdentRec
             // domain.riIdentRec is updated when: (1) row selection, (2) identification tab save, (3) initiation
-            // Only fetch fresh data if: (1) riIdentRec is empty, or (2) it's for a different record
+            // Only fetch fresh data if: (1) riIdentRec is empty, or (2) it's for a different record, or (3) cache has been invalidated
             const needsFetch = !this.domain.riIdentRec ||
                               !this.domain.riIdentRec.riRecord ||
-                              this.domain.riIdentRec.riRecord.risn !== this.domain.currentSelectedRI.risn;
+                              this.domain.riIdentRec.riRecord.risn !== this.domain.currentSelectedRI.risn ||
+                              this.domain.riIdentRecCacheInvalidated;
 
             let data;
             if (needsFetch) {
@@ -673,6 +674,8 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
+                // Clear the invalidation flag after successful fetch
+                this.domain.riIdentRecCacheInvalidated = false;
             } else {
                 // Use cached data from domain (already loaded by another component)
                 $log.info("getRIIdent results (using cached data from domain)");
