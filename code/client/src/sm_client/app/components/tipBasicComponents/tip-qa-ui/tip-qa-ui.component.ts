@@ -213,7 +213,7 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
         return {
             elementValue: this.getElementCurrentValue(),
             readOnlyState: this.element?.isReadOnly,
-            attachmentLen: this.element?.attachmentBarComponent?.coreComponent?.attachments?.length,
+            attachmentLen: this.element?.attachmentBarComponent?.coreComponent()?.attachments?.length,
             elementType: this.element?.elementType,  // BUG FIX: Capture elementType for comparison
             isRequired: this.element?.isRequired  // BUG FIX: Capture isRequired for comparison
         };
