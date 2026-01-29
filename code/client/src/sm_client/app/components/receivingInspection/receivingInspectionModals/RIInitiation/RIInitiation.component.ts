@@ -255,13 +255,16 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 this.domain.suffixFocusId = 'Initiation';
                 this.valueChanged();
                 this.handleValidationErrors(data.message, false, true);
-            } else if (this.domain.isInitiationCompleting) {
+            } else{
+                this. domain.dispatchEvent("UPDATE_IDENTIFICATION_FIELDS");
+                 if (this.domain.isInitiationCompleting) {
                 this.performNextStep = this.saveInitializationData;
                 this.saveInitializationData();
-            } else {
+                } else {
                 this.valueChanged();
                 this.handleSnSaveAndCriteriaLoad(serialList);
-            }
+                }
+            }   
         });
     }
 

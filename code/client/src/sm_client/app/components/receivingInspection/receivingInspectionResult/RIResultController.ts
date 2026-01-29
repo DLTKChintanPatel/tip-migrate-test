@@ -242,9 +242,11 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         // The identification data is already loaded by parent/list/identification/criteria components and stored in domain.riIdentRec
         // domain.riIdentRec is updated when: (1) row selection, (2) identification tab save, (3) initiation, (4) criteria operations
         // Only fetch fresh data if: (1) riIdentRec is empty, or (2) it's for a different record
+        // BUGFIX: Also fetch fresh data if cache has been invalidated (domain.riIdentRecCacheInvalidated flag)
         const needsFetch = !this.domain.riIdentRec ||
                           !this.domain.riIdentRec.riRecord ||
-                          this.domain.riIdentRec.riRecord.risn !== this.domain.currentSelectedRI.risn;
+                          this.domain.riIdentRec.riRecord.risn !== this.domain.currentSelectedRI.risn ||
+                          this.domain.riIdentRecCacheInvalidated;
 
         if (needsFetch) {
             // Fetch from server - data not cached or different record
@@ -256,6 +258,8 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                     this.showWarningMessages(data.message);
                 } else {
                     this.processLoadedData(data);
+                    // Clear the invalidation flag after successful fetch
+                    this.domain.riIdentRecCacheInvalidated = false;
                 }
             });
         } else {
@@ -1208,6 +1212,12 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                         if (self.domain.currentSelectedRI && self.domain.currentSelectedRI.risn > 0) {
                             self.unlockRecord(self.domain.currentSelectedRI.risn);
                         }
+
+                        // BUGFIX: Invalidate riIdentRec cache after result save completes
+                        // This forces loadData() to fetch fresh data from server on next reload
+                        // Fixes issue where UI doesn't reflect changes after ACC button, Complete, etc.
+                        self.domain.riIdentRecCacheInvalidated = true;
+
                         // self.scope.$broadcast('RELOAD_RI_RESULT');
                         self.domain.dispatchEvent("RELOAD_RI_RESULT");
                     });
