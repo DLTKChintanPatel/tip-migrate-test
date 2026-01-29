@@ -28,6 +28,19 @@ public class FieldTypeRegistry {
         DATETIME_FIELDS.add("modifiedDate");
         DATETIME_FIELDS.add("createDate");
         DATETIME_FIELDS.add("lastUpdateDate");
+        DATETIME_FIELDS.add("dateModified");
+        DATETIME_FIELDS.add("dateCompleted");
+        DATETIME_FIELDS.add("dateInsp");
+        DATETIME_FIELDS.add("opdatetime");
+        DATETIME_FIELDS.add("dateModifiedRouting");
+        DATETIME_FIELDS.add("dateModifiedStep");
+        DATETIME_FIELDS.add("startDateTime");
+        DATETIME_FIELDS.add("stopDateTime");
+        DATETIME_FIELDS.add("hostLastModifiedDate");
+        DATETIME_FIELDS.add("hostLastImportDate");
+        DATETIME_FIELDS.add("dateCreated");
+        DATETIME_FIELDS.add("dateClosed");
+        DATETIME_FIELDS.add("dateModified");
     }
 
     public static boolean isDateTimeField(String fieldName) {
