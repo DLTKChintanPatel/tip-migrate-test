@@ -204,6 +204,10 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             this.showEditClosedCommentModal();
         });
 
+        this.subscribeToEventQueueService(this.domain, 'UPDATE_IDENTIFICATION_FIELDS', () => {
+            this.updateIndentificationTabFields();
+        });
+
         this.subscribeToEventQueueService(this.domain, 'LOAD_CRITERIA_BEFORE_INITIATE', () => {
             // BUGFIX: Server Environment Race Condition Fix
             // On server environments, there's a timing issue where isInitiationStarted flag gets reset to false
@@ -213,7 +217,8 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
             // Reinforcing the flag here ensures it stays true throughout the criteria loading process.
             this.domain.isInitiationStarted = true;
             
-            this.updateIdentificationTabFieldsAndHideModal();
+          //  this.updateIdentificationTabFieldsAndHideModal();
+            this.hideRiInitiationModal();
             this.previewCriteriaFields = lodash.cloneDeep(this.domain.modifiedRiIdentRec.riRecord);
             this.handlePreviewCriteria();
         });
@@ -2106,10 +2111,14 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         });
     }
 
-    updateIdentificationTabFieldsAndHideModal(): void {
+    updateIndentificationTabFields(): void {
         const keys: string[] = ["partRevision", "manufacturer", "factoryCode", "location", 
             "supplier", "siteCode", "iitype", "reinspect", "programCode", "wdsProject", "faiIncomplete"];
         keys.forEach(key => this.domain.modifiedRiIdentRec.riRecord[key] = this.domain.initiationData[key]);
+    }
+
+    updateIdentificationTabFieldsAndHideModal(): void{
+        this.updateIndentificationTabFields();
         this.hideRiInitiationModal();
     }
 }
