@@ -222,6 +222,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
 
         this.subscribeToEventQueueService(this.domain, 'SAVE_RECEIVING_INSPECTION_CHANGES', () => {
             this.transactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+
             this.saveRITransactList(false, false).then(res => {
                 this.domain.modifiedRiIdentRec.transactList = res["transactList"];
             });
@@ -279,13 +280,24 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
     initializeRiIdentificationFields() {
         this.setIsFieldReadOnly();
 
+        // BUGFIX: During initiation, do NOT overwrite modifiedRiIdentRec with cached riIdentRec data
+        // The initiation flow saves serial numbers to modifiedRiIdentRec.transactList, then loads criteria.
+        // After criteria loading, RECEIVING_INSPECTION_RECORD_CHANGED event triggers this method.
+        // If we call processIdentificationData with cached riIdentRec, it will overwrite the freshly saved serials.
+        // Solution: Skip processIdentificationData during initiation/pending initialization to preserve transactList.
+        if (this.domain.isInitiationStarted || this.domain.isPendingInitialization) {
+            this.initializeUILayout();
+            return Promise.resolve();
+        }
+
         // Performance optimization: Only fetch getRIIdent if data is not already cached in domain (saves 50-500ms per call)
         // The identification data is already loaded by parent/list/criteria/results components and stored in domain.riIdentRec
         // domain.riIdentRec is updated when: (1) row selection, (2) identification tab save, (3) initiation, (4) criteria/results operations
-        // Only fetch fresh data if: (1) riIdentRec is empty, or (2) it's for a different record
+        // Only fetch fresh data if: (1) riIdentRec is empty, or (2) it's for a different record, or (3) cache has been invalidated
         const needsFetch = !this.domain.riIdentRec ||
                           !this.domain.riIdentRec.riRecord ||
-                          this.domain.riIdentRec.riRecord.risn !== this.domain.currentSelectedRI.risn;
+                          this.domain.riIdentRec.riRecord.risn !== this.domain.currentSelectedRI.risn ||
+                          this.domain.riIdentRecCacheInvalidated;
 
         if (needsFetch) {
             // Fetch from server - data not cached or different record
@@ -299,6 +311,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.processIdentificationData(data);
+                    // Clear the invalidation flag after successful fetch
+                    this.domain.riIdentRecCacheInvalidated = false;
                 }
             });
         } else {
@@ -315,7 +329,22 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         if (this.domain.riIdentRec.calculatedShelfLifeExpirationDate) {
             this.domain.riIdentRec.calculatedShelfLifeExpirationDate = new Date(this.domain.riIdentRec.calculatedShelfLifeExpirationDate).toDateString();
         }
+
+        // COMMENTED OUT: Defensive fix that's unnecessary because we now skip calling this method entirely during initiation
+        // The actual fix is in initializeRiIdentificationFields() which returns early if isInitiationStarted || isPendingInitialization
+        // This preservation logic was defensive but is not needed since processIdentificationData() is never called during initiation
+        // const preservedTransactList = (this.domain.isInitiationStarted || this.domain.isPendingInitialization) &&
+        //                               this.domain.modifiedRiIdentRec?.transactList?.length > 0
+        //     ? lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList)
+        //     : null;
+
         this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
+
+        // COMMENTED OUT: Restore logic corresponding to preservation above
+        // if (preservedTransactList !== null) {
+        //     this.domain.modifiedRiIdentRec.transactList = preservedTransactList;
+        // }
+
         this.deliveryDateDetailGrid.getGridInstance().refresh();
         this.deliveryDateDetailGrid.getGridInstance().repaint();
         this.setIsFieldReadOnly();
@@ -2502,6 +2531,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
 
     updateSerialList(data) {
         this.transactList = lodash.cloneDeep(data);
+
         this.saveRITransactList(true, true).then(res => {
             if (res["yes"]) {
                 this.reinspectRecord();
@@ -2509,6 +2539,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             this.domain.modifiedRiIdentRec.transactList = res["transactList"];
             this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
             this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
+
             this.riSerialNumberModal.unloadComponent();
             this.findFormLoaded.riTraceableElementSelectModal = false;
             this.findFormLoaded.riserialnumbermodal = false;

@@ -999,18 +999,23 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                 "deleteMissing":        deleteMissing,
                 "doValidation":         doValidation
             };
+
             this.receivingInspectionService.saveRITransactList(params).subscribe(data => {
                 if (data.message) {
                     return this.handleTransactListValidation(data.message, serialOnly).then((res:any) => {
                         res.yes = this.reinspectionConfirmed;
                         resolve(res);
-                    }).catch(err => reject(err));
+                    }).catch(err => {
+                        reject(err);
+                    });
                 } else {
                     this.domain.modifiedRiIdentRec.transactList = data.transactList;
                     this.domain.modifiedRiIdentRec.userAcceptedWarnings = this.userAcceptedWarnings;
                     this.userAcceptedWarnings = [];
+
                     resolve(data);
                 }
+            }, error => {
             });
         });
     }
@@ -1319,7 +1324,10 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             if (data.message) {
                 return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(result => false);
             } else {
-                this.domain.riIdentRec = lodash.cloneDeep(this.domain.modifiedRiIdentRec);
+                this.domain.modifiedRiIdentRec.riRecord.whoModified = lodash.cloneDeep(data.riRecord.whoModified);
+                this.domain.modifiedRiIdentRec.riRecord.revision = lodash.cloneDeep(data.riRecord.revision);
+                this.domain.modifiedRiIdentRec.riRecord.dateModified = lodash.cloneDeep(data.riRecord.dateModified);
+                this.domain.riIdentRec = lodash.cloneDeep(this.domain.modifiedRiIdentRec); 
                 return true;
             }
         });
