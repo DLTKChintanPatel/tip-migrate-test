@@ -66,7 +66,7 @@
         <div *ngFor="let element of queryView" [value]="element" class="form-group" [ngClass]="isNullOrEmpty(element.width) ? 'col-xs-12 col-sm-6 col-md-4': element.width">
             <div class="row" *ngIf="isCriteriaElement(element)">
                 <div class="col-md-11">
-                    <tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>
+                    <tip-qa-ui [element]="element" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                 </div>
                 <div class="col-xs-12 col-sm-6 col-md-1 col-sm-2">
                     <button id='sfe-query-builderButton6' type="button" class="btn btn-default" style="margin-top: 24px"

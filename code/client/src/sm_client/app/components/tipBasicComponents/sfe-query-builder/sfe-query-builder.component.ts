@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, Output, EventEmitter, ViewChild, ElementRef, ChangeDetectorRef} from '@angular/core';
+import { Component, OnInit, OnDestroy, Output, EventEmitter, ViewChild, ElementRef, ChangeDetectorRef, signal} from '@angular/core';
 import { Subscription } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
@@ -11,7 +11,7 @@ import { ColumnSrcType, SfeQueryBuilderSecurityGroupType, QueryConditionType, Qu
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
 import { IDropdownSettings, NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 import lodash from 'lodash';
-import { TipQaUiComponent } from '../tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiSignalComponent } from '../tip-qa-ui-signal/tip-qa-ui.component';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
@@ -48,7 +48,7 @@ interface IDropdownSettingsExtend extends IDropdownSettings {
         CommonModule,
         FormsModule,
         NgMultiSelectDropDownModule,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         LoginIdFindFormComponent,
         TipAttributeDirectivesModule
     ],})
@@ -64,6 +64,8 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 	@ViewChild('saveQueryModal', { static: false }) saveQueryModal: ElementRef;
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+    // Signal to trigger UI refresh for tip-qa-ui components (used for dropdown updates)
+    refreshDataSource = signal<number>(0);
     messageDialogBoxService!: MessageDialogBoxService;
     isStatusActive: string;
     setupWO!: QuerySetupDTO;

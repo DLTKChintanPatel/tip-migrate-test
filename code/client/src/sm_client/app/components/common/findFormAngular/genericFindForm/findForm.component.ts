@@ -1,5 +1,5 @@
 import $log from 'hlog';
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, ViewChild, OnDestroy, input } from "@angular/core";
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, ViewChild, OnDestroy, input, signal } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { showTabContent, hideTabContent, addClassToElement, removeClassFromElement } from '../../../../utils/htmlComponentUtils';
@@ -43,6 +43,8 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 	@ViewChild('gridOnlyMenuItem', { static: false }) gridOnlyMenuElement: ElementRef;
 
 	findFormService: FindFormService;
+	// Signal to trigger UI refresh for OnPush components
+	private refreshTrigger = signal<number>(0);
 	selectFirstRow: boolean = true;
 	preserveSelection: boolean = false;
 	needCleanUp: boolean = false;
@@ -90,9 +92,12 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 			});
 		}
         $(this.findFormElement.nativeElement).on('show.bs.modal', function () {
-            $(this).find('.modal-body').css({
+            console.log('🔧 FindFormComponent: ngAfterViewInit show.bs.modal handler - setting max-height');
+            const modalBody = $(this).find('.modal-body');
+            modalBody.css({
                 'max-height': '100%'
             });
+            console.log('🔧 FindFormComponent: Modal-body max-height set to:', modalBody.css('max-height'));
         });
 	}
 
@@ -117,17 +122,97 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 	}
 
 	renderFindForm(needCleanUp: boolean = false) {
+		console.log('🟢 FindFormComponent: renderFindForm START', { needCleanUp, gridOnlyFindForm: this.gridOnlyFindForm });
 		this.needCleanUp = needCleanUp;
 		if(this.gridOnlyFindForm) this.populateGridOnlyFindForm();
 		else this.navigateToQueryTab();
-		($(this.findFormElement.nativeElement) as any).modal('show');
+
+		const modalElement = $(this.findFormElement.nativeElement);
+
+		// Trigger refresh signal for OnPush components
+		this.refreshTrigger.update(v => v + 1);
+
+		// SFE-specific fixes
+		if (this.isInSfeContext()) {
+			console.log('🔧 FindFormComponent: SFE context detected - applying fixes');
+
+			// CRITICAL FIX: If findForm is inside shopDataModal, move it outside
+			const shopDataModal = $('#shopDataModal');
+			if (shopDataModal.length > 0 && $.contains(shopDataModal[0], modalElement[0])) {
+				console.log('🔧 FindFormComponent: Found inside shopDataModal - moving outside');
+				const detachedModal = modalElement.detach();
+				$('body').append(detachedModal);
+				console.log('✅ FindFormComponent: Moved to body');
+			}
+
+			// Wait a tick for DOM to settle after move
+			setTimeout(() => {
+				// High z-index for SFE
+				modalElement.css({
+					'z-index': '2100',
+					'display': 'block',
+					'overflow': 'auto',
+					'width': '100%',
+					'height': '100%',
+					'position': 'fixed',
+					'top': '0',
+					'left': '0'
+				});
+
+				// Fix modal-dialog and modal-content sizing
+				const modalDialog = modalElement.find('.modal-dialog');
+				const modalContent = modalElement.find('.modal-content');
+				const modalBody = modalElement.find('.modal-body');
+
+				modalDialog.css({
+				'display': 'block',
+				'width': '660px',
+				'margin': '90px auto'
+			});
+
+			modalContent.css({
+				'display': 'block',
+				'min-height': '200px'
+			});
+
+				modalBody.css({
+					'display': 'block',
+					'max-height': 'calc(100vh - 210px)',
+					'overflow-y': 'auto'
+				});
+
+				console.log('🔧 FindFormComponent: Applied SFE modal styles');
+
+				// Show modal after styling is applied
+				(modalElement as any).modal('show');
+
+				// Fix backdrop z-index after modal shows
+				setTimeout(() => {
+					const backdrop = $('.modal-backdrop');
+					if (backdrop.length > 0) {
+						backdrop.css('z-index', '2099');
+						console.log('🔧 FindFormComponent: Backdrop z-index set to 2099');
+					}
+				}, 100);
+			}, 10); // Small delay after move
+		} else {
+			// Not in SFE, show normally
+			(modalElement as any).modal('show');
+		}
+	}
+
+	private isInSfeContext(): boolean {
+		return document.getElementById('shopFloorUi') !== null;
 	}
 
 	showFindForm(gridInstance: GridComponent, rowSelectionKey: string, additionalGridInstance?: GridComponent) {
+		console.log('🟢 FindFormComponent: showFindForm called', { gridInstance, rowSelectionKey, additionalGridInstance });
 		this.findFormService.setGridInstance(gridInstance);
 		this.findFormService.setSelectionKey(rowSelectionKey ?? "");
 		this.additionalTabGridInstance = additionalGridInstance;
-		this.renderFindForm(true)
+		console.log('🟢 FindFormComponent: Calling renderFindForm(true)...');
+		this.renderFindForm(true);
+		console.log('✅ FindFormComponent: showFindForm completed');
 	}
 
 	hideFindForm() {
