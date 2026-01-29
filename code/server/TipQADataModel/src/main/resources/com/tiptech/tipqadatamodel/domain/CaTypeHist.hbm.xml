@@ -822,6 +822,11 @@
         <comment>Force Date Identified. When checked (T) True, the user is required to enter a date into the Date Identified field.</comment>
       </column>
     </property>
+    <property name="forceCaDateReq" type="string">
+      <column length="1" name="FORCE_CA_DATE_REQ" not-null="true">
+        <comment>Force Date Response Due. When checked (T) True, the user is required to enter a date into the Date Response Due field.</comment>
+      </column>
+    </property>
     <property name="requireCanumber" type="string">
       <column length="1" name="REQUIRE_CANUMBER" not-null="true"/>
     </property>
