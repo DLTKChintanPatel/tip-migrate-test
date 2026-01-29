@@ -293,10 +293,11 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
         // Performance optimization: Only fetch getRIIdent if data is not already cached in domain (saves 50-500ms per call)
         // The identification data is already loaded by parent/list/criteria/results components and stored in domain.riIdentRec
         // domain.riIdentRec is updated when: (1) row selection, (2) identification tab save, (3) initiation, (4) criteria/results operations
-        // Only fetch fresh data if: (1) riIdentRec is empty, or (2) it's for a different record
+        // Only fetch fresh data if: (1) riIdentRec is empty, or (2) it's for a different record, or (3) cache has been invalidated
         const needsFetch = !this.domain.riIdentRec ||
                           !this.domain.riIdentRec.riRecord ||
-                          this.domain.riIdentRec.riRecord.risn !== this.domain.currentSelectedRI.risn;
+                          this.domain.riIdentRec.riRecord.risn !== this.domain.currentSelectedRI.risn ||
+                          this.domain.riIdentRecCacheInvalidated;
 
         if (needsFetch) {
             // Fetch from server - data not cached or different record
@@ -310,6 +311,8 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.processIdentificationData(data);
+                    // Clear the invalidation flag after successful fetch
+                    this.domain.riIdentRecCacheInvalidated = false;
                 }
             });
         } else {
