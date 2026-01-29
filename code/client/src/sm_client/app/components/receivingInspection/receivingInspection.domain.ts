@@ -53,6 +53,7 @@ export type ReceivingInspectionDomainEventTypes =
 | "SHOW_EDIT_CLOSED_COMMENT_MODAL"
 | "RECEIVING_INSPECTION_IDENTIFICATION_SAVE_CUSTOM_ELEMENTS"
 | "RECORD_REFRESHED"
+| "UPDATE_IDENTIFICATION_FIELDS"
 | "LOAD_CRITERIA_BEFORE_INITIATE"
 | "START_RI_INITIATION"
 | "COMPLETE_RI_INITIATION"
@@ -184,6 +185,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     isInitiationCompleting: boolean;
     isInitiationCanceled: boolean;
     isPendingInitialization: boolean; // New flag to track initialization state across tab navigation
+    riIdentRecCacheInvalidated: boolean; // Flag to invalidate riIdentRec cache after result tab actions
     previewCriteriaLoaded: boolean;
     findFormLoaded: any;
     skipLotModalResolve: ((value: SkipLotModalResultType) => void) | null;
@@ -292,6 +294,10 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.isPendingInitialization = false;
         this.findFormLoaded = {};
         this.skipLotModalResolve = null;
+
+        // BUGFIX: Flag to invalidate riIdentRec cache after result tab actions
+        // When set to true, forces loadData() to fetch fresh data from server
+        this.riIdentRecCacheInvalidated = false;
     }
 
     clearQueryCheckBoxData() {
