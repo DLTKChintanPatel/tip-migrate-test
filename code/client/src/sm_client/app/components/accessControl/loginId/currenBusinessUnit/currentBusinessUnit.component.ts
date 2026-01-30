@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, signal, viewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -66,36 +66,45 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
     allBusinessUnitDataGrid = viewChild.required<GridComponent>(GridComponent);
 
     departmentFindForm = new LazyLoadedChildHelper<DepartmentFindFormComponent>();
-    @ViewChild(DepartmentFindFormComponent) set departmentFindFormInit(element: DepartmentFindFormComponent) {
-             this.departmentFindForm.componentSetter(element);
-    }
+    departmentFindFormViewChild = viewChild(DepartmentFindFormComponent);
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
-             this.loginIdFindForm.componentSetter(element);
-    }
+    loginIdFindFormViewChild = viewChild(LoginIdFindFormComponent);
 
     personnelTitleFindForm = new LazyLoadedChildHelper<PersonnelTitleFindFormComponent>();
-    @ViewChild(PersonnelTitleFindFormComponent) set personnelTitleFindFormInit(element: PersonnelTitleFindFormComponent) {
-             this.personnelTitleFindForm.componentSetter(element);
-    }
+    personnelTitleFindFormViewChild = viewChild(PersonnelTitleFindFormComponent);
 
     workShiftFindForm = new LazyLoadedChildHelper<WorkShiftFindFormComponent>();
-    @ViewChild(WorkShiftFindFormComponent) set workShiftFindFormInit(element: WorkShiftFindFormComponent) {
-             this.workShiftFindForm.componentSetter(element);
-    }
+    workShiftFindFormViewChild = viewChild(WorkShiftFindFormComponent);
 
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
-    @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
-             this.customerFindForm.componentSetter(element);
-    }
+    customerFindFormViewChild = viewChild(CustomerFindFormComponent);
 
     constructor(public currentBusinessUnitService: CurrentBusinessUnitService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
         super("currentBusinessUnit", loginIdService, domain, tipSharedService, router);
 
-
-
         super.activate();
+
+        effect(() => {
+            const component = this.departmentFindFormViewChild();
+            if (component) this.departmentFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.loginIdFindFormViewChild();
+            if (component) this.loginIdFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.personnelTitleFindFormViewChild();
+            if (component) this.personnelTitleFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.workShiftFindFormViewChild();
+            if (component) this.workShiftFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.customerFindFormViewChild();
+            if (component) this.customerFindForm.componentSetter(component);
+        });
     }
     ngOnInit(): void {
         super.onInit();

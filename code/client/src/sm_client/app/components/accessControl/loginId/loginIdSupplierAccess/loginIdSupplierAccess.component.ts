@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, signal, viewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -60,14 +60,19 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
     allBusinessUnitsDataGrid = viewChild.required<GridComponent>(GridComponent);
 
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
-    @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
-          this.supplierFindForm.componentSetter(element);
-    }
+    supplierFindFormViewChild = viewChild(SupplierFindFormComponent);
 
     constructor(public loginIdSupplierAccessService: LoginIdSupplierAccessService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
         super("loginIdSupplierAccess", loginIdService, domain, tipSharedService, router);
 
         super.activate();
+
+        effect(() => {
+            const component = this.supplierFindFormViewChild();
+            if (component) {
+                this.supplierFindForm.componentSetter(component);
+            }
+        });
     }
 
     ngOnInit(): void {

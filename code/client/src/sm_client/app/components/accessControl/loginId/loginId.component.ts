@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Component, OnDestroy, OnInit, effect, viewChild } from "@angular/core";
 import { RouterModule } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -27,17 +27,19 @@ import { LoginIdCommonController } from "./loginIdCommon.controller";
 export class LoginIdComponent extends LoginIdCommonController implements OnInit, OnDestroy {
 
     personnelIdFindForm = new LazyLoadedChildHelper<PersonnelIdFindFormComponent>();
-    @ViewChild(PersonnelIdFindFormComponent) set personnelIdFindFormInit(element: PersonnelIdFindFormComponent) {
-    this.personnelIdFindForm.componentSetter(element);
-    }
+    personnelIdFindFormViewChild = viewChild(PersonnelIdFindFormComponent);
 
     constructor(public loginIdService: LoginIdService, public domain: LoginIdDomain, tipSharedService: TipSharedService, router: Router) {
         super("loginId", loginIdService, domain, tipSharedService, router);
         this.domain.setUserData(this.userData);
         super.activate();
 
-        
-
+        effect(() => {
+            const component = this.personnelIdFindFormViewChild();
+            if (component) {
+                this.personnelIdFindForm.componentSetter(component);
+            }
+        });
     }
 
     ngOnInit(): void {

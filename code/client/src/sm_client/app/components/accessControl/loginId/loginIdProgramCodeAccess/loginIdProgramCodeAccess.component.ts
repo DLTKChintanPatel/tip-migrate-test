@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, signal, viewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import DataSource from "devextreme/data/data_source";
@@ -59,12 +59,17 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
     allBusinessUnitsDataGrid = viewChild.required<GridComponent>(GridComponent);
 
     programFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();
-    @ViewChild(ProgramFindFormComponent) set programCodeFindFormInit(element: ProgramFindFormComponent) {
-         this.programFindForm.componentSetter(element);
-    }
+    programFindFormViewChild = viewChild(ProgramFindFormComponent);
 
     constructor(public loginIdProgramCodeAccessService: LoginIdProgramCodeAccessService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
         super("loginIdProgramCodeAccess", loginIdService, domain, tipSharedService, router);
+
+        effect(() => {
+            const component = this.programFindFormViewChild();
+            if (component) {
+                this.programFindForm.componentSetter(component);
+            }
+        });
     }
     ngOnInit(): void {
         super.onInit();

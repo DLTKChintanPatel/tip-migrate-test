@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, signal, viewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -47,7 +47,6 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
     LoginIdFindFormComponent,
     DepartmentFindFormComponent
   ],
-    
 })
 export class LoginIdListComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy  {
     loginIdListGridContainer: string;
@@ -71,23 +70,33 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
     pivotGridConfig = signal<TipPivotGridConfig>({});
     pivotGridHelper: TipPivotGridHelper;
     pivotDataSource = signal<PivotGridDataSource>(null);
-    @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
+    pivotGridComponent = viewChild.required<TipPivotGridComponent>(TipPivotGridComponent);
 
     dataGrid = viewChild.required<GridComponent>(GridComponent);
 
     departmentFindForm = new LazyLoadedChildHelper<DepartmentFindFormComponent>();
-    @ViewChild(DepartmentFindFormComponent) set departmentFindFormInit(element: DepartmentFindFormComponent) {
-    this.departmentFindForm.componentSetter(element);
-    }
+    departmentFindFormViewChild = viewChild(DepartmentFindFormComponent);
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
-    this.loginIdFindForm.componentSetter(element);
-    }
+    loginIdFindFormViewChild = viewChild(LoginIdFindFormComponent);
 
     constructor(public loginIdListService: LoginIdListService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
         super("loginIdList", loginIdService, domain, tipSharedService, router);
         this.initiate();
+
+        effect(() => {
+            const departmentComponent = this.departmentFindFormViewChild();
+            if (departmentComponent) {
+                this.departmentFindForm.componentSetter(departmentComponent);
+            }
+        });
+
+        effect(() => {
+            const loginIdComponent = this.loginIdFindFormViewChild();
+            if (loginIdComponent) {
+                this.loginIdFindForm.componentSetter(loginIdComponent);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -98,16 +107,14 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         this.subscribeToEventQueueService(this.domain, 'RELOAD_LOGIN_ID_LIST', () => {
            this.refreshList();
         });
-    
     }
 
     ngAfterViewInit(): void {
         this.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdListGridContainer, this.loginIdListGenericName, this.dataGrid().getGridInstance());
         this.loginIdListGridConfig.set(this.listGetGridConfig());
 
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent().getPivotInstance());
         this.setupGrid();
-
     }
     setupGrid() {
         this.domain.dataGrid = this.dataGrid();
@@ -232,7 +239,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
            
         } 
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.lang(), this.pivotGridComponent,(() => this.openPivotGrid())));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.lang(), this.pivotGridComponent(),(() => this.openPivotGrid())));
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshList.bind(this)));
 
         return gridConfig;
