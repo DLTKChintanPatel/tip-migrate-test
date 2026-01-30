@@ -49,16 +49,6 @@
                 system.</comment>
       </column>
     </property>
-    <property name="apprRejectReason" type="string">
-      <column length="30" name="APPR_REJECT_REASON">
-        <comment>Approval rejection reason code selected by user when rejecting an approval.</comment>
-      </column>
-    </property>
-    <property name="apprRejectCommentMtsn" type="java.lang.Long">
-      <column name="APPR_REJECT_COMMENT_MTSN" precision="10" scale="0">
-        <comment>Memo Transaction Sequence Number pointing to the approval rejection comment in DM_MEMO_TEXT table.</comment>
-      </column>
-    </property>
   </class>
 
   <database-object>
