@@ -11,15 +11,15 @@
                     (click)="printMfgPlanReport()" [disabled]="!domain.currentSelectedRecord?.planNumber || !domain.currentSelectedRecord?.planRevision">
                     <i class="glyphicon glyphicon-download-alt noMargin"></i>
                 </button>
-                <button id='lockRecordBtn' 
-                    class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}" 
-                    [hidden]="domain.lockedSn == 0 && !domain.lockedByOther || planAccessType != 'E'" 
+                <button id='lockRecordBtn'
+                    class="btn btn-primary" attr.title="{{domain.recordLockStatusMessage}}"
+                    [hidden]="domain.lockedSn == 0 && !domain.lockedByOther || planAccessType != 'E'"
                     [disabled] = "isNullOrEmpty(domain.currentSelectedRecord)">
                         <i class="fa fa-lock fa-lg"></i>
                 </button>
-                <button id='lockRecordBtn' 
-                    class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}" 
-                    [hidden]="(domain.lockedSn != 0 || domain.lockedByOther) && planAccessType == 'E'" 
+                <button id='lockRecordBtn'
+                    class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}"
+                    [hidden]="(domain.lockedSn != 0 || domain.lockedByOther) && planAccessType == 'E'"
                     [disabled] = "isNullOrEmpty(domain.currentSelectedRecord)">
                         <i class="fa fa-unlock fa-lg"></i>
                 </button> 
@@ -50,23 +50,23 @@
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
                 <button id='mdManufacturingPlanButton8' class="btn" attr.title="{{lang().SAVE}}"
-                    [disabled]="!isRecordChanged() || domain.isScreenReadOnly"
+                    [disabled]="!isRecordChanged() || domain.isScreenReadOnly()"
                     [hidden]="domain.currentSelectedRecord?.rStatus == 'I'" (click)="saveChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
                 <button id='mdManufacturingPlanButton9' class="btn" attr.title="{{lang().CANCEL}}"
-                    [disabled]="!isRecordChanged() || domain.isScreenReadOnly"
+                    [disabled]="!isRecordChanged() || domain.isScreenReadOnly()"
                     [hidden]="domain.currentSelectedRecord?.rStatus == 'I'" (mousedown)="cancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
                 <button id='mdManufacturingPlanButton10' class="btn" attr.title="{{lang().AUDIT_HISTORY}}"
-                    [disabled]="domain.isScreenReadOnly || !isPlanTabActive()" [hidden]="domain.currentSelectedRecord?.rStatus == 'I' || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"
-                    (click)="openAuditHistory()"> 
+                    [disabled]="domain.isScreenReadOnly() || !isPlanTabActive()" [hidden]="domain.currentSelectedRecord?.rStatus == 'I' || userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'"
+                    (click)="openAuditHistory()">
                     <i class="fa fa-history noMargin"></i>
                 </button>
                 <button id='mdManufacturingPlanButton11' class="btn btn-primary" title="{{lang().REACTIVATE}}"
                     [disabled]="!(userData.menuAccessMap.SFEfrmManufacturingPlan822 && userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType == 'E') || domain.currentSelectedRecord?.businessUnit != userData.businessUnit"
-                    [hidden]="domain.hideReactiveBtn"
+                    [hidden]="domain.hideReactiveBtn()"
                     (click)="deleteOrReactivateManufacturingPlanButtonClicked('A')">{{ lang().REACTIVATE }}</button>
             </div>
         </div>
@@ -172,7 +172,7 @@
                         [routerLink]="['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanapproval']" aria-controls=""
                         role="tab"> {{lang().PLAN_APPROVAL}} </a>
                 </li>
-                <li id="routing" role="presentation"  routerLinkActive="active" style="max-width:18em" [hidden]="hideRoutingTab">
+                <li id="routing" role="presentation"  routerLinkActive="active" style="max-width:18em" [hidden]="hideRoutingTab()">
                     <span [routerLink]="['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanrouting']" style="display: none"></span>
                     <a *ngIf="domain.currentSelectedRecord.planNumber == null" id="tab_3" (click)="tabChange()"
                         attr.title="{{lang().ROUTING}}" class="inner_tab wrap-lablel"
@@ -235,43 +235,43 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
-                                <input id='mdManufacturingPlan9' type="checkbox" [(ngModel)]="printPlanHeader"/>
+                                <input id='mdManufacturingPlan9' type="checkbox" [ngModel]="printPlanHeader()" (ngModelChange)="updateReportFlag('printPlanHeader', $event)"/>
                                 <label>{{lang().PLAN_HEADER}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
-                                <input id='mdManufacturingPlan10' type="checkbox" [(ngModel)]="printSumPlanApprovals"/>
+                                <input id='mdManufacturingPlan10' type="checkbox" [ngModel]="printSumPlanApprovals()" (ngModelChange)="updateReportFlag('printSumPlanApprovals', $event)"/>
                                 <label>{{lang().SUMMARY_PLAN_APPROVALS}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
-                                <input id='mdManufacturingPlan11' type="checkbox" [(ngModel)]="printPlanApprovals"/>
+                                <input id='mdManufacturingPlan11' type="checkbox" [ngModel]="printPlanApprovals()" (ngModelChange)="updateReportFlag('printPlanApprovals', $event)"/>
                                 <label>{{lang().PLAN_APPROVALS_DETAIL}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
-                                <input id='mdManufacturingPlan12' type="checkbox" [(ngModel)]="printSumRoutingList"/>
+                                <input id='mdManufacturingPlan12' type="checkbox" [ngModel]="printSumRoutingList()" (ngModelChange)="updateReportFlag('printSumRoutingList', $event)"/>
                                 <label>{{lang().SUM_ROUTING_LIST}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
-                                <input id='mdManufacturingPlan13' type="checkbox" [(ngModel)]="printRoutingDetail"/>
+                                <input id='mdManufacturingPlan13' type="checkbox" [ngModel]="printRoutingDetail()" (ngModelChange)="updateReportFlag('printRoutingDetail', $event)"/>
                                 <label>{{lang().ROUTING_DETAIL}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
-                                <input id='mdManufacturingPlan14' type="checkbox" [(ngModel)]="printOpCodeDetail"/>
+                                <input id='mdManufacturingPlan14' type="checkbox" [ngModel]="printOpCodeDetail()" (ngModelChange)="updateReportFlag('printOpCodeDetail', $event)"/>
                                 <label>{{lang().OP_CODE_DETAIL}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
-                                <input id='mdManufacturingPlan15' type="checkbox" [(ngModel)]="printSpecificInsDetail"/>
+                                <input id='mdManufacturingPlan15' type="checkbox" [ngModel]="printSpecificInsDetail()" (ngModelChange)="updateReportFlag('printSpecificInsDetail', $event)"/>
                                 <label>{{lang().SPECIFIC_INS_DETAIL}}</label>
                             </div>
                         </div> 
@@ -280,7 +280,7 @@
                             <fieldset class="scheduler-border">
                                 <legend class="scheduler-border" attr.title="{{lang().CNG_MANGMNT_PRIOR_REPORT_REVIEW}}">{{lang().CNG_MANGMNT_PRIOR_REPORT_REVIEW}}</legend>
                                 <div class="equal-margin has-feedback">
-                                    <input id='mdManufacturingPlan16' [disabled] = "!(domain.currentSelectedRecord.planRevision > 1)" type="checkbox" [(ngModel)]="isWasReport" (change) = "isWasButtonToggled()"/>
+                                    <input id='mdManufacturingPlan16' [disabled] = "!(domain.currentSelectedRecord.planRevision > 1)" type="checkbox" [ngModel]="isWasReport()" (ngModelChange)="updateReportFlag('isWasReport', $event)" (change) = "isWasButtonToggled()"/>
                                     <label>{{lang().IS_WAS_REPORT}}</label>
                                 </div>
                             </fieldset>
