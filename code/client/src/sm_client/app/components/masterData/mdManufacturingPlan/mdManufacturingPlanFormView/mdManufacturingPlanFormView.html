@@ -40,13 +40,13 @@
                         <label class="wrap-lablel" attr.title="{{lang().PART_NUMBER}}">{{lang().PART_NUMBER}}</label>
                         <span class="required">*</span>
                         <input id="partNumber" list="partNumberMRUList" type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.partNumber"
-                        [disabled]="domain.isScreenReadOnly || !domain.newRecord" capitalize="true" maxlength="50" (blur)="loadPartNumberDetails()"
+                        [disabled]="domain.isScreenReadOnly() || !domain.newRecord()" capitalize="true" maxlength="50" (blur)="loadPartNumberDetails()"
                         (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:0')" >
-                        <!-- [disabled]="domain.isScreenReadOnly || !domain.newRecord" -->
+                        <!-- [disabled]="domain.isScreenReadOnly() || !domain.newRecord()" -->
                         <datalist id="partNumberMRUList">
                             <option *ngFor="let partNumberMRUData of partNumberMRUValues" [value]="partNumberMRUData">{{partNumberMRUData}}</option>
                         </datalist>
-                        <span style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" (click)="insertPartNumber()" [hidden]="domain.isScreenReadOnly || !domain.newRecord">
+                        <span style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" (click)="insertPartNumber()" [hidden]="domain.isScreenReadOnly() || !domain.newRecord()">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
@@ -59,19 +59,19 @@
                         <label class="wrap-lablel" attr.title="{{lang().PART_REVISION}}">{{lang().PART_REVISION}}</label>
                         <span class="required">*</span>
                         <input id="partRevisionMfg" type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.partRevision"
-                        [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.planApprovalStatus != 'NEW'" (change)="onPartRevisionChange()" capitalize="true" maxlength="20"
+                        [disabled]="domain.isScreenReadOnly() || domain.currentSelectedRecord.planApprovalStatus != 'NEW'" (change)="onPartRevisionChange()" capitalize="true" maxlength="20"
                         (focus)="helpModalListener(lang().PART_REVISION, 'Part_Revision', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:2')" ><!-- TFS-2506384: calls onPartRevisionChange() to auto-populate Routing Revision for DELTEK -->
                     </div>
                 </div>
                 <div class="row">
                     <!-- <div class="col-md-4">
                         <label class="wrap-lablel" attr.title="{{lang().ALTERNATE}}">{{lang().ALTERNATE}}</label>
-                        <input id='mdManufacturingPlanFormView2' type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.alternate" [disabled]="domain.isScreenReadOnly || !domain.newRecord">
+                        <input id='mdManufacturingPlanFormView2' type="text" class="form-control input-sm" [(ngModel)]="domain.currentSelectedRecord.alternate" [disabled]="domain.isScreenReadOnly() || !domain.newRecord()">
                     </div> -->
                     <div class="col-md-4">
                         <label class="wrap-lablel" attr.title="{{lang().PLANNING_TYPE}}">{{lang().PLANNING_TYPE}}</label>
                         <select id='mdManufacturingPlanFormViewDropdown1' [(ngModel)]="domain.currentSelectedRecord.planningType" class="form-control input-sm"
-                        [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.planApprovalStatus != 'NEW'" (change)="recordChanged()"
+                        [disabled]="domain.isScreenReadOnly() || domain.currentSelectedRecord.planApprovalStatus != 'NEW'" (change)="recordChanged()"
                         (focus)="helpModalListener(lang().PLANNING_TYPE, 'PLANNING_TYPE', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:3')" >
                             <option *ngFor="let planningType of domain.planningTypeList" [value]="planningType">{{planningType}}</option>
                         </select>
@@ -80,7 +80,7 @@
                         <label class="wrap-lablel" attr.title="{{lang().PLANNING_APPROVAL_TYPE}}">{{lang().PLANNING_APPROVAL_TYPE}}</label>
                         <span class="required">*</span>
                         <select id='mdManufacturingPlanFormViewDropdown2' [(ngModel)]="domain.currentSelectedRecord.planningApprovalType" class="form-control input-sm"
-                        [disabled]="domain.isScreenReadOnly || (domain.sfeSetup.alwEditApprType == 'F') || domain.currentSelectedRecord.planApprovalStatus != 'NEW'"
+                        [disabled]="domain.isScreenReadOnly() || (domain.sfeSetup.alwEditApprType == 'F') || domain.currentSelectedRecord.planApprovalStatus != 'NEW'"
                          (change)="recordChanged()"
                         (focus)="helpModalListener(lang().PLANNING_APPROVAL_TYPE, 'PLANNING_APPROVAL_TYPE', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:4')" >
                         <option *ngFor="let planningApprovalType of domain.planningApprovalTypeList" [value]="planningApprovalType">{{planningApprovalType}}</option>
@@ -157,8 +157,8 @@
                 <div class="col-xs-3">
                     <label>{{lang().ENABLE}}</label>
                     <label class="switch">
-                        <input id="shopHeaderEnable" type="checkbox" (click)="toggleShopFloorHeaderEnable()" 
-                            (checked)="sfHeaderEnableState" [disabled]="domain.isScreenReadOnly || domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'">
+                        <input id="shopHeaderEnable" type="checkbox" (click)="toggleShopFloorHeaderEnable()"
+                            [checked]="sfHeaderEnableState()" [disabled]="domain.isScreenReadOnly() || domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'">
                         <span class="slider round"></span>
                     </label>
                 </div>
@@ -167,7 +167,7 @@
                 <div class="col-sm-12">
                     <dx-html-editor id='mdManufacturingPlanFormViewHTMLEditor1' #sfHeaderContainer
                     [(value)]="demoModel3"
-                    [readOnly]="domain.isScreenReadOnly || domain.currentSelectedRecord.planApprovalStatus == 'APPROVED' || !sfHeaderEnableState">
+                    [readOnly]="domain.isScreenReadOnly() || domain.currentSelectedRecord.planApprovalStatus == 'APPROVED' || !sfHeaderEnableState()">
                     </dx-html-editor>
                     <tip-attachment-bar  #sfHeaderText
                     [lang]="lang()"
@@ -217,7 +217,7 @@
                 <div class="col-sm-12">
                 <dx-html-editor id='mdManufacturingPlanFormViewHTMLEditor2' #changeCommentsContainer
                 [(value)]="demoModel1"
-                [readOnly]="domain.isScreenReadOnly || domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'">
+                [readOnly]="domain.isScreenReadOnly() || domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'">
                 </dx-html-editor>
                 </div>
             </div>
@@ -245,7 +245,7 @@
                 <div class="col-sm-12">
                     <dx-html-editor id='mdManufacturingPlanFormViewHTMLEditor3' #planCommentsContainer
                     [(value)]="demoModel2"
-                    [readOnly]="domain.isScreenReadOnly || domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'">
+                    [readOnly]="domain.isScreenReadOnly() || domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'">
                     </dx-html-editor>
                 </div>
             </div>
