@@ -830,43 +830,6 @@ input[type="button"].btn-block {
   z-index: 1080;
   background-color: #000000; }
 
-// SFE Modal Classes - Descriptive functional names replacing modal2/modal3
-// These use base 'modal' class for Bootstrap compatibility + specific sfe-* classes
-
-// Standard SFE modals (formerly modal2) - z-index 1070
-.modal.sfe-skill-level-modal,
-.modal.sfe-supervisor-override-modal,
-.modal.sfe-supervisor-override-dataseg-modal,
-.modal.sfe-shop-data-modal,
-.modal.sfe-witness-same-user-modal,
-.modal.sfe-witness-serial-modal,
-.modal.sfe-warning-message-tc-modal,
-.modal.sfe-group-management-modal,
-.modal.sfe-create-group-modal,
-.modal.sfe-group-note-modal,
-.modal.sfe-serial-group-step-modal {
-  z-index: 1070 !important;
-}
-
-// High-priority SFE modals (formerly modal3) - z-index 1090
-.modal.sfe-warning-message-modal,
-.modal.sfe-warning-domain-message-modal,
-.modal.sfe-warning-grid-modal,
-.modal.sfe-custom-data-warning-modal,
-.modal.sfe-spc-past-results-warning-modal,
-.modal.sfe-witness-comment-required-modal,
-.modal.sfe-not-witnessed-sn-warn-modal,
-.modal.sfe-not-witnessed-sn-prev-modal,
-.modal.sfe-not-witnessed-qty-warn-modal,
-.modal.sfe-not-witnessed-qty-prev-modal,
-.modal.sfe-generic-warning-modal,
-.modal.sfe-serial-validation-modal,
-.modal.sfe-oven-autoclave-modal,
-.modal.sfe-validation-warning-modal,
-.modal.sfe-complete-partial-batch-modal {
-  z-index: 1090 !important;
-}
-
 // header.html ----------------------------------------------------------------------------------------------
 .collapse {
   position: relative;
