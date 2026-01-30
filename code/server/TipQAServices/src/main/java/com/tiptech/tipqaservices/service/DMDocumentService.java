@@ -1916,15 +1916,6 @@ public class DMDocumentService {
             isUpdate = true;
         }
 
-        // Save approval rejection reason and comment if provided
-        if(!isNullorEmpty(req.getApprRejectReason())){
-            dmAppr.setApprRejectReason(req.getApprRejectReason());
-        }
-        if(!isNullorEmpty(req.getApprRejectComment())){
-            Long commentMtsn = memoService.saveMemo("DM", req.getBusinessUnit(), req.getApprRejectComment(), 0L);
-            dmAppr.setApprRejectCommentMtsn(commentMtsn);
-        }
-
         if (isUpdate) {
             DmDocumentNextStatusResponseDTO reassignmentResponse = assignToNextApproval(dmApprList, req, dmRecord, dmAppr, dmType);
             if(!isNullorEmpty(reassignmentResponse.getMessage())){

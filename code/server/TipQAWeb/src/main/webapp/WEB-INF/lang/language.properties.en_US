@@ -12470,6 +12470,5 @@ STEP_REQUIRED=Please enter a Step Before continuing
 RECORD_CANNOT_BE_PROCESSED_AS_ONE_OR_MORE_RECORDS_HAVE_NOT_BEEN_COMPLETED=Record cannot be processed as one or more records have not been Completed
 CANNOT_PROCESS_RECORD=The FME record cannot be processed as the record has not been Completed
 FOOTER_TRUNCATION_WARNING=Note: Large footer contents may be truncated in the report.
+
 IP_INSP_QTY_EXCEEDS_WO_QTY=Inspection quantity (%1%) exceeds the work order quantity (%2%). Please adjust the inspection quantity before proceeding.
-REQ_APPR_REJECT_REASON=Require Approval Rejection Reason
-REQ_APPR_REJECT_COMMENT=Require Approval Rejection Comment

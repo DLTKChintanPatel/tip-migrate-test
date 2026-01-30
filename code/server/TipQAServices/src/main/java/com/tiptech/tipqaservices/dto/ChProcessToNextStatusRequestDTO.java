@@ -23,8 +23,6 @@ public class ChProcessToNextStatusRequestDTO extends ChBaseDTO {
     private String markNoNaAppr;
     private boolean userAcceptedAllWarnings;
     private String apprGroup;
-    private String apprRejectReason;
-    private String apprRejectComment;
 
     public String getApprGroup() {
         return apprGroup;
@@ -129,21 +127,5 @@ public class ChProcessToNextStatusRequestDTO extends ChBaseDTO {
     public void setUserAcceptedAllWarnings(boolean userAcceptedAllWarnings) {
         this.userAcceptedAllWarnings = userAcceptedAllWarnings;
     }
-
-    public String getApprRejectReason() {
-        return apprRejectReason;
-    }
-
-    public void setApprRejectReason(String apprRejectReason) {
-        this.apprRejectReason = apprRejectReason;
-    }
-
-    public String getApprRejectComment() {
-        return apprRejectComment;
-    }
-
-    public void setApprRejectComment(String apprRejectComment) {
-        this.apprRejectComment = apprRejectComment;
-    }
-
+    
 }

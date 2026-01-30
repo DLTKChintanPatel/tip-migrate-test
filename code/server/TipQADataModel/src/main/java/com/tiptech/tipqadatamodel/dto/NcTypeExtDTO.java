@@ -424,9 +424,7 @@ public class NcTypeExtDTO {
     private String forceSalesOrderNum;
     private String forceSalesOrderLineNum;
     private String forceEndItemSn;
-    private String reqApprRejectReason;
-    private String reqApprRejectComment;
-
+    
     //Non DB Field
     private String isCommentRevised;
     private String isAttachmentModified;
@@ -3712,27 +3710,10 @@ public class NcTypeExtDTO {
     public String getForceEndItemSn() {
         return forceEndItemSn;
     }
-
+    
     public void setForceEndItemSn(String forceEndItemSn) {
         this.forceEndItemSn = forceEndItemSn;
     }
-
-    public String getReqApprRejectReason() {
-        return reqApprRejectReason;
-    }
-
-    public void setReqApprRejectReason(String reqApprRejectReason) {
-        this.reqApprRejectReason = reqApprRejectReason;
-    }
-
-    public String getReqApprRejectComment() {
-        return reqApprRejectComment;
-    }
-
-    public void setReqApprRejectComment(String reqApprRejectComment) {
-        this.reqApprRejectComment = reqApprRejectComment;
-    }
-
     public String getRequireCommentOnDateExtended() {
         return requireCommentOnDateExtended;
     }
