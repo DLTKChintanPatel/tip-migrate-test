@@ -12465,10 +12465,12 @@ HOST_MANAGED=Host Managed
 HOST_ORG_REQUIRED=Please enter a Host Organization
 ROUTING_REVISION_REQUIRED=Please enter a Routing Revision
 DELETE_HOST_STEP_CONFIRM=Do you wish to continue to delete the Host Step?
+DELETE_HOST_STEP_CONFIRM=Do you wish to continue to delete the Host Step?
+REQ_APPR_REJECT_REASON=Require Approval Rejection Reason
+REQ_APPR_REJECT_COMMENT=Require Approval Rejection Comment
 OPERATION_REQUIRED=Please enter an Operation Before continuing
 STEP_REQUIRED=Please enter a Step Before continuing
 RECORD_CANNOT_BE_PROCESSED_AS_ONE_OR_MORE_RECORDS_HAVE_NOT_BEEN_COMPLETED=Record cannot be processed as one or more records have not been Completed
 CANNOT_PROCESS_RECORD=The FME record cannot be processed as the record has not been Completed
 FOOTER_TRUNCATION_WARNING=Note: Large footer contents may be truncated in the report.
-
 IP_INSP_QTY_EXCEEDS_WO_QTY=Inspection quantity (%1%) exceeds the work order quantity (%2%). Please adjust the inspection quantity before proceeding.
