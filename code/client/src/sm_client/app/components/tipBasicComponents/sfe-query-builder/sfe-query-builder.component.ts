@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, Output, EventEmitter, ViewChild, ElementRef, ChangeDetectorRef, signal} from '@angular/core';
+import { Component, OnInit, OnDestroy, Output, EventEmitter, ViewChild, ElementRef, ChangeDetectorRef, signal, output, ChangeDetectionStrategy, computed, effect, viewChild} from '@angular/core';
 import { Subscription } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
@@ -44,6 +44,7 @@ interface IDropdownSettingsExtend extends IDropdownSettings {
   selector: 'tip-sfe-query-builder',
   templateUrl: './sfe-query-builder.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -53,31 +54,70 @@ interface IDropdownSettingsExtend extends IDropdownSettings {
         TipAttributeDirectivesModule
     ],})
 export class SfeQueryBuilderComponent extends BaseComponentController implements OnInit, OnDestroy {
-    @Output() query = new EventEmitter<SfeQueryEvent>();
-    @Output() saveSessionVars = new EventEmitter<void>();
-    @Output() queryPopReady = new EventEmitter<TipBooleanType[]>();
+    query = output<SfeQueryEvent>();
+    saveSessionVars = output<void>();
+    queryPopReady = output<TipBooleanType[]>();
 
-    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(e: LoginIdFindFormComponent) {
-        this.loginIdFindForm.componentSetter(e);
-    }
-	@ViewChild('deleteQueryModal', { static: false }) deleteQueryModal: ElementRef;
-	@ViewChild('saveQueryModal', { static: false }) saveQueryModal: ElementRef;
+    // Signal-based ViewChild
+    loginIdFindFormComponent = viewChild(LoginIdFindFormComponent);
+    deleteQueryModal = viewChild<ElementRef>('deleteQueryModal');
+    saveQueryModal = viewChild<ElementRef>('saveQueryModal');
 
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     // Signal to trigger UI refresh for tip-qa-ui components (used for dropdown updates)
     refreshDataSource = signal<number>(0);
     messageDialogBoxService!: MessageDialogBoxService;
-    isStatusActive: string;
+
+    // ✨ TEMPLATE-BOUND PROPERTIES - Converted to signals
+    isStatusActive = signal<string>('A');
+    queryType = signal<TipSfeQueryBuilderModuleType>('SFE_WO');
+    currentQuery = signal<QueryRecord>({} as QueryRecord);
+    currentQueryId = signal<number | null>(null);
+    savedQueries = signal<QueryRecord[]>([]);
+    queryView = signal<TipQaUiElement[]>([]);
+    showGroupOp = signal<string | null>(null);
+    showRouteOperations = signal<string | null>(null);
+    isQueryViewOnly = signal<boolean>(false);
+    allowedSecurityGroups = signal<SfeQueryBuilderSecurityGroupType[]>([]);
+    selectedSecurityGroups = signal<SfeQueryBuilderSecurityGroupType[]>([]);
+    isSingleSecGrp = signal<boolean>(false);
+    loginIdOptions = signal<QSavedQueryAcIdRelDTO[]>([]);
+    selectedLoginIds = signal<string[]>([]);
+
+    // ✨ COMPUTED SIGNALS - Derived values that auto-update (only for template-bound values)
+    saveQueryReadOnly = computed(() => {
+        const query = this.currentQuery();
+        return (query.supervisedLoginId == "T" && query.ownerId != this.userData.loginId) ||
+            (query.savePublic == "T" && !this.canEditPublicGrid());
+    });
+
+    markAsDefaultDisabled = computed(() => {
+        // Always disable if query is read-only
+        if (this.saveQueryReadOnly()) {
+            return true;
+        }
+
+        // Allow default for supervised queries (always enabled)
+        if (this.currentQuery()?.supervisedLoginId === 'T') {
+            return false;
+        }
+
+        // Disable if supervised default exists and this is not supervised
+        if (this.haveSupervisedDefault && this.currentQuery()?.supervisedLoginId !== 'T') {
+            return true;
+        }
+
+        // Enable if no supervised default exists
+        return false;
+    });
+
+    // NON-TEMPLATE PROPERTIES - Keep as plain properties
     setupWO!: QuerySetupDTO;
     setupTI!: QuerySetupDTO;
     angularDataService!: AngularDataService;
     scope!: SfeQueryBuilderComponent;
     dropdownSettings!: IDropdownSettingsExtend;
-    queryType!: TipSfeQueryBuilderModuleType;
-    currentQuery!: QueryRecord;
-    currentQueryId: number | null;
     defaultQueryWO!: QueryRecord;
-    savedQueries: QueryRecord[] = [];
     defaultQueryWOId: number | null;
     haveSupervisedDefault: boolean = false;
     defaultQueryTI!: QueryRecord;
@@ -97,23 +137,13 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     operationsSrcTI: {[key: string]: QueryFieldType[]} = {};
     valueSrcTI: ValueSourceType = {};
     savedQueriesTI: QueryRecord[] = [];
-    queryView: TipQaUiElement[] = [];
     counter: number = 0;
     bindCounter: number = 0;
-    lookUpUIElementById!: Map<string | number, TipQaUiElement>;
+    lookUpUIElementById = signal<Map<string | number, TipQaUiElement>>(new Map());
     defaultQueryId: number | null;
     initialSetup: boolean = true;
-    saveQueryReadOnly: boolean = false;
     querySaveComplete: boolean = false;
     defaultQuery!: QueryRecord;
-    showGroupOp: string | null;
-    showRouteOperations: string | null;
-    allowedSecurityGroups: SfeQueryBuilderSecurityGroupType[] = [];
-    selectedSecurityGroups: SfeQueryBuilderSecurityGroupType[] = [];
-    isSingleSecGrp: boolean = false;
-    loginIdOptions: QSavedQueryAcIdRelDTO[] = [];
-    selectedLoginIds: string[] = [];
-    isQueryViewOnly: boolean = false;
 
     // Subscription management to prevent memory leaks
     private languageReadySubscription: Subscription | null = null;
@@ -127,7 +157,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
         this.scope = this;
-        this.isStatusActive = 'A';
         this.dropdownSettings = {
             scrollableHeight: '150px',
             scrollable:       true,
@@ -138,6 +167,31 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             textField:        'label'
         };
         this.setCurrentQuery({});
+
+        // ✨ Effect for signal-based change detection with OnPush
+        effect(() => {
+            // Track template-bound signals for change detection
+            this.queryType();
+            this.currentQuery();
+            this.queryView();
+            this.savedQueries();
+            this.showGroupOp();
+            this.showRouteOperations();
+            this.isStatusActive();
+            this.saveQueryReadOnly();
+            this.isQueryViewOnly();
+            this.selectedSecurityGroups();
+            this.refreshDataSource();
+            this.cdr.markForCheck();
+        });
+
+        // Effect to handle loginIdFindFormComponent initialization
+        effect(() => {
+            const component = this.loginIdFindFormComponent();
+            if (component) {
+                this.loginIdFindForm.componentSetter(component);
+            }
+        });
     }
 
 	ngOnInit(): void {
@@ -181,8 +235,8 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     setLocalType(qType: TipSfeQueryBuilderModuleType, typeChanged?: boolean): void {
-        if ( (qType && this.queryType !== qType) || typeChanged) {
-            this.queryType = qType;
+        if ( (qType && this.queryType() !== qType) || typeChanged) {
+            this.queryType.set(qType);
             this.setCurrentQuery({});
             this.haveSupervisedDefault = false;
             if ( qType === "SFE_WO" ) {
@@ -198,31 +252,34 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             }
 
             this.setValues();
-            if ( !objectIsEmpty(this.currentQuery) ) {
+            if ( !objectIsEmpty(this.currentQuery()) ) {
                 this.prepareUIFields();
+                // Note: prepareUIFields() already triggers refreshDataSource internally
             } else {
                 this.clearFilters();
             }
         } else {
             this.setValues();
+            // Trigger UI refresh when values are set
+            this.refreshDataSource.update(v => v + 1);
         }
     }
 
     setValues(): void {
-        if (this.queryType == "SFE_WO") {
+        if (this.queryType() == "SFE_WO") {
             this.colsrc = this.columnSrcWO;
             this.ops = this.operationsWO; // group name, then array of operations for that group
             this.opsrc = this.operationsSrcWO;
             this.valsrc = this.valueSrcWO;
             this.columns = this.columnSrcWO.columns ?? [];
-            this.savedQueries = this.savedQueriesWO;
+            this.savedQueries.set(this.savedQueriesWO);
         } else {
             this.colsrc = this.columnSrcTI;
             this.ops = this.operationsTI; // group name, then array of operations for that group
             this.opsrc = this.operationsSrcTI;
             this.valsrc = this.valueSrcTI;
             this.columns = this.columnSrcTI.columns ?? [];
-            this.savedQueries = this.savedQueriesTI;
+            this.savedQueries.set(this.savedQueriesTI);
         }
     }
 
@@ -263,13 +320,13 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 ngClickEvent:       this.deleteConditionEvent.bind(this),
             };
 
-        this.queryView = [];
+        this.queryView.set([]);
         this.counter = 1;
         this.bindCounter = 0;
 
-        if (!objectIsEmpty(this.currentQuery) && this.currentQuery.conditions) {
+        if (!objectIsEmpty(this.currentQuery()) && this.currentQuery().conditions) {
             try {
-                let currentQueryConditions: QueryConditionType[] = JSON.parse(this.currentQuery.conditions).conditions;
+                let currentQueryConditions: QueryConditionType[] = JSON.parse(this.currentQuery().conditions).conditions;
                 currentQueryConditions.forEach((item, index) => {
                     this.bindCounter++;
                     let columnField = lodash.cloneDeep(column);
@@ -373,30 +430,30 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                             break;
                     }
                     criteriaField.ngClickEvent = this.deleteConditionEvent.bind(this);
-                    this.queryView.push(columnField);
-                    this.queryView.push(operationField);
-                    this.queryView.push(criteriaField);
+                    this.queryView.update(v => [...v, columnField, operationField, criteriaField]);
                 });
             } catch (e) {
                 // Continue with empty queryView if conditions are malformed
             }
         }
-        if (!objectIsEmpty(this.currentQuery)) {
-            if (this.currentQuery.additionalProperties) {
+        if (!objectIsEmpty(this.currentQuery())) {
+            if (this.currentQuery().additionalProperties) {
                 try {
-                    const parsed = JSON.parse(this.currentQuery.additionalProperties);
-                    this.showRouteOperations = parsed.showRouteOperations;
-                    this.showGroupOp = parsed.showGroupOp;
+                    const parsed = JSON.parse(this.currentQuery().additionalProperties);
+                    this.showRouteOperations.set(parsed.showRouteOperations);
+                    this.showGroupOp.set(parsed.showGroupOp);
                 } catch (e) {
-                    this.showRouteOperations = null;
-                    this.showGroupOp = null;
+                    this.showRouteOperations.set(null);
+                    this.showGroupOp.set(null);
                 }
             } else {
-                this.showRouteOperations = null;
-                this.showGroupOp = null;
+                this.showRouteOperations.set(null);
+                this.showGroupOp.set(null);
             }
         }
-        this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap([ this.queryView ]);
+        this.lookUpUIElementById.set(uiLayoutUtils.createAndLoadLookUpMap([ this.queryView() ]));
+        // Trigger UI refresh after UI fields are prepared with data
+        this.refreshDataSource.update(v => v + 1);
     }
 
     getSetup(): Promise<boolean> {
@@ -409,6 +466,8 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 this.setupTI = data?.tiSetup;
                 this.prepareDataForWO(this.setupWO);
                 this.prepareDataForTI(this.setupTI);
+                // Trigger UI refresh after data source is populated
+                this.refreshDataSource.update(v => v + 1);
                 return true;
             }
         });
@@ -532,13 +591,13 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 // Traceable Items
                 const haveDefaultTI = this.prepareSavedQueryFieldsForTI(data.tiList);
 
-                this.setLocalType(this.queryType);
+                this.setLocalType(this.queryType());
 
                 if (eid || eid === 0) {
                     this.setCurrentQuery(this.getSavedQueryById(eid));
                 }
 
-                if (!objectIsEmpty(this.currentQuery)) {
+                if (!objectIsEmpty(this.currentQuery())) {
                     this.prepareUIFields();
                 }
 
@@ -576,16 +635,16 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             if (defQuery) {
                 this.defaultQueryWO = defQuery;
                 this.defaultQueryWOId = defQuery.id;
-                if (this.queryType === "SFE_WO") {
+                if (this.queryType() === "SFE_WO") {
                     this.setCurrentQuery(lodash.cloneDeep(this.defaultQueryWO));
                     this.defaultQueryId = this.defaultQueryWOId;
                     try {
-                        const parsed = JSON.parse(this.currentQuery.additionalProperties);
-                        this.showRouteOperations = parsed.showRouteOperations;
-                        this.showGroupOp = parsed.showGroupOp;
+                        const parsed = JSON.parse(this.currentQuery().additionalProperties);
+                        this.showRouteOperations.set(parsed.showRouteOperations);
+                        this.showGroupOp.set(parsed.showGroupOp);
                     } catch (e) {
-                        this.showRouteOperations = null;
-                        this.showGroupOp = null;
+                        this.showRouteOperations.set(null);
+                        this.showGroupOp.set(null);
                     }
                     if (this.defaultQueryWO?.ownerId != this.userData.loginId && this.defaultQueryWO?.supervisedLoginId == "T") {
                         this.haveSupervisedDefault = true;
@@ -621,7 +680,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             if (defQuery) {
                 this.defaultQueryTI = defQuery;
                 this.defaultQueryTIId = defQuery.id;
-                if (this.queryType === "SFE_TI") {
+                if (this.queryType() === "SFE_TI") {
                     this.setCurrentQuery(lodash.cloneDeep(this.defaultQueryTI));
                     this.defaultQueryId = this.defaultQueryTIId;
                     if (this.defaultQueryTI?.ownerId != this.userData.loginId && this.defaultQueryTI?.supervisedLoginId == "T") {
@@ -636,9 +695,9 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
     onChangeOfSavedQueryDropdown(): void {
         this.clearFilters(true);
-        this.setCurrentQuery(this.getSavedQueryById(this.currentQueryId));
-        this.saveQueryReadOnly = this.isQueryReadonly();
-        if (!objectIsEmpty(this.currentQuery)) {
+        this.setCurrentQuery(this.getSavedQueryById(this.currentQueryId()));
+        // saveQueryReadOnly is now a computed signal, auto-updates
+        if (!objectIsEmpty(this.currentQuery())) {
             this.prepareUIFields();
         }
     }
@@ -649,15 +708,15 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             return;
         }
 
-        this.setCurrentQuery(this.getSavedQueryById(this.currentQueryId));
-        if (objectIsEmpty(this.currentQuery)) {
+        this.setCurrentQuery(this.getSavedQueryById(this.currentQueryId()));
+        if (objectIsEmpty(this.currentQuery())) {
             // Initialize new query only if currentQuery is completely empty
             this.setCurrentQuery(this.getNewQuery());
         }
         this.prepareSecGrpAcIdsSelection();
-        this.saveQueryReadOnly = this.isQueryReadonly();
+        // saveQueryReadOnly is now a computed signal, auto-updates
 
-        showModal(this.saveQueryModal.nativeElement);
+        showModal(this.saveQueryModal()?.nativeElement);
     }
 
     getNewQuery(): QueryRecord {
@@ -676,31 +735,31 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     cancelSaveQuery(): void {
-        hideModal(this.saveQueryModal.nativeElement);
+        hideModal(this.saveQueryModal()?.nativeElement);
     }
 
     openDeleteQueryModal(): void {
-        if (this.currentQueryId || this.currentQueryId === 0) {
-            showModal(this.deleteQueryModal.nativeElement);
+        if (this.currentQueryId() || this.currentQueryId() === 0) {
+            showModal(this.deleteQueryModal()?.nativeElement);
         }
     }
 
     saveQuery(): void {
 
-        if (!this.currentQuery) {
+        if (!this.currentQuery()) {
             return;
         }
 
         let crit: QueryConditionType[] = this.captureConditions();
-        let equery: QueryRecord = this.getSavedQueryByName(this.currentQuery.name);
+        let equery: QueryRecord = this.getSavedQueryByName(this.currentQuery().name);
 
         let q = {
             conditions: crit
         };
 
         let additionalProperties = {
-            showRouteOperations: this.showRouteOperations,
-            showGroupOp: this.showGroupOp
+            showRouteOperations: this.showRouteOperations(),
+            showGroupOp: this.showGroupOp()
         };
 
         let qId = 0;
@@ -709,21 +768,21 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         }
 
         // Validate that security groups are selected if this is a public query
-        if (this.currentQuery.savePublic == "T" &&
-            this.allowedSecurityGroups && this.allowedSecurityGroups.length > 1 &&
-            (!this.selectedSecurityGroups || this.selectedSecurityGroups.length == 0)) {
+        if (this.currentQuery().savePublic == "T" &&
+            this.allowedSecurityGroups() && this.allowedSecurityGroups().length > 1 &&
+            (!this.selectedSecurityGroups() || this.selectedSecurityGroups().length == 0)) {
             this.tipSharedService.messageDialogBoxService.show("Please select at least one security group.", this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
 
         let params: QuerySaveRequestDTO = {
             id:                qId,
-            name:              this.currentQuery.name,
-            queryType:         this.queryType,
-            qDefault:          this.currentQuery.qDefault,
+            name:              this.currentQuery().name,
+            queryType:         this.queryType(),
+            qDefault:          this.currentQuery().qDefault,
             conditions:        JSON.stringify(q),
-            savePublic:        this.currentQuery.savePublic,
-            supervisedLoginId: this.currentQuery.supervisedLoginId,
+            savePublic:        this.currentQuery().savePublic,
+            supervisedLoginId: this.currentQuery().supervisedLoginId,
             securityGroups:    this.prepareSecGrpsForDbSave(),
             loginIds:          this.prepareLoginIdsForDbSave(),
             additionalProperties: JSON.stringify(additionalProperties)
@@ -735,7 +794,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 this.querySaveComplete = true;
                 let savedId = data.id;
 
-                hideModal(this.saveQueryModal.nativeElement);
+                hideModal(this.saveQueryModal()?.nativeElement);
 
                 // Refresh the saved queries list to show the new/updated query
                 this.getUserSavedQueries(savedId);
@@ -757,7 +816,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
 
     getSavedQueryByName(name: string): QueryRecord | undefined {
-        let savedQ = this.savedQueries.find( (q) => {
+        let savedQ = this.savedQueries().find( (q) => {
             return q.name === name;
         });
         return lodash.cloneDeep(savedQ);
@@ -794,7 +853,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
     changeQueryType(): void {
         this.saveSessionVars.emit();
-        this.setLocalType(this.queryType, true);
+        this.setLocalType(this.queryType(), true);
         this.clearFilters();
     }
 
@@ -809,19 +868,29 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     onColumnChange(bindValue: Event, id: number): void {
-        let columnElement: TipQaUiElement = this.lookUpUIElementById.get(id);
+        const elementMap = this.lookUpUIElementById();
+        let columnElement: TipQaUiElement = elementMap.get(id);
         let oid = columnElement.dataSource[columnElement.bindValue];
         let field: QueryFieldType = this.getColumnById(parseInt(oid));
         let ogName = field ? field.qOpGroupName : "";
-        this.lookUpUIElementById.get(id + 1).dropdownselection = "op" + ogName;
-        let opmenu = this.lookUpUIElementById.get(id + 1);
-        if (opmenu && opmenu.dataSource) {
-            opmenu.dataSource[opmenu.bindValue] = 0;
+
+        const operationElement = elementMap.get(id + 1);
+        if (operationElement) {
+            operationElement.dropdownselection = "op" + ogName;
+            if (operationElement.dataSource) {
+                operationElement.dataSource[operationElement.bindValue] = 0;
+            }
         }
-        let valField = this.lookUpUIElementById.get(id + 2);
-        valField.elementType = "QBinput";
-        valField.defaultValue = "";
-        valField.dataSource[valField.bindValue] = "";
+
+        const valField = elementMap.get(id + 2);
+        if (valField) {
+            valField.elementType = "QBinput";
+            valField.defaultValue = "";
+            valField.dataSource[valField.bindValue] = "";
+        }
+
+        // Trigger UI refresh after column change updates operation dropdown
+        this.refreshDataSource.update(v => v + 1);
     }
 
     getOpById(oid: number): QueryFieldType {
@@ -842,12 +911,13 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     onOperationChange(bindValue: Event, id: number): void {
-        let column = this.lookUpUIElementById.get(id-1);
-        let menu = this.lookUpUIElementById.get(id);
+        const elementMap = this.lookUpUIElementById();
+        let column = elementMap.get(id-1);
+        let menu = elementMap.get(id);
         let oid = menu.dataSource[menu.bindValue];
         if (oid) {
             let op = this.getOpById(parseInt(oid));
-            let element = this.lookUpUIElementById.get(id + 1);
+            let element = elementMap.get(id + 1);
             if (op.valAllowed == "F") {
                 element.isReadOnly = true;
                 element.dataSource[element.bindValue] = "";
@@ -894,6 +964,8 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 }
             }
         }
+        // Trigger UI refresh after operation change updates criteria field
+        this.refreshDataSource.update(v => v + 1);
     }
 
     addCondition(): void {
@@ -909,7 +981,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             displayLabelID:     'COLUMN_ELEMENT',
             ngChangeEvent:      this.columnChangeEvent.bind(this),
         };
-        this.queryView.push(columnField);
 
         let operationField: TipQaUiElement = {
             ...this.getBlankElement(),
@@ -923,7 +994,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             width:              'col-xs-12 col-sm-6 col-md-4 col-sm-2',
             ngChangeEvent:      this.operationChangeEvent.bind(this),
         };
-        this.queryView.push(operationField);
 
         let criteriaField: TipQaUiElement = {
             ...this.getBlankElement(),
@@ -940,8 +1010,11 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             ngEnterEvent:       this.criteriaChangeEvent.bind(this),
             ngTabEvent:         this.criteriaChangeEvent.bind(this),
         };
-        this.queryView.push(criteriaField);
-        this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap([ this.queryView ]);
+
+        this.queryView.update(v => [...v, columnField, operationField, criteriaField]);
+        this.lookUpUIElementById.set(uiLayoutUtils.createAndLoadLookUpMap([ this.queryView() ]));
+        // Trigger UI refresh after adding new condition
+        this.refreshDataSource.update(v => v + 1);
     }
 
     isCriteriaElement(element: TipQaUiElement): boolean {
@@ -957,8 +1030,8 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
                 "operation" + bindCount,
                 "criteria" + bindCount,
             ];
-            this.queryView = this.queryView.filter(queryElement => !probableElement.includes(queryElement.bindValue as string));
-            this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap([ this.queryView ]);
+            this.queryView.update(v => v.filter(queryElement => !probableElement.includes(queryElement.bindValue as string)));
+            this.lookUpUIElementById.set(uiLayoutUtils.createAndLoadLookUpMap([ this.queryView() ]));
         }
     }
 
@@ -967,34 +1040,40 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     deleteCondition(id: number): void {
+        const currentView = this.queryView();
         let index = -1;
-        for (let i=0; i<this.queryView.length; i++) {
-            if (this.queryView[i].id == id) {
+        for (let i=0; i<currentView.length; i++) {
+            if (currentView[i].id == id) {
                 index = i;
                 break;
             }
         }
 
         if (index !== -1) {
-            for (let j = Math.max(0, index - 2); j <= index && j < this.queryView.length; j++) {
-                if (this.queryView[j] && this.queryView[j].dataSource && this.queryView[j].bindValue) {
-                    delete this.queryView[j].dataSource[this.queryView[j].bindValue];
+            for (let j = Math.max(0, index - 2); j <= index && j < currentView.length; j++) {
+                if (currentView[j] && currentView[j].dataSource && currentView[j].bindValue) {
+                    delete currentView[j].dataSource[currentView[j].bindValue];
                 }
             }
-            this.queryView.splice(index - 2, 3);
+            const newView = [...currentView];
+            newView.splice(index - 2, 3);
+            this.queryView.set(newView);
+            // Trigger UI refresh after deleting condition
+            this.refreshDataSource.update(v => v + 1);
         }
     }
 
     clearFilters(queryOptionChanged = false): void {
         try {
-            while (this.queryView.length > 2) {
-                this.deleteCondition(this.queryView[2].id as number);
+            while (this.queryView().length > 2) {
+                this.deleteCondition(this.queryView()[2].id as number);
             }
         } catch (e) {
             // do nothing. this catch block is added so that the app doesnt break.
         }
         this.counter = 1;
         this.addCondition();
+        // Note: addCondition() already triggers refreshDataSource internally
         if (!queryOptionChanged) {
             this.setCurrentQuery({});
         }
@@ -1002,9 +1081,9 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
     setCurrentQuery(currentQuery: QueryRecord) {
         currentQuery ??= {};
-        this.currentQuery = currentQuery;
-        this.currentQueryId = currentQuery.id;
-        this.saveQueryReadOnly = this.isQueryReadonly();
+        this.currentQuery.set(currentQuery);
+        this.currentQueryId.set(currentQuery.id);
+        // saveQueryReadOnly is now a computed signal, auto-updates
     }
 
     applyQuery(): void {
@@ -1019,11 +1098,11 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             conditions: crit
         };
         let params = {
-            queryType:      this.queryType,
-            showGroupOp:    this.showGroupOp,
-            rStatus:        this.isStatusActive,
+            queryType:      this.queryType(),
+            showGroupOp:    this.showGroupOp(),
+            rStatus:        this.isStatusActive(),
             conditions:     JSON.stringify(q),
-            showRouteOperations: this.showRouteOperations == 'T',
+            showRouteOperations: this.showRouteOperations() == 'T',
         };
         this.loadData(params);
     }
@@ -1046,7 +1125,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             columnValue:    0,
             criteriaValue:  [],
         };
-        this.queryView.forEach( (element, index) => {
+        this.queryView().forEach( (element, index) => {
             let key = null;
             switch (index % 3) {
                 case 0:
@@ -1243,7 +1322,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     drawRedBorders(): void {
-        this.queryView.forEach((element) => {
+        this.queryView().forEach((element) => {
             if (element.isRequired && !element.dataSource[element.bindValue]) {
                 element.drawRedBorder = true;
             }
@@ -1253,12 +1332,12 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     runDefault(doRun: TipBooleanType): void {
         if (doRun === 'T') {
             this.clearFilters();
-            if (this.queryType === 'SFE_WO' && !objectIsEmpty(this.defaultQueryWO)) {
+            if (this.queryType() === 'SFE_WO' && !objectIsEmpty(this.defaultQueryWO)) {
                 this.setCurrentQuery(lodash.cloneDeep(this.defaultQueryWO));
-                this.runAndPrepare(this.currentQuery);
-            } else if (this.queryType === 'SFE_TI' && !objectIsEmpty(this.defaultQueryTI)) {
+                this.runAndPrepare(this.currentQuery());
+            } else if (this.queryType() === 'SFE_TI' && !objectIsEmpty(this.defaultQueryTI)) {
                 this.setCurrentQuery(lodash.cloneDeep(this.defaultQueryTI));
-                this.runAndPrepare(this.currentQuery);
+                this.runAndPrepare(this.currentQuery());
             }
         }
     }
@@ -1269,26 +1348,26 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     prepareAllowedSecGrpList(securityGroupList: LoginIdSecurityGroupDTO[]): void {
-        this.allowedSecurityGroups = securityGroupList.map((row: SfeQueryBuilderSecurityGroupType) => {
+        this.allowedSecurityGroups.set(securityGroupList.map((row: SfeQueryBuilderSecurityGroupType) => {
             row.label = row.securityDesc;
             return row;
-        });
+        }));
     }
 
     prepareSecGrpAcIdsSelection(): void {
-        this.selectedSecurityGroups = [];
-        if (this.allowedSecurityGroups && this.allowedSecurityGroups.length > 0) {
-            if (this.allowedSecurityGroups.length == 1) {
-                this.isSingleSecGrp = true;
-                this.selectedSecurityGroups.push(this.allowedSecurityGroups[0]);
+        this.selectedSecurityGroups.set([]);
+        if (this.allowedSecurityGroups() && this.allowedSecurityGroups().length > 0) {
+            if (this.allowedSecurityGroups().length == 1) {
+                this.isSingleSecGrp.set(true);
+                this.selectedSecurityGroups.set([this.allowedSecurityGroups()[0]]);
             } else {
-                this.isSingleSecGrp = false;
-                this.selectedSecurityGroups = this.allowedSecurityGroups.filter((row) => {
-                    return this.currentQuery?.securityGroups?.some((elem) => elem.acSecurityGroupPk == row.acIdSecGrpPk);
-                });
+                this.isSingleSecGrp.set(false);
+                this.selectedSecurityGroups.set(this.allowedSecurityGroups().filter((row) => {
+                    return this.currentQuery()?.securityGroups?.some((elem) => elem.acSecurityGroupPk == row.acIdSecGrpPk);
+                }));
             }
         }
-        this.loginIdOptions = lodash.cloneDeep(this.currentQuery.loginIds) ?? [];
+        this.loginIdOptions.set(lodash.cloneDeep(this.currentQuery().loginIds) ?? []);
     }
 
     openLoginIdFindForm(): void {
@@ -1319,131 +1398,126 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             }
 
             // Create unique list with no duplicates
-            let existingIndex = this.loginIdOptions.findIndex(id => id.loginid === newId.loginId);
+            let existingIndex = this.loginIdOptions().findIndex(id => id.loginid === newId.loginId);
             if (existingIndex === -1) {
                 const newEntry = {
                     loginid:   newId.loginId,
                     firstName: newId.firstName || '',
                     lastName:  newId.lastName || ''
                 };
-                this.loginIdOptions.push(newEntry);
+                this.loginIdOptions.update(v => [...v, newEntry]);
             }
         });
 
         // Update currentQuery with the login IDs for saving
-        if (this.currentQuery) {
-            this.currentQuery.loginIds = [...this.loginIdOptions];
+        if (this.currentQuery()) {
+            this.currentQuery.update(v => ({...v, loginIds: [...this.loginIdOptions()]}));
         }
     }
 
     removeLoginIds(): void {
-        if (!this.selectedLoginIds || this.selectedLoginIds.length === 0) {
+        if (!this.selectedLoginIds() || this.selectedLoginIds().length === 0) {
             return;
         }
 
         this.messageDialogBoxService.show("DELETE_REC_YES_NO", this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then((response: string) => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.loginIdOptions = this.loginIdOptions?.filter(option =>
-                        !this.selectedLoginIds?.includes(option.loginid)) || [];
+                    this.loginIdOptions.set(this.loginIdOptions()?.filter(option =>
+                        !this.selectedLoginIds()?.includes(option.loginid)) || []);
 
                     // Clear selection after deletion
-                    this.selectedLoginIds = [];
+                    this.selectedLoginIds.set([]);
 
                     // Update currentQuery
-                    if (this.currentQuery) {
-                        this.currentQuery.loginIds = [...this.loginIdOptions];
+                    if (this.currentQuery()) {
+                        this.currentQuery.update(v => ({...v, loginIds: [...this.loginIdOptions()]}));
                     }
                 }
             });
     }
 
-    markAsDefaultDisabled(): boolean {
-        // Always disable if query is read-only
-        if (this.saveQueryReadOnly) {
-            return true;
-        }
-
-        // Allow default for supervised queries (always enabled)
-        if (this.currentQuery?.supervisedLoginId === 'T') {
-            return false;
-        }
-
-        // Disable if supervised default exists and this is not supervised
-        if (this.haveSupervisedDefault && this.currentQuery?.supervisedLoginId !== 'T') {
-            return true;
-        }
-
-        // Enable if no supervised default exists
-        return false;
-    }
-
     savePublicChanged(): void {
-        if (!this.currentQuery) {
+        if (!this.currentQuery()) {
             return;
         }
 
-        if (this.currentQuery.savePublic == "T") {
-            this.currentQuery.supervisedLoginId = "F";
-            this.loginIdOptions = this.loginIdOptions || [];
-            this.loginIdOptions.length = 0;
-            this.selectedLoginIds = this.selectedLoginIds || [];
-            this.selectedLoginIds.length = 0;
+        if (this.currentQuery().savePublic == "T") {
+            this.currentQuery.update(v => ({...v, supervisedLoginId: "F"}));
+            this.loginIdOptions.set([]);
+            this.selectedLoginIds.set([]);
 
             // When switching to public and user has multiple security groups
             // Initialize with all security groups selected
-            if (this.allowedSecurityGroups && this.allowedSecurityGroups.length > 1 &&
-                (!this.selectedSecurityGroups || this.selectedSecurityGroups.length === 0)) {
-                this.selectedSecurityGroups = lodash.cloneDeep(this.allowedSecurityGroups);
+            if (this.allowedSecurityGroups() && this.allowedSecurityGroups().length > 1 &&
+                (!this.selectedSecurityGroups() || this.selectedSecurityGroups().length === 0)) {
+                this.selectedSecurityGroups.set(lodash.cloneDeep(this.allowedSecurityGroups()));
             }
-        } else if (this.currentQuery.savePublic == "F") {
-            if (this.allowedSecurityGroups && this.allowedSecurityGroups.length > 1) {
-                this.selectedSecurityGroups = [];
+        } else if (this.currentQuery().savePublic == "F") {
+            if (this.allowedSecurityGroups() && this.allowedSecurityGroups().length > 1) {
+                this.selectedSecurityGroups.set([]);
             }
         }
     }
 
     supervisedLoginIdChanged(): void {
-        if (!this.currentQuery) {
+        if (!this.currentQuery()) {
             return;
         }
         if (this.haveSupervisedDefault) {
-            this.currentQuery.qDefault = "F";
+            this.currentQuery.update(v => ({...v, qDefault: "F"}));
         }
 
-        if (this.currentQuery.supervisedLoginId === "T") {
-            this.currentQuery.savePublic = "F";
-            this.selectedSecurityGroups = [];
+        if (this.currentQuery().supervisedLoginId === "T") {
+            this.currentQuery.update(v => ({...v, savePublic: "F"}));
+            this.selectedSecurityGroups.set([]);
 
-        } else if (this.currentQuery.supervisedLoginId === "F") {
+        } else if (this.currentQuery().supervisedLoginId === "F") {
             // Clear login options
-            this.loginIdOptions = [];
-            this.selectedLoginIds = [];
+            this.loginIdOptions.set([]);
+            this.selectedLoginIds.set([]);
         }
     }
 
     prepareLoginIdsForDbSave(): string[] {
-        if (this.loginIdOptions) {
-            return this.loginIdOptions.map(id => id.loginid);
+        if (this.loginIdOptions()) {
+            return this.loginIdOptions().map(id => id.loginid);
         }
         return [];
     }
 
     prepareSecGrpsForDbSave(): number[] {
-        if (this.selectedSecurityGroups) {
-            return this.selectedSecurityGroups.map(secGrp => secGrp.acIdSecGrpPk);
+        if (this.selectedSecurityGroups()) {
+            return this.selectedSecurityGroups().map(secGrp => secGrp.acIdSecGrpPk);
         }
         return [];
     }
 
-    nameChanged(): void {
-        if (!this.currentQuery) return;
+    // Helper methods for template signal updates
+    updateQueryName(name: string): void {
+        this.currentQuery.update(v => ({...v, name}));
+    }
 
-        let name = this.currentQuery.name;
+    updateQueryDefault(qDefault: TipBooleanType): void {
+        this.currentQuery.update(v => ({...v, qDefault}));
+    }
+
+    updateQuerySavePublic(savePublic: TipBooleanType): void {
+        this.currentQuery.update(v => ({...v, savePublic}));
+    }
+
+    updateQuerySupervisedLoginId(supervisedLoginId: TipBooleanType): void {
+        this.currentQuery.update(v => ({...v, supervisedLoginId}));
+    }
+
+    nameChanged(): void {
+        if (!this.currentQuery()) return;
+
+        let name = this.currentQuery().name;
         let existing = this.getSavedQueryByName(name);
         if (!existing) {
             // If it's a new query name, reset all fields other than the new name
-            let newQuery = lodash.cloneDeep(this.currentQuery);
+            let newQuery = lodash.cloneDeep(this.currentQuery());
             newQuery.name = name;
             newQuery.id = 0;
             this.setCurrentQuery(newQuery);
@@ -1452,7 +1526,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         }
 
         this.prepareSecGrpAcIdsSelection();
-        this.saveQueryReadOnly = this.isQueryReadonly();
+        // saveQueryReadOnly is now a computed signal, auto-updates
     }
 
     criteriaChangeEvent(event: KeyboardEvent, element: TipQaUiElement): void {
@@ -1460,9 +1534,10 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     onCriteriaChange(event: KeyboardEvent, id: number): void {
-        let column = this.lookUpUIElementById.get(id - 2);
-        let operation = this.lookUpUIElementById.get(id - 1);
-        let criteriaField = this.lookUpUIElementById.get(id);
+        const elementMap = this.lookUpUIElementById();
+        let column = elementMap.get(id - 2);
+        let operation = elementMap.get(id - 1);
+        let criteriaField = elementMap.get(id);
         if (column && operation && criteriaField) {
             let columnId = column.dataSource[column.bindValue];
             let columnField = this.getColumnById(columnId);
@@ -1493,17 +1568,17 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     }
 
     deleteQuery(): void {
-        if (!this.currentQuery) {
+        if (!this.currentQuery()) {
             return;
         }
 
-        let selectQuery: QueryRecord | undefined = this.getSavedQueryById(this.currentQuery.id);
+        let selectQuery: QueryRecord | undefined = this.getSavedQueryById(this.currentQuery().id);
         if (!selectQuery) {
             return;
         }
         let params: QueryDeleteRequestDTO = {
-            id:        this.currentQuery.id,
-            queryType: this.queryType
+            id:        this.currentQuery().id,
+            queryType: this.queryType()
         };
 
         this.angularDataService.deleteUserQuery(params).subscribe({
@@ -1524,17 +1599,13 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
         });
     }
 
-    // Users cannot edit a query if it is created by supervisor, or
-    // if it is a public query and some security groups associated with the query has "Manage Public Grid/Query Settings" unchecked
-    isQueryReadonly(): boolean {
-        return (this.currentQuery.supervisedLoginId == "T" && this.currentQuery.ownerId != this.userData.loginId) ||
-            (this.currentQuery.savePublic == "T" && !this.canEditPublicGrid());
-    }
-
     // Users can edit a public query if all security groups associated with the query has "Manage Public Grid/Query Settings" checked
-    canEditPublicGrid(): boolean {
-        return this.currentQuery.securityGroups?.every(grp1 =>
-            this.allowedSecurityGroups?.some(grp2 =>
+    // NOT a computed signal because it's not used in template (only used internally)
+    private canEditPublicGrid(): boolean {
+        const query = this.currentQuery();
+        const allowed = this.allowedSecurityGroups();
+        return query.securityGroups?.every(grp1 =>
+            allowed?.some(grp2 =>
                 grp1.acSecurityGroupPk == grp2.acIdSecGrpPk &&
                 grp2.allowMaintainPublicGrids == "T"
             )
