@@ -73,7 +73,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
         this.operationCodeSkillLevelRelationListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GRID_CONTAINER;
         this.operationCodeSkillLevelRelationListGenericName = GRID_CONTAINERS_GENERIC_NAMES.OPERATION_CODE_SKILL_LEVEL_RELATION_LIST_GENERIC_NAME;
         this.operationCodeSkillRelationListData = [];
-        this.domain.saveDataDisable = true;
+        this.domain.saveDataDisable.set(true);
         this.currentBuData = {};
         this.deleteDisbaleForSkillLevelBu = true;
         this.domain.createNewDisable = false;
@@ -213,7 +213,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
 
     disabledButton() {
         this.domain.deleteDisable = true;
-        this.domain.saveDataDisable = true;
+        this.domain.saveDataDisable.set(true);
         if ( !this.domain.accessType ) {
             this.warningMessage = this.lang().NOT_AUTHORIZED_G_OPERATION;
             this.navigate(['error'], { "data": this.warningMessage });
@@ -344,7 +344,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
                     }
                     this.originalSkillRelationData = lodash.cloneDeep( this.operationCodeSkillRelationListData );
                     this.isDataModified = false;
-                    this.domain.saveDataDisable = true;
+                    this.domain.saveDataDisable.set(true);
                     if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
                         this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
                     }
@@ -374,7 +374,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
     cancelData () {
         this.operationCodeSkillRelationListData = this.originalSkillRelationData;
         this.isDataModified = false;
-        this.domain.saveDataDisable = true;
+        this.domain.saveDataDisable.set(true);
 
         if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
             this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
@@ -418,7 +418,7 @@ export class OperationCodeSkillLevelRelationComponent extends OperationCodeCommo
             return;
         }
         this.isDataModified = true;
-        this.domain.saveDataDisable = false;
+        this.domain.saveDataDisable.set(false);
 
         if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
             this.lockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);

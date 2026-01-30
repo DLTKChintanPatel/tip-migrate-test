@@ -66,7 +66,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
         this.operationCodeDefectRelationListGenericName = GRID_CONTAINERS_GENERIC_NAMES.OPERATION_CODE_DEFECT_RELATION_LIST_GENERIC_NAME;
         this.operationCodeDefectRelationListData = [];
         //this.gridConfig = this.getGridConfig();
-        this.domain.saveDataDisable = true;
+        this.domain.saveDataDisable.set(true);
         this.isDataModified = false;
         this.domain.createNewDisable = false;
         this.angularDataService = angularDataService;
@@ -200,7 +200,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
         || this.viewOnlyCheckForMfgPlan()) {
             this.screenIsViewOnly = true;
             this.domain.deleteDisable = true;
-            this.domain.saveDataDisable = true;
+            this.domain.saveDataDisable.set(true);
         }
         if (this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode")) {
             if (!isObjectNullOrEmpty(this.domain.currentSelectedOperationRecord)) {
@@ -308,7 +308,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
                     }
                     this.originalDefectRelationData = lodash.cloneDeep( this.operationCodeDefectRelationListData );
                     this.isDataModified = false;
-                    this.domain.saveDataDisable = true;
+                    this.domain.saveDataDisable.set(true);
                     if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
                         this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
                     }
@@ -338,7 +338,7 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
     cancelData () {
         this.operationCodeDefectRelationListData = this.originalDefectRelationData;
         this.isDataModified = false;
-        this.domain.saveDataDisable = true;
+        this.domain.saveDataDisable.set(true);
 
         if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
             this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
@@ -379,11 +379,11 @@ export class OperationCodeDefectRelationComponent extends OperationCodeCommonCon
         if (this.hasPlanRevisionOrApprovalStatusChanged()) {
             this.cancelData();
             this.screenIsViewOnly = true;
-            this.mdManufacturingPlanDomain.isPlanUpdated = true;
+            this.mdManufacturingPlanDomain.isPlanUpdated.set(true);
             return;
         }
         this.isDataModified = true;
-        this.domain.saveDataDisable = false;
+        this.domain.saveDataDisable.set(false);
 
         if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
             this.lockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);

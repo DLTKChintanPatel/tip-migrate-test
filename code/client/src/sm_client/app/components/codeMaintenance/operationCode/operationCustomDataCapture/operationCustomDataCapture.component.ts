@@ -405,7 +405,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
 
                             if ( operationTimeLapseDataList && operationTimeLapseDataList.length > 0 ) {
                                 this.saveTimeLapseEventChanges(operationTimeLapseDataList).then( timLapseData => {
-                                    this.domain.saveDataDisable = true;
+                                    this.domain.saveDataDisable.set(true);
                                     if (data.operationUpdated) {
                                         this.updateOperationRevisionForTemplates(this.operationRecord);
                                         // let formParams = {
@@ -418,7 +418,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                                 });
                             } else {
                                 this.isDataModified = false;
-                                this.domain.saveDataDisable = true;
+                                this.domain.saveDataDisable.set(true);
                                 this.operationRecord = data.operationRecord;
                                 this.domain.currentSelectedOperationRecord = this.operationRecord;
                                 if (data.operationUpdated) {
@@ -610,7 +610,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
 
                         self.originalCustomDataCaptureView = lodash.cloneDeep(self.customDataCaptureView);
                         self.isDataModified = false;
-                        self.domain.saveDataDisable = true;
+                        self.domain.saveDataDisable.set(true);
 
                 }
             });
@@ -805,7 +805,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             return;
         }
         this.isDataModified = true;
-        this.domain.saveDataDisable = false;
+        this.domain.saveDataDisable.set(false);
 
         if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
             this.lockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
@@ -1296,7 +1296,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         this.operationRecord.allowEditPieceLevelData = lodash.cloneDeep( this.originalOperationAllowEditPieceLevelData );
         this.loadPieceLevelDataCaptureGrid();
         this.isDataModified = false;
-        this.domain.saveDataDisable = true;
+        this.domain.saveDataDisable.set(true);
         if ( lodash.isEqual( this.operationRecord, {} ) ) {
             this.setScreenViewOnly();
         }
@@ -1377,7 +1377,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             case "stateChange":
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
-                if ( (this.isDataModified || !this.domain.saveDataDisable) && transitionInfo.goingToState != transitionInfo.leavingState) {
+                if ( (this.isDataModified || !this.domain.saveDataDisable()) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.getVariMessage("SAVE_DATA_WARNING");
                     // let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
