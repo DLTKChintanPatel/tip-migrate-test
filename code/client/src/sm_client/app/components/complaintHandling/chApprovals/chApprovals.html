@@ -2,7 +2,7 @@
 <div role="tabpanel" class="tab-pane active" id="tab_approvals" style="margin-bottom: 100px">
     <div id="chApprovalsView" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-        <div class="pull-right">
+        <div class="pull-right">                                                                                                    
                 <button id='chApprovalsButton1' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isStatusViewOnly || !domain.relatedChTypeAllowsEdit || chPwAdmin.alwApprGroupAdd == 'F' " (click)="addRequirement()">{{vari[0].ADD_REQUIREMENT}}</button>
                 <button id='chApprovalsButton2' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isStatusViewOnly || !domain.relatedChTypeAllowsEdit || chPwAdmin.apprOverride == 'F'" (click)="markNotApplicable()">{{vari[0].MARK_NOT_APPLICABLE}}</button>
                 <button id='chApprovalsButton3' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isStatusViewOnly || !domain.relatedChTypeAllowsEdit" (click)="markAsApprove()">{{vari[0].MARK_AS_APPROVED}}</button>
@@ -145,7 +145,7 @@
                 <label></label>
             </div>
             <div class="modal-footer">
-                <button id='chApprovalsButton11' type="button" class="btn btn-primary" data-dismiss="modal" (click)="requestApprReject()" attr.title="{{vari[0].YES }}"><div class="fixed-length" style="width: 30px;">Yes</div></button>
+                <button id='chApprovalsButton11' type="button" class="btn btn-primary" data-dismiss="modal" (click)="markAsReject(true)" attr.title="{{vari[0].YES }}"><div class="fixed-length" style="width: 30px;">Yes</div></button>
                 <button id='chApprovalsButton12' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].NO }}"><div class="fixed-length" style="width: 30px;">No</div></button>
             </div>
         </div>
@@ -218,42 +218,6 @@
                     </div>
                 </form>
                 </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Approval Rejection Reason model -->
-<div class="modal" id="apprRejectReason" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-header">
-                <div class="modal-title text-center" attr.title="{{vari[0].APPROVAL_REJECTION}}">{{vari[0].APPROVAL_REJECTION}}</div>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <label attr.title="{{vari[0].APPROVAL_REJECTION_REASON}}">{{vari[0].APPROVAL_REJECTION_REASON}}</label><span *ngIf="chTypeObject?.chTypeExt?.reqApprRejectReason == 'P'" class="required">*</span>
-                        <select id="apprRejectReasonField" class="form-control" [(ngModel)]="apprRejectReason"
-                        [ngClass]="{'required-field': reqApprRejectReason}">
-                        <option *ngFor="let item of apprRejectReasons" [value]="item.apprRejectReason">{{item.apprRejectText}}</option>
-                      </select>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <label attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</label><span *ngIf="chTypeObject?.chTypeExt?.reqApprRejectComment == 'P'" class="required">*</span>
-                        <dx-html-editor id='chApprovalsHTMLEditor3' #apprRejectCommentEditor
-                            [(value)]="apprRejectComment"
-                            [readOnly]="false"
-                            [height]="350">
-                        </dx-html-editor>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button id='chApprovalsButton21' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="apprReject()">{{vari[0].OK}}</button>
-                <button id='chApprovalsButton22' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">{{vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -378,7 +342,7 @@
 <ng-template #approvedbyDrillDown let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.approvedby}}
-        <i *ngIf="options.data.approvedby"
+        <i *ngIf="options.data.approvedby" 
             class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.data.approvedby, vari[0].TRANSACTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
     </div>
 </ng-template>

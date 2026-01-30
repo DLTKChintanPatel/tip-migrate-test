@@ -56,42 +56,6 @@
     </div>
 </div>
 
-<!-- Approval Rejection Reason modal -->
-<div class="modal" id="apprRejectReason" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 160px;">
-        <div class="modal-content">
-            <div class="modal-header">
-                <div class="modal-title text-center" attr.title="{{vari[0].APPROVAL_REJECTION}}">{{vari[0].APPROVAL_REJECTION}}</div>
-            </div>
-            <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12">
-                        <label attr.title="{{vari[0].APPROVAL_REJECTION_REASON}}">{{vari[0].APPROVAL_REJECTION_REASON}}</label><span *ngIf="domain?.dmData?.dmType?.dmTypeExt?.reqApprRejectReason == 'P'" class="required">*</span>
-                        <select id="dmApprRejectReasonField" class="form-control" [(ngModel)]="apprRejectReason"
-                        [ngClass]="{'required-field': reqApprRejectReason}">
-                        <option *ngFor="let item of apprRejectReasons" [value]="item.apprRejectReason">{{item.apprRejectText}}</option>
-                      </select>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-12">
-                        <label attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</label><span *ngIf="domain?.dmData?.dmType?.dmTypeExt?.reqApprRejectComment == 'P'" class="required">*</span>
-                        <dx-html-editor id='dmApprovalsHTMLEditor2' #apprRejectCommentEditor
-                            [(value)]="apprRejectComment"
-                            [readOnly]="false"
-                            [height]="350">
-                        </dx-html-editor>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button id='dmApprovalsButton20' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="apprReject()">{{vari[0].OK}}</button>
-                <button id='dmApprovalsButton21' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">{{vari[0].CANCEL}}</button>
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- Change Approval model -->
 <div class="modal" id="changeApprovalModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="container" role="document" style="margin-top: 160px;">

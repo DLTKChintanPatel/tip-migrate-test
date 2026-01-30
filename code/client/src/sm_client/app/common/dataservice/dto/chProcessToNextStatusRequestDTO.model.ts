@@ -13,6 +13,4 @@ export interface ChProcessToNextStatusRequestDTO extends ChBaseDTO {
     markNoNaAppr?: string;
     userAcceptedAllWarnings?: boolean;
     apprGroup?: string;
-    apprRejectReason?: string;
-    apprRejectComment?: string;
 }

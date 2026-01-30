@@ -28,8 +28,6 @@ public class NcAppr  extends DomainBase {
      private String approvalStatus;
      private String businessUnit;
      private String linkedApprGroup;
-     private String apprRejectReason;
-     private Long apprRejectCommentMtsn;
      private String markNoNaAppr;
 
     public NcAppr() {
@@ -104,25 +102,9 @@ public class NcAppr  extends DomainBase {
     public String getLinkedApprGroup() {
         return this.linkedApprGroup;
     }
-
+    
     public void setLinkedApprGroup(String linkedApprGroup) {
         this.linkedApprGroup = linkedApprGroup;
-    }
-
-    public String getApprRejectReason() {
-        return apprRejectReason;
-    }
-
-    public void setApprRejectReason(String apprRejectReason) {
-        this.apprRejectReason = apprRejectReason;
-    }
-
-    public Long getApprRejectCommentMtsn() {
-        return apprRejectCommentMtsn;
-    }
-
-    public void setApprRejectCommentMtsn(Long apprRejectCommentMtsn) {
-        this.apprRejectCommentMtsn = apprRejectCommentMtsn;
     }
 
     public String getMarkNoNaAppr() {
@@ -135,7 +117,7 @@ public class NcAppr  extends DomainBase {
 
     @Override
     public String toString() {
-        return "NcAppr{" + "ncApprPk=" + ncApprPk + ", presp=" + presp + ", ncsn=" + ncsn + ", revision=" + revision + ", asmntOrder=" + asmntOrder + ", approvedby=" + approvedby + ", datetimeAppr=" + datetimeAppr + ", approvalStatus=" + approvalStatus + ", businessUnit=" + businessUnit + ", linkedApprGroup=" + linkedApprGroup + ", apprRejectReason=" + apprRejectReason + ", apprRejectCommentMtsn=" + apprRejectCommentMtsn + ", markNoNaAppr=" + markNoNaAppr + '}';
+        return "NcAppr{" + "ncApprPk=" + ncApprPk + ", presp=" + presp + ", ncsn=" + ncsn + ", revision=" + revision + ", asmntOrder=" + asmntOrder + ", approvedby=" + approvedby + ", datetimeAppr=" + datetimeAppr + ", approvalStatus=" + approvalStatus + ", businessUnit=" + businessUnit + ", linkedApprGroup=" + linkedApprGroup + ", markNoNaAppr=" + markNoNaAppr + '}';
     }
     
 }

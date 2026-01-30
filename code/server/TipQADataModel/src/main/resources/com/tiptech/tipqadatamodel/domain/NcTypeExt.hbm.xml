@@ -149,12 +149,6 @@
                     End Item Serial Number field when creating a Nonconformance.</comment>
             </column>
         </property>
-        <property name="reqApprRejectComment" type="string">
-            <column length="1" name="REQ_APPR_REJECT_COMMENT" not-null="true" default="'N'"/>
-        </property>
-        <property name="reqApprRejectReason" type="string">
-            <column length="1" name="REQ_APPR_REJECT_REASON" not-null="true" default="'N'"/>
-        </property>
     </class>
 
   <database-object>
