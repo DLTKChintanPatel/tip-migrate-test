@@ -132,73 +132,106 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 		// Trigger refresh signal for OnPush components
 		this.refreshTrigger.update(v => v + 1);
 
-		// SFE-specific fixes
+		// Apply SFE-specific fixes for modal freeze and visibility issues
 		if (this.isInSfeContext()) {
-			console.log('🔧 FindFormComponent: SFE context detected - applying fixes');
-
-			// CRITICAL FIX: If findForm is inside shopDataModal, move it outside
-			const shopDataModal = $('#shopDataModal');
-			if (shopDataModal.length > 0 && $.contains(shopDataModal[0], modalElement[0])) {
-				console.log('🔧 FindFormComponent: Found inside shopDataModal - moving outside');
-				const detachedModal = modalElement.detach();
-				$('body').append(detachedModal);
-				console.log('✅ FindFormComponent: Moved to body');
-			}
-
-			// Wait a tick for DOM to settle after move
-			setTimeout(() => {
-				// High z-index for SFE
-				modalElement.css({
-					'z-index': '2100',
-					'display': 'block',
-					'overflow': 'auto',
-					'width': '100%',
-					'height': '100%',
-					'position': 'fixed',
-					'top': '0',
-					'left': '0'
-				});
-
-				// Fix modal-dialog and modal-content sizing
-				const modalDialog = modalElement.find('.modal-dialog');
-				const modalContent = modalElement.find('.modal-content');
-				const modalBody = modalElement.find('.modal-body');
-
-				modalDialog.css({
-				'display': 'block',
-				'width': '660px',
-				'margin': '90px auto'
-			});
-
-			modalContent.css({
-				'display': 'block',
-				'min-height': '200px'
-			});
-
-				modalBody.css({
-					'display': 'block',
-					'max-height': 'calc(100vh - 210px)',
-					'overflow-y': 'auto'
-				});
-
-				console.log('🔧 FindFormComponent: Applied SFE modal styles');
-
-				// Show modal after styling is applied
-				(modalElement as any).modal('show');
-
-				// Fix backdrop z-index after modal shows
-				setTimeout(() => {
-					const backdrop = $('.modal-backdrop');
-					if (backdrop.length > 0) {
-						backdrop.css('z-index', '2099');
-						console.log('🔧 FindFormComponent: Backdrop z-index set to 2099');
-					}
-				}, 100);
-			}, 10); // Small delay after move
+			this.applySfeModalFixes(modalElement);
 		} else {
 			// Not in SFE, show normally
 			(modalElement as any).modal('show');
 		}
+	}
+
+	/**
+	 * Apply SFE-specific modal fixes to prevent freeze and visibility issues
+	 * This fixes the issue where modals inside shopDataModal don't display correctly
+	 */
+	private applySfeModalFixes(modalElement: JQuery): void {
+		console.log('🔧 FindFormComponent: SFE context detected - applying fixes');
+
+		// Step 1: Move modal outside parent if needed
+		this.moveModalOutsideParent(modalElement);
+
+		// Step 2: Apply styling after DOM settles
+		setTimeout(() => {
+			this.applySfeModalStyles(modalElement);
+
+			// Show modal after styling is applied
+			(modalElement as any).modal('show');
+
+			// Step 3: Fix backdrop z-index after modal shows
+			this.fixBackdropZIndex();
+		}, 10); // Small delay to allow DOM to settle after move
+	}
+
+	/**
+	 * Move modal outside of shopDataModal to body if it's nested inside
+	 * This prevents z-index and visibility issues
+	 */
+	private moveModalOutsideParent(modalElement: JQuery): void {
+		const shopDataModal = $('#shopDataModal');
+		if (shopDataModal.length > 0 && $.contains(shopDataModal[0], modalElement[0])) {
+			console.log('🔧 FindFormComponent: Found inside shopDataModal - moving outside');
+			const detachedModal = modalElement.detach();
+			$('body').append(detachedModal);
+			console.log('✅ FindFormComponent: Moved to body');
+		}
+	}
+
+	/**
+	 * Apply SFE-specific modal styles for proper display and sizing
+	 * Sets high z-index, positioning, and fixes modal dialog/content/body sizing
+	 */
+	private applySfeModalStyles(modalElement: JQuery): void {
+		// High z-index and full-screen positioning for SFE
+		modalElement.css({
+			'z-index': '2100',
+			'display': 'block',
+			'overflow': 'auto',
+			'width': '100%',
+			'height': '100%',
+			'position': 'fixed',
+			'top': '0',
+			'left': '0'
+		});
+
+		// Fix modal-dialog sizing
+		const modalDialog = modalElement.find('.modal-dialog');
+		modalDialog.css({
+			'display': 'block',
+			'width': '660px',
+			'margin': '90px auto'
+		});
+
+		// Fix modal-content sizing
+		const modalContent = modalElement.find('.modal-content');
+		modalContent.css({
+			'display': 'block',
+			'min-height': '200px'
+		});
+
+		// Fix modal-body with scrolling
+		const modalBody = modalElement.find('.modal-body');
+		modalBody.css({
+			'display': 'block',
+			'max-height': 'calc(100vh - 210px)',
+			'overflow-y': 'auto'
+		});
+
+		console.log('🔧 FindFormComponent: Applied SFE modal styles');
+	}
+
+	/**
+	 * Fix backdrop z-index to be just below the modal
+	 * Ensures backdrop doesn't cover the modal
+	 */
+	private fixBackdropZIndex(): void {
+		setTimeout(() => {
+			const backdrop = $('.modal-backdrop');
+			if (backdrop.length > 0) {
+				backdrop.css('z-index', '2099');
+				console.log('🔧 FindFormComponent: Backdrop z-index set to 2099');
+			}
+		}, 100); // Wait for backdrop to be created
 	}
 
 	private isInSfeContext(): boolean {
