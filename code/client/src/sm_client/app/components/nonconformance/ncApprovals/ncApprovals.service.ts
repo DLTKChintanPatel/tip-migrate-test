@@ -11,6 +11,7 @@ import { ValidateApprovedGrpRequestDTO } from "src/sm_client/app/common/dataserv
 import { NonconformanceGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/nonconformanceGetRequestDTO.model";
 import { ApprovalGroupRequestDTO } from "src/sm_client/app/common/dataservice/dto/approvalGroupRequestDTO.model";
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
+import { ApprRejectListRequestDTO } from "src/sm_client/app/common/dataservice/dto/apprRejectListRequestDTO.model";
 
 @Injectable({
     providedIn: "root"
@@ -63,6 +64,10 @@ export class NcApprovalsService {
         return this.angularDataService.getSupplierDefaultContacts(request).pipe(map(result => result.body));
     }
 
+    getApprRejectList(request: ApprRejectListRequestDTO) {
+        return this.angularDataService.getApprRejectList(request).pipe(map(result => result.body));
+    }
+
     getApprovalsGridColumns(lang: Map<string, string>): TipGridColumn[] {
         let columns: TipGridColumn[] = [
             {
@@ -93,6 +98,11 @@ export class NcApprovalsService {
                 "alignment": 'center',
                 "dataField": 'approvalStatus',
                 "caption":   lang["APPROVAL_STATUS"],
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'apprRejectReason',
+                "caption":   lang["APPROVAL_REJECTION_REASON"]
             },
             {
                 "alignment":          'center',

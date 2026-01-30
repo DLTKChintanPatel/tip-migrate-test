@@ -94,6 +94,11 @@
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
+                <a id="nav_tab_validation" attr.title="{{lang().VALIDATION}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chvalidation']" aria-controls="tab_disposition" role="tab">
+                    {{lang().VALIDATION}}
+                </a>
+            </li>
+            <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_ca_type_comments" attr.title="{{lang().COMMENTS}}" class="inner_tab wrap-label" [routerLink]="['/app/chtype/chtypecomments']" aria-controls="tab_disposition" role="tab">
                     {{lang().COMMENTS}}
                 </a>

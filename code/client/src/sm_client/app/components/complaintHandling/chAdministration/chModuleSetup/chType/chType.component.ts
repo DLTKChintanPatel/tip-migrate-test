@@ -437,6 +437,8 @@ export class ChTypeComponent extends ChTypeCommonController implements OnInit, O
                 "notiTempltWarnUser": 'Default CH Escalation Template',
                 "notiTempltEscalation": 'Default CH Escalation Template',
                 "notiTempltReassigned": 'Default CH Notification Template',
+                "reqApprRejectReason": 'N',
+                "reqApprRejectComment": 'N'
             }
         };
     }
