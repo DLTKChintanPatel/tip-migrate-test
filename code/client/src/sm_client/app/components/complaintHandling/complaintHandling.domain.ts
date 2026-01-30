@@ -26,10 +26,10 @@ import { Popup5WhyComponent } from "../5WhyPopup/5WhyPopup.component";
 import { UserData } from "src/sm_client/app/common/user/user";
 import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
-export type ChDomaintEvents = "CH_RECORD_CHANGED" 
-    | "CH_RECORD_SAVE" 
-    | "CH_RECORD_PROCESS" 
-    | "CREATE_LINKED_CA" 
+export type ChDomaintEvents = "CH_RECORD_CHANGED"
+    | "CH_RECORD_SAVE"
+    | "CH_RECORD_PROCESS"
+    | "CREATE_LINKED_CA"
     | "CREATE_LINKED_NC"
     | "CUSTOM_DATE_TIME_MODIFIED"
     | "UPDATE_STEP_CH_STATUS"
@@ -46,7 +46,8 @@ export type ChDomaintEvents = "CH_RECORD_CHANGED"
     | "SAVE_CONFIGURATION"
     | "LANGUAGE_READY"
     | "UI_CONFIG_LANGUAGE_CHANGED"
-    | "RECORD_REFRESHED";
+    | "RECORD_REFRESHED"
+    | "CUSTOMER_CHANGED";
 
 export type FindFormEventPayload = {
     "event": ReassignFindFormReassignEvent | StandardTextFindFormOkClickEvent | LoginIdFindFormEvent;

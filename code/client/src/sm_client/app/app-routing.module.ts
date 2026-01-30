@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { AuthGuard, AuthChildGuard } from './services/auth.guard';
 import { ModuleAccessGuard } from './services/module-access.guard';
+import { UnsavedChangesGuard } from './guards/unsaved-changes.guard';
 import { LoginIdRoute } from './components/accessControl/loginId/loginId.route';
 import { BusinessUnitSetupRoute } from './components/accessControl/businessUnitSetup/businessUnitSetup.route';
 import { AcSecurityGroupRoute } from './components/accessControl/acAdministration/acGeneral/acSecurityGroup/acSecurityGroup.route';
@@ -434,7 +435,8 @@ export const routes: Routes = [
           },
           {
             path: 'chidentification',
-            loadComponent: () => import('./components/complaintHandling/chIdentification/chIdentification.component').then(m => m.ChIdentification)
+            loadComponent: () => import('./components/complaintHandling/chIdentification/chIdentification.component').then(m => m.ChIdentification),
+            canDeactivate: [UnsavedChangesGuard]
           },
           {
             path: 'chevaluation',
@@ -462,7 +464,8 @@ export const routes: Routes = [
           },
           {
             path: 'chproductcomplaint',
-            loadComponent: () => import('./components/complaintHandling/chProductComplaint/chProductComplaint.component').then(m => m.ChProductComplaint)
+            loadComponent: () => import('./components/complaintHandling/chProductComplaint/chProductComplaint.component').then(m => m.ChProductComplaint),
+            canDeactivate: [UnsavedChangesGuard]
           }
         ]
       },
