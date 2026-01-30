@@ -1,7 +1,7 @@
 // LINT_TAG 468FB11A0A5E6EF1F0A769D6FFDEA13C6387F7DA7DE1E0D27A1E89023F36A40
 
 import $log from 'hlog';
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import {GOperation} from "src/sm_client/app/common/dataservice/domain/gOperation.model";
 import { sfePwAdminResponseDTO } from 'src/sm_client/app/common/dataservice/dto/sfePwAdminResponseDTO.model';
@@ -43,7 +43,7 @@ export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEv
     currentOperationCodeGridResults: GOperation[];
     firstLoad: boolean;
     deleteDisable: boolean;
-    saveDataDisable: boolean;
+    saveDataDisable = signal<boolean>(true);
     accessType: string;
     isNewOperationCodeMode: boolean;
     showCurrentOperationSelected: boolean;
@@ -73,7 +73,7 @@ export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEv
         this.currentOperationCodeGridResults = [];
         this.firstLoad = true;
         this.deleteDisable = false;
-        this.saveDataDisable = true;
+        // saveDataDisable already initialized as signal in property declaration
         this.accessType = "";
         this.isNewOperationCodeMode = false;
         this.showCurrentOperationSelected = true;
@@ -91,7 +91,7 @@ export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEv
         this.currentOperationCodeGridResults = [];
         this.firstLoad = true;
         this.deleteDisable = !this.isRecordEditableBasedOnOpMethod();
-        this.saveDataDisable = true;
+        this.saveDataDisable.set(true);
         this.isNewOperationCodeMode = false;
         this.showCurrentOperationSelected = true;
     }
@@ -125,7 +125,7 @@ export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEv
     resetEditFlags(): void {
         this.createNewDisable = false;
         this.deleteDisable = false
-        this.saveDataDisable = true;
+        this.saveDataDisable.set(true);
     }
 
     refreshSelectedRecord(): void {

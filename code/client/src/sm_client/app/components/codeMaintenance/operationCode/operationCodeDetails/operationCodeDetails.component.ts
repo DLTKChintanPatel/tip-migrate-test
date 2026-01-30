@@ -271,7 +271,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.routeCodeOrOpenWOUpdated = false;
         this.domain.deleteDisable = false;
         this.isDataModified = false;
-        this.domain.saveDataDisable = true;
+        this.domain.saveDataDisable.set(true);
         this.warningMessage = "";
         this.operationMethodList = this.getOperationMethodForCurrentRecord();
         this.reqSfeWitnessList = this.getSfeWitnessDropdown();
@@ -467,7 +467,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.domain.createNewDisable = true;
         this.routeCodeOrOpenWOUpdated = false;
         this.domain.deleteDisable = true;
-        this.domain.saveDataDisable = false;
+        this.domain.saveDataDisable.set(false);
         this.isDataModified = true;
         this.warningMessage = "";
         this.operationMethodList = this.domain.alwEditRouteInspStepOnly ? this.getCommonOperationMethods() : this.getAllOperationMethods();
@@ -736,7 +736,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             return;
         }
         this.isDataModified = true;
-        this.domain.saveDataDisable = false;
+        this.domain.saveDataDisable.set(false);
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
 
@@ -795,7 +795,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.domain.currentSelectedOperationRecord = this.operationRecord;
         this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex] = this.operationRecord;
         this.isDataModified = false;
-        this.domain.saveDataDisable = true;
+        this.domain.saveDataDisable.set(true);
         this.domain.deleteDisable = !this.domain.isRecordEditableBasedOnOpMethod();
         this.domain.createNewDisable = false;
         this.dateModified = this.operationRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null;
@@ -858,7 +858,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                 this.domain.currentSelectedOperationRecord = this.operationRecord;
                 this.originalOperationRecord = lodash.cloneDeep( this.operationRecord );
                 this.isDataModified = false;
-                this.domain.saveDataDisable = true;
+                this.domain.saveDataDisable.set(true);
                 this.domain.deleteDisable = !this.domain.isRecordEditableBasedOnOpMethod();
                 this.domain.createNewDisable = false;
                 if (this.isNew) {

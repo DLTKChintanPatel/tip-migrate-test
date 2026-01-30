@@ -313,11 +313,11 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
     }
 
     allowPrev() {
-        return this.domain.saveDataDisable && this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 1 && this.domain.currentRecordIndex > 0;
+        return this.domain.saveDataDisable() && this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 1 && this.domain.currentRecordIndex > 0;
     }
 
     allowNext() {
-        return this.domain.saveDataDisable && this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentOperationCodeGridResults.length - 1;
+        return this.domain.saveDataDisable() && this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentOperationCodeGridResults.length - 1;
     }
     // save data
     //how to handle these without scope?
