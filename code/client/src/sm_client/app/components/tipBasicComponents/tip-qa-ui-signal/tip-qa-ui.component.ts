@@ -42,7 +42,7 @@ import { TipQaUiCheckBoxComponent } from './tip-qa-ui-check-box/tip-qa-ui-check-
 export class TipQaUiSignalComponent implements AfterViewInit, OnInit, OnDestroy {
     // ✨ Signal input for element (read-only from component perspective, but can mutate properties)
     element = input.required<TipQaUiElement>();
-    refreshDataSource = input<boolean>();
+    refreshDataSource = input<number>();
     lang = input<any>(); // Accept both Map and plain object
 
     name = 'tipQaUi';
