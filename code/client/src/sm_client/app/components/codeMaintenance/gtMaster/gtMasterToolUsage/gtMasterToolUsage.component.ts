@@ -1,5 +1,5 @@
 'use strict';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, viewChild } from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -21,6 +21,7 @@ import { GtMasterUsageRequestDTO } from 'src/sm_client/app/common/dataservice/dt
     selector: 'gt-master-tool-usage',
     templateUrl: './gtMasterToolUsage.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
@@ -34,7 +35,7 @@ export class GtMasterToolUsageComponent extends GtMasterCommonController impleme
     gridToolUsageListConfig: TipGridConfig<GtMasterUsageResponseDTO>;
     toolUsageListGridHelper: GridHelper;
 
-    @ViewChild(GridComponent) toolUsageListGridComponent: GridComponent;
+    toolUsageListGridComponent = viewChild.required<GridComponent>(GridComponent);
 
     constructor(private gtMasterToolUsageService: GtMasterToolUsageService, 
         public gtMasterService: GtMasterService, 
@@ -52,7 +53,7 @@ export class GtMasterToolUsageComponent extends GtMasterCommonController impleme
         this.gridToolUsageListGenericName = GRID_CONTAINERS_GENERIC_NAMES.GT_TOOL_USAGE_LIST_GENERIC_NAME;
 
         this.routingListGridData = [];
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+        if (this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().toolNum) {
             this.getMasterToolUsageData();
         }
 
@@ -71,13 +72,13 @@ export class GtMasterToolUsageComponent extends GtMasterCommonController impleme
 
     ngAfterViewInit(): void {
         this.toolUsageListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridToolUsageListContainer, 
-            this.gridToolUsageListGenericName, this.toolUsageListGridComponent.getGridInstance());
+            this.gridToolUsageListGenericName, this.toolUsageListGridComponent().getGridInstance());
         this.gridToolUsageListConfig = this.getToolUsageListGridConfigs();
     }
 
     getMasterToolUsageData() {
         let params: GtMasterUsageRequestDTO = {
-            "toolNum":      this.domain.currentSelectedRecord.toolNum,
+            "toolNum":      this.domain.currentSelectedRecord().toolNum,
             "businessUnit": this.userData.businessUnit
         };
         this.gtMasterToolUsageService.getGtMasterToolUsage(params)
