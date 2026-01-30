@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, signal, viewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -68,14 +68,18 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
     allBusinessUnitsDataGrid = viewChild.required<GridComponent>(GridComponent);
 
     securityGroupFindForm = new LazyLoadedChildHelper<SecurityGroupFindFormComponent>();
-    @ViewChild(SecurityGroupFindFormComponent) set securityGroupFindFormInit(element: SecurityGroupFindFormComponent) {
-    this.securityGroupFindForm.componentSetter(element);
-    }
+    securityGroupFindFormViewChild = viewChild(SecurityGroupFindFormComponent);
 
     constructor(public securityGroupListService: SecurityGroupListService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
         super("securitGroupList", loginIdService, domain, tipSharedService, router);
         this.initiate();
 
+        effect(() => {
+            const component = this.securityGroupFindFormViewChild();
+            if (component) {
+                this.securityGroupFindForm.componentSetter(component);
+            }
+        });
     }
     ngOnInit(): void {
         super.onInit();

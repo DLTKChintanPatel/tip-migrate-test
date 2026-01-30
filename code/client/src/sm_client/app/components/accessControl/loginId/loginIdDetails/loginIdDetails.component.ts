@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, signal, viewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -38,7 +38,7 @@ import { Router } from '@angular/router';
         GridComponent,
         TipInfoDrilldownComponent,
         CountryCodeFindFormComponent
-    ],    
+    ],
 })
 export class LoginIdDetailsComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     
@@ -73,16 +73,12 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     loginIdAssociationAuditTrailListGridConfig = signal<TipGridConfig<AcIdAssociationAudit>>(null);
 
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(element);
-    }
+    infoDrillDownViewChild = viewChild(TipInfoDrilldownComponent);
 
     digSignatureAttachmentComponent = viewChild.required<TipAttachmentBarComponent>("digitalSignatureAttachment");
 
     countryCodeFindForm = new LazyLoadedChildHelper<CountryCodeFindFormComponent>();
-    @ViewChild(CountryCodeFindFormComponent) set workOrderFindFormInit(element: CountryCodeFindFormComponent) {
-    this.countryCodeFindForm.componentSetter(element);
-    }
+    countryCodeFindFormViewChild = viewChild(CountryCodeFindFormComponent);
 
     isScreenReadOnly: boolean;
     loginIdCountryCodeGridCanEdit: boolean;
@@ -99,6 +95,19 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     constructor(public loginIdDetailsService: LoginIdDetailsService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService,public domSanitizer: DomSanitizer, router: Router) {
         super("loginIdDetails", loginIdService, domain, tipSharedService, router);
 
+        effect(() => {
+            const component = this.infoDrillDownViewChild();
+            if (component) {
+                this.infoDrillDown.componentSetter(component);
+            }
+        });
+
+        effect(() => {
+            const component = this.countryCodeFindFormViewChild();
+            if (component) {
+                this.countryCodeFindForm.componentSetter(component);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -110,12 +119,10 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
                 this.loadLoginIdDetails();
             }
             this.refreshDigitalSignature();
-
         });
 
         this.subscribeToEventQueueService(this.domain, 'LOGIN_ID_RECORD_CHANGED', () => {
             this.loadLoginIdDetails();
-
         });
     }
 
@@ -127,7 +134,6 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         this.setLoginIdAuditTrailGrid();
         this.setAssociationAuditTrailGrid();
         this.initAttachmentBars();
-       
     }
     
     ngOnDestroy(): void {
