@@ -3,7 +3,9 @@ import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import { TipBooleanType } from '../../../types/tipBasicTypes';
+import { Router } from '@angular/router';
+import { TipBooleanType } from '../../../types/tipBasicTypes';
+import { TipTrueFalseValueDirective } from '../../../common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 import { TipSharedService } from '../../../sharedTools/tipSharedService.service';
 import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
@@ -76,6 +78,7 @@ import { QSavedQueryAcIdRelDTO } from 'src/sm_client/app/common/dataservice/dto/
         DxCheckBoxModule,
         FormsModule,
         NgMultiSelectDropDownModule,
+        TipTrueFalseValueDirective,
         BinLocationFindFormComponent,
         CaCodeFindFormComponent,
         CategoryCodeFindFormComponent,

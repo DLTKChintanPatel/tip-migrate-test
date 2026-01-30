@@ -4097,6 +4097,8 @@ public class ComplaintHandlingService {
         chTypeExt.setNotiTempltReassigned(chType.getChTypeExt().getNotiTempltReassigned());
         chTypeExt.setNotiTempltWarnUser(chType.getChTypeExt().getNotiTempltWarnUser());
         chTypeExt.setAllowAssociationExistingCa(chType.getChTypeExt().getAllowAssociationExistingCa());
+        chTypeExt.setReqApprRejectReason(chType.getChTypeExt().getReqApprRejectReason());
+        chTypeExt.setReqApprRejectComment(chType.getChTypeExt().getReqApprRejectComment());
         chType.setChTypeExt(chTypeExt);
         chTypeExt.setChType(chType);
         if (chType.getChTypeKey() == null || chType.getChTypeKey() == 0) {
@@ -4736,6 +4738,16 @@ public class ComplaintHandlingService {
         chAppr.setChApprPk(req.getChApprPk());
         chAppr.setBusinessUnit(chRecord.getBusinessUnit());
         chAppr.setAsmntOrder(req.getAsmntOrder());
+
+        // Save approval rejection reason and comment if provided
+        if(!isNullorEmpty(req.getApprRejectReason())){
+            chAppr.setApprRejectReason(req.getApprRejectReason());
+        }
+        if(!isNullorEmpty(req.getApprRejectComment())){
+            Long commentMtsn = memoService.saveMemo("CH", req.getBusinessUnit(), req.getApprRejectComment(), 0L);
+            chAppr.setApprRejectCommentMtsn(commentMtsn);
+        }
+
         //complaintHandlingDAO.saveChAppr(chAppr);
 
         if(req.isIsCreateApprovalGroup()){
