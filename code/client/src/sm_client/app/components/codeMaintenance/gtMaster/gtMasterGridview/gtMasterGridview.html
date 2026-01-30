@@ -14,8 +14,8 @@
     </div>
     <div class="row equal-margin">
         <div class="col-sm-12 col-md-12">
-            <button id='gtMasterGridviewButton1' class="btn btn-md  btn-primary pull-right" attr.title="{{lang().MASS_UPDATE}}" [disabled]="domain.viewOnly" 
-                [hidden]="domain.currentSelectedRecord?.rstatus == 'I'" (click)="openGtMassUpdateModal()">{{ lang().MASS_UPDATE }}</button>
+            <button id='gtMasterGridviewButton1' class="btn btn-md  btn-primary pull-right" attr.title="{{lang().MASS_UPDATE}}" [disabled]="domain.viewOnly()"
+                [hidden]="domain.currentSelectedRecord()?.rstatus == 'I'" (click)="openGtMassUpdateModal()">{{ lang().MASS_UPDATE }}</button>
         </div>
     </div>
     <div class="row">
@@ -141,7 +141,9 @@
                                 <input type="text" class="form-control" id="partNumberInput" list="partNumberMRUList" maxlength="42" [disabled]="partNumClean == true" [(ngModel)]="massUpdatePartNumber" name="none"
                                     autocomplete="off" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:10')" >
                                 <datalist id="partNumberMRUList">
-                                    <option *ngFor="let partNumberMRUData of partNumberMRUValues" [value]="partNumberMRUData">{{partNumberMRUData}}</option>
+                                    @for (partNumberMRUData of partNumberMRUValues; track partNumberMRUData) {
+                                    <option [value]="partNumberMRUData">{{partNumberMRUData}}</option>
+                                    }
                                 </datalist>
                                 <span
                                     (click)="openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -199,7 +201,15 @@
     [lang]="lang()">
 </tip-pivot-grid>
 
-<tip-contract-find-form [lang]="lang()" *ngIf="contractFindForm.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
-<tip-customer-find-form [lang]="lang()" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
-<tip-part-number-find-form [lang]="lang()" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"  ></tip-part-number-find-form>
-<tip-asset-family-find-form [lang]="lang()" *ngIf="assetFamilyFindForm.componentLoaded" (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
+@if (contractFindForm.componentLoaded) {
+<tip-contract-find-form [lang]="lang()" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
+}
+@if (customerFindForm.componentLoaded) {
+<tip-customer-find-form [lang]="lang()" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+}
+@if (partNumberFindForm.componentLoaded) {
+<tip-part-number-find-form [lang]="lang()" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+}
+@if (assetFamilyFindForm.componentLoaded) {
+<tip-asset-family-find-form [lang]="lang()" (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
+}
