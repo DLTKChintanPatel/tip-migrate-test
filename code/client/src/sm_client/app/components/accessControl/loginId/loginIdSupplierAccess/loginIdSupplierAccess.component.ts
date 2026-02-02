@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -26,6 +26,7 @@ import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/
     selector: 'login-id-supplier-access',
     templateUrl: './loginIdSupplierAccess.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
@@ -62,7 +63,7 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
     supplierFindFormViewChild = viewChild(SupplierFindFormComponent);
 
-    constructor(public loginIdSupplierAccessService: LoginIdSupplierAccessService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
+    constructor(public loginIdSupplierAccessService: LoginIdSupplierAccessService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router, private cdr: ChangeDetectorRef) {
         super("loginIdSupplierAccess", loginIdService, domain, tipSharedService, router);
 
         super.activate();
@@ -80,16 +81,19 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
         this.initiate();
         this.subscribeToEventQueueService(this.domain, "LOGIN_ID_RECORD_CHANGED", () => {
             this.loadData();
+            this.cdr.markForCheck();
         })
 
         this.subscribeToEventQueueService(this.domain, "LOGIN_ID_SAVE_CHANGES", () => {
             this.handleChanges();
+            this.cdr.markForCheck();
         })
 
         this.subscribeToEventQueueService(this.domain, "CANCEL_EDIT_MODE", () => {
             this.cancelEditMode();
+            this.cdr.markForCheck();
         })
-
+        this.cdr.markForCheck();
     }
 
     ngAfterViewInit(): void {
@@ -99,10 +103,10 @@ export class loginIdSupplierAccessComponent extends LoginIdCommonController impl
 
          this.supplierHistoryGridHelper = new GridHelper(this.tipSharedService.angularDataService,this.supplierHistoryGridContainer,
             this.allBusinessUnitsGenericName, this.supplierHistoryGridData().getGridInstance());
-        
-        this.allBusinessUnitsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.allBusinessUnitsGridContainer, 
+
+        this.allBusinessUnitsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.allBusinessUnitsGridContainer,
             this.allBusinessUnitsGenericName, this.allBusinessUnitsDataGrid().getGridInstance());
-        
+        this.cdr.markForCheck();
     }
 
     ngOnDestroy(): void {

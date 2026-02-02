@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import DataSource from "devextreme/data/data_source";
@@ -27,6 +27,7 @@ import { Router } from '@angular/router';
     selector: 'login-id-program-code-access',
     templateUrl: './loginIdProgramCodeAccess.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
@@ -61,7 +62,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
     programFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();
     programFindFormViewChild = viewChild(ProgramFindFormComponent);
 
-    constructor(public loginIdProgramCodeAccessService: LoginIdProgramCodeAccessService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
+    constructor(public loginIdProgramCodeAccessService: LoginIdProgramCodeAccessService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router, private cdr: ChangeDetectorRef) {
         super("loginIdProgramCodeAccess", loginIdService, domain, tipSharedService, router);
 
         effect(() => {
@@ -76,13 +77,17 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
         this.initiate();
         this.subscribeToEventQueueService(this.domain, "LOGIN_ID_RECORD_CHANGED", () => {
             this.loadData();
+            this.cdr.markForCheck();
         })
         this.subscribeToEventQueueService(this.domain, "LOGIN_ID_SAVE_CHANGES", () => {
             this.handleChanges();
+            this.cdr.markForCheck();
         })
         this.subscribeToEventQueueService(this.domain, "CANCEL_EDIT_MODE", () => {
             this.cancelEditMode();
+            this.cdr.markForCheck();
         })
+        this.cdr.markForCheck();
     }
 
     ngAfterViewInit(): void {
@@ -93,6 +98,7 @@ export class LoginIdProgramCodeAccessComponent extends LoginIdCommonController i
 
         this.programCodeHistoryGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.programCodeHistoryGridContainer, this.programCodeHistoryGenericName,
                 this.programCodeHistoryDataGrid().getGridInstance());
+        this.cdr.markForCheck();
     }
 
     ngOnDestroy(): void {

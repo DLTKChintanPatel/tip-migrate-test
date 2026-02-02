@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -28,6 +28,7 @@ import { Router } from '@angular/router';
     selector: 'current-business-unit',
     templateUrl: './currentBusinessUnit.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
@@ -80,7 +81,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
     customerFindFormViewChild = viewChild(CustomerFindFormComponent);
 
-    constructor(public currentBusinessUnitService: CurrentBusinessUnitService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
+    constructor(public currentBusinessUnitService: CurrentBusinessUnitService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router, private cdr: ChangeDetectorRef) {
         super("currentBusinessUnit", loginIdService, domain, tipSharedService, router);
 
         super.activate();
@@ -114,6 +115,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
             if (!this.domain.currentSelectedLoginIdDetail.loginid || this.domain.currentSelectedLoginIdRecord.loginid != this.domain.currentSelectedLoginIdDetail.loginid) {
                 this.loadLoginIdDetails();
             }
+            this.cdr.markForCheck();
         })
 
         this.subscribeToEventQueueService(this.domain, "LOGIN_ID_RECORD_CHANGED", () => {
@@ -121,8 +123,9 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
                 this.loadLoginIdDetails();
                 this.firstCall = true;
             }
+            this.cdr.markForCheck();
         })
-
+        this.cdr.markForCheck();
     }
 
     ngAfterViewInit(): void {
@@ -132,7 +135,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
 
         this.allBusinessUnitGridHelper = new GridHelper(this.tipSharedService.angularDataService,this.allBusinessUnitListGridContainer,
              this.allBusinessUnitListGridGenericName, this.allBusinessUnitDataGrid().getGridInstance());
-       
+        this.cdr.markForCheck();
     }
 
     ngOnDestroy(): void {
