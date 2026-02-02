@@ -96,6 +96,13 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	thisContext = this;  // ✨ Required for child components that need parent scope reference
     splittedWarningMsgs = signal<string[]>([]);
 	private isProcessing = signal<boolean>(false);
+    apprRejectReasons: any[];
+	apprRejectReason: any;
+	apprRejectComment: string;
+	apprRejectReasonConfirmed: boolean;
+	apprRejectCommentConfirmed: boolean;
+	reqApprRejectReason: boolean;
+	reqApprRejectComment: boolean;
 
 	// ✨ Computed signals for derived state (Query Pattern)
 	allApprovalsCompleted = computed(() => {
@@ -268,6 +275,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 this.loadCommentMemoText();
             }
         }
+        this.getApprRejectReasons();
     }
 
     initAttachmentBars(): void {
@@ -299,6 +307,39 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         this.setupAttachBars(this.updateCommentsAttachSettings);
         this.domain.allAttachmentBarComponents.set([ this.updateCommentsAttachment() ]);
     }
+
+	getApprRejectReasons() {
+		let params = {
+			"apprRejectQuery": {
+				"apprRejectReason": null,
+				"apprRejectDesc": null,
+				"appliesToCa": null,
+				"appliesToCh": null,
+				"appliesToDm": null,
+				"appliesToNc": 'T'
+			},
+			"rStatus": "A",
+			"businessUnit": this.userData.businessUnit
+		};
+		this.ncApprovalsService.getApprRejectList(params)
+			.subscribe(data => {
+				if (data.message) {
+					this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+				} else {
+					this.apprRejectReasons = data.apprRejectList;
+					for (let reason of this.apprRejectReasons) {
+						if (reason.apprRejectDesc) {
+							reason.apprRejectText = `${reason.apprRejectReason} - ${reason.apprRejectDesc}`;
+						} else {
+							reason.apprRejectText = reason.apprRejectReason;
+						}
+					}
+					this.apprRejectReasons.sort((first, second) => {
+						return first.apprRejectText.localeCompare(second.apprRejectText);
+					});
+				}
+			});
+	}
 
     allowAccess(): void {
         /*Based on menu item access set following flag
@@ -1415,11 +1456,140 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		this.tipSharedService.messageDialogBoxService.show(markAsApprovalMsg, this.enums.MESSAGE_DIALOG_BOX.YESNO)
 			.then(response => {
 				if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-					this.markAsReject(true);
+					this.requestApprReject();
 				} else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
 					this.unlockRecord();
 				}
 			});
+	}
+
+	requestApprReject() {
+		this.apprRejectReason = null;
+		this.apprRejectComment = "";
+		this.apprRejectReasonConfirmed = false;
+		this.apprRejectCommentConfirmed = false;
+		this.reqApprRejectReason = this.ncType.reqApprRejectReason == 'P';
+		this.reqApprRejectComment = this.ncType.reqApprRejectComment == 'P';
+		showModal('#apprRejectReason');
+	}
+
+	apprReject() {
+		if (this.ncType.reqApprRejectReason == 'P' && !this.apprRejectReason) {
+			this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_AN_APPROVAL_REJECTION_REASON_BEFORE_CONTINUING'), this.enums.MESSAGE_DIALOG_BOX.OK);
+			this.apprRejectReasonConfirmed = false;
+			this.apprRejectCommentConfirmed = false;
+			this.unlockRecord();
+			return;
+		}
+		if (this.ncType.reqApprRejectComment == 'P' && !this.stripTagsAndWhitespace(this.apprRejectComment)) {
+			this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_AN_APPROVAL_REJECTION_COMMENT_BEFORE_CONTINUING'), this.enums.MESSAGE_DIALOG_BOX.OK);
+			this.apprRejectReasonConfirmed = false;
+			this.apprRejectCommentConfirmed = false;
+			this.unlockRecord();
+			return;
+		}
+		if (!this.apprRejectReasonConfirmed) {
+			if (this.ncType.reqApprRejectReason == 'M' && !this.apprRejectReason) {
+				this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('YOU_HAVE_NOT_ENTERED_AN_APPROVAL_REJECTION_REASON_DO_YOU_WISH_TO_CONTINUE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+					if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+						this.apprRejectReasonConfirmed = true;
+						this.apprReject();
+						return;
+					} else {
+						this.apprRejectReasonConfirmed = false;
+						this.apprRejectCommentConfirmed = false;
+						this.unlockRecord();
+					}
+				});
+				return;
+			}
+		}
+		if (!this.apprRejectCommentConfirmed) {
+			if (this.ncType.reqApprRejectComment == 'M' && !this.stripTagsAndWhitespace(this.apprRejectComment)) {
+				this.tipSharedService.messageDialogBoxService.show(this.getVariMessage('YOU_HAVE_NOT_ENTERED_AN_APPROVAL_REJECTION_COMMENT_DO_YOU_WISH_TO_CONTINUE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+					if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+						this.apprRejectCommentConfirmed = true;
+						this.apprReject();
+						return;
+					} else {
+						this.apprRejectReasonConfirmed = false;
+						this.apprRejectCommentConfirmed = false;
+						this.unlockRecord();
+					}
+				});
+				return;
+			}
+		}
+		hideModal('#apprRejectReason');
+		// Append rejection comment to approval comments display and save
+		if (this.apprRejectComment) {
+			// Ensure descriptionText is initialized (not undefined)
+			if (!this.ncData.descriptionText) {
+				this.ncData.descriptionText = this.apprRejectComment;
+			} else if (this.ncData.descriptionText.trim() === '') {
+				this.ncData.descriptionText = this.apprRejectComment;
+			} else {
+				this.ncData.descriptionText = this.ncData.descriptionText + '<br>' + this.apprRejectComment;
+			}
+		}
+		let coRecordParams = lodash.cloneDeep(this.ncRecord);
+		coRecordParams.ncDateCreat = coRecordParams.ncDateCreat ? dateToFrmtDateDetailed(coRecordParams.ncDateCreat) : null;
+		coRecordParams.dueDate = coRecordParams.dueDate ? dateToFrmtDate(coRecordParams.dueDate) : null;
+		let descriptionMemoReqDto: NCApprovalCommentsRequestDTO = {
+			"ncsn":                this.ncRecord.ncsn,
+			"approvalDescription": this.ncData.descriptionText,
+			"approvalMtsn":        this.ncRecord.approvalMtsn,
+			"businessUnit":        this.userData.businessUnit,
+			"ncRecord":            coRecordParams
+		};
+		this.ncApprovalsService.updateApprovalComment(descriptionMemoReqDto)
+			.subscribe(data => {
+				this.ncRecord = data.ncRecord;
+				this.domain.ncData().ncRecord = this.ncRecord;
+				this.yesMarkAsReject();
+			});
+	}
+
+	yesMarkAsReject() {
+		let params: NcProcessToNextStatusRequestDTO = {
+			"ncsn":           this.ncRecord.ncsn,
+			"ncType":         this.ncType.typeCode,
+			"businessUnit":   this.userData.businessUnit,
+			"groupId":        this.selectedRowData().presp,
+			"ncWhoResp":      this.ApprUserName() ? this.ApprUserName() : this.userData.loginId,
+			"approvalStatus": "REJ",
+			"ncApprPk":       this.selectedRowData().ncApprPk,
+			"asmntOrder":     this.selectedRowData().asmntOrder,
+			"revision":       this.selectedRowData().revision,
+			"markNoNaAppr":   this.selectedRowData().markNoNaAppr,
+			"apprGroup":      "",
+			"apprRejectReason": this.apprRejectReason,
+			"apprRejectComment": this.apprRejectComment
+		};
+		this.ncApprovalsService.createOrUpdateNcApproval(params)
+			.subscribe(data => {
+				if (data.message) {
+					if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
+						this.getApprovalData(this.selectedRowData().presp, "REJ");
+					} else {
+						this.warningMessage = data.message;
+						this.showNcApprovalsWarning();
+					}
+				} else {
+					this.apprModelClear();
+					this.ncData.ncRecord = data.ncRecord;
+					super.unlockNc(this.ncRecord.ncsn);
+					super.setHeaderInfo(this.ncData.ncRecord);
+					super.navigateToPage('ncapprovals', {}, true);
+				}
+			});
+	}
+
+	stripTagsAndWhitespace(html: string): string {
+		if (!html) return '';
+		const tmp = document.createElement('DIV');
+		tmp.innerHTML = html;
+		return (tmp.textContent || tmp.innerText || '').trim();
 	}
 
     showNextSplittedWarningMessage(): void {

@@ -48,4 +48,35 @@
             </fieldset>
         </div>
     </div>
+    <div class="col-sm-6">
+        <div class="row form-group form-group-sm">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" style="text-align:right !important" title="{{lang().REQUIRED_FIELDS}}">{{lang().REQUIRED_FIELDS}}</legend>
+                <div class="row equal-margin">
+                    <div class="col-xs-8">
+                        <label attr.title="{{lang().REQ_APPR_REJECT_REASON}}">{{lang().REQ_APPR_REJECT_REASON}}</label>
+                    </div>
+                    <div class="col-xs-4">
+                        <select id='dmTypeValidationDropdown2' class="form-control pull-right" [(ngModel)]="domain.dmType.dmTypeExt.reqApprRejectReason"
+                        (ngModelChange)="domain.setEditedDMType('reqApprRejectReason', domain.dmType.dmTypeExt.reqApprRejectReason);" [disabled]="screenIsViewOnly"
+                        style="min-width:53px; max-width:160px;">
+                            <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-xs-8">
+                        <label attr.title="{{lang().REQ_APPR_REJECT_COMMENT}}">{{lang().REQ_APPR_REJECT_COMMENT}}</label>
+                    </div>
+                    <div class="col-xs-4">
+                        <select id='dmTypeValidationDropdown3' class="form-control pull-right" [(ngModel)]="domain.dmType.dmTypeExt.reqApprRejectComment"
+                        (ngModelChange)="domain.setEditedDMType('reqApprRejectComment', domain.dmType.dmTypeExt.reqApprRejectComment);" [disabled]="screenIsViewOnly"
+                        style="min-width:53px; max-width:160px;">
+                            <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
+                        </select>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
 </div>

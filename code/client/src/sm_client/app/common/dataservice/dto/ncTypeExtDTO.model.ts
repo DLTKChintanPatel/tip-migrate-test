@@ -404,6 +404,8 @@ export interface NcTypeExtDTO extends BaseDTO {
     forceSalesOrderNum?: string;
     forceSalesOrderLineNum?: string;
     forceEndItemSn?: string;
+    reqApprRejectComment?: string;
+    reqApprRejectReason?: string;
     // Non DB fields
     isCommentRevised?: string;
     isAttachmentModified?: string;

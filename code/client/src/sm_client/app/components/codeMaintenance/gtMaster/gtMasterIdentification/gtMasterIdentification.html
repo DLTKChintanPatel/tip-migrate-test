@@ -7,103 +7,121 @@
                     [disabled]="domain.userHasViewAccessGtType" (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
             </div>
         </div>
+        @if (isFromGtMasterUIConfig && userData.isWebAdmin) {
         <tip-admin-ui-drawer
             connectWith="#GTMasterIdentificationParentId .tipitem"
             [elementsArray]="GTDrawerView"
             [isVisible]="true"
             [sortableOptions]="sortableOptionsGTDrawer"
-            [lang]="lang()"
-            *ngIf="isFromGtMasterUIConfig && userData.isWebAdmin">
+            [lang]="lang()">
         </tip-admin-ui-drawer>
+        }
         <div>
+            @if (criticalView() && criticalView().length > 0) {
             <tip-ui-sortable
                 connectWith="#GTMasterIdentificationParentId .tipitem"
                 className="tipitem margin-betn-divs"
                 [(list)]="criticalView"
-                [options]="sortableOptionsCriticalView"
-                *ngIf="(criticalView && criticalView.length > 0)">
-                <div *ngFor="let element of criticalView"
-                    class="tip-ui-sortable-item  {{element.width}}"
+                [options]="sortableOptionsCriticalView">
+                @for (element of criticalView(); track element) {
+                <div class="tip-ui-sortable-item  {{element.width}}"
                     [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
-                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="domain.refreshDataSource()"></tip-qa-ui>
                 </div>
+                }
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
-            
-            <fieldset class="scheduler-border tipitem" *ngIf="(poDetailView && poDetailView.length > 0)">
+            }
+
+            @if (poDetailView() && poDetailView().length > 0) {
+            <fieldset class="scheduler-border tipitem">
                 <legend class="scheduler-border" attr.title="{{lang().PURCHASE_ORDER_DETAILS}}">{{lang().PURCHASE_ORDER_DETAILS}}</legend>
                 <tip-ui-sortable
                     connectWith="#GTMasterIdentificationParentId .tipitem"
                     [(list)]="poDetailView"
                     [options]="sortableOptionsPoDetailView">
-                    <div *ngFor="let element of poDetailView"
-                        class="tip-ui-sortable-item  {{element.width}}"
+                    @for (element of poDetailView(); track element) {
+                    <div class="tip-ui-sortable-item  {{element.width}}"
                         [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}">
-                        <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                        <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="domain.refreshDataSource()"></tip-qa-ui>
                     </div>
+                    }
                     <div style="clear: both;"></div>
                 </tip-ui-sortable>
             </fieldset>
+            }
 
-            <fieldset class="scheduler-border tipitem" *ngIf="(gtType.maintScreen == 5 && contractView && contractView.length > 0)">
+            @if (gtType.maintScreen == 5 && contractView() && contractView().length > 0) {
+            <fieldset class="scheduler-border tipitem">
                 <legend class="scheduler-border" attr.title="{{lang().CONTRACT}}">{{lang().CONTRACT}}</legend>
                 <tip-ui-sortable
                     connectWith="#GTMasterIdentificationParentId .tipitem"
                     [(list)]="contractView"
                     [options]="sortableOptionsContractView">
-                    <div *ngFor="let element of contractView"
-                        class="tip-ui-sortable-item  {{element.width}}"
+                    @for (element of contractView(); track element) {
+                    <div class="tip-ui-sortable-item  {{element.width}}"
                         [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
-                        <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                        <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="domain.refreshDataSource()"></tip-qa-ui>
                     </div>
+                    }
                     <div style="clear: both;"></div>
                 </tip-ui-sortable>
             </fieldset>
+            }
 
-            <fieldset class="scheduler-border tipitem" *ngIf="(gtType.maintScreen == 5 && inventoryView && inventoryView.length > 0)">
+            @if (gtType.maintScreen == 5 && inventoryView() && inventoryView().length > 0) {
+            <fieldset class="scheduler-border tipitem">
                 <legend class="scheduler-border" attr.title="{{lang().INVENTORY}}">{{lang().INVENTORY}}</legend>
                 <tip-ui-sortable
                     connectWith="#GTMasterIdentificationParentId .tipitem"
                     [(list)]="inventoryView"
                     [options]="sortableOptionsInventoryView">
-                    <div *ngFor="let element of inventoryView"
-                        class="tip-ui-sortable-item  {{element.width}}"
+                    @for (element of inventoryView(); track element) {
+                    <div class="tip-ui-sortable-item  {{element.width}}"
                         [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
-                        <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                        <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="domain.refreshDataSource()"></tip-qa-ui>
                     </div>
+                    }
                     <div style="clear: both;"></div>
                 </tip-ui-sortable>
             </fieldset>
+            }
 
             <tip-ui-sortable
                 connectWith="#GTMasterIdentificationParentId .tipitem"
                 className="tipitem margin-betn-divs"
                 [(list)]="commentsView"
                 [options]="sortableOptionsCommentsView">
-                <div *ngFor="let element of commentsView"
-                    class="tip-ui-sortable-item  {{element.width}}"
+                @for (element of commentsView(); track element) {
+                <div class="tip-ui-sortable-item  {{element.width}}"
                     [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
-                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                    <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="domain.refreshDataSource()"></tip-qa-ui>
                 </div>
+                }
                 <div style="clear: both;"></div>
             </tip-ui-sortable>
 
-            <fieldset class="scheduler-border tipitem" *ngIf="(revisionHistoryView && revisionHistoryView.length > 0)">
+            @if (revisionHistoryView() && revisionHistoryView().length > 0) {
+            <fieldset class="scheduler-border tipitem">
                 <legend class="scheduler-border" attr.title="{{lang().REVISION_HISTORY}}">{{lang().REVISION_HISTORY}}</legend>
                 <tip-ui-sortable
                     connectWith="#GTMasterIdentificationParentId .tipitem"
                     [(list)]="revisionHistoryView"
                     [options]="sortableOptionsRevisionHistoryView">
-                    <div *ngFor="let element of revisionHistoryView"
-                        class="tip-ui-sortable-item  {{element.width}}"
+                    @for (element of revisionHistoryView(); track element) {
+                    <div class="tip-ui-sortable-item  {{element.width}}"
                         [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
-                        <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                        <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="domain.refreshDataSource()"></tip-qa-ui>
                     </div>
+                    }
                     <div style="clear: both;"></div>
                 </tip-ui-sortable>
             </fieldset>
+            }
         </div>
-        <tip-validation-type-info [lang]="lang()" *ngIf="isFromGtMasterUIConfig && userData.isWebAdmin && gtTypeDomain && !gtTypeDomain.screenIsViewOnly"></tip-validation-type-info>
+        @if (isFromGtMasterUIConfig && userData.isWebAdmin && gtTypeDomain && !gtTypeDomain.screenIsViewOnly) {
+        <tip-validation-type-info [lang]="lang()"></tip-validation-type-info>
+        }
     </div>
 </div>
 <div class="modal" id="warningMessGTMasterIdentification" tabindex="-1" role="dialog" data-backdrop="static">
@@ -191,15 +209,37 @@
     </div>
 </div>
 
-<tip-part-number-find-form [lang]="lang()" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<tip-manufacturer-find-form [lang]="lang()" *ngIf="manufacturerFindForm.componentLoaded" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
-<tip-contract-find-form [lang]="lang()" *ngIf="contractFindForm.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
-<tip-customer-find-form [lang]="lang()" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
-<tip-department-find-form [lang]="lang()" *ngIf="departmentFindForm.componentLoaded" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>
-<tip-location-find-form [lang]="lang()"  [moduleType]="'GT'" *ngIf="locationFindForm.componentLoaded" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
-<tip-skill-level-find-form [lang]="lang()" *ngIf="skillLevelFindForm.componentLoaded" [moduleType]="'GT'" (onOkClicked)="skillLevelFindFormGridClickOK($event)"></tip-skill-level-find-form>
-<tip-login-id-find-form [lang]="lang()" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
-<tip-data-segment-find-form [lang]='lang()' *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
-<tip-po-number-find-form [lang]="lang()" *ngIf="poNumberFindForm.componentLoaded" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
-<tip-warehouse-find-form [lang]="lang()" *ngIf="warehouseFindForm.componentLoaded" (onOkClicked)="warehouseFindFormGridClickOK($event)"></tip-warehouse-find-form>
+@if (partNumberFindForm.componentLoaded) {
+<tip-part-number-find-form [lang]="lang()" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+}
+@if (manufacturerFindForm.componentLoaded) {
+<tip-manufacturer-find-form [lang]="lang()" (onOkClicked)="manufacturerFindFormGridClickOK($event)"></tip-manufacturer-find-form>
+}
+@if (contractFindForm.componentLoaded) {
+<tip-contract-find-form [lang]="lang()" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
+}
+@if (customerFindForm.componentLoaded) {
+<tip-customer-find-form [lang]="lang()" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+}
+@if (departmentFindForm.componentLoaded) {
+<tip-department-find-form [lang]="lang()" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>
+}
+@if (locationFindForm.componentLoaded) {
+<tip-location-find-form [lang]="lang()" [moduleType]="'GT'" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+}
+@if (skillLevelFindForm.componentLoaded) {
+<tip-skill-level-find-form [lang]="lang()" [moduleType]="'GT'" (onOkClicked)="skillLevelFindFormGridClickOK($event)"></tip-skill-level-find-form>
+}
+@if (loginIdFindForm.componentLoaded) {
+<tip-login-id-find-form [lang]="lang()" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+}
+@if (dataSegmentFindForm.componentLoaded) {
+<tip-data-segment-find-form [lang]='lang()' (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+}
+@if (poNumberFindForm.componentLoaded) {
+<tip-po-number-find-form [lang]="lang()" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
+}
+@if (warehouseFindForm.componentLoaded) {
+<tip-warehouse-find-form [lang]="lang()" (onOkClicked)="warehouseFindFormGridClickOK($event)"></tip-warehouse-find-form>
+}
 <tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>

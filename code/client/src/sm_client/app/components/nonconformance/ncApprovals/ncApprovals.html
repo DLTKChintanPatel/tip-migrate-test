@@ -61,7 +61,8 @@
             <div class="modal-body" style="overflow-y: visible;">
                 <div class="row">
                     <div class="col-sm-12">
-                        <dx-html-editor id='ncApprovalsHTMLEditor2' #instructionComments
+                        <dx-html-editor id='ncApprovalsHTMLEditor2' 
+                            #instructionComments
                             [(value)]="ncData.descriptionText"
                             [readOnly]="false"
                             [height]="250"
@@ -152,6 +153,41 @@
                     </div>
                 </form>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Approval Rejection Reason model -->
+<div class="modal" id="apprRejectReason" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title text-center" attr.title="{{lang().APPROVAL_REJECTION}}">{{lang().APPROVAL_REJECTION}}</div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label attr.title="{{lang().APPROVAL_REJECTION_REASON}}">{{lang().APPROVAL_REJECTION_REASON}}</label><span *ngIf="ncType?.reqApprRejectReason == 'P'" class="required">*</span>
+                        <select id="apprRejectReasonField" class="form-control" [(ngModel)]="apprRejectReason"
+                        [ngClass]="{'required-field': reqApprRejectReason}">
+                        <option *ngFor="let item of apprRejectReasons" [value]="item.apprRejectReason">{{item.apprRejectText}}</option>
+                      </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <label attr.title="{{lang().COMMENTS}}">{{lang().COMMENTS}}</label><span *ngIf="ncType?.reqApprRejectComment == 'P'" class="required">*</span>
+                        <dx-html-editor id='ncApprovalsHTMLEditor2' #apprRejectComments
+                            [(value)]="apprRejectComment"
+                            [readOnly]="false"
+                            [height]="350">
+                        </dx-html-editor>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id='ncApprovalsButton6' type="button" class="btn btn-primary" attr.title="{{lang().OK }}" (click)="apprReject()">{{lang().OK}}</button>
+                <button id='ncApprovalsButton7' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().CANCEL }}">{{lang().CANCEL}}</button>
             </div>
         </div>
     </div>

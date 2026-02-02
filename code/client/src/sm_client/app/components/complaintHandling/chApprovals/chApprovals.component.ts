@@ -66,6 +66,13 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     stateParams: any;
     fromState: string;
     siState: string;
+    apprRejectReasons: any[];
+    apprRejectReason: any;
+    apprRejectComment: string;
+    apprRejectReasonConfirmed: boolean;
+    apprRejectCommentConfirmed: boolean;
+    reqApprRejectReason: boolean;
+    reqApprRejectComment: boolean;
     processClick = signal<boolean>(false);
     chApprovalsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     chApprovalsGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
@@ -107,7 +114,6 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     instructionsMemoForModalComponent = viewChild<DxHtmlEditorComponent>("instructionsMemoForModal");
     commentsAttachmentComponent = viewChild<TipAttachmentBarComponent>("commentsAttachment");
     commentsAttachmentFormModalComponent = viewChild<TipAttachmentBarComponent>("commentsAttachmentFormModal");
-
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     infoDrillDownComponentRef = viewChild(TipInfoDrilldownComponent);
 
@@ -267,6 +273,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                 super.lockChRecord( this.chRecord.chsn );
             }
         }
+        this.getApprRejectReasons();
     }
 
     initAttachmentBars (): void {
@@ -296,6 +303,39 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
 
         this.setupAttachBars( this.commentsAttachSettings );
         this.setupAttachBars( this.updatecommentsAttachSettings );
+    }
+
+    getApprRejectReasons(): void {
+        let params = {
+            "apprRejectQuery": {
+                "apprRejectReason": null,
+                "apprRejectDesc": null,
+                "appliesToCa": null,
+                "appliesToCh": 'T',
+                "appliesToDm": null,
+                "appliesToNc": null
+            },
+            "rStatus": "A",
+            "businessUnit": this.userData.businessUnit
+        };
+        this.chApprovalsService.getApprRejectList(params).subscribe(data => {
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                showModal('#warningMessChAppr');
+            } else {
+                this.apprRejectReasons = data.apprRejectList;
+                for (let reason of this.apprRejectReasons) {
+                    if (reason.apprRejectDesc) {
+                        reason.apprRejectText = `${reason.apprRejectReason} - ${reason.apprRejectDesc}`;
+                    } else {
+                        reason.apprRejectText = reason.apprRejectReason;
+                    }
+                }
+                this.apprRejectReasons.sort((first, second) => {
+                    return first.apprRejectText.localeCompare(second.apprRejectText);
+                });
+            }
+        });
     }
 
     allowAccess(): void {
@@ -828,36 +868,122 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
                     } );
             }
         } else {
-            let params: ChProcessToNextStatusRequestDTO = {
-                "chsn":           this.chRecord.chsn,
-                "chType":         this.chTypeObject.chType,
-                "businessUnit":   this.userData.businessUnit,
-                "groupId":        this.selectedRowData.presp,
-                "chWhoResp":      this.apprUserName() ? this.apprUserName() : this.userData.loginId,
-                "approvalStatus": "REJ",
-                "chApprPk":       this.selectedRowData.chApprPk,
-                "asmntOrder":     this.selectedRowData.asmntOrder,
-                "revision":       this.selectedRowData.revision,
-                "markNoNaAppr":   this.chApprovalsGridData() && this.chApprovalsGridData().length > 0 ? "F" : "T",
-                "apprGroup":      approvalGroup ? approvalGroup : "",
-            };
-            this.chApprovalsService.createOrUpdateChApproval( params ).subscribe( data => {
-                    // TODO: Fix hlog usage - $log.info( 'Received: ', data );
-                    if ( data.message ) {
-                        if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
-                            this.getApprovalData(data.chRecord.chWhoResp, "REJ");
-                        } else {
-                            this.warningMessage = data.message;
-                            showModal('#warningMessChAppr');
-                        }
-                    } else {
-                        this.apprModelClear();
-                        this.chData.chRecord = data.chRecord;
-                        super.setHeaderInfo( this.chData.chRecord );
-                        super.navigateToPage( 'chapprovals', {}, true );
-                    }
-                } );
+            this.yesMarkAsReject(approvalGroup);
         }
+    }
+
+    requestApprReject(): void {
+        this.apprRejectReason = null;
+        this.apprRejectComment = "";
+        this.apprRejectReasonConfirmed = false;
+        this.apprRejectCommentConfirmed = false;
+        this.reqApprRejectReason = this.chTypeObject.chTypeExt?.reqApprRejectReason == 'P';
+        this.reqApprRejectComment = this.chTypeObject.chTypeExt?.reqApprRejectComment == 'P';
+        showModal('#apprRejectReason');
+    }
+
+    stripTagsAndWhitespace(html: string): string {
+        if (!html) return '';
+        let tmp = document.createElement('DIV');
+        tmp.innerHTML = html;
+        let text = tmp.textContent || tmp.innerText || '';
+        return text.trim();
+    }
+
+    apprReject(): void {
+        if (this.chTypeObject.chTypeExt?.reqApprRejectReason == 'P' && !this.apprRejectReason) {
+            this.warningMessage = this.getVariMessage('PLEASE_ENTER_AN_APPROVAL_REJECTION_REASON_BEFORE_CONTINUING');
+            showModal('#warningMessChAppr');
+            this.apprRejectReasonConfirmed = false;
+            this.apprRejectCommentConfirmed = false;
+            return;
+        }
+        if (this.chTypeObject.chTypeExt?.reqApprRejectComment == 'P' && !this.stripTagsAndWhitespace(this.apprRejectComment)) {
+            this.warningMessage = this.getVariMessage('PLEASE_ENTER_AN_APPROVAL_REJECTION_COMMENT_BEFORE_CONTINUING');
+            showModal('#warningMessChAppr');
+            this.apprRejectReasonConfirmed = false;
+            this.apprRejectCommentConfirmed = false;
+            return;
+        }
+        if (!this.apprRejectReasonConfirmed) {
+            if (this.chTypeObject.chTypeExt?.reqApprRejectReason == 'M' && !this.apprRejectReason) {
+                this.warningMessage = this.getVariMessage('YOU_HAVE_NOT_ENTERED_AN_APPROVAL_REJECTION_REASON_DO_YOU_WISH_TO_CONTINUE');
+                showModal('#warningMessChAppr');
+                // Wait for user confirmation via modal button, which will call apprReject() again
+                this.apprRejectReasonConfirmed = true;
+                return;
+            }
+        }
+        if (!this.apprRejectCommentConfirmed) {
+            if (this.chTypeObject.chTypeExt?.reqApprRejectComment == 'M' && !this.stripTagsAndWhitespace(this.apprRejectComment)) {
+                this.warningMessage = this.getVariMessage('YOU_HAVE_NOT_ENTERED_AN_APPROVAL_REJECTION_COMMENT_DO_YOU_WISH_TO_CONTINUE');
+                showModal('#warningMessChAppr');
+                // Wait for user confirmation via modal button, which will call apprReject() again
+                this.apprRejectCommentConfirmed = true;
+                return;
+            }
+        }
+        hideModal('#apprRejectReason');
+        // Append rejection comment to approval comments display and save
+        if (this.apprRejectComment) {
+            // Ensure descriptionText is initialized (not undefined)
+            if (!this.descriptionText()) {
+                this.descriptionText.set(this.apprRejectComment);
+            } else if (this.descriptionText().trim() === '') {
+                this.descriptionText.set(this.apprRejectComment);
+            } else {
+                this.descriptionText.set(this.descriptionText() + '<br>' + this.apprRejectComment);
+            }
+        }
+        let coRecordParams = lodash.cloneDeep(this.chRecord);
+        coRecordParams.chDateCreat = coRecordParams.chDateCreat ? dateToFrmtDate(coRecordParams.chDateCreat) : null;
+        coRecordParams.chDateReq = coRecordParams.chDateReq ? dateToFrmtDate(coRecordParams.chDateReq) : null;
+        let descriptionMemoReqDto: CHApprovalCommentsRequestDTO = {
+            "chsn":                this.chRecord.chsn,
+            "approvalDescription": this.descriptionText(),
+            "approvalMtsn":        this.chRecord.approvalMtsn,
+            "businessUnit":        this.userData.businessUnit,
+            "chRecord":            coRecordParams
+        };
+        this.chApprovalsService.updateApprovalComment(descriptionMemoReqDto).subscribe(data => {
+            this.chRecord = data.chRecord;
+            this.domain.chData.chRecord = this.chRecord;
+            this.yesMarkAsReject();
+        });
+    }
+
+    yesMarkAsReject(approvalGroup?: string): void {
+        let params: ChProcessToNextStatusRequestDTO = {
+            "chsn":           this.chRecord.chsn,
+            "chType":         this.chTypeObject.chType,
+            "businessUnit":   this.userData.businessUnit,
+            "groupId":        this.selectedRowData.presp,
+                "chWhoResp":      this.apprUserName() ? this.apprUserName() : this.userData.loginId,
+            "approvalStatus": "REJ",
+            "chApprPk":       this.selectedRowData.chApprPk,
+            "asmntOrder":     this.selectedRowData.asmntOrder,
+            "revision":       this.selectedRowData.revision,
+            "markNoNaAppr":   this.chApprovalsGridData() && this.chApprovalsGridData().length > 0 ? "F" : "T",
+            "apprGroup":      approvalGroup ? approvalGroup : "",
+            "apprRejectReason": this.apprRejectReason || null,
+            "apprRejectComment": this.apprRejectComment || null
+        };
+        this.chApprovalsService.createOrUpdateChApproval( params ).subscribe( data => {
+                // TODO: Fix hlog usage - $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
+                        this.getApprovalData(data.chRecord.chWhoResp, "REJ");
+                    } else {
+                        this.warningMessage = data.message;
+                        showModal('#warningMessChAppr');
+                    }
+                } else {
+                    this.apprModelClear();
+                    this.chData.chRecord = data.chRecord;
+                    super.setHeaderInfo( this.chData.chRecord );
+                    super.navigateToPage( 'chapprovals', {}, true );
+                }
+            } );
     }
 
     getApprovalData(chWhoResp: string, status: string): void {
