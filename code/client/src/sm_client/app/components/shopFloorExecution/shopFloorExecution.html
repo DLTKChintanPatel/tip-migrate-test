@@ -339,8 +339,8 @@
             <button id='shopFloorExecutionButton12' class="btn btn-md btn-sm btn-default" [hidden]="tipSharedService.stateInfoService.getCurrentState() == '/app/shopfloorexecution/sfelist'" [disabled]="!allowPrevOp() || domain.customElementsUpdated() || domain.isMultipleOperationStepSelected() || domain.preventOpStepSelectionChangeDueToLinkedNCInProgress" title="Previous" (click)="movePrevOperation()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button id='shopFloorExecutionButton13' class="btn btn-md btn-sm btn-default" [hidden]="tipSharedService.stateInfoService.getCurrentState() == '/app/shopfloorexecution/sfelist'" [disabled]="!allowNextOp() || domain.customElementsUpdated() || domain.isMultipleOperationStepSelected() || domain.preventOpStepSelectionChangeDueToLinkedNCInProgress" title="Next" (click)="moveNextOperation()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button id='shopFloorExecutionButton14' class="btn btn-md btn-sm btn-default" [hidden]="tipSharedService.stateInfoService.getCurrentState() == '/app/shopfloorexecution/sfelist'" [disabled]="!allowNextOp() || domain.customElementsUpdated() || domain.isMultipleOperationStepSelected() || domain.preventOpStepSelectionChangeDueToLinkedNCInProgress" title="Last" (click)="moveToLastOperation()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button id="completeAllButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableWOButtons() || domain.readonlyOpSteps() || domain.readonlyGroupOpStep() || domain.completionDisabled() || domain.customElementsUpdated()" (click)="completeAllClicked()" [hidden]="!completionsVisible || domain.sfeViewOnly()"> {{ lang().COMPLETE_ALL }}</button>
-            <button id="completeParialButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableWOButtons() || domain.readonlyOpSteps() || domain.readonlyGroupOpStep() || domain.completionDisabled() || domain.customElementsUpdated() || domain.isMultipleOperationStepSelected()" (click)="completions(false)" [hidden]="!completionsVisible || domain.sfeViewOnly()"> {{ lang().COMPLETE_PARTIAL }}</button>
+            <button id="completeAllButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableWOButtons() || domain.readonlyOpSteps() || domain.readonlyGroupOpStep() || domain.completionDisabled() || domain.customElementsUpdated()" (click)="completeAllClicked()" [hidden]="!completionsVisible() || domain.sfeViewOnly()"> {{ lang().COMPLETE_ALL }}</button>
+            <button id="completeParialButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableWOButtons() || domain.readonlyOpSteps() || domain.readonlyGroupOpStep() || domain.completionDisabled() || domain.customElementsUpdated() || domain.isMultipleOperationStepSelected()" (click)="completions(false)" [hidden]="!completionsVisible() || domain.sfeViewOnly()"> {{ lang().COMPLETE_PARTIAL }}</button>
             <button id="shopDataButton" class="btn btn-md btn-sm btn-primary" [disabled]="(domain.disableTraceabilityAndShopData && domain.selectedWorkOrderData.workOrderStatus != 'CMP') || domain.selectedWorkOrderData.workOrderStatus == 'CLS' || domain.readonlyOpSteps() || domain.readonlyGroupOpStep() || domain.shopDataDisabled || domain.isMultipleOperationStepSelected()" (click)="shopData()"> {{ lang().SHOP_DATA }}</button>
             <button id="assetUsageButton" class="btn btn-md btn-sm btn-primary" [disabled]="disableAssetUsageButton()" (click)="assetUsage()"> {{getVariMessage('ASSET_USAGE')}}</button>
             <button id="traceabilityButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.disableTraceabilityAndShopData || domain.readonlyOpSteps() || domain.readonlyGroupOpStep() || domain.shopDataDisabled || domain.isMultipleOperationStepSelected()" (click)="checkTraceability()"> {{getVariMessage('TRACEABILITY')}}</button>
@@ -572,7 +572,7 @@
                 </div>
                 <div class="modal-footer">
                     <button id='shopFloorExecutionButton25' type="button" class="btn btn-sm btn-primary pull-left" [disabled]="productIdentReportDisabled()" attr.title="{{lang().DOWNLOAD_REPORT}}" (click)="triggerProductIdentReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
-                    <button id='shopFloorExecutionButton26' type="button" class="btn btn-sm btn-primary" attr.title="{{lang().TRACEABLE_CONFIGURATION}}" [disabled]="!canCreateConfig" (click)="clickConfiguration()">{{lang().CREATE_CONFIGURATION}}</button>
+                    <button id='shopFloorExecutionButton26' type="button" class="btn btn-sm btn-primary" attr.title="{{lang().TRACEABLE_CONFIGURATION}}" [disabled]="!canCreateConfig()" (click)="clickConfiguration()">{{lang().CREATE_CONFIGURATION}}</button>
                     <button id='shopFloorExecutionButton27' type="button" class="btn btn-sm btn-primary" (click)="serialNumbersModalClickOk()">{{lang().OK}}</button>
                 </div>
             </div>
@@ -1186,7 +1186,7 @@
                                 <div class="pull-right">
                                     <button id='shopFloorExecutionButton77' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditActionItem() || recordEditedActionItem()" (click)="openPersonApprovalGroupModal()">{{lang().REASSIGN}}</button>
                                     <button id='shopFloorExecutionButton78' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditActionItem() || recordEditedActionItem()" (click)="reassignActionItem(selectedActionItem?.author)">{{lang().REASSIGN_TO_AUTHOR}}</button>
-                                    <button id='shopFloorExecutionButton79' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditActionItem() || recordEditedActionItem() || !allowResolveActionItem" (click)="markActionItemResolved()">{{lang().MARK_AS_RESOLVED}}</button>
+                                    <button id='shopFloorExecutionButton79' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditActionItem() || recordEditedActionItem() || !allowResolveActionItem()" (click)="markActionItemResolved()">{{lang().MARK_AS_RESOLVED}}</button>
                                     <button id='shopFloorExecutionButton80' class="btn btn-md btn-sm btn-primary" [disabled]="recordEditedActionItem()" (click)="okShopDataCollection()">{{lang().OK}}</button>
                                 </div>
                             </div>
@@ -2964,7 +2964,7 @@
                                 [(value)]="tempInventoryItemData.dateContainerOpened"
                                 className="form-control"
                                 (onValueChanged)="dateContainerOpenedChanged()"
-                                [readOnly]="!isDateContainerOpenedEdit">
+                                [readOnly]="!isDateContainerOpenedEdit()">
                             </tip-date-field>
                         </div>
                     </div>
@@ -3715,7 +3715,7 @@
                     <div class="pull-right">
                         <button id="multiTimeClockOnButton" class="btn btn-md btn-sm"
                         [disabled]="!domain.selectedGroupManagementWoTabListingRow?.startLoginId || !disableSetWorkingQuantity() || domain.serializedGroup()"
-                        [hidden]="userData.businessUnitObj.allowClockMultipleOp != 'T' || !inGroupManagementWoTab"
+                        [hidden]="userData.businessUnitObj.allowClockMultipleOp != 'T' || !inGroupManagementWoTab()"
                         attr.title="{{lang().CLOCK_ON}}"
                         (click)="initiateClockFromGroupManagement()"> <span class="glyphicon glyphicon-time"></span></button>
                         <button id='shopFloorExecutionButton210' type="button" class="btn btn-default" attr.title="{{lang().CANCEL}}" data-dismiss="modal" (click)="groupManagementCancelClicked()">{{lang().CANCEL}}</button>
