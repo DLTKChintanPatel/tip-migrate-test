@@ -313,25 +313,21 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 cellClass: "text-center",
                 width: 80,
                 sortable: true,
-                valueSetter: (params: any) => {
-                    return true;
-                }
+                ...this.createOperationBoundaryColumnConfig(
+                    this.domain.getFmeType()?.fmeStyle === 'PFMEA' ? 'step' : 'item'
+                )
             },
             {
                 field: "functions",
                 headerName: this.getColumnHeaderByFmeStyle('functions'),
                 width: 150,
-                valueSetter: (params: any) => {
-                    return true;
-                }
+                ...this.createOperationBoundaryColumnConfig('functions')
             },
             {
                 field: "requirements",
                 headerName: "Requirements",
                 width: 150,
-                valueSetter: (params: any) => {
-                    return true;
-                },
+                ...this.createOperationBoundaryColumnConfig('requirements')
             },
             {
                 field: "failureMode",
@@ -351,36 +347,13 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     const fmeType = this.domain.getFmeType();
                     return !(fmeType && fmeType.failureModeVal === 'V');
                 },
-                // filter: 'agSetColumnFilter',
-                filterParams: {
-                    keyCreator: (params: any) => {
-                        if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
-                            const parts = params.value.split('__SPAN__');
-                            return parts.length > 1 ? parts[1] : '';
-                        }
-                        return params.value ? params.value.toString() : '';
-                    },
-                    valueFormatter: (params: any) => {
-                        if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
-                            const parts = params.value.split('__SPAN__');
-                            return parts.length > 1 ? parts[1] : params.value;
-                        }
-                        return params.value ? params.value.toString() : '';
-                    }
-                },
-                valueFormatter: (params: any) => {
-                    if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
-                        const parts = params.value.split('__SPAN__');
-                        return parts.length > 1 ? parts[1] : '';
-                    }
-                    return params.value || '';
-                },
+                ...this.createOperationBoundaryColumnConfig('failureMode'),
                 cellRenderer: (params: any) => {
                     if (!params.data) return '';
 
                     let actualValue = params.value || '';
-                    if (typeof actualValue === 'string' && actualValue.includes('__SPAN__')) {
-                        actualValue = actualValue.split('__SPAN__')[1] || '';
+                    if (typeof actualValue === 'string' && actualValue.includes('###')) {
+                        actualValue = actualValue.split('###')[1] || '';
                     }
 
                     const rowData = params.data;
@@ -412,13 +385,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     container.appendChild(icon);
                     return container;
                 },
-                cellEditor: 'agTextCellEditor',
-                cellEditorParams: {
-                    useFormatter: true,
-                },
-                valueSetter: (params: any) => {
-                    return true;
-                },
             },
              {
                 field: "effects",
@@ -426,9 +392,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 width: 300,
                 // wrapText: true,
                 // autoHeight: true,
-                valueSetter: (params: any) => {
-                    return true;
-                },
+                ...this.createOperationBoundaryColumnConfig('effects')
             },
             {
                 field: "severity",
@@ -450,30 +414,30 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 },
                 valueGetter: (params: any) => {
                     if (params.data) {
-                        return `${params.data.effects}__SPAN__${params.data.severity ?? ''}`;
+                        return `${params.data.effects}###${params.data.severity ?? ''}`;
                     }
                     return '';
                 },
                 // filter: 'agTextColumnFilter',
                 filterParams: {
                     keyCreator: (params: any) => {
-                        if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
-                            const parts = params.value.split('__SPAN__');
+                        if (params.value && typeof params.value === 'string' && params.value.includes('###')) {
+                            const parts = params.value.split('###');
                             return parts.length > 1 ? parts[1] : '';
                         }
                         return params.value ? params.value.toString() : '';
                     },
                     valueFormatter: (params: any) => {
-                        if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
-                            const parts = params.value.split('__SPAN__');
+                        if (params.value && typeof params.value === 'string' && params.value.includes('###')) {
+                            const parts = params.value.split('###');
                             return parts.length > 1 ? parts[1] : params.value;
                         }
                         return params.value ? params.value.toString() : '';
                     }
                 },
                 valueFormatter: (params: any) => {
-                    if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
-                        const parts = params.value.split('__SPAN__');
+                    if (params.value && typeof params.value === 'string' && params.value.includes('###')) {
+                        const parts = params.value.split('###');
                         return parts.length > 1 ? parts[1] : '';
                     }
                     return params.value ? params.value.toString() : '';
@@ -485,25 +449,24 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 headerClass: "vertical-header-centered",
                 width: 70,
                 cellClass: "text-center",
-                spanRows: true,
+                ...this.createOperationBoundaryColumnConfig('klass'),
                 cellEditor: 'agSelectCellEditor',
                 cellEditorParams: (params: any) => {
+                    let klassValue = params.data.klass;
+                    if (typeof klassValue === 'string' && klassValue.includes('###')) {
+                        klassValue = klassValue.split('###')[1] || '';
+                    }
                     return {
                         values: ['', 'A', 'B', 'C', 'D'],
-                        value: params.data.klass
+                        value: klassValue
                     };
-                },
-                valueSetter: (params: any) => {
-                    return true;
-                },
+                }
             },
             {
                 field: "causes",
                 headerName: "Potential Cause(s) of Failure",
                 width: 300,
-                valueSetter: (params: any) => {
-                    return true;
-                },
+                ...this.createOperationBoundaryColumnConfig('causes')
             },
             {
                 headerName: "Current Process",
@@ -531,29 +494,29 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                             // Create spanning value: cause + prevention control
                             if (params.data) {
                                 const preventionControl = params.data.preventionControl ?? '';
-                                return `${params.data.causes}__SPAN__${preventionControl}`;
+                                return `${params.data.causes}###${preventionControl}`;
                             }
                             return '';
                         },
                         filterParams: {
                             keyCreator: (params: any) => {
-                                if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
-                                    const parts = params.value.split('__SPAN__');
+                                if (params.value && typeof params.value === 'string' && params.value.includes('###')) {
+                                    const parts = params.value.split('###');
                                     return parts.length > 1 ? parts[1] : '';
                                 }
                                 return params.value ? params.value.toString() : '';
                             },
                             valueFormatter: (params: any) => {
-                                if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
-                                    const parts = params.value.split('__SPAN__');
+                                if (params.value && typeof params.value === 'string' && params.value.includes('###')) {
+                                    const parts = params.value.split('###');
                                     return parts.length > 1 ? parts[1] : params.value;
                                 }
                                 return params.value ? params.value.toString() : '';
                             }
                         },
                         valueFormatter: (params: any) => {
-                            if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
-                                const parts = params.value.split('__SPAN__');
+                            if (params.value && typeof params.value === 'string' && params.value.includes('###')) {
+                                const parts = params.value.split('###');
                                 return parts.length > 1 ? parts[1] : '';
                             }
                             return params.value || '';
@@ -562,8 +525,8 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                             if (!params.data) return '';
 
                             let actualValue = params.value || '';
-                            if (typeof actualValue === 'string' && actualValue.includes('__SPAN__')) {
-                                actualValue = actualValue.split('__SPAN__')[1] || '';
+                            if (typeof actualValue === 'string' && actualValue.includes('###')) {
+                                actualValue = actualValue.split('###')[1] || '';
                             }
 
                             const rowData = params.data;
@@ -626,30 +589,30 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         },
                         valueGetter: (params: any) => {
                             if (params.data) {
-                                return `${params.data.causes}__SPAN__${params.data.occurrence ?? ''}`;
+                                return `${params.data.causes}###${params.data.occurrence ?? ''}`;
                             }
                             return '';
                         },
                         // filter: 'agSetColumnFilter',
                         filterParams: {
                             keyCreator: (params: any) => {
-                                if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
-                                    const parts = params.value.split('__SPAN__');
+                                if (params.value && typeof params.value === 'string' && params.value.includes('###')) {
+                                    const parts = params.value.split('###');
                                     return parts.length > 1 ? parts[1] : '';
                                 }
                                 return params.value ? params.value.toString() : '';
                             },
                             valueFormatter: (params: any) => {
-                                if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
-                                    const parts = params.value.split('__SPAN__');
+                                if (params.value && typeof params.value === 'string' && params.value.includes('###')) {
+                                    const parts = params.value.split('###');
                                     return parts.length > 1 ? parts[1] : params.value;
                                 }
                                 return params.value ? params.value.toString() : '';
                             }
                         },
                         valueFormatter: (params: any) => {
-                            if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
-                                const parts = params.value.split('__SPAN__');
+                            if (params.value && typeof params.value === 'string' && params.value.includes('###')) {
+                                const parts = params.value.split('###');
                                 return parts.length > 1 ? parts[1] : '';
                             }
                             return params.value ? params.value.toString() : '';
@@ -812,6 +775,9 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         return {};
                     }
                     const calculatedRpn = this.calculateGroupRPN(params.data);
+                    if (!isFinite(calculatedRpn) || isNaN(calculatedRpn) || calculatedRpn === null || calculatedRpn === undefined) {
+                        return {};
+                    }
                     const backgroundColor = this.getRpnColor(calculatedRpn);
                     return {
                         backgroundColor: backgroundColor,
@@ -822,6 +788,9 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         return '';
                     }
                     const calculatedRpn = this.calculateGroupRPN(params.data);
+                    if (!isFinite(calculatedRpn) || isNaN(calculatedRpn) || calculatedRpn === null || calculatedRpn === undefined) {
+                        return '';
+                    }
                     const currentRow = params.data;
                     return `<span title="RPN for '${currentRow.causes}': Max Severity (from '${currentRow.failureMode}') × Max Occurrence × Min Detection = ${calculatedRpn}">${calculatedRpn}</span>`;
                 },
@@ -843,6 +812,9 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         width: 120,
                         spanRows: false,
                         columnGroupShow: "open",
+                        editable: (params: any) => {
+                            return this.isAssignToEditable(params.data);
+                        },
                         cellRenderer: (params: any) => {
                             if (!params.data) return '';
 
@@ -893,16 +865,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                             max: '2099-12-31',
                         },
                         filter: 'agDateColumnFilter',
-                        // filterParams: {
-                        //     filters: [
-                        //     {
-                        //         filter: 'agDateColumnFilter',
-                        //     },
-                        //     {
-                        //         filter: 'agSetColumnFilter',
-                        //     },
-                        //     ],
-                        // },
                         valueFormatter: (params: any) => {
                             if (params.value) {
                                 const date = new Date(params.value);
@@ -928,16 +890,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                             max: '2099-12-31',
                         },
                         filter: 'agDateColumnFilter',
-                        // filterParams: {
-                        //     filters: [
-                        //     {
-                        //         filter: 'agDateColumnFilter',
-                        //     },
-                        //     {
-                        //         filter: 'agSetColumnFilter',
-                        //     },
-                        //     ],
-                        // },
                         valueFormatter: (params: any) => {
                             if (params.value) {
                                 const date = new Date(params.value);
@@ -982,30 +934,30 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         },
                         valueGetter: (params: any) => {
                             if (params.data) {
-                                return `${params.data.effects}__SPAN__${params.data.reEvalSeverity ?? ''}`;
+                                return `${params.data.effects}###${params.data.reEvalSeverity ?? ''}`;
                             }
                             return '';
                         },
                         // filter: 'agSetColumnFilter',
                         filterParams: {
                             keyCreator: (params: any) => {
-                                if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
-                                    const parts = params.value.split('__SPAN__');
+                                if (params.value && typeof params.value === 'string' && params.value.includes('###')) {
+                                    const parts = params.value.split('###');
                                     return parts.length > 1 ? parts[1] : '';
                                 }
                                 return params.value ? params.value.toString() : '';
                             },
                             valueFormatter: (params: any) => {
-                                if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
-                                    const parts = params.value.split('__SPAN__');
+                                if (params.value && typeof params.value === 'string' && params.value.includes('###')) {
+                                    const parts = params.value.split('###');
                                     return parts.length > 1 ? parts[1] : params.value;
                                 }
                                 return params.value ? params.value.toString() : '';
                             }
                         },
                         valueFormatter: (params: any) => {
-                            if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
-                                const parts = params.value.split('__SPAN__');
+                            if (params.value && typeof params.value === 'string' && params.value.includes('###')) {
+                                const parts = params.value.split('###');
                                 return parts.length > 1 ? parts[1] : '';
                             }
                             return params.value ? params.value.toString() : '';
@@ -1033,30 +985,30 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                         },
                         valueGetter: (params: any) => {
                             if (params.data) {
-                                return `${params.data.causes}__SPAN__${params.data.reEvalOccurrence ?? ''}`;
+                                return `${params.data.causes}###${params.data.reEvalOccurrence ?? ''}`;
                             }
                             return '';
                         },
                         // filter: 'agSetColumnFilter',
                         filterParams: {
                             keyCreator: (params: any) => {
-                                if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
-                                    const parts = params.value.split('__SPAN__');
+                                if (params.value && typeof params.value === 'string' && params.value.includes('###')) {
+                                    const parts = params.value.split('###');
                                     return parts.length > 1 ? parts[1] : '';
                                 }
                                 return params.value ? params.value.toString() : '';
                             },
                             valueFormatter: (params: any) => {
-                                if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
-                                    const parts = params.value.split('__SPAN__');
+                                if (params.value && typeof params.value === 'string' && params.value.includes('###')) {
+                                    const parts = params.value.split('###');
                                     return parts.length > 1 ? parts[1] : params.value;
                                 }
                                 return params.value ? params.value.toString() : '';
                             }
                         },
                         valueFormatter: (params: any) => {
-                            if (params.value && typeof params.value === 'string' && params.value.includes('__SPAN__')) {
-                                const parts = params.value.split('__SPAN__');
+                            if (params.value && typeof params.value === 'string' && params.value.includes('###')) {
+                                const parts = params.value.split('###');
                                 return parts.length > 1 ? parts[1] : '';
                             }
                             return params.value ? params.value.toString() : '';
@@ -1103,11 +1055,20 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                                 return {};
                             }
                             const calculatedReEvalRpn = this.calculateGroupReEvalRPN(params.data);
+                            if (!isFinite(calculatedReEvalRpn) || isNaN(calculatedReEvalRpn) || calculatedReEvalRpn === null || calculatedReEvalRpn === undefined) {
+                                return {};
+                            }
                             const backgroundColor = this.getRpnColor(calculatedReEvalRpn);
                             return {
                                 backgroundColor: backgroundColor,
                                 color: '#000000'
                             };
+                        },
+                        valueFormatter: (params: any) => {
+                            if (!isFinite(params.value) || isNaN(params.value) || params.value === null || params.value === undefined) {
+                                return '';
+                            }
+                            return params.value.toString();
                         }
                     },
                 ]
@@ -1121,17 +1082,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 columnGroupShow: "open",
                 cellClass: "ag-cell-center",
                 filter: 'agDateColumnFilter',
-                
-                // filterParams: {
-                // filters: [
-                //             {
-                //                 filter: 'agDateColumnFilter',
-                //             },
-                //             {
-                //                 filter: 'agSetColumnFilter',
-                //             },
-                //         ],
-                //     },
                     valueFormatter: (params: any) => {
                         if (params.value) {
                             const date = new Date(params.value);
@@ -1392,6 +1342,52 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 };
             }
         });
+    }
+
+    private extractValueFromCompositeKey(value: any): string {
+        if (value && typeof value === 'string' && value.includes('###')) {
+            return value.split('###')[1] || '';
+        }
+        return value || '';
+    }
+
+    private createOperationBoundaryColumnConfig(fieldName: string) {
+        return {
+            colId: fieldName,
+            valueGetter: (params: any) => {
+                if (params.data) {
+                    const isPFMEA = this.domain.getFmeType()?.fmeStyle === 'PFMEA';
+                    const boundary = isPFMEA ? params.data.operation : params.data.item;
+                    return `${boundary}###${params.data[fieldName] || ''}`;
+                }
+                return '';
+            },
+            valueFormatter: (params: any) => this.extractValueFromCompositeKey(params.value),
+            filter: 'agTextColumnFilter',
+            filterParams: {
+                textMatcher: ({ filterOption, value, filterText }: any) => {
+                    const actualValue = this.extractValueFromCompositeKey(value).toLowerCase();
+                    const filter = (filterText || '').toLowerCase();
+
+                    if (!filter || actualValue == null) return false;
+
+                    switch (filterOption) {
+                        case 'contains': return actualValue.includes(filter);
+                        case 'notContains': return !actualValue.includes(filter);
+                        case 'equals': return actualValue === filter;
+                        case 'notEqual': return actualValue !== filter;
+                        case 'startsWith': return actualValue.startsWith(filter);
+                        case 'endsWith': return actualValue.endsWith(filter);
+                        default: return actualValue.includes(filter);
+                    }
+                },
+                defaultOption: 'contains',
+                trimInput: true
+            },
+            cellEditor: 'agTextCellEditor',
+            cellEditorParams: { useFormatter: true },
+            valueSetter: () => true
+        };
     }
 
     activate(isLockingFmeRecord?: boolean) {
@@ -2582,7 +2578,11 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 const isPFMEA = this.domain.getFmeType()?.fmeStyle === 'PFMEA';
                 if (isPFMEA) {
                     savedData = lodash.orderBy(savedData, [
-                        'operation',
+                        (row) => {
+                            const val = row.operation || '';
+                            const num = Number(val);
+                            return isNaN(num) ? val : num;
+                        },
                         (row) => {
                             const val = row.step || '';
                             const num = Number(val);
@@ -2952,7 +2952,11 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 let newFmeTaskPlanGridData;
                 if (isPFMEA) {
                     newFmeTaskPlanGridData = lodash.orderBy(data.fmeTaskPlanList, [
-                        'operation',
+                        (row) => {
+                            const val = row.operation || '';
+                            const num = Number(val);
+                            return isNaN(num) ? val : num;
+                        },
                         (row) => {
                             const val = row.step || '';
                             const num = Number(val);
@@ -3207,26 +3211,16 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             this.fmeTaskPlanGridData = this.fmeTaskPlanGridData.map((row, index) => {
                 // Check if there are selected rows
                 if (this.selectedRowIndicesBeforeEdit && this.selectedRowIndicesBeforeEdit.size > 0) {
-                    // If selected rows exist, ONLY update selected rows that match item and old value
-                    if (
-                        row.item === editedRow.item &&
-                        row.failureMode === oldValue &&
-                        this.selectedRowIndicesBeforeEdit.has(index)
-                    ) {
+                    // If selected rows exist, ONLY update selected rows
+                    if (this.selectedRowIndicesBeforeEdit.has(index)) {
                         updatedIndices.push(index);
                         return { ...row, failureMode: newValue };
                     }
                 } else {
+                    // If no selection, update all rows in the same operation group with the same old value (merged span)
                     if (
-                        row.item === editedRow.item &&
-                        row.failureMode === oldValue &&
-                        this.areRowsInSameContiguousGroup(
-                            this.rowIndexForFindForm,
-                            index,
-                            'failureMode',
-                            editedRow.item,
-                            oldValue
-                        )
+                        row.operationGroupId === editedRow.operationGroupId &&
+                        row.failureMode === oldValue
                     ) {
                         updatedIndices.push(index);
                         return { ...row, failureMode: newValue };
@@ -3322,6 +3316,10 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
     isAssignToEditable(row: FmeTaskPlanDTO): boolean {
         if (this.completeAllCheckbox) {
+            return false;
+        }
+        const fmeType = this.domain.getFmeType();
+        if (fmeType && fmeType.reqTaskActionDueDate === 'T' && !row.dateActionDue) {
             return false;
         }
         return true;
@@ -3476,11 +3474,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 .filter((idx): idx is number => idx !== null && idx !== undefined)
         );
 
-        if (selectedNodes.length > 0) {
-            this.lastEditedRowIndex = selectedNodes[0].rowIndex ?? -1;
-        } else {
-            this.lastEditedRowIndex = event.node.rowIndex ?? -1;
-        }
+        this.lastEditedRowIndex = event.node.rowIndex ?? -1;
         this.dataModified();
         this.isModified = true;
     }
@@ -3503,11 +3497,28 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             this.lockFmeRecord(this.fmeRecord.fmesn);
         }
 
-        // Extract actual values from composite values (handling __SPAN__ delimiter)
+        // Handle Date Action Due changes - clear assignTo if required
+        if (changedField === 'dateActionDue') {
+            const fmeType = this.domain.getFmeType();
+            // If dateActionDue is being cleared and reqTaskActionDueDate is enabled, clear assignTo and escalation
+            if (fmeType && fmeType.reqTaskActionDueDate === 'T' &&
+                (newValue === null || newValue === undefined || newValue === '')) {
+                event.data.assignTo = null;
+                this.clearEscalation(event.data);
+                // Refresh the assignTo cell to reflect the cleared value
+                setTimeout(() => {
+                    this.fmeTaskPlanGridComponent.getGridInstance().api.refreshCells({
+                        rowNodes: [event.node],
+                        columns: ['assignTo'],
+                        force: true
+                    });
+                }, 0);
+            }
+        }
+
         const getActualValue = (value: any) => {
-            if (typeof value === 'string' && value.includes('__SPAN__')) {
-                const parts = value.split('__SPAN__');
-                // Return the part after __SPAN__, even if it's an empty string
+            if (typeof value === 'string' && value.includes('###')) {
+                const parts = value.split('###');
                 return parts.length > 1 ? parts[1] : value;
             }
             return value;
@@ -3524,38 +3535,52 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         // Define propagation rules for different field types
         const propagationRules: { [key: string]: (row: any) => boolean } = {
             operation: this.createStepGroupPropagationRule('operation', event, actualOldValue),
-            step: this.createStepGroupPropagationRule('step', event, actualOldValue),
+            step: this.createOperationGroupPropagationRule('step', event, actualOldValue),
             preventionControl: this.createCauseBasedPropagationRule('preventionControl', event, actualOldValue),
-            item: this.createStepGroupPropagationRule('item', event, actualOldValue),
-            functions: this.createStepGroupPropagationRule('functions', event, actualOldValue),
-            requirements: this.createStepGroupPropagationRule('requirements', event, actualOldValue),
-            failureMode: this.createStepGroupPropagationRule('failureMode', event, actualOldValue),
-            effects: this.createStepGroupPropagationRule('effects', event, actualOldValue),
-            klass: this.createStepGroupPropagationRule('klass', event, actualOldValue),
-            causes: this.createStepGroupPropagationRule('causes', event, actualOldValue),
+            item: this.createOperationGroupPropagationRule('item', event, actualOldValue),
+            functions: this.createOperationGroupPropagationRule('functions', event, actualOldValue),
+            requirements: this.createOperationGroupPropagationRule('requirements', event, actualOldValue),
+            failureMode: (row) => {
+                const currentRowIndex = this.fmeTaskPlanGridData.indexOf(row);
+                // If multi-row selection is active, only update selected rows
+                if (this.selectedRowIndicesBeforeEdit?.size > 0) {
+                    return this.selectedRowIndicesBeforeEdit.has(currentRowIndex);
+                }
+                // If no selection, update all rows in the same operation group with the same old value (merged span)
+                const oldVal = actualOldValue ?? '';
+                const rowVal = (row as any).failureMode ?? '';
+                return row.operationGroupId === event.data.operationGroupId && rowVal === oldVal;
+            },
+            effects: this.createOperationGroupPropagationRule('effects', event, actualOldValue),
+            klass: this.createOperationGroupPropagationRule('klass', event, actualOldValue),
+            causes: this.createOperationGroupPropagationRule('causes', event, actualOldValue),
             severity: (row) => {
                 if (this.selectedRowIndicesBeforeEdit?.size > 0) {
                     return this.selectedRowIndicesBeforeEdit.has(this.fmeTaskPlanGridData.indexOf(row));
                 }
-                return row.effectsGroupId === event.data.effectsGroupId;
+                return row.effectsGroupId === event.data.effectsGroupId &&
+                       row.operationGroupId === event.data.operationGroupId;
             },
             occurrence: (row) => {
                 if (this.selectedRowIndicesBeforeEdit?.size > 0) {
                     return this.selectedRowIndicesBeforeEdit.has(this.fmeTaskPlanGridData.indexOf(row));
                 }
-                return row.causesGroupId === event.data.causesGroupId;
+                return row.causesGroupId === event.data.causesGroupId &&
+                       row.operationGroupId === event.data.operationGroupId;
             },
             reEvalSeverity: (row) => {
                 if (this.selectedRowIndicesBeforeEdit?.size > 0) {
                     return this.selectedRowIndicesBeforeEdit.has(this.fmeTaskPlanGridData.indexOf(row));
                 }
-                return row.effectsGroupId === event.data.effectsGroupId;
+                return row.effectsGroupId === event.data.effectsGroupId &&
+                       row.operationGroupId === event.data.operationGroupId;
             },
             reEvalOccurrence: (row) => {
                 if (this.selectedRowIndicesBeforeEdit?.size > 0) {
                     return this.selectedRowIndicesBeforeEdit.has(this.fmeTaskPlanGridData.indexOf(row));
                 }
-                return row.causesGroupId === event.data.causesGroupId;
+                return row.causesGroupId === event.data.causesGroupId &&
+                       row.operationGroupId === event.data.operationGroupId;
             },
         };
 
@@ -3698,6 +3723,27 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     /**
+     * Helper function to create operation-group-based propagation rule
+     * For fields that span within the same operation/item boundary (step, functions, requirements, item)
+     */
+    private createOperationGroupPropagationRule(field: string, event: any, actualOldValue: any) {
+        return (row: any) => {
+            // If multi-row selection is active, only update selected rows
+            if (this.selectedRowIndicesBeforeEdit?.size > 0) {
+                return this.selectedRowIndicesBeforeEdit.has(this.fmeTaskPlanGridData.indexOf(row));
+            }
+            // If no selection, always update the edited row itself
+            if (row === event.data) {
+                return true;
+            }
+            // Otherwise check if row matches propagation criteria
+            const oldVal = actualOldValue ?? '';
+            const rowVal = (row as any)[field] ?? '';
+            return row.operationGroupId === event.data.operationGroupId && rowVal === oldVal;
+        };
+    }
+
+    /**
      * Helper function to create cause-based selection-aware propagation rule
      * For preventionControl which spans by causes (not by step/item)
      */
@@ -3733,12 +3779,30 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     private assignSpanGroupIds() {
+        const isPFMEA = this.domain.getFmeType()?.fmeStyle === 'PFMEA';
+        let operationGroupId = 0;
         let effectsGroupId = 0;
         let causesGroupId = 0;
+        let prevOperation = null;
+        let prevItem = null;
         let prevEffects = null;
         let prevCauses = null;
 
         this.fmeTaskPlanGridData.forEach(row => {
+            // Assign operation/item group ID for step spanning
+            if (isPFMEA) {
+                if (row.operation !== prevOperation) {
+                    operationGroupId++;
+                    prevOperation = row.operation;
+                }
+            } else {
+                if (row.item !== prevItem) {
+                    operationGroupId++;
+                    prevItem = row.item;
+                }
+            }
+            row.operationGroupId = operationGroupId;
+
             if (row.effects !== prevEffects) {
                 effectsGroupId++;
                 prevEffects = row.effects;
