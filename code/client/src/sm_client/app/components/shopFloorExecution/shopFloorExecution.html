@@ -3254,7 +3254,7 @@
                 <div class="modal-header">
                     <div class="col-md-2">
                         <h5 class="modal-title" style="display: inline-block;" *ngIf="userData.businessUnitObj.materialTransaction != 'T'">{{vari[0].RECORD_TRACEABILITY}}</h5>
-                        <div style="display: inline-block; padding-left: 10px;" *ngIf="userData.businessUnitObj.materialTransaction != 'T'">
+                        <div style="display: inline-block; padding-left: 10px;">
                             <input id="barCodeInputTraceabilityModal" type="text" size="1" (keydown)="barCodeInputChanged($event, 'recordTraceabilityModal')" name="none" [(ngModel)]="barCodeInput" autofocus />
                         </div>
                     </div>
@@ -3531,6 +3531,7 @@
                 <div class="modal-header">
                     <h5 class="modal-title text-left pull-left">{{vari[0].WORK_ORDER_GROUP_MANAGEMENT}}</h5>
                     <div class="pull-right">
+                        <input id="barCodeInputGroupManagement" type="text" size="1" (keydown)="barCodeInputChanged($event, 'sfeGroupManagement')" name="none" [(ngModel)]="barCodeInput" autofocus />
                         <button id="multiTimeClockOnButton" class="btn btn-md btn-sm"
                         [disabled]="!domain.selectedGroupManagementWoTabListingRow?.startLoginId || !disableSetWorkingQuantity() || domain.serializedGroup"
                         [hidden]="userData.businessUnitObj.allowClockMultipleOp != 'T' || !inGroupManagementWoTab"
@@ -3935,3 +3936,4 @@
     <tip-sfe-clock [lang]="vari" (refreshMultiClockState)="refreshMultiClockState()"
         (startOperationIfNotStarted)="startOperationIfNotStarted()"></tip-sfe-clock>
 <tip-sfe-multi-op-clock  *ngIf="domain.tipSfeMultiOpClockComponent.componentLoaded" [parentScope]="this" [vari]="vari">  </tip-sfe-multi-op-clock>
+</div>
