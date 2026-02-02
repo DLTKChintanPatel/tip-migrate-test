@@ -80,6 +80,13 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
 	dmApprovalsGridConfig = signal<TipGridConfig<DmAppr>>(null);
     gridHelper: GridHelper;
     previousMemoAttachement = signal<number>(0);
+    apprRejectReasons: any[];
+    apprRejectReason: any;
+    apprRejectComment: string;
+    apprRejectReasonConfirmed: boolean;
+    apprRejectCommentConfirmed: boolean;
+    reqApprRejectReason: boolean;
+    reqApprRejectComment: boolean;
 
     dataGrid = viewChild.required<GridComponent>('dmApprovalsGrid');
     dmApprovalsAttachmentComponent = viewChild.required<TipAttachmentBarComponent>("dmApprovalsAttachment");
@@ -410,8 +417,8 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         this.apprRejectComment = "";
         this.apprRejectReasonConfirmed = false;
         this.apprRejectCommentConfirmed = false;
-        this.reqApprRejectReason = this.domain.dmData.dmType?.dmTypeExt?.reqApprRejectReason == 'P';
-        this.reqApprRejectComment = this.domain.dmData.dmType?.dmTypeExt?.reqApprRejectComment == 'P';
+        this.reqApprRejectReason = this.domain.dmData().dmType?.dmTypeExt?.reqApprRejectReason == 'P';
+        this.reqApprRejectComment = this.domain.dmData().dmType?.dmTypeExt?.reqApprRejectComment == 'P';
         showModal('#apprRejectReason');
     }
 
@@ -424,20 +431,20 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     }
 
     apprReject(): void {
-        if (this.domain.dmData.dmType?.dmTypeExt?.reqApprRejectReason == 'P' && !this.apprRejectReason) {
+        if (this.domain.dmData().dmType?.dmTypeExt?.reqApprRejectReason == 'P' && !this.apprRejectReason) {
             this.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_AN_APPROVAL_REJECTION_REASON_BEFORE_CONTINUING'), this.enums.MESSAGE_DIALOG_BOX.OK);
             this.apprRejectReasonConfirmed = false;
             this.apprRejectCommentConfirmed = false;
             return;
         }
-        if (this.domain.dmData.dmType?.dmTypeExt?.reqApprRejectComment == 'P' && !this.stripTagsAndWhitespace(this.apprRejectComment)) {
+        if (this.domain.dmData().dmType?.dmTypeExt?.reqApprRejectComment == 'P' && !this.stripTagsAndWhitespace(this.apprRejectComment)) {
             this.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_AN_APPROVAL_REJECTION_COMMENT_BEFORE_CONTINUING'), this.enums.MESSAGE_DIALOG_BOX.OK);
             this.apprRejectReasonConfirmed = false;
             this.apprRejectCommentConfirmed = false;
             return;
         }
         if (!this.apprRejectReasonConfirmed) {
-            if (this.domain.dmData.dmType?.dmTypeExt?.reqApprRejectReason == 'M' && !this.apprRejectReason) {
+            if (this.domain.dmData().dmType?.dmTypeExt?.reqApprRejectReason == 'M' && !this.apprRejectReason) {
                 this.messageDialogBoxService.show(this.getVariMessage('YOU_HAVE_NOT_ENTERED_AN_APPROVAL_REJECTION_REASON_DO_YOU_WISH_TO_CONTINUE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                     if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.apprRejectReasonConfirmed = true;
@@ -452,7 +459,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
             }
         }
         if (!this.apprRejectCommentConfirmed) {
-            if (this.domain.dmData.dmType?.dmTypeExt?.reqApprRejectComment == 'M' && !this.stripTagsAndWhitespace(this.apprRejectComment)) {
+            if (this.domain.dmData().dmType?.dmTypeExt?.reqApprRejectComment == 'M' && !this.stripTagsAndWhitespace(this.apprRejectComment)) {
                 this.messageDialogBoxService.show(this.getVariMessage('YOU_HAVE_NOT_ENTERED_AN_APPROVAL_REJECTION_COMMENT_DO_YOU_WISH_TO_CONTINUE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                     if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         this.apprRejectCommentConfirmed = true;
@@ -470,26 +477,26 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         // Append rejection comment to approval comments display and save
         if (this.apprRejectComment) {
             // Ensure descriptionText is initialized (not undefined)
-            if (!this.descriptionText) {
-                this.descriptionText = this.apprRejectComment;
-            } else if (this.descriptionText.trim() === '') {
-                this.descriptionText = this.apprRejectComment;
+            if (!this.descriptionText()) {
+                this.descriptionText.set(this.apprRejectComment);
+            } else if (this.descriptionText().trim() === '') {
+                this.descriptionText.set(this.apprRejectComment);
             } else {
-                this.descriptionText = this.descriptionText + '<br>' + this.apprRejectComment;
+                this.descriptionText.set(this.descriptionText() + '<br>' + this.apprRejectComment);
             }
         }
         let params: DmDocumentManagementRequestDTO = {};
-        copyProperties(this.domain.dmData.dmRecord, params);
-        params.dmDocumentToKeywordList = lodash.cloneDeep(this.domain.dmData.keyword);
-        params.approvalStringMtsn = this.descriptionText;
+        copyProperties(this.domain.dmData().dmRecord, params);
+        params.dmDocumentToKeywordList = lodash.cloneDeep(this.domain.dmData().keyword);
+        params.approvalStringMtsn = this.descriptionText();
         params.approvalMtsnEdited = true;
         params.docReviewDate = params.docReviewDate ? dateToFrmtDate(params.docReviewDate) : null;
         this.dmApprovalsService.saveOrUpdateDmDocument(params).subscribe(data => {
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.domain.dmData.dmRecord = data.dmDocument;
-                const userId = this.changeAppr.userId || this.userData.loginId;
+                this.domain.dmData().dmRecord = data.dmDocument;
+                const userId = this.changeAppr().userId || this.userData.loginId;
                 this.markAsReject(userId);
             }
         });

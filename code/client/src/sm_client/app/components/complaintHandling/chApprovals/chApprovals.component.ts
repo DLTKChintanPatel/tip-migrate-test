@@ -66,6 +66,13 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
     stateParams: any;
     fromState: string;
     siState: string;
+    apprRejectReasons: any[];
+    apprRejectReason: any;
+    apprRejectComment: string;
+    apprRejectReasonConfirmed: boolean;
+    apprRejectCommentConfirmed: boolean;
+    reqApprRejectReason: boolean;
+    reqApprRejectComment: boolean;
     processClick = signal<boolean>(false);
     chApprovalsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     chApprovalsGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
@@ -920,12 +927,12 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         // Append rejection comment to approval comments display and save
         if (this.apprRejectComment) {
             // Ensure descriptionText is initialized (not undefined)
-            if (!this.descriptionText) {
-                this.descriptionText = this.apprRejectComment;
-            } else if (this.descriptionText.trim() === '') {
-                this.descriptionText = this.apprRejectComment;
+            if (!this.descriptionText()) {
+                this.descriptionText.set(this.apprRejectComment);
+            } else if (this.descriptionText().trim() === '') {
+                this.descriptionText.set(this.apprRejectComment);
             } else {
-                this.descriptionText = this.descriptionText + '<br>' + this.apprRejectComment;
+                this.descriptionText.set(this.descriptionText() + '<br>' + this.apprRejectComment);
             }
         }
         let coRecordParams = lodash.cloneDeep(this.chRecord);
@@ -933,7 +940,7 @@ export class ChApprovalsComponent extends ComplaintHandlingCommonController impl
         coRecordParams.chDateReq = coRecordParams.chDateReq ? dateToFrmtDate(coRecordParams.chDateReq) : null;
         let descriptionMemoReqDto: CHApprovalCommentsRequestDTO = {
             "chsn":                this.chRecord.chsn,
-            "approvalDescription": this.descriptionText,
+            "approvalDescription": this.descriptionText(),
             "approvalMtsn":        this.chRecord.approvalMtsn,
             "businessUnit":        this.userData.businessUnit,
             "chRecord":            coRecordParams

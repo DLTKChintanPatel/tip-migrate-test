@@ -227,12 +227,12 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <div class="modal-title text-center" attr.title="{{vari[0].APPROVAL_REJECTION}}">{{vari[0].APPROVAL_REJECTION}}</div>
+                <div class="modal-title text-center" attr.title="{{lang().APPROVAL_REJECTION}}">{{lang().APPROVAL_REJECTION}}</div>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <label attr.title="{{vari[0].APPROVAL_REJECTION_REASON}}">{{vari[0].APPROVAL_REJECTION_REASON}}</label><span *ngIf="chTypeObject?.chTypeExt?.reqApprRejectReason == 'P'" class="required">*</span>
+                        <label attr.title="{{lang().APPROVAL_REJECTION_REASON}}">{{lang().APPROVAL_REJECTION_REASON}}</label><span *ngIf="chTypeObject?.chTypeExt?.reqApprRejectReason == 'P'" class="required">*</span>
                         <select id="apprRejectReasonField" class="form-control" [(ngModel)]="apprRejectReason"
                         [ngClass]="{'required-field': reqApprRejectReason}">
                         <option *ngFor="let item of apprRejectReasons" [value]="item.apprRejectReason">{{item.apprRejectText}}</option>
@@ -241,7 +241,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</label><span *ngIf="chTypeObject?.chTypeExt?.reqApprRejectComment == 'P'" class="required">*</span>
+                        <label attr.title="{{lang().COMMENTS}}">{{lang().COMMENTS}}</label><span *ngIf="chTypeObject?.chTypeExt?.reqApprRejectComment == 'P'" class="required">*</span>
                         <dx-html-editor id='chApprovalsHTMLEditor3' #apprRejectCommentEditor
                             [(value)]="apprRejectComment"
                             [readOnly]="false"
@@ -251,8 +251,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='chApprovalsButton21' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="apprReject()">{{vari[0].OK}}</button>
-                <button id='chApprovalsButton22' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">{{vari[0].CANCEL}}</button>
+                <button id='chApprovalsButton21' type="button" class="btn btn-primary" attr.title="{{lang().OK }}" (click)="apprReject()">{{lang().OK}}</button>
+                <button id='chApprovalsButton22' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().CANCEL }}">{{lang().CANCEL}}</button>
             </div>
         </div>
     </div>

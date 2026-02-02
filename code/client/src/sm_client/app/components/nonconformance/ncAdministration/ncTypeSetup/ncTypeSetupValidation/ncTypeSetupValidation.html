@@ -138,26 +138,26 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-xs-8">
-                        <label attr.title="{{vari[0].REQ_APPR_REJECT_REASON}}">{{vari[0].REQ_APPR_REJECT_REASON}}</label>
+                        <label attr.title="{{lang().REQ_APPR_REJECT_REASON}}">{{lang().REQ_APPR_REJECT_REASON}}</label>
                     </div>
                     <div class="col-xs-4">
                         <select id='ncTypeSetupValidationDropdown8' class="form-control pull-right" [(ngModel)]="domain.ncType.reqApprRejectReason"
                         (ngModelChange)="domain.setEditedNcType('reqApprRejectReason', domain.ncType.reqApprRejectReason);" [disabled]="screenIsViewOnly"
                         style="min-width:53px; max-width:160px;"
-                        (focus)="helpModalListener(vari[0].REQ_APPR_REJECT_REASON, 'Required_Fields_GB', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:9')" >
+                        (focus)="helpModalListener(lang().REQ_APPR_REJECT_REASON, 'Required_Fields_GB', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:9')" >
                             <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
                         </select>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-xs-8">
-                        <label attr.title="{{vari[0].REQ_APPR_REJECT_COMMENT}}">{{vari[0].REQ_APPR_REJECT_COMMENT}}</label>
+                        <label attr.title="{{lang().REQ_APPR_REJECT_COMMENT}}">{{lang().REQ_APPR_REJECT_COMMENT}}</label>
                     </div>
                     <div class="col-xs-4">
                         <select id='ncTypeSetupValidationDropdown9' class="form-control pull-right" [(ngModel)]="domain.ncType.reqApprRejectComment"
                         (ngModelChange)="domain.setEditedNcType('reqApprRejectComment', domain.ncType.reqApprRejectComment);" [disabled]="screenIsViewOnly"
                         style="min-width:53px; max-width:160px;"
-                        (focus)="helpModalListener(vari[0].REQ_APPR_REJECT_COMMENT, 'Required_Fields_GB', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:10')" >
+                        (focus)="helpModalListener(lang().REQ_APPR_REJECT_COMMENT, 'Required_Fields_GB', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:10')" >
                             <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
                         </select>
                     </div>

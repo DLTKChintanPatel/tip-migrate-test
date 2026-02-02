@@ -96,6 +96,13 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	thisContext = this;  // ✨ Required for child components that need parent scope reference
     splittedWarningMsgs = signal<string[]>([]);
 	private isProcessing = signal<boolean>(false);
+    apprRejectReasons: any[];
+	apprRejectReason: any;
+	apprRejectComment: string;
+	apprRejectReasonConfirmed: boolean;
+	apprRejectCommentConfirmed: boolean;
+	reqApprRejectReason: boolean;
+	reqApprRejectComment: boolean;
 
 	// ✨ Computed signals for derived state (Query Pattern)
 	allApprovalsCompleted = computed(() => {
@@ -1538,7 +1545,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		this.ncApprovalsService.updateApprovalComment(descriptionMemoReqDto)
 			.subscribe(data => {
 				this.ncRecord = data.ncRecord;
-				this.domain.ncData.ncRecord = this.ncRecord;
+				this.domain.ncData().ncRecord = this.ncRecord;
 				this.yesMarkAsReject();
 			});
 	}
@@ -1548,13 +1555,13 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 			"ncsn":           this.ncRecord.ncsn,
 			"ncType":         this.ncType.typeCode,
 			"businessUnit":   this.userData.businessUnit,
-			"groupId":        this.selectedRowData.presp,
-			"ncWhoResp":      this.ApprUserName ? this.ApprUserName : this.userData.loginId,
+			"groupId":        this.selectedRowData().presp,
+			"ncWhoResp":      this.ApprUserName() ? this.ApprUserName() : this.userData.loginId,
 			"approvalStatus": "REJ",
-			"ncApprPk":       this.selectedRowData.ncApprPk,
-			"asmntOrder":     this.selectedRowData.asmntOrder,
-			"revision":       this.selectedRowData.revision,
-			"markNoNaAppr":   this.selectedRowData.markNoNaAppr,
+			"ncApprPk":       this.selectedRowData().ncApprPk,
+			"asmntOrder":     this.selectedRowData().asmntOrder,
+			"revision":       this.selectedRowData().revision,
+			"markNoNaAppr":   this.selectedRowData().markNoNaAppr,
 			"apprGroup":      "",
 			"apprRejectReason": this.apprRejectReason,
 			"apprRejectComment": this.apprRejectComment
@@ -1563,7 +1570,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 			.subscribe(data => {
 				if (data.message) {
 					if (data.message == "CHECK_APPROVAL_FORCE_APPROVAL") {
-						this.getApprovalData(this.selectedRowData.presp, "REJ");
+						this.getApprovalData(this.selectedRowData().presp, "REJ");
 					} else {
 						this.warningMessage = data.message;
 						this.showNcApprovalsWarning();
