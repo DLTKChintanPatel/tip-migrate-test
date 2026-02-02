@@ -40,4 +40,6 @@ export interface NcTypeExt {
     forceSalesOrderNum: string;
     forceSalesOrderLineNum: string;
     forceEndItemSn: string;
+    reqApprRejectReason?: string;
+    reqApprRejectComment?: string;
 }

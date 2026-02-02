@@ -22,6 +22,7 @@ export class DmTypeValidation extends DmTypeCommonController implements OnInit, 
     partNumTypes: string[];
     priorityRatingTypes: string[];
     codeTypes: string[];
+    nmpOptions: any[];
     screenIsViewOnly: boolean;
     constructor(domain: DmTypeDomain, public tipSharedService: TipSharedService, 
         private dmTypeValidationService: DmTypeValidationService,  dmTypeService: DmTypeService, router: Router) {
@@ -34,6 +35,11 @@ export class DmTypeValidation extends DmTypeCommonController implements OnInit, 
         this.priorityRatingTypes = [ 'O', 'D'
     ];
         this.codeTypes = [ 'O', 'L', 'V', 'N' ];
+        this.nmpOptions = [
+            { id: 'N', name: 'N - None' },
+            { id: 'M', name: 'M - Message' },
+            { id: 'P', name: 'P - Prevent' }
+        ];
         this.manageScreenAccess();
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.manageScreenAccess();

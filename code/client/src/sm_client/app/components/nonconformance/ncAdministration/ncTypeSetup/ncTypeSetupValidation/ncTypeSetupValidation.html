@@ -130,8 +130,34 @@
                     <div class="col-xs-4">
                         <select id='ncTypeSetupValidationDropdown7' class="form-control pull-right" [(ngModel)]="domain.ncType.mustEnterInvestigation"
                         (ngModelChange)="domain.setEditedNcType('mustEnterInvestigation', domain.ncType.mustEnterInvestigation);" [disabled]="screenIsViewOnly"
-                        style="min-width:53px; max-width:160px;" 
+                        style="min-width:53px; max-width:160px;"
                         (focus)="helpModalListener(lang().MUST_ENTER_INVESTIGATION, 'Required_Fields_GB', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:8')" >
+                            <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-xs-8">
+                        <label attr.title="{{lang().REQ_APPR_REJECT_REASON}}">{{lang().REQ_APPR_REJECT_REASON}}</label>
+                    </div>
+                    <div class="col-xs-4">
+                        <select id='ncTypeSetupValidationDropdown8' class="form-control pull-right" [(ngModel)]="domain.ncType.reqApprRejectReason"
+                        (ngModelChange)="domain.setEditedNcType('reqApprRejectReason', domain.ncType.reqApprRejectReason);" [disabled]="screenIsViewOnly"
+                        style="min-width:53px; max-width:160px;"
+                        (focus)="helpModalListener(lang().REQ_APPR_REJECT_REASON, 'Required_Fields_GB', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:9')" >
+                            <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-xs-8">
+                        <label attr.title="{{lang().REQ_APPR_REJECT_COMMENT}}">{{lang().REQ_APPR_REJECT_COMMENT}}</label>
+                    </div>
+                    <div class="col-xs-4">
+                        <select id='ncTypeSetupValidationDropdown9' class="form-control pull-right" [(ngModel)]="domain.ncType.reqApprRejectComment"
+                        (ngModelChange)="domain.setEditedNcType('reqApprRejectComment', domain.ncType.reqApprRejectComment);" [disabled]="screenIsViewOnly"
+                        style="min-width:53px; max-width:160px;"
+                        (focus)="helpModalListener(lang().REQ_APPR_REJECT_COMMENT, 'Required_Fields_GB', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:10')" >
                             <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
                         </select>
                     </div>
@@ -149,7 +175,7 @@
                         <select id='ncTypeSetupValidationDropdown8' class="form-control pull-right" [(ngModel)]="domain.ncType.validateOnSubassyAppliesTo"
                         (ngModelChange)="domain.setEditedNcType('validateOnSubassyAppliesTo', domain.ncType.validateOnSubassyAppliesTo);" [disabled]="screenIsViewOnly"
                         style="min-width:53px; max-width:160px;"
-                        (focus)="helpModalListener(lang().APPLIES_TO, 'Applies_to_Create_Disposition_or_Both', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:9')" >
+                        (focus)="helpModalListener(lang().APPLIES_TO, 'Applies_to_Create_Disposition_or_Both', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:11')" >
                             nmpOptions<option *ngFor="let x of cdbOptions" [value]="x.id">{{x.name}}</option>
                         </select>
                         <label attr.title="{{lang().CREATE_DISPOSITION_BOTH}}">{{lang().CREATE_DISPOSITION_BOTH}}</label>
@@ -161,7 +187,7 @@
                     </div>
                     <div class="col-xs-5 col-md-5">
                         <select id='ncTypeSetupValidationDropdown9' class="form-control pull-right" [(ngModel)]="domain.ncType.dispPnValidate" [disabled]="true" style="min-width:53px; max-width:160px;"
-                        (focus)="helpModalListener(lang().PART_NUMBER, 'Validation', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:10')" >
+                        (focus)="helpModalListener(lang().PART_NUMBER, 'Validation', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:12')" >
                             <option *ngFor="let x of validationTypes" [value]="x.id">{{x.name}}</option>
                         </select>
                     </div>
@@ -172,7 +198,7 @@
                     </div>
                     <div class="col-xs-5 col-md-5">
                         <select id='ncTypeSetupValidationDropdown10' class="form-control pull-right" [(ngModel)]="domain.ncType.dispSnValidate" [disabled]="true" style="min-width:53px; max-width:160px;"
-                        (focus)="helpModalListener(lang().SERIAL_NUMBER, 'Validation', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:11')" >
+                        (focus)="helpModalListener(lang().SERIAL_NUMBER, 'Validation', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:13')" >
                             <option *ngFor="let x of validationTypes" [value]="x.id">{{x.name}}</option>
                         </select>
                     </div>
@@ -183,7 +209,7 @@
                     </div>
                     <div class="col-xs-5 col-md-5">
                         <select id='ncTypeSetupValidationDropdown11' class="form-control pull-right" [(ngModel)]="domain.ncType.dispRefDesigValidate" [disabled]="true" style="min-width:53px; max-width:160px;"
-                        (focus)="helpModalListener(lang().REFERENCE_DESIGNATOR, 'Validation', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:12')" >
+                        (focus)="helpModalListener(lang().REFERENCE_DESIGNATOR, 'Validation', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:14')" >
                             <option *ngFor="let x of validationTypes" [value]="x.id">{{x.name}}</option>
                         </select>
                     </div>
