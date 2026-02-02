@@ -113,7 +113,7 @@
             @if (sfePwadmin?.allowViewWorkOrderNotes == 'T') {
                 <div class="col-sm-6">
                     <label >{{lang().W_O_NOTES}}:</label>
-                    <textarea class="form-control form-control-static" resize="none" rows="4" readonly [value]="woNotes" (focus)="helpModalListener(lang().W_O_NOTES, 'Notes', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:4')"></textarea>
+                    <textarea class="form-control form-control-static" resize="none" rows="4" readonly [value]="woNotes()" (focus)="helpModalListener(lang().W_O_NOTES, 'Notes', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:4')"></textarea>
                     <tip-attachment-bar #workOrderAttachment
                         class="dropdown"
                         [lang]="lang()"
@@ -127,7 +127,8 @@
                 <label >{{lang().MANUFACTURING_PLAN_COMMENTS}}:</label>
                 <dx-html-editor id='mfgPlanCommentsId' #mfgPlanCommentsContainer
                     class="sfe-comments-editor"
-                    [(value)]="mfgPlanComments"
+                    [value]="mfgPlanComments()"
+                    (valueChange)="mfgPlanComments.set($event)"
                     [readOnly]="true"
                 ></dx-html-editor>
                 <tip-attachment-bar #mfgPlanCommentsAttachment
@@ -142,7 +143,8 @@
                 <label >{{lang().MANUFACTURING_PLAN_REVISION_CHANGE_COMMENTS}}:</label>
                 <dx-html-editor id='mfgChangeCommentsId' #mfgChangeCommentsContainer
                     class="sfe-comments-editor"
-                    [(value)]="mfgChangeComments"
+                    [value]="mfgChangeComments()"
+                    (valueChange)="mfgChangeComments.set($event)"
                     [readOnly]="true"
                 ></dx-html-editor>
                 <tip-attachment-bar #mfgChangeCommentsAttachment
@@ -155,7 +157,8 @@
                 <label >{{lang().WORK_ORDER_CHANGE_EVENT_COMMENTS}}:</label>
                 <dx-html-editor id='woChangeCommentsId' #woChangeCommentsContainer
                     class="sfe-comments-editor"
-                    [(value)]="woChangeComments"
+                    [value]="woChangeComments()"
+                    (valueChange)="woChangeComments.set($event)"
                     [readOnly]="true"
                 ></dx-html-editor>
                 <tip-attachment-bar #woChangeCommentsAttachment
@@ -208,7 +211,7 @@
                         <span class="blue-text">{{alternate()}}</span>
                     </p>
                     <p class="col-sm-4">{{lang().WORK_ORDER_STATUS}}:
-                        <span class="blue-text">{{workOrderStatus}}</span>
+                        <span class="blue-text">{{workOrderStatus()}}</span>
                     </p>
                 </div>
                 <div class="row">
@@ -434,7 +437,7 @@
                         <h5 class="modal-title">{{lang().OVER_CONSUMPTION_AUTHORIZATION_REQUIRED}}</h5>
                     }
                     @if (overConsumptionAuthorizationFromTransactionModal() && showDetailsForQty()) {
-                        <div><span>{{overConsumptionWarningDetail}}</span></div>
+                        <div><span>{{overConsumptionWarningDetail()}}</span></div>
                     }
                 </div>
                 <div class="modal-body">
@@ -1166,25 +1169,25 @@
                             </div>
                             <div class="col-md-4 col-sm-4" style="margin-top: 20px;">
                                 <div class="pull-right">
-                                    <button id='shopFloorExecutionButton66' class="btn btn-primary" attr.title="{{actionItemLockStatusMessage}}" [hidden]="!actionItemlockedByOther && actionItemLockedNum() == 0" [disabled]="isNullOrEmpty(selectedActionItem)"><i class="fa fa-lock fa-lg"></i></button>
-                                    <button id='shopFloorExecutionButton67' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}" [hidden]="actionItemLockedNum() != 0 || actionItemlockedByOther" [disabled]="isNullOrEmpty(selectedActionItem)"><i class="fa fa-unlock fa-lg"></i></button>
+                                    <button id='shopFloorExecutionButton66' class="btn btn-primary" attr.title="{{actionItemLockStatusMessage()}}" [hidden]="!actionItemlockedByOther() && actionItemLockedNum() == 0" [disabled]="isNullOrEmpty(selectedActionItem)"><i class="fa fa-lock fa-lg"></i></button>
+                                    <button id='shopFloorExecutionButton67' class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}" [hidden]="actionItemLockedNum() != 0 || actionItemlockedByOther()" [disabled]="isNullOrEmpty(selectedActionItem)"><i class="fa fa-unlock fa-lg"></i></button>
                                     <button id='shopFloorExecutionButton68' class="btn" title="Beginning" [disabled]="!allowPrevActionItem()" (click)="firstActionItem()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                                     <button id='shopFloorExecutionButton69' class="btn" title="Back"      [disabled]="!allowPrevActionItem()" (click)="prevActionItem()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                                     <button id='shopFloorExecutionButton70' class="btn" title="Forward"   [disabled]="!allowNextActionitem()" (click)="nextActionItem()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                                     <button id='shopFloorExecutionButton71' class="btn" title="End"       [disabled]="!allowNextActionitem()" (click)="lastActionItem()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                                     <button id='shopFloorExecutionButton72' class="btn" title="New"       [disabled]="!canCreateActionItem()" (click)="createActionItem()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                                    <button id='shopFloorExecutionButton73' class="btn" title="Delete"    [disabled]="!canEditActionItem() || recordEditedActionItem" (click)="deleteActionItem()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                                    <button id='shopFloorExecutionButton74' class="btn" title="Save"      [disabled]="!recordEditedActionItem" (click)="saveActionItem()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                                    <button id='shopFloorExecutionButton75' class="btn" title="Cancel"    [disabled]="!recordEditedActionItem || !recordEditedActionItem" (click)="cancelActionItemChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                                    <button id='shopFloorExecutionButton76' class="btn" title="History"   [disabled]="!selectedActionItem || recordEditedActionItem" (click)="showActionItemAuditTrail()" ><i class="fa fa-history"></i></button>
+                                    <button id='shopFloorExecutionButton73' class="btn" title="Delete"    [disabled]="!canEditActionItem() || recordEditedActionItem()" (click)="deleteActionItem()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                                    <button id='shopFloorExecutionButton74' class="btn" title="Save"      [disabled]="!recordEditedActionItem()" (click)="saveActionItem()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                    <button id='shopFloorExecutionButton75' class="btn" title="Cancel"    [disabled]="!recordEditedActionItem()" (click)="cancelActionItemChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                                    <button id='shopFloorExecutionButton76' class="btn" title="History"   [disabled]="!selectedActionItem || recordEditedActionItem()" (click)="showActionItemAuditTrail()" ><i class="fa fa-history"></i></button>
                                 </div>
                             </div>
                             <div class="col-md-8 col-sm-8 pull-right" style="padding-right: 5px; padding-top: 10px;">
                                 <div class="pull-right">
-                                    <button id='shopFloorExecutionButton77' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditActionItem() || recordEditedActionItem" (click)="openPersonApprovalGroupModal()">{{lang().REASSIGN}}</button>
-                                    <button id='shopFloorExecutionButton78' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditActionItem() || recordEditedActionItem" (click)="reassignActionItem(selectedActionItem?.author)">{{lang().REASSIGN_TO_AUTHOR}}</button>
-                                    <button id='shopFloorExecutionButton79' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditActionItem() || recordEditedActionItem || !allowResolveActionItem" (click)="markActionItemResolved()">{{lang().MARK_AS_RESOLVED}}</button>
-                                    <button id='shopFloorExecutionButton80' class="btn btn-md btn-sm btn-primary" [disabled]="recordEditedActionItem" (click)="okShopDataCollection()">{{lang().OK}}</button>
+                                    <button id='shopFloorExecutionButton77' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditActionItem() || recordEditedActionItem()" (click)="openPersonApprovalGroupModal()">{{lang().REASSIGN}}</button>
+                                    <button id='shopFloorExecutionButton78' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditActionItem() || recordEditedActionItem()" (click)="reassignActionItem(selectedActionItem?.author)">{{lang().REASSIGN_TO_AUTHOR}}</button>
+                                    <button id='shopFloorExecutionButton79' class="btn btn-md btn-sm btn-primary" [disabled]="!canEditActionItem() || recordEditedActionItem() || !allowResolveActionItem" (click)="markActionItemResolved()">{{lang().MARK_AS_RESOLVED}}</button>
+                                    <button id='shopFloorExecutionButton80' class="btn btn-md btn-sm btn-primary" [disabled]="recordEditedActionItem()" (click)="okShopDataCollection()">{{lang().OK}}</button>
                                 </div>
                             </div>
                         </div>
@@ -1205,7 +1208,7 @@
                                 <div class="pull-right" style="padding-right: 15px;">
                                     <label style="margin-left: 8px;">{{lang().CURRENT_STEP_ORDER_ONLY}}</label>
                                     <label class="switch">
-                                        <input id='shopFloorExecution22' type="checkbox" (click)="toggleShowCurrentOperationActionItems()" [checked]="showCurrentOperationActionItemsToggle" />
+                                        <input id='shopFloorExecution22' type="checkbox" (click)="toggleShowCurrentOperationActionItems()" [checked]="showCurrentOperationActionItemsToggle()" />
                                         <span class="slider round"></span>
                                     </label>
                                 </div>
@@ -1276,7 +1279,7 @@
                                         <div class="col-md-4">
                                             <div class="equal-margin">
                                                 <label>{{lang().STEP_SUB_STEP_ORDER}}</label>
-                                                <input id='shopFloorExecution28' type="text" class="form-control input-sm" [value]="stepAndSubStep" readonly/>
+                                                <input id='shopFloorExecution28' type="text" class="form-control input-sm" [value]="stepAndSubStep()" readonly/>
                                             </div>
                                         </div>
                                         <div class="col-md-4">
@@ -1321,7 +1324,8 @@
                                             <label>{{lang().ACTION_ITEM}}</label>
                                             <dx-html-editor id='shopFloorExecutionHTMLEditor2' #actionItemHtmlEditor
                                                 class="form-control"
-                                                [(value)]="actionItemText"
+                                                [value]="actionItemText()"
+                                                (valueChange)="actionItemText.set($event)"
                                                 [readOnly]="!canEditActionItem()"
                                             ></dx-html-editor>
                                         </div>
@@ -1342,7 +1346,8 @@
                                             <label>{{lang().RESOLUTION}}</label>
                                             <dx-html-editor id='shopFloorExecutionHTMLEditor3' #resolutionTextHtmlEditor
                                                 class="form-control"
-                                                [(value)]="resolutionText"
+                                                [value]="resolutionText()"
+                                                (valueChange)="resolutionText.set($event)"
                                                 [readOnly]="!canEditActionItem()"
                                             ></dx-html-editor>
                                         </div>
@@ -1421,7 +1426,8 @@
                             <label>{{lang().ACTION_ITEM}}</label>
                             <dx-html-editor id='shopFloorExecutionHTMLEditor4' #actionItemHistTextHtmlEditor
                                 class="form-control"
-                                [(value)]="actionItemHistText"
+                                [value]="actionItemHistText()"
+                                (valueChange)="actionItemHistText.set($event)"
                                 [readOnly]="true"
                                 [disabled]="true"
                             ></dx-html-editor>
@@ -1441,7 +1447,8 @@
                             <label>{{lang().RESOLUTION}}</label>
                             <dx-html-editor id='shopFloorExecutionHTMLEditor5' #resolutionHistTextHtmlEditor
                                 class="form-control"
-                                [(value)]="resolutionHistText"
+                                [value]="resolutionHistText()"
+                                (valueChange)="resolutionHistText.set($event)"
                                 [readOnly]="true"
                                 [disabled]="true"
                             ></dx-html-editor>
@@ -1656,7 +1663,7 @@
         <div class="modal-dialog" style="width:50%;" role="document">
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;">
-                    {{customeDataWarningMessage}}
+                    {{customeDataWarningMessage()}}
                 </div>
                 <div class="modal-footer">
                     <button id='shopFloorExecutionButton97' type="button" class="btn btn-primary" (click)="customedataModalContinue()">{{lang().YES}}</button>
@@ -1948,7 +1955,7 @@
                                 <label class="wrap-lablel" style="width:80px;" attr.title="{{lang().WITNESS_COMMENTS}}" >{{lang().WITNESS_COMMENTS}}</label>
                                     <label [hidden]="true" (click)="openZoomMemoFindForm(witnessHistCommentsTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                                 </span><span class="required">*</span>
-                                <textarea class="form-control form-control-static" rows="3" [value]="witnessHistComments" [disabled]="true"></textarea>
+                                <textarea class="form-control form-control-static" rows="3" [value]="witnessHistComments()" [disabled]="true"></textarea>
                                 <tip-attachment-bar #witnessHistAttachment
                                     class="dropup"
                                     [lang]="lang()"
@@ -2205,20 +2212,20 @@
                         }
                         <br/>
                         <label style="margin-right: 8px;" class="switch">
-                            <input id="printRelatedAttachments" type="checkbox" [(ngModel)]="printRelatedAttachments"  attr.title="{{lang().PRINT_RELATED_ATTACHMENTS}}"/>
+                            <input id="printRelatedAttachments" type="checkbox" [ngModel]="printRelatedAttachments()" (ngModelChange)="printRelatedAttachments.set($event)"  attr.title="{{lang().PRINT_RELATED_ATTACHMENTS}}"/>
                             <span class="slider round"></span>
                         </label>
                         <label attr.title="{{lang().PRINT_RELATED_ATTACHMENTS}}">{{lang().PRINT_RELATED_ATTACHMENTS}}</label>
                         <br/>
                         <label style="margin-right: 8px;" class="switch">
-                            <input id="printRelatedAttachmentsAndLinkedDm" type="checkbox" [(ngModel)]="printRelatedAttachmentsAndLinkedDm" attr.title="{{lang().PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM}}"/>
+                            <input id="printRelatedAttachmentsAndLinkedDm" type="checkbox" [ngModel]="printRelatedAttachmentsAndLinkedDm()" (ngModelChange)="printRelatedAttachmentsAndLinkedDm.set($event)" attr.title="{{lang().PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM}}"/>
                             <span class="slider round"></span>
                         </label>
                         <label attr.title="{{lang().PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM}}">{{lang().PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM}}</label>
                     </div>
                     <div class="pull-right">
                         <label>
-                            <dx-check-box id='shopFloorExecutionCheckbox1' [(value)]="printOneReportForEachSerial" text="{{lang().PRINT_ONE_REPORT_FOR_EACH_SERIAL}}" class="dx-check-box-font-fix">
+                            <dx-check-box id='shopFloorExecutionCheckbox1' [value]="printOneReportForEachSerial()" (valueChange)="printOneReportForEachSerial.set($event)" text="{{lang().PRINT_ONE_REPORT_FOR_EACH_SERIAL}}" class="dx-check-box-font-fix">
                             </dx-check-box>
                         </label>
                         <button id='shopFloorExecutionButton136' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (mousedown)="cancelTravelerReport()">{{lang().CANCEL}}</button>
@@ -2415,7 +2422,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;">
-                    {{defaultOperationWarningMessage}}
+                    {{defaultOperationWarningMessage()}}
                 </div>
                 <div class="modal-footer">
                     <button id='shopFloorExecutionButton143' type="button" class="btn btn-default"  attr.title="{{lang().YES}}" (click)="useDefaultOpCode(true)"><div class="fixed-length" style="width: 55px;">{{ lang().YES}}</div></button>
@@ -2445,7 +2452,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;">
-                    {{validationWarningMessage}}
+                    {{validationWarningMessage()}}
                 </div>
                 <div class="modal-footer">
                     <button id='shopFloorExecutionButton147' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warningResponse()">{{lang().OK}}</button>
@@ -2457,7 +2464,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;">
-                    {{validationWarningMessage}}
+                    {{validationWarningMessage()}}
                 </div>
                 <div class="modal-footer">
                     <button id='shopFloorExecutionButton148' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="modalResponseYes()">{{lang().YES}}</button>
@@ -2480,7 +2487,7 @@
                             <label>{{lang().UPPER_LEVEL_PART_REVISION}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input id='shopFloorExecution51' type="text" class="form-control" [(ngModel)]="configurationPartRev" name="none" autocomplete="off">
+                            <input id='shopFloorExecution51' type="text" class="form-control" [ngModel]="configurationPartRev()" (ngModelChange)="configurationPartRev.set($event)" name="none" autocomplete="off">
                         </div>
                     </div>
                     <br/>
@@ -2516,7 +2523,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;">
-                    {{partRevWarningMessage}}
+                    {{partRevWarningMessage()}}
                 </div>
                 <div class="modal-footer">
                     <button id='shopFloorExecutionButton152' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="noTcBomModalResponseYes()">{{lang().YES}}</button>
@@ -2531,7 +2538,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;">
-                    {{partRevWarningMessage}}
+                    {{partRevWarningMessage()}}
                 </div>
                 <div class="modal-footer">
                     <button id='shopFloorExecutionButton154' type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="singleTcBomModalResponseYes()">{{lang().YES}}</button>
@@ -2796,7 +2803,7 @@
                                     <label>{{lang().WORKING_QUANTITY}}</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id="workingQty" type="number" validate-number min="0" step="any" class="form-control no-spin" [disabled]="isSerialized" (blur)="validateWorkingQty()" name="none" [ngModel]="workingQty()" (ngModelChange)="workingQty.set($event)" />
+                                    <input id="workingQty" type="number" validate-number min="0" step="any" class="form-control no-spin" [disabled]="isSerialized()" (blur)="validateWorkingQty()" name="none" [ngModel]="workingQty()" (ngModelChange)="workingQty.set($event)" />
                                 </div>
                             </div>
                             <div class="row" style="margin-top:5px;">
@@ -2838,7 +2845,7 @@
                                     <label>{{lang().TOTAL_QTY_TO_ALLOCATE}}</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id="transactMaterialModalTransactionQuantity" type="number" [disabled]="disableToalQtyToAllocate"
+                                    <input id="transactMaterialModalTransactionQuantity" type="number" [disabled]="disableToalQtyToAllocate()"
                                     class="form-control no-spin" name="none" [(ngModel)]="transactMaterialModalTransactionQuantity" autocomplete="off"
                                     (ngModelChange)="updateTransactMaterialModalTransactionQuantity($event)"/>
                                 </div>
@@ -2922,7 +2929,7 @@
                         </div>
                         <div class="col-md-8">
                             <input id="selectedInventoryItemNumber" type="text" class="form-control" maxlength="60"
-                            name="none" [(ngModel)]="selectedInventoryItemNumber" (blur)="checkAndPrepInventoryItemDataOnBlur()"
+                            name="none" [ngModel]="selectedInventoryItemNumber()" (ngModelChange)="selectedInventoryItemNumber.set($event)" (blur)="checkAndPrepInventoryItemDataOnBlur()"
                             (keydown)="inventoryItemNumberBarcodEvent($event)" capitalize="true" autocomplete="off"
                             [ngClass]="{'required-field': userData.businessUnitObj.materialTransaction == 'T' && userData.businessUnitObj.gBusinessUnitExt && userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P'}">
                         </div>
@@ -3015,7 +3022,7 @@
 
                     <div class="row">
                         <div class="col-md-12">
-                            <input id="selectedTransactMaterialLotCode" type="text" class="form-control" maxlength="50" name="none" [(ngModel)]="selectedLotCode" capitalize="true" autocomplete="off" [ngClass]="{'required-field': userData.businessUnitObj.materialTransaction == 'T' && userData.businessUnitObj.gBusinessUnitExt &&  userData.businessUnitObj.gBusinessUnitExt &&  userData.businessUnitObj.gBusinessUnitExt && userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P'}">
+                            <input id="selectedTransactMaterialLotCode" type="text" class="form-control" maxlength="50" name="none" [ngModel]="selectedLotCode()" (ngModelChange)="selectedLotCode.set($event)" capitalize="true" autocomplete="off" [ngClass]="{'required-field': userData.businessUnitObj.materialTransaction == 'T' && userData.businessUnitObj.gBusinessUnitExt &&  userData.businessUnitObj.gBusinessUnitExt &&  userData.businessUnitObj.gBusinessUnitExt && userData.businessUnitObj.gBusinessUnitExt.hostMatConsumption == 'P'}">
                         </div>
                     </div>
                 </div>
@@ -3060,7 +3067,7 @@
 
                     <div class="row">
                         <div class="col-md-12">
-                            <input id="selectedTransactMaterialSerialLotCode" type="text" class="form-control" maxlength="50" name="none" [(ngModel)]="selectedLotCode" [disabled]="selectedLotCodeDisabled()" capitalize="true" autocomplete="off">
+                            <input id="selectedTransactMaterialSerialLotCode" type="text" class="form-control" maxlength="50" name="none" [ngModel]="selectedLotCode()" (ngModelChange)="selectedLotCode.set($event)" [disabled]="selectedLotCodeDisabled()" capitalize="true" autocomplete="off">
                         </div>
                     </div>
                 </div>
@@ -3447,7 +3454,7 @@
                                 @if (userData.businessUnitObj.materialTransaction != 'T') {
                                     <div class="col-md-6">
                                         <label> {{lang().TRACEABLE_ITEM}}
-                                            <select id='shopFloorExecutionDropdown5' name="none" [(ngModel)]="traceableItemSelected" class="form-control"  [disabled]="domain.sfeViewOnly()" [hidden]="!hideTraceableItemAndValue()">
+                                            <select id='shopFloorExecutionDropdown5' name="none" [ngModel]="traceableItemSelected()" (ngModelChange)="traceableItemSelected.set($event)" class="form-control"  [disabled]="domain.sfeViewOnly()" [hidden]="!hideTraceableItemAndValue()">
                                                     @for (option of traceableItemOptions; track option.value) {
                                                         <option [value]="option.value">
                                                             {{ option.label }}
@@ -3472,22 +3479,22 @@
                         <div class="col-md-5 text-center">
                             <label attr.title="{{lang().TRACEABLE_NON_BULK_ITEMS_ONLY}}">{{lang().TRACEABLE_NON_BULK_ITEMS_ONLY}}</label>
                             <label style="margin-right: 8px;" class="switch">
-                                <input id="showCurrentOp" id="tiOnly" type="checkbox" [(ngModel)]="tiOnly" (ngModelChange)="filterChange()" name="none" attr.title="{{lang().TRACEABLE_NON_BULK_ITEMS_ONLY}}" (focus)="helpModalListener(lang().TRACEABLE_NON_BULK_ITEMS_ONLY, 'Traceable_Items_Only', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:42')"/>
+                                <input id="showCurrentOp" id="tiOnly" type="checkbox" [ngModel]="tiOnly()" (ngModelChange)="tiOnly.set($event); filterChange()" name="none" attr.title="{{lang().TRACEABLE_NON_BULK_ITEMS_ONLY}}" (focus)="helpModalListener(lang().TRACEABLE_NON_BULK_ITEMS_ONLY, 'Traceable_Items_Only', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:42')"/>
                                 <span class="slider round"></span>
                             </label>
                             <label>{{lang().TCM_ITEMS_ONLY}}</label>
                             <label class="switch">
-                                <input id="showCurrentOp" type="checkbox" (click)="toggleShowTcmItemsOnly()" [checked]="showTcmItemsOnly" />
+                                <input id="showCurrentOp" type="checkbox" (click)="toggleShowTcmItemsOnly()" [checked]="showTcmItemsOnly()" />
                                 <span class="slider round"></span>
                             </label>
                             <label style="margin-left: 8px;">{{lang().OPEN_QUANTITY_ONLY}}</label>
                             <label class="switch">
-                                <input id="showCurrentOp" type="checkbox" (click)="toggleOpenQuantityOnly()" [checked]="showOpenQuantityOnly" />
+                                <input id="showCurrentOp" type="checkbox" (click)="toggleOpenQuantityOnly()" [checked]="showOpenQuantityOnly()" />
                                 <span class="slider round"></span>
                             </label>
                             <label style="margin-left: 8px;">{{lang().CURRENT_STEP_ORDER_ONLY}}</label>
-                            <label class="switch">
-                                <input id="showCurrentOp" type="checkbox" (click)="toggleShowCurrentOperation()" [checked]="showCurrentOperationSelected" />
+            <label class="switch">
+                                <input id="showCurrentOp" type="checkbox" (click)="toggleShowCurrentOperation()" [checked]="showCurrentOperationSelected()" />
                                 <span class="slider round"></span>
                             </label>
                         </div>
@@ -3554,7 +3561,7 @@
                                     <label class="wrap-lablel" style="width:95px" >{{lang().LOWER_LEVEL_COMMENTS}}</label>
                                     <label (click)="openZoomMemoFindForm(lowerLevelCommentsTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                                 </span>
-                                <textarea id="lowerLevelComments" class="form-control" rows="4" name="none" [(ngModel)]="lowerLevelComments" (ngModelChange)="updateLowerLevelCommentsText()" [readOnly]="configurationComplete || recordIsViewOnly()" (focus)="helpModalListener(lang().LOWER_LEVEL_COMMENTS, 'Comments_Global', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:43')"></textarea>
+                                <textarea id="lowerLevelComments" class="form-control" rows="4" name="none" [ngModel]="lowerLevelComments()" (ngModelChange)="lowerLevelComments.set($event); updateLowerLevelCommentsText()" [readOnly]="configurationComplete() || recordIsViewOnly()" (focus)="helpModalListener(lang().LOWER_LEVEL_COMMENTS, 'Comments_Global', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:43')"></textarea>
                                 <tip-attachment-bar #lowerLevelAttachment
                                     class="dropdown"
                                     [lang]="lang()"
@@ -3931,7 +3938,7 @@
                 <div class="modal-body">
                     <div class="row margin-btn-rows">
                         <div class="slimAttachmentBar col-md-12 col-sm-12">
-                            <textarea  class="form-control" rows="15" name="groupNoteText" [(ngModel)]="groupNoteText" (ngModelChange)="groupTextModified()" [disabled]="!domain.allowGroupManagementOperation()"></textarea>
+                            <textarea  class="form-control" rows="15" name="groupNoteText" [ngModel]="groupNoteText()" (ngModelChange)="groupNoteText.set($event); groupTextModified()" [disabled]="!domain.allowGroupManagementOperation()"></textarea>
                             <tip-attachment-bar #groupNoteAttachment
                                 [lang]="lang()"
                                 [(settings)]="groupNoteAttachSettings"
