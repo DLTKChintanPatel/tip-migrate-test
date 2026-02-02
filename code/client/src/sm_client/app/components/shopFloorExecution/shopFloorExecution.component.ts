@@ -4066,10 +4066,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             groupManagementInfo.revision = groupManagementInfo.revision + 1;
             groupManagementInfo.batchNumber = this.domain.currentSelectedBatch().batchNumber;
             if (this.domain.showGroupOperationList) {
-                let affectedRow = this.domain.infoWORoute.gridData.find(record => record.workOrder == groupManagementInfo.workOrder && record.operationCode == groupManagementInfo.operationCode && record.stepOrder == groupManagementInfo.stepOrder && record.stepOrderSub == groupManagementInfo.stepOrderSub);
-                if (affectedRow) {
-                    affectedRow.availableQuantity -= groupManagementInfo.groupQuantity;
-                }
+                this.domain.infoWORoute.update(info => {
+                    const affectedRow = info.gridData.find(record => record.workOrder == groupManagementInfo.workOrder && record.operationCode == groupManagementInfo.operationCode && record.stepOrder == groupManagementInfo.stepOrder && record.stepOrderSub == groupManagementInfo.stepOrderSub);
+                    if (affectedRow) {
+                        affectedRow.availableQuantity -= groupManagementInfo.groupQuantity;
+                    }
+                    return info;
+                });
             }
         }
         this.startOperationIfNotStarted(groupManagementInfo).then(() => {
@@ -8843,15 +8846,18 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                             if (data.sfeWorkOrderGroupList && data.sfeWorkOrderGroupList.length > 0) {
                                 let workOrderGroups = data.sfeWorkOrderGroupList;
                                 if (this.domain.showGroupOperationList) {
-                                    workOrderGroups.forEach(workOrderGroup => {
-                                        let groupManagementInfo = this.domain.groupManagementWoGridData.find(record => record.minStepSn == workOrderGroup.snsn);
-                                        if (groupManagementInfo) {
-                                            let affectedRow = this.domain.infoWORoute.gridData.find(record => record.workOrder == groupManagementInfo.workOrder && record.operationCode == groupManagementInfo.operationCode && record.stepOrder == groupManagementInfo.stepOrder && record.stepOrderSub == groupManagementInfo.stepOrderSub);
-                                            if (affectedRow) {
-                                                affectedRow.availableQuantity -= workOrderGroup.groupQuantity;
-                                                affectedRow.associatedToGroup = true;
+                                    this.domain.infoWORoute.update(info => {
+                                        workOrderGroups.forEach(workOrderGroup => {
+                                            let groupManagementInfo = this.domain.groupManagementWoGridData.find(record => record.minStepSn == workOrderGroup.snsn);
+                                            if (groupManagementInfo) {
+                                                let affectedRow = info.gridData.find(record => record.workOrder == groupManagementInfo.workOrder && record.operationCode == groupManagementInfo.operationCode && record.stepOrder == groupManagementInfo.stepOrder && record.stepOrderSub == groupManagementInfo.stepOrderSub);
+                                                if (affectedRow) {
+                                                    affectedRow.availableQuantity -= workOrderGroup.groupQuantity;
+                                                    affectedRow.associatedToGroup = true;
+                                                }
                                             }
-                                        }
+                                        });
+                                        return info;
                                     });
                                 }
                             }
