@@ -437,7 +437,12 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				if (data.message) {
 					this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
 				} else {
-					this.caApprovalsGridData = data.approvalsResponseDTO;
+					// FIX for Bug 2577201: Server now returns only current revision approvals
+					// Added defensive client-side filter as safeguard
+					let currentRevision = this.caRecord.caRev;
+					this.caApprovalsGridData = data.approvalsResponseDTO.filter(
+						approval => approval.revision === currentRevision
+					);
 					this.domain.setProcessEnabled(this.caRecord.caStatus == "WA" && this.checkAllApproved());
 					let dataGrid = this.caApprovalsGrid.getGridInstance();
 					this.refreshMapSource();

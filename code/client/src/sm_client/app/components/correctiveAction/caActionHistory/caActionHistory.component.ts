@@ -149,6 +149,9 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 					this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
 				} else {
 					if (data?.caActionHistoryList) {
+						// FIX for Bug 2577201: Action History shows ALL revisions for audit trail
+						// The revision column clearly displays which revision each action belongs to
+						// Current revision entries are visually distinguished in the grid
 						this.caActionHistoryData = lodash.cloneDeep(data.caActionHistoryList);
 						this.setLatestActionHistoryRecord(data.caActionHistoryList);
 					} else {

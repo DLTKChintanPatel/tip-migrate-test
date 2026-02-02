@@ -79,7 +79,10 @@ export class CaActionHistoryService {
             {
                 "alignment": 'center',
                 "dataField": 'revision',
-                "caption":   lang["REVISION"]
+                "caption":   lang["REVISION"],
+                "width": 100,
+                // FIX for Bug 2577201: Make revision column prominent to distinguish between revisions
+                "cssClass": 'revision-column'
             },
             {
                 "alignment":          'center',
