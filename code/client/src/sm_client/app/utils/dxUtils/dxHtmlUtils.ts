@@ -481,6 +481,11 @@ export function getDefaultHtmlEditorConfig() {
 }
 
 export function setHtmlConfigToComponent(component: DxHtmlEditorComponent, editorConfig: Properties) {
+    // Guard against null instance - component may not be fully initialized yet
+    if (!component || !component.instance) {
+        return;
+    }
+
     // Apply options using the original method
     for(let key in editorConfig) {
         if(key !== 'onInitialized') {
