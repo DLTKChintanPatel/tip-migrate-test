@@ -1551,16 +1551,18 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                     (this.sfeDomain?.currentOperationInfo?.woOperationStepRecord?.operationCode ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode : null),
                 };
                 
-                this.angularDataService.getClockedInForWOStep(params).subscribe( data => {
-                    // TODO: Fix hlog usage - $log.info("getClockedInForWOStep result: ", data);
-                    if ( data.message) {
-                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        let val = {
-                            "userId":  null,
-                            "message": getVariMessage(this.lang(), data.message)
-                        };
-                        this.resolveFunc(val);
-                    } else {
+                this.angularDataService.getClockedInForWOStep(params).subscribe({
+                    next: (data) => {
+                        // TODO: Fix hlog usage - $log.info("getClockedInForWOStep result: ", data);
+                        if (data.message || data.messageType === 'ERROR') {
+                            let errorMessage = data.message || 'An error occurred while fetching clock data. Please try again.';
+                            this.messageDialogBoxService.show(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            let val = {
+                                "userId":  null,
+                                "message": data.message ? getVariMessage(this.lang(), data.message) : errorMessage
+                            };
+                            this.resolveFunc(val);
+                        } else {
                         if (this.fromGroupManagement) {
                             if (this.checkAllStepsAreClockdIn(params, data.sfeClockData)) {
                                 this.setDataToClockGridAndOpenMultiClockModal(data.sfeClockData);
@@ -1582,6 +1584,19 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                             }
                         } else {
                             this.setDataToClockGridAndOpenMultiClockModal(data.sfeClockData);
+                        }
+                    }
+                    },
+                    error: (error) => {
+                        console.error('=== ERROR in getClockedInForWOStep ===', error);
+                        this.messageDialogBoxService.show(error?.message || 'An error occurred while fetching clock data', this.enums.MESSAGE_DIALOG_BOX.OK);
+                        let val = {
+                            "userId":    null,
+                            "message":   error?.message || 'An error occurred',
+                            "clockedOn": false
+                        };
+                        if (this.resolveFunc) {
+                            this.resolveFunc(val);
                         }
                     }
                 });
