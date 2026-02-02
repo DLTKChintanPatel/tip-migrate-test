@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, AfterViewInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiSpecificCriteriaListService } from './riSpecificCriteriaList.service';
@@ -17,6 +17,7 @@ import { IpSpecificCriteriaRequestDTO } from 'src/sm_client/app/common/dataservi
 	selector: 'specific-criteria-list',
 	templateUrl: './riSpecificCriteriaList.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         GenericCodeMaintenanceListComponent
     ]
@@ -26,7 +27,7 @@ export class RiSpecificCriteriaList extends RiSpecificCriteriaCommonController i
     domain: RiSpecificCriteriaDomain;
     angularDataService: AngularDataService;
     gridInfo: CodeMaintenanceGridInfo<RiCriteria> = {};
-    @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
+    codeMaintenanceListComponent = viewChild.required(GenericCodeMaintenanceListComponent);
 
     constructor(riSpecificCriteriaListService: RiSpecificCriteriaListService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService, router: Router) {
         super("riSpecificCriteriaList", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaListService, router);
@@ -44,10 +45,11 @@ export class RiSpecificCriteriaList extends RiSpecificCriteriaCommonController i
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
+        const listComponent = this.codeMaintenanceListComponent();
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<RiCriteria, RiSpecificCriteriaDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
-            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.riSpecificCriteriaListService.getListGridColumns(this.lang()), 
-            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
+            listComponent.changeSelectedRow.bind(listComponent),
+            this.riSpecificCriteriaListService.getListGridColumns(this.lang()),
+            listComponent.navToTab.bind(listComponent));
     }
 
     ngOnDestroy(): void {

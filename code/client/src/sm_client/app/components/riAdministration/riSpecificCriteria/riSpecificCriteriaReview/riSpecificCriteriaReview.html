@@ -1,5 +1,5 @@
-<!-- --ignore-html-conversion --> 
-<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" [record]="domain.record" (recordChange)="recordChanged($event)" (onSave)="saveRecord()">
+<!-- --ignore-html-conversion -->
+<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" [record]="domain.record()" (recordChange)="recordChanged($event)" (onSave)="saveRecord()">
 
     <div id="specificCritDetailScreen" class=" white-bk" style="padding:20px">
         <div class="tipitem margin-betn-divs">

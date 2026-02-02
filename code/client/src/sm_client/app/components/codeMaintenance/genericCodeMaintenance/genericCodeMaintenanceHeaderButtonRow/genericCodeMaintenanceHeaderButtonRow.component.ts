@@ -12,7 +12,7 @@ import { CODE_MAINTENANCE_TABS, DOMAIN_EVENT_TYPES } from 'src/sm_client/app/com
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { CodeMaintenanceDomainInterface } from '../../../../interfaces/codeMaintenanceDomain.interface';
 import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
-
+import * as lodash from 'lodash';
 @Component({
 	selector: 'tip-code-maintenance-header-button-row',
 	templateUrl: './genericCodeMaintenanceHeaderButtonRow.html',
@@ -129,7 +129,9 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
     }
 
     removeFromGrid() {
-        this.domain.getCurrentGridResults().splice(this.domain.getCurrentRecordIndex(), 1);
+        const updatedResults = lodash.cloneDeep(this.domain.getCurrentGridResults());
+        updatedResults.splice(this.domain.getCurrentRecordIndex(), 1);
+        this.domain.setCurrentGridResults(updatedResults);
         this.domain.setOriginalGridData(this.domain.getOriginalGridData().filter((item) => item !== this.domain.getCurrentSelectedRecord()));
         if (this.domain.getCurrentGridResults().length == 0) {
             this.domain.setCurrentRecordIndex(0);
