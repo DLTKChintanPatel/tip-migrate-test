@@ -7794,6 +7794,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             } else if (data.sfeClockData && data.sfeClockData.length > 0) {
                 this.domain.multipleOperationClockOnWarningGridData = data.sfeClockData;
             }
+        }).catch(error => {
+            console.error('Error fetching multiple operation clock data:', error);
+            this.messageDialogBoxService.show(error?.message || 'An error occurred while fetching clock data', MESSAGE_DIALOG_BOX.OK);
         });
     }
 
@@ -8545,7 +8548,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 let dataGrid = this.domain.sfeOperationQuickDataGrid.getGridInstance();
                 if (dataGrid && this.domain.currentOperationInfo.woOperationStepRecord) {
                     setTimeout(() => {
-                        dataGrid.getScrollable().scrollTo(0);
+                        const scrollable = dataGrid.getScrollable();
+                        if (scrollable) {
+                            scrollable.scrollTo(0);
+                        }
                         dataGrid.selectRows([this.domain.currentOperationInfo.woOperationStepRecord.stepSn], false);
                         dataGrid.refresh();
                     }, 1000);
