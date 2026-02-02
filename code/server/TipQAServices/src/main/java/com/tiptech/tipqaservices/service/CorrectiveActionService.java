@@ -870,7 +870,25 @@ public class CorrectiveActionService extends BaseDAO {
 
     public CaApprovalsListResponseDTO getCAApprovalsList(CaApprovalsListRequestDTO request) throws Exception {
         CaApprovalsListResponseDTO response = new CaApprovalsListResponseDTO();
-        List<CaAppr> approvalGroups = correctiveActionDAO.getCaApprovals(request.getCasn(), request.getBusinessUnit());
+
+        // FIX for Bug 2577201: Filter approvals by current CA revision
+        // Get the current CA record to obtain the current revision
+        Correct caRecord = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
+
+        // Use revision-filtered query to get only current revision approvals
+        List<CaAppr> approvalGroups;
+        if (caRecord != null && !isNullorEmpty(caRecord.getCaRev())) {
+            // Get approvals for current revision only
+            approvalGroups = correctiveActionDAO.getCaApprovalsByRevision(
+                request.getCasn(),
+                request.getBusinessUnit(),
+                caRecord.getCaRev()
+            );
+        } else {
+            // Fallback to old behavior if no revision (backward compatibility)
+            approvalGroups = correctiveActionDAO.getCaApprovals(request.getCasn(), request.getBusinessUnit());
+        }
+
         response.setApprovalsResponseDTO(approvalGroups);
         return response;
     }
@@ -2597,7 +2615,14 @@ public class CorrectiveActionService extends BaseDAO {
         CaProcessResponseDTO response = new CaProcessResponseDTO();
         boolean isUpdate = false;
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<CaAppr> approvalList = correctiveActionDAO.getCaApprovals(req.getCasn(), req.getBusinessUnit());
+
+        // FIX for Bug 2577201: Get approvals for current revision only
+        List<CaAppr> approvalList;
+        if (!isNullorEmpty(correctObj.getCaRev())) {
+            approvalList = correctiveActionDAO.getCaApprovalsByRevision(req.getCasn(), req.getBusinessUnit(), correctObj.getCaRev());
+        } else {
+            approvalList = correctiveActionDAO.getCaApprovals(req.getCasn(), req.getBusinessUnit());
+        }
         if (isNullorEmpty(req.getGroupId())) {
             response.setMessage("SELECT_LOGINID_OR_APPROVAL_GRP");
             return response;
@@ -2660,7 +2685,15 @@ public class CorrectiveActionService extends BaseDAO {
 
     private CaProcessResponseDTO assignToNextApproval(CaProcessRequestDTO request, Correct correctObj, List<String> businessUnitList) throws Exception {
         CaProcessResponseDTO response = new CaProcessResponseDTO();
-        List<CaAppr> approvalGroups = correctiveActionDAO.getCaApprovals(request.getCasn(), request.getBusinessUnit());
+
+        // FIX for Bug 2577201: Get approvals for current revision only to prevent assigning to wrong revision
+        List<CaAppr> approvalGroups;
+        if (!isNullorEmpty(correctObj.getCaRev())) {
+            approvalGroups = correctiveActionDAO.getCaApprovalsByRevision(request.getCasn(), request.getBusinessUnit(), correctObj.getCaRev());
+        } else {
+            approvalGroups = correctiveActionDAO.getCaApprovals(request.getCasn(), request.getBusinessUnit());
+        }
+
         CaTypeHistDTO caTypeObj = caTypeDAO.getCaTypeHistDTO(correctObj.getCaType(), correctObj.getTypeRev(), businessUnitList);
         //get first record that you are not completing to assign to || get same record if rejecting
         for (CaAppr apprList : approvalGroups) {
@@ -3365,7 +3398,13 @@ public class CorrectiveActionService extends BaseDAO {
 
     public CaActionHistoryListResponseDTO getCaActionHistoryList(CaRequestDTO request) {
         CaActionHistoryListResponseDTO response = new CaActionHistoryListResponseDTO();
+
+        // NOTE for Bug 2577201: Action History intentionally returns ALL revisions
+        // to maintain complete audit trail. Each CaAging record contains a 'revision' field
+        // that the UI should use to properly group/label entries by revision.
+        // If revision-specific filtering is needed, use getCaActionHistoryListByRevision() instead.
         List<CaAging> caActionHistoryList = correctiveActionDAO.getCaActionHistoryList(request.getCasn(), request.getBusinessUnit());
+
         response.setCaActionHistoryList(caActionHistoryList);
         return response;
     }

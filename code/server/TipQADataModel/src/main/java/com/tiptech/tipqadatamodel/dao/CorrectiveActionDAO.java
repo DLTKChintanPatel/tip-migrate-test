@@ -1570,6 +1570,37 @@ public class CorrectiveActionDAO extends BaseDAO {
         return actionHistory;
     }
 
+    /**
+     * Get CA action history filtered by revision - FIX for Bug 2577201
+     * @param casn CA Serial Number
+     * @param businessUnit Business Unit
+     * @param revision CA Revision to filter by (e.g., "A", "B", "C")
+     * @return List of CaAging records for the specified revision only
+     */
+    public List<CaAging> getCaActionHistoryListByRevision(long casn, String businessUnit, String revision){
+        Session session = sessionFactory.getCurrentSession();
+        return getCaActionHistoryListByRevision(session, casn, businessUnit, revision);
+    }
+
+    /**
+     * Get CA action history filtered by revision - FIX for Bug 2577201
+     * @param session Hibernate session
+     * @param casn CA Serial Number
+     * @param businessUnit Business Unit
+     * @param revision CA Revision to filter by (e.g., "A", "B", "C")
+     * @return List of CaAging records for the specified revision only
+     */
+    public List<CaAging> getCaActionHistoryListByRevision(Session session, long casn, String businessUnit, String revision){
+        List<QueryCondition> conditions = new ArrayList();
+        List<OrderCondition> orderConditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"casn", casn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"revision", revision)); // Filter by revision
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_DESC,"actionDate"));
+        List<CaAging> actionHistory = queryList(CaAging.class, conditions, orderConditions, session);
+        return actionHistory;
+    }
+
     public Boolean insertCaAgingRecord(CaAging caAging){
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -1659,6 +1690,37 @@ public class CorrectiveActionDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ,"casn", casn));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "asmntOrder"));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC,"revision"));
+        List<CaAppr> caApprovals = queryList(CaAppr.class, conditions, orderConditions, session);
+        return caApprovals;
+    }
+
+    /**
+     * Get CA approvals filtered by revision - FIX for Bug 2577201
+     * @param casn CA Serial Number
+     * @param businessUnit Business Unit
+     * @param revision CA Revision to filter by (e.g., "A", "B", "C")
+     * @return List of CaAppr records for the specified revision only
+     */
+    public List<CaAppr> getCaApprovalsByRevision(long casn, String businessUnit, String revision){
+        Session session = sessionFactory.getCurrentSession();
+        return getCaApprovalsByRevision(session, casn, businessUnit, revision);
+    }
+
+    /**
+     * Get CA approvals filtered by revision - FIX for Bug 2577201
+     * @param session Hibernate session
+     * @param casn CA Serial Number
+     * @param businessUnit Business Unit
+     * @param revision CA Revision to filter by (e.g., "A", "B", "C")
+     * @return List of CaAppr records for the specified revision only
+     */
+    public List<CaAppr> getCaApprovalsByRevision(Session session, long casn, String businessUnit, String revision){
+        List<QueryCondition> conditions = new ArrayList();
+        List<OrderCondition> orderConditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ,"businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ,"casn", casn));
+        conditions.add(new QueryCondition(ConditionType.EQ,"revision", revision)); // Filter by revision
+        orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "asmntOrder"));
         List<CaAppr> caApprovals = queryList(CaAppr.class, conditions, orderConditions, session);
         return caApprovals;
     }
