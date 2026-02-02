@@ -39,6 +39,11 @@
                     [readOnly]="isFieldDisabled()"
                 ></dx-html-editor>
             </div>
+                <div *ngIf="showFooterTruncationWarning" style="margin-top: 8px;">
+                    <div class="alert alert-warning" style="padding: 6px; margin-bottom: 0; font-size: 11px;">
+                        <i class="fa fa-exclamation-triangle"></i> {{vari[0].FOOTER_TRUNCATION_WARNING}}
+                    </div>
+                </div>
             </div>
         </div>
     </fieldset>
