@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, ViewChild } from "@angular/core";
+import { Component, OnInit, OnDestroy, viewChild, signal, computed, effect, ChangeDetectionStrategy } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -57,153 +57,182 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
         AssetFamilyFindFormComponent,
         TipInfoDrilldownComponent,
         CapitalizeDirective
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class IpCommonCriteriaDetail extends IpCommonCriteriaController implements OnInit, OnDestroy, CommonCriteriaValidationInterface<ExtendedIpCommCrit> {
 
+    // ===== SIGNALS (Template-bound reactive properties) =====
+
+    // Dropdown arrays (used in *ngFor)
+    readonly gdtPrimaryList = signal<string[]>([]);
+    readonly accountabilityValues = signal<selectType[]>([]);
+    readonly skillLevelElementArrayList = signal<selectType[]>([]);
+    readonly classCodeElementArrayList = signal<selectType[]>([]);
+    readonly defectLocationElementArrayList = signal<selectType[]>([]);
+    readonly methodElementArrayList = signal<selectType[]>([]);
+    readonly levelElementArrayList = signal<selectType[]>([]);
+    readonly aqlArrayList = signal<aqlType[]>([]);
+    readonly qtyTypeList = signal<string[]>([]);
+
+    // Form field values (used in [(ngModel)] or template bindings)
+    readonly searchOnAssetType = signal<string>('assetNumber');
+    readonly ipCritInst = signal<string>('');
+    readonly searchOnAssetNumber = signal<boolean>(false);
+    readonly searchOnAssetFamily = signal<boolean>(false);
+
+    // UI state flags (used in template conditionals/styling)
+    readonly isToleranceTypeCustom = signal<boolean>(false);
+    readonly isToolNumberDisable = signal<boolean>(false);
+    readonly isScreenReadOnly = signal<boolean>(false);
+    readonly expanded = signal<boolean>(false);
+    readonly drawRedBorder = signal<boolean>(false);
+    readonly isRequired = signal<boolean>(false);
+
+    // Disable flags (used in [disabled] bindings)
+    readonly measurementReqDisable = signal<boolean>(false);
+    readonly toleranceControlDisable = signal<boolean>(false);
+    readonly aqlDisable = signal<boolean>(false);
+    readonly inspectionLevelDisable = signal<boolean>(false);
+    readonly percentQtyDisable = signal<boolean>(false);
+    readonly specMinDisable = signal<boolean>(false);
+    readonly specMaxDisable = signal<boolean>(false);
+    readonly bilateralToleranceDisable = signal<boolean>(false);
+    readonly positiveToleranceDisable = signal<boolean>(false);
+    readonly negativeToleranceDisable = signal<boolean>(false);
+    readonly targetDisable = signal<boolean>(false);
+
+    // Grid configurations and data (passed to child grid components)
+    readonly requiredToolsGridConfig = signal<TipGridConfig<any>>(null);
+    readonly ipCommonCriteriaHistoryList = signal<IpCommCritHist[]>([]);
+    readonly ipCommonCriteriaHistoryListGridConfig = signal<TipGridConfig<IpCommCritHist>>(null);
+    readonly customDataCalcGridData = signal<any[]>([]);
+    readonly customDataCalcGridConfig = signal<any>(null);
+    readonly ipCommonCritHistGridHelper = signal<GridHelper>(null);
+    readonly requiredToolsGridHelper = signal<GridHelper>(null);
+    readonly customDataCalcGridHelper = signal<GridHelper>(null);
+
+    // Grid container/generic names (passed to child components)
+    readonly ipCommonCriteriaHistoryListGridContainer = signal<string>(GRID_CONTAINERS_GENERIC_NAMES.IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER);
+    readonly ipCommonCriteriaHistoryListGenericName = signal<string>(GRID_CONTAINERS_GENERIC_NAMES.IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME);
+    readonly requiredToolsGridContainer = signal<string>(GRID_CONTAINERS_GENERIC_NAMES.REQUIRED_TOOLS_GRID_CONTAINER);
+    readonly requiredToolsGenericName = signal<string>(GRID_CONTAINERS_GENERIC_NAMES.REQUIRED_TOOLS_GENERIC_NAME);
+    readonly customDataCalcGridContainer = signal<string>(GRID_CONTAINERS_GENERIC_NAMES.IP_COMMON_CRITERIA_CUSTOM_GRID_CONTAINER);
+    readonly customDataCalcGridGenericName = signal<string>(GRID_CONTAINERS_GENERIC_NAMES.IP_COMMON_CRITERIA_GRID_GENERIC_NAME);
+
+    // Attachment settings (passed to child attachment components)
+    readonly dmTemplateAttachmentSettings = signal<TipAttachmentSettings>(null);
+    readonly visibleAttachmentSettings = signal<TipAttachmentSettings>(null);
+    readonly instructionAttachSettings = signal<TipAttachmentSettings>(null);
+    readonly auditTrailAttachmentSettings = signal<TipAttachmentSettings>(null);
+
+    // ===== PROPERTIES (Non-reactive complex DTOs and internal state) =====
     ipCommonCriteriaDetailService : IpCommonCriteriaDetailService;
     ipCommonCriteriaDomain : IpCommonCriteriaDomain;
-    gdtPrimaryList: string[];
-    searchOnAssetType: string;
-    reqToolsDuplicateWarning: string;
+    critRecord: any;  // Complex DTO
+    dataLoading: boolean;
+    isDataModified: boolean;
     requiredToolsEdit: boolean;
+    editCustomDataRow: boolean;
     customEditField: customEditFieldType;
     toolNumberBtnDisable: toolNumberBtnDisableType;
-    isToleranceTypeCustom: boolean;
-    requiredToolsGridConfig: TipGridConfig<any>;
-    dataLoading: boolean;
-    accountabilityValues: selectType[];
-    critRecord: any;
-    isToolNumberDisable: boolean;
-    isScreenReadOnly: boolean;
+    reqToolsDuplicateWarning: string;
     assetRecordType: string;
     reToolsEditRowIndex: number;
-    measurementReqDisable: boolean;
-    toleranceControlDisable: boolean;
-    skillLevelElementArrayList: selectType[];
-    skillLevelList: GInspSkillLevel[];
-    classCodeElementArrayList: selectType[];
-    classCodeList: GClassCode[];
-    defectLocationList: GDefectLocation[];
-    defectLocationElementArrayList: selectType[];
-    methodList: GSamplePlans[];
-    methodElementArrayList: selectType[];
-    levelList: GSampleLevels[];
-    levelElementArrayList: selectType[];
-    aqlDisable : boolean;
-    inspectionLevelDisable : boolean;
-    percentQtyDisable : boolean;
     instructionMemoText: string;
-    aqlArrayList: aqlType[];
-    isDataModified: boolean;
-    specMinDisable : boolean;
-    specMaxDisable : boolean;
-    bilateralToleranceDisable : boolean;
-    positiveToleranceDisable : boolean;
-    negativeToleranceDisable : boolean;
-    targetDisable : boolean;
     methodDesc : string;
     classificationCodeDesc : string;
     skillLevelDesc : string;
     inspectionLevelDesc : string;
     okExecute: string;
-    customDataCalcGridData : any[];
-    customDataCalcGridContainer: string;
-    customDataCalcGridGenericName: string;
-    editCustomDataRow: boolean;
-    customDataCalcGridConfig: any;
     currentCustomGrid : any;
     retrievalMethods: retrievalMethodsType[];
     customDataCaptureView: any;
     newCustomRowData: any;
-    expanded: boolean;
-    ipCommonCriteriaHistoryList: IpCommCritHist[];
-    ipCommonCriteriaHistoryListGridConfig: TipGridConfig<IpCommCritHist>;
-    dmTemplateAttachmentSettings: TipAttachmentSettings
-    visibleAttachmentSettings: TipAttachmentSettings;
-    instructionAttachSettings: TipAttachmentSettings;
-    auditTrailAttachmentSettings: TipAttachmentSettings;
     currentCommCritHistRecord: IpCommCritHist;
-    ipCritInst: string;
     htmlEditor: dxHtmlEditor;
-    searchOnAssetNumber : boolean
-    searchOnAssetFamily : boolean;
-    drawRedBorder: boolean;
-    isRequired: boolean;
-    qtyTypeList: string[];
 
-    ipCommonCriteriaHistoryListGridContainer: string;
-    ipCommonCriteriaHistoryListGenericName: string;
-    requiredToolsGridContainer: string;
-    requiredToolsGenericName: string;
-    ipCommonCritHistGridHelper: GridHelper;
-    requiredToolsGridHelper: GridHelper;
-    customDataCalcGridHelper: GridHelper;
-    @ViewChild('ipCommonCritHistDataGrid') ipCommonCritHistDataGrid: GridComponent;
-    @ViewChild('requiredToolsDataGrid') requiredToolsDataGrid: GridComponent;
-    @ViewChild('customDataCalcDataGrid') customDataCalcDataGrid: GridComponent;
+    // Source data arrays (not directly bound to template)
+    skillLevelList: GInspSkillLevel[];
+    classCodeList: GClassCode[];
+    defectLocationList: GDefectLocation[];
+    methodList: GSamplePlans[];
+    levelList: GSampleLevels[];
 
-    @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
+    // ===== ViewChild as signals =====
+    ipCommonCritHistDataGrid = viewChild<GridComponent>('ipCommonCritHistDataGrid');
+    requiredToolsDataGrid = viewChild<GridComponent>('requiredToolsDataGrid');
+    customDataCalcDataGrid = viewChild<GridComponent>('customDataCalcDataGrid');
+    commentsHtmlEditorComponent = viewChild<DxHtmlEditorComponent>('commentsHtmlEditor');
+    instructionAttachmentBar = viewChild<TipAttachmentBarComponent>('instructionAttachment');
+    dmTemplateAttachmentBar = viewChild<TipAttachmentBarComponent>('dmTemplateAttachment');
+    visibleAttachmentBar = viewChild<TipAttachmentBarComponent>('visibleAttachment');
+    auditTrailAttachmentBar = viewChild<TipAttachmentBarComponent>('auditTrailAttachment');
+    memoTextHtmlEditorComponent = viewChild<DxHtmlEditorComponent>('memoTextContainer');
 
-    @ViewChild("instructionAttachment") instructionAttachmentBar: TipAttachmentBarComponent;
-    @ViewChild("dmTemplateAttachment") dmTemplateAttachmentBar: TipAttachmentBarComponent;
-    @ViewChild("visibleAttachment") visibleAttachmentBar: TipAttachmentBarComponent;
-    @ViewChild("auditTrailAttachment") auditTrailAttachmentBar: TipAttachmentBarComponent;
-    @ViewChild("memoTextContainer") memoTextHtmlEditorComponent: DxHtmlEditorComponent;
-
+    // Lazy-loaded children (keep as-is, use effect for initialization)
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
-    @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent) {
-        this.assetNumberFindForm.componentSetter(element);
-    }
+    assetNumberFindFormElement = viewChild(AssetNumberFindFormComponent);
 
     assetFamilyFindForm = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
-    @ViewChild(AssetFamilyFindFormComponent) set assetFamilyFindFormInit(element: AssetFamilyFindFormComponent) {
-        this.assetFamilyFindForm.componentSetter(element);
-    }
+    assetFamilyFindFormElement = viewChild(AssetFamilyFindFormComponent);
 
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(element);
-    }
+    infoDrillDownElement = viewChild(TipInfoDrilldownComponent);
 
     constructor(ipCommonCriteriaDetailService: IpCommonCriteriaDetailService, angularDataService: AngularDataService,
         navigationService: NavigationService, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService, router: Router) {
-        super("ipCommonCriteriaDetail", angularDataService, navigationService, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService, router); 
+        super("ipCommonCriteriaDetail", angularDataService, navigationService, ipCommonCriteriaDomain, tipSharedService, ipCommonCriteriaService, router);
 
         this.ipCommonCriteriaDetailService  = ipCommonCriteriaDetailService;
         this.ipCommonCriteriaDomain = ipCommonCriteriaDomain;
-        this.gdtPrimaryList = this.getGdPrimaryList();
-        this.searchOnAssetType = "assetNumber";
+        this.gdtPrimaryList.set(this.getGdPrimaryList());
         this.reqToolsDuplicateWarning = "";
-        this.ipCommonCriteriaDomain.requiredToolsList = [];
+        this.ipCommonCriteriaDomain.setRequiredToolsList([]);
         this.requiredToolsEdit = false;
-        this.ipCommonCriteriaDomain.requiredToolChanged = false;
+        this.ipCommonCriteriaDomain.setRequiredToolChanged(false);
         this.customEditField = {};
         this.toolNumberBtnDisable = this.getToolNumberBtnDisable();
         this.critRecord = {};
 
-        this.qtyTypeList = this.getGtTypeList();
+        this.qtyTypeList.set(this.getGtTypeList());
         this.initAttachmentBars();
         this.loadDescriptionListsData().then( ()=>{
             this.isDataModified = false;
-            if (this.ipCommonCriteriaDomain.doCreateNew) {
+            if (this.ipCommonCriteriaDomain.getDoCreateNew()) {
                 this.createNewCrit();
             } else {
                 this.loadDataOnScreen();
             }
         } );
 
-        this.ipCommonCriteriaDomain.createNewDisable = false;
-        this.ipCommonCriteriaDomain.deleteDisable = false;
+        this.ipCommonCriteriaDomain.setCreateNewDisable(false);
+        this.ipCommonCriteriaDomain.setDeleteDisable(false);
         this.updateButtons();
 
         this.initializeCustomDataVariables();
-        this.ipCommonCriteriaHistoryListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.IP_COMMON_CRITERIA_HISTORY_LIST_GRID_CONTAINER;
-        this.ipCommonCriteriaHistoryListGenericName = GRID_CONTAINERS_GENERIC_NAMES.IP_COMMON_CRITERIA_HISTORY_LIST_GENERIC_NAME;
-        this.requiredToolsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.REQUIRED_TOOLS_GRID_CONTAINER;
-        this.requiredToolsGenericName = GRID_CONTAINERS_GENERIC_NAMES.REQUIRED_TOOLS_GENERIC_NAME;
-        this.isToleranceTypeCustom = false;
-       
+
+        // Add effects for lazy-loaded children
+        effect(() => {
+            const assetNumberElement = this.assetNumberFindFormElement();
+            if (assetNumberElement) {
+                this.assetNumberFindForm.componentSetter(assetNumberElement);
+            }
+        });
+
+        effect(() => {
+            const assetFamilyElement = this.assetFamilyFindFormElement();
+            if (assetFamilyElement) {
+                this.assetFamilyFindForm.componentSetter(assetFamilyElement);
+            }
+        });
+
+        effect(() => {
+            const infoDrillDownElem = this.infoDrillDownElement();
+            if (infoDrillDownElem) {
+                this.infoDrillDown.componentSetter(infoDrillDownElem);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -219,8 +248,8 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
 
         this.subscribeToEventQueueService(this.ipCommonCriteriaDomain,'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', () => {
             this.isDataModified = false;
-            this.ipCommonCriteriaDomain.requiredToolChanged = false;
-            this.ipCommonCriteriaDomain.customDataEdited = false;
+            this.ipCommonCriteriaDomain.setRequiredToolChanged(false);
+            this.ipCommonCriteriaDomain.setCustomDataEdited(false);
             this.cancelEdit();
             this.emptyDescriptionFields();
             this.loadDataOnScreen();
@@ -232,14 +261,23 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     }
 
     ngAfterViewInit() {
-        this.ipCommonCritHistGridHelper = new GridHelper(this.angularDataService, this.ipCommonCriteriaHistoryListGridContainer, this.ipCommonCriteriaHistoryListGenericName, this.ipCommonCritHistDataGrid.getGridInstance());
-        this.ipCommonCriteriaHistoryListGridConfig = this.listGetGridConfig();
+        const histDataGrid = this.ipCommonCritHistDataGrid();
+        if (histDataGrid) {
+            this.ipCommonCritHistGridHelper.set(new GridHelper(this.angularDataService, this.ipCommonCriteriaHistoryListGridContainer(), this.ipCommonCriteriaHistoryListGenericName(), histDataGrid.getGridInstance()));
+            this.ipCommonCriteriaHistoryListGridConfig.set(this.listGetGridConfig());
+        }
 
-        this.requiredToolsGridHelper = new GridHelper(this.angularDataService, this.requiredToolsGridContainer, this.requiredToolsGenericName, this.requiredToolsDataGrid.getGridInstance());
-        this.requiredToolsGridConfig = this.requiredToolsListGridConfig();
+        const reqToolsGrid = this.requiredToolsDataGrid();
+        if (reqToolsGrid) {
+            this.requiredToolsGridHelper.set(new GridHelper(this.angularDataService, this.requiredToolsGridContainer(), this.requiredToolsGenericName(), reqToolsGrid.getGridInstance()));
+            this.requiredToolsGridConfig.set(this.requiredToolsListGridConfig());
+        }
 
-        this.customDataCalcGridHelper = new GridHelper(this.angularDataService, this.customDataCalcGridContainer, this.customDataCalcGridGenericName, this.customDataCalcDataGrid.getGridInstance());
-        this.customDataCalcGridConfig = this.getCustomDataCalcGridConfig();
+        const customDataGrid = this.customDataCalcDataGrid();
+        if (customDataGrid) {
+            this.customDataCalcGridHelper.set(new GridHelper(this.angularDataService, this.customDataCalcGridContainer(), this.customDataCalcGridGenericName(), customDataGrid.getGridInstance()));
+            this.customDataCalcGridConfig.set(this.getCustomDataCalcGridConfig());
+        }
 
         this.initAttachmentBars();
         this.setEditorConfig();
@@ -272,7 +310,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     }
 
     initAttachmentBars() {
-        this.dmTemplateAttachmentSettings = {
+        this.dmTemplateAttachmentSettings.set({
             "isViewOnly":          false,
             "moduleType":          "IP",
             "canInsertAttachment": true,
@@ -284,9 +322,9 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             "viewingDoc":          false,
             "useDmTemplate":       true,
             "excludeDocRev":       true
-        };
+        });
 
-        this.visibleAttachmentSettings = {
+        this.visibleAttachmentSettings.set({
             "isViewOnly":             false,
             "moduleType":             "IP",
             "canInsertAttachment":    false,
@@ -299,10 +337,10 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             "maxNumberOfAttachments": 1,
             "allowedFileTypes":       [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ],
             "insertFileOnly":         true
-        };
+        });
 
-        this.instructionAttachSettings = {
-            "isViewOnly":          this.isScreenReadOnly,
+        this.instructionAttachSettings.set({
+            "isViewOnly":          this.isScreenReadOnly(),
             "moduleType":          "IP",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
@@ -312,9 +350,9 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             "attachmentGrp":       0,
             "viewingDoc":          false,
             "excludeDocRev":       true
-        };
+        });
 
-        this.auditTrailAttachmentSettings = {
+        this.auditTrailAttachmentSettings.set({
             "isViewOnly":          true,
             "moduleType":          "IP",
             "canInsertAttachment": false,
@@ -323,36 +361,37 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             "businessUnit":        this.userData.businessUnit,
             "attachmentGrp":       0,
             "viewingDoc":          false
-        };
+        });
 
-        this.setupAttachBars( this.dmTemplateAttachmentSettings );
-        this.setupAttachBars( this.visibleAttachmentSettings );
-        this.setupAttachBars( this.instructionAttachSettings );
-        this.ipCommonCriteriaDomain.allAttachmentBarComponents = [
-            this.dmTemplateAttachmentBar,
-            this.visibleAttachmentBar,
-            this.instructionAttachmentBar
-    ];
-        this.ipCommonCriteriaDomain.instructionAttachmentBar = this.instructionAttachmentBar;
-        this.ipCommonCriteriaDomain.dmTemplateAttachmentBar = this.dmTemplateAttachmentBar;
+        this.setupAttachBars( this.dmTemplateAttachmentSettings() );
+        this.setupAttachBars( this.visibleAttachmentSettings() );
+        this.setupAttachBars( this.instructionAttachSettings() );
+
+        const dmBar = this.dmTemplateAttachmentBar();
+        const visBar = this.visibleAttachmentBar();
+        const instBar = this.instructionAttachmentBar();
+
+        this.ipCommonCriteriaDomain.setAllAttachmentBarComponents([dmBar, visBar, instBar]);
+        this.ipCommonCriteriaDomain.instructionAttachmentBar.set(instBar);
+        this.ipCommonCriteriaDomain.dmTemplateAttachmentBar.set(dmBar);
     }
 
     loadDataOnScreen () {
         let self = this;
         this.dataLoading = true;
-        this.isToleranceTypeCustom = false;
-        this.accountabilityValues = [
+        this.isToleranceTypeCustom.set(false);
+        this.accountabilityValues.set([
             { "label": "", "value": "" },
             { "label": "A - Acceptance Report", "value": "A" },
             { "label": "C - Characteristic", "value": "C" },
             { "label": "F - Functional Test", "value": "F" },
             { "label": "P - Product", "value": "P" }
-        ];
+        ]);
         
         if(!this.ipCommonCriteriaDomain.isReactivating) {
-            this.critRecord = !this.objectIsEmpty(this.ipCommonCriteriaDomain.modifiedCritRecord) 
-                                ? lodash.cloneDeep( this.ipCommonCriteriaDomain.modifiedCritRecord ) 
-                                : lodash.cloneDeep( this.ipCommonCriteriaDomain.selectedListRow );
+            this.critRecord = !this.objectIsEmpty(this.ipCommonCriteriaDomain.getModifiedCritRecord())
+                                ? lodash.cloneDeep( this.ipCommonCriteriaDomain.getModifiedCritRecord() )
+                                : lodash.cloneDeep( this.ipCommonCriteriaDomain.getSelectedListRow() );
         }
 
         if ( this.critRecord.ipCommCritPk || this.ipCommonCriteriaDomain.isReactivating ) {
@@ -362,18 +401,34 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             this.critRecord.bilateralTolerance = this.convertToDecimalPlaces( this.critRecord.bilateralTolerance );
             this.critRecord.bilateralTolerance = this.convertToDecimalPlaces( this.critRecord.bilateralTolerance );
             this.critRecord.target = this.convertToDecimalPlaces( this.critRecord.target );
-            this.dmTemplateAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpTemplate;
-            this.dmTemplateAttachmentSettings.businessUnit = this.critRecord.businessUnit; 
-            this.instructionAttachSettings.attachmentGrp = this.critRecord.attachmentGrp;
-            this.instructionAttachSettings.businessUnit = this.critRecord.businessUnit;
-            this.visibleAttachmentSettings.attachmentGrp = this.critRecord.attachmentGrpViewable;
-            this.visibleAttachmentSettings.businessUnit = this.critRecord.businessUnit;
+
+            const dmSettings = this.dmTemplateAttachmentSettings();
+            if (dmSettings) {
+                dmSettings.attachmentGrp = this.critRecord.attachmentGrpTemplate;
+                dmSettings.businessUnit = this.critRecord.businessUnit;
+                this.dmTemplateAttachmentSettings.set(dmSettings);
+            }
+
+            const instSettings = this.instructionAttachSettings();
+            if (instSettings) {
+                instSettings.attachmentGrp = this.critRecord.attachmentGrp;
+                instSettings.businessUnit = this.critRecord.businessUnit;
+                this.instructionAttachSettings.set(instSettings);
+            }
+
+            const visSettings = this.visibleAttachmentSettings();
+            if (visSettings) {
+                visSettings.attachmentGrp = this.critRecord.attachmentGrpViewable;
+                visSettings.businessUnit = this.critRecord.businessUnit;
+                this.visibleAttachmentSettings.set(visSettings);
+            }
+
             this.classCodeChanged();
             this.skillLevelChanged();
             this.enableDisableMeasurmentReq();
             this.changeMeasurementReq();
             this.handleTolearenceTypeSelection();
-            this.isToleranceTypeCustom = this.critRecord.toleranceType == "C";
+            this.isToleranceTypeCustom.set(this.critRecord.toleranceType == "C");
             this.methodChanged();
             this.inspectLevelChanged();
             if ( !this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F" ) {
@@ -387,7 +442,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             this.updateHeaderInfo( this.critRecord );
             this.getRequiredToolsGridList(this.critRecord);
         } else {
-            this.ipCommonCriteriaDomain.deleteDisable = true;
+            this.ipCommonCriteriaDomain.setDeleteDisable(true);
             this.updateHeaderInfo();
         }
         this.manageScreenAccess();
@@ -397,28 +452,41 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     }
 
     manageScreenAccess () {
-        this.isToolNumberDisable = false;
-        this.isScreenReadOnly = false;
-        this.ipCommonCriteriaDomain.saveDataDisable = !this.objectIsEmpty(this.ipCommonCriteriaDomain.modifiedCritRecord) || this.isDataModified ? false : true;
-        if ( this.userData.menuAccessMap.IPfrmIpCommCrit121.accessType != 'E' || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) || this.objectIsEmpty(this.ipCommonCriteriaDomain.selectedListRow)) {
-            this.isScreenReadOnly = true;
-            this.ipCommonCriteriaDomain.deleteDisable = true;
+        this.isToolNumberDisable.set(false);
+        this.isScreenReadOnly.set(false);
+        this.ipCommonCriteriaDomain.setSaveDataDisable(!this.objectIsEmpty(this.ipCommonCriteriaDomain.getModifiedCritRecord()) || this.isDataModified ? false : true);
+        if ( this.userData.menuAccessMap.IPfrmIpCommCrit121.accessType != 'E' || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) || this.objectIsEmpty(this.ipCommonCriteriaDomain.getSelectedListRow())) {
+            this.isScreenReadOnly.set(true);
+            this.ipCommonCriteriaDomain.setDeleteDisable(true);
             if ( this.userData.menuAccessMap.IPfrmIpCommCrit121.accessType != 'E' ) {
-                this.ipCommonCriteriaDomain.createNewDisable = true;
+                this.ipCommonCriteriaDomain.setCreateNewDisable(true);
             }
-        } else if ( !this.objectIsEmpty(this.ipCommonCriteriaDomain.modifiedCritRecord) || this.isDataModified ) {
-            this.ipCommonCriteriaDomain.createNewDisable = true;
-            this.ipCommonCriteriaDomain.deleteDisable = true;
-        } else if ( !this.objectIsEmpty(this.ipCommonCriteriaDomain.selectedListRow) ) {
-            this.ipCommonCriteriaDomain.createNewDisable = false;
-            this.ipCommonCriteriaDomain.deleteDisable = false;
+        } else if ( !this.objectIsEmpty(this.ipCommonCriteriaDomain.getModifiedCritRecord()) || this.isDataModified ) {
+            this.ipCommonCriteriaDomain.setCreateNewDisable(true);
+            this.ipCommonCriteriaDomain.setDeleteDisable(true);
+        } else if ( !this.objectIsEmpty(this.ipCommonCriteriaDomain.getSelectedListRow()) ) {
+            this.ipCommonCriteriaDomain.setCreateNewDisable(false);
+            this.ipCommonCriteriaDomain.setDeleteDisable(false);
         }
-        this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly; 
-        this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
-        this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
-        this.dmTemplateAttachmentSettings.canInsertAttachment = !this.isScreenReadOnly;
-        this.visibleAttachmentSettings.canInsertAttachment = !this.isScreenReadOnly;
-        this.instructionAttachSettings.canInsertAttachment = !this.isScreenReadOnly;
+        const isReadOnly = this.isScreenReadOnly();
+        const dmSettings = this.dmTemplateAttachmentSettings();
+        const visSettings = this.visibleAttachmentSettings();
+        const instSettings = this.instructionAttachSettings();
+        if (dmSettings) {
+            dmSettings.isViewOnly = isReadOnly;
+            dmSettings.canInsertAttachment = !isReadOnly;
+            this.dmTemplateAttachmentSettings.set(dmSettings);
+        }
+        if (visSettings) {
+            visSettings.isViewOnly = isReadOnly;
+            visSettings.canInsertAttachment = !isReadOnly;
+            this.visibleAttachmentSettings.set(visSettings);
+        }
+        if (instSettings) {
+            instSettings.isViewOnly = isReadOnly;
+            instSettings.canInsertAttachment = !isReadOnly;
+            this.instructionAttachSettings.set(instSettings);
+        }
         this.updateButtons();
     }
 
@@ -435,7 +503,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             }
             this.customEditField.assetName = selectedRows.selectedRows[0].toolNum;
             this.assetRecordType = 'N';
-            this.ipCommonCriteriaDomain.requiredToolChanged = true;
+            this.ipCommonCriteriaDomain.setRequiredToolChanged(true);
         }
     }
 
@@ -447,12 +515,12 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             }
             this.customEditField.assetName = selectedRows[0].toolFamily;
             this.assetRecordType = 'F';
-            this.ipCommonCriteriaDomain.requiredToolChanged = true;
+            this.ipCommonCriteriaDomain.setRequiredToolChanged(true);
         }
     }
 
     checkAssetName(value: string) {
-        let index = lodash.findIndex(this.ipCommonCriteriaDomain.requiredToolsList, (data => {
+        let index = lodash.findIndex(this.ipCommonCriteriaDomain.getRequiredToolsList(), (data => {
             return data.assetName === value;
         }));
 
@@ -461,7 +529,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
 
     openSearchOnTypeFindForm(showOrHide: string) {
         if (showOrHide == "hideOkay") {
-            if (this.searchOnAssetType == "assetNumber") {
+            if (this.searchOnAssetType() == "assetNumber") {
                 this.assetNumberFindForm.loadComponent().then(element => {
                     element.showFindForm(false);
                 });
@@ -478,20 +546,20 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     }
 
     handleAssetType() {
-        if (this.searchOnAssetType == "assetNumber") {
+        if (this.searchOnAssetType() == "assetNumber") {
             console.log('assetNumber');
-            this.searchOnAssetNumber = true;
-            this.searchOnAssetFamily = false;
-        } else if (this.searchOnAssetType == "assetFamily") {
+            this.searchOnAssetNumber.set(true);
+            this.searchOnAssetFamily.set(false);
+        } else if (this.searchOnAssetType() == "assetFamily") {
             console.log('assetFamily');
-            this.searchOnAssetFamily = true;
-            this.searchOnAssetNumber = false;
+            this.searchOnAssetFamily.set(true);
+            this.searchOnAssetNumber.set(false);
         }
     }
 
     requiredToolsListGridConfig() {
 
-        let gridConfig = GridComponent.getGridDefaultConfig(this.requiredToolsGridContainer); //Load default config from Grid Component
+        let gridConfig = GridComponent.getGridDefaultConfig(this.requiredToolsGridContainer()); //Load default config from Grid Component
         gridConfig.columns = this.ipCommonCriteriaDetailService.getRequiredToolsGridColumns( this.lang() );
         gridConfig.height = 300;
        
@@ -513,7 +581,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                     this.toolNumberBtnDisable.delete = true;
                     this.toolNumberBtnDisable.save = false;
                     this.toolNumberBtnDisable.cancel = false;
-                    this.ipCommonCriteriaDomain.requiredToolChanged = true;
+                    this.ipCommonCriteriaDomain.setRequiredToolChanged(true);
                 }
             }
         };
@@ -525,21 +593,25 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     }
 
     addNewRequiredTool() {
-        this.ipCommonCriteriaDomain.requiredToolChanged = true;
+        this.ipCommonCriteriaDomain.setRequiredToolChanged(true);
         this.toolNumberBtnDisable.add = true;
         this.toolNumberBtnDisable.delete = true;
         this.toolNumberBtnDisable.save = false;
         this.toolNumberBtnDisable.cancel = false;
         this.customEditField.assetName = "";
-        let datagrid = this.requiredToolsDataGrid.getGridInstance();
-        datagrid.addRow();
-        this.ipCommonCriteriaDomain.saveDataDisable = true;
+        const datagrid = this.requiredToolsDataGrid();
+        if (datagrid) {
+            datagrid.getGridInstance().addRow();
+        }
+        this.ipCommonCriteriaDomain.setSaveDataDisable(true);
     }
 
     deleteRequiredTool() {
-        this.ipCommonCriteriaDomain.requiredToolChanged = false;
-        this.ipCommonCriteriaDomain.requiredToolsList.splice(this.reToolsEditRowIndex, 1);
-        if (this.ipCommonCriteriaDomain.requiredToolsList.length == 0) this.toolNumberBtnDisable.delete = true;
+        this.ipCommonCriteriaDomain.setRequiredToolChanged(false);
+        const toolsList = this.ipCommonCriteriaDomain.getRequiredToolsList();
+        toolsList.splice(this.reToolsEditRowIndex, 1);
+        this.ipCommonCriteriaDomain.setRequiredToolsList(toolsList);
+        if (toolsList.length == 0) this.toolNumberBtnDisable.delete = true;
         if (this.critRecord.minimumNumberToolsRequired > 0) {
             this.critRecord.minimumNumberToolsRequired = this.critRecord.minimumNumberToolsRequired - 1;
         }
@@ -551,33 +623,37 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             let NewRecord: any = {};
             NewRecord.assetName = this.customEditField.assetName;
             NewRecord.assetType = this.assetRecordType;
-            this.ipCommonCriteriaDomain.requiredToolsList.push(lodash.cloneDeep(NewRecord));
+            const toolsList = this.ipCommonCriteriaDomain.getRequiredToolsList();
+            toolsList.push(lodash.cloneDeep(NewRecord));
+            this.ipCommonCriteriaDomain.setRequiredToolsList(toolsList);
             this.customEditField.assetName = '';
             this.assetRecordType = '';
-            if (this.critRecord.minimumNumberToolsRequired < this.ipCommonCriteriaDomain.requiredToolsList.length) {
+            if (this.critRecord.minimumNumberToolsRequired < toolsList.length) {
                 this.critRecord.minimumNumberToolsRequired = this.critRecord.minimumNumberToolsRequired + 1;
             }
         } else {
             this.requiredToolsEdit = false;
-            this.ipCommonCriteriaDomain.requiredToolsList[this.reToolsEditRowIndex].assetName = this.customEditField.assetName;
-            this.ipCommonCriteriaDomain.requiredToolsList[this.reToolsEditRowIndex].assetType = this.assetRecordType;
+            const toolsList = this.ipCommonCriteriaDomain.getRequiredToolsList();
+            toolsList[this.reToolsEditRowIndex].assetName = this.customEditField.assetName;
+            toolsList[this.reToolsEditRowIndex].assetType = this.assetRecordType;
+            this.ipCommonCriteriaDomain.setRequiredToolsList(toolsList);
         }
         this.cancelEdit();
         this.dataChanged();
     }
 
     cancelEdit() {
-        let datagrid = this.requiredToolsDataGrid.getGridInstance();
-        datagrid.cancelEditData();
+        let datagrid = this.requiredToolsDataGrid()?.getGridInstance();
+        datagrid?.cancelEditData();
         this.toolNumberBtnDisable.add = false;
         this.toolNumberBtnDisable.delete = false;
         this.toolNumberBtnDisable.save = true;
         this.toolNumberBtnDisable.cancel = true;
-        this.ipCommonCriteriaDomain.requiredToolChanged = false;
+        this.ipCommonCriteriaDomain.setRequiredToolChanged(false);
     }
 
     enableDisableMeasurmentReq () {
-        this.measurementReqDisable = this.critRecord.measurementType == 'A';
+        this.measurementReqDisable.set(this.critRecord.measurementType == 'A');
         this.critRecord.measurementReq = this.critRecord.measurementType == 'A' ? "F" : this.critRecord.measurementReq;
     }
 
@@ -590,14 +666,14 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
 
     changeMeasurementReq () {
         if (this.critRecord.measurementReq == "T" || this.critRecord.allowAttributeSpecs == "T") {
-            this.toleranceControlDisable = false;
+            this.toleranceControlDisable.set(false);
             if ( !this.dataLoading ) {
                 this.critRecord.minimumDecimalPrecision = null;
                 this.critRecord.gdtPrimary = null;
                 this.critRecord.units2 = null;
             }
         } else {
-            this.toleranceControlDisable = true;
+            this.toleranceControlDisable.set(true);
             if ( !this.dataLoading ) {
                 this.critRecord.minimumDecimalPrecision = null;
                 this.critRecord.gdtPrimary = null;
@@ -612,16 +688,16 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     }
 
     loadDescriptionListsData () {
-        this.skillLevelElementArrayList = [];
+        this.skillLevelElementArrayList.set([]);
         this.skillLevelList = [];
-        this.classCodeElementArrayList = [];
+        this.classCodeElementArrayList.set([]);
         this.classCodeList = [];
         this.defectLocationList = [];
-        this.defectLocationElementArrayList = [];
+        this.defectLocationElementArrayList.set([]);
         this.methodList = [];
-        this.methodElementArrayList = [];
+        this.methodElementArrayList.set([]);
         this.levelList = [];
-        this.levelElementArrayList = [];
+        this.levelElementArrayList.set([]);
         let params = {
             "appliesToModule": "IP"
         };
@@ -638,10 +714,21 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 this.defectLocationList = data.defectLocationList;
                 this.methodList = data.methodList;
                 this.levelList = data.inspectionLevelList;
-                this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification", "description" );
-                this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel", "skillDesc" );
-                this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation", "defectLocDesc" );
-                this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", "planName", false );
+
+                const classCodeArray: selectType[] = [];
+                const skillLevelArray: selectType[] = [];
+                const defectLocationArray: selectType[] = [];
+                const methodArray: selectType[] = [];
+
+                this.generateElementArrayFromObjects( this.classCodeList, classCodeArray, "classification", "description" );
+                this.generateElementArrayFromObjects( this.skillLevelList, skillLevelArray, "skillLevel", "skillDesc" );
+                this.generateElementArrayFromObjects( this.defectLocationList, defectLocationArray, "defectLocation", "defectLocDesc" );
+                this.generateElementArrayFromObjects( this.methodList, methodArray, "planCode", "planName", false );
+
+                this.classCodeElementArrayList.set(classCodeArray);
+                this.skillLevelElementArrayList.set(skillLevelArray);
+                this.defectLocationElementArrayList.set(defectLocationArray);
+                this.methodElementArrayList.set(methodArray);
                 if (this.critRecord && this.critRecord.planCode) {
                     this.dependentListPopulateDefault();
                 }
@@ -729,44 +816,44 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     }
 
     enableDisableBasedOnPlanCode () {
-        this.aqlDisable = false;
-        this.inspectionLevelDisable = false;
+        this.aqlDisable.set(false);
+        this.inspectionLevelDisable.set(false);
         if ( this.critRecord.planCode == "%" || this.critRecord.planCode == "F" ) {
-            this.aqlDisable = true;
-            this.inspectionLevelDisable = true;
+            this.aqlDisable.set(true);
+            this.inspectionLevelDisable.set(true);
         } else if ( this.critRecord.planCode == "Z14" ) {
             if ( this.ipCommonCriteriaDomain.ipSetup.lockoutZCritAql == "T" ) {
-                this.aqlDisable = true;
+                this.aqlDisable.set(true);
             } else {
-                this.aqlDisable = false;
+                this.aqlDisable.set(false);
             }
 
             if ( this.ipCommonCriteriaDomain.ipSetup.lockoutZCritInspLevel == "T" ) {
-                this.inspectionLevelDisable = true;
+                this.inspectionLevelDisable.set(true);
             } else {
-                this.inspectionLevelDisable = false;
+                this.inspectionLevelDisable.set(false);
             }
-            
+
         } else if ( this.critRecord.planCode == "1916" ) {
-            this.aqlDisable = true;
+            this.aqlDisable.set(true);
             // let cls = this.critRecord.classification;
             // let level = this.getFieldValue( "classification", cls, "classification", this.classCodeList );
             // switch ( level ) {
             //     case 'Minor':
             //     case 'Major':
             //     case 'Critical':
-            //         this.percentQtyDisable = true;
+            //         this.percentQtyDisable.set(true);
             //         break;
             //     default:
-            //         this.percentQtyDisable = false;
+            //         this.percentQtyDisable.set(false);
             //         break;
             // }
         }
 
         if ( this.critRecord.planCode == "%" || this.critRecord.planCode == "F" ) {
-            this.percentQtyDisable = false;
+            this.percentQtyDisable.set(false);
         } else {
-            this.percentQtyDisable = true;
+            this.percentQtyDisable.set(true);
             this.critRecord.percentQty = null;
         }
     }
@@ -782,14 +869,14 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     handleRequiredToolChanged () {
         if ( this.critRecord.toolNumbersRequired == "T" ) {
             this.critRecord.minimumNumberToolsRequired = 1;
-            this.isToolNumberDisable = false;
+            this.isToolNumberDisable.set(false);
             this.toolNumberBtnDisable.add = false;
             this.toolNumberBtnDisable.delete = false;
             this.toolNumberBtnDisable.save = true;
             this.toolNumberBtnDisable.cancel = true;
         } else {
             this.critRecord.minimumNumberToolsRequired = 0;
-            this.isToolNumberDisable = true;
+            this.isToolNumberDisable.set(true);
             this.toolNumberBtnDisable.add = true;
             this.toolNumberBtnDisable.delete = true;
             this.toolNumberBtnDisable.save = true;
@@ -850,13 +937,14 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                         }
                     }
                     let index = 0;
-                    this.aqlArrayList = [];
+                    const newAqlArrayList = [];
                     for (let item of initAqlArrayList) {
-                        this.aqlArrayList.push({
+                        newAqlArrayList.push({
                             "aql":   item,
                             "order": index++
                         });
                     }
+                    this.aqlArrayList.set(newAqlArrayList);
                     return Promise.resolve();
                 }
             } );
@@ -925,11 +1013,12 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
 
     updateDomainCritObjectOnTabChange () {
         if ( this.critRecord ) {
-            if ( this.isDataModified && !this.isScreenReadOnly ) {
-             
-                this.ipCommonCriteriaDomain.modifiedCritRecord = this.critRecord;
+            if ( this.isDataModified && !this.isScreenReadOnly() ) {
+
+                this.ipCommonCriteriaDomain.setModifiedCritRecord(this.critRecord);
             } else {
-                this.ipCommonCriteriaDomain.modifiedCritRecord = this.ipCommonCriteriaDomain.modifiedCritRecord ? this.ipCommonCriteriaDomain.modifiedCritRecord : null;
+                const modifiedRecord = this.ipCommonCriteriaDomain.getModifiedCritRecord();
+                this.ipCommonCriteriaDomain.setModifiedCritRecord(modifiedRecord ? modifiedRecord : null);
             }
         }
     }
@@ -939,11 +1028,11 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     }
 
     dataChanged () {
-        if ( !this.dataLoading && !this.isScreenReadOnly ) {
+        if ( !this.dataLoading && !this.isScreenReadOnly() ) {
             this.isDataModified = true;
-            this.ipCommonCriteriaDomain.saveDataDisable = false;
-            this.ipCommonCriteriaDomain.createNewDisable = true;
-            this.ipCommonCriteriaDomain.deleteDisable = true;
+            this.ipCommonCriteriaDomain.setSaveDataDisable(false);
+            this.ipCommonCriteriaDomain.setCreateNewDisable(true);
+            this.ipCommonCriteriaDomain.setDeleteDisable(true);
             this.updateButtons();
         }
     }
@@ -971,22 +1060,22 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     }
 
     createNewCrit () {
-        if (!this.accountabilityValues) {
-            this.accountabilityValues = [
+        if (!this.accountabilityValues() || this.accountabilityValues().length === 0) {
+            this.accountabilityValues.set([
                 { "label": "", "value": "" },
                 { "label": "A - Acceptance Report", "value": "A" },
                 { "label": "C - Characteristic", "value": "C" },
                 { "label": "F - Functional Test", "value": "F" },
                 { "label": "P - Product", "value": "P" }
-            ];
+            ]);
         }
-        this.ipCommonCriteriaDomain.isReactivating = false;
-        this.ipCommonCriteriaDomain.doCreateNew = false;
-        this.ipCommonCriteriaDomain.recordCreationInProcess = true;
-        this.ipCommonCriteriaDomain.saveDataDisable = false;
-        this.ipCommonCriteriaDomain.deleteDisable = true;
-        this.ipCommonCriteriaDomain.createNewDisable = true;
-        this.isScreenReadOnly = false;
+        this.ipCommonCriteriaDomain.setIsReactivating(false);
+        this.ipCommonCriteriaDomain.setDoCreateNew(false);
+        this.ipCommonCriteriaDomain.setRecordCreationInProcess(true);
+        this.ipCommonCriteriaDomain.setSaveDataDisable(false);
+        this.ipCommonCriteriaDomain.setDeleteDisable(true);
+        this.ipCommonCriteriaDomain.setCreateNewDisable(true);
+        this.isScreenReadOnly.set(false);
         this.critRecord = {};
         this.critRecord.measurementType = "A";
         this.critRecord.planCode = this.ipCommonCriteriaDomain.ipSetup.sampMthdDflt ? this.ipCommonCriteriaDomain.ipSetup.sampMthdDflt : "";
@@ -1023,14 +1112,30 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.critRecord.critDate = null;
         this.critRecord.machineCapable = "F";
         this.critRecord.machineDataRetrievalMethod = "S";
-        this.dmTemplateAttachmentSettings.attachmentGrp = 0;
-        this.dmTemplateAttachmentSettings.businessUnit = this.userData.businessUnit;
-        this.instructionAttachSettings.attachmentGrp = 0;
-        this.instructionAttachSettings.businessUnit = this.userData.businessUnit;
-        this.visibleAttachmentSettings.attachmentGrp = 0;
-        this.visibleAttachmentSettings.businessUnit = this.userData.businessUnit;
-        this.isToolNumberDisable = true;
-        this.ipCommonCriteriaDomain.requiredToolsList = [];
+
+        const dmSettings = this.dmTemplateAttachmentSettings();
+        if (dmSettings) {
+            dmSettings.attachmentGrp = 0;
+            dmSettings.businessUnit = this.userData.businessUnit;
+            this.dmTemplateAttachmentSettings.set(dmSettings);
+        }
+
+        const instSettings = this.instructionAttachSettings();
+        if (instSettings) {
+            instSettings.attachmentGrp = 0;
+            instSettings.businessUnit = this.userData.businessUnit;
+            this.instructionAttachSettings.set(instSettings);
+        }
+
+        const visSettings = this.visibleAttachmentSettings();
+        if (visSettings) {
+            visSettings.attachmentGrp = 0;
+            visSettings.businessUnit = this.userData.businessUnit;
+            this.visibleAttachmentSettings.set(visSettings);
+        }
+
+        this.isToolNumberDisable.set(true);
+        this.ipCommonCriteriaDomain.setRequiredToolsList([]);
         this.critRecord.instText = "";
         this.emptyDescriptionFields();
         this.enableDisableMeasurmentReq();
@@ -1046,7 +1151,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         }
         this.updateButtons();
         this.dataChanged();
-        this.isToleranceTypeCustom = false;
+        this.isToleranceTypeCustom.set(false);
     }
 
     getCritStatusBasedOnParams () {
@@ -1068,61 +1173,61 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
 
     handleTolearenceTypeSelection () {
         if ( this.critRecord.toleranceType == "T" ) {
-            this.specMinDisable = true;
-            this.specMaxDisable = true;
-            this.bilateralToleranceDisable = true;
-            this.positiveToleranceDisable = true;
-            this.negativeToleranceDisable = true;
-            this.targetDisable = false;
+            this.specMinDisable.set(true);
+            this.specMaxDisable.set(true);
+            this.bilateralToleranceDisable.set(true);
+            this.positiveToleranceDisable.set(true);
+            this.negativeToleranceDisable.set(true);
+            this.targetDisable.set(false);
         } else if ( this.critRecord.toleranceType == "D" ) {
-            this.specMinDisable = true;
-            this.specMaxDisable = true;
-            this.bilateralToleranceDisable = true;
-            this.positiveToleranceDisable = true;
-            this.negativeToleranceDisable = true;
-            this.targetDisable = true;
+            this.specMinDisable.set(true);
+            this.specMaxDisable.set(true);
+            this.bilateralToleranceDisable.set(true);
+            this.positiveToleranceDisable.set(true);
+            this.negativeToleranceDisable.set(true);
+            this.targetDisable.set(true);
         } else if ( this.critRecord.toleranceType == "B" ) {
-            this.specMinDisable = true;
-            this.specMaxDisable = true;
-            this.bilateralToleranceDisable = false;
-            this.positiveToleranceDisable = true;
-            this.negativeToleranceDisable = true;
-            this.targetDisable = false;
+            this.specMinDisable.set(true);
+            this.specMaxDisable.set(true);
+            this.bilateralToleranceDisable.set(false);
+            this.positiveToleranceDisable.set(true);
+            this.negativeToleranceDisable.set(true);
+            this.targetDisable.set(false);
         } else if ( this.critRecord.toleranceType == "U" ) {
-            this.specMinDisable = true;
-            this.specMaxDisable = true;
-            this.bilateralToleranceDisable = true;
-            this.positiveToleranceDisable = false;
-            this.negativeToleranceDisable = false;
-            this.targetDisable = false;
+            this.specMinDisable.set(true);
+            this.specMaxDisable.set(true);
+            this.bilateralToleranceDisable.set(true);
+            this.positiveToleranceDisable.set(false);
+            this.negativeToleranceDisable.set(false);
+            this.targetDisable.set(false);
         } else if ( this.critRecord.toleranceType == "N" ) {
-            this.specMinDisable = false;
-            this.specMaxDisable = true;
-            this.bilateralToleranceDisable = true;
-            this.positiveToleranceDisable = true;
-            this.negativeToleranceDisable = true;
-            this.targetDisable = true;
+            this.specMinDisable.set(false);
+            this.specMaxDisable.set(true);
+            this.bilateralToleranceDisable.set(true);
+            this.positiveToleranceDisable.set(true);
+            this.negativeToleranceDisable.set(true);
+            this.targetDisable.set(true);
         } else if ( this.critRecord.toleranceType == "X" ) {
-            this.specMinDisable = true;
-            this.specMaxDisable = false;
-            this.bilateralToleranceDisable = true;
-            this.positiveToleranceDisable = true;
-            this.negativeToleranceDisable = true;
-            this.targetDisable = true;
+            this.specMinDisable.set(true);
+            this.specMaxDisable.set(false);
+            this.bilateralToleranceDisable.set(true);
+            this.positiveToleranceDisable.set(true);
+            this.negativeToleranceDisable.set(true);
+            this.targetDisable.set(true);
         } else if ( this.critRecord.toleranceType == "M" ) {
-            this.specMinDisable = false;
-            this.specMaxDisable = false;
-            this.bilateralToleranceDisable = true;
-            this.positiveToleranceDisable = true;
-            this.negativeToleranceDisable = true;
-            this.targetDisable = true;
+            this.specMinDisable.set(false);
+            this.specMaxDisable.set(false);
+            this.bilateralToleranceDisable.set(true);
+            this.positiveToleranceDisable.set(true);
+            this.negativeToleranceDisable.set(true);
+            this.targetDisable.set(true);
         } else if ( this.critRecord.toleranceType == "C" ) {
-            this.specMinDisable = false;
-            this.specMaxDisable = false;
-            this.bilateralToleranceDisable = false;
-            this.positiveToleranceDisable = false;
-            this.negativeToleranceDisable = false;
-            this.targetDisable = false;
+            this.specMinDisable.set(false);
+            this.specMaxDisable.set(false);
+            this.bilateralToleranceDisable.set(false);
+            this.positiveToleranceDisable.set(false);
+            this.negativeToleranceDisable.set(false);
+            this.targetDisable.set(false);
         }
         this.emptyCharecteristicFields();
         this.dataChanged();
@@ -1205,9 +1310,9 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                         this.warnClickOK();
                     })
                 } else {
-                    this.ipCommonCriteriaHistoryList = [];
+                    this.ipCommonCriteriaHistoryList.set([]);
                     if ( data.ipCommonCriteriaHistList ) {
-                        this.ipCommonCriteriaHistoryList = data.ipCommonCriteriaHistList;
+                        this.ipCommonCriteriaHistoryList.set(data.ipCommonCriteriaHistList);
                     }
                     showModal( "#ipCommonCriteriaAuditTrailModal" );
                 }
@@ -1217,7 +1322,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
 
     listGetGridConfig() {
 
-        let gridConfig = GridComponent.getGridDefaultConfig(this.ipCommonCriteriaHistoryListGridContainer); //Load default config from Grid Component
+        let gridConfig = GridComponent.getGridDefaultConfig(this.ipCommonCriteriaHistoryListGridContainer()); //Load default config from Grid Component
         gridConfig.columns = this.ipCommonCriteriaDetailService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -1245,8 +1350,8 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         };
         gridConfig.onSelectionChanged = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
-            let index = this.ipCommonCriteriaHistoryList.indexOf(e.selectedRowsData[0]);
-            this.currentCommCritHistRecord = this.ipCommonCriteriaHistoryList[index];
+            let index = this.ipCommonCriteriaHistoryList().indexOf(e.selectedRowsData[0]);
+            this.currentCommCritHistRecord = this.ipCommonCriteriaHistoryList()[index];
             this.getMemoTextHistForCommCrit();
         };
         gridConfig.onRowClick = ( e ) => {
@@ -1254,9 +1359,9 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 this.currentCommCritHistRecord = e.data;
             }
         };
-        
-        gridConfig.stateStoring = this.ipCommonCritHistGridHelper.initGridStateStoring()
-        gridConfig.toolbar = this.ipCommonCritHistGridHelper.getToolBarConfig(gridConfig.columns);
+
+        gridConfig.stateStoring = this.ipCommonCritHistGridHelper()?.initGridStateStoring()
+        gridConfig.toolbar = this.ipCommonCritHistGridHelper()?.getToolBarConfig(gridConfig.columns);
         return gridConfig;
 
     }
@@ -1310,7 +1415,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     }
 
     disableCustomFunction() {
-        return (this.critRecord) ? this.critRecord.toleranceType == 'C' ? (this.isScreenReadOnly  ? true : false) : true : true;
+        return (this.critRecord) ? this.critRecord.toleranceType == 'C' ? (this.isScreenReadOnly()  ? true : false) : true : true;
     }
 
     initializeCustomDataVariables() {
@@ -1331,16 +1436,15 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 "method": "Text"
             }
         ];
-        this.customDataCalcGridData = [];
-        this.customDataCalcGridContainer = GRID_CONTAINERS_GENERIC_NAMES.IP_COMMON_CRITERIA_CUSTOM_GRID_CONTAINER;
-        this.customDataCalcGridGenericName = GRID_CONTAINERS_GENERIC_NAMES. IP_COMMON_CRITERIA_GRID_GENERIC_NAME;
+        this.customDataCalcGridData.set([]);
+        // Grid container and generic name are already initialized as signals, no need to reassign
         this.editCustomDataRow = false;
-        this.currentCustomGrid = lodash.cloneDeep(this.customDataCalcGridData);
-        this.ipCommonCriteriaDomain.customDataEdited = false;
+        this.currentCustomGrid = lodash.cloneDeep(this.customDataCalcGridData());
+        this.ipCommonCriteriaDomain.setCustomDataEdited(false);
     }
 
     getCustomDataCalcGridConfig() {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.customDataCalcGridContainer);
+        let gridConfig = GridComponent.getGridDefaultConfig(this.customDataCalcGridContainer());
         gridConfig.columns = this.ipCommonCriteriaDetailService.getCustomDataCalcGridColumns(this.lang(), this.retrievalMethods);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -1415,8 +1519,8 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             e.component.selectRows([e.key], false);
         }
 
-        gridConfig.stateStoring = this.customDataCalcGridHelper.initGridStateStoring()
-        gridConfig.toolbar = this.customDataCalcGridHelper.getToolBarConfig(gridConfig.columns);
+        gridConfig.stateStoring = this.customDataCalcGridHelper()?.initGridStateStoring()
+        gridConfig.toolbar = this.customDataCalcGridHelper()?.getToolBarConfig(gridConfig.columns);
         return gridConfig;
 
     }
@@ -1440,8 +1544,8 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                     showModal("#customDataCalcModal");
                     return;
                 }
-                this.ipCommonCriteriaDomain.segmentRecord = {};
-                this.customDataCalcGridData = [];
+                this.ipCommonCriteriaDomain.setSegmentRecord({});
+                this.customDataCalcGridData.set([]);
                 showModal("#customDataCalcModal");
                 let message = (data as any).message;
                 if (message) {
@@ -1462,22 +1566,22 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                             }
                         }
                         if (this.customDataCaptureView.elementType === 'customDataCalculation') {
-                            this.customDataCalcGridData = this.customDataCaptureView.customGrid ? this.customDataCaptureView.customGrid : [];
-                            this.currentCustomGrid = lodash.cloneDeep(this.customDataCalcGridData);
-                            this.ipCommonCriteriaDomain.segmentRecord = this.customDataCaptureView;
+                            this.customDataCalcGridData.set(this.customDataCaptureView.customGrid ? this.customDataCaptureView.customGrid : []);
+                            this.currentCustomGrid = lodash.cloneDeep(this.customDataCalcGridData());
+                            this.ipCommonCriteriaDomain.setSegmentRecord(this.customDataCaptureView);
                         }
                     } else {
                         this.createNewCustomElement();
                     }
                                         //Data is not loading in datagrid on first attempt
-                     this.customDataCalcDataGrid.getGridInstance().refresh();
+                     this.customDataCalcDataGrid()?.getGridInstance()?.refresh();
                 }
             });
         }
     }
 
     createNewCustomElement() {
-        this.ipCommonCriteriaDomain.segmentRecord = {
+        this.ipCommonCriteriaDomain.setSegmentRecord({
             "guiElementsPk":      0,
             "businessUnit":       this.userData.businessUnit,
             "moduleName":         "IPC",
@@ -1499,7 +1603,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             "appliesToIP":        'F',
             "appliesToSR":        'F',
             "dataCaptureLevel":   'O'
-        };
+        });
     }
 
     customModalClickOk() {
@@ -1512,7 +1616,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
 
     addNewRowToCustomDataCalc() {
         this.newCustomRowData = {};
-        let gridData = this.customDataCalcGridData;
+        let gridData = this.customDataCalcGridData();
         let highestIdentifier = 0;
         if (gridData && gridData.length > 0) {
             gridData.sort((a, b)=>{
@@ -1537,34 +1641,38 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.editCustomDataRow = true;
         this.newCustomRowData.formula = "";
         this.newCustomRowData.testName = "";
-        this.customDataCalcGridData.push(this.newCustomRowData);
+        const updatedGridData = [...this.customDataCalcGridData()];
+        updatedGridData.push(this.newCustomRowData);
+        this.customDataCalcGridData.set(updatedGridData);
     }
 
     cancelCustomDataChanges() {
-        this.customDataCalcGridData = lodash.cloneDeep(this.currentCustomGrid);
+        this.customDataCalcGridData.set(lodash.cloneDeep(this.currentCustomGrid));
         this.editCustomDataRow = false;
-        this.customDataCalcDataGrid.getGridInstance().refresh();
+        this.customDataCalcDataGrid()?.getGridInstance()?.refresh();
     }
 
     clickDelete() {
-        let rowKeys = this.customDataCalcDataGrid.getGridInstance().getSelectedRowKeys();
+        let rowKeys = this.customDataCalcDataGrid()?.getGridInstance()?.getSelectedRowKeys();
         let self = this;
         if (rowKeys.length > 0) {
             let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        const gridData = [...self.customDataCalcGridData()];
                         lodash.forEach(rowKeys, (row, key) => {
                             // TODO: Fix hlog usage - $log.info('clickDelete row', row);
-                            let index = self.customDataCalcGridData.indexOf(row);
-                            if (index == self.customDataCalcGridData.length - 1 && self.customDataCalcGridData.length > 1) {
-                                self.customDataCalcGridData[self.customDataCalcGridData.length - 2].finalChekbox = "T";
-                                self.customDataCalcGridData[self.customDataCalcGridData.length - 2].retrievalMethod = "Formula";
-                                self.customDataCalcGridData[self.customDataCalcGridData.length - 2].valueDesc = "Custom Data Calculation";
+                            let index = gridData.indexOf(row);
+                            if (index == gridData.length - 1 && gridData.length > 1) {
+                                gridData[gridData.length - 2].finalChekbox = "T";
+                                gridData[gridData.length - 2].retrievalMethod = "Formula";
+                                gridData[gridData.length - 2].valueDesc = "Custom Data Calculation";
                             }
-                            self.customDataCalcGridData.splice(index, 1);
+                            gridData.splice(index, 1);
                             this.editCustomDataRow = true;
                         });
+                        self.customDataCalcGridData.set(gridData);
                     }
                 });
         }
@@ -1572,16 +1680,17 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
 
     saveCustomDataChanges() {
         //Attributes for custom data calculation
-        let customDataCalcDataGrid = this.customDataCalcDataGrid.getGridInstance();
-        customDataCalcDataGrid.saveEditData().then(() => {
+        let customDataCalcDataGrid = this.customDataCalcDataGrid()?.getGridInstance();
+        customDataCalcDataGrid?.saveEditData().then(() => {
             let customAttributes: any = {};
-            if (this.customDataCalcGridData && this.customDataCalcGridData.length > 0) {
+            const gridData = this.customDataCalcGridData();
+            if (gridData && gridData.length > 0) {
                 let index = 0;
-                for (; index < this.customDataCalcGridData.length ;) {
-                    let row = this.customDataCalcGridData[index];
+                for (; index < gridData.length ;) {
+                    let row = gridData[index];
                     if (row.retrievalMethod == "Formula" && row.formula == "") {
                         let warningMessage = this.lang().A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD;
-                        warningMessage = warningMessage.replace("%1%", this.ipCommonCriteriaDomain.segmentRecord.label);
+                        warningMessage = warningMessage.replace("%1%", this.ipCommonCriteriaDomain.getSegmentRecord().label);
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         return;
                     } else if ((row.retrievalMethod == "Static" || row.retrievalMethod == "Polling") && row.testName == "") {
@@ -1598,14 +1707,16 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                         index++;
                     }
                 }
-                customAttributes.customGrid = this.customDataCalcGridData;
+                customAttributes.customGrid = this.customDataCalcGridData();
             }
 
-            this.ipCommonCriteriaDomain.segmentRecord.attributes = JSON.stringify(customAttributes);
-            this.currentCustomGrid = lodash.cloneDeep(this.customDataCalcGridData);
+            const segmentRecord = this.ipCommonCriteriaDomain.getSegmentRecord();
+            segmentRecord.attributes = JSON.stringify(customAttributes);
+            this.ipCommonCriteriaDomain.setSegmentRecord(segmentRecord);
+            this.currentCustomGrid = lodash.cloneDeep(this.customDataCalcGridData());
             this.editCustomDataRow = false;
-            this.ipCommonCriteriaDomain.saveDataDisable = false;
-            this.ipCommonCriteriaDomain.customDataEdited = true;
+            this.ipCommonCriteriaDomain.setSaveDataDisable(false);
+            this.ipCommonCriteriaDomain.setCustomDataEdited(true);
             this.isDataModified = true;
         });
     }
@@ -1626,17 +1737,23 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             });
             removeFontOnPasteFromHtml(quillInstane);
         }
-        setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
+        const editorComponent = this.commentsHtmlEditorComponent();
+        if (editorComponent) {
+            setHtmlConfigToComponent(editorComponent, editorConfig);
+        }
     }
 
 	setAuditEditorConfig() {
         let editorConfig = getDefaultHtmlEditorConfig();
-        setHtmlConfigToComponent(this.memoTextHtmlEditorComponent, editorConfig);
+        const editorComponent = this.memoTextHtmlEditorComponent();
+        if (editorComponent) {
+            setHtmlConfigToComponent(editorComponent, editorConfig);
+        }
     }
 
     changeExpand() {
-        this.expanded = this.expanded ? false : true;
-        if (this.expanded) {
+        this.expanded.set(!this.expanded());
+        if (this.expanded()) {
             this.htmlEditor.option('height', '1000px');
         } else {
             this.htmlEditor.option('height', '250px');
@@ -1666,8 +1783,12 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
 
     getMemoTextHistForCommCrit() {
         if (this.currentCommCritHistRecord) {
-            this.auditTrailAttachmentSettings.attachmentGrp = this.currentCommCritHistRecord.attachmentGrp;
-            this.auditTrailAttachmentSettings.businessUnit = this.currentCommCritHistRecord.businessUnit;
+            const settings = this.auditTrailAttachmentSettings();
+            if (settings) {
+                settings.attachmentGrp = this.currentCommCritHistRecord.attachmentGrp;
+                settings.businessUnit = this.currentCommCritHistRecord.businessUnit;
+                this.auditTrailAttachmentSettings.set(settings);
+            }
             if (this.currentCommCritHistRecord.instMtsn !== null && this.currentCommCritHistRecord.instMtsn > 0) {
                 let params = {
                     "moduleType":   "IP",
@@ -1680,7 +1801,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                         let warningMessage = this.getVariMessage((data as any).message);
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.ipCritInst = data.text;
+                        this.ipCritInst.set(data.text);
                     }
                 });
             }
@@ -1718,7 +1839,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     }
 
     setReactivationFlag(flag: boolean): void {
-        this.ipCommonCriteriaDomain.isReactivating = flag;
+        this.ipCommonCriteriaDomain.setIsReactivating(flag);
     }
 
     isRecordActive(record: ExtendedIpCommCrit): boolean {

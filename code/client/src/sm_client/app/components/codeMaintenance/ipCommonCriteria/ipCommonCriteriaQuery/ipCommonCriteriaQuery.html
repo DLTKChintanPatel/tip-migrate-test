@@ -7,7 +7,7 @@
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{lang().COMMON_CRITERIA_CODE}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input id='ipCommonCriteriaQuery1' type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.critCode" capitalize="true" name="none" autocomplete="off"
+                            <input id='ipCommonCriteriaQuery1' type="text" class="form-control input" [ngModel]="ipCommonCriteriaDomain.getQuery().critCode" (ngModelChange)="ipCommonCriteriaDomain.updateQueryField('critCode', $event)" capitalize="true" name="none" autocomplete="off"
                             maxlength="20" (focus)="helpModalListener(lang().COMMON_CRITERIA_CODE, 'Common_Criteria_Code', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:0')" />
                             <span (click)="findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
@@ -17,20 +17,22 @@
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{lang().SKILL_LEVEL}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input id='ipCommonCriteriaQuery2' type="text" class="form-control input" maxlength="10" list="skillLevelMRUList" [(ngModel)]="ipCommonCriteriaDomain.query.skillLevel"
+                            <input id='ipCommonCriteriaQuery2' type="text" class="form-control input" maxlength="10" list="skillLevelMRUList" [ngModel]="ipCommonCriteriaDomain.getQuery().skillLevel" (ngModelChange)="ipCommonCriteriaDomain.updateQueryField('skillLevel', $event)"
                             capitalize="true"  name="none" autocomplete="off" (focus)="helpModalListener(lang().SKILL_LEVEL, 'Skill_Level', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:1')"/>
                             <span (click)="openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;"class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                             <datalist id="skillLevelMRUList">
-                                <option *ngFor="let mruData of skillLevelMRUValues" value="{{mruData}}"></option>
+                                @for (mruData of skillLevelMRUValues(); track mruData) {
+                                    <option value="{{mruData}}"></option>
+                                }
                             </datalist>
                         </div>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{lang().CLASSIFICATION_CODE}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input id='ipCommonCriteriaQuery3' type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.classification" capitalize="true"  name="none" autocomplete="off"
+                            <input id='ipCommonCriteriaQuery3' type="text" class="form-control input" [ngModel]="ipCommonCriteriaDomain.getQuery().classification" (ngModelChange)="ipCommonCriteriaDomain.updateQueryField('classification', $event)" capitalize="true"  name="none" autocomplete="off"
                             (focus)="helpModalListener(lang().CLASSIFICATION_CODE, 'Classification_Code', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:2')" />
                             <span (click)="openCriteriaClassCodeFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
@@ -39,25 +41,27 @@
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{lang().DESCRIPTION}}</label>
-                        <input id='ipCommonCriteriaQuery4' type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.critDesc" name="none" autocomplete="off"
+                        <input id='ipCommonCriteriaQuery4' type="text" class="form-control input" [ngModel]="ipCommonCriteriaDomain.getQuery().critDesc" (ngModelChange)="ipCommonCriteriaDomain.updateQueryField('critDesc', $event)" name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().DESCRIPTION, 'Description', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:3')" />
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{lang().DEFECT_LOCATION}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input id='ipCommonCriteriaQuery5' type="text" class="form-control input" list="defectLocationMRUList" [(ngModel)]="ipCommonCriteriaDomain.query.defectLocation" capitalize="true"
+                            <input id='ipCommonCriteriaQuery5' type="text" class="form-control input" list="defectLocationMRUList" [ngModel]="ipCommonCriteriaDomain.getQuery().defectLocation" (ngModelChange)="ipCommonCriteriaDomain.updateQueryField('defectLocation', $event)" capitalize="true"
                             name="none" autocomplete="off" (focus)="helpModalListener(lang().DEFECT_LOCATION, 'Defect_Location', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:4')" />
                             <span (click)="openDefectLocationFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                             <datalist id="defectLocationMRUList">
-                                <option *ngFor="let mruData of defectLocationMRUValues" value="{{mruData}}"></option>
+                                @for (mruData of defectLocationMRUValues(); track mruData) {
+                                    <option value="{{mruData}}"></option>
+                                }
                             </datalist>
                         </div>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{lang().REFERENCE_LOCATION}}</label>
-                        <input id='ipCommonCriteriaQuery6' type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.referenceLocation" capitalize="true"  name="none" autocomplete="off"
+                        <input id='ipCommonCriteriaQuery6' type="text" class="form-control input" [ngModel]="ipCommonCriteriaDomain.getQuery().referenceLocation" (ngModelChange)="ipCommonCriteriaDomain.updateQueryField('referenceLocation', $event)" capitalize="true"  name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().REFERENCE_LOCATION, 'Reference_Location', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:5')"/>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
@@ -65,7 +69,8 @@
                         <tip-date-field
                             inputId="ipCommonCriteriaQuery7"
                             className="form-control input"
-                            [(value)]="ipCommonCriteriaDomain.query.critDate"
+                            [value]="ipCommonCriteriaDomain.getQuery().critDate"
+                            (valueChange)="ipCommonCriteriaDomain.updateQueryField('critDate', $event)"
                             (onFocusIn)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:6')">
                         </tip-date-field>
                     </div>
@@ -74,7 +79,7 @@
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{lang().REVISED_BY}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input id='ipCommonCriteriaQuery8' type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.whoModified" name="none" autocomplete="off"
+                            <input id='ipCommonCriteriaQuery8' type="text" class="form-control input" [ngModel]="ipCommonCriteriaDomain.getQuery().whoModified" (ngModelChange)="ipCommonCriteriaDomain.updateQueryField('whoModified', $event)" name="none" autocomplete="off"
                             (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:7')" />
                             <span (click)="openLoginIdForm('whoModified')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
@@ -84,7 +89,7 @@
                     <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
                         <!-- <div id="revisionRequired" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" [(ngModel)]="ipCommonCriteriaDomain.query.revisionRequired" 
                         (focus)="helpModalListener(lang().REVISION_REQUIRED, 'Revision_Required', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:8')"></div> -->
-                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="revisionRequired" name="revisionRequired" [(value)]="ipCommonCriteriaDomain.query.revisionRequired" 
+                        <dx-check-box (onValueChanged)="checkBoxToggled($event); ipCommonCriteriaDomain.updateQueryField('revisionRequired', $event.value)" id="revisionRequired" name="revisionRequired" [value]="ipCommonCriteriaDomain.getQuery().revisionRequired"
                         class="dx-check-box-font-fix" (focus)="helpModalListener(lang().REVISION_REQUIRED, 'Revision_Required', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:8')"></dx-check-box>
                         <label> {{lang().REVISION_REQUIRED}}</label>
 
@@ -92,7 +97,7 @@
                     <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
                         <!-- <div id="prvntIfPriorCritIncmp" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" [(ngModel)]="ipCommonCriteriaDomain.query.prvntIfPriorCritIncmp" 
                         (focus)="helpModalListener(lang().PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP, 'Prevent_Processing_if_Prior_Ops', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:9')" ></div> -->
-                        <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="prvntIfPriorCritIncmp" name="prvntIfPriorCritIncmp" [(value)]="ipCommonCriteriaDomain.query.prvntIfPriorCritIncmp" 
+                        <dx-check-box (onValueChanged)="checkBoxToggled($event); ipCommonCriteriaDomain.updateQueryField('prvntIfPriorCritIncmp', $event.value)" id="prvntIfPriorCritIncmp" name="prvntIfPriorCritIncmp" [value]="ipCommonCriteriaDomain.getQuery().prvntIfPriorCritIncmp"
                         class="dx-check-box-font-fix" (focus)="helpModalListener(lang().PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP, 'Prevent_Processing_if_Prior_Ops', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:9')"></dx-check-box>
                         <label> {{lang().PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP}}</label>
                     </div>
@@ -103,9 +108,11 @@
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
                                 <label>{{lang().CRITERIA_STATUS}}</label>
-                                <select id='ipCommonCriteriaQueryDropdown1' class="form-control" [(ngModel)]="ipCommonCriteriaDomain.query.critStatus" 
+                                <select id='ipCommonCriteriaQueryDropdown1' class="form-control" [ngModel]="ipCommonCriteriaDomain.getQuery().critStatus" (ngModelChange)="ipCommonCriteriaDomain.updateQueryField('critStatus', $event)"
                                 (focus)="helpModalListener(lang().CRITERIA_STATUS, 'Criteria_Status', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:10')" >
-                                    <option *ngFor="let select of critStatusArray" value="{{select}}">{{select}}</option>
+                                    @for (select of critStatusArray(); track select) {
+                                        <option value="{{select}}">{{select}}</option>
+                                    }
                                 </select>  
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
@@ -113,14 +120,15 @@
                                 <tip-date-field
                                     inputId="ipCommonCriteriaQuery9"
                                     className="form-control input"
-                                    [(value)]="ipCommonCriteriaDomain.query.dateApproved"
+                                    [value]="ipCommonCriteriaDomain.getQuery().dateApproved"
+                                    (valueChange)="ipCommonCriteriaDomain.updateQueryField('dateApproved', $event)"
                                     (onFocusIn)="helpModalListener(lang().DATE_APPROVED, 'Date_Approved', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:11')">
                                 </tip-date-field>
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
                                 <label>{{lang().APPROVED_BY}}</label>
                                 <div class="input-group add-on" style="width: 100%;">
-                                    <input id='ipCommonCriteriaQuery10' type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.approvedBy"  autocomplete="off"
+                                    <input id='ipCommonCriteriaQuery10' type="text" class="form-control input" [ngModel]="ipCommonCriteriaDomain.getQuery().approvedBy" (ngModelChange)="ipCommonCriteriaDomain.updateQueryField('approvedBy', $event)" autocomplete="off"
                                     (focus)="helpModalListener(lang().APPROVED_BY, 'Approved_By', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:12')"/>
                                     <span (click)="openLoginIdForm('approvedBy')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                                         <i class="fa fa-ellipsis-v"></i>
@@ -132,14 +140,15 @@
                                 <tip-date-field
                                     inputId="ipCommonCriteriaQuery11"
                                     className="form-control input"
-                                    [(value)]="ipCommonCriteriaDomain.query.dateCompleted"
+                                    [value]="ipCommonCriteriaDomain.getQuery().dateCompleted"
+                                    (valueChange)="ipCommonCriteriaDomain.updateQueryField('dateCompleted', $event)"
                                     (onFocusIn)="helpModalListener(lang().DATE_COMPLETED, 'Date_Completed', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:13')">
                                 </tip-date-field>
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
                                 <label>{{lang().COMPLETED_BY}}</label>
                                 <div class="input-group add-on" style="width: 100%;">
-                                    <input id='ipCommonCriteriaQuery12' type="text" class="form-control input" [(ngModel)]="ipCommonCriteriaDomain.query.completedBy" name="none" autocomplete="off"
+                                    <input id='ipCommonCriteriaQuery12' type="text" class="form-control input" [ngModel]="ipCommonCriteriaDomain.getQuery().completedBy" (ngModelChange)="ipCommonCriteriaDomain.updateQueryField('completedBy', $event)" name="none" autocomplete="off"
                                     (focus)="helpModalListener(lang().COMPLETED_BY, 'Completed_By', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:14')"/>
                                     <span (click)="openLoginIdForm('completedBy')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                                         <i class="fa fa-ellipsis-v"></i>
@@ -150,7 +159,7 @@
                                  <!-- <div id="approved" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" [(ngModel)]="ipCommonCriteriaDomain.query.approved"
                                   (focus)="helpModalListener(lang().APPROVED, 'Approved', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:15')"></div> -->
 
-                                  <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="approved" name="approved" [(value)]="ipCommonCriteriaDomain.query.approved" 
+                                  <dx-check-box (onValueChanged)="checkBoxToggled($event); ipCommonCriteriaDomain.updateQueryField('approved', $event.value)" id="approved" name="approved" [value]="ipCommonCriteriaDomain.getQuery().approved"
                                   class="dx-check-box-font-fix" (focus)="helpModalListener(lang().APPROVED, 'Approved', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:15')"></dx-check-box>
                                 <label>{{lang().APPROVED}}</label>
                             </div>
@@ -158,7 +167,7 @@
                                 <!-- <div id="completed" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" [(ngModel)]="ipCommonCriteriaDomain.query.completed"
                                (focus)="helpModalListener(lang().COMPLETED, 'Completed', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:16')"></div> -->
                                
-                               <dx-check-box (onValueChanged)="checkBoxToggled($event)" id="completed" name="completed" [(value)]="ipCommonCriteriaDomain.query.completed" 
+                               <dx-check-box (onValueChanged)="checkBoxToggled($event); ipCommonCriteriaDomain.updateQueryField('completed', $event.value)" id="completed" name="completed" [value]="ipCommonCriteriaDomain.getQuery().completed"
                                   class="dx-check-box-font-fix" (focus)="helpModalListener(lang().COMPLETED, 'Completed', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:16')"></dx-check-box>
                                <label> {{lang().COMPLETED}}</label>
        
@@ -168,14 +177,16 @@
                             <div class="col-sm-6 form-group has-feedback">
                                 <label class="wrap-lablel" attr.title={{lang().ACCOUNTABILITY_TYPE}}>{{lang().ACCOUNTABILITY_TYPE}}</label>
                                 <span>
-                                    <select id='ipCommonCriteriaQueryDropdown2' class="form-control" [(ngModel)]="ipCommonCriteriaDomain.query.accountabilityType" >
-                                        <option *ngFor="let select of accountabilityArray" value="{{select}}">{{select}}</option>
-                                    </select> 
+                                    <select id='ipCommonCriteriaQueryDropdown2' class="form-control" [ngModel]="ipCommonCriteriaDomain.getQuery().accountabilityType" (ngModelChange)="ipCommonCriteriaDomain.updateQueryField('accountabilityType', $event)" >
+                                        @for (select of accountabilityArray(); track select) {
+                                            <option value="{{select}}">{{select}}</option>
+                                        }
+                                    </select>
                                 </span>
                             </div>
 			                <div class="col-sm-6 form-group has-feedback">
                                 <label>{{lang().DEVICE_ID}}</label>
-                                <input id='ipCommonCriteriaQuery13' type="text" class="form-control input" name="none" [(ngModel)]="ipCommonCriteriaDomain.query.deviceId" (focus)="helpModalListener(lang().DEVICE_ID, 'Device_ID', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:17')" name="none" autocomplete="off"/>
+                                <input id='ipCommonCriteriaQuery13' type="text" class="form-control input" name="none" [ngModel]="ipCommonCriteriaDomain.getQuery().deviceId" (ngModelChange)="ipCommonCriteriaDomain.updateQueryField('deviceId', $event)" (focus)="helpModalListener(lang().DEVICE_ID, 'Device_ID', 'b316dc666a1656d12a7c9b65928e6593037c89c87a93ea02cbf155587609fad7:17')" name="none" autocomplete="off"/>
                             </div>
                         </div>
                     </div>
@@ -185,9 +196,11 @@
                     <div class="col-md-12">
                         <div class="pull-right">
                             <div class="row">
-                                <span *ngIf="showChildBUCheckBox()">
-                                    <dx-check-box id='ipCommonCriteriaQueryCheckbox1' [(value)]="ipCommonCriteriaDomain.usingChildren" name="usingChildren" class="dx-check-box-font-fix" text={{lang().INCLUDE_CHILD_BU}}></dx-check-box>
-                                </span>
+                                @if (showChildBUCheckBox()) {
+                                    <span>
+                                        <dx-check-box id='ipCommonCriteriaQueryCheckbox1' [value]="ipCommonCriteriaDomain.getUsingChildren()" (valueChange)="ipCommonCriteriaDomain.setUsingChildren($event)" name="usingChildren" class="dx-check-box-font-fix" text={{lang().INCLUDE_CHILD_BU}}></dx-check-box>
+                                    </span>
+                                }
                                 <button id='ipCommonCriteriaQueryButton1' class="btn btn-primary" type="button" (click)="queryClear()" attr.title={{lang().CLEAR}}>{{lang().CLEAR}}</button>
                                 <button id='ipCommonCriteriaQueryButton2' class="btn btn-primary" type="button" (click)="queryOk()" attr.title={{lang().OK}}>{{lang().OK}}</button>
                             </div>
@@ -201,8 +214,18 @@
 
 
 
-<tip-defect-location-find-form [lang]="lang()" *ngIf="defectLocationFindForm.componentLoaded" (onOkClicked)="defectLocationFindFormGridClickOK($event)"></tip-defect-location-find-form>
-<tip-login-id-find-form [lang]="lang()" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
-<tip-skill-level-find-form [lang]="lang()" *ngIf="skillLevelFindForm.componentLoaded" [moduleType]="'IP'" (onOkClicked)="skillLevelFindFormGridClickOK($event)"></tip-skill-level-find-form>
-<tip-common-criteria-find-form [lang]="lang()" *ngIf="commonCriteriaFindForm.componentLoaded" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
-<tip-criteria-class-code-find-form [lang]="lang()" *ngIf="criteriaClassCodeFindForm.componentLoaded" (onOkClicked)="criteriaClassCodeFindFormGridClickOK($event)"></tip-criteria-class-code-find-form>
+@if (defectLocationFindForm.componentLoaded) {
+    <tip-defect-location-find-form [lang]="lang()" (onOkClicked)="defectLocationFindFormGridClickOK($event)"></tip-defect-location-find-form>
+}
+@if (loginIdFindForm.componentLoaded) {
+    <tip-login-id-find-form [lang]="lang()" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+}
+@if (skillLevelFindForm.componentLoaded) {
+    <tip-skill-level-find-form [lang]="lang()" [moduleType]="'IP'" (onOkClicked)="skillLevelFindFormGridClickOK($event)"></tip-skill-level-find-form>
+}
+@if (commonCriteriaFindForm.componentLoaded) {
+    <tip-common-criteria-find-form [lang]="lang()" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
+}
+@if (criteriaClassCodeFindForm.componentLoaded) {
+    <tip-criteria-class-code-find-form [lang]="lang()" (onOkClicked)="criteriaClassCodeFindFormGridClickOK($event)"></tip-criteria-class-code-find-form>
+}
