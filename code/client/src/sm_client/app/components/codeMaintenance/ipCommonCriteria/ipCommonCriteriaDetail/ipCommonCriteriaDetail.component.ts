@@ -387,14 +387,14 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             { "label": "F - Functional Test", "value": "F" },
             { "label": "P - Product", "value": "P" }
         ]);
-        
-        if(!this.ipCommonCriteriaDomain.isReactivating) {
+
+        if(!this.ipCommonCriteriaDomain.getIsReactivating()) {
             this.critRecord = !this.objectIsEmpty(this.ipCommonCriteriaDomain.getModifiedCritRecord())
                                 ? lodash.cloneDeep( this.ipCommonCriteriaDomain.getModifiedCritRecord() )
                                 : lodash.cloneDeep( this.ipCommonCriteriaDomain.getSelectedListRow() );
         }
 
-        if ( this.critRecord.ipCommCritPk || this.ipCommonCriteriaDomain.isReactivating ) {
+        if ( this.critRecord.ipCommCritPk || this.ipCommonCriteriaDomain.getIsReactivating() ) {
             this.critRecord.specMin = this.convertToDecimalPlaces( this.critRecord.specMin );
             this.critRecord.specMax = this.convertToDecimalPlaces( this.critRecord.specMax );
             this.critRecord.critDate = dateToFrmtDate( this.critRecord.critDate );
@@ -432,9 +432,9 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             this.methodChanged();
             this.inspectLevelChanged();
             if ( !this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F" ) {
-                this.loadInstructionMemoText(this.ipCommonCriteriaDomain.isReactivating ? "T" : "F").then(() => {
-					if (this.critRecord.instMtsn != null && this.critRecord.instMtsn != 0 
-						&& !isNullOrEmptyString(this.instructionMemoText) && this.ipCommonCriteriaDomain.isReactivating) {
+                this.loadInstructionMemoText(this.ipCommonCriteriaDomain.getIsReactivating() ? "T" : "F").then(() => {
+					if (this.critRecord.instMtsn != null && this.critRecord.instMtsn != 0
+						&& !isNullOrEmptyString(this.instructionMemoText) && this.ipCommonCriteriaDomain.getIsReactivating()) {
 						this.critRecord.isInstTextRevised = 'T';
 					}
 				});
@@ -785,9 +785,13 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         switch ( pcode ) {
             case "1916":
                 let tempArray = this.classCodeList.filter( item => item.classification );
-                this.generateElementArrayFromObjects( tempArray, this.classCodeElementArrayList, "classification", "description" );
+                this.classCodeElementArrayList.set(
+                    this.generateElementArrayFromObjects( tempArray, null, "classification", "description" )
+                );
                 tarr = this.levelList.filter( item => item.planCode == "1916" );
-                this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName" );
+                this.levelElementArrayList.set(
+                    this.generateElementArrayFromObjects( tarr, null, "inspectionLevel", "inspLevelName" )
+                );
 
                 // if (!tarr.map(item => item.inspectionLevel).includes(this.critRecord.inspectionLevel)) {
                 switch (level) {
@@ -799,7 +803,9 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                         break;
                     case 'Critical':
                         tarr = this.levelList.filter(item => item.inspectionLevel == "1916-VII");
-                        this.generateElementArrayFromObjects(tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName");
+                        this.levelElementArrayList.set(
+                            this.generateElementArrayFromObjects(tarr, null, "inspectionLevel", "inspLevelName")
+                        );
                         this.critRecord.inspectionLevel = "1916-VII";
                         break;
                     default:
@@ -808,9 +814,13 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 break;
             case "Z14":
             default:
-                this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification", "description" );
+                this.classCodeElementArrayList.set(
+                    this.generateElementArrayFromObjects( this.classCodeList, null, "classification", "description" )
+                );
                 tarr = this.levelList.filter( item => item.planCode == pcode || (!this.isPlanCodeSpecial() && !item.planCode) );
-                this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName" );
+                this.levelElementArrayList.set(
+                    this.generateElementArrayFromObjects( tarr, null, "inspectionLevel", "inspLevelName" )
+                );
                 break;
         }
     }
@@ -952,31 +962,33 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         
     }
 
-    generateElementArrayFromObjects ( objectArrayToBeConverted?: any, resultElementArrayList?: any, fieldName?: string, fieldDesc?: string, includeBlank: boolean = true ) {
+    generateElementArrayFromObjects ( objectArrayToBeConverted?: any, resultElementArrayList?: any, fieldName?: string, fieldDesc?: string, includeBlank: boolean = true ): any[] {
+        const newArray: any[] = [];
+
         if ( objectArrayToBeConverted ) {
             if (fieldDesc) {
-                resultElementArrayList.length = 0;
                 if (includeBlank) {
-                    resultElementArrayList.push({ "value": '', "label": '' });
+                    newArray.push({ "value": '', "label": '' });
                 }
                 for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
-                    resultElementArrayList.push( {
+                    newArray.push( {
                         "value": objectArrayToBeConverted[i][fieldName],
                         "label": lodash.get(objectArrayToBeConverted[i], fieldName,"") + ' - ' + lodash.get(objectArrayToBeConverted[i], fieldDesc, "")
                     } );
                 }
-                resultElementArrayList.sort((a, b) => (a.label > b.label) ? 1 : -1);
+                newArray.sort((a, b) => (a.label > b.label) ? 1 : -1);
             } else {
-                resultElementArrayList.length = 0;
                 if (includeBlank) {
-                    resultElementArrayList.push( "" );
+                    newArray.push( "" );
                 }
                 for ( let i = 0; i < objectArrayToBeConverted.length; i++ ) {
-                    resultElementArrayList.push( objectArrayToBeConverted[i][fieldName] );
+                    newArray.push( objectArrayToBeConverted[i][fieldName] );
                 }
-                resultElementArrayList.sort();
+                newArray.sort();
             }
         }
+
+        return newArray;
     }
 
     getFieldValue ( fieldName?: string, value?: string, indexField?: string, listOfObjects?: any[] ) {
