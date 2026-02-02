@@ -600,13 +600,13 @@ export class TipAgGridComponent implements OnInit, OnChanges {
                             if (rowData[index] !== undefined) {
                                 let processedValue: any = rowData[index];
 
-                                // Extract actual values from composite values with __SPAN__
+                                // Extract actual values from composite values with ###
                                 if (
                                     typeof processedValue === "string" &&
-                                    processedValue.includes("__SPAN__")
+                                    processedValue.includes("###")
                                 ) {
                                     const parts =
-                                        processedValue.split("__SPAN__");
+                                        processedValue.split("###");
                                     processedValue =
                                         parts.length > 1
                                             ? parts[1]
@@ -640,14 +640,14 @@ export class TipAgGridComponent implements OnInit, OnChanges {
 
     /**
      * Process cell from clipboard for single cell paste
-     * Extracts values from composite __SPAN__ format
+     * Extracts values from composite ### format
      */
     processCellFromClipboard = (params: ProcessCellForExportParams): any => {
         let value = params.value;
 
-        // Extract actual values from composite values with __SPAN__
-        if (typeof value === "string" && value.includes("__SPAN__")) {
-            const parts = value.split("__SPAN__");
+        // Extract actual values from composite values with ###
+        if (typeof value === "string" && value.includes("###")) {
+            const parts = value.split("###");
             value = parts.length > 1 ? parts[1] : value;
         }
 
@@ -790,8 +790,8 @@ export class TipAgGridComponent implements OnInit, OnChanges {
             flatColumns.forEach((col: any) => {
                 let cellValue = this.getCellValue(row, col);
 
-                if (typeof cellValue === 'string' && cellValue.includes('__SPAN__')) {
-                    const parts = cellValue.split('__SPAN__');
+                if (typeof cellValue === 'string' && cellValue.includes('###')) {
+                    const parts = cellValue.split('###');
                     cellValue = parts.length > 1 ? parts[1] : parts[0];
                 }
 
@@ -834,8 +834,8 @@ export class TipAgGridComponent implements OnInit, OnChanges {
             this.rowData.forEach((row: any) => {
                 let cellValue = this.getCellValue(row, col);
 
-                if (typeof cellValue === 'string' && cellValue.includes('__SPAN__')) {
-                    const parts = cellValue.split('__SPAN__');
+                if (typeof cellValue === 'string' && cellValue.includes('###')) {
+                    const parts = cellValue.split('###');
                     cellValue = parts.length > 1 ? parts[1] : parts[0];
                 }
 
@@ -984,18 +984,16 @@ export class TipAgGridComponent implements OnInit, OnChanges {
 
                 let value = this.getCellValue(row, col);
 
-                // Handle __SPAN__ delimiter - extract the spanning key
-                let spanKey = value;
-                if (typeof value === 'string' && value.includes('__SPAN__')) {
-                    const parts = value.split('__SPAN__');
-                    spanKey = parts[0];
+                let mergeKey = value;
+                if (typeof value === 'string' && value.includes('###')) {
+                    mergeKey = value;
                 }
 
                 const lastMerge = mergeCandidates[colIndex][mergeCandidates[colIndex].length - 1];
 
                 const canExtendMerge =
                     lastMerge &&
-                    lastMerge.value === spanKey &&
+                    lastMerge.value === mergeKey &&
                     lastMerge.end === dataRowIndex - 1;
 
                 if (canExtendMerge) {
@@ -1004,7 +1002,7 @@ export class TipAgGridComponent implements OnInit, OnChanges {
                     mergeCandidates[colIndex].push({
                         start: dataRowIndex,
                         end: dataRowIndex,
-                        value: spanKey,
+                        value: mergeKey,
                     });
                 }
             });
