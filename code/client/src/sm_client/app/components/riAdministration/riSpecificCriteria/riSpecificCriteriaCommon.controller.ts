@@ -39,7 +39,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
             supplier:      "SUPPLIER",
             manufacturer:  "MANUFACTURER"
         };
-        this.domain.disableCopyHeader = true;
+        this.domain.disableCopyHeader.set(true);
     }
 
     convertDataForServer(record: any) {
@@ -71,23 +71,25 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
                     let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.requiredToolsList = data.riCritRequiredToolsList ?? [];
+                    this.domain.requiredToolsList.set(data.riCritRequiredToolsList ?? []);
                 }
             });
         }
     }
 
     saveRecord () {
-        if ( this.domain.record ) {
-            this.domain.record.instText = this.removeHeadAndBodyTagsFromHTML( this.domain.record.instText );
-            
-            if (!this.inspectionLevelDisable && isNullOrEmpty(this.domain.record.inspectionLevel)) {
+        if ( this.domain.record() ) {
+            const record = lodash.cloneDeep(this.domain.record());
+            record.instText = this.removeHeadAndBodyTagsFromHTML( record.instText );
+            this.domain.record.set(record);
+
+            if (!this.inspectionLevelDisable && isNullOrEmpty(this.domain.record().inspectionLevel)) {
                 this.showMessageBox("ENTER_VALID_INSPECTION_LEVEL", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.doFocus('inspectionLevel');
                 }); 
                 return;
             }
-            if ( !this.domain.record.critCode || this.domain.record.critCode.trim() == '' ) {
+            if ( !this.domain.record().critCode || this.domain.record().critCode.trim() == '' ) {
                 let warningMessage = this.lang().ENTER_CRIT_CODE_BEFORE_CONTINUING;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.handleFocus(warningMessage);
@@ -113,7 +115,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
             }
             if (this.checkIfNoQuantityOrPercentageSpecified()) {
                 let warningMessage = "";
-                if (this.domain.record.planCode == 'F') {
+                if (this.domain.record().planCode == 'F') {
                     warningMessage = this.lang().SPECIFY_A_VALID_SAMPLING_QUANTITY;
                 } else {
                     warningMessage = this.lang().SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
@@ -123,7 +125,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
                 });
                 return;
             }
-            if (this.domain.record.preloadQtyType == 'S' && (!this.domain.record.numberRowsPerPiece || this.domain.record.numberRowsPerPiece < 1)) {
+            if (this.domain.record().preloadQtyType == 'S' && (!this.domain.record().numberRowsPerPiece || this.domain.record().numberRowsPerPiece < 1)) {
                 let warningMessage = this.lang().PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.handleFocus(warningMessage);
@@ -132,7 +134,8 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
             }
 
             if ( this.domain.isNewRecord() ) {
-                this.mergeHeaderInfoToDataToBeSaved( this.domain.record, this.domain.record );
+                const mergedRecord = this.mergeHeaderInfoToDataToBeSaved( this.domain.record(), this.domain.record() );
+                this.domain.record.set(mergedRecord);
                 if ( this.checkIfHeaderValuesEmpty() ) {
                     let warningMessage = this.lang().NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
@@ -153,9 +156,9 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
     checkIfInspectionTypesSelected() {
         // TODO: Fix hlog usage - $log.info("checkIfInspectionTypesSelected");
         let result = false;
-        if ("F" == this.domain.record.firstarticle && "F" == this.domain.record.lotByLot &&
-            "F" == this.domain.record.periodicInsp && "F" == this.domain.record.engineering &&
-            "F" == this.domain.record.sourceInsp) {
+        if ("F" == this.domain.record().firstarticle && "F" == this.domain.record().lotByLot &&
+            "F" == this.domain.record().periodicInsp && "F" == this.domain.record().engineering &&
+            "F" == this.domain.record().sourceInsp) {
             result = true;
         }
         return result;
@@ -181,19 +184,19 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
     }
 
     checkIfNoMethodSpecified () {
-        return !this.domain.record.planCode;
+        return !this.domain.record().planCode;
     }
 
     checkIfNoQuantityOrPercentageSpecified () {
-        return (this.domain.record.planCode == 'F' || this.domain.record.planCode == '%') && (!this.domain.record.percentQty || this.domain.record.percentQty < 1 || Math.ceil(this.domain.record.percentQty) != this.domain.record.percentQty);
+        return (this.domain.record().planCode == 'F' || this.domain.record().planCode == '%') && (!this.domain.record().percentQty || this.domain.record().percentQty < 1 || Math.ceil(this.domain.record().percentQty) != this.domain.record().percentQty);
     }
 
     checkIfHeaderValuesEmpty() {
         // TODO: Fix hlog usage - $log.info("checkIfHeaderValuesEmpty");
-        if (!this.domain.record || (isNullOrEmpty(this.domain.record.partNumber) && isNullOrEmpty(this.domain.record.poNumber)
-            && isNullOrEmpty(this.domain.record.customerNumber) && isNullOrEmpty(this.domain.record.partRevision)
-            && isNullOrEmpty(this.domain.record.supplier) && isNullOrEmpty(this.domain.record.manufacturer)
-            && isNullOrEmpty(this.domain.record.siteCode))) {
+        if (!this.domain.record() || (isNullOrEmpty(this.domain.record().partNumber) && isNullOrEmpty(this.domain.record().poNumber)
+            && isNullOrEmpty(this.domain.record().customerNumber) && isNullOrEmpty(this.domain.record().partRevision)
+            && isNullOrEmpty(this.domain.record().supplier) && isNullOrEmpty(this.domain.record().manufacturer)
+            && isNullOrEmpty(this.domain.record().siteCode))) {
             return true;
         }
         return false;
@@ -201,8 +204,8 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
 
     checkCustomTolerance(saveToDb: boolean) {
         let record: RiCriteria = {};
-        if (saveToDb == true || (this.domain.record && this.domain.record.toleranceType)) {
-            record = this.domain.record;
+        if (saveToDb == true || (this.domain.record() && this.domain.record().toleranceType)) {
+            record = this.domain.record();
         } else {
             record = this.domain.getCurrentSelectedRecord();
         }
@@ -210,7 +213,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
             return;
         }
         if (record.toleranceType == "C") {
-            if (!this.domain.customDataEdited) {
+            if (!this.domain.customDataEdited()) {
                 let params: CustomElementGetRequestDTO = {
                     moduleFk:   record.riCriteriaPk,
                     moduleRev:  record.critRev,
@@ -264,30 +267,30 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
     }
 
     saveDataToDb () {
-        if (this.domain.charDimPropertiesChanged) {
+        if (this.domain.charDimPropertiesChanged()) {
             this.prepareCharDimPropertiesForDB();
         }
         // TODO: Fix hlog usage - $log.info( "saveDataToDb" );
-        if (this.domain.record.riCriteriaPk == 0 && this.domain.record.partNumber) {
-            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.record.partNumber);
+        if (this.domain.record().riCriteriaPk == 0 && this.domain.record().partNumber) {
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.record().partNumber);
         }
-        if (this.domain.record.riCriteriaPk == 0 && this.domain.record.customerNumber) {
-            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.record.customerNumber);
+        if (this.domain.record().riCriteriaPk == 0 && this.domain.record().customerNumber) {
+            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.record().customerNumber);
         }
-        if ((!this.domain.record.riCriteriaPk || this.domain.record.riCriteriaPk == 0) && this.domain.record.supplier) {
-            this.angularDataService.addMRUEntry('supplierMRU', this.domain.record.supplier);
+        if ((!this.domain.record().riCriteriaPk || this.domain.record().riCriteriaPk == 0) && this.domain.record().supplier) {
+            this.angularDataService.addMRUEntry('supplierMRU', this.domain.record().supplier);
         }
-        let recordCopy: RiCriteria = lodash.cloneDeep(this.domain.record);
-        recordCopy.instText = this.domain.memoText;
+        let recordCopy: RiCriteria = lodash.cloneDeep(this.domain.record());
+        recordCopy.instText = this.domain.memoText();
         this.convertDataForServer(recordCopy);
         let params: SaveDeleteRiSpecCritRequestDTO = {
             critRecord:           recordCopy,
-            requiredToolsList:    this.domain.requiredToolsList,
+            requiredToolsList:    this.domain.requiredToolsList(),
             businessUnit:         this.userData.businessUnit,
             isCreating:           this.domain.isNewRecord(),
             isUpdating:           recordCopy.riCriteriaPk > 0,
             userAcceptedWarnings: this.domain.userAcceptedWarnings,
-            customElement:        this.domain.customDataEdited && recordCopy.toleranceType == 'C' ? this.domain.segmentRecord : null
+            customElement:        this.domain.customDataEdited() && recordCopy.toleranceType == 'C' ? this.domain.segmentRecord : null
         };
         this.riSpecificCriteriaService.saveRiCriteriaRecord(params)
             .subscribe(data => {
@@ -305,12 +308,12 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
                 } else {
                     this.updateDmWhereUsedList();
                     this.convertDataForUI(data.critRecord);
-                    this.domain.currentSelectedRecord = data.critRecord;
-                    this.domain.copycurrentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                    this.domain.setCurrentSelectedRecord(data.critRecord);
+                    this.domain.copycurrentSelectedRecord.set(lodash.cloneDeep(data.critRecord));
                     this.updateRecordInGrid(data.critRecord, this.filterBy.bind(this));
                     this.changeRecordTo(data.critRecord);
                     this.domain.clearFlags();
-                    this.domain.customDataEdited = false;
+                    this.domain.customDataEdited.set(false);
                 }
             });
     }
@@ -320,20 +323,23 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
     }
 
     prepareCharDimPropertiesForDB() {
-        this.domain.charDimPropertiesChanged = false;
+        this.domain.charDimPropertiesChanged.set(false);
+        const record = this.domain.record();
         let charDimProperties: { dimXMax?: any; dimXMin?: any; dimYMax?: any; dimYMin?: any; };
-        if (isNullOrEmpty(this.domain.record.charDimensionProperties)) {
+        if (isNullOrEmpty(record.charDimensionProperties)) {
             charDimProperties = {};
         } else {
-            charDimProperties = JSON.parse(this.domain.record.charDimensionProperties);
+            charDimProperties = JSON.parse(record.charDimensionProperties);
         }
-        if (this.domain.record.toleranceType == "P") {
-            charDimProperties.dimXMax = this.domain.charDimProperties.dimXMax;
-            charDimProperties.dimXMin = this.domain.charDimProperties.dimXMin;
-            charDimProperties.dimYMax = this.domain.charDimProperties.dimYMax;
-            charDimProperties.dimYMin = this.domain.charDimProperties.dimYMin;
+        if (record.toleranceType == "P") {
+            const charDims = lodash.cloneDeep(this.domain.charDimProperties());
+            charDimProperties.dimXMax = charDims.dimXMax;
+            charDimProperties.dimXMin = charDims.dimXMin;
+            charDimProperties.dimYMax = charDims.dimYMax;
+            charDimProperties.dimYMin = charDims.dimYMin;
         }
-        this.domain.record.charDimensionProperties = JSON.stringify(charDimProperties);
+        record.charDimensionProperties = JSON.stringify(charDimProperties);
+        this.domain.record.set(record);
     }
 
     handleValidationErrors (message: string) {
@@ -351,9 +357,9 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
             });
         } else {
             this.warningMessage = '' ;
-            this.domain.focusId = "";
+            this.domain.focusId.set("");
             this.validData = true;
-            this.domain.savedDataWarningMsgs = [];
+            this.domain.savedDataWarningMsgs.set([]);
             this.domain.userAcceptedWarnings = [];
 
             let str = "";
@@ -370,26 +376,26 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
                     str = this.lang()[ekey];
                     dkey = this.lookupObj[key];
                     errorMsg += ( str.replace( "%1%", this.lang()[dkey] ) + '\n' );
-                    if ( this.domain.focusId == "" ) {
-                        this.domain.focusId = key;
+                    if ( this.domain.focusId() == "" ) {
+                        this.domain.focusId.set(key);
                     }
                 } else {
                     ekey = errors[key][1];
                     let pair = [ key, ekey ];
-                    this.domain.savedDataWarningMsgs.push( pair );
+                    this.domain.savedDataWarningMsgs.update(msgs => [...msgs, pair]);
                 }
             } );
 
             if ( !this.validData ) {
                 // If there are Errors, user cannot continue.
-                this.domain.savedDataWarningMsgs = [];
+                this.domain.savedDataWarningMsgs.set([]);
                 let warningMessage = this.lang()[errorMsg] ? this.lang()[errorMsg] : errorMsg;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.handleFocus(warningMessage);
                 });
             } else {
                 // If there are Warnings, user must accept them to continue
-                if ( this.domain.savedDataWarningMsgs.length == 0 ) {
+                if ( this.domain.savedDataWarningMsgs().length == 0 ) {
                     this.showNextWarningMessage();
                 }
             }
@@ -397,12 +403,13 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
     }
 
     showNextWarningMessage () {
-        if ( this.domain.savedDataWarningMsgs.length ) {
-            let key = this.domain.savedDataWarningMsgs[0][0];
-            let ekey = this.domain.savedDataWarningMsgs[0][1];
+        const warnings = this.domain.savedDataWarningMsgs();
+        if ( warnings.length ) {
+            let key = warnings[0][0];
+            let ekey = warnings[0][1];
             let dkey = this.lookupObj[key];
 
-            this.domain.focusId = key;
+            this.domain.focusId.set(key);
             let warningMessage = this.lang()[ekey];
             warningMessage = warningMessage.replace("%1%", this.lang()[dkey]);
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -437,12 +444,14 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
                 break;
             default:
                 if (yesNo) {
-                    let index = this.domain.savedDataWarningMsgs.findIndex( element => {
-                        return element[0] == this.domain.focusId;
+                    const warnings = lodash.cloneDeep(this.domain.savedDataWarningMsgs());
+                    let index = warnings.findIndex( element => {
+                        return element[0] == this.domain.focusId();
                     } );
                     if ( index > -1 ) {
-                        this.domain.savedDataWarningMsgs.splice( index, 1 );
-                        this.domain.userAcceptedWarnings.push( this.domain.focusId );
+                        warnings.splice( index, 1 );
+                        this.domain.savedDataWarningMsgs.set(warnings);
+                        this.domain.userAcceptedWarnings.push( this.domain.focusId() );
                     }
                     this.showNextWarningMessage();
                     break;
@@ -452,7 +461,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
 
     createCritFromWizard() {
         let params: SaveMultipleRiSpecCritRequestDTO = {
-            riCritList:   this.domain.newSpecCritList,
+            riCritList:   this.domain.newSpecCritList(),
             businessUnit: this.userData.businessUnit
         };
         this.riSpecificCriteriaService.createMultipleRiCriteriaFromCopyWiz(params).subscribe(data => {
@@ -462,25 +471,25 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
                     this.handleFocus(warningMessage);
                 });
             } else {
-                this.domain.isCritCreated = true;
+                this.domain.isCritCreated.set(true);
             }
         });
     }
 
     changeRecordTo(record: RiCriteria) {
-        this.domain.record = record ? lodash.cloneDeep(record) : {};
-        this.recordChanged(this.domain.record);
+        this.domain.record.set(record ? lodash.cloneDeep(record) : {});
+        this.recordChanged(this.domain.record());
     }
 
     recordChanged(record: RiCriteria) {
-        this.domain.record = record;
-        this.domain.viewOnly = this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord());
+        this.domain.record.set(record);
+        this.domain.viewOnly.set(this.domain.isViewOnly() || (objectIsEmpty(record) && !this.domain.isNewRecord()));
     }
 
     updateRecordInGrid(record: any, filterBy: Function) {
         this.domain.setCurrentSelectedRecord(record);
-        
-        let originalGridData = this.domain.getOriginalGridData();
+
+        let originalGridData = lodash.cloneDeep(this.domain.getOriginalGridData());
         let index = originalGridData.findIndex((item) => filterBy(record, item));
         if (index != -1) {
             originalGridData[index] = record;
@@ -489,7 +498,7 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
         }
         this.domain.setOriginalGridData(originalGridData);
 
-        let currentGridResults = this.domain.getCurrentGridResults();
+        let currentGridResults = lodash.cloneDeep(this.domain.getCurrentGridResults());
         index = currentGridResults.findIndex((item) => filterBy(record, item));
         if (index != -1) {
             currentGridResults[index] = record;
@@ -512,13 +521,14 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
             });
 
             // Then update specific bars with attachmentGrp and additionalDmWhereUsedData
+            const record = lodash.cloneDeep(this.domain.record());
             const instructionIdx = this.domain.allAttachmentBarComponents.indexOf(this.domain.instructionAttachmentBarCommon);
             if (instructionIdx !== -1) {
                 this.domain.allAttachmentBarSettings[instructionIdx] = {
                     ...this.domain.allAttachmentBarSettings[instructionIdx],
-                    attachmentGrp: this.domain.record.attachmentGrp,
+                    attachmentGrp: record.attachmentGrp,
                     additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
-                        this.domain.record.critCode, "Criteria Instructions", null)
+                        record.critCode, "Criteria Instructions", null)
                 };
             }
 
@@ -526,9 +536,9 @@ export class RiSpecificCriteriaCommonController extends BaseComponentController 
             if (dmTemplateIdx !== -1) {
                 this.domain.allAttachmentBarSettings[dmTemplateIdx] = {
                     ...this.domain.allAttachmentBarSettings[dmTemplateIdx],
-                    attachmentGrp: this.domain.record.attachmentGrpTemplate,
+                    attachmentGrp: record.attachmentGrpTemplate,
                     additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
-                        this.domain.record.critCode, "DM Template Toolbar", null)
+                        record.critCode, "DM Template Toolbar", null)
                 };
             }
 
