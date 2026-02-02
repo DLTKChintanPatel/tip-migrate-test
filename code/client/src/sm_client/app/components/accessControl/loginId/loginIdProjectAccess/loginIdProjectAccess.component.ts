@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import DataSource from "devextreme/data/data_source";
@@ -24,6 +24,7 @@ import { Router } from '@angular/router';
     selector: 'login-id-project-access',
     templateUrl: './loginIdProjectAccess.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
@@ -59,7 +60,7 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
     projectFindFormViewChild = viewChild(ProjectFindFormComponent);
 
-    constructor(public loginIdProjectAccessService: LoginIdProjectAccessService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
+    constructor(public loginIdProjectAccessService: LoginIdProjectAccessService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router, private cdr: ChangeDetectorRef) {
         super("loginIdProjectAccess", loginIdService, domain, tipSharedService, router);
 
         effect(() => {
@@ -73,18 +74,20 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
     ngOnInit(): void {
         super.onInit();
         this.initiate();
-       
+
         this.subscribeToEventQueueService(this.domain, "LOGIN_ID_RECORD_CHANGED", () => {
             this.loadData();
+            this.cdr.markForCheck();
         })
         this.subscribeToEventQueueService(this.domain, "LOGIN_ID_SAVE_CHANGES", () => {
             this.handleChanges();
-            
+            this.cdr.markForCheck();
         })
         this.subscribeToEventQueueService(this.domain, "CANCEL_EDIT_MODE", () => {
             this.cancelEditMode();
+            this.cdr.markForCheck();
         })
-
+        this.cdr.markForCheck();
      }
     ngAfterViewInit(): void {
         this.loginIdProjectAccessGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdProjectAccessGridContainer, this.loginIdProjectAccessGenericName,
@@ -97,6 +100,7 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
 
         this.allBusinessUnitsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.allBusinessUnitsGridContainer, this.allBusinessUnitsGenericName,
             this.allBusinessUnitsDataGrid().getGridInstance());
+        this.cdr.markForCheck();
     }
     ngOnDestroy(): void {
        super.onDestroy();

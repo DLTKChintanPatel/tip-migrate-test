@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -28,6 +28,7 @@ import { SecurityGroupAllBusinessUnitsRequestDTO } from "src/sm_client/app/commo
     selector: 'security-group-list',
     templateUrl: './securityGroupList.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
@@ -70,7 +71,7 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
     securityGroupFindForm = new LazyLoadedChildHelper<SecurityGroupFindFormComponent>();
     securityGroupFindFormViewChild = viewChild(SecurityGroupFindFormComponent);
 
-    constructor(public securityGroupListService: SecurityGroupListService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
+    constructor(public securityGroupListService: SecurityGroupListService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router, private cdr: ChangeDetectorRef) {
         super("securitGroupList", loginIdService, domain, tipSharedService, router);
         this.initiate();
 
@@ -83,17 +84,20 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
     }
     ngOnInit(): void {
         super.onInit();
-        
+
         this.subscribeToEventQueueService(this.domain, "LOGIN_ID_RECORD_CHANGED", () => {
             this.loadData();
+            this.cdr.markForCheck();
         })
 
         this.subscribeToEventQueueService(this.domain, "LOGIN_ID_SAVE_CHANGES", () => {
             this.saveSecurityGroupList();
+            this.cdr.markForCheck();
         })
 
         this.subscribeToEventQueueService(this.domain, "CANCEL_EDIT_MODE", () => {
             this.cancelChanges();
+            this.cdr.markForCheck();
         })
 
         this.subscribeToEventQueueService(this.domain, "REFRESH_SECURITY_GROUP_DATA", () => {
@@ -101,20 +105,22 @@ export class SecurityGroupListComponent extends LoginIdCommonController implemen
             this.deletedSecurityGroups = [];
             this.domain.securityGroupGridData = [];
             this.loadData();
+            this.cdr.markForCheck();
         })
-
+        this.cdr.markForCheck();
     }
     ngAfterViewInit(): void {
         this.securityGroupListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.securityGroupListGridContainer, this.securityGroupListGenericName,
             this.securityGroupListDataGrid().getGridInstance());
 
-        this.securityGroupListGridConfig.set(this.listGetGridConfig());    
+        this.securityGroupListGridConfig.set(this.listGetGridConfig());
 
         this.auditTrailGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.auditTrailGridContainer, this.auditTrailGenericName,
             this.auditTrailDataGrid().getGridInstance());
 
         this.allBusinessUnitsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.allBusinessUnitsGridContainer, this.allBusinessUnitsGridGenericName,
             this.allBusinessUnitsDataGrid().getGridInstance());
+        this.cdr.markForCheck();
     }
 
     ngOnDestroy(): void {

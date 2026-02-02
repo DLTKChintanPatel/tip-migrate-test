@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -30,6 +30,7 @@ import { Router } from '@angular/router';
     selector: 'login-id-details',
     templateUrl: './loginIdDetails.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         TipAttachmentBarComponent,
@@ -92,7 +93,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     loginIdAssociationAuditTrailGridData = signal<AcIdAssociationAudit[]>([]);
     selectedAssociation: AcIdAssociation;
 
-    constructor(public loginIdDetailsService: LoginIdDetailsService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService,public domSanitizer: DomSanitizer, router: Router) {
+    constructor(public loginIdDetailsService: LoginIdDetailsService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService,public domSanitizer: DomSanitizer, router: Router, private cdr: ChangeDetectorRef) {
         super("loginIdDetails", loginIdService, domain, tipSharedService, router);
 
         effect(() => {
@@ -119,11 +120,14 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
                 this.loadLoginIdDetails();
             }
             this.refreshDigitalSignature();
+            this.cdr.markForCheck();
         });
 
         this.subscribeToEventQueueService(this.domain, 'LOGIN_ID_RECORD_CHANGED', () => {
             this.loadLoginIdDetails();
+            this.cdr.markForCheck();
         });
+        this.cdr.markForCheck();
     }
 
     ngAfterViewInit(): void {
@@ -134,6 +138,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         this.setLoginIdAuditTrailGrid();
         this.setAssociationAuditTrailGrid();
         this.initAttachmentBars();
+        this.cdr.markForCheck();
     }
     
     ngOnDestroy(): void {

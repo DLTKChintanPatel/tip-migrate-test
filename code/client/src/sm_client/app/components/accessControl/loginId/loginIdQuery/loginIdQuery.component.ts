@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -26,7 +26,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     selector: 'login-id-query',
     templateUrl: './loginIdQuery.html',
     standalone: true,
-    // changeDetection: ChangeDetectionStrategy.OnPush,  // Temporarily disabled - causing change detection issues
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         TipDateFieldModule,
@@ -63,7 +63,7 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
     projectFindFormViewChild = viewChild(ProjectFindFormComponent);
 
-    constructor(public loginIdQueryService: LoginIdQueryService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
+    constructor(public loginIdQueryService: LoginIdQueryService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router, private cdr: ChangeDetectorRef) {
         super("loginIdQuery", loginIdService, domain, tipSharedService, router);
 
         super.activate();
@@ -104,6 +104,7 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
 
         this.customerNumberMRUValues.set(this.angularDataService.getMRUList("customerNumberMRU"));
         this.supplierMRUValues.set(this.angularDataService.getMRUList("supplierMRU"));
+        this.cdr.markForCheck();
     }
 
     ngOnDestroy(): void {
