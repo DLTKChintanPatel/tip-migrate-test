@@ -72,11 +72,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     sfeTIListGridCustomStore = signal<CustomStore | null>(null);
     sfeRouteListGridCustomStore = signal<CustomStore | null>(null);
 
-    // Grid config signals - needed for Angular 20 OnPush change detection
-    sfeWOGridConfig = signal<TipGridConfig<ShopFloorWorkOrderItem>>(null);
-    sfeTIGridConfig = signal<TipGridConfig<ShopFloorWorkOrderItem>>(null);
-    sfeWORouteGridConfig = signal<TipGridConfig<ShopFloorWorkOrderItem>>(null);
-
     // ViewChild as signals
     sfeQueryBuilderComponet = viewChild<SfeQueryBuilderComponent>(SfeQueryBuilderComponent);
     infoWoDataGrid = viewChild<GridComponent>('infoWoGrid');
@@ -170,27 +165,33 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         const infoWoRouteGridRef = this.infoWoRouteGrid();
 
         if (infoWoGrid) {
-            this.domain.infoWO.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.infoWO.gridContainer, this.domain.infoWO.genericName,
-                    infoWoGrid.getGridInstance());
+            this.domain.infoWO.update(info => {
+                info.gridHelper = new GridHelper(this.tipSharedService.angularDataService, info.gridContainer, info.genericName, infoWoGrid.getGridInstance());
+                return info;
+            });
         }
         if (infoTiGrid) {
-            this.domain.infoTI.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.infoTI.gridContainer, this.domain.infoTI.genericName,
-                    infoTiGrid.getGridInstance());
+            this.domain.infoTI.update(info => {
+                info.gridHelper = new GridHelper(this.tipSharedService.angularDataService, info.gridContainer, info.genericName, infoTiGrid.getGridInstance());
+                return info;
+            });
         }
         if (infoWoRouteGridRef) {
-            this.domain.infoWORoute.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.infoWORoute.gridContainer, this.domain.infoWORoute.genericName,
-                    infoWoRouteGridRef.getGridInstance());
+            this.domain.infoWORoute.update(info => {
+                info.gridHelper = new GridHelper(this.tipSharedService.angularDataService, info.gridContainer, info.genericName, infoWoRouteGridRef.getGridInstance());
+                return info;
+            });
         }
     }
 
     setGridConfig(): void {
         let origQueryType = this.domain.getQueryType();
         this.domain.setQueryType("SFE_WO");
-        this.sfeWOGridConfig.set(this.listGetGridConfig("SFE_WO"));
+        this.domain.infoWO.update(info => ({ ...info, gridConfig: this.listGetGridConfig("SFE_WO") }));
         this.domain.setQueryType("SFE_TI");
-        this.sfeTIGridConfig.set(this.listGetGridConfig("SFE_TI"));
+        this.domain.infoTI.update(info => ({ ...info, gridConfig: this.listGetGridConfig("SFE_TI") }));
         this.domain.setQueryType("SFE_WO_ROUTE");
-        this.sfeWORouteGridConfig.set(this.listGetGridConfig("SFE_WO_ROUTE"));
+        this.domain.infoWORoute.update(info => ({ ...info, gridConfig: this.listGetGridConfig("SFE_WO_ROUTE") }));
         this.domain.setQueryType(origQueryType);
     }
 
@@ -346,10 +347,10 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         this.domain.current.showRouteOperations = data.value;
         if (data.value) {
             this.domain.setQueryType("SFE_WO_ROUTE");
-            this.sfeWORouteGridConfig.set(this.listGetGridConfig("SFE_WO_ROUTE"));
+            this.domain.infoWORoute.update(info => ({ ...info, gridConfig: this.listGetGridConfig("SFE_WO_ROUTE") }));
         } else {
             this.domain.setQueryType("SFE_WO");
-            this.sfeWOGridConfig.set(this.listGetGridConfig("SFE_WO"));
+            this.domain.infoWO.update(info => ({ ...info, gridConfig: this.listGetGridConfig("SFE_WO") }));
         }
         if (this.domain.current.lastQuery) {
             this.domain.current.lastQuery.showRouteOperations = data.value;
@@ -360,11 +361,11 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
     getGridContainerBasedOnQueryType(queryType: string): string {
         if(queryType == "SFE_WO") {
-            return this.domain.infoWO.gridContainer;
+            return this.domain.infoWO().gridContainer;
         } else if(queryType == "SFE_TI") {
-            return this.domain.infoTI.gridContainer;
+            return this.domain.infoTI().gridContainer;
         } else if(queryType == "SFE_WO_ROUTE") {
-            return this.domain.infoWORoute.gridContainer;
+            return this.domain.infoWORoute().gridContainer;
         }
     }
 
@@ -412,11 +413,11 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
     getGridHelperBasedOnQueryType(queryType: string): GridHelper {
         if(queryType == "SFE_WO") {
-            return this.domain.infoWO.gridHelper;
+            return this.domain.infoWO().gridHelper;
         } else if(queryType == "SFE_TI") {
-            return this.domain.infoTI.gridHelper;
+            return this.domain.infoTI().gridHelper;
         } else if(queryType == "SFE_WO_ROUTE") {
-            return this.domain.infoWORoute.gridHelper;
+            return this.domain.infoWORoute().gridHelper;
         }
     }
 
@@ -425,7 +426,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             // override queryType for dashboard query
             this.domain.setQueryType("SFE_WO_ROUTE");
             // reload the gridConfig to check the "Show Route Operations" checkbox
-            this.sfeWORouteGridConfig.set(this.listGetGridConfig("SFE_WO_ROUTE"));
+            this.domain.infoWORoute.update(info => ({ ...info, gridConfig: this.listGetGridConfig("SFE_WO_ROUTE") }));
         }
         this.domain.gridStateInfo.listQueryInitiated  = true;
         this.resetCustomtStoreByQueryType(this.domain.current.queryType);
@@ -450,9 +451,9 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                                         : (params.showRouteOperations ?? this.domain.current.showRouteOperations);
             this.domain.current.lastQuery = params;
             if (queryType === 'SFE_WO') {
-                this.domain.infoWORoute.lastQuery = params;
+                this.domain.infoWORoute.update(info => ({ ...info, lastQuery: params }));
             } else if (queryType === 'SFE_WO_ROUTE') {
-                this.domain.infoWO.lastQuery = params;
+                this.domain.infoWO.update(info => ({ ...info, lastQuery: params }));
             }
             this.setOriginalOperationGridData();
             super.subMenuDisableAll();
@@ -696,12 +697,12 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         if (params.showRouteOperations || params.showGroupOp == 'T') {
             this.domain.current.showRouteOperations = true;
             this.domain.setQueryType("SFE_WO_ROUTE");
-            this.sfeWORouteGridConfig.set(this.listGetGridConfig("SFE_WO_ROUTE"));
+            this.domain.infoWORoute.update(info => ({ ...info, gridConfig: this.listGetGridConfig("SFE_WO_ROUTE") }));
         } else {
             this.domain.current.showRouteOperations = false;
             if (params.queryType == "SFE_WO") {
                 this.domain.setQueryType("SFE_WO");
-                this.sfeWOGridConfig.set(this.listGetGridConfig("SFE_WO"));
+                this.domain.infoWO.update(info => ({ ...info, gridConfig: this.listGetGridConfig("SFE_WO") }));
             } else if (params.queryType == "SFE_TI") {
                 this.domain.setQueryType("SFE_TI");
             }

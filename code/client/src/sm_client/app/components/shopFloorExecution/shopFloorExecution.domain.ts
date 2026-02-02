@@ -113,10 +113,10 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     failedPreReleaseMaterialSerialNumbers: any;
     snPwadmin: SnPwadmin;
     tcmSetup: ImSetup;
-    infoTI: SfeListInfo<ShopFloorWorkOrderItem>;
-    infoWORoute: SfeListInfo<ShopFloorWorkOrderItem>;
+    infoTI = signal<SfeListInfo<ShopFloorWorkOrderItem>>(null);
+    infoWORoute = signal<SfeListInfo<ShopFloorWorkOrderItem>>(null);
     current: SfeListInfo<ShopFloorWorkOrderItem>;
-    infoWO: SfeListInfo<ShopFloorWorkOrderItem>;
+    infoWO = signal<SfeListInfo<ShopFloorWorkOrderItem>>(null);
     listQuery: ListQueryType;
     snSetup: SnSetupDTO;
     sfePwAdmin: SfePwadmin;
@@ -476,28 +476,28 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
         this.snPwadmin = {};
         this.tcmSetup = {};
 
-        this.infoTI = {
+        this.infoTI.set({
             "queryType":      'SFE_TI',
             "query":          'getSFETraceableItemList',
             "gridConfig":     {},
             "gridData":       [],
             "gridContainer":  'gridContainerTI',
             "genericName":    GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GENERIC_NAME_TI
-        };
+        });
 
         this.clearInfoWo();
 
-        this.infoWORoute = {
+        this.infoWORoute.set({
             "queryType":      'SFE_WO_ROUTE',
             "query":          'getSFEWorkOrderList',
             "gridConfig":     {},
             "gridData":       [],
             "gridContainer":  'gridContainerWORoute',
             "genericName":    GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GENERIC_NAME_WO_ROUTE
-        };
+        });
 
         this.snSetup = {};
-        this.current = this.infoWO;
+        this.current = this.infoWO();
         this.sfePwAdmin = {};
         this.sfeInstructionData = null;
         this.sfeOperationNotesData = null;
@@ -604,14 +604,14 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
 
     setQueryType(qt: TipSfeQueryBuilderModuleType) {
         let showRouteOperations = this.current.showRouteOperations;
-        if (qt == "SFE_WO" && this.current != this.infoWO) {
-            this.current = this.infoWO;
+        if (qt == "SFE_WO" && this.current != this.infoWO()) {
+            this.current = this.infoWO();
         }
-        if (qt == "SFE_TI" && this.current != this.infoTI) {
-            this.current = this.infoTI;
+        if (qt == "SFE_TI" && this.current != this.infoTI()) {
+            this.current = this.infoTI();
         }
-        if (qt == "SFE_WO_ROUTE" && this.current != this.infoWORoute) {
-            this.current = this.infoWORoute;
+        if (qt == "SFE_WO_ROUTE" && this.current != this.infoWORoute()) {
+            this.current = this.infoWORoute();
         }
         // The preset objects do not hold showRouteOperation
         this.current.showRouteOperations = showRouteOperations; 
@@ -746,14 +746,14 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     }
 
     clearInfoWo(): void {
-        this.infoWO = {
+        this.infoWO.set({
             "queryType":      'SFE_WO',
             "query":          'getSFEWorkOrderList',
             "gridConfig":     {},
             "gridData":       [],
             "gridContainer":  GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GRID_CONTAINER_WO,
             "genericName":    GRID_CONTAINERS_GENERIC_NAMES.SFE_LIST_GENERIC_NAME_WO,
-        };
+        });
     }
 
     initGridStateInfo() {
