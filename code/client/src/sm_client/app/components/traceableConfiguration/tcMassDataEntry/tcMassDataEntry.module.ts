@@ -8,7 +8,7 @@ import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid
 // MIGRATION: UI-Router import disabled during Angular Router migration
 // // 
 import { RouterModule } from "@angular/router";
-import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+import { TipQaUiSignalComponent } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component";
 import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.module";
 // MIGRATION: State files will be converted to Angular Router routes
 // 
@@ -21,7 +21,7 @@ import { TipUiSortableModule } from "src/sm_client/app/components/tipBasicCompon
         CommonModule,
         GridModule,
         TipUiSortableModule,
-        TipQaUiModule,
+        TipQaUiSignalComponent,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
   {
