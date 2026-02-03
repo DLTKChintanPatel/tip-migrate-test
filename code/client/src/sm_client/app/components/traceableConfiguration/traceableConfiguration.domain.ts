@@ -159,12 +159,6 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
         this.allAttachmentBarComponents = [];
         this.prevComboFilterAppliedOnLowerLevelGrid = false;
         this.tcCompletionApprovalGridData.set([]);
-        this.tcList.set([]);
-        this.reportTypeList.set([]);
-        this.gtLocationList.set(null);
-        this.tcLowerLevelList.set([]);
-        this.isShopFloorTc.set(false);
-        this.lockedByOther.set(null);
     }
 
     getOriginalTcListGridResults(){
