@@ -4,9 +4,9 @@
         <div class="row col-md-4">
             <label>{{lang().PROJECT_ACCESS}}</label>
             <select class="form-control col-md-2" id="allow-deny"
-                [disabled]="domain.isScreenReadOnly"
+                [disabled]="domain.isScreenReadOnly()"
                 (ngModelChange)="projectAccessChanged()"
-                [(ngModel)] = "domain.currentBusinessUnitDetail.projectAccess"
+                [(ngModel)] = "domain.currentBusinessUnitDetail().projectAccess"
                 (focus)="helpModalListener(lang().PROJECT_ACCESS, 'Project_Access_Privilege', '70d9d475d005f1a0fd664bede3a8fed7566d659baa92df69b3327d811f6488b2:0')">
                 <option value = "A">A</option>
                 <option value = "D">D</option>
@@ -19,8 +19,8 @@
             </label>
         </div>
         <div class="col-sm-12 col-md-8">
-            <button id='loginIdProjectAccessButton1' class="btn" title="New" [disabled]="!domain.currentSelectedLoginIdRecord.loginid || domain.isScreenReadOnly" (click)="addProjectAccess()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button id='loginIdProjectAccessButton2' class="btn" title="Delete" [disabled]="!domain.currentSelectedLoginIdRecord.loginid || domain.isScreenReadOnly" (click)="deleteProjectAccess()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button id='loginIdProjectAccessButton1' class="btn" title="New" [disabled]="!domain.currentSelectedLoginIdRecord().loginid || domain.isScreenReadOnly()" (click)="addProjectAccess()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button id='loginIdProjectAccessButton2' class="btn" title="Delete" [disabled]="!domain.currentSelectedLoginIdRecord().loginid || domain.isScreenReadOnly()" (click)="deleteProjectAccess()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button id='loginIdProjectAccessButton3' class="btn btn-md  btn-primary" (click)="openAuditTrailModal()" attr.title="{{lang().AUDIT_TRAIL}}" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ lang().AUDIT_TRAIL }}</button>
             <button id='loginIdProjectAccessButton4' class="btn btn-md  btn-primary" (click)="openAllBusinessUnitsModal()" attr.title="{{lang().ALL_BUSINESS_UNITS}}">{{ lang().ALL_BUSINESS_UNITS }}</button>
         </div>

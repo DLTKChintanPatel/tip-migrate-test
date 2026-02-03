@@ -2,8 +2,8 @@
 <div id="reporting" class=" white-bk" style="padding:20px">
     <div class="row equal-margin">
         <div class="col-sm-12 col-md-12 text-center">
-                <button id='loginIdSupplierAccessButton1' class="btn" title="New" [disabled]="!domain.currentSelectedLoginIdRecord.loginid || domain.isScreenReadOnly" (click)="addSupplierAccess()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button id='loginIdSupplierAccessButton2' class="btn" title="Delete" [disabled]="!domain.currentSelectedLoginIdRecord.loginid || domain.isScreenReadOnly" (click)="deleteSupplierAccess()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='loginIdSupplierAccessButton1' class="btn" title="New" [disabled]="!domain.currentSelectedLoginIdRecord().loginid || domain.isScreenReadOnly()" (click)="addSupplierAccess()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='loginIdSupplierAccessButton2' class="btn" title="Delete" [disabled]="!domain.currentSelectedLoginIdRecord().loginid || domain.isScreenReadOnly()" (click)="deleteSupplierAccess()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button id='loginIdSupplierAccessButton3' class="btn btn-md  btn-primary" (click)="openAuditTrailModal()" attr.title="{{lang().AUDIT_TRAIL}}" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ lang().AUDIT_TRAIL }}</button>
                 <button id='loginIdSupplierAccessButton4' class="btn btn-md  btn-primary" (click)="openAllBusinessUnitsModal()" attr.title="{{lang().ALL_BUSINESS_UNITS}}">{{ lang().ALL_BUSINESS_UNITS }}</button>
         </div>

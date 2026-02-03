@@ -4,7 +4,7 @@
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
                 <div class="row">
                     <div class="col-sm-3 col-md-3">
-                        <input id="cbuBU" type="text" class="form-control" [(ngModel)]="domain.currentBusinessUnitDetail.businessUnit" readonly name="none" autocomplete="off"
+                        <input id="cbuBU" type="text" class="form-control" [(ngModel)]="domain.currentBusinessUnitDetail().businessUnit" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT, 'Allow_Access_to_Current_Business_Unit', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:0')">
                     </div>
                     <div class="col-sm-9 col-md-9">
@@ -13,8 +13,8 @@
                         (onValueChanged)="buAccessChange($event)"
                         id="allowBuAccessValue" 
                         name="allowBuAccessValue"
-                        [disabled]="domain.isScreenReadOnly"
-                        [(value)]="domain.currentBusinessUnitDetail.allowBuAccessValue"
+                        [disabled]="domain.isScreenReadOnly()"
+                        [(value)]="domain.currentBusinessUnitDetail().allowBuAccessValue"
                        class="dx-check-box-font-fix"
                        ></dx-check-box>  
                     
@@ -31,14 +31,14 @@
             <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().REVISED_BY}}">{{lang().REVISED_BY}}</label>
         </div>
         <div class="col-sm-1 col-md-1" style="padding-left: 0;">
-            <input id="cbuRevisedBy" type="text" class="form-control" [(ngModel)]="domain.currentBusinessUnitDetail.revisedBy" readonly name="none" autocomplete="off"
+            <input id="cbuRevisedBy" type="text" class="form-control" [(ngModel)]="domain.currentBusinessUnitDetail().revisedBy" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:1')">
         </div>
         <div class="col-sm-1 col-md-1 text-right">
             <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().DATE_REVISED}}">{{lang().DATE_REVISED}}</label>
         </div>
         <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-            <input id="cbuDateRevised" type="text" class="form-control" [(ngModel)]="domain.currentBusinessUnitDetail.dateRevisedText" readonly name="none" autocomplete="off"
+            <input id="cbuDateRevised" type="text" class="form-control" [(ngModel)]="domain.currentBusinessUnitDetail().dateRevisedText" readonly name="none" autocomplete="off"
             (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:2')" >
         </div>
     </div>
@@ -57,8 +57,8 @@
                             (onValueChanged)="checkBoxValueChanged($event)" 
                             id="acTraceValue" 
                             name="acTraceValue"
-                            [disabled]="domain.isScreenReadOnly"
-                            [(value)]="domain.currentBusinessUnitDetail.acTraceValue" 
+                            [disabled]="domain.isScreenReadOnly()"
+                            [(value)]="domain.currentBusinessUnitDetail().acTraceValue" 
                             class="dx-check-box-font-fix"
                             (focus)="helpModalListener('AC', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:5')"></dx-check-box>
                                                       
@@ -71,8 +71,8 @@
                             (onValueChanged)="checkBoxValueChanged($event)" 
                             id="caTraceValue" 
                             name="caTraceValue"
-                            [disabled]="domain.isScreenReadOnly"
-                            [(value)]="domain.currentBusinessUnitDetail.caTraceValue" 
+                            [disabled]="domain.isScreenReadOnly()"
+                            [(value)]="domain.currentBusinessUnitDetail().caTraceValue" 
                             class="dx-check-box-font-fix"
                            (focus)="helpModalListener('CA', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:6')"></dx-check-box>
                                                       
@@ -85,8 +85,8 @@
                             (onValueChanged)="checkBoxValueChanged($event)" 
                             id="gtTraceValue" 
                             name="gtTraceValue"
-                            [disabled]="domain.isScreenReadOnly"
-                            [(value)]="domain.currentBusinessUnitDetail.gtTraceValue" 
+                            [disabled]="domain.isScreenReadOnly()"
+                            [(value)]="domain.currentBusinessUnitDetail().gtTraceValue" 
                            class="dx-check-box-font-fix"
                            (focus)="helpModalListener('GT', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:7')">
                            </dx-check-box>
@@ -102,8 +102,8 @@
                             (onValueChanged)="checkBoxValueChanged($event)" 
                             id="ncTraceValue" 
                             name="ncTraceValue"
-                            [disabled]="domain.isScreenReadOnly"
-                            [(value)]="domain.currentBusinessUnitDetail.ncTraceValue" 
+                            [disabled]="domain.isScreenReadOnly()"
+                            [(value)]="domain.currentBusinessUnitDetail().ncTraceValue" 
                            class="dx-check-box-font-fix"
                            (focus)="helpModalListener('NC', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:8')">
                            </dx-check-box>
@@ -119,8 +119,8 @@
                             (onValueChanged)="checkBoxValueChanged($event)" 
                             id="snTraceValue" 
                             name="snTraceValue"
-                            [disabled]="domain.isScreenReadOnly"
-                            [(value)]="domain.currentBusinessUnitDetail.snTraceValue" 
+                            [disabled]="domain.isScreenReadOnly()"
+                            [(value)]="domain.currentBusinessUnitDetail().snTraceValue" 
                            class="dx-check-box-font-fix"
                            (focus)="helpModalListener('SN', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:9')">
                            </dx-check-box>
@@ -137,8 +137,8 @@
                             (onValueChanged)="checkBoxValueChanged($event)" 
                             id="srTraceValue" 
                             name="srTraceValue"
-                            [disabled]="domain.isScreenReadOnly"
-                            [(value)]="domain.currentBusinessUnitDetail.srTraceValue" 
+                            [disabled]="domain.isScreenReadOnly()"
+                            [(value)]="domain.currentBusinessUnitDetail().srTraceValue" 
                             class="dx-check-box-font-fix"
                             (focus)="helpModalListener('SR', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:10')">
                            </dx-check-box>
@@ -157,8 +157,8 @@
                             (onValueChanged)="checkBoxValueChanged($event)" 
                             id="amTraceValue" 
                             name="amTraceValue"
-                            [disabled]="domain.isScreenReadOnly"
-                            [(value)]="domain.currentBusinessUnitDetail.amTraceValue" 
+                            [disabled]="domain.isScreenReadOnly()"
+                            [(value)]="domain.currentBusinessUnitDetail().amTraceValue" 
                            class="dx-check-box-font-fix"
                            (focus)="helpModalListener('AM', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:11')">
                            </dx-check-box>
@@ -174,8 +174,8 @@
                             (onValueChanged)="checkBoxValueChanged($event)"  
                             id="chTraceValue" 
                             name="chTraceValue"
-                            [disabled]="domain.isScreenReadOnly"
-                            [(value)]="domain.currentBusinessUnitDetail.chTraceValue" 
+                            [disabled]="domain.isScreenReadOnly()"
+                            [(value)]="domain.currentBusinessUnitDetail().chTraceValue" 
                            class="dx-check-box-font-fix"
                            (focus)="helpModalListener('CH', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:12')">
                            </dx-check-box>
@@ -188,8 +188,8 @@
                             (onValueChanged)="checkBoxValueChanged($event)" 
                             id="ipTraceValue" 
                             name="ipTraceValue"
-                            [disabled]="domain.isScreenReadOnly"
-                            [(value)]="domain.currentBusinessUnitDetail.ipTraceValue" 
+                            [disabled]="domain.isScreenReadOnly()"
+                            [(value)]="domain.currentBusinessUnitDetail().ipTraceValue" 
                            class="dx-check-box-font-fix"
                            (focus)="helpModalListener('IP', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:13')">
                            </dx-check-box>
@@ -205,8 +205,8 @@
                             (onValueChanged)="checkBoxValueChanged($event)" 
                             id="riTraceValue" 
                             name="riTraceValue"
-                            [disabled]="domain.isScreenReadOnly"
-                            [(value)]="domain.currentBusinessUnitDetail.riTraceValue" 
+                            [disabled]="domain.isScreenReadOnly()"
+                            [(value)]="domain.currentBusinessUnitDetail().riTraceValue" 
                             class="dx-check-box-font-fix"
                            (focus)="helpModalListener('RI', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:14')">
                            </dx-check-box>
@@ -222,8 +222,8 @@
                             (onValueChanged)="checkBoxValueChanged($event)" 
                             id="dmTraceValue" 
                             name="dmTraceValue"
-                            [disabled]="domain.isScreenReadOnly"
-                            [(value)]="domain.currentBusinessUnitDetail.dmTraceValue" 
+                            [disabled]="domain.isScreenReadOnly()"
+                            [(value)]="domain.currentBusinessUnitDetail().dmTraceValue" 
                             class="dx-check-box-font-fix"
                            (focus)="helpModalListener('DM', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:15')">
                            </dx-check-box>
@@ -239,8 +239,8 @@
                             (onValueChanged)="checkBoxValueChanged($event)" 
                             id="spcTraceValue" 
                             name="spcTraceValue"
-                            [disabled]="domain.isScreenReadOnly"
-                            [(value)]="domain.currentBusinessUnitDetail.spcTraceValue" 
+                            [disabled]="domain.isScreenReadOnly()"
+                            [(value)]="domain.currentBusinessUnitDetail().spcTraceValue" 
                            class="dx-check-box-font-fix"
                            (focus)="helpModalListener('SPC', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:16')">
                            </dx-check-box>
@@ -250,7 +250,7 @@
                     </div>
                     <div class="row">
                         <!--<div class="col-sm-2 col-md-2">
-                            <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly'}}" (ngModelChange)="currentBusinessUnitDataChanged()" [(ngModel)]="domain.currentBusinessUnitDetail.psTraceValue"></div>
+                            <div dx-check-box="{bindingOptions: {disabled: 'domain.isScreenReadOnly()'}}" (ngModelChange)="currentBusinessUnitDataChanged()" [(ngModel)]="domain.currentBusinessUnitDetail().psTraceValue"></div>
                             <label>PS</label>
                         </div>-->
                         <div class="col-sm-2 col-md-2">
@@ -260,8 +260,8 @@
                             (onValueChanged)="checkBoxValueChanged($event)" 
                             id="sfeTraceValue" 
                             name="sfeTraceValue"
-                            [disabled]="domain.isScreenReadOnly"
-                            [(value)]="domain.currentBusinessUnitDetail.sfeTraceValue" 
+                            [disabled]="domain.isScreenReadOnly()"
+                            [(value)]="domain.currentBusinessUnitDetail().sfeTraceValue" 
                            class="dx-check-box-font-fix"
                            (focus)="helpModalListener('SFE', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:17')">
                            </dx-check-box>
@@ -275,8 +275,8 @@
                             (onValueChanged)="checkBoxValueChanged($event)" 
                             id="mdAccessValue" 
                             name="mdAccessValue"
-                            [disabled]="domain.isScreenReadOnly"
-                            [(value)]="domain.currentBusinessUnitDetail.mdAccessValue" 
+                            [disabled]="domain.isScreenReadOnly()"
+                            [(value)]="domain.currentBusinessUnitDetail().mdAccessValue" 
                            class="dx-check-box-font-fix"
                            (focus)="helpModalListener('MD', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:18')">
                            </dx-check-box>
@@ -290,8 +290,8 @@
                             (onValueChanged)="checkBoxValueChanged($event)" 
                              id="tmTraceValue" 
                              name="tmTraceValue"
-                            [disabled]="domain.isScreenReadOnly"
-                             [(value)]="domain.currentBusinessUnitDetail.tmTraceValue" 
+                            [disabled]="domain.isScreenReadOnly()"
+                             [(value)]="domain.currentBusinessUnitDetail().tmTraceValue" 
                              class="dx-check-box-font-fix"
                             (focus)="helpModalListener('TM', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:19')">
                            </dx-check-box>
@@ -304,8 +304,8 @@
                             (onValueChanged)="checkBoxValueChanged($event)" 
                             id="tcmAccessValue" 
                             name="tcmAccessValue"
-                            [disabled]="domain.isScreenReadOnly || !userData.licenseInfo.tcm"
-                            [(value)]="domain.currentBusinessUnitDetail.tcmAccessValue" 
+                            [disabled]="domain.isScreenReadOnly() || !userData.licenseInfo.tcm"
+                            [(value)]="domain.currentBusinessUnitDetail().tcmAccessValue" 
                            class="dx-check-box-font-fix"
                            (focus)="helpModalListener('TCM', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:20')">
                            </dx-check-box>
@@ -319,8 +319,8 @@
                             (onValueChanged)="checkBoxValueChanged($event)" 
                             id="apqAccessValue" 
                             name="apqAccessValue"
-                            [disabled]="domain.isScreenReadOnly || !userData.licenseInfo.apq"
-                            [(value)]="domain.currentBusinessUnitDetail.apqAccessValue" 
+                            [disabled]="domain.isScreenReadOnly() || !userData.licenseInfo.apq"
+                            [(value)]="domain.currentBusinessUnitDetail().apqAccessValue" 
                            class="dx-check-box-font-fix"
                            (focus)="helpModalListener('APQ', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:20')">
                            </dx-check-box>
@@ -334,8 +334,8 @@
                             (onValueChanged)="checkBoxValueChanged($event)" 
                             id="rskAccessValue" 
                             name="rskAccessValue"
-                            [disabled]="domain.isScreenReadOnly || !userData.licenseInfo.rsk"
-                            [(value)]="domain.currentBusinessUnitDetail.rskAccessValue" 
+                            [disabled]="domain.isScreenReadOnly() || !userData.licenseInfo.rsk"
+                            [(value)]="domain.currentBusinessUnitDetail().rskAccessValue" 
                            class="dx-check-box-font-fix"
                            (focus)="helpModalListener('RSK', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:22')">
                            </dx-check-box>
@@ -351,8 +351,8 @@
                             (onValueChanged)="checkBoxValueChanged($event)"  
                             id="fmeAccessValue" 
                             name="fmeAccessValue"
-                            [disabled]="domain.isScreenReadOnly || !userData.licenseInfo.fme"
-                            [(value)]="domain.currentBusinessUnitDetail.fmeAccessValue" 
+                            [disabled]="domain.isScreenReadOnly() || !userData.licenseInfo.fme"
+                            [(value)]="domain.currentBusinessUnitDetail().fmeAccessValue" 
                              class="dx-check-box-font-fix"
                            (focus)="helpModalListener('FME', 'Allow_User_to_Maintain_Security_Access', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:22')">
                            </dx-check-box>
@@ -366,8 +366,8 @@
                             (onValueChanged)="checkBoxValueChanged($event)" 
                             id="cmAccessValue" 
                             name="cmAccessValue"
-                            [disabled]="domain.isScreenReadOnly || !userData.licenseInfo.cm"
-                            [(value)]="domain.currentBusinessUnitDetail.cmAccessValue" 
+                            [disabled]="domain.isScreenReadOnly() || !userData.licenseInfo.cm"
+                            [(value)]="domain.currentBusinessUnitDetail().cmAccessValue" 
                            class="dx-check-box-font-fix"></dx-check-box>
                            
                                                       
@@ -387,8 +387,8 @@
                             (onValueChanged)="checkBoxValueChanged($event)" 
                             id="showPartCostValue" 
                             name="showPartCostValue"
-                            [disabled]="domain.isScreenReadOnly"
-                            [(value)]="domain.currentBusinessUnitDetail.showPartCostValue" 
+                            [disabled]="domain.isScreenReadOnly()"
+                            [(value)]="domain.currentBusinessUnitDetail().showPartCostValue" 
                            class="dx-check-box-font-fix"
                            (focus)="helpModalListener(lang().WHEN_VIEWING_A_SCREEN, 'Show_Part_Cost_GB', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:22')">
                            </dx-check-box>
@@ -403,8 +403,8 @@
                             (onValueChanged)="checkBoxValueChanged($event)" 
                             id="printPartCostValue" 
                             name="printPartCostValue"
-                            [disabled]="domain.isScreenReadOnly"
-                            [(value)]="domain.currentBusinessUnitDetail.printPartCostValue" 
+                            [disabled]="domain.isScreenReadOnly()"
+                            [(value)]="domain.currentBusinessUnitDetail().printPartCostValue" 
                             class="dx-check-box-font-fix"
                            (focus)="helpModalListener(lang().WHEN_PRINTING_A_REPORT, 'Show_Part_Cost_GB', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:23')">
                            </dx-check-box>
@@ -423,9 +423,9 @@
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().TITLE_OCCUPATION}}">{{lang().TITLE_OCCUPATION}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;">
-                            <input id="cbuTitleOccupation" type="text" maxlength="40" class="form-control" [disabled]="domain.isScreenReadOnly" (ngModelChange)="currentBusinessUnitDataChanged()"
-                            [(ngModel)]="domain.currentBusinessUnitDetail.personnelTitle" name="none" autocomplete="off" (focus)="helpModalListener(lang().TITLE_OCCUPATION, 'Title_Occupation', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:24')">
-                            <span (click)="openPersonnelTitleFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" [hidden]="domain.isScreenReadOnly" class="form-control-feedback">
+                            <input id="cbuTitleOccupation" type="text" maxlength="40" class="form-control" [disabled]="domain.isScreenReadOnly()" (ngModelChange)="currentBusinessUnitDataChanged()"
+                            [(ngModel)]="domain.currentBusinessUnitDetail().personnelTitle" name="none" autocomplete="off" (focus)="helpModalListener(lang().TITLE_OCCUPATION, 'Title_Occupation', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:24')">
+                            <span (click)="openPersonnelTitleFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" [hidden]="domain.isScreenReadOnly()" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
@@ -433,7 +433,7 @@
                             <label class="wrap-lablel" style="width:170px;">{{lang().DESCRIPTION}}</label>
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                            <input id="cbuDesc" type="text" class="form-control" [(ngModel)]="domain.currentBusinessUnitDetail.personnelTitleDescription" readonly name="none" autocomplete="off"
+                            <input id="cbuDesc" type="text" class="form-control" [(ngModel)]="domain.currentBusinessUnitDetail().personnelTitleDescription" readonly name="none" autocomplete="off"
                             (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:25')">
                         </div>
                     </div>
@@ -442,9 +442,9 @@
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().SUPERVISOR_LOGIN_ID}}">{{lang().SUPERVISOR_LOGIN_ID}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;">
-                            <input id="cbuSupervisor" type="text" class="form-control" maxlength="8" [disabled]="domain.isScreenReadOnly" (ngModelChange)="currentBusinessUnitDataChanged()" [(ngModel)]="domain.currentBusinessUnitDetail.supervisor"
+                            <input id="cbuSupervisor" type="text" class="form-control" maxlength="8" [disabled]="domain.isScreenReadOnly()" (ngModelChange)="currentBusinessUnitDataChanged()" [(ngModel)]="domain.currentBusinessUnitDetail().supervisor"
                             toLowerCase="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().SUPERVISOR_LOGIN_ID, 'Supervisor', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:26')">
-                            <span (click)="openLoginIdForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" [hidden]="domain.isScreenReadOnly" class="form-control-feedback">
+                            <span (click)="openLoginIdForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" [hidden]="domain.isScreenReadOnly()" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
@@ -452,14 +452,14 @@
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().FIRST_NAME}}">{{lang().FIRST_NAME}}</label>
                         </div>
                         <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                            <input id="cbuFirstName" type="text" class="form-control" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentBusinessUnitDetail.supervisorFirstName" readonly name="none" autocomplete="off"
+                            <input id="cbuFirstName" type="text" class="form-control" [disabled]="domain.isScreenReadOnly()" [(ngModel)]="domain.currentBusinessUnitDetail().supervisorFirstName" readonly name="none" autocomplete="off"
                             (focus)="helpModalListener(lang().FIRST_NAME, 'First_Name', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:27')">
                         </div>
                         <div class="col-sm-1 col-md-1 text-right">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().LAST_NAME}}">{{lang().LAST_NAME}}</label>
                         </div>
                         <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                            <input id="cbuLastName" type="text" class="form-control" [disabled]="domain.isScreenReadOnly" [(ngModel)]="domain.currentBusinessUnitDetail.supervisroLastName" readonly name="none" autocomplete="off"
+                            <input id="cbuLastName" type="text" class="form-control" [disabled]="domain.isScreenReadOnly()" [(ngModel)]="domain.currentBusinessUnitDetail().supervisroLastName" readonly name="none" autocomplete="off"
                             (focus)="helpModalListener(lang().LAST_NAME, 'Last_Name', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:28')">
                         </div>
                     </div>
@@ -468,15 +468,15 @@
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().DEPARTMENT_NUMBER}}">{{lang().DEPARTMENT_NUMBER}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;">
-                            <input id="cbuDepNum" type="text" class="form-control" maxlength="20" [disabled]="domain.isScreenReadOnly" (ngModelChange)="currentBusinessUnitDataChanged()" [(ngModel)]="domain.currentBusinessUnitDetail.deptNum"
+                            <input id="cbuDepNum" type="text" class="form-control" maxlength="20" [disabled]="domain.isScreenReadOnly()" (ngModelChange)="currentBusinessUnitDataChanged()" [(ngModel)]="domain.currentBusinessUnitDetail().deptNum"
                             name="none" autocomplete="off" (focus)="helpModalListener(lang().DEPARTMENT_NUMBER, 'Department_Number', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:29')">
-                            <span (click)="openDepartmentFindForm()" [hidden]="domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <span (click)="openDepartmentFindForm()" [hidden]="domain.isScreenReadOnly()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-sm-1 col-md-1">
                             <label class="wrap-lablel" style="width:170px;">{{lang().DESCRIPTION}}</label>
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                            <input id="cbuDepNumDesc" type="text" class="form-control" [(ngModel)]="domain.currentBusinessUnitDetail.deptNumDescription" readonly name="none" autocomplete="off"
+                            <input id="cbuDepNumDesc" type="text" class="form-control" [(ngModel)]="domain.currentBusinessUnitDetail().deptNumDescription" readonly name="none" autocomplete="off"
                             (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:30')">
                         </div>
                     </div>
@@ -485,15 +485,15 @@
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().WORK_SHIFT}}">{{lang().WORK_SHIFT}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;">
-                            <input id="cbuWorkShift" type="text" class="form-control" maxlength="20" [disabled]="domain.isScreenReadOnly" (ngModelChange)="currentBusinessUnitDataChanged()" [(ngModel)]="domain.currentBusinessUnitDetail.workShift"
+                            <input id="cbuWorkShift" type="text" class="form-control" maxlength="20" [disabled]="domain.isScreenReadOnly()" (ngModelChange)="currentBusinessUnitDataChanged()" [(ngModel)]="domain.currentBusinessUnitDetail().workShift"
                             name="none" autocomplete="off" (focus)="helpModalListener(lang().WORK_SHIFT, 'Work_Shift', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:31')">
-                            <span (click)="openWorkShiftForm()" [hidden]="domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <span (click)="openWorkShiftForm()" [hidden]="domain.isScreenReadOnly()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-sm-1 col-md-1">
                             <label class="wrap-lablel" style="width:170px;">{{lang().DESCRIPTION}}</label>
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                            <input id="cbuWorkShiftDesc" type="text" class="form-control" [(ngModel)]="domain.currentBusinessUnitDetail.workShiftDescription" readonly name="none" autocomplete="off"
+                            <input id="cbuWorkShiftDesc" type="text" class="form-control" [(ngModel)]="domain.currentBusinessUnitDetail().workShiftDescription" readonly name="none" autocomplete="off"
                             (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:32')">
                         </div>
                     </div>
@@ -502,20 +502,20 @@
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().RESTRICT_ACCESS_TO_CUSTOMER}}">{{lang().RESTRICT_ACCESS_TO_CUSTOMER}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input id="cbuRestrictCustomerAccess" type="text" class="form-control" list="customerNumberMRUList" maxlength="30" [disabled]="domain.isScreenReadOnly" (ngModelChange)="currentBusinessUnitDataChanged()"
-                            [(ngModel)]="domain.currentBusinessUnitDetail.restrictCustomer" name="none" autocomplete="off" (focus)="helpModalListener(lang().RESTRICT_ACCESS_TO_CUSTOMER, 'Restrict_Access_to_Supplier_Customer', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:33')">
+                            <input id="cbuRestrictCustomerAccess" type="text" class="form-control" list="customerNumberMRUList" maxlength="30" [disabled]="domain.isScreenReadOnly()" (ngModelChange)="currentBusinessUnitDataChanged()"
+                            [(ngModel)]="domain.currentBusinessUnitDetail().restrictCustomer" name="none" autocomplete="off" (focus)="helpModalListener(lang().RESTRICT_ACCESS_TO_CUSTOMER, 'Restrict_Access_to_Supplier_Customer', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:33')">
                             <datalist id="customerNumberMRUList">
                                 @for (customerNumberMRUData of customerNumberMRUValues(); track customerNumberMRUData) {
                                   <option value="{{customerNumberMRUData}}"></option>
                                 }
                             </datalist>
-                            <span (click)="openCustomerFindForm()" [hidden]="domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <span (click)="openCustomerFindForm()" [hidden]="domain.isScreenReadOnly()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-sm-1 col-md-1">
                             <label class="wrap-lablel" style="width:170px;">{{lang().CUSTOMER_NAME}}</label>
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                            <input id="cbuCustomerName" type="text" class="form-control" [(ngModel)]="domain.currentBusinessUnitDetail.restrictCustomerName" readonly name="none" autocomplete="off"
+                            <input id="cbuCustomerName" type="text" class="form-control" [(ngModel)]="domain.currentBusinessUnitDetail().restrictCustomerName" readonly name="none" autocomplete="off"
                             (focus)="helpModalListener(lang().CUSTOMER_NAME, 'Customer_Name', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:34')" >
                         </div>
                     </div>
@@ -524,7 +524,7 @@
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().PASSWORD_REVALIDATION_TIME}}">{{lang().PASSWORD_REVALIDATION_TIME}}</label>
                         </div>
                         <div class="col-sm-1 col-md-1" style="padding-left: 0;">
-                            <input id="cbuPwdRevalidTime" type="text" class="form-control" [(ngModel)]="domain.currentBusinessUnitDetail.pwRevalidTime" readonly name="none" autocomplete="off"
+                            <input id="cbuPwdRevalidTime" type="text" class="form-control" [(ngModel)]="domain.currentBusinessUnitDetail().pwRevalidTime" readonly name="none" autocomplete="off"
                             (focus)="helpModalListener(lang().PASSWORD_REVALIDATION_TIME, 'Password_Revalidation_Time', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:35')" >
                         </div>
                         <div class="col-sm-2 col-md-2 text-right">
@@ -537,8 +537,8 @@
                             (onValueChanged)="checkBoxValueChanged($event)" 
                             id="webAdministratorValue" 
                             name="webAdministratorValue"
-                            [disabled]="domain.isScreenReadOnly"
-                            [(value)]="domain.currentBusinessUnitDetail.webAdministratorValue" 
+                            [disabled]="domain.isScreenReadOnly()"
+                            [(value)]="domain.currentBusinessUnitDetail().webAdministratorValue" 
                             class="dx-check-box-font-fix"
                            (focus)="helpModalListener(lang().UI_ADMINISTRATOR, 'UI_ADMINISTRATOR', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:36')">
                            </dx-check-box>
@@ -556,8 +556,8 @@
                             (onValueChanged)="checkBoxValueChanged($event)" 
                             id="dmViewerOnlyValue" 
                             name="dmViewerOnlyValue"
-                            [disabled]="domain.isScreenReadOnly"
-                            [(value)]="domain.currentBusinessUnitDetail.dmViewerOnlyValue" 
+                            [disabled]="domain.isScreenReadOnly()"
+                            [(value)]="domain.currentBusinessUnitDetail().dmViewerOnlyValue" 
                             class="dx-check-box-font-fix"
                            (focus)="helpModalListener(lang().DM_VIWER_ONLY, 'DM_VIEWER_ONLY', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:37')">
                            </dx-check-box>
@@ -571,7 +571,7 @@
         <div class="col-sm-12 col-md-12">
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
                 <label class="wrap-lablel equal-margin" attr.title="{{lang().BUSINESS_UNIT_COMMENTS}}">{{lang().BUSINESS_UNIT_COMMENTS}}</label>
-                <textarea id="buCommentsId" class="form-control" rows="15" (ngModelChange)="commentTextUpdated()" [(ngModel)]="domain.currentBusinessUnitDetail.commentText" [disabled]="domain.isScreenReadOnly"
+                <textarea id="buCommentsId" class="form-control" rows="15" (ngModelChange)="commentTextUpdated()" [(ngModel)]="domain.currentBusinessUnitDetail().commentText" [disabled]="domain.isScreenReadOnly()"
                 (focus)="helpModalListener(lang().BUSINESS_UNIT_COMMENTS, 'Comments_Global', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:38')" ></textarea>
             </div>
         </div>
@@ -591,7 +591,7 @@
                         <label class="wrap-lablel">{{lang().LOGIN_ID}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input id='currentBusinessUnit1' type="text" attr.title="{{lang().LOGIN_ID}}" [(ngModel)]="domain.currentSelectedLoginIdDetail.loginid" readonly name="none" autocomplete="off"
+                        <input id='currentBusinessUnit1' type="text" attr.title="{{lang().LOGIN_ID}}" [(ngModel)]="domain.currentSelectedLoginIdDetail().loginid" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().LOGIN_ID, 'Login_ID', '1036afaadef763019141ca34c988c8fb2e4805180eafc0313dcb4f89feb81ffe:39')" >
                     </div>
                 </div>

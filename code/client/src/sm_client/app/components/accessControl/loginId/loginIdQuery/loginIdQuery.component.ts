@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -63,7 +63,7 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
     projectFindFormViewChild = viewChild(ProjectFindFormComponent);
 
-    constructor(public loginIdQueryService: LoginIdQueryService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router, private cdr: ChangeDetectorRef) {
+    constructor(public loginIdQueryService: LoginIdQueryService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
         super("loginIdQuery", loginIdService, domain, tipSharedService, router);
 
         super.activate();
@@ -104,7 +104,6 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
 
         this.customerNumberMRUValues.set(this.angularDataService.getMRUList("customerNumberMRU"));
         this.supplierMRUValues.set(this.angularDataService.getMRUList("supplierMRU"));
-        this.cdr.markForCheck();
     }
 
     ngOnDestroy(): void {

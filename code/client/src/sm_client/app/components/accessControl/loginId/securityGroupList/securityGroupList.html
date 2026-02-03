@@ -2,15 +2,15 @@
 <div id="reporting" class=" white-bk">
     <div class="row equal-margin">
         <div class="col-sm-12 col-md-12 text-center">
-            <button id='securityGroupListButton1' class="btn" title="New" [disabled]="domain.isScreenReadOnly || !canAddDeleteSecurityGroup()" (click)="createNewSecurityGroup()">
+            <button id='securityGroupListButton1' class="btn" title="New" [disabled]="domain.isScreenReadOnly() || !canAddDeleteSecurityGroup()" (click)="createNewSecurityGroup()">
                 <i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button id='securityGroupListButton2' class="btn" title="Delete" [disabled]="domain.isScreenReadOnly || !canAddDeleteSecurityGroup()" (click)="deleteSecurityGroup()"> 
+            <button id='securityGroupListButton2' class="btn" title="Delete" [disabled]="domain.isScreenReadOnly() || !canAddDeleteSecurityGroup()" (click)="deleteSecurityGroup()"> 
                 <i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button id='securityGroupListButton3' class="btn btn-md  btn-primary" attr.title="{{lang().AUDIT_TRAIL}}" (click)="openAuditTrails()" 
-                [disabled]="!domain.currentSelectedLoginIdRecord.loginid" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{
+                [disabled]="!domain.currentSelectedLoginIdRecord().loginid" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{
                 lang().AUDIT_TRAIL }}</button>
             <button id='securityGroupListButton4' class="btn btn-md  btn-primary" attr.title="{{lang().ALL_BUSINESS_UNITS}}" (click)="openAllBusinessUnits()" 
-                [disabled]="!domain.currentSelectedLoginIdRecord.loginid">{{
+                [disabled]="!domain.currentSelectedLoginIdRecord().loginid">{{
                 lang().ALL_BUSINESS_UNITS }}</button>
         </div>
     </div>
@@ -19,7 +19,7 @@
             <tip-grid
             [gridContainer]="securityGroupListGridContainer"
             [gridConfig]="securityGroupListGridConfig()"
-            [results]="domain.securityGroupGridData"
+            [results]="domain.securityGroupGridData()"
             [stateGenericName]="securityGroupListGenericName"
             [lang]="lang()"
             [gridHelper]="securityGroupListGridHelper"
@@ -70,7 +70,7 @@
                         <label class="wrap-lablel">{{lang().LOGIN_ID}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input id='securityGroupList1' type="text" attr.title="{{lang().LOGIN_ID}}" [(ngModel)]="domain.currentSelectedLoginIdRecord.loginid"
+                        <input id='securityGroupList1' type="text" attr.title="{{lang().LOGIN_ID}}" [(ngModel)]="domain.currentSelectedLoginIdRecord().loginid"
                             readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().LOGIN_ID, 'Login_ID', '17b38bfe69094425b1cf356acd3645a191eb651f01463909e27b02f974a172f7:0')">
                     </div>
                 </div>

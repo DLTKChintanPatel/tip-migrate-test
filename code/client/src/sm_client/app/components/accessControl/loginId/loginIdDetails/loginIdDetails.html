@@ -8,15 +8,15 @@
                         <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().LOGIN_ID}}" >{{lang().LOGIN_ID}}</label>    
                     </div>
                     <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                        <input id="lidLoginID" type="text" class="form-control" maxlength="8" (ngModelChange)="loginIdDataChenged()" [(ngModel)]="domain.currentSelectedLoginIdDetail.loginid"
-                        [disabled]="domain.isScreenReadOnly || !domain.isCreatingNew" toLowerCase="true" name="none" autocomplete="off"
+                        <input id="lidLoginID" type="text" class="form-control" maxlength="8" (ngModelChange)="loginIdDataChenged()" [(ngModel)]="domain.currentSelectedLoginIdDetail().loginid"
+                        [disabled]="domain.isScreenReadOnly() || !domain.isCreatingNew()" toLowerCase="true" name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().LOGIN_ID, 'Login_ID', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:0')" >
                     </div>
                     <div class="col-sm-2 col-md-2 text-right">
                         <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().LOGIN_ALIAS}}">{{lang().LOGIN_ALIAS}}</label>
                     </div>
                     <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                        <input id="lidLoginAlias" type="text" class="form-control" maxlength="50" [disabled]="domain.isScreenReadOnly" (ngModelChange)="loginIdDataChenged()" [(ngModel)]="domain.currentSelectedLoginIdDetail.loginidAlias"
+                        <input id="lidLoginAlias" type="text" class="form-control" maxlength="50" [disabled]="domain.isScreenReadOnly()" (ngModelChange)="loginIdDataChenged()" [(ngModel)]="domain.currentSelectedLoginIdDetail().loginidAlias"
                         name="none" autocomplete="off" toLowerCase="true" (focus)="helpModalListener(lang().LOGIN_ALIAS, 'Login_Alias', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:1')" >
                     </div>
                 </div>
@@ -25,16 +25,16 @@
                         <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().FIRST_NAME}}">{{lang().FIRST_NAME}}</label>
                     </div>
                     <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                        <input id="lidFirstName" type="text" class="form-control" maxlength="80" [disabled]="domain.isScreenReadOnly" (ngModelChange)="loginIdDataChenged()"
-                        [(ngModel)]="domain.currentSelectedLoginIdDetail.firstname" name="none" autocomplete="off"
+                        <input id="lidFirstName" type="text" class="form-control" maxlength="80" [disabled]="domain.isScreenReadOnly()" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail().firstname" name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().FIRST_NAME, 'First_Name', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:2')" >
                     </div>
                     <div class="col-sm-3 col-md-3 text-right">
                         <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().MIDDLE_INITIAL}}">{{lang().MIDDLE_INITIAL}}</label>
                     </div>
                     <div class="col-sm-1 col-md-1" style="padding-left: 0;">
-                        <input id="lidMiddleInit" type="text" class="form-control" maxlength="1" style="text-transform:uppercase" [disabled]="domain.isScreenReadOnly" (ngModelChange)="loginIdDataChenged()"
-                        [(ngModel)]="domain.currentSelectedLoginIdDetail.firstInitial" name="none" autocomplete="off"
+                        <input id="lidMiddleInit" type="text" class="form-control" maxlength="1" style="text-transform:uppercase" [disabled]="domain.isScreenReadOnly()" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail().firstInitial" name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().MIDDLE_INITIAL, 'Middle_Initial', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:3')">
                     </div>
                 </div>
@@ -43,7 +43,7 @@
                         <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().LAST_NAME}}">{{lang().LAST_NAME}}</label>
                     </div>
                     <div class="col-sm-9 col-md-9" style="padding-left: 0;">
-                        <input id="lidLastName" type="text" class="form-control" maxlength="80" [disabled]="domain.isScreenReadOnly" (ngModelChange)="loginIdDataChenged()" [(ngModel)]="domain.currentSelectedLoginIdDetail.lastname"
+                        <input id="lidLastName" type="text" class="form-control" maxlength="80" [disabled]="domain.isScreenReadOnly()" (ngModelChange)="loginIdDataChenged()" [(ngModel)]="domain.currentSelectedLoginIdDetail().lastname"
                         name="none" autocomplete="off" (focus)="helpModalListener(lang().LAST_NAME, 'Last_Name', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:4')" >
                     </div>
                 </div>
@@ -52,16 +52,16 @@
                         <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().OFFICE_PHONE_NUMBER}}">{{lang().OFFICE_PHONE_NUMBER}}</label>
                     </div>
                     <div class="col-sm-4 col-md-4" style="padding-left: 0;">
-                        <input id="lidOfficePhoneNum" type="text" class="form-control" maxlength="25" [disabled]="domain.isScreenReadOnly" (ngModelChange)="loginIdDataChenged()"
-                        [(ngModel)]="domain.currentSelectedLoginIdDetail.phone" name="none" autocomplete="off"
+                        <input id="lidOfficePhoneNum" type="text" class="form-control" maxlength="25" [disabled]="domain.isScreenReadOnly()" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail().phone" name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().OFFICE_PHONE_NUMBER, 'Phone', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:5')" >
                     </div>
                     <div class="col-sm-3 col-md-3 text-right">
                         <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().OFFICE_PHONE_EXTENSION}}">{{lang().OFFICE_PHONE_EXTENSION}}</label>
                     </div>
                     <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                        <input id='loginIdDetails1' type="text" class="form-control" maxlength="10" [disabled]="domain.isScreenReadOnly" (ngModelChange)="loginIdDataChenged()"
-                        [(ngModel)]="domain.currentSelectedLoginIdDetail.phoneExtension" name="none" autocomplete="off"
+                        <input id='loginIdDetails1' type="text" class="form-control" maxlength="10" [disabled]="domain.isScreenReadOnly()" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail().phoneExtension" name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().OFFICE_PHONE_EXTENSION, 'Phone_Extension', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:6')" >
                     </div>
                 </div>
@@ -70,8 +70,8 @@
                         <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().MOBILE_PHONE_NUMBER}}">{{lang().MOBILE_PHONE_NUMBER}}</label>
                     </div>
                     <div class="col-sm-4 col-md-4" style="padding-left: 0;">
-                        <input id="lidMobilePhoneNum" type="text" class="form-control" maxlength="20" [disabled]="domain.isScreenReadOnly" (ngModelChange)="loginIdDataChenged()"
-                        [(ngModel)]="domain.currentSelectedLoginIdDetail.mobilePhone" name="none" autocomplete="off"
+                        <input id="lidMobilePhoneNum" type="text" class="form-control" maxlength="20" [disabled]="domain.isScreenReadOnly()" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail().mobilePhone" name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().MOBILE_PHONE_NUMBER, 'Phone', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:7')" >
                     </div>
                 </div>
@@ -80,8 +80,8 @@
                         <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().INSPECTION_STAMP}}">{{lang().INSPECTION_STAMP}}</label>
                     </div>
                     <div class="col-sm-4 col-md-4" style="padding-left: 0;">
-                        <input id="lidInspStamp" type="text" class="form-control" maxlength="20" [disabled]="domain.isScreenReadOnly" (ngModelChange)="loginIdDataChenged()"
-                        [(ngModel)]="domain.currentSelectedLoginIdDetail.inspStampId" name="none" autocomplete="off"
+                        <input id="lidInspStamp" type="text" class="form-control" maxlength="20" [disabled]="domain.isScreenReadOnly()" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail().inspStampId" name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().INSPECTION_STAMP, 'Inspection_Stamp', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:8')" >
                     </div>
                 </div>
@@ -90,8 +90,8 @@
                         <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().EMAIL}}">{{lang().EMAIL}}</label>
                     </div>
                     <div class="col-sm-9 col-md-9" style="padding-left: 0;">
-                        <input id="lidEmail" type="text" class="form-control" maxlength="100" [disabled]="domain.isScreenReadOnly" (ngModelChange)="loginIdDataChenged()"
-                        [(ngModel)]="domain.currentSelectedLoginIdDetail.email" name="none" autocomplete="off"
+                        <input id="lidEmail" type="text" class="form-control" maxlength="100" [disabled]="domain.isScreenReadOnly()" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail().email" name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().EMAIL, 'Email_Local_AC_TM', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:9')" >
                     </div>
                 </div>
@@ -100,15 +100,15 @@
                         <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().DEFAULT_BUSINESS_UNIT}}">{{lang().DEFAULT_BUSINESS_UNIT}}</label>
                     </div>
                     <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                        <input id="lidDefaultBU" type="text" class="form-control" maxlength="3" [disabled]="domain.isScreenReadOnly" (ngModelChange)="loginIdDataChenged()"
-                        [(ngModel)]="domain.currentSelectedLoginIdDetail.dfltBusinessUnit" capitalize="true" name="none" autocomplete="off"
+                        <input id="lidDefaultBU" type="text" class="form-control" maxlength="3" [disabled]="domain.isScreenReadOnly()" (ngModelChange)="loginIdDataChenged()"
+                        [(ngModel)]="domain.currentSelectedLoginIdDetail().dfltBusinessUnit" capitalize="true" name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().DEFAULT_BUSINESS_UNIT, 'Default_Business_Unit', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:10')" >
                     </div>
                     <div class="col-sm-3 col-md-3 text-right">
                         <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().DATE_LAST_LOGGED_IN}}">{{lang().DATE_LAST_LOGGED_IN}}</label>
                     </div>
                     <div class="col-sm-4 col-md-4" style="padding-left: 0;">
-                        <input id="lidDateLastLoggedIn" type="text" class="form-control" readonly [(ngModel)]="domain.currentSelectedLoginIdDetail.lastLoggedInDateText" name="none" autocomplete="off"
+                        <input id="lidDateLastLoggedIn" type="text" class="form-control" readonly [(ngModel)]="domain.currentSelectedLoginIdDetail().lastLoggedInDateText" name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().DATE_LAST_LOGGED_IN, 'Date_Last_Logged_In', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:11')" >
                     </div>
                 </div>
@@ -121,8 +121,8 @@
                     <div class="col-sm-12 col-md-12">
                         <div class="pull-right">
                             <button id='loginIdDetailsButton1' class="btn" attr.title="{{lang().AUDIT_TRAIL}}" (click)="countryCodeAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{lang().AUDIT_TRAIL}}</button>
-                            <button id='loginIdDetailsButton2' class="btn" title="New" [disabled]="domain.isScreenReadOnly" (click)="createNewCountryCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                            <button id='loginIdDetailsButton3' class="btn" title="Delete" (click)="deleteCountryCode()" [disabled]="(domain.isScreenReadOnly || (domain.loginIdCountryCodeGridData.length < 1))"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                            <button id='loginIdDetailsButton2' class="btn" title="New" [disabled]="domain.isScreenReadOnly()" (click)="createNewCountryCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button id='loginIdDetailsButton3' class="btn" title="Delete" (click)="deleteCountryCode()" [disabled]="(domain.isScreenReadOnly() || (domain.loginIdCountryCodeGridData.length < 1))"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                         </div>
                     </div>
                 </div>
@@ -152,8 +152,8 @@
                     <div class="col-sm-12 col-md-12">
                         <div class="pull-right">
                             <button id='loginIdDetailsButton4' class="btn" attr.title="{{lang().AUDIT_TRAIL}}" (click)="associationAuditTrail()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{lang().AUDIT_TRAIL}}</button>
-                            <button id='loginIdDetailsButton5' class="btn" title="New" [disabled]="domain.isScreenReadOnly" (click)="createNewAssociation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                            <button id='loginIdDetailsButton6' class="btn" title="Delete" (click)="deleteAssociation()" [disabled]="(domain.isScreenReadOnly || (domain.loginIdAssociationGridData.length < 1))"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                            <button id='loginIdDetailsButton5' class="btn" title="New" [disabled]="domain.isScreenReadOnly()" (click)="createNewAssociation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button id='loginIdDetailsButton6' class="btn" title="Delete" (click)="deleteAssociation()" [disabled]="(domain.isScreenReadOnly() || (domain.loginIdAssociationGridData.length < 1))"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                         </div>
                     </div>
                 </div>
@@ -189,7 +189,7 @@
                         <label>{{lang().DATE_REVISED}}</label>
                     </div>
                     <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                        <input id="lidDateRevised" type="text" class="form-control" readonly [(ngModel)]="domain.currentSelectedLoginIdDetail.dateModifiedText" name="none" autocomplete="off"
+                        <input id="lidDateRevised" type="text" class="form-control" readonly [(ngModel)]="domain.currentSelectedLoginIdDetail().dateModifiedText" name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:15')">
                     </div>
                 </div>
@@ -199,9 +199,9 @@
                     </div>
                     <div class="col-sm-5 col-md-5" style="padding-left: 0;">
                        <span>
-                           <input id="lidRevisedBy" type="text" class="form-control" readonly [(ngModel)]="domain.currentSelectedLoginIdDetail.whoModified" name="none" autocomplete="off"
+                           <input id="lidRevisedBy" type="text" class="form-control" readonly [(ngModel)]="domain.currentSelectedLoginIdDetail().whoModified" name="none" autocomplete="off"
                            (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:16')" >
-                            <span (click)="domain.currentSelectedLoginIdDetail.whoModified && showInfoDrilldownFrom(domain.currentSelectedLoginIdDetail.whoModified, lang().LOGIN_ID, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"
+                            <span (click)="domain.currentSelectedLoginIdDetail().whoModified && showInfoDrilldownFrom(domain.currentSelectedLoginIdDetail().whoModified, lang().LOGIN_ID, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"
                              style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                                 <i class="glyphicon glyphicon-info-sign"></i>
                             </span>
@@ -217,8 +217,8 @@
                         (onValueChanged)="textBoxValueChange($event)"
                         id="receiveAmEmailValue" 
                         name="receiveAmEmailValue"
-                        [disabled]="domain.isScreenReadOnly"
-                        [(value)]="domain.currentSelectedLoginIdDetail.receiveAmEmailValue" 
+                        [disabled]="domain.isScreenReadOnly()"
+                        [(value)]="domain.currentSelectedLoginIdDetail().receiveAmEmailValue" 
                         class="dx-check-box-font-fix"
                         (focus)="helpModalListener('AM', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:18')"></dx-check-box>
                         <label attr.title="{{lang().AUDIT_MANAGEMENT}}" >AM</label>
@@ -229,8 +229,8 @@
                         (onValueChanged)="textBoxValueChange($event)"
                         id="receiveCaEmailValue" 
                         name="receiveCaEmailValue"
-                        [disabled]="domain.isScreenReadOnly"
-                        [(value)]="domain.currentSelectedLoginIdDetail.receiveCaEmailValue" 
+                        [disabled]="domain.isScreenReadOnly()"
+                        [(value)]="domain.currentSelectedLoginIdDetail().receiveCaEmailValue" 
                         class="dx-check-box-font-fix"
                         (focus)="helpModalListener('CA', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:19')"></dx-check-box>
 
@@ -241,8 +241,8 @@
                         (onValueChanged)="textBoxValueChange($event)"
                         id="receiveChEmailValue" 
                         name="receiveChEmailValue"
-                        [disabled]="domain.isScreenReadOnly"
-                        [(value)]="domain.currentSelectedLoginIdDetail.receiveChEmailValue" 
+                        [disabled]="domain.isScreenReadOnly()"
+                        [(value)]="domain.currentSelectedLoginIdDetail().receiveChEmailValue" 
                         class="dx-check-box-font-fix"
                         (focus)="helpModalListener('CH', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:20')"></dx-check-box>
 
@@ -254,8 +254,8 @@
                         (onValueChanged)="textBoxValueChange($event)"
                         id="receiveDmEmailValue" 
                         name="receiveDmEmailValue"
-                        [disabled]="domain.isScreenReadOnly"
-                        [(value)]="domain.currentSelectedLoginIdDetail.receiveDmEmailValue" 
+                        [disabled]="domain.isScreenReadOnly()"
+                        [(value)]="domain.currentSelectedLoginIdDetail().receiveDmEmailValue" 
                         class="dx-check-box-font-fix"
                         (focus)="helpModalListener('DM', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:21')"></dx-check-box>
 
@@ -269,8 +269,8 @@
                         (onValueChanged)="textBoxValueChange($event)"
                         id="receiveNcEmailValue" 
                         name="receiveNcEmailValue"
-                        [disabled]="domain.isScreenReadOnly"
-                        [(value)]="domain.currentSelectedLoginIdDetail.receiveNcEmailValue" 
+                        [disabled]="domain.isScreenReadOnly()"
+                        [(value)]="domain.currentSelectedLoginIdDetail().receiveNcEmailValue" 
                         class="dx-check-box-font-fix"
                         (focus)="helpModalListener('NC', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:22')"></dx-check-box>
                         <label attr.title="{{lang().NC}}">NC</label>
@@ -281,8 +281,8 @@
                         (onValueChanged)="textBoxValueChange($event)"
                         id="receiveRiEmailValue" 
                         name="receiveRiEmailValue"
-                        [disabled]="domain.isScreenReadOnly"
-                        [(value)]="domain.currentSelectedLoginIdDetail.receiveRiEmailValue" 
+                        [disabled]="domain.isScreenReadOnly()"
+                        [(value)]="domain.currentSelectedLoginIdDetail().receiveRiEmailValue" 
                         class="dx-check-box-font-fix"
                         (focus)="helpModalListener('RI', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:23')"></dx-check-box>
 
@@ -294,8 +294,8 @@
                         (onValueChanged)="textBoxValueChange($event)"
                         id="receiveTmEmailValue" 
                         name="receiveTmEmailValue"
-                        [disabled]="domain.isScreenReadOnly"
-                        [(value)]="domain.currentSelectedLoginIdDetail.receiveTmEmailValue" 
+                        [disabled]="domain.isScreenReadOnly()"
+                        [(value)]="domain.currentSelectedLoginIdDetail().receiveTmEmailValue" 
                         class="dx-check-box-font-fix"
                         (focus)="helpModalListener('TM', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:24')"></dx-check-box>
                         <label attr.title="{{lang().TRAINING_MANAGEMENT}}">TM</label>
@@ -306,8 +306,8 @@
                         (onValueChanged)="textBoxValueChange($event)"
                         id="receiveGtEmailValue" 
                         name="receiveGtEmailValue"
-                        [disabled]="domain.isScreenReadOnly"
-                        [(value)]="domain.currentSelectedLoginIdDetail.receiveGtEmailValue" 
+                        [disabled]="domain.isScreenReadOnly()"
+                        [(value)]="domain.currentSelectedLoginIdDetail().receiveGtEmailValue" 
                         class="dx-check-box-font-fix"
                         (focus)="helpModalListener('GT', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:25')"></dx-check-box>
                         <label attr.title="{{lang().GAGE_AND_TOOL_MANAGEMENT}}">GT</label>
@@ -319,8 +319,8 @@
                         (onValueChanged)="textBoxValueChange($event)"
                         id="receiveFmeEmailValue" 
                         name="receiveFmeEmailValue"
-                        [disabled]="domain.isScreenReadOnly"
-                        [(value)]="domain.currentSelectedLoginIdDetail.receiveFmeEmailValue" 
+                        [disabled]="domain.isScreenReadOnly()"
+                        [(value)]="domain.currentSelectedLoginIdDetail().receiveFmeEmailValue" 
                         class="dx-check-box-font-fix"
                         (focus)="helpModalListener('FME', 'Receive_Document_Assignment_Emails', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:26')"></dx-check-box>
                         <label attr.title="{{lang().FAILURE_MODE_EFFECTS}}">FME</label>
@@ -331,8 +331,8 @@
                         (onValueChanged)="textBoxValueChange($event)"
                         id="receiveRskEmailValue" 
                         name="receiveRskEmailValue"
-                        [disabled]="domain.isScreenReadOnly"
-                        [(value)]="domain.currentSelectedLoginIdDetail.receiveRskEmailValue" 
+                        [disabled]="domain.isScreenReadOnly()"
+                        [(value)]="domain.currentSelectedLoginIdDetail().receiveRskEmailValue" 
                         class="dx-check-box-font-fix"
                         (focus)="helpModalListener('RSK', 'Receive_Document_Assignment_Emails')"></dx-check-box>
                         <label attr.title="{{lang().RISK_MANAGEMENT}}">RSK</label>
@@ -344,8 +344,8 @@
                         (onValueChanged)="textBoxValueChange($event)"
                         id="receiveCmEmailValue" 
                         name="receiveCmEmailValue"
-                        [disabled]="domain.isScreenReadOnly"
-                        [(value)]="domain.currentSelectedLoginIdDetail.receiveCmEmailValue" 
+                        [disabled]="domain.isScreenReadOnly()"
+                        [(value)]="domain.currentSelectedLoginIdDetail().receiveCmEmailValue" 
                         class="dx-check-box-font-fix"
                         (focus)="helpModalListener('CM', 'Receive_Document_Assignment_Emails')"></dx-check-box>
                         <label attr.title="{{lang().CHANGE_MANAGEMENT}}">{{lang().CM_MODULE}}</label>
@@ -356,8 +356,8 @@
                         (onValueChanged)="textBoxValueChange($event)"
                         id="receiveApqEmailValue" 
                         name="receiveApqEmailValue"
-                        [disabled]="domain.isScreenReadOnly"
-                        [(value)]="domain.currentSelectedLoginIdDetail.receiveApqEmailValue" 
+                        [disabled]="domain.isScreenReadOnly()"
+                        [(value)]="domain.currentSelectedLoginIdDetail().receiveApqEmailValue" 
                         class="dx-check-box-font-fix"
                         (focus)="helpModalListener('APQ', 'Receive_Document_Assignment_Emails')"></dx-check-box>
                         <label attr.title="{{lang().ADVANCE_PRODUCT_QUALITY}}">{{lang().APQ_MODULE}}</label>
@@ -370,8 +370,8 @@
                         (onValueChanged)="textBoxValueChange($event)"
                         id="receiveSfeEmailValue" 
                         name="receiveSfeEmailValue"
-                        [disabled]="domain.isScreenReadOnly"
-                        [(value)]="domain.currentSelectedLoginIdDetail.receiveSfeEmailValue" 
+                        [disabled]="domain.isScreenReadOnly()"
+                        [(value)]="domain.currentSelectedLoginIdDetail().receiveSfeEmailValue" 
                         class="dx-check-box-font-fix"
                         (focus)="helpModalListener('SFE', 'Receive_Document_Assignment_Emails')"></dx-check-box>
                         <label attr.title="{{lang().SHOP_FLOOR_EXECUTION}}">{{lang().SFE_MODULE}}</label>
@@ -389,11 +389,11 @@
                                 <label class="wrap-lablel equal-margin" attr.title="{{lang().FAILED_LOGIN_COUNT}}">{{lang().FAILED_LOGIN_COUNT}}</label>
                             </div>
                             <div class="col-sm-2 col-md-2">
-                                <input id="lidFailedLoginCount" type="text" validate-number-number class="form-control" readonly [(ngModel)]="domain.currentSelectedLoginIdDetail.failedLogins"
+                                <input id="lidFailedLoginCount" type="text" validate-number-number class="form-control" readonly [(ngModel)]="domain.currentSelectedLoginIdDetail().failedLogins"
                                 (focus)="helpModalListener(lang().FAILED_LOGIN_COUNT, 'User_Access_Control_GB', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:27')">
                             </div>
                             <div class="col-sm-6 col-md-6 text-right">
-                                <button id='loginIdDetailsButton8' class="btn" [disabled]="isScreenReadOnly || domain.isScreenReadOnly || domain.isEditMode || !domain.currentSelectedLoginIdDetail.failedLogins" attr.title="{{lang().CLEAR_FAILED_LOGIN_COUNT}}" (click)="showClearFailedLoginConfirmation()">{{lang().CLEAR_FAILED_LOGIN_COUNT}}</button>
+                                <button id='loginIdDetailsButton8' class="btn" [disabled]="isScreenReadOnly || domain.isScreenReadOnly() || domain.isEditMode() || !domain.currentSelectedLoginIdDetail().failedLogins" attr.title="{{lang().CLEAR_FAILED_LOGIN_COUNT}}" (click)="showClearFailedLoginConfirmation()">{{lang().CLEAR_FAILED_LOGIN_COUNT}}</button>
                             </div>
                         </div>
                         <div class="row equal-margin">
@@ -404,14 +404,14 @@
                                 (onValueChanged)="textBoxValueChange($event)"
                                 id="chgPwNextLoginValue" 
                                 name="chgPwNextLoginValue"
-                                [disabled]="isScreenReadOnly || domain.isScreenReadOnly"
-                                [(value)]="domain.currentSelectedLoginIdDetail.chgPwNextLoginValue" 
+                                [disabled]="isScreenReadOnly || domain.isScreenReadOnly()"
+                                [(value)]="domain.currentSelectedLoginIdDetail().chgPwNextLoginValue" 
                                 class="dx-check-box-font-fix"
                                 (focus)="helpModalListener(lang().FORCE_CHANGE_NEXT_LOGIN, 'User_Access_Control_GB', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:28')"></dx-check-box>
                                 <label class="wrap-lablel equal-margin" attr.title="{{lang().FORCE_CHANGE_NEXT_LOGIN}}">{{lang().FORCE_CHANGE_NEXT_LOGIN}}</label>
                             </div>
                             <div class="col-sm-4 col-md-4">
-                                <button id='loginIdDetailsButton9' class="btn" [disabled]="isScreenReadOnly || domain.isScreenReadOnly || domain.isEditMode" attr.title="{{lang().MODIFY_PASSWORD}}" (click)="openModifyPassword()">{{lang().MODIFY_PASSWORD}}</button>
+                                <button id='loginIdDetailsButton9' class="btn" [disabled]="isScreenReadOnly || domain.isScreenReadOnly() || domain.isEditMode()" attr.title="{{lang().MODIFY_PASSWORD}}" (click)="openModifyPassword()">{{lang().MODIFY_PASSWORD}}</button>
                             </div>
                         </div>
                     </div>
@@ -443,8 +443,8 @@
         <div class="col-sm-12 col-md-12">
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
                 <label class="wrap-lablel equal-margin" attr.title="{{lang().LOGIN_ID_COMMENTS}}">{{lang().LOGIN_ID_COMMENTS}}</label>
-                <textarea id="" class="form-control" [disabled]="domain.isScreenReadOnly" (ngModelChange)="commentTextUpdated()" rows="15"
-                [(ngModel)]="domain.currentSelectedLoginIdDetail.acIdsCommentText"
+                <textarea id="" class="form-control" [disabled]="domain.isScreenReadOnly()" (ngModelChange)="commentTextUpdated()" rows="15"
+                [(ngModel)]="domain.currentSelectedLoginIdDetail().acIdsCommentText"
                 (focus)="helpModalListener(lang().LOGIN_ID_COMMENTS, 'Comments_Global', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:30')" ></textarea>
             </div>
         </div>
@@ -464,7 +464,7 @@
                         <label class="wrap-lablel">{{lang().LOGIN_ID}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input id='loginIdDetails2' type="text" attr.title="{{lang().LOGIN_ID}}" [(ngModel)]="domain.currentSelectedLoginIdDetail.loginid" readonly name="none" autocomplete="off"
+                        <input id='loginIdDetails2' type="text" attr.title="{{lang().LOGIN_ID}}" [(ngModel)]="domain.currentSelectedLoginIdDetail().loginid" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().LOGIN_ID, 'Login_ID', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:31')" >
                     </div>
                 </div>
@@ -502,7 +502,7 @@
                         <label class="wrap-lablel">{{lang().LOGIN_ID}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input id='loginIdDetails3' type="text" attr.title="{{lang().LOGIN_ID}}" [(ngModel)]="domain.currentSelectedLoginIdDetail.loginid" readonly name="none" autocomplete="off"
+                        <input id='loginIdDetails3' type="text" attr.title="{{lang().LOGIN_ID}}" [(ngModel)]="domain.currentSelectedLoginIdDetail().loginid" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().LOGIN_ID, 'Login_ID', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:32')" >
                     </div>
                 </div>
@@ -540,7 +540,7 @@
                         <label class="wrap-lablel">{{lang().LOGIN_ID}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input id='loginIdDetails4' type="text" attr.title="{{lang().LOGIN_ID}}" [(ngModel)]="domain.currentSelectedLoginIdDetail.loginid" readonly name="none" autocomplete="off"
+                        <input id='loginIdDetails4' type="text" attr.title="{{lang().LOGIN_ID}}" [(ngModel)]="domain.currentSelectedLoginIdDetail().loginid" readonly name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().LOGIN_ID, 'Login_ID', '9b821bd2ce305800b43da5b385e25e31efb2109d2426225ec16e1f8760def34c:33')" >
                     </div>
                 </div>

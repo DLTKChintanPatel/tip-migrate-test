@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
 import DataSource from "devextreme/data/data_source";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -81,7 +81,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     loginIdFindFormViewChild = viewChild(LoginIdFindFormComponent);
 
-    constructor(public loginIdListService: LoginIdListService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router, private cdr: ChangeDetectorRef) {
+    constructor(public loginIdListService: LoginIdListService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
         super("loginIdList", loginIdService, domain, tipSharedService, router);
         this.initiate();
 
@@ -104,13 +104,10 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         super.onInit();
         this.subscribeToEventQueueService(this.domain, 'LOGIN_ID_RECORD_CHANGED', () => {
             this.changeSelectedRow(true);
-            this.cdr.markForCheck();
         });
         this.subscribeToEventQueueService(this.domain, 'RELOAD_LOGIN_ID_LIST', () => {
            this.refreshList();
-           this.cdr.markForCheck();
         });
-        this.cdr.markForCheck();
     }
 
     ngAfterViewInit(): void {
@@ -119,7 +116,6 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
 
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent().getPivotInstance());
         this.setupGrid();
-        this.cdr.markForCheck();
     }
     setupGrid() {
         this.domain.dataGrid = this.dataGrid();
@@ -154,7 +150,7 @@ export class LoginIdListComponent extends LoginIdCommonController implements OnI
         this.setMenuItemAccess("ACfrmLoginIdSetup318");
 
         this.mapSource = new DataSource({
-            "store":    this.domain.loginIdGridData.slice(),
+            "store":    this.domain.loginIdGridData().slice(),
             "paginate": false
         });
     }

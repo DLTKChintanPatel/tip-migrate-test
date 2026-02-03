@@ -106,9 +106,10 @@ export class ExportLicenseListComponent extends LoginIdCommonController implemen
     }
 
     getExportLicenseList() {
-        if (this.domain.currentSelectedLoginIdRecord) {
+        const currentRecord = this.domain.currentSelectedLoginIdRecord();
+        if (currentRecord) {
             let request: BaseLoginIdRequestDTO = {
-                "loginId":            this.domain.currentSelectedLoginIdRecord.loginid,
+                "loginId":            currentRecord.loginid,
                 "businessUnit":       this.userData.businessUnit,
                 "masterBusinessUnit": this.userData.masterBusinessUnit
             };
