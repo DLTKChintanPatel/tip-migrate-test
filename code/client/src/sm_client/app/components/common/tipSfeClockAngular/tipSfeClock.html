@@ -5,10 +5,10 @@
             <div class="modal-header">
                 <div class="row">
                 <div class="col-md-6"><h5 class="modal-title">{{lang().TIME_LABOR_COLLECTION}}</h5></div>
-                <div class="col-md-6 text-right"><label style="font-style: italic;">External API Enabled:<input id='tipSfeClock1' type="checkbox" style="transform: translateY(1px);" disabled [checked]="externalApiEnabled">
+                <div class="col-md-6 text-right"><label style="font-style: italic;">External API Enabled:<input id='tipSfeClock1' type="checkbox" style="transform: translateY(1px);" disabled [checked]="externalApiEnabled()">
                 </label></div>
                 <div class="col-md-12">
-                    <input id="barCodeInputSfeClockOnModal" class="pull-right" type="text" size="1" (keydown)="barCodeInputChanged($event)" [(ngModel)]="barCodeInput" autofocus />
+                    <input id="barCodeInputSfeClockOnModal" class="pull-right" type="text" size="1" (keydown)="barCodeInputChanged($event)" [ngModel]="barCodeInput()" (ngModelChange)="barCodeInput.set($event)" autofocus />
                 </div>
             </div> 
             </div>
@@ -25,26 +25,26 @@
                         </label>
                     </div>
                     <div class="col-sm-3">
-                        <input id='tipSfeClock2' type="radio"  [(ngModel)]="laborType" (click)="changeLaborType(true)" [disabled]="laborTypeDisable || !hasSelectedWorkOrder" value="SET"><label> {{lang().SETUP}}</label>
+                        <input id='tipSfeClock2' type="radio"  [ngModel]="laborType()" (ngModelChange)="laborType.set($event)" (click)="changeLaborType(true)" [disabled]="laborTypeDisable() || !hasSelectedWorkOrder()" value="SET"><label> {{lang().SETUP}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input id='tipSfeClock3' type="radio"  [(ngModel)]="laborType" (click)="changeLaborType(true)" [disabled]="laborTypeDisable || !hasSelectedWorkOrder" value="REG"><label> {{lang().REGULAR}}</label>
+                        <input id='tipSfeClock3' type="radio"  [ngModel]="laborType()" (ngModelChange)="laborType.set($event)" (click)="changeLaborType(true)" [disabled]="laborTypeDisable() || !hasSelectedWorkOrder()" value="REG"><label> {{lang().REGULAR}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input id='tipSfeClock4' type="radio"  [(ngModel)]="laborType" (click)="changeLaborType(false)" [disabled]="laborTypeDisable || !hasSelectedWorkOrder" value="REW"><label> {{lang().REWORK}}</label>
+                        <input id='tipSfeClock4' type="radio"  [ngModel]="laborType()" (ngModelChange)="laborType.set($event)" (click)="changeLaborType(false)" [disabled]="laborTypeDisable() || !hasSelectedWorkOrder()" value="REW"><label> {{lang().REWORK}}</label>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-5 has-feedback">
                         <label>{{lang().NC_NUMBER}}</label>
-                        <input id='tipSfeClock5' type="text" [(ngModel)]="ncNumber" class="form-control input-sm" [disabled]="isNcNumberDisabled" name="none" autocomplete="off"/>
-                        <span (click)="!isNcNumberDisabled && openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i class="fa fa-ellipsis-v"></i></span>
+                        <input id='tipSfeClock5' type="text" [ngModel]="ncNumber()" (ngModelChange)="ncNumber.set($event)" class="form-control input-sm" [disabled]="isNcNumberDisabled()" name="none" autocomplete="off"/>
+                        <span (click)="!isNcNumberDisabled() && openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i class="fa fa-ellipsis-v"></i></span>
                     </div>
-                    <div class="col-sm-5 has-feedback pull-right" *ngIf="fromAppHeader">
+                    <div class="col-sm-5 has-feedback pull-right" *ngIf="fromAppHeader()">
                         <label>{{lang().SFE_CURRENT_WORK_ORDER_TOGGLE}}</label>
                         <label class="switch" style="vertical-align: middle;">
-                            <input id="currentWorkOrderSlider" type="checkbox" (click)="toggleCurrentWorkOrder()" [checked]="currentWorkOrderChargesOnly"
-                            [disabled]="currentWorkOrderChargesOnlyViewOnly"/>
+                            <input id="currentWorkOrderSlider" type="checkbox" (click)="toggleCurrentWorkOrder()" [checked]="currentWorkOrderChargesOnly()"
+                            [disabled]="currentWorkOrderChargesOnlyViewOnly()"/>
                             <span class="slider round"></span>
                         </label>
                     </div>
@@ -63,28 +63,28 @@
 
 <div #sfeClockMultiModal class="modal" id="sfeClockMultiModal" tabindex="-1" role="dialog" data-backdrop="static" style="z-index:1049">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:80%;">
-        <div class="modal-content" *ngIf="sfeClockGridData">
+        <div class="modal-content" *ngIf="sfeClockGridData()">
             <div class="modal-header">
                 <div class="row">
                     <div class="col-md-3">
                         <h5 class="modal-title">{{lang().CURRENT_CLOCKED_IN_USERS}}</h5>
                         <div class="row margin-btn-rows">
-                            <button id='tipSfeClockButton3' type="button" class="btn btn-sm btn-default btn-primary" [disabled]="sfeMultiClockScreenViewOnly" (click)="sfeClockMultiOn()">{{lang().CLOCK_ON}}</button>
-                            <button id='tipSfeClockButton4' type="button" [disabled]="sfeClockGridData.length < 1 || sfeMultiClockScreenViewOnly" class="btn btn-sm btn-default btn-primary" (click)="sfeClockMultiOff()">{{lang().CLOCK_OFF}}</button>
+                            <button id='tipSfeClockButton3' type="button" class="btn btn-sm btn-default btn-primary" [disabled]="sfeMultiClockScreenViewOnly()" (click)="sfeClockMultiOn()">{{lang().CLOCK_ON}}</button>
+                            <button id='tipSfeClockButton4' type="button" [disabled]="sfeClockGridData().length < 1 || sfeMultiClockScreenViewOnly" class="btn btn-sm btn-default btn-primary" (click)="sfeClockMultiOff()">{{lang().CLOCK_OFF}}</button>
                             <button id='tipSfeClockButton5' type="button" class="btn btn-sm btn-default btn-primary" (click)="sfeClockMultiCancel()">{{lang().CANCEL}}</button>
-                            <button id='tipSfeClockButton6' type="button" [disabled]="!loginid || sfeMultiClockScreenViewOnly|| confirmButtonDisabled"
+                            <button id='tipSfeClockButton6' type="button" [disabled]="!loginid() || sfeMultiClockScreenViewOnly|| confirmButtonDisabled"
                                     class="btn btn-sm btn-default btn-primary" (click)="sfeClockMultiOK()">{{lang().CONFIRM}}</button>
                         </div>
                     </div>
                     <div *ngIf="isForExternalDataSend" class="col-md-3">
                         <h5 class="modal-title" style="margin-left: -10px;">{{lang().CHARGE_TYPE}}</h5>
                         <div class="row margin-btn-rows">
-                            <select id='tipSfeClockDropdown1' class="form-control" style="width: 150px;" [disabled]="sfeMultiClockScreenViewOnly" [(ngModel)]="timeChargeType">
-                                <option *ngFor="let option of chargeTypeList" value="{{option.value}}">{{option.label}}</option>
+                            <select id='tipSfeClockDropdown1' class="form-control" style="width: 150px;" [disabled]="sfeMultiClockScreenViewOnly()" [ngModel]="timeChargeType()" (ngModelChange)="timeChargeType.set($event)">
+                                <option *ngFor="let option of chargeTypeList()" value="{{option.value}}">{{option.label}}</option>
                             </select>
                         </div>
                     </div>
-                    <div class="col-md-6 pull-right text-right text-bold"><label style="font-style: italic;">External API Enabled:<input id='tipSfeClock6' type="checkbox" style="transform: translateY(1px);" disabled [checked]="externalApiEnabled">
+                    <div class="col-md-6 pull-right text-right text-bold"><label style="font-style: italic;">External API Enabled:<input id='tipSfeClock6' type="checkbox" style="transform: translateY(1px);" disabled [checked]="externalApiEnabled()">
                     </label></div>
                 </div>
             </div>
@@ -93,22 +93,22 @@
                     <div class="col-md-4 col-sm-12">
                         <div>
                             <label>{{lang().LOGIN_ID}}</label>
-                            <input id='tipSfeClock7' type="text" [(ngModel)]="loginid" class="form-control input-sm" [disabled]="isLoginDisabled ||
-                                sfeMultiClockScreenViewOnly" name="none" autocomplete="off" (ngModelChange)="loginChanged()"/>
+                            <input id='tipSfeClock7' type="text" [ngModel]="loginid()" (ngModelChange)="loginid.set($event); loginChanged()" class="form-control input-sm" [disabled]="isLoginDisabled() ||
+                                sfeMultiClockScreenViewOnly()" name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="col-md-5 col-sm-12">
                         <div>
                             <label>{{lang().PASSWORD}}</label>
-                            <input id="pwInput" type="password" [(ngModel)]="password" class="form-control input-sm" [disabled]="isPwDisabled || (loginid && loginAuthenticated == loginid) ||
-                                sfeMultiClockScreenViewOnly" name="none" autocomplete="off"/>
+                            <input id="pwInput" type="password" [ngModel]="password()" (ngModelChange)="password.set($event)" class="form-control input-sm" [disabled]="isPwDisabled() || (loginid() && loginAuthenticated() == loginid()) ||
+                                sfeMultiClockScreenViewOnly()" name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="col-md-3 col-sm-12">
                         <div>
                             <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
-                            <button id='tipSfeClockButton7' type="button" class="btn btn-sm btn-default" [disabled]="!loginid || loginAuthenticated == loginid || sfeMultiClockScreenViewOnly"
-                                    *ngIf="!(loginid == userData.loginId)" (click)="sfeClockAuth()">{{lang().AUTHENTICATE}}</button>
+                            <button id='tipSfeClockButton7' type="button" class="btn btn-sm btn-default" [disabled]="!loginid() || loginAuthenticated() == loginid() || sfeMultiClockScreenViewOnly()"
+                                    *ngIf="!(loginid() == userData.loginId)" (click)="sfeClockAuth()">{{lang().AUTHENTICATE}}</button>
                         </div>
                     </div>
                 </div>
@@ -122,29 +122,29 @@
                         </label>
                     </div>
                     <div class="col-sm-3">
-                        <input id='tipSfeClock8' type="radio"  [(ngModel)]="laborType" (click)="changeLaborType(true)" [disabled]="laborTypeDisable || sfeMultiClockScreenViewOnly" value="SET"><label> {{lang().SETUP}}</label>
+                        <input id='tipSfeClock8' type="radio"  [ngModel]="laborType()" (ngModelChange)="laborType.set($event)" (click)="changeLaborType(true)" [disabled]="laborTypeDisable() || sfeMultiClockScreenViewOnly()" value="SET"><label> {{lang().SETUP}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input id='tipSfeClock9' type="radio"  [(ngModel)]="laborType" (click)="changeLaborType(true)" [disabled]="laborTypeDisable || sfeMultiClockScreenViewOnly" value="REG"><label> {{lang().REGULAR}}</label>
+                        <input id='tipSfeClock9' type="radio"  [ngModel]="laborType()" (ngModelChange)="laborType.set($event)" (click)="changeLaborType(true)" [disabled]="laborTypeDisable() || sfeMultiClockScreenViewOnly()" value="REG"><label> {{lang().REGULAR}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input id='tipSfeClock10' type="radio" [(ngModel)]="laborType" (click)="changeLaborType(false)" [disabled]="laborTypeDisable || sfeMultiClockScreenViewOnly" value="REW"><label> {{lang().REWORK}}</label>
+                        <input id='tipSfeClock10' type="radio" [ngModel]="laborType()" (ngModelChange)="laborType.set($event)" (click)="changeLaborType(false)" [disabled]="laborTypeDisable() || sfeMultiClockScreenViewOnly()" value="REW"><label> {{lang().REWORK}}</label>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-5 has-feedback">
                         <label>{{lang().NC_NUMBER}}</label>
-                        <input id='tipSfeClock11' type="text" [(ngModel)]="ncNumber" class="form-control input-sm" [disabled]="isLoginDisabled || laborTypeDisable || isNcNumberDisabled || sfeMultiClockScreenViewOnly" name="none" autocomplete="off"/>
-                        <span (click)="!isNcNumberDisabled && openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i class="fa fa-ellipsis-v"></i></span>
+                        <input id='tipSfeClock11' type="text" [ngModel]="ncNumber()" (ngModelChange)="ncNumber.set($event)" class="form-control input-sm" [disabled]="isLoginDisabled() || laborTypeDisable() || isNcNumberDisabled() || sfeMultiClockScreenViewOnly()" name="none" autocomplete="off"/>
+                        <span (click)="!isNcNumberDisabled() && openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <tip-grid  #sfeClockGrid
                             [gridContainer]="sfeClockGridContainer"
-                            [gridConfig]="sfeClockGridConfig"
-                            [results]="sfeClockGridData">
-                        </tip-grid> 
+                            [gridConfig]="sfeClockGridConfig()"
+                            [results]="sfeClockGridData()">
+                        </tip-grid>
                     </div>
                 </div>
             </div>
@@ -159,7 +159,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
+                {{warningMessage()}}
             </div>
             <div class="modal-footer">
                 <button id='tipSfeClockButton8' type="button" class="btn btn-primary" (click)="sfeClockHideWarning()">{{lang().OK}}</button>
@@ -172,7 +172,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body">
-                {{warningMessage}}
+                {{warningMessage()}}
                 <br><br>
                 <label><u>{{lang().INCOMPLETE_OPERATIONS}}</u></label>
                 <br>
@@ -180,8 +180,8 @@
                     <div class="col-sm-12">
                         <tip-sfe-incomplete-operation
                             [lang]="lang()"
-                            [gridId]="incompleteOpCodeGridId"
-                            [gridData]="failedOpCodeGridData">
+                            [gridId]="incompleteOpCodeGridId()"
+                            [gridData]="failedOpCodeGridData()">
                         </tip-sfe-incomplete-operation>
                     </div>
                 </div>
@@ -197,7 +197,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                <span>{{ warningMessage  }}</span>
+                <span>{{ warningMessage()  }}</span>
             </div>
             <div class="modal-footer">
                 <button id='tipSfeClockButton10' type="button" class="btn btn-sm btn-primary" (click)="sfeClockYesNoNo()">{{lang().NO}}</button>
