@@ -20,7 +20,6 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { ChRecordGetRequestDTO } from "src/sm_client/app/common/dataservice/dto/chRecordGetRequestDTO.model";
 import { ComplaintHandlingDTO } from "src/sm_client/app/common/dataservice/dto/complaintHandlingDTO.model";
-import { ChProductComplaintListDTO } from "src/sm_client/app/common/dataservice/dto/chProductComplaintListDTO.model";
 import { ChType } from "src/sm_client/app/common/dataservice/domain/ChType.model";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { TipUiSortableOptions } from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
@@ -62,7 +61,6 @@ import { TipTwoPaneFormComponent } from 'src/sm_client/app/components/common/tip
 
 import { ValidateCustomerPartRelationRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateCustomerPartRelationRequestDTO.model";
 import { ValidateCustomerPartRelationResponseDTO } from "src/sm_client/app/common/dataservice/dto/validateCustomerPartRelationResponseDTO.model";
-import { CanComponentDeactivate } from 'src/sm_client/app/guards/unsaved-changes.guard';
 
 
 interface TraceSerialGridRecod extends ChSerialMaster {
@@ -86,7 +84,7 @@ interface TraceSerialGridRecod extends ChSerialMaster {
         DataSegmentFindFormComponent
     ]
 })
-export class ChIdentificationComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit, CanComponentDeactivate {
+export class ChIdentificationComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
 
     chsn: number;
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
@@ -102,7 +100,6 @@ export class ChIdentificationComponent extends ComplaintHandlingCommonController
     traceBySerialGridSelectedDataByTransSn: string[];
     traceBySerialGridHelper: GridHelper;
     continueWithoutSaving: boolean;
-    pendingNavigationTarget: string = ''; // Navigation guard property
     isSerialRemoved: boolean;
     originalChQtyCh: number;
     isTraceBySerialDisabled: boolean;
@@ -430,125 +427,6 @@ constructor(
         if (this.domain.isChCreating) {
             this.chRecord.chQtyCh = this.chRecord.chLotQty || 0;
         }
-    }
-
-    /**
-     * CanDeactivate guard implementation.
-     * Called by Angular Router before navigation to check for unsaved changes.
-     * @returns Promise<boolean> - true to allow navigation, false to block
-     */
-    canDeactivate(): Promise<boolean> | boolean {
-        // If we've already confirmed to proceed without saving, allow navigation
-        if (this.continueWithoutSaving) {
-            this.continueWithoutSaving = false; // Reset for next time
-            return true;
-        }
-
-        // Check if there are unsaved changes
-        if (this.hasUnsavedChanges()) {
-            return this.promptForUnsavedChanges();
-        }
-
-        // No unsaved changes, allow navigation
-        return true;
-    }
-
-    /**
-     * Checks if there are unsaved changes in the form.
-     * @returns boolean - true if there are unsaved changes
-     */
-    override hasUnsavedChanges(): boolean {
-        return this.domain.isChUpdating || this.domain.isChCreating;
-    }
-
-    /**
-     * Shows confirmation modal to ask user about discarding unsaved changes.
-     * @returns Promise<boolean> - true if user confirms discard, false otherwise
-     */
-    private promptForUnsavedChanges(): Promise<boolean> {
-        let message = this.getVariMessage("WARN_ON_NAVIGATION");
-        if (!message) {
-            message = "You have not saved your data yet. Do you still want to continue without saving?";
-        }
-
-        return this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNO).then(result => {
-            if (result === MESSAGE_DIALOG_BOX.YES) {
-                // User chose to discard changes
-                return this.discardChangesAndProceed();
-            } else {
-                // User chose to stay and keep editing
-                return false; // Block navigation
-            }
-        });
-    }
-
-    /**
-     * Discards all unsaved changes and prepares for navigation.
-     * Resets editing flags, unlocks record, and reloads from server.
-     * @returns Promise<boolean> - always returns true after cleanup
-     */
-    private discardChangesAndProceed(): Promise<boolean> {
-        $log.info("ChIdentification: Discarding unsaved changes");
-
-        // Reset editing flags (makes Save button disabled)
-        this.resetEditFlags();
-
-        // Unlock record if it was locked
-        if (this.chRecord?.chsn && this.domain.lockedChsn === this.chRecord.chsn) {
-            this.unlockCh(this.chRecord.chsn);
-        }
-
-        // Reload the record from server to get fresh data
-        if (this.chRecord?.chsn) {
-            return this.reloadRecordFromServer(this.chRecord.chsn).then(() => {
-                // Set flag to allow navigation on next attempt
-                this.continueWithoutSaving = true;
-                return true;
-            }).catch((error) => {
-                $log.error("Error reloading record after discard:", error);
-                // Even if reload fails, allow navigation since user chose to discard
-                this.continueWithoutSaving = true;
-                return true;
-            });
-        } else {
-            // New record being created, just clear the domain
-            this.domain.clearRecordSpecificDomainData();
-            this.continueWithoutSaving = true;
-            return Promise.resolve(true);
-        }
-    }
-
-    /**
-     * Reloads the CH record from the server.
-     * @param chsn - The CH serial number
-     * @returns Promise<void>
-     */
-    private reloadRecordFromServer(chsn: number): Promise<void> {
-        return new Promise((resolve, reject) => {
-            let params: ChRecordGetRequestDTO = {
-                chsn: chsn,
-                businessUnit: this.userData.businessUnit
-            };
-
-            this.complainthandlingservice.getChRecord(params).subscribe({
-                next: (data) => {
-                    // Update all data references
-                    this.chData = data;
-                    this.chRecord = data.chRecord;
-                    this.domain.setChData(data);
-
-                    // Update the view
-                    this.updateViews();
-
-                    $log.info("ChIdentification: Record reloaded after discarding changes");
-                    resolve();
-                },
-                error: (error) => {
-                    $log.error("ChIdentification: Error reloading record:", error);
-                    reject(error);
-                }
-            });
-        });
     }
 
     isSfeLinkedSerializedCh(): boolean {
@@ -3050,30 +2928,36 @@ constructor(
     }
 
     /**
-     * Validates all part numbers when customer changes.
-     * Clears any part numbers that don't match the new customer relationship.
+     * Validates all part numbers in CH Product Complaint section before save.
+     * If parameter is enabled and any part number is invalid for the selected customer:
+     * - Shows popup warning
+     * - Blocks save operation
+     * - Resets the invalid part number(s) after user clicks OK
+     * Returns Promise<boolean> - true if valid, false if invalid
      */
-    validatePartNumbersOnCustomerChange(): void {
+    validateCustomerPartRelationBeforeSave(): Promise<boolean> {
+        return new Promise<boolean>((mainResolve) => {
         let chTypeObj = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChTypeObject();
 
         // Check if parameter is enabled
         if (chTypeObj.useCustomerToPartRel !== 'T') {
-            return; // Feature disabled, no validation needed
+            mainResolve(true); // Parameter OFF - no validation needed
+            return;
         }
 
         // Check if customer is selected
         if (!this.chRecord?.customerNumber || this.chRecord.customerNumber.trim() === '') {
-            // No customer selected, clear all part numbers
-            this.clearAllPartNumbers();
+            mainResolve(true); // No customer selected - skip validation
             return;
         }
 
         // Check if there are any product complaints with part numbers
         if (!this.chData?.chProductComplaint || this.chData.chProductComplaint.length === 0) {
-            return; // No product complaints to validate
+            mainResolve(true); // No product complaints to validate
+            return;
         }
 
-        // Collect all part numbers for validation
+        // Collect all part numbers and their indices for validation
         let invalidPartNumbers: { index: number, partNumber: string, letter: string }[] = [];
         let validationPromises: Promise<boolean>[] = [];
 
@@ -3113,16 +2997,24 @@ constructor(
         if (validationPromises.length > 0) {
             Promise.all(validationPromises).then(() => {
                 if (invalidPartNumbers.length > 0) {
-                    // Show warning message - user must update part numbers before saving
                     let warningMessage = this.getVariMessage("PART_NUMBER_CUSTOMER_RELATION_INVALID");
 
-                    // Display warning with OK button only
-                    // The user must manually fix the part numbers - save will be blocked automatically
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+                        if (result === MESSAGE_DIALOG_BOX.YES) {
+                            // User confirms: Clear BOTH customer AND part numbers
+                            this.dataModified();
 
-                    // Note: We do NOT clear customer or part numbers here.
-                    // The user can see the warning and manually update the part numbers.
-                    // The save operation will be blocked by validateCustomerPartRelationBeforeSave().
+                            // Use setTimeout to ensure UI updates on next tick
+                            // This allows Angular change detection to propagate changes to all tabs
+                            setTimeout(() => {
+                                // Trigger event to notify other components (especially Product Complaint tab)
+                                this.domain.dispatchEvent("CH_MODIFY_KEY_DATA_UPDATED");
+                            }, 100);
+                        } else {
+                            // User cancels (clicked NO): Revert to original customer, keep part numbers unchanged
+                            this.revertToOriginalCustomer();
+                        }
+                    });
                 }
             });
         }
@@ -3295,29 +3187,15 @@ constructor(
             return;
         }
 
+        // Check if customer is selected
+        if (!this.chRecord?.customerNumber || this.chRecord.customerNumber.trim() === '') {
+            mainResolve(true); // No customer selected - skip validation
+            return;
+        }
+
         // Check if there are any product complaints with part numbers
         if (!this.chData?.chProductComplaint || this.chData.chProductComplaint.length === 0) {
             mainResolve(true); // No product complaints to validate
-            return;
-        }
-
-        // Check if any part numbers exist
-        let hasPartNumbers = this.chData.chProductComplaint.some(complaint =>
-            complaint.product?.partNumber && complaint.product.partNumber.trim() !== ''
-        );
-
-        // If there are part numbers but no customer, validation fails
-        if (hasPartNumbers && (!this.chRecord?.customerNumber || this.chRecord.customerNumber.trim() === '')) {
-            let warningMessage = "Please select a customer before saving. Part numbers require a customer to be specified.";
-            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
-                mainResolve(false);
-            });
-            return;
-        }
-
-        // If no part numbers, allow save
-        if (!hasPartNumbers) {
-            mainResolve(true);
             return;
         }
 
@@ -3365,8 +3243,9 @@ constructor(
                     let warningMessage = this.getVariMessage("PART_NUMBER_CUSTOMER_RELATION_INVALID");
 
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
-                        // Do NOT clear part numbers - user must manually fix the issue
-                        // Save is blocked by returning false
+                        // Clear ONLY the part numbers, NOT the customer
+                        this.clearAllPartNumbers();
+                        this.dataModified();
                         mainResolve(false);
                     });
                 } else {

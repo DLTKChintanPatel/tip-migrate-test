@@ -63,7 +63,6 @@ import { generateRecordLockInfoMessage } from "src/sm_client/app/utils/recordLoc
 import { ValidatePartNumberRequestDTO } from "src/sm_client/app/common/dataservice/dto/validatePartNumberRequestDTO.model";
 import { ValidateCustomerPartRelationRequestDTO } from "src/sm_client/app/common/dataservice/dto/validateCustomerPartRelationRequestDTO.model";
 import { ValidateCustomerPartRelationResponseDTO } from "src/sm_client/app/common/dataservice/dto/validateCustomerPartRelationResponseDTO.model";
-import { CanComponentDeactivate } from 'src/sm_client/app/guards/unsaved-changes.guard';
 import { SaveLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/saveLayoutRequestDTO.model";
 import { ChSerialProductDTO } from "src/sm_client/app/common/dataservice/dto/chSerialProductDTO.model";
 import { ChSerialProductListDTO } from "src/sm_client/app/common/dataservice/dto/chSerialProductListDTO.model";
@@ -152,7 +151,7 @@ export interface ChProductComplaintExtendedDTO extends Omit<ChProductComplaintDT
         ManufacturerFindFormComponent
     ],
 })
-export class ChProductComplaintComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit, CanComponentDeactivate {
+export class ChProductComplaintComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
 
     stateName: string;
     stateParams: any;
@@ -202,9 +201,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     taskPlanHide : boolean;
     processClick : boolean;
     creatingCH: boolean;
-    // Navigation guard properties
-    continueWithoutSaving: boolean = false;
-    pendingNavigationTarget: string = '';
     userClickedOkayForChDescWarning: number[];
     userClickedOkayForEventProblemWarning: number[];
     internalUser: boolean;
@@ -491,139 +487,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
             this.navigateWithReload(this.router.url);
-        });
-
-        // Listen for customer changes from Identification tab to refresh part numbers
-        this.subscribeToEventQueueService(this.domain, 'CUSTOMER_CHANGED', () => {
-            if (this.currentNumber >= 0) {
-                // Force reload of current letter to reflect cleared part numbers
-                this.chProductComplaint = this.getChProductComplaint(this.currentNumber);
-                this.updateViews();
-            }
-        });
-    }
-
-    /**
-     * CanDeactivate guard implementation.
-     * Called by Angular Router before navigation to check for unsaved changes.
-     * @returns Promise<boolean> - true to allow navigation, false to block
-     */
-    canDeactivate(): Promise<boolean> | boolean {
-        // If we've already confirmed to proceed without saving, allow navigation
-        if (this.continueWithoutSaving) {
-            this.continueWithoutSaving = false; // Reset for next time
-            return true;
-        }
-
-        // Check if there are unsaved changes
-        if (this.hasUnsavedChanges()) {
-            return this.promptForUnsavedChanges();
-        }
-
-        // No unsaved changes, allow navigation
-        return true;
-    }
-
-    /**
-     * Checks if there are unsaved changes in the form.
-     * @returns boolean - true if there are unsaved changes
-     */
-    override hasUnsavedChanges(): boolean {
-        return this.domain.isChUpdating || this.domain.isChCreating;
-    }
-
-    /**
-     * Shows confirmation modal to ask user about discarding unsaved changes.
-     * @returns Promise<boolean> - true if user confirms discard, false otherwise
-     */
-    private promptForUnsavedChanges(): Promise<boolean> {
-        let message = this.getVariMessage("WARN_ON_NAVIGATION");
-        if (!message) {
-            message = "You have not saved your data yet. Do you still want to continue without saving?";
-        }
-
-        return this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.YESNO).then(result => {
-            if (result === MESSAGE_DIALOG_BOX.YES) {
-                // User chose to discard changes
-                return this.discardChangesAndProceed();
-            } else {
-                // User chose to stay and keep editing
-                return false; // Block navigation
-            }
-        });
-    }
-
-    /**
-     * Discards all unsaved changes and prepares for navigation.
-     * Resets editing flags, unlocks record, and reloads from server.
-     * @returns Promise<boolean> - always returns true after cleanup
-     */
-    private discardChangesAndProceed(): Promise<boolean> {
-        $log.info("ChProductComplaint: Discarding unsaved changes");
-
-        // Reset editing flags (makes Save button disabled)
-        this.resetEditFlags();
-
-        // Unlock record if it was locked
-        if (this.chRecord?.chsn && this.domain.lockedChsn === this.chRecord.chsn) {
-            this.unlockCh(this.chRecord.chsn);
-        }
-
-        // Reload the record from server to get fresh data
-        if (this.chRecord?.chsn) {
-            return this.reloadRecordFromServer(this.chRecord.chsn).then(() => {
-                // Set flag to allow navigation on next attempt
-                this.continueWithoutSaving = true;
-                return true;
-            }).catch((error) => {
-                $log.error("Error reloading record after discard:", error);
-                // Even if reload fails, allow navigation since user chose to discard
-                this.continueWithoutSaving = true;
-                return true;
-            });
-        } else {
-            // New record being created, just clear the domain
-            this.domain.clearRecordSpecificDomainData();
-            this.continueWithoutSaving = true;
-            return Promise.resolve(true);
-        }
-    }
-
-    /**
-     * Reloads the CH record from the server.
-     * @param chsn - The CH serial number
-     * @returns Promise<void>
-     */
-    private reloadRecordFromServer(chsn: number): Promise<void> {
-        return new Promise((resolve, reject) => {
-            let params: ChRecordGetRequestDTO = {
-                chsn: chsn,
-                businessUnit: this.userData.businessUnit
-            };
-
-            this.complainthandlingservice.getChRecord(params).subscribe({
-                next: (data) => {
-                    // Update all data references
-                    this.chData = data;
-                    this.chRecord = data.chRecord;
-                    this.domain.setChData(data);
-
-                    // Update current letter if applicable
-                    if (this.currentNumber >= 0 && data.chProductComplaint) {
-                        this.chProductComplaint = this.getChProductComplaint(this.currentNumber);
-                    }
-
-                    // Update the view
-                    this.updateViews();
-
-                    $log.info("ChProductComplaint: Record reloaded after discarding changes");
-                    resolve();
-                },
-                error: (error) => {
-                    $log.error("ChProductComplaint: Error reloading record:", error);
-                    reject(error);
-                }
-            });
         });
     }
 
