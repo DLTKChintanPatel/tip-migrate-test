@@ -21,7 +21,7 @@
                         [(ngModel)]="domain.headerData.personelId" 
                         [disabled]="(userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || domain.disablePersonnelId"
                         (ngModelChange)="domain.loginIdDataModified = true;dataModified()" 
-                        (blur)="!domain.isScreenReadOnly && personnelIdInserted()" 
+                        (blur)="!domain.isScreenReadOnly() && personnelIdInserted()" 
                         name="personnelIdFld" autocomplete="off" capitalize="true">
                     <span (click)="!(userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E')  && openPersonnelIdFindFormModal()"
                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
@@ -44,14 +44,14 @@
                    ></tip-nav-bar>
                } 
 
-                <button id='loginIdButton5' class="btn" title="New" 
-                [hidden]="domain.showingInactiveRecords" (click)="createNewLoginId()" [disabled]="domain.isScreenReadOnly || domain.isEditMode || domain.isCreatingNew || domain.cantAddNewLoginId"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button id='loginIdButton6' class="btn" title="Delete" 
-                [hidden]="domain.showingInactiveRecords" (click)="deleteData()" [disabled]="domain.isScreenReadOnly || domain.isEditMode || domain.isCreatingNew  || isDisableDeleteReactive()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button id='loginIdButton7' class="btn" title="Save" 
-                [hidden]="domain.showingInactiveRecords" (click)="saveData()" [disabled]="(userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || !domain.isEditMode"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button id='loginIdButton8' class="btn" title="Cancel" 
-                [hidden]="domain.showingInactiveRecords" (click)="cancelData()" [disabled]="(userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || !(domain.isEditMode || domain.isCreatingNew)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button id='loginIdButton5' class="btn" title="New"
+                [hidden]="domain.showingInactiveRecords" (click)="createNewLoginId()" [disabled]="domain.isScreenReadOnly() || domain.isEditMode() || domain.isCreatingNew() || domain.cantAddNewLoginId"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='loginIdButton6' class="btn" title="Delete"
+                [hidden]="domain.showingInactiveRecords" (click)="deleteData()" [disabled]="domain.isScreenReadOnly() || domain.isEditMode() || domain.isCreatingNew()  || isDisableDeleteReactive()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='loginIdButton7' class="btn" title="Save"
+                [hidden]="domain.showingInactiveRecords" (click)="saveData()" [disabled]="(userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || !domain.isEditMode()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='loginIdButton8' class="btn" title="Cancel"
+                [hidden]="domain.showingInactiveRecords" (click)="cancelData()" [disabled]="(userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || !(domain.isEditMode() || domain.isCreatingNew())"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 <button id='loginIdButton9' class="btn btn-md btn-primary" (click)="reactivateLoginId()" 
                 [disabled]="isDisableDeleteReactive()" [hidden]="!domain.showingInactiveRecords || userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E'">{{lang().REACTIVATE}}</button>
                   </div>

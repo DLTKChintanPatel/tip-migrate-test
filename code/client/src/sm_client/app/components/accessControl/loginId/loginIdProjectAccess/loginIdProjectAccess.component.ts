@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import DataSource from "devextreme/data/data_source";
@@ -60,7 +60,7 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
     projectFindFormViewChild = viewChild(ProjectFindFormComponent);
 
-    constructor(public loginIdProjectAccessService: LoginIdProjectAccessService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router, private cdr: ChangeDetectorRef) {
+    constructor(public loginIdProjectAccessService: LoginIdProjectAccessService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
         super("loginIdProjectAccess", loginIdService, domain, tipSharedService, router);
 
         effect(() => {
@@ -77,17 +77,13 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
 
         this.subscribeToEventQueueService(this.domain, "LOGIN_ID_RECORD_CHANGED", () => {
             this.loadData();
-            this.cdr.markForCheck();
         })
         this.subscribeToEventQueueService(this.domain, "LOGIN_ID_SAVE_CHANGES", () => {
             this.handleChanges();
-            this.cdr.markForCheck();
         })
         this.subscribeToEventQueueService(this.domain, "CANCEL_EDIT_MODE", () => {
             this.cancelEditMode();
-            this.cdr.markForCheck();
         })
-        this.cdr.markForCheck();
      }
     ngAfterViewInit(): void {
         this.loginIdProjectAccessGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.loginIdProjectAccessGridContainer, this.loginIdProjectAccessGenericName,
@@ -100,7 +96,6 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
 
         this.allBusinessUnitsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.allBusinessUnitsGridContainer, this.allBusinessUnitsGenericName,
             this.allBusinessUnitsDataGrid().getGridInstance());
-        this.cdr.markForCheck();
     }
     ngOnDestroy(): void {
        super.onDestroy();
@@ -174,13 +169,13 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
 
-                this.domain.loginIdSupplierAccessGridData  = this.mapSource.store() ? (this.mapSource.store() as any)._array : [];
+                this.domain.loginIdSupplierAccessGridData.set(this.mapSource.store() ? (this.mapSource.store() as any)._array : []);
 
                 if (filter || sortOptions) {
                     this.mapSource.load()
                         .then((items) => {
                             // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
-                            this.domain.loginIdSupplierAccessGridData = items;
+                            this.domain.loginIdSupplierAccessGridData.set(items);
                             if (!this.domain.firstLoad) {
                                 this.domain.currentSelectedProjectAccessRecord = this.loginIdProjectAccessGridData()[0];
                                 this.changeSelectedRow();
@@ -211,10 +206,11 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
     }
 
     loadLoginIdProjectAccess() {
-        if (this.domain.currentSelectedLoginIdRecord && this.domain.currentSelectedLoginIdRecord.loginid) {
+        const currentRecord = this.domain.currentSelectedLoginIdRecord();
+        if (currentRecord && currentRecord.loginid) {
             const params: BaseLoginIdRequestDTO = {
-                "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
-                "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
+                "loginId":      currentRecord.loginid,
+                "businessUnit": currentRecord.businessUnit
             };
 
             return firstValueFrom(this.loginIdProjectAccessService.getLoginIdProjectAccess(params))
@@ -295,6 +291,8 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
                 let warningMessage = this.lang().DUPLICATE_PROJECT_FOR_LOGIN ? this.lang().DUPLICATE_PROJECT_FOR_LOGIN : 'DUPLICATE_PROJECT_FOR_LOGIN';
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                const currentBusinessUnit = this.domain.currentBusinessUnitDetail();
+                const currentRecord = this.domain.currentSelectedLoginIdRecord();
                 const newProjectAccess = {
                     "project":        data.project,
                     "contract":       data.contract,
@@ -302,9 +300,9 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
                     "dateModified":   dateToFrmtDateDetailed(result.currentDate),
                     "priorityRating": data.priorityRating,
                     "new":            true,
-                    "rStatus":        this.domain.currentBusinessUnitDetail.projectAccess == "D" ? "I" : "A",
-                    "loginId":        this.domain.currentSelectedLoginIdRecord.loginid,
-                    "businessUnit":   this.domain.currentSelectedLoginIdRecord.businessUnit
+                    "rStatus":        currentBusinessUnit.projectAccess == "D" ? "I" : "A",
+                    "loginId":        currentRecord.loginid,
+                    "businessUnit":   currentRecord.businessUnit
                 };
 
                 if (Array.isArray(this.domain.newProjectAccessList)) {
@@ -336,9 +334,10 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
 
     openAuditTrailModal() {
         this.projectHistoryGridConfig.set(this.getAuditTrailGridConfig());
+        const currentRecord = this.domain.currentSelectedLoginIdRecord();
         const params: BaseLoginIdRequestDTO = {
-            "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
-            "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
+            "loginId":      currentRecord.loginid,
+            "businessUnit": currentRecord.businessUnit
         };
         this.projectHistoryData.set([]);
         this.loginIdProjectAccessService.getLoginIdProjectAccessAuditTrail(params).subscribe(data => {
@@ -365,8 +364,9 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
 
     openAllBusinessUnitsModal() {
         this.allBusinessUnitsGridConfig.set(this.getAllBusinessUnitsGridConfig());
+        const currentRecord = this.domain.currentSelectedLoginIdRecord();
         const params: BaseLoginIdRequestDTO = {
-            "loginId": this.domain.currentSelectedLoginIdRecord.loginid
+            "loginId": currentRecord.loginid
         };
         this.allBusinessUnitsData.set([]);
         this.loginIdProjectAccessService.getLoginIdProjectAccessAllBusinessUnits(params).subscribe(data => {
@@ -386,7 +386,8 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
         const projectAccessPromises = [];
 
         if (this.domain.newProjectAccessList && this.domain.newProjectAccessList.length) {
-            const projectAccessSavePromise = this.loginIdProjectAccessService.addProjectAccess(this.domain.newProjectAccessList, this.domain.currentSelectedLoginIdDetail.loginid);
+            const currentDetail = this.domain.currentSelectedLoginIdDetail();
+            const projectAccessSavePromise = this.loginIdProjectAccessService.addProjectAccess(this.domain.newProjectAccessList, currentDetail.loginid);
             projectAccessPromises.push(projectAccessSavePromise);
         }
 
@@ -401,7 +402,7 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
         return Promise
             .all(projectAccessPromises)
             .then(() => {
-                this.domain.isEditMode = false;
+                this.domain.isEditMode.set(false);
                 this.loadLoginIdProjectAccess();
             });
     }
@@ -409,7 +410,7 @@ export class LoginIdProjectAccessComponent extends LoginIdCommonController imple
     cancelEditMode() {
         this.domain.newProjectAccessList = [];
         this.domain.deletedProjectAccessList = [];
-        this.domain.isEditMode = false;
+        this.domain.isEditMode.set(false);
 
         this.loadLoginIdProjectAccess().then(() => {
             this.loginIdProjectAccessDataGrid().getGridInstance().refresh();

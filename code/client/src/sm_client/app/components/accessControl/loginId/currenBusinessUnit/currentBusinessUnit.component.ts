@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -81,7 +81,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
     customerFindFormViewChild = viewChild(CustomerFindFormComponent);
 
-    constructor(public currentBusinessUnitService: CurrentBusinessUnitService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router, private cdr: ChangeDetectorRef) {
+    constructor(public currentBusinessUnitService: CurrentBusinessUnitService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
         super("currentBusinessUnit", loginIdService, domain, tipSharedService, router);
 
         super.activate();
@@ -112,20 +112,21 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
         this.initiate();
 
         this.subscribeToEventQueueService(this.domain, "CANCEL_EDIT_MODE", () => {
-            if (!this.domain.currentSelectedLoginIdDetail.loginid || this.domain.currentSelectedLoginIdRecord.loginid != this.domain.currentSelectedLoginIdDetail.loginid) {
+            const detail = this.domain.currentSelectedLoginIdDetail();
+            const record = this.domain.currentSelectedLoginIdRecord();
+            if (!detail.loginid || record.loginid != detail.loginid) {
                 this.loadLoginIdDetails();
             }
-            this.cdr.markForCheck();
         })
 
         this.subscribeToEventQueueService(this.domain, "LOGIN_ID_RECORD_CHANGED", () => {
-            if (!this.domain.currentSelectedLoginIdDetail.loginid || this.domain.currentSelectedLoginIdRecord.loginid != this.domain.currentSelectedLoginIdDetail.loginid) {
+            const detail = this.domain.currentSelectedLoginIdDetail();
+            const record = this.domain.currentSelectedLoginIdRecord();
+            if (!detail.loginid || record.loginid != detail.loginid) {
                 this.loadLoginIdDetails();
                 this.firstCall = true;
             }
-            this.cdr.markForCheck();
         })
-        this.cdr.markForCheck();
     }
 
     ngAfterViewInit(): void {
@@ -135,7 +136,6 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
 
         this.allBusinessUnitGridHelper = new GridHelper(this.tipSharedService.angularDataService,this.allBusinessUnitListGridContainer,
              this.allBusinessUnitListGridGenericName, this.allBusinessUnitDataGrid().getGridInstance());
-        this.cdr.markForCheck();
     }
 
     ngOnDestroy(): void {
@@ -154,19 +154,22 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
             this.isScreenReadOnly = true;
         }
         this.customerNumberMRUValues.set(this.angularDataService.getMRUList("customerNumberMRU"));
-        if (!this.domain.currentSelectedLoginIdDetail.loginid || this.domain.currentSelectedLoginIdRecord.loginid != this.domain.currentSelectedLoginIdDetail.loginid) {
+        const detail = this.domain.currentSelectedLoginIdDetail();
+        const record = this.domain.currentSelectedLoginIdRecord();
+        if (!detail.loginid || record.loginid != detail.loginid) {
             this.loadLoginIdDetails();
         }
 
     }
 
     currentBusinessUnitAuditTrail() {
-        if (this.domain.currentSelectedLoginIdDetail.loginid) {
+        const detail = this.domain.currentSelectedLoginIdDetail();
+        if (detail.loginid) {
             this.currentBusinessUnitAuditTrailGridCanEdit = false;
             this.currentBusinessUnitAuditTrailGridData.set([]);
             this.qyeryButton = false;
             let params: LoginIdRequestDTO = {
-                "loginid": this.domain.currentSelectedLoginIdDetail.loginid
+                "loginid": detail.loginid
             };
             showModal("#currentBusinessUnitAuditTrailModal");
             this.currentBusinessUnitService.getCurrentBusinessUnitAuditTrail(params).subscribe(data => {
@@ -215,14 +218,15 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
     }
 
     currentBusinessUnitDataChanged() {
-        if (!this.domain.currentBusinessUnitDetail.businessUnit) {
+        const currentDetail = this.domain.currentBusinessUnitDetail();
+        if (!currentDetail.businessUnit) {
             let newCurrentBusinessUnit = this.createNewBusinessUnit();
-            for (var property in this.domain.currentBusinessUnitDetail) {
-                if (this.domain.currentBusinessUnitDetail.hasOwnProperty(property)) {
-                    newCurrentBusinessUnit[property] = this.domain.currentBusinessUnitDetail[property];
+            for (var property in currentDetail) {
+                if (currentDetail.hasOwnProperty(property)) {
+                    newCurrentBusinessUnit[property] = currentDetail[property];
                 }
             }
-            this.domain.currentBusinessUnitDetail = newCurrentBusinessUnit;
+            this.domain.currentBusinessUnitDetail.set(newCurrentBusinessUnit);
         }
         if(this.allowEditMode) {
             this.domain.currentBusinessUnitDataModified = true;
@@ -232,7 +236,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
 
     commentTextUpdated() {
         this.currentBusinessUnitDataChanged();
-        this.domain.currentBusinessUnitDetail.commentTextUpdated = true;
+        this.domain.currentBusinessUnitDetail.update(detail => ({...detail, commentTextUpdated: true}));
     }
 
     allBusinessUnit() {
@@ -243,7 +247,7 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
         this.allBusinessUnitGridConfig.set(this.getAllBusinessUnitGridConfig());
 
         let params: LoginIdRequestDTO = {
-            "loginid": this.domain.currentSelectedLoginIdDetail.loginid
+            "loginid": this.domain.currentSelectedLoginIdDetail().loginid
         };
         showModal("#allBusinessUnitModal");
         this.currentBusinessUnitService.getAllBusinessUnits(params).subscribe(data => {
@@ -281,10 +285,13 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
     }
 
     departmentFindFormGridClickOK (selectedRow: DepartmentFindFormEvent) {
-       
+
         if (selectedRow && selectedRow[0].deptNumber) {
-            this.domain.currentBusinessUnitDetail.deptNum = selectedRow[0].deptNumber;
-            this.domain.currentBusinessUnitDetail.deptNumDescription = selectedRow[0].deptName;
+            this.domain.currentBusinessUnitDetail.update(detail => ({
+                ...detail,
+                deptNum: selectedRow[0].deptNumber,
+                deptNumDescription: selectedRow[0].deptName
+            }));
             this.currentBusinessUnitDataChanged();
         }
     }
@@ -297,11 +304,14 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
     }
 
     loginIdFindFormGridClickOK(selectedRows: LoginIdFindFormEvent) {
-       
+
         if (selectedRows && selectedRows[0].loginId) {
-            this.domain.currentBusinessUnitDetail.supervisor = selectedRows[0].loginId;
-            this.domain.currentBusinessUnitDetail.supervisorFirstName = selectedRows[0].firstName;
-            this.domain.currentBusinessUnitDetail.supervisroLastName = selectedRows[0].lastName;
+            this.domain.currentBusinessUnitDetail.update(detail => ({
+                ...detail,
+                supervisor: selectedRows[0].loginId,
+                supervisorFirstName: selectedRows[0].firstName,
+                supervisroLastName: selectedRows[0].lastName
+            }));
             this.currentBusinessUnitDataChanged();
         }
     }
@@ -315,8 +325,11 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
 
     personnelTitleFindFormGridClickOK(selectedRows: PersonnelTitleFindFormEvent) {
         if (selectedRows != null && selectedRows[0] != null) {
-            this.domain.currentBusinessUnitDetail.personnelTitle = selectedRows[0].personnelTitle;
-            this.domain.currentBusinessUnitDetail.personnelTitleDescription = selectedRows[0].personnelTitleDesc;
+            this.domain.currentBusinessUnitDetail.update(detail => ({
+                ...detail,
+                personnelTitle: selectedRows[0].personnelTitle,
+                personnelTitleDescription: selectedRows[0].personnelTitleDesc
+            }));
             this.currentBusinessUnitDataChanged();
         }
     }
@@ -328,16 +341,19 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
     }
 
     workShiftFindFormGridClickOK(selectedRow: WorkShiftFindFormEvent) {
-       
+
         if (selectedRow && selectedRow[0].workShift) {
-            this.domain.currentBusinessUnitDetail.workShift = selectedRow[0].workShift;
-            this.domain.currentBusinessUnitDetail.workShiftDescription = selectedRow[0].workShiftDesc;
+            this.domain.currentBusinessUnitDetail.update(detail => ({
+                ...detail,
+                workShift: selectedRow[0].workShift,
+                workShiftDescription: selectedRow[0].workShiftDesc
+            }));
             this.currentBusinessUnitDataChanged();
         }
     }
 
     openCustomerFindForm() {
-       
+
         this.customerFindForm.loadComponent().then(element => {
             element.showFindForm();
         })
@@ -345,18 +361,23 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
 
     customerFindFormGridClickOK(selectedRow: CustomerFindFormEvent) {
         if (selectedRow && selectedRow[0].customer) {
-            this.domain.currentBusinessUnitDetail.restrictCustomer = selectedRow[0].customer;
-            this.domain.currentBusinessUnitDetail.restrictCustomerName = selectedRow[0].customerName;
+            this.domain.currentBusinessUnitDetail.update(detail => ({
+                ...detail,
+                restrictCustomer: selectedRow[0].customer,
+                restrictCustomerName: selectedRow[0].customerName
+            }));
             this.currentBusinessUnitDataChanged();
         }
     }
 
     buAccessChange(e: any) {
-        if (this.domain.currentSelectedLoginIdRecord.dfltBusinessUnit == this.domain.currentBusinessUnitDetail.businessUnit) {
+        const record = this.domain.currentSelectedLoginIdRecord();
+        const detail = this.domain.currentBusinessUnitDetail();
+        if (record.dfltBusinessUnit == detail.businessUnit) {
             if(e.value === false && !this.firstCall) {
             let warningMessage = this.lang().CHANGE_DEFAULT_BU_FIRST;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            this.domain.currentBusinessUnitDetail.allowBuAccessValue = true;
+            this.domain.currentBusinessUnitDetail.update(d => ({...d, allowBuAccessValue: true}));
             e.component.option("value", true);
         }
         } else {
@@ -369,7 +390,8 @@ export class CurrentBusinessUnitComponent extends LoginIdCommonController implem
     textBoxValueChanged(e: any) {
        if(e.name === "value") {
             let key = e.element.id;
-            if(this.domain.currentBusinessUnitDetail[key] == e.value) {
+            const currentDetail = this.domain.currentBusinessUnitDetail();
+            if(currentDetail[key] == e.value) {
                 this.allowEditMode = false;
             }else{
                 this.allowEditMode = true;

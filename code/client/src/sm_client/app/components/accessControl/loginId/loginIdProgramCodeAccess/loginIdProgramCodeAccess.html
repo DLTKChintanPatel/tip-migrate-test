@@ -4,9 +4,9 @@
         <div class="row col-md-4">
             <label>{{lang().PROGRAM_CODE_ACCESS}}</label>
             <select class="form-control col-md-2" id="allow-deny"
-                [disabled]="domain.isScreenReadOnly"
+                [disabled]="domain.isScreenReadOnly()"
                 (ngModelChange)="programCodeAccessChanged()"
-                [(ngModel)]="domain.currentBusinessUnitDetail.programCodeAccess"> 
+                [(ngModel)]="domain.currentBusinessUnitDetail().programCodeAccess"> 
                 <option value = "A">A</option>
                 <option value = "D">D</option>
             </select>
@@ -18,8 +18,8 @@
             </label>
         </div>
         <div class="col-sm-12 col-md-8">
-            <button id='loginIdProgramCodeAccessButton1' class="btn" title="New" [disabled]="!domain.currentSelectedLoginIdRecord.loginid || domain.isScreenReadOnly" (click)="addProgramCodeAccess()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button id='loginIdProgramCodeAccessButton2' class="btn" title="Delete" [disabled]="!domain.currentSelectedLoginIdRecord.loginid || domain.isScreenReadOnly" (click)="deleteProgramCodeAccess()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button id='loginIdProgramCodeAccessButton1' class="btn" title="New" [disabled]="!domain.currentSelectedLoginIdRecord().loginid || domain.isScreenReadOnly()" (click)="addProgramCodeAccess()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button id='loginIdProgramCodeAccessButton2' class="btn" title="Delete" [disabled]="!domain.currentSelectedLoginIdRecord().loginid || domain.isScreenReadOnly()" (click)="deleteProgramCodeAccess()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button id='loginIdProgramCodeAccessButton3' class="btn btn-md  btn-primary" (click)="openAuditTrailModal()" attr.title="{{lang().AUDIT_TRAIL}}" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ lang().AUDIT_TRAIL }}</button>
             <button id='loginIdProgramCodeAccessButton4' class="btn btn-md  btn-primary" (click)="openAllBusinessUnitsModal()" attr.title="{{lang().ALL_BUSINESS_UNITS}}">{{ lang().ALL_BUSINESS_UNITS }}</button>
             <span style="margin-left: 10px; font-weight: 700; color: #000; font-size: 14px;">{{lang().LIMITED_TO_DOCUMENT_MANAGEMENT_MODES_ONLY}}</span>
