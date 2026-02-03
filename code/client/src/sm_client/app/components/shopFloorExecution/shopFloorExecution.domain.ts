@@ -90,6 +90,43 @@ export type ShopFloorInternalOpenTabId = 'operationNotes' | 'actionItems' | 'cus
 })
 export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkOrderItem, DmDomainEvents> implements DomainInterface {
 
+    // ========== SIGNALS - Converted during Angular 20 migration ==========
+
+    // List/Query info - converted to signals
+    infoTI = signal<SfeListInfo<ShopFloorWorkOrderItem>>(null);
+    infoWORoute = signal<SfeListInfo<ShopFloorWorkOrderItem>>(null);
+    infoWO = signal<SfeListInfo<ShopFloorWorkOrderItem>>(null);
+
+    // Arrays/Collections - converted to signals
+    originalOperationGridData = signal<ShopFloorWorkOrderStep[]>([]);
+    tcLowerLevelList = signal<TcLowerLevel[]>([]);
+
+    // UI State boolean flags - converted to signals
+    sfeOperationsgridCanEdit = signal<boolean>(false);
+    disableWOButtons = signal<boolean>(false);
+    sfeViewOnly = signal<boolean>(false);
+    batchLockedByOther = signal<boolean>(false);
+    customElementsUpdated = signal<boolean>(false);
+    workOrderSerializable = signal<boolean>(false);
+    isMultipleOperationStepSelected = signal<boolean>(false);
+    showGroupManagementFooter = signal<boolean>(false);
+    readonlyOpSteps = signal<boolean>(false);
+    readonlyGroupOpStep = signal<boolean>(false);
+    allowGroupManagementOperation = signal<boolean>(false);
+    completionDisabled = signal<boolean>(false);
+    isBatchRecordEdited = signal<boolean>(false);
+    shopDataOpenedFromGroupManagement = signal<boolean>(false);
+    serializedGroup = signal<boolean>(false);
+
+    // UI binding objects - converted to signals
+    currentSelectedBatch = signal<SfeBatchRecords>({});
+
+    // Other signals
+    lockedBatchPk = signal<number>(0);
+
+    // ========== END SIGNALS ==========
+
+    // Regular properties
     userData: any;
     isNcNonTraceble: boolean;
     isNcLotControlled: boolean;
@@ -113,20 +150,12 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     failedPreReleaseMaterialSerialNumbers: any;
     snPwadmin: SnPwadmin;
     tcmSetup: ImSetup;
-    infoTI = signal<SfeListInfo<ShopFloorWorkOrderItem>>(null);
-    infoWORoute = signal<SfeListInfo<ShopFloorWorkOrderItem>>(null);
     current: SfeListInfo<ShopFloorWorkOrderItem>;
-    infoWO = signal<SfeListInfo<ShopFloorWorkOrderItem>>(null);
     listQuery: ListQueryType;
     snSetup: SnSetupDTO;
     sfePwAdmin: SfePwadmin;
     sfeInstructionData: any;
     sfeOperationNotesData: any;
-
-    // Arrays used in templates - converted to signals
-    originalOperationGridData = signal<ShopFloorWorkOrderStep[]>([]);
-    tcLowerLevelList = signal<TcLowerLevel[]>([]);
-
     opGridResults: ShopFloorWorkOrderStep[];
     opGridController: string;
     sfeOperationsListGenericName: string;
@@ -140,9 +169,6 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     quickQueryEntry: boolean;
     opGridContainer: string;
     travelerReportGridConfig: TipGridConfig<ShopFloorWorkOrderStep>;
-
-    // UI state - converted to signals
-    sfeOperationsgridCanEdit = signal<boolean>(false);
     sfeOperationsGenericName: string;
     travelerReportSelectedSteps: any[];
     revisionChangeWarningData: any;
@@ -158,7 +184,6 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     completionsStepSnFetchPromises: Map<string, Promise<number>>;
     operationNotes: any;
     userHasSkill: boolean;
-    disableWOButtons = signal<boolean>(false);
     ncData: any;
     workOrderSerialNumbers: GSerialAssign[];
     preventionMessageForLessSerialInWoThenRequired: string;
@@ -175,13 +200,6 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     sfeGroupManagementWoGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     sfeSerialListingForGroupCreationGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     sfeSerialListingForGroupCreationGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-
-    // UI state - converted to signals
-    sfeViewOnly = signal<boolean>(false);
-    batchLockedByOther = signal<boolean>(false);
-    customElementsUpdated = signal<boolean>(false);
-    workOrderSerializable = signal<boolean>(false);
-
     witness: {loginId: string};
     disableReverseFunction: boolean;
     showCurrentStepOrderOnlySelected: boolean;
@@ -189,36 +207,25 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     opQuickGridDoNotSelectRow: boolean;
     sfeClockWarningShownOnStateChange: boolean;
     completionMemoTextCache: Map<string, MemoResponseDTO> = new Map();
-    isMultipleOperationStepSelected = signal<boolean>(false);
     refreshData: boolean;
-    showGroupManagementFooter = signal<boolean>(false);
     fromSfeInstruction: boolean;
     refreshOpGridOnHoldStepChanged: boolean;
     batchRecordLockNotificationReceived: boolean;
     currentGroupManagementModalState: string;
     batchRecordLockStatusMessage: string;
     selectedWoRows: any;
-
-    // UI binding object - converted to signal
-    currentSelectedBatch = signal<SfeBatchRecords>({});
-
-    readonlyOpSteps = signal<boolean>(false);
-    readonlyGroupOpStep = signal<boolean>(false);
     customDataCaptureView: TipQaUiElement[];
     customDataCaptureInstView: TipQaUiElement[];
     clockMode: string;
     stateChangeGoingState: string;
     stateChangeParam: any;
-    allowGroupManagementOperation = signal<boolean>(false);
     canInitiateOp: boolean;
     woIsActive: boolean;
-    completionDisabled = signal<boolean>(false);
     shopDataDisabled: boolean;
     clockOnDisable: boolean;
     viewTimeDisabled: boolean;
     serialNumbersDisabled: boolean;
     selectedWoHasLessSerialThanOrderQty: boolean;
-    isBatchRecordEdited = signal<boolean>(false);
     headerWorkOrder: string;
     headerOrderQuantity: number;
     headerPartNumber: string;
@@ -248,7 +255,6 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     workOrderActionItemList: ActionItem[];
     timeLapseGridFetchInfo: TimeLapseGridFetchInfo;
     warningMessage: string;
-    lockedBatchPk = signal<number>(0);
     selectedGroupManagementWoTabListingRow: OperationStepBatchDTO;
     submitData: any;
     partNumberRecordWithExtention: ItemMasterDTO;
@@ -312,13 +318,11 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     completeGroupListingData: OperationStepBatchDTO[];
     groupListingGridData: OperationStepBatchDTO[];
     groupManagementInfoForSaveCustomData: OperationStepBatchDTO;
-    shopDataOpenedFromGroupManagement = signal<boolean>(false);
     batchInfoFetchedAfterSaving: boolean;
     shopDataInfo: ShopDataInfoType = {};
     snTransHistSnList: number[];
     customElementDtoList: SfeCustomElementsInfo[][];
     groupManagementWoTabListingSelectedIdx: number;
-    serializedGroup = signal<boolean>(false);
     focusWoTabWoCell: boolean;
     focusWoTabSerialCell: boolean;
     groupInfoSet: boolean;
@@ -519,11 +523,6 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
         this.opGridContainer;
         this.travelerReportGridConfig;
         this.sfeOperationsgridCanEdit.set(false);
-        this.sfeViewOnly.set(false);
-        this.batchLockedByOther.set(false);
-        this.customElementsUpdated.set(false);
-        this.workOrderSerializable.set(false);
-        this.currentSelectedBatch.set({});
         this.sfeOperationsGenericName;
         this.travelerReportSelectedSteps = [];
         this.revisionChangeWarningData = {};
