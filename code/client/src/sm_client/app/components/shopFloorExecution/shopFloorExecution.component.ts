@@ -54,7 +54,7 @@ import { TCMInventoryListFindFormRecordDTO } from 'src/sm_client/app/common/data
 import { CustomElementGetSaveDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetSaveDataRequestDTO.model';
 import { SfeBatchRecords } from 'src/sm_client/app/common/dataservice/domain/sfeBatchRecords.model';
 import { SnCustomData } from 'src/sm_client/app/common/dataservice/domain/snCustomData.model';
-import { dateToFrmtDate, dateToFrmtDateDetailed, frmtDateToDate } from '../../utils/dateUtils';
+import { dateToFrmtDate, dateToFrmtDateDetailed, frmtDateToDate, dateToFrmtDateDetailedWithoutAmPm } from '../../utils/dateUtils';
 import { DataSegmentOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/dto/dataSegmentOverrideRequestDTO.model';
 import { MaterialExpirSupOverrideRequestDTO } from 'src/sm_client/app/common/dataservice/dto/materialExpirSupOverrideRequestDTO.model';
 import { DataSegmentSupOverride } from 'src/sm_client/app/common/dataservice/domain/dataSegmentSupOverride.model';
@@ -63,7 +63,6 @@ import DataSource from 'devextreme/data/data_source';
 import { DeletePieceDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/deletePieceDataRequestDTO.model';
 import { SnCustomElementDataDTO } from 'src/sm_client/app/common/dataservice/dto/snCustomElementDataDTO.model';
 import { CustomElementSaveResponseDTO } from 'src/sm_client/app/common/dataservice/dto/customElementSaveResponseDTO.model';
-import { dateToFrmtDateDetailedWithoutAmPm } from '../../utils/dateUtils';
 import { CureMaterialAllocationRecordRequestDTO } from 'src/sm_client/app/common/dataservice/dto/cureMaterialAllocationRecordRequestDTO.model';
 import { CustomElementDataDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDataDTO.model';
 import { OperationStepBatchDTO } from 'src/sm_client/app/common/dataservice/dto/operationStepBatchDTO.model';
@@ -167,6 +166,7 @@ import { TcmInventory } from 'src/sm_client/app/common/dataservice/domain/tcmInv
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { AngularSplitModule } from 'angular-split';
 import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components/common/tipSfeIncompleteOperation/tipSfeIncompleteOperation.component';
+import { TipNavigationBarComponent, TipNavigationEvent } from '../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
 
 @Component({
     selector: 'shop-floor-execution',
@@ -201,7 +201,8 @@ import { TipSfeIncompleteOperationComponent } from 'src/sm_client/app/components
         TipRiTraceSelectComponent,
         MaterialExpirationWarningMessagesComponent,
         NcWorkFlowHoldStatusPromptComponent,
-        TipSfeMultiOpClockComponent
+        TipSfeMultiOpClockComponent,
+        TipNavigationBarComponent
     ]
 })
 export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -380,7 +381,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     pieceLevelElementsGridConfig: TipGridConfig<any>;
     pieceLevelGridDataChanged: boolean;
     currentSelectedViewOverrideRecord: DataSegmentSupOverride | MaterialExpirSupOverride;
-    gridcanedit: boolean;
     mapSource: any;
     snSetup: SnSetupDTO;
     snSetupObj: SnSetupDTO;
@@ -1061,8 +1061,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.domain.selectedWorkOrderData.auditTrailRevision = data.routingRev;
             }
         }
-        if (this.domain.current.gridResults) {
-            this.domain.current.gridResults.forEach(workOrderObj => {
+        if (this.domain.current.gridData) {
+            this.domain.current.gridData.forEach(workOrderObj => {
                 if (workOrderObj.workOrder ==  data.workOrder && workOrderObj.businessUnit == data.businessUnit && !this.isNotificationOlderThanWorkOrder(data, workOrderObj)) {
                     this.setApprovalStatusAndHoldStepInfo(data, workOrderObj);
                     if (data.routingRev && workOrderObj.auditTrailRevision < data.routingRev) {
@@ -1280,10 +1280,6 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "ldata": JSON.stringify({"orientation": "horizontal", "size": $event.sizes[0]})
         }
         this.shopFloorExecutionService.setSplitterSettings(params).subscribe();
-    }
-
-    getQuickQueryEntry(): boolean {
-        return this.domain.quickQueryEntry;
     }
 
     userCanViewPage(formAccess: any): boolean {
@@ -1657,7 +1653,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     refreshCurrentData(fromNotification: boolean = false): Promise<void> {
-        let promise = this.setSelectedWorkOrderData(this.domain.selectedWorkOrderData, false, this.domain.current.recordIndex, fromNotification);
+        let promise = this.setSelectedWorkOrderData(this.domain.selectedWorkOrderData, false, fromNotification);
         this.domain.refreshData = false;
         return promise;
     }
@@ -2150,15 +2146,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.showShopDataModal = true;
             return;
         }
-        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.doesUserHaveSkill()
-            && !this.domain.sfeViewOnly) {
-            // Store groupManagementInfo for later use in modal callbacks and set flag
-            this.pendingShopDataGroupInfo = groupManagementInfo;
-            this.isShopDataFlow = true;
-            this.openMultiOpClockModalForShopData();
-        } else {
-            this.initiateShopData(groupManagementInfo);
-        }
+        // Bug 2505224 Issue #1: Allow Shop Data to open without requiring clock-in
+        // The clock-in status should not block access to Shop Data modal
+        this.initiateShopData(groupManagementInfo);
     }
 
     initiateShopData(groupManagementInfo?: OperationStepBatchDTO): void {
@@ -3291,44 +3281,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    // Work Order Navigation
-    allowPrev(): boolean {
-        return (this.domain.current.recordIndex > 0);
+    areNavigationButtonsHidden(): boolean {
+        return this.tipSharedService.stateInfoService.getCurrentState() == "/app/shopfloorexecution/sfelist";
     }
 
-    allowNext(): boolean {
-        return (this.domain.current.gridResults && this.domain.current.recordIndex < (this.domain.current.gridResults.length - 1));
-    }
-
-    navigateSfeRecord(indexMove: number): void {
-        if (this.domain.current.gridResults) {
-            let index = 0;
-            if (indexMove == 0) {
-                index = 0;
-            } else if (indexMove >= this.domain.current.gridResults.length - 1) {
-                index = this.domain.current.gridResults.length - 1;
-            } else {
-                index = this.domain.current.recordIndex + indexMove;
-            }
-            let rowData = this.domain.current.gridResults[index];
-            this.setSelectedWorkOrderData(rowData, false, index);
-        }
-    }
-
-    firstRecord(): void {
-        this.navigateSfeRecord(0);
-    }
-
-    prevRecord(): void {
-        this.navigateSfeRecord(-1);
-    }
-
-    nextRecord(): void {
-        this.navigateSfeRecord(1);
-    }
-
-    lastRecord(): void {
-        this.navigateSfeRecord(this.domain.current.gridResults.length);
+    setDataOnNavigation(data: TipNavigationEvent): void {
+        this.setSelectedWorkOrderData(data?.record, true);
     }
 
     // WO Operation Navigation
@@ -5414,9 +5372,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     printTraveler(): void {
-        this.includeBatchData = window.localStorage.getItem('includeBatchData') == "false" ? false : true;
-        this.includeInstructions = window.localStorage.getItem('includeInstructions') == "false" ? false : true;
-        this.includeTimeCharges = window.localStorage.getItem('includeTimeCharges') == "true" ? true : false;
+        this.includeBatchData = window.localStorage.getItem('includeBatchData') != "false";
+        this.includeInstructions = window.localStorage.getItem('includeInstructions') != "false";
+        this.includeTimeCharges = window.localStorage.getItem('includeTimeCharges') == "true";
         this.domain.opGridContainer = 'sfeOperationsGridContainer';
         this.domain.sfeOperationsGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SFE_OPERATIONS_LIST_GENERIC_NAME;
         this.loadOperationsList();
@@ -6217,8 +6175,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         gridConfig.height = 150;
         gridConfig.onCellPrepared = (e) => {
             if (e.rowType == "data" && e.column.dataField == "duration") {
-                e.cellElement.classList.add(this.shopFloorExecutionService.getTimeLapseCellBackgroundColor(e.data.duration,
-                    e.data.minDuration, e.data.maxDuration, e.data.warnMinutes));
+                const cssClass = this.shopFloorExecutionService.getTimeLapseCellBackgroundColor(e.data.duration,
+                    e.data.minDuration, e.data.maxDuration, e.data.warnMinutes);
+                if (cssClass) {
+                    e.cellElement.classList.add(cssClass);
+                }
             }
         };
         return gridConfig;
@@ -8672,7 +8633,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                                     "stepOrder":            record.stepOrder,
                                     "subStepOrder":         record.stepOrderSub,
                                     "routeCode":            record.templateRouteCodeUsed,
-                                    "routeNumber":          record.routingNumber,
+                                    "routeNumber":          record.templateRouteNumberUsed,
                                     "businessUnit":         this.userData.businessUnit,
                                     'planNumber':           record.planNumber ? record.planNumber : null,
                                     'planRevision':         record.planRevision ? record.planRevision : null,
@@ -9325,9 +9286,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             }
         } else if (groupCreateOption == 'regularSelectedRecord') {
             hideModal('#createGroupModal');
-            if (this.validateGroupOperationRows(this.domain.selectedGroupOperationListRows)) {
+            if (this.validateGroupOperationRows(this.domain.getAllSelectedListRows())) {
                 this.domain.serializedGroup = false;
-                let selectedSteps = this.domain.selectedGroupOperationListRows;
+                let selectedSteps = this.domain.getAllSelectedListRows();
                 if (selectedSteps != null && selectedSteps.length > 0) {
                     selectedSteps.forEach(step => {
                         let groupCreateDto: SfeGroupCreateDTO = {
@@ -9473,8 +9434,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         : data.groupListing;
                     this.domain.newlyCreatedGroup = data.groupListing[0];
                     let selectedGroupsToShow = [];
-                    if (this.domain.selectedGroupOperationListRows) {
-                        selectedGroupsToShow = lodash.cloneDeep(this.domain.selectedGroupOperationListRows);
+                    if (this.domain.getAllSelectedListRows()?.length > 0) {
+                        selectedGroupsToShow = lodash.cloneDeep(this.domain.getAllSelectedListRows());
                     }
                     if (this.domain.serializedGroup && this.domain.sfeSerialListingForGroupCreationGridData
                         && this.domain.sfeSerialListingForGroupCreationGridData.length > 0) {
@@ -9701,10 +9662,11 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     disableCreateGroupByUsingSelectedRecords(): boolean {
         let disabled = true;
         if (this.domain.showGroupOperationList) {
-            let condSatisfiedOps = this.domain.selectedGroupOperationListRows.filter(row => row.allowGroupOpCompletion === "T" && row.operationStatus != "C");
+            const selectedRows = this.domain.getAllSelectedListRows();
+            let condSatisfiedOps = selectedRows.filter(row => row.allowGroupOpCompletion === "T" && row.operationStatus != "C");
             disabled = !(condSatisfiedOps && condSatisfiedOps.length > 0);
-            if (this.domain.selectedGroupOperationListRows.length == 1) {
-                disabled = disabled || this.domain.selectedGroupOperationListRows[0].availableQuantity <= 0;
+            if (selectedRows.length == 1) {
+                disabled = disabled || selectedRows[0].availableQuantity <= 0;
             }
         }
         return disabled;
@@ -10375,7 +10337,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "stepOrder":            operationStepData.stepOrder,
             "subStepOrder":         operationStepData.stepOrderSub,
             "routeCode":            workOrderData.templateRouteCodeUsed,
-            "routeNumber":          workOrderData.routeNumber,
+            "routeNumber":          workOrderData.templateRouteNumberUsed,
             "businessUnit":         this.userData.businessUnit,
             'planNumber':           operationStepData.planNumber,
             'planRevision':         operationStepData.planRevision,
@@ -12049,11 +12011,15 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         } else if (isNullOrEmptyString(this.selectedActionItem.category)) {
             this.messageDialogBoxService.show(this.getVariMessage("ENTER_CATEGORY_CODE"), MESSAGE_DIALOG_BOX.OK);
         } else {
+            // Bug 2505224 Issue #3: Explicitly preserve attachment group IDs
             let params: ActionItemSaveUpdateRequestDTO = {
                 "actionItem": {
                     ...this.selectedActionItem,
                     "actionItemText": this.actionItemText,
-                    "resolutionText": this.resolutionText
+                    "resolutionText": this.resolutionText,
+                    // Ensure attachment group IDs are explicitly included
+                    "actionItemAttachmentGrp": this.selectedActionItem.actionItemAttachmentGrp || 0,
+                    "resolutionAttachmentGrp": this.selectedActionItem.resolutionAttachmentGrp || 0
                 },
                 "actionItemUpdated": this.actionItemUpdated,
                 "resolutionUpdated": this.resolutionUpdated,
@@ -12084,10 +12050,14 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         if (isNullOrEmptyString(this.resolutionText)) {
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_RESOLUTION"), MESSAGE_DIALOG_BOX.OK);
         } else {
+            // Bug 2505224 Issue #3: Explicitly preserve attachment group IDs
             let params: ActionItemSaveUpdateRequestDTO = {
                 "actionItem": {
                     ...this.selectedActionItem,
-                    "status": 'CLS'
+                    "status": 'CLS',
+                    // Ensure attachment group IDs are explicitly included
+                    "actionItemAttachmentGrp": this.selectedActionItem.actionItemAttachmentGrp || 0,
+                    "resolutionAttachmentGrp": this.selectedActionItem.resolutionAttachmentGrp || 0
                 },
                 "businessUnit": this.userData.businessUnit
             };

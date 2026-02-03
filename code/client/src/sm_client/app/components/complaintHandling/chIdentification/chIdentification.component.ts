@@ -768,7 +768,6 @@ constructor(
         this.chRecord = this.chData.chRecord = lodash.cloneDeep(this.chRecordOrig);
         this.resetEditFlags();
         this.updateViews();
-        // this.navigate([this.convertStateToRoute('app.nonconformance.chlist')]);
         super.navigateToPage('chlist');
     }
 

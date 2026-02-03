@@ -62,18 +62,11 @@
                     <button id='shopFloorExecutionButton4' class="btn btn-md bg-primary" type="button" (click)="printTraveler()" [disabled]="isReportDownloadButtonDisabled()">
                         <i class="glyphicon glyphicon-download-alt noMargin"></i>
                     </button>
-                    <button id='shopFloorExecutionButton5' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()">
-                        <i class="glyphicon glyphicon-step-backward noMargin"></i>
-                    </button>
-                    <button id='shopFloorExecutionButton6' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()">
-                        <i class="glyphicon glyphicon-backward noMargin"></i>
-                    </button>
-                    <button id='shopFloorExecutionButton7' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()">
-                        <i class="glyphicon glyphicon-forward noMargin"></i>
-                    </button>
-                    <button id='shopFloorExecutionButton8' class="btn" title="End" [disabled]="!allowNext()" (click)="lastRecord()">
-                        <i class="glyphicon glyphicon-step-forward noMargin"></i>
-                    </button>
+                    <tip-nav-bar *ngIf="!areNavigationButtonsHidden()"
+                        [lang]="vari[0]"
+                        [currentGridState]="domain.gridStateInfo"
+                        (onNavigation)="setDataOnNavigation($event)">
+                    </tip-nav-bar>
                 </div>
             </div>
         </div>
@@ -817,8 +810,8 @@
                                                 <button id='shopFloorExecutionButton50' class="btn" attr.title="{{vari[0].END}}" [disabled]="disableForwardCustom(element)" (click)="goLastCustom(element)">
                                                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                                                 </button>
-                                                <button id='shopFloorExecutionButton51' class="btn" title="Save" [disabled]="!editCustomDataRow[element.id] ||objectIsEmpty(domain.currentSelectedBatch)" (click)="saveCustomDataChanges(element)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                                                <button id='shopFloorExecutionButton52' class="btn" title="Cancel" [disabled]="!editCustomDataRow[element.id] ||objectIsEmpty(domain.currentSelectedBatch)" (mousedown)="cancelCustomDataChanges(element)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                                                <button id='shopFloorExecutionButton51' class="btn" title="Save" [disabled]="!editCustomDataRow.get(element.id) ||objectIsEmpty(domain.currentSelectedBatch)" (click)="saveCustomDataChanges(element)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                                <button id='shopFloorExecutionButton52' class="btn" title="Cancel" [disabled]="!editCustomDataRow.get(element.id) ||objectIsEmpty(domain.currentSelectedBatch)" (mousedown)="cancelCustomDataChanges(element)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                                                 <!-- <button id='shopFloorExecutionButton53' type="button" class="btn btn-primary center-block" attr.title="{{vari[0].OK }}" (click) = "customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vari[0].OK }}</div></button> -->
                                             </div>
                                     </div>
@@ -936,25 +929,25 @@
                                             <div class="row">
                                                 <div class="col-sm-3">
                                                     <!--TODO: Replace date field to TipDateField-->
-                                                    <input id='shopFloorExecution17' class="col-sm-12" type="text" readonly [value]="element.dateTimeRow.operationCode" (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:14')"/>
+                                                    <input id='shopFloorExecution17' class="col-sm-12" type="text" readonly [value]="element.dateTimeRow?.operationCode" (focus)="helpModalListener(vari[0].OPERATION_CODE, 'Operation_Code', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:14')"/>
                                                 </div>
                                                 <div class="col-sm-3" style="padding: 0px">
                                                     <div class="col-sm-6">
-                                                        <input id='shopFloorExecution18' class="col-sm-12" type="text" readonly [value]="element.dateTimeRow.stepOrder" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:15')"/>
+                                                        <input id='shopFloorExecution18' class="col-sm-12" type="text" readonly [value]="element.dateTimeRow?.stepOrder" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:15')"/>
                                                     </div>
                                                     <div class="col-sm-6">
-                                                        <input id='shopFloorExecution19' class="col-sm-12" type="text" readonly [value]="element.dateTimeRow.subStepOrder" />
+                                                        <input id='shopFloorExecution19' class="col-sm-12" type="text" readonly [value]="element.dateTimeRow?.subStepOrder" />
                                                     </div>
                                                 </div>
                                                 <div class="col-sm-3">
-                                                    <input id='shopFloorExecution20' class="col-sm-12" type="text" readonly [value]="element.dateTimeRow.segmentName" />
+                                                    <input id='shopFloorExecution20' class="col-sm-12" type="text" readonly [value]="element.dateTimeRow?.segmentName" />
                                                 </div>
                                                 <div class="col-sm-3">
                                                     <tip-date-field
                                                         type="datetime"
                                                         max="2999-12-31 11:59 PM"
                                                         min="1753-01-01 12:00 AM"
-                                                        [(value)]="element.dateTimeRow.completionDate"
+                                                        [value]="element.dateTimeRow?.completionDate"
                                                         className="col-sm-12"
                                                         [readOnly]="true">
                                                     </tip-date-field>
@@ -976,12 +969,12 @@
                                                                 min="1753-01-01 12:00 AM"
                                                                 [(value)]="customElementData[element.id]"
                                                                 className="col-sm-12"
-                                                                [readOnly]="!element.dateTimeRow.completionDate || element.isReadOnly"
+                                                                [readOnly]="!element.dateTimeRow?.completionDate || element.isReadOnly"
                                                                 (onFocusIn)="helpModalListener(vari[0].END_TIME, 'End_Time', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:16')">
                                                             </tip-date-field>
                                                         </div>
                                                         <div class="col-sm-1">
-                                                            <button id='shopFloorExecutionButton57' class="btn btn-default btn-sm" *ngIf="!customElementData[element.id]" [disabled]="isTimeLapseEndTimeStampDisabled() || !element.dateTimeRow.completionDate" (click)="element.startStampClickEvent($event, element)">
+                                                            <button id='shopFloorExecutionButton57' class="btn btn-default btn-sm" *ngIf="!customElementData[element.id]" [disabled]="isTimeLapseEndTimeStampDisabled() || !element.dateTimeRow?.completionDate" (click)="element.startStampClickEvent($event, element)">
                                                                 {{vari[0].STAMP}}
                                                             </button>
                                                             <button id='shopFloorExecutionButton58' class="btn btn-default btn-sm" *ngIf="customElementData[element.id]" [disabled]="isTimeLapseEndTimeStampDisabled()" (click)="element.startStampClickEvent($event, element)">
@@ -2418,7 +2411,7 @@
     <!-- Time Lapse Warning Prompt -->
     <div class="modal" id="timeLapseWarningModal" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
-            <div class="modal-content" *ngIf="timeLapseWarningData">
+            <div class="modal-content" *ngIf="domain.timeLapseWarningData">
                 <div class="modal-header">
                     <h4 class="modal-title">{{vari[0].WORK_ORDER_IN_TIME_MANAGED_PROCESS}}</h4>
                 </div>
@@ -2497,7 +2490,7 @@
                                     type="datetime"
                                     max="2999-12-31 11:59 PM"
                                     min="1753-01-01 12:00 AM"
-                                    [(value)]="timeLapseWarningData.currentTime"
+                                    [(value)]="domain.timeLapseWarningData.currentTime"
                                     className="col-sm-12"
                                     [readOnly]="true">
                                 </tip-date-field>
@@ -2521,7 +2514,7 @@
                                     type="datetime"
                                     max="2999-12-31 11:59 PM"
                                     min="1753-01-01 12:00 AM"
-                                    [(value)]="timeLapseWarningData.warningDate"
+                                    [(value)]="domain.timeLapseWarningData.warningDate"
                                     className="col-sm-12"
                                     [readOnly]="true">
                                 </tip-date-field>
@@ -2531,7 +2524,7 @@
                                     type="datetime"
                                     max="2999-12-31 11:59 PM"
                                     min="1753-01-01 12:00 AM"
-                                    [(value)]="timeLapseWarningData.mustCompletionDate"
+                                    [(value)]="domain.timeLapseWarningData.mustCompletionDate"
                                     className="col-sm-12"
                                     [readOnly]="true">
                                 </tip-date-field>

@@ -28,10 +28,27 @@ Begin
     -- ----------------------------------------------------------------------
 
     -- STG_ROUTE_CODE table: Rename MRP_ROUTE_REV to ROUTING_REVISION
-    EXEC sp_rename 'STG_ROUTE_CODE.MRP_ROUTE_REV', 'ROUTING_REVISION', 'COLUMN';
-    PRINT 'Renamed column MRP_ROUTE_REV to ROUTING_REVISION in STG_ROUTE_CODE table';
+    DECLARE @oldColExists int;
+    DECLARE @newColExists int;
 
-    PRINT 'Successfully renamed MRP_ROUTE_REV to ROUTING_REVISION in STG_ROUTE_CODE table';
+    SET @oldColExists = dbo.columnExists('STG_ROUTE_CODE', 'MRP_ROUTE_REV');
+    SET @newColExists = dbo.columnExists('STG_ROUTE_CODE', 'ROUTING_REVISION');
+
+    IF @oldColExists > 0 AND @newColExists = 0
+    BEGIN
+        EXEC sp_rename 'STG_ROUTE_CODE.MRP_ROUTE_REV', 'ROUTING_REVISION', 'COLUMN';
+        PRINT 'Renamed column MRP_ROUTE_REV to ROUTING_REVISION in STG_ROUTE_CODE table';
+    END
+    ELSE IF @newColExists > 0
+    BEGIN
+        PRINT 'Column ROUTING_REVISION already exists in STG_ROUTE_CODE table. Skipping rename.';
+    END
+    ELSE
+    BEGIN
+        PRINT 'Column MRP_ROUTE_REV does not exist in STG_ROUTE_CODE table. Skipping rename.';
+    END
+
+    PRINT 'Successfully processed MRP_ROUTE_REV to ROUTING_REVISION column in STG_ROUTE_CODE table';
 
     -- ----------------------------------------------------------------------
     -- This EXECUTE MUST be here to prevent this batch from running again

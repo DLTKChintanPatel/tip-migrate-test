@@ -3879,6 +3879,7 @@ public class ReceivingInspectionService {
                         copyProperties(receiverResult, riSrcResult);
                         riSrcResult.setSrcsn(req.getRisn());
                         riResultDAO.saveRiSrcResult(session, riSrcResult);
+                        receiverResult.setRevision(riSrcResult.getRevision());
                         insertRecordOnDmWhere(riRecord, riSrcResult.getCritCode(), riSrcResult.getInstAttachmentGrp(), "Inserted Criteria Instructions");
                         insertRecordOnDmWhere(riRecord, riSrcResult.getCritCode(), riSrcResult.getResultAttachmentGrp(), "Result");
                         criteriaPk = riSrcResult.getRiSrcResultPk();
@@ -3887,6 +3888,7 @@ public class ReceivingInspectionService {
                         riResult.setRisn(req.getRisn());
                         riResult.setMean(mean);
                         riResultDAO.saveRiResult(session, riResult);
+                        receiverResult.setRevision(riResult.getRevision());
                         insertRecordOnDmWhere(riRecord, riResult.getCritCode(), riResult.getInstAttachmentGrp(), "Inserted Criteria Instructions");
                         insertRecordOnDmWhere(riRecord, riResult.getCritCode(), riResult.getResultAttachmentGrp(), "Result");
                         criteriaPk = riResult.getRiResultPk();
@@ -4097,18 +4099,48 @@ public class ReceivingInspectionService {
                                 break;
                         }
                     }
-                    receiverResult.setStddev(stdDev.setScale(6, RoundingMode.HALF_UP));
-                    receiverResult.setkQualityIndex(kQualityIndex.compareTo(BigDecimal.ZERO) > 0 ? kQualityIndex : BigDecimal.ZERO);
-                    receiverResult.setfValue(fValue.compareTo(BigDecimal.ZERO) > 0 ? fValue : BigDecimal.ZERO);
+                    //Track if MIL-STD calculations actually changed anything
+                    boolean milStdValuesChanged = false;
+                    BigDecimal newStddev = stdDev.setScale(6, RoundingMode.HALF_UP);
+                    BigDecimal newKQuality = kQualityIndex.compareTo(BigDecimal.ZERO) > 0 ? kQualityIndex : BigDecimal.ZERO;
+                    BigDecimal newFValue = fValue.compareTo(BigDecimal.ZERO) > 0 ? fValue : BigDecimal.ZERO;
                     Boolean fullInspReq = receiverResult.getFailQty().compareTo(BigDecimal.ZERO) > 0 || kQualityFailed || fValueFailed;
-                    receiverResult.setCritIs100PctRequired(fullInspReq ? "T" : "F");
+                    String newCritIs100Pct = fullInspReq ? "T" : "F";
 
-                    if ("S".equals(riRecord.getInspOrigin())) {
-                        copyProperties(receiverResult, riSrcResult);
-                        riResultDAO.saveRiSrcResult(session, riSrcResult);
-                    } else {
-                        copyProperties(receiverResult, riResult);
-                        riResultDAO.saveRiResult(session, riResult);
+                    // Check if stddev changed
+                    if ((receiverResult.getStddev() == null && newStddev.compareTo(BigDecimal.ZERO) != 0) ||
+                        (receiverResult.getStddev() != null && receiverResult.getStddev().compareTo(newStddev) != 0)) {
+                        milStdValuesChanged = true;
+                    }
+                    // Check if kQualityIndex changed
+                    if ((receiverResult.getkQualityIndex() == null && newKQuality.compareTo(BigDecimal.ZERO) != 0) ||
+                        (receiverResult.getkQualityIndex() != null && receiverResult.getkQualityIndex().compareTo(newKQuality) != 0)) {
+                        milStdValuesChanged = true;
+                    }
+                    // Check if fValue changed
+                    if ((receiverResult.getfValue() == null && newFValue.compareTo(BigDecimal.ZERO) != 0) ||
+                        (receiverResult.getfValue() != null && receiverResult.getfValue().compareTo(newFValue) != 0)) {
+                        milStdValuesChanged = true;
+                    }
+                    // Check if critIs100PctRequired changed
+                    if (!newCritIs100Pct.equals(receiverResult.getCritIs100PctRequired())) {
+                        milStdValuesChanged = true;
+                    }
+
+                    receiverResult.setStddev(newStddev);
+                    receiverResult.setkQualityIndex(newKQuality);
+                    receiverResult.setfValue(newFValue);
+                    receiverResult.setCritIs100PctRequired(newCritIs100Pct);
+
+                    //Only save if MIL-STD calculations changed values
+                    if (milStdValuesChanged) {
+                        if ("S".equals(riRecord.getInspOrigin())) {
+                            copyProperties(receiverResult, riSrcResult);
+                            riResultDAO.saveRiSrcResult(session, riSrcResult);
+                        } else {
+                            copyProperties(receiverResult, riResult);
+                            riResultDAO.saveRiResult(session, riResult);
+                        }
                     }
 
                     if (kQualityFailed || fValueFailed) {
@@ -6078,7 +6110,7 @@ public class ReceivingInspectionService {
         receiverResult.setFaiComplete("F");
         receiverResult.setIntCritType("N");
         receiverResult.setResultAttachmentGrp(0L);
-        receiverResult.setRevision(1L);
+        receiverResult.setRevision(0L);
         if(!isNull(newSpecCrit)) {
             receiverResult.setCritType("S");
             receiverResult.setCritSn(!isNull(req.getSpecificCriteria().getCritSn()) ? req.getSpecificCriteria().getCritSn() : 0L);
@@ -7185,9 +7217,13 @@ public class ReceivingInspectionService {
             // delete riResult records
             cnt = riResultDAO.deleteHardResults(session, riRecord.getRisn(), riRecord.getBusinessUnit());
             logger.debug(cnt + " records hard deleted from RiResult");
+            cnt = riResultDAO.deleteHardResultAudits(session, riRecord.getRisn(), riRecord.getBusinessUnit());
+            logger.debug(cnt + " records hard deleted from RiResultAudit");
             if (isSourceInspection) {
                 cnt = riResultDAO.deleteHardSrcResults(session, riRecord.getRisn(), riRecord.getBusinessUnit());
                 logger.debug(cnt + " records hard deleted from RiSrcResult");
+                cnt = riResultDAO.deleteHardSrcResultAudits(session, riRecord.getRisn(), riRecord.getBusinessUnit());
+                logger.debug(cnt + " records hard deleted from RiSrcResultAudit");
             }
             // delete riResultToolUsage and hist
             cnt = riToolUsageDAO.deleteHardRiResultToolUsage(session, riRecord.getRisn(), riRecord.getBusinessUnit());
@@ -10567,17 +10603,34 @@ public class ReceivingInspectionService {
                 // regular criteria
                 RiCriteria crit = receivingDAO.getRiCriteria(res.getCritSn(), res.getCritRev(), res.getOriginatingBusinessUnit());
                 if (crit != null) {
-                    dto.setProcessName(crit.getCritCode());
-                    dto3.setCharNo(crit.getCritCode());
-                    dto3.setRefLocation(crit.getReferenceLocation());
-                    dto3.setDesignator(crit.getClassification());
-                    dto3.setRequirement(crit.getCritDesc());
-                    dto3.setResults(res.getFaiResultTrace());
-                    String toolNum = toolList.stream()
-                            .filter(item -> crit.getCritCode().equals(item.getCritCode()) && crit.getCritSn() == item.getCritSn())
-                            .map(obj -> obj.getToolNum())
-                            .findFirst().orElse("");
-                    dto3.setTooling(toolNum);
+                    // Check accountability to determine which form the criteria belongs to
+                    if ("C".equals(crit.getAccountability())) {
+                        // Characteristic criteria -> Form 3 only
+                        dto3.setCharNo(crit.getCritCode());
+                        dto3.setRefLocation(crit.getReferenceLocation());
+                        dto3.setDesignator(crit.getClassification());
+                        dto3.setRequirement(crit.getCritDesc());
+
+                        // Set results - use faiResultTrace if available, otherwise fall back to memo text
+                        String results = res.getFaiResultTrace();
+                        if (isNullorEmpty(results) && res.getResultMtsn() != null) {
+                            String comment = memoService.getMemoText(new MemoRequestDTO("RI", "A", res.getResultMtsn()), res.getBusinessUnit()).getText();
+                            results = StringHelper.filterMemoTextForPdf(comment);
+                        }
+                        dto3.setResults(results);
+
+                        String toolNum = toolList.stream()
+                                .filter(item -> crit.getCritCode().equals(item.getCritCode()) && crit.getCritSn() == item.getCritSn())
+                                .map(obj -> obj.getToolNum())
+                                .findFirst().orElse("");
+                        dto3.setTooling(toolNum);
+                    } else if ("P".equals(crit.getAccountability())) {
+                        // Process criteria -> Form 2 only
+                        dto.setProcessName(crit.getCritDesc());
+                        // Note: RiResult doesn't have processSpec, processCategory fields
+                        // so Form 2 will have limited data for RI (unlike IP)
+                    }
+                    // Functional Test (F) and Acceptance Report (A) handled separately below
                 }
 //                if ("F".equals(crit.getAccountability()) && functionalTest == null) {
 //                    List<RiNumResult> numList = receivingDAO.getRiNumResultByCrit ( risn, res.getBusinessUnit(), res.getCritCode(), res.getCritSn(), res.getCritType() );
@@ -10603,17 +10656,34 @@ public class ReceivingInspectionService {
                 // common criteria
                 RiCommCrit crit = receivingDAO.getRiCommCriteriaRecord(res.getCritCode(), res.getOriginatingBusinessUnit());
                 if (crit != null) {
-                    dto.setProcessName(crit.getCritCode());
-                    dto3.setCharNo(crit.getCritCode());
-                    dto3.setRefLocation(crit.getReferenceLocation());
-                    dto3.setDesignator(crit.getClassification());
-                    dto3.setRequirement(crit.getCritDesc());
-                    dto3.setResults(res.getFaiResultTrace());
-                    String toolNum = toolList.stream()
-                            .filter(item -> crit.getCritCode().equals(item.getCritCode()) && crit.getCritSn() == item.getCritSn())
-                            .map(obj -> obj.getToolNum())
-                            .findFirst().orElse("");
-                    dto3.setTooling(toolNum);
+                    // Check accountability to determine which form the criteria belongs to
+                    if ("C".equals(crit.getAccountability())) {
+                        // Characteristic criteria -> Form 3 only
+                        dto3.setCharNo(crit.getCritCode());
+                        dto3.setRefLocation(crit.getReferenceLocation());
+                        dto3.setDesignator(crit.getClassification());
+                        dto3.setRequirement(crit.getCritDesc());
+
+                        // Set results - use faiResultTrace if available, otherwise fall back to memo text
+                        String results = res.getFaiResultTrace();
+                        if (isNullorEmpty(results) && res.getResultMtsn() != null) {
+                            String comment = memoService.getMemoText(new MemoRequestDTO("RI", "A", res.getResultMtsn()), res.getBusinessUnit()).getText();
+                            results = StringHelper.filterMemoTextForPdf(comment);
+                        }
+                        dto3.setResults(results);
+
+                        String toolNum = toolList.stream()
+                                .filter(item -> crit.getCritCode().equals(item.getCritCode()) && crit.getCritSn() == item.getCritSn())
+                                .map(obj -> obj.getToolNum())
+                                .findFirst().orElse("");
+                        dto3.setTooling(toolNum);
+                    } else if ("P".equals(crit.getAccountability())) {
+                        // Process criteria -> Form 2 only
+                        dto.setProcessName(crit.getCritDesc());
+                        // Note: RiResult doesn't have processSpec, processCategory fields
+                        // so Form 2 will have limited data for RI (unlike IP)
+                    }
+                    // Functional Test (F) and Acceptance Report (A) handled separately below
                 }
 
 //                if ("F".equals(crit.getAccountability()) && functionalTest == null) {
@@ -10638,18 +10708,20 @@ public class ReceivingInspectionService {
 //                }
             }
 
-            dto.setProcessSpec("");
-            dto.setProcessCategory("");
-            dto.setSpecialProcess("");
-            dto.setCustomerApproval("");
-//            dto.setProcessSpec(res.getProcessSpec());
-//            dto.setProcessCategory(res.getProcessCategory());
-//            dto.setSpecialProcess(res.getSpecialProcess());
-//            dto.setCustomerApproval(res.getCustomerApproval());
-            dto.setCertificate(res.getFaiResultTrace());
+            // Only add to form2List if this is a Process criteria (has processName populated)
+            if(dto.getProcessName() != null) {
+                dto.setProcessSpec("");
+                dto.setProcessCategory("");
+                dto.setSpecialProcess("");
+                dto.setCustomerApproval("");
+                dto.setCertificate(res.getFaiResultTrace());
+                form2List.add(dto);
+            }
 
-            form2List.add(dto);
-            form3List.add(dto3);
+            // Only add to form3List if this is a Characteristic criteria (has charNo populated)
+            if(dto3.getCharNo() != null) {
+                form3List.add(dto3);
+            }
         }
         parameters.put("functionalTestNum", functionalTest == null ? "" : functionalTest);
         parameters.put("acceptReportNum", acceptanceReport == null ? "" : acceptanceReport);

@@ -3953,7 +3953,7 @@ public class InterfaceToTipQaDataService {
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
                 gWorkOrderOperationSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                 workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
-                workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+                shopFloorService.saveOperationStepWithCustomData(gWorkOrderOperationSteps, false);
             }
             if(includedSteps < totalSteps) {
                 logger.debug("TFS-2093935: WO {} date filtering: included {}/{} routing steps",
@@ -3993,7 +3993,7 @@ public class InterfaceToTipQaDataService {
                 gWorkOrderOperationSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
                 workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
-                workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+                shopFloorService.saveOperationStepWithCustomData(gWorkOrderOperationSteps, false);
             }
         }
     }
@@ -7504,7 +7504,7 @@ public class InterfaceToTipQaDataService {
             if (!isNullorEmpty(stgReceiver.getWarehouse())) {
                 warehouseList = warehouseDAO.getWarehouse(stgReceiver.getWarehouse(), businessUnits);
             }
-            if(warehouseList != null && !isNullorEmpty(warehouseList.get(0).getCountry())) {
+            if(warehouseList != null && !warehouseList.isEmpty() && !isNullorEmpty(warehouseList.get(0).getCountry())) {
                 riRecord.setCountry(warehouseList.get(0).getCountry());
             } else {
                 RiSetup riSetup = riSetupDAO.getSiConfig(riRecord.getBusinessUnit());

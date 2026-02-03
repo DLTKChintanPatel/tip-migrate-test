@@ -386,8 +386,9 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         this.ipFaiDetailGridData = [];
         this.ipType = this.inspectionData.ipTypeObj;
         this.setMeasurementFailed(this.domain.ipInspectInspectionGridData);
+        // Always rebuild grid config when ipType changes to support dynamic column visibility
+        this.ipInspectInspectionGridConfig = this.getGridConfig( this.vari[0] );
         if(!this.gridConfigInitialized){
-            this.ipInspectInspectionGridConfig = this.getGridConfig( this.vari[0] );
             this.gridConfigInitialized = true;
         }
         if (this.inspectionData.ipRec && this.inspectionData.ipRec.ipsn > 0) {
@@ -415,88 +416,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
         if (!this.canEditIP()) {
             this.setScreenViewOnly();
-        }
-    }
-
-    cleanup ( eventType, transitionInfo ) {
-        var doLogout = true;
-        switch ( eventType ) {
-            case "messageHandler":
-                super.cleanup(eventType, transitionInfo );
-                doLogout = false;
-                break;
-            case "stateChange": {
-                if ( transitionInfo ) {
-                    //Need to show warning when user wants to navigate to different screen without saving
-                    if ( this.domain.getFlagChange() ) {
-                        this.goingToStateWithoutSaving = transitionInfo.goingToState;
-                        doLogout = false;
-                        let rows = [];
-                        for (var i = 0; i < this.domain.ipInspectInspectionGridData.length; i++) {
-                            if (this.domain.ipInspectInspectionGridData[i].ipNumResultPk == this.domain.selectedCriteria.ipNumResultPk ||
-                                this.domain.ipInspectInspectionGridData[i].isCriteriaDataModified) {
-                                rows.push(this.domain.ipInspectInspectionGridData[i]);
-                            }
-                        }
-                        this.validateCriteria(rows).then(data => {
-                            var saveDefer = this.saveMultiRow(rows,null);
-                            saveDefer.then(() => {
-                                this.changeState();
-                            });
-                        }, reason => {
-                            if (reason) {
-                                this.tipSharedService.messageDialogBoxService.show(reason, this.enums.MESSAGE_DIALOG_BOX.OK).
-                                then(() => {
-                                    if(reason == this.vari[0].ENTER_SERIAL_FOR_VARIABLE_CRITERIA) {
-                                        this.focusSerialNumberColumn();
-                                    }
-                                });
-                            }
-                        });
-                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.changeState();
-                            }
-                        });
-                        break;
-                    }
-                }
-                super.cleanup(eventType, transitionInfo );
-                let goingTo = transitionInfo.goingToState;//super.getGoingToState();
-                if (this.inspectionData && this.inspectionData.ipRec && this.inspectionData.ipRec.ipsn > 0) {
-                    this.unlockIP(null);
-                    //this.domain.lockedByOther = false;
-                    this.notificationService.unsubscribe("IP" + this.inspectionData.ipRec.ipsn + this.userData.businessUnit, this);
-                }
-                doLogout = false; //TODO: check
-                break;
-            }
-            case "tip:download":
-                if ( this.standardAuditObjectiveAttachSettings.viewingDoc ) {
-                    this.standardAuditObjectiveAttachSettings.viewingDoc = false;
-                    doLogout = false;
-                }
-                break;
-            case "unloadHandler":
-                super.cleanup("unloadHandler", transitionInfo);
-                break;
-            case "tip:logout":
-                super.cleanup(eventType, transitionInfo );
-                this.unlockIP( true );
-                if (this.inspectionData && this.inspectionData.ipRec && this.inspectionData.ipRec.ipsn > 0) {
-                    this.notificationService.unsubscribe("IP" + this.inspectionData.ipRec.ipsn + this.userData.businessUnit, this);
-                }
-                doLogout = false;
-                break;
-        }
-        return doLogout;
-    }
-
-    changeState () {
-        this.domain.setFlagChange( false );
-        if ( this.goingToStateWithoutSaving ) {
-            this.navigate([this.goingToStateWithoutSaving]);
         }
     }
 
@@ -584,11 +503,12 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                     e.cancel = true;
                     return;
                 }
-                if (e.dataField == "attribute" || e.dataField == "operationStatus" || e.dataField == "defectCode") {
+                if (e.dataField == "attribute" || e.dataField == "operationStatus" || e.dataField == "defectCode" || e.dataField == "causeCode") {
                     e.editorOptions.onFocusIn =  (e1) => {
                         if (!(e1.component.option("opened")) && !this.hasValidationFailed(e.row.data.critCode, e.row.data.pk)) {
                             e1.component.open();
-                            if (!this.hasValidationPassed(e.row.data.critCode, e.row.data.pk) && (this.domain.inspectDetails.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F')) {
+                            // Only check skill validation for non-causeCode fields
+                            if (e.dataField != "causeCode" && !this.hasValidationPassed(e.row.data.critCode, e.row.data.pk) && (this.domain.inspectDetails.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F')) {
                                 let params = {
                                     "value":       e.row.data.critCode,
                                     "valueSn":     e.row.data.pk,
@@ -755,13 +675,23 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                                 }
                             }
                         }
+                        if ( e.dataField == "causeCode" ) {
+                            e.row.data.causeCode = args.value;
+                            this.dataModified(e.row.data);
+                            this.setHasChanged();
+                            for ( let i = 0; i < this.domain.ipInspectInspectionGridData.length; i++ ) {
+                                if ( this.domain.ipInspectInspectionGridData[i].pk == e.row.data.pk ) {
+                                    this.domain.ipInspectInspectionGridData[i].causeCode = args.value;
+                                }
+                            }
+                        }
                         if (e.dataField == "faiComplete") {
                             if (e.component.hasEditData()) {
                                 e.component.saveEditData();
                             }
                             for (let c = 0; c < this.domain.ipInspectInspectionGridData.length; c++) {
                                 if (this.domain.ipInspectInspectionGridData[c].ipNumResultPk == e.row.data.ipNumResultPk) {
-                                    this.domain.selectedCriteria = lodash.cloneDeep(this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex]);
+                                    this.domain.selectedCriteria = this.domain.ipInspectInspectionGridData[this.domain.selectedRowIndex];
                                     e.component.selectRowsByIndexes([c]);
                                     this.domain.selectedRowIndex = c;
                                     break;

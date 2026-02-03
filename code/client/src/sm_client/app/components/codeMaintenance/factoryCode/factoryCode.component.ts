@@ -35,7 +35,7 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
 
     constructor(factoryCodeService: FactoryCodeService, angularDataService: AngularDataService,
         factoryCodeDomain: FactoryCodeDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService, private activatedRoute: ActivatedRoute, router: Router){
+        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
             super('factoryCode', angularDataService, navigationService, factoryCodeDomain, tipSharedService, router);
 
             this.factoryCodeService = factoryCodeService;
@@ -50,8 +50,8 @@ export class FactoryCode extends FactoryCodeCommonController implements OnInit, 
 
     ngOnInit(): void {
         super.onInit();
-        this.stateParams = this.activatedRoute.snapshot.queryParams;
-        if (this.stateParams && this.stateParams.accessType == "E") {
+        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
+        if (this.stateParams?.accessType == "E") {
             this.domain.viewOnly = false;
         } else {
             this.domain.viewOnly = true;

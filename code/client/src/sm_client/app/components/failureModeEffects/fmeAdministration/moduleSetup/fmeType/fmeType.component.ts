@@ -88,12 +88,15 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
     }
 
     createNewFmeType() {
-        this.domain.newRecord = true;
-        this.domain.recordEdited = true;
-        this.domain.saveDataDisable = false;
-        this.domain.isScreenReadOnly = false;
-        this.domain.currentSelectedRecord = this.getNewFmeType();
-        this.navigate(['/app/fmetype/fmetypeactivation']);
+        this.navigate(['/app/fmetype/fmetypeactivation']).then(success => {
+            if (success) {
+                this.domain.newRecord = true;
+                this.domain.recordEdited = true;
+                this.domain.saveDataDisable = false;
+                this.domain.isScreenReadOnly = false;
+                this.domain.currentSelectedRecord = this.getNewFmeType();
+            }
+        });
     }
 
     openDeleteConfirmModal() {
@@ -335,6 +338,7 @@ export class FmeTypeComponent extends FmeTypeCommonController implements OnInit,
             "type":                      "",
             "typeRev":                   0,
             "typeDesc":                  null,
+            "fmeStyle":                  "DFMEA",
             "typeOrder":                 null,
             "autoAssignAuthorWa":        false,
             "autoAssignAuthorWcl":       false,

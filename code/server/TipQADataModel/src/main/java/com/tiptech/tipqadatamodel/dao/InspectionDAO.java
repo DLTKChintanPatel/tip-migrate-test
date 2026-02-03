@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.IpFirstReceiptAudit;
 import com.tiptech.tipqadatamodel.domain.IpMaster;
 import com.tiptech.tipqadatamodel.domain.IpNumCustDataCalcHist;
 import com.tiptech.tipqadatamodel.domain.IpNumResult;
+import com.tiptech.tipqadatamodel.domain.IpOperationToCrit;
 import com.tiptech.tipqadatamodel.domain.IpPgrpToCrit;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
@@ -1916,6 +1917,21 @@ public class InspectionDAO extends BaseDAO {
             }
         }
 
+        // Getting critCodeOrder if criteriaType = "O"
+        if (commonCriteriaList != null && commonCriteriaList.size() > 0 && !isNullorEmpty(criteriaType) && "O".equals(criteriaType) && !isNullorEmpty(operation)) {
+            List<String> critCodes = commonCriteriaList.stream().map(x -> x.getCritCode()).collect(Collectors.toList());
+            List<IpOperationToCrit> operationCriteriaRel = getOperationCriteriaRelByCritCodes(critCodes, operation, businessUnits);
+            Map<String, Long> critCodeOrderMap = new HashMap<>();
+            for (IpOperationToCrit ipOperationToCrit : operationCriteriaRel) {
+                String key = ipOperationToCrit.getCritCode();
+                critCodeOrderMap.put(key, ipOperationToCrit.getCritCodeOrder());
+            }
+            for (IpCommCritIntfc commCrit : commonCriteriaList) {
+                String key = commCrit.getCritCode();
+                commCrit.setCritCodeOrder(critCodeOrderMap.get(key));
+            }
+        }
+
         return commonCriteriaList;
     }
 
@@ -2676,61 +2692,53 @@ public class InspectionDAO extends BaseDAO {
 
 
         if(!isNullorEmpty(request.getOperationCode())) {
-            sql.append(" ((OPERATION_CODE = :operationCode) or ");
+            sql.append(" (OPERATION_CODE = :operationCode) AND ");
         }
         else{
-            sql.append(" ( ");
+            sql.append(" (OPERATION_CODE is null OR OPERATION_CODE = '') AND ");
         }
-
-        sql.append(" (OPERATION_CODE is null) or (OPERATION_CODE = '')) AND ");
 
         if(!isNullorEmpty(request.getPartNumber())){
-            sql.append(" ((PART_NUMBER = :partNumber) or ");
+            sql.append(" (PART_NUMBER = :partNumber) AND ");
         }
         else{
-            sql.append(" ( ");
+            sql.append(" (PART_NUMBER is null OR PART_NUMBER = '') AND ");
         }
-        sql.append(" (PART_NUMBER is null)  or  (PART_NUMBER = '')) AND ");
 
         if(!isNullorEmpty(request.getProcessCode())){
-            sql.append(" ( (PROCESS_CODE = :processCode) or ");
+            sql.append(" (PROCESS_CODE = :processCode) AND ");
         }
         else{
-            sql.append(" ( ");
+            sql.append(" (PROCESS_CODE is null OR PROCESS_CODE = '') AND ");
         }
-        sql.append(" (PROCESS_CODE is null)  or  (PROCESS_CODE = '')) AND ");
 
         if(!isNullorEmpty(request.getPartRevision())){
-            sql.append(" ((PART_REVISION = :partRevision) or ");
+            sql.append(" (PART_REVISION = :partRevision) AND ");
         }
         else{
-            sql.append(" ( ");
+            sql.append(" (PART_REVISION is null OR PART_REVISION = '') AND ");
         }
-        sql.append(" (PART_REVISION is null)  or  (PART_REVISION = '')) AND ");
 
         if(!isNullorEmpty(request.getCustomer())){
-            sql.append(" ((CUSTOMER_NUMBER = :customerNumber) or ");
+            sql.append(" (CUSTOMER_NUMBER = :customerNumber) AND ");
         }
         else{
-            sql.append(" ( ");
+            sql.append(" (CUSTOMER_NUMBER is null OR CUSTOMER_NUMBER = '') AND ");
         }
-        sql.append(" (CUSTOMER_NUMBER is null)  or  (CUSTOMER_NUMBER = '')) AND ");
 
         if(request.getStepOrder() != null){
-            sql.append(" ((STEP_ORDER = :stepOrder) or ");
+            sql.append(" (STEP_ORDER = :stepOrder) AND ");
         }
         else{
-            sql.append("( ");
+            sql.append(" (STEP_ORDER is null OR STEP_ORDER = 0) AND ");
         }
-        sql.append(" (STEP_ORDER is null)  or  (STEP_ORDER = 0)) AND");
 
         if(request.getStepOrderSub()!= null){
-            sql.append(" ((STEP_ORDER_SUB = :stepOrderSub) or ");
+            sql.append(" (STEP_ORDER_SUB = :stepOrderSub) AND ");
         }
         else{
-            sql.append("( ");
+            sql.append(" (STEP_ORDER_SUB is null OR STEP_ORDER_SUB = 0) AND ");
         }
-        sql.append(" (STEP_ORDER_SUB is null)  or  (STEP_ORDER_SUB = 0)) AND");
 
         if(!isNull(businessUnitList) && businessUnitList.size() > 0) {
             sql.append("  BUSINESS_UNIT IN :businessUnit  \n");
@@ -3972,7 +3980,7 @@ public class InspectionDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select fr.part_number,  \n");
         sql.append("prt.part_desc,  \n");
-        sql.append("fr.SERIAL_NUM,  \n");
+        sql.append("COALESCE(ipt.BEGINNING_SN, fr.SERIAL_NUM) as SERIAL_NUM,  \n");  // Get serial from IP_TRANSACT first, fallback to IP_FIRST_RECEIPT
         sql.append("fr.ipsn,  \n");
         sql.append("fr.PART_REVISION,  \n");
         sql.append("rec.DRAWING_NUMBER,  \n");   // 5
@@ -4004,6 +4012,7 @@ public class InspectionDAO extends BaseDAO {
         sql.append("left join g_item_master prt on prt.part_number = fr.part_number and prt.BUSINESS_UNIT in ( :buList ) \n");
         sql.append("left join ac_ids usr1 on usr1.LOGINID = fr.COMPLETED_BY \n");
         sql.append("left join ac_ids usr2 on usr2.LOGINID = fr.REVIEWED_BY \n");
+        sql.append("left join ip_transact ipt on ipt.WORK_ORDER = rec.WORK_ORDER and ipt.BUSINESS_UNIT = rec.BUSINESS_UNIT and ipt.PART_NUMBER = rec.PART_NUMBER \n");
         sql.append("where fr.business_unit in ( :buList ) \n");
 
         if ( controlInspectionsAtMbu ) {
@@ -4114,12 +4123,14 @@ public class InspectionDAO extends BaseDAO {
                 }
                 dto.setReason((String) item[13]);
                 String complete = (String) item[14];
+                // FAI_COMPLETE = "T" means no nonconformances, should mark "No" checkbox
+                // FAI_COMPLETE != "T" means has nonconformances, should mark "Yes" checkbox
                 if ("T".equals(complete)) {
-                    dto.setCompleteFAI("X");
-                    dto.setIncompleteFAI(" ");
+                    dto.setCompleteFAI(" ");          // Don't mark "Yes" (no nonconformances)
+                    dto.setIncompleteFAI("X");        // Mark "No" (FAI complete, no issues)
                 } else {
-                    dto.setCompleteFAI(" ");
-                    dto.setIncompleteFAI("X");
+                    dto.setCompleteFAI("X");          // Mark "Yes" (has nonconformances)
+                    dto.setIncompleteFAI(" ");        // Don't mark "No"
                 }
                 dto.setCompletedBy((String) item[15]);
                 String name = StringHelper.getConcatenatedString((String) item[16], (String) item[17]);
@@ -4454,6 +4465,30 @@ public class InspectionDAO extends BaseDAO {
         if (!isNullorEmpty(warehouse)) {
             query.setParameter("warehouse", warehouse);
         }
+
+        return query.list();
+    }
+
+    public List<IpOperationToCrit> getOperationCriteriaRelByCritCodes(List<String> critCodes, String operationCode, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append(" SELECT iotc.* \n");
+        sql.append(" FROM \n");
+        sql.append("    IP_OPERATION_TO_CRIT iotc \n");
+        sql.append(" LEFT JOIN IP_OPERATION_TO_CRIT_EXT iotce ON \n");
+        sql.append("    iotce.IP_OPERATION_TO_CRIT_PK = iotc.IP_OPERATION_TO_CRIT_PK \n");
+        sql.append(" WHERE \n");
+        sql.append("    iotc.CRIT_CODE IN :critCodes \n");
+        sql.append("    AND iotc.OPERATION_CODE = :operationCode \n");
+        sql.append("    AND iotc.BUSINESS_UNIT IN :businessUnitList \n");
+        sql.append("    AND (iotce.R_STATUS = 'A' OR iotce.R_STATUS IS NULL OR iotce.R_STATUS = '') \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(IpOperationToCrit.class);
+        query.setParameterList("critCodes", critCodes);
+        query.setParameter("operationCode", operationCode);
+        query.setParameterList("businessUnitList", businessUnitList);
 
         return query.list();
     }

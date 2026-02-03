@@ -226,7 +226,6 @@ import { LocationToWorkCenterRelationModule } from "./nonconformance/ncAdministr
     IpInspectModule,
     CharManagementModule,
     FaiModule,
-    FailureModeEffectsModule,
     ItemMasterModule,
     RiCommonCriteriaModule,
     CheckInTransactionModule,
