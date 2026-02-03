@@ -2626,6 +2626,10 @@ constructor(
         if (this.goingToStateWithoutSaving) {
             TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                 this.resetEditFlags();
+                // Restore the record to original state when continuing without saving
+                if (this.chRecord && this.chRecordOrig) {
+                    this.chRecord = this.chData.chRecord = lodash.cloneDeep(this.chRecordOrig);
+                }
                 this.navigate([this.goingToStateWithoutSaving]);
             });
         }
