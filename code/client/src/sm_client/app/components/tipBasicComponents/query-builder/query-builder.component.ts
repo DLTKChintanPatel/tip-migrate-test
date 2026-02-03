@@ -11,7 +11,9 @@ import BaseComponentController from '../../baseComponent.controller';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ColumnSrcType, QueryBuilderConfig, QueryBuilderQueryType, QueryBuilderRowType, QueryBuilderSecurityGroupType, QueryConditionType, QueryDetailsType, QueryParamsType, QueryRecord, QuerySourceType, QueryOperationType, RelationSrcType, QueryFieldType, ValueSourceType, OperationSourceType } from './query-builder.types';
 import { TipQaUiElement } from '../tip-qa-ui/tip-qa-ui.types';
-import { TipQaUiComponent } from '../tip-qa-ui/tip-qa-ui.component';
+// MIGRATION: Using TipQaUiSignalComponent instead of old TipQaUiComponent
+// import { TipQaUiComponent } from '../tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiSignalComponent } from '../tip-qa-ui-signal/tip-qa-ui.component';
 import { IDropdownSettings, NgMultiSelectDropDownModule } from 'ng-multiselect-dropdown';
 import lodash from 'lodash';
 import $log from 'hlog';
@@ -107,7 +109,7 @@ import { QSavedQueryAcIdRelDTO } from 'src/sm_client/app/common/dataservice/dto/
         KeywordFindFormComponent,
         ContractFindFormComponent,
         WorkShiftFindFormComponent,
-        TipQaUiComponent
+        TipQaUiSignalComponent
     ]
 })
 export class QueryBuilderComponent extends BaseComponentController implements OnInit, AfterViewInit, OnChanges {
