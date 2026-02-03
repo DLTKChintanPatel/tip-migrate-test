@@ -734,11 +734,20 @@ constructor(
         if (chTypeObj.useCustomerToPartRel === 'T') {
             // Perform validation and block save if invalid
             this.validateCustomerPartRelationBeforeSave().then(isValid => {
-                if (isValid) {
+                if (isValid === true) {
                     // Validation passed, proceed with save
                     this.proceedWithSave(cleanup);
+                } else {
+                    // Validation failed, save is blocked
+                    $log.info("Save blocked due to invalid customer-part number relationship");
                 }
-                // If validation failed, save is blocked (user already saw popup)
+            }).catch(error => {
+                // Handle any errors in validation
+                $log.error("Error during customer-part validation:", error);
+                this.messageDialogBoxService.show(
+                    "An error occurred during validation. Please try again.",
+                    MESSAGE_DIALOG_BOX.OK
+                );
             });
         } else {
             // Parameter OFF, proceed with save directly
@@ -3031,18 +3040,12 @@ constructor(
                     let customer: GCustomer = data1.customer ? data1.customer : {};
                     let customerSite: GCustomerSites = data1.customerSite ? data1.customerSite : {};
                     this.updateCustomerInfo(customer, customerSite);
-
-                    // Validate part numbers against new customer
-                    this.validatePartNumbersOnCustomerChange();
                 }
             });
         } else {
             let customer: GCustomer = {};
             let customerSite: GCustomerSites = {};
             this.updateCustomerInfo(customer, customerSite);
-
-            // Clear part numbers when customer is cleared
-            this.validatePartNumbersOnCustomerChange();
         }
     }
 
@@ -3110,26 +3113,16 @@ constructor(
         if (validationPromises.length > 0) {
             Promise.all(validationPromises).then(() => {
                 if (invalidPartNumbers.length > 0) {
-                    // Show warning message with YES/NO buttons
+                    // Show warning message - user must update part numbers before saving
                     let warningMessage = this.getVariMessage("PART_NUMBER_CUSTOMER_RELATION_INVALID");
 
-                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then((result) => {
-                        if (result === MESSAGE_DIALOG_BOX.YES) {
-                            // User confirms: Clear BOTH customer AND part numbers
-                            this.clearCustomerAndPartNumbers();
-                            this.dataModified();
+                    // Display warning with OK button only
+                    // The user must manually fix the part numbers - save will be blocked automatically
+                    this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
 
-                            // Use setTimeout to ensure UI updates on next tick
-                            // This allows Angular change detection to propagate changes to all tabs
-                            setTimeout(() => {
-                                // Trigger event to notify other components (especially Product Complaint tab)
-                                this.domain.dispatchEvent("CUSTOMER_CHANGED");
-                            }, 100);
-                        } else {
-                            // User cancels (clicked NO): Revert to original customer, keep part numbers unchanged
-                            this.revertToOriginalCustomer();
-                        }
-                    });
+                    // Note: We do NOT clear customer or part numbers here.
+                    // The user can see the warning and manually update the part numbers.
+                    // The save operation will be blocked by validateCustomerPartRelationBeforeSave().
                 }
             });
         }
@@ -3302,15 +3295,29 @@ constructor(
             return;
         }
 
-        // Check if customer is selected
-        if (!this.chRecord?.customerNumber || this.chRecord.customerNumber.trim() === '') {
-            mainResolve(true); // No customer selected - skip validation
-            return;
-        }
-
         // Check if there are any product complaints with part numbers
         if (!this.chData?.chProductComplaint || this.chData.chProductComplaint.length === 0) {
             mainResolve(true); // No product complaints to validate
+            return;
+        }
+
+        // Check if any part numbers exist
+        let hasPartNumbers = this.chData.chProductComplaint.some(complaint =>
+            complaint.product?.partNumber && complaint.product.partNumber.trim() !== ''
+        );
+
+        // If there are part numbers but no customer, validation fails
+        if (hasPartNumbers && (!this.chRecord?.customerNumber || this.chRecord.customerNumber.trim() === '')) {
+            let warningMessage = "Please select a customer before saving. Part numbers require a customer to be specified.";
+            this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
+                mainResolve(false);
+            });
+            return;
+        }
+
+        // If no part numbers, allow save
+        if (!hasPartNumbers) {
+            mainResolve(true);
             return;
         }
 
@@ -3358,9 +3365,8 @@ constructor(
                     let warningMessage = this.getVariMessage("PART_NUMBER_CUSTOMER_RELATION_INVALID");
 
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
-                        // Clear ONLY the part numbers, NOT the customer
-                        this.clearAllPartNumbers();
-                        this.dataModified();
+                        // Do NOT clear part numbers - user must manually fix the issue
+                        // Save is blocked by returning false
                         mainResolve(false);
                     });
                 } else {
