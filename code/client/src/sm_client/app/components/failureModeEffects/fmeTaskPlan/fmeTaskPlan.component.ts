@@ -320,7 +320,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             {
                 field: "functions",
                 headerName: this.getColumnHeaderByFmeStyle('functions'),
-                width: 150,
+                width: 250,
                 ...this.createOperationBoundaryColumnConfig('functions')
             },
             {
