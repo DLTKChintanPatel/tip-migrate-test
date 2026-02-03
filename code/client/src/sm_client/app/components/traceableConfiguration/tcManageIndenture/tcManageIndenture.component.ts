@@ -128,7 +128,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         this.getSnSetup();
 
         this.subscribeToEventQueueService(this.sfeDomain, 'OPERATION_CHANGED', () => {
-            if (this.domain.isShopFloorTc) {
+            if (this.domain.isShopFloorTc()) {
                 this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetclist']);
             }
         });
@@ -440,7 +440,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         treeList.beginUpdate();
         let filteredList: TcIndentureGridDTO[] = this.tcIndenturedGridList.filter(item => !item.segmentName);
         this.tcIndenturedGridList.splice(0, this.tcIndenturedGridList.length, ...filteredList);
-        if (this.domain.showEventIntervalSegments) {
+        if (this.domain.showEventIntervalSegments()) {
             let gUiElementsMap: Map<string, GUiElementsDTO> = new Map();
             let gUiElementsList: GUiElementsDTO[] = [];
             this.tcIndenturedGridList.forEach(row => {
@@ -678,7 +678,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     moveToRelatedScreen(e: IconClickEvent): void {
         let nodeText: string = e.nodeText;
         let moduleName: string = e.iconType;
-        if (this.nodeMap.get(nodeText) && !this.domain.isShopFloorTc) {
+        if (this.nodeMap.get(nodeText) && !this.domain.isShopFloorTc()) {
             let recordSnList: Nonconform[] | RiRecMinimalInfoObj[] | IpRecMinimalInfoObj[] = [];
             switch (moduleName) {
                 case "NC":

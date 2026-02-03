@@ -108,7 +108,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
 
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
 
-        if ( this.tcdomain.isShopFloorTc ) {
+        if ( this.tcdomain.isShopFloorTc() ) {
             this.tcdomain.externalDomain = this.shopfloorexecutiondomain;
             if ( this.tcdomain.externalDomain ) {
                 this.tcdomain.externalDomain.tab = 'TC';
@@ -706,7 +706,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.tcdomain.manageIndenturedList = data;
-                    if ( this.tcdomain.isShopFloorTc ) {
+                    if ( this.tcdomain.isShopFloorTc() ) {
                         this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetcmanageindenture/sfetcmanageindentureconfig']);
                     }
                 }
@@ -724,7 +724,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
 
     toggleView ( toggleFullView ) {
         this.tcdomain.fullView = toggleFullView;
-        if (this.tcdomain.isShopFloorTc) {
+        if (this.tcdomain.isShopFloorTc()) {
             this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetcdetail']);
         }
     }

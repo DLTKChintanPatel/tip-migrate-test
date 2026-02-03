@@ -637,12 +637,15 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                         data.tcApproveList.forEach(record => {
                             let index = this.domain.tcCompletionApprovalGridData().findIndex(row => row.ulsn == record.ulsn);
                             if (index > -1) {
-                                if (record.passed) {
-                                    this.domain.tcCompletionApprovalGridData[index].passFail = "PASS";
-                                    this.domain.tcCompletionApprovalGridData[index].deviceApproved = "T";
-                                } else {
-                                    this.domain.tcCompletionApprovalGridData[index].passFail = "FAIL";
-                                }
+                                this.domain.tcCompletionApprovalGridData.update(arr => {
+                                    const newArr = [...arr];
+                                    if (record.passed) {
+                                        newArr[index] = { ...newArr[index], passFail: "PASS", deviceApproved: "T" };
+                                    } else {
+                                        newArr[index] = { ...newArr[index], passFail: "FAIL" };
+                                    }
+                                    return newArr;
+                                });
                             }
                         });
                     }
@@ -695,12 +698,15 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                                 data.tcApproveList.forEach(record => {
                                     let index = this.domain.tcCompletionApprovalGridData().findIndex(row => row.ulsn == record.ulsn);
                                     if (index > -1) {
-                                        if (record.passed) {
-                                            this.domain.tcCompletionApprovalGridData[index].passFail = "PASS";
-                                            this.domain.tcCompletionApprovalGridData[index].isConfigComplete = "T";
-                                        } else {
-                                            this.domain.tcCompletionApprovalGridData[index].passFail = "FAIL";
-                                        }
+                                        this.domain.tcCompletionApprovalGridData.update(arr => {
+                                            const newArr = [...arr];
+                                            if (record.passed) {
+                                                newArr[index] = { ...newArr[index], passFail: "PASS", isConfigComplete: "T" };
+                                            } else {
+                                                newArr[index] = { ...newArr[index], passFail: "FAIL" };
+                                            }
+                                            return newArr;
+                                        });
                                     }
                                 });
                                 let passedTcToCompleteList = tcToCompleteList.filter(item => (item.passFail == "PASS" && item.isConfigComplete == "T"));
@@ -822,7 +828,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             case "stateChange":
                 this.goingToStateWithoutSaving = transitionInfo.goingToState;
                 this.goingToStateParam = transitionInfo.goingToStateParams;
-                if (transitionInfo && this.domain.isShopFloorTc &&
+                if (transitionInfo && this.domain.isShopFloorTc() &&
                 !this.alreadyWarnedForClockOn &&
                 (this.goingToStateWithoutSaving.includes("/app/shopfloorexecution/sfetraceableconfiguration"))) {
                     if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {
