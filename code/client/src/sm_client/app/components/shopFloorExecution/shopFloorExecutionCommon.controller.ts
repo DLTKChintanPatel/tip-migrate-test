@@ -3006,7 +3006,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                                     if (data.message) {
                                         this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
                                     } else if ( data.isLocked && this.domain.batchLockedByOther()) {
-                                        this.recordIsViewOnly.set(this.recordIsViewOnly() || this.domain.batchLockedByOther());
+                                        const previousViewOnlyState = this.recordIsViewOnly();
+                                        this.recordIsViewOnly.set(previousViewOnlyState || this.domain.batchLockedByOther());
                                         this.messageDialogBoxService.show(this.domain.batchRecordLockStatusMessage, MESSAGE_DIALOG_BOX.OK);
                                     } else if (this.notificationService) {
                                         this.notificationService.subscribe(createRecordLockSubscriptionTopic("SNB", this.domain.currentSelectedBatch().sfeBatchRecordsPk, this.userData.businessUnit), this);
@@ -3665,14 +3666,16 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                             }
                             this.setCurrentBatchSerialNumbers();
                             this.updateDataSegmentsAccordingToBatchQuantity();
-                            this.recordIsViewOnly.set(this.recordIsViewOnly() || this.domain.currentSelectedBatch().status == 'C' || this.domain.batchLockedByOther());
+                            const previousViewOnlyState = this.recordIsViewOnly();
+                            this.recordIsViewOnly.set(previousViewOnlyState || this.domain.currentSelectedBatch().status == 'C' || this.domain.batchLockedByOther());
                             if (!objectIsEmpty( this.domain.currentSelectedBatch())) {
                                 this.checkBatchRecordLockStatus(this.domain.currentSelectedBatch().sfeBatchRecordsPk).then( data => {
                                     if (!objectIsEmpty(data)) {
                                         if (data.message) {
                                             this.messageDialogBoxService.show(data.message, MESSAGE_DIALOG_BOX.OK);
                                         } else if ( data.isLocked && this.domain.batchLockedByOther()) {
-                                            this.recordIsViewOnly.set(this.recordIsViewOnly() || this.domain.batchLockedByOther());
+                                            const previousViewOnlyStateForBatch = this.recordIsViewOnly();
+                                            this.recordIsViewOnly.set(previousViewOnlyStateForBatch || this.domain.batchLockedByOther());
                                             this.messageDialogBoxService.show(this.domain.batchRecordLockStatusMessage, MESSAGE_DIALOG_BOX.OK);
                                         } else if (this.notificationService) {
                                             this.notificationService.subscribe(createRecordLockSubscriptionTopic("SNB", this.domain.currentSelectedBatch().sfeBatchRecordsPk, this.userData.businessUnit), this);

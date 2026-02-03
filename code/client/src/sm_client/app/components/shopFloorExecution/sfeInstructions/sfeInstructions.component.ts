@@ -2118,7 +2118,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if ( data.isLocked && this.domain.batchLockedByOther()) {
-                    this.recordIsViewOnly.set(this.recordIsViewOnly() || this.domain.batchLockedByOther());
+                    const previousViewOnlyState = this.recordIsViewOnly();
+                    this.recordIsViewOnly.set(previousViewOnlyState || this.domain.batchLockedByOther());
                     this.messageDialogBoxService.show(this.domain.batchRecordLockStatusMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (this.notificationService) {
                     this.notificationService.subscribe(createRecordLockSubscriptionTopic("SNB", this.domain.currentSelectedBatch().sfeBatchRecordsPk, this.userData.businessUnit), this);

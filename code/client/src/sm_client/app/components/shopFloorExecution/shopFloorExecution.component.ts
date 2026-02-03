@@ -3469,7 +3469,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         //TODO sso logic
         if (this.ssoAuth()) {
             //TODO when ssoAuth is done, just add in here
-        } else if (isNullOrEmptyString(this.witnessLoginId) || isNullOrEmptyString(this.witnessPassword)) {
+        } else if (isNullOrEmptyString(this.witnessLoginId()) || isNullOrEmptyString(this.witnessPassword())) {
             this.warningMessage = this.lang().INVALID_LOGIN_PASS;
             this.focusId = 'witnessLoginId';
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -5332,7 +5332,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 && !lowerLevelData.llcustTextLoaded) {
                 this.tcDetailService.getMemoText(upperLevelTextReqDto)
                     .subscribe(data => {
-                        this.lowerLevelComments = data.text;
+                        this.lowerLevelComments.set(data.text);
                         lowerLevelData.llcustText = data.text;
                         lowerLevelData.llcustTextLoaded = true;
                     });
@@ -5793,12 +5793,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.tccData.useTraceBom = 'T';
         this.tccData.usePickList = 'T';
         this.tccData.ulComments = '';
-        this.defaultOperationWarningMessage = this.lang().USE_DEFAULT_OPERATION_CODE_FOR_TC;
+        this.defaultOperationWarningMessage.set(this.lang().USE_DEFAULT_OPERATION_CODE_FOR_TC);
         this.assignViewDataSourcesTc(this.tccTopView, this.tccMiddleView, this.tccBottomView);
         this.getUserPreference().then(() => {
             if (this.domain.enableDefaultOperationCodeForNewTC && this.domain.promptWhenSNAssignTCCreateIsInited) {
                 showModal('#warningMessYesNoUseDefaultOperation');
-                this.defaultOperationWarningMessage = this.lang().USE_DEFAULT_OPERATION_CODE_FOR_TC;
+                this.defaultOperationWarningMessage.set(this.lang().USE_DEFAULT_OPERATION_CODE_FOR_TC);
             } else if (this.domain.enableDefaultOperationCodeForNewTC) {
                 this.useDefaultOpCode(true);
             } else if (!this.domain.enableDefaultOperationCodeForNewTC) {
@@ -6889,7 +6889,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.transactMaterialPartQuantity.set(Number(this.transactMaterialPartQuantity().toFixed(4)));
 
         if (this.currentLowerLevelTransactionType.transactionType === 'N') {
-            lowerRecord.issuedQuantity = this.makeIssuedQuantityNull ? null : issuedQuantity - this.transactMaterialPartQuantity();
+            lowerRecord.issuedQuantity = this.makeIssuedQuantityNull() ? null : issuedQuantity - this.transactMaterialPartQuantity();
             if (lowerRecord.issuedQuantity === 0 || lowerRecord.issuedQuantity === null) {
                 this.handleLotCodeChange(lowerRecord, null);
                 lowerRecord.lotCode = null;
@@ -7570,7 +7570,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                                     let warningMessage = this.lang().THE_REQUIRED_QUANTITY_FOR_THIS_ITEM_IS_RQ_AND_YOU_ARE_TRANSACTING_TQ_WITHOUT_CONT;
                                     warningMessage = warningMessage.replace('%1%', entry.lowerRecord.llQuantity);
                                     warningMessage = warningMessage.replace('%2%', this.getTotalIssuedQuantityForLl(entry.lowerRecord));
-                                    this.overConsumptionWarningDetail = warningMessage;
+                                    this.overConsumptionWarningDetail.set(warningMessage);
                                     this.resumeIssuedQuantity = (success) => {
                                         if (success) {
                                             entry.reached = true;
@@ -7714,7 +7714,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                                 let warningMessage = this.lang().THE_REQUIRED_QUANTITY_FOR_THIS_ITEM_IS_RQ_AND_YOU_ARE_TRANSACTING_TQ_WITHOUT_CONT;
                                 warningMessage = warningMessage.replace('%1%', currentRow.llQuantity);
                                 warningMessage = warningMessage.replace('%2%', this.transactMaterialPartQuantity() + this.getTotalIssuedQuantityForLl(currentRow));
-                                this.overConsumptionWarningDetail = warningMessage;
+                                this.overConsumptionWarningDetail.set(warningMessage);
 
                                 if (this.userData.samlUser != true) {
                                     showModal("#supervisorOverride");
@@ -8109,7 +8109,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
         this.tcGridLoaded.set(false);
         this.isOperationalizedBom.set(false); //Initializing this flag
-        this.recordIsViewOnly.set(this.recordIsViewOnly() || !this.doesUserHaveSkill());
+        const previousViewOnlyState = this.recordIsViewOnly();
+        this.recordIsViewOnly.set(previousViewOnlyState || !this.doesUserHaveSkill());
         this.gridCanEdit.set(!this.recordIsViewOnly());
         this.lowerLevelAttachSettings.isViewOnly = this.recordIsViewOnly();
         this.tcLowerLevelGridContainer = 'tcLowerLevelShopDataGridContainer';
@@ -9476,7 +9477,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         if (this.domain.serializedGroup()) {
                             hideModal('#createGroupBySelectSerialModal');
                         }
-                        this.createdGroupNumber = data.sfeWorkOrderGroupList[0].groupNumber;
+                        this.createdGroupNumber.set(data.sfeWorkOrderGroupList[0].groupNumber);
                         let preventionMsg = this.getVariMessage("GROUP_HAS_BEEN_CREATE_FOR_SELECTED_WORKORDER_STEPS");
                         preventionMsg = preventionMsg.replace('%1%', this.createdGroupNumber);
                         this.messageDialogBoxService.show(preventionMsg, MESSAGE_DIALOG_BOX.OK).then(response => {
@@ -11894,8 +11895,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     toggleShowCurrentOperationActionItems(): void {
-        this.showCurrentOperationActionItemsToggle.set(!this.showCurrentOperationActionItemsToggle);
-        window.localStorage.setItem('showCurrentOperationActionItemsToggle', this.showCurrentOperationActionItemsToggle ? "T" : "F");
+        this.showCurrentOperationActionItemsToggle.set(!this.showCurrentOperationActionItemsToggle());
+        window.localStorage.setItem('showCurrentOperationActionItemsToggle', this.showCurrentOperationActionItemsToggle() ? "T" : "F");
         this.filterActionItemRecords();
     }
 
@@ -12070,8 +12071,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             "revisedBy":        "",
             "dateRevised":      ""
         };
-        this.actionItemText = null;
-        this.resolutionText = null;
+        this.actionItemText.set(null);
+        this.resolutionText.set(null);
         this.stepAndSubStep.set(this.selectedActionItem.stepOrder.toString() + " / " + this.selectedActionItem.stepOrderSub.toString());
         this.actionItemEdited();
         this.initActionItemAttachmentBars();
@@ -12095,7 +12096,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     saveActionItem(): void {
-        if (isNullOrEmptyString(this.actionItemText)) {
+        if (isNullOrEmptyString(this.actionItemText())) {
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_ACTION_ITEM"), MESSAGE_DIALOG_BOX.OK);
         } else if (isNullOrEmptyString(this.selectedActionItem.category)) {
             this.messageDialogBoxService.show(this.getVariMessage("ENTER_CATEGORY_CODE"), MESSAGE_DIALOG_BOX.OK);
@@ -12136,7 +12137,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     markActionItemResolved(): void {
-        if (isNullOrEmptyString(this.resolutionText)) {
+        if (isNullOrEmptyString(this.resolutionText())) {
             this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ENTER_RESOLUTION"), MESSAGE_DIALOG_BOX.OK);
         } else {
             // Bug 2505224 Issue #3: Explicitly preserve attachment group IDs
