@@ -2987,12 +2987,8 @@ constructor(
         if (validationPromises.length > 0) {
             Promise.all(validationPromises).then(() => {
                 if (invalidPartNumbers.length > 0) {
-                    // Build warning message listing all invalid part numbers
-                    let warningMessage = "The following Part Number(s) do not exist in the Customer Master Part Number Relationship for the selected customer:\n\n";
-                    invalidPartNumbers.forEach(item => {
-                        warningMessage += `• ${item.letter}: ${item.partNumber}\n`;
-                    });
-                    warningMessage += "\nThese Part Numbers and the Customer information will be cleared. Please review and re-enter valid data.";
+                    // Show simple warning message as per requirement
+                    let warningMessage = this.getVariMessage("PART_NUMBER_CUSTOMER_RELATION_INVALID");
 
                     // Show popup warning
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -3030,7 +3026,7 @@ constructor(
                         // Use setTimeout to ensure UI updates on next tick
                         setTimeout(() => {
                             // Notify other components (especially CH Product Complaint) to refresh their views
-                            this.domain.dispatchEvent("RECORD_REFRESHED");
+                            this.domain.dispatchEvent("CUSTOMER_PART_VALIDATION_FAILED");
 
                             // Resolve with false to block save
                             mainResolve(false);
