@@ -4,10 +4,10 @@
     <div role="tabpanel" class="tab-pane active white-bk" >
         <div class="row margin-btn-rows">
             <div class="col-xs-12">
-                <tip-grid 
+                <tip-grid
                     [gridContainer]="riSpecificCriteriaUsageGridContainer"
                     [gridConfig]="riSpecificCriteriaUsageListGridConfig"
-                    [results]="riSpecificCriteriaUsage"
+                    [results]="riSpecificCriteriaUsage()"
                     [stateGenericName]="riSpecificCriteriaUsageGenericName"
                     [gridHelper]="riSpecificCriteriaUsageGridHelper"
                     [lang]="lang()">
