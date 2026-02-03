@@ -308,6 +308,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
     showWarningMessageOk(message: string): void {
         this.messageDialogBoxService.show(this.getVariMessage(message), MESSAGE_DIALOG_BOX.OK).then(() =>{
             this.warningClickOk(this.getVariMessage(message));
+            this.focusElementById("barCodeInput");
         });
     }
 
@@ -718,8 +719,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         return new Promise<void>((resolve) => {
             if (selectedWorkOrderData && selectedWorkOrderData.workOrder && selectedWorkOrderData.auditTrailRevision) {
                 let params = this.getWoOpStepListParams(selectedWorkOrderData);
-                this.domain.opListResPromise = firstValueFrom(this.shopFloorExecutionService.getOperationsList(params)).then(data => {
-                    this.performOpStepListUpdate(data, selectedWorkOrderData, fromNotification, reselect, afterCompletion, resolve);
+                this.domain.opListResPromise = firstValueFrom(this.shopFloorExecutionService.getOperationsList(params)).then(async data => {
+                    await this.performOpStepListUpdate(data, selectedWorkOrderData, fromNotification, reselect, afterCompletion, resolve);
                 });
             } else {
                 this.setOriginalOperationGridData();
@@ -744,7 +745,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         };
     }
 
-    setLowestWoOpSelected(operationsList: ShopFloorWorkOrderStep[]): void {
+    async setLowestWoOpSelected(operationsList: ShopFloorWorkOrderStep[]): Promise<void> {
         if (operationsList && operationsList.length > 0) {
             let rowToBeSelected = {};
             for (let i = 0; i < operationsList.length; i++) {
@@ -758,14 +759,14 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 rowToBeSelected = operationsList[operationsList.length - 1];
             }
             this.setSfeOperationQuickGridData(this.domain.originalOperationGridData);
-            this.setCurrentOperation(rowToBeSelected);
+            await this.setCurrentOperation(rowToBeSelected);
         } else if (this.tipSharedService.stateInfoService.getCurrentState().includes('/app/shopfloorexecution/sfetraceableconfiguration')) {
             this.navigate(['/app/shopfloorexecution/sfelist'], {});
         }
     }
 
-    performOpStepListUpdate(data: WorkOrderOperationsListResponseDTO, selectedWorkOrderData: ShopFloorWorkOrderItem,
-            fromNotification: boolean,  reselect: boolean, afterCompletion: boolean = false, resolve?: ()=>void): void {
+    async performOpStepListUpdate(data: WorkOrderOperationsListResponseDTO, selectedWorkOrderData: ShopFloorWorkOrderItem,
+            fromNotification: boolean,  reselect: boolean, afterCompletion: boolean = false, resolve?: ()=>void): Promise<void> {
         let selectedOperationStepsn = ( this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.currentOperationInfo.woOperationStepRecord.stepSn ) ? this.domain.currentOperationInfo.woOperationStepRecord.stepSn : null;
         if (!selectedOperationStepsn && selectedWorkOrderData) {
             selectedOperationStepsn = selectedWorkOrderData.stepSn;
@@ -786,9 +787,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             if (reselect) {
                 let alreadySelectedOperation = this.domain.originalOperationGridData.find(x => (x.stepSn == selectedOperationStepsn && x.operationStatus != 'C'));
                 if (alreadySelectedOperation) {
-                    this.setCurrentOperation(alreadySelectedOperation);
+                    await this.setCurrentOperation(alreadySelectedOperation);
                 } else {
-                    this.setLowestWoOpSelected(this.domain.originalOperationGridData);
+                    await this.setLowestWoOpSelected(this.domain.originalOperationGridData);
                 }
             }
             if (reselect) {
@@ -1066,7 +1067,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         this.domain.sfeViewOnly = true;
                         this.domain.disableWOButtons = true;
                     }
-                });
+                }).finally(()=>{
+                    this.focusElementById("barCodeInput");
+                })
+                ;
             }
         }
     }
@@ -6012,7 +6016,6 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
         let dataGrid = this.domain.sfeOperationQuickDataGrid.getGridInstance();
         dataGrid.selectRows([this.domain.currentOperationInfo.woOperationStepRecord.stepSn], false);
-        this.doFocus("#barCodeInput");
 
         if (this.domain.fromSfeInstruction) {
             this.dispatchOperationChangedEventIfNeeded();
@@ -6032,6 +6035,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                    this.navigate(['/app/shopfloorexecution/sfeinstructions'], {});
                 }
             }
+            this.focusElementById("barCodeInput", 0);
             return hasSkill;
         });
     }
@@ -6525,7 +6529,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 } else {
                     if (openShopDataModal) {
                         showModal("#assetUsageModal");
-                        this.doFocus("#barCodeInputAssetUsageModal");
+                        this.focusElementById("barCodeInputAssetUsageModal");
                     }
                     if (data.sfeToolUsage) {
                         this.shopToolsGridData = data.sfeToolUsage;
@@ -6558,7 +6562,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 } else {
                     if (openShopDataModal) {
                         showModal("#assetUsageModal");
-                        this.doFocus("#barCodeInputAssetUsageModal");
+                        this.focusElementById("barCodeInputAssetUsageModal");
                     }
                     if (data.sfeToolUsage) {
                         this.shopToolsGridData = data.sfeToolUsage;
