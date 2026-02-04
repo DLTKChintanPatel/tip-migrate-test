@@ -187,7 +187,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
 
     @ViewChild('letterDataGrid') letterDataGrid: GridComponent;
     @ViewChild('ncTypeListGrid') ncTypeListGrid: GridComponent;
-    
+
     router: Router;
     navigationService: NavigationService;
 
@@ -667,9 +667,10 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             setTimeout(() => {
                 this.navigationService.navigate(['/app/nonconformance/ncidentification'], {
                     "ncType": ncType,
-                    "isCreateFromOtherMod": true,
-                    "fromModule": 'RI',
-                    "stateToReturn": this.stateInfoService.getCurrentState()
+                    "ncDataInfo": ncDataInfo,
+                    "stateToReturn": this.stateInfoService.getCurrentState(),
+                    "fromModule": "RI",
+                    "isCreateFromOtherMod": true
                 });
             }, 0);
         } else if (this.parentModule == 'GT' && this.screenName == "GT_REPAIR") {
@@ -677,9 +678,10 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             setTimeout(() => {
                 this.navigationService.navigate(['/app/nonconformance/ncidentification'], {
                     "ncType": ncType,
-                    "isCreateFromOtherMod": true,
-                    "fromModule": 'GT_REPAIR',
-                    "stateToReturn": this.stateInfoService.getCurrentState()
+                    "ncDataInfo": ncDataInfo,
+                    "stateToReturn": this.stateInfoService.getCurrentState(),
+                    "fromModule": "GT_REPAIR",
+                    "isCreateFromOtherMod": true
                 });
             }, 0);
         } else if (this.parentModule == 'GT' && this.screenName == "GT_PROCESS") {
@@ -687,9 +689,10 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             setTimeout(() => {
                 this.navigationService.navigate(['/app/nonconformance/ncidentification'], {
                     "ncType": ncType,
-                    "isCreateFromOtherMod": true,
-                    "fromModule": 'GT_PROCESS',
-                    "stateToReturn": this.stateInfoService.getCurrentState()
+                    "ncDataInfo": ncDataInfo,
+                    "stateToReturn": this.stateInfoService.getCurrentState(),
+                    "fromModule": "GT_PROCESS",
+                    "isCreateFromOtherMod": true
                 });
             }, 0);
         } else if (this.parentModule == 'DM') {
@@ -697,9 +700,10 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             setTimeout(() => {
                 this.navigationService.navigate(['/app/nonconformance/ncidentification'], {
                     "ncType": ncType,
-                    "isCreateFromOtherMod": true,
-                    "fromModule": 'DM',
-                    "stateToReturn": this.stateInfoService.getCurrentState()
+                    "ncDataInfo": ncDataInfo,
+                    "stateToReturn": this.stateInfoService.getCurrentState(),
+                    "fromModule": "DM",
+                    "isCreateFromOtherMod": true
                 });
             }, 0);
         } else if (this.parentModule == 'SN' && this.screenName == "TRACEABLE_ELEMENT_TRANSACTIONS") {
@@ -707,17 +711,19 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
             setTimeout(() => {
                 this.navigationService.navigate(['/app/nonconformance/ncidentification'], {
                     "ncType": ncType,
-                    "isCreateFromOtherMod": true,
-                    "fromModule": 'SN',
-                    "stateToReturn": this.stateInfoService.getCurrentState()
+                    "ncDataInfo": ncDataInfo,
+                    "stateToReturn": this.stateInfoService.getCurrentState(),
+                    "fromModule": "SN",
+                    "isCreateFromOtherMod": true
                 });
             }, 0);
         } else  if (this.parentModule == 'CH') {
             this.navigationService.navigate(['/app/nonconformance/ncidentification'], {
                 "ncType": ncType,
-                "isCreateFromOtherMod": true,
-                "fromModule": 'CH',
-                "stateToReturn": this.stateInfoService.getCurrentState()
+                "ncDataInfo": ncDataInfo,
+                "stateToReturn": this.stateInfoService.getCurrentState(),
+                "fromModule": "CH",
+                "isCreateFromOtherMod": true
             });
         } else {
             //TODO - Need to handle other module similar to RI

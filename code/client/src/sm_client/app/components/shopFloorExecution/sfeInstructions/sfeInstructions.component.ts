@@ -273,6 +273,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                     this.getSavedElementsInstData();
                     this.loadSnTransHist(null).then( () => {
                         this.dataCaptureIndex = this.domain.snTransHistSnList.length - 1;
+                        this.focusElementById("barCodeInput", 0);
                     });
                 } );
             this.setInstructionHeader();
