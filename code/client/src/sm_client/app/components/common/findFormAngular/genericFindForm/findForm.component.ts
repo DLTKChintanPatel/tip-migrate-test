@@ -1,5 +1,5 @@
 import $log from 'hlog';
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, ViewChild, OnDestroy, input, signal } from "@angular/core";
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, ViewChild, OnDestroy, input} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { showTabContent, hideTabContent, addClassToElement, removeClassFromElement } from '../../../../utils/htmlComponentUtils';
@@ -90,12 +90,9 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 			});
 		}
         $(this.findFormElement.nativeElement).on('show.bs.modal', function () {
-            console.log('🔧 FindFormComponent: ngAfterViewInit show.bs.modal handler - setting max-height');
-            const modalBody = $(this).find('.modal-body');
-            modalBody.css({
-                'max-height': '100%'
-            });
-            console.log('🔧 FindFormComponent: Modal-body max-height set to:', modalBody.css('max-height'));
+			$(this).find('.modal-body').css({
+				'max-height': '100%'
+			})
         });
 	}
 
@@ -123,7 +120,7 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 		this.needCleanUp = needCleanUp;
 		if(this.gridOnlyFindForm) this.populateGridOnlyFindForm();
 		else this.navigateToQueryTab();
-		($(this.findFormElement.nativeElement)  as any).modal('show');
+		($(this.findFormElement.nativeElement) as any).modal('show');
 	}
 
 	showFindForm(gridInstance: GridComponent, rowSelectionKey: string, additionalGridInstance?: GridComponent) {

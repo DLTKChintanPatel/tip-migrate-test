@@ -4,8 +4,7 @@ import { NgModule } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { QueryBuilderComponent } from "./query-builder.component";
 import { NgMultiSelectDropDownModule } from "ng-multiselect-dropdown";
-// MIGRATION: TipQaUiModule removed - QueryBuilderComponent (standalone) now imports TipQaUiSignalComponent directly
-// import { TipQaUiModule } from "../tip-qa-ui/tip-qa-ui.module";
+import { TipQaUiModule } from "../tip-qa-ui/tip-qa-ui.module";
 import { DxCheckBoxModule } from "devextreme-angular/ui/check-box";
 import { BinLocationFindFormModule } from "src/sm_client/app/components/common/findFormAngular/binLocationFindForm/binLocationFindForm.module";
 import { CaCodeFindFormModule } from "src/sm_client/app/components/common/findFormAngular/caCodeFindForm/caCodeFindForm.module";
@@ -50,6 +49,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         CommonModule,
         NgMultiSelectDropDownModule,
         DxCheckBoxModule,
+        TipQaUiModule,
         TipAttributeDirectivesModule,
         //Find form module imports - start
         BinLocationFindFormModule,
