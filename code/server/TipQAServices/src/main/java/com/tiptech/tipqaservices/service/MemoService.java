@@ -178,6 +178,7 @@ public class MemoService {
                     rtfParser.read(inForText, document, 0);
                     text = document.getText(0, document.getLength());
                     String rtfText = IOUtils.toString(inForHtml, "UTF-8");
+                    rtfText = preProcessRTFText(rtfText);
                     // create a converter instance
                     ScroogeXHTML scrooge = new ScroogeXHTML();
 //                 configure conversion options
@@ -252,9 +253,12 @@ public class MemoService {
     }
 
     public static String preProcessRTFText(String rtfText) {
-        rtfText = rtfText.replaceAll("\\\\viewkind[0-9]", "");
-        rtfText = rtfText.replaceAll("\\\\pard\\b", "");
-        rtfText = rtfText.replaceAll("\\\\par(?!\\s*\\\\trowd)", "\\\\line ");
+        // Remove viewkind directives (handle multiple digits and optional  parameter)
+        rtfText = rtfText.replaceAll("\\\\viewkind[0-9]+", "");
+        rtfText = rtfText.replaceAll("\\\\uc[0-9]+", "");
+
+        rtfText = rtfText.replaceAll("\\{\\\\pntext[^}]*\\}", "");
+
         return rtfText;
     }
     
