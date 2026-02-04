@@ -442,7 +442,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     }
 
     getData () {
-        if ( this.domain.ipSelectRow().ipRecordPk && !this.domain.getIsStateFromIpUIConfig() ) {
+        if ( this.domain.ipSelectRow()?.ipRecordPk && !this.domain.getIsStateFromIpUIConfig() ) {
             this.previousCriteria = {};
             this.getInspectionData().then( data => {
                 this.inspectionData.set(this.domain.inspectDetails());
@@ -3275,10 +3275,10 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 let params = {
                     "deviceId":      this.currentCritCodeDeviceId,
                     "testName":      rows[0].machineDataTestName,
-                    "orderNumber":   this.domain.ipSelectRow().workOrder,
-                    "operationCode": this.domain.ipSelectRow().operationCode,
-                    "stepOrder":     this.domain.ipSelectRow().stepOrder,
-                    "stepOrderSub":  this.domain.ipSelectRow().stepOrderSub,
+                    "orderNumber":   this.domain.ipSelectRow()?.workOrder,
+                    "operationCode": this.domain.ipSelectRow()?.operationCode,
+                    "stepOrder":     this.domain.ipSelectRow()?.stepOrder,
+                    "stepOrderSub":  this.domain.ipSelectRow()?.stepOrderSub,
                     "serialNumber":  rows[0].serialNumber
                 };
                 let index;
@@ -3613,28 +3613,28 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             attachmentGrp: this.insertCriteriaObj().attachmentGrp,
             additionalDmWhereUsedData: getAdditionalDmWhereUsedData(
                 null,
-                this.domain.ipSelectRow().partNumber,
-                this.domain.selectedCriteria().critCode,
+                this.domain.ipSelectRow()?.partNumber,
+                this.domain.selectedCriteria()?.critCode,
                 "Inserted Criteria Instructions",
-                this.domain.ipSelectRow().ipsn
+                this.domain.ipSelectRow()?.ipsn
             )
         }));
         this.resultsCommentsAttachSettings.update(() => ({
             ...resultsSettings,
             prevAttachGrp: resultsSettings.attachmentGrp,
             dmWhereUsedDTOList: [],
-            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ipSelectRow().partNumber,
-                this.domain.selectedCriteria().critCode, "DM Template Toolbar", this.domain.ipSelectRow().ipsn)
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ipSelectRow()?.partNumber,
+                this.domain.selectedCriteria()?.critCode, "DM Template Toolbar", this.domain.ipSelectRow()?.ipsn)
         }));
 
         for (let savedRow of this.domain.ipInspectInspectionGridData()) {
             let prevRow = this.ipInspectInspectionGridDataCopy?.find(row => row.ipNumResultPk == savedRow.ipNumResultPk);
             let tmpDmWhereUsedDTO = {
-                moduleType:     this.resultsCommentsAttachment().settings().moduleType,
-                businessUnit:   this.resultsCommentsAttachment().settings().businessUnit,
-                partAssetNum:   this.domain.ipSelectRow().partNumber,
+                moduleType:     this.resultsCommentsAttachment()?.settings()?.moduleType,
+                businessUnit:   this.resultsCommentsAttachment()?.settings()?.businessUnit,
+                partAssetNum:   this.domain.ipSelectRow()?.partNumber,
                 critTaskSerial: savedRow.critCode,
-                seqSuppNum:     this.domain.ipSelectRow().ipsn.toString(),
+                seqSuppNum:     this.domain.ipSelectRow()?.ipsn?.toString(),
                 attachBarName:  "Result Remarks",
             }
             if (!prevRow || savedRow.resultAttachmentGrp != prevRow.resultAttachmentGrp) {

@@ -1824,7 +1824,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 this.handleValidationErrors( data.message, true, true );
             } else if ( data ) {
                 if(this.domain.origDetails?.ipRec?.partNumber !== data.ipRec.partNumber) {
-                    this.applyDmWhereUsedChanges(this.userData.businessUnit, "IP", this.domain.ipSelectRow().ipsn, this.domain.ipSelectRow().ipsn, data.ipRec.partNumber);
+                    this.applyDmWhereUsedChanges(this.userData.businessUnit, "IP", this.domain.ipSelectRow()?.ipsn, this.domain.ipSelectRow()?.ipsn, data.ipRec.partNumber);
                 }
 
                 const ipRecCopy = getShallowCopiedPropertiesWithRefIntact(this.domain.inspectDetails()?.ipRec, data.ipRec);
