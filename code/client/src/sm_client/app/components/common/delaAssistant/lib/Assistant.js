@@ -148,11 +148,150 @@ export class Assistant extends HTMLElement {
     this.disclaimerLink = document.createElement("span");
     this.disclaimerLink.setAttribute("id", "disclaimerLink");
     this.disclaimerLink.setAttribute("localization-key", "disclaimer-link");
-    this.disclaimerLink.innerHTML = "<span></span> Disclaimer";
+    this.disclaimerLink.innerText = "Disclaimer";
     this.disclaimerLink.addEventListener("click", () =>
       this.selectTab("disclaimer"),
     );
     this.header.append(this.disclaimerLink);
+
+    // Info button next to disclaimer
+    this.infoButton = document.createElement("button");
+    this.infoButton.setAttribute("id", "infoButton");
+    this.infoButton.setAttribute("class", "info-btn");
+    this.infoButton.innerHTML = '<span class="info-icon">i</span>';
+    this.infoButton.title = "How to get the best results from Ask Dela";
+    this.infoButton.addEventListener("click", (e) => {
+      e.stopPropagation();
+      this.showInfoDialog();
+    });
+    this.header.append(this.infoButton);
+
+    // Info Dialog
+    this.infoDialog = document.createElement("div");
+    this.infoDialog.setAttribute("id", "infoDialog");
+    this.infoDialog.setAttribute("class", "info-dialog");
+    this.infoDialog.style.display = "none";
+
+    const infoDialogBox = document.createElement("div");
+    infoDialogBox.setAttribute("class", "info-dialog-box");
+
+    const infoDialogHeader = document.createElement("div");
+    infoDialogHeader.setAttribute("class", "info-dialog-header");
+    infoDialogHeader.innerHTML = '<span>Ask Dela – Instructions</span><button class="info-dialog-close-btn">&times;</button>';
+    infoDialogBox.append(infoDialogHeader);
+
+    const infoDialogContent = document.createElement("div");
+    infoDialogContent.setAttribute("class", "info-dialog-content");
+    infoDialogContent.innerHTML = `
+      <h3>How to get the best results from Ask Dela</h3>
+
+      <div class="info-section">
+        <p><strong>Be specific with questions.</strong> Ask Dela performs best when asked specific, well‑defined questions related to published content. Open‑ended or vague questions may result in less accurate or incomplete answers.</p>
+      </div>
+
+      <div class="info-section">
+        <p><strong>Provide relevant context.</strong> Sharing a problem scenario, your role in the team, or other relevant context can give Ask Dela the proper context. This will help it retrieve the most relevant information. Ask Dela does not have access to unpublished content; the chat history or conversation history does not improve accuracy unless you provide the context again in the current session.</p>
+      </div>
+
+      <div class="info-section">
+        <p><strong>Use the proper terminology.</strong> Ask Dela is trained on Deltek‑specific terminology and structures. When asking for help, familiarize yourself with the terminology used in Deltek Vantagepoint and use the appropriate naming conventions.</p>
+      </div>
+
+      <div class="info-section">
+        <p><strong>Confirm results for critical decisions.</strong> You may occasionally misinterpret the output, or Ask Dela may misunderstand your request. Always validate answers for critical decisions.</p>
+      </div>
+
+      <div class="info-section">
+        <p><strong>Technical limitations.</strong> Ask Dela may not be able to handle complex calculations, aggregations, or queries involving large amounts of data.</p>
+      </div>
+
+      <div class="info-section">
+        <p><strong>Check data access and security.</strong> Confirm your security settings. If you are not getting your expected results, first understand what data your role or security settings allow you to access.</p>
+      </div>
+
+      <div class="info-section">
+        <p>General knowledge questions that fall outside the scope—such as "how‑to inquiries" or general knowledge—may result in less helpful answers.</p>
+      </div>
+
+      <div class="info-section">
+        <p><strong>Report issues.</strong> If you encounter persistent issues or inaccuracies, report them to Deltek Support Services so Ask Dela can be improved or reconfigured as needed.</p>
+      </div>
+
+      <h3 style="margin-top: 20px;">Ask Dela has the ability to do the following:</h3>
+
+      <div class="info-section">
+        <p><strong>Projects</strong> – All standard fields and grids (firms, Team Members, Activities, Competition, Description, Awards, Project Code, Phases, Milestones)</p>
+      </div>
+
+      <div class="info-section">
+        <p><strong>Project Management</strong> – Including grids (Constraints, Project Plan, Proposal Plan, WBS, etc.)</p>
+      </div>
+
+      <div class="info-section">
+        <p><strong>Employees</strong> – All standard fields and grids</p>
+      </div>
+    `;
+    infoDialogBox.append(infoDialogContent);
+
+    this.infoDialog.append(infoDialogBox);
+    this.container.append(this.infoDialog);
+
+    // Event listeners for info dialog
+    infoDialogHeader.querySelector('.info-dialog-close-btn').addEventListener("click", () => this.hideInfoDialog());
+    this.infoDialog.addEventListener("click", (e) => {
+      if (e.target === this.infoDialog) {
+        this.hideInfoDialog();
+      }
+    });
+
+    // Clear Chat button
+    this.clearChatButton = document.createElement("button");
+    this.clearChatButton.setAttribute("id", "clearChatButton");
+    this.clearChatButton.setAttribute("class", "clear-chat-btn");
+    this.clearChatButton.innerHTML = '<span style="font-size: 16px;">🗑</span>';
+    this.clearChatButton.title = "Clear Chat";
+    this.clearChatButton.addEventListener("click", () => this.showClearChatDialog());
+    this.header.append(this.clearChatButton);
+
+    // Clear Chat Confirmation Dialog
+    this.clearChatDialog = document.createElement("div");
+    this.clearChatDialog.setAttribute("id", "clearChatDialog");
+    this.clearChatDialog.setAttribute("class", "clear-chat-dialog");
+    this.clearChatDialog.style.display = "none";
+
+    const dialogBox = document.createElement("div");
+    dialogBox.setAttribute("class", "dialog-box");
+
+    const dialogHeader = document.createElement("div");
+    dialogHeader.setAttribute("class", "dialog-header");
+    dialogHeader.innerHTML = '<span>New Chat?</span><button class="dialog-close-btn">&times;</button>';
+    dialogBox.append(dialogHeader);
+
+    const dialogContent = document.createElement("div");
+    dialogContent.setAttribute("class", "dialog-content");
+    dialogContent.innerText = "Are you sure you want to permanently clear the dialogue?";
+    dialogBox.append(dialogContent);
+
+    const dialogActions = document.createElement("div");
+    dialogActions.setAttribute("class", "dialog-actions");
+    dialogActions.innerHTML = '<button class="dialog-yes-btn">Yes</button><button class="dialog-cancel-btn">Cancel</button>';
+    dialogBox.append(dialogActions);
+
+    this.clearChatDialog.append(dialogBox);
+    this.container.append(this.clearChatDialog);
+
+    // Event listeners for dialog
+    dialogHeader.querySelector('.dialog-close-btn').addEventListener("click", () => this.hideClearChatDialog());
+    dialogActions.querySelector('.dialog-yes-btn').addEventListener("click", () => {
+      this.clearChat();
+      this.hideClearChatDialog();
+    });
+    dialogActions.querySelector('.dialog-cancel-btn').addEventListener("click", () => this.hideClearChatDialog());
+    this.clearChatDialog.addEventListener("click", (e) => {
+      if (e.target === this.clearChatDialog) {
+        this.hideClearChatDialog();
+      }
+    });
 
     this.disclaimerTab = document.createElement("div");
     this.disclaimerTab.setAttribute("id", "disclaimerTab");
@@ -181,6 +320,10 @@ export class Assistant extends HTMLElement {
 
     this.conversation = document.createElement("deltek-assistant-conversation");
     this.conversation.addEventListener("feedback", this.onfeedback.bind(this));
+    this.conversation.addEventListener("suggested-click", (event) => {
+      // Send the suggested question as a message
+      this.onsenda2a({ message: event.detail.question });
+    });
     this.conversationTab.append(this.conversation);
 
     this.prompt = document.createElement("deltek-assistant-prompt");
@@ -917,6 +1060,36 @@ export class Assistant extends HTMLElement {
         }),
       }),
     );
+  }
+
+  clearChat() {
+    this.conversation.clear();
+    // TODO: Call API endpoint when backend is ready
+    // Example: fetch('/api/clear-chat', { method: 'POST' });
+  }
+
+  showClearChatDialog() {
+    if (this.clearChatDialog) {
+      this.clearChatDialog.style.display = "flex";
+    }
+  }
+
+  hideClearChatDialog() {
+    if (this.clearChatDialog) {
+      this.clearChatDialog.style.display = "none";
+    }
+  }
+
+  showInfoDialog() {
+    if (this.infoDialog) {
+      this.infoDialog.style.display = "flex";
+    }
+  }
+
+  hideInfoDialog() {
+    if (this.infoDialog) {
+      this.infoDialog.style.display = "none";
+    }
   }
 }
 
