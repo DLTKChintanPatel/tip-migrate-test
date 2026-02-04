@@ -155,7 +155,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     }
 
     defaultUiFields() {
-        let showTraceCodes = this.tcdomain.showTraceCodes;
+        let showTraceCodes = this.tcdomain.showTraceCodes();
 
         this.upperLevelFilterElements.set([
             {
@@ -494,7 +494,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
 
     getLowerLevelGridConfig ( lang ) {
         let gridConfig = GridComponent.getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.tcMassDataEntryService.getLowerLevelGridColumns( lang, this.userCanEditLower, this.tcdomain );
+        gridConfig.columns = this.tcMassDataEntryService.getLowerLevelGridColumns( lang, this.userCanEditLower(), this.tcdomain );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode":          'cell',
@@ -714,7 +714,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     }
 
     allowChangeNontraceFields () {
-        return ( ( this.tcdomain.snPwadmin.allowChangeNontraceFields == 'T' ) && this.userCanEditLower );
+        return ( ( this.tcdomain.snPwadmin.allowChangeNontraceFields == 'T' ) && this.userCanEditLower() );
     }
 
     getSelectedRow () {

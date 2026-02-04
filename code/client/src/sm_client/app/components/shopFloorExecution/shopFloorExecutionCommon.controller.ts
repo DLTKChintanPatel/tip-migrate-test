@@ -7559,7 +7559,13 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.domain.selectedWorkOrderData = {};
         this.domain.clearRevisionChangeWarningData();
         this.domain.parentScope.QEValue.set(this.getQEValueForQuery(fromDashboard, dashboardParams));
-        this.domain.current.showRouteOperations = fromDashboard ? true : this.domain.current.showRouteOperations;
+        // Update showRouteOperations via signal to maintain reactivity
+        if (fromDashboard) {
+            this.domain.updateCurrentInfo(info => {
+                info.showRouteOperations = true;
+                return info;
+            });
+        }
         //clearing originalOperationGridData list to fix a bug.
         //operations list would not clear when selecting a query with no operations
         this.setOriginalOperationGridData();
