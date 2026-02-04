@@ -153,9 +153,17 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             for (const intervalTimer of this.domain.current.intervals) {
                 intervalTimer?.unsubscribe();
             }
-            this.domain.current.intervals = [];
+            // Update intervals array via signal to maintain reactivity
+            this.domain.updateCurrentInfo(info => {
+                info.intervals = [];
+                return info;
+            });
         } else if (this.domain.current) {
-            this.domain.current.intervals = [];
+            // Initialize intervals array via signal
+            this.domain.updateCurrentInfo(info => {
+                info.intervals = [];
+                return info;
+            });
         }
     }
 
@@ -344,16 +352,20 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
 
     showRouteOperationCheckBoxOnValueChangedFunction(data: any): void {
-        this.domain.current.showRouteOperations = data.value;
+        // Update showRouteOperations via signal to maintain reactivity
+        this.domain.updateCurrentInfo(info => {
+            info.showRouteOperations = data.value;
+            if (info.lastQuery) {
+                info.lastQuery.showRouteOperations = data.value;
+            }
+            return info;
+        });
         if (data.value) {
             this.domain.setQueryType("SFE_WO_ROUTE");
             this.domain.infoWORoute.update(info => ({ ...info, gridConfig: this.listGetGridConfig("SFE_WO_ROUTE") }));
         } else {
             this.domain.setQueryType("SFE_WO");
             this.domain.infoWO.update(info => ({ ...info, gridConfig: this.listGetGridConfig("SFE_WO") }));
-        }
-        if (this.domain.current.lastQuery) {
-            this.domain.current.lastQuery.showRouteOperations = data.value;
         }
         this.saveSessionVars();
         this.refreshData();
@@ -458,7 +470,11 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             this.setOriginalOperationGridData();
             super.subMenuDisableAll();
             if (params.showRouteOperations) {
-                this.domain.current.showRouteOperations = true;
+                // Update showRouteOperations via signal to maintain reactivity
+                this.domain.updateCurrentInfo(info => {
+                    info.showRouteOperations = true;
+                    return info;
+                });
             }
 
             const dataGrid = this.getDataGridBasedOnQueryType(queryType);
@@ -478,9 +494,13 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
             } else if (!params.exportingData) {
-                this.domain.current.gridData = gridData;
-                this.domain.current.woBatches = data.workOrderBatchs;
-                this.domain.current.sfeMaterialAllocationList = data.sfeMaterialAllocationList || [];
+                // Update all properties via signal to maintain reactivity
+                this.domain.updateCurrentInfo(info => {
+                    info.gridData = gridData;
+                    info.woBatches = data.workOrderBatchs;
+                    info.sfeMaterialAllocationList = data.sfeMaterialAllocationList || [];
+                    return info;
+                });
                 this.populateWoToBatchData();
                 this.customDataFields = data.customDataFields;
             }
@@ -522,14 +542,21 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
         //Start incrementing elapsed time every minute
         for (const element of this.domain.current.gridData) {
-            if (element.customDataSegments?.elapsedTime 
-                && element.customDataSegments.startTime?.elementValue 
+            if (element.customDataSegments?.elapsedTime
+                && element.customDataSegments.startTime?.elementValue
                 && !element.customDataSegments.endTime?.elementValue) {
                 let intervalSource = interval(60000);
                 element.customDataSegments.elapsedTime.timer = intervalSource.subscribe(() => {
                     element.customDataSegments.elapsedTime.elementValue++;
                 });
-                this.domain.current.intervals.push(element.customDataSegments.elapsedTime.timer);
+                // Update intervals array via signal to maintain reactivity
+                this.domain.updateCurrentInfo(info => {
+                    if (!info.intervals) {
+                        info.intervals = [];
+                    }
+                    info.intervals.push(element.customDataSegments.elapsedTime.timer);
+                    return info;
+                });
             }
         }
 
@@ -594,7 +621,14 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                             selectedRow.customDataSegments.elapsedTime.timer = intervalSource.subscribe(() =>  {
                                 selectedRow.customDataSegments.elapsedTime.elementValue++;
                             });
-                            this.domain.current.intervals.push(selectedRow.customDataSegments.elapsedTime.timer);
+                            // Update intervals array via signal to maintain reactivity
+                            this.domain.updateCurrentInfo(info => {
+                                if (!info.intervals) {
+                                    info.intervals = [];
+                                }
+                                info.intervals.push(selectedRow.customDataSegments.elapsedTime.timer);
+                                return info;
+                            });
                             this.startOperationIfNotStarted(selectedRow).then(response => {
                                 selectedRow.operationStatus = 'S';
                             });
@@ -696,11 +730,19 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     
     executeFromQueryBuilder(params: QueryBuilderQueryType) {
         if (params.showRouteOperations || params.showGroupOp == 'T') {
-            this.domain.current.showRouteOperations = true;
+            // Update showRouteOperations via signal to maintain reactivity
+            this.domain.updateCurrentInfo(info => {
+                info.showRouteOperations = true;
+                return info;
+            });
             this.domain.setQueryType("SFE_WO_ROUTE");
             this.domain.infoWORoute.update(info => ({ ...info, gridConfig: this.listGetGridConfig("SFE_WO_ROUTE") }));
         } else {
-            this.domain.current.showRouteOperations = false;
+            // Update showRouteOperations via signal to maintain reactivity
+            this.domain.updateCurrentInfo(info => {
+                info.showRouteOperations = false;
+                return info;
+            });
             if (params.queryType == "SFE_WO") {
                 this.domain.setQueryType("SFE_WO");
                 this.domain.infoWO.update(info => ({ ...info, gridConfig: this.listGetGridConfig("SFE_WO") }));

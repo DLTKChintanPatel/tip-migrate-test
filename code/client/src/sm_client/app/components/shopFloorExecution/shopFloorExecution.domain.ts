@@ -574,7 +574,11 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
         this.sfeInstructionData = null;
         this.sfeOperationNotesData = null;
         this.userHasSkill = false;
-        this.current.gridData = [];
+        // Update gridData via signal to maintain reactivity
+        this.updateCurrentInfo(info => {
+            info.gridData = [];
+            return info;
+        });
         this.originalOperationGridData.set([]);
         this.opGridResults = [];
         this.opResIndex = 0;
@@ -603,17 +607,38 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
 
     setQueryType(qt: TipSfeQueryBuilderModuleType) {
         let showRouteOperations = this.current.showRouteOperations;
-        if (qt == "SFE_WO" && this.current != this.infoWO()) {
+        if (qt == "SFE_WO" && this.current !== this.infoWO()) {
             this.current = this.infoWO();
         }
-        if (qt == "SFE_TI" && this.current != this.infoTI()) {
+        if (qt == "SFE_TI" && this.current !== this.infoTI()) {
             this.current = this.infoTI();
         }
-        if (qt == "SFE_WO_ROUTE" && this.current != this.infoWORoute()) {
+        if (qt == "SFE_WO_ROUTE" && this.current !== this.infoWORoute()) {
             this.current = this.infoWORoute();
         }
-        // The preset objects do not hold showRouteOperation
-        this.current.showRouteOperations = showRouteOperations; 
+        // The preset objects do not hold showRouteOperation - update via signal
+        this.updateCurrentInfo(info => {
+            info.showRouteOperations = showRouteOperations;
+            return info;
+        });
+    }
+
+    /**
+     * Helper method to update properties of the current signal (infoWO, infoTI, or infoWORoute)
+     * This ensures signal reactivity is properly triggered
+     */
+    updateCurrentInfo(updateFn: (info: SfeListInfo<ShopFloorWorkOrderItem>) => SfeListInfo<ShopFloorWorkOrderItem>): void {
+        const queryType = this.getQueryType();
+        if (queryType === "SFE_WO") {
+            this.infoWO.update(updateFn);
+            this.current = this.infoWO();
+        } else if (queryType === "SFE_TI") {
+            this.infoTI.update(updateFn);
+            this.current = this.infoTI();
+        } else if (queryType === "SFE_WO_ROUTE") {
+            this.infoWORoute.update(updateFn);
+            this.current = this.infoWORoute();
+        }
     }
 
     setSfePwadmin(pwadmin: any): void {
