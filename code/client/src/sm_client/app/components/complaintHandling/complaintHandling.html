@@ -43,7 +43,10 @@
             <button id='complaintHandlingButton3' class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{vari[0].SUBSCRIPTION}}" [disabled]="!allowSubscription()" (click)="showChSubscription()">{{vari[0].SUBSCRIPTION}}</button>
             <button id='complaintHandlingButton4' class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{vari[0].CREATE_NC}}" [disabled]="!allowNcCreate()" (click)="ncCreateClick()">{{vari[0].CREATE_NC}}</button>
             <button id='complaintHandlingButton5' class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{vari[0].CREATE_CA}}" [disabled]="!allowCaCreate()" (click)="caCreateClick()">{{vari[0].CREATE_CA}}</button>
-            <button id='complaintHandlingButton6' class="btn btn-sm btn-primary noMargin" type="button" name="button" (click)="process()" [disabled]="!isProcessEnabled()" *ngIf="domain.userHasEditAccess">{{vari[0].PROCESS}}</button>
+            <button id='complaintHandlingButton6' class="btn btn-sm btn-primary noMargin" type="button" name="button" (click)="process()" [disabled]="!isProcessEnabled() || domain.isProcessing" *ngIf="domain.userHasEditAccess">
+                <span *ngIf="!domain.isProcessing">{{vari[0].PROCESS}}</span>
+                <span *ngIf="domain.isProcessing"><i class="fa fa-spinner fa-spin"></i> {{vari[0].PROCESSING}}</span>
+            </button>
             <button id='complaintHandlingButton7' class="btn btn-sm btn-primary noMargin" type="button" name="button" (click)="onDoneClick()" [disabled]="domain.isChUpdating" *ngIf="canClickDone()">{{vari[0].DONE}}</button>
             <button id='complaintHandlingButton8' class="btn btn-primary noMargin" [attr.title]="domain.recordLockStatusMessage" [hidden]="domain.lockedChsn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
             <button id='complaintHandlingButton9' class="btn" [attr.title]="vari[0].RECORD_IS_NOT_LOCKED" [hidden]="domain.lockedChsn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>    
