@@ -1733,6 +1733,10 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             } else if(this.domain.isInitiationCompleting) {
                 this.domain.dispatchEvent('COMPLETE_RI_INITIATION');
             } else if(this.domain.isInitiationStarted) {
+                // Fix: Dispatch UPDATE_IDENTIFICATION_FIELDS event after all validation warnings are accepted
+                // This ensures program code, location code, and other fields are transferred to the identification tab
+                // even when validation warnings were shown and accepted by the user
+                this.domain.dispatchEvent("UPDATE_IDENTIFICATION_FIELDS");
                 this.checkSkipLotAndLoadCriteria();
             }
         }
@@ -1787,6 +1791,10 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             } else if(this.domain.isInitiationCompleting) {
                 this.domain.dispatchEvent('COMPLETE_RI_INITIATION');
             } else if(this.domain.isInitiationStarted) {
+                // Fix: Dispatch UPDATE_IDENTIFICATION_FIELDS event after all validation warnings are accepted
+                // This ensures program code, location code, and other fields are transferred to the identification tab
+                // even when validation warnings were shown and accepted by the user
+                this.domain.dispatchEvent("UPDATE_IDENTIFICATION_FIELDS");
                 this.checkSkipLotAndLoadCriteria();
             }
         }

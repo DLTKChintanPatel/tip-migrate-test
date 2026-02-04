@@ -2172,7 +2172,12 @@ public class ReceivingInspectionService {
                 // "Set Inspection Parameters" modal validation
                 this.performInspectionParameterModalValidation(riSetup, riRecord, req, itemMaster, fails, warningsAccepted);
                 // Validate inspection parameter fields (manufacturer, location, factoryCode, programCode, wdsProject, partRevision)
-                this.validateInspectionParameterFields(session, riSetup, riRecord, req, buList, fails, warningsAccepted);
+                // For Source Inspection (iitype='O'), these fields are NOT in the initiation modal and should only be
+                // validated during Identification save. For Receiving Inspection, validate them here (Ticket 2530509).
+                if (!"O".equals(riRecord.getIitype())) {
+                    // Only validate for RI (not SI) during InspectionParam step
+                    this.validateInspectionParameterFields(session, riSetup, riRecord, req, buList, fails, warningsAccepted);
+                }
                 break;
             case "Identification":
                 // Remaining validations
