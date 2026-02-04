@@ -22,7 +22,8 @@ import {TipQaUiSignalComponent} from "src/sm_client/app/components/tipBasicCompo
         FormsModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule,
-        TipAttachmentBarModule, TipQaUiSignalComponent,
+        TipAttachmentBarModule, 
+        TipQaUiSignalComponent,
         TcManageIndentureConfigComponent
     ],
 })
