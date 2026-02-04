@@ -2117,9 +2117,14 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     updateIndentificationTabFields(): void {
-        const keys: string[] = ["partRevision", "manufacturer", "factoryCode", "location", 
+        const keys: string[] = ["partRevision", "manufacturer", "factoryCode", "location",
             "supplier", "siteCode", "iitype", "reinspect", "programCode", "wdsProject", "faiIncomplete"];
-        keys.forEach(key => this.domain.modifiedRiIdentRec.riRecord[key] = this.domain.initiationData[key]);
+        keys.forEach(key => {
+            // Only copy if initiationData has a non-null value (preserve manually entered values)
+            if (this.domain.initiationData[key] != null) {
+                this.domain.modifiedRiIdentRec.riRecord[key] = this.domain.initiationData[key];
+            }
+        });
     }
 
     updateIdentificationTabFieldsAndHideModal(): void{

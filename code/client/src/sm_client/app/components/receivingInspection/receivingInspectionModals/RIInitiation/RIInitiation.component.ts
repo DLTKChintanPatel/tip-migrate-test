@@ -1206,16 +1206,35 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             }
         } else {
             // Field validation parameters for Inspection Parameters Modal
-            return {
-                "supplier":             riRecord.supplier,
-                "siteCode":             riRecord.siteCode,
-                "manufacturer":         this.domain.initiationData?.manufacturer,
-                "location":             this.domain.initiationData?.location,
-                "factoryCode":          this.domain.initiationData?.factoryCode,
-                "programCode":          this.domain.initiationData?.programCode,
-                "wdsProject":           this.domain.initiationData?.wdsProject,
-                "partRevision":         this.domain.initiationData?.partRevision,
-                "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber
+            // For Source Inspection (SI), these fields are NOT in the initiation modal and should only be
+            // validated during Identification save. For Receiving Inspection (RI), these fields ARE in the
+            // initiation modal and should be validated here (Ticket 2530509).
+            const isSI = this.isSourceInspRecord();
+            console.log('🔍 [DEBUG] inspectParamsForValidation - isSourceInspRecord:', isSI);
+            console.log('🔍 [DEBUG] inspOrigin:', this.domain.currentSelectedRI?.inspOrigin);
+
+            if (isSI) {
+                // Source Inspection: Only validate minimal fields (fields not in SI initiation modal)
+                console.log('✅ [DEBUG] Returning minimal fields for SI');
+                return {
+                    "supplier":             riRecord.supplier,
+                    "siteCode":             riRecord.siteCode,
+                    "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber
+                }
+            } else {
+                // Receiving Inspection: Validate all inspection parameter fields (they ARE in RI initiation modal)
+                console.log('✅ [DEBUG] Returning all fields for RI');
+                return {
+                    "supplier":             riRecord.supplier,
+                    "siteCode":             riRecord.siteCode,
+                    "manufacturer":         this.domain.initiationData?.manufacturer,
+                    "location":             this.domain.initiationData?.location,
+                    "factoryCode":          this.domain.initiationData?.factoryCode,
+                    "programCode":          this.domain.initiationData?.programCode,
+                    "wdsProject":           this.domain.initiationData?.wdsProject,
+                    "partRevision":         this.domain.initiationData?.partRevision,
+                    "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber
+                }
             }
         }
     }
