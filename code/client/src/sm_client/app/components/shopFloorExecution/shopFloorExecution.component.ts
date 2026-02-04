@@ -978,6 +978,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.toggleBetweenFullScreenAndModal();
             this.readOnlyShopDataOperationNotes.set(true);
             showModal('#sfeGroupManagement');
+            this.focusElementById("barCodeInputGroupManagement");
             setTimeout(() => {
                 $('#gmListing').trigger('click');
                 $('#groupManagementListingTab').addClass('active');
@@ -1056,10 +1057,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.domain.tipDownloadFileComponent = this.tipDownloadFileComponent();
         this.refreshSfeOperationQuickGrid();
         this.setEditorConfigSfeComments();
+        this.focusElementById("barCodeInput");
     }
 
     activate(): void {
         super.activate();
+        this.focusElementById("barCodeInput", 0);
     }
 
     initializeSfeHeaderInfo(): void {
@@ -2054,7 +2057,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     this.showWarningMessageOk(this.warningMessage);
                 } else {
                     showModal("#serialNumbersModal");
-                    this.setFocusToBarcodeInput("barCodeInputSerialModal");
+                    this.focusElementById("barCodeInputSerialModal");
                     if (data.assignedSerialNumberList) {
                         this.serialNumbersGridData.set(data.assignedSerialNumberList);
                     }
@@ -2063,7 +2066,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             });
         } else {
             showModal("#serialNumbersModal");
-            this.setFocusToBarcodeInput("barCodeInputSerialModal");
+            this.focusElementById("barCodeInputSerialModal");
             this.serialNumbersGridData.set([]);
             this.serialNumbersGridConfig = this.getSerialNumbersGridConfigs();
         }
@@ -2122,7 +2125,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         this.showWarningMessageOk(this.warningMessage);
                     } else {
                         showModal("#viewClockedTime");
-                        this.setFocusToBarcodeInput("barCodeInputViewTimeModal");
+                        this.focusElementById("barCodeInputViewTimeModal");
                         if (data.sfeClockList) {
                             this.originalViewTimeGridData = data.sfeClockList;
                         } else {
@@ -2141,7 +2144,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 });
         } else {
             showModal("#viewClockedTime");
-            this.setFocusToBarcodeInput("barCodeInputViewTimeModal");
+            this.focusElementById("barCodeInputViewTimeModal");
             this.viewTimeGridData = [];
         }
     }
@@ -2249,7 +2252,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.focusSpecificTabOfShopDataModal(this.domain.shopDataOpenedFromGroupManagement());
         }, 1);
         this.showActiveCustomElementValue.set(true);
-        this.setFocusToBarcodeInput("barCodeInputShopDataModal");
+        this.focusElementById("barCodeInputShopDataModal");
         this.getOperationNotesData();
         this.loadPartNumberRecord(groupManagementInfo);
         this.customCalcNeedToBeSaved = false;
@@ -2277,6 +2280,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             } else {
                 this.domain.timeLapseNonSerializedBatchSelectGridConfig = this.getTimeLapseNonSerializedBatchSelectGridConfig();
             }
+            this.focusElementById("barCodeInputShopDataModal");
         });
         this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig();
         this.timeLapseInfoGridDataCollection = this.timeLapseInfoGridDataCollection || {} as Map<TipQaUiElementId, any>;
@@ -2921,6 +2925,12 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     clickHideWarning(): void {
         hideModal("#sfeWarningMess");
         this.doFocus();
+        if ($('#recordTraceabilityModal').hasClass('in')) {
+            this.focusElementById("barCodeInputTraceabilityModal");
+        }
+        else if ($('#sfeGroupManagement').hasClass('in')) {
+            this.focusElementById("barCodeInputGroupManagement");
+        }
     }
 
     clickHideDomainWarning(): void {
@@ -3011,8 +3021,9 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             if (!this.domain.customElementsUpdated()) {
                 this.createDefferForSingleQuantity().then((customDataCaptureInstView) =>  {
                     this.triggerAutomaticBatchCreationForSingleQtyWO(customDataCaptureInstView, true);
-                });
+                }).then(() => {this.focusElementById("barCodeInput");});
             }
+            this.focusElementById("barCodeInput");
         };
 
         gridConfig.onRowClick = (e) => {
@@ -3534,7 +3545,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 this.witnessAuthenticated.set(false);
                 this.witnessLoginId.set("");
                 this.witnessPassword.set("");
-                this.setFocusToBarcodeInput("barCodeInput");
+                this.focusElementById("barCodeInput");
             }, 0);
         });
     }
@@ -3694,7 +3705,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             }
         });
         hideModal("#witnessModal");
-        this.setFocusToBarcodeInput("barCodeInput");
+        this.focusElementById("barCodeInput");
     }
 
     validateWitnessSkillLevel(): void {
@@ -4129,7 +4140,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.showWarningMessageOk(this.lang().SAVE_DATA_WARNING)
         } else {
             hideModal("#shopDataModal");
-            this.setFocusToBarcodeInput("barCodeInput");
+            this.focusElementById("barCodeInput");
             if (this.domain.shopDataOpenedFromGroupManagement()) {
                 this.clickGroupManagementWorkOrderTab();
                 this.domain.shopDataOpenedFromGroupManagement.set(false);
@@ -4937,6 +4948,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     this.filterChange();
                 }
             }
+            this.focusElementById("barCodeInputTraceabilityModal", 0);
             e.component.endUpdate();
         };
 
@@ -7124,7 +7136,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         } else {
             this.selectedInventoryItemNumber.set(null);
             this.clearInventoryItemNumberdata();
-            this.setFocusToBarcodeInput("selectedInventoryItemNumber");
+            this.focusElementById("selectedInventoryItemNumber");
             showModal('#inventoryItemNumberPrompt');
         }
     }
@@ -7145,7 +7157,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.selectedLotCode.set(this.currentLowerRecord().lotCode);
             this.selectInput("selectedTransactMaterialLotCode");
         } else {
-            this.setFocusToBarcodeInput("selectedTransactMaterialLotCode");
+            this.focusElementById("selectedTransactMaterialLotCode");
         }
 
         showModal('#transactMaterialLotCodePrompt');
@@ -8014,7 +8026,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.shopToolsGridConfig = this.getShopToolsGridConfig();
             this.sfeRequiredToolListingGridConfiguration = this.getSfeRequiredToolListingGridConfig();
             showModal("#assetUsageModal");
-            this.setFocusToBarcodeInput("barCodeInputAssetUsageModal");
+            this.focusElementById("barCodeInputAssetUsageModal");
         }
     }
 
@@ -8140,7 +8152,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
         this.isTcLowerGridFirstLoad.set(true);
         showModal("#recordTraceabilityModal");
-        this.setFocusToBarcodeInput("barCodeInputTraceabilityModal");
+        this.focusElementById("barCodeInputTraceabilityModal");
     }
 
     okRecordTraceability() {
@@ -8149,7 +8161,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             showModal("#sfeWarningMess");
         } else {
             hideModal("#recordTraceabilityModal");
-            this.setFocusToBarcodeInput("barCodeInput");
+            this.focusElementById("barCodeInput");
             if (this.domain.tcLowerLevelDataChanged) {
                 this.tipSharedService.appDomain.dispatchEvent('GET_TC_LOWER_LEVEL_LIST');
             }
@@ -8286,28 +8298,19 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         }
     }
 
-    setFocusToBarcodeInput(id: string): void {
-        setTimeout(() => {
-            const element = document.getElementById(id);
-            if (id && element) {
-                element.focus();
-            }
-        }, 100);
-    }
-
     assetUsageModalClickOk(): void {
         hideModal("#assetUsageModal");
-        this.setFocusToBarcodeInput("barCodeInput");
+        this.focusElementById("barCodeInput");
     }
 
     serialNumbersModalClickOk(): void {
         hideModal("#serialNumbersModal");
-        this.setFocusToBarcodeInput("barCodeInput");
+        this.focusElementById("barCodeInput");
     }
 
     viewTimeModalClickOk(): void {
         hideModal("#viewClockedTime");
-        this.setFocusToBarcodeInput("barCodeInput");
+        this.focusElementById("barCodeInput");
     }
 
     disableGroupManagement(): boolean {
@@ -8331,6 +8334,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             } else {
                 this.readOnlyShopDataOperationNotes.set(true);
                 showModal('#sfeGroupManagement');
+                this.focusElementById("barCodeInputGroupManagement");
                 setTimeout(() => {
                     $('#gmListing').trigger('click');
                     $('#groupManagementListingTab').addClass('active');
@@ -9483,6 +9487,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                         this.messageDialogBoxService.show(preventionMsg, MESSAGE_DIALOG_BOX.OK).then(response => {
                             this.readOnlyShopDataOperationNotes.set(true);
                             showModal('#sfeGroupManagement');
+                            this.focusElementById("barCodeInputGroupManagement");
                             this.setUpAfterGroupCreated(data.sfeWorkOrderGroupList, groupCreateOption);
                         });
                     }
@@ -9726,6 +9731,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.showSaveCancelChangesWarningMessage();
         } else {
             hideModal('#sfeGroupManagement');
+            this.focusElementById("barCodeInput");
             this.clearGroupManagementInfo();
             this.navigate(['/app/shopfloorexecution/sfelist'], {});
             this.domain.dispatchEvent('GROUP_MANAGEMENT_MODAL_CLOSED');
@@ -9733,6 +9739,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     groupManagementCancelClicked(): void {
+        this.focusElementById("barCodeInput");
         this.clearGroupManagementInfo();
         //Need to refresh data to reflect changes made in group management
         this.navigate(['/app/shopfloorexecution/sfelist'], {});
@@ -11363,7 +11370,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     duplicateInventoryModalClickOk() {
         hideModal("#duplicateInventoryWarningModalForTCLower");
-        this.setFocusToBarcodeInput("selectedInventoryItemNumber");
+        this.focusElementById("selectedInventoryItemNumber");
         showModal('#inventoryItemNumberPrompt');
     }
 

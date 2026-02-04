@@ -498,6 +498,7 @@ export class SfeTestInspectCreateComponent extends ShopFloorExecutionCommonContr
             this.ncCreationDone.set(true);
             this.doTestInspectComplete();
         }
+        this.focusElementById("barCodeInput");
     }
 
     getGridConfiguration(): TipGridConfig<any> {

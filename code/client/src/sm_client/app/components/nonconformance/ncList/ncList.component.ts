@@ -292,8 +292,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
         if(this.domain.isRecordRefreshing()) {
             this.refreshData();
         }
-
         this.isGridContentReadyExecuted.set(false);
+        this.focusElementById("barCodeInput");
     }
 
     ngOnDestroy(): void {
@@ -508,7 +508,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
                 this.ncListGridContentReadyHandler(e);
             }
             this.isGridContentReadyExecuted.set(true);
-
+            this.focusElementById("barCodeInput", 0);
             e.component.endUpdate();
         };
 

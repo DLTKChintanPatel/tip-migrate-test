@@ -484,7 +484,8 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 this.populateWoToBatchData();
                 this.customDataFields = data.customDataFields;
             }
-            
+
+            this.focusElementById("barCodeInput");
             return {
                 "data": gridData ,
                 "totalCount": data.totalCount ?? 0

@@ -96,11 +96,13 @@ export class TraceableElementTransactionsList extends BaseComponentController im
                     } else {
                         this.domain.originalGridData = data.snTransHist;
                         this.clearDomainSelectedRow();
+                        this.focusElementById("barCodeInput", 0);
                     }
                 });
         } else {
             this.domain.originalGridData = [];
             this.clearDomainSelectedRow();
+            this.focusElementById("barCodeInput", 0);
         }
     }
 
