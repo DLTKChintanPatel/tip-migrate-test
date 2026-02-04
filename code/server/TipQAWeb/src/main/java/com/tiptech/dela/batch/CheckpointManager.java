@@ -22,8 +22,13 @@ import java.util.Date;
  * Task 2536144: One-time sync of DMS documents to Vector DB
  * Task 2568751: Move batch job logs to TipQA/logs directory
  *
+ * THREAD SAFETY:
+ * - All public methods are synchronized via lock object
+ * - Safe for concurrent access from multiple processing threads
+ * - File I/O is serialized to prevent corruption
+ *
  * @author Ragini Khandelwal
- * @version 1.0.0
+ * @version 1.0.0 (Thread-safe)
  */
 @Component
 @Lazy

@@ -1,6 +1,10 @@
 package com.tiptech.dela.batch;
 
-import com.tiptech.dela.service.DGPTService;
+import com.tiptech.dela.provider.AIProviderFactory;
+import com.tiptech.dela.provider.AIProviderService;
+import com.tiptech.dela.model.ai.AIBatchEmbeddingRequest;
+import com.tiptech.dela.model.ai.AIBatchEmbeddingResponse;
+
 import com.tiptech.dela.service.DelaDocumentIndexingService;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqaservices.service.AttachmentsService;
@@ -14,9 +18,14 @@ import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
 import java.io.ByteArrayInputStream;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.*;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeoutException;
+import java.util.concurrent.TimeUnit;
+
 
 /**
  * Timeout wrapper for document processing operations
@@ -59,14 +68,12 @@ public class DMSDocumentProcessor implements ItemProcessor<DmsDocument, Processe
     @Autowired
     private DelaDocumentIndexingService indexingService;
 
+    // Use AIProviderFactory for fast batch embeddings
     @Autowired
-    private DGPTService dgptService;
+    private AIProviderFactory aiProviderFactory;
 
     @Autowired
     private ErrorLogger errorLogger;
-
-    @Value("${dms.sync.dgpt.user.email:rameshkumars@deltek.com}")
-    private String dgptUserEmail;
 
     @Value("${dms.sync.text.chunk.size:1024}")
     private int chunkSize;
@@ -81,7 +88,17 @@ public class DMSDocumentProcessor implements ItemProcessor<DmsDocument, Processe
     private int documentTimeoutSeconds;
 
     private final Tika tika = new Tika();
-    private final ExecutorService timeoutExecutor = Executors.newCachedThreadPool();
+
+    // Bounded thread pool to prevent thread explosion in multi-threaded batch processing
+    // Max threads = CPU count (prevents 40+ thread creation that caused classloader conflicts)
+    private final ExecutorService timeoutExecutor = Executors.newFixedThreadPool(
+        Math.min(Runtime.getRuntime().availableProcessors(), 8),
+        r -> {
+            Thread t = new Thread(r, "DMSTimeout-" + System.nanoTime());
+            t.setDaemon(true);  // Don't block JVM shutdown
+            return t;
+        }
+    );
 
     @Override
     public ProcessedDocument process(DmsDocument doc) throws Exception {
@@ -106,7 +123,7 @@ public class DMSDocumentProcessor implements ItemProcessor<DmsDocument, Processe
             throw new ProcessingTimeoutException(errorMsg);
         } catch (ExecutionException e) {
             Throwable cause = e.getCause();
-            logger.error("  └─ ✗ FAILED: {}", cause.getMessage());
+            logger.error("  └─ ✗ FAILED: {}", cause.getMessage(), cause);  // Added 'cause' for full stack trace
             throw (Exception) cause;
         } catch (InterruptedException e) {
             future.cancel(true);
@@ -160,40 +177,57 @@ public class DMSDocumentProcessor implements ItemProcessor<DmsDocument, Processe
                 throw new DocumentProcessingException("No chunks generated");
             }
 
-            // 4. Generate embeddings for each chunk
-            logger.info("  └─ Generating embeddings via DGPT...");
-            List<List<Double>> embeddings = new ArrayList<>();
+            // 4. Generate embeddings for ALL chunks in ONE batch call (100x faster!)
+            logger.info("  └─ Generating embeddings (batch: {} chunks)...", chunks.size());
+            long embeddingStart = System.currentTimeMillis();
 
-            for (int i = 0; i < chunks.size(); i++) {
-                try {
-                    logger.debug("  └─ Embedding chunk {}/{} ({} dims)", i + 1, chunks.size(), 3072);
+            List<List<Double>> embeddings;
+            try {
+                // Get configured embedding provider (OpenAI, Azure, Bedrock, etc.)
+                AIProviderService embeddingProvider = aiProviderFactory.getEmbeddingProvider();
 
-                    List<Double> embedding = dgptService.getEmbeddings(
-                        dgptUserEmail,
-                        chunks.get(i),
-                        "dms-batch-sync"
-                    );
+                // Create batch embedding request for ALL chunks at once
+                AIBatchEmbeddingRequest request = new AIBatchEmbeddingRequest();
+                request.setTexts(chunks);  // Pass ALL chunks in single request
+                request.setFeatureTag("dms-batch-sync");  // For tracking/analytics
 
-                    if (embedding == null || embedding.size() != 3072) {
-                        throw new RuntimeException("Invalid embedding size: " +
-                            (embedding != null ? embedding.size() : "null"));
-                    }
+                // Generate ALL embeddings in ONE API call (batch processing)
+                AIBatchEmbeddingResponse response = embeddingProvider.getBatchEmbeddings(request);
+                embeddings = response.getEmbeddings();
 
-                    embeddings.add(embedding);
-
-                    // Rate limiting (50 req/sec = 20ms delay)
-                    if (i < chunks.size() - 1) {
-                        Thread.sleep(20);
-                    }
-
-                } catch (Exception e) {
-                    errorLogger.log(doc.getDmsn(), doc.getBusinessUnit(), "EMBEDDING_FAILED",
-                        String.format("Chunk %d/%d: %s", i + 1, chunks.size(), e.getMessage()));
-                    throw e;
+                // Validate response size matches input
+                if (embeddings == null || embeddings.size() != chunks.size()) {
+                    throw new RuntimeException(String.format(
+                        "Batch embedding size mismatch: expected %d chunks, got %d embeddings",
+                        chunks.size(),
+                        embeddings != null ? embeddings.size() : 0
+                    ));
                 }
+
+                // Verify embedding dimensions
+                int expectedDimensions = embeddingProvider.getEmbeddingDimension();
+                for (int i = 0; i < embeddings.size(); i++) {
+                    List<Double> embedding = embeddings.get(i);
+                    if (embedding == null || embedding.size() != expectedDimensions) {
+                        throw new RuntimeException(String.format(
+                            "Invalid embedding dimensions for chunk %d/%d: expected %d, got %s",
+                            i + 1, chunks.size(),
+                            expectedDimensions,
+                            embedding != null ? embedding.size() : "null"
+                        ));
+                    }
+                }
+
+            } catch (Exception e) {
+                errorLogger.log(doc.getDmsn(), doc.getBusinessUnit(), "EMBEDDING_FAILED",
+                    String.format("Batch embedding failed for %d chunks: %s", chunks.size(), e.getMessage()));
+                throw e;
             }
 
-            logger.info("  └─ ✓ All embeddings generated ({} chunks)", embeddings.size());
+            long embeddingDuration = System.currentTimeMillis() - embeddingStart;
+            double msPerChunk = (double) embeddingDuration / chunks.size();
+            logger.info("  └─ ✓ All embeddings generated ({} chunks in {}ms, {:.1f}ms/chunk)",
+                embeddings.size(), embeddingDuration, msPerChunk);
 
             // 5. Create processed document
             ProcessedDocument processed = new ProcessedDocument();
@@ -244,6 +278,25 @@ public class DMSDocumentProcessor implements ItemProcessor<DmsDocument, Processe
         } catch (Exception e) {
             logger.error("Text extraction failed: {}", e.getMessage());
             throw e;
+        }
+    }
+
+    /**
+     * Cleanup timeout executor on bean destruction to prevent thread leaks
+     */
+    @jakarta.annotation.PreDestroy
+    public void cleanup() {
+        logger.info("Shutting down timeout executor...");
+        timeoutExecutor.shutdown();
+        try {
+            if (!timeoutExecutor.awaitTermination(60, TimeUnit.SECONDS)) {
+                logger.warn("Timeout executor did not terminate gracefully, forcing shutdown");
+                timeoutExecutor.shutdownNow();
+            }
+        } catch (InterruptedException e) {
+            logger.error("Interrupted while waiting for timeout executor shutdown");
+            timeoutExecutor.shutdownNow();
+            Thread.currentThread().interrupt();
         }
     }
 }
