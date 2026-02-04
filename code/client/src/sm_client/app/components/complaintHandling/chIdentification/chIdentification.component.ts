@@ -2926,7 +2926,7 @@ constructor(
      * If parameter is enabled and any part number is invalid for the selected customer:
      * - Shows popup warning
      * - Blocks save operation
-     * - Resets the invalid part number(s) after user clicks OK
+     * - User must manually correct the customer-part relationship
      * Returns Promise<boolean> - true if valid, false if invalid
      */
     validateCustomerPartRelationBeforeSave(): Promise<boolean> {
@@ -2939,15 +2939,32 @@ constructor(
             return;
         }
 
+        // Check if there are any product complaints with part numbers
+        let hasPartNumbers = false;
+        if (this.chData?.chProductComplaint && this.chData.chProductComplaint.length > 0) {
+            hasPartNumbers = this.chData.chProductComplaint.some(complaint =>
+                complaint.product?.partNumber && complaint.product.partNumber.trim() !== ''
+            );
+        }
+
         // Check if customer is selected
         if (!this.chRecord?.customerNumber || this.chRecord.customerNumber.trim() === '') {
-            mainResolve(true); // No customer selected - skip validation
+            // If no customer but part numbers exist, block save
+            if (hasPartNumbers) {
+                let warningMessage = "Please select a customer before entering a part number.";
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
+                    mainResolve(false);
+                });
+                return;
+            }
+            // No customer and no part numbers - allow save
+            mainResolve(true);
             return;
         }
 
-        // Check if there are any product complaints with part numbers
-        if (!this.chData?.chProductComplaint || this.chData.chProductComplaint.length === 0) {
-            mainResolve(true); // No product complaints to validate
+        // If no part numbers to validate, allow save
+        if (!hasPartNumbers) {
+            mainResolve(true);
             return;
         }
 
@@ -2996,45 +3013,9 @@ constructor(
 
                     // Show popup warning
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
-                        // After user clicks OK, reset ALL part numbers in ALL CH Product Complaint letters
-                        if (this.chData?.chProductComplaint && this.chData.chProductComplaint.length > 0) {
-                            this.chData.chProductComplaint.forEach((complaint) => {
-                                if (complaint?.product) {
-                                    complaint.product.partNumber = "";
-                                    complaint.product.partDescription = "";
-                                }
-                            });
-                        }
-
-                        // Also reset customer fields since the customer change caused validation to fail
-                        this.chRecord.customerNumber = "";
-                        this.chRecord.customerName = "";
-                        this.chRecord.customerAddr1 = "";
-                        this.chRecord.customerAddr2 = "";
-                        this.chRecord.customerAddr3 = "";
-                        this.chRecord.customerAddr4 = "";
-                        this.chRecord.customerCity = "";
-                        this.chRecord.customerState = "";
-                        this.chRecord.customerZip = "";
-                        this.chRecord.customerPhone = "";
-                        this.chRecord.customerFax = "";
-                        this.chRecord.customerEmail = "";
-                        this.chRecord.customerCountry = "";
-                        this.chRecord.customerContact = "";
-                        this.chRecord.customerHostAddressId = "";
-                        this.chRecord.customerType = "";
-
-                        // Mark data as modified since all part numbers and customer were cleared
-                        this.dataModified();
-
-                        // Use setTimeout to ensure UI updates on next tick
-                        setTimeout(() => {
-                            // Notify other components (especially CH Product Complaint) to refresh their views
-                            this.domain.dispatchEvent("CUSTOMER_PART_VALIDATION_FAILED");
-
-                            // Resolve with false to block save
-                            mainResolve(false);
-                        }, 100);
+                        // Simply block the save without clearing any fields
+                        // User must manually fix the customer-part relationship
+                        mainResolve(false);
                     });
                 } else {
                     // All validations passed
