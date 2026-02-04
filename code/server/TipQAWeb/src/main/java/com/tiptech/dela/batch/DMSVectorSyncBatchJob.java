@@ -58,6 +58,8 @@ public class DMSVectorSyncBatchJob {
     @Autowired
     private DMSSyncStatusManager syncStatusManager;
 
+    @Autowired
+    private DMSDocumentSkipListener skipListener;
     @Value("${dms.sync.batch.chunk.size:10}")
     private int chunkSize;
 
@@ -174,7 +176,9 @@ public class DMSVectorSyncBatchJob {
             .noSkip(OutOfMemoryError.class)  // Don't skip critical JVM errors
             .noSkip(StackOverflowError.class)  // Don't skip stack overflow errors
             .noRetry(Throwable.class)  // Disable retry for all throwables - only skip failed documents
+            .processorNonTransactional()  // Prevent chunk rollback from re-processing items (saves ~2.5 hours per job)
             .listener(new DMSVectorSyncStepListener())
+            .listener(skipListener)  // Task 2568750: Capture skip events for retry mechanism
             .build();
     }
 

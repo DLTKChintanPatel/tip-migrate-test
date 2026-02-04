@@ -1,5 +1,6 @@
 package com.tiptech.dela.batch;
 
+import com.tiptech.dela.batch.DmsDocument;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.batch.item.database.AbstractPagingItemReader;
@@ -14,6 +15,7 @@ import org.springframework.stereotype.Component;
 import javax.sql.DataSource;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -22,13 +24,22 @@ import java.util.concurrent.CopyOnWriteArrayList;
  *
  * Queries DM_DOCUMENT table and retrieves document metadata for processing.
  * Supports resuming from checkpoint via lastProcessedDmsn.
- * Task 2536144: One-time sync of DMS documents to Vector DB
+ *
+ * Features:
+ * - Task 2536144: Original batch job - reads all released documents with pagination
+ * - Task 2568750: Retry mode - reads only specific DMSNs from retry list
+ *
+ * Retry Mode:
+ * When job parameters contain mode="RETRY" and retryDmsnList="123456,789012,...",
+ * the reader switches to retry mode and only fetches those specific DMSNs from
+ * DM_DOCUMENT table (SQL Server source).
  *
  * IMPORTANT: @StepScope ensures a new reader instance is created for each
- * job execution, preventing state pollution from previous runs.
+ * job execution, preventing state pollution from previous runs. This also enables
+ * late binding of job parameters (mode, retryDmsnList).
  *
  * @author Ragini Khandelwal
- * @version 1.0.0
+ * @version 2.0.0
  */
 @Component
 @StepScope
@@ -50,6 +61,17 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
 
     @Value("${dms.sync.max.file.size.bytes:52428800}")
     private long maxFileSizeBytes;
+
+    // Task 2568750: Retry mechanism support - inject job parameters
+    @Value("#{jobParameters['mode'] ?: ''}")
+    private String jobMode;
+
+    @Value("#{jobParameters['retryDmsnList'] ?: ''}")
+    private String retryDmsnList;
+
+    private boolean retryMode = false;
+    // Store (DMSN, BUSINESS_UNIT) pairs as String arrays: [dmsn, businessUnit]
+    private List<String[]> retryDmsnBuPairs;
 
     public DMSDocumentReader() {
         setName("dmsDocumentReader");
@@ -73,10 +95,46 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
         super.afterPropertiesSet();
 
         long resumeDmsn = checkpointManager.getLastProcessedDmsn();
+
+        // Task 2568750: Detect retry mode and parse DMSN:BU pair list
+        if ("RETRY".equalsIgnoreCase(jobMode) && retryDmsnList != null && !retryDmsnList.isEmpty()) {
+            retryMode = true;
+            retryDmsnBuPairs = new ArrayList<>();
+
+            // Parse comma-separated DMSN:BU pair list
+            // Format: "DMSN1:BU1,DMSN2:BU2,DMSN3:BU3,..."
+            String[] pairTokens = retryDmsnList.split(",");
+            for (String token : pairTokens) {
+                try {
+                    String[] parts = token.trim().split(":");
+                    if (parts.length == 2) {
+                        String dmsn = parts[0].trim();
+                        String businessUnit = parts[1].trim();
+
+                        // Validate DMSN is a valid number
+                        Long.parseLong(dmsn);  // Will throw NumberFormatException if invalid
+
+                        retryDmsnBuPairs.add(new String[]{dmsn, businessUnit});
+                    } else {
+                        logger.warn("Invalid DMSN:BU pair format (expected DMSN:BU): {}", token);
+                    }
+                } catch (NumberFormatException e) {
+                    logger.warn("Invalid DMSN (not a number) in pair: {}", token);
+                } catch (Exception e) {
+                    logger.warn("Failed to parse DMSN:BU pair: {}", token, e);
+                }
+            }
+
+            logger.info("✓ RETRY MODE ENABLED");
+            logger.info("  Retry documents: {} (DMSN, BUSINESS_UNIT) pairs", retryDmsnBuPairs.size());
+            logger.info("  DMSN:BU pairs: {}", retryDmsnList);
+        }
+
         logger.info("DMSDocumentReader initialized");
         logger.info("  Page size: {}", pageSize);
         logger.info("  Max file size: {} MB", maxFileSizeBytes / 1048576);
         logger.info("  Resume from DMSN: {}", resumeDmsn);
+        logger.info("  Retry mode: {}", retryMode);
         logger.info("DEBUG: Initial page index: {}", getPage());
     }
 
@@ -87,6 +145,7 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
         logger.info("DEBUG: Reader instance hash: {}", this.hashCode());
         logger.info("DEBUG: Current page: {}", getPage());
         logger.info("DEBUG: Page size: {}", getPageSize());
+        logger.info("DEBUG: Retry mode: {}", retryMode);
         logger.info("═══════════════════════════════════════════════════════════════");
 
         if (results == null) {
@@ -97,17 +156,31 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
             results.clear();
         }
 
+        List<DmsDocument> documents;
+
+        if (retryMode && retryDmsnBuPairs != null && !retryDmsnBuPairs.isEmpty()) {
+            // RETRY MODE: Fetch only specific (DMSN, BUSINESS_UNIT) pairs from retry list
+            documents = readRetryDocuments();
+        } else {
+            // NORMAL MODE: Fetch all released documents with pagination
+            documents = readNormalDocuments();
+        }
+
+        results.addAll(documents);
+        logger.info("DEBUG: Results list now contains {} items", results.size());
+        logger.info("READER: Retrieved {} documents", documents.size());
+        logger.info("═══════════════════════════════════════════════════════════════");
+    }
+
+    /**
+     * Normal mode: Read all released documents with pagination
+     * Task 2536144: Original batch job behavior
+     */
+    private List<DmsDocument> readNormalDocuments() {
         long lastProcessedDmsn = checkpointManager.getLastProcessedDmsn();
-
-        // CRITICAL FIX: Use proper page-based OFFSET calculation
-        // Spring Batch's AbstractPagingItemReader expects: OFFSET = page * pageSize
-        // Removed checkpoint filter (DMSN > ?) to allow processing ALL documents
-        // With auto-reset enabled, each job run starts fresh from DMSN 0
-        // Checkpoint still tracks progress during the run for monitoring
-
         int pageOffset = getPage() * getPageSize();
 
-        logger.info("READER: Fetching page {} (offset {}, checkpoint at DMSN {})",
+        logger.info("READER (NORMAL): Fetching page {} (offset {}, checkpoint at DMSN {})",
             getPage(), pageOffset, lastProcessedDmsn);
 
         String sql = """
@@ -128,13 +201,11 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
             FETCH NEXT ? ROWS ONLY
         """;
 
-        logger.info("DEBUG: Executing SQL query with parameters:");
+        logger.info("DEBUG: Executing NORMAL mode SQL query");
         logger.info("  - offset: {}", pageOffset);
         logger.info("  - pageSize: {}", getPageSize());
 
         long queryStartTime = System.currentTimeMillis();
-        logger.info("DEBUG: Query execution starting at {}", queryStartTime);
-
         List<DmsDocument> documents = jdbcTemplate.query(
             sql,
             new DmsDocumentRowMapper(),
@@ -142,23 +213,96 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
             getPageSize()
         );
 
-        long queryEndTime = System.currentTimeMillis();
-        long queryDurationMs = queryEndTime - queryStartTime;
-        logger.info("DEBUG: Query completed in {} ms", queryDurationMs);
-        logger.info("DEBUG: Query returned {} documents", documents.size());
+        long queryDurationMs = System.currentTimeMillis() - queryStartTime;
+        logger.info("DEBUG: Query completed in {} ms, returned {} documents",
+            queryDurationMs, documents.size());
+
+        return documents;
+    }
+
+    /**
+     * Retry mode: Read only specific (DMSN, BUSINESS_UNIT) pairs from retry list
+     * Task 2568750: Selective retry of failed documents
+     *
+     * FIXED: Now correctly filters by both DMSN AND BUSINESS_UNIT to retry
+     * the exact document combinations that failed, not all BUs with the same DMSN.
+     */
+    private List<DmsDocument> readRetryDocuments() {
+        int pageOffset = getPage() * getPageSize();
+        int pageEnd = Math.min(pageOffset + getPageSize(), retryDmsnBuPairs.size());
+
+        // Check if we've read all retry documents
+        if (pageOffset >= retryDmsnBuPairs.size()) {
+            logger.info("READER (RETRY): All retry documents have been read");
+            return new ArrayList<>();
+        }
+
+        // Get (DMSN, BU) pairs for this page
+        List<String[]> pagePairs = retryDmsnBuPairs.subList(pageOffset, pageEnd);
+
+        logger.info("READER (RETRY): Fetching page {} ({} documents from offset {})",
+            getPage(), pagePairs.size(), pageOffset);
+        logger.info("  Retry (DMSN, BU) pairs for this page: {}",
+            pagePairs.stream()
+                .map(p -> p[0] + ":" + p[1])
+                .collect(java.util.stream.Collectors.joining(", ")));
+
+        // Build WHERE clause with (DMSN, BUSINESS_UNIT) pair conditions
+        // Format: WHERE (d.DMSN = ? AND d.BUSINESS_UNIT = ?) OR (d.DMSN = ? AND d.BUSINESS_UNIT = ?) ...
+        StringBuilder whereClause = new StringBuilder("(");
+        for (int i = 0; i < pagePairs.size(); i++) {
+            if (i > 0) whereClause.append(" OR ");
+            whereClause.append("(d.DMSN = ? AND d.BUSINESS_UNIT = ?)");
+        }
+        whereClause.append(")");
+
+        String sql = """
+            SELECT
+                d.DMSN, d.BUSINESS_UNIT, d.DOC_REV, d.FILENAME,
+                d.DOC_PATH, d.DOC_TITLE, d.DM_STATUS, d.DEPT_NUMBER,
+                d.DM_CATEGORY, d.DM_TYPE_CODE, d.DOC_AUTHOR, d.OWNER,
+                d.DATE_MODIFIED, d.DATE_RELEASED,
+                r.DOCUMENT_STORED_AS
+            FROM DM_DOCUMENT d
+            LEFT JOIN DM_RELEASED r ON d.DMSN = r.DMSN
+                AND d.BUSINESS_UNIT = r.BUSINESS_UNIT
+                AND d.DMRSN = r.DMRSN
+            WHERE d.DM_STATUS IN ('REL')
+                AND d.FILENAME IS NOT NULL
+                AND """ + whereClause + """
+            ORDER BY d.DMSN ASC, d.BUSINESS_UNIT ASC
+        """;
+
+        logger.info("DEBUG: Executing RETRY mode SQL query");
+        logger.info("  - WHERE clause: {}", whereClause);
+        logger.info("  - Pair count: {}", pagePairs.size());
+
+        // Build parameter array: [dmsn1, bu1, dmsn2, bu2, dmsn3, bu3, ...]
+        List<Object> params = new ArrayList<>();
+        for (String[] pair : pagePairs) {
+            params.add(Long.parseLong(pair[0]));  // DMSN as Long
+            params.add(pair[1]);                   // BUSINESS_UNIT as String
+        }
+
+        long queryStartTime = System.currentTimeMillis();
+        List<DmsDocument> documents = jdbcTemplate.query(
+            sql,
+            new DmsDocumentRowMapper(),
+            params.toArray()
+        );
+
+        long queryDurationMs = System.currentTimeMillis() - queryStartTime;
+        logger.info("DEBUG: Retry query completed in {} ms, returned {} documents",
+            queryDurationMs, documents.size());
 
         if (!documents.isEmpty()) {
-            logger.info("DEBUG: First document - DMSN: {}, BU: {}, File: {}",
+            logger.info("DEBUG: First retry document - DMSN: {}, BU: {}, File: {}",
                 documents.get(0).getDmsn(),
                 documents.get(0).getBusinessUnit(),
                 documents.get(0).getFilename());
         }
 
-        results.addAll(documents);
-        logger.info("DEBUG: Results list now contains {} items", results.size());
-
-        logger.info("READER: Retrieved {} documents", documents.size());
-        logger.info("═══════════════════════════════════════════════════════════════");
+        return documents;
     }
 
     protected void doJumpToPage(int itemIndex) {

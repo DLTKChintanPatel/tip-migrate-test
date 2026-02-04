@@ -83,6 +83,12 @@
         <property name="dataSource" ref="delaSqliteDataSource"/>
     </bean>
 
+    <!-- Task 2568750: Skipped Documents Repository for Retry Mechanism -->
+    <bean id="delaSkippedDocumentRepository" class="com.tiptech.dela.repository.DelaSkippedDocumentRepository"
+          lazy-init="false">
+        <property name="dataSource" ref="delaSqliteDataSource"/>
+    </bean>
+
     <!-- ============================================ -->
     <!-- Spring AI Configuration                      -->
     <!-- NOTE: These beans require Spring AI         -->
