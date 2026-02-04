@@ -390,7 +390,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     }
 
     validateClockMultiOn(newRecord) {
-        const existingRecord = this.sfeClockGridData
+        const existingRecord = this.sfeClockGridData()
             ().find(timeEntry => timeEntry.loginid == this.loginid() && (timeEntry.transactType == 'I' || timeEntry.modified)
                 && newRecord.workOrder == timeEntry.workOrder && newRecord.stepOrder == timeEntry.stepOrder && newRecord.stepOrderSub == timeEntry.stepOrderSub);
         if (existingRecord) {
@@ -426,12 +426,12 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                 let newRecord = this.getNewClockRec(currentDateTime, groupManagementGridData[i], groupManagementGridData[i]);
                 this.validateNewClockDataAndAddToGrid(newRecord);
             }
-            this.confirmButtonDisabled.set(!(this.sfeClockGridData.length > 0));
+            this.confirmButtonDisabled.set(!(this.sfeClockGridData().length > 0));
         } else {
             let newRecord = this.getNewClockRec(currentDateTime, 
                 this.sfeDomain?.selectedWorkOrderData ? this.sfeDomain.selectedWorkOrderData : null, 
                 this.sfeDomain?.currentOperationInfo?.woOperationStepRecord ? this.sfeDomain.currentOperationInfo.woOperationStepRecord : null);
-            if (this.isForExternalDataSend) {
+            if (this.isForExternalDataSend()) {
                 newRecord.timeChargeType = this.timeChargeType();
                 if (this.timeChargeType() == "L") {
                     let nullableColumns = [ "stepOrder", "stepOrderSub" ];
@@ -549,7 +549,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             "externalClockInDataList":  externalClockInDataList,
             "externalClockOutDataList": externalClockOutDataList,
             "businessUnit":             this.userData.businessUnit,
-            "loginAuthenticated":       this.loginAuthenticated
+            "loginAuthenticated":       this.loginAuthenticated()
         };
         
         return firstValueFrom(this.angularDataService.externalClockInOut(params)).then(data => {
@@ -574,7 +574,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "sfeClockList": clockedOffRecords,
-            "loginAuthenticated": this.loginAuthenticated
+            "loginAuthenticated": this.loginAuthenticated()
         };
         let data: SfeClockOnOffResponseDTO = await firstValueFrom(this.angularDataService.saveMultiClockOffRecords(params));
         if (data.message) {
@@ -709,7 +709,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             "sfeClock":       sfeClock,
             "gWorkOrderStep": this.getGWorkOrderStepForRequest((this.sfeDomain?.selectedWorkOrderData ? this.sfeDomain.selectedWorkOrderData: null), 
                 (this.sfeDomain?.currentOperationInfo?.woOperationStepRecord ? this.sfeDomain.currentOperationInfo.woOperationStepRecord : null)),
-            "loginAuthenticated": this.loginAuthenticated
+            "loginAuthenticated": this.loginAuthenticated()
         };
 
         return firstValueFrom(this.angularDataService.saveClockOnClockOffData(params)).then(data => {
@@ -743,7 +743,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                 let params = {
                     "sfeClock":           sfeClock,
                     "gWorkOrderStep":     this.getGWorkOrderStepForRequest(selectedRowGroupManagementDataList[i], selectedRowGroupManagementDataList[i]),
-                    "loginAuthenticated": this.loginAuthenticated
+                    "loginAuthenticated": this.loginAuthenticated()
                 };
                 paramsList.push(params);
             }
@@ -899,7 +899,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             const clockedInRecords = this.getModifiedClockOnDataList().length;
             let clockDataSavePromises = [];
 
-            if (this.isForExternalDataSend) {
+            if (this.isForExternalDataSend()) {
                 //from application header clock button
                 clockDataSavePromises.push(this.sfeMultiClockSaveForInternal());
                 if (this.userData.businessUnitObj?.gBusinessUnitExt.sendLaborChargingDataExt == 'T') {
@@ -946,7 +946,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                 if(this.fromAppHeader()) {
                     let params = {
                         "businessUnit": this.userData.businessUnit,
-                        "loginId": this.loginAuthenticated
+                        "loginId": this.loginAuthenticated()
                     };
                     this.angularDataService.getExtClockedInDataForCurrentLoggedInUser(params).subscribe(result => {
                         let data = result;
@@ -984,8 +984,8 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                                 "message": getVariMessage(this.lang(), data.message)
                             };
                         } else {
-                            self.sfeClockGridData = data.sfeClockData ? data.sfeClockData : [];
-                            self.setDefaultTimeChargeTypeForSfeClock(self.sfeClockGridData);
+                            self.sfeClockGridData.set(data.sfeClockData ? data.sfeClockData : []);
+                            self.setDefaultTimeChargeTypeForSfeClock(self.sfeClockGridData());
                             let gridInstance = this.sfeClockGrid()?.getGridInstance();
                             gridInstance.refresh();
                         }
@@ -1509,7 +1509,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         this.loginAuthenticated.set("");
         this.canClockOffAnyUser = lodash.get(this, 'sfeDomain.sfePwAdmin.allowClockOffOtherUser', 'F') == 'T';
         this.externalApiEnabled.set(lodash.get(this, "userData.businessUnitObj.gBusinessUnitExt.sendLaborChargingDataExt", "F") == "T");
-        if (this.isForExternalDataSend) {
+        if (this.isForExternalDataSend()) {
             this.populateChargeTypeList();
             let params = {
                 "businessUnit": this.userData.businessUnit

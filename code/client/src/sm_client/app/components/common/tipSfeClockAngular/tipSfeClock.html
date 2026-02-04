@@ -70,9 +70,9 @@
                         <h5 class="modal-title">{{lang().CURRENT_CLOCKED_IN_USERS}}</h5>
                         <div class="row margin-btn-rows">
                             <button id='tipSfeClockButton3' type="button" class="btn btn-sm btn-default btn-primary" [disabled]="sfeMultiClockScreenViewOnly()" (click)="sfeClockMultiOn()">{{lang().CLOCK_ON}}</button>
-                            <button id='tipSfeClockButton4' type="button" [disabled]="sfeClockGridData().length < 1 || sfeMultiClockScreenViewOnly" class="btn btn-sm btn-default btn-primary" (click)="sfeClockMultiOff()">{{lang().CLOCK_OFF}}</button>
+                            <button id='tipSfeClockButton4' type="button" [disabled]="sfeClockGridData().length < 1 || sfeMultiClockScreenViewOnly()" class="btn btn-sm btn-default btn-primary" (click)="sfeClockMultiOff()">{{lang().CLOCK_OFF}}</button>
                             <button id='tipSfeClockButton5' type="button" class="btn btn-sm btn-default btn-primary" (click)="sfeClockMultiCancel()">{{lang().CANCEL}}</button>
-                            <button id='tipSfeClockButton6' type="button" [disabled]="!loginid() || sfeMultiClockScreenViewOnly|| confirmButtonDisabled"
+                            <button id='tipSfeClockButton6' type="button" [disabled]="!loginid() || sfeMultiClockScreenViewOnly() || confirmButtonDisabled()"
                                     class="btn btn-sm btn-default btn-primary" (click)="sfeClockMultiOK()">{{lang().CONFIRM}}</button>
                         </div>
                     </div>
