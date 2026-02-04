@@ -1,6 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
-import { OnInit, AfterViewInit, Component, ElementRef, Input, ViewChild, Output, input } from "@angular/core";
+import { OnInit, AfterViewInit, Component, input, signal } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -19,38 +19,40 @@ import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBa
     ]
 })
 export class TipSfeIncompleteOperationComponent implements OnInit, AfterViewInit {
+	// Signal-based inputs - Angular 20 migration
 	lang = input<any>();
-    @Input() gridId: string;
-    @Input() gridData: any[];
+    gridId = input<string>();
+    gridData = input<any[]>();
+
+    // Signal properties - converted during Angular 20 migration for OnPush change detection
+    gridListConfig = signal<TipGridConfig<any>>(null);
+    gridContainer = signal<string>('');
 
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
-    gridContainer: string;
-    gridListConfig: TipGridConfig<any>;
 
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService) {
         this.angularDataService = angularDataService;
-		this.angularDataService = angularDataService;
 		this.messageDialogBoxService = messageDialogBoxService;
     }
     
     ngOnInit(): void {
-        this.gridContainer = "sfeClockFailedDataGridContainer";
+        this.gridContainer.set("sfeClockFailedDataGridContainer");
     }
 
 	ngAfterViewInit(): void {
-        this.gridListConfig = this.getOpCodeFailedDataGridConfig();
+        this.gridListConfig.set(this.getOpCodeFailedDataGridConfig());
 	}
 
     getOpCodeFailedDataGridConfig() {
         let self = this;
-        var gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
+        var gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer());
         var customGridConfig = {
             "dataSource": {
                 "store": {
                     "type": "array",
                     "key":  "operationCode",
-                    "data": this.gridData
+                    "data": this.gridData()
                 }
             },
             "columnAutoWidth": false,

@@ -152,12 +152,12 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         })
 
         this.subscribeToEventQueueService(this.domain, "BATCH_LOCKED", () => {
-            self.setCustomeElementsReadonlyFlag(self.customDataCaptureInstView, true, true);
+            self.setCustomeElementsReadonlyFlag(self.customDataCaptureInstView(), true, true);
         })
 
         this.subscribeToEventQueueService(this.domain, "OP_STEP_READONLY_LOGIC_CHANGED", (arg) => {
             let isReadOnly = lodash.get(arg, "payload.opStepReadOnly", false);
-            self.setCustomeElementsReadonlyFlag(self.customDataCaptureInstView, isReadOnly, true);
+            self.setCustomeElementsReadonlyFlag(self.customDataCaptureInstView(), isReadOnly, true);
         })
 
         this.subscribeToEventQueueService(this.domain, "BATCH_RECORD_CANCELED",  () => {
@@ -364,7 +364,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 this.setHasCustomElementData(0, 0, "SNS"); // No custom Element
             }
 
-            this.domain.sfeInstEnableCustomDataCapture = this.customDataCaptureInstView.length > 0;
+            this.domain.sfeInstEnableCustomDataCapture = this.customDataCaptureInstView().length > 0;
             //this.buildCustomDataInstElement();
         } else {
             $("#panelTest").css("height", maxHeight);
@@ -385,7 +385,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             || (this.domain.stepsToDisable && this.domain.currentOperationInfo.woOperationStepRecord && this.domain.stepsToDisable.includes(this.domain.currentOperationInfo.woOperationStepRecord.stepSn))
             || !this.doesUserHaveSkill());
         this.initializeCustomDataMeasurementVariables();
-        if (this.customDataCaptureInstView != null) {
+        if (this.customDataCaptureInstView() != null) {
             this.customDataCaptureInstView().forEach(element => {
                 element.drawRedBackGround = false;
                 element.embeddedHtml = true;
@@ -722,18 +722,18 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         if (!tempTimeLapseBatchData) {
             tempTimeLapseBatchData = this.domain.timeLapseOperationBatchData.timeLapseOperationDataList[0];
         }
-        this.customDataCaptureInstView[this.domain.timeLapseElementIndex].dateTimeRow = tempTimeLapseBatchData.dateTimeRow;
+        this.customDataCaptureInstView()[this.domain.timeLapseElementIndex].dateTimeRow = tempTimeLapseBatchData.dateTimeRow;
         if (tempTimeLapseBatchData.completionDate) {
-            this.customDataCaptureInstView[this.domain.timeLapseElementIndex].dateTimeRow.completionDate = frmtDateToDate(tempTimeLapseBatchData.completionDate);
+            this.customDataCaptureInstView()[this.domain.timeLapseElementIndex].dateTimeRow.completionDate = frmtDateToDate(tempTimeLapseBatchData.completionDate);
         }
         if (this.domain.currentSelectedTimeLapseBatchRecord) {
-            this.customDataCaptureInstView[this.domain.timeLapseElementIndex].dateTimeRow.opCollectionBatchNumber = this.domain.currentSelectedTimeLapseBatchRecord.batchNumber;
-            this.customDataCaptureInstView[this.domain.timeLapseElementIndex].dateTimeRow.completionDate = frmtDateToDate(this.domain.currentSelectedTimeLapseBatchRecord.startDateTime);
+            this.customDataCaptureInstView()[this.domain.timeLapseElementIndex].dateTimeRow.opCollectionBatchNumber = this.domain.currentSelectedTimeLapseBatchRecord.batchNumber;
+            this.customDataCaptureInstView()[this.domain.timeLapseElementIndex].dateTimeRow.completionDate = frmtDateToDate(this.domain.currentSelectedTimeLapseBatchRecord.startDateTime);
             this.domain.currentSelectedBatch().quantity = this.domain.currentSelectedTimeLapseBatchRecord.quantity;
             this.domain.currentSelectedTimeLapseBatchRecord = null;
         }
         this.setTimeLapseAttributeValuesToGridRows(tempTimeLapseBatchData.gridRows, this.domain.timeLapseOperationBatchData.attribute);
-        this.timeLapseInfoGridDataCollection[this.customDataCaptureInstView[this.domain.timeLapseElementIndex].elementId] = [];
+        this.timeLapseInfoGridDataCollection[this.customDataCaptureInstView()[this.domain.timeLapseElementIndex].elementId] = [];
 
         //if same operation code and same time lapse segment combination being used in multiple instructions, then there will be multiple
         //opTimeLapseData record which needs to be filtered out
@@ -742,15 +742,15 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 && record.subStepOrder == this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub
                 && (lodash.isEmpty(record.batchNumber) || record.batchNumber == this.domain.currentSelectedBatch().batchNumber));
             if (!objectIsEmpty(timeLapseGridRow)) {
-                this.timeLapseInfoGridDataCollection[this.customDataCaptureInstView[this.domain.timeLapseElementIndex].elementId].push(timeLapseGridRow);
+                this.timeLapseInfoGridDataCollection[this.customDataCaptureInstView()[this.domain.timeLapseElementIndex].elementId].push(timeLapseGridRow);
             }
         }
         //After rendering time lapse element, need to populate fields with already saved data value
         if (this.domain.customElementsInstDataFromDb && this.domain.currentSelectedBatch()
             && this.domain.currentSelectedBatch().batchNumber && this.customElementInstData) {
-            let timeLapseDataSavedValue = this.domain.customElementsInstDataFromDb.find(item => item.elementId == this.customDataCaptureInstView[this.domain.timeLapseElementIndex].elementId && item.batchNumber == this.domain.currentSelectedBatch().batchNumber);
+            let timeLapseDataSavedValue = this.domain.customElementsInstDataFromDb.find(item => item.elementId == this.customDataCaptureInstView()[this.domain.timeLapseElementIndex].elementId && item.batchNumber == this.domain.currentSelectedBatch().batchNumber);
             if (timeLapseDataSavedValue) {
-                this.populateTimeLapseSegmentFieldsWithSavedValue(timeLapseDataSavedValue, this.customDataCaptureInstView[this.domain.timeLapseElementIndex], this.customElementInstData);
+                this.populateTimeLapseSegmentFieldsWithSavedValue(timeLapseDataSavedValue, this.customDataCaptureInstView()[this.domain.timeLapseElementIndex], this.customElementInstData);
             }
         }
     }
@@ -773,8 +773,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             let serialNumberList = this.domain.currentSelectedTimeLapseBatchRecords.map(row => row.serialNumber);
             this.formBatchToSerialNumsRelation(serialNumberList);
             this.setCurrentBatchSerialNumbers();
-            this.customDataCaptureInstView[this.domain.timeLapseElementIndex].dateTimeRow.opCollectionBatchNumber = this.domain.currentSelectedTimeLapseBatchRecords[0].batchNumber;
-            this.customDataCaptureInstView[this.domain.timeLapseElementIndex].dateTimeRow.completionDate = frmtDateToDate(this.domain.currentSelectedTimeLapseBatchRecords[0].startDateTime);
+            this.customDataCaptureInstView()[this.domain.timeLapseElementIndex].dateTimeRow.opCollectionBatchNumber = this.domain.currentSelectedTimeLapseBatchRecords[0].batchNumber;
+            this.customDataCaptureInstView()[this.domain.timeLapseElementIndex].dateTimeRow.completionDate = frmtDateToDate(this.domain.currentSelectedTimeLapseBatchRecords[0].startDateTime);
             this.domain.currentSelectedTimeLapseBatchRecords = [];
             hideModal("#timeLapseSerializedBatchSelectPrompt");
         }
@@ -1072,8 +1072,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 this.domain.currentSelectedBatch().snsn = minStepSn;
                 batchRecordsDTO.batchReocord = this.domain.currentSelectedBatch();
                 if (this.domain.isTimeLapseElementInStep)  {
-                    batchRecordsDTO.operationTimeLapseDataPk = this.customDataCaptureInstView[this.domain.timeLapseElementIndex].dateTimeRow.operationTimeLapseDataPk;
-                    batchRecordsDTO.opCollectionBatchNumber = this.customDataCaptureInstView[this.domain.timeLapseElementIndex].dateTimeRow.opCollectionBatchNumber;
+                    batchRecordsDTO.operationTimeLapseDataPk = this.customDataCaptureInstView()[this.domain.timeLapseElementIndex].dateTimeRow.operationTimeLapseDataPk;
+                    batchRecordsDTO.opCollectionBatchNumber = this.customDataCaptureInstView()[this.domain.timeLapseElementIndex].dateTimeRow.opCollectionBatchNumber;
                 }
                 let params: CustomElementSaveRequestDto = {
                     "customElementsData":    dataToSave,
@@ -1261,9 +1261,9 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
 
             let elementIdList = [];
             if ( this.customDataCaptureInstView()) {
-                for (let key in this.customDataCaptureInstView) {
-                    if (this.customDataCaptureInstView[key] && this.customDataCaptureInstView[key].elementId) {
-                        elementIdList.push(this.customDataCaptureInstView[key].elementId);
+                for (let key in this.customDataCaptureInstView()) {
+                    if (this.customDataCaptureInstView()[key] && this.customDataCaptureInstView()[key].elementId) {
+                        elementIdList.push(this.customDataCaptureInstView()[key].elementId);
                     }
                 }
             }
@@ -1328,10 +1328,10 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         let customDataCaptureInstViewIndexsThatHaveData = new Set();
         if (dataFromDb && dataFromDb.length > 0) {
             for (let i = 0; i < dataFromDb.length; i++) {
-                for (let j = 0; j < this.customDataCaptureInstView.length; j++) {
-                    if (dataFromDb[i].elementId == this.customDataCaptureInstView[j].elementId && this.customDataCaptureInstView[j].dataCaptureLevel == 'O' && dataFromDb[i].batchNumber == batchNumber) { //Do this only for operation level elements
+                for (let j = 0; j < this.customDataCaptureInstView().length; j++) {
+                    if (dataFromDb[i].elementId == this.customDataCaptureInstView()[j].elementId && this.customDataCaptureInstView()[j].dataCaptureLevel == 'O' && dataFromDb[i].batchNumber == batchNumber) { //Do this only for operation level elements
                         customDataCaptureInstViewIndexsThatHaveData.add(j);
-                        switch (this.customDataCaptureInstView[j].elementType) {
+                        switch (this.customDataCaptureInstView()[j].elementType) {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
@@ -1345,13 +1345,13 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                                     this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
                                     this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
                                         this.customElementInstData[dataFromDb[i].elementId] = data.text;
-                                        this.customDataCaptureInstView[j].memoTextOriginal = lodash.cloneDeep(this.customElementInstData[dataFromDb[i].elementId]);
+                                        this.customDataCaptureInstView()[j].memoTextOriginal = lodash.cloneDeep(this.customElementInstData[dataFromDb[i].elementId]);
                                     });
                                 } else {
                                     this.customElementInstData[dataFromDb[i].elementId] = "";
                                 }
                                 if (dataFromDb[i].attachmentGrp) {
-                                    this.customDataCaptureInstView[j].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
+                                    this.customDataCaptureInstView()[j].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
                             }
@@ -1360,20 +1360,20 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                                     this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].textMtsn;
                                     this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
                                         this.customElementInstData[dataFromDb[i].elementId] = data.text;
-                                        this.customDataCaptureInstView[j].memoTextOriginal = lodash.cloneDeep(this.customElementInstData[dataFromDb[i].elementId]);
+                                        this.customDataCaptureInstView()[j].memoTextOriginal = lodash.cloneDeep(this.customElementInstData[dataFromDb[i].elementId]);
                                         let fields = JSON.parse(data.text);
-                                        this.customDataCaptureInstView[j].showSpcDataEntryGrid = fields.showSpcDataEntryGrid || false;
-                                        this.customDataCaptureInstView[j].spcDataEntryList = fields.spcDataEntryList || [];
+                                        this.customDataCaptureInstView()[j].showSpcDataEntryGrid = fields.showSpcDataEntryGrid || false;
+                                        this.customDataCaptureInstView()[j].spcDataEntryList = fields.spcDataEntryList || [];
                                     });
                                 } else {
-                                    this.customDataCaptureInstView[j].showSpcDataEntryGrid = false;
-                                    this.customDataCaptureInstView[j].spcDataEntryList = [];
+                                    this.customDataCaptureInstView()[j].showSpcDataEntryGrid = false;
+                                    this.customDataCaptureInstView()[j].spcDataEntryList = [];
                                 }
                                 break;
                             }
                             case 'number': {
                                 this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].numberValue;
-                                this.customDataCaptureInstView[j].drawRedBackGround = !this.numberFieldToleranceValidate(this.customDataCaptureInstView[j], this.customElementInstData);
+                                this.customDataCaptureInstView()[j].drawRedBackGround = !this.numberFieldToleranceValidate(this.customDataCaptureInstView()[j], this.customElementInstData);
                                 break;
                             }
                             case 'date':
@@ -1390,11 +1390,11 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                                 if (dataFromDb[i].startTime) {
                                     this.loadAssociatedMaterialAllocationRecords(dataFromDb[i].elementId, null);
                                 }
-                                this.customDataCaptureInstView[j].drawRedBackGround = !this.timeControlledToleranceValidate(this.customDataCaptureInstView[j], this.customElementInstData);
+                                this.customDataCaptureInstView()[j].drawRedBackGround = !this.timeControlledToleranceValidate(this.customDataCaptureInstView()[j], this.customElementInstData);
                                 break;
                             }
                             case 'timeLapseEvent': {
-                                this.populateTimeLapseSegmentFieldsWithSavedValue(dataFromDb[i], this.customDataCaptureInstView[j], this.customElementInstData);
+                                this.populateTimeLapseSegmentFieldsWithSavedValue(dataFromDb[i], this.customDataCaptureInstView()[j], this.customElementInstData);
                                 break;
                             }
                             case 'customDataCalculation': {
@@ -1403,7 +1403,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                                 break;
                             }
                             case 'recordAsset': {
-                                if (this.customDataCaptureInstView[j].assetInputType == 'undefined') {
+                                if (this.customDataCaptureInstView()[j].assetInputType == 'undefined') {
                                     this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
                                     break;
                                 }
@@ -1449,7 +1449,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         }
 
         if ((this.domain.currentOperationInfo.isOperationReadOnly && !isStepAlreadyReversedFromComplete) || !this.doesUserHaveSkill()) {
-            super.setScreenViewOnly([ this.customDataCaptureInstView ]);
+            super.setScreenViewOnly([ this.customDataCaptureInstView() ]);
         }
         this.customDataCalcIndex = 0;
         this.customDataCalc(snTransHistSn);
@@ -1655,8 +1655,8 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     }
 
     setFocusFromBarcode(): void{
-        if (this.customDataCaptureInstView && this.customDataCaptureInstView.length > 0) {
-            $('#' + this.customDataCaptureInstView[0].elementId + ' input').trigger("focus");
+        if (this.customDataCaptureInstView() && this.customDataCaptureInstView().length > 0) {
+            $('#' + this.customDataCaptureInstView()[0].elementId + ' input').trigger("focus");
         }
     }
 
