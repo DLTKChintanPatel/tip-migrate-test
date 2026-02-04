@@ -1634,6 +1634,10 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         let gridData = !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.allOpStepsForWo : lodash.cloneDeep( this.domain.originalOperationGridData());
         let row = !objectIsEmpty(groupManagementInfo) ? groupManagementInfo : this.domain.currentOperationInfo.woOperationStepRecord;
 
+        if (!gridData) {
+            return;
+        }
+
         gridData.sort((a, b) => {
             if (a.stepOrder == b.stepOrder) {
                 return a.stepOrderSub < b.stepOrderSub ? -1 : 1;
@@ -7178,7 +7182,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         let resolveFunc: () => void;
         let promise = new Promise<void>((resolve) => resolveFunc = resolve);
         let elementTypesThatRequiresToFetchMetaData = this.getElementTypesThatRequiresToFetchMetaData();
-        if (this.customDataCaptureInstView != null) {
+        if (this.customDataCaptureInstView() != null) {
             this.customDataCaptureInstView().forEach(element => {
                 element.drawRedBackGround = false;
                 element.embeddedHtml = true;
@@ -7428,7 +7432,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                         }
 
                         customElementCounter += 1;
-                        if (customElementCounter == this.customDataCaptureInstView.length) {
+                        if (customElementCounter == this.customDataCaptureInstView().length) {
                             resolveFunc();
                         }
                     });
@@ -7437,7 +7441,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 if (!elementTypesThatRequiresToFetchMetaData.includes(element.elementType) || (element.assetInputType == 'undefined')) {
                     //increment the element counter and resolve if it reaches the last element
                     customElementCounter += 1;
-                    if (customElementCounter == this.customDataCaptureInstView.length) {
+                    if (customElementCounter == this.customDataCaptureInstView().length) {
                         resolveFunc();
                     }
                 }
@@ -9184,8 +9188,8 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 <button class="btn" attr.title="{{lang().END}}" [disabled]="disableForwardCustom(element)" (click)="goLastCustom(element)">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" title="Save" [disabled]="!editCustomDataRow.get(element.id as number) ||objectIsEmpty(domain.currentSelectedBatch)" (click)="saveCustomDataChanges(element)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" [disabled]="!editCustomDataRow(element.id as number) ||objectIsEmpty(domain.currentSelectedBatch)" (click)="cancelCustomDataChanges(element)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn" title="Save" [disabled]="!editCustomDataRow.get(element.id as number) ||objectIsEmpty(domain.currentSelectedBatch())" (click)="saveCustomDataChanges(element)"><i class="glyphicon glyphicon-ok nomargin"></i></button>
+                <button class="btn" title="Cancel" [disabled]="!editCustomDataRow(element.id as number) ||objectIsEmpty(domain.currentSelectedBatch())" (click)="cancelCustomDataChanges(element)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 <!-- <button type="button" class="btn btn-primary center-block" attr.title="{{lang().OK }}" (click) = "customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ lang().OK }}</div></button> -->
             </div>
         </div>

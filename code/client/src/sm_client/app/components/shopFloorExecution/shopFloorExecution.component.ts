@@ -9802,7 +9802,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             }
             let elementIdList = [];
             if ( this.customDataCaptureInstView()) {
-                for (let key in this.customDataCaptureInstView) {
+                for (let key in this.customDataCaptureInstView()) {
                     if (this.customDataCaptureInstView()[key] && this.customDataCaptureInstView()[key].elementId) {
                         elementIdList.push(this.customDataCaptureInstView()[key].elementId);
                     }
