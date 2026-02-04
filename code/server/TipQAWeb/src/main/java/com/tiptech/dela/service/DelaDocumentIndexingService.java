@@ -169,9 +169,13 @@ public class DelaDocumentIndexingService {
             totalPythonOverhead = totalInsertionTime;  // All Python overhead is in this single batch call
 
             System.out.println("BENCHMARK: [OPTIMIZED] ✓ Batch insertion completed in " + totalInsertionTime + "ms");
-            System.out.println("BENCHMARK: [OPTIMIZED] Average per embedding: " + (totalInsertionTime / embeddingRowIds.size()) + "ms");
-            System.out.println("BENCHMARK: [OPTIMIZED] Individual inserts would have taken: ~" + (embeddingRowIds.size() * 150) + "ms");
-            System.out.println("BENCHMARK: [OPTIMIZED] Speedup achieved: " + String.format("%.1fx", (embeddingRowIds.size() * 150.0) / totalInsertionTime) + " faster!");
+            if (embeddingRowIds.size() > 0) {
+                System.out.println("BENCHMARK: [OPTIMIZED] Average per embedding: " + (totalInsertionTime / embeddingRowIds.size()) + "ms");
+                System.out.println("BENCHMARK: [OPTIMIZED] Individual inserts would have taken: ~" + (embeddingRowIds.size() * 150) + "ms");
+                System.out.println("BENCHMARK: [OPTIMIZED] Speedup achieved: " + String.format("%.1fx", (embeddingRowIds.size() * 150.0) / totalInsertionTime) + " faster!");
+            } else {
+                logger.error("BENCHMARK: [OPTIMIZED] ✗ Batch insertion returned 0 embeddings - check vector service logs");
+            }
 
             // Step 3: Save document chunks with links to embeddings
             int indexedChunks = 0;

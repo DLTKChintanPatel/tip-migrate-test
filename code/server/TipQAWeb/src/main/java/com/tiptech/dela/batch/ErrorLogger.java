@@ -14,12 +14,16 @@ import java.util.Date;
 /**
  * Logs errors to dela_sync_errors.log in TipQA/logs directory
  *
- * Thread-safe error logging for batch processing failures.
+ * THREAD SAFETY:
+ * - All log() methods are synchronized via lock object
+ * - Safe for concurrent access from multiple processing threads
+ * - File writes are serialized to prevent corruption and interleaved writes
+ *
  * Task 2536144: One-time sync of DMS documents to Vector DB
  * Task 2568751: Move batch job logs to TipQA/logs directory
  *
  * @author Ragini Khandelwal
- * @version 1.0.0
+ * @version 1.0.0 (Thread-safe)
  */
 @Component
 @Lazy
