@@ -92,7 +92,7 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
         $(this.findFormElement.nativeElement).on('show.bs.modal', function () {
 			$(this).find('.modal-body').css({
 				'max-height': '100%'
-			})
+			});
         });
 	}
 
@@ -124,13 +124,10 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 	}
 
 	showFindForm(gridInstance: GridComponent, rowSelectionKey: string, additionalGridInstance?: GridComponent) {
-		console.log('🟢 FindFormComponent: showFindForm called', { gridInstance, rowSelectionKey, additionalGridInstance });
 		this.findFormService.setGridInstance(gridInstance);
 		this.findFormService.setSelectionKey(rowSelectionKey ?? "");
 		this.additionalTabGridInstance = additionalGridInstance;
-		console.log('🟢 FindFormComponent: Calling renderFindForm(true)...');
 		this.renderFindForm(true);
-		console.log('✅ FindFormComponent: showFindForm completed');
 	}
 
 	hideFindForm() {
