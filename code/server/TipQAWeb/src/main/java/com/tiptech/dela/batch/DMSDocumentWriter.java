@@ -1,6 +1,7 @@
 package com.tiptech.dela.batch;
 
 import com.tiptech.dela.repository.DelaSQLiteRepository;
+import com.tiptech.dela.repository.DelaSkippedDocumentRepository;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.batch.item.Chunk;
@@ -43,6 +44,10 @@ public class DMSDocumentWriter implements ItemWriter<ProcessedDocument> {
 
     @Autowired
     private ErrorLogger errorLogger;
+    
+    @Autowired
+    private DelaSkippedDocumentRepository skippedDocRepository;
+
 
     // Thread-safe counters (used by multiple threads in parallel processing)
     private final AtomicInteger successCount = new AtomicInteger(0);
@@ -104,6 +109,17 @@ public class DMSDocumentWriter implements ItemWriter<ProcessedDocument> {
                     "SUCCESS",
                     doc.getChunks().size()
                 );
+                // 4. Mark retry success if this document was previously skipped (Task 2568750)
+                try {
+                    skippedDocRepository.markRetrySuccess(
+                        String.valueOf(doc.getDmsn()),
+                        doc.getBusinessUnit()
+                    );
+                } catch (Exception retryEx) {
+                    // Don't fail the write if retry status update fails
+                    logger.warn("Failed to update retry status for DMSN:{}: {}",
+                        doc.getDmsn(), retryEx.getMessage());
+                }
 
                 successCount.incrementAndGet();  // Thread-safe increment
 

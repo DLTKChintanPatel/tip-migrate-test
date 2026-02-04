@@ -34,6 +34,8 @@ import java.util.Map;
  * - GET    /sm/dela/admin/batch/status             - Get status of most recent job execution
  * - GET    /sm/dela/admin/batch/execution/{id}     - Get details of specific job execution
  * - GET    /sm/dela/admin/batch/executions?count=N - List recent job executions
+ * - GET    /sm/dela/admin/batch/skipped-documents  - Get list of failed/skipped documents (Task 2568750)
+ * - POST   /sm/dela/admin/batch/retry-skipped      - Retry all pending skipped documents (Task 2568750)
  *
  * @author Ragini Khandelwal
  * @version 1.0.0
@@ -59,6 +61,9 @@ public class DmsBatchController {
 
     @Autowired
     private com.tiptech.dela.batch.DMSSyncStatusManager syncStatusManager;
+
+    @Autowired
+    private com.tiptech.dela.repository.DelaSkippedDocumentRepository skippedDocRepository;
 
     /**
      * Start the DMS Vector Sync batch job
@@ -291,7 +296,7 @@ public class DmsBatchController {
      * @return Job execution details
      */
     @RequestMapping(value = "/execution/{executionId}", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<Map<String, Object>> getBatchJobExecution(@PathVariable Long executionId) {
+    public ResponseEntity<Map<String, Object>> getBatchJobExecution(@PathVariable("executionId") Long executionId) {
         logger.info("Job execution {} requested by user: {}", executionId, userInfo.getLoginId());
 
         try {
@@ -358,6 +363,168 @@ public class DmsBatchController {
             logger.error("Failed to get recent executions", e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(createErrorResponse("EXECUTIONS_RETRIEVAL_FAILED", "Failed to get executions: " + e.getMessage()));
+        }
+    }
+
+    /**
+     * Get all pending skipped documents for UI display
+     * GET /sm/dela/admin/batch/skipped-documents
+     *
+     * Task 2568750: Store skipped document metadata for retry mechanism
+     *
+     * Returns list of documents that failed during batch processing and are
+     * pending retry. Each document includes:
+     * - DMSN and Business Unit
+     * - File name and document title
+     * - Error type and error message
+     * - Skip date and job execution ID
+     *
+     * This endpoint is used by the UI to display failed documents to the user.
+     *
+     * Example:
+     * curl http://localhost:8080/TipQAWeb/sm/dela/admin/batch/skipped-documents
+     *
+     * @return List of pending skipped documents
+     */
+    @RequestMapping(value = "/skipped-documents", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Map<String, Object>> getSkippedDocuments() {
+        logger.info("Skipped documents requested by user: {}", userInfo.getLoginId());
+
+        try {
+            List<Map<String, Object>> skippedDocs = skippedDocRepository.getPendingSkippedDocuments();
+            int count = skippedDocRepository.getPendingSkippedDocumentCount();
+
+            Map<String, Object> response = new HashMap<>();
+            response.put("status", "SUCCESS");
+            response.put("totalCount", count);
+            response.put("documents", skippedDocs);
+            response.put("timestamp", new java.util.Date());
+
+            logger.info("Returning {} pending skipped documents", count);
+
+            return ResponseEntity.ok(response);
+
+        } catch (Exception e) {
+            logger.error("Failed to get skipped documents", e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(createErrorResponse("SKIPPED_DOCS_RETRIEVAL_FAILED",
+                    "Failed to get skipped documents: " + e.getMessage()));
+        }
+    }
+
+    /**
+     * Retry all pending skipped documents
+     * POST /sm/dela/admin/batch/retry-skipped
+     *
+     * Task 2568750: Store skipped document metadata for retry mechanism
+     *
+     * This endpoint starts a NEW batch job execution that will reprocess
+     * all documents that previously failed. The retry process:
+     * 1. Gets all pending skipped documents from dela_skipped_documents table
+     * 2. Starts batch job in RETRY mode with document list
+     * 3. Reader fetches these specific documents from DMS
+     * 4. Processor and Writer reprocess them normally
+     * 5. Successfully processed documents are marked as SUCCESS
+     *
+     * The original batch job code is reused - same Reader/Processor/Writer,
+     * just with different data source (retry list instead of full scan).
+     *
+     * Example:
+     * curl -X POST http://localhost:8080/TipQAWeb/sm/dela/admin/batch/retry-skipped
+     *
+     * @return Job execution details for retry job
+     */
+    @RequestMapping(value = "/retry-skipped", method = RequestMethod.POST, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Map<String, Object>> retrySkippedDocuments(HttpServletRequest request) {
+        logger.info("═══════════════════════════════════════════════════════════════");
+        logger.info("  DMS Vector Sync Batch Job - RETRY SKIPPED Request");
+        logger.info("═══════════════════════════════════════════════════════════════");
+        logger.info("User: {}", userInfo.getLoginId());
+        logger.info("Remote Address: {}", request.getRemoteAddr());
+
+        try {
+            // Get pending skipped documents
+            List<Map<String, Object>> skippedDocs = skippedDocRepository.getPendingSkippedDocuments();
+
+            if (skippedDocs.isEmpty()) {
+                logger.info("No pending skipped documents to retry");
+                logger.info("═══════════════════════════════════════════════════════════════");
+                Map<String, Object> response = new HashMap<>();
+                response.put("status", "NO_DOCUMENTS");
+                response.put("message", "No pending documents to retry");
+                response.put("documentsToRetry", 0);
+                return ResponseEntity.ok(response);
+            }
+
+            // Build comma-separated DMSN:BU pair list for retry
+            // Format: "DMSN1:BU1,DMSN2:BU2,DMSN3:BU3,..."
+            // This ensures we retry the exact (DMSN, BUSINESS_UNIT) combinations that failed
+            StringBuilder dmsnBuListBuilder = new StringBuilder();
+            for (int i = 0; i < skippedDocs.size(); i++) {
+                if (i > 0) dmsnBuListBuilder.append(",");
+                dmsnBuListBuilder.append(skippedDocs.get(i).get("dmsn"));
+                dmsnBuListBuilder.append(":");
+                dmsnBuListBuilder.append(skippedDocs.get(i).get("businessUnit"));
+            }
+            String dmsnBuPairList = dmsnBuListBuilder.toString();
+
+            logger.info("Preparing to retry {} documents", skippedDocs.size());
+            logger.info("DMSN:BU pairs to retry: {}", dmsnBuPairList);
+
+            // Create job parameters with RETRY mode
+            org.springframework.batch.core.JobParameters jobParameters =
+                new org.springframework.batch.core.JobParametersBuilder()
+                .addLong("startTime", System.currentTimeMillis())
+                .addString("mode", "RETRY")  // Special mode flag
+                .addString("retryDmsnList", dmsnBuPairList)  // Pass DMSN:BU pair list
+                .addString("triggeredBy", "REST_API_RETRY")
+                //.addString("triggeredByUser", userInfo.getLoginId())
+                        // TODO:  Hardcoded for now, later getting user info details from the UI value
+                        .addString("triggeredByUser", "admin")
+                .toJobParameters();
+
+            logger.info("Launching DMS Vector Sync Job in RETRY mode...");
+            logger.info("Job Parameters: {}", jobParameters);
+
+            // Launch the job asynchronously
+            org.springframework.batch.core.JobExecution jobExecution =
+                jobLauncher.run(dmsVectorSyncJob, jobParameters);
+
+            logger.info("✓ Retry job launched successfully!");
+            logger.info("Job Execution ID: {}", jobExecution.getId());
+            logger.info("Job Instance ID: {}", jobExecution.getJobInstance().getId());
+            logger.info("Initial Status: {}", jobExecution.getStatus());
+
+            // Build response
+            Map<String, Object> response = new HashMap<>();
+            response.put("status", "STARTED");
+            response.put("message", "Retry job started successfully");
+            response.put("jobExecutionId", jobExecution.getId());
+            response.put("jobInstanceId", jobExecution.getJobInstance().getId());
+            response.put("documentsToRetry", skippedDocs.size());
+            response.put("retryMode", true);
+            response.put("startTime", jobExecution.getStartTime() != null ?
+                java.sql.Timestamp.valueOf(jobExecution.getStartTime()).getTime() : null);
+            response.put("jobStatus", jobExecution.getStatus().toString());
+            response.put("triggeredBy", userInfo.getLoginId());
+
+            logger.info("═══════════════════════════════════════════════════════════════");
+
+            return ResponseEntity.ok(response);
+
+        } catch (org.springframework.batch.core.repository.JobExecutionAlreadyRunningException e) {
+            logger.warn("❌ Retry job is already running");
+            logger.info("═══════════════════════════════════════════════════════════════");
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(createErrorResponse("JOB_ALREADY_RUNNING",
+                    "Retry job is already running. Please wait for it to complete."));
+
+        } catch (Exception e) {
+            logger.error("❌ Failed to start retry job", e);
+            logger.info("═══════════════════════════════════════════════════════════════");
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(createErrorResponse("RETRY_JOB_START_FAILED",
+                    "Failed to start retry job: " + e.getMessage()));
         }
     }
 
