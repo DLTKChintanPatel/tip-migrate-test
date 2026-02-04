@@ -21,6 +21,38 @@ export class Conversation extends HTMLElement {
 
     this.list = document.createElement("ul");
     this.container.append(this.list);
+
+    // Suggested questions section
+    this.suggestedSection = document.createElement("div");
+    this.suggestedSection.setAttribute("class", "suggested-section");
+    this.suggestedSection.style.display = "none"; // Initially hidden
+
+    const suggestedHeader = document.createElement("div");
+    suggestedHeader.setAttribute("class", "suggested-header");
+    suggestedHeader.innerText = "Suggested:";
+    this.suggestedSection.append(suggestedHeader);
+
+    const suggestedQuestions = document.createElement("div");
+    suggestedQuestions.setAttribute("class", "suggested-questions");
+
+    const questions = [
+      "What's the updated process for handling returned material?",
+      "What documentation is required when material doesn't meet spec?",
+      "What PPE is required for working with chemical etchants?"
+    ];
+
+    questions.forEach(question => {
+      const questionBtn = document.createElement("button");
+      questionBtn.setAttribute("class", "suggested-question");
+      questionBtn.innerText = question;
+      questionBtn.addEventListener("click", () => {
+        this.dispatchEvent(new CustomEvent("suggested-click", { detail: { question } }));
+      });
+      suggestedQuestions.append(questionBtn);
+    });
+
+    this.suggestedSection.append(suggestedQuestions);
+    this.container.append(this.suggestedSection);
   }
 
   setAvatar(value) {
@@ -31,9 +63,19 @@ export class Conversation extends HTMLElement {
     this.list.innerHTML = "";
 
     this.messages.clear();
+
+    // Hide suggested questions when chat is cleared (they'll reappear after AI's first message)
+    if (this.suggestedSection) {
+      this.suggestedSection.style.display = "none";
+    }
   }
 
   startMessage(id, { showFeedback }, who = "human") {
+    // Hide suggested questions when first HUMAN message is sent (not AI messages)
+    if (this.suggestedSection && who === "human") {
+      this.suggestedSection.style.display = "none";
+    }
+
     const item = document.createElement("li");
     item.setAttribute("class", who);
 
@@ -87,6 +129,11 @@ export class Conversation extends HTMLElement {
 
     const message = this.messages.get(id);
     message.finishMessage();
+
+    // Show suggested questions after the first AI message (when list has only 1 item - the AI welcome)
+    if (this.suggestedSection && this.list.children.length === 1) {
+      this.suggestedSection.style.display = "block";
+    }
   }
 }
 

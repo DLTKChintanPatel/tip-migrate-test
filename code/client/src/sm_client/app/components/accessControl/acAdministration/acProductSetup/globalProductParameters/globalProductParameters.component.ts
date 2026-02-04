@@ -60,17 +60,30 @@ export class GlobalProductParametersComponent extends GlobalProductParametersCom
 
     saveData() : void {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-            // Capture the original indexing option before save
-            const originalIndexingOption = this.domain.currentSelectedRecordOriginal?.indexingOption;
             const currentIndexingOption = this.domain.currentSelectedRecord?.indexingOption;
-            const originalIndexingOptionFromDB = this.domain.originalIndexingOptionFromDB;
 
-            // Check if indexing option has changed OR if this is the first time an indexing option is being set
-            // (originalIndexingOptionFromDB was null/undefined and now we have a value)
-            const indexingOptionChanged = originalIndexingOption !== currentIndexingOption;
-            const isFirstTimeIndexingOptionSet = !originalIndexingOptionFromDB &&
-                                                 currentIndexingOption &&
-                                                 (currentIndexingOption === 'all' || currentIndexingOption === 'fromDate' || currentIndexingOption === 'newOnly');
+            // FIRE-AND-FORGET: Start the batch job in parallel with save (don't wait for save to complete)
+            // This runs immediately in the background without blocking the UI or waiting for save
+            // Trigger batch job whenever saving with any indexing option selected
+            if (currentIndexingOption &&
+                (currentIndexingOption === 'all' || currentIndexingOption === 'fromDate' || currentIndexingOption === 'newOnly')) {
+
+                // Fire the batch job start immediately - runs in parallel with save
+                this.globalProductParametersService.startDelaBatchJob().subscribe({
+                    next: (batchResult: any) => {
+                        console.log('DMS Vector Sync batch job started:', batchResult);
+                    },
+                    error: (error) => {
+                        console.error('Error starting batch job:', error);
+                        if (error?.error?.errorCode === 'SYNC_BLOCKED') {
+                            this.tipSharedService.messageDialogBoxService.show(
+                                error.error.message || 'Another sync is currently running. The batch job will need to be started manually after the current job completes.',
+                                this.enums.MESSAGE_DIALOG_BOX.OK
+                            );
+                        }
+                    }
+                });
+            }
 
             let params : GSetupDTO = {
                 ...this.domain.currentSelectedRecord,
@@ -83,6 +96,7 @@ export class GlobalProductParametersComponent extends GlobalProductParametersCom
                 params.documentTypes = JSON.stringify(params.documentTypes);
             }
 
+            // Save runs in parallel with batch job (fire-and-forget)
             this.globalProductParametersService.updateGSetup( params )
                 .subscribe( result => {
                     if ( result.message ) {
@@ -99,39 +113,6 @@ export class GlobalProductParametersComponent extends GlobalProductParametersCom
                             this.domain.currentRecordIndex = 0;
                         }
                         this.domain.saveCancel();
-
-                        // Start the DMS Vector Sync batch job if:
-                        // 1. Indexing option changed (user switched from one option to another), OR
-                        // 2. This is the first time an indexing option is being set (was null/undefined in DB, now has a value)
-                        // This is a fire-and-forget background process that doesn't block the UI
-                        if ((indexingOptionChanged || isFirstTimeIndexingOptionSet) &&
-                            currentIndexingOption &&
-                            (currentIndexingOption === 'all' || currentIndexingOption === 'fromDate' || currentIndexingOption === 'newOnly')) {
-                            // Fire the batch job start in the background without blocking the UI
-                            this.globalProductParametersService.startDelaBatchJob().subscribe({
-                                next: (batchResult: any) => {
-                                    // Log success but don't show blocking dialogs
-                                    console.log('DMS Vector Sync batch job started:', batchResult);
-                                },
-                                error: (error) => {
-                                    // Log the error without blocking the user
-                                    console.error('Error starting batch job:', error);
-
-                                    // Handle specific error cases with user-friendly messages
-                                    if (error?.error?.errorCode === 'SYNC_BLOCKED') {
-                                        // Another sync is running - show a non-blocking notification
-                                        this.tipSharedService.messageDialogBoxService.show(
-                                            error.error.message || 'Another sync is currently running. The batch job will need to be started manually after the current job completes.',
-                                            this.enums.MESSAGE_DIALOG_BOX.OK
-                                        );
-                                    }
-                                    // For other errors, just log to console (don't block the user)
-                                }
-                            });
-
-                            // Update the tracked original value from DB after triggering the batch job
-                            this.domain.originalIndexingOptionFromDB = currentIndexingOption;
-                        }
                     }
                 } );
         });

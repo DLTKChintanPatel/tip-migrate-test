@@ -11377,7 +11377,7 @@ export class AngularDataService {
     }
 
     startDelaBatchJob() {
-        return this.doPost<any>('sm/dela/admin/batch/start', {});
+        return this.doPost<any>('sm/dela/admin/batch/start', {}, true);
     }
 
     getBatchJobStatus() {
