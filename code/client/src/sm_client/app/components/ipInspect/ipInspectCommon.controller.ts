@@ -1006,6 +1006,11 @@ export class IpInspectCommonController extends BaseComponentController {
                     this.domain.ipDto = this.domain.inspectDetails();
                     this.domain.ipDtoOrig = this.domain.origDetails;
                     this.domain.setFlagChange( false );
+
+                    // Set domain.stepQty from inspectDetails for validation purposes
+                    if (this.domain.inspectDetails.stepQty) {
+                        this.domain.stepQty = this.domain.inspectDetails.stepQty;
+                    }
                 }
                 return Promise.resolve([]);
             });
@@ -1419,6 +1424,34 @@ export class IpInspectCommonController extends BaseComponentController {
         if ( this.isSerialized() && this.domain.ipDto.serialList.length < 1 && typeObj && typeObj.forceWoSn == 'T') {
             this.tipSharedService.messageDialogBoxService.show("SELECT_AT_LEAST_ONE_SN", this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
+        }
+
+        // Validate inspection quantity does not exceed work order quantity
+        if (this.newRec && this.newRec.lotQty && this.newRec.workOrder) {
+            let inspectionQty = this.newRec.lotQty;
+            let workOrderQty = this.domain.stepQty;
+
+            // Try to get work order quantity from multiple sources
+            if (!workOrderQty && this.domain.woInfo && this.domain.woInfo.orderQty) {
+                workOrderQty = this.domain.woInfo.orderQty;
+            }
+
+            if (!workOrderQty && this.domain.externalDomain &&
+                this.domain.externalDomain.currentOperationInfo &&
+                this.domain.externalDomain.currentOperationInfo.woOperationStepRecord) {
+                workOrderQty = this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.stepQty;
+            }
+
+            // If we have work order quantity, validate inspection quantity doesn't exceed it
+            if (workOrderQty && inspectionQty > workOrderQty) {
+                // Bug 2559320: Use language variable for translator support
+                // Check if language variable exists, otherwise use fallback
+                let warningMessage = this.vari[0].IP_INSP_QTY_EXCEEDS_WO_QTY
+                    ? this.vari[0].IP_INSP_QTY_EXCEEDS_WO_QTY.replace("%1%", inspectionQty.toString()).replace("%2%", workOrderQty.toString())
+                    : `Inspection quantity (${inspectionQty}) exceeds the work order quantity (${workOrderQty}). Please adjust the inspection quantity before proceeding.`;
+                this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
+            }
         }
 
         return true;
@@ -2538,9 +2571,9 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     selectWorkOrderFind ( rowData ) {
-        if (rowData) {
-            this.newRec.update(rec => ({...rec, workOrder: rowData.workOrder}));
-            this.setWorkOrderRelatedData(rowData);
+        if (rowData && rowData.length > 0) {
+            this.newRec.update(rec => ({...rec, workOrder: rowData[0].workOrder}));
+            this.setWorkOrderRelatedData(rowData[0]);
             $('#operationCode').focus();
         }
     }
@@ -2735,6 +2768,14 @@ export class IpInspectCommonController extends BaseComponentController {
         this.newRec.update(rec => ({...rec, lotCode: woRec.lotCode}));
         this.newRec.update(rec => ({...rec, warehouse: woRec.warehouse}));
         this.newRec.update(rec => ({...rec, contract: woRec.contract}));
+
+        // Store work order quantity for validation
+        if (!this.domain.woInfo) {
+            this.domain.woInfo = {};
+        }
+        this.domain.woInfo.orderQty = woRec.orderQty;
+        this.domain.stepQty = woRec.orderQty;
+
         this.populateStepSubStep();
         let preventCreatingIP = await this.isPreventCreatingIpForHeldPart();
         this.setFlagOfIpCreationValidation(!preventCreatingIP);
@@ -3451,8 +3492,9 @@ export class IpInspectCommonController extends BaseComponentController {
                 } else if (this.newRec() && this.newRec().lotQty && data.stepQty && (this.newRec().lotQty > data.stepQty)) {
                     this.newRec.update(rec => ({...rec, lotQty: data.stepQty}));
                 }
-                if (this.newRec() && this.newRec().lotQty) {
-                    this.setStepQty(this.newRec().lotQty);
+                // Store the work order step quantity for validation
+                if (data.stepQty) {
+                    this.setStepQty(data.stepQty);
                 }
                 this.operationStepChanged();
                 this.stepChanged = false;

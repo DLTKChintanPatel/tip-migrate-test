@@ -197,8 +197,9 @@ BEGIN
             WHERE stg_cds.ELEMENT_TYPE NOT IN ('recordAsset', 'timeControlled', 'timeLapseEvent');
 
             -- Insert recordAsset elements (undefined type only - simplified)
+            -- Note: JSON parsing requires SQL Server 2016+. Skipping JSON-dependent filtering for SQL Server 2012 compatibility.
             INSERT INTO SN_CUSTOM_DATA_SUMMARY (BUSINESS_UNIT, SNSN, BATCH_NUMBER, ELEMENT_ID, DISPLAY_NAME, ELEMENT_VALUE, DATA_TYPE)
-            SELECT 
+            SELECT
                 stg_cds.BUSINESS_UNIT,
                 stg_cds.SNSN,
                 stg_cds.BATCH_NUMBER,
@@ -208,9 +209,15 @@ BEGIN
                 'string' AS DATA_TYPE
             FROM STG_SN_CUSTOM_DATA_SUMMARY stg_cds
             WHERE stg_cds.ELEMENT_TYPE = 'recordAsset'
-                AND ISNULL(JSON_VALUE(stg_cds.ATTRIBUTES, '$.assetInputType'), 'undefined') = 'undefined';
+                AND (stg_cds.ATTRIBUTES IS NULL
+                     OR stg_cds.ATTRIBUTES NOT LIKE '%"assetInputType"%'
+                     OR stg_cds.ATTRIBUTES LIKE '%"assetInputType"%"undefined"%');
 
             -- Insert recordAsset grouped elements (assetNumber/assetFamily)
+            -- NOTE: This section requires OPENJSON which is only available in SQL Server 2016+ (compatibility level 130+)
+            -- Skipping this insert for SQL Server 2012 compatibility
+            -- TODO: Implement alternative JSON parsing or upgrade database compatibility level to 130+
+            /*
             WITH recordAssetGroupsRaw AS (
                 SELECT
                     stg_cds.BUSINESS_UNIT,
@@ -252,6 +259,7 @@ BEGIN
                 'string' AS DATA_TYPE
             FROM recordAssetGroupsRaw
             WHERE rn = 1;
+            */
 
             -- Insert timeControlled elements (4 rows per element: timeDuration, startTime, endTime, duration)
             INSERT INTO SN_CUSTOM_DATA_SUMMARY (BUSINESS_UNIT, SNSN, BATCH_NUMBER, ELEMENT_ID, DISPLAY_NAME, ELEMENT_VALUE, DATA_TYPE)
@@ -305,20 +313,25 @@ BEGIN
                 UNION ALL
 
                 -- duration
-                SELECT 
+                -- Note: JSON parsing requires SQL Server 2016+. Using string search for SQL Server 2012 compatibility.
+                SELECT
                     stg_cds.BUSINESS_UNIT,
                     stg_cds.SNSN,
                     stg_cds.BATCH_NUMBER,
                     'duration' AS ELEMENT_ID,
                     'Duration' AS DISPLAY_NAME,
-                    ISNULL(JSON_VALUE(stg_cds.ATTRIBUTES, '$.duration'), '') AS ELEMENT_VALUE,
+                    '' AS ELEMENT_VALUE,  -- Skipping JSON parsing for SQL Server 2012 compatibility
                     'number' AS DATA_TYPE
                 FROM STG_SN_CUSTOM_DATA_SUMMARY stg_cds
                 WHERE stg_cds.ELEMENT_TYPE = 'timeControlled'
-                    AND ISJSON(stg_cds.ATTRIBUTES) = 1
+                    AND stg_cds.ATTRIBUTES IS NOT NULL
             ) timeControlledData;
 
             -- Insert timeLapseEvent elements (2 rows per element: timeLapseWarning, timeLapseExpirationDate)
+            -- NOTE: This section requires OPENJSON which is only available in SQL Server 2016+ (compatibility level 130+)
+            -- Skipping this insert for SQL Server 2012 compatibility
+            -- TODO: Implement alternative JSON parsing or upgrade database compatibility level to 130+
+            /*
             WITH timeLapseCompletionDatesRaw AS (
                 SELECT
                     stg_cds.BUSINESS_UNIT,
@@ -352,7 +365,7 @@ BEGIN
             INSERT INTO SN_CUSTOM_DATA_SUMMARY (BUSINESS_UNIT, SNSN, BATCH_NUMBER, ELEMENT_ID, DISPLAY_NAME, ELEMENT_VALUE, DATA_TYPE)
             SELECT * FROM (
                 -- timeLapseWarning
-                SELECT 
+                SELECT
                     stg_cds.BUSINESS_UNIT,
                     stg_cds.SNSN,
                     stg_cds.BATCH_NUMBER,
@@ -385,7 +398,7 @@ BEGIN
                 UNION ALL
 
                 -- timeLapseExpirationDate
-                SELECT 
+                SELECT
                     stg_cds.BUSINESS_UNIT,
                     stg_cds.SNSN,
                     stg_cds.BATCH_NUMBER,
@@ -415,6 +428,7 @@ BEGIN
                 WHERE stg_cds.ELEMENT_TYPE = 'timeLapseEvent'
                     AND ISJSON(stg_cds.ATTRIBUTES) = 1
             ) timeLapseData;
+            */
 
             SET @batch_end_time = SYSDATETIME();
 
