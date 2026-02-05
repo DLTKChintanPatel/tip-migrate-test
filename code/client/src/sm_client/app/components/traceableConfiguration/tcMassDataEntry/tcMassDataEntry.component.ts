@@ -47,11 +47,11 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     partNumFilter = signal<string>('');
     massEntrytGridDataSource: TipGridDataSource<any>;
     massEntryGridHelper: GridHelper;
-    userCanEditLower = signal<boolean>(false);
+    userCanEditLower: boolean = false;  // Regular property - not used in template
     mapSource: any;
     upperLevelFilterElements = signal<any[]>([]);
     lowerLevelEntryElements = signal<any[]>([]);
-    isScreenViewOnly = signal<boolean>(false);
+    isScreenViewOnly: boolean = false;  // Regular property - not used in template
 
     lowerRowData: any;
 
@@ -123,7 +123,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
         }
 
         this.applyMenuItemAccess();
-        this.tcLowerLevelListCanEdit = this.userCanEditLower();
+        this.tcLowerLevelListCanEdit = this.userCanEditLower;
 
         this.defaultUiFields();
 
@@ -484,17 +484,17 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
             this.warningMessage = this.lang().NOT_AUTHORIZED_TC_CONFIGURATION;
             this.navigate(['/app/error'], { "data": this.warningMessage });
         } else if ( this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType == "E" ) {
-            this.isScreenViewOnly.set(false);
-            this.userCanEditLower.set(true);
+            this.isScreenViewOnly = false;
+            this.userCanEditLower = true;
         } else if ( this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType == "V" ) {
-            this.isScreenViewOnly.set(true);
-            this.userCanEditLower.set(false);
+            this.isScreenViewOnly = true;
+            this.userCanEditLower = false;
         }
     }
 
     getLowerLevelGridConfig ( lang ) {
         let gridConfig = GridComponent.getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.tcMassDataEntryService.getLowerLevelGridColumns( lang, this.userCanEditLower(), this.tcdomain );
+        gridConfig.columns = this.tcMassDataEntryService.getLowerLevelGridColumns( lang, this.userCanEditLower, this.tcdomain );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode":          'cell',
@@ -714,7 +714,7 @@ export class TcMassDataEntry extends TraceableConfigurationCommonController impl
     }
 
     allowChangeNontraceFields () {
-        return ( ( this.tcdomain.snPwadmin.allowChangeNontraceFields == 'T' ) && this.userCanEditLower() );
+        return ( ( this.tcdomain.snPwadmin.allowChangeNontraceFields == 'T' ) && this.userCanEditLower );
     }
 
     getSelectedRow () {
