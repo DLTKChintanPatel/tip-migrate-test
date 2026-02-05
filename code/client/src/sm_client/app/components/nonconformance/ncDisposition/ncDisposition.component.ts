@@ -2742,24 +2742,26 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.ncDispositionService.processToNextNcStatus(params)
             .subscribe(data => {
                 if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
-                    this.warningMessage = this.getVariMessage(data.message);
-                    if (!this.warningMessage) {
-                        this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
-                    }
-                    this.displayErrorMessage(this.warningMessage);
-                } else if (data.message && data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
-                    this.warningMessage = data.message;
-                    this.displayErrorMessage(this.warningMessage);
-                } else if (data.message && data.message == "SUBASSY_COMPONENT_PART_NUMBER_INVALID") {
-                    this.warningMessage = this.vari[0].SUBASSY_COMPONENT_PART_NUMBER_INVALID;
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                            $("#dispPn").trigger("focus");
-                        }
-                    });
+                    if (data.message && data.message.includes(this.vari[0].A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
+                        this.warningMessage = data.message;
+                        this.displayErrorMessage(this.warningMessage);
+                    } else if (data.message && data.message == "SUBASSY_COMPONENT_PART_NUMBER_INVALID") {
+                        this.warningMessage = this.vari[0].SUBASSY_COMPONENT_PART_NUMBER_INVALID;
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                                $("#dispPn").trigger("focus");
+                            }
+                        });
                 } else if (data.message && data.messageType == "WARNING") {
-                    this.splittedWarningMsgs = data.message.split("%split%");
-                    this.showNextSplittedWarningMessage();
+                        this.splittedWarningMsgs = data.message.split("%split%");
+                        this.showNextSplittedWarningMessage();
+                    } else {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        if (!this.warningMessage) {
+                            this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
+                        }
+                        this.displayErrorMessage(this.warningMessage);
+                    }
                 } else {
                     if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                         this.displayErrorMessage(data.message);
