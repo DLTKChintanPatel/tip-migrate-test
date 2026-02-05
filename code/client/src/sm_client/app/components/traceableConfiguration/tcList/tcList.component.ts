@@ -57,7 +57,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     traceableConfigList: any[];
     addCol: any;
     queryArg: any;
-    firstLoad = signal<boolean>(true);
+    firstLoad: boolean = true;  // Regular property - not used in template
     filter: any;
     sortOptions: any;
     customElementIds: any;
@@ -69,7 +69,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
     tcCompletionApprovalModal = viewChild<ElementRef>('tcCompletionApprovalModal');
     shelfLifeUpdateModal = viewChild<ElementRef>('shelfLifeUpdateModal');
-    processReport = viewChild<ElementRef>('processReport');
+    processReportModal = viewChild<ElementRef>('processReport');
     partNumberFindFormComponent = viewChild<PartNumberFindFormComponent>(PartNumberFindFormComponent);
     tcListGridDataSource: TipGridDataSource<SnUpperLevelDTO>;
     tcListGridHelper = signal<GridHelper | null>(null);
@@ -85,7 +85,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         public traceableConfigurationService: TraceableConfigurationService, public domain: TraceableConfigurationDomain,
         tipSharedService: TipSharedService, protected router: Router ) {
         super( "tcList", domain, traceableConfigurationService, tipSharedService, router )
-        this.shelfLifeUpdateModalData = {};
+        this.shelfLifeUpdateModalData.set({});
 
         effect(() => {
             const component = this.partNumberFindFormComponent();
@@ -206,7 +206,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
        if (isNullOrUndefined(this.domain.getListGridSetting())) {
            this.domain.setListGridSetting({});
        }
-       this.firstLoad.set(true);
+       this.firstLoad = true;
        this.sortOptions = null;
        this.filter = null;
     }
@@ -240,6 +240,22 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         }
         this.tcListGridDataSource.refreshMapSource();
         this.domain.currentGridResults = this.tcListGridDataSource.getStoredArrayInMapSource();
+    }
+
+    // Helper method for updating processReport signal
+    updateProcessReport(updates: Partial<any>) {
+        this.processReport.update(current => ({...current, ...updates}));
+    }
+
+    // Helper method for updating processReport signal with callback
+    updateProcessReportAndCallback(updates: Partial<any>, callback: () => void) {
+        this.processReport.update(current => ({...current, ...updates}));
+        callback();
+    }
+
+    // Helper method for updating shelfLifeUpdateModalData signal
+    updateShelfLifeUpdateModalData(updates: Partial<any>) {
+        this.shelfLifeUpdateModalData.update(current => ({...current, ...updates}));
     }
 
     // Navigation
@@ -328,8 +344,8 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             e.component.beginUpdate();
             superOnContentReady( e );
 
-            if (self.domain.tcList() && self.domain.tcList().length > 0 && self.firstLoad()) {
-                self.firstLoad.set(false);
+            if (self.domain.tcList() && self.domain.tcList().length > 0 && self.firstLoad) {
+                self.firstLoad = false;
                 if (!lodash.isEqual(self.domain.listGridSettings, {})) {
                     self.domain.listGridSettings.selectedRowKeys = [];
                     e.component.state(self.domain.listGridSettings);
@@ -475,7 +491,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                         this.domain.tcSelectedRow = {};
                         this.domain.allSelectedListRows = [];
                         this.domain.currentRecordIndex = -1;
-                        this.firstLoad.set(true);
+                        this.firstLoad = true;
                         this.loadMapSource();
                     }
                 });
@@ -493,7 +509,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                         this.domain.tcSelectedRow = {};
                         this.domain.allSelectedListRows = [];
                         this.domain.currentRecordIndex = -1;
-                        this.firstLoad.set(true);
+                        this.firstLoad = true;
                         this.loadMapSource();
                     }
                 });
@@ -809,7 +825,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
     assetNumberFindFormGridClickOK(selectedRows) {
         if (selectedRows && selectedRows[0].toolNum) {
-            this.shelfLifeUpdateModalData.toolNum = selectedRows[0].toolNum;
+            this.shelfLifeUpdateModalData().toolNum = selectedRows[0].toolNum;
         }
 
     }

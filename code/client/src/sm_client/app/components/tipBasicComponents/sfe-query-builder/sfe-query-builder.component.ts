@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy, Output, EventEmitter, ViewChild, ElementRef, ChangeDetectorRef, signal, output, ChangeDetectionStrategy, computed, effect, viewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, Output, EventEmitter, ViewChild, ElementRef, signal, output, ChangeDetectionStrategy, computed, effect, viewChild} from '@angular/core';
 import { Subscription } from 'rxjs';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed
@@ -149,7 +149,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
     private languageReadySubscription: Subscription | null = null;
     private updateLangSubscription: Subscription | null = null;
 
-    constructor(navigationService : NavigationService, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, protected router: Router, private cdr: ChangeDetectorRef) {
+    constructor(navigationService : NavigationService, tipSharedService: TipSharedService, messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService, protected router: Router) {
         super("sfeQueryBuilder", tipSharedService.angularDataService, navigationService, null, tipSharedService, router);
 
 		this.angularDataService = tipSharedService.angularDataService;
@@ -167,23 +167,6 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
             textField:        'label'
         };
         this.setCurrentQuery({});
-
-        // ✨ Effect for signal-based change detection with OnPush
-        effect(() => {
-            // Track template-bound signals for change detection
-            this.queryType();
-            this.currentQuery();
-            this.queryView();
-            this.savedQueries();
-            this.showGroupOp();
-            this.showRouteOperations();
-            this.isStatusActive();
-            this.saveQueryReadOnly();
-            this.isQueryViewOnly();
-            this.selectedSecurityGroups();
-            this.refreshDataSource();
-            this.cdr.markForCheck();
-        });
 
         // Effect to handle loginIdFindFormComponent initialization
         effect(() => {

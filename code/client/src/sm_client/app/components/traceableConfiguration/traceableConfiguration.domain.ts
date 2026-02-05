@@ -41,10 +41,10 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     isConfigUpdating: boolean;
     manageIndenturedMemoText: MemoResponseDTO;
 
-    // UI state - converted to signals
-    fullView = signal<boolean>(true);
+    // UI state - converted to signals (only if used in templates)
+    fullView: boolean = true;  // Regular property - not used in templates
     showTraceCodes = signal<boolean>(true);
-    showEventIntervalSegments = signal<boolean>(false);
+    showEventIntervalSegments = signal<boolean>(false);  // Signal - used in tcManageIndenture template
     isShopFloorTc = signal<boolean>(false);
     lockedByOther = signal<any>(null);
 
@@ -63,7 +63,7 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     // Arrays used in templates - converted to signals
     partList = signal<any[]>([]);
     reportTypeList = signal<any[]>([]);
-    gtLocationList = signal<any>(null);
+    gtLocationList: any = null;  // Regular property - not used in templates (commented out)
     tcList = signal<SnUpperLevelDTO[]>([]);
     tcCompletionApprovalGridData = signal<any[]>([]);
     tcLowerLevelList = signal<TcLowerLevel[]>([]);
@@ -138,7 +138,7 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
 
     clear () {
         this.memoMap = new Map();
-        this.fullView.set(true);
+        this.fullView = true;
         this.showTraceCodes.set(true);
         this.partNumberList = [];
         this.snPwadmin = null;
@@ -190,7 +190,7 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     }
 
     getLowerLevelOriginalGridData(){
-        return this.tcLowerLevelList;
+        return this.tcLowerLevelList();
     }
 
     getLowerLevelCurrentGridResults(){

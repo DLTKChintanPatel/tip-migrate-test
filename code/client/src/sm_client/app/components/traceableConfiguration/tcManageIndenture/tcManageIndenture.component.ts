@@ -2,7 +2,7 @@
 
 import { Router, RouterModule } from '@angular/router';
 import * as lodash from 'lodash';
-import { ChangeDetectionStrategy, Component, OnInit, OnDestroy, AfterViewInit, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnInit, OnDestroy, AfterViewInit, viewChild, signal } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { TcManageIndentureService } from './tcManageIndenture.service';
 import { TcManageIndentureCommmonController } from './tcManageIndentureCommmon.controller';
@@ -72,18 +72,18 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     tcIndenturedGridList: TcIndentureGridDTO[];
     tcIndenturedNodeList: TraceableIndenturedChartView;
     printEvaluateFields: { ca: boolean; ch: boolean; ip: boolean; nc: boolean; ri: boolean; };
-    showNc: string;
+    showNc = signal<string>('show');
     chartWidth: string;
-    pageWidth: string;
-    showChartView: string;
+    pageWidth = signal<string>('hide');
+    showChartView = signal<string>('true');
     nodeMap: Map<string, TraceableIndenturedChartView>;
-    includeBatchData: boolean;
-    includeInstructions: boolean;
-    includeTimeCharges: boolean;
-    printRelatedAttachments: boolean;
-    printRelatedAttachmentsAndLinkedDm: boolean;
+    includeBatchData = signal<boolean>(true);
+    includeInstructions = signal<boolean>(true);
+    includeTimeCharges = signal<boolean>(true);
+    printRelatedAttachments = signal<boolean>(false);
+    printRelatedAttachmentsAndLinkedDm = signal<boolean>(false);
     snSetup: SnSetupDTO;
-    traceableItemsOnly: boolean;
+    traceableItemsOnly = signal<boolean>(false);
     tcManageIndentureTabUrlMap: Map<string, string>;
     isFromShopFloor: boolean;
 
@@ -104,9 +104,9 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         this.tcManageIndentureContainer = GRID_CONTAINERS_GENERIC_NAMES.TC_MANAGE_INDENTURE_CONTAINER;
         this.tcManageIndentureGenericName = GRID_CONTAINERS_GENERIC_NAMES.TC_MANAGE_INDENTURE_GENERIC_NAME;
         this.chartWidth = "col-md-12";
-        this.pageWidth = "hide";
-        this.showChartView = "true";
-        this.showNc = "show";
+        this.pageWidth.set("hide");
+        this.showChartView.set("true");
+        this.showNc.set("show");
         this.printEvaluateFields = {
             'ca': true,
             'ch': true,
@@ -119,9 +119,9 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
 
         this.nodeMap = new Map();
         this.domain.manageIndenturedSelectedRow = {};
-        this.includeBatchData = window.localStorage.getItem('includeBatchData') == "false" ? false : true;
-        this.includeInstructions = window.localStorage.getItem('includeInstructions') == "false" ? false : true;
-        this.includeTimeCharges = window.localStorage.getItem('includeTimeCharges') == "false" ? false : true;
+        this.includeBatchData.set(window.localStorage.getItem('includeBatchData') == "false" ? false : true);
+        this.includeInstructions.set(window.localStorage.getItem('includeInstructions') == "false" ? false : true);
+        this.includeTimeCharges.set(window.localStorage.getItem('includeTimeCharges') == "false" ? false : true);
         this.tcIndenturedGridList = this.domain.manageIndenturedList.traceableIndenturedTreeView;
         this.tcIndenturedNodeList = this.domain.manageIndenturedList.traceableIndenturedChartView;
         this.generateMap(this.tcIndenturedNodeList);
@@ -150,7 +150,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         conditionFormat.setupConditionFormat();
         this.showEventIntervalSegmentsChanged();
         if (this.tcIndenturedNodeList) {
-            this.ncNodeView(this.showNc);
+            this.ncNodeView(this.showNc());
         }
     }
 
@@ -216,7 +216,7 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     }
 
     ncNodeView(value: string): void {
-        if (value == "show" && !this.traceableItemsOnly) {
+        if (value == "show" && !this.traceableItemsOnly()) {
             this.tipNodeViewComponent()?.updateChart(this.tcIndenturedNodeList as TipChartNode);
         } else if (this.tcIndenturedNodeList) {
             this.filterChartViewList(this.tcIndenturedNodeList);
@@ -237,10 +237,10 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     removeFilteredNodes(nodes: TraceableIndenturedChartView): void {
         if (nodes.children) {
             let filtered: TraceableIndenturedChartView[] = nodes.children.filter(record => {
-                if (this.traceableItemsOnly) {
-                    return record.isTraceableItem || (this.showNc == "show" && record.ncnumber);
+                if (this.traceableItemsOnly()) {
+                    return record.isTraceableItem || (this.showNc() == "show" && record.ncnumber);
                 } else {
-                    return this.showNc == "show" || !record.ncnumber;
+                    return this.showNc() == "show" || !record.ncnumber;
                 }
             });
             nodes.children = filtered;
@@ -606,18 +606,18 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
 
     // toggle widths
     toggleCharts(): void {
-        if (this.pageWidth == "hide") {
-            this.pageWidth = "col-md-8";
+        if (this.pageWidth() == "hide") {
+            this.pageWidth.set("col-md-8");
             this.chartWidth = "col-md-4";
         } else {
-            this.pageWidth = "hide";
+            this.pageWidth.set("hide");
             this.chartWidth = "col-md-12";
         }
     }
 
     // sets tab width when tab is selected
     openPage(): void {
-        this.pageWidth = "col-md-8";
+        this.pageWidth.set("col-md-8");
         this.chartWidth = "col-md-4";
     }
 
@@ -639,22 +639,22 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
             "generateNC":                         this.printEvaluateFields.nc,
             "generateRI":                         this.printEvaluateFields.ri,
             "businessUnit":                       this.userData.businessUnit,
-            "includeBatchData":                   this.includeBatchData,
-            "includeInstructions":                this.includeInstructions,
-            "includeTimeCharges":                 this.userData.businessUnitObj.activateTimeCharging == 'T' ? this.includeTimeCharges : false,
+            "includeBatchData":                   this.includeBatchData(),
+            "includeInstructions":                this.includeInstructions(),
+            "includeTimeCharges":                 this.userData.businessUnitObj.activateTimeCharging == 'T' ? this.includeTimeCharges() : false,
             "lowerLevelCustomElementIds":         this.domain.lowerLevelCustomElementIds,
             "upperLevelCustomElementIds":         this.domain.upperLevelCustomElementIds,
             "includeWoTravelerReport":            this.doesUserHaveSfeLicense(),
-            "printRelatedAttachments":            this.printRelatedAttachments,
-            "printRelatedAttachmentsAndLinkedDm": this.printRelatedAttachmentsAndLinkedDm
+            "printRelatedAttachments":            this.printRelatedAttachments(),
+            "printRelatedAttachmentsAndLinkedDm": this.printRelatedAttachmentsAndLinkedDm()
         };
         this.tipDownloadFileComponent()?.downloadFileFromServer({method: "PUT", name: 'tc/traceableConfigurationPrintFunction', fields: params}, null, true);
     }
 
     updateLocalStorage(): void {
-        window.localStorage.setItem('includeBatchData', this.includeBatchData == false ? "false" : "true");
-        window.localStorage.setItem('includeInstructions', this.includeInstructions == false ? "false" : "true");
-        window.localStorage.setItem('includeTimeCharges', this.includeTimeCharges == false ? "false" : "true");
+        window.localStorage.setItem('includeBatchData', this.includeBatchData() == false ? "false" : "true");
+        window.localStorage.setItem('includeInstructions', this.includeInstructions() == false ? "false" : "true");
+        window.localStorage.setItem('includeTimeCharges', this.includeTimeCharges() == false ? "false" : "true");
     }
 
     disablePrintButton(): boolean {
@@ -706,10 +706,10 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
     }
 
     traceableItemsOnlyChanged(): void {
-        if (this.showChartView == "true") {
+        if (this.showChartView() == "true") {
             this.filterTreeViewForTracebaleItems();
         } else {
-            this.ncNodeView(this.showNc);
+            this.ncNodeView(this.showNc());
         }
     }
 
@@ -718,10 +718,10 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         let treeList: dxTreeList = this.treeListComponent().getTreeListInstance();
         treeList.clearFilter();
         treeList.filter((item: TcIndentureGridDTO) => {
-            if (self.traceableItemsOnly) {
-                return (self.showNc == "show" && !isNullOrUndefined(item.ncnumber));
+            if (self.traceableItemsOnly()) {
+                return (self.showNc() == "show" && !isNullOrUndefined(item.ncnumber));
             } else {
-                return (self.showNc == "show" || !item.ncnumber);
+                return (self.showNc() == "show" || !item.ncnumber);
             }
         });
     }
