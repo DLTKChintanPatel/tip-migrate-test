@@ -247,24 +247,13 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 try {
                     // Save any pending edit data from the currently active cell
                     this.dataGrid.dataGrid.instance.saveEditData();
-                    console.log('[IP Save] Committed pending cell edits before save');
+                    // console.log('[IP Save] Committed pending cell edits before save');
                 } catch (e) {
                     console.warn('[IP Save] Could not commit pending edits:', e);
                 }
             }
 
             // DEBUGGER #0: Row collection for save - CRITICAL CHECK
-            debugger;
-            console.log('[DEBUG #0] IP_RECORD_SAVE event triggered - collecting rows for save');
-            console.log('[DEBUG #0] All grid data:', this.domain.ipInspectInspectionGridData.map(r => ({
-                critCode: r.critCode,
-                critSN: r.critSN,
-                measure: r.measure,
-                attribute: r.attribute,
-                measurementType: r.measurementType,
-                isCriteriaDataModified: r.isCriteriaDataModified,
-                numResultSn: r.numResultSn
-            })));
 
             let rows = [];
             let rowsAlreadyAdded = new Set(); // Track added rows to avoid duplicates
@@ -315,16 +304,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 }
             }
 
-            console.log('[DEBUG #0b] Rows collected for save:', {
-                count: rows.length,
-                rows: rows.map(r => ({
-                    critCode: r.critCode,
-                    critSN: r.critSN,
-                    measure: r.measure,
-                    attribute: r.attribute,
-                    isCriteriaDataModified: r.isCriteriaDataModified
-                }))
-            });
 
             this.validateCriteria(rows).then( data => {
                 let  saveDefer = this.saveMultiRow( rows ,null);
@@ -443,7 +422,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
     activate () {
         // DEBUGGER #9: activate() called - grid refresh logic
-        debugger;
         super.activate();
          //TODO: find syntax and usecase
         ($(this.ipInspectionImageDiv) as any).draggable({ "handle": 'img' });
@@ -456,28 +434,9 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         const gridIsForDifferentRecord = !gridIsEmpty && this.domain.currentGridRecordPk !== currentRecordPk;
         const gridNeedsRefresh = gridIsEmpty || gridIsForDifferentRecord;
 
-        console.log('[DEBUG #9] activate() - grid refresh decision:', {
-            gridIsEmpty,
-            currentRecordPk,
-            domainCurrentGridRecordPk: this.domain.currentGridRecordPk,
-            gridIsForDifferentRecord,
-            gridNeedsRefresh,
-            existingGridData: this.domain.ipInspectInspectionGridData ?
-                this.domain.ipInspectInspectionGridData.slice(0, 3).map(r => ({
-                    critCode: r.critCode,
-                    measure: r.measure
-                })) : [],
-            specificCriteriaDTOList: this.inspectionData.specificCriteriaDTOList ?
-                this.inspectionData.specificCriteriaDTOList.slice(0, 3).map(r => ({
-                    critCode: r.critCode,
-                    measure: r.measure
-                })) : []
-        });
 
         if (gridNeedsRefresh) {
-            // DEBUGGER #10: Grid refresh happening - watch merge
-            debugger;
-            console.log('[DEBUG #10] Grid refresh triggered - before merge');
+            // DEBUGGER #10: Grid refresh happening - watch merge            
 
             // Use smart merge to preserve any modified rows
             const freshData = lodash.cloneDeep(this.inspectionData.specificCriteriaDTOList);
@@ -485,13 +444,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             this.domain.ipInspectInspectionGridData = this.mergePreserveModified(freshData, existingData);
             this.domain.currentGridRecordPk = currentRecordPk;
 
-            console.log('[DEBUG #10b] After merge - grid data:', {
-                gridData: this.domain.ipInspectInspectionGridData.slice(0, 3).map(r => ({
-                    critCode: r.critCode,
-                    measure: r.measure,
-                    numResultSn: r.numResultSn
-                }))
-            });
         }
         this.ipInspectInspectionGridDataCopy = lodash.cloneDeep(this.domain.ipInspectInspectionGridData);
         // $('#resultRemarks').attr('contenteditable', this.canEditIP() && !(this.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F'));
@@ -621,17 +573,9 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
     getData () {
         // DEBUGGER #7: getData() called - check timing
-        debugger;
-        console.log('[DEBUG #7] getData() called', {
-            saveInProgress: this.saveInProgress,
-            timeSinceLastSave: Date.now() - this.lastSaveTime,
-            lastSaveTime: new Date(this.lastSaveTime).toISOString(),
-            willSkip: this.saveInProgress || (Date.now() - this.lastSaveTime < 500)
-        });
 
         // Prevent getData() within 500ms of save completion to avoid race condition
         if (this.saveInProgress || (Date.now() - this.lastSaveTime < 500)) {
-            console.log('[IP Inspection] Skipping getData() - recent save operation in progress or just completed');
             return;
         }
 
@@ -648,15 +592,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
             this.getInspectionData().then( data => {
                 // DEBUGGER #8: After getInspectionData() returns - inspect fresh data
-                debugger;
-                console.log('[DEBUG #8] Fresh data from server:', {
-                    specificCriteriaDTOList: this.domain.inspectDetails.specificCriteriaDTOList ?
-                        this.domain.inspectDetails.specificCriteriaDTOList.map(r => ({
-                            critCode: r.critCode,
-                            measure: r.measure,
-                            numResultSn: r.numResultSn
-                        })) : []
-                });
 
                 this.inspectionData = this.domain.inspectDetails;
                 this.ipToolUsageData = this.domain.inspectDetails.ipToolUsageData;
@@ -2130,8 +2065,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
      saveMultiRow ( rowData, gridAdd ) : Promise<void> {
         // DEBUGGER #1: Entry point for save operation
-        debugger;
-        console.log('[DEBUG #1] saveMultiRow started', { rowDataCount: rowData.length, gridAdd: gridAdd });
 
         // Set flag to prevent getData() race condition
         this.saveInProgress = true;
@@ -2214,35 +2147,9 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 return Promise.reject();
             } else {
                 // DEBUGGER #2: Right before API call - inspect saveInspectionRowRequestDTO
-                debugger;
-                // Log details about rows being saved for diagnostics
-                console.log('[DEBUG #2] About to call API - Saving inspection data:', {
-                    ipsn: saveInspectionRowRequestDTO.ipsn,
-                    criteriaCount: saveInspectionRowRequestDTO.ipCrit.length,
-                    isCriteriaRowSaving: saveInspectionRowRequestDTO.isCriteriaRowSaving,
-                    criteria: saveInspectionRowRequestDTO.ipCrit.map(c => ({
-                        critCode: c.critCode,
-                        critSN: c.critSN,
-                        measure: c.measure,
-                        attribute: c.attribute,
-                        measurementType: c.measurementType,
-                        numResultSn: c.numResultSn
-                    }))
-                });
 
                 return firstValueFrom( this.ipInspectInspectService.ipInspectionSave( saveInspectionRowRequestDTO )).then( result =>{
                     // DEBUGGER #3: API response received - inspect result
-                    debugger;
-                    console.log('[DEBUG #3] API response received:', {
-                        hasMessage: !!result.message,
-                        ipCritCount: result.ipCrit ? result.ipCrit.length : 0,
-                        ipCritSample: result.ipCrit ? result.ipCrit.map(c => ({
-                            critCode: c.critCode,
-                            critSN: c.critSN,
-                            measure: c.measure,
-                            numResultSn: c.numResultSn
-                        })) : []
-                    });
 
                     if (result.message) {
                         let warningMessage = this.getVariMessage(result.message);
@@ -2263,39 +2170,11 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                         if (rowData && originalGridRowReferences) {
                             if (lodash.isArray(result.ipCrit)) {
                                 // DEBUGGER #4: Before merge loop - inspect data to be merged
-                                debugger;
-                                console.log('[DEBUG #4] Starting merge loop:', {
-                                    originalGridRowReferencesCount: originalGridRowReferences.length,
-                                    resultIpCritCount: result.ipCrit.length,
-                                    originalData: originalGridRowReferences.map(r => ({
-                                        critCode: r.critCode,
-                                        measure: r.measure,
-                                        numResultSn: r.numResultSn
-                                    })),
-                                    resultData: result.ipCrit.map(r => ({
-                                        critCode: r.critCode,
-                                        measure: r.measure,
-                                        numResultSn: r.numResultSn
-                                    }))
-                                });
 
                                 for (let i = 0; i < result.ipCrit.length && i < originalGridRowReferences.length; i++) {
                                     // DEBUGGER #5: Inside merge loop for each row
                                     if (i === 0 || i === result.ipCrit.length - 1) {
                                         // Only break on first and last iteration to avoid too many breaks
-                                        debugger;
-                                        console.log('[DEBUG #5] Merging row', i, {
-                                            original: {
-                                                critCode: originalGridRowReferences[i].critCode,
-                                                measure: originalGridRowReferences[i].measure,
-                                                numResultSn: originalGridRowReferences[i].numResultSn
-                                            },
-                                            fromServer: {
-                                                critCode: result.ipCrit[i].critCode,
-                                                measure: result.ipCrit[i].measure,
-                                                numResultSn: result.ipCrit[i].numResultSn
-                                            }
-                                        });
                                     }
 
                                     // Defensive: Preserve critical fields before merge
@@ -2331,25 +2210,10 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                                 }
                                
                                 // DEBUGGER #6: After merge loop - inspect merged data before backup
-                                debugger;
-                                console.log('[DEBUG #6] After merge, before backup to specificCriteriaDTOList:', {
-                                    gridData: this.domain.ipInspectInspectionGridData.map(r => ({
-                                        critCode: r.critCode,
-                                        measure: r.measure,
-                                        numResultSn: r.numResultSn
-                                    }))
-                                });
 
                                 this.inspectionData.specificCriteriaDTOList = lodash.cloneDeep(this.domain.ipInspectInspectionGridData);
                                 this.domain.inspectDetails.specificCriteriaDTOList = lodash.cloneDeep(this.domain.ipInspectInspectionGridData);
 
-                                console.log('[DEBUG #6b] Backup created:', {
-                                    specificCriteriaDTOList: this.inspectionData.specificCriteriaDTOList.map(r => ({
-                                        critCode: r.critCode,
-                                        measure: r.measure,
-                                        numResultSn: r.numResultSn
-                                    }))
-                                });
 
                                 // Update tracking in DOMAIN to ensure grid isn't overwritten on next activate()
                                 this.domain.currentGridRecordPk = this.inspectionData.ipRec ? this.inspectionData.ipRec.ipRecordPk : null;
@@ -2384,7 +2248,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                         // Mark save as complete to allow getData() after 500ms delay
                         this.saveInProgress = false;
                         this.lastSaveTime = Date.now();
-                        console.log('[IP Inspection] Save completed successfully at', new Date(this.lastSaveTime).toISOString());
 
                         return Promise.resolve();
                     }
@@ -2431,7 +2294,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         }
 
         // Merge fresh data with preserved modified rows
-        console.log(`[IP Inspection] Preserving ${modifiedMap.size} modified rows during data refresh`);
         freshData.forEach(freshRow => {
             const key = `${freshRow.pk}_${freshRow.critSN}_${freshRow.numResultSn || 0}`;
             const modifiedRow = modifiedMap.get(key);
@@ -2442,7 +2304,6 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 freshRow.passQty = modifiedRow.passQty;
                 freshRow.failQty = modifiedRow.failQty;
                 freshRow['isCriteriaDataModified'] = true;
-                console.log(`[IP Inspection] Preserved modified data for criteria ${freshRow.critCode}, measure=${freshRow.measure}`);
             }
         });
 
