@@ -239,6 +239,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
                     self.ipCommonCriteriaDomain.setSelectedListRow({});
                     self.ipCommonCriteriaDomain.setModifiedCritRecord({});
                     self.updateHeaderInfo();
+                    self.ipCommonCriteriaDomain.dispatchEvent( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
                     console.log( "GOING TO LIST!" );
                     this.navigate(['/app/ipcommoncriteria/ipcommoncriterialist'], {});
                 }
@@ -454,6 +455,38 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     saveDataToDb () {
         // TODO: Fix hlog usage - $log.info( "saveDataToDb" );
         const modifiedRecord = this.ipCommonCriteriaDomain.getModifiedCritRecord();
+
+        // FIX: Convert any boolean T/F fields to "T"/"F" strings
+        // Database expects 1-character strings, but tipTrueFalseValue directive sometimes leaves them as booleans
+        const booleanFields = [
+            'toolNumbersRequired',
+            'measurementReq',
+            'firstarticle',
+            'lotByLot',
+            'engineering',
+            'rework',
+            'allowAttributeSpecs',
+            'requireRevision',
+            'isReviewTextRevised',
+            'prvntIfPriorCritIncmp',
+            'machineCapable',
+            'isInstTextRevised'
+        ];
+
+        booleanFields.forEach(fieldName => {
+            if (modifiedRecord[fieldName] !== undefined && modifiedRecord[fieldName] !== null) {
+                if (typeof modifiedRecord[fieldName] === 'boolean') {
+                    modifiedRecord[fieldName] = modifiedRecord[fieldName] ? "T" : "F";
+                }
+            }
+        });
+
+        // FIX: accountability field cannot be empty string - must be a valid 1-char value
+        // Default to 'P' (Product) if empty
+        if (modifiedRecord.accountability === '' || modifiedRecord.accountability === null || modifiedRecord.accountability === undefined) {
+            modifiedRecord.accountability = 'P';
+        }
+
         let params : SaveIpCommonCriteriaRequestDTO = {
             "critRecord":           modifiedRecord,
             "businessUnit":         this.userData.businessUnit,
@@ -464,10 +497,11 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
             "customElement":        this.ipCommonCriteriaDomain.getCustomDataEdited() ? this.ipCommonCriteriaDomain.getSegmentRecord() : null,
             "isReactivating":       this.ipCommonCriteriaDomain.getIsReactivating()
         };
+
         return this.ipCommonCriteriaService.saveIpCommonCriteria( params ).subscribe( data =>{
             // TODO: Fix hlog usage - $log.info( "saveDataToDb result: ", data );
             let isSuccess = false;
-            if ( data.message ) {
+                if ( data.message ) {
                 if ( data.message == "DUPLICATE_CRITERIA_RECORD" ) {
                     let warningMessage = this.lang()[data.message];
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -511,6 +545,10 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
                 this.ipCommonCriteriaDomain.setCustomDataEdited(false);
             }
             return isSuccess;
+        }, error => {
+            // Show error to user
+            const errorMessage = error.error?.message || error.message || 'An error occurred while saving.';
+            this.tipSharedService.messageDialogBoxService.show(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } );
     }
 
