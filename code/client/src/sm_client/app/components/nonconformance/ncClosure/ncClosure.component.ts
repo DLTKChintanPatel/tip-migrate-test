@@ -950,6 +950,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     if (this.IsJsonString(data.message)) {
                         // Need to handle IP Messages as well like this. For that need to make server side change whe we have nothing to do
                         this.domain.failedLinkedRecMessage = data.message;
+                        this.handleValidationErrors(data.message);
                     }
                     if (data.ncRecord) {
                         let reqParams: NonconformanceGetRequestDTO = {
