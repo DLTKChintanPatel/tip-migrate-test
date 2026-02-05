@@ -104,7 +104,13 @@ export class IpCommonCriteriaReview extends IpCommonCriteriaController implement
         this.isScreenReadOnly.set(false);
         this.ipCommonCriteriaDomain.setCreateNewDisable(false);
         this.ipCommonCriteriaDomain.setSaveDataDisable(!this.objectIsEmpty(this.ipCommonCriteriaDomain.getModifiedCritRecord()) ? false : true);
-        if ( this.userData.menuAccessMap.IPfrmIpCommCrit121.accessType != 'E' || this.ipCommonCriteriaDomain.ipSetup.reqCritApproval == "F" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) || this.objectIsEmpty(this.ipCommonCriteriaDomain.getSelectedListRow())) {
+
+        const condition1 = this.userData.menuAccessMap.IPfrmIpCommCrit121.accessType != 'E';
+        const condition2 = this.ipCommonCriteriaDomain.ipSetup.reqCritApproval == "F";
+        const condition3 = this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit;
+        const condition4 = this.objectIsEmpty(this.ipCommonCriteriaDomain.getSelectedListRow());
+
+        if ( condition1 || condition2 || condition3 || condition4 ) {
             this.isScreenReadOnly.set(true);
             this.ipCommonCriteriaDomain.setDeleteDisable(true);
             if ( this.userData.menuAccessMap.IPfrmIpCommCrit121.accessType != 'E') {

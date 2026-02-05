@@ -76,6 +76,7 @@ export class IpCommonCriterialist extends IpCommonCriteriaController implements 
         super.onInit();
 
         this.subscribeToEventQueueService(this.ipCommonCriteriaDomain, 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', () => {
+            this.loadListData();
             this.changeSelectedRow();
         })
     }

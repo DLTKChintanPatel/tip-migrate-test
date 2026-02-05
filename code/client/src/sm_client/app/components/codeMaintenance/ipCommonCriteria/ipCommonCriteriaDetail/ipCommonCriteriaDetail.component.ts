@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, viewChild, signal, computed, effect, ChangeDetectionStrategy } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -51,6 +52,7 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
         TipAttachmentBarComponent,
         DxHtmlEditorModule,
         DxCheckBoxModule,
+        DxTextBoxModule,
         GridComponent,
         FormsModule,
         AssetNumberFindFormComponent,
@@ -134,7 +136,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     isDataModified: boolean;
     requiredToolsEdit: boolean;
     editCustomDataRow: boolean;
-    customEditField: customEditFieldType;
+    customEditField = signal<customEditFieldType>({});
     toolNumberBtnDisable: toolNumberBtnDisableType;
     reqToolsDuplicateWarning: string;
     assetRecordType: string;
@@ -191,7 +193,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.ipCommonCriteriaDomain.setRequiredToolsList([]);
         this.requiredToolsEdit = false;
         this.ipCommonCriteriaDomain.setRequiredToolChanged(false);
-        this.customEditField = {};
+        this.customEditField.set({});
         this.toolNumberBtnDisable = this.getToolNumberBtnDisable();
         this.critRecord = {};
 
@@ -282,6 +284,22 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.initAttachmentBars();
         this.setEditorConfig();
         this.setAuditEditorConfig();
+
+        // Ensure button states and checkbox visual state are correct after view initialization
+        setTimeout(() => {
+            // Check and fix checkbox visual state
+            const checkbox = document.getElementById('ipCommonCriteriaDetail26') as HTMLInputElement;
+            if (checkbox) {
+                const shouldBeChecked = this.critRecord.toolNumbersRequired === "T" || this.critRecord.toolNumbersRequired === true;
+
+                // Force checkbox visual state to match data
+                if (checkbox.checked !== shouldBeChecked) {
+                    checkbox.checked = shouldBeChecked;
+                }
+            }
+
+            this.handleRequiredToolChanged(false);
+        }, 500);
     }
 
     getGdPrimaryList() {
@@ -379,7 +397,13 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     loadDataOnScreen () {
         let self = this;
         this.dataLoading = true;
+        this.isDataModified = false;
         this.isToleranceTypeCustom.set(false);
+        // Reset custom data edited flag and clear segment record when loading a new/different record
+        this.ipCommonCriteriaDomain.setCustomDataEdited(false);
+        this.ipCommonCriteriaDomain.setSegmentRecord({});
+        this.customDataCalcGridData.set([]);
+        this.currentCustomGrid = [];
         this.accountabilityValues.set([
             { "label": "", "value": "" },
             { "label": "A - Acceptance Report", "value": "A" },
@@ -404,23 +428,29 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
 
             const dmSettings = this.dmTemplateAttachmentSettings();
             if (dmSettings) {
-                dmSettings.attachmentGrp = this.critRecord.attachmentGrpTemplate;
-                dmSettings.businessUnit = this.critRecord.businessUnit;
-                this.dmTemplateAttachmentSettings.set(dmSettings);
+                this.dmTemplateAttachmentSettings.set({
+                    ...dmSettings,
+                    attachmentGrp: this.critRecord.attachmentGrpTemplate,
+                    businessUnit: this.critRecord.businessUnit
+                });
             }
 
             const instSettings = this.instructionAttachSettings();
             if (instSettings) {
-                instSettings.attachmentGrp = this.critRecord.attachmentGrp;
-                instSettings.businessUnit = this.critRecord.businessUnit;
-                this.instructionAttachSettings.set(instSettings);
+                this.instructionAttachSettings.set({
+                    ...instSettings,
+                    attachmentGrp: this.critRecord.attachmentGrp,
+                    businessUnit: this.critRecord.businessUnit
+                });
             }
 
             const visSettings = this.visibleAttachmentSettings();
             if (visSettings) {
-                visSettings.attachmentGrp = this.critRecord.attachmentGrpViewable;
-                visSettings.businessUnit = this.critRecord.businessUnit;
-                this.visibleAttachmentSettings.set(visSettings);
+                this.visibleAttachmentSettings.set({
+                    ...visSettings,
+                    attachmentGrp: this.critRecord.attachmentGrpViewable,
+                    businessUnit: this.critRecord.businessUnit
+                });
             }
 
             this.classCodeChanged();
@@ -446,8 +476,22 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             this.updateHeaderInfo();
         }
         this.manageScreenAccess();
-        setTimeout( function () {
-            self.dataLoading = false;
+        this.handleRequiredToolChanged(false);
+        setTimeout( () => {
+            this.dataLoading = false;
+
+            // Check and fix checkbox visual state
+            const checkbox = document.getElementById('ipCommonCriteriaDetail26') as HTMLInputElement;
+            if (checkbox) {
+                const shouldBeChecked = this.critRecord.toolNumbersRequired === "T" || this.critRecord.toolNumbersRequired === true;
+
+                // Force checkbox visual state to match data
+                if (checkbox.checked !== shouldBeChecked) {
+                    checkbox.checked = shouldBeChecked;
+                }
+            }
+
+            this.handleRequiredToolChanged(false);
         }, 300 );
     }
 
@@ -494,26 +538,54 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         return property == "T" ? true : false;
     }
 
-    assetNumberFindFormGridClickOK(selectedRows: AssetNumberFindFormResponseType) {
-        if (selectedRows && selectedRows.selectedRows.length > 0) {
-            if (this.checkAssetName(selectedRows.selectedRows[0].toolNum)) {
+    assetNumberFindFormGridClickOK(selectedRows: any) {
+        let selectedAsset = null;
+
+        // Handle multi-select mode (selectedRows.selectedRows array)
+        if (selectedRows && selectedRows.selectedRows && selectedRows.selectedRows.length > 0) {
+            selectedAsset = selectedRows.selectedRows[0].toolNum;
+        }
+        // Handle single-select mode (selectedRows might be an array directly)
+        else if (Array.isArray(selectedRows) && selectedRows.length > 0) {
+            selectedAsset = selectedRows[0].toolNum;
+        }
+        // Handle single-select mode (selectedRows might be a single object)
+        else if (selectedRows && selectedRows.toolNum) {
+            selectedAsset = selectedRows.toolNum;
+        }
+
+        if (selectedAsset) {
+            if (this.checkAssetName(selectedAsset)) {
                 this.reqToolsDuplicateWarning = this.lang().THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS;
                 this.tipSharedService.messageDialogBoxService.show(this.reqToolsDuplicateWarning, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
                 return;
             }
-            this.customEditField.assetName = selectedRows.selectedRows[0].toolNum;
+            // Update signal to trigger change detection
+            this.customEditField.set({ ...this.customEditField(), assetName: selectedAsset });
             this.assetRecordType = 'N';
             this.ipCommonCriteriaDomain.setRequiredToolChanged(true);
         }
     }
 
-    assetFamilyFindFormGridClickOK(selectedRows: GtToolFamilyResponseDTO[]) {
-        if (selectedRows && selectedRows.length > 0) {
-            if (this.checkAssetName(selectedRows[0].toolFamily)) {
+    assetFamilyFindFormGridClickOK(selectedRows: any) {
+        let selectedFamily = null;
+
+        // Handle array response (typical for find forms)
+        if (Array.isArray(selectedRows) && selectedRows.length > 0) {
+            selectedFamily = selectedRows[0].toolFamily;
+        }
+        // Handle single object response
+        else if (selectedRows && selectedRows.toolFamily) {
+            selectedFamily = selectedRows.toolFamily;
+        }
+
+        if (selectedFamily) {
+            if (this.checkAssetName(selectedFamily)) {
                 this.tipSharedService.messageDialogBoxService.show(this.reqToolsDuplicateWarning, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }
-            this.customEditField.assetName = selectedRows[0].toolFamily;
+            // Update signal to trigger change detection
+            this.customEditField.set({ ...this.customEditField(), assetName: selectedFamily });
             this.assetRecordType = 'F';
             this.ipCommonCriteriaDomain.setRequiredToolChanged(true);
         }
@@ -529,29 +601,31 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
 
     openSearchOnTypeFindForm(showOrHide: string) {
         if (showOrHide == "hideOkay") {
+            // After user selects asset type in modal, open the appropriate find form
+            // Pass false (or no parameter) for multiSelect to disable checkboxes - we only want single selection
             if (this.searchOnAssetType() == "assetNumber") {
                 this.assetNumberFindForm.loadComponent().then(element => {
-                    element.showFindForm(false);
+                    element.showFindForm(false); // false = single select mode, no checkboxes
                 });
             } else {
-                
                 this.assetFamilyFindForm.loadComponent().then(element => {
-                    element.showFindForm(false);
+                    element.showFindForm(false); // false = single select mode, no checkboxes
                 })
             }
-            //TODO: Set data on grid column
+        } else if (showOrHide == "hide") {
+            // Close the asset type modal without opening find form
+            hideModal("#assetTypeModal");
         } else {
-            showModal("#assetTypeModal")
+            // Show the asset type selection modal
+            showModal("#assetTypeModal");
         }
     }
 
     handleAssetType() {
         if (this.searchOnAssetType() == "assetNumber") {
-            console.log('assetNumber');
             this.searchOnAssetNumber.set(true);
             this.searchOnAssetFamily.set(false);
         } else if (this.searchOnAssetType() == "assetFamily") {
-            console.log('assetFamily');
             this.searchOnAssetFamily.set(true);
             this.searchOnAssetNumber.set(false);
         }
@@ -575,7 +649,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 if (this.critRecord.toolNumbersRequired === 'F') return;
                 if (gridDoubleClick(e)) {
                     this.requiredToolsEdit = true;
-                    this.customEditField.assetName = e.data.assetName;
+                    this.customEditField.set({ ...this.customEditField(), assetName: e.data.assetName });
                     e.component.editRow(e.rowIndex);
                     this.toolNumberBtnDisable.add = true;
                     this.toolNumberBtnDisable.delete = true;
@@ -589,7 +663,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     }
 
     onAssetNameValueChanged(val: string) {
-        this.customEditField.assetName = val;
+        this.customEditField.set({ ...this.customEditField(), assetName: val });
     }
 
     addNewRequiredTool() {
@@ -598,7 +672,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.toolNumberBtnDisable.delete = true;
         this.toolNumberBtnDisable.save = false;
         this.toolNumberBtnDisable.cancel = false;
-        this.customEditField.assetName = "";
+        this.customEditField.set({ ...this.customEditField(), assetName: "" });
         const datagrid = this.requiredToolsDataGrid();
         if (datagrid) {
             datagrid.getGridInstance().addRow();
@@ -621,12 +695,12 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     saveRequiredToolRecord() {
         if (!this.requiredToolsEdit) {
             let NewRecord: any = {};
-            NewRecord.assetName = this.customEditField.assetName;
+            NewRecord.assetName = this.customEditField().assetName;
             NewRecord.assetType = this.assetRecordType;
             const toolsList = this.ipCommonCriteriaDomain.getRequiredToolsList();
             toolsList.push(lodash.cloneDeep(NewRecord));
             this.ipCommonCriteriaDomain.setRequiredToolsList(toolsList);
-            this.customEditField.assetName = '';
+            this.customEditField.set({ ...this.customEditField(), assetName: '' });
             this.assetRecordType = '';
             if (this.critRecord.minimumNumberToolsRequired < toolsList.length) {
                 this.critRecord.minimumNumberToolsRequired = this.critRecord.minimumNumberToolsRequired + 1;
@@ -634,7 +708,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         } else {
             this.requiredToolsEdit = false;
             const toolsList = this.ipCommonCriteriaDomain.getRequiredToolsList();
-            toolsList[this.reToolsEditRowIndex].assetName = this.customEditField.assetName;
+            toolsList[this.reToolsEditRowIndex].assetName = this.customEditField().assetName;
             toolsList[this.reToolsEditRowIndex].assetType = this.assetRecordType;
             this.ipCommonCriteriaDomain.setRequiredToolsList(toolsList);
         }
@@ -658,14 +732,28 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     }
 
     measurementTypeChanged(): void {
-        this.dataChanged();
+        if (!this.dataLoading) {
+            this.dataChanged();
+        }
         this.enableDisableMeasurmentReq();
         this.defaultPreloadDataCaptureInfo();
         this.critRecord.numberRowsPerPiece = null;
+
+        // When switching to Variable, automatically check Measurement Required to enable tolerance types
+        if (this.critRecord.measurementType === 'V' && this.critRecord.measurementReq !== 'T') {
+            this.critRecord.measurementReq = 'T';
+        }
+
+        // Update tolerance control state to reflect current measurement settings
+        this.changeMeasurementReq();
     }
 
     changeMeasurementReq () {
-        if (this.critRecord.measurementReq == "T" || this.critRecord.allowAttributeSpecs == "T") {
+        // Handle both boolean and string values for tipTrueFalseValue directive compatibility
+        const measurementReqEnabled = this.critRecord.measurementReq === "T" || this.critRecord.measurementReq === true;
+        const allowAttributeSpecsEnabled = this.critRecord.allowAttributeSpecs === "T" || this.critRecord.allowAttributeSpecs === true;
+
+        if (measurementReqEnabled || allowAttributeSpecsEnabled) {
             this.toleranceControlDisable.set(false);
             if ( !this.dataLoading ) {
                 this.critRecord.minimumDecimalPrecision = null;
@@ -715,15 +803,10 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 this.methodList = data.methodList;
                 this.levelList = data.inspectionLevelList;
 
-                const classCodeArray: selectType[] = [];
-                const skillLevelArray: selectType[] = [];
-                const defectLocationArray: selectType[] = [];
-                const methodArray: selectType[] = [];
-
-                this.generateElementArrayFromObjects( this.classCodeList, classCodeArray, "classification", "description" );
-                this.generateElementArrayFromObjects( this.skillLevelList, skillLevelArray, "skillLevel", "skillDesc" );
-                this.generateElementArrayFromObjects( this.defectLocationList, defectLocationArray, "defectLocation", "defectLocDesc" );
-                this.generateElementArrayFromObjects( this.methodList, methodArray, "planCode", "planName", false );
+                const classCodeArray: selectType[] = this.generateElementArrayFromObjects( this.classCodeList, null, "classification", "description" );
+                const skillLevelArray: selectType[] = this.generateElementArrayFromObjects( this.skillLevelList, null, "skillLevel", "skillDesc" );
+                const defectLocationArray: selectType[] = this.generateElementArrayFromObjects( this.defectLocationList, null, "defectLocation", "defectLocDesc" );
+                const methodArray: selectType[] = this.generateElementArrayFromObjects( this.methodList, null, "planCode", "planName", false );
 
                 this.classCodeElementArrayList.set(classCodeArray);
                 this.skillLevelElementArrayList.set(skillLevelArray);
@@ -742,11 +825,15 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         if ( this.critRecord.planCode == "1916" ) {
             this.dependentListPopulateDefault();
         }
-        this.dataChanged();
+        if (!this.dataLoading) {
+            this.dataChanged();
+        }
     }
 
     skillLevelChanged () {
-        this.dataChanged();
+        if (!this.dataLoading) {
+            this.dataChanged();
+        }
     }
 
     methodChanged () {
@@ -763,7 +850,9 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.getAqlSampleListByPlanCode();
         this.enableDisableBasedOnPlanCode();
         this.dependentListPopulateDefault();
-        this.dataChanged();
+        if (!this.dataLoading) {
+            this.dataChanged();
+        }
     }
 
     resetMethod () {
@@ -773,8 +862,9 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     }
 
     inspectLevelChanged () {
-        // TODO: Fix hlog usage - $log.info( "inspectLevelChanged" );
-        this.dataChanged();
+        if (!this.dataLoading) {
+            this.dataChanged();
+        }
     }
 
     dependentListPopulateDefault () {
@@ -876,12 +966,17 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         }
     }
 
-    handleRequiredToolChanged () {
-        if ( this.critRecord.toolNumbersRequired == "T" ) {
+    handleRequiredToolChanged (triggerDataChanged: boolean = true) {
+        // Handle both boolean and string values for tipTrueFalseValue directive compatibility
+        const toolNumbersRequired = this.critRecord.toolNumbersRequired === "T" || this.critRecord.toolNumbersRequired === true;
+
+        if ( toolNumbersRequired ) {
             this.critRecord.minimumNumberToolsRequired = 1;
             this.isToolNumberDisable.set(false);
             this.toolNumberBtnDisable.add = false;
-            this.toolNumberBtnDisable.delete = false;
+            // Delete button should only be enabled if there are items in the grid
+            const toolsList = this.ipCommonCriteriaDomain.getRequiredToolsList();
+            this.toolNumberBtnDisable.delete = !toolsList || toolsList.length === 0;
             this.toolNumberBtnDisable.save = true;
             this.toolNumberBtnDisable.cancel = true;
         } else {
@@ -892,7 +987,10 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             this.toolNumberBtnDisable.save = true;
             this.toolNumberBtnDisable.cancel = true;
         }
-        this.dataChanged();
+        // Only call dataChanged if explicitly requested (when user manually changes checkbox)
+        if (triggerDataChanged && !this.dataLoading) {
+            this.dataChanged();
+        }
     }
 
     loadInstructionMemoText (useHistory: string = 'F') {
@@ -910,12 +1008,10 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 .then( data => {
                     if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
                         this.instructionMemoText = data.memoHtml;
-                        this.dataLoading = true;
                         this.critRecord.instText = this.instructionMemoText;
                     } else {
                         this.critRecord.instText = "";
                     }
-                    this.dataLoading = false;
                     return Promise.resolve();
                 } );
         } else {
@@ -1008,18 +1104,39 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     visibleAttachmentSaveEvent ( attachmentGrp: number ) {
         this.critRecord.attachmentGrpViewable = attachmentGrp;
         this.critRecord.isVisibleAttachmentRevised = "T";
+
+        // Update the signal to refresh the attachment bar
+        const visSettings = this.visibleAttachmentSettings();
+        if (visSettings) {
+            this.visibleAttachmentSettings.set({...visSettings, attachmentGrp: attachmentGrp});
+        }
+
         this.dataChanged();
     }
 
     dmTemplateAttachmentSaveEvent ( attachmentGrp: number ) {
         this.critRecord.attachmentGrpTemplate = attachmentGrp;
         this.critRecord.isDmAttachmentRevised = "T";
+
+        // Update the signal to refresh the attachment bar
+        const dmSettings = this.dmTemplateAttachmentSettings();
+        if (dmSettings) {
+            this.dmTemplateAttachmentSettings.set({...dmSettings, attachmentGrp: attachmentGrp});
+        }
+
         this.dataChanged();
     }
 
     instAttachmentSaveEvent ( attachmentGrp: number ) {
         this.critRecord.attachmentGrp = attachmentGrp;
         this.critRecord.isInstAttachmentRevised = "T";
+
+        // Update the signal to refresh the attachment bar
+        const instSettings = this.instructionAttachSettings();
+        if (instSettings) {
+            this.instructionAttachSettings.set({...instSettings, attachmentGrp: attachmentGrp});
+        }
+
         this.dataChanged();
     }
 
@@ -1053,7 +1170,9 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         if (this.critRecord.preloadQtyType != "S") {
             this.critRecord.numberRowsPerPiece = null;
         }
-        this.dataChanged();
+        if (!this.dataLoading) {
+            this.dataChanged();
+        }
     }
 
     setDfltMachineDataTestName() {
@@ -1062,7 +1181,9 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         } else if (this.critRecord && this.critRecord.machineCapable != "T") {
             this.resetMachineData(this.critRecord);
         }
-        this.dataChanged();
+        if (!this.dataLoading) {
+            this.dataChanged();
+        }
     }
 
     resetMachineData(rec: any) {
@@ -1242,7 +1363,9 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             this.targetDisable.set(false);
         }
         this.emptyCharecteristicFields();
-        this.dataChanged();
+        if (!this.dataLoading) {
+            this.dataChanged();
+        }
     }
 
     calculateToleranceFieldValues () {
@@ -1458,11 +1581,13 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
     getCustomDataCalcGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.customDataCalcGridContainer());
         gridConfig.columns = this.ipCommonCriteriaDetailService.getCustomDataCalcGridColumns(this.lang(), this.retrievalMethods);
+        gridConfig.keyExpr = 'identifier';  // Use identifier as the unique key for each row
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'cell',
             "allowUpdating": true,
+            "startEditAction": 'click'
         };
         gridConfig.filterRow = {
             "visible": false
@@ -1480,6 +1605,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         gridConfig.editing = {
             "mode": 'cell',
             "allowUpdating": true,
+            "startEditAction": 'click'
         };
         gridConfig.selection = { "mode": 'single' };
         gridConfig.onContentReady = ( e ) => {
@@ -1494,6 +1620,11 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         };
         gridConfig.onEditorPreparing = (e) => {
             if (e.row && e.row.data) {
+                // Skip testName - it uses custom template
+                if (e.dataField == "testName") {
+                    return;
+                }
+
                 if (e.row.data.finalChekbox == "F") {
                     if (e.dataField == "retrievalMethod") {
                         e.editorOptions.readOnly = false;
@@ -1552,12 +1683,21 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.customDataCaptureView = {};
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.ipCommonCriteriaDetailService.getAllCustomElements(params)).then(data => {
-                if (this.ipCommonCriteriaDomain.customDataEdited) {
-                    showModal("#customDataCalcModal");
-                    return;
+                // If customDataEdited is true, the user has unsaved changes
+                // Just show the modal with existing data, don't reload
+                if (this.ipCommonCriteriaDomain.getCustomDataEdited()) {
+                    // Check if segmentRecord has all required fields
+                    const segmentRecord = this.ipCommonCriteriaDomain.getSegmentRecord();
+
+                    // If segmentRecord is empty or missing required fields, we need to create/load it
+                    if (!segmentRecord || Object.keys(segmentRecord).length === 0 || !segmentRecord.appliesToAM) {
+                        // Don't return, continue to load the element
+                    } else {
+                        showModal("#customDataCalcModal");
+                        return;
+                    }
                 }
-                this.ipCommonCriteriaDomain.setSegmentRecord({});
-                this.customDataCalcGridData.set([]);
+
                 showModal("#customDataCalcModal");
                 let message = (data as any).message;
                 if (message) {
@@ -1566,6 +1706,14 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                     if (data.elements && data.elements.length > 0) {
                         this.customDataCaptureView = data.elements[0];
                         this.customDataCaptureView.id = this.customDataCaptureView.elementId;
+
+                        // Ensure all required appliesTo fields exist (for backward compatibility with old records)
+                        if (!this.customDataCaptureView.appliesToAPQ) this.customDataCaptureView.appliesToAPQ = 'F';
+                        if (!this.customDataCaptureView.appliesToCM) this.customDataCaptureView.appliesToCM = 'F';
+                        if (!this.customDataCaptureView.appliesToFME) this.customDataCaptureView.appliesToFME = 'F';
+                        if (!this.customDataCaptureView.appliesToFleetManagement) this.customDataCaptureView.appliesToFleetManagement = 'F';
+                        if (!this.customDataCaptureView.appliesToRSK) this.customDataCaptureView.appliesToRSK = 'F';
+
                         //Convert String to JSON object
                         if (this.customDataCaptureView.attributes) {
                             let lData = JSON.parse(this.customDataCaptureView.attributes);
@@ -1585,37 +1733,43 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                     } else {
                         this.createNewCustomElement();
                     }
-                                        //Data is not loading in datagrid on first attempt
-                     this.customDataCalcDataGrid()?.getGridInstance()?.refresh();
+                    //Data is not loading in datagrid on first attempt
+                    this.customDataCalcDataGrid()?.getGridInstance()?.refresh();
                 }
             });
         }
     }
 
     createNewCustomElement() {
-        this.ipCommonCriteriaDomain.setSegmentRecord({
-            "guiElementsPk":      0,
-            "businessUnit":       this.userData.businessUnit,
-            "moduleName":         "IPC",
-            "loginId":            this.userData.loginId,
-            "elementType":        "customDataCalculation",
-            "label":              'IP - ' + this.critRecord.critCode,
-            "isVisible":          true,
-            "canDelete":          true,
-            "mruCapable":         'F',
-            "appliesToOperation": 'F',
-            "appliesToAM":        'F',
-            "appliesToDM":        'F',
-            "appliesToGT":        'F',
-            "appliesToSN":        'F',
-            "appliesToCA":        'F',
-            "appliesToNC":        'F',
-            "appliesToCH":        'F',
-            "appliesToRI":        'T',
-            "appliesToIP":        'F',
-            "appliesToSR":        'F',
-            "dataCaptureLevel":   'O'
-        });
+        const newSegment = {
+            "guiElementsPk":            0,
+            "businessUnit":             this.userData.businessUnit,
+            "moduleName":               "IPC",
+            "loginId":                  this.userData.loginId,
+            "elementType":              "customDataCalculation",
+            "label":                    'IP - ' + this.critRecord.critCode,
+            "isVisible":                true,
+            "canDelete":                true,
+            "mruCapable":               'F',
+            "appliesToOperation":       'F',
+            "appliesToAM":              'F',
+            "appliesToAPQ":             'F',
+            "appliesToCA":              'F',
+            "appliesToCH":              'F',
+            "appliesToCM":              'F',
+            "appliesToDM":              'F',
+            "appliesToFME":             'F',
+            "appliesToFleetManagement": 'F',
+            "appliesToGT":              'F',
+            "appliesToIP":              'F',
+            "appliesToNC":              'F',
+            "appliesToRI":              'T',
+            "appliesToRSK":             'F',
+            "appliesToSN":              'F',
+            "appliesToSR":              'F',
+            "dataCaptureLevel":         'O'
+        };
+        this.ipCommonCriteriaDomain.setSegmentRecord(newSegment);
     }
 
     customModalClickOk() {
@@ -1630,8 +1784,12 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.newCustomRowData = {};
         let gridData = this.customDataCalcGridData();
         let highestIdentifier = 0;
-        if (gridData && gridData.length > 0) {
-            gridData.sort((a, b)=>{
+
+        // Create a copy of the grid data array to modify
+        const updatedGridData = [...gridData];
+
+        if (updatedGridData && updatedGridData.length > 0) {
+            updatedGridData.sort((a, b)=>{
                 if (Number(a.identifier.substring(2)) < Number(b.identifier.substring(2))) {
                     return -1;
                 }
@@ -1640,10 +1798,12 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                 }
                 return 0;
             });
-            highestIdentifier = gridData[gridData.length - 1].identifier.substring(2);
-            this.customDataCalcGridData[this.customDataCalcGridData.length - 1].finalChekbox = "F";
-            this.customDataCalcGridData[this.customDataCalcGridData.length - 1].valueDesc = "";
+            highestIdentifier = updatedGridData[updatedGridData.length - 1].identifier.substring(2);
+            // Set the previous last row to non-final
+            updatedGridData[updatedGridData.length - 1].finalChekbox = "F";
+            updatedGridData[updatedGridData.length - 1].valueDesc = "";
         }
+
         highestIdentifier = Number(highestIdentifier) + 1;
         this.newCustomRowData.identifier = "CH" + highestIdentifier;
         this.newCustomRowData.displayOrder = highestIdentifier;
@@ -1653,7 +1813,7 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.editCustomDataRow = true;
         this.newCustomRowData.formula = "";
         this.newCustomRowData.testName = "";
-        const updatedGridData = [...this.customDataCalcGridData()];
+
         updatedGridData.push(this.newCustomRowData);
         this.customDataCalcGridData.set(updatedGridData);
     }
@@ -1797,9 +1957,12 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         if (this.currentCommCritHistRecord) {
             const settings = this.auditTrailAttachmentSettings();
             if (settings) {
-                settings.attachmentGrp = this.currentCommCritHistRecord.attachmentGrp;
-                settings.businessUnit = this.currentCommCritHistRecord.businessUnit;
-                this.auditTrailAttachmentSettings.set(settings);
+                // Create a NEW object to trigger signal change detection
+                this.auditTrailAttachmentSettings.set({
+                    ...settings,
+                    attachmentGrp: this.currentCommCritHistRecord.attachmentGrp,
+                    businessUnit: this.currentCommCritHistRecord.businessUnit
+                });
             }
             if (this.currentCommCritHistRecord.instMtsn !== null && this.currentCommCritHistRecord.instMtsn > 0) {
                 let params = {
@@ -1816,6 +1979,9 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
                         this.ipCritInst.set(data.text);
                     }
                 });
+            } else {
+                // Clear instruction text if this historical revision has no instruction memo
+                this.ipCritInst.set('');
             }
         }
     }
@@ -1864,11 +2030,11 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
             case "stateChange":
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                if ((this.isDataModified || this.ipCommonCriteriaDomain.requiredToolChanged) && transitionInfo.goingToState != transitionInfo.leavingState) {
+                if ((this.isDataModified || this.ipCommonCriteriaDomain.getRequiredToolChanged()) && transitionInfo.goingToState != transitionInfo.leavingState) {
                     let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
-                } 
+                }
                 break;
             case "unloadHandler":
             case "tip:logout":

@@ -1,4 +1,4 @@
-import { Component, input, output, viewChild, signal, ChangeDetectionStrategy, OnDestroy, TemplateRef } from '@angular/core';
+import { Component, input, output, viewChild, signal, ChangeDetectionStrategy, OnDestroy, TemplateRef, effect } from '@angular/core';
 import { DmDocumentFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/dmDocumentFindForm/dmDocumentFindForm.component';
 import { DMDocumentDTO } from 'src/sm_client/app/common/dataservice/dto/dmDocumentDTO.model';
 import { TipAttachmentSettings } from '../../tip-attachment-bar.component';
@@ -45,6 +45,12 @@ export class TipAttachmentBarDmInsertComponent implements OnDestroy {
 
     constructor(angularDataService: AngularDataService, private attachmentService: TipAttachmentBarService, private bsModalService: BsModalService) {
         this.userData = angularDataService.getUser().getUserData()
+
+        // Connect viewChild signal to LazyLoadedChildHelper
+        effect(() => {
+            const element = this.dmDocumentFindFormElement();
+            this.dmDocumentFindForm.componentSetter(element);
+        });
     }
     ngOnDestroy(): void {
         if (this.restoreTabIndex) {
