@@ -605,7 +605,18 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             // so the promise above will be resolved without fetching data.
             // the if block below will handle the data fetching then.
             this.ncData = this.domain.getNcData();
-            this.ncsn ||= this.ncData?.ncsn;
+
+            // BUG FIX: Check if user selected a different record in the list but hasn't loaded its full data yet
+            // This happens when user selects a record with checkbox (updates selectedListRow) then clicks Identification tab
+            const selectedListRow = this.domain.getSelectedListRow();
+            if (selectedListRow && selectedListRow.ncsn &&
+                (!this.ncData || !this.ncData.ncRecord || this.ncData.ncRecord.ncsn !== selectedListRow.ncsn)) {
+                // User selected a different record - use the selected row's ncsn
+                this.ncsn = selectedListRow.ncsn;
+            } else {
+                // Use existing ncsn from state params or cached data
+                this.ncsn ||= this.ncData?.ncsn;
+            }
 
             if (this.ncsn) {
                 setTimeout(() => {
