@@ -45,6 +45,9 @@ public class DelaSQLiteRepository {
     // Python Vector Service - bypasses Java/JNI crash on Windows
     private com.tiptech.dela.service.PythonVectorService pythonVectorService;
 
+    // Shard Manager - manages multi-table sharding for scalability
+    private com.tiptech.dela.service.DelaShardManager shardManager;
+
     // ============================================
     // MULTI-DIMENSION HNSW SUPPORT (v2.0.0)
     // ============================================
@@ -68,30 +71,56 @@ public class DelaSQLiteRepository {
     }
 
     /**
+     * Set DelaShardManager (injected by Spring)
+     */
+    public void setShardManager(com.tiptech.dela.service.DelaShardManager shardManager) {
+        this.shardManager = shardManager;
+    }
+
+    /**
      * Initialize dimension mapping from configuration
      * Parses dela.sqlite.vector.supported.dimensions property (comma-separated)
      */
     private void initializeDimensionMapping() {
         if (delaConfiguration == null) {
-            System.out.println("⚠️ WARNING: DelaConfiguration not injected, using default dimensions: 1024,1536,3072");
-            // Default fallback
+            System.out.println("⚠️ WARNING: DelaConfiguration not injected, using default dimensions: 256,512,1024,1536");
+            // PHASE 3: Removed 3072d support (12x slower than 256d)
+            supportedDimensions.add(256);
+            supportedDimensions.add(512);
             supportedDimensions.add(1024);
             supportedDimensions.add(1536);
-            supportedDimensions.add(3072);
         } else {
             String dimensionsConfig = delaConfiguration.getSqliteVectorSupportedDimensions();
             if (dimensionsConfig == null || dimensionsConfig.trim().isEmpty()) {
-                System.out.println("⚠️ WARNING: dela.sqlite.vector.supported.dimensions not configured, using defaults: 1024,1536,3072");
+                System.out.println("⚠️ WARNING: dela.sqlite.vector.supported.dimensions not configured, using defaults: 256,512,1024,1536");
+                supportedDimensions.add(256);
+                supportedDimensions.add(512);
                 supportedDimensions.add(1024);
                 supportedDimensions.add(1536);
-                supportedDimensions.add(3072);
             } else {
                 // Parse comma-separated dimensions
                 String[] dims = dimensionsConfig.split(",");
                 for (String dim : dims) {
                     try {
                         int dimension = Integer.parseInt(dim.trim());
-                        supportedDimensions.add(dimension);
+
+                        // PHASE 3: Reject 3072d with helpful error message
+                        if (dimension == 3072) {
+                            System.out.println("❌ ERROR: 3072d is no longer supported (removed in Phase 3)");
+                            System.out.println("   Migration options:");
+                            System.out.println("   1. Use text-embedding-3-large with dimensions=1536 (2x faster, same model)");
+                            System.out.println("   2. Use amazon.titan-embed-text-v2 (256d, 12x faster)");
+                            System.out.println("   3. Re-index documents with new dimension");
+                            continue;  // Skip adding 3072d
+                        }
+
+                        // Validate dimension is supported
+                        if (dimension == 256 || dimension == 512 || dimension == 1024 || dimension == 1536) {
+                            supportedDimensions.add(dimension);
+                        } else {
+                            System.out.println("⚠️ WARNING: Unsupported dimension value: " + dim +
+                                ". Supported: 256,512,1024,1536");
+                        }
                     } catch (NumberFormatException e) {
                         System.out.println("⚠️ WARNING: Invalid dimension value: " + dim);
                     }
@@ -104,7 +133,15 @@ public class DelaSQLiteRepository {
         for (Integer dimension : supportedDimensions) {
             String tableName = "dela_embeddings_" + dimension + "d";
             dimensionTables.put(dimension, tableName);
-            System.out.println("  - " + dimension + "d → " + tableName);
+
+            // Add performance notes (Phase 3: 3072d removed)
+            String perfNote = "";
+            if (dimension == 256) perfNote = " (fastest - recommended)";
+            else if (dimension == 512) perfNote = " (very fast)";
+            else if (dimension == 1024) perfNote = " (fast)";
+            else if (dimension == 1536) perfNote = " (moderate)";
+
+            System.out.println("  - " + dimension + "d → " + tableName + perfNote);
         }
     }
 
@@ -795,42 +832,130 @@ public class DelaSQLiteRepository {
 
         // Validate dimension is supported
         validateEmbeddingDimension(embeddings.get(0));
-        String tableName = getVectorTableForDimension(dimension);
 
         try {
-            logger.info("BATCH INSERT: Processing {} embeddings for table {} ({}d)", embeddings.size(), tableName, dimension);
-
-            // Get starting rowid
-            long startingRowid = pythonVectorService.getNextRowid();
-            logger.debug("BATCH INSERT: Starting rowid: {}", startingRowid);
-
-            // Build batch: List of (rowid, embedding) pairs
-            List<Map.Entry<Long, List<Double>>> batch = new ArrayList<>();
-            List<Long> rowids = new ArrayList<>();
-
-            for (int i = 0; i < embeddings.size(); i++) {
-                long rowid = startingRowid + i;
-                batch.add(new java.util.AbstractMap.SimpleEntry<>(rowid, embeddings.get(i)));
-                rowids.add(rowid);
-            }
-
-            // Call Python batch insert
-            int insertedCount = pythonVectorService.batchInsertEmbeddings(batch, tableName, dimension);
-
-            if (insertedCount == embeddings.size()) {
-                logger.info("BATCH INSERT: ✓ Successfully inserted {} embeddings into {}", insertedCount, tableName);
-                return rowids;
-            } else if (insertedCount > 0) {
-                logger.warn("BATCH INSERT: Partial success - inserted {}/{} embeddings", insertedCount, embeddings.size());
-                return rowids.subList(0, insertedCount);
+            // Check if sharding is enabled
+            if (shardManager != null && shardManager.isShardingEnabled()) {
+                // NEW: Use sharded approach
+                return batchInsertEmbeddingsSharded(embeddings, dimension);
             } else {
-                logger.error("BATCH INSERT: ✗ Failed to insert embeddings into {}", tableName);
-                return new ArrayList<>();
+                // LEGACY: Use single table approach
+                return batchInsertEmbeddingsLegacy(embeddings, dimension);
             }
 
         } catch (Exception e) {
-            logger.error("BATCH INSERT: Failed for table {}: {}", tableName, e.getMessage(), e);
-            throw new RuntimeException("Failed to batch insert embeddings into " + tableName, e);
+            logger.error("BATCH INSERT: Failed: {}", e.getMessage(), e);
+            throw new RuntimeException("Failed to batch insert embeddings: " + e.getMessage(), e);
+        }
+    }
+
+    /**
+     * Batch insert embeddings using sharded tables (NEW)
+     */
+    private List<Long> batchInsertEmbeddingsSharded(List<List<Double>> embeddings, int dimension) {
+        logger.info("BATCH INSERT SHARDED: Processing {} embeddings ({}d)", embeddings.size(), dimension);
+
+        // Get appropriate shard for this dimension
+        com.tiptech.dela.model.ShardInfo shard = shardManager.getOrCreateShard(dimension);
+
+        logger.info("BATCH INSERT SHARDED: Using shard {} (capacity: {}/{})",
+            shard.getTableName(), shard.getCurrentCount(), shard.getMaxElements());
+
+        // Get starting rowid
+        long startingRowid = pythonVectorService.getNextRowid();
+        logger.debug("BATCH INSERT SHARDED: Starting rowid: {}", startingRowid);
+
+        // Build batch: List of (rowid, embedding) pairs
+        List<Map.Entry<Long, List<Double>>> batch = new ArrayList<>();
+        List<Long> rowids = new ArrayList<>();
+
+        for (int i = 0; i < embeddings.size(); i++) {
+            long rowid = startingRowid + i;
+            batch.add(new java.util.AbstractMap.SimpleEntry<>(rowid, embeddings.get(i)));
+            rowids.add(rowid);
+        }
+
+        // Call Python batch insert into shard
+        int insertedCount = pythonVectorService.batchInsertIntoShard(
+            shard.getTableName(),
+            batch,
+            dimension
+        );
+
+        if (insertedCount == embeddings.size()) {
+            logger.info("BATCH INSERT SHARDED: ✓ Successfully inserted {} embeddings into shard {}",
+                insertedCount, shard.getTableName());
+
+            // Update shard count
+            shardManager.incrementShardCount(shard.getShardId(), insertedCount);
+
+            // Update sequence to reserve rowids for next batch
+            updateEmbeddingSequence(insertedCount);
+
+            return rowids;
+        } else if (insertedCount > 0) {
+            logger.warn("BATCH INSERT SHARDED: Partial success - inserted {}/{} embeddings",
+                insertedCount, embeddings.size());
+
+            // Update shard count for partial success
+            shardManager.incrementShardCount(shard.getShardId(), insertedCount);
+
+            // Update sequence for partial inserts too
+            updateEmbeddingSequence(insertedCount);
+
+            return rowids.subList(0, insertedCount);
+        } else {
+            logger.error("BATCH INSERT SHARDED: ✗ Failed to insert embeddings into shard {}",
+                shard.getTableName());
+            return new ArrayList<>();
+        }
+    }
+
+    /**
+     * Batch insert embeddings using legacy single table (LEGACY)
+     */
+    private List<Long> batchInsertEmbeddingsLegacy(List<List<Double>> embeddings, int dimension) {
+        String tableName = getVectorTableForDimension(dimension);
+
+        logger.info("BATCH INSERT LEGACY: Processing {} embeddings for table {} ({}d)",
+            embeddings.size(), tableName, dimension);
+
+        // Get starting rowid
+        long startingRowid = pythonVectorService.getNextRowid();
+        logger.debug("BATCH INSERT LEGACY: Starting rowid: {}", startingRowid);
+
+        // Build batch: List of (rowid, embedding) pairs
+        List<Map.Entry<Long, List<Double>>> batch = new ArrayList<>();
+        List<Long> rowids = new ArrayList<>();
+
+        for (int i = 0; i < embeddings.size(); i++) {
+            long rowid = startingRowid + i;
+            batch.add(new java.util.AbstractMap.SimpleEntry<>(rowid, embeddings.get(i)));
+            rowids.add(rowid);
+        }
+
+        // Call Python batch insert
+        int insertedCount = pythonVectorService.batchInsertEmbeddings(batch, tableName, dimension);
+
+        if (insertedCount == embeddings.size()) {
+            logger.info("BATCH INSERT LEGACY: ✓ Successfully inserted {} embeddings into {}",
+                insertedCount, tableName);
+
+            // Update sequence to reserve rowids for next batch
+            updateEmbeddingSequence(insertedCount);
+
+            return rowids;
+        } else if (insertedCount > 0) {
+            logger.warn("BATCH INSERT LEGACY: Partial success - inserted {}/{} embeddings",
+                insertedCount, embeddings.size());
+
+            // Update sequence for partial inserts too
+            updateEmbeddingSequence(insertedCount);
+
+            return rowids.subList(0, insertedCount);
+        } else {
+            logger.error("BATCH INSERT LEGACY: ✗ Failed to insert embeddings into {}", tableName);
+            return new ArrayList<>();
         }
     }
 
@@ -1564,10 +1689,20 @@ public class DelaSQLiteRepository {
             logger.debug("Performing Python-based vector search: topK={}, threshold={}, businessUnit={}",
                 topK, similarityThreshold, businessUnit);
 
-            // Step 1: Call Python service to get rowids and similarity scores
-            List<Map<String, Object>> pythonResults = pythonVectorService.searchVectors(
-                queryEmbedding, topK, similarityThreshold
-            );
+            int dimension = queryEmbedding.size();
+
+            // Check if sharding is enabled
+            List<Map<String, Object>> pythonResults;
+
+            if (shardManager != null && shardManager.isShardingEnabled()) {
+                // NEW: Search across all shards
+                pythonResults = vectorSearchSharded(queryEmbedding, topK, similarityThreshold, dimension);
+            } else {
+                // LEGACY: Search single table
+                pythonResults = pythonVectorService.searchVectors(
+                    queryEmbedding, topK, similarityThreshold
+                );
+            }
 
             if (pythonResults.isEmpty()) {
                 logger.info("Python vector search found 0 results");
@@ -1666,6 +1801,71 @@ public class DelaSQLiteRepository {
             logger.error("Python-based vector search failed: {}", e.getMessage(), e);
             throw new RuntimeException("Python-based vector search failed", e);
         }
+    }
+
+    /**
+     * Search across all shards (NEW - multi-table sharding)
+     */
+    private List<Map<String, Object>> vectorSearchSharded(List<Double> queryEmbedding, int topK,
+                                                          double similarityThreshold, int dimension) {
+        // Get all active shards for this dimension
+        List<com.tiptech.dela.model.ShardInfo> shards = shardManager.getAllActiveShards(dimension);
+
+        if (shards.isEmpty()) {
+            logger.warn("No shards found for dimension={}d", dimension);
+            return new ArrayList<>();
+        }
+
+        logger.info("SEARCH SHARDED: Searching across {} shards for dimension={}d", shards.size(), dimension);
+
+        // Search all shards and collect results
+        List<Map<String, Object>> allResults = new ArrayList<>();
+
+        for (com.tiptech.dela.model.ShardInfo shard : shards) {
+            logger.debug("SEARCH SHARDED: Searching shard {} ({}/{} vectors)",
+                shard.getTableName(), shard.getCurrentCount(), shard.getMaxElements());
+
+            try {
+                // Search this shard (get more results per shard for better ranking)
+                List<Map<String, Object>> shardResults = pythonVectorService.searchVectorsInShard(
+                    queryEmbedding,
+                    shard.getTableName(),
+                    topK * 2,  // Over-fetch for better global ranking
+                    similarityThreshold,
+                    dimension
+                );
+
+                logger.debug("SEARCH SHARDED: Found {} results in shard {}",
+                    shardResults.size(), shard.getTableName());
+
+                allResults.addAll(shardResults);
+
+            } catch (Exception e) {
+                logger.error("SEARCH SHARDED: Failed to search shard {}: {}",
+                    shard.getTableName(), e.getMessage());
+                // Continue searching other shards
+            }
+        }
+
+        logger.info("SEARCH SHARDED: Collected {} total results from {} shards",
+            allResults.size(), shards.size());
+
+        // Merge and re-rank results from all shards
+        allResults.sort((a, b) ->
+            Double.compare(
+                (Double) b.getOrDefault("similarity", 0.0),
+                (Double) a.getOrDefault("similarity", 0.0)
+            )
+        );
+
+        // Limit to topK after merging
+        if (allResults.size() > topK) {
+            allResults = allResults.subList(0, topK);
+        }
+
+        logger.info("SEARCH SHARDED: Returning top {} results after global ranking", allResults.size());
+
+        return allResults;
     }
 
     // ============================================
@@ -1772,6 +1972,26 @@ public class DelaSQLiteRepository {
             logger.error("Failed to get RAG statistics: {}", e.getMessage());
             stats.put("error", e.getMessage());
             return stats;
+        }
+    }
+
+    /**
+     * Update the embedding sequence counter after successful batch insert
+     * This ensures the next batch of embeddings gets unique rowids
+     *
+     * @param count Number of embeddings inserted (to increment sequence by)
+     */
+    private void updateEmbeddingSequence(int count) {
+        try {
+            synchronized (rowidLock) {
+                jdbcTemplate.update(
+                    "UPDATE dela_embedding_sequence SET next_rowid = next_rowid + ? WHERE id = 1",
+                    count
+                );
+                logger.debug("Updated embedding sequence by {} (next_rowid incremented)", count);
+            }
+        } catch (Exception e) {
+            logger.error("Failed to update embedding sequence: {}", e.getMessage(), e);
         }
     }
 }

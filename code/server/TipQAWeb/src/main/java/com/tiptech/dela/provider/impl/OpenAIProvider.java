@@ -40,6 +40,10 @@ public class OpenAIProvider implements AIProviderService {
     private RestTemplate restTemplate;
     private ObjectMapper objectMapper;
 
+    // PHASE 2: Dynamic dimension detection cache
+    private volatile Integer cachedDimension = null;
+    private final Object dimensionLock = new Object();
+
     // Setter methods for XML-based dependency injection
     public void setConfig(DelaConfiguration config) {
         this.config = config;
@@ -226,8 +230,65 @@ public class OpenAIProvider implements AIProviderService {
     }
 
     @Override
+    public int detectAndCacheEmbeddingDimension() {
+        // Return cached value if available
+        if (cachedDimension != null) {
+            logger.debug("OpenAIProvider: Returning cached dimension: {}d", cachedDimension);
+            return cachedDimension;
+        }
+
+        // Double-checked locking for thread safety
+        synchronized (dimensionLock) {
+            if (cachedDimension != null) {
+                return cachedDimension;
+            }
+
+            logger.info("OpenAIProvider: Detecting embedding dimension with test API call...");
+
+            try {
+                // Create test embedding request
+                AIEmbeddingRequest testRequest = new AIEmbeddingRequest(
+                    "system@dimension-detection",  // System user
+                    "test",  // Simple test string
+                    "dimension-detection"  // Feature tag
+                );
+
+                // Generate test embedding
+                long startTime = System.currentTimeMillis();
+                AIEmbeddingResponse testResponse = getEmbeddings(testRequest);
+                long duration = System.currentTimeMillis() - startTime;
+
+                // Extract dimension from response
+                int detectedDimension = testResponse.getDimension();
+
+                // Cache the result
+                cachedDimension = detectedDimension;
+
+                logger.info("OpenAIProvider: ✓ Detected dimension = {}d (detection took {}ms)",
+                    detectedDimension, duration);
+
+                return detectedDimension;
+
+            } catch (Exception e) {
+                logger.error("OpenAIProvider: ✗ Failed to detect dimension: {}", e.getMessage(), e);
+                throw new RuntimeException(
+                    "Failed to detect OpenAI embedding dimension. " +
+                    "Check your API key and model configuration. Error: " + e.getMessage(),
+                    e
+                );
+            }
+        }
+    }
+
+    @Override
     public int getEmbeddingDimension() {
-        return 3072;  // text-embedding-3-large produces 3072 dimensions
+        // If dimension has been detected, return cached value
+        if (cachedDimension != null) {
+            return cachedDimension;
+        }
+        // Fallback: return typical OpenAI dimension (text-embedding-3-small default)
+        logger.warn("OpenAIProvider: Dimension not yet detected, returning default 1536d");
+        return 1536;  // Most common OpenAI dimension (text-embedding-3-small, ada-002)
     }
 
     @Override

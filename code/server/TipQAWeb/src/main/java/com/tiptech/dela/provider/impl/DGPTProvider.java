@@ -1,5 +1,35 @@
 package com.tiptech.dela.provider.impl;
 
+/*
+ * ============================================================================
+ * DGPTProvider - DISABLED for BYOK (Bring Your Own Key) Implementation
+ * ============================================================================
+ *
+ * This provider has been commented out as part of the BYOK architecture.
+ * DELA now uses direct BYOK providers (Anthropic, Bedrock, OpenAI, Azure)
+ * that pull configuration dynamically from the G_SETUP table.
+ *
+ * REASON FOR DISABLING:
+ * - BYOK requires direct API access to AI providers
+ * - DGPT is a Deltek-managed service that wraps OpenAI/Azure
+ * - Cannot support customer-managed API keys through DGPT
+ * - Customers need full transparency and control over API costs
+ *
+ * MIGRATION PATH:
+ * - Use AnthropicProvider for Anthropic Claude
+ * - Use BedrockProvider for AWS Bedrock
+ * - Use OpenAIProvider for direct OpenAI access
+ * - Use AzureOpenAIProvider for Azure OpenAI deployments
+ *
+ * TO RE-ENABLE (if needed):
+ * 1. Uncomment this entire file
+ * 2. Uncomment dgptProvider bean in dela-context.xml
+ * 3. Add dgptProvider to AIProviderFactory in dela-context.xml
+ * 4. Update AIProviderFactory.init() to register DGPT
+ *
+ * ============================================================================
+ */
+
 import com.tiptech.dela.config.DelaConfiguration;
 import com.tiptech.dela.model.ai.*;
 import com.tiptech.dela.model.dgpt.DGPTCompletionRequest;
@@ -21,7 +51,10 @@ import java.util.List;
  *
  * @author Ramesh Kumar S
  * @version 2.1.0 - Added batch embedding support for 10-50x performance improvement
+ *
+ * STATUS: DISABLED FOR BYOK - See comment block above
  */
+/*
 public class DGPTProvider implements AIProviderService {
 
     private static final Logger logger = LoggerFactory.getLogger(DGPTProvider.class);
@@ -192,3 +225,4 @@ public class DGPTProvider implements AIProviderService {
         return 100;  // DGPT supports up to 100 texts per batch request
     }
 }
+*/

@@ -52,7 +52,7 @@ public class DelaConfiguration {
 
     // RAG Pipeline Configuration
     private Integer ragTopKResults = 5;
-    private Double ragSimilarityThreshold = 0.7;
+    private Double ragSimilarityThreshold = 0.5;
     private Boolean ragEnableHybridSearch = true;
 
     // Security Configuration
@@ -441,9 +441,11 @@ public class DelaConfiguration {
     // Multi-Provider Configuration (BYOK - v2.0.0)
     // ============================================
 
-    // Provider Selection
-    private String aiProviderCompletion = "dgpt";  // dgpt|openai|azure|bedrock|anthropic
-    private String aiProviderEmbedding = "dgpt";   // dgpt|openai|azure (must be 3072d)
+    // Provider Selection (BYOK - Dynamic Detection from G_SETUP URLs)
+    // Set by BYOKConfigurationService based on URL detection - DO NOT hardcode!
+    // Users can mix any provider combination (e.g., Bedrock embed + Anthropic completion)
+    private String aiProviderCompletion = null;  // Auto-detected from COMPLETION_API_URL
+    private String aiProviderEmbedding = null;   // Auto-detected from EMBEDDING_API_URL
     private Boolean aiProviderFallbackEnabled = false;  // Fallback disabled (test connection required)
 
     // OpenAI BYOK Configuration
@@ -464,7 +466,8 @@ public class DelaConfiguration {
     private String bedrockAccessKeyId;   // Alternative: IAM authentication
     private String bedrockSecretAccessKey;
     private String bedrockRegion = "us-east-1";
-    private String bedrockModelCompletion = "anthropic.claude-3-5-sonnet-20240620-v1:0";
+    private String bedrockModelCompletion = null;  // Must be configured in G_SETUP (no hardcoded default)
+    private String bedrockModelEmbedding = null;   // Must be configured in G_SETUP (no hardcoded default)
     // FIXED TEMPERATURE: Not configurable - hardcoded to 0.0 in AICompletionRequest
     private Double bedrockTemperature = 0.0;
     private Integer bedrockMaxTokens = 4096;
@@ -480,16 +483,25 @@ public class DelaConfiguration {
 
     // SQLite Vector Configuration (additional properties)
     private String sqliteVectorPath;
-    private Integer sqliteVectorDimension = 3072;
+    private Integer sqliteVectorDimension = 1024;  // PHASE 3: Changed from 3072 to 1024 (legacy default removed)
     private Boolean sqliteHybridSearchEnabled = true;
     private Integer sqliteVectorTopK = 30;
 
     // ============================================
-    // Multi-Dimension HNSW Support (v2.0.0)
+    // Multi-Dimension HNSW Support (PHASE 3 COMPLETE)
     // ============================================
     // Comma-separated list of supported embedding dimensions
-    // Example: "1024,1536,3072" for Bedrock (1024d), OpenAI ada-002 (1536d), OpenAI large (3072d)
-    private String sqliteVectorSupportedDimensions = "1024,1536,3072";
+    // PHASE 3: Removed 3072d support (12x slower than 256d)
+    // Example: "256,512,1024,1536"
+    //   - 256d: AWS Bedrock Titan v2 (fastest, recommended for new deployments)
+    //   - 512d: Various fast models (excellent balance)
+    //   - 1024d: Bedrock Titan v1, Cohere (fast)
+    //   - 1536d: OpenAI ada-002, text-embedding-3-small/large (moderate)
+    //
+    // Migration from 3072d:
+    //   Option 1: text-embedding-3-large with dimensions=1536 (same model, 2x faster)
+    //   Option 2: amazon.titan-embed-text-v2 (256d, 12x faster)
+    private String sqliteVectorSupportedDimensions = "256,512,1024,1536";
 
     // Document Processing Configuration (additional properties)
     private Integer dgptIndexingBatchSize = 50;
@@ -569,6 +581,9 @@ public class DelaConfiguration {
 
     public String getBedrockModelCompletion() { return bedrockModelCompletion; }
     public void setBedrockModelCompletion(String bedrockModelCompletion) { this.bedrockModelCompletion = bedrockModelCompletion; }
+
+    public String getBedrockModelEmbedding() { return bedrockModelEmbedding; }
+    public void setBedrockModelEmbedding(String bedrockModelEmbedding) { this.bedrockModelEmbedding = bedrockModelEmbedding; }
 
     public Double getBedrockTemperature() { return bedrockTemperature; }
     public void setBedrockTemperature(Double bedrockTemperature) { this.bedrockTemperature = bedrockTemperature; }

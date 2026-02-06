@@ -81,10 +81,44 @@ public interface AIProviderService {
     ProviderType getProviderType();
 
     /**
-     * Get the embedding dimension this provider produces
-     * IMPORTANT: DELA requires 3072 dimensions (text-embedding-3-large)
+     * Detect and cache embedding dimension by calling the provider API (PHASE 2)
      *
-     * @return Embedding dimension (e.g., 3072 for OpenAI/DGPT, 1024 for Bedrock)
+     * This method enables DYNAMIC DIMENSION DETECTION - eliminating the need for
+     * hardcoded model-to-dimension mappings. It:
+     * 1. Generates a test embedding with "test" string
+     * 2. Inspects the actual dimension from API response
+     * 3. Caches the result for subsequent calls
+     * 4. Works with ANY model, ANY configurable dimension (e.g., OpenAI dimensions param)
+     *
+     * Benefits:
+     * - Zero maintenance: No need to track every new model
+     * - Handles configurable dimensions (OpenAI dimensions=256/512/1536)
+     * - Self-documenting: Logs show actual detected dimension
+     * - Fail-fast: Errors appear during initialization, not production
+     *
+     * Default implementation: Falls back to getEmbeddingDimension() (legacy)
+     * Providers should override this for true dynamic detection.
+     *
+     * @return Detected embedding dimension (256, 512, 1024, 1536, 3072)
+     * @throws RuntimeException if detection fails or dimension unsupported
+     */
+    default int detectAndCacheEmbeddingDimension() {
+        // Default implementation: use existing hardcoded getEmbeddingDimension()
+        // Providers can override this for true dynamic detection
+        return getEmbeddingDimension();
+    }
+
+    /**
+     * Get the embedding dimension this provider produces
+     *
+     * NOTE: This method is being phased out in favor of detectAndCacheEmbeddingDimension()
+     * which provides dynamic detection without hardcoded mappings.
+     *
+     * For providers with dynamic detection, this returns the cached value from
+     * detectAndCacheEmbeddingDimension(). For legacy providers, this returns a hardcoded value.
+     *
+     * @return Embedding dimension (e.g., 256, 512, 1024, 1536, 3072)
+     * @deprecated Use detectAndCacheEmbeddingDimension() for new implementations
      */
     int getEmbeddingDimension();
 

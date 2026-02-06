@@ -107,10 +107,22 @@ public class DelaVectorSearchService {
             logger.debug("Query embedding generated in {}ms ({}d)", embeddingTime, queryEmbedding.size());
 
             // Step 2: Perform vector search using Python (bypasses Windows JDBC/JNI crash)
+            // PERFORMANCE FIX: When filtering by business unit, search for more results
+            // to ensure we have enough after BU filtering
+            int searchTopK = topK;
+            if (businessUnit != null && !businessUnit.trim().isEmpty()) {
+                // Multiply by 10 to compensate for BU filtering
+                // Example: If requesting 10 results from ORA, search globally for 100
+                // to ensure at least 10 ORA results remain after filtering
+                searchTopK = topK * 10;
+                logger.debug("Business unit filter active ({}), increased search topK from {} to {}",
+                    businessUnit, topK, searchTopK);
+            }
+
             startTime = System.currentTimeMillis();
             List<Map<String, Object>> rawResults = sqliteRepository.vectorSearchViaPython(
                 queryEmbedding,
-                topK,
+                searchTopK,  // Use increased topK
                 similarityThreshold,
                 businessUnit
             );
@@ -134,6 +146,14 @@ public class DelaVectorSearchService {
                 result.setUploadedBy((String) raw.get("uploadedBy"));
                 result.setFileType((String) raw.get("fileType"));
                 searchResults.add(result);
+            }
+
+            // PERFORMANCE FIX: Limit results to requested topK
+            // We may have fetched more results (searchTopK) for BU filtering,
+            // but should only return the requested number (topK)
+            if (searchResults.size() > topK) {
+                logger.debug("Limiting results from {} to requested topK={}", searchResults.size(), topK);
+                searchResults = searchResults.subList(0, topK);
             }
 
             // Log top results for debugging

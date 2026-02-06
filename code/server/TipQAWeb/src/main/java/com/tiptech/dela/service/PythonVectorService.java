@@ -647,6 +647,229 @@ public class PythonVectorService {
         return objectMapper.readTree(stdout);
     }
 
+    // ========================================
+    // Multi-Table Sharding Support Methods
+    // ========================================
+
+    /**
+     * Create a new sharded vector table
+     *
+     * @param tableName Custom table name for this shard (e.g., "dela_embeddings_3072d_BU001_S001")
+     * @param dimension Embedding dimension (1024, 1536, 3072)
+     * @param maxElements Maximum capacity for this shard (typically 100,000)
+     * @return true if shard created successfully
+     */
+    public boolean createShardedTable(String tableName, int dimension, int maxElements) {
+        try {
+            logger.info("Creating sharded table via Python: table={}, dimension={}, max_elements={}",
+                tableName, dimension, maxElements);
+
+            ProcessBuilder pb = new ProcessBuilder(
+                pythonExecutable,
+                vectorServiceScript,
+                "create_shard",
+                databasePath,
+                tableName,
+                String.valueOf(dimension),
+                String.valueOf(maxElements)
+            );
+
+            JsonNode result = executePythonCommand(pb);
+
+            boolean success = result.has("success") && result.get("success").asBoolean();
+
+            if (success) {
+                logger.info("✓ Shard table created: {}", tableName);
+            } else {
+                String error = result.has("error") ? result.get("error").asText() : "Unknown error";
+                logger.error("✗ Failed to create shard table {}: {}", tableName, error);
+            }
+
+            return success;
+
+        } catch (Exception e) {
+            logger.error("Failed to create shard table {}: {}", tableName, e.getMessage(), e);
+            return false;
+        }
+    }
+
+    /**
+     * Get index file path for a shard
+     *
+     * @param tableName Table name
+     * @param dimension Dimension
+     * @return Path to .hnsw index file
+     */
+    public String getIndexFilePath(String tableName, int dimension) {
+        // Extract directory from database path
+        String dbDir = databasePath.substring(0, databasePath.lastIndexOf('/'));
+        return dbDir + "/" + tableName + ".hnsw";
+    }
+
+    /**
+     * Insert embedding into specific shard table
+     *
+     * @param tableName Shard table name
+     * @param rowid Row ID (chunk ID)
+     * @param embedding Embedding vector
+     * @param dimension Dimension
+     * @return rowid if successful, -1 if failed
+     */
+    public long insertEmbeddingIntoShard(String tableName, long rowid, List<Double> embedding, int dimension) {
+        try {
+            String embeddingJson = objectMapper.writeValueAsString(embedding);
+
+            logger.debug("Inserting embedding into shard: table={}, rowid={}, dim={}",
+                tableName, rowid, dimension);
+
+            ProcessBuilder pb = new ProcessBuilder(
+                pythonExecutable,
+                vectorServiceScript,
+                "insert_into_shard",
+                databasePath,
+                tableName,
+                String.valueOf(rowid),
+                embeddingJson,
+                String.valueOf(dimension)
+            );
+
+            JsonNode result = executePythonCommand(pb);
+
+            if (result.has("success") && result.get("success").asBoolean()) {
+                return result.has("rowid") ? result.get("rowid").asLong() : rowid;
+            } else {
+                String error = result.has("error") ? result.get("error").asText() : "Unknown error";
+                logger.error("Failed to insert into shard {}: {}", tableName, error);
+                return -1;
+            }
+
+        } catch (Exception e) {
+            logger.error("Error inserting embedding into shard {}: {}", tableName, e.getMessage());
+            return -1;
+        }
+    }
+
+    /**
+     * Batch insert embeddings into specific shard
+     *
+     * @param tableName Shard table name
+     * @param embeddingBatch List of rowid-embedding pairs
+     * @param dimension Dimension
+     * @return Number of successfully inserted embeddings
+     */
+    public int batchInsertIntoShard(String tableName, List<Map.Entry<Long, List<Double>>> embeddingBatch, int dimension) {
+        try {
+            logger.info("Batch inserting {} embeddings into shard: table={}, dimension={}",
+                embeddingBatch.size(), tableName, dimension);
+
+            // Build batch JSON
+            StringBuilder jsonBuilder = new StringBuilder("[");
+            for (int i = 0; i < embeddingBatch.size(); i++) {
+                Map.Entry<Long, List<Double>> entry = embeddingBatch.get(i);
+                if (i > 0) jsonBuilder.append(",");
+                jsonBuilder.append("{\"rowid\":").append(entry.getKey()).append(",\"embedding\":");
+                jsonBuilder.append(objectMapper.writeValueAsString(entry.getValue()));
+                jsonBuilder.append("}");
+            }
+            jsonBuilder.append("]");
+
+            String jsonData = jsonBuilder.toString();
+            int jsonDataLength = jsonData.length();
+
+            logger.debug("Batch JSON size: {} bytes ({} KB)", jsonDataLength, jsonDataLength / 1024);
+
+            // Use STDIN to avoid Windows command-line length limit (32K characters)
+            // Pass "--stdin" as placeholder to tell Python to read from stdin
+            ProcessBuilder pb = new ProcessBuilder(
+                pythonExecutable,
+                vectorServiceScript,
+                "batch_insert_into_shard",
+                databasePath,
+                tableName,
+                "--stdin",  // Signals Python to read JSON from stdin
+                String.valueOf(dimension)
+            );
+
+            // Pass JSON data via stdin to avoid command-line length limit
+            JsonNode result = executePythonCommandWithStdin(pb, jsonData);
+
+            if (result.has("success") && result.get("success").asBoolean()) {
+                int count = result.has("count") ? result.get("count").asInt() : embeddingBatch.size();
+                logger.info("✓ Batch inserted {} vectors into shard {}", count, tableName);
+                return count;
+            } else {
+                String error = result.has("error") ? result.get("error").asText() : "Unknown error";
+                logger.error("Failed batch insert into shard {}: {}", tableName, error);
+                return 0;
+            }
+
+        } catch (Exception e) {
+            logger.error("Error batch inserting into shard {}: {}", tableName, e.getMessage(), e);
+            return 0;
+        }
+    }
+
+    /**
+     * Search vectors in specific shard table
+     *
+     * @param queryEmbedding Query vector
+     * @param tableName Shard table name
+     * @param limit Number of results
+     * @param similarityThreshold Minimum similarity (0.0 to 1.0)
+     * @param dimension Dimension
+     * @return List of search results with rowid and similarity
+     */
+    public List<Map<String, Object>> searchVectorsInShard(List<Double> queryEmbedding, String tableName,
+                                                           int limit, double similarityThreshold, int dimension) {
+        try {
+            logger.debug("Searching shard: table={}, limit={}, threshold={}, dim={}",
+                tableName, limit, similarityThreshold, dimension);
+
+            String embeddingJson = objectMapper.writeValueAsString(queryEmbedding);
+
+            ProcessBuilder pb = new ProcessBuilder(
+                pythonExecutable,
+                vectorServiceScript,
+                "search_in_shard",
+                databasePath,
+                tableName,
+                embeddingJson,
+                String.valueOf(limit),
+                String.valueOf(similarityThreshold),
+                String.valueOf(dimension)
+            );
+
+            JsonNode result = executePythonCommand(pb);
+
+            if (result.has("success") && result.get("success").asBoolean() && result.has("results")) {
+                JsonNode resultsNode = result.get("results");
+                List<Map<String, Object>> results = new ArrayList<>();
+
+                if (resultsNode.isArray()) {
+                    for (JsonNode node : resultsNode) {
+                        Map<String, Object> resultMap = new HashMap<>();
+                        resultMap.put("rowid", node.get("rowid").asLong());
+                        resultMap.put("distance", node.get("distance").asDouble());
+                        resultMap.put("similarity", node.get("similarity").asDouble());
+                        results.add(resultMap);
+                    }
+                }
+
+                logger.debug("Found {} results in shard {}", results.size(), tableName);
+                return results;
+
+            } else {
+                String error = result.has("error") ? result.get("error").asText() : "Unknown error";
+                logger.warn("Search failed in shard {}: {}", tableName, error);
+                return new ArrayList<>();
+            }
+
+        } catch (Exception e) {
+            logger.error("Error searching shard {}: {}", tableName, e.getMessage());
+            return new ArrayList<>();
+        }
+    }
+
     /**
      * Check if Python and vector service are available
      */

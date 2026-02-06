@@ -91,16 +91,55 @@ def init_database_with_dimension(db_path, table_name, dimension):
         # Strategy: Start with conservative initial capacity, scale via multi-table sharding
         # For 14TB: Use sharding (multiple tables per dimension) - see DELA_PRODUCTION_SCALE_14TB_GUIDE.md
 
-        # Dimension-aware max_elements (optimized for Windows + 14TB scalability)
-        if dimension <= 1024:
-            max_elements = 10000000  # 10M vectors = 40GB storage, 1GB RAM
+        # Dimension-aware max_elements (Windows-optimized conservative allocation)
+        #
+        # CRITICAL: Windows requires conservative max_elements to avoid "Not enough memory"
+        # during HNSW linklist allocation in CREATE VIRTUAL TABLE.
+        #
+        # PHASE 1 & 2 COMPLETE: Added 256d, 512d support with proper memory limits
+        # Strategy: Start with safe initial capacity, scale via multi-table sharding for 14TB
+        #
+        # Memory allocation breakdown:
+        # - HNSW pre-allocates internal structures (linklists, visited arrays, etc.)
+        # - Smaller dimensions can support more vectors with same memory footprint
+        # - Windows allocation limit during table creation: ~2-4GB per table
+        #
+        # PHASE 3 COMPLETE: 3072d support removed (12x slower than 256d)
+        if dimension == 3072:
+            error_msg = (
+                f"\n❌ ERROR: 3072d is NO LONGER SUPPORTED (removed in Phase 3)\n"
+                f"\n3072d was removed due to poor performance:"
+                f"\n  - 12x slower distance calculations than 256d"
+                f"\n  - 6x slower than 512d"
+                f"\n  - 3x slower than 1024d"
+                f"\n  - 2x slower than 1536d"
+                f"\n"
+                f"\nMigration options:"
+                f"\n  1. Use text-embedding-3-large with dimensions=1536 (same model, 2x faster)"
+                f"\n  2. Use amazon.titan-embed-text-v2 (256d, 12x faster)"
+                f"\n  3. Use text-embedding-3-small with dimensions=512 (fast and efficient)"
+                f"\n"
+                f"\nSupported dimensions: 256d, 512d, 1024d, 1536d"
+                f"\n"
+                f"\nAfter changing model: Re-index all documents with the new dimension."
+            )
+            raise ValueError(error_msg)
+
+        if dimension <= 256:
+            max_elements = 5000000   # 5M vectors = 5GB storage, ~300MB HNSW RAM (Windows-safe)
+        elif dimension <= 512:
+            max_elements = 3000000   # 3M vectors = 6GB storage, ~200MB HNSW RAM
+        elif dimension <= 1024:
+            max_elements = 2000000   # 2M vectors = 8GB storage, ~130MB HNSW RAM
         elif dimension <= 1536:
-            max_elements = 5000000   # 5M vectors = 30GB storage, 500MB RAM
-        else:  # 3072d and larger dimensions
-            max_elements = 1000000   # 1M vectors = 11.4GB storage, 100MB RAM (Windows-safe)
-            # Reduced from 2M to 1M due to Windows memory allocation limits during HNSW operations
-            # For 14TB with 3072d: Need ~1400 shards of 1M vectors each
-            # Sharding implementation in Phase 2 (Q1 2026)
+            max_elements = 1000000   # 1M vectors = 6GB storage, ~70MB HNSW RAM
+        else:
+            # Unsupported dimensions > 1536d
+            raise ValueError(
+                f"Dimension {dimension}d not supported. "
+                f"Supported: 256d, 512d, 1024d, 1536d. "
+                f"Smaller dimensions = faster searches."
+            )
 
         print(f"[INIT] Executing CREATE VIRTUAL TABLE command...", file=sys.stderr)
         print(f"[INIT] HNSW config for {dimension}d: max_elements={max_elements:,}, M=32, ef_construction=200", file=sys.stderr)
@@ -443,6 +482,289 @@ def search_vectors_with_dimension(db_path, query_embedding_json, limit, similari
         return {"success": False, "error": str(e)}
 
 
+# ========================================
+# Multi-Table Sharding Support Functions
+# ========================================
+
+def create_sharded_table(db_path, table_name, dimension, max_elements):
+    """
+    Create a sharded vector table with custom capacity
+
+    Similar to init_vector_table but takes custom table_name and max_elements.
+    Used for multi-table sharding architecture where each shard has limited capacity (e.g., 100K vectors).
+
+    Args:
+        db_path: Path to SQLite database
+        table_name: Custom table name for this shard (e.g., "dela_embeddings_3072d_BU001_S001")
+        dimension: Embedding dimension (1024, 1536, 3072)
+        max_elements: Maximum capacity for this shard (typically 100,000)
+
+    Returns:
+        dict: {"success": True/False, "table_name": str, "index_file": str, "error": str}
+    """
+    try:
+        db_path_obj = Path(db_path)
+        db_dir = db_path_obj.parent
+
+        print(f"[SHARD] Creating sharded table: {table_name}", file=sys.stderr)
+        print(f"[SHARD] Database: {db_path}", file=sys.stderr)
+        print(f"[SHARD] Dimension: {dimension}d, Max: {max_elements:,}", file=sys.stderr)
+
+        # Connect to database
+        conn = sqlite3.connect(db_path, timeout=30.0)
+        conn.enable_load_extension(True)  # Enable extension loading
+        conn.execute("PRAGMA journal_mode=WAL")
+        conn.execute("PRAGMA busy_timeout=30000")
+
+        # Load vectorlite extension
+        if not load_vectorlite(conn):
+            error_msg = "Failed to load vectorlite extension"
+            print(f"[SHARD ERROR] {error_msg}", file=sys.stderr)
+            return {"success": False, "error": error_msg}
+
+        print(f"[SHARD] ✓ Vectorlite loaded", file=sys.stderr)
+
+        cursor = conn.cursor()
+
+        # Check if table already exists
+        cursor.execute(
+            f"SELECT name FROM sqlite_master WHERE type='table' AND name='{table_name}'"
+        )
+        if cursor.fetchone():
+            print(f"[SHARD] Table {table_name} already exists", file=sys.stderr)
+            return {"success": True, "message": "Table already exists", "table_name": table_name}
+
+        # Create HNSW index file path
+        index_file_path = str(db_dir / f"{table_name}.hnsw")
+        print(f"[SHARD] Index file: {index_file_path}", file=sys.stderr)
+
+        # Calculate estimated storage
+        storage_gb = (max_elements * dimension * 4) / (1024**3)
+        print(f"[SHARD] Estimated storage: {storage_gb:.2f}GB for {max_elements:,} vectors", file=sys.stderr)
+
+        # Create virtual table with HNSW index
+        print(f"[SHARD] Creating virtual table...", file=sys.stderr)
+        cursor.execute(f"""
+            CREATE VIRTUAL TABLE {table_name} USING vectorlite(
+                embedding float32[{dimension}] cosine,
+                hnsw(max_elements={max_elements}, M=32, ef_construction=200),
+                '{index_file_path}'
+            )
+        """)
+
+        conn.commit()
+        conn.close()
+
+        print(f"[SHARD] ✓ Shard table created successfully: {table_name}", file=sys.stderr)
+        return {
+            "success": True,
+            "table_name": table_name,
+            "index_file": index_file_path,
+            "max_elements": max_elements,
+            "dimension": dimension
+        }
+
+    except Exception as e:
+        error_msg = f"Failed to create shard table: {str(e)}"
+        print(f"[SHARD ERROR] {error_msg}", file=sys.stderr)
+        print(f"[SHARD ERROR] Error type: {type(e).__name__}", file=sys.stderr)
+        import traceback
+        traceback.print_exc(file=sys.stderr)
+        return {"success": False, "error": error_msg}
+
+
+def insert_embedding_into_shard(db_path, table_name, rowid, embedding_json, dimension):
+    """
+    Insert embedding into specific shard table
+
+    Args:
+        db_path: Path to SQLite database
+        table_name: Shard table name (e.g., "dela_embeddings_3072d_BU001_S001")
+        rowid: Explicit rowid for HNSW
+        embedding_json: JSON string of embedding vector
+        dimension: Expected embedding dimension
+
+    Returns:
+        dict: {"success": True/False, "rowid": int, "error": str}
+    """
+    try:
+        embedding_vector = json.loads(embedding_json)
+
+        # Validate dimension
+        if len(embedding_vector) != dimension:
+            return {
+                "success": False,
+                "error": f"Dimension mismatch: expected {dimension}, got {len(embedding_vector)}"
+            }
+
+        # Connect and load extension
+        conn = sqlite3.connect(db_path, timeout=30.0)
+        conn.enable_load_extension(True)  # Enable extension loading
+        if not load_vectorlite(conn):
+            return {"success": False, "error": "Failed to load vectorlite extension"}
+
+        cursor = conn.cursor()
+
+        # Convert to numpy array and serialize as binary blob (required by vectorlite)
+        vec = np.array(embedding_vector, dtype=np.float32)
+
+        # Insert into shard table
+        cursor.execute(
+            f"INSERT INTO {table_name}(rowid, embedding) VALUES (?, ?)",
+            (rowid, vec.tobytes())
+        )
+
+        conn.commit()
+        conn.close()
+
+        return {"success": True, "rowid": rowid, "shard": table_name}
+
+    except Exception as e:
+        return {"success": False, "error": str(e), "shard": table_name}
+
+
+def batch_insert_into_shard(db_path, table_name, embeddings_json, dimension):
+    """
+    Batch insert embeddings into specific shard table
+
+    Args:
+        db_path: Path to SQLite database
+        table_name: Shard table name
+        embeddings_json: JSON string OR "--stdin" to read from stdin
+        dimension: Expected embedding dimension
+
+    Returns:
+        dict: {"success": True/False, "count": int, "shard": str, "error": str}
+    """
+    try:
+        # Read from stdin if embeddings_json is "--stdin"
+        # This avoids Windows command-line length limit (32K characters)
+        if embeddings_json == "--stdin":
+            print(f"[SHARD] Reading batch data from STDIN...", file=sys.stderr)
+            embeddings_json = sys.stdin.read()
+            print(f"[SHARD] Read {len(embeddings_json)} bytes from STDIN", file=sys.stderr)
+
+        embeddings_data = json.loads(embeddings_json)
+
+        print(f"[SHARD] Batch inserting {len(embeddings_data)} vectors into {table_name}", file=sys.stderr)
+
+        # Connect and load extension
+        conn = sqlite3.connect(db_path, timeout=30.0)
+        conn.enable_load_extension(True)  # Enable extension loading
+        conn.execute("PRAGMA journal_mode=WAL")
+        conn.execute("PRAGMA busy_timeout=30000")
+
+        if not load_vectorlite(conn):
+            return {"success": False, "error": "Failed to load vectorlite extension", "shard": table_name}
+
+        cursor = conn.cursor()
+
+        # Begin transaction for batch insert
+        conn.execute("BEGIN TRANSACTION")
+
+        inserted_count = 0
+        for item in embeddings_data:
+            rowid = item['rowid']
+            embedding_vector = item['embedding']
+
+            # Validate dimension
+            if len(embedding_vector) != dimension:
+                print(f"[SHARD WARNING] Dimension mismatch for rowid {rowid}: expected {dimension}, got {len(embedding_vector)}", file=sys.stderr)
+                continue
+
+            # Convert to numpy array and serialize as binary blob (required by vectorlite)
+            vec = np.array(embedding_vector, dtype=np.float32)
+
+            cursor.execute(
+                f"INSERT INTO {table_name}(rowid, embedding) VALUES (?, ?)",
+                (rowid, vec.tobytes())
+            )
+            inserted_count += 1
+
+        conn.commit()
+        conn.close()
+
+        print(f"[SHARD] ✓ Inserted {inserted_count}/{len(embeddings_data)} vectors into {table_name}", file=sys.stderr)
+        return {"success": True, "count": inserted_count, "shard": table_name}
+
+    except Exception as e:
+        error_msg = str(e)
+        print(f"[SHARD ERROR] Batch insert failed: {error_msg}", file=sys.stderr)
+        return {"success": False, "error": error_msg, "shard": table_name}
+
+
+def search_vectors_in_shard(db_path, table_name, query_embedding_json, limit, similarity_threshold, dimension):
+    """
+    Search vectors in specific shard table
+
+    Args:
+        db_path: Path to SQLite database
+        table_name: Shard table name
+        query_embedding_json: JSON string of query embedding
+        limit: Number of results to return
+        similarity_threshold: Minimum similarity (0.0 to 1.0)
+        dimension: Expected embedding dimension
+
+    Returns:
+        dict: {"success": True/False, "results": [...], "count": int, "shard": str, "error": str}
+    """
+    try:
+        query_embedding = json.loads(query_embedding_json)
+        query_array = np.array(query_embedding, dtype=np.float32)
+
+        # Validate dimension
+        if len(query_embedding) != dimension:
+            return {
+                "success": False,
+                "error": f"Dimension mismatch: expected {dimension}, got {len(query_embedding)}",
+                "shard": table_name
+            }
+
+        # Connect and load extension
+        conn = sqlite3.connect(db_path, timeout=30.0)
+        conn.enable_load_extension(True)  # Enable extension loading
+        if not load_vectorlite(conn):
+            return {"success": False, "error": "Failed to load vectorlite extension", "shard": table_name}
+
+        # Check if table exists
+        cursor = conn.cursor()
+        cursor.execute(
+            f"SELECT name FROM sqlite_master WHERE type='table' AND name='{table_name}'"
+        )
+        if not cursor.fetchone():
+            print(f"[SHARD SEARCH] Table {table_name} does not exist", file=sys.stderr)
+            return {"success": True, "results": [], "count": 0, "shard": table_name}
+
+        # Perform vector search using vectorlite's knn_search
+        print(f"[SHARD SEARCH] Searching {table_name} with limit={limit}, threshold={similarity_threshold}", file=sys.stderr)
+
+        results = cursor.execute(f"""
+            SELECT rowid, distance
+            FROM {table_name}
+            WHERE knn_search(embedding, knn_param(?, ?))
+        """, (query_array.tobytes(), int(limit))).fetchall()
+
+        print(f"[SHARD SEARCH] Raw results from {table_name}: {len(results)} vectors", file=sys.stderr)
+        conn.close()
+
+        # Filter by similarity threshold
+        # Convert distance to similarity: similarity = 1 - (distance / 2)
+        # Distance 0 = identical, Distance 2 = opposite
+        filtered_results = [
+            {"rowid": rowid, "distance": float(dist), "similarity": 1 - (float(dist) / 2)}
+            for rowid, dist in results
+            if (1 - (float(dist) / 2)) >= similarity_threshold
+        ]
+
+        print(f"[SHARD SEARCH] Found {len(filtered_results)}/{len(results)} results above threshold {similarity_threshold} in {table_name}", file=sys.stderr)
+        return {"success": True, "results": filtered_results, "count": len(filtered_results), "shard": table_name}
+
+    except Exception as e:
+        error_msg = str(e)
+        print(f"[SHARD SEARCH ERROR] {error_msg}", file=sys.stderr)
+        return {"success": False, "error": error_msg, "shard": table_name}
+
+
 def get_next_rowid(db_path):
     """Get next available rowid"""
     try:
@@ -544,6 +866,53 @@ def main():
 
         elif command == "next_rowid":
             result = get_next_rowid(db_path)
+
+        # ========================================
+        # Multi-Table Sharding Commands
+        # ========================================
+
+        elif command == "create_shard":
+            # create_shard <db_path> <table_name> <dimension> <max_elements>
+            if len(sys.argv) < 6:
+                result = {"success": False, "error": "Missing arguments: need <db_path> <table_name> <dimension> <max_elements>"}
+            else:
+                table_name = sys.argv[3]
+                dimension = int(sys.argv[4])
+                max_elements = int(sys.argv[5])
+                result = create_sharded_table(db_path, table_name, dimension, max_elements)
+
+        elif command == "insert_into_shard":
+            # insert_into_shard <db_path> <table_name> <rowid> <embedding_json> <dimension>
+            if len(sys.argv) < 7:
+                result = {"success": False, "error": "Missing arguments: need <db_path> <table_name> <rowid> <embedding_json> <dimension>"}
+            else:
+                table_name = sys.argv[3]
+                rowid = int(sys.argv[4])
+                embedding_json = sys.argv[5]
+                dimension = int(sys.argv[6])
+                result = insert_embedding_into_shard(db_path, table_name, rowid, embedding_json, dimension)
+
+        elif command == "batch_insert_into_shard":
+            # batch_insert_into_shard <db_path> <table_name> <embeddings_json> <dimension>
+            if len(sys.argv) < 6:
+                result = {"success": False, "error": "Missing arguments: need <db_path> <table_name> <embeddings_json> <dimension>"}
+            else:
+                table_name = sys.argv[3]
+                embeddings_json = sys.argv[4]
+                dimension = int(sys.argv[5])
+                result = batch_insert_into_shard(db_path, table_name, embeddings_json, dimension)
+
+        elif command == "search_in_shard":
+            # search_in_shard <db_path> <table_name> <query_embedding_json> <limit> <threshold> <dimension>
+            if len(sys.argv) < 8:
+                result = {"success": False, "error": "Missing arguments: need <db_path> <table_name> <query_embedding_json> <limit> <threshold> <dimension>"}
+            else:
+                table_name = sys.argv[3]
+                query_embedding_json = sys.argv[4]
+                limit = int(sys.argv[5])
+                similarity_threshold = float(sys.argv[6])
+                dimension = int(sys.argv[7])
+                result = search_vectors_in_shard(db_path, table_name, query_embedding_json, limit, similarity_threshold, dimension)
 
         else:
             result = {"success": False, "error": f"Unknown command: {command}"}
