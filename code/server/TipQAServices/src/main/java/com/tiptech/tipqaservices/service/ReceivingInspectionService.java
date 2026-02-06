@@ -4377,13 +4377,11 @@ public class ReceivingInspectionService {
             ResultAndMessage resultPair = new ResultAndMessage();
             resultPair.setIsSuccessful(false);
 
-            ValidationType validationType = ValidationType.Lookup;
-            String messageKey = "P".equals(riSetup.getToolNumbersEntered())
-                ? "NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN"
-                : "NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN";
-
-            resultPair.setMessage(messageKey);
-            addThisFailure(fails, resultPair, validationType, critCodeList, acceptedWarnings);
+            ValidationType validationType = ValidationType.Validation;
+            if(!"N".equals(riSetup.getToolNumbersEntered())) {
+                resultPair.setMessage("NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN");
+                addThisFailure(fails, resultPair, validationType, critCodeList, acceptedWarnings);
+            }
         }
     }
 
