@@ -42,8 +42,11 @@ export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEv
     currentRecordIndex: number;
     currentOperationCodeGridResults: GOperation[];
     firstLoad: boolean;
-    deleteDisable: boolean;
+    deleteDisable = signal<boolean>(false);
     saveDataDisable = signal<boolean>(true);
+    // ✅ NEW: DevExtreme refresh trigger (Guide Step 7 - required for OnPush)
+    refreshGridData = signal<number>(0);
+    readonly refreshDataSource = signal<number>(0);
     accessType: string;
     isNewOperationCodeMode: boolean;
     showCurrentOperationSelected: boolean;
@@ -51,7 +54,7 @@ export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEv
     allowedOperationMethods: string[];
     sfeSetup: SfePwadmin;
     commonOperationCheckbox : boolean;
-    createNewDisable: boolean;
+    createNewDisable = signal<boolean>(false);
     gridSettings: any;
     recordAssetGroupsGridData: GUiAssetSpecData[];
     riskAssessmentLevelList: any
@@ -68,11 +71,11 @@ export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEv
         super();
         OC.set(this, {});
         this.operationCodeGridData = [];
-        this.currentSelectedOperationRecord = {};
+        this.currentSelectedOperationRecord = {} as GOperation;
         this.currentRecordIndex = 0;
         this.currentOperationCodeGridResults = [];
         this.firstLoad = true;
-        this.deleteDisable = false;
+        this.deleteDisable.set(false);
         // saveDataDisable already initialized as signal in property declaration
         this.accessType = "";
         this.isNewOperationCodeMode = false;
@@ -86,11 +89,11 @@ export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEv
 
     clearDomain() {
         this.operationCodeGridData = [];
-        this.currentSelectedOperationRecord = {};
+        this.currentSelectedOperationRecord = {} as GOperation;
         this.currentRecordIndex = 0;
         this.currentOperationCodeGridResults = [];
         this.firstLoad = true;
-        this.deleteDisable = !this.isRecordEditableBasedOnOpMethod();
+        this.deleteDisable.set(!this.isRecordEditableBasedOnOpMethod());
         this.saveDataDisable.set(true);
         this.isNewOperationCodeMode = false;
         this.showCurrentOperationSelected = true;
@@ -123,13 +126,18 @@ export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEv
     }
 
     resetEditFlags(): void {
-        this.createNewDisable = false;
-        this.deleteDisable = false
+        this.createNewDisable.set(false);
+        this.deleteDisable.set(false);
         this.saveDataDisable.set(true);
     }
 
     refreshSelectedRecord(): void {
         this.dispatchEvent('REFRESH_RECORD');
+    }
+
+    // ✅ NEW: Trigger DevExtreme grid refresh (Guide Step 7)
+    triggerGridRefresh(): void {
+        this.refreshGridData.update(v => v + 1);
     }
 
 }

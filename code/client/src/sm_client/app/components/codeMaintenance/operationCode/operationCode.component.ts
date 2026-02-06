@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import { RouterModule } from '@angular/router';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -31,13 +31,15 @@ import { OperationCodeCommonController } from './operationCodeCommon.controller'
 	selector: 'operation-code',
     templateUrl: './operationCode.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         RouterModule,
         DxCheckBoxModule,
         GridComponent,
         FormsModule
-    ]
+    ],
+    providers: [MessageDialogBoxService]
 })
 export class OperationCodeComponent extends  OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeservice : OperationCodeService;
@@ -50,8 +52,8 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
     userData: any;
     navigationService: NavigationService;
     tipSharedService: TipSharedService;
-    warningMessage: string;
-    displayDetail : boolean;
+    warningMessage = signal<string>("");
+    displayDetail = signal<boolean>(false);
     nmpOptions: { id: string; name: any; }[];
     isFromMfgPlan: any;
     approvalStateUrl: string;
@@ -62,7 +64,7 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
     newPlanNumber: any;
     newPlanRevision: any;
     newPlanApprovalStatus: string;
-    operationCodeAuditTrailListGridConfig: any;
+    operationCodeAuditTrailListGridConfig: any = {};
     operationCodeAuditTrailListGridData: any;
     queryState: string;
     listState: string;
@@ -70,7 +72,7 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
     dataCaptureState: string;
     skillLevelRelationState: string;
     defectCodeRelationState: string;
-    @ViewChild(GridComponent) operationCodeAuditGrid: GridComponent;
+    operationCodeAuditGrid = viewChild.required<GridComponent>(GridComponent);
     gridHelper: GridHelper;
     stateParams: any;
     topicSubscribers: any[] = [];
@@ -88,9 +90,8 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
         this.tipSharedService = tipSharedService;
         this.stateParams = this.activatedRoute.snapshot.params;
 
-        if (this.displayDetail == null) {
-            this.displayDetail = true;
-        }
+        // displayDetail is initialized as signal, no need for null check
+        this.displayDetail.set(true);
 
         this.nmpOptions = [ {
             "id":   '',
@@ -121,9 +122,9 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
         //As operation code menu item can be accessed from both sfe and md
         //that's why if both the access is restricted, then redirect to the error state
         if (mdMenuAccess == "N" && sfeMenuAccess == "N") {
-            this.warningMessage = this.lang().NOT_AUTHORIZED;
+            this.warningMessage.set(this.lang().NOT_AUTHORIZED);
             //what to do here ???
-            this.navigate(['error'], { "data": this.warningMessage });
+            this.navigate(['error'], { "data": this.warningMessage() });
         }
 
         if (isNullOrEmpty(this.domain.accessType)) {
@@ -146,7 +147,7 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
             this.approvalStateUrl = "/app/operationcode/operationcodeapprovals";
            // this.mdManufacturingPlanDomain = {};
         } else {
-            this.displayDetail = false;
+            this.displayDetail.set(false);
             this.domain.accessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
         }
         this.initializeStateVariables();
@@ -170,7 +171,7 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.angularDataService, this.operationCodeAuditTrailListGridContainer, this.operationCodeAuditTrailListGenericName, this.operationCodeAuditGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.operationCodeAuditTrailListGridContainer, this.operationCodeAuditTrailListGenericName, this.operationCodeAuditGrid().getGridInstance());
 
     }
 
@@ -283,6 +284,19 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
     }
 
     setRecord(record) {
+        // ✅ Add defensive validation for undefined record
+        if (!record || !record.operationCode) {
+            console.warn('Invalid record in setRecord - record is undefined or missing operationCode');
+            // Try to recover by selecting the first valid record
+            if (this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 0) {
+                this.domain.currentRecordIndex = 0;
+                record = this.domain.currentOperationCodeGridResults[0];
+            } else {
+                console.error('No valid records available in currentOperationCodeGridResults');
+                return;
+            }
+        }
+
         if (this.domain?.currentSelectedOperationRecord?.goperationPk) {
             this.unsubscribeRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
         }
@@ -313,7 +327,12 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
     }
 
     allowPrev() {
-        return this.domain.saveDataDisable() && this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 1 && this.domain.currentRecordIndex > 0;
+        // ✅ Add upper bound check to prevent array index out of bounds
+        return this.domain.saveDataDisable()
+            && this.domain.currentOperationCodeGridResults
+            && this.domain.currentOperationCodeGridResults.length > 1
+            && this.domain.currentRecordIndex > 0
+            && this.domain.currentRecordIndex < this.domain.currentOperationCodeGridResults.length;
     }
 
     allowNext() {
@@ -352,7 +371,7 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
             this.domain.dispatchEvent("SET_SCREEN_VIEW_ONLY");
             return;
         }
-        this.warningMessage = this.lang().DELETE_RECORD_CONFIRM;
+        this.warningMessage.set(this.lang().DELETE_RECORD_CONFIRM);
         showModal('#operationCodeDeleteWarningModel');
         //angular.element("#operationCodeDeleteWarningModel").modal("show");
     }
@@ -407,13 +426,13 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
             };
             this.operationCodeservice.copyOperationCode(params).subscribe(data =>{
                 if (data.message == "DUPLICATE_OPERATION_CODE") {
-                    this.warningMessage = this.lang().DUPLICATE_OPERATION_CODE;
+                    this.warningMessage.set(this.lang().DUPLICATE_OPERATION_CODE);
                     hideModal("#copyOperationCodeModal");
                     showModal("#operationCodeWarningModal");
                     // angular.element("#copyOperationCodeModal").modal("hide");
                     // angular.element("#operationCodeWarningModal").modal("show");
                 } else if (data.message) {
-                    this.warningMessage = data.message;
+                    this.warningMessage.set(data.message);
                     hideModal("#copyOperationCodeModal");
                     showModal("#operationCodeWarningModal");
                 } else {
@@ -429,11 +448,11 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
             });
         } else {
             if (this.domain.currentSelectedOperationRecord.operationCode == this.newOperationCode) {
-                this.warningMessage = this.lang().DUPLICATE_OPERATION_CODE;
+                this.warningMessage.set(this.lang().DUPLICATE_OPERATION_CODE);
                 hideModal("#copyOperationCodeModal");
                 showModal("#operationCodeWarningModal");
             } else if (!this.newOperationCode || this.newOperationCode == "") {
-                this.warningMessage = this.lang().ENTER_OPERATION_CODE;
+                this.warningMessage.set(this.lang().ENTER_OPERATION_CODE);
                 hideModal("#copyOperationCodeModal");
                 showModal("#operationCodeWarningModal");
             }
@@ -441,7 +460,7 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
     }
 
     warningModalClickOk() {
-        if (this.warningMessage == this.lang().DUPLICATE_OPERATION_CODE || this.warningMessage == this.lang().ENTER_OPERATION_CODE) {
+        if (this.warningMessage() == this.lang().DUPLICATE_OPERATION_CODE || this.warningMessage() == this.lang().ENTER_OPERATION_CODE) {
             hideModal("#operationCodeWarningModal");
             showModal("copyOperationCodeModal");
         }
@@ -550,7 +569,7 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
     }
 
     toggleHeader() {
-        this.displayDetail = !this.displayDetail;
+        this.displayDetail.update(value => !value);
     }
 
     viewOnlyCheckForMfgPlan(): boolean {
@@ -582,7 +601,7 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
                     this.operationCodeAuditTrailListGridData = [];
                 }
 
-                let dataGrid = this.operationCodeAuditGrid.getGridInstance();
+                let dataGrid = this.operationCodeAuditGrid().getGridInstance();
                 dataGrid.refresh();
                 dataGrid.repaint();
             }
@@ -631,12 +650,12 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
         };
         this.angularDataService.saveOrUpdateOperationCodeData(params).pipe(map(response => response.body )).subscribe( data =>{
             if ( data.message == "DUPLICATE_OPERATION_CODE" ) {
-                this.warningMessage = this.lang()[data.message];
+                this.warningMessage.set(this.lang()[data.message]);
                 showModal("#operationCodeWarningModal");
                // angular.element( "#operationCodeWarningModal" ).modal( "show" );
             } else if ( data.message == "HAS_ACTIVE_ROUTE_CODE_WITH_OPERATION_WARNING" ) {
-                this.warningMessage = this.getVariMessage(data.message);
-                this.warningMessage = this.warningMessage.replace("%1%",  data.concatenatedRouteCode );
+                const msg = this.getVariMessage(data.message);
+                this.warningMessage.set(msg.replace("%1%",  data.concatenatedRouteCode));
                 showModal("#operationCodeWarningModal");
                 //angular.element( "#operationCodeWarningModal" ).modal( "show" );
             } else {
@@ -679,12 +698,13 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
 
     prepareOperationCodeBeforeSaving () {
         let fieldsToConvert = [ 'allowEditPieceLevelData' ];
-
+        let record = this.domain.currentSelectedOperationRecord;
         fieldsToConvert.forEach(field => {
-            if (typeof this.domain.currentSelectedOperationRecord[field] === 'boolean') {
-                this.domain.currentSelectedOperationRecord[field] = this.domain.currentSelectedOperationRecord[field] ? "T" : "F";
+            if (typeof record[field] === 'boolean') {
+                record[field] = record[field] ? "T" : "F";
             }
         });
+        this.domain.currentSelectedOperationRecord = record;
     }
 
     checkBoxToggled(event: any): void {

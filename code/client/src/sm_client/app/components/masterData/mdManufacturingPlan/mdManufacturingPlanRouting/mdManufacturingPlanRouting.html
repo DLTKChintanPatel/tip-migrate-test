@@ -20,12 +20,14 @@
             <button id='mdManufacturingPlanRoutingButton5' class="btn btn-md btn-primary" attr.title="{{lang().SPECIFIC_INSTRUCTIONS}}" (click)="goToMfgSpecificCriteria()" [disabled]="disableSpecificInstructionFunc()">
                 {{lang().SPECIFIC_INSTRUCTIONS}}
             </button>
-            <span style="margin-left: 10px; white-space: nowrap;" *ngIf="domain.routingData?.gRouteCode">
-                <input id='hostManagedMfgPlanRoutingHeaderCheckbox' type="checkbox" tipTrueFalseValue
-                disabled
-                [(ngModel)]="domain.routingData.gRouteCode.hostManaged" trueValue="T" falseValue="F">
-                <label attr.title="{{lang().HOST_MANAGED}}" style="margin-left: 5px;">{{lang().HOST_MANAGED}}</label>
-            </span>
+            @if (domain.routingData?.gRouteCode) {
+                <span style="margin-left: 10px; white-space: nowrap;">
+                    <input id='hostManagedMfgPlanRoutingHeaderCheckbox' type="checkbox" tipTrueFalseValue
+                    disabled
+                    [(ngModel)]="domain.routingData.gRouteCode.hostManaged" trueValue="T" falseValue="F">
+                    <label attr.title="{{lang().HOST_MANAGED}}" style="margin-left: 5px;">{{lang().HOST_MANAGED}}</label>
+                </span>
+            }
         </div>
         <div class="col-md-2">
             <div class="pull-right">

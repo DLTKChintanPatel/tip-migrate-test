@@ -8,7 +8,7 @@
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().OPERATION_CODE}}">
                     {{lang().OPERATION_CODE}}
                 </label>
-                <input id='operationCodeQuery1' type="text" class="form-control uppercase" [(ngModel)]="operationCode" maxlength="15" capitalize="true" name="none" autocomplete="off"
+                <input id='operationCodeQuery1' type="text" class="form-control uppercase" [ngModel]="operationCode()" (ngModelChange)="operationCode.set($event)" maxlength="15" capitalize="true" name="none" autocomplete="off"
                 (focus)="helpModalListener(lang().OPERATION_CODE, 'Operation_Code', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:0')" >
                 <span (click)="openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
@@ -16,28 +16,30 @@
                 <label class="wrap-lablel" style="width:160px;" attr.title="{{lang().DESCRIPTION}}">
                     {{lang().DESCRIPTION}}
                 </label>
-                <input id='operationCodeQuery2' type="text" class="form-control" [(ngModel)]="operationDesc" maxlength="60"  name="none"
+                <input id='operationCodeQuery2' type="text" class="form-control" [ngModel]="operationDesc()" (ngModelChange)="operationDesc.set($event)" maxlength="60"  name="none"
                 autocomplete="off" (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:1')">
             </div>
             <div class=" equal-margin has-feedback">
                 <label>{{lang().ROUTE_CODE }}</label>
-                <input id='operationCodeQuery3' type="text" [(ngModel)]="routeCode" maxlength="50" class="form-control"  [ngClass]="{'required-field': drawRedBorder}" capitalize="true" name="none"
+                <input id='operationCodeQuery3' type="text" [ngModel]="routeCode()" (ngModelChange)="routeCode.set($event)" maxlength="50" class="form-control"  [ngClass]="{'required-field': drawRedBorder()}" capitalize="true" name="none"
                 autocomplete="off" (focus)="helpModalListener(lang().ROUTE_CODE, 'Route_Code', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:2')" />
                 <span (click)="openRouteCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin">
                 <label>{{lang().OPERATION_METHOD }}</label>
-                <select id='operationCodeQueryDropdown1' [(ngModel)]="launchExternalType" class="form-control" [disabled]="isReadOnly" name="launchExternalType"
+                <select id='operationCodeQueryDropdown1' [ngModel]="launchExternalType()" (ngModelChange)="launchExternalType.set($event)" class="form-control" [disabled]="isReadOnly" name="launchExternalType"
                 (change)="operationMethodSet()" (focus)="helpModalListener(lang().OPERATION_METHOD, 'Operation_Method', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:3')" >
-                <option *ngFor="let item of operationMethodList" [value]="item.value">{{item.name}}</option>
+                @for (item of operationMethodList; track item.value) {
+                    <option [value]="item.value">{{item.name}}</option>
+                }
                 </select>
             </div>
             <div >
-                <dx-check-box id="reworkStepChkBox" [(value)]="reworkStep" (onValueChanged)="checkBoxToggled($event)" (focus)="helpModalListener(lang().REWORK_STEP, 'Rework', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:4')"></dx-check-box>
+                <dx-check-box id="reworkStepChkBox" [value]="reworkStep()" (valueChange)="reworkStep.set($event)" (onValueChanged)="checkBoxToggled($event)" (focus)="helpModalListener(lang().REWORK_STEP, 'Rework', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:4')"></dx-check-box>
                 <label>{{lang().REWORK_STEP}}</label>
             </div>
             <div>
-                <dx-check-box id="useForFaiChkBox" [(value)]="useForFaiProcessing" (onValueChanged)="checkBoxToggled($event)" (focus)="helpModalListener(lang().USE_FOR_FAI_PROCESSING, 'Use_for_FAI_Processing', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:5')"></dx-check-box>
+                <dx-check-box id="useForFaiChkBox" [value]="useForFaiProcessing()" (valueChange)="useForFaiProcessing.set($event)" (onValueChanged)="checkBoxToggled($event)" (focus)="helpModalListener(lang().USE_FOR_FAI_PROCESSING, 'Use_for_FAI_Processing', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:5')"></dx-check-box>
                 <label>{{lang().USE_FOR_FAI_PROCESSING}}</label>
             </div>
             <div class="equal-margin">
@@ -45,19 +47,19 @@
                 <hr class="sqm-hr">
             </div>
             <div>
-                <dx-check-box id="opControlFromHostChkBox" [(value)]="opControlFromHost" (onValueChanged)="checkBoxToggled($event)"  (focus)="helpModalListener(lang().FROM_HOST, 'Operation_Control_GB', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:6')"></dx-check-box>
+                <dx-check-box id="opControlFromHostChkBox" [value]="opControlFromHost()" (valueChange)="opControlFromHost.set($event)" (onValueChanged)="checkBoxToggled($event)"  (focus)="helpModalListener(lang().FROM_HOST, 'Operation_Control_GB', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:6')"></dx-check-box>
                 <label>{{lang().FROM_HOST}}</label>
             </div>
             <div >
-                <dx-check-box id="opControlMftrChkBox" [(value)]="opControlManufacturing" (onValueChanged)="checkBoxToggled($event)"  (focus)="helpModalListener(lang().MANUFACTURING, 'Operation_Control_GB', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:7')"></dx-check-box>
+                <dx-check-box id="opControlMftrChkBox" [value]="opControlManufacturing()" (valueChange)="opControlManufacturing.set($event)" (onValueChanged)="checkBoxToggled($event)"  (focus)="helpModalListener(lang().MANUFACTURING, 'Operation_Control_GB', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:7')"></dx-check-box>
                 <label> {{lang().MANUFACTURING}}</label>
             </div>
             <div >
-                <dx-check-box id="opControlInspChkBox" [(value)]="opControlInspection" (onValueChanged)="checkBoxToggled($event)"  (focus)="helpModalListener(lang().INSPECTION, 'Operation_Control_GB', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:8')" ></dx-check-box>
+                <dx-check-box id="opControlInspChkBox" [value]="opControlInspection()" (valueChange)="opControlInspection.set($event)" (onValueChanged)="checkBoxToggled($event)"  (focus)="helpModalListener(lang().INSPECTION, 'Operation_Control_GB', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:8')" ></dx-check-box>
                 <label>{{lang().INSPECTION}}</label>
             </div>
             <div>
-                <dx-check-box id="opControlOspChkBox" [(value)]="opControlOsp" (onValueChanged)="checkBoxToggled($event)"  (focus)="helpModalListener(lang().OSP, 'Operation_Control_GB', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:9')"></dx-check-box>
+                <dx-check-box id="opControlOspChkBox" [value]="opControlOsp()" (valueChange)="opControlOsp.set($event)" (onValueChanged)="checkBoxToggled($event)"  (focus)="helpModalListener(lang().OSP, 'Operation_Control_GB', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:9')"></dx-check-box>
                 <label>{{lang().OSP}}</label>
             </div>
             <fieldset class="scheduler-border">
@@ -68,8 +70,10 @@
                                 <label>{{lang().SFE_OP_WITNESS_REQUIRED}}</label>
                             </div>
                             <div>
-                                <select id='operationCodeQueryDropdown2' class="form-control" [(ngModel)]="reqSfeWitness" (focus)="helpModalListener(lang().SFE_OP_WITNESS_REQUIRED, 'SFE_Op_Witness_Required', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:10')" name="reqSfeWitness">
-                                    <option *ngFor="let select of reqSfeWitnessList" [value]="select.value">{{select.name}}</option>
+                                <select id='operationCodeQueryDropdown2' class="form-control" [ngModel]="reqSfeWitness()" (ngModelChange)="reqSfeWitness.set($event)" (focus)="helpModalListener(lang().SFE_OP_WITNESS_REQUIRED, 'SFE_Op_Witness_Required', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:10')" name="reqSfeWitness">
+                                    @for (select of reqSfeWitnessList; track select.value) {
+                                        <option [value]="select.value">{{select.name}}</option>
+                                    }
                                 </select>
                             </div>
                         </div>
@@ -77,7 +81,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <label>{{lang().APPROVAL_GROUP }}</label>
-                            <input id='operationCodeQuery4' type="text" maxlength="8" [(ngModel)]="approvalGroup" capitalize="true" class="form-control" (focus)="helpModalListener(lang().APPROVAL_GROUP, 'Approval_Group', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:11')" name="approvalGroup"/>
+                            <input id='operationCodeQuery4' type="text" maxlength="8" [ngModel]="approvalGroup()" (ngModelChange)="approvalGroup.set($event)" capitalize="true" class="form-control" (focus)="helpModalListener(lang().APPROVAL_GROUP, 'Approval_Group', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:11')" name="approvalGroup"/>
                             <span (click)="openApprovalGroupFindForm('approvalGroup')" style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px); top: 25px" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -92,8 +96,10 @@
                                 <label>{{lang().ALLOW_PROCESS_WITH_OPEN_ACTION_ITEM}}</label>
                             </div>
                             <div>
-                                <select id='operationCodeQueryDropdown3' class="form-control" [(ngModel)]="alwProcOpenActionItem" >
-                                    <option *ngFor="let x of nmpOptions" [value]="x.id">{{x.name}}</option>
+                                <select id='operationCodeQueryDropdown3' class="form-control" [ngModel]="alwProcOpenActionItem()" (ngModelChange)="alwProcOpenActionItem.set($event)" >
+                                    @for (x of nmpOptions; track x.id) {
+                                        <option [value]="x.id">{{x.name}}</option>
+                                    }
                                 </select>
                             </div>
                         </div>
@@ -101,7 +107,7 @@
                     <div class="row">
                         <div class="col-md-12">
                             <label>{{lang().APPROVAL_GROUP }}</label>
-                            <input id='operationCodeQuery5' type="text" maxlength="8" [(ngModel)]="inspectApprovalGrp" capitalize="true" class="form-control" name="none"/>
+                            <input id='operationCodeQuery5' type="text" maxlength="8" [ngModel]="inspectApprovalGrp()" (ngModelChange)="inspectApprovalGrp.set($event)" capitalize="true" class="form-control" name="none"/>
                             <span (click)="openApprovalGroupFindForm('inspectApprovalGrp')" style="pointer-events: auto; cursor: pointer; left: calc(100% - 46px); top: 25px" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -113,37 +119,37 @@
             <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" attr.title="{{lang().OPERATION_CONTROL}}">{{lang().OPERATION_CONTROL}}</label>
             <hr class="sqm-hr">
             <div >
-                <dx-check-box id="allowProcessPreReleaseTcmChkBox" (onValueChanged)="checkBoxToggled($event)" [(value)]="allowProcessPreReleaseTcm" (focus)="helpModalListener(lang().ALLOW_PROCESS_WITH_PRERELEASE_TCM_MATERIAL_ALLOCATION, 'Allow_Process_With_Prerelease_TCM_Material_Allocation', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:12')"></dx-check-box>
+                <dx-check-box id="allowProcessPreReleaseTcmChkBox" (onValueChanged)="checkBoxToggled($event)" [value]="allowProcessPreReleaseTcm()" (valueChange)="allowProcessPreReleaseTcm.set($event)" (focus)="helpModalListener(lang().ALLOW_PROCESS_WITH_PRERELEASE_TCM_MATERIAL_ALLOCATION, 'Allow_Process_With_Prerelease_TCM_Material_Allocation', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:12')"></dx-check-box>
                 <label>{{lang().ALLOW_PROCESS_WITH_PRERELEASE_TCM_MATERIAL_ALLOCATION}}</label>
             </div>
             <div >
-                <dx-check-box id="allowGroupOpCompletionChkBox" (onValueChanged)="checkBoxToggled($event)" [(value)]="allowGroupOpCompletion" (focus)="helpModalListener(lang().ALLOW_GROUP_OPERATION_COMPLETION, 'Completion', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:19')"></dx-check-box>
+                <dx-check-box id="allowGroupOpCompletionChkBox" (onValueChanged)="checkBoxToggled($event)" [value]="allowGroupOpCompletion()" (valueChange)="allowGroupOpCompletion.set($event)" (focus)="helpModalListener(lang().ALLOW_GROUP_OPERATION_COMPLETION, 'Completion', 'adcc9c2555f2cd743e918896203de1f35ac7a1e8548f26f9836a93cd37368f0b:19')"></dx-check-box>
                 <label>{{lang().ALLOW_GROUP_OPERATION_COMPLETION}}</label>
             </div>
             <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" attr.title="{{lang().APPLIES_TO_MODULE_OR_SCREEN}}">{{lang().APPLIES_TO_MODULE_OR_SCREEN}}</label>
             <hr class="sqm-hr">
             <div >
-                <dx-check-box id="appliesToIPChkBox" [(value)]="appliesToIp" (onValueChanged)="checkBoxToggled($event)" (focus)="helpModalListener(lang().IP_MODULE, 'Applies_to', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:13')"></dx-check-box>
+                <dx-check-box id="appliesToIPChkBox" [value]="appliesToIp()" (valueChange)="appliesToIp.set($event)" (onValueChanged)="checkBoxToggled($event)" (focus)="helpModalListener(lang().IP_MODULE, 'Applies_to', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:13')"></dx-check-box>
                 <label>{{lang().IP_MODULE}}</label>
             </div>
             <div >
-                <dx-check-box id="appliesToRoutingChkBox" [(value)]="appliesToRouting" (onValueChanged)="checkBoxToggled($event)" (focus)="helpModalListener(lang().SERIALIZED_TEST_INSPECTION, 'Applies_to', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:14')"></dx-check-box>
+                <dx-check-box id="appliesToRoutingChkBox" [value]="appliesToRouting()" (valueChange)="appliesToRouting.set($event)" (onValueChanged)="checkBoxToggled($event)" (focus)="helpModalListener(lang().SERIALIZED_TEST_INSPECTION, 'Applies_to', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:14')"></dx-check-box>
                 <label>{{lang().SERIALIZED_TEST_INSPECTION}}</label>
             </div>
             <div >
-                <dx-check-box id="appliesToTcChkBox" [(value)]="appliesToTc" (onValueChanged)="checkBoxToggled($event)" (focus)="helpModalListener(lang().TRACEABLE_CONFIGURATION, 'Applies_to', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:15')"></dx-check-box>
+                <dx-check-box id="appliesToTcChkBox" [value]="appliesToTc()" (valueChange)="appliesToTc.set($event)" (onValueChanged)="checkBoxToggled($event)" (focus)="helpModalListener(lang().TRACEABLE_CONFIGURATION, 'Applies_to', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:15')"></dx-check-box>
                 <label>{{lang().TRACEABLE_CONFIGURATION}}</label>
             </div>
             <div >
-                <dx-check-box id="appliesToNcChkBox" [(value)]="appliesToNc" (onValueChanged)="checkBoxToggled($event)" (focus)="helpModalListener(lang().NC_IDENTIFICATION_TAB, 'Applies_to', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:16')"></dx-check-box>
+                <dx-check-box id="appliesToNcChkBox" [value]="appliesToNc()" (valueChange)="appliesToNc.set($event)" (onValueChanged)="checkBoxToggled($event)" (focus)="helpModalListener(lang().NC_IDENTIFICATION_TAB, 'Applies_to', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:16')"></dx-check-box>
                 <label>{{lang().NC_IDENTIFICATION_TAB}}</label>
             </div>
             <div >
-                <dx-check-box id="useAsDevhistRecChkBox" [(value)]="useAsDevhistRec" (onValueChanged)="checkBoxToggled($event)" (focus)="helpModalListener(lang().USE_AS_DEVICE_HISTORY_RECORD_FOR_IP_AND_SN, 'Use_Device_History_for_IP___SN', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:17')"></dx-check-box>
+                <dx-check-box id="useAsDevhistRecChkBox" [value]="useAsDevhistRec()" (valueChange)="useAsDevhistRec.set($event)" (onValueChanged)="checkBoxToggled($event)" (focus)="helpModalListener(lang().USE_AS_DEVICE_HISTORY_RECORD_FOR_IP_AND_SN, 'Use_Device_History_for_IP___SN', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:17')"></dx-check-box>
                 <label>{{lang().USE_AS_DEVICE_HISTORY_RECORD_FOR_IP_AND_SN}}</label>
             </div>
             <div >
-                <dx-check-box id="appliesToMfgChkBox" [(value)]="appliesToMfg" (onValueChanged)="checkBoxToggled($event)" (focus)="helpModalListener(lang().MANUFACTURING_PLAN, 'Applies_to', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:18')"></dx-check-box>
+                <dx-check-box id="appliesToMfgChkBox" [value]="appliesToMfg()" (valueChange)="appliesToMfg.set($event)" (onValueChanged)="checkBoxToggled($event)" (focus)="helpModalListener(lang().MANUFACTURING_PLAN, 'Applies_to', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:18')"></dx-check-box>
                 <label>{{lang().MANUFACTURING_PLAN}}</label>
             </div>
             <div class="equal-margin">
@@ -151,22 +157,24 @@
                 <hr class="sqm-hr">
             </div>
             <div>
-                <dx-check-box id="customDataCaptureChkBox" [(value)]="customDataCaptureEnabled" (onValueChanged)="checkBoxToggled($event)" (focus)="helpModalListener(lang().CUSTOM_DATA_CAPTURE, 'Custom_Data_Capture', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:19')"></dx-check-box>
+                <dx-check-box id="customDataCaptureChkBox" [value]="customDataCaptureEnabled()" (valueChange)="customDataCaptureEnabled.set($event)" (onValueChanged)="checkBoxToggled($event)" (focus)="helpModalListener(lang().CUSTOM_DATA_CAPTURE, 'Custom_Data_Capture', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:19')"></dx-check-box>
                 <label>{{lang().CUSTOM_DATA_CAPTURE}}</label>
             </div>
             <div class="equal-margin">
                 <label>{{lang().SEGMENT_TYPE }}</label>
-                <select id='operationCodeQueryDropdown4' [(ngModel)]="segmentType" class="form-control"  (focus)="helpModalListener(lang().SEGMENT_TYPE, 'Segment_Type', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:20')">
-                    <option *ngFor="let option of segmentTypeList; trackBy: trackTabBy" [value]="option.name">{{option.name}}</option>
+                <select id='operationCodeQueryDropdown4' [ngModel]="segmentType()" (ngModelChange)="segmentType.set($event)" class="form-control"  (focus)="helpModalListener(lang().SEGMENT_TYPE, 'Segment_Type', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:20')">
+                    @for (option of segmentTypeList; track option.name) {
+                        <option [value]="option.name">{{option.name}}</option>
+                    }
                 </select>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().SEGMENT_NAME}}">{{lang().SEGMENT_NAME}}</label>
-                <input id='operationCodeQuery6' type="text" maxlength="40" class="form-control" [(ngModel)]="segmentName" name="none" autocomplete="off" (focus)="helpModalListener(lang().SEGMENT_NAME, 'Segment_Name', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:21')">
+                <input id='operationCodeQuery6' type="text" maxlength="40" class="form-control" [ngModel]="segmentName()" (ngModelChange)="segmentName.set($event)" name="none" autocomplete="off" (focus)="helpModalListener(lang().SEGMENT_NAME, 'Segment_Name', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:21')">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().PLAN_NUMBER}}">{{lang().PLAN_NUMBER}}</label>
-                <input id='operationCodeQuery7' type="text" validate-number class="form-control" [(ngModel)]="planNumber" (focus)="helpModalListener(lang().PLAN_NUMBER, 'Plan_Number', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:22')" name="none">
+                <input id='operationCodeQuery7' type="text" validate-number class="form-control" [ngModel]="planNumber()" (ngModelChange)="planNumber.set($event)" (focus)="helpModalListener(lang().PLAN_NUMBER, 'Plan_Number', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:22')" name="none">
            </div>    
             <div>
                 <fieldset class="scheduler-border">
@@ -175,12 +183,12 @@
                     <div class="row">
                         <div class="col-md-12">
                             <dx-check-box id="commonOperationChkBox" (onValueChanged)="checkBoxToggled($event)"
-                                [(value)]="commonOperation" (focus)="helpModalListener(lang().COMMON_OPERATION, 'Common_Operation', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:23')"></dx-check-box>
+                                [value]="commonOperation()" (valueChange)="commonOperation.set($event)" (focus)="helpModalListener(lang().COMMON_OPERATION, 'Common_Operation', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:23')"></dx-check-box>
                             <label>{{lang().COMMON_OPERATION}}</label>
                         </div>
                         <div class="col-md-12">
-                            <dx-check-box id="cloneAssociatedSpecInstChkBox" (onValueChanged)="checkBoxToggled($event)" 
-                                [(value)]="cloneAssociatedSpecInst" (focus)="helpModalListener(lang().CLONE_ASSOCIATED_SPECIFIC_INSTRUCTIONS, 'Instructions', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:24')"></dx-check-box>
+                            <dx-check-box id="cloneAssociatedSpecInstChkBox" (onValueChanged)="checkBoxToggled($event)"
+                                [value]="cloneAssociatedSpecInst()" (valueChange)="cloneAssociatedSpecInst.set($event)" (focus)="helpModalListener(lang().CLONE_ASSOCIATED_SPECIFIC_INSTRUCTIONS, 'Instructions', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:24')"></dx-check-box>
                             <label>{{lang().CLONE_ASSOCIATED_SPECIFIC_INSTRUCTIONS}}</label>
                         </div>
                     </div>
@@ -189,10 +197,12 @@
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
-                <span *ngIf="showChildBUCheckBox()">
-                    <dx-check-box id='operationCodeQueryCheckbox1' text="{{lang().INCLUDE_CHILD_BU}}" *ngIf="showChildBUCheckBox()" [(value)]="domain.usingChildren"></dx-check-box>
-                </span>
-                <dx-check-box id='operationCodeQueryCheckbox2' [(ngModel)]="activeRecords"></dx-check-box>
+                @if (showChildBUCheckBox()) {
+                    <span>
+                        <dx-check-box id='operationCodeQueryCheckbox1' text="{{lang().INCLUDE_CHILD_BU}}" [(value)]="domain.usingChildren"></dx-check-box>
+                    </span>
+                }
+                <dx-check-box id='operationCodeQueryCheckbox2' [ngModel]="activeRecords()" (ngModelChange)="activeRecords.set($event)"></dx-check-box>
                 <label (focus)="helpModalListener(lang().ACTIVE, 'Active_Status', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:25')" >{{lang().ACTIVE}}</label>
                 <button id='operationCodeQueryButton1' class="btn btn-md  btn-primary" (click)="clear()">{{ lang().CLEAR }}</button>
                 <button id='operationCodeQueryButton2' class="btn btn-md  btn-primary" (click)="performQuery()">{{ lang().OK }}</button>
@@ -215,7 +225,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
+                {{warningMessage()}}
             </div>
             <div class="modal-footer">
                 <button id='operationCodeQueryButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK}}"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>

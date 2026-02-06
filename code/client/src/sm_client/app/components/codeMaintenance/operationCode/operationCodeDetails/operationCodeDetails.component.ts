@@ -1,6 +1,6 @@
 ﻿'use strict';
 import * as lodash from 'lodash';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, Inject, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -40,6 +40,7 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 	selector: 'operation-code-details',
     templateUrl: './operationCodeDetails.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         DxCheckBoxModule,
@@ -60,81 +61,114 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     operationCodeAuditTrailListGenericName: string;
     operationCodeAuditTrailListGridData: any[];
     routeCodeOrOpenWOUpdated: boolean;
-    findFormLoaded: any;
+    findFormLoaded = signal<any>({});
     qyeryButton: boolean;
-    toolNumberBtnDisable: { add: boolean; delete: boolean; save: boolean; cancel: boolean; };
-    searchOnAssetType: string;
-    customEditField: any;
+    toolNumberBtnDisable = signal<{ add: boolean; delete: boolean; save: boolean; cancel: boolean; }>({add: true, delete: true, save: true, cancel: true});
+    searchOnAssetType = signal<string>("assetNumber");
+    customEditField = signal<any>({});
     requiredToolsEdit: boolean;
-    requiredToolsList: OpCritRequiredTools[];
+    requiredToolsList = signal<OpCritRequiredTools[]>([]);
     requiredToolsGridContainer: string;
     requiredToolsGenericName: string;
-    requiredToolsGridConfig: TipGridConfig<any>;
+    requiredToolsGridConfig = signal<TipGridConfig<any>>(null);
     angularDataService: AngularDataService;
     mdManufacturingPlanDomain: MdManufacturingPlanDomain;
     isDataModified: boolean;
-    operationMethodList: { I: any; S: any; };
-    reqSfeWitnessList: {id: string, name: string}[];
+    operationMethodList = signal<{ I: any; S: any; }>({} as any);
+    reqSfeWitnessList = signal<{id: string, name: string}[]>([]);
     clonedRequiredToolList: OpCritRequiredTools[];
     operationRecord: GOperation;
-    dateModified: any;
+    dateModified = signal<any>(null);
     originalOperationRecord: GOperation;
-    screenIsViewOnly: boolean;
+    screenIsViewOnly = signal<boolean>(false);
     viewOnlyBasedOnBuOnly: boolean;
-    dmTemplateAttachmentSettings: TipAttachmentSettings;
+    dmTemplateAttachmentSettings = signal<TipAttachmentSettings>(null);
     isNew: boolean;
     customDataCapture: CustomElementDTO[];
     messageDialogBoxService : MessageDialogBoxService;
     reToolsEditRowIndex: number;
     assetRecordType: string;
-    isToolNumberDisable: boolean;
+    isToolNumberDisable = signal<boolean>(true);
     searchOnAssetNumber: boolean;
     searchOnAssetFamily: boolean;
     focusKey: string;
-    isPlanApproved: number | boolean | undefined;
+    isPlanApproved = signal<number | boolean | undefined>(false);
     approvalGrpField: any;
     templateField: any;
-    shouldIncludeActionItem: boolean;
+    shouldIncludeActionItem = signal<boolean>(false);
    
     assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     gridKey: {assetName: any, assetRecordType: any, saveItem : true};
-    approvalOnly: boolean;
+    approvalOnly = signal<boolean>(false);
     gridDataCopyBeforeInserting: any;
     oldRecord: any;
     selectedRelationKey: any;
     requiredToolSelectedRecord: { assetName: any; assetType: any; };
     requiredToolselectedIndex: number;
-    isCreatingNewRelation: boolean;
+    isCreatingNewRelation = signal<boolean>(false);
     requiredToolselectedOriginalData: any;
-    @ViewChild(AssetNumberFindFormComponent) set assetNumberFindFormInit(element: AssetNumberFindFormComponent)
-    {
-        this.assetNumberFindFormComponent.componentSetter(element);
-    }
+
+    assetNumberFindFormSignal = viewChild(AssetNumberFindFormComponent);
 
     assetFamilyFindFormComponent = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
-    @ViewChild(AssetFamilyFindFormComponent) set assetFamilyFindFormInit(element: AssetFamilyFindFormComponent)
-    {
-        this.assetFamilyFindFormComponent.componentSetter(element);
-    }
+    assetFamilyFindFormSignal = viewChild(AssetFamilyFindFormComponent);
 
     personApprovalFindFormComponent = new LazyLoadedChildHelper<ReassigneeFindFormComponent>();
-    @ViewChild(ReassigneeFindFormComponent) set supplierFindFormInit(element: ReassigneeFindFormComponent) {
-        this.personApprovalFindFormComponent.componentSetter(element);
-    }
-    @ViewChild(RouteCodeFindFormComponent) routeCodeFindFormComponent : RouteCodeFindFormComponent;
+    personApprovalFindFormSignal = viewChild(ReassigneeFindFormComponent);
+    routeCodeFindFormComponent = viewChild(RouteCodeFindFormComponent);
     // @ViewChild(ReassigneeFindFormComponent) personApprovalFindFormComponent : ReassigneeFindFormComponent;
-    @ViewChild(NotificationTemplateFindFormComponent) notificationTemplateFindFormComponent : NotificationTemplateFindFormComponent;
-    @ViewChild(TipOperationUpdateFormComponent) tipOperationUpdateForm: TipOperationUpdateFormComponent;
-    nmpOptions: { id: string; name: any; }[];
-    drawRedBorder: boolean;
-    @ViewChild("dmTemplateAttachments") dmTemplateAttachments: TipAttachmentBarComponent;
-    @ViewChild('operationCodeAuditTrailListGrid') operationCodeAuditTrailListGrid: GridComponent;
-    @ViewChild('operationCodeRequiredToolsGrid') operationCodeRequiredToolsGrid: GridComponent;
+    notificationTemplateFindFormComponent = viewChild(NotificationTemplateFindFormComponent);
+    tipOperationUpdateForm = viewChild(TipOperationUpdateFormComponent);
+    nmpOptions = signal<{ id: string; name: any; }[]>([]);
+    drawRedBorder = signal<boolean>(false);
+    dmTemplateAttachments = viewChild<TipAttachmentBarComponent>("dmTemplateAttachments");
+    operationCodeAuditTrailListGrid = viewChild<GridComponent>('operationCodeAuditTrailListGrid');
+    operationCodeRequiredToolsGrid = viewChild<GridComponent>('operationCodeRequiredToolsGrid');
     gridHelperAuditTrail: GridHelper;
     gridHelperRequiredTools: GridHelper;
-    fromModule: string;
-    parentScope: OperationCodeDetailsComponent;
-    moduleType: string;
+    fromModule = signal<string>("");
+    parentScope = signal<OperationCodeDetailsComponent>(null);
+    moduleType = signal<string>("");
+
+    // COMPUTED SIGNALS (replacing methods)
+    disableCommonOperation = computed(() => {
+        let disableCO = this.screenIsViewOnly() || this.operationRecord?.planNumber || this.isPlanApproved();
+        if (this.navigationService.getCurrentState().name.includes('/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode')) {
+            return this.isNew || disableCO;
+        } else {
+            return disableCO;
+        }
+    });
+
+    disableGroupOpCompletion = computed(() =>
+        this.screenIsViewOnly() || this.operationRecord?.launchExternalType != 'N'
+        || this.operationRecord?.commonOperation != 'T'
+    );
+
+    disableSfeOpWitnessRequired = computed(() =>
+        this.operationRecord?.launchExternalType != 'N'
+        || this.isPlanApproved()
+        || this.operationRecord?.allowGroupOpCompletion === 'T'
+        || this.userData.businessUnitObj.activateOpWitness === 'F'
+    );
+
+    disableInspectAssignmentGrpBox = computed(() =>
+        ![ 'I', 'S' ].includes(this.operationRecord?.launchExternalType)
+    );
+
+    disableAllowProcessActionItemField = computed(() =>
+        ![ 'I', 'S', 'N' ].includes(this.operationRecord?.launchExternalType)
+    );
+
+    isFieldReadOnlyOnViewOnlyScreen = computed(() => {
+        return (checkParentBu?: boolean) => {
+            let disable = this.screenIsViewOnly();
+            if (checkParentBu) {
+                disable = disable && !this.isRecordBuSameAsParentBu();
+            }
+            return disable;
+        };
+    });
 
     constructor(operationCodeDetailsService : OperationCodeDetailsService, angularDataService : AngularDataService, 
         operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, 
@@ -148,8 +182,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.operationCodeAuditTrailListGenericName = GRID_CONTAINERS_GENERIC_NAMES.OPERATION_CODE_AUDIT_TRAIL_GENERIC_NAME;
         this.operationCodeAuditTrailListGridData = [];
         this.routeCodeOrOpenWOUpdated = false;
-        this.domain.createNewDisable = false;
-        this.findFormLoaded = {};
+        this.domain.createNewDisable.set(false);
+        this.findFormLoaded.set({});
         this.angularDataService = angularDataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
@@ -159,16 +193,16 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.qyeryButton = false;
         let self1 = this;
 
-        this.toolNumberBtnDisable = {
+        this.toolNumberBtnDisable.set({
             "add":    true,
             "delete": true,
             "save":   true,
             "cancel": true
-        };
-        this.searchOnAssetType = "assetNumber";
-        this.customEditField = {};
+        });
+        this.searchOnAssetType.set("assetNumber");
+        this.customEditField.set({});
         this.requiredToolsEdit = false;
-        this.requiredToolsList = [];
+        this.requiredToolsList.set([]);
         this.requiredToolsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.OPERATION_REQUIRED_TOOLS_GRID_CONTAINER;
         this.requiredToolsGenericName = GRID_CONTAINERS_GENERIC_NAMES.OPERATION_REQUIRED_TOOLS_GENERIC_NAME;
         this.selectedRelationKey ={};
@@ -188,8 +222,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             self1.createNewOperationCode();
         });
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
-            this.screenIsViewOnly = true;
-            this.domain.deleteDisable = true;
+            this.screenIsViewOnly.set(true);
+            this.domain.deleteDisable.set(true);
         });
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
@@ -201,7 +235,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             this.navigate(["/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode/mdmanufacturingplanoperationcodelist"]);
         });
 
-        this.nmpOptions = [ {
+        this.nmpOptions.set([ {
             "id":   '',
             "name": ''
         }, {
@@ -213,9 +247,31 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         }, {
             "id":   'P',
             "name": this.lang().NMP_PREVENT
-        } ];
+        } ]);
 
-        this.domain.dmTemplateAttachmentBarComponent = this.dmTemplateAttachments;
+        this.domain.dmTemplateAttachmentBarComponent = this.dmTemplateAttachments();
+
+        // effect() for lazy-loaded components (Guide Point #7)
+        effect(() => {
+            const element = this.assetNumberFindFormSignal();
+            if (element) {
+                this.assetNumberFindFormComponent.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.assetFamilyFindFormSignal();
+            if (element) {
+                this.assetFamilyFindFormComponent.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.personApprovalFindFormSignal();
+            if (element) {
+                this.personApprovalFindFormComponent.componentSetter(element);
+            }
+        });
     }
 
     ngOnDestroy(): void {
@@ -225,21 +281,21 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     ngOnInit(): void {
         super.onInit();
         this.initializeVariables();
-        this.fromModule = "APPROVAL_FIND_FORM";
-        this.parentScope = this;
+        this.fromModule.set("APPROVAL_FIND_FORM");
+        this.parentScope.set(this);
         if (this.domain.isNewOperationCodeMode) {
             this.domain.isNewOperationCodeMode = false;
             this.createNewOperationCode();
         }
-        this.moduleType = "OPERATION_CODE";
+        this.moduleType.set("OPERATION_CODE");
        
     }
 
     ngAfterViewInit(): void {
       //  this.gridHelperAuditTrail = new GridHelper(this.angularDataService, this.operationCodeAuditTrailListGridContainer, this.operationCodeAuditTrailListGenericName, this.operationCodeAuditTrailListGrid.getGridInstance());
-        this.gridHelperRequiredTools = new GridHelper(this.angularDataService, this.requiredToolsGridContainer, this.requiredToolsGenericName, this.operationCodeRequiredToolsGrid.getGridInstance());
-        this.requiredToolsGridConfig = this.requiredToolsListGridConfig(this);
-       
+        this.gridHelperRequiredTools = new GridHelper(this.angularDataService, this.requiredToolsGridContainer, this.requiredToolsGenericName, this.operationCodeRequiredToolsGrid()?.getGridInstance());
+        this.requiredToolsGridConfig.set(this.requiredToolsListGridConfig(this));
+
         if (this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.goperationPk > 0) {
             this.lockStatusCheck(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
         }
@@ -267,23 +323,23 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     initializeVariables () {
-        this.domain.createNewDisable = false;
+        this.domain.createNewDisable.set(false);
         this.routeCodeOrOpenWOUpdated = false;
-        this.domain.deleteDisable = false;
+        this.domain.deleteDisable.set(false);
         this.isDataModified = false;
         this.domain.saveDataDisable.set(true);
         this.warningMessage = "";
-        this.operationMethodList = this.getOperationMethodForCurrentRecord();
-        this.reqSfeWitnessList = this.getSfeWitnessDropdown();
-        this.requiredToolsList = [];
+        this.operationMethodList.set(this.getOperationMethodForCurrentRecord());
+        this.reqSfeWitnessList.set(this.getSfeWitnessDropdown());
+        this.requiredToolsList.set([]);
         this.clonedRequiredToolList = [];
-        this.operationRecord = this.domain.currentSelectedOperationRecord ? this.domain.currentSelectedOperationRecord : {};
+        this.operationRecord = this.domain.currentSelectedOperationRecord ? this.domain.currentSelectedOperationRecord : {} as GOperation;
         this.requiredToolChanged(false);
-        this.isCreatingNewRelation = false;
-        
-        this.dateModified = this.operationRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null;
+        this.isCreatingNewRelation.set(false);
+
+        this.dateModified.set(this.operationRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null);
         this.originalOperationRecord = lodash.cloneDeep( this.operationRecord );
-        this.screenIsViewOnly = !this.domain.isRecordEditableBasedOnOpMethod();
+        this.screenIsViewOnly.set(!this.domain.isRecordEditableBasedOnOpMethod());
 
         this.updateIsApprovalStatus();
 
@@ -297,35 +353,35 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         }
 
         if ( viewOnlyBasedOnBu || viewOnlyNotBasedOnBu) {
-            this.screenIsViewOnly = true;
-            this.domain.deleteDisable = true;
+            this.screenIsViewOnly.set(true);
+            this.domain.deleteDisable.set(true);
             if ( !this.domain.accessType ) {
                 this.warningMessage = this.lang().NOT_AUTHORIZED_G_OPERATION;
                 this.navigate(['error'], { "data": this.warningMessage });
             } else if ( this.domain.accessType == "V" ) {
-                this.domain.createNewDisable = true;
+                this.domain.createNewDisable.set(true);
             }
         } else {
             if (this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode")) {
                 if (!lodash.isEqual(this.operationRecord, {})) {
                     //WR-2019-MFG-PLAN-0025.15
                     if (this.operationRecord.planApprovalStatus != "NEW") {
-                        this.screenIsViewOnly = true;
+                        this.screenIsViewOnly.set(true);
                     } else {
                         if (!objectIsEmpty(this.mdManufacturingPlanDomain) && !objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
-                            this.screenIsViewOnly = (this.domain.currentSelectedOperationRecord.planNumber == this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber
-                            && this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'A') ? false : true;
+                            this.screenIsViewOnly.set((this.domain.currentSelectedOperationRecord.planNumber == this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber
+                            && this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'A') ? false : true);
                         }
                     }
-                    this.screenIsViewOnly = this.screenIsViewOnly || !this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E'|| !this.mdManufacturingPlanDomain.ifMfgPlanLatest();
-                    this.screenIsViewOnly = this.screenIsViewOnly  || this.viewOnlyCheckForMfgPlan() || !this.domain.isRecordEditableBasedOnOpMethod();
+                    this.screenIsViewOnly.set(this.screenIsViewOnly() || !this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E'|| !this.mdManufacturingPlanDomain.ifMfgPlanLatest());
+                    this.screenIsViewOnly.set(this.screenIsViewOnly()  || this.viewOnlyCheckForMfgPlan() || !this.domain.isRecordEditableBasedOnOpMethod());
                 }
             } else if (this.domain.currentSelectedOperationRecord.planNumber) {
-                this.screenIsViewOnly = true;
+                this.screenIsViewOnly.set(true);
             }
-            this.domain.deleteDisable = !this.domain.isRecordEditableBasedOnOpMethod();
+            this.domain.deleteDisable.set(!this.domain.isRecordEditableBasedOnOpMethod());
         }
-        this.dmTemplateAttachmentSettings = {
+        this.dmTemplateAttachmentSettings.set({
             "isViewOnly":          false,
             "moduleType":          "G",
             "canInsertAttachment": true,
@@ -337,10 +393,10 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             "viewingDoc":          false,
             "useDmTemplate":       true,
             "excludeDocRev":       true
-        };
+        });
 
         this.isNew = false;
-        this.setupAttachBars(this.dmTemplateAttachmentSettings);
+        this.setupAttachBars(this.dmTemplateAttachmentSettings());
         this.initializeDmTemplate();
         if (!objectIsEmpty(this.domain.currentSelectedOperationRecord) && !!this.domain.currentSelectedOperationRecord.businessUnit) {
             this.getOpRequiredToolsGridList(this.domain.currentSelectedOperationRecord);
@@ -377,8 +433,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
               //  this.messageDialogBoxService.show(this.lang()[message] ? this.lang()[message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.messageDialogBoxService.show(res.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.requiredToolsList = res.opCritRequiredToolList ? res.opCritRequiredToolList : [];
-                this.clonedRequiredToolList = lodash.cloneDeep(this.requiredToolsList);
+                this.requiredToolsList.set(res.opCritRequiredToolList ? res.opCritRequiredToolList : []);
+                this.clonedRequiredToolList = lodash.cloneDeep(this.requiredToolsList());
             }
         });
     }
@@ -386,7 +442,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     createNewOperationCode () {
         this.domain.isNewOperationCodeMode = false;
         this.originalOperationRecord = this.domain.currentSelectedOperationRecord;
-        this.operationRecord = {};
+        this.operationRecord = {} as GOperation;
         this.domain.currentSelectedOperationRecord = this.operationRecord;
         this.operationRecord.GOperationPk = 0;
         this.operationRecord.operationCode = "";
@@ -435,7 +491,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.operationRecord.witnessEmailTemplt = "Shop Floor Witness Notification";
         this.operationRecord.actionItemEmailTemplt = "Shop Floor Inspection Notification";
         this.operationRecord.allowProcessPreReleaseTcm = "F";
-        this.requiredToolsList = [];
+        this.requiredToolsList.set([]);
 
         this.operationRecord.planApprovalStatus = this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode")
         && !objectIsEmpty(this.mdManufacturingPlanDomain)
@@ -462,18 +518,18 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 
         this.operationRecord.allowGroupOpCompletion = "F";
 
-        this.dateModified = "";
+        this.dateModified.set("");
 
-        this.domain.createNewDisable = true;
+        this.domain.createNewDisable.set(true);
         this.routeCodeOrOpenWOUpdated = false;
-        this.domain.deleteDisable = true;
+        this.domain.deleteDisable.set(true);
         this.domain.saveDataDisable.set(false);
         this.isDataModified = true;
         this.warningMessage = "";
-        this.operationMethodList = this.domain.alwEditRouteInspStepOnly ? this.getCommonOperationMethods() : this.getAllOperationMethods();
+        this.operationMethodList.set(this.domain.alwEditRouteInspStepOnly ? this.getCommonOperationMethods() : this.getAllOperationMethods());
         this.operationRecord.launchExternalType = this.getDefaultValueForLaunchExternalType();
         this.operationMethodChanged();
-        this.screenIsViewOnly = false;
+        this.screenIsViewOnly.set(false);
         this.isNew = true;
        
         this.updateIsApprovalStatus();
@@ -500,15 +556,15 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                 //     e.component.selectRowsByIndexes([0]);
                 // }else{
                 //     e.component.selectRowsByIndexes([this.reToolsEditRowIndex]);
-                // } 
-            
-                if (this.requiredToolsList.length > 0) {
+                // }
+
+                if (this.requiredToolsList().length > 0) {
                     let keys = e.component.getSelectedRowKeys();
                     if (keys.length == 0 && (!this.requiredToolselectedIndex || this.requiredToolselectedIndex < 0)) {
                         // TODO: Fix hlog usage - $log.info("Selecting First Row");
                         e.component.selectRowsByIndexes([0]);
                         this.requiredToolselectedIndex = 0;
-                        this.customEditField = this.requiredToolsList[this.requiredToolselectedIndex];
+                        this.customEditField.set(this.requiredToolsList()[this.requiredToolselectedIndex]);
                     } else {
                         e.component.selectRowsByIndexes([this.requiredToolselectedIndex]);
                     }
@@ -518,28 +574,28 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": !this.screenIsViewOnly
+            "allowUpdating": !this.screenIsViewOnly()
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             let key = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;
             let selectedRecord = key;
-            this.customEditField = selectedRecord;
-            if(this.requiredToolsList.length > 0 && selectedRecord){
-                this.requiredToolselectedIndex = this.requiredToolsList.indexOf(selectedRecord);
+            this.customEditField.set(selectedRecord);
+            if(this.requiredToolsList().length > 0 && selectedRecord){
+                this.requiredToolselectedIndex = this.requiredToolsList().indexOf(selectedRecord);
                 e.component.selectRowsByIndexes([this.requiredToolselectedIndex]);
             }
-            
+
         };
 
         gridConfig.onCellClick = (e) => {
             if (this.requiredToolsEdit == false) {
 				if (e.data) {
-					this.requiredToolselectedIndex = this.requiredToolsList.indexOf(e.data);
+					this.requiredToolselectedIndex = this.requiredToolsList().indexOf(e.data);
 					e.component.selectRowsByIndexes([this.requiredToolselectedIndex]);
 				}
-				this.requiredToolselectedOriginalData = lodash.cloneDeep(this.customEditField);
+				this.requiredToolselectedOriginalData = lodash.cloneDeep(this.customEditField());
 			}
 		};
        
@@ -548,65 +604,72 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     addNewRequiredTool() {
-        this.isCreatingNewRelation = true;
-        this.toolNumberBtnDisable.add = true;
-        this.toolNumberBtnDisable.delete = true;
-        this.toolNumberBtnDisable.save = false;
-        this.toolNumberBtnDisable.cancel = false;
+        this.isCreatingNewRelation.set(true);
+        this.toolNumberBtnDisable.update(btn => ({...btn, add: true, delete: true, save: false, cancel: false}));
 		let newRelation = {
 			"assetName": "",
 			"assetType": "",
             "saveItem": true
 		};
-        this.requiredToolsList.push(newRelation);
-        this.customEditField  = newRelation;
-		this.requiredToolselectedIndex = this.requiredToolsList.length - 1;
-        let dataGrid = this.operationCodeRequiredToolsGrid.getGridInstance();
+        this.requiredToolsList.update(list => [...list, newRelation]);
+        this.customEditField.set(newRelation);
+		this.requiredToolselectedIndex = this.requiredToolsList().length - 1;
+        let dataGrid = this.operationCodeRequiredToolsGrid()?.getGridInstance();
         dataGrid.selectRowsByIndexes([this.requiredToolselectedIndex]);
     }
 
     deleteRequiredTool() {
-        this.requiredToolsList.splice(this.requiredToolselectedIndex, 1);
+        this.requiredToolsList.update(list => {
+            const newList = [...list];
+            newList.splice(this.requiredToolselectedIndex, 1);
+            return newList;
+        });
         if(this.operationRecord.minToolsRequired > 0){
             this.operationRecord.minToolsRequired = this.operationRecord.minToolsRequired - 1;
         }
-        if (this.requiredToolsList.length == 0) this.toolNumberBtnDisable.delete = true;
+        if (this.requiredToolsList().length == 0) this.toolNumberBtnDisable.update(btn => ({...btn, delete: true}));
         this.dataModified();
     }
 
     saveRequiredToolRecord() {
         if (!this.requiredToolsEdit) {
-            if (this.operationRecord.minToolsRequired < this.requiredToolsList.length) {
+            if (this.operationRecord.minToolsRequired < this.requiredToolsList().length) {
                 this.operationRecord.minToolsRequired = this.operationRecord.minToolsRequired + 1;
             }
-            this.isCreatingNewRelation = false;
+            this.isCreatingNewRelation.set(false);
         } else {
             this.requiredToolsEdit = false;
-            this.requiredToolsList[this.requiredToolselectedIndex].assetName = this.customEditField.assetName;
-            this.requiredToolsList[this.requiredToolselectedIndex].assetType = this.assetRecordType;
-            this.requiredToolsList[this.requiredToolselectedIndex].saveItem = true;
+            this.requiredToolsList.update(list => {
+                const newList = [...list];
+                newList[this.requiredToolselectedIndex].assetName = this.customEditField().assetName;
+                newList[this.requiredToolselectedIndex].assetType = this.assetRecordType;
+                newList[this.requiredToolselectedIndex].saveItem = true;
+                return newList;
+            });
         }
         this.dataModified();
-       this.toolNumberBtnDisable.add = false;
-       this.toolNumberBtnDisable.delete = false;
-       this.toolNumberBtnDisable.save = true;
-       this.toolNumberBtnDisable.cancel = true;
-      
+       this.toolNumberBtnDisable.update(btn => ({...btn, add: false, delete: false, save: true, cancel: true}));
+
     }
 
     cancelEdit() {
-        if(this.isCreatingNewRelation){
-            this.requiredToolselectedIndex = this.requiredToolsList.length - 1;
-            this.requiredToolsList.splice(this.requiredToolselectedIndex, 1);
+        if(this.isCreatingNewRelation()){
+            this.requiredToolselectedIndex = this.requiredToolsList().length - 1;
+            this.requiredToolsList.update(list => {
+                const newList = [...list];
+                newList.splice(this.requiredToolselectedIndex, 1);
+                return newList;
+            });
         }else{
-            this.customEditField = this.requiredToolselectedOriginalData;
-            this.requiredToolsList[this.requiredToolselectedIndex] = this.requiredToolselectedOriginalData;
+            this.customEditField.set(this.requiredToolselectedOriginalData);
+            this.requiredToolsList.update(list => {
+                const newList = [...list];
+                newList[this.requiredToolselectedIndex] = this.requiredToolselectedOriginalData;
+                return newList;
+            });
         }
-        this.toolNumberBtnDisable.add = false;
-        this.toolNumberBtnDisable.delete = false;
-        this.toolNumberBtnDisable.save = true;
-        this.toolNumberBtnDisable.cancel = true;
-       
+        this.toolNumberBtnDisable.update(btn => ({...btn, add: false, delete: false, save: true, cancel: true}));
+
     }
 
     requiredToolChanged (triggerDataModified = true) {
@@ -616,29 +679,23 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             } else {
                 this.operationRecord.minToolsRequired = 1;
             }
-            this.isToolNumberDisable = false;
-            this.toolNumberBtnDisable.add = false;
-            this.toolNumberBtnDisable.delete = false;
-            this.toolNumberBtnDisable.save = true;
-            this.toolNumberBtnDisable.cancel = true;
+            this.isToolNumberDisable.set(false);
+            this.toolNumberBtnDisable.update(btn => ({...btn, add: false, delete: false, save: true, cancel: true}));
         } else {
             this.operationRecord.minToolsRequired = 0;
-            this.isToolNumberDisable = true;
-            this.toolNumberBtnDisable.add = true;
-            this.toolNumberBtnDisable.delete = true;
-            this.toolNumberBtnDisable.save = true;
-            this.toolNumberBtnDisable.cancel = true;
+            this.isToolNumberDisable.set(true);
+            this.toolNumberBtnDisable.update(btn => ({...btn, add: true, delete: true, save: true, cancel: true}));
         }
         if (triggerDataModified) {
             this.dataModified();
         }
     }
 
-    openSearchOnTypeFindForm(showOrHide, index?) { 
+    openSearchOnTypeFindForm(showOrHide, index?) {
         if (showOrHide == "hideOkay") {
-            if (!this.requiredToolsEdit || this.requiredToolsList[index] == this.requiredToolselectedIndex) {
-            if (this.searchOnAssetType == "assetNumber" ) {
-                this.assetNumberFindFormComponent.loadComponent().then(element => {element.showFindForm(false);});   
+            if (!this.requiredToolsEdit || this.requiredToolsList()[index] == this.requiredToolselectedIndex) {
+            if (this.searchOnAssetType() == "assetNumber" ) {
+                this.assetNumberFindFormComponent.loadComponent().then(element => {element.showFindForm(false);});
             } else {
                 this.assetFamilyFindFormComponent.loadComponent().then(element => {element.showFindForm(false);});
             }
@@ -646,7 +703,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             hideModal("#assetTypeModal");
         } else {
             if (showOrHide == "show") {
-                this.searchOnAssetType = "assetNumber";
+                this.searchOnAssetType.set("assetNumber");
             }
             if(showOrHide == "show"){
                 showModal("#assetTypeModal");
@@ -654,15 +711,15 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                 hideModal("#assetTypeModal");
             }
         }
-       
+
     }
 
     handleAssetType() {
-        if (this.searchOnAssetType == "assetNumber") {
+        if (this.searchOnAssetType() == "assetNumber") {
             console.log('assetNumber');
             this.searchOnAssetNumber = true;
             this.searchOnAssetFamily = false;
-        } else if (this.searchOnAssetType == "assetFamily") {
+        } else if (this.searchOnAssetType() == "assetFamily") {
             console.log('assetFamily');
             this.searchOnAssetFamily = true;
             this.searchOnAssetNumber = false;
@@ -671,56 +728,48 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 
     assetNumberFindFormGridClickOK(selectedRows) {
         if (selectedRows.selectedRows) {
-            if (this.requiredToolsList.filter((data)=> {
+            if (this.requiredToolsList().filter((data)=> {
                 return data.assetName === selectedRows.selectedRows[0].toolNum;
             }).length > 0) {
                 this.warningMessage = this.lang().THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS;
                 showModal("#operationCodeDetailsWarningModal");
                 return;
             }
-            this.customEditField.assetName = selectedRows.selectedRows[0].toolNum;
-            this.customEditField.assetType = 'N';
-            this.toolNumberBtnDisable.add = true;
-            this.toolNumberBtnDisable.delete = true;
-            this.toolNumberBtnDisable.save = false;
-            this.toolNumberBtnDisable.cancel = false;
+            this.customEditField.update(field => ({...field, assetName: selectedRows.selectedRows[0].toolNum, assetType: 'N'}));
+            this.toolNumberBtnDisable.update(btn => ({...btn, add: true, delete: true, save: false, cancel: false}));
         }
     }
 
     assetFamilyFindFormGridClickOK(selectedRows) {
         console.log('selected asset family: ', selectedRows);
-        console.log('requiredToolsList: ', this.requiredToolsList);
+        console.log('requiredToolsList: ', this.requiredToolsList());
         if (selectedRows) {
-            if (this.requiredToolsList.filter((data)=> {
+            if (this.requiredToolsList().filter((data)=> {
                 return data.assetName === selectedRows[0].toolFamily;
             }).length > 0) {
                 this.warningMessage = this.lang().THE_SELECTED_ASSET_FAMILY_ALREADY_EXISTS;
                 showModal("#operationCodeDetailsWarningModal");
                 return;
             }
-            this.customEditField.assetName = selectedRows[0].toolFamily;
-            this.customEditField.assetType = 'F'; 
-            this.toolNumberBtnDisable.add = true;
-            this.toolNumberBtnDisable.delete = true;
-            this.toolNumberBtnDisable.save = false;
-            this.toolNumberBtnDisable.cancel = false;   
+            this.customEditField.update(field => ({...field, assetName: selectedRows[0].toolFamily, assetType: 'F'}));
+            this.toolNumberBtnDisable.update(btn => ({...btn, add: true, delete: true, save: false, cancel: false}));
         }
     }
 
     onAssetValueChange(e : ValueChangedEvent){
         if(e.value){
-            this.customEditField.assetName = e.value;
-            this.toolNumberBtnDisable.add = true;
-             this.toolNumberBtnDisable.delete = true;
-            this.toolNumberBtnDisable.save = false;
-            this.toolNumberBtnDisable.cancel = false;
+            this.customEditField.update(field => ({...field, assetName: e.value}));
+            this.toolNumberBtnDisable.update(btn => ({...btn, add: true, delete: true, save: false, cancel: false}));
         }
     }
 
     initializeDmTemplate() {
-        this.dmTemplateAttachmentSettings.businessUnit = this.operationRecord.businessUnit;
-        this.dmTemplateAttachmentSettings.attachmentGrp = this.operationRecord.attachmentGrpTemplate;
-        this.dmTemplateAttachmentSettings.isViewOnly = this.screenIsViewOnly;
+        this.dmTemplateAttachmentSettings.update(settings => ({
+            ...settings,
+            businessUnit: this.operationRecord.businessUnit,
+            attachmentGrp: this.operationRecord.attachmentGrpTemplate,
+            isViewOnly: this.screenIsViewOnly()
+        }));
     }
 
     dmTemplateAttachmentSaveEvent(attachmentGrp) {
@@ -732,13 +781,13 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     dataModified () {
         if (this.hasPlanRevisionOrApprovalStatusChanged()) {
             this.cancelChanges();
-            this.screenIsViewOnly = true;
+            this.screenIsViewOnly.set(true);
             return;
         }
         this.isDataModified = true;
         this.domain.saveDataDisable.set(false);
-        this.domain.deleteDisable = true;
-        this.domain.createNewDisable = true;
+        this.domain.deleteDisable.set(true);
+        this.domain.createNewDisable.set(true);
 
         //WR-2019-MFG-PLAN-0025.07
         if (this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode")
@@ -762,7 +811,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             this.operationRecord.allowGroupOpCompletion = "F";
             this.operationRecord.inspectApprovalGrp = "";
         } else if ( this.operationRecord.launchExternalType != 'N' ) {
-            this.operationRecord.reqSfeWitness == 'N';
+            this.operationRecord.reqSfeWitness = 'N';
             if (this.operationRecord.launchExternalType == 'S' || this.operationRecord.launchExternalType == 'I') {
                 this.operationRecord.opControlInspection = "T";
             }
@@ -796,20 +845,20 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.domain.currentOperationCodeGridResults[this.domain.currentRecordIndex] = this.operationRecord;
         this.isDataModified = false;
         this.domain.saveDataDisable.set(true);
-        this.domain.deleteDisable = !this.domain.isRecordEditableBasedOnOpMethod();
-        this.domain.createNewDisable = false;
-        this.dateModified = this.operationRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null;
+        this.domain.deleteDisable.set(!this.domain.isRecordEditableBasedOnOpMethod());
+        this.domain.createNewDisable.set(false);
+        this.dateModified.set(this.operationRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null);
         this.isNew = false;
         if ( lodash.isEqual( this.operationRecord, {} ) ) {
-            this.screenIsViewOnly = true;
+            this.screenIsViewOnly.set(true);
         }
-        this.screenIsViewOnly = this.screenIsViewOnly || !this.domain.isRecordEditableBasedOnOpMethod();
+        this.screenIsViewOnly.set(this.screenIsViewOnly() || !this.domain.isRecordEditableBasedOnOpMethod());
         if (this.clonedRequiredToolList) {
-            this.requiredToolsList = lodash.cloneDeep(this.clonedRequiredToolList);
+            this.requiredToolsList.set(lodash.cloneDeep(this.clonedRequiredToolList));
         }
-        this.operationMethodList = this.getOperationMethodForCurrentRecord();
+        this.operationMethodList.set(this.getOperationMethodForCurrentRecord());
         this.initializeDmTemplate();
-        
+
         this.updateIsApprovalStatus();
         this.requiredToolChanged(false);
     }
@@ -821,7 +870,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                     this.saveOperationRecord();
                 }
             });
-        } else {            
+        } else {
             this.messageDialogBoxService.show(this.getVariMessage('ENTER_OPERATION_CODE'), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
@@ -837,13 +886,13 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             "operationRecord":                this.operationRecord,
             "opeartionCodeToSkillLevelList":  [],
             "operationCodeToDefectCodeList":  [],
-            "requiredToolsList":              this.requiredToolsList
+            "requiredToolsList":              this.requiredToolsList()
         };
         this.operationCodeDetailsService.saveOrUpdateOperationCodeData( params ).subscribe( data => {
             if ( data.message == "NO_DATA_CHANGES" ) {
                 this.isDataModified = false;
                 if (this.domain?.currentSelectedOperationRecord?.goperationPk > 0) {
-                    this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPkgoperationPk, this.domain);
+                    this.unlockRecord(this.domain.currentSelectedOperationRecord.goperationPk, this.domain);
                 }
             } else if ( data.message ) {
                 this.warningMessage = this.getWarnMessage(data.message);
@@ -851,16 +900,16 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             } else {
                 this.updateDmWhereUsedList();
                 this.operationRecord = data.operationRecord;
-                this.dateModified = this.operationRecord.dateModified ? dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null;
+                this.dateModified.set(this.operationRecord.dateModified ? dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null);
                 this.updateOperationCodeGridData();
-                this.requiredToolsList = data.requiredToolsList;
-                this.clonedRequiredToolList = lodash.cloneDeep(this.requiredToolsList);
+                this.requiredToolsList.set(data.requiredToolsList);
+                this.clonedRequiredToolList = lodash.cloneDeep(this.requiredToolsList());
                 this.domain.currentSelectedOperationRecord = this.operationRecord;
                 this.originalOperationRecord = lodash.cloneDeep( this.operationRecord );
                 this.isDataModified = false;
                 this.domain.saveDataDisable.set(true);
-                this.domain.deleteDisable = !this.domain.isRecordEditableBasedOnOpMethod();
-                this.domain.createNewDisable = false;
+                this.domain.deleteDisable.set(!this.domain.isRecordEditableBasedOnOpMethod());
+                this.domain.createNewDisable.set(false);
                 if (this.isNew) {
                     this.lockStatusCheck(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
                 } else {
@@ -869,10 +918,10 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                 this.isNew = false;
                 this.updateIsApprovalStatus();
                 this.updateOperationRevisionForTemplates(this.operationRecord);
-                this.operationMethodList = this.getOperationMethodForCurrentRecord();
+                this.operationMethodList.set(this.getOperationMethodForCurrentRecord());
             }
         });
-        
+
     }
 
     getWarnMessage(responseMsg) {
@@ -905,15 +954,15 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                 } );
             }
         } else if (!operationRecord.planNumber && !operationRecord.planRevision) { // checking both null and 0
-            this.findFormLoaded.tipOperationUpdateForm = true;
+            this.findFormLoaded().tipOperationUpdateForm = true;
             let formParams = {
                     "isFromMfgPlan":   this.isFromMfgPlan,
                     "operationRecord": operationRecord
                 };
 
-               this.tipOperationUpdateForm.openOperationUpdateForm(formParams);
+               this.tipOperationUpdateForm()?.openOperationUpdateForm(formParams);
               //  openOperationUpdateForm(this, formParams);
-            
+
         }
     }
 
@@ -934,11 +983,11 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     openRouteCode () {
-        this.findFormLoaded.tipRouteCodeFindForm = true;
+        this.findFormLoaded.update(forms => ({...forms, tipRouteCodeFindForm: true}));
         showModal("#routeCodeQuery");
-        this.routeCodeFindFormComponent.showFindForm();
+        this.routeCodeFindFormComponent()?.showFindForm();
        // openRouteCodeFindForm( this );
-        
+
     }
 
     routeCodeFindFormGridClickOK ( routeCodeSelectedRow ) {
@@ -976,56 +1025,27 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         return true;
     }
 
-    disableCommonOperation() {
-        let disableCO = this.screenIsViewOnly || this.operationRecord.planNumber || this.isPlanApproved;
-        if (this.navigationService.getCurrentState().name.includes('/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode')) {
-            return this.isNew || disableCO;
-        } else {
-            return disableCO;
-        }
-    }
-
     updateIsApprovalStatus() {
         if (this.navigationService.getCurrentState().name.includes('/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode') && this.mdManufacturingPlanDomain.currentSelectedRecord && this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus == "APPROVED") {
-            this.isPlanApproved = true;
+            this.isPlanApproved.set(true);
         } else {
-            this.isPlanApproved = false;
+            this.isPlanApproved.set(false);
         }
-    
+
     }
 
     commonOpCheckboxupdate(value) {
         this.dataModified();
         if (value == 'F') {
             this.operationRecord.allowGroupOpCompletion = 'F';
-            this.operationRecord.cloneAssociatedSpecInst= 'F';
+            this.operationRecord.cloneAssociatedSpecInst = 'F';
         }
-    }
-
-    disableGroupOpCompletion() {
-        return this.screenIsViewOnly || this.operationRecord.launchExternalType != 'N'
-         || this.operationRecord.commonOperation != 'T';
     }
 
     allowGroupOpCompToggled() {
         if (this.operationRecord.allowGroupOpCompletion === 'T') {
             this.operationRecord.reqSfeWitness = 'N';
         }
-    }
-
-    disableSfeOpWitnessRequired() {
-        return (this.operationRecord.launchExternalType != 'N'
-            || this.isPlanApproved
-            || this.operationRecord.allowGroupOpCompletion === 'T'
-            || this.userData.businessUnitObj.activateOpWitness === 'F');
-    }
-
-    isFieldReadOnlyOnViewOnlyScreen(checkParentBu?) {
-        let disable = this.screenIsViewOnly;
-        if (checkParentBu) {
-            disable = disable && !this.isRecordBuSameAsParentBu();
-        }
-        return disable;
     }
 
     isRecordBuSameAsParentBu() {
@@ -1036,13 +1056,13 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         if (this.isWitnessOrAssignementGroupBoxFindFormDisabled(field)) {
             return;
         }
-        this.findFormLoaded.tipReassigneeFindForm = true;
+        this.findFormLoaded.update(forms => ({...forms, tipReassigneeFindForm: true}));
         this.approvalGrpField = field;
-        this.approvalOnly = true;
+        this.approvalOnly.set(true);
         this.personApprovalFindFormComponent.loadComponent().then(element => {
 			element.showPersonApprovalFindForm(false);
 		});
-       // openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true); 
+       // openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true);
     }
 
     approvalGroupClickOk(data) {
@@ -1055,8 +1075,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             return;
         }
         this.templateField = field;
-        this.shouldIncludeActionItem = field == 'actionItemEmailTemplt';
-        this.notificationTemplateFindFormComponent.showFindForm();
+        this.shouldIncludeActionItem.set(field == 'actionItemEmailTemplt');
+        this.notificationTemplateFindFormComponent()?.showFindForm();
        // openNotificationTemplateFindForm(this, 'OPERATION_CODE');
     }
 
@@ -1067,27 +1087,23 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         }
     }
 
-    disableInspectAssignmentGrpBox() {
-        return ![ 'I', 'S' ].includes(this.operationRecord.launchExternalType);
-    }
-
     isWitnessOrAssignementGroupBoxFindFormDisabled(field) {
         let disable:boolean | number = false;
         if (field == 'approvalGroup' || 'witnessEmailTemplt') {
             disable = this.disableSfeOpWitnessRequired();
             if (field == 'approvalGroup') {
-                disable = disable || this.isFieldReadOnlyOnViewOnlyScreen(true);
+                disable = disable || this.isFieldReadOnlyOnViewOnlyScreen()(true);
             } else {
-                disable = disable || this.isFieldReadOnlyOnViewOnlyScreen();
+                disable = disable || this.isFieldReadOnlyOnViewOnlyScreen()();
             }
         }
 
         if (field == 'inspectApprovalGrp' || field == 'actionItemEmailTemplt') {
             disable = this.disableInspectAssignmentGrpBox();
             if (field == 'inspectApprovalGrp') {
-                disable = disable || this.isFieldReadOnlyOnViewOnlyScreen(true);
+                disable = disable || this.isFieldReadOnlyOnViewOnlyScreen()(true);
             } else {
-                disable = disable || this.isFieldReadOnlyOnViewOnlyScreen();
+                disable = disable || this.isFieldReadOnlyOnViewOnlyScreen()();
             }
         }
         return disable;
@@ -1101,19 +1117,19 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     updateDmWhereUsedList(): void {
-        const currentSettings = this.dmTemplateAttachments.settings();
-        this.dmTemplateAttachmentSettings = {
+        const currentSettings = this.dmTemplateAttachments()?.settings();
+        this.dmTemplateAttachmentSettings.set({
             ...currentSettings,
             prevAttachGrp: currentSettings.attachmentGrp,
             attachmentGrp: this.operationRecord.attachmentGrpTemplate,
             operationCode: this.operationRecord.operationCode
-        } as TipAttachmentSettings;
+        } as TipAttachmentSettings);
 
         // Use new method with settings directly (avoids timing issues)
         TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
-            [this.dmTemplateAttachmentSettings],
-            this.dmTemplateAttachments.attachmentService,
-            this.dmTemplateAttachments.lang()
+            [this.dmTemplateAttachmentSettings()],
+            this.dmTemplateAttachments()?.attachmentService,
+            this.dmTemplateAttachments()?.lang()
         );
     }
 
@@ -1132,10 +1148,6 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         ]
     }
 
-    disableAllowProcessActionItemField() {
-        return ![ 'I', 'S', 'N' ].includes(this.operationRecord.launchExternalType);
-    }
-
     isValidToSaveOperation() {
         return new Promise((resolve, reject) => {
             if ( ( this.operationRecord.launchExternalType == "I" || this.operationRecord.launchExternalType == "S" ) && this.operationRecord.opControlInspection != "T" ) {
@@ -1147,8 +1159,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             } else if (this.operationRecord.opControlManufacturing === 'F' && this.operationRecord.launchExternalType == "N") {
                 this.messageDialogBoxService.show(this.getVariMessage('OPERATION_CODE_WITH_OPERATION_METHOD_SET_TO_MANUFACT_MUST_HAVE_DEFAULT_OPERATION_TYPE_MANU'), MESSAGE_DIALOG_BOX.OK);
                 resolve(false);
-            } else if ((this.operationRecord.launchExternalType == "I" || this.operationRecord.launchExternalType == "S") 
-                && !isNullOrEmptyString(this.originalOperationRecord.inspectApprovalGrp) 
+            } else if ((this.operationRecord.launchExternalType == "I" || this.operationRecord.launchExternalType == "S")
+                && !isNullOrEmptyString(this.originalOperationRecord.inspectApprovalGrp)
                 && isNullOrEmptyString(this.operationRecord.inspectApprovalGrp)) {
                 return this.messageDialogBoxService.show(this.getVariMessage('THE_DELETION_OF_APPROVAL_GROUP_SHALL_REMOVE_WO_CALLBOARD_RECORDS'), MESSAGE_DIALOG_BOX.YESNO).then(confirm => {
                     if (confirm == MESSAGE_DIALOG_BOX.YES) {

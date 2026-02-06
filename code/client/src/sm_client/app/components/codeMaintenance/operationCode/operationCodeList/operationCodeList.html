@@ -1,14 +1,14 @@
-<!-- --ignore-html-conversion --> 
+<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
     <tip-grid #operationCodeListGrid
-        [gridContainer]="operationCodeListGridContainer" 
-        [gridConfig]="operationCodeListGridConfig" 
-        [results]="domain.operationCodeGridData" 
+        [gridContainer]="operationCodeListGridContainer"
+        [gridConfig]="operationCodeListGridConfig()"
+        [results]="domain.operationCodeGridData"
         [stateGenericName]="operationCodeListGenericName"
         [gridHelper]="gridHelper"
         [lang]="lang()"
         >
-    </tip-grid> 
+    </tip-grid>
 </div>  
 
 <!-- gridcanedit="vm.operationCodeListGridCanEdit"
