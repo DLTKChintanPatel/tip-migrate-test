@@ -45,6 +45,7 @@ import org.apache.commons.collections4.ListUtils;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
+import org.hibernate.query.Query;
 import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -349,6 +350,18 @@ public class CustomElementDAO extends BaseDAO {
     }
 
     public CaCustomData getAlreadyCaSavedDataForElement(long elementId, long casn, String caLetter, String screenName, String businessUnit) {
+        // Bug 2532902: Screens caFollowUp and caIdentification don't use letters
+        // For all other screens, CA_LETTER is required to prevent data mixing between letters A, B, C
+        boolean isNonLetterScreen = "caFollowUp".equals(screenName) || "caIdentification".equals(screenName);
+
+        if(!isNonLetterScreen && isNullorEmpty(caLetter)) {
+            throw new IllegalArgumentException(
+                "Bug 2532902: CA_LETTER is required for screen '" + screenName +
+                "' to prevent data mixing between letters A, B, C. " +
+                "Only caFollowUp and caIdentification screens allow null CA_LETTER."
+            );
+        }
+
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<CaCustomData> criteria = builder.createQuery(CaCustomData.class);
@@ -360,6 +373,7 @@ public class CustomElementDAO extends BaseDAO {
         subPredicates.add(builder.equal(subRoot.get("casn"), casn));
         subPredicates.add(builder.or(builder.equal(subRoot.get("screenName"), screenName),
                 builder.equal(subRoot.get("screenName"), "popup")));
+        // Only filter by CA_LETTER if provided (required for letter-based screens, optional for non-letter screens)
         if(!isNullorEmpty(caLetter)) {
             subPredicates.add(builder.equal(subRoot.get("caLetter"), caLetter));
         }
@@ -371,6 +385,7 @@ public class CustomElementDAO extends BaseDAO {
         predicates.add(builder.equal(root.get("elementId"), elementId));
         predicates.add(builder.equal(root.get("casn"), casn));
         predicates.add(builder.or(builder.equal(root.get("screenName"), screenName), builder.equal(root.get("screenName"), "popup")));
+        // Only filter by CA_LETTER if provided
         if(!isNullorEmpty(caLetter)) {
             predicates.add(builder.equal(root.get("caLetter"), caLetter));
         }
@@ -793,26 +808,40 @@ public class CustomElementDAO extends BaseDAO {
     }
 
     public List<CaCustomData> getCaCustomElementsData(long caSn, String caLetter, String screenName, List<Long> elementIdList, String businessUnit) {
+        // Bug 2532902: Screens caFollowUp and caIdentification don't use letters
+        // For all other screens, CA_LETTER is required to prevent data mixing between letters A, B, C
+        boolean isNonLetterScreen = "caFollowUp".equals(screenName) || "caIdentification".equals(screenName);
+
+        if(!isNonLetterScreen && isNullorEmpty(caLetter)) {
+            throw new IllegalArgumentException(
+                "Bug 2532902: CA_LETTER is required for screen '" + screenName +
+                "' to prevent data mixing between letters A, B, C. " +
+                "Only caFollowUp and caIdentification screens allow null CA_LETTER."
+            );
+        }
+
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                         "FROM CA_CUSTOM_DATA A\n" +
                         "LEFT JOIN CA_CUSTOM_DATA B\n" +
                         "ON A.ELEMENT_ID   = B.ELEMENT_ID\n" +
-                        "AND A.CASN        = B.CASN\n" );
+                        "AND A.CASN        = B.CASN\n");
+        // Only join on CA_LETTER if provided
         if(!isNullorEmpty(caLetter)) {
-            sql.append("AND A.CA_LETTER   = B.CA_LETTER\n ");
+            sql.append("AND A.CA_LETTER   = B.CA_LETTER\n");
         }
         sql.append("AND A.SCREEN_NAME = B.SCREEN_NAME\n" +
                         "AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n" +
                         "AND A.REVISION    < B.REVISION\n" +
                         "WHERE B.REVISION  IS NULL\n" +
                         "AND A.ELEMENT_ID IN (:elementIdList)\n" +
-                        "AND A.CASN = :caSn \n" +
-                        "AND A.BUSINESS_UNIT = :businessUnit \n" +
-                        "AND (A.SCREEN_NAME = :screenName or A.SCREEN_NAME = 'popup')\n");
+                        "AND A.CASN = :caSn \n");
+        // Only filter by CA_LETTER if provided
         if(!isNullorEmpty(caLetter)) {
-            sql.append(" AND A.CA_LETTER = :caLetter \n ");
+            sql.append("AND A.CA_LETTER = :caLetter \n");
         }
+        sql.append("AND A.BUSINESS_UNIT = :businessUnit \n" +
+                        "AND (A.SCREEN_NAME = :screenName or A.SCREEN_NAME = 'popup')\n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -820,6 +849,7 @@ public class CustomElementDAO extends BaseDAO {
         query.setParameter("caSn", caSn);
         query.setParameter("screenName", screenName);
         query.setParameter("businessUnit", businessUnit);
+        // Only bind CA_LETTER parameter if provided
         if(!isNullorEmpty(caLetter)) {
             query.setParameter("caLetter", caLetter);
         }
@@ -2826,5 +2856,31 @@ public class CustomElementDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "GUiElementsPk", gUiElementsPk));
         return querySingle(session, GUiElements.class, conditions);
+    }
+
+    /**
+     * Bug 2532902: Delete CA Custom Data by CASN and CA letter
+     * This method deletes all CA custom element data for a specific letter
+     * Used when a CA letter is deleted to prevent data orphaning
+     *
+     * @param casn The CA serial number
+     * @param caLetter The CA letter identifier (e.g., "A", "B", "C")
+     * @param businessUnit The business unit
+     * @return Number of records deleted
+     */
+    public int deleteCaCustomDataBySnAndLetter(long casn, String caLetter, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        String hql = "DELETE FROM CaCustomData " +
+                     "WHERE casn = :casn " +
+                     "AND caLetter = :caLetter " +
+                     "AND businessUnit = :businessUnit";
+
+        Query query = session.createQuery(hql);
+        query.setParameter("casn", casn);
+        query.setParameter("caLetter", caLetter);
+        query.setParameter("businessUnit", businessUnit);
+
+        int deletedCount = query.executeUpdate();
+        return deletedCount;
     }
 }
