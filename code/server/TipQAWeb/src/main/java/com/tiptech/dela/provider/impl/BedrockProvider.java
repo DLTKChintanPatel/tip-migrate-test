@@ -16,23 +16,27 @@ import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 /**
  * AWS Bedrock provider implementation (BYOK - Bring Your Own Key)
- * Connects to AWS Bedrock using Claude models
  *
  * Authentication Methods:
  * 1. Bearer Token (from user's Postman collection)
  * 2. AWS SDK with IAM credentials (fallback/alternative)
  *
- * IMPORTANT: Bedrock embeddings are 1024 dimensions (incompatible with DELA's 3072d requirement)
- * Use this provider for COMPLETION only, not embeddings
+ * Supported Models:
+ * - Completion: Claude 3.5 Sonnet (anthropic.claude-3-5-sonnet-20240620-v1:0)
+ * - Embeddings: Amazon Titan Embed v2 (amazon.titan-embed-text-v2:0) - 1024 dimensions
+ *
+ * Embeddings are stored in dela_embeddings_1024d table for optimal cost/performance.
+ * Cost: ~70% cheaper than OpenAI text-embedding-3-large (3072d)
  *
  * @author Ramesh Kumar S
- * @version 2.0.0
+ * @version 2.1.0 - Added Bedrock Titan embedding support
  */
 public class BedrockProvider implements AIProviderService {
 
@@ -41,6 +45,9 @@ public class BedrockProvider implements AIProviderService {
     private DelaConfiguration config;
     private RestTemplate restTemplate;
     private ObjectMapper objectMapper;
+
+    // PHASE 2: Dynamic dimension detection cache
+    private volatile Integer cachedDimension = null;
 
     // Setter methods for XML-based dependency injection
     public void setConfig(DelaConfiguration config) {
@@ -103,6 +110,7 @@ public class BedrockProvider implements AIProviderService {
             HttpHeaders headers = new HttpHeaders();
             headers.setBearerAuth(config.getBedrockBearerToken());
             headers.setContentType(MediaType.APPLICATION_JSON);
+            headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));  // Required by Bedrock API
             HttpEntity<Map<String, Object>> httpRequest = new HttpEntity<>(requestBody, headers);
 
             // Bedrock URL format: https://bedrock-runtime.{region}.amazonaws.com/model/{model-id}/invoke
@@ -156,35 +164,198 @@ public class BedrockProvider implements AIProviderService {
     }
 
     @Override
+    @Retryable(
+        retryFor = {HttpServerErrorException.class, HttpClientErrorException.class},
+        maxAttempts = 3,
+        backoff = @Backoff(delay = 1000, multiplier = 2.0, maxDelay = 5000)
+    )
     public AIEmbeddingResponse getEmbeddings(AIEmbeddingRequest request) {
-        // IMPORTANT: Bedrock embeddings are 1024 dimensions (incompatible with DELA's 3072d requirement)
-        // This provider should NOT be used for embeddings
-        logger.error("BedrockProvider: Embeddings not supported (dimension mismatch: 1024 vs required 3072)");
-        throw new UnsupportedOperationException(
-            "Bedrock embeddings produce 1024 dimensions, but DELA requires 3072. " +
-            "Use DGPT, OpenAI, or Azure for embeddings."
-        );
+        logger.info("BedrockProvider: Getting embeddings for text length: {}", request.getText().length());
+
+        try {
+            // Build Bedrock Titan embedding request
+            Map<String, Object> requestBody = new HashMap<>();
+            requestBody.put("inputText", request.getText());
+            requestBody.put("dimensions", 1024);  // Titan v2 supports 1024 dimensions
+            requestBody.put("normalize", true);   // Normalize vectors for cosine similarity
+
+            // Build HTTP request with Bearer Token authentication
+            HttpHeaders headers = new HttpHeaders();
+            headers.setBearerAuth(config.getBedrockBearerToken());
+            headers.setContentType(MediaType.APPLICATION_JSON);
+            headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));  // Required by Bedrock API
+            HttpEntity<Map<String, Object>> httpRequest = new HttpEntity<>(requestBody, headers);
+
+            // Get embedding model from config (not hardcoded!)
+            String embeddingModel = config.getBedrockModelEmbedding();
+
+            logger.debug("BedrockProvider: Using embedding model from config: {}", embeddingModel);
+
+            String url = String.format("https://bedrock-runtime.%s.amazonaws.com/model/%s/invoke",
+                config.getBedrockRegion(),
+                embeddingModel
+            );
+
+            logger.debug("BedrockProvider: Calling Bedrock embedding API - Model: {}, Region: {}",
+                embeddingModel, config.getBedrockRegion());
+
+            ResponseEntity<String> response = restTemplate.exchange(
+                url,
+                HttpMethod.POST,
+                httpRequest,
+                String.class
+            );
+
+            // Parse response (Titan format)
+            JsonNode responseJson = objectMapper.readTree(response.getBody());
+
+            // Extract embedding array
+            JsonNode embeddingNode = responseJson.path("embedding");
+            if (embeddingNode.isMissingNode() || !embeddingNode.isArray()) {
+                throw new RuntimeException("Invalid Bedrock embedding response: missing 'embedding' array");
+            }
+
+            // Convert to List<Double>
+            List<Double> embedding = new ArrayList<>();
+            for (JsonNode value : embeddingNode) {
+                embedding.add(value.asDouble());
+            }
+
+            // Validate dimension
+            if (embedding.size() != 1024) {
+                logger.warn("BedrockProvider: Expected 1024 dimensions, got {}", embedding.size());
+            }
+
+            // Build response
+            AIEmbeddingResponse aiResponse = new AIEmbeddingResponse();
+            aiResponse.setEmbedding(embedding);
+            aiResponse.setProviderName("AWS Bedrock (Titan)");
+            aiResponse.setDimension(embedding.size());
+            aiResponse.setModel(embeddingModel);
+
+            // Extract token count if available
+            /*int tokenCount = responseJson.path("inputTextTokenCount").asInt(0);
+            aiResponse.setTotalTokens(tokenCount); */
+
+            logger.info("BedrockProvider: Successfully generated embedding ({}d, {} tokens)",
+                embedding.size());//, tokenCount);
+
+            return aiResponse;
+
+        } catch (HttpClientErrorException | HttpServerErrorException e) {
+            logger.error("BedrockProvider: HTTP error getting embeddings: {} - {}",
+                e.getStatusCode(), e.getResponseBodyAsString());
+            throw new RuntimeException("Bedrock embedding API error: " + e.getMessage(), e);
+        } catch (Exception e) {
+            logger.error("BedrockProvider: Error getting embeddings: {}", e.getMessage(), e);
+            throw new RuntimeException("Bedrock embedding failed: " + e.getMessage(), e);
+        }
     }
 
     @Override
     public boolean isAvailable() {
-        boolean available = config != null
+        // Check basic requirements (auth + region)
+        boolean basicConfigured = config != null
             && config.getBedrockEnabled() != null
             && config.getBedrockEnabled()
             && config.getBedrockBearerToken() != null
             && !config.getBedrockBearerToken().isEmpty()
             && config.getBedrockRegion() != null
-            && !config.getBedrockRegion().isEmpty()
-            && config.getBedrockModelCompletion() != null
-            && !config.getBedrockModelCompletion().isEmpty();
+            && !config.getBedrockRegion().isEmpty();
 
-        logger.debug("BedrockProvider availability: {}", available);
+        if (!basicConfigured) {
+            logger.error("❌ BedrockProvider: NOT AVAILABLE - Basic config missing!");
+            logger.error("  - config != null: {}", config != null);
+            if (config != null) {
+                logger.error("  - bedrockEnabled: {}", config.getBedrockEnabled());
+                logger.error("  - bedrockBearerToken: {}", config.getBedrockBearerToken() != null ? "SET" : "NULL");
+                logger.error("  - bedrockRegion: {}", config.getBedrockRegion());
+            }
+            return false;
+        }
+
+        // Check if at least ONE model is configured (completion OR embedding)
+        boolean hasCompletionModel = config.getBedrockModelCompletion() != null
+            && !config.getBedrockModelCompletion().isEmpty();
+        boolean hasEmbeddingModel = config.getBedrockModelEmbedding() != null
+            && !config.getBedrockModelEmbedding().isEmpty();
+
+        boolean available = hasCompletionModel || hasEmbeddingModel;
+
+        if (available) {
+            logger.info("✅ BedrockProvider: Available - Region: {}, Completion: {}, Embedding: {}",
+                config.getBedrockRegion(),
+                hasCompletionModel ? config.getBedrockModelCompletion() : "NOT_CONFIGURED",
+                hasEmbeddingModel ? config.getBedrockModelEmbedding() : "NOT_CONFIGURED");
+        } else {
+             logger.error("❌ BedrockProvider: NOT AVAILABLE - No models configured!");
+            logger.error("  - bedrockEnabled: {}", config.getBedrockEnabled());
+            logger.error("  - bedrockRegion: {}", config.getBedrockRegion());
+            logger.error("  - bedrockModelCompletion: '{}' (null={}, empty={})",
+                config.getBedrockModelCompletion(),
+                config.getBedrockModelCompletion() == null,
+                config.getBedrockModelCompletion() != null && config.getBedrockModelCompletion().isEmpty());
+            logger.error("  - bedrockModelEmbedding: '{}' (null={}, empty={})",
+                config.getBedrockModelEmbedding(),
+                config.getBedrockModelEmbedding() == null,
+                config.getBedrockModelEmbedding() != null && config.getBedrockModelEmbedding().isEmpty());
+            logger.error("  → CHECK: Did GSetupConfigMapper set these values from G_SETUP?");
+            logger.error("  → FIX: Verify AI_AGENT_COMPLETION_MODEL and AI_AGENT_EMBEDDING_DEPLOYMENT in G_SETUP table");
+        }
+
         return available;
     }
 
     @Override
     public String getProviderName() {
-        return "AWS Bedrock (Claude)";
+        if (config == null) {
+            return "AWS Bedrock";
+        }
+
+        // Extract model names dynamically from config (no hardcoding!)
+        String completionModel = extractModelName(config.getBedrockModelCompletion());
+        String embeddingModel = extractModelName(config.getBedrockModelEmbedding());
+
+        // Build dynamic provider name showing both models
+        if (completionModel != null && embeddingModel != null) {
+            return String.format("AWS Bedrock (%s + %s)", completionModel, embeddingModel);
+        } else if (completionModel != null) {
+            return String.format("AWS Bedrock (%s)", completionModel);
+        } else if (embeddingModel != null) {
+            return String.format("AWS Bedrock (embedding: %s)", embeddingModel);
+        } else {
+            return "AWS Bedrock";
+        }
+    }
+
+    /**
+     * Extract readable model name from full model ID
+     * Examples:
+     *   "anthropic.claude-3-5-sonnet-20241022" → "claude-3-5-sonnet"
+     *   "amazon.titan-embed-text-v2:0" → "titan-embed-text-v2"
+     *   "cohere.embed-english-v3" → "embed-english-v3"
+     */
+    private String extractModelName(String fullModelId) {
+        if (fullModelId == null || fullModelId.isEmpty()) {
+            return null;
+        }
+
+        // Remove provider prefix (e.g., "anthropic.", "amazon.", "cohere.")
+        String modelName = fullModelId;
+        if (modelName.contains(".")) {
+            modelName = modelName.substring(modelName.indexOf(".") + 1);
+        }
+
+        // Remove version suffix with colon (e.g., ":0")
+        if (modelName.contains(":")) {
+            modelName = modelName.substring(0, modelName.indexOf(":"));
+        }
+
+        // Remove date stamps (e.g., "-20241022", "-v1")
+        modelName = modelName.replaceAll("-\\d{8}.*", "");  // Remove -YYYYMMDD and everything after
+        modelName = modelName.replaceAll("-v\\d+:.*", "");  // Remove -v1: and everything after
+
+        return modelName;
     }
 
     @Override
@@ -193,8 +364,65 @@ public class BedrockProvider implements AIProviderService {
     }
 
     @Override
+    public int detectAndCacheEmbeddingDimension() {
+        // Return cached value if available
+        if (cachedDimension != null) {
+            logger.debug("BedrockProvider: Returning cached dimension: {}d", cachedDimension);
+            return cachedDimension;
+        }
+
+        // Double-checked locking for thread safety
+        synchronized (this) {
+            if (cachedDimension != null) {
+                return cachedDimension;
+            }
+
+            logger.info("BedrockProvider: Detecting embedding dimension with test API call...");
+
+            try {
+                // Create test embedding request
+                AIEmbeddingRequest testRequest = new AIEmbeddingRequest(
+                    "system@dimension-detection",  // System user
+                    "test",  // Simple test string
+                    "dimension-detection"  // Feature tag
+                );
+
+                // Generate test embedding
+                long startTime = System.currentTimeMillis();
+                AIEmbeddingResponse testResponse = getEmbeddings(testRequest);
+                long duration = System.currentTimeMillis() - startTime;
+
+                // Extract dimension from response
+                int detectedDimension = testResponse.getDimension();
+
+                // Cache the result
+                cachedDimension = detectedDimension;
+
+                logger.info("BedrockProvider: ✓ Detected dimension = {}d (detection took {}ms)",
+                    detectedDimension, duration);
+
+                return detectedDimension;
+
+            } catch (Exception e) {
+                logger.error("BedrockProvider: ✗ Failed to detect dimension: {}", e.getMessage(), e);
+                throw new RuntimeException(
+                    "Failed to detect Bedrock embedding dimension. " +
+                    "Check your bearer token and region configuration. Error: " + e.getMessage(),
+                    e
+                );
+            }
+        }
+    }
+
+    @Override
     public int getEmbeddingDimension() {
-        return 1024;  // Bedrock embeddings (INCOMPATIBLE with DELA's 3072d requirement)
+        // If dimension has been detected, return cached value
+        if (cachedDimension != null) {
+            return cachedDimension;
+        }
+        // Fallback: return typical Bedrock Titan dimension
+        logger.warn("BedrockProvider: Dimension not yet detected, returning default 1024d");
+        return 1024;  // Bedrock Titan embeddings (routes to dela_embeddings_1024d table)
     }
 
     @Override

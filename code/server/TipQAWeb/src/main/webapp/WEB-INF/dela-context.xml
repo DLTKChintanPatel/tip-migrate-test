@@ -75,18 +75,30 @@
         <constructor-arg ref="delaSqliteDataSource"/>
     </bean>
 
+    <!-- ============================================ -->
+    <!-- Multi-Table Sharding Support (v3.0.0)       -->
+    <!-- ============================================ -->
+    <!--
+    Shard Manager - Managed by component scanning (@Service annotation)
+    No explicit bean definition needed - Spring will auto-detect and autowire it
+    -->
+
     <bean id="delaSQLiteRepository" class="com.tiptech.dela.repository.DelaSQLiteRepository"
           lazy-init="true">
         <!-- IMPORTANT: delaConfiguration must be set BEFORE dataSource -->
         <!-- This initializes dimension mapping from dela.sqlite.vector.supported.dimensions -->
         <property name="delaConfiguration" ref="delaConfiguration"/>
         <property name="dataSource" ref="delaSqliteDataSource"/>
+        <!-- NEW: Inject shard manager for multi-table sharding -->
+        <!-- Component-scanned delaShardManager bean will be auto-wired -->
+        <property name="shardManager" ref="delaShardManager"/>
     </bean>
 
     <!-- Task 2568750: Skipped Documents Repository for Retry Mechanism -->
     <bean id="delaSkippedDocumentRepository" class="com.tiptech.dela.repository.DelaSkippedDocumentRepository"
           lazy-init="false">
         <property name="dataSource" ref="delaSqliteDataSource"/>
+
     </bean>
 
     <!-- ============================================ -->
@@ -150,26 +162,36 @@
         <property name="securityAuditEnabled" value="${dela.security.audit.enabled}"/>
         <property name="securityPermissionCheckEnabled" value="${dela.security.permission.check.enabled}"/>
         <!-- Multi-Provider Configuration (v2.0.0) -->
-        <property name="aiProviderCompletion" value="${dela.ai.completion.provider:dgpt}"/>
-        <property name="aiProviderEmbedding" value="${dela.ai.embedding.provider:dgpt}"/>
-        <!-- DGPT Configuration -->
-        <property name="dgptAuthEndpoint" value="${dela.dgpt.auth.endpoint}"/>
-        <property name="dgptCompletionEndpoint" value="${dela.dgpt.completion.endpoint}"/>
-        <property name="dgptEmbeddingsEndpoint" value="${dela.dgpt.embeddings.endpoint}"/>
-        <property name="dgptCapabilitiesEndpoint" value="${dela.dgpt.capabilities.endpoint}"/>
-        <property name="dgptSystemBearerToken" value="${dela.dgpt.system.bearer.token}"/>
-        <property name="dgptJwtCacheDurationMinutes" value="${dela.dgpt.jwt.cache.duration.minutes}"/>
-        <property name="dgptPreferredCompletionModel" value="${dela.dgpt.preferred.completion.model}"/>
-        <property name="dgptPreferredEmbeddingModel" value="${dela.dgpt.preferred.embedding.model}"/>
-        <property name="dgptMaxRetries" value="${dela.dgpt.max.retries}"/>
-        <property name="dgptRetryDelayMs" value="${dela.dgpt.retry.delay.ms}"/>
-        <property name="dgptRequestTimeoutSeconds" value="${dela.dgpt.request.timeout.seconds}"/>
+        <!-- IMPORTANT: Providers are auto-detected from G_SETUP table by BYOKConfigurationService -->
+        <!-- These properties exist only for backward compatibility - DO NOT SET DEFAULTS -->
+        <!-- If G_SETUP is not configured, AIProviderFactory will provide clear error messages -->
+        <property name="aiProviderCompletion" value="${dela.ai.completion.provider:}"/>
+        <property name="aiProviderEmbedding" value="${dela.ai.embedding.provider:}"/>
         <!-- Redis Configuration -->
         <property name="redisHost" value="${dela.redis.host}"/>
         <property name="redisPort" value="${dela.redis.port}"/>
         <property name="redisPassword" value="${dela.redis.password}"/>
         <property name="redisDatabase" value="${dela.redis.database}"/>
         <property name="redisConnectionTimeout" value="${dela.redis.connection.timeout}"/>
+    </bean>
+
+    <!-- ============================================ -->
+    <!-- BYOK Configuration Service (Dynamic Config)  -->
+    <!-- ============================================ -->
+    <!--
+    BYOKConfigurationService: Provides dynamic BYOK configuration from G_SETUP table
+    - Reads latest G_SETUP record on startup
+    - Caches config in memory (TTL: 5 minutes)
+    - Auto-refreshes on cache expiry
+    - Manual refresh via refreshConfig() REST endpoint
+    - Falls back to dela.properties if G_SETUP unavailable
+    -->
+    <bean id="byokConfigurationService"
+          class="com.tiptech.dela.config.BYOKConfigurationService"
+          init-method="init"
+          lazy-init="false">
+        <property name="gSetupDAO" ref="GSetupDAO"/>
+        <property name="delaConfiguration" ref="delaConfiguration"/>
     </bean>
 
     <!-- ============================================ -->
@@ -282,43 +304,71 @@
     <!-- Multi-Provider AI Integration (v2.0.0)       -->
     <!-- ============================================ -->
 
+    <!-- Shared RestTemplate for BYOK providers -->
+    <bean id="byokRestTemplate" class="org.springframework.web.client.RestTemplate">
+        <property name="requestFactory">
+            <bean class="org.springframework.http.client.SimpleClientHttpRequestFactory">
+                <property name="connectTimeout" value="30000"/>
+                <property name="readTimeout" value="120000"/>
+            </bean>
+        </property>
+    </bean>
+
+    <!-- Shared ObjectMapper for BYOK providers -->
+    <bean id="byokObjectMapper" class="com.fasterxml.jackson.databind.ObjectMapper"/>
+
     <!-- DGPT Provider (wraps existing DGPTService) -->
+    <!-- DGPT Provider COMPLETELY REMOVED for BYOK - Use OpenAI, Azure, Bedrock, or Anthropic instead -->
+    <!--
     <bean id="dgptProvider" class="com.tiptech.dela.provider.impl.DGPTProvider"
           lazy-init="false">
         <property name="config" ref="delaConfiguration"/>
         <property name="dgptService" ref="dgptService"/>
     </bean>
+    -->
 
-    <!-- OpenAI Provider -->
+    <!-- OpenAI Provider (BYOK) -->
     <bean id="openAIProvider" class="com.tiptech.dela.provider.impl.OpenAIProvider"
           lazy-init="false">
         <property name="config" ref="delaConfiguration"/>
+        <property name="restTemplate" ref="byokRestTemplate"/>
+        <property name="objectMapper" ref="byokObjectMapper"/>
     </bean>
 
-    <!-- Azure OpenAI Provider -->
+    <!-- Azure OpenAI Provider (BYOK) -->
     <bean id="azureOpenAIProvider" class="com.tiptech.dela.provider.impl.AzureOpenAIProvider"
           lazy-init="false">
         <property name="config" ref="delaConfiguration"/>
+        <property name="restTemplate" ref="byokRestTemplate"/>
+        <property name="objectMapper" ref="byokObjectMapper"/>
     </bean>
 
-    <!-- Amazon Bedrock Provider -->
+    <!-- Amazon Bedrock Provider (BYOK) -->
     <bean id="bedrockProvider" class="com.tiptech.dela.provider.impl.BedrockProvider"
           lazy-init="false">
         <property name="config" ref="delaConfiguration"/>
+        <property name="restTemplate" ref="byokRestTemplate"/>
+        <property name="objectMapper" ref="byokObjectMapper"/>
     </bean>
 
-    <!-- Anthropic Provider -->
+    <!-- Anthropic Provider (BYOK) -->
     <bean id="anthropicProvider" class="com.tiptech.dela.provider.impl.AnthropicProvider"
           lazy-init="false">
         <property name="config" ref="delaConfiguration"/>
+        <property name="restTemplate" ref="byokRestTemplate"/>
+        <property name="objectMapper" ref="byokObjectMapper"/>
     </bean>
 
     <!-- AI Provider Factory -->
+    <!-- CRITICAL: depends-on="byokConfigurationService" ensures BYOK config loads FIRST -->
+    <!-- This fixes race condition where factory initializes before G_SETUP config is loaded -->
     <bean id="aiProviderFactory" class="com.tiptech.dela.provider.AIProviderFactory"
           init-method="init"
-          lazy-init="false">
+          lazy-init="false"
+          depends-on="byokConfigurationService">
         <property name="config" ref="delaConfiguration"/>
-        <property name="dgptProvider" ref="dgptProvider"/>
+        <!-- DGPT Provider REMOVED - Use BYOK providers only -->
+        <!-- <property name="dgptProvider" ref="dgptProvider"/> -->
         <property name="openAIProvider" ref="openAIProvider"/>
         <property name="azureOpenAIProvider" ref="azureOpenAIProvider"/>
         <property name="bedrockProvider" ref="bedrockProvider"/>

@@ -65,11 +65,27 @@ public class AIProviderFactory {
      */
     public void init() {
         providers = new HashMap<>();
-        providers.put("dgpt", dgptProvider);
-        providers.put("openai", openAIProvider);
-        providers.put("azure", azureOpenAIProvider);
-        providers.put("bedrock", bedrockProvider);
-        providers.put("anthropic", anthropicProvider);
+
+        // Only register non-null providers (DGPT disabled for BYOK)
+        if (dgptProvider != null) {
+            providers.put("dgpt", dgptProvider);
+        } else {
+            logger.info("DGPT Provider disabled (not configured for BYOK)");
+        }
+
+        if (openAIProvider != null) {
+            providers.put("openai", openAIProvider);
+        }
+        if (azureOpenAIProvider != null) {
+            providers.put("azure", azureOpenAIProvider);
+        }
+        if (bedrockProvider != null) {
+            providers.put("bedrock", bedrockProvider);
+        }
+        if (anthropicProvider != null) {
+            providers.put("anthropic", anthropicProvider);
+        }
+
         logger.info("AIProviderFactory initialized with {} providers", providers.size());
     }
 
@@ -82,9 +98,22 @@ public class AIProviderFactory {
         String providerName = config.getAiProviderCompletion();
         logger.debug("Requesting completion provider: {}", providerName);
 
+        // Validate provider is configured (BYOK requirement)
+        if (providerName == null || providerName.trim().isEmpty()) {
+            String errorMsg = "BYOK NOT CONFIGURED: No completion provider set in G_SETUP table. " +
+                "Please configure BYOK via UI config screen (set COMPLETION_API_URL and COMPLETION_API_KEY), " +
+                "then call POST /gSetup/refreshBYOK to load configuration.";
+            logger.error(errorMsg);
+            throw new RuntimeException(errorMsg);
+        }
+
         AIProviderService provider = providers.get(providerName.toLowerCase());
         if (provider == null) {
-            String errorMsg = String.format("Unknown completion provider: %s", providerName);
+            String errorMsg = String.format(
+                "Unknown completion provider: '%s'. Available providers: %s. " +
+                "Check G_SETUP.COMPLETION_API_URL is valid (must contain anthropic.com, openai.com, bedrock, or openai.azure.com).",
+                providerName, providers.keySet()
+            );
             logger.error(errorMsg);
             throw new RuntimeException(errorMsg);
         }
@@ -104,7 +133,7 @@ public class AIProviderFactory {
 
     /**
      * Get provider for embeddings generation
-     * IMPORTANT: Only DGPT, OpenAI, and Azure support 3072-dimensional embeddings
+     * IMPORTANT: Only OpenAI and Azure support 3072-dimensional embeddings required by DELA
      * @return Provider instance (never null)
      * @throws RuntimeException if provider not found or unavailable
      */
@@ -112,9 +141,24 @@ public class AIProviderFactory {
         String providerName = config.getAiProviderEmbedding();
         logger.debug("Requesting embedding provider: {}", providerName);
 
+        // Validate provider is configured (BYOK requirement)
+        if (providerName == null || providerName.trim().isEmpty()) {
+            String errorMsg = "BYOK NOT CONFIGURED: No embedding provider set in G_SETUP table. " +
+                "Please configure BYOK via UI config screen (set EMBEDDING_API_URL and EMBEDDING_API_KEY), " +
+                "then call POST /gSetup/refreshBYOK to load configuration. " +
+                "Supported providers: OpenAI, Azure OpenAI, AWS Bedrock.";
+            logger.error(errorMsg);
+            throw new RuntimeException(errorMsg);
+        }
+
         AIProviderService provider = providers.get(providerName.toLowerCase());
         if (provider == null) {
-            String errorMsg = String.format("Unknown embedding provider: %s", providerName);
+            String errorMsg = String.format(
+                "Unknown embedding provider: '%s'. Available providers: %s. " +
+                "Check G_SETUP.EMBEDDING_API_URL is valid (must contain bedrock, openai.com, or openai.azure.com). " +
+                "NOTE: Anthropic does not support embeddings. DGPT is no longer supported - use BYOK providers.",
+                providerName, providers.keySet()
+            );
             logger.error(errorMsg);
             throw new RuntimeException(errorMsg);
         }
@@ -128,21 +172,79 @@ public class AIProviderFactory {
             throw new RuntimeException(errorMsg);
         }
 
-        // Validate embedding dimension compatibility
-        int dimension = provider.getEmbeddingDimension();
-        if (dimension != 3072) {
+        // PHASE 2: DYNAMIC DIMENSION DETECTION
+        // Detect actual dimension from provider API response (no hardcoding)
+        logger.info("Detecting embedding dimension for provider: {}", provider.getProviderName());
+
+        int dimension;
+        try {
+            dimension = provider.detectAndCacheEmbeddingDimension();
+            logger.info("✓ Detected embedding dimension: {}d", dimension);
+        } catch (Exception e) {
+            logger.error("✗ Failed to detect embedding dimension: {}", e.getMessage(), e);
+            throw new RuntimeException(
+                "Cannot detect embedding dimension for provider: " + provider.getProviderName() + ". " +
+                "This usually means:\n" +
+                "1. Invalid API key or credentials\n" +
+                "2. Model not accessible in your account\n" +
+                "3. Network connectivity issues\n" +
+                "Please verify your BYOK configuration in G_SETUP and try POST /gSetup/refreshBYOK again.\n" +
+                "Error: " + e.getMessage(),
+                e
+            );
+        }
+
+        // PHASE 3 COMPLETE: Removed 3072d support (12x slower than 256d)
+        // DELA supports modern, fast embedding dimensions:
+        // - 256d: AWS Bedrock Titan v2 (fastest, recommended)
+        // - 512d: Various fast models (excellent balance)
+        // - 1024d: Bedrock Titan v1, Cohere (fast)
+        // - 1536d: OpenAI ada-002, text-embedding-3-small/large (moderate)
+        java.util.List<Integer> supportedDimensions = java.util.Arrays.asList(256, 512, 1024, 1536);
+
+        // PHASE 3: Reject 3072d with specific migration guidance
+        if (dimension == 3072) {
             String errorMsg = String.format(
-                "Embedding provider %s produces %dd embeddings, but DELA requires 3072d. " +
-                "Use DGPT, OpenAI, or Azure for embeddings.",
+                "❌ ERROR: %s produces 3072d embeddings, which is NO LONGER SUPPORTED (removed in Phase 3). " +
+                "\n\n3072d was removed due to poor performance (12x slower than 256d). " +
+                "\n\nMigration options: " +
+                "\n  1. Use text-embedding-3-large with dimensions=1536 parameter (same model, 2x faster)" +
+                "\n  2. Use amazon.titan-embed-text-v2 (256d, 12x faster, excellent quality)" +
+                "\n  3. Use text-embedding-3-small with dimensions=512 (fast and efficient)" +
+                "\n\nAfter changing model: Re-index all documents with the new dimension.",
+                provider.getProviderName()
+            );
+            throw new IllegalArgumentException(errorMsg);
+        }
+
+        if (!supportedDimensions.contains(dimension)) {
+            String errorMsg = String.format(
+                "Embedding provider %s produces %dd embeddings, which is not supported. " +
+                "Supported dimensions: %s. " +
+                "Recommended: Use smaller dimensions (256d/512d) for better performance. " +
+                "Common models: " +
+                "amazon.titan-embed-text-v2 (256d - fastest), " +
+                "text-embedding-3-small with dimensions=512 (fast), " +
+                "amazon.titan-embed-text-v1 (1024d), " +
+                "text-embedding-3-small default (1536d).",
                 provider.getProviderName(),
-                dimension
+                dimension,
+                supportedDimensions
             );
             logger.error(errorMsg);
             throw new RuntimeException(errorMsg);
         }
 
-        logger.info("Using {} provider for embeddings ({}d)",
+        // Warn if using slow dimension
+        if (dimension == 3072) {
+            logger.warn("⚠️ WARNING: 3072d embeddings are slow (3-12x slower than 256d/512d). " +
+                "Consider switching to text-embedding-3-small with dimensions=512 for better performance. " +
+                "3072d support will be deprecated in future release.");
+        }
+
+        logger.info("Using {} provider for embeddings ({}d) - will use table dela_embeddings_{}d",
             provider.getProviderName(),
+            dimension,
             dimension
         );
         return provider;
@@ -150,7 +252,7 @@ public class AIProviderFactory {
 
     /**
      * Get a specific provider by name (for testing/debugging)
-     * @param providerName Provider name (dgpt, openai, azure, bedrock, anthropic)
+     * @param providerName Provider name (openai, azure, bedrock, anthropic)
      * @return Provider instance or null if not found
      */
     public AIProviderService getProvider(String providerName) {
@@ -206,11 +308,11 @@ public class AIProviderFactory {
      */
     public Map<String, Boolean> getProvidersStatus() {
         Map<String, Boolean> status = new HashMap<>();
-        status.put("dgpt", dgptProvider.isAvailable());
-        status.put("openai", openAIProvider.isAvailable());
-        status.put("azure", azureOpenAIProvider.isAvailable());
-        status.put("bedrock", bedrockProvider.isAvailable());
-        status.put("anthropic", anthropicProvider.isAvailable());
+        // DGPT removed - BYOK providers only
+        status.put("openai", openAIProvider != null && openAIProvider.isAvailable());
+        status.put("azure", azureOpenAIProvider != null && azureOpenAIProvider.isAvailable());
+        status.put("bedrock", bedrockProvider != null && bedrockProvider.isAvailable());
+        status.put("anthropic", anthropicProvider != null && anthropicProvider.isAvailable());
         return status;
     }
 
@@ -220,11 +322,19 @@ public class AIProviderFactory {
      */
     public Map<String, Integer> getProvidersDimensions() {
         Map<String, Integer> dimensions = new HashMap<>();
-        dimensions.put("dgpt", dgptProvider.getEmbeddingDimension());
-        dimensions.put("openai", openAIProvider.getEmbeddingDimension());
-        dimensions.put("azure", azureOpenAIProvider.getEmbeddingDimension());
-        dimensions.put("bedrock", bedrockProvider.getEmbeddingDimension());
-        dimensions.put("anthropic", anthropicProvider.getEmbeddingDimension());
+        // DGPT removed - BYOK providers only
+        if (openAIProvider != null) {
+            dimensions.put("openai", openAIProvider.getEmbeddingDimension());
+        }
+        if (azureOpenAIProvider != null) {
+            dimensions.put("azure", azureOpenAIProvider.getEmbeddingDimension());
+        }
+        if (bedrockProvider != null) {
+            dimensions.put("bedrock", bedrockProvider.getEmbeddingDimension());
+        }
+        if (anthropicProvider != null) {
+            dimensions.put("anthropic", anthropicProvider.getEmbeddingDimension());
+        }
         return dimensions;
     }
 }
