@@ -2,7 +2,7 @@
 <div role="tabpanel" class="tab-pane active white-bk" >
     <div class="row margin-btn-rows">
         <div class="col-sm-4">
-            <button id='operationCodeSkillLevelRelationButton1' class="btn btn-default" [disabled]="screenIsViewOnly" (click)="openInspSkillLevelFindForm()" >
+            <button id='operationCodeSkillLevelRelationButton1' class="btn btn-default" [disabled]="createDisable()" (click)="openInspSkillLevelFindForm()" >
                 <span class="glyphicon glyphicon-plus"></span>
             </button>
             <button id='operationCodeSkillLevelRelationButton2' class="btn btn-default" [disabled]="deleteDisable()" (click)="deleteSkillLevel()">
@@ -13,11 +13,11 @@
     <div class="row margin-btn-rows">
         <div class="col-xs-12">
             <tip-grid #skillRelationGrid
-            [gridContainer]="operationCodeSkillLevelRelationListGridContainer"
-            [gridConfig]="operationCodeSkillLevelRelationListGridConfig"
-            [results]="operationCodeSkillRelationListData"
-            [stateGenericName]="operationCodeSkillLevelRelationListGenericName"
-            [gridHelper]="gridHelper"
+            [gridContainer]="operationCodeSkillLevelRelationListGridContainer()"
+            [gridConfig]="operationCodeSkillLevelRelationListGridConfig()"
+            [results]="operationCodeSkillRelationListData()"
+            [stateGenericName]="operationCodeSkillLevelRelationListGenericName()"
+            [gridHelper]="gridHelper()"
             [lang]="lang()"
             >
         </tip-grid>
@@ -38,7 +38,7 @@ deletestate="onGridConfigDeleteClick"
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
+                {{warningMessage()}}
             </div>
             <div class="modal-footer">
                 <button id='operationCodeSkillLevelRelationButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK}}"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>

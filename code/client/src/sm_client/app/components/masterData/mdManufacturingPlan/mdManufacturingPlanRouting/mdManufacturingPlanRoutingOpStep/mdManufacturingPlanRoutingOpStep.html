@@ -126,7 +126,9 @@
     </div>
 </div>
 <!--Operation find form-->
-<tip-operation-find-form [lang]="lang()" [lookupParams]="lookUpParams" *ngIf="operationFindFormComponent.componentLoaded" (onOkClicked)="operationCodeFindFormClickOK($event)"></tip-operation-find-form>
+@if (operationFindFormComponent.componentLoaded) {
+    <tip-operation-find-form [lang]="lang()" [lookupParams]="lookUpParams" (onOkClicked)="operationCodeFindFormClickOK($event)"></tip-operation-find-form>
+}
 
 <tip-work-center-find-form [lang]="lang()" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
 

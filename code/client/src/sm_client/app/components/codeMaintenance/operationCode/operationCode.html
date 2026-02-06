@@ -1,15 +1,17 @@
-<!-- --ignore-html-conversion --> 
-<div class="page-bar" *ngIf="queryState == '/app/operationcode/operationcodequery'">
-    <ul class="page-breadcrumb">
-        <li>
-            <a (click)="goToDashboard()">{{lang().HOME}}</a>
-            <i class="fa fa-circle"></i>
-        </li>
-        <li>
-            <a (click)="goToQuery()">{{lang().OPERATION_CODE}}</a>
-        </li>
-    </ul>
-</div>
+<!-- --ignore-html-conversion -->
+@if (queryState == '/app/operationcode/operationcodequery') {
+    <div class="page-bar">
+        <ul class="page-breadcrumb">
+            <li>
+                <a (click)="goToDashboard()">{{lang().HOME}}</a>
+                <i class="fa fa-circle"></i>
+            </li>
+            <li>
+                <a (click)="goToQuery()">{{lang().OPERATION_CODE}}</a>
+            </li>
+        </ul>
+    </div>
+}
 
 <div class="white-bk">
     <div class="row margin-btn-rows">
@@ -17,19 +19,22 @@
             <h4>{{ lang().OPERATION_CODE}}</h4>
         </div>
         <div class="col-md-5 col-sm-5">
-            <button id='operationCodeButton1' class="btn btn-md" *ngIf="isFromMfgPlan" [ngClass]="{'btn-default': displayDetail == false, 'btn-primary': displayDetail == true}" (click)="toggleHeader()">{{lang().HEADER}}</button>
+            @if (isFromMfgPlan) {
+                <button id='operationCodeButton1' class="btn btn-md" [ngClass]="{'btn-default': displayDetail() == false, 'btn-primary': displayDetail() == true}" (click)="toggleHeader()">{{lang().HEADER}}</button>
+            }
             <button id='operationCodeButton2' class="btn btn-md btn-primary" [disabled]="disableAddToPlan()" (click)="addPlanToOperationCode()" [hidden]="hideManufactureElements()">{{lang().ADD_TO_PLAN}}</button>
             <button id='operationCodeButton3' class="btn btn-md btn-primary" [disabled]="disabledCopyOperation()" (click)="openCopyOperationModal()">{{lang().COPY_OPERATION}}</button>
-            <button id='operationCodeButton4' class="btn btn-md btn-primary" 
-                (click)="reactiveOperationCode()" 
-                *ngIf="domain.currentSelectedOperationRecord && domain.currentSelectedOperationRecord.rstatus == 'I'"
-                [disabled]="domain.accessType != 'E' 
-                || !domain.currentSelectedOperationRecord 
-                || domain.currentSelectedOperationRecord.rstatus != 'I' 
-                || viewOnlyCheckForMfgPlan()
-                || !domain.isRecordEditableBasedOnOpMethod()">
-                {{lang().REACTIVATE}}
-            </button>
+            @if (domain.currentSelectedOperationRecord && domain.currentSelectedOperationRecord.rstatus == 'I') {
+                <button id='operationCodeButton4' class="btn btn-md btn-primary"
+                    (click)="reactiveOperationCode()"
+                    [disabled]="domain.accessType != 'E'
+                    || !domain.currentSelectedOperationRecord
+                    || domain.currentSelectedOperationRecord.rstatus != 'I'
+                    || viewOnlyCheckForMfgPlan()
+                    || !domain.isRecordEditableBasedOnOpMethod()">
+                    {{lang().REACTIVATE}}
+                </button>
+            }
         </div>
         <div class="col-md-4 col-sm-4">
             <button id='lockRecordBtn' 
@@ -49,8 +54,8 @@
             <button id='operationCodeButton7' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button id='operationCodeButton8' class="btn" title="Forward" [disabled]="!allowNext()" (click)="nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button id='operationCodeButton9' class="btn" title="End" [disabled]="!allowNext()"  (click)="lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button id='operationCodeButton10' class="btn" title="New" [disabled]="domain.accessType != 'E' || domain.createNewDisable || viewOnlyCheckForMfgPlan()" [hidden]="domain.currentSelectedOperationRecord && domain.currentSelectedOperationRecord.rstatus == 'I'" (click)="createNewOperationCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button id='operationCodeButton11' class="btn" title="Delete" [disabled]="domain.deleteDisable || domain.accessType != 'E' || (domain.currentSelectedOperationRecord && domain.currentSelectedOperationRecord.businessUnit != userData.businessUnit) || viewOnlyCheckForMfgPlan() || (domain.currentSelectedOperationRecord && domain.currentSelectedOperationRecord.planNumber) || (domain.lockedSn != 0 || domain.lockedByOther)" [hidden]="domain.currentSelectedOperationRecord && domain.currentSelectedOperationRecord.rstatus == 'I'" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button id='operationCodeButton10' class="btn" title="New" [disabled]="domain.accessType != 'E' || domain.createNewDisable() || viewOnlyCheckForMfgPlan()" [hidden]="domain.currentSelectedOperationRecord && domain.currentSelectedOperationRecord.rstatus == 'I'" (click)="createNewOperationCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button id='operationCodeButton11' class="btn" title="Delete" [disabled]="domain.deleteDisable() || domain.accessType != 'E' || (domain.currentSelectedOperationRecord && domain.currentSelectedOperationRecord.businessUnit != userData.businessUnit) || viewOnlyCheckForMfgPlan() || (domain.currentSelectedOperationRecord && domain.currentSelectedOperationRecord.planNumber) || (domain.lockedSn != 0 || domain.lockedByOther)" [hidden]="domain.currentSelectedOperationRecord && domain.currentSelectedOperationRecord.rstatus == 'I'" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button id='operationCodeButton12' class="btn" title="Save" [disabled]="domain.saveDataDisable()" [hidden]="domain.currentSelectedOperationRecord && domain.currentSelectedOperationRecord.rstatus == 'I'" (click)="saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button id='operationCodeButton13' class="btn" title="Cancel" [disabled]="domain.saveDataDisable()" [hidden]="domain.currentSelectedOperationRecord && domain.currentSelectedOperationRecord.rstatus == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>  
             <button id='operationCodeButton14' class="btn" attr.title="{{lang().AUDIT_HISTORY}}" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" [disabled]="disableAuditTrail()" (click)="openAuditTrailModal()">
@@ -58,15 +63,16 @@
             </button>                     
         </div>
     </div>
-    <div *ngIf="displayDetail">
-        <div class="row margin-btn-rows">
+    @if (displayDetail()) {
+        <div>
+            <div class="row margin-btn-rows">
             <div class="col-md-4 col-sm-2">
                 <div class="row">
                     <div class="col-md-3">
                         <label>{{ lang().OPERATION_CODE}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input id='operationCode1' type="text" [value]="domain.currentSelectedOperationRecord.operationCode ? domain.currentSelectedOperationRecord.operationCode : ''"
+                        <input id='operationCode1' type="text" [value]="domain.currentSelectedOperationRecord?.operationCode || ''"
                             class="form-control" readonly name="none" autocomplete="off"
                             (focus)="helpModalListener(lang().OPERATION_CODE, 'Operation_Code', 'ea15635a64acb21e048a6965185e794c4f24d1862685ca24ad08da961dd8c5fe:0')" >
                     </div>
@@ -78,7 +84,7 @@
                         <label>{{ lang().DESCRIPTION}}</label>
                     </div>
                     <div class="col-md-7">
-                        <input id='operationCode2' type="text" [value]="domain.currentSelectedOperationRecord.operationDesc ? domain.currentSelectedOperationRecord.operationDesc : ''"
+                        <input id='operationCode2' type="text" [value]="domain.currentSelectedOperationRecord?.operationDesc || ''"
                             class="form-control" readonly name="none" autocomplete="off"
                             (focus)="helpModalListener(lang().DESCRIPTION, 'Description', 'ea15635a64acb21e048a6965185e794c4f24d1862685ca24ad08da961dd8c5fe:1')" >
                     </div>
@@ -91,7 +97,7 @@
                 <div class="row">
                     <div class="col-md-7">
                         <button id='operationCodeButton15' class="btn btn-md btn-primary"
-                            [disabled]="(!userData.menuAccessMap.SNfrmSnSpecInstruct218 || !userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == 'N' || domain.currentSelectedOperationRecord.rstatus == 'I')"
+                            [disabled]="(!userData.menuAccessMap.SNfrmSnSpecInstruct218 || !userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == 'N' || domain.currentSelectedOperationRecord?.rstatus == 'I')"
                             (click)="openSpecificInstructions()">{{lang().SPECIFIC_INSTRUCTIONS}}</button>
                     </div>
                 </div>
@@ -104,7 +110,7 @@
                             <label>{{ lang().APPROVAL_STATUS}}</label>
                         </div>
                         <div class="col-md-4">
-                            <input id='operationCode3' type="text" [value]="domain.currentSelectedOperationRecord.planApprovalStatus ? domain.currentSelectedOperationRecord.planApprovalStatus : ''"
+                            <input id='operationCode3' type="text" [value]="domain.currentSelectedOperationRecord?.planApprovalStatus || ''"
                                 class="form-control" readonly>
                         </div>
                     </div>
@@ -115,7 +121,7 @@
                             <label>{{ lang().PLAN_NUMBER}}</label>
                         </div>
                         <div class="col-md-7">
-                            <input id='operationCode4' type="text" [value]="domain.currentSelectedOperationRecord.planNumber ? domain.currentSelectedOperationRecord.planNumber : ''"
+                            <input id='operationCode4' type="text" [value]="domain.currentSelectedOperationRecord?.planNumber || ''"
                                 class="form-control" readonly>
                         </div>
                     </div>
@@ -126,7 +132,7 @@
                                 <label>{{ lang().APPROVAL_TYPE}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input id='operationCode5' type="text" [value]="domain.currentSelectedOperationRecord.planningApprovalType ? domain.currentSelectedOperationRecord.planningApprovalType : ''"
+                                <input id='operationCode5' type="text" [value]="domain.currentSelectedOperationRecord?.planningApprovalType || ''"
                                     class="form-control" readonly>
                             </div>
                     </div>
@@ -156,7 +162,8 @@
                     </div>
                 </div>
             </div>
-    </div>
+        </div>
+    }
 </div>
 
 <div class="Header-drawable-wrapper">
@@ -211,7 +218,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
-                {{warningMessage}}
+                {{warningMessage()}}
             </div>
             <div class="modal-footer">
                 <button id='operationCodeButton16' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().NO}}</button>
@@ -226,7 +233,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" >
-                {{warningMessage}}
+                {{warningMessage()}}
             </div>
             <div class="modal-footer">
                 <button id='operationCodeButton18' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK}}" (click)="warningModalClickOk()"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>
@@ -243,33 +250,35 @@
                 <h5 class="modal-title">{{lang().COPY_OPERATION_CODE}}</h5>
             </div>
             <div class="modal-body">
-                <div class="margin-btn-rows">
-                    <label>{{ lang().COPY_FROM }}</label>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-offset-1 col-sm-3">
-                        <label>{{ lang().OLD_OPERATION }}</label>
+                @if (domain.currentSelectedOperationRecord && domain.currentSelectedOperationRecord.operationCode) {
+                    <div class="margin-btn-rows">
+                        <label>{{ lang().COPY_FROM }}</label>
                     </div>
-                    <div class="col-sm-7">
-                        <input id='operationCode6' type="text" class="form-control" readonly [(ngModel)]="domain.currentSelectedOperationRecord.operationCode" name="none" autocomplete="off">
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-offset-1 col-sm-3">
+                            <label>{{ lang().OLD_OPERATION }}</label>
+                        </div>
+                        <div class="col-sm-7">
+                            <input id='operationCode6' type="text" class="form-control" readonly [(ngModel)]="domain.currentSelectedOperationRecord.operationCode" name="none" autocomplete="off">
+                        </div>
                     </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-offset-1 col-sm-3">
-                        <label>{{ lang().OLD_DESCRIPTION }}</label>
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-offset-1 col-sm-3">
+                            <label>{{ lang().OLD_DESCRIPTION }}</label>
+                        </div>
+                        <div class="col-sm-7">
+                            <input id='operationCode7' type="text" class="form-control" readonly [(ngModel)]="domain.currentSelectedOperationRecord.operationDesc" name="none" autocomplete="off">
+                        </div>
                     </div>
-                    <div class="col-sm-7">
-                        <input id='operationCode7' type="text" class="form-control" readonly [(ngModel)]="domain.currentSelectedOperationRecord.operationDesc" name="none" autocomplete="off">
+                    <div class="row margin-btn-rows">
+                        <div class="col-md-offset-1 col-sm-3">
+                            <label>{{ lang().OLD_PLAN_NUMBER }}</label>
+                        </div>
+                        <div class="col-sm-7">
+                            <input id='operationCode8' type="text" validate-number class="form-control" readonly [(ngModel)]="domain.currentSelectedOperationRecord.planNumber" name="none">
+                        </div>
                     </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-offset-1 col-sm-3">
-                        <label>{{ lang().OLD_PLAN_NUMBER }}</label>
-                    </div>
-                    <div class="col-sm-7">
-                        <input id='operationCode8' type="text" validate-number class="form-control" readonly [(ngModel)]="domain.currentSelectedOperationRecord.planNumber" name="none">
-                    </div>
-                </div>
+                }
                 <div class="margin-btn-rows">
                     <label>{{ lang().COPY_TO }}</label>
                 </div>

@@ -44,7 +44,9 @@
                         (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:0')" >
                         <!-- [disabled]="domain.isScreenReadOnly() || !domain.newRecord()" -->
                         <datalist id="partNumberMRUList">
-                            <option *ngFor="let partNumberMRUData of partNumberMRUValues" [value]="partNumberMRUData">{{partNumberMRUData}}</option>
+                            @for (partNumberMRUData of partNumberMRUValues; track partNumberMRUData) {
+                                <option [value]="partNumberMRUData">{{partNumberMRUData}}</option>
+                            }
                         </datalist>
                         <span style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" (click)="insertPartNumber()" [hidden]="domain.isScreenReadOnly() || !domain.newRecord()">
                             <i class="fa fa-ellipsis-v"></i>
@@ -73,7 +75,9 @@
                         <select id='mdManufacturingPlanFormViewDropdown1' [(ngModel)]="domain.currentSelectedRecord.planningType" class="form-control input-sm"
                         [disabled]="domain.isScreenReadOnly() || domain.currentSelectedRecord.planApprovalStatus != 'NEW'" (change)="recordChanged()"
                         (focus)="helpModalListener(lang().PLANNING_TYPE, 'PLANNING_TYPE', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:3')" >
-                            <option *ngFor="let planningType of domain.planningTypeList" [value]="planningType">{{planningType}}</option>
+                            @for (planningType of domain.planningTypeList; track planningType) {
+                                <option [value]="planningType">{{planningType}}</option>
+                            }
                         </select>
                     </div>
                     <div class="col-md-4">
@@ -83,7 +87,9 @@
                         [disabled]="domain.isScreenReadOnly() || (domain.sfeSetup.alwEditApprType == 'F') || domain.currentSelectedRecord.planApprovalStatus != 'NEW'"
                          (change)="recordChanged()"
                         (focus)="helpModalListener(lang().PLANNING_APPROVAL_TYPE, 'PLANNING_APPROVAL_TYPE', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:4')" >
-                        <option *ngFor="let planningApprovalType of domain.planningApprovalTypeList" [value]="planningApprovalType">{{planningApprovalType}}</option>
+                            @for (planningApprovalType of domain.planningApprovalTypeList; track planningApprovalType) {
+                                <option [value]="planningApprovalType">{{planningApprovalType}}</option>
+                            }
                         </select>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
@@ -294,7 +300,9 @@
                 <label class="wrap-lablel" attr.title="{{lang().PLANNING_APPROVAL_TYPE}}">{{lang().PLANNING_APPROVAL_TYPE}}</label>
                 <select id='mdManufacturingPlanFormViewDropdown3' [(ngModel)]="selectedPlanningApprovalType" class="form-control input-sm"
                 (focus)="helpModalListener(lang().PLANNING_APPROVAL_TYPE, 'PLANNING_APPROVAL_TYPE', '19eb34ff893084754901062f286c02ed4358b43fb6aeef6660bb2b7002f9b809:18')">
-                <option *ngFor="let planningApprovalType of domain.planningApprovalTypeList" [value]="planningApprovalType">{{planningApprovalType}}</option>
+                    @for (planningApprovalType of domain.planningApprovalTypeList; track planningApprovalType) {
+                        <option [value]="planningApprovalType">{{planningApprovalType}}</option>
+                    }
                 </select>
             </div>
             <div class="modal-footer">
@@ -307,8 +315,9 @@
     </div>
 </div>
 
-<tip-info-drill-down [lang]="lang()" *ngIf="infoDrillDownComponent.componentLoaded"></tip-info-drill-down>
-
+@if (infoDrillDownComponent.componentLoaded) {
+    <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+}
 
 <div align="left" #checkBoxTemplate>
 </div>
