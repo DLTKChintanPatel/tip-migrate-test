@@ -32,13 +32,13 @@
     </div>
     <div class="row">
         <div class="col-xs-12">
-            <tip-grid #apqTypeRelTaskPlanTemplateGrid 
-                [gridContainer]="gridContainer" 
+            <tip-grid #apqTypeRelTaskPlanTemplateGrid
+                [gridContainer]="gridContainer"
                 [gridConfig]="gridConfig"
-                [results]="gridData" 
-                [stateGenericName]="gridContainerGenericName" 
+                [results]="gridData"
+                [stateGenericName]="gridContainerGenericName"
                 [gridHelper]="gridHelper"
-                [lang]="lang()" 
+                [lang]="lang()"
                 [templates]="[
                 {   templateName: 'templateNameViewTemplate', template: templateNameViewTemplate},
                     {templateName: 'templateNameEditTemplate', template: templateNameEditTemplate},
@@ -55,8 +55,10 @@
 <ng-template #templateNameViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
-            (click)="openTaskPlanTemplateFindForm(options.rowIndex)"></i>
+        @if (showFindFormEllipsis(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+                (click)="openTaskPlanTemplateFindForm(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
@@ -65,7 +67,9 @@
         <dx-text-box [value]="selectedRelation.templateName" [maxLength]="8"
             [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="onTemplateNameValueChanged($event)">
         </dx-text-box>
-        <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
-            (click)="openTaskPlanTemplateFindForm(options.rowIndex)"></i>
+        @if (showFindFormEllipsis(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+                (click)="openTaskPlanTemplateFindForm(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>

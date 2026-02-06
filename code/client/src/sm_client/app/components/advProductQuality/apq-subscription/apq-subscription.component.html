@@ -9,6 +9,8 @@
 >
     <div headerFields class="form-inline">
         <label>{{lang().APQSN}}</label>
-        <input id='apq-subscription.component1' type="text" *ngIf="parentInfo" class="input-sm form-control" [ngModel]="parentInfo.apqsn" readonly autocomplete="off"/>
+        @if (parentInfo) {
+            <input id='apq-subscription.component1' type="text" class="input-sm form-control" [ngModel]="parentInfo.apqsn" readonly autocomplete="off"/>
+        }
     </div>
 </tip-process-subscription>

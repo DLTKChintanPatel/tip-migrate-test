@@ -18,7 +18,9 @@
         <div class="col-md-1" style="height: 600px">
             <label class="wrap-lablel" attr.title="{{lang().APQ_TYPE}}">{{lang().APQ_TYPE}}</label>
             <select id='apqTrackingReportDropdown1' [(ngModel)]="record.apqType" style="height:inherit" multiple class="form-control">
-                <option *ngFor="let x of apqTypes" [value]="x">{{x}}</option>
+                @for (x of apqTypes; track x) {
+                    <option [value]="x">{{x}}</option>
+                }
             </select>
         </div>
 
@@ -137,7 +139,9 @@
                                 <label class="wrap-lablel"
                                        attr.title="{{lang().SITE_CODE}}">{{lang().SITE_CODE}}</label>
                                 <select id='apqTrackingReportDropdown2' [(ngModel)]="record.siteCode" class="form-control" (focus)="helpModalListener(lang().SITE_CODE, 'Site_Code')">
-                                    <option *ngFor="let x of siteCodeList" value="{{x}}">{{x}}</option>
+                                    @for (x of siteCodeList; track x) {
+                                        <option value="{{x}}">{{x}}</option>
+                                    }
                                 </select>
                             </div>
                         </div>
@@ -285,7 +289,9 @@
                                 <label class="wrap-lablel"
                                        attr.title="{{lang().RISK_ASSESSMENT_LEVEL}}">{{lang().RISK_ASSESSMENT_LEVEL}}</label>
                                 <select id='apqTrackingReportDropdown3' [(ngModel)]="record.riskAssessmentLevel" class="form-control" (focus)="helpModalListener(lang().RISK_ASSESSMENT_LEVEL, 'Risk_Assessment_Level')" >
-                                    <option *ngFor="let x of riskAssessmentLevelList" value="{{x}}">{{x}}</option>
+                                    @for (x of riskAssessmentLevelList; track x) {
+                                        <option value="{{x}}">{{x}}</option>
+                                    }
                                 </select>
                             </div>
                         </div>
@@ -378,7 +384,9 @@
                                         <div class="col-md-12">
                                             <select id='apqTrackingReportDropdown4' [(ngModel)]="record.apqStatus" style="height:200px" multiple
                                                     class="form-control">
-                                                <option *ngFor="let obj of apqStatuses" value="{{obj.value}}">{{obj.text}}</option>
+                                                @for (obj of apqStatuses; track obj.value) {
+                                                    <option value="{{obj.value}}">{{obj.text}}</option>
+                                                }
                                             </select>
                                         </div>
                                     </div>
@@ -399,52 +407,76 @@
 </div>
 
 <!-- Find Form -->
-<tip-part-number-find-form
-        [lang]="lang()" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)">
-</tip-part-number-find-form>
+@if (partNumberFindForm.componentLoaded) {
+    <tip-part-number-find-form
+        [lang]="lang()" (onOkClicked)="partNumberFindFormGridClickOK($event)">
+    </tip-part-number-find-form>
+}
 
-<tip-commodity-find-form
-        [lang]="lang()" *ngIf="commodityFindForm.componentLoaded" (onOkClicked)="commodityFindFormGridClickOK($event)">
-</tip-commodity-find-form>
+@if (commodityFindForm.componentLoaded) {
+    <tip-commodity-find-form
+        [lang]="lang()" (onOkClicked)="commodityFindFormGridClickOK($event)">
+    </tip-commodity-find-form>
+}
 
-<tip-po-number-find-form
-        [lang]="lang()" *ngIf="poNumberFindForm.componentLoaded" (onOkClicked)="poNumberFindFormGridClickOK($event)">
-</tip-po-number-find-form>
+@if (poNumberFindForm.componentLoaded) {
+    <tip-po-number-find-form
+        [lang]="lang()" (onOkClicked)="poNumberFindFormGridClickOK($event)">
+    </tip-po-number-find-form>
+}
 
-<tip-supplier-find-form
-        [lang]="lang()" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)">
-</tip-supplier-find-form>
+@if (supplierFindForm.componentLoaded) {
+    <tip-supplier-find-form
+        [lang]="lang()" (onOkClicked)="supplierFindFormGridClickOK($event)">
+    </tip-supplier-find-form>
+}
 
-<tip-customer-find-form
-        [lang]="lang()" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)">
-</tip-customer-find-form>
+@if (customerFindForm.componentLoaded) {
+    <tip-customer-find-form
+        [lang]="lang()" (onOkClicked)="customerFindFormGridClickOK($event)">
+    </tip-customer-find-form>
+}
 
-<tip-contract-find-form
-        [lang]="lang()" *ngIf="contractFindForm.componentLoaded" (onOkClicked)="contractFindFormGridClickOK($event)">
-</tip-contract-find-form>
+@if (contractFindForm.componentLoaded) {
+    <tip-contract-find-form
+        [lang]="lang()" (onOkClicked)="contractFindFormGridClickOK($event)">
+    </tip-contract-find-form>
+}
 
-<tip-project-find-form
-        [lang]="lang()" *ngIf="projectFindForm.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)">
-</tip-project-find-form>
+@if (projectFindForm.componentLoaded) {
+    <tip-project-find-form
+        [lang]="lang()" (onOkClicked)="projectFindFormGridClickOK($event)">
+    </tip-project-find-form>
+}
 
-<tip-program-find-form
-        [lang]="lang()" *ngIf="programFindForm.componentLoaded" (onOkClicked)="programFindFormGridClickOK($event)">
-</tip-program-find-form>
+@if (programFindForm.componentLoaded) {
+    <tip-program-find-form
+        [lang]="lang()" (onOkClicked)="programFindFormGridClickOK($event)">
+    </tip-program-find-form>
+}
 
-<tip-model-number-find-form
-        [lang]="lang()" *ngIf="modelNumberFindForm.componentLoaded" (onOkClicked)="modelNumberFindFormGridClickOK($event)">
-</tip-model-number-find-form>
+@if (modelNumberFindForm.componentLoaded) {
+    <tip-model-number-find-form
+        [lang]="lang()" (onOkClicked)="modelNumberFindFormGridClickOK($event)">
+    </tip-model-number-find-form>
+}
 
-<tip-part-criticality-find-form
-        [lang]="lang()" *ngIf="partCriticalityFindForm.componentLoaded" (onOkClicked)="partCriticalityFindFormGridClickOK($event)">
-</tip-part-criticality-find-form>
+@if (partCriticalityFindForm.componentLoaded) {
+    <tip-part-criticality-find-form
+        [lang]="lang()" (onOkClicked)="partCriticalityFindFormGridClickOK($event)">
+    </tip-part-criticality-find-form>
+}
 
-<tip-product-group-find-form
-        [lang]="lang()" *ngIf="productGroupFindForm.componentLoaded" (onOkClicked)="productGroupFindFormGridClickOK($event)">
-</tip-product-group-find-form>
+@if (productGroupFindForm.componentLoaded) {
+    <tip-product-group-find-form
+        [lang]="lang()" (onOkClicked)="productGroupFindFormGridClickOK($event)">
+    </tip-product-group-find-form>
+}
 
-<tip-login-id-find-form [lang]="lang()" *ngIf="loginIdFindForm.componentLoaded" [parentScope]="this"
-                        (onOkClicked)="loginIdFindFormGridClickOK($event)">
-</tip-login-id-find-form>
+@if (loginIdFindForm.componentLoaded) {
+    <tip-login-id-find-form [lang]="lang()" [parentScope]="this"
+        (onOkClicked)="loginIdFindFormGridClickOK($event)">
+    </tip-login-id-find-form>
+}
 
-<tip-download-file [lang]="lang()"></tip-download-file>
+<tip-download-file [vari]="vari"></tip-download-file>

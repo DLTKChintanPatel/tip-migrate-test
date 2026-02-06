@@ -62,7 +62,7 @@
                         ></dx-html-editor>
                         <tip-attachment-bar
                             #taskDescriptionAttachmentComponent
-                            [lang]="lang()"
+                            [vari]="vari"
                             [(settings)]="taskDescriptionAttachSettings"
                             (saveAttachmentGrp)="saveTaskDescriptionAttachments($event)"
                         ></tip-attachment-bar>
@@ -76,14 +76,14 @@
                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px"
                                 class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                         </span>
-                        
+
                         <dx-html-editor id='apqTaskPlanHTMLEditor2' #taskResultComponent
                             [(value)]="zoomResultDataSource.taskResultsText"
                             [readOnly]="isSelectedTaskViewOnly()"
                         ></dx-html-editor>
                         <tip-attachment-bar
                             #taskResultAttachmentComponent
-                            [lang]="lang()"
+                            [vari]="vari"
                             [(settings)]="taskResultsAttachSettings"
                             (saveAttachmentGrp)="saveTaskResultsAttachments($event)"
                         ></tip-attachment-bar>
@@ -131,15 +131,20 @@
 <ng-template #approvedByViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.approvedBy}}
-        <i *ngIf="options.data.approvedBy" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownAssignedTo(options.data.assignTo)"></i>
+        @if (options.data.approvedBy) {
+            <i class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownAssignedTo(options.data.assignTo)"></i>
+        }
     </div>
 </ng-template>
 <ng-template #assignToViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.assignTo}}
-        <i *ngIf="options.data.assignTo" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownAssignedTo(options.value)"></i>
-        <i *ngIf="isTaskEditable(options.data)" 
-            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
+        @if (options.data.assignTo) {
+            <i class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownAssignedTo(options.value)"></i>
+        }
+        @if (isTaskEditable(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
@@ -147,16 +152,18 @@
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.value" [maxLength]="8" (onValueChanged)="onKeyPressInput(options, $event)">
         </dx-text-box>
-        <i *ngIf="isTaskEditable(options.data)"
-            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
+        @if (isTaskEditable(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
 <ng-template #taskCodeViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.taskCode}}
-        <i *ngIf="isTaskEditable(options.data)" 
-            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openDmTaskCodeFindForm(options.rowIndex)"></i>
+        @if (isTaskEditable(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openDmTaskCodeFindForm(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
@@ -164,8 +171,9 @@
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.value" [maxLength]="10"  [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="validateAndSetTaskCode($event, options)">
         </dx-text-box>
-        <i *ngIf="isTaskEditable(options.data)"
-            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openDmTaskCodeFindForm(options.rowIndex)"></i>
+        @if (isTaskEditable(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openDmTaskCodeFindForm(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 <ng-template #taskSequenceEditTemplate let-options="options" class="cell-findform-editbox">
@@ -178,8 +186,9 @@
 <ng-template #riskLevelViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.riskAssessmentLevel}}
-        <i *ngIf="isTaskEditable(options.data)" 
-            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openRiskAssessmentModal(options.rowIndex)"></i>
+        @if (isTaskEditable(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openRiskAssessmentModal(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
@@ -187,8 +196,9 @@
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.value" (onValueChanged)="options.setValue($event.value)">
         </dx-text-box>
-        <i *ngIf="isTaskEditable(options.data)"
-            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openRiskAssessmentModal(options.rowIndex)"></i>
+        @if (isTaskEditable(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openRiskAssessmentModal(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 <!-- Insert Task Modal -->
@@ -218,7 +228,7 @@
                                     [disabled]="true"
                                 ></dx-html-editor>
                                 <tip-attachment-bar
-                                    [lang]="lang()"
+                                    [vari]="vari"
                                     [(settings)]="apqTaskCodeAttachSettings"
                                 ></tip-attachment-bar>
                             </div>
@@ -269,7 +279,7 @@
                                     style="overflow:auto;height:100px" id="apqTaskTemplateText" readonly
                                     [innerHtml]="apqTaskTemplateText" rows="4" cols="55"></div>v
                                 <tip-attachment-bar
-                                    [lang]="lang()"
+                                    [vari]="vari"
                                     [(settings)]="apqTaskTemplateAttachSettings"
                                 ></tip-attachment-bar>
                             </div>
@@ -320,7 +330,9 @@
                 <div class="row">
                     <div class="col-md-6">
                         <select id='apqTaskPlanDropdown1' class="form-control" [(ngModel)]="riskAssessmentLevel" (ngModelChange)="setRiskModalModified()" [disabled]="calculateRiskNumber() === 0">
-                            <option *ngFor="let x of domain.riskAssessmentLevelList" [value]="x">{{x}}</option>
+                            @for (x of domain.riskAssessmentLevelList; track x) {
+                                <option [value]="x">{{x}}</option>
+                            }
                         </select>
                     </div>
                 </div>
@@ -350,13 +362,17 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6">
-                        <select id='apqTaskPlanDropdown2' class="form-control" [(ngModel)]="occurrence" (ngModelChange)="setRiskModalModified()"> 
-                            <option *ngFor="let x of [1, 2, 3, 4, 5]" [value]="x">{{x}}</option>
+                        <select id='apqTaskPlanDropdown2' class="form-control" [(ngModel)]="occurrence" (ngModelChange)="setRiskModalModified()">
+                            @for (x of [1, 2, 3, 4, 5]; track x) {
+                                <option [value]="x">{{x}}</option>
+                            }
                         </select>
                     </div>
                     <div class="col-md-6">
-                        <select id='apqTaskPlanDropdown3' class="form-control" [(ngModel)]="effectiveness" (ngModelChange)="setRiskModalModified()"> 
-                            <option *ngFor="let x of [1, 2, 3, 4, 5]" [value]="x">{{x}}</option>
+                        <select id='apqTaskPlanDropdown3' class="form-control" [(ngModel)]="effectiveness" (ngModelChange)="setRiskModalModified()">
+                            @for (x of [1, 2, 3, 4, 5]; track x) {
+                                <option [value]="x">{{x}}</option>
+                            }
                         </select>
                     </div>
                 </div>
@@ -371,7 +387,9 @@
                 <div class="row">
                     <div class="col-md-6">
                         <select id='apqTaskPlanDropdown4' class="form-control" [(ngModel)]="organization" (ngModelChange)="setRiskModalModified()">
-                            <option *ngFor="let x of [1, 2, 3, 4, 5]" [value]="x">{{x}}</option>
+                            @for (x of [1, 2, 3, 4, 5]; track x) {
+                                <option [value]="x">{{x}}</option>
+                            }
                         </select>
                     </div>
                     <div class="col-md-6">
@@ -395,10 +413,13 @@
 </div>
 
 <tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
-<tip-info-drill-down [lang]="lang()" *ngIf="infoDrillDownComponent.componentLoaded"></tip-info-drill-down>
-<tip-reassignee-find-form [lang]="lang()" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="thisContext" ></tip-reassignee-find-form>
+@if (infoDrillDownComponent.componentLoaded) {
+    <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+}
+@if (reassignFindForm.componentLoaded) {
+    <tip-reassignee-find-form [lang]="lang()" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="thisContext" ></tip-reassignee-find-form>
+}
 <tip-dm-task-code-find-form [lang]="lang()"></tip-dm-task-code-find-form>
-<tip-task-plan-common *ngIf="taskPlanCommonComponent.componentLoaded" 
-    [lang]="lang()"
-    (onReasonDateExtendedModalClosed)="updateDateExtendedReasonFunc($event)">
-</tip-task-plan-common>
+@if (taskPlanCommonComponent.componentLoaded) {
+    <tip-task-plan-common (onReasonDateExtendedModalClosed)="updateDateExtendedReasonFunc($event)"></tip-task-plan-common>
+}

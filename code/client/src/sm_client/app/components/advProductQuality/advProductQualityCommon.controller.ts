@@ -1,5 +1,6 @@
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import lodash from "lodash";
+import { Router } from '@angular/router';
+import lodash from "lodash";
 import $log from 'hlog'
 import { AngularDataService } from "../../common/dataservice/angularDataService.service";
 import { NotificationService } from "../../common/notification/notification.service";
@@ -40,6 +41,9 @@ type ApqValidationError = {
 }
 
 export class AdvProductQualityCommonController extends BaseComponentController {
+    // Override lang from base class to avoid linkedSignal injection context issues in all APQ components
+    override readonly lang = signal<any>({});
+
     focusId: string;
     isFromUIConfig: boolean;
     lookUpUIElementById: Map<string|number, TipQaUiElement>;
@@ -57,6 +61,12 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     refreshDataSource = signal<boolean>(false);
     constructor(public name: string, public angularDataService: AngularDataService, public navigationService: NavigationService, public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public advProductQualityService: AdvProductQualityService, router: Router) {
         super(name, angularDataService, navigationService, domain, tipSharedService, router);
+
+        // Initialize lang signal with language data
+        const langObj = this.angularDataService?.languageObject();
+        if (langObj && langObj[0]) {
+            this.lang.set(langObj[0]);
+        }
 
         this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.APQfrmApqProcess1075.accessType') == 'E';
     }

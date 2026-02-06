@@ -3,40 +3,49 @@
     <div id="APQClosureParentId" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button id='apqClosureButton1' class="btn btn-sm btn-primary" type="button" name="button" 
+                <button id='apqClosureButton1' class="btn btn-sm btn-primary" type="button" name="button"
                         [hidden]="!isFromUIConfig || !userData.isWebAdmin || !apqTypeDomain || apqTypeDomain.isScreenReadOnly"
                         (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}
                 </button>
             </div>
         </div>
 
-        <tip-admin-ui-drawer 
-            connectWith="#APQClosureParentId .tipitem"
-            [elementsArray]="adminDrawerView"
-            [isVisible]="true"
-            [lang]="lang()"
-            *ngIf="isFromUIConfig && userData.isWebAdmin"
-            [sortableOptions]="sortableOptionsAdminDrawer">
-        </tip-admin-ui-drawer>
+        @if (isFromUIConfig && userData.isWebAdmin) {
+            <tip-admin-ui-drawer
+                connectWith="#APQClosureParentId .tipitem"
+                [elementsArray]="adminDrawerView"
+                [isVisible]="true"
+                [lang]="lang()"
+                [sortableOptions]="sortableOptionsAdminDrawer">
+            </tip-admin-ui-drawer>
+        }
         <div>
-            <tip-ui-sortable
-                connectWith="#APQClosureParentId .tipitem" 
-                className="row tipitem margin-betn-divs"
-                [(list)]="generalView"
-                [options]="sortableOptionsGeneralView"
-                *ngIf="isFromUIConfig || (generalView && generalView.length > 0)">
-                <div *ngFor="let element of generalView"
-                    class="tip-ui-sortable-item {{element.width}}"
-                    [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}" >
-                    <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
-                </div>
-                <div style="clear: both;"></div>
-            </tip-ui-sortable>
+            @if (isFromUIConfig || (generalView && generalView.length > 0)) {
+                <tip-ui-sortable
+                    connectWith="#APQClosureParentId .tipitem"
+                    className="row tipitem margin-betn-divs"
+                    [(list)]="generalView"
+                    [options]="sortableOptionsGeneralView">
+                    @for (element of generalView; track element) {
+                        <div class="tip-ui-sortable-item {{element.width}}"
+                            [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}" >
+                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                        </div>
+                    }
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            }
         </div>
-        <tip-validation-type-info [lang]="lang()" *ngIf="isFromUIConfig && userData.isWebAdmin"></tip-validation-type-info>
+        @if (isFromUIConfig && userData.isWebAdmin) {
+            <tip-validation-type-info [vari]="vari"></tip-validation-type-info>
+        }
     </div>
 </div>
 
 <tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
-<tip-data-segment-find-form [lang]="lang()" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
-<tip-info-drill-down [lang]="lang()" *ngIf="infoDrillDownComponent.componentLoaded"></tip-info-drill-down>
+@if (dataSegmentFindForm.componentLoaded) {
+    <tip-data-segment-find-form [lang]="lang()" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+}
+@if (infoDrillDownComponent.componentLoaded) {
+    <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+}

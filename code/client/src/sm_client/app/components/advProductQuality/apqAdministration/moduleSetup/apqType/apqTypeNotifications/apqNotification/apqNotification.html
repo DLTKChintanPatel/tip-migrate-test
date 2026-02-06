@@ -9,18 +9,19 @@
                 <div class="col-md-6 col-sm-6">
                     <input id="notifiTempltReassigned" type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.notifiTempltReassigned"
                         (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" (blur)="validateNotificationTemplate('notifiTempltReassigned')" (focus)="helpModalListener(lang().NOTIFICATION_TEMPLATE, 'Notification_Template')" />
-                    <span (click)="openNotificationTemplateFindForm()"
-                        *ngIf="!domain.isScreenReadOnly"
-                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    @if (!domain.isScreenReadOnly) {
+                        <span (click)="openNotificationTemplateFindForm()"
+                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    }
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-12 col-sm-12">
-                    <input id='apqNotification1' type="checkbox" [disabled]="domain.isScreenReadOnly" 
-                    tipTrueFalseValue trueValue="T" falseValue="F" 
-                    (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useEmailForApq" 
-                    (focus)="helpModalListener(lang().SEND_EMAIL_WITH_REASSIGNMENTS, 'Send_Email_With_Reassignments')" />        
+                    <input id='apqNotification1' type="checkbox" [disabled]="domain.isScreenReadOnly"
+                    tipTrueFalseValue trueValue="T" falseValue="F"
+                    (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.useEmailForApq"
+                    (focus)="helpModalListener(lang().SEND_EMAIL_WITH_REASSIGNMENTS, 'Send_Email_With_Reassignments')" />
                     <label attr.title="{{lang().SEND_EMAILS_WITH_CA_REASSIGNMENTS}}">
                         {{lang().SEND_EMAILS_WITH_APQ_REASSIGNMENTS}}
                     </label>

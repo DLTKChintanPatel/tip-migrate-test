@@ -41,7 +41,7 @@
                 ></dx-html-editor>
                 <tip-attachment-bar
                     [settings]="commentsAttachSettings"
-                    [lang]="lang()"
+                    [vari]="vari"
                 ></tip-attachment-bar>
             </div>
         </div>
@@ -51,22 +51,30 @@
 <ng-template #departmentViewTemplate let-options="options">
     <div class="cell-findform-editbox" [title]="departmentMap.has(options.value) ? departmentMap.get(options.value): ''">
         {{options.value}}
-        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, lang().DEPARTMENT_DETAILS, this.enums.INFO_DRILLDOWN_TYPE.DEPARTMENT)"></i>
+        @if (options.value) {
+            <i class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, lang().DEPARTMENT_DETAILS, this.enums.INFO_DRILLDOWN_TYPE.DEPARTMENT)"></i>
+        }
     </div>
 </ng-template>
 
 <ng-template #actionByViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, lang().ACTION_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
+        @if (options.value) {
+            <i class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, lang().ACTION_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
+        }
     </div>
 </ng-template>
 
 <ng-template #afterRespViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, lang().AFTER_RESPONSIBLE, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
+        @if (options.value) {
+            <i class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, lang().AFTER_RESPONSIBLE, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
+        }
     </div>
 </ng-template>
 
-<tip-info-drill-down [lang]="lang()" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
+@if (infoDrillDown.componentLoaded) {
+    <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+}

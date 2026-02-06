@@ -45,7 +45,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <tip-attachment-bar [settings]="commentsAttachSettings" [lang]="lang()"></tip-attachment-bar>
+                    <tip-attachment-bar [settings]="commentsAttachSettings" [vari]="vari"></tip-attachment-bar>
                 </div>
             </div>
         </div>
@@ -54,13 +54,17 @@
 <ng-template #approvedByViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, lang().TRANSACTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
+        @if (options.value) {
+            <i class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, lang().TRANSACTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
+        }
     </div>
 </ng-template>
 <ng-template #prespViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, lang().RESP_FOR_APPROVAL, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
+        @if (options.value) {
+            <i class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, lang().RESP_FOR_APPROVAL, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
+        }
     </div>
 </ng-template>
 <!-- ApprovalComments modal -->
@@ -81,7 +85,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-attachment-bar #updateCommentAttachment [(settings)]="updateCommentsAttachSettings" [lang]="lang()" (saveAttachmentGrp)="saveAttachmentGrpForComment($event)"></tip-attachment-bar>
+                        <tip-attachment-bar #updateCommentAttachment [(settings)]="updateCommentsAttachSettings" [vari]="vari" (saveAttachmentGrp)="saveAttachmentGrpForComment($event)"></tip-attachment-bar>
                     </div>
                 </div>
             </div>
@@ -131,5 +135,9 @@
     </div>
 </div>
 
-<tip-info-drill-down [lang]="lang()" *ngIf="infoDrillDownComponent.componentLoaded"></tip-info-drill-down>
-<tip-reassignee-find-form [lang]="lang()" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="APQ_APPROVAL" [parentScope]="thisContext" ></tip-reassignee-find-form>
+@if (infoDrillDownComponent.componentLoaded) {
+    <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+}
+@if (reassignFindForm.componentLoaded) {
+    <tip-reassignee-find-form [lang]="lang()" fromModuleScreen="APQ_APPROVAL" [parentScope]="thisContext" ></tip-reassignee-find-form>
+}

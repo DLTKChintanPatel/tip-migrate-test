@@ -49,10 +49,16 @@
 
     <div>
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-            <button id='advProductQualityButton13' class="btn btn-primary" type="button" name="button" (click)="reassignApqPrompt()" [disabled]="!canReassign()" *ngIf="domain.userHasEditAccess">{{lang().REASSIGN}}</button>
-            <button id='advProductQualityButton14' class="btn btn-primary" type="button" name="button" title="{{lang().REVERSE}}" [disabled]="!allowReverse()" (click)="reverseClicked()" *ngIf="domain.userHasEditAccess">{{lang().REVERSE}}</button>
+            @if (domain.userHasEditAccess) {
+                <button id='advProductQualityButton13' class="btn btn-primary" type="button" name="button" (click)="reassignApqPrompt()" [disabled]="!canReassign()">{{lang().REASSIGN}}</button>
+            }
+            @if (domain.userHasEditAccess) {
+                <button id='advProductQualityButton14' class="btn btn-primary" type="button" name="button" title="{{lang().REVERSE}}" [disabled]="!allowReverse()" (click)="reverseClicked()">{{lang().REVERSE}}</button>
+            }
             <button id='advProductQualityButton15' class="btn btn-primary" type="button" name="button" title="{{lang().SUBSCRIPTION}}" [disabled]="!subscriptionEnabled() || !domain.selectedApqListRow || domain.getApqRecord().apqStatus == 'VD'" (click)="openSubscriptionPrompt()">{{lang().SUBSCRIPTION}}</button>
-            <button id='advProductQualityButton16' class="btn btn-primary" type="button" name="button" (click)="process()" [disabled]="!canProcessApqRecord()" *ngIf="domain.userHasEditAccess">{{lang().PROCESS}}</button>
+            @if (domain.userHasEditAccess) {
+                <button id='advProductQualityButton16' class="btn btn-primary" type="button" name="button" (click)="process()" [disabled]="!canProcessApqRecord()">{{lang().PROCESS}}</button>
+            }
             <button id='advProductQualityButton17' class="btn btn-primary btn-md" type="button" name="button" title="{{lang().CHART}}"
                 [disabled]="!domain.headerInfo.hasTaskPlan" (click)="openPresentationModal()">{{lang().CHART}}
             </button>
@@ -82,13 +88,13 @@
                 </a>
             </li>
             <li id="apqIdentification" role="presentation" routerLinkActive="active" style="max-width:10em">
-                <a id="tab_7" title="{{lang().IDENTIFICATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/advproductquality/apqidentification']" 
+                <a id="tab_7" title="{{lang().IDENTIFICATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/advproductquality/apqidentification']"
                     aria-controls="tab_disposition" role="tab">
                         {{lang().IDENTIFICATION}}
                 </a>
             </li>
             <li id="apqProcessing" role="presentation" routerLinkActive="active" style="max-width:10em">
-                <a id="tab_7" title="{{lang().PROCESSING}}" class="inner_tab wrap-lablel" [routerLink]="['/app/advproductquality/apqprocessing']" 
+                <a id="tab_7" title="{{lang().PROCESSING}}" class="inner_tab wrap-lablel" [routerLink]="['/app/advproductquality/apqprocessing']"
                     aria-controls="tab_disposition" role="tab">
                         {{lang().PROCESSING}}
                 </a>
@@ -99,13 +105,13 @@
                 </a>
             </li>
             <li id="apqClosure" role="presentation" routerLinkActive="active" style="max-width:10em">
-                <a id="tab_7" title="{{lang().CLOSURE}}" class="inner_tab wrap-lablel" [routerLink]="['/app/advproductquality/apqclosure']" 
+                <a id="tab_7" title="{{lang().CLOSURE}}" class="inner_tab wrap-lablel" [routerLink]="['/app/advproductquality/apqclosure']"
                     aria-controls="tab_disposition" role="tab">
                         {{lang().CLOSURE}}
                 </a>
             </li>
             <li id="apqActionHistory" role="presentation" routerLinkActive="active" style="max-width:11em">
-                <a id="tab_7" title="{{lang().ACTION_HISTORY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/advproductquality/apqactionhistory']" 
+                <a id="tab_7" title="{{lang().ACTION_HISTORY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/advproductquality/apqactionhistory']"
                     aria-controls="tab_disposition" role="tab">
                         {{lang().ACTION_HISTORY}}
                 </a>
@@ -163,7 +169,7 @@
                     <hr>
                     <div class="row">{{lang().COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <dx-html-editor id='advProductQualityHTMLEditor1' 
+                        <dx-html-editor id='advProductQualityHTMLEditor1'
                             #documentReversalCommentsContainer
                             [(value)]="documentReversalComment"
                         ></dx-html-editor>
@@ -180,12 +186,13 @@
 </div>
 
 <!-- Audit Trail modal -->
-<tip-audit-trail [lang]="lang()"></tip-audit-trail>
+<tip-audit-trail [vari]="vari"></tip-audit-trail>
 
 <!-- APQ Process Print -->
 <div class="modal" id="processReport" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
-        <div class="modal-content" *ngIf="processReport">
+        @if (processReport) {
+            <div class="modal-content">
             <div class="modal-header">
                 <button id='advProductQualityButton23' type="button" class="close" data-dismiss="modal">&times;</button>
                 <h5 class="modal-title text-center">{{lang().APQ_PROCESS}}</h5>
@@ -236,11 +243,13 @@
                                 </div>
                                 <div class="col-sm-6">
                                     <select id='advProductQualityDropdown1' [disabled]="reportTypeDisable" class="form-control" [(ngModel)]="processReport.reportType" (change)="apqProcessReportTypeChanged()">
-                                        <option *ngFor="let type of reportTypeList" [value]="type">{{type}}</option>
+                                        @for (type of reportTypeList; track type) {
+                                            <option [value]="type">{{type}}</option>
+                                        }
                                     </select>
                                 </div>
                             </div>
-                            <div class="row"> 
+                            <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{lang().PRINT_RELATED_ATTACHMENTS}}</label>
@@ -268,16 +277,17 @@
                     </div>
                 </div>
             </div>
-        </div>
+            </div>
+        }
     </div>
 </div>
 
-<tip-download-file [lang]="lang()"></tip-download-file>
+<tip-download-file [vari]="vari"></tip-download-file>
 @if(infoDrillDown.componentLoaded) {
     <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
 }
 @if(apqSubscriptionComponent.componentLoaded) {
-    <tip-apq-subscription [lang]="lang()" ></tip-apq-subscription>
+    <tip-apq-subscription [vari]="vari" ></tip-apq-subscription>
 }
 @if(reassignFindForm.componentLoaded) {
     <tip-reassignee-find-form [lang]="lang()"
