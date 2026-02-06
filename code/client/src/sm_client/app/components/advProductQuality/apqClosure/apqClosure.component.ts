@@ -1,11 +1,11 @@
 'use strict';
 
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild, viewChildren, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
-import * as lodash from 'lodash';
+import lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { ApqRecord } from 'src/sm_client/app/common/dataservice/domain/apqRecord.model';
@@ -25,7 +25,7 @@ import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/t
 import { InfoDrilldownRequestDTO } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { TipAttachmentBarComponent, TipAttachmentBarSaveAttachmentGrpEvent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { LoadLayoutResponseDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { stringifyWithCircularReference } from 'src/sm_client/app/utils/stringUtils';
@@ -38,6 +38,7 @@ interface ApqClosureApqRecord extends ExtendedApqRecord {
 @Component({
 	selector: 'apq-closure',
 	templateUrl: './apqClosure.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
     imports: [
         CommonModule,
@@ -45,37 +46,35 @@ interface ApqClosureApqRecord extends ExtendedApqRecord {
         TipZoomMemoFormComponent,
         DataSegmentFindFormComponent,
         TipAdminUiDrawerComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipUiSortableComponent,
         TipInfoDrilldownComponent,
         TipValidationTypeInfoComponent
     ]})
 export class ApqClosureComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit {
-    apqRecord: ApqClosureApqRecord;
-    generalView: TipQaUiElement[] = [];
-    receiving: boolean;
-    updating: boolean;
+    // ✨ SIGNALS: Main data
+    apqRecord = signal<ApqClosureApqRecord>({} as ApqClosureApqRecord);
+    generalView = signal<TipQaUiElement[]>([]);
+
+    // ✨ SIGNALS: Loading flags
+    receiving = signal<boolean>(false);
+    updating = signal<boolean>(false);
+
+    // Regular properties
     closureAttachSettings: TipAttachmentSettings;
     sortableOptionsAdminDrawer: TipUiSortableOptions;
     sortableOptionsGeneralView: TipUiSortableOptions;
 
-    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
-    
-    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    
+    // ✨ NEW: viewChildren() and viewChild() signals
+    elementComponentList = viewChildren(TipQaUiSignalComponent);
+    zoomMemoFormView = viewChild(TipZoomMemoFormComponent);
+    adminUiDrawerView = viewChild(TipAdminUiDrawerComponent);
+
+    // ✨ NEW: Lazy loaded child helpers
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element)
-    }
-    @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
-        if(element) {
-            element.handleAdminUIPaneOpenClose('APQClosureParentId', false);
-        }
-    }
+    dataSegmentFindFormView = viewChild(DataSegmentFindFormComponent);
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDownComponent.componentSetter(element);
-    }
+    infoDrillDownView = viewChild(TipInfoDrilldownComponent);
     constructor(public angularDataService: AngularDataService, public navigationService: NavigationService,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
@@ -83,6 +82,33 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
         super( 'apqClosure', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService, router);
         this.isFromUIConfig = false;
         this.domain.currentTab = this.name;
+        this.setupLazyLoadedComponentEffects();
+    }
+
+    /**
+     * Setup effects to sync lazy-loaded child components when they become available
+     */
+    private setupLazyLoadedComponentEffects(): void {
+        effect(() => {
+            const component = this.dataSegmentFindFormView();
+            if (component) {
+                this.dataSegmentFindForm.componentSetter(component);
+            }
+        });
+
+        effect(() => {
+            const component = this.infoDrillDownView();
+            if (component) {
+                this.infoDrillDownComponent.componentSetter(component);
+            }
+        });
+
+        effect(() => {
+            const component = this.adminUiDrawerView();
+            if (component) {
+                component.handleAdminUIPaneOpenClose('APQClosureParentId', false);
+            }
+        });
     }
     
     ngOnInit(): void {
@@ -90,7 +116,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
         if (this.navigationService.getCurrentState().name?.includes('apqtypeuiconfig')) {
             this.isFromUIConfig = true;
             this.domain.clear();
-            this.apqRecord = {};
+            this.apqRecord.set({});
             this.domain.setApqType(this.apqTypeDomain.currentSelectedRecord);
             this.setLanguageFromUiConfiguration();
         }
@@ -161,13 +187,13 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     }
 
     saveClosureAttachments (attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
-        this.apqRecord.closureAttachmentGrp = attachmentGrp;
-        this.apqRecord.isClosureAttachmentRevised = 'T';
+        this.apqRecord().closureAttachmentGrp = attachmentGrp;
+        this.apqRecord().isClosureAttachmentRevised = 'T';
         this.dataModified();
     }
 
     updateClosureComment () {
-        this.apqRecord.isClosureTextRevised = 'T';
+        this.apqRecord().isClosureTextRevised = 'T';
         this.dataModified();
     }
 
@@ -182,12 +208,12 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
         this.loadUILayout().then(() => {
             this.initUISortingOptions();
             uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView());
-            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.generalView);
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.generalView());
             this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(this.getCombinedArrayOfAllSection());
             if (this.isFromUIConfig) {
-                this.apqRecord = {};
+                this.apqRecord.set({});
             } else {
-                this.loadCustomElementsData(this.apqRecord);
+                this.loadCustomElementsData(this.apqRecord());
                 this.loadMemoTextOfClosureTab();
                 this.getAllAttachments();
             }
@@ -195,25 +221,25 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
                 this.setScreenViewOnly();
             }
             this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-            this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+            this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
             this.subscribeForRecordLockNotification();
         });
     }
 
     loadMemoTextOfClosureTab(): void {
-        this.apqRecord.closureComment = null;
-        this.getMemoTextByMtsn(this.apqRecord.closureMtsn).then(data => {
-            this.apqRecord.closureComment = data.text;
+        this.apqRecord().closureComment = null;
+        this.getMemoTextByMtsn(this.apqRecord().closureMtsn).then(data => {
+            this.apqRecord().closureComment = data.text;
         });
     }
 
     getAllAttachments(): void {
-        this.closureAttachSettings.attachmentGrp = this.apqRecord.closureAttachmentGrp;
+        this.closureAttachSettings.attachmentGrp = this.apqRecord().closureAttachmentGrp;
     }
 
     getAllAttachmentBarSettings(): TipAttachmentSettings[] {
         let attachmentSettingsArray: TipAttachmentSettings[] = [];
-        this.generalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.generalView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
     }
 
@@ -230,7 +256,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
             // 'ui-floating': true,
             // "helper":      'clone',
             "receive":     () => {
-                this.receiving = true;
+                this.receiving.set(true);
             },
             "update": () => {
                 if (this.receiving) {
@@ -239,15 +265,15 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
                             i.validationType = 'O';
                         }
                     });
-                    this.receiving = false;
+                    this.receiving.set(false);
                 }
-                this.updating = true;
+                this.updating.set(true);
             },
             "stop": () => {
                 if (this.updating) {
                     this.updateApqType();
                 }
-                this.updating = false;
+                this.updating.set(false);
             }
         };
     }
@@ -317,7 +343,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
 
     processUILayoutString(uiLayoutObj) {
         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.adminDrawerView, uiLayoutObj.generalView ]);
-        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.adminDrawerView(), this.generalView ]);
+        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.adminDrawerView(), this.generalView() ]);
         let viewList = [ 'adminDrawerView', 'generalView' ];
         viewList.forEach(item => {
             this.mergeUiLayout(item, uiLayoutObj, allSavedElements, allDefaultElements);
@@ -335,7 +361,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     }
     
     getCombinedArrayOfAllSection(): TipQaUiElement[][] {
-        return [ this.adminDrawerView(), this.generalView ];
+        return [ this.adminDrawerView(), this.generalView() ];
     }
 
     initializeApqClosureFields(): void {
@@ -346,7 +372,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     saveConfiguration(): void {
         this.updateRecordsToElementsRelation();
         let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView(), true);
-        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
+        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView(), true);
         let uiLayout = { "adminDrawerView": adminDrawerView, "generalView": generalView };
         let uiLayoutString = stringifyWithCircularReference(uiLayout);
 
@@ -372,7 +398,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     }
 
     drilldownRevisedBy() {
-        this.showInfoDrilldownFrom(this.apqRecord.whoModified, this.lang().REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.apqRecord().whoModified, this.lang().REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string) {
@@ -392,7 +418,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     }
 
     getApqRecordForClosure(): void {
-        this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord() ? this.domain.getApqRecord() : {});
+        this.apqRecord.set(lodash.cloneDeep(this.domain.getApqRecord() ? this.domain.getApqRecord() : {}));
     }
 
     validateRequiredCustomFields(): boolean {
@@ -401,7 +427,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     }
 
     getReadOnlyApqRecordOnThisScreen(): ExtendedApqRecord {
-        return lodash.cloneDeep(this.apqRecord);
+        return lodash.cloneDeep(this.apqRecord());
     }
 
     saveData(userAcceptedAllWarnings: boolean): void {
@@ -417,7 +443,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
             "userAcceptedAllWarnings": userAcceptedAllWarnings,
             "businessUnit":            this.userData.businessUnit,
             "conditions":              this.getListQueryConditions(),
-            "closureCommentText":      this.apqRecord.closureComment
+            "closureCommentText":      this.apqRecord().closureComment
         };
         this.formatDatesToString(apqRecordParams.apqRecord);
 
@@ -436,7 +462,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
 				this.saveCustomElementsData(apqData)
                     .then( () => {
                         this.saveDataCompleted(data.apqData, data.apqListRow, apqRecordParams.isCreating);
-                        this.apqRecord = lodash.cloneDeep(this.domain.getApqRecord());
+                        this.apqRecord.set(lodash.cloneDeep(this.domain.getApqRecord()));
                         this.initializeApqClosureFields() 
                     });
             }
@@ -467,14 +493,14 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
 
     defaultUiFields () {
         this.adminDrawerView.set([]);
-        this.generalView = [
+        this.generalView.set([
             {
                 "id":                      "whoModified",
                 "elementType":             "mixedcaseinput",
                 "displayLabelID":          "REVISED_BY",
                 "isVisible":               true,
                 "isReadOnly":              true,
-                "dataSource":              this.apqRecord,
+                "dataSource":              this.apqRecord(),
                 "bindValue":               "whoModified",
                 "width":                   "col-xs-6 col-sm-3 col-md-2",
                 "isDrilldown":             true,
@@ -492,7 +518,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
                 "displayLabelID":          "DATE_REVISED",
                 "isVisible":               true,
                 "isReadOnly":              true,
-                "dataSource":              this.apqRecord,
+                "dataSource":              this.apqRecord(),
                 "bindValue":               "dateModified",
                 "width":                   "col-xs-6 col-sm-3 col-md-2",
                 "isLockIconVisible":       false,
@@ -508,7 +534,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
                 "displayLabelID":          "APQP_DOCUMENT_COMPLETE",
                 "isVisible":               true,
                 "isReadOnly":              false,
-                "dataSource":              this.apqRecord,
+                "dataSource":              this.apqRecord(),
                 "bindValue":               "apqDocumentCompleted",
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "isLockIconVisible":       false,
@@ -526,7 +552,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
                 "isReadOnly":              this.isClosureViewOnly(),
                 "attachmentSettings":      this.closureAttachSettings,
                 "attachmentSaveEvent":     this.saveClosureAttachments.bind(this),
-                "dataSource":              this.apqRecord,
+                "dataSource":              this.apqRecord(),
                 "bindValue":               "closureComment",
                 "width":                   "col-md-12",
                 "ngChangeEvent":           this.updateClosureComment.bind(this),
@@ -539,13 +565,13 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "CLOSURE_COMMENTS"
             }
-        ];
+        ]);
         if (!this.isWebAdminAndFromUiConfig() || this.isViewOnlyUIConfig() || (this.apqTypeDomain && this.apqTypeDomain.isScreenReadOnly)) {
             uiLayoutUtils.disableValidationIcons(this.adminDrawerView());
-            uiLayoutUtils.disableValidationIcons(this.generalView);
+            uiLayoutUtils.disableValidationIcons(this.generalView());
         }
         if (this.isFromUIConfig && this.apqTypeDomain) {
-            [ ...this.generalView
+            [ ...this.generalView()
     ]
                 .forEach(element => {
                     if (element) {
@@ -557,15 +583,15 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
     }
 
     updateDmWhereUsedList(): void {
-        let closureCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "closureComment");
+        let closureCommentAttach = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "closureComment");
         if (closureCommentAttach) {
             const currentSettings = closureCommentAttach.settings();
             this.closureAttachSettings = {
                 ...currentSettings,
                 prevAttachGrp: currentSettings.attachmentGrp,
-                attachmentGrp: this.apqRecord.closureAttachmentGrp,
-                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.apqRecord.apqPn,
-                    null, "Closure Comments", this.apqRecord.apqsn)
+                attachmentGrp: this.apqRecord().closureAttachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.apqRecord().apqPn,
+                    null, "Closure Comments", this.apqRecord().apqsn)
             };
         }
 
@@ -593,7 +619,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
      */
     private updateElementAttachmentSettings(elementId: string, newSettings: TipAttachmentSettings): void {
         const allViews = [
-            this.generalView
+            this.generalView()
         ];
 
         // Search across all view arrays to find the element

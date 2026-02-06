@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, signal, effect, ChangeDetectionStrategy } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, signal, effect, viewChild, viewChildren, ChangeDetectionStrategy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -93,8 +93,8 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     sortableOptionsCriticalView: TipUiSortableOptions;
     sortableOptionsPartView: TipUiSortableOptions;
     sortableOptionsStandardView: TipUiSortableOptions;
-    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    @ViewChildren(TipQaUiSignalComponent) elementComponentList!: QueryList<TipQaUiSignalComponent>;
+    zoomMemoFormView = viewChild(TipZoomMemoFormComponent);
+    elementComponentList = viewChildren(TipQaUiSignalComponent);
     // Find forms
     isOwnerValid: boolean;
     warningMessage: string;
@@ -104,62 +104,32 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     loadedApqPn: string;
 
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
-    @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
-        this.poNumberFindForm.componentSetter(element);
-    }
+    poNumberFindFormView = viewChild(PoNumberFindFormComponent);
     alternateFindForm = new LazyLoadedChildHelper<AlternatePartFindFormComponent>();
-    @ViewChild(AlternatePartFindFormComponent) set alternateFindFormInit(element: AlternatePartFindFormComponent) {
-        this.alternateFindForm.componentSetter(element);
-    }
+    alternateFindFormView = viewChild(AlternatePartFindFormComponent);
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
-        this.partNumberFindForm.componentSetter(element);
-    }
+    partNumberFindFormView = viewChild(PartNumberFindFormComponent);
     productGroupFindForm = new LazyLoadedChildHelper<ProductGroupFindFormComponent>();
-    @ViewChild(ProductGroupFindFormComponent) set productGroupFindFormInit(element: ProductGroupFindFormComponent) {
-        this.productGroupFindForm.componentSetter(element);
-    }
+    productGroupFindFormView = viewChild(ProductGroupFindFormComponent);
     productSubGroupFindForm = new LazyLoadedChildHelper<ProductSubGroupFindFormComponent>();
-    @ViewChild(ProductSubGroupFindFormComponent) set productSubGroupFindFormInit(element: ProductSubGroupFindFormComponent) {
-        this.productSubGroupFindForm.componentSetter(element);
-    }
+    productSubGroupFindFormView = viewChild(ProductSubGroupFindFormComponent);
     contractFindForm = new LazyLoadedChildHelper<ContractFindFormComponent>();
-    @ViewChild(ContractFindFormComponent) set contractFindFormInit(element: ContractFindFormComponent) {
-        this.contractFindForm.componentSetter(element);
-    }
+    contractFindFormView = viewChild(ContractFindFormComponent);
     projectFindFormComponent = new LazyLoadedChildHelper<ProjectFindFormComponent>();
-    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
-        this.projectFindFormComponent.componentSetter(element);
-    }
+    projectFindFormComponentView = viewChild(ProjectFindFormComponent);
     programFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();
-    @ViewChild(ProgramFindFormComponent) set programFindFormInit(element: ProgramFindFormComponent) {
-        this.programFindForm.componentSetter(element);
-    }
+    programFindFormView = viewChild(ProgramFindFormComponent);
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
-    @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
-        this.customerFindForm.componentSetter(element);
-    }
+    customerFindFormView = viewChild(CustomerFindFormComponent);
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
-        this.loginIdFindForm.componentSetter(element);
-    }
+    loginIdFindFormView = viewChild(LoginIdFindFormComponent);
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
-    @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
-        this.supplierFindForm.componentSetter(element);
-    }
+    supplierFindFormView = viewChild(SupplierFindFormComponent);
     infoDrillDownComponent = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownComponentInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDownComponent.componentSetter(element);
-    }
+    infoDrillDownComponentView = viewChild(TipInfoDrilldownComponent);
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element);
-    }
-    @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
-        if(element) {
-            element.handleAdminUIPaneOpenClose('APQIdentificationParentId', false);
-        }
-    }
+    dataSegmentFindFormView = viewChild(DataSegmentFindFormComponent);
+    adminUiDrawerView = viewChild(TipAdminUiDrawerComponent);
     constructor(public angularDataService: AngularDataService, public navigationService: NavigationService,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
@@ -199,6 +169,112 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
             this.adminDrawerView.update(elements =>
                 elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
             );
+        });
+
+        // Setup lazy-loaded component effects
+        this.setupLazyLoadedComponentEffects();
+    }
+
+    /**
+     * Setup effects to sync lazy-loaded child components when they become available
+     */
+    private setupLazyLoadedComponentEffects(): void {
+        effect(() => {
+            const component = this.poNumberFindFormView();
+            if (component) {
+                this.poNumberFindForm.componentSetter(component);
+            }
+        });
+
+        effect(() => {
+            const component = this.alternateFindFormView();
+            if (component) {
+                this.alternateFindForm.componentSetter(component);
+            }
+        });
+
+        effect(() => {
+            const component = this.partNumberFindFormView();
+            if (component) {
+                this.partNumberFindForm.componentSetter(component);
+            }
+        });
+
+        effect(() => {
+            const component = this.productGroupFindFormView();
+            if (component) {
+                this.productGroupFindForm.componentSetter(component);
+            }
+        });
+
+        effect(() => {
+            const component = this.productSubGroupFindFormView();
+            if (component) {
+                this.productSubGroupFindForm.componentSetter(component);
+            }
+        });
+
+        effect(() => {
+            const component = this.contractFindFormView();
+            if (component) {
+                this.contractFindForm.componentSetter(component);
+            }
+        });
+
+        effect(() => {
+            const component = this.projectFindFormComponentView();
+            if (component) {
+                this.projectFindFormComponent.componentSetter(component);
+            }
+        });
+
+        effect(() => {
+            const component = this.programFindFormView();
+            if (component) {
+                this.programFindForm.componentSetter(component);
+            }
+        });
+
+        effect(() => {
+            const component = this.customerFindFormView();
+            if (component) {
+                this.customerFindForm.componentSetter(component);
+            }
+        });
+
+        effect(() => {
+            const component = this.loginIdFindFormView();
+            if (component) {
+                this.loginIdFindForm.componentSetter(component);
+            }
+        });
+
+        effect(() => {
+            const component = this.supplierFindFormView();
+            if (component) {
+                this.supplierFindForm.componentSetter(component);
+            }
+        });
+
+        effect(() => {
+            const component = this.infoDrillDownComponentView();
+            if (component) {
+                this.infoDrillDownComponent.componentSetter(component);
+            }
+        });
+
+        effect(() => {
+            const component = this.dataSegmentFindFormView();
+            if (component) {
+                this.dataSegmentFindForm.componentSetter(component);
+            }
+        });
+
+        effect(() => {
+            const component = this.adminUiDrawerView();
+            if (component) {
+                component.handleAdminUIPaneOpenClose('APQIdentificationParentId', false);
+            }
         });
     }
 
@@ -300,7 +376,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 : false);
             this.setSupplierAndSiteCodeReadOnly(true);
             this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-            this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+            this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
             this.subscribeForRecordLockNotification();
         });
 

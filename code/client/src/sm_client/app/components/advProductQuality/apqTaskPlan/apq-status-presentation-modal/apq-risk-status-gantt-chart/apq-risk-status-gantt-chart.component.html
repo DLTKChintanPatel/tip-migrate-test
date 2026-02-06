@@ -7,26 +7,32 @@
                 <h5 class="modal-title text-center">{{lang()?.APQ_STATUS_GANTT}}</h5>
             </div>
             <div class="modal-body">
-                <div class="row" *ngIf="apqRecordWithDetails">
-                    <div class="col-md-4">
-                        <label>{{lang()?.APQ_NUMBER + ": "}}</label>
-                        <span>{{apqRecordWithDetails.apqnumber}}</span>
+                @if (apqRecordWithDetails) {
+                    <div class="row">
+                        <div class="col-md-4">
+                            <label>{{lang()?.APQ_NUMBER + ": "}}</label>
+                            <span>{{apqRecordWithDetails.apqnumber}}</span>
+                        </div>
+                        <div class="col-md-8">
+                            <label>{{lang()?.PART_NUMBER}}: </label>
+                            <span>{{apqRecordWithDetails.apqPn}}</span>
+                            @if (apqRecordWithDetails.partDescription) {
+                                <span style="margin-left: 20px">{{apqRecordWithDetails.partDescription}}</span>
+                            }
+                        </div>
                     </div>
-                    <div class="col-md-8">
-                        <label>{{lang()?.PART_NUMBER}}: </label>
-                        <span>{{apqRecordWithDetails.apqPn}}</span>
-                        <span style="margin-left: 20px" *ngIf="apqRecordWithDetails.partDescription">{{apqRecordWithDetails.partDescription}}</span>
-                    </div>
-                </div>
+                }
                 <div class="row">
-                    <div class="col-md-12" *ngIf="chartVisible">
-                        <tip-gantt
-                            [ganttContainer]="ganttContainer"
-                            [ganttConfig]="ganttChartConfig"
-                            [theme]="TIP_GANTT_THEME.BLACK_AND_BLUE"
-                            [readOnly]="true"
-                        ></tip-gantt>
-                    </div>
+                    @if (chartVisible) {
+                        <div class="col-md-12">
+                            <tip-gantt
+                                [ganttContainer]="ganttContainer"
+                                [ganttConfig]="ganttChartConfig"
+                                [theme]="TIP_GANTT_THEME.BLACK_AND_BLUE"
+                                [readOnly]="true"
+                            ></tip-gantt>
+                        </div>
+                    }
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
