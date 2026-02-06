@@ -883,13 +883,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     clickWarningYes(): void {
-        if (this.savedDataWarningMsgs && this.savedDataWarningMsgs.length > 0) {
-            this.savedDataWarningMsgs.shift();
-            this.showNextWarningMessage();
-        } else {
-            this.userAcceptedAllWarnings = true;
-            this.processToNextStatus();
-        }
+        this.userAcceptedAllWarnings = true;
+        this.processToNextStatus();
     }
 
     processToNextStatus(): void {
@@ -1925,11 +1920,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
 
             this.focusId = key;
             let createWarningMessage = this.vari[0][ekey];
-            if (ekey == "NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN" || ekey == "NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN") {
-                this.warningMessage = createWarningMessage.replace("%1%", key);
-            } else {
-                this.warningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
-            }
+            this.warningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
             this.showNcClosureWarningYesNo(true);
         } else {
             this.userAcceptedAllWarnings = true;
@@ -1976,7 +1967,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     str = this.vari[0][ekey];
                     dkey = this.domain.displayLabelID[key];
                     if (ekey == "CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS" || ekey == "CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT" ||
-                        ekey == "NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN" || ekey == "NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_PREVENT_WARN") {
+                        ekey == "NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN") {
                         errorMsg += (str.replace("%1%", key) + '\n');
                     } else {
                         errorMsg += (str.replace("%1%", this.vari[0][dkey]) + '\n');
