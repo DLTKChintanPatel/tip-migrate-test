@@ -2550,13 +2550,24 @@ export class NonconformanceCommonController extends BaseComponentController {
     protected ensureDomainNcDataLoaded(): Promise<void> {
         // Check if data already loaded
         const ncData = this.domain.getNcData();
-        if (ncData && ncData.ncRecord && ncData.ncRecord.ncsn) {
-            // Data already exists
+
+        // BUG FIX: Check if we have the CORRECT record loaded, not just ANY record
+        // This fixes the issue where selecting a different record in the list and then
+        // navigating to a detail tab would show the previous record's data
+        const selectedListRow = this.domain.getSelectedListRow();
+        const hasCorrectRecordLoaded = ncData && ncData.ncRecord && ncData.ncRecord.ncsn &&
+            ncData.ncRecord.ncsn === (selectedListRow?.ncsn || this.domain.headerInfo.ncsn);
+
+        if (hasCorrectRecordLoaded) {
+            // Correct data already exists
             return Promise.resolve();
         }
 
+        // Determine which ncsn to load: prioritize selectedListRow, then headerInfo
+        let ncsnToLoad = selectedListRow?.ncsn || this.domain.headerInfo.ncsn;
+
         // Check if we have an ncsn to load
-        if (!this.domain.headerInfo.ncsn || this.domain.headerInfo.ncsn <= 0) {
+        if (!ncsnToLoad || ncsnToLoad <= 0) {
             // No ncsn to load
             return Promise.resolve();
         }
@@ -2566,7 +2577,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             const request: NonconformanceGetRequestDTO = {
                 loginId: this.userData.loginId,
                 businessUnit: this.userData.businessUnit,
-                ncsn: this.domain.headerInfo.ncsn,
+                ncsn: ncsnToLoad,
                 securityGroups: this.userData.securityGroups,
             };
 
