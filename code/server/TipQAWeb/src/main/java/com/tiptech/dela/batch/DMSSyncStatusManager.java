@@ -99,7 +99,7 @@ public class DMSSyncStatusManager {
                 return false;
             }
 
-            // Status is FAILED, CANCELLED, or NOT_STARTED - allow execution
+            // Status is FAILED, STOPPED, CANCELLED, or NOT_STARTED - allow execution
             logger.info("Last sync status: {} - execution allowed", lastStatus);
             return true;
 
@@ -301,6 +301,55 @@ public class DMSSyncStatusManager {
 
         } catch (Exception e) {
             logger.error("Failed to record sync failure: {}", e.getMessage());
+        }
+    }
+
+    /**
+     * Record sync stopped by user
+     *
+     * Task 2577997: Implement REST API endpoint to stop running DMS Vector Sync batch job
+     *
+     * Records when a sync job is stopped gracefully by user request.
+     * Stopped jobs can be restarted later from checkpoint.
+     */
+    public void recordSyncStopped(Long jobExecutionId, int totalProcessed,
+                                  int successful, int failed, int totalChunks,
+                                  long lastDmsn, String lastBU) {
+        init();
+
+        try {
+            String sql = """
+                UPDATE DMS_SYNC_STATUS
+                SET SYNC_STATUS = 'STOPPED',
+                    END_TIME = GETDATE(),
+                    DURATION_SECONDS = DATEDIFF(SECOND, START_TIME, GETDATE()),
+                    TOTAL_DOCUMENTS_PROCESSED = ?,
+                    SUCCESSFUL_DOCUMENTS = ?,
+                    FAILED_DOCUMENTS = ?,
+                    TOTAL_CHUNKS_CREATED = ?,
+                    LAST_PROCESSED_DMSN = ?,
+                    LAST_PROCESSED_BUSINESS_UNIT = ?,
+                    ERROR_MESSAGE = 'Job stopped by user request',
+                    UPDATED_DATE = GETDATE(),
+                    UPDATED_BY = 'SYSTEM'
+                WHERE JOB_EXECUTION_ID = ?
+            """;
+
+            int updated = jdbcTemplate.update(sql,
+                totalProcessed, successful, failed, totalChunks,
+                lastDmsn, lastBU, jobExecutionId);
+
+            if (updated > 0) {
+                logger.info("✓ Sync status updated: STOPPED (Job Execution ID: {})", jobExecutionId);
+                logger.info("Processed {} documents ({} successful, {} failed) before stopping",
+                    totalProcessed, successful, failed);
+                logger.info("Restart is allowed for stopped sync executions");
+            } else {
+                logger.warn("⚠ UPDATE affected 0 rows for Job Execution ID: {}", jobExecutionId);
+            }
+
+        } catch (Exception e) {
+            logger.error("Failed to record sync stopped: {}", e.getMessage());
         }
     }
 
