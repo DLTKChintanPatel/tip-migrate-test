@@ -1928,6 +1928,31 @@ public class DelaController {
         }
     }
 
+    /**
+     * Delete ALL conversations for the authenticated user
+     * DELETE /sm/dela/conversations
+     */
+    @RequestMapping(value = "/sm/dela/conversations", method = RequestMethod.DELETE, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<?> deleteAllConversations(HttpServletRequest request) {
+        try {
+            String userLoginId = userInfo.getLoginId();
+            logger.info("Deleting ALL conversations for user: {}", userLoginId);
+
+            int count = conversationService.deleteAllConversations(userLoginId);
+
+            return ResponseEntity.ok(Map.of(
+                "success", true,
+                "message", "All conversations deleted",
+                "count", count
+            ));
+
+        } catch (Exception e) {
+            logger.error("Error deleting all conversations", e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("error", "Failed to delete conversations: " + e.getMessage()));
+        }
+    }
+
     // ============================================================
     // MIGRATION v2.0.0: Helper Methods for Multi-Provider Support
     // ============================================================

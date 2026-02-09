@@ -3,8 +3,14 @@ package com.tiptech.dela.service;
 import com.tiptech.dela.repository.DelaSQLiteRepository;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.retry.annotation.Backoff;
+import org.springframework.retry.annotation.Retryable;
+import org.springframework.dao.DataAccessException;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.locks.Lock;
+import java.util.concurrent.locks.ReentrantLock;
 import java.util.stream.Collectors;
 
 /**
@@ -14,14 +20,20 @@ import java.util.stream.Collectors;
  * Each user has their own isolated conversation history that cannot be accessed
  * by other users.
  *
+ * Thread-safe with per-user locking to prevent SQLite BUSY errors.
+ *
  * @author Ramesh
- * @version 1.0.0
+ * @version 1.1.0
  */
 public class DelaConversationService {
 
     private static final Logger logger = LogManager.getLogger(DelaConversationService.class);
 
     private final DelaSQLiteRepository repository;
+
+    // Per-user locks to prevent concurrent conversation creation for same user
+    // This fixes SQLite BUSY errors when multiple requests arrive simultaneously
+    private final ConcurrentHashMap<String, Lock> userLocks = new ConcurrentHashMap<>();
 
     public DelaConversationService(DelaSQLiteRepository repository) {
         this.repository = repository;
@@ -32,31 +44,48 @@ public class DelaConversationService {
      * If conversationId is provided and belongs to user, returns it.
      * If conversationId is null or doesn't belong to user, creates new conversation.
      *
+     * Thread-safe with per-user locking to prevent SQLite BUSY errors.
+     * Automatically retries on database lock errors with exponential backoff.
+     *
      * @param userLoginId User login ID
      * @param conversationId Optional conversation ID from client
      * @return Valid conversation ID for this user
      */
+    @Retryable(
+        value = {DataAccessException.class},
+        maxAttempts = 5,
+        backoff = @Backoff(delay = 100, multiplier = 2, maxDelay = 2000)
+    )
     public String getOrCreateConversation(String userLoginId, String conversationId) {
-        if (conversationId == null || conversationId.trim().isEmpty()) {
-            // Create new conversation
+        // Get or create lock for this user
+        Lock userLock = userLocks.computeIfAbsent(userLoginId, k -> new ReentrantLock());
+
+        userLock.lock();
+        try {
+            if (conversationId == null || conversationId.trim().isEmpty()) {
+                // Create new conversation (protected by lock)
+                String newConvId = UUID.randomUUID().toString();
+                repository.createConversation(newConvId, userLoginId, null);
+                logger.info("Created new conversation {} for user {}", newConvId, userLoginId);
+                return newConvId;
+            }
+
+            // Check if conversation exists and belongs to user
+            if (repository.conversationBelongsToUser(conversationId, userLoginId)) {
+                logger.debug("Using existing conversation {} for user {}", conversationId, userLoginId);
+                return conversationId;
+            }
+
+            // Conversation doesn't exist or doesn't belong to user - create new one
+            logger.warn("User {} attempted to use conversation {} they don't own. Creating new conversation.",
+                userLoginId, conversationId);
             String newConvId = UUID.randomUUID().toString();
             repository.createConversation(newConvId, userLoginId, null);
-            logger.info("Created new conversation {} for user {}", newConvId, userLoginId);
             return newConvId;
-        }
 
-        // Check if conversation exists and belongs to user
-        if (repository.conversationBelongsToUser(conversationId, userLoginId)) {
-            logger.debug("Using existing conversation {} for user {}", conversationId, userLoginId);
-            return conversationId;
+        } finally {
+            userLock.unlock();
         }
-
-        // Conversation doesn't exist or doesn't belong to user - create new one
-        logger.warn("User {} attempted to use conversation {} they don't own. Creating new conversation.",
-            userLoginId, conversationId);
-        String newConvId = UUID.randomUUID().toString();
-        repository.createConversation(newConvId, userLoginId, null);
-        return newConvId;
     }
 
     /**
@@ -150,11 +179,23 @@ public class DelaConversationService {
      * Delete conversation (soft delete)
      *
      * @param conversationId Conversation ID
-     * @param userLoginId User login ID
+     * @param userLoginId User login IDN
      */
     public void deleteConversation(String conversationId, String userLoginId) {
         repository.deleteConversation(conversationId, userLoginId);
         logger.info("Deleted conversation {} for user {}", conversationId, userLoginId);
+    }
+
+    /**
+     * Delete ALL conversations for a user (soft delete)
+     *
+     * @param userLoginId User login ID
+     * @return Number of conversations deleted
+     */
+    public int deleteAllConversations(String userLoginId) {
+        int count = repository.deleteAllConversations(userLoginId);
+        logger.info("Deleted {} conversations for user {}", count, userLoginId);
+        return count;
     }
 
     /**

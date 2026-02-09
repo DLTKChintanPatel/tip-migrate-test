@@ -147,6 +147,7 @@ public class DelaSQLiteRepository {
 
     /**
      * Initialize the repository with SQLite DataSource
+     * Includes retry logic to handle transient database lock errors during startup
      */
     public void setDataSource(DataSource dataSource) {
         this.jdbcTemplate = new JdbcTemplate(dataSource);
@@ -155,7 +156,36 @@ public class DelaSQLiteRepository {
         this.pythonVectorService = new com.tiptech.dela.service.PythonVectorService();
         System.out.println("Python Vector Service initialized: " + pythonVectorService.isAvailable());
 
-        initializeSchema();
+        // Retry initialization up to 3 times with 2 second delay
+        int maxAttempts = 3;
+        int attempt = 1;
+        boolean initialized = false;
+
+        while (attempt <= maxAttempts && !initialized) {
+            try {
+                System.out.println("Attempting to initialize Dela database schema (attempt " + attempt + "/" + maxAttempts + ")...");
+                initializeSchema();
+                initialized = true;
+                System.out.println("✅ Dela database schema initialized successfully");
+            } catch (Exception e) {
+                if (e.getMessage() != null && e.getMessage().contains("SQLITE_BUSY")) {
+                    System.err.println("⚠️ Database locked (SQLITE_BUSY), waiting 2 seconds before retry...");
+                    try {
+                        Thread.sleep(2000);
+                    } catch (InterruptedException ie) {
+                        Thread.currentThread().interrupt();
+                        throw new RuntimeException("Interrupted while waiting to retry database initialization", ie);
+                    }
+                    attempt++;
+                    if (attempt > maxAttempts) {
+                        throw new RuntimeException("Failed to initialize Dela database schema after " + maxAttempts + " attempts - database is locked. Please stop all Tomcat instances and delete WAL/SHM files.", e);
+                    }
+                } else {
+                    // Different error, don't retry
+                    throw new RuntimeException("Failed to initialize Dela database schema", e);
+                }
+            }
+        }
     }
 
     /**
@@ -1434,19 +1464,50 @@ public class DelaSQLiteRepository {
 
     /**
      * Soft delete conversation
+     * Idempotent operation - safe to call multiple times
      *
      * @param conversationId Conversation ID
      * @param userLoginId User login ID (for security check)
      */
     public void deleteConversation(String conversationId, String userLoginId) {
-        // SECURITY: Verify conversation belongs to user
+        // Check if conversation exists and belongs to user
         if (!conversationBelongsToUser(conversationId, userLoginId)) {
-            throw new SecurityException("Unauthorized access to conversation");
+            // Conversation doesn't exist or already deleted - this is OK (idempotent)
+            logger.debug("Conversation {} not found or already deleted for user {} (idempotent operation)",
+                conversationId, userLoginId);
+            return;
         }
 
-        String sql = "UPDATE dela_conversations SET is_active = 0 WHERE conversation_id = ? AND user_login_id = ?";
-        jdbcTemplate.update(sql, conversationId, userLoginId);
-        logger.info("Deleted conversation {} for user {}", conversationId, userLoginId);
+        // Soft delete: set is_active = 0
+        String sql = "DELETA FROM dela_conversations WHERE conversation_id = ? AND user_login_id = ?";
+        int rowsUpdated = jdbcTemplate.update(sql, conversationId, userLoginId);
+
+        if (rowsUpdated > 0) {
+            logger.info("Deleted conversation {} for user {}", conversationId, userLoginId);
+        } else {
+            logger.debug("Conversation {} already inactive for user {}", conversationId, userLoginId);
+        }
+    }
+
+    /**
+     * Soft delete ALL conversations for a user
+     * Idempotent operation - safe to call multiple times
+     *
+     * @param userLoginId User login ID
+     * @return Number of conversations deleted
+     */
+    public int deleteAllConversations(String userLoginId) {
+        // Soft delete: set is_active = 0 for all user's conversations
+        String sql = "UPDATE dela_conversations SET is_active = 0 WHERE user_login_id = ? AND is_active = 1";
+        int rowsUpdated = jdbcTemplate.update(sql, userLoginId);
+
+        if (rowsUpdated > 0) {
+            logger.info("Deleted {} conversations for user {}", rowsUpdated, userLoginId);
+        } else {
+            logger.debug("No active conversations to delete for user {}", userLoginId);
+        }
+
+        return rowsUpdated;
     }
 
     /**
