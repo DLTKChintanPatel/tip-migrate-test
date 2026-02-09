@@ -9,10 +9,10 @@
 */
 
 DECLARE
+   sqlStmt  VARCHAR2(1000);
    v_filename VARCHAR2(10);
-   v_res NUMBER;
-   column_exists EXCEPTION;
-   PRAGMA EXCEPTION_INIT(column_exists, -1430);
+   v_res  INTEGER;
+   v_ex  INTEGER;
 BEGIN
    v_filename := 'o251126a';
    v_res := update_begin_step(v_filename, '10.20');
@@ -27,19 +27,21 @@ BEGIN
       ----------------------------------------------------------------------
 
       -- CM_TYPE_HIST --
-      BEGIN
+      SELECT COUNT(*) INTO v_ex
+      FROM user_tab_columns
+      WHERE table_name = 'CM_TYPE_HIST' AND column_name = 'NOTIFI_TEMPLT_ASSIGNED';
+
+      IF v_ex < 1 THEN
          EXECUTE IMMEDIATE 'ALTER TABLE CM_TYPE_HIST ADD NOTIFI_TEMPLT_ASSIGNED VARCHAR2(100)';
          DBMS_OUTPUT.PUT_LINE('Column NOTIFI_TEMPLT_ASSIGNED added to CM_TYPE_HIST');
-      EXCEPTION
-         WHEN column_exists THEN
-            DBMS_OUTPUT.PUT_LINE('Column NOTIFI_TEMPLT_ASSIGNED already exists in CM_TYPE_HIST');
-      END;
+      ELSE
+         DBMS_OUTPUT.PUT_LINE('Column NOTIFI_TEMPLT_ASSIGNED already exists in CM_TYPE_HIST');
+      END IF;
 
       ----------------------------------------------------------------------
       --              Log the mod - do not modify this procedure call
       ----------------------------------------------------------------------
       update_end_step(v_filename);
-      COMMIT;
    END IF;
 END;
 /
