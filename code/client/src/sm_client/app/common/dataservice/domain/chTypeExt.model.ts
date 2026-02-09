@@ -10,4 +10,6 @@ export interface ChTypeExt extends BaseInterface {
      notiTempltReassigned?: string;
      typeRev?: number;
      allowAssociationExistingCa?: string;
+     reqApprRejectReason?: string;
+     reqApprRejectComment?: string;
 }
