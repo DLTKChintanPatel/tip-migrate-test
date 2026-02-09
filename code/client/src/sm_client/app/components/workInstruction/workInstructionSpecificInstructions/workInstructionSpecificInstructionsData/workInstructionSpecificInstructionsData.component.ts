@@ -257,7 +257,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     ngOnDestroy(): void {
         super.onDestroy();
     }
-  
+
     ngOnInit(): void {
           super.onInit();
     }
@@ -382,6 +382,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     editRecord() {
+        this.acquireSpecInstLockIfNeeded();
+
         this.domain.workInstructions.recordEdited = true;
         this.domain.workInstructions.textEdited = true;
     }
@@ -400,18 +402,28 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 await this.loadElements();
                 let self = this;
                 setTimeout(() => {
+                    const editorBody = this.tinyMceEditor?.editor?.getBody();
+                    if (!editorBody) {
+                        return; // Editor not ready yet
+                    }
+
                     if (!this.checkEditOrDeleteSpecificInstruction(self)) {
-                        this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'false');
+                        editorBody.setAttribute('contenteditable', 'false');
                         this.tinyMceEditor.editor.nodeChanged();
                     } else {
-                        this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'true');
+                        editorBody.setAttribute('contenteditable', 'true');
                         this.tinyMceEditor.editor.nodeChanged();
                     }
                     this.domain.workInstructions.recordEdited = false;
                 }, 500);
             } else {
                 setTimeout(() => {
-                    this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'true');
+                    const editorBody = this.tinyMceEditor?.editor?.getBody();
+                    if (!editorBody) {
+                        return; // Editor not ready yet
+                    }
+
+                    editorBody.setAttribute('contenteditable', 'true');
                     this.tinyMceEditor.editor.nodeChanged();
                     this.setCustomDataCaptureView();
                 }, 500);
@@ -419,7 +431,12 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         } else {
             cleanTinyMCEEditor(this.tinyMceEditor);
             setTimeout(() => {
-                this.tinyMceEditor.editor.getBody().setAttribute('contenteditable', 'false');
+                const editorBody = this.tinyMceEditor?.editor?.getBody();
+                if (!editorBody) {
+                    return; // Editor not ready yet
+                }
+
+                editorBody.setAttribute('contenteditable', 'false');
                 this.tinyMceEditor.editor.nodeChanged();
             }, 500);
         }
@@ -429,6 +446,12 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         let record = self.domain.workInstructions.specificInstructionsHeader;
         let header = self.domain.workInstructions.header;
         let clonedRecord = self.domain.workInstructions.specificInstructions;
+
+        // PHASE 4: Return false if locked by other user
+        if (self.domain.wiSpecInstLockState.lockedByOther) {
+            return false;
+        }
+
         return !self.domain.screenIsViewOnly && !self.objectIsEmpty(record) && (record.snSpecInstructionsPk == 0
         || (self.domain.workInstructions.queryType == 'routing'
         && clonedRecord.routeCode == header.routeCode && clonedRecord.routeNumber == header.routingNumber)
@@ -513,7 +536,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             // TODO: Fix hlog usage - $log.info("params: ", params);
             const result = await firstValueFrom(this.angularDataService.getAllCustomElements(params));
-            const data = result.body;    
+            const data = result.body;
             // TODO: Fix hlog usage - $log.info("getAllCustomElements: ", data);
             let message = data.message;
             if (message) {
@@ -1069,6 +1092,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 customElements = this.customDataCaptureView.filter(element => element.elementId == elementToView.elementId);
             }
             addSingleCustomElementToEditor(customElements, elementToView.id, true, this.angularDataService, this.renderer, this, "workInstructions", this.tinyMceEditor.editor);
+            this.acquireSpecInstLockIfNeeded();
+
             this.domain.workInstructions.recordEdited = true;
             this.domain.workInstructions.textEdited = true;
         } else {
@@ -1181,6 +1206,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             }
         }
         this.domain.workInstructions.specificInstructionsHeader.attachmentGrp = group;
+        this.acquireSpecInstLockIfNeeded();
+
         this.domain.workInstructions.recordEdited = true;
     }
 
@@ -1192,7 +1219,32 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             }
         }
         this.domain.workInstructions.specificInstructionsHeader.attachmentGrpViewable = group;
+        this.acquireSpecInstLockIfNeeded();
+
         this.domain.workInstructions.recordEdited = true;
+    }
+
+    private acquireSpecInstLockIfNeeded(): void {
+        const specInstSn = this.domain.workInstructions.specificInstructions?.specInstSn;
+        if (specInstSn && specInstSn > 0 &&
+            this.domain.wiSpecInstLockState.lockedSn !== specInstSn &&
+            !this.domain.wiSpecInstLockState.lockedByOther) {
+
+            const requestBody = {
+                businessUnit: this.userData.businessUnit,
+                loginId: this.userData.loginId,
+                lockSN: specInstSn,
+                moduleCode: this.domain.wiSpecInstLockModuleCode
+            };
+
+            this.angularDataService.lockRecord(requestBody).subscribe(
+                (response: any) => {
+                    if (response && response.body) {
+                        this.domain.wiSpecInstLockState.lockedSn = specInstSn;
+                    }
+                }
+            );
+        }
     }
 
     openAuditTrailModal () {
@@ -1392,7 +1444,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 "moduleType":   "SN",
                 "rStatus":      "A",
                 "mtsn":         this.specificInstructionAuditTrailSelectedRecord.specInstMtsn,
-                "businessUnit": this.specificInstructionAuditTrailSelectedRecord.businessUnit ? 
+                "businessUnit": this.specificInstructionAuditTrailSelectedRecord.businessUnit ?
                     this.specificInstructionAuditTrailSelectedRecord.businessUnit :
                     this.userData.businessUnit
             };
@@ -1688,7 +1740,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     "editCellTemplate": function() {
                         if (!this.screenIsViewOnly) {
                             if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber') {
-                              return 'assetNumberEditTemplate';    
+                              return 'assetNumberEditTemplate';
                             } else if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetFamily') {
                                 return 'assetFamilyEditTemplate';
                             }
@@ -1763,13 +1815,13 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         //                 if (!self.checkEditOrDeleteSpecificInstruction(self)) {
         //                     if (self.segmentRecord && self.segmentRecord.assetInputType === 'assetNumber') {
         //                         let template = "";
-        //                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+        //                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
         //                         style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px;, height: 25.74px; padding-right: 6px" ng-click="vm.openAssetNumberFindForm()">`;
         //                         template += `</i>`;
         //                         cellElement.append(self.$compile(template)(self.$scope));
         //                     } else if (self.segmentRecord && self.segmentRecord.assetInputType === 'assetFamily') {
         //                         let template = "";
-        //                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+        //                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
         //                         style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px;, height: 25.74px; padding-right: 6px" ng-click="vm.openAssetFamilyFindForm()">`;
         //                         template += `</i>`;
         //                         cellElement.append(self.$compile(template)(self.$scope));
