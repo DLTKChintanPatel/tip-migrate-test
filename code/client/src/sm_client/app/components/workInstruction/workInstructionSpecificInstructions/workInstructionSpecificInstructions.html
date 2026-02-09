@@ -5,8 +5,30 @@
         </div>
         <div class="col-md-8">
             <div class="pull-right">
-                <button id='workInstructionSpecificInstructionsButton1' class="btn btn-md" [ngClass]="{'btn-default': displaySpecInstDetail == false, 'btn-primary': displaySpecInstDetail == true}" (click)="toggleHeader()">{{vari[0].HEADER}}</button>
-                <button id='workInstructionSpecificInstructionsButton2' class="btn btn-md btn-primary" [disabled]="domain.workInstructions.recordEdited == true || domain.accessType != 'E' || !canEditOrDeleteSpecificInstruction()"  (click)="copyHeaderSpecificInstruction()" >{{vari[0].COPY_HEADER}}</button> 
+                <button id='workInstructionSpecificInstructionsButton1' class="btn btn-md" [ngClass]="{'btn-default': displaySpecInstDetail == false, 'btn-primary': displaySpecInstDetail == true}"
+                    [disabled]="domain.wiSpecInstLockState.lockedByOther"
+                    (click)="toggleHeader()">{{vari[0].HEADER}}</button>
+                <button id='workInstructionSpecificInstructionsButton2' class="btn btn-md btn-primary"
+                    [disabled]="domain.workInstructions.recordEdited == true
+                                || (domain.wiSpecInstLockState.lockedSn > 0 && !domain.wiSpecInstLockState.lockedByOther)
+                                || domain.wiSpecInstLockState.lockedByOther
+                                || domain.accessType != 'E'
+                                || !canEditOrDeleteSpecificInstruction()"
+                    (click)="copyHeaderSpecificInstruction()">{{vari[0].COPY_HEADER}}</button>
+
+                <button id='wiSpecInstLockBtn' class="btn btn-primary"
+                    *ngIf="domain.wiSpecInstLockState.lockedByOther || domain.wiSpecInstLockState.lockedSn > 0"
+                    [attr.title]="domain.wiSpecInstLockState.recordLockStatusMessage || 'Record is locked'"
+                    [disabled]="!domain.workInstructions.specificInstructions">
+                    <i class="fa fa-lock fa-lg"></i>
+                </button>
+                <button id='wiSpecInstUnlockBtn' class="btn"
+                    [hidden]="domain.wiSpecInstLockState.lockedSn > 0 || domain.wiSpecInstLockState.lockedByOther"
+                    [attr.title]="vari[0].RECORD_IS_NOT_LOCKED || 'Record is not Locked'"
+                    [disabled]="!domain.workInstructions.specificInstructions">
+                    <i class="fa fa-unlock fa-lg"></i>
+                </button>
+
                 <button id='workInstructionSpecificInstructionsButton3' class="btn" attr.title="{{vari[0].BEGINNING}}" [disabled]="!allowFirst()" (click)="firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
@@ -20,17 +42,25 @@
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
                 <button id='workInstructionSpecificInstructionsButton7' class="btn" attr.title="{{vari[0].NEW}}"
-                 [disabled]="isSpecificInstructionCreateDisabled()" 
+                 [disabled]="isSpecificInstructionCreateDisabled()"
                  (click)="createSpecificInstruction()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
                 <button id='workInstructionSpecificInstructionsButton8' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="isSpecificInstructionDeleteDisabled()" (click)="deleteSpecificInstruction()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='workInstructionSpecificInstructionsButton9' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="domain.workInstructions.recordEdited != true || domain.accessType != 'E' " (click)="saveSpecificInstruction()">
+                <button id='workInstructionSpecificInstructionsButton9' class="btn" attr.title="{{vari[0].SAVE}}"
+                    [disabled]="(domain.workInstructions.recordEdited != true && domain.wiSpecInstLockState.lockedSn == 0)
+                                || domain.wiSpecInstLockState.lockedByOther
+                                || domain.accessType != 'E'"
+                    (click)="saveSpecificInstruction()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='workInstructionSpecificInstructionsButton10' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="domain.workInstructions.recordEdited != true || domain.accessType != 'E' " (mousedown)="cancelChanges()">
+                <button id='workInstructionSpecificInstructionsButton10' class="btn" attr.title="{{vari[0].CANCEL}}"
+                    [disabled]="(domain.workInstructions.recordEdited != true && domain.wiSpecInstLockState.lockedSn == 0)
+                                || domain.wiSpecInstLockState.lockedByOther
+                                || domain.accessType != 'E'"
+                    (mousedown)="cancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
             </div>
@@ -46,14 +76,14 @@
             <div class="col-md-4">
                 <label class="wrap-lablel" attr.title="{{vari[0].STEP_ORDER}}" >{{vari[0].STEP_ORDER}}</label>
                 <input id='workInstructionSpecificInstructions2' type="text" validate-number max="9999999999" min="1"
-                [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" (change)="domain.workInstructions.recordEdited = true" 
+                [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" (change)="domain.workInstructions.recordEdited = true"
                 [(ngModel)]="domain.workInstructions.specificInstructionsHeader.stepOrder" makeValidFloatingPointData [integerLen]="10" [floatLen]="0"
                 class="form-control" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:2')">
             </div>
             <div class="col-md-4">
                 <label class="wrap-lablel" attr.title="{{vari[0].SUB_STEP_ORDER}}" >{{vari[0].SUB_STEP_ORDER}}</label>
                 <input id='workInstructionSpecificInstructions3' type="text" validate-number max="9999999999" min="1"
-                [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" (change)="domain.workInstructions.recordEdited = true" 
+                [disabled]="!canEditOrDeleteSpecificInstruction() || domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" (change)="domain.workInstructions.recordEdited = true"
                 [(ngModel)]="domain.workInstructions.specificInstructionsHeader.stepOrderSub" makeValidFloatingPointData [integerLen]="10" [floatLen]="0"
                 class="form-control" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:3')">
             </div>
@@ -95,7 +125,7 @@
             <div class="col-md-4 col-sm-4  has-feedback">
                 <label>{{vari[0].PLAN_NUMBER}}</label>
                 <div class="input-group add-on" style="width: 100%;">
-                    <input id='workInstructionSpecificInstructions8' type="text" validate-number class="form-control input" [(ngModel)]="domain.workInstructions.specificInstructionsHeader.planNumber" [disabled]="true" 
+                    <input id='workInstructionSpecificInstructions8' type="text" validate-number class="form-control input" [(ngModel)]="domain.workInstructions.specificInstructionsHeader.planNumber" [disabled]="true"
                     (focus)="helpModalListener(vari[0].PLAN_NUMBER, 'PLAN_NUMBER', '3e36048ff0de1b67c7cf5f513d1af422489283d85cde7ec95117587516905e59:9')"/>
                 </div>
             </div>
@@ -112,8 +142,8 @@
     </div>
 </div>
 <div class="Header-drawable-wrapper">
-    <div class="row"> 
-        <div class="col-md-12">  
+    <div class="row">
+        <div class="col-md-12">
             <ul class="nav nav-tabs" role="tablist">
                 <li id="query" routerLinkActive="active" role="presentation" routerLinkActive="active" style="max-width:18em">
                     <a id="tab_0" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" [routerLink]="[listState]"
