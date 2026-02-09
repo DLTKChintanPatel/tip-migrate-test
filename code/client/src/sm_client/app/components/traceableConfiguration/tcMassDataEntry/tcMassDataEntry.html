@@ -27,20 +27,23 @@
             <div class='row' style="width: 92%">
                 <div class="col-md-12 col-sm-12">
                     
+                    @if (upperLevelFilterElements() && upperLevelFilterElements().length > 0) {
                     <tip-ui-sortable
-                        connectWith="#APQIdentificationParentId .tipitem"  
+                        connectWith="#APQIdentificationParentId .tipitem"
                         className="row tipitem margin-betn-divs"
-                        [(list)]="upperLevelFilterElements"
-                        [options]="sortableObptions3"
-                        *ngIf=" (upperLevelFilterElements && upperLevelFilterElements.length > 0)">
-                        <div *ngFor="let element of upperLevelFilterElements"
-                             class="tip-ui-sortable-item"
+                        [list]="upperLevelFilterElements()"
+                        (listChange)="upperLevelFilterElements.set($event)"
+                        [options]="sortableObptions3">
+                        @for (element of upperLevelFilterElements(); track element) {
+                        <div class="tip-ui-sortable-item"
                              [ngClass]="{'form-group col-xs-6 col-sm-4': element.isVisible}" >
                         <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                         </div>
+                        }
                         <div style="clear: both;"></div>
-            
+
                     </tip-ui-sortable>
+                    }
                 </div>
             </div>
         </div>
@@ -57,39 +60,44 @@
             <div class='row' style="width: 92%">
                 <div class="col-md-12 col-sm-12">
                     
+                    @if (lowerLevelEntryElements() && lowerLevelEntryElements().length > 0) {
                     <tip-ui-sortable
-                        connectWith="#APQIdentificationParentId .tipitem"  
+                        connectWith="#APQIdentificationParentId .tipitem"
                         className="row tipitem margin-betn-divs"
-                        [(list)]="lowerLevelEntryElements"
-                        [options]="sortableObptions3"
-                        *ngIf=" (lowerLevelEntryElements && lowerLevelEntryElements.length > 0)">
-                        <div *ngFor="let element of lowerLevelEntryElements"
-                             class="tip-ui-sortable-item"
+                        [list]="lowerLevelEntryElements()"
+                        (listChange)="lowerLevelEntryElements.set($event)"
+                        [options]="sortableObptions3">
+                        @for (element of lowerLevelEntryElements(); track element) {
+                        <div class="tip-ui-sortable-item"
                              [ngClass]="{'form-group col-xs-6 col-sm-4': element.isVisible}" >
                         <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                         </div>
+                        }
                         <div style="clear: both;"></div>
-            
+
                     </tip-ui-sortable>
+                    }
                 </div>
             </div>
         </div>
         <div class='row'>
             <div class='col-md-4 col-sm-4 col-xs-12'>
                 <label for="user_lastname" >{{lang().PART_NUMBER_FILTER}}</label>
-                <input id='tcMassDataEntry1' type="text" class="form-control input-sm " list="partNumberMRUList" [(ngModel)]="partNumFilter" (keyup.enter)="filterChange()"  name="none" autocomplete="off" (focus)="helpModalListener(lang().PART_NUMBER_FILTER, 'Part_Number_Filter', '048c408943fb60d22f021c13db18a795ad17c8eba0d45e0d22f71c76735d8790:0')"/>
+                <input id='tcMassDataEntry1' type="text" class="form-control input-sm " list="partNumberMRUList" [value]="partNumFilter()" (input)="partNumFilter.set($any($event.target).value)" (keyup.enter)="filterChange()"  name="none" autocomplete="off" (focus)="helpModalListener(lang().PART_NUMBER_FILTER, 'Part_Number_Filter', '048c408943fb60d22f021c13db18a795ad17c8eba0d45e0d22f71c76735d8790:0')"/>
                 <datalist id="partNumberMRUList">
-                    <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
+                    @for (partNumberMRUData of partNumberMRUValues; track partNumberMRUData) {
+                    <option value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
+                    }
                 </datalist>
             </div>
-            <div class='col-md-3 col-sm-3 col-xs-12'>  
+            <div class='col-md-3 col-sm-3 col-xs-12'>
                 <div>
-                    <input id="tiOnly" type="checkbox" (change)="filterChange()" [(ngModel)]="tiOnly">{{lang().TRACEABLE_ITEMS_ONLY}}>
+                    <input id="tiOnly" type="checkbox" [checked]="tiOnly()" (change)="tiOnly.set($any($event.target).checked); filterChange()">{{lang().TRACEABLE_ITEMS_ONLY}}>
                 </div>
             </div>
-            <div class='col-md-3 col-sm-3 col-xs-12'>  
+            <div class='col-md-3 col-sm-3 col-xs-12'>
                 <div>
-                    <input id="tiMissing" type="checkbox" (change)="filterChange()" [(ngModel)]="tiMissing">{{lang().MISSING_TRACEABILITY_ONLY}}>
+                    <input id="tiMissing" type="checkbox" [checked]="tiMissing()" (change)="tiMissing.set($any($event.target).checked); filterChange()">{{lang().MISSING_TRACEABILITY_ONLY}}>
                 </div>
             </div>
             <div class='col-md-2 col-sm-2 col-xs-12'>
@@ -102,10 +110,10 @@
         <br/>
         <div class='row'>
             <div class="col-md-12 col-sm-12 col-xs-12">
-                <tip-grid 
-                    [gridContainer]= "tcLowerLevelGridContainer" 
-                    [gridConfig]= "tcLowerLevelGridConfig" 
-                    [results]= "domain.tcLowerLevelList" 
+                <tip-grid
+                    [gridContainer]= "tcLowerLevelGridContainer"
+                    [gridConfig]= "tcLowerLevelGridConfig()" 
+                    [results]= "domain.tcLowerLevelList()" 
                     
                     [stateGenericName]= "tcLowerLevelConfigGenericName"
                     

@@ -6,11 +6,13 @@
                 <fieldset class="scheduler-border">
                     <div class="row margin-btn-rows">
                         <div class="col-md-3 col-sm-6">
-                            <input id='tcSessionVariables1' type="checkbox" [(ngModel)]="sessionVarObj.tcEnableSessionVar" (ngModelChange)="onSessionVarChanged()" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="isScreenViewOnly()" (focus)="helpModalListener(lang().ENABLE_SESSION_VARIABLES, 'Enable_Session_Variables', '9a1e1a67e98f63a92e599851f02c0ad84861d472baa077a571e238beea00688a:0')"> <label >{{ lang().ENABLE_SESSION_VARIABLES }}</label>
+                            <input id='tcSessionVariables1' type="checkbox" [ngModel]="sessionVarObj().tcEnableSessionVar" (ngModelChange)="updateTcEnableSessionVar($event); onSessionVarChanged()" tipTrueFalseValue trueValue="T" falseValue="F" [disabled]="isScreenViewOnly()" (focus)="helpModalListener(lang().ENABLE_SESSION_VARIABLES, 'Enable_Session_Variables', '9a1e1a67e98f63a92e599851f02c0ad84861d472baa077a571e238beea00688a:0')"> <label >{{ lang().ENABLE_SESSION_VARIABLES }}</label>
                         </div>
-                        <div class="col-md-3 col-sm-6" *ngIf="sessionVarObj.tcEnableSessionVar == 'T'">
-                            <input id='tcSessionVariables2' type="checkbox" [(ngModel)]="sessionVarObj.tcConfirmSessionVarUse" tipTrueFalseValue trueValue="T" falseValue="F"  [disabled]="isScreenViewOnly()" (focus)="helpModalListener(lang().CONFIRM_SESSION_VARIABLES_USE, 'Confirm_Session_Variables_Use')"> <label>{{ lang().CONFIRM_SESSION_VARIABLES_USE }}</label>
-                        </div>
+                        @if (sessionVarObj().tcEnableSessionVar == 'T') {
+                            <div class="col-md-3 col-sm-6">
+                                <input id='tcSessionVariables2' type="checkbox" [ngModel]="sessionVarObj().tcConfirmSessionVarUse" (ngModelChange)="updateTcConfirmSessionVarUse($event)" tipTrueFalseValue trueValue="T" falseValue="F"  [disabled]="isScreenViewOnly()" (focus)="helpModalListener(lang().CONFIRM_SESSION_VARIABLES_USE, 'Confirm_Session_Variables_Use')"> <label>{{ lang().CONFIRM_SESSION_VARIABLES_USE }}</label>
+                            </div>
+                        }
                     </div>
             </fieldset>
             </div>
@@ -24,7 +26,7 @@
                             <label >{{ lang().DEFAULT_OPERATION_CODE_FOR_A_NEW_TRACEABLE_CONFIGURATION }}</label> 
                         </div>
                         <div class="col-md-4 col-sm-4 has-feedback">
-                            <input id='tcSessionVariables3' type="text" class="form-control" [(ngModel)]="sessionVarObj.dfltOpCodeForTc" [disabled]="isScreenViewOnly()" name="none" autocomplete="off" (focus)="helpModalListener(lang().DEFAULT_OPERATION_CODE_FOR_A_NEW_TRACEABLE_CONFIGURATION, 'Default_Operation_Code', '9a1e1a67e98f63a92e599851f02c0ad84861d472baa077a571e238beea00688a:1')" capitalize="true"> <span (click)="!isScreenViewOnly() && openOperationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <input id='tcSessionVariables3' type="text" class="form-control" [ngModel]="sessionVarObj().dfltOpCodeForTc" (ngModelChange)="updateDfltOpCodeForTc($event)" [disabled]="isScreenViewOnly()" name="none" autocomplete="off" (focus)="helpModalListener(lang().DEFAULT_OPERATION_CODE_FOR_A_NEW_TRACEABLE_CONFIGURATION, 'Default_Operation_Code', '9a1e1a67e98f63a92e599851f02c0ad84861d472baa077a571e238beea00688a:1')" capitalize="true"> <span (click)="!isScreenViewOnly() && openOperationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                 </fieldset>
@@ -37,7 +39,9 @@
 </div>
 
 
-<tip-operation-find-form [lang]="lang()" *ngIf="operationFindForm.componentLoaded" [lookupParams]="paramsAppliesTo"  (onOkClicked)="operationFindFormGridClickOk($event)"></tip-operation-find-form>
+@if (operationFindForm.componentLoaded) {
+    <tip-operation-find-form [lang]="lang()" [lookupParams]="paramsAppliesTo"  (onOkClicked)="operationFindFormGridClickOk($event)"></tip-operation-find-form>
+}
 
 
 

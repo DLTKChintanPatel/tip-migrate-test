@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, viewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild } from '@angular/core';
 import { TipPivotGridConfig } from 'src/sm_client/app/components/tipBasicComponents/tip-pivot-grid/tip-pivot-grid.types';
 import { TipGridConfig, TipGridConfigPreparationParams } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
@@ -35,6 +35,7 @@ import { LoadResultObject } from 'devextreme/common/data';
 @Component({
     templateUrl: './ipInspectList.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
     TipPivotGridComponent,
     QueryBuilderComponent,
@@ -149,8 +150,10 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         }
 
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-            this.ipInspectListGridConfig = this.getListGridConfig( this.lang() );
-            this.getGridData();
+            if (this.domain.dataGrid) {
+                this.ipInspectListGridConfig = this.getListGridConfig( this.lang() );
+                this.getGridData();
+            }
         });
 
         this.subscribeToEventQueueService(this.domain, 'IP_RECORD_CHANGED', () => {
@@ -314,6 +317,9 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     }
 
     getListGridConfig ( lang ) {
+        if (!this.domain.dataGrid) {
+            return null;
+        }
         let gridConfig = this.domain.dataGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
         gridConfig.columns = this.ipListService.getIpInspectListColumns( lang );
         gridConfig.columnAutoWidth = true;
@@ -452,6 +458,9 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     }
 
     setupCustomStoreForQuery(params: QueryBuilderQueryType) {
+        if (!this.domain.dataGrid) {
+            return;
+        }
         this.ipListGridCustomStore = this.domain.dataGrid.setupCustomStoreForQuery(this.domain.getKeyName(), params, (params) => this.performIpListQuery(params));
     }
 
@@ -485,6 +494,9 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     }
 
     changeSelectedRow (shouldUpdateDatagrid: boolean = false, navigateToPage?) {
+        if (!this.domain.dataGrid) {
+            return;
+        }
         let dataGrid = this.domain.dataGrid.getGridInstance();
         const allSelectedRows = this.domain.getAllSelectedListRows();
         if (dataGrid && shouldUpdateDatagrid) {

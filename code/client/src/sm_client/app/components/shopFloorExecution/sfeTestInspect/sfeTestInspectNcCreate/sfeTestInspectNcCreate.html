@@ -8,19 +8,19 @@
         </div>
         <div class="row">
             <div class="col-xs-12">
-                <tip-grid #sourceNcListGrid 
-                    [gridContainer]="sourceNcGridContainer" 
-                    [gridConfig]="gridConfiguration"
-                    [results]="defectList" 
-                    [stateGenericName]="sourceNCGenericName" 
+                <tip-grid #sourceNcListGrid
+                    [gridContainer]="sourceNcGridContainer"
+                    [gridConfig]="gridConfiguration()"
+                    [results]="defectList()"
+                    [stateGenericName]="sourceNCGenericName"
                     [lang]="lang()">
                 </tip-grid>
             </div>
         </div>
-        <div class="row">        
+        <div class="row">
             <div class="col-xs-4 col-xs-offset-8">
                 <button id='sfeTestInspectNcCreateButton1' class="btn btn-default" (click)="onclickCancel()">Cancel</button>
-                <button id="createOrUpdateNc" class="btn btn-primary" (click)="onclickCreateNC()" [disabled]="!hasSelected">Create NC</button>
+                <button id="createOrUpdateNc" class="btn btn-primary" (click)="onclickCreateNC()" [disabled]="!hasSelected()">Create NC</button>
             </div>
         </div>
     </div>
@@ -37,10 +37,10 @@
                             <div class="col-sm-12">
                                 <div class="row">
                                     <div class="col-sm-12">
-                                        <tip-grid #ncTypeListGrid 
-                                            [gridContainer]="ncTypeListGridContainer" 
-                                            [gridConfig]="ncTypeListGridConfig"
-                                            [results]="ncTypeListGridData" 
+                                        <tip-grid #ncTypeListGrid
+                                            [gridContainer]="ncTypeListGridContainer"
+                                            [gridConfig]="ncTypeListGridConfig()"
+                                            [results]="ncTypeListGridData()"
                                             [lang]="lang()">
                                         </tip-grid>
                                     </div>

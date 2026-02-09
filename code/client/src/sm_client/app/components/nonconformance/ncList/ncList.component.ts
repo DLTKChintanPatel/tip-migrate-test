@@ -323,7 +323,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
             this.loadSfeQuery(this.domain.externalDomain.selectedWorkOrderData);
         }
 
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer(), this.pivotGridGenericName(), this.pivotGridComponent().getPivotInstance());
+        const pivotComponent = this.pivotGridComponent();
+        if (pivotComponent && pivotComponent.getPivotInstance()) {
+            this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer(), this.pivotGridGenericName(), pivotComponent.getPivotInstance());
+        }
 
         this.activate();
 

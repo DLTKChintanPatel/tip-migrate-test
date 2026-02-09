@@ -1,5 +1,5 @@
 'use strict';
-import { Component, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, viewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import {TraceableElementTransactionsService} from './traceableElementTransactions.service';
@@ -16,18 +16,17 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-import { CommonModule } from '@angular/common';
 @Component({
 	selector: 'traceable-element-transactions',
     templateUrl: './traceableElementTransactions.html',
     standalone: true,
     imports: [
-        CommonModule,
         FormsModule,
         RouterModule,
         GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TraceableElementTransactions extends BaseComponentController {
     traceableElementTransactionsService: TraceableElementTransactionsService;
@@ -35,7 +34,9 @@ export class TraceableElementTransactions extends BaseComponentController {
     domain: TraceableElementTransactionsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+
+	// ViewChild as signal
+	headerButtonRowComponent = viewChild<GenericCodeMaintenanceHeaderButtonRowComponent>(GenericCodeMaintenanceHeaderButtonRowComponent);
 
     constructor(traceableElementTransactionsService: TraceableElementTransactionsService, traceableElementTransactionsDomain: TraceableElementTransactionsDomain, tipSharedService: TipSharedService, router: Router) {
         super("traceableElementTransactions", tipSharedService.angularDataService, tipSharedService.navigationService, traceableElementTransactionsDomain, tipSharedService, router);
@@ -46,8 +47,8 @@ export class TraceableElementTransactions extends BaseComponentController {
         this.userData = this.angularDataService.getUser().getUserData();
         this.traceableElementTransactionsService = traceableElementTransactionsService;
         // Initialize objects to prevent undefined errors
-        if (!this.domain.currentSelectedRecord) {
-            this.domain.currentSelectedRecord = {};
+        if (!this.domain.currentSelectedRecord()) {
+            this.domain.currentSelectedRecord.set({});
         }
         // Removed UI-Router reference - replaced with NavigationService
     }
@@ -55,13 +56,13 @@ export class TraceableElementTransactions extends BaseComponentController {
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.domain.isShopFloorTransaction = this.tipSharedService.stateInfoService.getCurrentState().includes('shopfloorexecution');
+        this.domain.isShopFloorTransaction.set(this.tipSharedService.stateInfoService.getCurrentState().includes('shopfloorexecution'));
         this.domain.updateTabInfo();
-        this.domain.allAttachmentBarSettings = [];
+        this.domain.allAttachmentBarSettings.set([]);
         this.activate();
         this.getSnSetUp();
         this.getNcPwadmin();
-        if(this.domain.isShopFloorTransaction){
+        if(this.domain.isShopFloorTransaction()){
             this.validateUnAuthorizedAccess('SFEfrmSfeProcess822');
         }else{
             this.validateUnAuthorizedAccess('SNfrmSnTransHist214');
@@ -89,8 +90,8 @@ export class TraceableElementTransactions extends BaseComponentController {
             this.saveDataToDb(false, false);
         });
 
-        if(!this.domain.currentSelectedRecord) {
-            this.domain.currentSelectedRecord = {};
+        if(!this.domain.currentSelectedRecord()) {
+            this.domain.currentSelectedRecord.set({});
         }
     }
 
@@ -99,81 +100,84 @@ export class TraceableElementTransactions extends BaseComponentController {
     }
 
     createNewRecord() {
-        this.domain.createNewDisable = true;
-        this.domain.newRecord = true;
-        this.domain.currentSelectedRecord = {};
-        this.domain.currentSelectedRecord.rstatus = "A";
-        this.domain.currentSelectedRecord.businessUnit = this.userData.businessUnit;
-        this.domain.currentSelectedRecord.gserialAssignPk = 0;
-        this.domain.currentSelectedRecord.isTextRevised = "F";
-        this.domain.currentSelectedRecord.revision = 1;
-        this.domain.currentSelectedRecord.whoModified = this.userData.loginId;
-        this.domain.currentSelectedRecord.dateModifiedString = null;
-        this.domain.currentSelectedRecord.serialnum = "";
-        this.domain.currentSelectedRecord.snsn = null;
-        this.domain.currentSelectedRecord.dateCodeQuantity = null;
-        this.domain.currentSelectedRecord.operator = this.userData.loginId;
-        this.domain.currentSelectedRecord.dateCode = "";
-        this.domain.currentSelectedRecord.heatCode = "";
-        this.domain.currentSelectedRecord.queTimeHrs = null;
-        this.domain.currentSelectedRecord.lotCode = "";
-        this.domain.currentSelectedRecord.traceCode = "";
-        this.domain.currentSelectedRecord.partRev = "";
-        this.domain.currentSelectedRecord.partNumber = "";
-        this.domain.currentSelectedRecord.inspectPartRevision = "";
-        this.domain.currentSelectedRecord.workOrder = "";
-        this.domain.currentSelectedRecord.operation = "";
-        this.domain.currentSelectedRecord.opcodeRevision = 1;
-        this.domain.currentSelectedRecord.prevWorkOrder = "";
-        this.domain.currentSelectedRecord.opdatetime = null;
-        this.domain.currentSelectedRecord.stepOrder = null;
-        this.domain.currentSelectedRecord.stepOrderSub = null;
-        this.domain.currentSelectedRecord.workShift = "";
-        this.domain.currentSelectedRecord.workCenter = "";
-        this.domain.currentSelectedRecord.opControlInspection = "F";
-        this.domain.currentSelectedRecord.opControlManufacturing = "F";
-        this.domain.currentSelectedRecord.opControlOsp = "F";
-        this.domain.currentSelectedRecord.factoryCode = "";
-        this.domain.currentSelectedRecord.nextOperation = "";
-        this.domain.currentSelectedRecord.locateCode = "";
-        this.domain.currentSelectedRecord.nextOperationStepOrder = null;
-        this.domain.currentSelectedRecord.nextOperationStepOrderSub = null;
-        this.domain.currentSelectedRecord.lineQty = null;
-        this.domain.currentSelectedRecord.ncLetter = "";
-        this.domain.currentSelectedRecord.accepted = "F";
-        this.domain.currentSelectedRecord.ncnumber = "";
-        this.domain.currentSelectedRecord.batchNumber = "";
-        this.domain.currentSelectedRecord.retestInsp = "F";
-        this.domain.currentSelectedRecord.defectnum = "";
-        this.domain.currentSelectedRecord.defectQty = null;
-        this.domain.currentSelectedRecord.component = "";
-        this.domain.currentSelectedRecord.compvend = "";
-        this.domain.currentSelectedRecord.siteCode = "";
-        this.domain.currentSelectedRecord.designate = "";
-        this.domain.currentSelectedRecord.operresp = "";
-        this.domain.currentSelectedRecord.genNcNumber = "";
-        this.domain.currentSelectedRecord.transHistMtsn = 0;
-        this.domain.currentSelectedRecord.attachmentGrp = 0;
-        this.domain.currentSelectedRecord.uidConfirmed = "F";
-        this.domain.currentSelectedRecord.whoUidConfirmed = "";
-        this.domain.currentSelectedRecord.dateUidConfirmed = null;
-        this.domain.currentSelectedRecord.storedUid = "";
-        this.domain.currentSelectedRecord.concatenatedUid = "";
-        this.domain.currentSelectedRecord.overrideBy = "";
-        this.domain.currentSelectedRecord.overrideMtsn = 0;
-        this.domain.currentSelectedRecord.isCommentRevised = "F";
-        this.domain.currentSelectedRecord.isAttachmentRevised = "F";
-        this.domain.currentSelectedRecord.fromHost = "F";
-        this.domain.currentSelectedRecord.reworkStep = "F";
-        // this.domain.currentSelectedRecord.isCustSnTextRevised = "F";
+        this.domain.createNewDisable.set(true);
+        this.domain.newRecord.set(true);
+
+        const newRecord = {
+            rstatus: "A",
+            businessUnit: this.userData.businessUnit,
+            gserialAssignPk: 0,
+            isTextRevised: "F",
+            revision: 1,
+            whoModified: this.userData.loginId,
+            dateModifiedString: null,
+            serialnum: "",
+            snsn: null,
+            dateCodeQuantity: null,
+            operator: this.userData.loginId,
+            dateCode: "",
+            heatCode: "",
+            queTimeHrs: null,
+            lotCode: "",
+            traceCode: "",
+            partRev: "",
+            partNumber: "",
+            inspectPartRevision: "",
+            workOrder: "",
+            operation: "",
+            opcodeRevision: 1,
+            prevWorkOrder: "",
+            opdatetime: null,
+            stepOrder: null,
+            stepOrderSub: null,
+            workShift: "",
+            workCenter: "",
+            opControlInspection: "F",
+            opControlManufacturing: "F",
+            opControlOsp: "F",
+            factoryCode: "",
+            nextOperation: "",
+            locateCode: "",
+            nextOperationStepOrder: null,
+            nextOperationStepOrderSub: null,
+            lineQty: null,
+            ncLetter: "",
+            accepted: "F",
+            ncnumber: "",
+            batchNumber: "",
+            retestInsp: "F",
+            defectnum: "",
+            defectQty: null,
+            component: "",
+            compvend: "",
+            siteCode: "",
+            designate: "",
+            operresp: "",
+            genNcNumber: "",
+            transHistMtsn: 0,
+            attachmentGrp: 0,
+            uidConfirmed: "F",
+            whoUidConfirmed: "",
+            dateUidConfirmed: null,
+            storedUid: "",
+            concatenatedUid: "",
+            overrideBy: "",
+            overrideMtsn: 0,
+            isCommentRevised: "F",
+            isAttachmentRevised: "F",
+            fromHost: "F",
+            reworkStep: "F"
+        };
+
+        this.domain.currentSelectedRecord.set(newRecord);
         this.navigate(['/app/traceableelementtransactions/traceableelementtransactionsformview'], {});
     }
 
     cancelEdit() {
-        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            this.domain.createNewDisable = false;
+        TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettings()).then(() => {
+            this.domain.createNewDisable.set(false);
             this.domain.clearFlags();
-            this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.originalRecord);
+            this.domain.currentSelectedRecord.set(lodash.cloneDeep(this.domain.originalRecord()));
             this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
         });
     }
@@ -184,7 +188,7 @@ export class TraceableElementTransactions extends BaseComponentController {
                 this.warningMessage = data.message;
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.domain.snSetupObj = data.snSetup;
+                this.domain.snSetupObj.set(data.snSetup);
             }
         } );
     }
@@ -199,7 +203,7 @@ export class TraceableElementTransactions extends BaseComponentController {
                 let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.domain.ncPwAdmin = data.ncPwAdmin;
+                this.domain.ncPwAdmin.set(data.ncPwAdmin);
             }
         });
     }
@@ -220,34 +224,35 @@ export class TraceableElementTransactions extends BaseComponentController {
     }
 
     saveDataToDb (isDeleting, isReactivating) {
-        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings).then(() => {
-            if (this.domain.currentSelectedRecord) {
-                this.domain.currentSelectedRecord.opdatetime = dateToFrmtDate(this.domain.currentSelectedRecord.opdatetime);
-                this.domain.currentSelectedRecord.commentText = this.removeHeadAndBodyTagsFromHTML(this.domain.currentSelectedRecord.commentText);
-                if (this.domain.currentSelectedRecord.workOrder && (!isDeleting || this.domain.currentSelectedRecord.snTransHistPk == 0)) {
-                    this.angularDataService.addMRUEntry('workOrderMRU', this.domain.currentSelectedRecord.workOrder);
+        TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarSettings()).then(() => {
+            const currentRecord = this.domain.currentSelectedRecord();
+            if (currentRecord) {
+                currentRecord.opdatetime = dateToFrmtDate(currentRecord.opdatetime);
+                currentRecord.commentText = this.removeHeadAndBodyTagsFromHTML(currentRecord.commentText);
+                if (currentRecord.workOrder && (!isDeleting || currentRecord.snTransHistPk == 0)) {
+                    this.angularDataService.addMRUEntry('workOrderMRU', currentRecord.workOrder);
                 }
-                if (this.domain.currentSelectedRecord.partNumber && (!isDeleting || this.domain.currentSelectedRecord.snTransHistPk == 0)) {
-                    this.angularDataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.partNumber);
+                if (currentRecord.partNumber && (!isDeleting || currentRecord.snTransHistPk == 0)) {
+                    this.angularDataService.addMRUEntry('partNumberMRU', currentRecord.partNumber);
                 }
-                if (this.domain.currentSelectedRecord.prevWorkOrder && (!isDeleting || this.domain.currentSelectedRecord.snTransHistPk == 0)) {
-                    this.angularDataService.addMRUEntry('workOrderMRU', this.domain.currentSelectedRecord.prevWorkOrder);
+                if (currentRecord.prevWorkOrder && (!isDeleting || currentRecord.snTransHistPk == 0)) {
+                    this.angularDataService.addMRUEntry('workOrderMRU', currentRecord.prevWorkOrder);
                 }
-                if (this.domain.currentSelectedRecord.workCenter && (!isDeleting || this.domain.currentSelectedRecord.snTransHistPk == 0)) {
-                    this.angularDataService.addMRUEntry('workCenterMRU', this.domain.currentSelectedRecord.workCenter);
+                if (currentRecord.workCenter && (!isDeleting || currentRecord.snTransHistPk == 0)) {
+                    this.angularDataService.addMRUEntry('workCenterMRU', currentRecord.workCenter);
                 }
-                if (this.domain.currentSelectedRecord.component && (!isDeleting || this.domain.currentSelectedRecord.snTransHistPk == 0)) {
-                    this.angularDataService.addMRUEntry('partNumberMRU', this.domain.currentSelectedRecord.component);
+                if (currentRecord.component && (!isDeleting || currentRecord.snTransHistPk == 0)) {
+                    this.angularDataService.addMRUEntry('partNumberMRU', currentRecord.component);
                 }
-                if (this.domain.currentSelectedRecord.compvend && (!isDeleting || this.domain.currentSelectedRecord.snTransHistPk == 0)) {
-                    this.angularDataService.addMRUEntry('supplierMRU', this.domain.currentSelectedRecord.compvend);
+                if (currentRecord.compvend && (!isDeleting || currentRecord.snTransHistPk == 0)) {
+                    this.angularDataService.addMRUEntry('supplierMRU', currentRecord.compvend);
                 }
                 let params = {
-                    "snTransHistRecord": this.domain.currentSelectedRecord,
-                    "businessUnit":      this.domain.currentSelectedRecord.businessUnit,
+                    "snTransHistRecord": currentRecord,
+                    "businessUnit":      currentRecord.businessUnit,
                     "isReactivating":    isReactivating ? true : false,
-                    "isUpdating":        !isDeleting && this.domain.currentSelectedRecord.snTransHistPk > 0 ? true : false,
-                    "isCreating":        ( this.domain.currentSelectedRecord.snTransHistPk != 0 && this.domain.currentSelectedRecord.snTransHistPk > 0 ) ? false : true,
+                    "isUpdating":        !isDeleting && currentRecord.snTransHistPk > 0 ? true : false,
+                    "isCreating":        ( currentRecord.snTransHistPk != 0 && currentRecord.snTransHistPk > 0 ) ? false : true,
                     "isDeleting":        isDeleting ? true : false,
                 };
                 // if((params.isUpdating) && !this.validateData()){
@@ -262,36 +267,44 @@ export class TraceableElementTransactions extends BaseComponentController {
                     } else {
                         if (params.isCreating) {
                             this.domain.originalGridData.push(data.snTransHistRecord);
-                            this.domain.currentGridResults.push(data.snTransHistRecord);
-                            this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+                            this.domain.currentGridResults.update(arr => [...arr, data.snTransHistRecord]);
+                            this.domain.currentRecordIndex = this.domain.currentGridResults().length - 1;
                         } else if ( params.isUpdating && !params.isReactivating) {
-                            let rowIndex = this.domain.originalGridData.findIndex(row => row.snTransHistPk == this.domain.currentSelectedRecord.snTransHistPk);
+                            let rowIndex = this.domain.originalGridData.findIndex(row => row.snTransHistPk == this.domain.currentSelectedRecord().snTransHistPk);
                             if ( rowIndex > -1 ) {
                                 this.domain.originalGridData[rowIndex] = data.snTransHistRecord;
                             }
-                            this.domain.currentGridResults[this.domain.currentRecordIndex] = data.snTransHistRecord;
+                            this.domain.currentGridResults.update(arr => {
+                                const newArr = [...arr];
+                                newArr[this.domain.currentRecordIndex] = data.snTransHistRecord;
+                                return newArr;
+                            });
                         } else if (params.isDeleting || params.isReactivating) {
                             if ( this.domain.originalGridData && this.domain.originalGridData.length > 0 ) {
-                                let rowIndex = this.domain.originalGridData.findIndex(row => row.snTransHistPk == this.domain.currentSelectedRecord.snTransHistPk);
+                                let rowIndex = this.domain.originalGridData.findIndex(row => row.snTransHistPk == this.domain.currentSelectedRecord().snTransHistPk);
                                 if ( rowIndex > -1 ) {
-                                    this.domain.originalGridData.splice( rowIndex, 1 );
+                                    this.domain.originalGridData.splice(rowIndex, 1);
                                 }
-                                this.domain.currentSelectedRecord = {};
-                                this.domain.originalRecord = {};
+                                this.domain.currentSelectedRecord.set({});
+                                this.domain.originalRecord.set({});
                                 this.navigate(['/app/traceableelementtransactions/traceableelementtransactionslist'], {});
                                 return;
                             }
-                            if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 ) {
-                                this.domain.currentGridResults.splice( this.domain.currentRecordIndex, 1 );
-                                if (this.domain.currentGridResults.length > 0) {
+                            if ( this.domain.currentGridResults() && this.domain.currentGridResults().length > 0 ) {
+                                this.domain.currentGridResults.update(arr => {
+                                    const newArr = [...arr];
+                                    newArr.splice(this.domain.currentRecordIndex, 1);
+                                    return newArr;
+                                });
+                                if (this.domain.currentGridResults().length > 0) {
                                     if (this.domain.currentRecordIndex > 0) {
                                         this.domain.currentRecordIndex--;
                                     }
-                                    this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex]
-                                    this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                                    this.domain.currentSelectedRecord.set(this.domain.currentGridResults()[this.domain.currentRecordIndex]);
+                                    this.domain.originalRecord.set(lodash.cloneDeep(this.domain.currentSelectedRecord()));
                                 } else {
-                                    this.domain.currentSelectedRecord = {};
-                                    this.domain.originalRecord = {};
+                                    this.domain.currentSelectedRecord.set({});
+                                    this.domain.originalRecord.set({});
                                 }
                             }
                             if (!this.domain.originalGridData || this.domain.originalGridData.length == 0 ) {
@@ -308,10 +321,10 @@ export class TraceableElementTransactions extends BaseComponentController {
     }
 
     setRecord(record) {
-        this.domain.currentSelectedRecord = record;
-        this.domain.originalRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
-        this.domain.createNewDisable = false;
-        this.domain.newRecord = false;
+        this.domain.currentSelectedRecord.set(record);
+        this.domain.originalRecord.set(lodash.cloneDeep(record));
+        this.domain.createNewDisable.set(false);
+        this.domain.newRecord.set(false);
         this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
     }
 }

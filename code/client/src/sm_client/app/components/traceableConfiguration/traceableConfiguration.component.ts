@@ -1,6 +1,6 @@
 import { Router, RouterModule } from '@angular/router';
 'use strict';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TraceableConfigurationDomain } from './traceableConfiguration.domain';
@@ -18,18 +18,18 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
         RouterModule,
         FormsModule,
         TipDownloadFileComponent
-    ],  })
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
 export class TraceableConfiguration extends TraceableConfigurationCommonController implements OnInit,OnDestroy,AfterViewInit {
 
     partNumberMRUValues: any;
     clockStatePromise: any;
-    
+
     processReport: any;
-    disableLimitInput: boolean;
-    disableDeviceHistoryReportOpt: boolean;
     tcTabUrlMap: Map<string, string>;
-    
-    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
+
+    tipDownloadFileComponent = viewChild<TipDownloadFileComponent>(TipDownloadFileComponent);
     warningMessage: string;
     constructor(public domain: TraceableConfigurationDomain, public traceableConfigurationService: TraceableConfigurationService, public tipSharedService: TipSharedService, protected router: Router) {
         super( "traceableconfiguration", domain, traceableConfigurationService, tipSharedService, router );
@@ -46,11 +46,11 @@ export class TraceableConfiguration extends TraceableConfigurationCommonControll
         //     showFirstPane("ShopFloorSplitter");
         // }
 
-        this.domain.isShopFloorTc = ( this.tipSharedService.stateInfoService.getCurrentState().includes( 'shopfloorexecution' ) );
-        this.updateTcTabUrls(this.domain.isShopFloorTc);
+        this.domain.isShopFloorTc.set( this.tipSharedService.stateInfoService.getCurrentState().includes( 'shopfloorexecution' ) );
+        this.updateTcTabUrls(this.domain.isShopFloorTc());
         this.imSetup = null;
 
-        this.domain.reportTypeList = [];
+        this.domain.reportTypeList.set([]);
         this.findFormLoaded = {};
         this.getReportTypeList();
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
@@ -60,7 +60,10 @@ export class TraceableConfiguration extends TraceableConfigurationCommonControll
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.domain.tipDownloadFileComponent = this.tipDownloadFileComponent;
+        const downloadFileComponent = this.tipDownloadFileComponent();
+        if (downloadFileComponent) {
+            this.domain.tipDownloadFileComponent = downloadFileComponent;
+        }
     }
 
     updateTcTabUrls(fromSfe: boolean = false): void {

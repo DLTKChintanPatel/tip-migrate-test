@@ -2020,7 +2020,9 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     cancelTraceable() {
-        this.ipTraceGridData.set(structuredClone( this.domain.ipDto.serialList ));
+        if (this.domain.ipDto?.serialList) {
+            this.ipTraceGridData.set(structuredClone( this.domain.ipDto.serialList ));
+        }
         if (this.workOrderLotInteg) {
             this.workOrderLotInteg = false;
             this.saveNewIpRecord();

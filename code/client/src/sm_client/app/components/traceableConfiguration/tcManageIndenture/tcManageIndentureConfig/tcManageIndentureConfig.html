@@ -17,17 +17,17 @@
         <div class="tab-content" style="display: flex">
             <div id="indentureConfigEndItem" class="tab-pane fade in active">
                 <div style="margin-top: 5px">
-                    <button id='tcManageIndentureConfigButton1' class="btn" attr.title="{{lang().SAVE}}" [disabled]="isScreenViewOnly || !domain.isConfigUpdating" (click)="saveSerialNumRel()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                    <button id='tcManageIndentureConfigButton2' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="isScreenViewOnly || !domain.isConfigUpdating" (mousedown)="cancelSerialNumRel()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                    <button id='tcManageIndentureConfigButton1' class="btn" attr.title="{{lang().SAVE}}" [disabled]="isScreenViewOnly() || !domain.isConfigUpdating" (click)="saveSerialNumRel()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                    <button id='tcManageIndentureConfigButton2' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="isScreenViewOnly() || !domain.isConfigUpdating" (mousedown)="cancelSerialNumRel()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                     <label style="font-size: 1.5em">{{lang().INTERNAL_CUSTOMER_SERIAL_NUMBER_RELATION}}</label>
                 </div>
                 <div class="row">
                     <div class="tipitem margin-betn-divs" style="border:none">
-                        <div *ngFor="let element of snRelation; let i = index">
+                        @for (element of snRelation(); track $index; let i = $index) {
                             <div class="form-group col-xs-12 col-sm-6 col-md-4">
-                                <tip-qa-ui [(element)]="snRelation[i]" [lang]="lang()"></tip-qa-ui>
+                                <tip-qa-ui [element]="element" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                             </div>
-                        </div>
+                        }
                     </div>
                 </div>
                 <div>
@@ -35,11 +35,11 @@
                 </div>
                 <div class="row">
                     <div class="tipitem margin-betn-divs" style="border:none">
-                        <div *ngFor="let element of securityControlled; let i = index">
+                        @for (element of securityControlled(); track $index; let i = $index) {
                             <div class="form-group col-xs-12 col-sm-6 col-md-4">
-                                <tip-qa-ui [(element)]="securityControlled[i]" [lang]="lang()"></tip-qa-ui>
+                                <tip-qa-ui [element]="element" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                             </div>
-                        </div>
+                        }
                     </div>
                 </div>
                 <div class="row">
@@ -48,10 +48,10 @@
                             <span>
                                 <label class="wrap-lablel" style="width:95px">{{lang().COMMENTS}}</label>
                             </span>
-                            <textarea id="commentsText" class="form-control" rows="4" [(ngModel)]="memoText.text" (ngModelChange)="memoTextEdited = true; dataModified()" [disabled]="isScreenViewOnly"></textarea>
+                            <textarea id="commentsText" class="form-control" rows="4" [ngModel]="memoText().text" (ngModelChange)="updateMemoText($event)" [disabled]="isScreenViewOnly()"></textarea>
                             <tip-attachment-bar #serialAssignAttachment
                                                 [lang]="lang()"
-                                                [(settings)]="serialAssignAttachSettings"
+                                                [settings]="serialAssignAttachSettings()"
                                                 (saveAttachmentGrp)="serialAssignAttachmentsSaveEvent($event)">
                             </tip-attachment-bar>
                         </div>
@@ -66,19 +66,19 @@
                     <div class='col-md-3 col-sm-6 col-xs-12'>
                         <div class='form-group'>
                             <label>{{lang().REVISION}}</label>
-                            <input id='tcManageIndentureConfig1' class="form-control" [disabled]="true" [value]="manageIndenturedConfig?.revision" type="text"  name="none" autocomplete="off"/>
+                            <input id='tcManageIndentureConfig1' class="form-control" [disabled]="true" [value]="manageIndenturedConfig()?.revision" type="text"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class='col-md-3 col-sm-6 col-xs-12'>
                         <div class='form-group'>
                             <label>{{lang().DATE_REVISED}}</label>
-                            <input id='tcManageIndentureConfig2' class="form-control" [disabled]="true" [value]="manageIndenturedConfig?.dateModified"  />
+                            <input id='tcManageIndentureConfig2' class="form-control" [disabled]="true" [value]="manageIndenturedConfig()?.dateModified"  />
                         </div>
                     </div>
                     <div class='col-md-4 col-sm-6 col-xs-12'>
                         <div class='form-group'>
                             <label>{{lang().REVISED_BY}}</label>
-                            <input id='tcManageIndentureConfig3' class="form-control" [disabled]="true" [value]="manageIndenturedConfig?.whoModified" type="text"  name="none" autocomplete="off"/>
+                            <input id='tcManageIndentureConfig3' class="form-control" [disabled]="true" [value]="manageIndenturedConfig()?.whoModified" type="text"  name="none" autocomplete="off"/>
                         </div>
                     </div>
                 </div>
@@ -86,11 +86,11 @@
             <div id="indentureConfigDetail" class="tab-pane" style="width: 1000px">
                 <div class="row">
                     <div class="tipitem margin-betn-divs">
-                        <div *ngFor="let element of detailView; let i = index">
+                        @for (element of detailView(); track $index; let i = $index) {
                             <div class="form-group col-xs-12 col-sm-6 col-md-4">
-                                <tip-qa-ui [(element)]="detailView[i]" [lang]="lang()"></tip-qa-ui>
+                                <tip-qa-ui [element]="element" [lang]="lang()" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                             </div>
-                        </div>
+                        }
                     </div>
                 </div>
             </div>

@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from '@angular/core';
+import { Component, OnInit, OnDestroy, AfterViewInit, ChangeDetectionStrategy, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -21,18 +21,20 @@ import {RiRecord} from "src/sm_client/app/common/dataservice/domain/riRecord.mod
         CommonModule,
         GridComponent,
         FormsModule
-    ],})
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
 
 export class TcManageIndentureRiComponent extends TcManageIndentureCommmonController implements OnInit, OnDestroy, AfterViewInit  {
     tcManageIndentureRiService : TcManageIndentureRiService;
     domain : TraceableConfigurationDomain;
     gridContainer: string;
     gridGenericName: string;
-    gridConfig: TipGridConfig<RiRecord>;
+    gridConfig = signal<TipGridConfig<RiRecord> | null>(null);
     gridHelper: GridHelper;
-    traceableConfigRiList: RiRecord[];
+    traceableConfigRiList = signal<RiRecord[]>([]);
 
-    @ViewChild(GridComponent) dataGrid: GridComponent;
+    dataGrid = viewChild.required<GridComponent>(GridComponent);
 
     constructor(tcManageIndentureRiService : TcManageIndentureRiService,
                 traceableConfigurationDomain : TraceableConfigurationDomain,tipSharedService: TipSharedService, protected router: Router) {
@@ -45,16 +47,16 @@ export class TcManageIndentureRiComponent extends TcManageIndentureCommmonContro
 
     ngOnInit(): void {
         super.onInit();
-        this.traceableConfigRiList = [];
+        this.traceableConfigRiList.set([]);
 
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.TC_MI_RI_LIST_GRID_CONTAINER;
         this.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.TC_MI_RI_LIST_GENERIC_NAME;
 
         if (this.domain.manageIndenturedListsData) {
-            this.traceableConfigRiList = this.domain.manageIndenturedListsData.riList;
+            this.traceableConfigRiList.set(this.domain.manageIndenturedListsData.riList);
         }
         this.subscribeToEventQueueService(this.domain, "tcManageIndentureRowChange", () => {
-            this.traceableConfigRiList = this.domain.manageIndenturedListsData.riList;
+            this.traceableConfigRiList.set(this.domain.manageIndenturedListsData.riList);
         });
     }
 
@@ -63,8 +65,8 @@ export class TcManageIndentureRiComponent extends TcManageIndentureCommmonContro
     }
 
     ngAfterViewInit() {
-        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
-        this.gridConfig = this.getIpListGridConfig();
+        this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid().getGridInstance());
+        this.gridConfig.set(this.getIpListGridConfig());
     }
 
     getIpListGridConfig () : TipGridConfig<RiRecord>{

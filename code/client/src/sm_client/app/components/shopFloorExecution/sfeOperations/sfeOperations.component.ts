@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -19,12 +19,15 @@ import { SfeOperationsService } from "./sfeOperations.service";
         CommonModule,
         FormsModule,
         GridComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SfeOperationsComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
     
     fromState: string;
-    @ViewChild("sfeOperationGrid") sfeOperationsDataGrid: GridComponent;
+
+    // ViewChild as signal
+    sfeOperationsDataGrid = viewChild<GridComponent>('sfeOperationGrid');
 
     constructor(public sfeOperationsService: SfeOperationsService, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, 
         public shopFloorExecutionService: ShopFloorExecutionService, router: Router) {
@@ -65,10 +68,13 @@ export class SfeOperationsComponent extends ShopFloorExecutionCommonController i
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.domain.sfeOperationsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.opGridController, this.domain.sfeOperationsGenericName, 
-            this.sfeOperationsDataGrid.getGridInstance());
-        this.domain.sfeOperationsDataGrid = this.sfeOperationsDataGrid;
-        this.domain.opGridConfig = this.opListGetGridConfig();
+        const operationsGrid = this.sfeOperationsDataGrid();
+        if (operationsGrid) {
+            this.domain.sfeOperationsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.domain.opGridController, this.domain.sfeOperationsGenericName,
+                operationsGrid.getGridInstance());
+            this.domain.sfeOperationsDataGrid = operationsGrid;
+            this.domain.opGridConfig = this.opListGetGridConfig();
+        }
     }
 
     openWarningModel () {
@@ -82,7 +88,7 @@ export class SfeOperationsComponent extends ShopFloorExecutionCommonController i
         switch (eventType) {
             case "stateChange": {
                 const goingToState = transitionInfo.goingToState;
-                if (this.domain.isMultipleOperationStepSelected && goingToState.startsWith('/app/shopfloorexecution') && !goingToState.endsWith('sfelist')) {
+                if (this.domain.isMultipleOperationStepSelected() && goingToState.startsWith('/app/shopfloorexecution') && !goingToState.endsWith('sfelist')) {
                     this.messageDialogBoxService.show(this.getVariMessage("SELECT_SINGLE_STEP_BEFORE_CHANGING_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

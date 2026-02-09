@@ -1318,7 +1318,7 @@ export class ShopFloorExecutionService {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
                     this.defaultSetCellValue( rowData, newValue, currentRowData );
                     if (newValue !== old) {
-                        self.isTcLowerUpdated = true;
+                        self.isTcLowerUpdated.set(true);
                         if (newValue === 'F') {
                             rowData.softwareType = 'N';
                         }
@@ -2738,7 +2738,7 @@ export class ShopFloorExecutionService {
                 "alignment": 'center',
                 "dataField": 'serialNum',
                 "caption":   lang["SERIAL_NUMBER"],
-                "visible":   domain.serializedGroup
+                "visible":   domain.serializedGroup()
             },
             {
                 "alignment": 'center',
@@ -2819,7 +2819,7 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'serialNum',
                 "caption":      lang["SERIAL_NUMBER"],
-                "visible":      domain.serializedGroup,
+                "visible":      domain.serializedGroup(),
                 "allowEditing": true
             },
             {

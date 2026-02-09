@@ -1,17 +1,17 @@
 <div class="container-fluid white-bk" >
     <div class="row">
         <div class="col-xs-7 col-md-7 h2 margin2">{{lang().T_I_LISTING}}</div>
-        <div class="col-xs-2 col-md-2 margin2"><label  id="WarningLabel" [hidden]="!(!userHasSkillLevel || selectedPartOnHold)" >{{disabledMessage}}</label></div>
+        <div class="col-xs-2 col-md-2 margin2"><label  id="WarningLabel" [hidden]="!(!userHasSkillLevel() || selectedPartOnHold())" >{{disabledMessage}}</label></div>
         <div class="col-xs-3 col-md-3">
-            <button type="button" id="createTestInspect" class="btn btn-primary" [disabled]="!userHasSkillLevel || selectedPartOnHold || disableCreatetest" (click)="navToTestInspectDetail()">{{lang().CREATE_TEST_INSPECTION}}</button>
+            <button type="button" id="createTestInspect" class="btn btn-primary" [disabled]="!userHasSkillLevel() || selectedPartOnHold() || disableCreatetest()" (click)="navToTestInspectDetail()">{{lang().CREATE_TEST_INSPECTION}}</button>
         </div>
     </div>
     <div class="row">
         <div class="col-xs-12">
-            <tip-grid #sfeTestInspectionGrid 
-                [gridContainer]="sfeTestInspectionGridContainer" 
-                [gridConfig]="sfeTestInspectionGridConfig"
-                [results]="sfeTestInspectionGridData" 
+            <tip-grid #sfeTestInspectionGrid
+                [gridContainer]="sfeTestInspectionGridContainer"
+                [gridConfig]="sfeTestInspectionGridConfig()"
+                [results]="sfeTestInspectionGridData()"
                 [lang]="lang()"
                 [templates]="[{
                     templateName: 'operatorViewTemplate',
@@ -24,8 +24,12 @@
 <ng-template #operatorViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.operator}}
-        <i *ngIf="options.data.operator" class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.data.operator, lang().COMPLETED_BY, 'ASSIGNTO')"></i>
+        @if (options.data.operator) {
+            <i class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.data.operator, lang().COMPLETED_BY, 'ASSIGNTO')"></i>
+        }
     </div>
 </ng-template>
 
-<tip-info-drill-down [lang]="lang()" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
+@if (infoDrillDown.isComponentLoaded()) {
+    <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+}
