@@ -35,6 +35,7 @@ import { ManufacturingPlanDTO } from 'src/sm_client/app/common/dataservice/dto/m
 import { ManufacturingPlanRequestDTO } from 'src/sm_client/app/common/dataservice/dto/manufacturingPlanRequestDTO.model';
 import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { MODULE_NAME } from '../../../common/enums-angular';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
 	selector: 'md-manufacturing-plan-routing',
@@ -47,7 +48,8 @@ import { MODULE_NAME } from '../../../common/enums-angular';
         FormsModule,
         RouteCodeFindFormComponent,
         OperationFindFormComponent,
-        MassUpdateWorkOrderComponent
+        MassUpdateWorkOrderComponent,
+        TipTrueFalseValueDirective
     ],  })
 export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
     mdManufacturingPlanRoutingService: MdManufacturingPlanRoutingService;
@@ -168,7 +170,9 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             }
             if (this.domain.fromRemoveRouting) {
                 this.domain.routingData = {
-                    gRouteCode: {},
+                    gRouteCode: {
+                        hostManaged: "F"
+                    },
                     operationSteps: []
                 };
                 this.domain.fromRemoveRouting = false;
@@ -280,7 +284,10 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                         }
                         this.loadRoutingOperationsData(this.domain.routingData.gRouteCode);
                     } else {
-                        this.domain.routingData.gRouteCode = {};
+                        // Initialize with default values to prevent undefined checkbox state
+                        this.domain.routingData.gRouteCode = {
+                            hostManaged: "F"
+                        };
                         this.domain.routingData.operationSteps = [];
                         this.domain.mfgPlanReportOpStepGridData = [];
                         this.domain.clonedRoutingData = lodash.cloneDeep(this.domain.routingData);
@@ -366,7 +373,8 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             "routeNumber":        1,
             "planNumber":         this.domain.currentSelectedRecord.planNumber,
             "planRevision":       this.domain.currentSelectedRecord.planRevision,
-            "planApprovalStatus": "NEW"
+            "planApprovalStatus": "NEW",
+            "hostManaged":        "F"
         };
 
         this.domain.dispatchEvent("ROUTING_CREATE");
@@ -894,7 +902,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                     this.unsubscribeRecord(this.domain.routingData.gRouteCode.grouteCodePk, this.notificationService , this.mfgRoutingDomain);
                     this.domain.oldRouteCode = this.domain.routingData.gRouteCode;
                     this.domain.routingData = {
-                        "gRouteCode": data.routeCode || {},
+                        "gRouteCode": data.routeCode || { hostManaged: "F" },
                         "operationSteps": []
                     };
 
