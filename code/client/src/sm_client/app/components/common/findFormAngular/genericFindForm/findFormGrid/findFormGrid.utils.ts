@@ -26,6 +26,10 @@ export class FindFormGridUtils {
 			"pageSize": 100
         }
 
+        gridConfig.scrolling = {
+            "mode": "standard"
+        }
+
         gridConfig.onInitialized = (e) => {
 				const state = e.component?.state();
 				if (!state.pageSize) {
