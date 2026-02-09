@@ -118,25 +118,17 @@ BEGIN
 	BEGIN
 		IF @useNewColumnNames = 1
 		BEGIN
-			DECLARE @sqlCmd nvarchar(max);
-			SET @sqlCmd = N'SELECT @dupKeyOut = COUNT(*) FROM (SELECT COUNT(*) as counts FROM G_ROUTE_CODE GROUP BY ROUTE_CODE, ROUTING_SEQUENCE_ID, ' + @routeRevCol + ', ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, ' + @mrpRouteRevCol + ', ALTERNATE) AS record_counts WHERE record_counts.counts > 1';
-			EXEC sp_executesql @sqlCmd, N'@dupKeyOut int OUTPUT', @dupKeyOut = @dupKey OUTPUT;
+			EXEC('SELECT @dupKey = COUNT(*) FROM (SELECT COUNT(*) as counts FROM G_ROUTE_CODE GROUP BY ROUTE_CODE, ROUTING_SEQUENCE_ID, ' + @routeRevCol + ', ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, ' + @mrpRouteRevCol + ', ALTERNATE) AS record_counts WHERE record_counts.counts > 1');
 			IF @dupKey > 0
 				THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_ROUTE_CODE table has multiple records. This cannot be corrected by the script and need user intervention to manually correct.', 1;
 			EXEC('CREATE UNIQUE INDEX G_ROUTE_CODE001 ON G_ROUTE_CODE (ROUTE_CODE, ROUTING_SEQUENCE_ID, ' + @routeRevCol + ', ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, ' + @mrpRouteRevCol + ', ALTERNATE)');
 		END
 		ELSE
 		BEGIN
-			EXEC sp_executesql N'
-			SELECT @dupKeyOut = COUNT(*)
-			FROM (
-			SELECT COUNT(*) as counts FROM G_ROUTE_CODE GROUP BY ROUTE_CODE, ROUTING_SEQUENCE_ID, ROUTE_REV, ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, MRP_ROUTE_REV, ALTERNATE
-			) AS record_counts
-			WHERE record_counts.counts > 1
-			', N'@dupKeyOut int OUTPUT', @dupKeyOut = @dupKey OUTPUT;
+			EXEC('SELECT @dupKey = COUNT(*) FROM (SELECT COUNT(*) as counts FROM G_ROUTE_CODE GROUP BY ROUTE_CODE, ROUTING_SEQUENCE_ID, ' + @routeRevCol + ', ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, ' + @mrpRouteRevCol + ', ALTERNATE) AS record_counts WHERE record_counts.counts > 1');
 			IF @dupKey > 0
-				THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_ROUTE_CODE table has multiple records for ROUTE_CODE, ROUTING_SEQUENCE_ID, ROUTE_REV, ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, MRP_ROUTE_REV, ALTERNATE combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
-			EXEC('CREATE UNIQUE INDEX G_ROUTE_CODE001 ON G_ROUTE_CODE (ROUTE_CODE, ROUTING_SEQUENCE_ID, ROUTE_REV, ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, MRP_ROUTE_REV, ALTERNATE)');
+				THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_ROUTE_CODE table has multiple records. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+			EXEC('CREATE UNIQUE INDEX G_ROUTE_CODE001 ON G_ROUTE_CODE (ROUTE_CODE, ROUTING_SEQUENCE_ID, ' + @routeRevCol + ', ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, ' + @mrpRouteRevCol + ', ALTERNATE)');
 		END;
 	END;
 
@@ -156,25 +148,17 @@ BEGIN
 	BEGIN
 		IF @useNewColumnNames = 1
 		BEGIN
-			DECLARE @sqlCmd2 nvarchar(max);
-			SET @sqlCmd2 = N'SELECT @dupKeyOut = COUNT(*) FROM (SELECT COUNT(*) as counts FROM G_ROUTE_OPERATION_STEPS GROUP BY ROUTE_CODE, ' + @routeRevCol + ', ROUTE_NUMBER, STEP_ORDER, STEP_ORDER_SUB, ROUTING_SEQUENCE_ID, HOST_ITEMID, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, ' + @mrpRouteRevCol + ', ALTERNATE) AS record_counts WHERE record_counts.counts > 1';
-			EXEC sp_executesql @sqlCmd2, N'@dupKeyOut int OUTPUT', @dupKeyOut = @dupKey OUTPUT;
+			EXEC('SELECT @dupKey = COUNT(*) FROM (SELECT COUNT(*) as counts FROM G_ROUTE_OPERATION_STEPS GROUP BY ROUTE_CODE, ' + @routeRevCol + ', ROUTE_NUMBER, STEP_ORDER, STEP_ORDER_SUB, ROUTING_SEQUENCE_ID, HOST_ITEMID, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, ' + @mrpRouteRevCol + ', ALTERNATE) AS record_counts WHERE record_counts.counts > 1');
 			IF @dupKey > 0
 				THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_ROUTE_OPERATION_STEPS table has multiple records. This cannot be corrected by the script and need user intervention to manually correct.', 1;
 			EXEC('CREATE UNIQUE INDEX G_ROUTE_OPERATION_STEPS001 ON G_ROUTE_OPERATION_STEPS (ROUTE_CODE, ' + @routeRevCol + ', ROUTE_NUMBER, STEP_ORDER, STEP_ORDER_SUB, ROUTING_SEQUENCE_ID, HOST_ITEMID, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, ' + @mrpRouteRevCol + ', ALTERNATE)');
 		END
 		ELSE
 		BEGIN
-			EXEC sp_executesql N'
-			SELECT @dupKeyOut = COUNT(*)
-			FROM (
-			SELECT COUNT(*) as counts FROM G_ROUTE_OPERATION_STEPS GROUP BY ROUTE_CODE, ROUTE_REV, ROUTE_NUMBER, STEP_ORDER, STEP_ORDER_SUB, ROUTING_SEQUENCE_ID, HOST_ITEMID, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, MRP_ROUTE_REV, ALTERNATE
-			) AS record_counts
-			WHERE record_counts.counts > 1
-			', N'@dupKeyOut int OUTPUT', @dupKeyOut = @dupKey OUTPUT;
+			EXEC('SELECT @dupKey = COUNT(*) FROM (SELECT COUNT(*) as counts FROM G_ROUTE_OPERATION_STEPS GROUP BY ROUTE_CODE, ' + @routeRevCol + ', ROUTE_NUMBER, STEP_ORDER, STEP_ORDER_SUB, ROUTING_SEQUENCE_ID, HOST_ITEMID, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, ' + @mrpRouteRevCol + ', ALTERNATE) AS record_counts WHERE record_counts.counts > 1');
 			IF @dupKey > 0
-				THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_ROUTE_OPERATION_STEPS table has multiple records for ROUTE_CODE, ROUTE_REV, ROUTE_NUMBER, STEP_ORDER, STEP_ORDER_SUB, ROUTING_SEQUENCE_ID, HOST_ITEMID, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, MRP_ROUTE_REV, ALTERNATE combination. This cannot be corrected by the script and need user intervention to manually correct.', 1;
-			EXEC('CREATE UNIQUE INDEX G_ROUTE_OPERATION_STEPS001 ON G_ROUTE_OPERATION_STEPS (ROUTE_CODE, ROUTE_REV, ROUTE_NUMBER, STEP_ORDER, STEP_ORDER_SUB, ROUTING_SEQUENCE_ID, HOST_ITEMID, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, MRP_ROUTE_REV, ALTERNATE)');
+				THROW 50001, 'Cannot CREATE UNIQUE INDEX. G_ROUTE_OPERATION_STEPS table has multiple records. This cannot be corrected by the script and need user intervention to manually correct.', 1;
+			EXEC('CREATE UNIQUE INDEX G_ROUTE_OPERATION_STEPS001 ON G_ROUTE_OPERATION_STEPS (ROUTE_CODE, ' + @routeRevCol + ', ROUTE_NUMBER, STEP_ORDER, STEP_ORDER_SUB, ROUTING_SEQUENCE_ID, HOST_ITEMID, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, ' + @mrpRouteRevCol + ', ALTERNATE)');
 		END;
 	END;
 	

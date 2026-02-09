@@ -3409,8 +3409,10 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         this.domain.modifiedRiIdentRec.riRecord.partRevision = selectedRow[0].partRevision;
         this.domain.modifiedRiIdentRec.riRecord.supplier = selectedRow[0].supplier;
         this.domain.modifiedRiIdentRec.riRecord.siteCode = selectedRow[0].siteCode;
-        this.lookUpUIElementById.get("supplier").isReadOnly = true;
-        this.lookUpUIElementById.get("siteCode").isReadOnly = true;
+        // Bug 2566191: Keep supplier and site code fields unlocked/editable in RI Maintenance
+        // RI Maintenance screen is designed to correct data and should allow manual editing
+        // this.lookUpUIElementById.get("supplier").isReadOnly = true;
+        // this.lookUpUIElementById.get("siteCode").isReadOnly = true;
         this.handlePartNumberUpdate();
         this.updateSiteCode();
         this.valueChanged();
@@ -3475,8 +3477,10 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
         this.domain.modifiedRiIdentRec.riRecord.supplier = data.supplier;
         this.domain.modifiedRiIdentRec.riRecord.partRevision = data.partRevision;
         this.domain.modifiedRiIdentRec.riRecord.siteCode = data.siteCode;
-        this.lookUpUIElementById.get("supplier").isReadOnly = !isInvalid;
-        this.lookUpUIElementById.get("siteCode").isReadOnly = this.lookUpUIElementById.get("siteCode").isLocked as boolean || !isInvalid;
+        // Bug 2566191: Keep supplier and site code fields unlocked/editable in RI Maintenance
+        // RI Maintenance screen is designed to correct data and should allow manual editing
+        // this.lookUpUIElementById.get("supplier").isReadOnly = !isInvalid;
+        // this.lookUpUIElementById.get("siteCode").isReadOnly = this.lookUpUIElementById.get("siteCode").isLocked as boolean || !isInvalid;
         this.updateSiteCode();
         this.handlePartNumberUpdate();
     }
@@ -3524,11 +3528,15 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
 
             return firstValueFrom(this.riMaintenanceIdentificationService.validatePO(params)).then(data => {
                 if(!data.message) {
-                    if(this.domain.modifiedRiIdentRec.riRecord.supplier != data.supplier) {
-                        this.supplierFieldReadOnly = false;
-                    } else {
-                        this.supplierFieldReadOnly = true;
-                    }
+                    // Bug 2566191: Always keep supplier and site code fields unlocked in RI Maintenance
+                    // RI Maintenance is designed to correct data, so fields should remain editable
+                    this.supplierFieldReadOnly = false;
+                    // OLD CODE (locked fields when supplier matched PO):
+                    // if(this.domain.modifiedRiIdentRec.riRecord.supplier != data.supplier) {
+                    //     this.supplierFieldReadOnly = false;
+                    // } else {
+                    //     this.supplierFieldReadOnly = true;
+                    // }
                 }
             }).catch(error => {
                 console.error('Error validating PO in isSupplierFieldReadOnly:', error);

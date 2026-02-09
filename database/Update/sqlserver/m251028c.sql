@@ -28,27 +28,22 @@ Begin
     -- ----------------------------------------------------------------------
 
     -- STG_ROUTE_CODE table: Rename MRP_ROUTE_REV to ROUTING_REVISION
-    DECLARE @oldColExists int;
-    DECLARE @newColExists int;
-
-    SET @oldColExists = dbo.columnExists('STG_ROUTE_CODE', 'MRP_ROUTE_REV');
-    SET @newColExists = dbo.columnExists('STG_ROUTE_CODE', 'ROUTING_REVISION');
-
-    IF @oldColExists > 0 AND @newColExists = 0
+    -- Only rename if the old column exists and new column doesn't exist
+    IF COL_LENGTH('STG_ROUTE_CODE', 'MRP_ROUTE_REV') IS NOT NULL
+       AND COL_LENGTH('STG_ROUTE_CODE', 'ROUTING_REVISION') IS NULL
     BEGIN
         EXEC sp_rename 'STG_ROUTE_CODE.MRP_ROUTE_REV', 'ROUTING_REVISION', 'COLUMN';
         PRINT 'Renamed column MRP_ROUTE_REV to ROUTING_REVISION in STG_ROUTE_CODE table';
     END
-    ELSE IF @newColExists > 0
-    BEGIN
-        PRINT 'Column ROUTING_REVISION already exists in STG_ROUTE_CODE table. Skipping rename.';
-    END
     ELSE
     BEGIN
-        PRINT 'Column MRP_ROUTE_REV does not exist in STG_ROUTE_CODE table. Skipping rename.';
+        IF COL_LENGTH('STG_ROUTE_CODE', 'ROUTING_REVISION') IS NOT NULL
+            PRINT 'Column ROUTING_REVISION already exists in STG_ROUTE_CODE table, skipping rename';
+        ELSE IF COL_LENGTH('STG_ROUTE_CODE', 'MRP_ROUTE_REV') IS NULL
+            PRINT 'Column MRP_ROUTE_REV does not exist in STG_ROUTE_CODE table, skipping rename';
     END
 
-    PRINT 'Successfully processed MRP_ROUTE_REV to ROUTING_REVISION column in STG_ROUTE_CODE table';
+    PRINT 'Successfully processed column rename for STG_ROUTE_CODE table';
 
     -- ----------------------------------------------------------------------
     -- This EXECUTE MUST be here to prevent this batch from running again

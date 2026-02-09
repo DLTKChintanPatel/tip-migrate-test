@@ -4835,6 +4835,12 @@ public class NonconformanceService {
             return response;
         }
 
+        BaseDTO validateDeptRespDTO = validateDepartmentResponsibleNotDefault(nonconformObj.getNcsn(), req.getBusinessUnit(), ncTypeHistObj, originalStatus);
+        if (!isNullorEmpty(validateDeptRespDTO.getMessage())) {
+            setMessage(response, validateDeptRespDTO);
+            return response;
+        }
+
         boolean doSave= true;
         switch (finalStatus) {
             case SPR:
@@ -5059,10 +5065,27 @@ public class NonconformanceService {
                             null,
                             null);
                 }
-                sentEmailForPreDispPopup13(nonconformRes);
+                sentEmailForPreDispPopup13(nonconformRes, "CLS");
+            }
+
+            if (NonconformanceStatus.WPD.equals(finalStatus)) {
+                sentEmailForPreDispPopup13(nonconformRes, "WPD");
+            }
+
+            if (NonconformanceStatus.SPR.equals(finalStatus)) {
+                sentEmailForPreDispPopup13(nonconformRes, "SPR");
+            }
+
+            if (NonconformanceStatus.WD.equals(finalStatus)) {
+                sentEmailForPreDispPopup13(nonconformRes, "WD");
+            }
+
+            if (NonconformanceStatus.WCA.equals(finalStatus)) {
+                sentEmailForPreDispPopup13(nonconformRes, "WCA");
             }
 
             if (NonconformanceStatus.WCL.equals(finalStatus)) {
+                sentEmailForPreDispPopup13(nonconformRes, "WCL");
                 List<String> buList = new ArrayList<>();
                 buList.add(nonconformRes.getBusinessUnit());
                 List<TaskPlanDataDTO> TaskPlansFromDbList = nonconformanceTaskDAO.getTaskPlanDataForSQM(buList, nonconformRes.getNcsn(), null, null, null);
@@ -5081,8 +5104,13 @@ public class NonconformanceService {
     }
 
 
-    private void sentEmailForPreDispPopup13(Nonconform nonconform) throws Exception {
+    private void sentEmailForPreDispPopup13(Nonconform nonconform, String statusCode) {
         List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(nonconform.getNcsn(), nonconform.getBusinessUnit());
+
+        List<Ncline> nclineList = null;
+        if(isNull(nclineDList) || nclineDList.isEmpty()){
+            nclineList = nonconformanceDAO.getNclines(nonconform.getNcsn(), nonconform.getBusinessUnit());
+        }
 
         List<GDllCodes> departmentResponsibleCodes = commonCodeMaintService.getDepartmentResponsibleValuesForNcPreDispPopup13(61L, nonconform.getBusinessUnit());
 
@@ -5096,16 +5124,34 @@ public class NonconformanceService {
 
         long popupId = EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_13.getValue();
 
+        List<?> linesToProcess = (nclineList != null) ? nclineList : nclineDList;
 
-        for(NclineD ncline : nclineDList){
+        for (Object lineObj : linesToProcess) {
+            String businessUnitValue;
+            String ncLetterValue;
+            long ncSnValue;
+            String lineItemText;
+
+            if (lineObj instanceof Ncline ncline) {
+                businessUnitValue = ncline.getBusinessUnit();
+                ncLetterValue = ncline.getNcLetter();
+                ncSnValue = ncline.getNcsn();
+                lineItemText = ncline.getNcLetter();
+            } else {
+                NclineD nclineD = (NclineD) lineObj;
+                businessUnitValue = nclineD.getBusinessUnit();
+                ncLetterValue = nclineD.getNcLetter();
+                ncSnValue = nclineD.getNcsn();
+                lineItemText = nclineD.getNcLetter() + nclineD.getLineNumber();
+            }
 
             TipPopupRequestDTO tipPopupRequestDTO = new TipPopupRequestDTO();
-            tipPopupRequestDTO.setBusinessUnit(ncline.getBusinessUnit());
-            tipPopupRequestDTO.setLetter(ncline.getNcLetter());
+            tipPopupRequestDTO.setBusinessUnit(businessUnitValue);
+            tipPopupRequestDTO.setLetter(ncLetterValue);
             tipPopupRequestDTO.setPopupId(popupId);
             tipPopupRequestDTO.setrStatus("A");
             tipPopupRequestDTO.setModuleName("NC");
-            tipPopupRequestDTO.setModuleSn(ncline.getNcsn());
+            tipPopupRequestDTO.setModuleSn(ncSnValue);
             TipPopupRequestResponseDTO popupRequestResponseDTO = commonCodeMaintService.getTipPopupData(tipPopupRequestDTO);
 
             if(!isNull(popupRequestResponseDTO) && !isNull(popupRequestResponseDTO.getNcGenericPop13List()) && !popupRequestResponseDTO.getNcGenericPop13List().isEmpty() ){
@@ -5119,9 +5165,9 @@ public class NonconformanceService {
                         contents += "NC document "+nonconform.getNcnumber()+"<br>";
                         contents += "Part Number "+( isNull(nonconform.getNcPn()) ? "" : nonconform.getNcPn() )+"<br>";
                         contents += "Quantity NC "+nonconform.getNcQtyNc()+"<br>";
-                        contents += "at Status CLS <br>";
+                        contents += "at Status " + statusCode + " <br>";
                         contents += "in Business Unit "+nonconform.getBusinessUnit()+"<br>";
-                        contents += "NC Line Item: "+ncline.getNcLetter()+String.valueOf(ncline.getLineNumber()) +" <br>";
+                        contents += "NC Line Item: "+lineItemText+" <br>";
                         contents += "Department Believed Responsible: "+popupRequestResponseDTO.getNcGenericPop13List().get(0).getDepartmentResp()+" was charged with a nonconformance responsibility.<br>";
                         contents += "Last Action: "+ dateUtils.convertDateToString(nonconform.getDateModified(), "M/d/yyyy h:mm:ss a") +"<br><br>";
 
@@ -5131,6 +5177,7 @@ public class NonconformanceService {
                         loginIdContentsMap.put(LoginId, contents);
                         popupRequestResponseDTO.setPopupId(popupId);
                         popupRequestResponseDTO.getNcGenericPop13List().get(0).setEmailSent("T");
+                        popupRequestResponseDTO.getNcGenericPop13List().get(0).setDateEmailSent(new Date());
                         commonCodeMaintService.saveTipPopupData(popupRequestResponseDTO);
                     }
                 }
@@ -5162,9 +5209,72 @@ public class NonconformanceService {
 
     }
 
+    private BaseDTO validateDepartmentResponsibleNotDefault(long ncsn, String businessUnit, NcTypeHistDTO ncTypeHistObj, NonconformanceStatus originalStatus) {
+        BaseDTO validationResult = new BaseDTO();
+        try {
+            if (!isPopup13Required(ncTypeHistObj, originalStatus)) {
+                return validationResult;
+            }
+            List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(ncsn, businessUnit);
+            List<Ncline> nclineList = null;
+            if(isNull(nclineDList) || nclineDList.isEmpty()){
+                nclineList = nonconformanceDAO.getNclines(ncsn, businessUnit);
+            }
+            long popupId = EnumTypes.TIP_POPUPS_TYPES.NC_PREDISP_POPUP_13.getValue();
+            List<?> linesToProcess = (nclineList != null) ? nclineList : nclineDList;
+            for (Object lineObj : linesToProcess) {
+                String businessUnitValue;
+                String ncLetterValue;
+                long ncSnValue;
+                if (lineObj instanceof Ncline ncline) {
+                    businessUnitValue = ncline.getBusinessUnit();
+                    ncLetterValue = ncline.getNcLetter();
+                    ncSnValue = ncline.getNcsn();
+                } else {
+                    NclineD nclineD = (NclineD) lineObj;
+                    businessUnitValue = nclineD.getBusinessUnit();
+                    ncLetterValue = nclineD.getNcLetter();
+                    ncSnValue = nclineD.getNcsn();
+                }
 
+                TipPopupRequestDTO tipPopupRequestDTO = new TipPopupRequestDTO();
+                tipPopupRequestDTO.setBusinessUnit(businessUnitValue);
+                tipPopupRequestDTO.setLetter(ncLetterValue);
+                tipPopupRequestDTO.setPopupId(popupId);
+                tipPopupRequestDTO.setrStatus("A");
+                tipPopupRequestDTO.setModuleName("NC");
+                tipPopupRequestDTO.setModuleSn(ncSnValue);
 
+                TipPopupRequestResponseDTO popupData = commonCodeMaintService.getTipPopupData(tipPopupRequestDTO);
 
+                if (!isNull(popupData) && !isNull(popupData.getNcGenericPop13List()) && !popupData.getNcGenericPop13List().isEmpty()) {
+                    String departmentResp = popupData.getNcGenericPop13List().get(0).getDepartmentResp();
+                    if ("00 DEPT".equals(departmentResp)) {
+                        validationResult.setMessage("DEPT_RESP_00_DEPT_WARNING");
+                        validationResult.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                        return validationResult;
+                    }
+                }
+            }
+        } catch (Exception e) {
+            logger.error("Error validating Department Responsible for NC {}", ncsn, e);
+        }
+        return validationResult;
+    }
+
+    private boolean isPopup13Required(NcTypeHistDTO ncTypeHistObj, NonconformanceStatus status) {
+        if (ncTypeHistObj == null || status == null) {
+            return false;
+        }
+
+        return switch (status) {
+            case NEW, SPR -> "T".equals(ncTypeHistObj.getFrcCmpltNewPop());
+            case WPD -> "T".equals(ncTypeHistObj.getFrcCmpltPrePop());
+            case WD, WCL, CLS -> "T".equals(ncTypeHistObj.getFrcCmpltDisPop());
+            case WCA -> "T".equals(ncTypeHistObj.getFrcCmpltDisPop()) || "T".equals(ncTypeHistObj.getFrcCmpltCaPop());
+            default -> false;
+        };
+    }
 
     public void setMessage(BaseDTO response, BaseDTO newResponse) {
         String message = newResponse.getMessage();
@@ -7704,6 +7814,15 @@ public class NonconformanceService {
         ncAppr.setBusinessUnit(nonconform.getBusinessUnit());
         ncAppr.setAsmntOrder(req.getAsmntOrder());
         ncAppr.setMarkNoNaAppr(req.getMarkNoNaAppr());
+
+        if(!isNullorEmpty(req.getApprRejectReason())){
+            ncAppr.setApprRejectReason(req.getApprRejectReason());
+        }
+        if(!isNullorEmpty(req.getApprRejectComment())){
+            Long commentMtsn = memoService.saveMemo("NC", req.getBusinessUnit(), req.getApprRejectComment(), 0L);
+            ncAppr.setApprRejectCommentMtsn(commentMtsn);
+        }
+        System.out.println("Tst");
 
         Boolean markNoNaAppr = false;
         if(req.isIsCreateApprovalGroup()){

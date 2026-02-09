@@ -748,6 +748,11 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         }
 
         if (allowSave == true) {
+            // Convert boolean hostManaged to string format expected by database
+            if (typeof this.domain.routingData.routeCode.hostManaged === 'boolean') {
+                this.domain.routingData.routeCode.hostManaged = this.domain.routingData.routeCode.hostManaged ? 'T' : 'F';
+            }
+
             this.oldRouteCode = lodash.cloneDeep(this.domain.routingData.routeCode);
             let routingPrevSn = this.domain.routingData.routeCode.grouteCodePk;
 
