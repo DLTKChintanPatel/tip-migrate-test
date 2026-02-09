@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ChangeDetectionStrategy, signal, viewChild, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -18,6 +18,7 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 @Component({
 	selector: 'ri-common-criteria-list',
 	templateUrl: './riCommonCriteriaList.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
     imports: [
         CommonModule,
@@ -28,68 +29,81 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 export class RiCommonCriteriaList extends RiCommonCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
 	riCommonCriteriaListGridContainer: string;
 	riCommonCriteriaListGenericName: string;
-	riCommonCriteriaList: RiCommCrit[];
-	gridCanEdit: boolean;
-	qyeryButton: boolean;
-	repaintGrid: boolean;
+
+	// MIGRATION: Signals for reactive properties
+	repaintGrid = signal<boolean>(false);
+	componentInitialized = signal<boolean>(false);
 
     riCommonCritGridHelper: GridHelper;
     riCommonCriteriaListGridConfig: TipGridConfig<RiCommCrit>;
-    @ViewChild(GridComponent) riCommonCritGrid: GridComponent;
+
+	// MIGRATION: Converted @ViewChild to viewChild() signal
+	riCommonCritGrid = viewChild<GridComponent>(GridComponent);
+
 	gridDataSource: TipGridDataSource<RiCommCrit>;
 
 	constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, public riCommonCriteriaListService: RiCommonCriteriaListService, public riCommonCriteriaService: RiCommonCriteriaService, router: Router) {
 		super("riCommonCriteriaList", domain, tipSharedService, riCommonCriteriaService, router);
 
 		this.userData = this.angularDataService.getUser().getUserData();
+
+		// MIGRATION: Replace EventQueueService subscriptions with effect()
+		// React to CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED event
+		effect(() => {
+			const selectedRow = this.domain.selectedListRow();
+			const initialized = this.componentInitialized();
+			if (selectedRow && initialized) {
+				this.changeSelectedRow();
+			}
+		});
+
+		// React to language changes for grid config
+		effect(() => {
+			const lang = this.lang();
+			if (lang && this.riCommonCriteriaListGridConfig) {
+				this.riCommonCriteriaListGridConfig = this.listGetGridConfig();
+			}
+		});
     }
 	
 	ngOnInit(): void {
 		super.onInit();
         this.riCommonCriteriaListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.RI_COMMON_CRIT_LIST_GRID_CONTAINER;
         this.riCommonCriteriaListGenericName = GRID_CONTAINERS_GENERIC_NAMES.RI_COMMON_CRIT_LIST_GENERIC_NAME;
-        this.riCommonCriteriaList = [];
-        this.gridCanEdit = false;
-        this.qyeryButton = false;
-        this.repaintGrid = false;
-		if(!this.lang()) {
-			this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-				this.riCommonCriteriaListGridConfig = this.listGetGridConfig();
-			} );
-		}
-		this.subscribeToEventQueueService(this.domain, 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', () => {
-			this.changeSelectedRow();
-        })
-		this.subscribeToEventQueueService(this.domain, 'DATA_DELETED', () => {
-			this.gridDataSource.refreshMapSource();
-            this.changeSelectedRow();
-        })
+        this.repaintGrid.set(false);
+		// MIGRATION: Removed EventQueueService subscriptions - replaced with effect() in constructor
 	}
 	ngOnDestroy(): void {
 		super.onDestroy();
 	}
 	ngAfterViewInit(): void {
-        this.riCommonCritGridHelper = new GridHelper(this.angularDataService, this.riCommonCriteriaListGridContainer, 
-		this.riCommonCriteriaListGenericName, this.riCommonCritGrid.getGridInstance());
-		this.riCommonCriteriaListGridConfig = this.listGetGridConfig();
-		this.gridDataSource = new TipGridDataSource(
-            this.domain.getOriginalGridData.bind(this.domain),
-            this.domain.getCurrentGridResults.bind(this.domain),
-            this.domain.getSelectedListRow.bind(this.domain),
-            this.domain.getCurrentRecordIndex.bind(this.domain),
-            this.domain.setCurrentGridResults.bind(this.domain),
-            this.domain.setSelectedListRow.bind(this.domain),
-            this.domain.setCurrentRecordIndex.bind(this.domain),
-        );
-		this.loadListData();
+		const gridComponent = this.riCommonCritGrid();
+		if (gridComponent) {
+			this.riCommonCritGridHelper = new GridHelper(this.angularDataService, this.riCommonCriteriaListGridContainer,
+				this.riCommonCriteriaListGenericName, gridComponent.getGridInstance());
+			this.riCommonCriteriaListGridConfig = this.listGetGridConfig();
+			this.gridDataSource = new TipGridDataSource(
+				this.domain.getOriginalGridData.bind(this.domain),
+				this.domain.getCurrentGridResults.bind(this.domain),
+				this.domain.getSelectedListRow.bind(this.domain),
+				this.domain.getCurrentRecordIndex.bind(this.domain),
+				this.domain.setCurrentGridResults.bind(this.domain),
+				this.domain.setSelectedListRow.bind(this.domain),
+				this.domain.setCurrentRecordIndex.bind(this.domain),
+			);
+			this.loadListData();
+			// Mark component as initialized after grid setup
+			this.componentInitialized.set(true);
+		}
 	}
 
     loadListData(): void {
-        this.riCommonCriteriaList = this.domain.criteriaGridData ? this.domain.criteriaGridData : [];
-        if (this.domain.newQueryExecuted) {
-            this.repaintGrid = true;
-            this.domain.newQueryExecuted = false;
-            this.domain.currentRecordIndex = 0;
+        if (this.domain.newQueryExecuted()) {
+            this.repaintGrid.set(true);
+            this.domain.newQueryExecuted.set(false);
+            this.domain.currentRecordIndex.set(0);
+            // Sync currentGridResults with new query data
+            this.domain.setCurrentGridResults(this.domain.criteriaGridData());
         }
         this.gridDataSource.refreshMapSource();
     }
@@ -125,9 +139,9 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
         gridConfig.onSelectionChanged = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData.length > 0) {
-                this.domain.currentCritRecordIndex = this.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
-                this.domain.originalRecord = lodash.cloneDeep(e.selectedRowsData[0]);
-                this.domain.selectedListRow = lodash.cloneDeep(this.domain.originalRecord);
+                this.domain.currentCritRecordIndex.set(this.domain.currentGridResults().indexOf(e.selectedRowsData[0]));
+                this.domain.originalRecord.set(lodash.cloneDeep(e.selectedRowsData[0]));
+                this.domain.selectedListRow.set(lodash.cloneDeep(this.domain.originalRecord()));
             } else {
                 this.clearGridSelection();
             }
@@ -137,9 +151,11 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
                 if (gridDoubleClick(e)) {
                     this.navigateToDetailPage();
                 } else {
-                    this.domain.currentCritRecordIndex = this.domain.currentGridResults.indexOf( e.data );
-                    this.domain.originalRecord = lodash.cloneDeep(this.domain.currentGridResults[this.domain.currentCritRecordIndex]);
-                    this.domain.selectedListRow = lodash.cloneDeep(this.domain.currentGridResults[this.domain.currentCritRecordIndex]);
+                    const currentResults = this.domain.currentGridResults();
+                    const index = currentResults.indexOf(e.data);
+                    this.domain.currentCritRecordIndex.set(index);
+                    this.domain.originalRecord.set(lodash.cloneDeep(currentResults[index]));
+                    this.domain.selectedListRow.set(lodash.cloneDeep(currentResults[index]));
                     this.changeSelectedRow();
                 }
             }
@@ -150,18 +166,26 @@ export class RiCommonCriteriaList extends RiCommonCriteriaCommonController imple
     }
 
     changeSelectedRow () {
-        let dataGrid = this.riCommonCritGrid.getGridInstance();
-        dataGrid.selectRows([this.domain.selectedListRow], false);
-        GridHelper.scrollToSelectedListRowAndPage(dataGrid,  this.domain.currentRecordIndex, this.domain.selectedListRow);
+        const gridComponent = this.riCommonCritGrid();
+        if (gridComponent) {
+            let dataGrid = gridComponent.getGridInstance();
+            if (dataGrid && dataGrid.selectRows) {
+                dataGrid.selectRows([this.domain.selectedListRow()], false);
+                GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex(), this.domain.selectedListRow());
+            }
+        }
     }
 
     clearGridSelection() {
-        this.domain.currentCritRecordIndex = -1;
-        this.domain.selectedListRow = null;
-        let dataGrid = this.riCommonCritGrid.getGridInstance();
-        if (dataGrid) {
-            let selectedKeys = dataGrid.getSelectedRowKeys();
-            dataGrid.deselectRows(selectedKeys);
+        this.domain.currentCritRecordIndex.set(-1);
+        this.domain.selectedListRow.set(null);
+        const gridComponent = this.riCommonCritGrid();
+        if (gridComponent) {
+            let dataGrid = gridComponent.getGridInstance();
+            if (dataGrid) {
+                let selectedKeys = dataGrid.getSelectedRowKeys();
+                dataGrid.deselectRows(selectedKeys);
+            }
         }
     }
 
