@@ -251,6 +251,23 @@ public class DMSVectorSyncBatchJob {
                     );
 
                     logger.info("✓ Sync completion recorded in database");
+
+                } else if (jobExecution.getStatus() == org.springframework.batch.core.BatchStatus.STOPPED) {
+                    // Task 2577997: Handle graceful stop by user
+                    // Checkpoint is preserved for restart
+                    syncStatusManager.recordSyncStopped(
+                        jobExecution.getId(),
+                        (int) checkpoint.processedCount,
+                        (int) checkpoint.successCount,
+                        (int) checkpoint.failureCount,
+                        (int) checkpoint.totalChunksCreated,
+                        checkpoint.lastProcessedDmsn,
+                        checkpoint.lastProcessedBusinessUnit
+                    );
+
+                    logger.warn("✓ Sync stopped by user - recorded in database");
+                    logger.info("Job can be restarted from last checkpoint");
+
                 } else {
                     // Record failure
                     String errorMessage = jobExecution.getExitStatus().getExitDescription();

@@ -30,6 +30,7 @@ import java.util.Map;
  *
  * Endpoints:
  * - POST   /sm/dela/admin/batch/start              - Start the DMS Vector Sync batch job
+ * - POST   /sm/dela/admin/batch/stop               - Stop running DMS Vector Sync batch job (Task 2577997)
  * - GET    /sm/dela/admin/batch/can-start          - Check if sync can be started (pre-flight)
  * - GET    /sm/dela/admin/batch/status             - Get status of most recent job execution
  * - GET    /sm/dela/admin/batch/execution/{id}     - Get details of specific job execution
@@ -58,6 +59,9 @@ public class DmsBatchController {
 
     @Autowired
     private org.springframework.batch.core.explore.JobExplorer jobExplorer;
+
+    @Autowired
+    private org.springframework.batch.core.launch.JobOperator jobOperator;
 
     @Autowired
     private com.tiptech.dela.batch.DMSSyncStatusManager syncStatusManager;
@@ -170,6 +174,176 @@ public class DmsBatchController {
             logger.info("═══════════════════════════════════════════════════════════════");
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(createErrorResponse("JOB_START_FAILED", "Failed to start job: " + e.getMessage()));
+        }
+    }
+
+    /**
+     * Stop the running DMS Vector Sync batch job
+     * POST /sm/dela/admin/batch/stop?jobExecutionId={id}
+     *
+     * This endpoint gracefully stops a running batch job execution.
+     * The stop is graceful - the current chunk will complete processing
+     * before the job terminates.
+     *
+     * Task 2577997: Implement REST API endpoint to stop running DMS Vector Sync batch job
+     *
+     * Parameters:
+     * - jobExecutionId (optional): Specific job execution ID to stop.
+     *   If not provided, stops the most recent running job.
+     *
+     * Stop Behavior:
+     * - Current chunk completes processing (graceful shutdown)
+     * - Checkpoint is saved with progress before stopping
+     * - Job status changes to STOPPED
+     * - Stopped jobs can be restarted later from checkpoint
+     *
+     * Example:
+     * curl -X POST http://localhost:8080/TipQAWeb/sm/dela/admin/batch/stop
+     * curl -X POST "http://localhost:8080/TipQAWeb/sm/dela/admin/batch/stop?jobExecutionId=123"
+     *
+     * @param jobExecutionId Optional job execution ID to stop
+     * @return Stop request status and job execution details
+     */
+    @RequestMapping(value = "/stop", method = RequestMethod.POST, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Map<String, Object>> stopBatchJob(
+            @RequestParam(name = "jobExecutionId", required = false) Long jobExecutionId,
+            HttpServletRequest request) {
+
+        logger.info("═══════════════════════════════════════════════════════════════");
+        logger.info("  DMS Vector Sync Batch Job - STOP Request");
+        logger.info("═══════════════════════════════════════════════════════════════");
+        logger.info("User: {}", userInfo.getLoginId());
+        logger.info("Remote Address: {}", request.getRemoteAddr());
+        logger.info("Requested Job Execution ID: {}", jobExecutionId != null ? jobExecutionId : "AUTO (latest running)");
+
+        try {
+            // If no jobExecutionId provided, find the most recent running job
+            if (jobExecutionId == null) {
+                logger.info("No job execution ID provided - searching for running job...");
+                jobExecutionId = findRunningJobExecution();
+
+                if (jobExecutionId == null) {
+                    logger.warn("❌ No running job execution found");
+                    logger.info("═══════════════════════════════════════════════════════════════");
+                    return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                        .body(createErrorResponse("NO_RUNNING_JOB",
+                            "No running job execution found. Use /status to check current job state."));
+                }
+
+                logger.info("✓ Found running job execution: {}", jobExecutionId);
+            }
+
+            // Verify the job execution exists and get its current status
+            org.springframework.batch.core.JobExecution jobExecution = jobExplorer.getJobExecution(jobExecutionId);
+
+            if (jobExecution == null) {
+                logger.warn("❌ Job execution not found: {}", jobExecutionId);
+                logger.info("═══════════════════════════════════════════════════════════════");
+                return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(createErrorResponse("EXECUTION_NOT_FOUND",
+                        "Job execution not found: " + jobExecutionId));
+            }
+
+            // Check if job is in a stoppable state
+            org.springframework.batch.core.BatchStatus currentStatus = jobExecution.getStatus();
+            logger.info("Current job status: {}", currentStatus);
+
+            if (!currentStatus.isRunning()) {
+                logger.warn("❌ Job is not running. Current status: {}", currentStatus);
+                logger.info("═══════════════════════════════════════════════════════════════");
+                return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(createErrorResponse("JOB_NOT_RUNNING",
+                        "Job is not running. Current status: " + currentStatus +
+                        ". Only running jobs can be stopped."));
+            }
+
+            // Request graceful stop
+            logger.info("Sending stop request to job execution: {}", jobExecutionId);
+            boolean stopRequested = jobOperator.stop(jobExecutionId);
+
+            if (stopRequested) {
+                logger.info("✓ Stop request sent successfully");
+                logger.info("Job will complete current chunk before stopping gracefully");
+
+                // Build response
+                Map<String, Object> response = new HashMap<>();
+                response.put("status", "STOP_REQUESTED");
+                response.put("message", "Stop request sent to job execution " + jobExecutionId);
+                response.put("jobExecutionId", jobExecutionId);
+                response.put("currentStatus", "STOPPING");
+                response.put("note", "Job will complete current chunk before stopping gracefully. " +
+                                     "Checkpoint will be saved and job can be restarted later.");
+                response.put("stoppedBy", userInfo.getLoginId());
+                response.put("timestamp", new java.util.Date());
+
+                logger.info("═══════════════════════════════════════════════════════════════");
+
+                return ResponseEntity.ok(response);
+
+            } else {
+                logger.warn("❌ Failed to send stop request (jobOperator.stop returned false)");
+                logger.info("═══════════════════════════════════════════════════════════════");
+                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(createErrorResponse("STOP_REQUEST_FAILED",
+                        "Failed to send stop request to job execution " + jobExecutionId));
+            }
+
+        } catch (org.springframework.batch.core.launch.NoSuchJobExecutionException e) {
+            logger.warn("❌ Job execution not found: {}", e.getMessage());
+            logger.info("═══════════════════════════════════════════════════════════════");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(createErrorResponse("EXECUTION_NOT_FOUND",
+                    "Job execution not found: " + e.getMessage()));
+
+        } catch (org.springframework.batch.core.launch.JobExecutionNotRunningException e) {
+            logger.warn("❌ Job is not running: {}", e.getMessage());
+            logger.info("═══════════════════════════════════════════════════════════════");
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(createErrorResponse("JOB_NOT_RUNNING",
+                    "Job is not in a running state: " + e.getMessage()));
+
+        } catch (Exception e) {
+            logger.error("❌ Failed to stop job", e);
+            logger.info("═══════════════════════════════════════════════════════════════");
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(createErrorResponse("STOP_FAILED",
+                    "Failed to stop job: " + e.getMessage()));
+        }
+    }
+
+    /**
+     * Find the most recent running job execution
+     *
+     * @return Job execution ID of running job, or null if no running job found
+     */
+    private Long findRunningJobExecution() {
+        try {
+            // Get recent job instances
+            List<org.springframework.batch.core.JobInstance> jobInstances =
+                jobExplorer.findJobInstancesByJobName("dmsVectorSyncJob", 0, 10);
+
+            // Search for a running execution
+            for (org.springframework.batch.core.JobInstance jobInstance : jobInstances) {
+                List<org.springframework.batch.core.JobExecution> executions =
+                    jobExplorer.getJobExecutions(jobInstance);
+
+                // Check executions in reverse order (most recent first)
+                for (int i = executions.size() - 1; i >= 0; i--) {
+                    org.springframework.batch.core.JobExecution execution = executions.get(i);
+                    if (execution.getStatus().isRunning()) {
+                        logger.info("Found running job execution: {} (status: {})",
+                            execution.getId(), execution.getStatus());
+                        return execution.getId();
+                    }
+                }
+            }
+
+            logger.info("No running job execution found");
+            return null;
+
+        } catch (Exception e) {
+            logger.error("Error searching for running job execution", e);
+            return null;
         }
     }
 
