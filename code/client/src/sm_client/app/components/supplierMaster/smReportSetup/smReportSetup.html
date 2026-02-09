@@ -1,5 +1,7 @@
 <!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <!-- Hidden element to trigger OnPush change detection via signal -->
+    <span [hidden]="true">{{refreshDataSource()}}</span>
     <div id="SMReportSetupParentId" class="white-bk">
         <div class="row" [hidden]="!isFromSupplierCategoryUIConfig">
             <div class="col-sm-12">

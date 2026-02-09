@@ -3,16 +3,16 @@
     <div id="SMPartStatusParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-7">
-                <button id='smPartStatusButton1' class="btn btn-default" [disabled]="isSmPartStatusViewOnly" (click)="insertRow()">
+                <button id='smPartStatusButton1' class="btn btn-default" [disabled]="isSmPartStatusViewOnly()" (click)="insertRow()">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button id='smPartStatusButton2' class="btn btn-default" [disabled]="isSmPartStatusViewOnly || domain.dataEdited" (click)="clickDelete()">
+                <button id='smPartStatusButton2' class="btn btn-default" [disabled]="isSmPartStatusViewOnly() || domain.dataEdited" (click)="clickDelete()">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
-                <span [hidden]="isSmPartStatusViewOnly">
-                    <button id='smPartStatusButton3' class="btn btn-default" title="{{lang().MASS_UPDATE }}" attr.title="{{lang().MASS_UPDATE }}" [hidden]="isSmPartStatusViewOnly" [disabled]="!multipleSelection || domain.dataEdited" (click)="massUpdatePopup()"><div class="fixed-length" style="width: 90px;">{{lang().MASS_UPDATE }}</div></button>
+                <span [hidden]="isSmPartStatusViewOnly()">
+                    <button id='smPartStatusButton3' class="btn btn-default" title="{{lang().MASS_UPDATE }}" attr.title="{{lang().MASS_UPDATE }}" [hidden]="isSmPartStatusViewOnly()" [disabled]="!multipleSelection() || domain.dataEdited" (click)="massUpdatePopup()"><div class="fixed-length" style="width: 90px;">{{lang().MASS_UPDATE }}</div></button>
                     <label>
-                        <input type="checkbox" id="multipleSelection" [hidden]="isSmPartStatusViewOnly" (change)="toggleSelection()" [(ngModel)]="multipleSelection" (focus)="helpModalListener(lang().MULTIPLE_SELECTIONS, 'Multiple_Selections', '456f2fa0685c3cce90f718f4be61e4d7246c91511f9cc91f95e5f164f217735b:0')">
+                        <input type="checkbox" id="multipleSelection" [hidden]="isSmPartStatusViewOnly()" (change)="toggleSelection()" [ngModel]="multipleSelection()" (ngModelChange)="multipleSelection.set($event)" (focus)="helpModalListener(lang().MULTIPLE_SELECTIONS, 'Multiple_Selections', '456f2fa0685c3cce90f718f4be61e4d7246c91511f9cc91f95e5f164f217735b:0')">
                         {{lang().MULTIPLE_SELECTIONS}}
                     </label>
 				</span>
@@ -20,10 +20,10 @@
         </div>
         <tip-grid #smPartStatusGrid
             [gridContainer]="smPartStatusGridContainer"
-            [gridConfig]="smPartStatusGridConfig"
+            [gridConfig]="smPartStatusGridConfig()"
             [stateGenericName]="smPartStatusGenericName"
             [gridHelper]="smPartStatusGridHelper"
-            [results]="smPartStatusGridData"
+            [results]="smPartStatusGridData()"
             [lang]="lang()"
             [templates]="[
                 {templateName: 'whoModifiedViewTemplate', template: whoModifiedViewTemplate},
@@ -33,10 +33,12 @@
 </div>
 
 <ng-template #whoModifiedViewTemplate let-options="options">
-    <div *ngIf="options.data.whoModified">
-        {{options.data.whoModified}}
-        <i class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownRevisedBy(options.value)"></i>
-    </div>
+    @if (options.data.whoModified) {
+        <div>
+            {{options.data.whoModified}}
+            <i class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownRevisedBy(options.value)"></i>
+        </div>
+    }
 </ng-template>
 
 <!-- Mass Update modal -->
@@ -50,7 +52,9 @@
                     </div>
                     <div class="col-sm-8">
                         <select class="input-sm" id="multiStatus" [(ngModel)]="multiStatus" (focus)="helpModalListener(lang().STATUS, 'Status_Code', '456f2fa0685c3cce90f718f4be61e4d7246c91511f9cc91f95e5f164f217735b:1')">
-                            <option *ngFor="let rec of supplierStatusList" [ngValue]="rec.supplierStatus">{{rec.supplierStatus}}</option>
+                            @for (rec of supplierStatusList; track rec.supplierStatus) {
+                                <option [ngValue]="rec.supplierStatus">{{rec.supplierStatus}}</option>
+                            }
                         </select>
                     </div>
                 </div>
@@ -71,9 +75,11 @@
                 <h5 class="modal-title" attr.title="{{lang().FIND_DM_RECORDS_TO_ASSOCIATE_TO_THE_SUPPLIER}}">
                     <div class="fixed-length">
                         {{ isPartStatusDeleting ? lang().PART_NUMBER_DELETION_SUPPLIER_ASSOCIATION_REMOVED : lang().FIND_DM_RECORDS_TO_ASSOCIATE_TO_THE_SUPPLIER }}
-                        <div *ngIf="isPartStatusDeleting">
-                            {{ lang().SELECT_OK_CANCEL_PART_NUMBER_DELETION }}
-                        </div>
+                        @if (isPartStatusDeleting) {
+                            <div>
+                                {{ lang().SELECT_OK_CANCEL_PART_NUMBER_DELETION }}
+                            </div>
+                        }
                     </div>
                 </h5>
             </div>
@@ -101,5 +107,9 @@
     </div>
 </div>
 
-<tip-part-number-find-form [lang]="lang()" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<tip-info-drill-down [lang]="lang()" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
+@if (partNumberFindForm.componentLoaded) {
+    <tip-part-number-find-form [lang]="lang()" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+}
+@if (infoDrillDown.componentLoaded) {
+    <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+}
