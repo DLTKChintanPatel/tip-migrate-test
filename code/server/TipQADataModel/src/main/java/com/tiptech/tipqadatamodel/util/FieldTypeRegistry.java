@@ -9,71 +9,57 @@ import java.util.Set;
 @Component
 public class FieldTypeRegistry {
 
-    // Fields that represent datetime values (with time component)
-    private static final Set<String> DATETIME_FIELDS = new HashSet<>();
+    // Fields that represent date-only values (business dates, calendar days)
+    // These fields should NOT have timezone conversion applied
+    private static final Set<String> DATE_ONLY_FIELDS = new HashSet<>();
 
     static {
-        // These are fields where the time component is meaningful and should be converted
-        DATETIME_FIELDS.add("createdAt");
-        DATETIME_FIELDS.add("updatedAt");
-        DATETIME_FIELDS.add("lastLoginTime");
-        DATETIME_FIELDS.add("completedAt");
-        DATETIME_FIELDS.add("timestamp");
-        DATETIME_FIELDS.add("dateTime");
-        DATETIME_FIELDS.add("lastModified");
-        DATETIME_FIELDS.add("lastAccessed");
-        DATETIME_FIELDS.add("startTime");
-        DATETIME_FIELDS.add("endTime");
-        DATETIME_FIELDS.add("completedTime");
-        DATETIME_FIELDS.add("modifiedDate");
-        DATETIME_FIELDS.add("createDate");
-        DATETIME_FIELDS.add("lastUpdateDate");
-        DATETIME_FIELDS.add("dateModified");
-        DATETIME_FIELDS.add("dateCompleted");
-        DATETIME_FIELDS.add("dateInsp");
-        DATETIME_FIELDS.add("opdatetime");
-        DATETIME_FIELDS.add("dateModifiedRouting");
-        DATETIME_FIELDS.add("dateModifiedStep");
-        DATETIME_FIELDS.add("startDateTime");
-        DATETIME_FIELDS.add("stopDateTime");
-        DATETIME_FIELDS.add("hostLastModifiedDate");
-        DATETIME_FIELDS.add("hostLastImportDate");
-        DATETIME_FIELDS.add("dateCreated");
-        DATETIME_FIELDS.add("dateClosed");
-        DATETIME_FIELDS.add("dateModified");
-    }
+        // Date-only fields - represent business dates (calendar days), no timezone conversion
+        DATE_ONLY_FIELDS.add("dateRec");
+        DATE_ONLY_FIELDS.add("dueDate");
+        DATE_ONLY_FIELDS.add("scheduleDate");
+        DATE_ONLY_FIELDS.add("dateMrpNeeded");
+        DATE_ONLY_FIELDS.add("dateOrgPromised");
+        DATE_ONLY_FIELDS.add("dateCompleted");
+        DATE_ONLY_FIELDS.add("processDate");
+        DATE_ONLY_FIELDS.add("dateInsp");
 
-    public static boolean isDateTimeField(String fieldName) {
-        if (fieldName == null) {
-            return false;
-        }
-        return DATETIME_FIELDS.contains(fieldName);
+        // Other datetime fields (startDateTime, stopDateTime, hostLastModifiedDate, hostLastImportDate,
+        // dateCreated, dateClosed, dateModified, lastModified, modifiedDate) are NOT in this set
+        // They will receive timezone conversion
     }
 
     public static boolean isDateOnlyField(String fieldName) {
         if (fieldName == null) {
-            return true; // Default to date-only if field name is null
+            return false; // Default to datetime (with timezone conversion) if field name is null
         }
-        return !DATETIME_FIELDS.contains(fieldName);
+        return DATE_ONLY_FIELDS.contains(fieldName);
     }
 
-    public static void registerDateTimeField(String fieldName) {
+    public static boolean isDateTimeField(String fieldName) {
+        if (fieldName == null) {
+            return true; // Default to datetime if field name is null
+        }
+        return !DATE_ONLY_FIELDS.contains(fieldName);
+    }
+
+    public static void registerDateOnlyField(String fieldName) {
         if (fieldName != null) {
-            DATETIME_FIELDS.add(fieldName);
+            DATE_ONLY_FIELDS.add(fieldName);
         }
     }
 
-    public static void unregisterDateTimeField(String fieldName) {
+    public static void unregisterDateOnlyField(String fieldName) {
         if (fieldName != null) {
-            DATETIME_FIELDS.remove(fieldName);
+            DATE_ONLY_FIELDS.remove(fieldName);
         }
     }
 
-    public static Set<String> getDateTimeFields() {
-        return new HashSet<>(DATETIME_FIELDS);
+    public static Set<String> getDateOnlyFields() {
+        return new HashSet<>(DATE_ONLY_FIELDS);
     }
 
-    public static boolean hasDateTimeFields() {
-        return !DATETIME_FIELDS.isEmpty();
+    public static boolean hasDateOnlyFields() {
+        return !DATE_ONLY_FIELDS.isEmpty();
     }
 }

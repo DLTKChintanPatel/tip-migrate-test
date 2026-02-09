@@ -30,20 +30,20 @@ public class UTCDateSerializer extends JsonSerializer<Date>{
             throws IOException {
         // Get the field name to determine if it's date-only or datetime
         String fieldName = gen.getOutputContext().getCurrentName();
-        boolean isDateTimeField = FieldTypeRegistry.isDateTimeField(fieldName);
+        boolean isDateOnlyField = FieldTypeRegistry.isDateOnlyField(fieldName);
 
         String formattedDate;
-        if (isDateTimeField) {
+        if (isDateOnlyField) {
+            // For date-only fields: Display as date without timezone conversion
+            SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy");
+            sdf.setTimeZone(TimeZone.getTimeZone("UTC"));
+            formattedDate = sdf.format(date);
+        } else {
             // For datetime fields: Convert to user's timezone
             if(timeZoneInfo != null && timeZoneInfo.getTimeZone() != null) {
                 date = dateUtils.convertTimeZone(date, "UTC", timeZoneInfo.getTimeZone());
             }
             formattedDate = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(date);
-        } else {
-            // For date-only fields: Display as date without timezone conversion
-            SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy");
-            sdf.setTimeZone(TimeZone.getTimeZone("UTC"));
-            formattedDate = sdf.format(date);
         }
 
         gen.writeString(formattedDate);

@@ -24,7 +24,7 @@ public class UTCDateListDeserializer extends JsonDeserializer<List<Date>> {
         List<Object> dateList = jsonParser.readValueAs(List.class);
 
         String fieldName = jsonParser.getCurrentName();
-        boolean isDateTimeField = FieldTypeRegistry.isDateTimeField(fieldName);
+        boolean isDateOnlyField = FieldTypeRegistry.isDateOnlyField(fieldName);
 
         for (Object obj : dateList) {
             if (obj instanceof String) {
@@ -34,14 +34,14 @@ public class UTCDateListDeserializer extends JsonDeserializer<List<Date>> {
                     SimpleDateFormat sdf = new SimpleDateFormat(pattern);
 
                     Date date;
-                    if (isDateTimeField) {
-                        // For datetime fields: Apply timezone conversion
-                        date = sdf.parse(dateStr);
-                        date = dateUtils.convertToUTCTimezone(date);
-                    } else {
+                    if (isDateOnlyField) {
                         // For date-only fields: Parse as UTC midnight, NO timezone conversion
                         sdf.setTimeZone(TimeZone.getTimeZone("UTC"));
                         date = sdf.parse(dateStr);
+                    } else {
+                        // For datetime fields: Apply timezone conversion
+                        date = sdf.parse(dateStr);
+                        date = dateUtils.convertToUTCTimezone(date);
                     }
 
                     dates.add(date);
