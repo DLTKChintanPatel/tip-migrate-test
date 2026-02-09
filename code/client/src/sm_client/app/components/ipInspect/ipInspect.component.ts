@@ -79,6 +79,7 @@ import { TipNavigationBarComponent } from "src/sm_client/app/components/tipBasic
 	selector: 'ip-inspect',
 	templateUrl: './ipInspect.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         RouterModule,
@@ -748,7 +749,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
             woInfo = this.domain.woInfo();
             step = this.domain.step();
             if (!isPriorStepOrdersIncompleteChecked) {
-                let failedOpCodeList = priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData);
+                let failedOpCodeList = priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData());
                 if ( failedOpCodeList ) {
                     this.setIpInspectMessage( this.lang().WARN_COMPLETE_PRIOR_OPERATION_SIMPLE );
                     this.failedOpCodeList.set(failedOpCodeList);
@@ -1412,7 +1413,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
 
     ipCreateSfeClockOnCheck () {
         if ( this.domain.locus() == 'SFE' ) {
-            let failedOpCodeList = priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData);
+            let failedOpCodeList = priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData());
             if ( failedOpCodeList ) {
                 this.setIpInspectMessage( this.lang().WARN_COMPLETE_PRIOR_OPERATION_SIMPLE );
                 this.failedOpCodeList.set(failedOpCodeList);

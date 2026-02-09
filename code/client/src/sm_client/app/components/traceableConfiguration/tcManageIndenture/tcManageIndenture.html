@@ -58,15 +58,15 @@
                 <div class="white-bk">
                     <div>
                         <button id='tcManageIndentureButton3' class="btn btn-md btn-sm btn-default" (click)="toggleCharts()"> <span class="fa fa-arrows-h"></span> </button>
-                        <input type="radio" id="showTreeView" name="switchView" [(ngModel)]="showChartView" (ngModelChange)='traceableItemsOnlyChanged()' value="true" checked>
+                        <input type="radio" id="showTreeView" name="switchView" [ngModel]="showChartView()" (ngModelChange)="showChartView.set($event); traceableItemsOnlyChanged()" value="true" checked>
                         <label for="showTreeView">{{lang().SHOW_TREE_VIEW}}</label>
-                        <input type="radio" id="showNodeView" name="switchView" [(ngModel)]="showChartView" (ngModelChange)='traceableItemsOnlyChanged()' value="false">
+                        <input type="radio" id="showNodeView" name="switchView" [ngModel]="showChartView()" (ngModelChange)="showChartView.set($event); traceableItemsOnlyChanged()" value="false">
                         <label for="showNodeView">{{lang().SHOW_NODE_VIEW}}</label>
-                        <input id='tcManageIndenture1' type="checkbox" [(ngModel)]="traceableItemsOnly" (ngModelChange)="traceableItemsOnlyChanged()" [disabled]="domain.externalDomain == null && domain.accessType != 'E'"/><label>{{lang().TRACEABLE_ITEMS_ONLY}}</label>
-                        <input id='tcManageIndenture2' type="checkbox" [(ngModel)]="domain.showEventIntervalSegments" (ngModelChange)="showEventIntervalSegmentsChanged()"/><label>{{lang().SHOW_EVENT_INTERVAL_SEGMENTS}}</label>
+                        <input id='tcManageIndenture1' type="checkbox" [ngModel]="traceableItemsOnly()" (ngModelChange)="traceableItemsOnly.set($event); traceableItemsOnlyChanged()" [disabled]="domain.externalDomain == null && domain.accessType != 'E'"/><label>{{lang().TRACEABLE_ITEMS_ONLY}}</label>
+                        <input id='tcManageIndenture2' type="checkbox" [ngModel]="domain.showEventIntervalSegments()" (ngModelChange)="domain.showEventIntervalSegments.set($event); showEventIntervalSegmentsChanged()"/><label>{{lang().SHOW_EVENT_INTERVAL_SEGMENTS}}</label>
                     </div>
 
-                    <div id="showChart" [hidden]="showChartView == 'false'">
+                    <div id="showChart" [hidden]="showChartView() == 'false'">
                         <tip-tree-list
                             [treeListContainer]="tcManageIndentureContainer"
                             [treeListConfig]="treeListOptions"
@@ -76,11 +76,11 @@
                             [lang]="lang()">
                         </tip-tree-list>
                     </div>
-                    <div id="showNode" [hidden]="showChartView == 'true'">
+                    <div id="showNode" [hidden]="showChartView() == 'true'">
                         <div>
-                            <input type="radio" id="showNcTrue" name="showNc" [(ngModel)]="showNc" value="hide" (ngModelChange)='ncNodeView(showNc)'>
+                            <input type="radio" id="showNcTrue" name="showNc" [ngModel]="showNc()" (ngModelChange)="showNc.set($event); ncNodeView($event)" value="hide">
                             <label for="showNcTrue">{{lang().EXCLUDE_NONCONFORMANCE}}</label>
-                            <input type="radio" id="showNcFalse" name="showNc" [(ngModel)]="showNc" value="show" (ngModelChange)='ncNodeView(showNc)'>
+                            <input type="radio" id="showNcFalse" name="showNc" [ngModel]="showNc()" (ngModelChange)="showNc.set($event); ncNodeView($event)" value="show">
                             <label for="showNcFalse">{{lang().INCLUDE_NONCONFORMANCE}}</label>
                         </div>
                         <tip-node-view
@@ -90,7 +90,7 @@
                     </div>
                 </div>
             </div>
-            <div class="{{pageWidth}}" [hidden]="pageWidth == 'hide'">
+            <div class="{{pageWidth()}}" [hidden]="pageWidth() == 'hide'">
                 <router-outlet></router-outlet>
             </div>
         </div>
@@ -112,31 +112,35 @@
                 <div class="row">
                     <div class="col-md-12">
                         <label style="margin-right: 8px;" class="switch">
-                            <input id="includeBatchData" type="checkbox" [(ngModel)]="includeBatchData" (ngModelChange)="updateLocalStorage()" attr.title="{{lang().INCLUDE_COMPLETED_BATCH_DATA}}" />
+                            <input id="includeBatchData" type="checkbox" [ngModel]="includeBatchData()" (ngModelChange)="includeBatchData.set($event); updateLocalStorage()" attr.title="{{lang().INCLUDE_COMPLETED_BATCH_DATA}}" />
                             <span class="slider round"></span>
                         </label>
                         <label attr.title="{{lang().INCLUDE_COMPLETED_BATCH_DATA}}">{{lang().INCLUDE_COMPLETED_BATCH_DATA}}</label>
                         <br/>
                         <label style="margin-right: 8px;" class="switch">
-                            <input id="includeInstructions" type="checkbox" [(ngModel)]="includeInstructions" (ngModelChange)="updateLocalStorage()" attr.title="{{lang().INCLUDE_INSTRUCTIONS}}" />
+                            <input id="includeInstructions" type="checkbox" [ngModel]="includeInstructions()" (ngModelChange)="includeInstructions.set($event); updateLocalStorage()" attr.title="{{lang().INCLUDE_INSTRUCTIONS}}" />
                             <span class="slider round"></span>
                         </label>
                         <label attr.title="{{lang().INCLUDE_INSTRUCTIONS}}">{{lang().INCLUDE_INSTRUCTIONS}}</label>
                         <br/>
-                        <label style="margin-right: 8px;" class="switch" *ngIf="userData?.businessUnitObj?.activateTimeCharging == 'T'">
-                            <input id="includeTimeCharges" type="checkbox" [(ngModel)]="includeTimeCharges" (ngModelChange)="updateLocalStorage()" attr.title="{{lang().INCLUDE_TIME_CHARGES}}" />
-                            <span class="slider round"></span>
-                        </label>
-                        <label attr.title="{{lang().INCLUDE_TIME_CHARGES}}" *ngIf="userData?.businessUnitObj?.activateTimeCharging == 'T'">{{lang().INCLUDE_TIME_CHARGES}}</label>
+                        @if (userData?.businessUnitObj?.activateTimeCharging == 'T') {
+                            <label style="margin-right: 8px;" class="switch">
+                                <input id="includeTimeCharges" type="checkbox" [ngModel]="includeTimeCharges()" (ngModelChange)="includeTimeCharges.set($event); updateLocalStorage()" attr.title="{{lang().INCLUDE_TIME_CHARGES}}" />
+                                <span class="slider round"></span>
+                            </label>
+                        }
+                        @if (userData?.businessUnitObj?.activateTimeCharging == 'T') {
+                            <label attr.title="{{lang().INCLUDE_TIME_CHARGES}}">{{lang().INCLUDE_TIME_CHARGES}}</label>
+                        }
                         <br/>
                         <label style="margin-right: 8px;" class="switch">
-                            <input id="printRelatedAttachments" type="checkbox" [(ngModel)]="printRelatedAttachments" attr.title="{{lang().PRINT_RELATED_ATTACHMENTS}}"/>
+                            <input id="printRelatedAttachments" type="checkbox" [ngModel]="printRelatedAttachments()" (ngModelChange)="printRelatedAttachments.set($event)" attr.title="{{lang().PRINT_RELATED_ATTACHMENTS}}"/>
                             <span class="slider round"></span>
                         </label>
                         <label attr.title="{{lang().PRINT_RELATED_ATTACHMENTS}}">{{lang().PRINT_RELATED_ATTACHMENTS}}</label>
                         <br/>
                         <label style="margin-right: 8px;" class="switch">
-                            <input id="printRelatedAttachmentsAndLinkedDm" type="checkbox" [(ngModel)]="printRelatedAttachmentsAndLinkedDm" attr.title="{{lang().PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM}}"/>
+                            <input id="printRelatedAttachmentsAndLinkedDm" type="checkbox" [ngModel]="printRelatedAttachmentsAndLinkedDm()" (ngModelChange)="printRelatedAttachmentsAndLinkedDm.set($event)" attr.title="{{lang().PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM}}"/>
                             <span class="slider round"></span>
                         </label>
                         <label attr.title="{{lang().PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM}}">{{lang().PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM}}</label>

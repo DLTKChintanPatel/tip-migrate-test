@@ -1,5 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
+import { signal } from '@angular/core';
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { Router } from '@angular/router';import { dateToFrmtDate, frmtDateToDate } from '../../utils/dateUtils';
 import { showModal } from '../../utils/htmlComponentUtils';
@@ -17,6 +18,28 @@ import { TcCheckUlValidationRequestDTO } from 'src/sm_client/app/common/dataserv
 //This controller is used by the documentViewer directive.  It just passes the name to documentViewerController
 //Place any required functionality for documentViewer state in documentViewerController, not here.
 export class TraceableConfigurationCommonController extends BaseComponentController {
+
+    // ==================== ANGULAR SIGNALS ====================
+    // All signal declarations grouped by type for better organization
+
+    // Boolean Signals (UI State - used in templates)
+    disableConfigManagementReportOpt = signal<boolean>(false);
+    disableDeviceHistoryReportOpt = signal<boolean>(false);
+    disableLimitInput = signal<boolean>(false);
+    massDataEntry = signal<boolean>(false);
+    printRelAttachDisable = signal<boolean>(false);  // Used in tcDetail.html and tcList.html templates
+    reportTypeDisable = signal<boolean>(false);  // Used in tcList.html and tcDetail.html templates
+
+    // DevExtreme Refresh Signal (Required for OnPush + Signals)
+    refreshDataSource = signal<number>(0);
+
+    // Object Signals (Complex data structures used in templates)
+    processReport = signal<any>({});
+    shelfLifeUpdateModalData = signal<any>({});
+
+    // ==================== END SIGNALS ====================
+
+    // Regular Properties
     inventoryItems: any;
     uniqueWorkOrders: any;
     workOrderListForShelfLifeUpdateModal: any[];
@@ -24,18 +47,9 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     imSetup: any = {};
     gtLocationList: any;
     messageDialogBoxService: any;
-    shelfLifeUpdateModalData: any= {};
     findFormLoaded: any;
     clockStatePromise: any;
-    disableConfigManagementReportOpt: boolean;
-    massDataEntry: boolean;
     partNumberMRUValues: any;
-    printRelAttachDisable: boolean;
-    reportTypeDisable: boolean;
-
-    processReport: any;
-    disableLimitInput: boolean;
-    disableDeviceHistoryReportOpt: boolean;
     constructor ( name, public domain: TraceableConfigurationDomain,public  traceableConfigurationService: TraceableConfigurationService, public tipSharedService: TipSharedService, router: Router ) {
        
         super(name,tipSharedService.angularDataService,tipSharedService.navigationService,  domain, tipSharedService, router);
@@ -51,11 +65,11 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     }
 
     isDisabledFromSFE() {
-        return (this.domain.isShopFloorTc && (lodash.get(this, 'domain.externalDomain.sfeViewOnly', true) || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
+        return (this.domain.isShopFloorTc() && (lodash.get(this, 'domain.externalDomain.sfeViewOnly', true) || !lodash.get(this, 'domain.externalDomain.userHasSkill', false)));
     }
 
     getSnSetup () {
-        if ( this.domain.isShopFloorTc && this.domain.externalDomain && this.domain.externalDomain.snSetup ) {
+        if ( this.domain.isShopFloorTc() && this.domain.externalDomain && this.domain.externalDomain.snSetup ) {
             this.domain.snSetup = this.domain.externalDomain.snSetup;
         }
         if ( !this.domain.snSetup ) {
@@ -78,7 +92,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     }
 
     getSnPwadmin () {
-        if ( this.domain.isShopFloorTc && this.domain.externalDomain && this.domain.externalDomain.snPwadmin ) {
+        if ( this.domain.isShopFloorTc() && this.domain.externalDomain && this.domain.externalDomain.snPwadmin ) {
             this.domain.snPwadmin = this.domain.externalDomain.snPwadmin;
         }
         if ( !this.domain.snPwadmin ) {
@@ -147,8 +161,8 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     }
 
     getValidationList (): TcLowerLevel[] {
-        if (!this.massDataEntry) {
-            return this.domain.tcLowerLevelList;
+        if (!this.massDataEntry()) {
+            return this.domain.tcLowerLevelList();
         }
         let rows: TcLowerLevel[] = this.domain.tcLowerLevelGrid?.getGridInstance().getSelectedRowsData();
         let allRows: TcLowerLevel[] = [];
@@ -156,7 +170,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         for (let row of rows) {
             if (!ulsnMap.has(row.llUlsn)) {
                 ulsnMap.set(row.llUlsn, true);
-                allRows = allRows.concat(this.domain.tcLowerLevelList.filter(item => item.llUlsn == row.llUlsn));
+                allRows = allRows.concat(this.domain.tcLowerLevelList().filter(item => item.llUlsn == row.llUlsn));
             }
         }
         return allRows;
@@ -164,7 +178,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
 
     getValidationListForUpperLevel (snUpperLevel: SnUpperLevelDTO): TcLowerLevel[] {
         let list: TcLowerLevel[] = [];
-        for (let item of this.domain.tcLowerLevelList) {
+        for (let item of this.domain.tcLowerLevelList()) {
             if (item.llUlsn == snUpperLevel.ulsn) {
                 list.push(item);
             }
@@ -371,7 +385,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         //All lower level configurations are complete
         return new Promise( resolve => {
             if ( this.domain.snSetup.validateLowerLevelComplete == "M" || this.domain.snSetup.validateLowerLevelComplete == "P" ) {
-                if (!this.massDataEntry && !failSilent) {
+                if (!this.massDataEntry() && !failSilent) {
                     let params: TcCheckUlValidationRequestDTO = {
                         "ulsn":         snUpperLevel.ulsn,
                         "businessUnit": this.userData.businessUnit,
@@ -461,8 +475,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                     let warningMessage = this.getVariMessage(data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.shelfLifeUpdateModalData = data;
-                    this.shelfLifeUpdateModalData.manufactureDate = new Date();
+                    this.shelfLifeUpdateModalData.set({...data, manufactureDate: new Date()});
                     this.calculateShelfLifeExpirationDate();
                     this.findStorageLocationOnBlur();
 
@@ -494,16 +507,17 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     }
 
     calculateShelfLifeExpirationDate() {
-        this.shelfLifeUpdateModalData.shelfLifeExpirationDate = lodash.cloneDeep(this.shelfLifeUpdateModalData.manufactureDate);
-        this.shelfLifeUpdateModalData.shelfLifeExpirationDate.setDate(this.shelfLifeUpdateModalData.manufactureDate.getDate()
-                                                + this.shelfLifeUpdateModalData.shelfLife);
+        const expirationDate = lodash.cloneDeep(this.shelfLifeUpdateModalData().manufactureDate);
+        expirationDate.setDate(this.shelfLifeUpdateModalData().manufactureDate.getDate()
+                                                + this.shelfLifeUpdateModalData().shelfLife);
+        this.shelfLifeUpdateModalData.update(data => ({...data, shelfLifeExpirationDate: expirationDate}));
     }
 
     findStorageLocationOnBlur() {
-        this.shelfLifeUpdateModalData.stockRoomLocation = null;
-        if (this.shelfLifeUpdateModalData && this.shelfLifeUpdateModalData.toolNum) {
+        this.shelfLifeUpdateModalData.update(data => ({...data, stockRoomLocation: null}));
+        if (this.shelfLifeUpdateModalData() && this.shelfLifeUpdateModalData().toolNum) {
             let params = {
-                "toolNum":      this.shelfLifeUpdateModalData.toolNum,
+                "toolNum":      this.shelfLifeUpdateModalData().toolNum,
                 "businessUnit": this.userData.businessUnit
             };
             this.traceableConfigurationService.findAssetNumberList(params).subscribe(data => {
@@ -512,7 +526,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                     return;
                 }
                 let valid = (data.gtMasterList && data.gtMasterList.length > 0);
-                
+
                  this.filterStockRoomLocationDropDownList(valid ? data.gtMasterList[0] : null);
             });
         } else {
@@ -537,9 +551,9 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                         this.gtLocationList = this.domain.gtLocationList.filter(row =>
                             stockRoomLocationRelationList.includes(row.location + "#" + row.gtype + "#" + row.stockRoom));
                         if (this.gtLocationList.length === 1) {
-                            this.shelfLifeUpdateModalData.stockRoomLocation = this.gtLocationList[0].location;
+                            this.shelfLifeUpdateModalData.update(data => ({...data, stockRoomLocation: this.gtLocationList[0].location}));
                         } else {
-                            this.shelfLifeUpdateModalData.stockRoomLocation = null;
+                            this.shelfLifeUpdateModalData.update(data => ({...data, stockRoomLocation: null}));
                         }
                         this.gtLocationList.unshift({});
                     }
@@ -547,10 +561,10 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         } else if (gtMaster) {
             this.gtLocationList = this.domain.gtLocationList.filter(row => row.gtype == gtMaster.gtype && row.stockRoom == gtMaster.stockRoom);
             this.gtLocationList.unshift({});
-            this.shelfLifeUpdateModalData.stockRoomLocation = null;
+            this.shelfLifeUpdateModalData.update(data => ({...data, stockRoomLocation: null}));
         } else {
             this.gtLocationList = [];
-            this.shelfLifeUpdateModalData.stockRoomLocation = null;
+            this.shelfLifeUpdateModalData.update(data => ({...data, stockRoomLocation: null}));
         }
     }
 
@@ -575,17 +589,20 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         let params = {
             "businessUnit":   this.userData.businessUnit,
             "workOrderList":  this.workOrderListForShelfLifeUpdateModal,
-            "tcmInventoryPk": this.shelfLifeUpdateModalData.tcmInventoryPk
+            "tcmInventoryPk": this.shelfLifeUpdateModalData().tcmInventoryPk
         };
         this.traceableConfigurationService.getLatestInventoryShelfLifeData(params).subscribe(data => {
             if (data.message) {
                 let warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.latestFound) {
-                this.shelfLifeUpdateModalData.manufactureDate = frmtDateToDate(data.manufactureDate);
-                this.shelfLifeUpdateModalData.shelfLifeExpirationDate = frmtDateToDate(data.shelfLifeExpirationDate);
-                this.shelfLifeUpdateModalData.remainingRoomMinutes = data.remainingRoomMinutes;
-                this.shelfLifeUpdateModalData.toolNum = data.toolNum;
+                this.shelfLifeUpdateModalData.update(modalData => ({
+                    ...modalData,
+                    manufactureDate: frmtDateToDate(data.manufactureDate),
+                    shelfLifeExpirationDate: frmtDateToDate(data.shelfLifeExpirationDate),
+                    remainingRoomMinutes: data.remainingRoomMinutes,
+                    toolNum: data.toolNum
+                }));
             }
         });
     }
@@ -597,11 +614,11 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                 let params = {
                     "businessUnit":            this.userData.businessUnit,
                     "tcmInventoryPkList":      inventoryPkList,
-                    "manufactureDate":         dateToFrmtDate(this.shelfLifeUpdateModalData.manufactureDate),
-                    "shelfLifeExpirationDate": dateToFrmtDate(this.shelfLifeUpdateModalData.shelfLifeExpirationDate),
-                    "remainingRoomMinutes":    this.shelfLifeUpdateModalData.remainingRoomMinutes,
-                    "toolNum":                 this.shelfLifeUpdateModalData.toolNum,
-                    "stockRoomLocation":       this.shelfLifeUpdateModalData.stockRoomLocation
+                    "manufactureDate":         dateToFrmtDate(this.shelfLifeUpdateModalData().manufactureDate),
+                    "shelfLifeExpirationDate": dateToFrmtDate(this.shelfLifeUpdateModalData().shelfLifeExpirationDate),
+                    "remainingRoomMinutes":    this.shelfLifeUpdateModalData().remainingRoomMinutes,
+                    "toolNum":                 this.shelfLifeUpdateModalData().toolNum,
+                    "stockRoomLocation":       this.shelfLifeUpdateModalData().stockRoomLocation
                 };
                 this.traceableConfigurationService.updateInventoryFromTC(params).subscribe(data => {
                     if (data.message) {
@@ -619,7 +636,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     validateInventoryUpdate() {
         let self = this;
         var deferred = $.Deferred();
-        if (!self.shelfLifeUpdateModalData.toolNum) {
+        if (!self.shelfLifeUpdateModalData().toolNum) {
             if (self.imSetup.reqToolNum === 'T') {
                 self.messageDialogBoxService.show(self.getVariMessage("TOOL_NUM_REQUIRED"), self.enums.MESSAGE_DIALOG_BOX.OK);
                 deferred.reject();
@@ -628,7 +645,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
             }
         } else {
             firstValueFrom(self.traceableConfigurationService.toolNumLookUp({
-                "toolNum":      self.shelfLifeUpdateModalData.toolNum,
+                "toolNum":      self.shelfLifeUpdateModalData().toolNum,
                 "businessUnit": this.userData.businessUnit
             })).then(data =>{
                 if (data.valid === false) {
@@ -667,7 +684,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
         let deferred = $.Deferred();
         let inventoryPkList = [];
         let inventoryPkSet = new Set();
-        if (isNullOrEmpty(this.shelfLifeUpdateModalData.tcmInventoryPk) && this.inventoryItems.size > 0) {
+        if (isNullOrEmpty(this.shelfLifeUpdateModalData().tcmInventoryPk) && this.inventoryItems.size > 0) {
             let params = {
                 "inventoryWorkOrderDataDTOList": this.inventoryAndWorkOrderDtoList,
                 "businessUnit":                  this.userData.businessUnit
@@ -683,28 +700,28 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                 }
             });
         } else {
-            inventoryPkList.push(this.shelfLifeUpdateModalData.tcmInventoryPk);
+            inventoryPkList.push(this.shelfLifeUpdateModalData().tcmInventoryPk);
             deferred.resolve(inventoryPkList);
         }
         return deferred.promise;
     }
 
     validateStockRoomLocation() {
-        if (this.shelfLifeUpdateModalData && !this.shelfLifeUpdateModalData.toolNum) {
+        if (this.shelfLifeUpdateModalData() && !this.shelfLifeUpdateModalData().toolNum) {
             return new Promise((resolve) => {
                 resolve(true);
             });
         }
         let params = {
-            "toolNum":           this.shelfLifeUpdateModalData.toolNum,
+            "toolNum":           this.shelfLifeUpdateModalData().toolNum,
             "businessUnit":      this.userData.businessUnit,
-            'stockRoomLocation': this.shelfLifeUpdateModalData.stockRoomLocation
+            'stockRoomLocation': this.shelfLifeUpdateModalData().stockRoomLocation
         };
         return firstValueFrom(this.traceableConfigurationService.validateStockRoomLocation(params))
             .then(data => {
                 if (data.message === "PLEASE_ENTER_A_VALID_STOCK_ROOM_LOCATION" || data.message === "LOCATION_RELATION_INVALID") {
                     let warningMessage = this.lang()[data.message];
-                    warningMessage = warningMessage.replace("(%1%)", this.shelfLifeUpdateModalData.toolNum);
+                    warningMessage = warningMessage.replace("(%1%)", this.shelfLifeUpdateModalData().toolNum);
                     return  this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                     
                         ($(this.domain.stockRoomLocation.nativeElement) as any).focus();
@@ -743,11 +760,11 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     }
 
     prepParamsForReport() {
-        if (this.processReport.partNumber) {
-            this.angularDataService.addMRUEntry('partNumberMRU', this.processReport.partNumber);
+        if (this.processReport().partNumber) {
+            this.angularDataService.addMRUEntry('partNumberMRU', this.processReport().partNumber);
         }
         let params = {
-            ...this.processReport,
+            ...this.processReport(),
             'businessUnit': this.userData.businessUnit
         };
         return params;
@@ -771,27 +788,27 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     }
 
     partNumberFindFormGridClickOK(row) {
-       
+
         if (row && row[0].partNumber) {
-            this.processReport.partNumber = row[0].partNumber;
+            this.processReport.update(report => ({...report, partNumber: row[0].partNumber}));
         }
     }
 
     triggerLimitInput() {
-        if (this.processReport.limitNoOfLvls) {
-            this.disableLimitInput = !(this.processReport.limitNoOfLvls == true);
+        if (this.processReport().limitNoOfLvls) {
+            this.disableLimitInput.set(!(this.processReport().limitNoOfLvls == true));
         } else {
-            this.disableLimitInput = true;
+            this.disableLimitInput.set(true);
         }
     }
 
     reportTypeChanged() {
-        if (this.processReport.reportType != 'configManagement') {
-            this.disableDeviceHistoryReportOpt = false;
-            this.disableConfigManagementReportOpt = true;
+        if (this.processReport().reportType != 'configManagement') {
+            this.disableDeviceHistoryReportOpt.set(false);
+            this.disableConfigManagementReportOpt.set(true);
         } else {
-            this.disableDeviceHistoryReportOpt = true;
-            this.disableConfigManagementReportOpt = false;
+            this.disableDeviceHistoryReportOpt.set(true);
+            this.disableConfigManagementReportOpt.set(false);
         }
     }
 
@@ -819,8 +836,7 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
                         this.warningMessage = this.getVariMessage(data.message);
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.domain.gtLocationList = data.gtLocationList;
-                        this.domain.gtLocationList.unshift({});
+                        this.domain.gtLocationList = [{}, ...data.gtLocationList];
                         this.gtLocationList = lodash.cloneDeep(data.gtLocationList);
                     }
                 });
@@ -836,14 +852,14 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
             this.domain.test = data.reportTypeList;
             if (!data.message) {
                 for (let i = 0; data.reportTypeList && i < data.reportTypeList.length; i++) {
-                    this.domain.reportTypeList.push(data.reportTypeList[i].snRptType);
+                    this.domain.reportTypeList.update(list => [...list, data.reportTypeList[i].snRptType]);
                 }
             }
         });
     }
 
     openReportModal() {
-        this.processReport = {
+        this.processReport.set({
             'reportType':             'configManagement',
             'includeNcs':             false,
             'generateLabelFiles':     false,
@@ -855,8 +871,8 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
             'reportOptionDevice':     'byHistory',
             'levelLimit':             10,
             'limitNoOfLvls':          false
-        };
-        this.disableLimitInput = true;
+        });
+        this.disableLimitInput.set(true);
         this.reportTypeChanged();
         if (!objectIsEmpty(this.domain.tcSelectedRow)) {
             this.initializeUpperLvlValuesForReport();
@@ -867,13 +883,16 @@ export class TraceableConfigurationCommonController extends BaseComponentControl
     }
 
     initializeUpperLvlValuesForReport() {
-        this.processReport.serialNumber = this.domain.tcSelectedRow.ulSerialNumber ? this.domain.tcSelectedRow.ulSerialNumber : "";
-        this.processReport.partNumber = this.domain.tcSelectedRow.ulPartNumber ? this.domain.tcSelectedRow.ulPartNumber : "";
-        this.processReport.lotCode = this.domain.tcSelectedRow.ulLotCode ? this.domain.tcSelectedRow.ulLotCode : "";
-        this.processReport.heatCode = this.domain.tcSelectedRow.ulHeatCode ? this.domain.tcSelectedRow.ulHeatCode : "";
-        this.processReport.dateCode = this.domain.tcSelectedRow.ulDateCode ? this.domain.tcSelectedRow.ulDateCode : "";
-        this.processReport.traceCode = this.domain.tcSelectedRow.ulTraceCode ? this.domain.tcSelectedRow.ulTraceCode : "";
-        this.processReport.workOrder = this.domain.tcSelectedRow.workOrder ? this.domain.tcSelectedRow.workOrder : "";
+        this.processReport.update(report => ({
+            ...report,
+            serialNumber: this.domain.tcSelectedRow.ulSerialNumber ? this.domain.tcSelectedRow.ulSerialNumber : "",
+            partNumber: this.domain.tcSelectedRow.ulPartNumber ? this.domain.tcSelectedRow.ulPartNumber : "",
+            lotCode: this.domain.tcSelectedRow.ulLotCode ? this.domain.tcSelectedRow.ulLotCode : "",
+            heatCode: this.domain.tcSelectedRow.ulHeatCode ? this.domain.tcSelectedRow.ulHeatCode : "",
+            dateCode: this.domain.tcSelectedRow.ulDateCode ? this.domain.tcSelectedRow.ulDateCode : "",
+            traceCode: this.domain.tcSelectedRow.ulTraceCode ? this.domain.tcSelectedRow.ulTraceCode : "",
+            workOrder: this.domain.tcSelectedRow.workOrder ? this.domain.tcSelectedRow.workOrder : ""
+        }));
     }
 
     canIgnoreLowerLevel(componentType: string): boolean {

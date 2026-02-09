@@ -1,5 +1,5 @@
 import $log from 'hlog';
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, ViewChild, OnDestroy, input } from "@angular/core";
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, ViewChild, OnDestroy, input} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { showTabContent, hideTabContent, addClassToElement, removeClassFromElement } from '../../../../utils/htmlComponentUtils';
@@ -90,9 +90,9 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 			});
 		}
         $(this.findFormElement.nativeElement).on('show.bs.modal', function () {
-            $(this).find('.modal-body').css({
-                'max-height': '100%'
-            });
+			$(this).find('.modal-body').css({
+				'max-height': '100%'
+			});
         });
 	}
 
@@ -127,7 +127,7 @@ export class FindFormComponent implements AfterViewInit, OnDestroy {
 		this.findFormService.setGridInstance(gridInstance);
 		this.findFormService.setSelectionKey(rowSelectionKey ?? "");
 		this.additionalTabGridInstance = additionalGridInstance;
-		this.renderFindForm(true)
+		this.renderFindForm(true);
 	}
 
 	hideFindForm() {

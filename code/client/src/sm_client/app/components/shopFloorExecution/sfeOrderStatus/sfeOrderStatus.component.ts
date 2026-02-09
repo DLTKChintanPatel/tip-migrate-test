@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -26,77 +26,79 @@ import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
         CommonModule,
         GridComponent,
         FormsModule
-    ],    
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SfeOrderStatusComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 
+    // Static string constants - keep as properties
     ipInspectRecordDetailGridContainer: string;
     ipInspectRecordDetailGridGenericName: string;
     testInspectRecordDetailGridContainer: string;
     testInspectRecordDetailGridGenericName: string;
     nonconformanceGridContainer: string;
     nonconformanceGridGenericName: string;
-
     traceableConfigurationGridContainer: string;
     traceableConfigurationGridGenericName: string;
-    ipInspectRecordDetailGridData: WOIPRecordsExtendedDTO[];
-    testInspectRecordDetailGridData: WOTIRecordsExtendedDTO[];
-    nonconformanceGridData: WONCRecordsDTO[];
-    traceableConfigurationGridData: WOTCRecordsDTO[];
 
-    traceableConfigurationGridConfig: TipGridConfig<WOTCRecordsDTO>;
-    nonconformanceGridConfig: TipGridConfig<WONCRecordsDTO>;
-    testInspectRecordDetailGridConfig: TipGridConfig<WOTIRecordsExtendedDTO>;
-    ipInspectRecordDetailGridConfig: TipGridConfig<WOIPRecordsExtendedDTO>;
-
+    // Grid helpers - keep as properties
     traceableConfigurationGridHelper: GridHelper;
     nonconformanceGridHelper: GridHelper;
     testInspectRecordDetailGridHelper: GridHelper;
     ipInspectRecordDetailGridHelper: GridHelper;
 
-    showCurrentOperationSelected: boolean;
-    displayIPInspectRecordDetailList: boolean;
-    displayTestInspectRecordDetailList: boolean;
-    displayNonconformanceList: boolean;
-    displayTraceableConfigurationList: boolean;
-    noListExpanded: boolean;
+    // Internal flag - keep as property
     initializeGrids: boolean;
-    ipInspectRecordDetailListExpanded : boolean;
-    testInspectRecordDetailListExpanded : boolean;
-    nonconformanceListExpanded : boolean;
-    traceableConfigurationListExpanded : boolean;
 
-    @ViewChild("ipInspectRecordDetailGrid") ipInspectRecordDetailDataGrid: GridComponent;
-    @ViewChild("testInspectRecordDetailGrid") testInspectRecordDetailDataGrid: GridComponent;
-    @ViewChild("nonconformanceGrid") nonconformanceDataGrid: GridComponent;
-    @ViewChild("traceableConfigurationGrid") traceableConfigurationDataGrid: GridComponent;
+    // Signals for reactive properties
+    // Display & expansion flags
+    showCurrentOperationSelected = signal<boolean>(false);
+    displayIPInspectRecordDetailList = signal<boolean>(true);
+    displayTestInspectRecordDetailList = signal<boolean>(true);
+    displayNonconformanceList = signal<boolean>(true);
+    displayTraceableConfigurationList = signal<boolean>(true);
+    noListExpanded = signal<boolean>(true);
+    ipInspectRecordDetailListExpanded = signal<boolean>(false);
+    testInspectRecordDetailListExpanded = signal<boolean>(false);
+    nonconformanceListExpanded = signal<boolean>(false);
+    traceableConfigurationListExpanded = signal<boolean>(false);
+
+    // Grid data arrays
+    ipInspectRecordDetailGridData = signal<WOIPRecordsExtendedDTO[]>([]);
+    testInspectRecordDetailGridData = signal<WOTIRecordsExtendedDTO[]>([]);
+    nonconformanceGridData = signal<WONCRecordsDTO[]>([]);
+    traceableConfigurationGridData = signal<WOTCRecordsDTO[]>([]);
+
+    // Grid configs
+    ipInspectRecordDetailGridConfig = signal<TipGridConfig<WOIPRecordsExtendedDTO> | null>(null);
+    testInspectRecordDetailGridConfig = signal<TipGridConfig<WOTIRecordsExtendedDTO> | null>(null);
+    nonconformanceGridConfig = signal<TipGridConfig<WONCRecordsDTO> | null>(null);
+    traceableConfigurationGridConfig = signal<TipGridConfig<WOTCRecordsDTO> | null>(null);
+
+    // Grid refresh signal for OnPush change detection
+    refreshGrids = signal<boolean>(false);
+
+    // ViewChild as signals
+    ipInspectRecordDetailDataGrid = viewChild<GridComponent>('ipInspectRecordDetailGrid');
+    testInspectRecordDetailDataGrid = viewChild<GridComponent>('testInspectRecordDetailGrid');
+    nonconformanceDataGrid = viewChild<GridComponent>('nonconformanceGrid');
+    traceableConfigurationDataGrid = viewChild<GridComponent>('traceableConfigurationGrid');
     
     constructor(public sfeOrderStatusService: SfeOrderStatusService, public domain: ShopFloorExecutionDomain, public tipSharedService: TipSharedService, public shopFloorExecutionService: ShopFloorExecutionService, router: Router) {
         super("sfeOrderStatus", domain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService, router);
-
     }
 
     ngOnInit(): void {
         this.angularDataService = this.tipSharedService.angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.initializeGridContainerAndGenericNames();
-        this.initializeGridData();
-        this.showCurrentOperationSelected = false;
-        this.displayIPInspectRecordDetailList = true;
-        this.displayTestInspectRecordDetailList = true;
-        this.displayNonconformanceList = true;
-        this.displayTraceableConfigurationList = true;
-        this.noListExpanded = true;
+        // Signals are already initialized in their declarations, no need to set them here
         this.initializeGrids = true;
-        this.ipInspectRecordDetailListExpanded = false;
-        this.testInspectRecordDetailListExpanded = false;
-        this.nonconformanceListExpanded = false;
-        this.traceableConfigurationListExpanded = false;
         this.showFirstPane();
 
         this.domain.tab = 'OS';
         let self1 = this;
-        
+
         this.subscribeToEventQueueService(this.domain, "OPERATION_CHANGED", () => {
             self1.activate();
         })
@@ -112,14 +114,27 @@ export class SfeOrderStatusComponent extends ShopFloorExecutionCommonController 
     }
 
     initializeGridHelpers(): void {
-        this.traceableConfigurationGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.traceableConfigurationGridContainer, 
-            this.traceableConfigurationGridGenericName, this.traceableConfigurationDataGrid.getGridInstance());
-        this.nonconformanceGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.nonconformanceGridContainer, this.nonconformanceGridGenericName, 
-            this.nonconformanceDataGrid.getGridInstance());
-        this.testInspectRecordDetailGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.testInspectRecordDetailGridContainer, this.testInspectRecordDetailGridGenericName,
-            this.testInspectRecordDetailDataGrid.getGridInstance());
-        this.ipInspectRecordDetailGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ipInspectRecordDetailGridContainer, this.ipInspectRecordDetailGridGenericName,
-            this.ipInspectRecordDetailDataGrid.getGridInstance());
+        const traceableConfigGrid = this.traceableConfigurationDataGrid();
+        const nonconformanceGrid = this.nonconformanceDataGrid();
+        const testInspectGrid = this.testInspectRecordDetailDataGrid();
+        const ipInspectGrid = this.ipInspectRecordDetailDataGrid();
+
+        if (traceableConfigGrid) {
+            this.traceableConfigurationGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.traceableConfigurationGridContainer,
+                this.traceableConfigurationGridGenericName, traceableConfigGrid.getGridInstance());
+        }
+        if (nonconformanceGrid) {
+            this.nonconformanceGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.nonconformanceGridContainer, this.nonconformanceGridGenericName,
+                nonconformanceGrid.getGridInstance());
+        }
+        if (testInspectGrid) {
+            this.testInspectRecordDetailGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.testInspectRecordDetailGridContainer, this.testInspectRecordDetailGridGenericName,
+                testInspectGrid.getGridInstance());
+        }
+        if (ipInspectGrid) {
+            this.ipInspectRecordDetailGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.ipInspectRecordDetailGridContainer, this.ipInspectRecordDetailGridGenericName,
+                ipInspectGrid.getGridInstance());
+        }
     }
 
     initializeGridContainerAndGenericNames(): void {
@@ -133,93 +148,112 @@ export class SfeOrderStatusComponent extends ShopFloorExecutionCommonController 
         this.traceableConfigurationGridGenericName = "traceableConfigurationGridGenericName";
     }
 
-    initializeGridData(): void {
-        this.ipInspectRecordDetailGridData = [];
-        this.testInspectRecordDetailGridData = [];
-        this.nonconformanceGridData = [];
-        this.traceableConfigurationGridData = [];
-    }
+    // Grid data is already initialized as signals with default empty arrays, no longer needed
 
     activate (): void {
         let allowViewNonconformTab: boolean = this.domain.getSfePwadmin().allowViewNonconformTab === 'T';
-        this.displayIPInspectRecordDetailList = this.userData.menuAccessMap.IPfrmIpInspect4 && this.userData.menuAccessMap.IPfrmIpInspect4.accessType !== 'N';
-        this.displayTestInspectRecordDetailList = this.userData.menuAccessMap.SNfrmSnTestInsp5 && this.userData.menuAccessMap.SNfrmSnTestInsp5.accessType !== 'N';
-        this.displayNonconformanceList = allowViewNonconformTab && this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType !== 'N';
-        this.displayTraceableConfigurationList = this.userData.menuAccessMap.SNfrmSnConfiguration5 && this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType !== 'N';
-        this.ipInspectRecordDetailGridConfig = this.getGridConfig(this.sfeOrderStatusService.getIPInspectRecordDetailColumns(this.lang()), row => this.clickIPInspectRecordDetail(row), 
-            this.ipInspectRecordDetailGridContainer);
-        this.testInspectRecordDetailGridConfig = this.getGridConfig(this.sfeOrderStatusService.getTestInspectRecordDetailColumns(this.lang()), row => this.clickTestInspectRecordDetail(row),
-            this.testInspectRecordDetailGridContainer);
-        this.nonconformanceGridConfig = this.getGridConfig(this.sfeOrderStatusService.getNonconformanceColumns(this.lang()), row => this.clickNonconformance(row),
-            this.nonconformanceGridContainer);
-        this.traceableConfigurationGridConfig = this.getGridConfig(this.sfeOrderStatusService.getTraceableConfigurationColumns(this.lang()), row => this.clickTraceableConfiguration(row),
-            this.traceableConfigurationGridContainer);
+        this.displayIPInspectRecordDetailList.set(this.userData.menuAccessMap.IPfrmIpInspect4 && this.userData.menuAccessMap.IPfrmIpInspect4.accessType !== 'N');
+        this.displayTestInspectRecordDetailList.set(this.userData.menuAccessMap.SNfrmSnTestInsp5 && this.userData.menuAccessMap.SNfrmSnTestInsp5.accessType !== 'N');
+        this.displayNonconformanceList.set(allowViewNonconformTab && this.userData.menuAccessMap.NCfrmNcProcess65 && this.userData.menuAccessMap.NCfrmNcProcess65.accessType !== 'N');
+        this.displayTraceableConfigurationList.set(this.userData.menuAccessMap.SNfrmSnConfiguration5 && this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType !== 'N');
+        this.ipInspectRecordDetailGridConfig.set(this.getGridConfig(this.sfeOrderStatusService.getIPInspectRecordDetailColumns(this.lang()), row => this.clickIPInspectRecordDetail(row),
+            this.ipInspectRecordDetailGridContainer));
+        this.testInspectRecordDetailGridConfig.set(this.getGridConfig(this.sfeOrderStatusService.getTestInspectRecordDetailColumns(this.lang()), row => this.clickTestInspectRecordDetail(row),
+            this.testInspectRecordDetailGridContainer));
+        this.nonconformanceGridConfig.set(this.getGridConfig(this.sfeOrderStatusService.getNonconformanceColumns(this.lang()), row => this.clickNonconformance(row),
+            this.nonconformanceGridContainer));
+        this.traceableConfigurationGridConfig.set(this.getGridConfig(this.sfeOrderStatusService.getTraceableConfigurationColumns(this.lang()), row => this.clickTraceableConfiguration(row),
+            this.traceableConfigurationGridContainer));
         this.updateData();
         super.activate();
     }
 
     toggleShowCurrentOperation(): void {
-        this.showCurrentOperationSelected = !this.showCurrentOperationSelected;
+        this.showCurrentOperationSelected.update(val => !val);
         this.updateData();
     }
 
     expandIPInspectRecordDetailList(): void {
-        this.noListExpanded = false;
-        this.ipInspectRecordDetailListExpanded = true;
-        this.testInspectRecordDetailListExpanded = false;
-        this.nonconformanceListExpanded = false;
-        this.traceableConfigurationListExpanded = false;
-        this.ipInspectRecordDetailDataGrid.getGridInstance().option('height', 750);
+        this.noListExpanded.set(false);
+        this.ipInspectRecordDetailListExpanded.set(true);
+        this.testInspectRecordDetailListExpanded.set(false);
+        this.nonconformanceListExpanded.set(false);
+        this.traceableConfigurationListExpanded.set(false);
+        const grid = this.ipInspectRecordDetailDataGrid();
+        if (grid) {
+            grid.getGridInstance().option('height', 750);
+        }
     }
 
     expandTestInspectRecordDetailList(): void {
-        this.noListExpanded = false;
-        this.ipInspectRecordDetailListExpanded = false;
-        this.testInspectRecordDetailListExpanded = true;
-        this.nonconformanceListExpanded = false;
-        this.traceableConfigurationListExpanded = false;
-        this.testInspectRecordDetailDataGrid.getGridInstance().option('height', 750);
+        this.noListExpanded.set(false);
+        this.ipInspectRecordDetailListExpanded.set(false);
+        this.testInspectRecordDetailListExpanded.set(true);
+        this.nonconformanceListExpanded.set(false);
+        this.traceableConfigurationListExpanded.set(false);
+        const grid = this.testInspectRecordDetailDataGrid();
+        if (grid) {
+            grid.getGridInstance().option('height', 750);
+        }
     }
 
     expandNonconformanceList(): void {
-        this.noListExpanded = false;
-        this.ipInspectRecordDetailListExpanded = false;
-        this.testInspectRecordDetailListExpanded = false;
-        this.nonconformanceListExpanded = true;
-        this.traceableConfigurationListExpanded = false;
-        this.nonconformanceDataGrid.getGridInstance().option('height', 750);
+        this.noListExpanded.set(false);
+        this.ipInspectRecordDetailListExpanded.set(false);
+        this.testInspectRecordDetailListExpanded.set(false);
+        this.nonconformanceListExpanded.set(true);
+        this.traceableConfigurationListExpanded.set(false);
+        const grid = this.nonconformanceDataGrid();
+        if (grid) {
+            grid.getGridInstance().option('height', 750);
+        }
     }
 
     expandTraceableConfigurationList(): void {
-        this.noListExpanded = false;
-        this.ipInspectRecordDetailListExpanded = false;
-        this.testInspectRecordDetailListExpanded = false;
-        this.nonconformanceListExpanded = false;
-        this.traceableConfigurationListExpanded = true;
-        this.traceableConfigurationDataGrid.getGridInstance().option('height', 750);
+        this.noListExpanded.set(false);
+        this.ipInspectRecordDetailListExpanded.set(false);
+        this.testInspectRecordDetailListExpanded.set(false);
+        this.nonconformanceListExpanded.set(false);
+        this.traceableConfigurationListExpanded.set(true);
+        const grid = this.traceableConfigurationDataGrid();
+        if (grid) {
+            grid.getGridInstance().option('height', 750);
+        }
     }
 
     showAllLists(): void {
-        this.noListExpanded = true;
-        let ipInspectRecordDetailListWasExpanded = this.ipInspectRecordDetailListExpanded;
-        let testInspectRecordDetailListWasExpanded = this.testInspectRecordDetailListExpanded;
-        let nonconformanceListWasExpanded = this.nonconformanceListExpanded;
-        let traceableConfigurationListWasExpanded = this.traceableConfigurationListExpanded;
-        this.ipInspectRecordDetailListExpanded = false;
-        this.testInspectRecordDetailListExpanded = false;
-        this.nonconformanceListExpanded = false;
-        this.traceableConfigurationListExpanded = false;
+        this.noListExpanded.set(true);
+        let ipInspectRecordDetailListWasExpanded = this.ipInspectRecordDetailListExpanded();
+        let testInspectRecordDetailListWasExpanded = this.testInspectRecordDetailListExpanded();
+        let nonconformanceListWasExpanded = this.nonconformanceListExpanded();
+        let traceableConfigurationListWasExpanded = this.traceableConfigurationListExpanded();
+        this.ipInspectRecordDetailListExpanded.set(false);
+        this.testInspectRecordDetailListExpanded.set(false);
+        this.nonconformanceListExpanded.set(false);
+        this.traceableConfigurationListExpanded.set(false);
         if (ipInspectRecordDetailListWasExpanded) {
-            this.ipInspectRecordDetailDataGrid.getGridInstance().option('height', 250);
+            const grid = this.ipInspectRecordDetailDataGrid();
+            if (grid) {
+                grid.getGridInstance().option('height', 250);
+            }
         }
         if (testInspectRecordDetailListWasExpanded) {
-            this.testInspectRecordDetailDataGrid.getGridInstance().option('height', 250);
+            const grid = this.testInspectRecordDetailDataGrid();
+            if (grid) {
+                grid.getGridInstance().option('height', 250);
+            }
         }
         if (nonconformanceListWasExpanded) {
-            this.nonconformanceDataGrid.getGridInstance().option('height', 250);
+            const grid = this.nonconformanceDataGrid();
+            if (grid) {
+                grid.getGridInstance().option('height', 250);
+            }
         }
         if (traceableConfigurationListWasExpanded) {
-            this.traceableConfigurationDataGrid.getGridInstance().option('height', 250);
+            const grid = this.traceableConfigurationDataGrid();
+            if (grid) {
+                grid.getGridInstance().option('height', 250);
+            }
         }
     }
 
@@ -227,7 +261,7 @@ export class SfeOrderStatusComponent extends ShopFloorExecutionCommonController 
         const workOrder: string = this.domain.currentOperationInfo.woOperationStepRecord.workOrder;
         const partNumber: string = this.domain.selectedWorkOrderData.partNumber;
         let isSerialized: boolean = (this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0) ? true : false;
-        if (!this.showCurrentOperationSelected) {
+        if (!this.showCurrentOperationSelected()) {
             this.sfeOrderStatusService.getSpecificWOStatus(workOrder, null, null, null, null, partNumber, isSerialized).subscribe(data => {
                 this.updateDataWithWOStatus(data);
             });
@@ -242,27 +276,40 @@ export class SfeOrderStatusComponent extends ShopFloorExecutionCommonController 
     }
 
     updateDataWithWOStatus(data: WOStatusResponseDTO): void {
-        this.ipInspectRecordDetailGridData = data.ip;
-        if (lodash.size(this.ipInspectRecordDetailGridData) > 0) {
-            for (let entry of this.ipInspectRecordDetailGridData) {
+        // Update IP Inspect data - cast to Extended type to add linkedNC property
+        const ipData: WOIPRecordsExtendedDTO[] = (data.ip || []) as WOIPRecordsExtendedDTO[];
+        if (lodash.size(ipData) > 0) {
+            for (let entry of ipData) {
                 entry.linkedNC = entry.ncNumber != null && entry.ncNumber != "";
             }
         }
-        this.testInspectRecordDetailGridData = data.ti;
-        if (lodash.size(this.testInspectRecordDetailGridData) > 0) {
-            for (let entry of this.testInspectRecordDetailGridData) {
+        this.ipInspectRecordDetailGridData.set(ipData);
+
+        // Update Test Inspect data - cast to Extended type to add linkedNC property
+        const tiData: WOTIRecordsExtendedDTO[] = (data.ti || []) as WOTIRecordsExtendedDTO[];
+        if (lodash.size(tiData) > 0) {
+            for (let entry of tiData) {
                 entry.linkedNC = entry.defectnum != null && entry.defectnum != "";
             }
         }
-        this.nonconformanceGridData = data.nc;
-        this.traceableConfigurationGridData = data.tc;
-        if (lodash.size(this.traceableConfigurationGridData) > 0) {
-            // for(let entry of this.traceableConfigurationGridData) {
+        this.testInspectRecordDetailGridData.set(tiData);
+
+        // Update Nonconformance data
+        this.nonconformanceGridData.set(data.nc || []);
+
+        // Update Traceable Configuration data
+        const tcData = data.tc || [];
+        if (lodash.size(tcData) > 0) {
+            // for(let entry of tcData) {
             //     entry.completed = entry.isConfigComplete === 'T';
             //     entry.approved = entry.deviceApproved === 'T';
             // }
         }
         this.focusElementById("barCodeInput");
+        this.traceableConfigurationGridData.set(tcData);
+        // Trigger grid refresh for OnPush change detection
+        this.refreshGrids.update(val => !val);
+        
     }
 
     getGridConfig(columns: TipGridColumn[], clickHandler: Function, gridContainer: string): TipGridConfig<any> {

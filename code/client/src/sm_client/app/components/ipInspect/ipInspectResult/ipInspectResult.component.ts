@@ -2620,6 +2620,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         let failedCriteriaTemp: ExtendedInspectionCriteriaDTO[] = [];
         this.failedCriteria = [];
         //Create list of all failed criteria not already used in a NC.
+        if (!this.specificCriteriaDTOList) {
+            return;
+        }
         let critList = this.specificCriteriaDTOList.filter( (c: InspectionCriteriaDTO) => {
             let serialAvailable = false;
             //JPC 4/7/16 ID#31949 if serialized then find the criteria's serial number in seriallist
@@ -4438,7 +4441,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             ...settings,
             prevAttachGrp: this.prevInspectorsAttachGrp,
             attachmentGrp: this.inspectionData.ipRec.attachmentGrp,
-            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ipSelectRow().partNumber, null, "Inspector Remarks", this.domain.ipSelectRow().ipsn)
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ipSelectRow()?.partNumber, null, "Inspector Remarks", this.domain.ipSelectRow()?.ipsn)
         }));
 
         // Use new method with settings directly (avoids timing issues)
