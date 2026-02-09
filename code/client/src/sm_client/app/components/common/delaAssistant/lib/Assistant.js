@@ -740,14 +740,11 @@ export class Assistant extends HTMLElement {
     this.prompt.disable("Connection lost.");
   }
 
-  onopen(event) {
-    // TIP Integration: Only skip welcome message if we've loaded conversation history AND have messages
-    // If conversation exists but is empty, still show welcome message
-    if (this.#hasLoadedHistory && this.#hasMessages) {
-      this.prompt.enable();
-      return;
-    }
-
+  /**
+   * Display the welcome message with animated typing effect
+   * @private
+   */
+  #showWelcomeMessage() {
     const message =
       "Hi! I'm Dela! I can help you with any questions related to DM Document content, just ask."
         .split(" ")
@@ -763,7 +760,17 @@ export class Assistant extends HTMLElement {
         clearInterval(int);
       }
     }, 80);
+  }
 
+  onopen(event) {
+    // TIP Integration: Only skip welcome message if we've loaded conversation history AND have messages
+    // If conversation exists but is empty, still show welcome message
+    if (this.#hasLoadedHistory && this.#hasMessages) {
+      this.prompt.enable();
+      return;
+    }
+
+    this.#showWelcomeMessage();
     this.prompt.enable();
   }
 
@@ -1062,10 +1069,55 @@ export class Assistant extends HTMLElement {
     );
   }
 
-  clearChat() {
-    this.conversation.clear();
-    // TODO: Call API endpoint when backend is ready
-    // Example: fetch('/api/clear-chat', { method: 'POST' });
+  async clearChat() {
+    try {
+      // Clear UI first (immediate user feedback)
+      this.conversation.clear();
+
+      // Delete ALL conversations for this user from backend
+      console.log(`[Dela] Deleting ALL conversations for current user`);
+
+      await this.#client.deleteConversation();
+
+      console.log(`[Dela] All conversations deleted successfully from backend`);
+
+      // Generate new conversation ID for next message
+      this.#contextId = crypto.randomUUID();
+      console.log(`[Dela] New conversation ID generated: ${this.#contextId}`);
+
+      // Reset conversation state
+      this.#hasLoadedHistory = false;
+      this.#hasMessages = false;
+
+      // Start new AI message bubble for welcome message
+      this.sessionStart = Date.now();
+      this.conversation.startMessage(this.sessionStart, {}, "ai");
+
+      // Show welcome message after clearing (provides welcoming starting point)
+      this.#showWelcomeMessage();
+      console.log('[Dela] Welcome message restored after chat clear');
+
+    } catch (error) {
+      console.error('[Dela] Failed to delete conversations from backend:', error);
+
+      // Show user-friendly error message
+      // Note: UI is already cleared, so we warn that backend sync failed
+      console.warn('[Dela] Chat cleared locally but may reappear on page refresh');
+
+      // Still generate new conversation ID to prevent user from adding to deleted conversation
+      this.#contextId = crypto.randomUUID();
+
+      // Reset state flags
+      this.#hasLoadedHistory = false;
+      this.#hasMessages = false;
+
+      // Start new AI message bubble for welcome message
+      this.sessionStart = Date.now();
+      this.conversation.startMessage(this.sessionStart, {}, "ai");
+
+      // Still show welcome message even if backend delete failed
+      this.#showWelcomeMessage();
+    }
   }
 
   showClearChatDialog() {

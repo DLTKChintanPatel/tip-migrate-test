@@ -569,13 +569,12 @@ var A2AClient = class {
     return await response.json();
   }
   /**
-   * TIP Integration: Delete a conversation
-   * @param conversationId The conversation ID to delete
+   * TIP Integration: Delete ALL conversations for the current user
    * @returns A Promise resolving to the delete response
    */
-  async deleteConversation(conversationId) {
+  async deleteConversation() {
     const endpoint = await this._getServiceEndpoint();
-    const deleteUrl = endpoint.replace(/\/sm\/dela$/, `/sm/dela/conversations/${conversationId}`);
+    const deleteUrl = endpoint.replace(/\/sm\/dela$/, `/sm/dela/conversations`);
 
     const headers = {
       Accept: "application/json",
