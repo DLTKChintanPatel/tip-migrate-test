@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, viewChild } from "@angular/core";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { Router } from '@angular/router';
@@ -31,6 +31,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     templateUrl: './supplierQuery.html',
     selector: 'supplier-query',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         TipPivotGridComponent,
         QueryBuilderComponent,
@@ -38,19 +39,19 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
     ]
 })
 export class SupplierQueryComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    queryArg: QueryBuilderConfig;
+    queryArg = signal<QueryBuilderConfig>(null);
     addCol: {[key: string]: QueryBuilderField;};
     smListGridContainer: string;
     smListGenericName: string;
-    pivotGridConfig: TipPivotGridConfig = {};
-    smListGridConfig: TipGridConfig<SupplierListResultDTO>;
+    pivotGridConfig = signal<TipPivotGridConfig>({});
+    smListGridConfig = signal<TipGridConfig<SupplierListResultDTO>>(null);
     pivotGridContainer: string;
     pivotGridGenericName: string;
     smListGridHelper: GridHelper;
-    @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
-    @ViewChild('smListGrid') smListGrid: GridComponent;
+    pivotGridComponent = viewChild.required<TipPivotGridComponent>(TipPivotGridComponent);
+    smListGrid = viewChild.required<GridComponent>('smListGrid');
     pivotGridHelper: TipPivotGridHelper;
-    pivotDataSource: PivotGridDataSource;
+    pivotDataSource = signal<PivotGridDataSource>(null);
     smListGridCustomStore: CustomStore;
 
     constructor( public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public supplierQueryService: SupplierQueryService,
@@ -85,13 +86,13 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
             "val":     this.domain.getQuery()?.queryLbu
         };
         // query builder component initialization
-        this.queryArg = {
+        this.queryArg.set({
             "queryType":  'SM',
             "accessName": 'SRfrmSupplier3',
             "useDefault": true,
             "autoLoad":   listNullOrEmpty(this.domain.getListGridCurrentPageResults()),
             "addCol":     this.addCol
-        };
+        });
     }
 
     ngOnDestroy(): void {
@@ -102,35 +103,38 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
     }
 
     ngAfterViewInit(): void {
-        this.smListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.smListGridContainer, 
-            this.smListGenericName, this.getGridInstance());
+        // Ensure grids are available before initializing helpers
+        setTimeout(() => {
+            this.smListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.smListGridContainer,
+                this.smListGenericName, this.getGridInstance());
 
-        if (isObjectNullOrEmpty(this.lang())) {
-            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.smListGridConfig = this.getListGridConfig();
+            if (isObjectNullOrEmpty(this.lang())) {
+                this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                    this.smListGridConfig.set(this.getListGridConfig());
+                });
+            } else {
+                this.smListGridConfig.set(this.getListGridConfig());
+            }
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
+                this.smListGridConfig.set(this.getListGridConfig());
             });
-        } else {
-            this.smListGridConfig = this.getListGridConfig();
-        }
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.smListGridConfig = this.getListGridConfig();
-        });
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, 
-            this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+            this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer,
+                this.pivotGridGenericName, this.pivotGridComponent().getPivotInstance());
 
-		this.loadListGridBasedOnPreviousActions();
+            this.loadListGridBasedOnPreviousActions();
+        }, 0);
     }
 
     getGridInstance(): dxDataGrid {
-        return this.smListGrid?.getGridInstance();
+        return this.smListGrid()?.getGridInstance();
     }
 
     getListGridConfig(): TipGridConfig<SupplierListResultDTO> {
-        let gridConfig = this.smListGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
+        let gridConfig = this.smListGrid().getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
         gridConfig.columns = this.supplierQueryService.getSupplierQueryGridColumnsT(this.lang(), this.userData.activateSupplierBySiteCode);
         gridConfig.toolbar = this.smListGridHelper.getToolBarConfig(gridConfig.columns);
         gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshData.bind(this)));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.lang(), this.pivotGridComponent, () => this.openPivotGrid()));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.lang(), this.pivotGridComponent(), () => this.openPivotGrid()));
         return gridConfig;
     }
     
@@ -170,11 +174,18 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
     
     loadListGridBasedOnPreviousActions(): void {
         if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
-            this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.smListGrid);
+            this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.smListGrid());
             this.loadSmListGrid();
         } else if (!isObjectNullOrEmpty(this.domain.lastQuery)) {
-            this.queryArg.autoLoad = false;
+            this.queryArg.update(q => ({ ...q, autoLoad: false }));
             this.loadSmListGrid(this.domain.lastQuery);
+        } else {
+            // Explicitly load data when autoLoad is true (initial navigation with no previous state)
+            // This replaces reliance on query builder's autoLoad which may not trigger with OnPush
+            const shouldAutoLoad = listNullOrEmpty(this.domain.getListGridCurrentPageResults());
+            if (shouldAutoLoad) {
+                this.loadSmListGrid();
+            }
         }
     }
 
@@ -186,7 +197,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
 
         if (!listNullOrEmpty(this.getGridInstance()?.getCombinedFilter())) {
             let loadoption = {filter: this.getGridInstance().getCombinedFilter()};
-            params.loadOptions = this.smListGrid.extractValidLoadOptionsAsPlainObject(loadoption);
+            params.loadOptions = this.smListGrid().extractValidLoadOptionsAsPlainObject(loadoption);
         }
 
         params.rStatus = this.addCol.active.val ? 'A' : 'I';
@@ -196,9 +207,9 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
     }
     
     setupCustomStoreForQuery(params: QueryBuilderQueryType): void {
-        this.smListGridCustomStore = this.smListGrid.setupCustomStoreForQuery(
-            this.domain.getKeyName(), 
-            params, 
+        this.smListGridCustomStore = this.smListGrid().setupCustomStoreForQuery(
+            this.domain.getKeyName(),
+            params,
             (params) => this.performSmListQuery(params)
         );
     }
@@ -228,7 +239,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
 
     refreshData(): void {
         if (this.domain.lastQuery) {
-            this.queryArg.autoLoad = false;
+            this.queryArg.update(q => ({ ...q, autoLoad: false }));
             this.loadSmListGrid(this.domain.lastQuery);
         }
     }
@@ -249,8 +260,9 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
     }
 
     setPivotGridConfig(): void {
-        this.pivotGridConfig = TipPivotGridComponent.defaultPivotGridConfig();
-        this.pivotGridConfig.stateStoring = this.pivotGridHelper.initGridStateStoring();
+        const config = TipPivotGridComponent.defaultPivotGridConfig();
+        config.stateStoring = this.pivotGridHelper.initGridStateStoring();
+        this.pivotGridConfig.set(config);
     }
 
     updatePivotDataSource(): void {
@@ -258,7 +270,7 @@ export class SupplierQueryComponent extends SupplierMasterCommonController imple
             return;
         }
         this.performSmListQuery(this.domain.lastQuery, true).then((response) => {
-            this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(response.data, this.buildAdditionalGridColumns());
+            this.pivotDataSource.set(TipPivotGridComponent.makePivotGridDataSource(response.data, this.buildAdditionalGridColumns()));
         });
     }
 }

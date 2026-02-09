@@ -1,6 +1,6 @@
 import $log from 'hlog';
 import lodash from "lodash";
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, viewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -30,6 +30,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
     selector: 'sm-qualitative-analysis',
     templateUrl: './smQualitativeAnalysis.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -40,14 +41,14 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 export class SmQualitativeAnalysisComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smQAGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     smQAGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    smQAGridConfig: TipGridConfig<SrQicRanks>;
+    smQAGridConfig = signal<TipGridConfig<SrQicRanks>>(null);
     smQAGridHelper: GridHelper;
-    smQAGridData: SrQicRanks[];
+    smQAGridData = signal<SrQicRanks[]>([]);
     smQAAuditGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     smQAAuditGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    smQAAuditGridConfig: TipGridConfig<SrQicRanksAudit>;
+    smQAAuditGridConfig = signal<TipGridConfig<SrQicRanksAudit>>(null);
     smQAAuditGridHelper: GridHelper;
-    smQAAuditGridData: SrQicRanksAudit[];
+    smQAAuditGridData = signal<SrQicRanksAudit[]>([]);
     originalSmQAGridData: SrQicRanks[];
     targetRow: SrQicRanks;
     selectedRow: SrQicRanks;
@@ -58,15 +59,15 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
     stateName: string;
     gridCanEdit: boolean;
     userCanEdit: boolean;
-    isSmQualitativeViewOnly: boolean;
+    isSmQualitativeViewOnly = signal<boolean>(false);
     recordEdited: boolean;
     selectedQaRowIndex: number;
-    totalScore: number;
-    totalWeight: number;
+    totalScore = signal<number>(0);
+    totalWeight = signal<number>(0);
 
-    @ViewChild("commentAttachment") commentAttachment: TipAttachmentBarComponent;
-    @ViewChild('smQAGrid') smQAGrid: GridComponent;
-    @ViewChild('smQAAuditGrid') smQAAuditGrid: GridComponent;
+    commentAttachment = viewChild.required<TipAttachmentBarComponent>("commentAttachment");
+    smQAGrid = viewChild.required<GridComponent>('smQAGrid');
+    smQAAuditGrid = viewChild.required<GridComponent>('smQAAuditGrid');
 
     constructor(public smQAService: SmQualitativeAnalysisService, domain: SupplierMasterDomainNew, tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService, router: Router) {
         super("smQualitativeAnalysis", domain, tipSharedService, notificationService, supplierMasterService, router);
@@ -89,11 +90,11 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         } else {
             this.userCanEdit = false;
         }
-        this.isSmQualitativeViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
-        this.gridCanEdit = !this.isSmQualitativeViewOnly;
-        this.totalScore = 0;
-        this.smQAGridData = [];
-        this.smQAAuditGridData = [];
+        this.isSmQualitativeViewOnly.set(this.domain.getSupplierReadOnly() || !this.userCanEdit);
+        this.gridCanEdit = !this.isSmQualitativeViewOnly();
+        this.totalScore.set(0);
+        this.smQAGridData.set([]);
+        this.smQAAuditGridData.set([]);
         this.originalSmQAGridData = [];
         this.selectedQaRowIndex = -1;
         this.targetRow = null;
@@ -110,8 +111,8 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                 this.setScreenViewOnly();
             } else {
                 this.domain.setSupplierReadOnly(false);
-                this.isSmQualitativeViewOnly = !this.userCanEdit;
-                if (this.isSmQualitativeViewOnly) {
+                this.isSmQualitativeViewOnly.set(!this.userCanEdit);
+                if (this.isSmQualitativeViewOnly()) {
                     this.setScreenViewOnly();
                 } else {
                     this.gridCanEdit = true;
@@ -132,8 +133,8 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                 this.setScreenViewOnly();
             } else {
                 this.domain.setSupplierReadOnly(false);
-                this.isSmQualitativeViewOnly = !this.userCanEdit;
-                if (this.isSmQualitativeViewOnly) {
+                this.isSmQualitativeViewOnly.set(!this.userCanEdit);
+                if (this.isSmQualitativeViewOnly()) {
                     this.setScreenViewOnly();
                 } else {
                     this.gridCanEdit = true;
@@ -160,9 +161,9 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
     }
 
     ngAfterViewInit(): void {
-        this.smQAGridHelper = new GridHelper(this.angularDataService, this.smQAGridContainer, this.smQAGenericName, this.smQAGrid.getGridInstance());
-        this.smQAAuditGridHelper = new GridHelper(this.angularDataService, this.smQAAuditGridContainer, this.smQAAuditGenericName, this.smQAAuditGrid.getGridInstance());
-        this.smQAGridConfig = this.getListGridConfig();
+        this.smQAGridHelper = new GridHelper(this.angularDataService, this.smQAGridContainer, this.smQAGenericName, this.smQAGrid().getGridInstance());
+        this.smQAAuditGridHelper = new GridHelper(this.angularDataService, this.smQAAuditGridContainer, this.smQAAuditGenericName, this.smQAAuditGrid().getGridInstance());
+        this.smQAGridConfig.set(this.getListGridConfig());
     }
 
     activate(): void {
@@ -180,13 +181,13 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
     }
 
     setScreenViewOnly(): void {
-        this.isSmQualitativeViewOnly = true;
+        this.isSmQualitativeViewOnly.set(true);
         this.gridCanEdit = false;
     }
 
     initAttachmentBars(): void {
         this.commentAttachSettings = {
-            "isViewOnly":          this.isSmQualitativeViewOnly || this.selectedQaRowIndex < 0,
+            "isViewOnly":          this.isSmQualitativeViewOnly() || this.selectedQaRowIndex < 0,
             "moduleType":          "SR",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -239,8 +240,8 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                 });
             } else {
                 let result: SrQICRanksResponseDTO = this.calculateIndividualScore(data);
-                this.smQAGridData = result.srQICRanksList;
-                this.originalSmQAGridData = lodash.cloneDeep(this.smQAGridData);
+                this.smQAGridData.set(result.srQICRanksList);
+                this.originalSmQAGridData = lodash.cloneDeep(this.smQAGridData());
                 this.calculateTotalScore();
                 this.calculateTotalWeight();
             }
@@ -248,8 +249,8 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
     }
 
     calculateTotalScore(): void {
-        this.totalScore = 0;
-        this.smQAGridData?.forEach(row => this.totalScore += row.score);
+        this.totalScore.set(0);
+        this.smQAGridData()?.forEach(row => this.totalScore.set(this.totalScore() + row.score));
     }
 
     calculateIndividualScore(data: SrQICRanksResponseDTO): SrQICRanksResponseDTO {
@@ -258,8 +259,8 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
     }
 
     calculateTotalWeight(): void {
-        this.totalWeight = 0;
-        this.smQAGridData?.forEach(row => this.totalWeight += row.qicWeight);
+        this.totalWeight.set(0);
+        this.smQAGridData()?.forEach(row => this.totalWeight.set(this.totalWeight() + row.qicWeight));
     }
 
     isGridEditable(): boolean {
@@ -268,7 +269,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
 
     getListGridConfig(): TipGridConfig<SrQicRanks> {
         let gridConfig: TipGridConfig<SrQicRanks> = GridComponent.getGridDefaultConfig();
-        gridConfig.columns = this.smQAService.getListGridColumns(this.lang(), this.isSmQualitativeViewOnly);
+        gridConfig.columns = this.smQAService.getListGridColumns(this.lang(), this.isSmQualitativeViewOnly());
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": this.isGridEditable.bind(this)
@@ -295,7 +296,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         };
         gridConfig.onSelectionChanged = (e: SelectionChangedEvent<SrQicRanks, SrQicRanks>) => {
             this.targetRow = e.currentDeselectedRowKeys[0];
-            this.selectedQaRowIndex = this.smQAGridData.indexOf(e.selectedRowsData[0]);
+            this.selectedQaRowIndex = this.smQAGridData().indexOf(e.selectedRowsData[0]);
             if (this.targetRow) {
                 TipAttachmentBarComponent.saveAttachmentBars(this.getAllAttachmentBars()).then(() => {
                     this.targetRow = null;
@@ -328,7 +329,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
     }
 
     getSelectedRow(): SrQicRanks {
-        let rows: SrQicRanks[] = this.smQAGrid.getGridInstance().getSelectedRowsData();
+        let rows: SrQicRanks[] = this.smQAGrid().getGridInstance().getSelectedRowsData();
         return rows[0];
     }
 
@@ -337,7 +338,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         if (row != null) {
             this.selectedRow = row;
             this.commentAttachSettings.attachmentGrp = this.selectedRow.attachmentGrp;
-            this.commentAttachSettings.isViewOnly = this.isSmQualitativeViewOnly || this.selectedQaRowIndex < 0;
+            this.commentAttachSettings.isViewOnly = this.isSmQualitativeViewOnly() || this.selectedQaRowIndex < 0;
         } else {
             this.selectedRow = {};
         }
@@ -363,13 +364,13 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
     }
 
     getAllAttachmentBars(): TipAttachmentBarComponent[] {
-        return [ this.commentAttachment ];
+        return [ this.commentAttachment() ];
     }
 
     saveData(): void {
         TipAttachmentBarComponent.saveAttachmentBars(this.getAllAttachmentBars()).then(() => {
             let params: SrQICRanksSaveRequestDTO = {
-                "srQicRanksList": this.smQAGridData,
+                "srQicRanksList": this.smQAGridData(),
                 "businessUnit":   this.userData.businessUnit,
                 "srCategory":     this.domain.getCurrentSupplier().srCategory,
                 "supplierNumber": this.domain.currentSupplierNumber,
@@ -382,8 +383,8 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
                 } else {
                     this.updateDmWhereUsedList();
                     let result: SrQICRanksResponseDTO = this.calculateIndividualScore(data);
-                    this.smQAGridData = result.srQICRanksList;
-                    this.originalSmQAGridData = lodash.cloneDeep(this.smQAGridData);
+                    this.smQAGridData.set(result.srQICRanksList);
+                    this.originalSmQAGridData = lodash.cloneDeep(this.smQAGridData());
                     this.calculateTotalScore();
                     this.domain.dataEdited = false;
                     this.recordEdited = false;
@@ -394,9 +395,9 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
 
     cancelData(): void {
         TipAttachmentBarComponent.cancelAttachmentBars(this.getAllAttachmentBars()).then(() => {
-            this.smQAGridData = lodash.cloneDeep(this.originalSmQAGridData);
+            this.smQAGridData.set(lodash.cloneDeep(this.originalSmQAGridData));
             this.recordEdited = false;
-            let dataGrid: dxDataGrid = this.smQAGrid.getGridInstance();
+            let dataGrid: dxDataGrid = this.smQAGrid().getGridInstance();
             if (dataGrid) {
                 dataGrid.refresh();
             }
@@ -404,12 +405,12 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
     }
 
     getSrQicRanksAuditTrail(): void {
-        let rows: SrQicRanks[] = this.smQAGrid.getGridInstance().getSelectedRowsData();
+        let rows: SrQicRanks[] = this.smQAGrid().getGridInstance().getSelectedRowsData();
         if (!rows || rows.length == 0) {
             this.showMessageBox('AT_LEAST_ONE_ROW', MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        this.smQAAuditGridConfig = this.getAuditListGridConfig();
+        this.smQAAuditGridConfig.set(this.getAuditListGridConfig());
         this.auditAttachmentSettings.attachmentGrp = 0;
         let params: SrQICRanksAuditRequestDTO = {};
         params.businessUnit = rows[0].businessUnit;
@@ -423,7 +424,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
             if (data.message) {
                 this.showMessageBox(data.message, MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.smQAAuditGridData = data.srQICRanksAuditList;
+                this.smQAAuditGridData.set(data.srQICRanksAuditList);
                 showModal('#auditModal');
             }
         });
@@ -464,7 +465,7 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
     }
 
     getSelectedRowAudit(): SrQicRanksAudit {
-        let rows: SrQicRanksAudit[] = this.smQAAuditGrid.getGridInstance().getSelectedRowsData();
+        let rows: SrQicRanksAudit[] = this.smQAAuditGrid().getGridInstance().getSelectedRowsData();
         return rows[0];
     }
 
@@ -477,14 +478,14 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
     }
 
     updateDmWhereUsedList(): void {
-        const commentSettings = this.commentAttachment.settings();
+        const commentSettings = this.commentAttachment().settings();
         this.commentAttachSettings = {
             ...commentSettings,
             prevAttachGrp: commentSettings.attachmentGrp,
             additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null, null, "Qualitative Comments", this.domain.currentSupplier.supplier),
             dmWhereUsedDTOList: []
         };
-        for (let savedRow of this.smQAGridData ) {
+        for (let savedRow of this.smQAGridData() ) {
             let prevRow = this.originalSmQAGridData?.find(row => row.qicCode == savedRow.qicCode);
             let additionalDmWhereUsedData: AdditionalDmWhereUsedData = {
                 paramTypeCode: null,
@@ -507,8 +508,8 @@ export class SmQualitativeAnalysisComponent extends SupplierMasterCommonControll
         // Use new method with settings directly (avoids timing issues)
         TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
             [this.commentAttachSettings],
-            this.commentAttachment.attachmentService,
-            this.commentAttachment.lang()
+            this.commentAttachment().attachmentService,
+            this.commentAttachment().lang()
         );
     }
 

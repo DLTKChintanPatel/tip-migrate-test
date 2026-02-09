@@ -6,7 +6,7 @@
                 <button id='smAssociatedDocumentsButton1' type="button" class="btn btn-primary" (click)="initSubmitDocument()" [hidden]="internalUser || restrictCustomer" [disabled]="isSmAssocViewOnly || domain.dmPwadmin?.allowDocumentCreation == 'F'" attr.title="{{ lang().SUBMIT_DOC }}">
                     <div class="fixed-length" style="width: 150px;">{{lang().SUBMIT_DOC}}</div>
                 </button>
-                <button id='smAssociatedDocumentsButton2' class="btn btn-default" [hidden]="!internalUser || restrictCustomer" [disabled]="isSmAssocViewOnly" (click)="openDmDocumentFindForm()">
+                <button id='smAssociatedDocumentsButton2' class="btn btn-default" [hidden]="!internalUser || restrictCustomer" [disabled]="isSmAssocViewOnly()" (click)="openDmDocumentFindForm()">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
                 <button id='smAssociatedDocumentsButton3' class="btn btn-default" [hidden]="!internalUser || restrictCustomer" [disabled]="isSmAssocViewOnly || disableDeleteButton()" (click)="clickDelete()">
@@ -19,10 +19,10 @@
         </div>
         <tip-grid #smAssociatedDocumentsGrid
             [gridContainer]="smAssociatedDocumentsGridContainer"
-            [gridConfig]="smAssociatedDocumentsGridConfig"
+            [gridConfig]="smAssociatedDocumentsGridConfig()"
             [stateGenericName]="smAssociatedDocumentsGenericName"
             [gridHelper]="smAssociatedDocumentsGridHelper"
-            [results]="smAssociatedDocumentsGridData"
+            [results]="smAssociatedDocumentsGridData()"
             [lang]="lang()"
             [templates]="[
                 {templateName: 'filenameViewTemplate', template: filenameViewTemplate},
@@ -32,10 +32,12 @@
 </div>
 
 <ng-template #filenameViewTemplate let-options="options">
-    <div *ngIf="options.data.filename && options.data.dmStatus == 'REL'">
-        {{options.data.filename}}
-        <i class="glyphicon glyphicon-download-alt show-pointer" (click)="showDocumentByRowIndex(options.rowIndex)"></i>
-    </div>
+    @if (options.data.filename && options.data.dmStatus == 'REL') {
+        <div>
+            {{options.data.filename}}
+            <i class="glyphicon glyphicon-download-alt show-pointer" (click)="showDocumentByRowIndex(options.rowIndex)"></i>
+        </div>
+    }
 </ng-template>
 
 <!--Modal to Submit Document-->
@@ -58,7 +60,9 @@
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdRoutingNum">{{lang().DOCUMENT_TYPE}}</label>
                         <select id='smAssociatedDocumentsDropdown1' [(ngModel)]="smDocumentsSubmittal.selectedDmType" (click)="getDmType()" class="form-control input-sm" (focus)="helpModalListener(lang().DOCUMENT_TYPE, 'Document_Type', 'c82a7dfc458dc478d25a41fd61196a206082bbe67bb9821531edd9b036c7f455:0')">
-                            <option *ngFor="let dmType of smDocumentsSubmittal.dmTypeList" [ngValue]="dmType.dmTypeCode">{{dmType.dmTypeCode}}</option>
+                            @for (dmType of smDocumentsSubmittal.dmTypeList; track dmType.dmTypeCode) {
+                                <option [ngValue]="dmType.dmTypeCode">{{dmType.dmTypeCode}}</option>
+                            }
                         </select>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
@@ -92,10 +96,10 @@
                 </div>
                 <tip-grid #smDocumentsSubmittalGrid
                     [gridContainer]="smDocumentsSubmittalGridContainer"
-                    [gridConfig]="smDocumentsSubmittalGridConfig"
+                    [gridConfig]="smDocumentsSubmittalGridConfig()"
                     [stateGenericName]="smDocumentsSubmittalGenericName"
                     [gridHelper]="smDocumentsSubmittalGridHelper"
-                    [results]="smDocumentsSubmittalGridData"
+                    [results]="smDocumentsSubmittalGridData()"
                     [lang]="lang()">
                 </tip-grid>
             </div>
@@ -104,7 +108,13 @@
     </div>
 </div>
 
-<tip-receiver-find-form [lang]="lang()" *ngIf="receiverFindForm.componentLoaded" (onOkClicked)="receiverFindFormGridClickOK($event)"></tip-receiver-find-form>
-<tip-po-number-find-form [lang]="lang()" *ngIf="poNumberFindForm.componentLoaded" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
-<tip-dm-document-find-form [lang]="lang()" *ngIf="dmDocumentFindForm.componentLoaded" (onOkClicked)="selectDmDocumentFind($event)"></tip-dm-document-find-form>
+@if (receiverFindForm.componentLoaded) {
+    <tip-receiver-find-form [lang]="lang()" (onOkClicked)="receiverFindFormGridClickOK($event)"></tip-receiver-find-form>
+}
+@if (poNumberFindForm.componentLoaded) {
+    <tip-po-number-find-form [lang]="lang()" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
+}
+@if (dmDocumentFindForm.componentLoaded) {
+    <tip-dm-document-find-form [lang]="lang()" (onOkClicked)="selectDmDocumentFind($event)"></tip-dm-document-find-form>
+}
 <tip-download-file [lang]="lang()"></tip-download-file>
