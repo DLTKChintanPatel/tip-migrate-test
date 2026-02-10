@@ -4,6 +4,7 @@ import com.tiptech.tipqadatamodel.domain.ApqTaskPlan;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
 import com.tiptech.tipqadatamodel.domain.CmTaskPlan;
 import com.tiptech.tipqadatamodel.domain.FmeTaskPlan;
+import com.tiptech.tipqadatamodel.domain.GTaskPlan;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
 import com.tiptech.tipqadatamodel.domain.RskTaskPlan;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -17,6 +18,7 @@ public class TaskPlanEmailRequestDTO extends BaseDTO {
     private List<CmTaskPlan> cmTaskPlans;
     private List<RskTaskPlan> rskTaskPlans;
     private List<FmeTaskPlan> fmeTaskPlans;
+    private List<GTaskPlan> dmTaskPlans;
 
     public List<NcTaskPlan> getNcTaskPlans() {
         return ncTaskPlans;
@@ -64,6 +66,14 @@ public class TaskPlanEmailRequestDTO extends BaseDTO {
 
     public void setFmeTaskPlans(List<FmeTaskPlan> fmeTaskPlans) {
         this.fmeTaskPlans = fmeTaskPlans;
+    }
+
+    public List<GTaskPlan> getDmTaskPlans() {
+        return dmTaskPlans;
+    }
+
+    public void setDmTaskPlans(List<GTaskPlan> dmTaskPlans) {
+        this.dmTaskPlans = dmTaskPlans;
     }
 
 }

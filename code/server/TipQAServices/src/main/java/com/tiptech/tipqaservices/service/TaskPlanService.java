@@ -6,6 +6,8 @@ import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChangeManagementDAO;
 import com.tiptech.tipqadatamodel.dao.CmTypeDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
+import com.tiptech.tipqadatamodel.dao.DMDocumentDAO;
+import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
 import com.tiptech.tipqadatamodel.dao.FailureModeEffectsDAO;
 import com.tiptech.tipqadatamodel.dao.FmeTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
@@ -20,9 +22,12 @@ import com.tiptech.tipqadatamodel.domain.CmRecord;
 import com.tiptech.tipqadatamodel.domain.CmTaskPlan;
 import com.tiptech.tipqadatamodel.domain.CmTypeHist;
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.domain.FmeRecord;
 import com.tiptech.tipqadatamodel.domain.FmeTaskPlan;
 import com.tiptech.tipqadatamodel.domain.FmeTypeHist;
+import com.tiptech.tipqadatamodel.domain.GTaskPlan;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RskRecord;
@@ -89,6 +94,15 @@ public class TaskPlanService {
     @Autowired
     private BusinessUnitService businessUnitService;
 
+    @Autowired
+    private DMDocumentService dmDocumentService;
+
+    @Autowired
+    private DMDocumentDAO dmDocumentDAO;
+
+    @Autowired
+    private DMTypeDAO dmTypeDAO;
+
     public BaseDTO sendEmailsForTaskPlans(TaskPlanEmailRequestDTO request) {
         BaseDTO response = new BaseDTO();
 
@@ -115,6 +129,10 @@ public class TaskPlanService {
 
         if (!ListUtils.isListNullOrEmpty(request.getFmeTaskPlans())) {
             sendTaskPlanAssigneeEmailForFme(request);
+        }
+
+        if (!ListUtils.isListNullOrEmpty(request.getDmTaskPlans())) {
+            sendTaskPlanAssigneeEmailForDm(request);
         }
 
         return response;
@@ -272,6 +290,38 @@ public class TaskPlanService {
                     taskCodeList.add(taskDescription);
                 }
                 notificationTemplateService.sendSingleTaskPlanEmailForFme(fmeRecord, fmeTypeHistObj.getNotiTempltAssigned(), assignTo, taskCodeList);
+            });
+        }
+    }
+
+    public void sendTaskPlanAssigneeEmailForDm(TaskPlanEmailRequestDTO request) {
+        List<GTaskPlan> selectedTaskPlansForAssignedEmail = request.getDmTaskPlans();
+
+        if (ListUtils.isListNullOrEmpty(selectedTaskPlansForAssignedEmail)) {
+            return;
+        }
+
+        long dmsn = selectedTaskPlansForAssignedEmail.get(0).getSn();
+        String businessUnit = selectedTaskPlansForAssignedEmail.get(0).getBusinessUnit();
+
+        DmDocument dmDocument = dmDocumentDAO.getDmDocument(businessUnit, dmsn);
+
+        if (dmDocument == null) {
+            return;
+        }
+
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(dmDocument.getBusinessUnit());
+        DmTypeHist dmTypeHistObj = dmTypeDAO.getDmTypeHist(businessUnitList, dmDocument.getDmTypeCode());
+
+        if (dmTypeHistObj != null && "T".equals(dmTypeHistObj.getSendTaskEmailAssigned())) {
+
+            selectedTaskPlansForAssignedEmail.sort(Comparator.comparing(GTaskPlan::getTaskSequence, Comparator.nullsLast(Comparator.naturalOrder())).thenComparing(GTaskPlan::getTaskCode, Comparator.nullsLast(Comparator.naturalOrder())));
+            selectedTaskPlansForAssignedEmail.stream().collect(groupingBy(GTaskPlan::getAssignTo)).forEach((assignTo, dmTaskPlanGroup) -> {
+                List<String> taskCodeList = new ArrayList<>();
+                for (GTaskPlan dmTaskPlan : dmTaskPlanGroup) {
+                    taskCodeList.add(dmTaskPlan.getTaskCode() != null ? dmTaskPlan.getTaskCode() : String.valueOf(dmTaskPlan.getTaskSequence()));
+                }
+                notificationTemplateService.sendSingleTaskPlanEmailForDm(dmDocument, dmTypeHistObj.getNotiTempltAssigned(), assignTo, taskCodeList);
             });
         }
     }

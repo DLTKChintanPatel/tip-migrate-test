@@ -140,6 +140,8 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
     isRowFocusedAfterWarning: boolean = false;
     islastSelectedTypeOpen: boolean;
     editableColumns: string[] = [];
+    dmTaskPlanListBeforeSendingEmail: GTaskPlanDTO[] = [];
+    assignToChangedTaskPlanList: any = {dmTaskPlans: []};
 
 	constructor(private dmTaskPlanService: DmTaskPlanService, dmProcessDomain: DmProcessDomain, dmProcessService: DmProcessService, tipSharedService: TipSharedService, notificationService: NotificationService, protected router: Router) {
             super("dmTaskPlan", dmProcessDomain, tipSharedService, dmProcessService, notificationService, router);
@@ -640,6 +642,12 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
                             this.prepareDmTaskPlanGridData(isSaveButtonClicked);
                             this.updateDmWhereUsedList();
                             this.taskPlanGridDataCopy = lodash.cloneDeep(this.dmTaskPlanGridData);
+                            // Bug 2288695: Update snapshot after grid refresh to prevent duplicate emails
+                            this.dmTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.dmTaskPlanGridData);
+                            // Bug 2288695: Send task assignment emails when save button clicked
+                            if (isSaveButtonClicked) {
+                                this.sendDmTaskPlanAssigneeEmail();
+                            }
                             this.updateViews();
                             this.fillMemoText();
                             this.unlockDocument();
@@ -770,6 +778,9 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
             this.dmTaskPlanGridData[i].isTaskPlanTextRevised = 'F';
             this.dmTaskPlanGridData[i].isTaskResultTextRevised = 'F';
         }
+
+        // Bug 2288695: Initialize snapshot for email change tracking
+        this.dmTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.dmTaskPlanGridData);
     }
 
     saveTaskPlanAttachments(attachmentGrp: number): void {
@@ -1358,5 +1369,27 @@ export class DmTaskPlanComponent extends DmProcessCommonController implements On
 
     isTaskCompleted(row: GTaskPlanDTO): boolean {
         return Boolean(row?.dateVerified && row?.verifiedBy);
+    }
+
+    sendDmTaskPlanAssigneeEmail(): void {
+        const changedTaskPlans = this.dmTaskPlanGridData.filter(item1 => {
+            const sameTask = this.dmTaskPlanListBeforeSendingEmail.find(item2 => item1.tpsn === item2.tpsn);
+            return !isNullOrEmpty(item1.assignTo) && (!sameTask || (sameTask && item1.assignTo !== sameTask.assignTo));
+        });
+
+        this.dmTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.dmTaskPlanGridData);
+
+        if (!isNullOrEmpty(changedTaskPlans)) {
+            this.assignToChangedTaskPlanList.dmTaskPlans = changedTaskPlans;
+
+            this.dmTaskPlanService.sendTaskPlanAssignEmails(this.assignToChangedTaskPlanList).subscribe((data) => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                console.log('✅ DM Email API call completed');
+            }, (error) => {
+                console.error('❌ DM Email API call failed:', error);
+            });
+        }
     }
 }

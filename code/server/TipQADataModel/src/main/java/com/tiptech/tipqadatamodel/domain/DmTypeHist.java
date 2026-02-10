@@ -103,6 +103,10 @@ public class DmTypeHist  extends DomainBase {
     private String useLocationFactoryRel;
     private String requireCommentOnDateExtended;
 
+    // Bug 2288695: Task Plan Email Notification fields
+    private String sendTaskEmailAssigned;
+    private String notiTempltAssigned;
+
     // one-to-one
     private DmTypeExtHist dmTypeExtHist;
 
@@ -921,6 +925,22 @@ public class DmTypeHist  extends DomainBase {
 
     public void setRequireCommentOnDateExtended(String requireCommentOnDateExtended) {
         this.requireCommentOnDateExtended = requireCommentOnDateExtended;
+    }
+
+    public String getSendTaskEmailAssigned() {
+        return sendTaskEmailAssigned;
+    }
+
+    public void setSendTaskEmailAssigned(String sendTaskEmailAssigned) {
+        this.sendTaskEmailAssigned = sendTaskEmailAssigned;
+    }
+
+    public String getNotiTempltAssigned() {
+        return notiTempltAssigned;
+    }
+
+    public void setNotiTempltAssigned(String notiTempltAssigned) {
+        this.notiTempltAssigned = notiTempltAssigned;
     }
 }
 

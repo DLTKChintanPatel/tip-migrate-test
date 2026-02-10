@@ -246,4 +246,8 @@ export class DmTaskPlanService {
         ];
         return columns;
     }
+
+    sendTaskPlanAssignEmails(request) {
+        return this.angularDataService.sendTaskPlanAssignEmails(request).pipe(map(result => result.body));
+    }
 }

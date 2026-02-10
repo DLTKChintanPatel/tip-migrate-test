@@ -992,6 +992,20 @@ public class NotificationTemplateService {
         }
     }
 
+    public void sendSingleTaskPlanEmailForDm(DmDocument dmDocument, String notifiTemplate, String assignTo, List<String> taskCodeList) {
+        try {
+            // Create task code string for template population
+            String joinedTaskCodes = String.join(",", taskCodeList);
+
+            writeEmailRecordForDm(dmDocument, notifiTemplate, joinedTaskCodes,
+                    false, assignTo, null, false, null);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            java.util.logging.Logger.getLogger(NotificationTemplateService.class.getName()).log(Level.SEVERE,
+                    String.format("Email not sent: DM record (%s) , Task Codes (%s)", dmDocument.getDmsn(), String.join(",", taskCodeList)), ex);
+        }
+    }
+
     public boolean writeEmailRecordForNc(Session session, Nonconform ncRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
                                          String ccLoginId, boolean isProcessing, boolean doNotCcAssignee, boolean forApprovalRow, List<String> taskCodeList) throws Exception {
