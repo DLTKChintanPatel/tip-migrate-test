@@ -2,10 +2,10 @@
  <div role="tabpanel" class="tab-pane active white-bk" >
     <div class="row margin-btn-rows">
         <div class="col-sm-4">
-            <button id='operationCodeDefectRelationButton1' class="btn btn-default" [disabled]="screenIsViewOnly" (click)="openDefectCodeFindForm()" >
+            <button id='operationCodeDefectRelationButton1' class="btn btn-default" [disabled]="createDisable()" (click)="openDefectCodeFindForm()" >
                 <span class="glyphicon glyphicon-plus"></span>
             </button>
-            <button id='operationCodeDefectRelationButton2' class="btn btn-default" [disabled]="screenIsViewOnly || operationCodeDefectRelationListData.length == 0" (click)="deleteDefectCode()">
+            <button id='operationCodeDefectRelationButton2' class="btn btn-default" [disabled]="deleteDisable()" (click)="deleteDefectCode()">
                 <span class="glyphicon glyphicon-minus"></span>
             </button>
         </div>
@@ -13,14 +13,14 @@
     <div class="row margin-btn-rows">
         <div class="col-xs-12">
             <tip-grid #defectRelationSetGrid
-            [gridContainer]="operationCodeDefectRelationListGridContainer" 
-            [gridConfig]="operationCodeDefectRelationListGridConfig" 
-            [results]="operationCodeDefectRelationListData" 
-            [stateGenericName]="operationCodeDefectRelationListGenericName"
-            [gridHelper]="gridHelper"
+            [gridContainer]="operationCodeDefectRelationListGridContainer()"
+            [gridConfig]="operationCodeDefectRelationListGridConfig()"
+            [results]="operationCodeDefectRelationListData()"
+            [stateGenericName]="operationCodeDefectRelationListGenericName()"
+            [gridHelper]="gridHelper()"
             [lang]="lang()"
             >
-        </tip-grid> 
+        </tip-grid>
         </div>
     </div>
 </div> 
@@ -38,7 +38,7 @@ securitygroups= "securityGroups"
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
+                {{warningMessage()}}
             </div>
             <div class="modal-footer">
                 <button id='operationCodeDefectRelationButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK}}"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>

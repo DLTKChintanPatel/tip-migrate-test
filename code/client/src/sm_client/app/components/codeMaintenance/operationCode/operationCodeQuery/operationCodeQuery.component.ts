@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Inject, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -27,6 +27,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 	selector: 'operation-code-query',
     templateUrl: './operationCodeQuery.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         DxCheckBoxModule,
@@ -34,58 +35,59 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
         RouteCodeFindFormComponent,
         ReassigneeFindFormComponent,
         OperationFindFormComponent
-    ],  })
+    ]
+})
 export class OperationCodeQueryComponent extends BaseComponentController implements OnInit, OnDestroy {
 
     operationCodeQueryService : OperationCodeQueryService;
     angularDataService : AngularDataService;
     domain : OperationCodeDomain;
     messageDialogBoxService : MessageDialogBoxService;
-    warningMessage:string;
+    warningMessage = signal<string>("");
     segmentTypeList: any;
     operationMethodList: any;
     reqSfeWitnessList: any;
-    launchExternalType: string;
-    activeRecords: boolean;
-    appliesToIp : any;
-    appliesToNc: any;
-    appliesToRouting : any;
+    launchExternalType = signal<string>("");
+    activeRecords = signal<boolean>(true);
+    appliesToIp = signal<boolean | null>(null);
+    appliesToNc = signal<boolean | null>(null);
+    appliesToRouting = signal<boolean | null>(null);
     appliesToSpc: any;
-    appliesToTc : any;
-    appliesToMfg: any;
-    useAsDevhistRec: any;
-    opControlFromHost: any;
-    opControlInspection: any;
-    opControlManufacturing: any;
-    opControlOsp: any;
-    reworkStep: any;
-    customDataCaptureEnabled: any;
-    operationCode: string;
-    operationDesc: string;
-    routeCode: string;
-    useForFaiProcessing : any;
-    segmentType: any;
-    segmentName: string;
-    allowProcessPreReleaseTcm: any;
-    allowGroupOpCompletion: any;
-    reqSfeWitness: string;
-    planNumber: any;
-    commonOperation: any;
-    cloneAssociatedSpecInst: any;
-    approvalGroup: string;
-    inspectApprovalGrp: string;
-    alwProcOpenActionItem: string;
+    appliesToTc = signal<boolean | null>(null);
+    appliesToMfg = signal<boolean | null>(null);
+    useAsDevhistRec = signal<boolean | null>(null);
+    opControlFromHost = signal<boolean | null>(null);
+    opControlInspection = signal<boolean | null>(null);
+    opControlManufacturing = signal<boolean | null>(null);
+    opControlOsp = signal<boolean | null>(null);
+    reworkStep = signal<boolean | null>(null);
+    customDataCaptureEnabled = signal<boolean | null>(null);
+    operationCode = signal<string>("");
+    operationDesc = signal<string>("");
+    routeCode = signal<string>("");
+    useForFaiProcessing = signal<boolean | null>(null);
+    segmentType = signal<string>("");
+    segmentName = signal<string>("");
+    allowProcessPreReleaseTcm = signal<boolean | null>(null);
+    allowGroupOpCompletion = signal<boolean | null>(null);
+    reqSfeWitness = signal<string>("");
+    planNumber = signal<string>("");
+    commonOperation = signal<boolean | null>(null);
+    cloneAssociatedSpecInst = signal<boolean | null>(null);
+    approvalGroup = signal<string>("");
+    inspectApprovalGrp = signal<string>("");
+    alwProcOpenActionItem = signal<string>("");
     planRevision: any;
     userData: any;
     approvalGrpField: any;
-    drawRedBorder: boolean;
+    drawRedBorder = signal<boolean>(false);
     fromModule: string;
     isReadOnly: boolean;
     parentScope: OperationCodeQueryComponent;
-    @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
-    @ViewChild(RouteCodeFindFormComponent) routeCodeFindFormComponent : RouteCodeFindFormComponent;
-    @ViewChild(ReassigneeFindFormComponent) personApprovalFindFormComponent : ReassigneeFindFormComponent;
-    @ViewChild(OperationFindFormComponent) operationFindFormComponent: OperationFindFormComponent;
+    codeMaintenanceFormViewComponent = viewChild<GenericCodeMaintenanceFormViewComponent>(GenericCodeMaintenanceFormViewComponent);
+    routeCodeFindFormComponent = viewChild.required<RouteCodeFindFormComponent>(RouteCodeFindFormComponent);
+    personApprovalFindFormComponent = viewChild.required<ReassigneeFindFormComponent>(ReassigneeFindFormComponent);
+    operationFindFormComponent = viewChild.required<OperationFindFormComponent>(OperationFindFormComponent);
 
     // operationFindFormComponent = new LazyLoadedChildHelper<OperationFindFormComponent>();
     // @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
@@ -104,7 +106,7 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
         this.operationCodeQueryService = operationCodeQueryService;
       //  this.dataSegmentService = datasegmentservice;
         this.domain = operationcodedomain;
-        this.warningMessage = "";
+        this.warningMessage.set("");
        // this.domain.accessType = "";
         this.angularDataService = angularDataService;
         this.tipSharedService = tipSharedService;
@@ -132,9 +134,9 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
 
         let currentParams = this.navigationService.getCurrentParams();
         if(currentParams.operationCode){
-            this.operationCode = currentParams.operationCode;
+            this.operationCode.set(currentParams.operationCode);
             if(currentParams.planNumber){
-                this.planNumber = currentParams.planNumber;
+                this.planNumber.set(currentParams.planNumber);
                 this.planRevision = currentParams.planRevision;
             }
             this.performQuery();
@@ -159,79 +161,79 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
             { "value": 'M', "name": this.lang().WARNING_MESSAGE },
             { "value": 'P', "name": this.lang().PREVENT_MESSAGE }
         ];
-        this.launchExternalType = "";
-        this.activeRecords = true;
-        this.appliesToIp = null;
-        this.appliesToNc = null;
-        this.appliesToRouting = null;
+        this.launchExternalType.set("");
+        this.activeRecords.set(true);
+        this.appliesToIp.set(null);
+        this.appliesToNc.set(null);
+        this.appliesToRouting.set(null);
         this.appliesToSpc = null;
-        this.appliesToTc = null;
-        this.appliesToMfg = null;
-        this.useAsDevhistRec = null;
-        this.opControlFromHost = null;
-        this.opControlInspection = null;
-        this.opControlManufacturing = null;
-        this.opControlOsp = null;
-        this.reworkStep = null;
-        this.customDataCaptureEnabled = null;
-        this.operationCode = "";
-        this.operationDesc = "";
-        this.routeCode = "";
-        this.useForFaiProcessing = null;
-        this.segmentType = {};
-        this.segmentName = "";
-        this.domain.deleteDisable = true;
-        this.domain.createNewDisable = false;
-        this.allowProcessPreReleaseTcm = null;
-        this.allowGroupOpCompletion = null;
-        this.reqSfeWitness = "";
-        this.planNumber = undefined;
-        this.commonOperation = null;
-        this.cloneAssociatedSpecInst = null;
-        this.approvalGroup = "";
-        this.inspectApprovalGrp = "";
-        this.alwProcOpenActionItem = "";
+        this.appliesToTc.set(null);
+        this.appliesToMfg.set(null);
+        this.useAsDevhistRec.set(null);
+        this.opControlFromHost.set(null);
+        this.opControlInspection.set(null);
+        this.opControlManufacturing.set(null);
+        this.opControlOsp.set(null);
+        this.reworkStep.set(null);
+        this.customDataCaptureEnabled.set(null);
+        this.operationCode.set("");
+        this.operationDesc.set("");
+        this.routeCode.set("");
+        this.useForFaiProcessing.set(null);
+        this.segmentType.set("");
+        this.segmentName.set("");
+        this.domain.deleteDisable.set(true);
+        this.domain.createNewDisable.set(false);
+        this.allowProcessPreReleaseTcm.set(null);
+        this.allowGroupOpCompletion.set(null);
+        this.reqSfeWitness.set("");
+        this.planNumber.set("");
+        this.commonOperation.set(null);
+        this.cloneAssociatedSpecInst.set(null);
+        this.approvalGroup.set("");
+        this.inspectApprovalGrp.set("");
+        this.alwProcOpenActionItem.set("");
         this.domain.usingChildren = false;
     }
 
     performQuery() {
         let params = {
-            "operationCode":             this.operationCode ? this.operationCode.toUpperCase() : "",
-            "operationDesc":             this.operationDesc,
-            "rStatus":                   this.activeRecords == true ? 'A' : (this.activeRecords == false ? 'I' : this.activeRecords),
-            "appliesToIp":               this.appliesToIp == true ? 'T' : (this.appliesToIp == false ? 'F' : this.appliesToIp),
-            "appliesToRouting":          this.appliesToRouting == true ? 'T' : (this.appliesToRouting == false ? 'F' : this.appliesToRouting),
-            "customDataCaptureEnabled":  this.customDataCaptureEnabled == true ? 'T' : (this.customDataCaptureEnabled == false ? 'F' : this.customDataCaptureEnabled),
-            "segmentType":               this.segmentType ? this.segmentType.id : "",
-            "segmentName":               this.segmentName,
-            "appliesToNc":               this.appliesToNc == true ? 'T' : (this.appliesToNc == false ? 'F' : this.appliesToNc),
-            "appliesToTc":               this.appliesToTc == true ? 'T' : (this.appliesToTc == false ? 'F' : this.appliesToTc),
-            "appliesToMfg":              this.appliesToMfg == true ? 'T' : (this.appliesToMfg == false ? 'F' : this.appliesToMfg),
+            "operationCode":             this.operationCode() ? this.operationCode().toUpperCase() : "",
+            "operationDesc":             this.operationDesc(),
+            "rStatus":                   this.activeRecords() == true ? 'A' : (this.activeRecords() == false ? 'I' : null),
+            "appliesToIp":               this.appliesToIp() == true ? 'T' : (this.appliesToIp() == false ? 'F' : null),
+            "appliesToRouting":          this.appliesToRouting() == true ? 'T' : (this.appliesToRouting() == false ? 'F' : null),
+            "customDataCaptureEnabled":  this.customDataCaptureEnabled() == true ? 'T' : (this.customDataCaptureEnabled() == false ? 'F' : null),
+            "segmentType":               this.segmentType(),
+            "segmentName":               this.segmentName(),
+            "appliesToNc":               this.appliesToNc() == true ? 'T' : (this.appliesToNc() == false ? 'F' : null),
+            "appliesToTc":               this.appliesToTc() == true ? 'T' : (this.appliesToTc() == false ? 'F' : null),
+            "appliesToMfg":              this.appliesToMfg() == true ? 'T' : (this.appliesToMfg() == false ? 'F' : null),
             "businessUnit":              this.userData.businessUnit,
-            "useAsDevhistRec":           this.useAsDevhistRec == true ? 'T' : (this.useAsDevhistRec == false ? 'F' : this.useAsDevhistRec),
-            "routeCode":                 this.routeCode,
-            "launchExternalType":        this.launchExternalType,
-            "opControlFromHost":         this.opControlFromHost == true ? 'T' : (this.opControlFromHost == false ? 'F' : this.opControlFromHost),
-            "opControlInspection":       this.opControlInspection == true ? 'T' : (this.opControlInspection == false ? 'F' : this.opControlInspection),
-            "opControlManufacturing":    this.opControlManufacturing == true ? 'T' : (this.opControlManufacturing == false ? 'F' : this.opControlManufacturing),
-            "opControlOsp":              this.opControlOsp == true ? 'T' : (this.opControlOsp == false ? 'F' : this.opControlOsp),
-            "reworkStep":                this.reworkStep == true ? 'T' : (this.reworkStep == false ? 'F' : this.reworkStep),
-            "useForFaiProcessing":       this.useForFaiProcessing == true ? 'T' : (this.useForFaiProcessing == false ? 'F' : this.useForFaiProcessing),
-            "reqSfeWitness":             this.reqSfeWitness,
-            "planNumber":                this.planNumber,
+            "useAsDevhistRec":           this.useAsDevhistRec() == true ? 'T' : (this.useAsDevhistRec() == false ? 'F' : null),
+            "routeCode":                 this.routeCode(),
+            "launchExternalType":        this.launchExternalType(),
+            "opControlFromHost":         this.opControlFromHost() == true ? 'T' : (this.opControlFromHost() == false ? 'F' : null),
+            "opControlInspection":       this.opControlInspection() == true ? 'T' : (this.opControlInspection() == false ? 'F' : null),
+            "opControlManufacturing":    this.opControlManufacturing() == true ? 'T' : (this.opControlManufacturing() == false ? 'F' : null),
+            "opControlOsp":              this.opControlOsp() == true ? 'T' : (this.opControlOsp() == false ? 'F' : null),
+            "reworkStep":                this.reworkStep() == true ? 'T' : (this.reworkStep() == false ? 'F' : null),
+            "useForFaiProcessing":       this.useForFaiProcessing() == true ? 'T' : (this.useForFaiProcessing() == false ? 'F' : null),
+            "reqSfeWitness":             this.reqSfeWitness(),
+            "planNumber":                this.planNumber() ? Number(this.planNumber()) : null,
             "planRevision":              this.planRevision,
-            "commonOperation":           this.commonOperation === true ? 'T' : (this.commonOperation === false ? 'F' : this.commonOperation),
-            "cloneAssociatedSpecInst":   this.cloneAssociatedSpecInst === true ? 'T' : (this.cloneAssociatedSpecInst === false ? 'F' : this.cloneAssociatedSpecInst),
-            "allowProcessPreReleaseTcm": this.allowProcessPreReleaseTcm === true ? 'T' : (this.allowProcessPreReleaseTcm === false ? 'F' : this.allowProcessPreReleaseTcm),
-            "allowGrpOpCompletion":      this.allowGroupOpCompletion === true ? 'T' : (this.allowGroupOpCompletion === false ? 'F' : this.allowGroupOpCompletion),
-            "approvalGroup":             this.approvalGroup,
+            "commonOperation":           this.commonOperation() === true ? 'T' : (this.commonOperation() === false ? 'F' : null),
+            "cloneAssociatedSpecInst":   this.cloneAssociatedSpecInst() === true ? 'T' : (this.cloneAssociatedSpecInst() === false ? 'F' : null),
+            "allowProcessPreReleaseTcm": this.allowProcessPreReleaseTcm() === true ? 'T' : (this.allowProcessPreReleaseTcm() === false ? 'F' : null),
+            "allowGrpOpCompletion":      this.allowGroupOpCompletion() === true ? 'T' : (this.allowGroupOpCompletion() === false ? 'F' : null),
+            "approvalGroup":             this.approvalGroup(),
             "queryLbu":                  this.domain.usingChildren,
-            "inspectApprovalGrp":        this.inspectApprovalGrp,
-            "alwProcOpenActionItem":     this.alwProcOpenActionItem
+            "inspectApprovalGrp":        this.inspectApprovalGrp(),
+            "alwProcOpenActionItem":     this.alwProcOpenActionItem()
         };
         this.operationCodeQueryService.getOperationCodeQueryResult(params).subscribe(data =>{
             if (data.message) {
-                this.warningMessage = data.message;
+                this.warningMessage.set(data.message);
                 showModal("#operationCodeQueryWarningModal");
                // angular.element("#operationCodeQueryWarningModal").modal("show");
             } else {
@@ -269,36 +271,36 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
     }
 
     operationMethodSet() {
-        if (this.launchExternalType != 'N') {
-            this.reqSfeWitness = "";
+        if (this.launchExternalType() != 'N') {
+            this.reqSfeWitness.set("");
         }
     }
     openRouteCode() {
       //  showModal("#routeCodeQuery");
        // angular.element("#routeCodeQuery").modal("show");
-       this.routeCodeFindFormComponent.showFindForm(false);
+       this.routeCodeFindFormComponent().showFindForm(false);
        // openRouteCodeFindForm(this);
     }
 
     routeCodeFindFormGridClickOK(routeCodeSelectedRow) {
-        this.routeCode = routeCodeSelectedRow[0].routeCode;
+        this.routeCode.set(routeCodeSelectedRow[0].routeCode);
     }
 
     openOperationFindForm() {
-        this.operationFindFormComponent.showFindForm(false);
+        this.operationFindFormComponent().showFindForm(false);
     }
 
     selectOperationFind(selectRow) {
         hideModal("#OperationFind");
         if (selectRow && selectRow.length > 0) {
-            this.operationCode = selectRow[0].operationCode;
+            this.operationCode.set(selectRow[0].operationCode);
         }
     }
 
     openApprovalGroupFindForm(field) {
         this.approvalGrpField = field;
         this.approvalOnly = true;
-        this.personApprovalFindFormComponent.showPersonApprovalFindForm(false);
+        this.personApprovalFindFormComponent().showPersonApprovalFindForm(false);
        // openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true);
     }
 
