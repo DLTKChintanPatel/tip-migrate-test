@@ -5086,16 +5086,9 @@ public class NonconformanceService {
 
             if (NonconformanceStatus.WCL.equals(finalStatus)) {
                 sentEmailForPreDispPopup13(nonconformRes, "WCL");
-                List<String> buList = new ArrayList<>();
-                buList.add(nonconformRes.getBusinessUnit());
-                List<TaskPlanDataDTO> TaskPlansFromDbList = nonconformanceTaskDAO.getTaskPlanDataForSQM(buList, nonconformRes.getNcsn(), null, null, null);
-                List<NcTaskPlanDTO> ncTaskPlansFromDb = new ArrayList<>();
-                for(TaskPlanDataDTO taskPlanDataDTO : TaskPlansFromDbList) {
-                    NcTaskPlanDTO ncTaskPlanDTO = new NcTaskPlanDTO();
-                    BeanUtils.copyProperties(taskPlanDataDTO, ncTaskPlanDTO);
-                    ncTaskPlansFromDb.add(ncTaskPlanDTO);
-                }
-                initiateAssigneeEmailNotification(ncTaskPlansFromDb, nonconformRes, ncTypeHistObj);
+                // Bug 2288695: Removed email sending during processing/status changes.
+                // Task plan assignment emails are now only sent when user explicitly changes assignment in the UI.
+                // Email logic is handled by client (ncTaskPlan.component.ts) calling TaskPlanService.sendTaskPlanAssigneeEmailForNc()
             }
             nonconformRes.setAssignedToName(getLoginIdOrApprovalGroupDescription(nonconformRes.getNcWhoResp(), req.getBusinessUnit()));
             response.setNcRecord(nonconformRes);

@@ -2337,17 +2337,9 @@ public class CorrectiveActionService extends BaseDAO {
                 }
                 reassignCa(correctObj, req.getBusinessUnit(), caTypeObj, assignedToWcl, true, ccLoginId, true);
 
-                // Send task plan assignment emails when transitioning to WCL status
-                List<CaTaskPlan> caTaskPlansFromDb = caTaskPlanDAO.getCaTaskPlans(correctObj.getBusinessUnit(), correctObj.getCasn(), null);
-                if (caTaskPlansFromDb != null && !caTaskPlansFromDb.isEmpty()) {
-                    List<CaTaskPlanDTO> caTaskPlanDTOs = new ArrayList<>();
-                    for (CaTaskPlan caTaskPlan : caTaskPlansFromDb) {
-                        CaTaskPlanDTO caTaskPlanDTO = new CaTaskPlanDTO();
-                        copyProperties(caTaskPlan, caTaskPlanDTO);
-                        caTaskPlanDTOs.add(caTaskPlanDTO);
-                    }
-                    initiateAssigneeEmailNotification(caTaskPlanDTOs, correctObj, caTypeObj);
-                }
+                // Bug 2288695: Removed email sending during processing/status changes.
+                // Task plan assignment emails are now only sent when user explicitly changes assignment in the UI.
+                // Email logic is handled by client (caTaskPlan.component.ts) calling TaskPlanService.sendTaskPlanAssigneeEmailForCa()
 
                 List<CalineCaCo> calineCaCoList = correctiveActionDAO.getCalineCaCoList(req.getCasn(), req.getBusinessUnit());
                 if (!isTaskPlansCompleted(correctObj)) {
