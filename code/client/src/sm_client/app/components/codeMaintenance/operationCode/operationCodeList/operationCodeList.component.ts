@@ -1,5 +1,5 @@
 'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, effect, Inject, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -10,6 +10,7 @@ import * as lodash from 'lodash';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { OperationCodeListService } from './operationCodeList.service';
 import { OperationCodeDomain } from '../operationCode.domain';
+import { GOperation } from 'src/sm_client/app/common/dataservice/domain/gOperation.model';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { OperationCodeQueryService } from '../operationCodeQuery/operationCodeQuery.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
@@ -28,11 +29,13 @@ import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
 	selector: 'operation-code-list',
     templateUrl: './operationCodeList.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
         FormsModule
-    ],  })
+    ]
+})
 export class OperationCodeListComponent extends BaseComponentController implements OnInit, OnDestroy {
     operationCodeListService : OperationCodeListService;
     angularDataService : AngularDataService;
@@ -47,14 +50,16 @@ export class OperationCodeListComponent extends BaseComponentController implemen
     warningMessage: string;
     filter: any;
     sortOptions: any;
-    mapSource: DataSource<any, any>;
-    operationCodeListGridConfig: TipGridConfig<any>;
+    operationCodeListGridConfig = signal<TipGridConfig<any>>({} as TipGridConfig<any>);
     tipSharedService : TipSharedService;
     mdManufacturingPlanDomain: MdManufacturingPlanDomain;
     gridHelper: GridHelper;
-    @ViewChild('operationCodeListGrid') operationCodeListGrid: GridComponent;
-    
-    constructor(operationCodeListService : OperationCodeListService, operationCodeQueryService:OperationCodeQueryService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, protected router: Router) {
+    operationCodeListGrid = viewChild.required<GridComponent>('operationCodeListGrid');
+
+    // ✅ Component-specific refresh signal (not shared!)
+    private readonly refreshListGrid = signal<number>(0);
+
+    constructor(operationCodeListService : OperationCodeListService, operationCodeQueryService:OperationCodeQueryService, angularDataService : AngularDataService, operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, protected router: Router, private cdr: ChangeDetectorRef) {
         super("operationCodeList", angularDataService, navigationService, operationcodedomain,  tipSharedService, router);
         super.activate();
         this.operationCodeListService = operationCodeListService;
@@ -65,7 +70,7 @@ export class OperationCodeListComponent extends BaseComponentController implemen
         this.operationCodeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.OPERATION_CODE_LIST_GENERIC_NAME;
         this.operationCodeListGridCanEdit = false;
         this.warningMessage = "";
-        this.domain.createNewDisable = false;
+        this.domain.createNewDisable.set(false);
         this.filter = null;
         this.sortOptions = null;
         this.domain.firstLoad = true;
@@ -74,15 +79,12 @@ export class OperationCodeListComponent extends BaseComponentController implemen
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         this.angularDataService = angularDataService;
 
-        //this.loadData();
-       // this.mapSource = this.getMapsource();
-        // this.mapSource = new DevExpress.data.DataSource({
-        //     "store":    this.domain.operationCodeGridData,
-        //     "paginate": false
-        // });
-        // if (!this.domain.gridSettings) {
-        //     this.domain.gridSettings = {};
-        // }
+        // ✅ Watch ONLY this component's signal
+        effect(() => {
+            this.refreshListGrid();  // Track THIS component's signal
+            // ✅ Just mark for check - let Angular handle the update naturally
+            this.cdr.markForCheck();
+        });
     }
 
     ngOnInit(): void {
@@ -116,9 +118,8 @@ export class OperationCodeListComponent extends BaseComponentController implemen
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.angularDataService, this.operationCodeListGridContainer, this.operationCodeListGenericName, this.operationCodeListGrid.getGridInstance());
+        this.gridHelper = new GridHelper(this.angularDataService, this.operationCodeListGridContainer, this.operationCodeListGenericName, this.operationCodeListGrid().getGridInstance());
         this.loadData();
-        this.mapSource = this.getMapsource();
         if (!this.domain.gridSettings) {
             this.domain.gridSettings = {};
         }
@@ -126,26 +127,24 @@ export class OperationCodeListComponent extends BaseComponentController implemen
         this.domain.lockedByOther = false;
     }
 
-    getMapsource(): DataSource<any, any> {
-        return new DataSource({
-            "store":    this.domain.operationCodeGridData.slice(),
-            "paginate": false
-        });
-    }
-
     loadData() {
         if (this.tipSharedService.stateInfoService.getCurrentState().includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode")) {
             if (this.domain.operationCodeGridData && this.domain.operationCodeGridData.length < 1) {
                 this.getOperationCodeForPlan();
+            } else {
+                // ✅ Trigger refresh for THIS component only
+                this.refreshListGrid.update(v => v + 1);
             }
         } else {
             // Initialize empty array if operationCodeGridData is null or undefined
             if (!this.domain.operationCodeGridData) {
                 this.domain.operationCodeGridData = [];
             }
+            // ✅ Trigger refresh for THIS component only
+            this.refreshListGrid.update(v => v + 1);
         }
 
-        this.operationCodeListGridConfig = this.listGetGridConfig(this);
+        this.operationCodeListGridConfig.set(this.listGetGridConfig(this));
     }
 
     getOperationCodeForPlan() {
@@ -161,20 +160,17 @@ export class OperationCodeListComponent extends BaseComponentController implemen
             if (data.message) {
                 this.warningMessage = data.message;
                 showModal("#operationCodeQueryWarningModal");
-               // angular.element("#operationCodeQueryWarningModal").modal("show");
             } else {
                 if (data.operationCodeList) {
                     this.domain.operationCodeGridData = data.operationCodeList;
                 } else {
                     this.domain.operationCodeGridData = [];
                 }
-                this.mapSource = this.getMapsource();
-                // this.mapSource = new DevExpress.data.DataSource({
-                //     "store":    this.domain.operationCodeGridData,
-                //     "paginate": false
-                // });
                 this.domain.firstLoad = true;
                 this.domain.currentSelectedOperationRecord = {};
+
+                // ✅ Trigger refresh for THIS component
+                this.refreshListGrid.update(v => v + 1);
             }
         });
     }
@@ -202,18 +198,36 @@ export class OperationCodeListComponent extends BaseComponentController implemen
           
             if (self.domain.operationCodeGridData && self.domain.operationCodeGridData.length > 0) {
                 if (self.domain.firstLoad) {
+                    // ✅ FIX: Only restore grid state if DataSource is initialized to prevent OnPush timing issues
                     if (!self.objectIsEmpty(self.domain.gridSettings)) {
-                        e.component.state(self.domain.gridSettings);
+                        const currentDataSource = e.component.getDataSource();
+                        if (currentDataSource && currentDataSource.items) {
+                            e.component.state(self.domain.gridSettings);
+                        }
                     }
                     self.domain.firstLoad = false;
-                    self.domain.currentOperationCodeGridResults = self.mapSource.store()._array;
+                    // Get current grid results from grid's dataSource
+                    const gridDataSource = e.component.getDataSource();
+                    if (gridDataSource && gridDataSource.items) {
+                        self.domain.currentOperationCodeGridResults = gridDataSource.items();
+                    } else {
+                        self.domain.currentOperationCodeGridResults = self.domain.operationCodeGridData || [];
+                    }
 
                     let keys = e.component.getSelectedRowKeys();
 
                     if ( keys.length == 0 && self.objectIsEmpty(self.domain.currentSelectedOperationRecord)) {
-                        self.domain.currentRecordIndex = 0;
-                        self.domain.currentSelectedOperationRecord = lodash.cloneDeep(self.domain.currentOperationCodeGridResults[0]);
-                        self.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T';
+                        // ✅ Check if array has data before accessing [0]
+                        if (self.domain.currentOperationCodeGridResults &&
+                            self.domain.currentOperationCodeGridResults.length > 0) {
+                            self.domain.currentRecordIndex = 0;
+                            self.domain.currentSelectedOperationRecord = lodash.cloneDeep(self.domain.currentOperationCodeGridResults[0]);
+                            self.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord?.commonOperation == 'T';
+                        } else {
+                            // ✅ Handle empty array case gracefully
+                            self.domain.currentSelectedOperationRecord = {} as GOperation;
+                            self.domain.currentRecordIndex = -1;
+                        }
                     } else  {
                         self.domain.currentRecordIndex = self.domain.currentOperationCodeGridResults.findIndex(row =>
                             self.domain.currentSelectedOperationRecord
@@ -226,25 +240,24 @@ export class OperationCodeListComponent extends BaseComponentController implemen
                 }
 
                 let newFilter = e.component.getCombinedFilter();
-                let newSortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+                // ✅ Add defensive check for DataSource to prevent "Cannot read properties of undefined (reading 'sorting')" error
+                let newSortOptions = null;
+                const dataSource = e.component.getDataSource();
+                if (dataSource && typeof dataSource.sort === 'function') {
+                    newSortOptions = dataSource.sort();
+                }
                 let isFilterOrSortChanged = self.isNewFilterOrSortApplied(self.filter, newFilter, self.sortOptions, newSortOptions);
 
                 if (isFilterOrSortChanged) {
                     self.filter = newFilter;
                     self.sortOptions = newSortOptions;
-                    self.mapSource.filter(self.filter ? self.filter : null);
-                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-                    self.domain.currentOperationCodeGridResults = self.mapSource.store()._array.slice();
 
-                    if (self.filter || self.sortOptions) {
-                        self.mapSource.load().done((items) => {
-                            // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
-                            self.domain.currentOperationCodeGridResults = items;
-                            self.setRecordAfterSortOrFilterChanged();
-                        });
-                    } else {
-                        self.setRecordAfterSortOrFilterChanged();
+                    // Get filtered/sorted results from grid's dataSource
+                    const gridDataSource = e.component.getDataSource();
+                    if (gridDataSource && gridDataSource.items) {
+                        self.domain.currentOperationCodeGridResults = gridDataSource.items();
                     }
+                    self.setRecordAfterSortOrFilterChanged();
                 }
             }
 
@@ -257,18 +270,21 @@ export class OperationCodeListComponent extends BaseComponentController implemen
             if (e.selectedRowsData.length > 0) {
                 self.domain.gridSettings.selectedRowKeys = e.selectedRowsData;
                 self.domain.currentSelectedOperationRecord = lodash.cloneDeep(e.selectedRowsData[0]);
-                self.domain.deleteDisable = !self.domain.isRecordEditableBasedOnOpMethod();
+                self.domain.deleteDisable.set(!self.domain.isRecordEditableBasedOnOpMethod());
                 self.domain.currentRecordIndex = self.domain.currentOperationCodeGridResults.findIndex(row =>
                     self.domain.currentSelectedOperationRecord
                         && row.operationCode == self.domain.currentSelectedOperationRecord.operationCode
                         && row.planNumber == self.domain.currentSelectedOperationRecord.planNumber
                         && row.planRevision == self.domain.currentSelectedOperationRecord.planRevision);
-                self.domain.commonOperationCheckbox = self.domain.currentSelectedOperationRecord.commonOperation == 'T' ? true : false;
+                self.domain.commonOperationCheckbox = self.domain.currentSelectedOperationRecord?.commonOperation == 'T' ? true : false;
             } else if (!isNullOrUndefined(this.domain.currentSelectedOperationRecord)) {
-                self.domain.currentRecordIndex = 0;
-                self.domain.currentSelectedOperationRecord = lodash.cloneDeep(self.domain.currentOperationCodeGridResults[0]);
-                self.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T';
-                self.changeSelectedRow();
+                // ✅ Check if array has data before accessing [0]
+                if (self.domain.currentOperationCodeGridResults && self.domain.currentOperationCodeGridResults.length > 0) {
+                    self.domain.currentRecordIndex = 0;
+                    self.domain.currentSelectedOperationRecord = lodash.cloneDeep(self.domain.currentOperationCodeGridResults[0]);
+                    self.domain.commonOperationCheckbox = self.domain.currentSelectedOperationRecord?.commonOperation == 'T';
+                    self.changeSelectedRow();
+                }
             } else {
                 self.clearGridSelection();
             }
@@ -291,7 +307,7 @@ export class OperationCodeListComponent extends BaseComponentController implemen
                             && row.operationCode == this.domain.currentSelectedOperationRecord.operationCode
                             && row.planNumber == this.domain.currentSelectedOperationRecord.planNumber
                             && row.planRevision == this.domain.currentSelectedOperationRecord.planRevision);
-                    this.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T' ? true : false;
+                    this.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord?.commonOperation == 'T' ? true : false;
                     this.changeSelectedRow();
                 }
             }
@@ -303,10 +319,10 @@ export class OperationCodeListComponent extends BaseComponentController implemen
     }
 
     changeSelectedRow() {
-        let dataGrid = this.operationCodeListGrid.getGridInstance();
+        let dataGrid = this.operationCodeListGrid().getGridInstance();
         dataGrid.selectRows([this.domain.currentSelectedOperationRecord], false);
         GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedOperationRecord);
-        
+
     }
 
     filterChange(self) {
@@ -328,7 +344,7 @@ export class OperationCodeListComponent extends BaseComponentController implemen
             }
         }
 
-        let dataGrid = this.operationCodeListGrid.getGridInstance();
+        let dataGrid = this.operationCodeListGrid().getGridInstance();
         if (dataGrid && comboFilter.length > 0) {
             dataGrid.filter(comboFilter);
         } else if (dataGrid && comboFilter.length == 0) {
@@ -339,7 +355,7 @@ export class OperationCodeListComponent extends BaseComponentController implemen
     clearGridSelection() {
         this.domain.currentRecordIndex = -1;
         this.domain.currentSelectedOperationRecord = {};
-        let dataGrid = this.operationCodeListGrid.getGridInstance();
+        let dataGrid = this.operationCodeListGrid().getGridInstance();
         if (dataGrid) {
             let keys = dataGrid.getSelectedRowKeys();
             dataGrid.deselectRows(keys);
@@ -356,7 +372,7 @@ export class OperationCodeListComponent extends BaseComponentController implemen
             if (this.domain.currentOperationCodeGridResults.length > 0) {
                 this.domain.currentRecordIndex = 0;
                 this.domain.currentSelectedOperationRecord = lodash.cloneDeep(this.domain.currentOperationCodeGridResults[0]);
-                this.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T';
+                this.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord?.commonOperation == 'T';
             } else {
                 this.clearGridSelection();
             }

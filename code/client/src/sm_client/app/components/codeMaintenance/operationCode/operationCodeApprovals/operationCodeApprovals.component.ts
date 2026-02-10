@@ -2,7 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Inject, OnDestroy, OnInit, signal, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -27,16 +27,17 @@ import { MdManufacturingPlanDomain } from '../../../masterData/mdManufacturingPl
 	selector: 'operation-code-approvals',
     templateUrl: './operationCodeApprovals.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GenericApprovalComponent
     ]
-  })
+})
 export class OperationCodeApprovalsComponent extends OperationCodeCommonController implements OnInit, OnDestroy {
     operationCodeApprovalsService : OperationCodeApprovalsService;
     domain: OperationCodeDomain;
     angularDataService: AngularDataService;
-    screenIsViewOnly: boolean;
+    screenIsViewOnly = signal<boolean>(false);
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
     stateParams: any;
     moduleName: String;
@@ -58,8 +59,8 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
         });
 
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
-            this.screenIsViewOnly = true;
-            this.domain.deleteDisable = true;
+            this.screenIsViewOnly.set(true);
+            this.domain.deleteDisable.set(true);
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
@@ -90,16 +91,17 @@ export class OperationCodeApprovalsComponent extends OperationCodeCommonControll
     }
 
     viewOnlyCheck() {
-        this.screenIsViewOnly = !this.domain.isRecordEditableBasedOnOpMethod();
-        if (this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
+        this.screenIsViewOnly.set(!this.domain.isRecordEditableBasedOnOpMethod());
+        // ✅ FIX: Add optional chaining for OnPush timing safety
+        if (this.domain.currentSelectedOperationRecord?.rstatus == "I" || this.domain.currentSelectedOperationRecord?.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.navigationService.getCurrentState().name.includes("/app/masterdata/mdmanufacturingplan/mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord?.planNumber)
         || this.viewOnlyCheckForMfgPlan()) {
-            this.screenIsViewOnly = true;
-            this.domain.deleteDisable = true;
+            this.screenIsViewOnly.set(true);
+            this.domain.deleteDisable.set(true);
             if (!this.domain.accessType) {
                 this.warningMessage = this.lang().NOT_AUTHORIZED_G_OPERATION;
                 this.navigate(['error'], { "data": this.warningMessage });
             } else if (this.domain.accessType == "V") {
-                this.domain.createNewDisable = true;
+                this.domain.createNewDisable.set(true);
             }
         }
     }

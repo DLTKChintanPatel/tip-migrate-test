@@ -20,12 +20,14 @@
             <button id='mdManufacturingPlanRoutingButton5' class="btn btn-md btn-primary" attr.title="{{lang().SPECIFIC_INSTRUCTIONS}}" (click)="goToMfgSpecificCriteria()" [disabled]="disableSpecificInstructionFunc()">
                 {{lang().SPECIFIC_INSTRUCTIONS}}
             </button>
-            <span style="margin-left: 10px; white-space: nowrap;">
-                <input id='hostManagedMfgPlanRoutingHeaderCheckbox' type="checkbox" tipTrueFalseValue
-                disabled
-                [(ngModel)]="domain.routingData.gRouteCode.hostManaged" trueValue="T" falseValue="F">
-                <label attr.title="{{lang().HOST_MANAGED}}" style="margin-left: 5px;">{{lang().HOST_MANAGED}}</label>
-            </span>
+            @if (domain.routingData?.gRouteCode) {
+                <span style="margin-left: 10px; white-space: nowrap;">
+                    <input id='hostManagedMfgPlanRoutingHeaderCheckbox' type="checkbox" tipTrueFalseValue
+                    disabled
+                    [(ngModel)]="domain.routingData.gRouteCode.hostManaged" trueValue="T" falseValue="F">
+                    <label attr.title="{{lang().HOST_MANAGED}}" style="margin-left: 5px;">{{lang().HOST_MANAGED}}</label>
+                </span>
+            }
         </div>
         <div class="col-md-2">
             <div class="pull-right">
@@ -141,9 +143,9 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <tip-grid #historyRouteCodeGrid
-                                    [gridContainer]="historyRouteCodeGridContainer"
-                                    [gridConfig]="historyRouteCodeGridConfig"
-                                    [results]="historyRouteCodeGridData"
+                                    [gridContainer]="historyRouteCodeGridContainer()"
+                                    [gridConfig]="historyRouteCodeGridConfig()"
+                                    [results]="historyRouteCodeGridData()"
                                     >
                                 </tip-grid>
                             </div>
@@ -155,9 +157,9 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <tip-grid #historyOpStepGrid
-                                    [gridContainer]="historyOpStepsGridContainer"
-                                    [gridConfig]="historyOpStepsGridConfig"
-                                    [results]="historyOpStepsGridData"
+                                    [gridContainer]="historyOpStepsGridContainer()"
+                                    [gridConfig]="historyOpStepsGridConfig()"
+                                    [results]="historyOpStepsGridData()"
                                     >
                                 </tip-grid>
                             </div>
@@ -186,24 +188,24 @@
                             <h5 class="text-center">{{lang().STEP_ORDER_AND_SUB_STEP_ORDER_CAN_BE_EDITED}}</h5>
                         </div>
                         <div class="pull-right">
-                            <button id='mdManufacturingPlanRoutingButton14' class="btn btn-md btn-sm btn-primary" [disabled] = "!enableEditOption" (click)="saveTempCopySteps()">{{lang().SAVE}}</button>
-                            <button id='mdManufacturingPlanRoutingButton15' class="btn btn-md btn-sm btn-primary" [disabled] = "!enableEditOption" (click)="cancelTempCopySteps()">{{lang().CANCEL}}</button>
+                            <button id='mdManufacturingPlanRoutingButton14' class="btn btn-md btn-sm btn-primary" [disabled] = "!enableEditOption()" (click)="saveTempCopySteps()">{{lang().SAVE}}</button>
+                            <button id='mdManufacturingPlanRoutingButton15' class="btn btn-md btn-sm btn-primary" [disabled] = "!enableEditOption()" (click)="cancelTempCopySteps()">{{lang().CANCEL}}</button>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-body">
                 <tip-grid #selectRouteStepGrid
-                    [gridContainer]="selectRouteStepsGridContainer"
-                    [gridConfig]="selectRouteStepsGridConfig"
-                    [stateGenericName]="selectRouteStepsGridGenericName"
-                    [results]="selectRouteStepsGridData"
+                    [gridContainer]="selectRouteStepsGridContainer()"
+                    [gridConfig]="selectRouteStepsGridConfig()"
+                    [stateGenericName]="selectRouteStepsGridGenericName()"
+                    [results]="selectRouteStepsGridData()"
                     >
                 </tip-grid>
             </div>
             <div class="modal-footer">
-                <button id='mdManufacturingPlanRoutingButton16' type="button" class="btn btn-primary" data-dismiss="modal" [disabled] = "enableEditOption">{{lang().CANCEL}}</button>
-                <button id='mdManufacturingPlanRoutingButton17' type="button" class="btn btn-primary" data-dismiss="modal" (click)="continueCopyRoute()" [disabled] = "enableEditOption">{{lang().OK}}</button>
+                <button id='mdManufacturingPlanRoutingButton16' type="button" class="btn btn-primary" data-dismiss="modal" [disabled] = "enableEditOption()">{{lang().CANCEL}}</button>
+                <button id='mdManufacturingPlanRoutingButton17' type="button" class="btn btn-primary" data-dismiss="modal" (click)="continueCopyRoute()" [disabled] = "enableEditOption()">{{lang().OK}}</button>
             </div>
         </div>
     </div>

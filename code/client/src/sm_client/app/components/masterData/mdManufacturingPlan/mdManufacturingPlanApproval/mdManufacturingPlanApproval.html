@@ -37,8 +37,8 @@
     <div class="col-md-12">
       <div class="pull-right">
         <!-- To Do: checkbox should be toggle-switch button -->
-       <dx-check-box  [disabled]="true" 
-            id="authToApprove" [(value)]="authorizedOnly" (onValueChanged)="changeAuthority()" [disabled]="isViewOnly()" 
+       <dx-check-box  [disabled]="true"
+            id="authToApprove" [value]="authorizedOnly()" (onValueChanged)="changeAuthority($event)" [disabled]="isViewOnly()"
             [text]="lang().AUTHORITY_TO_APPROVE"
             class="dx-check-box-font-fix">
         </dx-check-box>
@@ -47,7 +47,7 @@
             [disabled]=" sfeSetup?.alwAddRequirement != 'T' || isViewOnly() || planApprovalStatus != 'WAITING'"
             (click)="addRequirement()">{{lang().ADD_REQUIREMENT}}</button>
         <button id='mdManufacturingPlanApprovalButton4' class="btn btn-primary" type="button" name="button"
-            [disabled]=" sfeSetup?.allowApprovalOverride != 'T' || isViewOnly() || planApprovalStatus != 'WAITING' || (planApprovalStatus == 'WAITING' && !isAllApproved && !isAllNotPlanItemSelected)"
+            [disabled]=" sfeSetup?.allowApprovalOverride != 'T' || isViewOnly() || planApprovalStatus != 'WAITING' || (planApprovalStatus == 'WAITING' && !isAllApproved() && !isAllNotPlanItemSelected())"
             (click)="markApprovalAs('N/A')">{{lang().MARK_NOT_APPLICABLE}}</button>
         <button id='mdManufacturingPlanApprovalButton5' class="btn btn-primary" type="button" name="button"
             [disabled]="canApprovePlan()"
@@ -64,14 +64,15 @@
   
   <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
     <tip-grid #gaApprovalsGridComponent
-        [gridContainer]="gaApprovalsGridContainer"
-        [gridConfig]="gaApprovalsGridConfig"
-        [results]="gaApprovalsGridData"
-        [stateGenericName]="gaListConfigGenericName"
+        [gridContainer]="gaApprovalsGridContainer()"
+        [gridConfig]="gaApprovalsGridConfig()"
+        [results]="gaApprovalsGridData()"
+        [stateGenericName]="gaListConfigGenericName()"
+        [gridHelper]="gaApprovalsGridHelper()"
         [lang]="lang()">
     </tip-grid>
   </div>
-  
+
   <div>
       <div class="row">
           <div class="col-sm-12" id="approvalsContainer">
@@ -83,7 +84,7 @@
           <div class="col-sm-12">
               <tip-attachment-bar
               [lang]="lang()"
-              [(settings)]="commentsAttachSettings">
+              [settings]="commentsAttachSettings()">
               </tip-attachment-bar>
           </div>
       </div>
@@ -109,14 +110,14 @@
                         <div style="margin-bottom: 25px" class="input-group">
                             <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
                             <div>
-                                <input id='mdManufacturingPlanApproval3' type="text" class="form-control" [(ngModel)]="ApprUserName" name="username"
+                                <input id='mdManufacturingPlanApproval3' type="text" class="form-control" [ngModel]="ApprUserName()" (ngModelChange)="ApprUserName.set($event)" name="username"
                                     placeholder="username"
                                     (focus)="helpModalListener(lang().YOU_HAVE_NOT_BEEN_AUTHORIZED_TO_MARK_APPROVALS_FOR_THIS_LOGIN_ID, 'YOU_HAVE_NOT_BEEN_AUTHORIZED_TO_MARK_APPROVALS_FOR_THIS_LOGIN_ID', 'bde448b6653976ae93688ee7cfec392b35c9af2c04d69bc98e5274db2f5f78f1:2')" >
                             </div>
                         </div>
                         <div style="margin-bottom: 25px" class="input-group">
                             <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
-                            <input id='mdManufacturingPlanApproval4' type="password" class="form-control" [(ngModel)]="ApprPassword" name="password"
+                            <input id='mdManufacturingPlanApproval4' type="password" class="form-control" [ngModel]="ApprPassword()" (ngModelChange)="ApprPassword.set($event)" name="password"
                                 placeholder="password"
                                 (focus)="helpModalListener(lang().YOU_HAVE_NOT_BEEN_AUTHORIZED_TO_MARK_APPROVALS_FOR_THIS_LOGIN_ID, 'YOU_HAVE_NOT_BEEN_AUTHORIZED_TO_MARK_APPROVALS_FOR_THIS_LOGIN_ID', 'bde448b6653976ae93688ee7cfec392b35c9af2c04d69bc98e5274db2f5f78f1:3')" >
                         </div>
@@ -159,7 +160,7 @@
                                 <tip-attachment-bar
                                     #updateCommentsAttachment
                                     [lang]="lang()"
-                                    [(settings)]="updatecommentsAttachSettings"
+                                    [settings]="updatecommentsAttachSettings()"
                                     (saveAttachmentGrp)="saveCommentAttachments($event)">
                                 </tip-attachment-bar>
                             </div>
