@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, signal } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -18,22 +18,23 @@ import { BaseLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/dto/
     selector: 'export-license-list',
     templateUrl: './exportLicenseList.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
         FormsModule
-    ],    
+    ],
 })
 export class ExportLicenseListComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     
     exportLicenseListGridContainer: string;
     exportLicenseListGridGenericName: string;
     exportLicenseListGridCanEdit: boolean;
-    exportLicenseListGridConfig: TipGridConfig<LoginIdExportLicenseDTO>;
-    exportLicenseListGridData: LoginIdExportLicenseDTO[];
+    exportLicenseListGridConfig = signal<TipGridConfig<LoginIdExportLicenseDTO>>(null);
+    exportLicenseListGridData = signal<LoginIdExportLicenseDTO[]>([]);
     exportLicenseListGridHelper: GridHelper;
 
-    @ViewChild(GridComponent) exportLicenseListDataGrid: GridComponent;
+    exportLicenseListDataGrid = viewChild.required<GridComponent>(GridComponent);
 
     constructor(public exportLicenseListService: ExportLicenseListService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
 
@@ -53,9 +54,9 @@ export class ExportLicenseListComponent extends LoginIdCommonController implemen
     ngAfterViewInit(): void {
 
         this.exportLicenseListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.exportLicenseListGridContainer, this.exportLicenseListGridGenericName,
-               this.exportLicenseListDataGrid.getGridInstance());
-        
-        this.exportLicenseListGridConfig = this.listGetGridConfig();
+               this.exportLicenseListDataGrid().getGridInstance());
+
+        this.exportLicenseListGridConfig.set(this.listGetGridConfig());
 
     }
     ngOnDestroy(): void {
@@ -105,9 +106,10 @@ export class ExportLicenseListComponent extends LoginIdCommonController implemen
     }
 
     getExportLicenseList() {
-        if (this.domain.currentSelectedLoginIdRecord) {
+        const currentRecord = this.domain.currentSelectedLoginIdRecord();
+        if (currentRecord) {
             let request: BaseLoginIdRequestDTO = {
-                "loginId":            this.domain.currentSelectedLoginIdRecord.loginid,
+                "loginId":            currentRecord.loginid,
                 "businessUnit":       this.userData.businessUnit,
                 "masterBusinessUnit": this.userData.masterBusinessUnit
             };
@@ -118,7 +120,7 @@ export class ExportLicenseListComponent extends LoginIdCommonController implemen
                     if (data.message && data.messageType == 'ERROR') {
                         this.navigate(['error'], { "data": data.message });
                     } else {
-                        this.exportLicenseListGridData = data.exportLicenseList;
+                        this.exportLicenseListGridData.set(data.exportLicenseList);
                     }
                 });
         }

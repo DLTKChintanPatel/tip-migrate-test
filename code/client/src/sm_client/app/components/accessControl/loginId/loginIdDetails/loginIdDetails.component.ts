@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -30,6 +30,7 @@ import { Router } from '@angular/router';
     selector: 'login-id-details',
     templateUrl: './loginIdDetails.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         TipAttachmentBarComponent,
@@ -38,67 +39,76 @@ import { Router } from '@angular/router';
         GridComponent,
         TipInfoDrilldownComponent,
         CountryCodeFindFormComponent
-    ],    
+    ],
 })
 export class LoginIdDetailsComponent extends LoginIdCommonController implements OnInit, AfterViewInit, OnDestroy {
     
     loginIdCountryCodeListGridContainer: string;
     loginIdCountryCodeListGenericName: string;
     loginIdCountryCodeListGridHelper: GridHelper;
-    @ViewChild('loginIdCountryCodeListGrid') countryCodeDataGrid: GridComponent;
-    loginIdCountryCodeGridConfig: TipGridConfig<GCountryCode>;
+    countryCodeDataGrid = viewChild.required<GridComponent>('loginIdCountryCodeListGrid');
+    loginIdCountryCodeGridConfig = signal<TipGridConfig<GCountryCode>>(null);
 
     loginIdAssociationListGridContainer: string;
     loginIdAssociationListGenericName: string;
     loginIdAssociationListGridHelper: GridHelper;
-    @ViewChild('loginIdAssociationListGrid') loginIdAssociationDataGrid: GridComponent;
-    loginIdAssociationGridConfig: TipGridConfig<AcIdAssociation>;
+    loginIdAssociationDataGrid = viewChild.required<GridComponent>('loginIdAssociationListGrid');
+    loginIdAssociationGridConfig = signal<TipGridConfig<AcIdAssociation>>(null);
 
     loginIdCountryCodeAuditTrailListGridContainer: string;
     loginIdCountryCodeAuditTrailListGenericName: string;
     countryCodeAuditTrailListGridHelper: GridHelper;
-    @ViewChild('loginIdCountryCodeAuditTrailListGrid') countryCodeAuditTrailDataGrid: GridComponent;
-    loginIdCountryCodeAuditTrailListGridConfig: TipGridConfig<AcIdCountryCodeRelAuditDTO>;
+    countryCodeAuditTrailDataGrid = viewChild.required<GridComponent>('loginIdCountryCodeAuditTrailListGrid');
+    loginIdCountryCodeAuditTrailListGridConfig = signal<TipGridConfig<AcIdCountryCodeRelAuditDTO>>(null);
 
     loginIdAuditTrailListGridContainer: string;
     loginIdAuditTrailListGenericName: string;
     loginIdAuditTrailGridHelper: GridHelper;
-    @ViewChild('loginIdAuditTrailListGrid') loginIdAuditTrailDataGrid: GridComponent;
-    loginIdAuditTrailListGridConfig: TipGridConfig<AcIdsDTO>;
+    loginIdAuditTrailDataGrid = viewChild.required<GridComponent>('loginIdAuditTrailListGrid');
+    loginIdAuditTrailListGridConfig = signal<TipGridConfig<AcIdsDTO>>(null);
 
     loginIdAssociationAuditTrailListGridContainer: string;
     loginIdAssociationAuditTrailListGenericName: string;
     associationAuditTrailGridHelper: GridHelper;
-    @ViewChild('loginIdAssociationAuditTrailListGrid') associationAuditTrailDataGrid: GridComponent;
-    loginIdAssociationAuditTrailListGridConfig: TipGridConfig<AcIdAssociationAudit>;
+    associationAuditTrailDataGrid = viewChild.required<GridComponent>('loginIdAssociationAuditTrailListGrid');
+    loginIdAssociationAuditTrailListGridConfig = signal<TipGridConfig<AcIdAssociationAudit>>(null);
 
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(element);
-    }
+    infoDrillDownViewChild = viewChild(TipInfoDrilldownComponent);
 
-    @ViewChild("digitalSignatureAttachment") digSignatureAttachmentComponent: TipAttachmentBarComponent;
+    digSignatureAttachmentComponent = viewChild.required<TipAttachmentBarComponent>("digitalSignatureAttachment");
 
     countryCodeFindForm = new LazyLoadedChildHelper<CountryCodeFindFormComponent>();
-    @ViewChild(CountryCodeFindFormComponent) set workOrderFindFormInit(element: CountryCodeFindFormComponent) {
-    this.countryCodeFindForm.componentSetter(element);
-    }
+    countryCodeFindFormViewChild = viewChild(CountryCodeFindFormComponent);
 
     isScreenReadOnly: boolean;
     loginIdCountryCodeGridCanEdit: boolean;
- 
+
     loginIdCountryCodeAuditTrailGridCanEdit: boolean;
-    loginIdCountryCodeAuditTrailGridData: AcIdCountryCodeRelAuditDTO[];
+    loginIdCountryCodeAuditTrailGridData = signal<AcIdCountryCodeRelAuditDTO[]>([]);
     qyeryButton: boolean;
     loginIdAuditTrailGridCanEdit: boolean;
-    loginIdAuditTrailGridData: AcIdsDTO[];
+    loginIdAuditTrailGridData = signal<AcIdsDTO[]>([]);
     loginIdAssociationAuditTrailGridCanEdit: boolean;
-    loginIdAssociationAuditTrailGridData: AcIdAssociationAudit[];
+    loginIdAssociationAuditTrailGridData = signal<AcIdAssociationAudit[]>([]);
     selectedAssociation: AcIdAssociation;
 
     constructor(public loginIdDetailsService: LoginIdDetailsService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService,public domSanitizer: DomSanitizer, router: Router) {
         super("loginIdDetails", loginIdService, domain, tipSharedService, router);
 
+        effect(() => {
+            const component = this.infoDrillDownViewChild();
+            if (component) {
+                this.infoDrillDown.componentSetter(component);
+            }
+        });
+
+        effect(() => {
+            const component = this.countryCodeFindFormViewChild();
+            if (component) {
+                this.countryCodeFindForm.componentSetter(component);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -106,16 +116,16 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         this.initiate();
 
         this.subscribeToEventQueueService(this.domain, 'CANCEL_EDIT_MODE', () => {
-            if (!this.domain.currentSelectedLoginIdDetail.loginid || this.domain.currentSelectedLoginIdRecord.loginid != this.domain.currentSelectedLoginIdDetail.loginid) {
+            const detail = this.domain.currentSelectedLoginIdDetail();
+            const record = this.domain.currentSelectedLoginIdRecord();
+            if (!detail.loginid || record.loginid != detail.loginid) {
                 this.loadLoginIdDetails();
             }
             this.refreshDigitalSignature();
-
         });
 
         this.subscribeToEventQueueService(this.domain, 'LOGIN_ID_RECORD_CHANGED', () => {
             this.loadLoginIdDetails();
-
         });
     }
 
@@ -127,7 +137,6 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         this.setLoginIdAuditTrailGrid();
         this.setAssociationAuditTrailGrid();
         this.initAttachmentBars();
-       
     }
     
     ngOnDestroy(): void {
@@ -137,36 +146,36 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     setCountryCodeListGrid() {
         this.loginIdCountryCodeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_COUNTRY_CODE_LIST_GRID_CONTAINER;
         this.loginIdCountryCodeListGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_COUNTRY_CODE_LIST_GENERIC_NAME;
-        this.loginIdCountryCodeListGridHelper = new GridHelper(this.angularDataService, this.loginIdCountryCodeListGridContainer, this.loginIdCountryCodeListGenericName, this.countryCodeDataGrid.getGridInstance());
-        this.loginIdCountryCodeGridConfig = this.getCountryCodeGridConfig();
+        this.loginIdCountryCodeListGridHelper = new GridHelper(this.angularDataService, this.loginIdCountryCodeListGridContainer, this.loginIdCountryCodeListGenericName, this.countryCodeDataGrid().getGridInstance());
+        this.loginIdCountryCodeGridConfig.set(this.getCountryCodeGridConfig());
     }
 
     setAssociationListGrid() {
         this.loginIdAssociationListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_ASSOCIATION_LIST_GRID_CONTAINER;
         this.loginIdAssociationListGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_ASSOCIATION_LIST_GENERIC_NAME;
-        this.loginIdAssociationListGridHelper = new GridHelper(this.angularDataService, this.loginIdAssociationListGridContainer, this.loginIdAssociationListGenericName, this.loginIdAssociationDataGrid.getGridInstance());
-        this.loginIdAssociationGridConfig = this.getAssociationGridConfig();
+        this.loginIdAssociationListGridHelper = new GridHelper(this.angularDataService, this.loginIdAssociationListGridContainer, this.loginIdAssociationListGenericName, this.loginIdAssociationDataGrid().getGridInstance());
+        this.loginIdAssociationGridConfig.set(this.getAssociationGridConfig());
     }
 
     setCountryCodeAuditTrailGrid() {
         this.loginIdCountryCodeAuditTrailListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_COUNTRY_CODE_AUDIT_TRAIL_LIST_GRID_CONTAINER;
         this.loginIdCountryCodeAuditTrailListGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_COUNTRY_CODE_AUDIT_TRAIL_LIST_GENERIC_NAME;
-        this.countryCodeAuditTrailListGridHelper = new GridHelper(this.angularDataService, this.loginIdCountryCodeAuditTrailListGridContainer, this.loginIdCountryCodeAuditTrailListGenericName, this.countryCodeAuditTrailDataGrid.getGridInstance());
-        this.loginIdCountryCodeAuditTrailListGridConfig = this.getCountryCodeAuditTrailGridConfig();
+        this.countryCodeAuditTrailListGridHelper = new GridHelper(this.angularDataService, this.loginIdCountryCodeAuditTrailListGridContainer, this.loginIdCountryCodeAuditTrailListGenericName, this.countryCodeAuditTrailDataGrid().getGridInstance());
+        this.loginIdCountryCodeAuditTrailListGridConfig.set(this.getCountryCodeAuditTrailGridConfig());
     }
 
     setLoginIdAuditTrailGrid() {
         this.loginIdAuditTrailListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_AUDIT_TRAIL_LIST_GRID_CONTAINER;
         this.loginIdAuditTrailListGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_AUDIT_TRAIL_LIST_GENERIC_NAME;
-        this.loginIdAuditTrailGridHelper = new GridHelper(this.angularDataService, this.loginIdAuditTrailListGridContainer, this.loginIdAuditTrailListGenericName, this.loginIdAuditTrailDataGrid.getGridInstance());
-        this.loginIdAuditTrailListGridConfig = this.getLoginIdAuditTrailGridConfig();
+        this.loginIdAuditTrailGridHelper = new GridHelper(this.angularDataService, this.loginIdAuditTrailListGridContainer, this.loginIdAuditTrailListGenericName, this.loginIdAuditTrailDataGrid().getGridInstance());
+        this.loginIdAuditTrailListGridConfig.set(this.getLoginIdAuditTrailGridConfig());
     }
 
     setAssociationAuditTrailGrid() {
         this.loginIdAssociationAuditTrailListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_ASSOCIATION_AUDIT_TRAIL_LIST_GRID_CONTAINER;
         this.loginIdAssociationAuditTrailListGenericName = GRID_CONTAINERS_GENERIC_NAMES.LOGIN_ID_ASSOCIATION_AUDIT_TRAIL_LIST_GENERIC_NAME;
-        this.associationAuditTrailGridHelper = new GridHelper(this.angularDataService, this.loginIdAssociationAuditTrailListGridContainer, this.loginIdAssociationAuditTrailListGenericName, this.associationAuditTrailDataGrid.getGridInstance());
-        this.loginIdAssociationAuditTrailListGridConfig = this.getAssociationAuditTrailGridConfig();
+        this.associationAuditTrailGridHelper = new GridHelper(this.angularDataService, this.loginIdAssociationAuditTrailListGridContainer, this.loginIdAssociationAuditTrailListGenericName, this.associationAuditTrailDataGrid().getGridInstance());
+        this.loginIdAssociationAuditTrailListGridConfig.set(this.getAssociationAuditTrailGridConfig());
     }
 
     initiate() : void {
@@ -180,16 +189,19 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
             this.isScreenReadOnly = true;
         }
 
-        if (!this.domain.currentSelectedLoginIdDetail.loginid || this.domain.currentSelectedLoginIdRecord.loginid != this.domain.currentSelectedLoginIdDetail.loginid) {
+        const detail = this.domain.currentSelectedLoginIdDetail();
+        const record = this.domain.currentSelectedLoginIdRecord();
+        if (!detail.loginid || record.loginid != detail.loginid) {
             this.loadLoginIdDetails();
         }
-      
+
         this.loginIdCountryCodeGridCanEdit = false;
-      
+
     }
 
     refreshDigitalSignature() {
-        this.domain.digitalSignatureAttachmentSettings.attachmentGrp = this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
+        const detail = this.domain.currentSelectedLoginIdDetail();
+        this.domain.digitalSignatureAttachmentSettings.attachmentGrp = detail.attachmentGrpSignature;
         this.getDigitalSignatureImage();
     }
 
@@ -210,18 +222,19 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         };
 
         this.setupAttachBars(this.domain.digitalSignatureAttachmentSettings);
-        if (this.domain.currentSelectedLoginIdDetail.loginid != null && this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature) {
+        const detail = this.domain.currentSelectedLoginIdDetail();
+        if (detail.loginid != null && detail.attachmentGrpSignature) {
             this.domain.digitalSignatureAttachmentSettings.businessUnit = "???";
-            this.domain.digitalSignatureAttachmentSettings.attachmentGrp = this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
+            this.domain.digitalSignatureAttachmentSettings.attachmentGrp = detail.attachmentGrpSignature;
         }
-        this.domain.digitalSignatureAttachmentSettings.isViewOnly = this.domain.isScreenReadOnly;
-        this.domain.allAttachmentBarComponents = [ this.digSignatureAttachmentComponent ];
+        this.domain.digitalSignatureAttachmentSettings.isViewOnly = this.domain.isScreenReadOnly();
+        this.domain.allAttachmentBarComponents = [ this.digSignatureAttachmentComponent() ];
         this.domain.allAttachmentSettings = [ this.domain.digitalSignatureAttachmentSettings ];
     }
 
     saveDigitalSignatureAttachment(attachmentGrp: number) {
         this.loginIdDataChenged();
-        this.domain.currentSelectedLoginIdDetail.attachmentGrpSignature = attachmentGrp;
+        this.domain.currentSelectedLoginIdDetail.update(detail => ({...detail, attachmentGrpSignature: attachmentGrp}));
         this.getDigitalSignatureImage();
     }
 
@@ -229,10 +242,11 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         this.domain.loginIdDataModified = true;
         this.dataModified();
         // Sync header data when login ID or personnel ID changes during creation/editing
-        if (this.domain.currentSelectedLoginIdDetail) {
+        const detail = this.domain.currentSelectedLoginIdDetail();
+        if (detail) {
             this.updateHeaderInfo({
-                loginid: this.domain.currentSelectedLoginIdDetail.loginid,
-                personnelId: this.domain.currentSelectedLoginIdDetail.personnelId
+                loginid: detail.loginid,
+                personnelId: detail.personnelId
             });
         }
     }
@@ -260,7 +274,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         gridConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
-            if (this.domain.loginIdCountryCodeGridData.length > 0) {
+            if (this.domain.loginIdCountryCodeGridData().length > 0) {
                 e.component.selectRowsByIndexes([0]);
             }
         };
@@ -280,12 +294,13 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     }
 
     countryCodeAuditTrail() {
-        if (this.domain.currentSelectedLoginIdDetail.loginid) {
+        const detail = this.domain.currentSelectedLoginIdDetail();
+        if (detail.loginid) {
             this.loginIdCountryCodeAuditTrailGridCanEdit = false;
-            this.loginIdCountryCodeAuditTrailGridData = [];
+            this.loginIdCountryCodeAuditTrailGridData.set([]);
             this.qyeryButton = false;
             let params: LoginIdRequestDTO = {
-                "loginid": this.domain.currentSelectedLoginIdDetail.loginid
+                "loginid": detail.loginid
             };
             showModal("#loginIdCountryCodeAuditTrailModal");
             this.loginIdDetailsService.getLoginIdCountryCodeAuditTrail(params).subscribe(data => {
@@ -294,11 +309,11 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
                     hideModal("#loginIdCountryCodeAuditTrailModal");
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.loginIdCountryCodeAuditTrailListGridConfig = this.getCountryCodeAuditTrailGridConfig();
+                    this.loginIdCountryCodeAuditTrailListGridConfig.set(this.getCountryCodeAuditTrailGridConfig());
                     if (data.acIdCountryCodeRelAuditList) {
-                        this.loginIdCountryCodeAuditTrailGridData = data.acIdCountryCodeRelAuditList;
+                        this.loginIdCountryCodeAuditTrailGridData.set(data.acIdCountryCodeRelAuditList);
                     } else {
-                        this.loginIdCountryCodeAuditTrailGridData = [];
+                        this.loginIdCountryCodeAuditTrailGridData.set([]);
                     }
                 }
             });
@@ -306,12 +321,13 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     }
 
     loginIdAuditTrail() {
-        if (this.domain.currentSelectedLoginIdDetail.loginid) {
+        const detail = this.domain.currentSelectedLoginIdDetail();
+        if (detail.loginid) {
             this.loginIdAuditTrailGridCanEdit = false;
-            this.loginIdAuditTrailGridData = [];
+            this.loginIdAuditTrailGridData.set([]);
             this.qyeryButton = false;
             let params: LoginIdRequestDTO = {
-                "loginid": this.domain.currentSelectedLoginIdDetail.loginid
+                "loginid": detail.loginid
             };
             showModal("#loginIdAuditTrailModal");
             this.loginIdDetailsService.getLoginIdAuditTrail(params).subscribe(data => {
@@ -320,11 +336,11 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
                     hideModal("#loginIdAuditTrailModal");
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.loginIdAuditTrailListGridConfig = this.getLoginIdAuditTrailGridConfig();
+                    this.loginIdAuditTrailListGridConfig.set(this.getLoginIdAuditTrailGridConfig());
                     if (data.acIdsAuditList) {
-                        this.loginIdAuditTrailGridData = data.acIdsAuditList;
+                        this.loginIdAuditTrailGridData.set(data.acIdsAuditList);
                     } else {
-                        this.loginIdAuditTrailGridData = [];
+                        this.loginIdAuditTrailGridData.set([]);
                     }
                 }
             });
@@ -340,7 +356,8 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     countryCodeFindFormGridClickOK(selectedRow: CountryCodeFindFormEvent) {
         if (selectedRow && selectedRow[0].countryCode) {
             let countryCodeItem = selectedRow[0];
-            if (this.domain.loginIdCountryCodeGridData.filter(data => data.countryCode === countryCodeItem.countryCode).length > 0) {
+            const currentData = this.domain.loginIdCountryCodeGridData();
+            if (currentData.filter(data => data.countryCode === countryCodeItem.countryCode).length > 0) {
                 this.tipSharedService.messageDialogBoxService.show(this.lang().DUPLICATE_COUNTRY_CODE_EXISTS, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let index = this.domain.deletedCountryCodeList.findIndex(item => item.countryCode === countryCodeItem.countryCode);
@@ -349,14 +366,14 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
                 } else {
                     this.domain.addedCountryCodeList.push(countryCodeItem);
                 }
-                this.domain.loginIdCountryCodeGridData.push(countryCodeItem);
+                this.domain.loginIdCountryCodeGridData.update(data => [...data, countryCodeItem]);
                 this.countryCodeDataChanged();
             }
         }
     }
 
     deleteCountryCode() {
-        let dataGrid = this.countryCodeDataGrid.getGridInstance();
+        let dataGrid = this.countryCodeDataGrid().getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         let index = this.domain.addedCountryCodeList.findIndex(item => item.countryCode === selectedRows[0].countryCode);
         if (index > -1) {
@@ -364,13 +381,14 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         } else {
             this.domain.deletedCountryCodeList.push(selectedRows[0]);
         }
-        index = this.domain.loginIdCountryCodeGridData.findIndex(item => item.countryCode === selectedRows[0].countryCode);
-        this.domain.loginIdCountryCodeGridData.splice(index, 1);
+        this.domain.loginIdCountryCodeGridData.update(data =>
+            data.filter(item => item.countryCode !== selectedRows[0].countryCode)
+        );
         this.countryCodeDataChanged();
     }
 
     commentTextUpdated() {
-        this.domain.currentSelectedLoginIdDetail.acIdsCommentTextUpdated = true;
+        this.domain.currentSelectedLoginIdDetail.update(detail => ({...detail, acIdsCommentTextUpdated: true}));
         this.loginIdDataChenged();
     }
 
@@ -385,12 +403,13 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     }
 
     clearFailedLoginCount() {
+        const detail = this.domain.currentSelectedLoginIdDetail();
         let params: LoginIdRequestDTO = {
-            "loginid": this.domain.currentSelectedLoginIdDetail.loginid
+            "loginid": detail.loginid
         };
         this.loginIdDetailsService.clearFailedLoginCount(params).subscribe(data => {
             if (data.success) {
-                this.domain.currentSelectedLoginIdDetail.failedLogins = 0;
+                this.domain.currentSelectedLoginIdDetail.update(d => ({...d, failedLogins: 0}));
             } else {
                 let warningMessage = data.message;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -418,7 +437,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         gridConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
-            if (this.loginIdCountryCodeAuditTrailGridData.length > 0) {
+            if (this.loginIdCountryCodeAuditTrailGridData().length > 0) {
                 e.component.selectRowsByIndexes([0]);
             }
         };
@@ -446,7 +465,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         gridConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
-            if (this.loginIdAuditTrailGridData.length > 0) {
+            if (this.loginIdAuditTrailGridData().length > 0) {
                 e.component.selectRowsByIndexes([0]);
             }
         };
@@ -456,9 +475,10 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
 
     showInfoDrilldownFrom(fieldData, caption, type) {
         if (!this.isNullOrEmpty(fieldData) && type != null) {
+            const detail = this.domain.currentSelectedLoginIdDetail();
             let params = {
                 "drilldownValue": fieldData,
-                "businessUnit":   this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit,
+                "businessUnit":   detail.dfltBusinessUnit,
                 "drilldownType":  type
             };
             this.infoDrillDown.loadComponent().then(element => {
@@ -493,7 +513,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         gridConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady', e);
             superOnContentReady(e);
-            if (this.domain.loginIdAssociationGridData.length > 0) {
+            if (this.domain.loginIdAssociationGridData().length > 0) {
                 let keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = this.selectedAssociation;
                 if (keys.length == 0 && (lastSelectedRow == null || lodash.isEqual(lastSelectedRow, {}))) {
@@ -550,11 +570,12 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     createNewAssociation() {
         let warningMessage = this.domain.validateAssociationRowData();
         if (!warningMessage) {
-            let grid = this.loginIdAssociationDataGrid.getGridInstance();
+            let grid = this.loginIdAssociationDataGrid().getGridInstance();
             grid.saveEditData().then(() => {
+                const detail = this.domain.currentSelectedLoginIdDetail();
                 let newRow: any = {};
-                newRow.logId = this.domain.currentSelectedLoginIdDetail.loginid;
-                this.domain.loginIdAssociationGridData.push(newRow);
+                newRow.logId = detail.loginid;
+                this.domain.loginIdAssociationGridData.update(data => [...data, newRow]);
                 this.domain.addedAssociationList.push(newRow);
                 this.associationDataChanged();
                 this.selectedAssociation = newRow;
@@ -567,7 +588,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     }
 
     deleteAssociation() {
-        let grid = this.loginIdAssociationDataGrid.getGridInstance();
+        let grid = this.loginIdAssociationDataGrid().getGridInstance();
         let selectedRow = grid.getSelectedRowsData() && grid.getSelectedRowsData()[0];
         if (selectedRow) {
             let index = this.domain.addedAssociationList
@@ -579,14 +600,18 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
             } else {
                 this.domain.deletedAssociationList.push(selectedRow);
             }
-            index = this.domain.loginIdAssociationGridData
-                .findIndex(x => x.association == selectedRow.association
+
+            const currentData = this.domain.loginIdAssociationGridData();
+            const dataIndex = currentData.findIndex(x => x.association == selectedRow.association
                             && x.associationType == selectedRow.associationType);
 
-            this.domain.loginIdAssociationGridData.splice(index, 1);
+            this.domain.loginIdAssociationGridData.update(data =>
+                data.filter((_, i) => i !== dataIndex)
+            );
             this.associationDataChanged();
-          
-            grid.selectRowsByIndexes([this.domain.loginIdAssociationGridData.length > index ? index : index - 1]);
+
+            const newLength = this.domain.loginIdAssociationGridData().length;
+            grid.selectRowsByIndexes([newLength > dataIndex ? dataIndex : dataIndex - 1]);
             this.selectedAssociation = grid.getSelectedRowsData() && grid.getSelectedRowsData()[0];
         }
     }
@@ -597,12 +622,13 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
     }
 
     associationAuditTrail() {
-        if (this.domain.currentSelectedLoginIdDetail.loginid) {
+        const detail = this.domain.currentSelectedLoginIdDetail();
+        if (detail.loginid) {
             this.loginIdAssociationAuditTrailGridCanEdit = false;
-            this.loginIdAssociationAuditTrailGridData = [];
+            this.loginIdAssociationAuditTrailGridData.set([]);
             this.qyeryButton = false;
             let params: LoginIdRequestDTO = {
-                "loginid": this.domain.currentSelectedLoginIdDetail.loginid
+                "loginid": detail.loginid
             };
             showModal("#loginIdAssociationAuditTrailModal");
             this.loginIdDetailsService.getLoginIdAssociationAuditTrail(params).subscribe(data => {
@@ -611,8 +637,8 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
                     hideModal("#loginIdAssociationAuditTrailModal");
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.loginIdAssociationAuditTrailGridData = data.associationAuditRecords || [];
-                    this.associationAuditTrailDataGrid.getGridInstance().selectRowsByIndexes([0]);
+                    this.loginIdAssociationAuditTrailGridData.set(data.associationAuditRecords || []);
+                    this.associationAuditTrailDataGrid().getGridInstance().selectRowsByIndexes([0]);
                 }
             });
         }
@@ -639,7 +665,7 @@ export class LoginIdDetailsComponent extends LoginIdCommonController implements 
         gridConfig.onContentReady = (e) => {
             // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
-            if (this.loginIdAssociationAuditTrailGridData.length > 0) {
+            if (this.loginIdAssociationAuditTrailGridData().length > 0) {
                 e.component.selectRowsByIndexes([0]);
             }
         };

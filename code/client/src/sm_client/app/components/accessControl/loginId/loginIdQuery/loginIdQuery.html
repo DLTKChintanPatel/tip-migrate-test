@@ -113,7 +113,9 @@
                     <input id="lidQuerySupplier" type="text" maxlength="30" class="form-control" list="supplierMRUList" [(ngModel)]="domain.loginIdQuery.supplier" capitalize="true" name="none" autocomplete="off"
                     (focus)="helpModalListener(lang().SUPPLIER, 'Supplier', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:16')" >
                     <datalist id="supplierMRUList">
-                        <option *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}"></option>
+                        @for (supplierMRUData of supplierMRUValues(); track supplierMRUData) {
+                          <option value="{{supplierMRUData}}"></option>
+                        }
                     </datalist>
                     <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
@@ -128,7 +130,9 @@
                 <input id="lidQueryRestrictCustomerAccess" type="text" maxlength="30" class="form-control" list="customerNumberMRUList" [(ngModel)]="domain.loginIdQuery.restrictAccessToCustomer" capitalize="true" name="none" autocomplete="off"
                 (focus)="helpModalListener(lang().RESTRICT_ACCESS_TO_CUSTOMER, 'Restrict_Access_to_Supplier_Customer', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:18')" >
                 <datalist id="customerNumberMRUList">
-                    <option *ngFor="let customerNumberMRUData of customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
+                    @for (customerNumberMRUData of customerNumberMRUValues(); track customerNumberMRUData) {
+                      <option value="{{customerNumberMRUData}}"></option>
+                    }
                 </datalist>
                 <span (click)="openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
@@ -160,9 +164,21 @@
 
 
 
-<tip-security-group-find-form [lang]="lang()" *ngIf="securityGroupsFindForm.componentLoaded" (onOkClicked)="securityGroupFindFormGridClickOK($event)"></tip-security-group-find-form>
-<tip-department-find-form [lang]="lang()" *ngIf="departmentFindForm.componentLoaded" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>
-<tip-country-code-find-form [lang]="lang()" *ngIf="countryCodeFindForm.componentLoaded" (onOkClicked)="countryCodeFindFormGridClickOK($event)"></tip-country-code-find-form>
-<tip-project-find-form [lang]="lang()" *ngIf="projectFindForm.componentLoaded" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
-<tip-supplier-find-form [lang]="lang()" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
-<tip-customer-find-form [lang]="lang()" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+@if (securityGroupsFindForm.componentLoaded) {
+  <tip-security-group-find-form [lang]="lang()" (onOkClicked)="securityGroupFindFormGridClickOK($event)"></tip-security-group-find-form>
+}
+@if (departmentFindForm.componentLoaded) {
+  <tip-department-find-form [lang]="lang()" (onOkClicked)="departmentFindFormGridClickOK($event)"></tip-department-find-form>
+}
+@if (countryCodeFindForm.componentLoaded) {
+  <tip-country-code-find-form [lang]="lang()" (onOkClicked)="countryCodeFindFormGridClickOK($event)"></tip-country-code-find-form>
+}
+@if (projectFindForm.componentLoaded) {
+  <tip-project-find-form [lang]="lang()" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
+}
+@if (supplierFindForm.componentLoaded) {
+  <tip-supplier-find-form [lang]="lang()" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+}
+@if (customerFindForm.componentLoaded) {
+  <tip-customer-find-form [lang]="lang()" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+}
