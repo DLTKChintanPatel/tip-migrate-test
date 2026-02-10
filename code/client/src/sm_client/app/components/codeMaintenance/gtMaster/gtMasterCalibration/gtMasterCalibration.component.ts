@@ -493,18 +493,14 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     /**
      * Manually refresh all attachment bars after custom data is loaded.
      * This forces attachment bars to reload with the updated attachmentGrp values by creating
-     * new attachmentSettings object references on the SOURCE elements (criticalView/GTDrawerView).
+     * new attachmentSettings object references on the criticalView elements.
      * This triggers Angular's input binding change detection.
+     * Note: GTDrawerView elements are not refreshed as they are only visible on the Asset Type
+     * UI Configuration tab, not on the Calibration tab where users view records.
      */
     refreshAllAttachmentBars() {
-        // Update attachmentSettings in criticalView elements
+        // Update attachmentSettings in criticalView elements (visible to users on Calibration tab)
         this.criticalView.forEach(element => {
-            if (element.elementType && element.elementType.startsWith("attachmentbar") && element.attachmentSettings) {
-                element.attachmentSettings = { ...element.attachmentSettings };
-            }
-        });
-        // Update attachmentSettings in GTDrawerView elements
-        this.GTDrawerView.forEach(element => {
             if (element.elementType && element.elementType.startsWith("attachmentbar") && element.attachmentSettings) {
                 element.attachmentSettings = { ...element.attachmentSettings };
             }
