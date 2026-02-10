@@ -5,7 +5,7 @@
    date: 11/26/2025
    versions: 10.20
    issue: 2288695
-   desc: Add column NOTIFI_TEMPLT_ASSIGNED to CM_TYPE_HIST table for task assignment email notifications.
+   desc: Add columns SEND_TASK_EMAIL_ASSIGNED and NOTIFI_TEMPLT_ASSIGNED to CM_TYPE_HIST table for task assignment email notifications.
 */
 
 DECLARE @filename varchar(10)
@@ -26,7 +26,19 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-    -- CM_TYPE_HIST --
+    -- CM_TYPE_HIST - Add SEND_TASK_EMAIL_ASSIGNED column --
+    set @ex = dbo.columnExists('CM_TYPE_HIST', 'SEND_TASK_EMAIL_ASSIGNED');
+	if @ex < 1
+	begin
+	  ALTER TABLE CM_TYPE_HIST ADD SEND_TASK_EMAIL_ASSIGNED nvarchar(1) NOT NULL DEFAULT 'T';
+	  PRINT 'Column SEND_TASK_EMAIL_ASSIGNED added to CM_TYPE_HIST'
+	end
+	else
+	begin
+	  PRINT 'Column SEND_TASK_EMAIL_ASSIGNED already exists in CM_TYPE_HIST'
+	end;
+
+    -- CM_TYPE_HIST - Add NOTIFI_TEMPLT_ASSIGNED column --
     set @ex = dbo.columnExists('CM_TYPE_HIST', 'NOTIFI_TEMPLT_ASSIGNED');
 	if @ex < 1
 	begin

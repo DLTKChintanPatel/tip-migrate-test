@@ -5,7 +5,7 @@
    date: 11/26/2025
    versions: 10.20
    issue: 2288695
-   desc: Add column NOTIFI_TEMPLT_ASSIGNED to CM_TYPE_HIST table for task assignment email notifications.
+   desc: Add columns SEND_TASK_EMAIL_ASSIGNED and NOTIFI_TEMPLT_ASSIGNED to CM_TYPE_HIST table for task assignment email notifications.
 */
 
 DECLARE
@@ -26,7 +26,19 @@ BEGIN
       --              Put all SQL statements here
       ----------------------------------------------------------------------
 
-      -- CM_TYPE_HIST --
+      -- CM_TYPE_HIST - Add SEND_TASK_EMAIL_ASSIGNED column --
+      SELECT COUNT(*) INTO v_ex
+      FROM user_tab_columns
+      WHERE table_name = 'CM_TYPE_HIST' AND column_name = 'SEND_TASK_EMAIL_ASSIGNED';
+
+      IF v_ex < 1 THEN
+         EXECUTE IMMEDIATE 'ALTER TABLE CM_TYPE_HIST ADD SEND_TASK_EMAIL_ASSIGNED VARCHAR2(1) DEFAULT ''T'' NOT NULL';
+         DBMS_OUTPUT.PUT_LINE('Column SEND_TASK_EMAIL_ASSIGNED added to CM_TYPE_HIST');
+      ELSE
+         DBMS_OUTPUT.PUT_LINE('Column SEND_TASK_EMAIL_ASSIGNED already exists in CM_TYPE_HIST');
+      END IF;
+
+      -- CM_TYPE_HIST - Add NOTIFI_TEMPLT_ASSIGNED column --
       SELECT COUNT(*) INTO v_ex
       FROM user_tab_columns
       WHERE table_name = 'CM_TYPE_HIST' AND column_name = 'NOTIFI_TEMPLT_ASSIGNED';
