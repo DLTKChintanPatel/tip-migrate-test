@@ -10,6 +10,8 @@ import { GridComponent, gridDoubleClick } from "src/sm_client/app/components/tip
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { WorkInstructionDomain, WorkOrderQueryResultMod } from "../workInstruction.domain";
 import { SfeWorkInstructionListService } from "./workInstructionList.service";
+import { workInstructionService } from "../workInstruction.service";
+import { NotificationService } from "../../../common/notification/notification.service";
 import { RoutingListDTO } from "src/sm_client/app/common/dataservice/dto/routingListDTO.model";
 import { WorkOrderQueryResult } from "src/sm_client/app/common/dataservice/dto/workOrderQueryResult.model"
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
@@ -46,8 +48,8 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
     @ViewChild("woListGrid") woListGridComponent: GridComponent;
     @ViewChild("routeListGrid") routeListGridComponent: GridComponent;
     
-    constructor ( private workinstructionService: SfeWorkInstructionListService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, router: Router ) {
-        super( 'workInstructionList', domain, tipSharedService, router );
+    constructor (public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, public notificationService: NotificationService, router: Router ) {
+        super( 'workInstructionList', domain, tipSharedService , workInstructionService, notificationService, router);
     }
     ngOnInit(): void {
         super.onInit();
@@ -291,6 +293,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
                 self.getWorkOrderSpecificInstructionList(self.domain.workInstructions.selectedWo);
                 self.setHeader();
                 this.domain.workInstructions.disallowApprove = !this.allowApprovalTab();
+                self.performNavigationLockSequence(self.domain.workInstructions.selectedWo.workOrder);
             } else {
                 self.clearGridSelection();
             }

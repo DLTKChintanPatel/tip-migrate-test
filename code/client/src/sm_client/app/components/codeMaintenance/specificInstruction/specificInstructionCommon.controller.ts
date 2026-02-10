@@ -442,4 +442,17 @@ export class SpecificInstructionCommonController extends BaseComponentController
     viewOnlyCheckForMfgPlan(): boolean {
         return this.isFromMfgPlan() && !objectIsEmpty(this.mdManufacturingPlanDomain) && this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus();
     }
+
+    checkAndSubscribeToLock(specInstSn: number): void {
+        if (specInstSn && specInstSn > 0 && specInstSn !== this.domain.lastCheckedLockSn) {
+            while (this.domain.topicSubscribers.length > 0) {
+                const sub = this.domain.topicSubscribers.pop();
+                this.notificationService.unsubscribe(sub.topic, sub.scope);
+            }
+            this.lockStatusCheck(specInstSn, this.notificationService, this.domain);
+            this.domain.lastCheckedLockSn = specInstSn;
+        } else if (specInstSn && specInstSn > 0 && this.domain.lockedByOther) {
+            this.setScreenReadOnly(this.domain);
+        }
+    }
 }

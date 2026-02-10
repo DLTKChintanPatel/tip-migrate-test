@@ -7,7 +7,8 @@ import { NavigationService } from '../../services/navigation.service';
 import {WorkInstructionCommonController} from "./workInstructionCommon.controller"
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { ChangeEventMassUpdateDTO, WorkInstructionDomain } from "./workInstruction.domain";
-import { workInstructionService } from "./workInstruction.service"
+import { workInstructionService } from "./workInstruction.service";
+import { NotificationService } from "../../common/notification/notification.service"
 import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { RouteCodeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component"
 import { WorkOrderFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component"
@@ -107,8 +108,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     @ViewChild('changeCommentsAttachment') changeCommentsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild(TipZoomMemoFormComponent) changeCommentsZoomMemoForm: TipZoomMemoFormComponent;
 
-    constructor(public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, protected router: Router) {
-        super( 'workInstruction', domain, tipSharedService, router );
+    constructor(public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router) {
+        super( 'workInstruction', domain, tipSharedService, workInstructionService, notificationService, router );
     }
 
 
@@ -123,6 +124,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     }
 
     ngOnDestroy(): void {
+        this.unlockAndResetState(undefined, true);
         super.onDestroy();
     }
 
@@ -156,6 +158,10 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             self.activate();
         } );
         
+
+        this.subscribeToEventQueueService(this.domain, 'RESET_ALL_DIRTY_FLAGS', () => {
+            self.isChangeCommentsEdited = false;
+        });
 
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/workinstruction")) {
             this.getSfeSetup();
@@ -302,6 +308,15 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     }
 
     refresh ( type ) {
+        if (this.domain.wiLockState.lockedWorkOrder !== '' || this.domain.wiLockState.lockedByOther ||
+            this.domain.wiSpecInstLockState.lockedSn > 0 || this.domain.wiSpecInstLockState.lockedByOther) {
+            this.tipSharedService.messageDialogBoxService.show(
+                'Cannot refresh while record is locked.',
+                this.enums.MESSAGE_DIALOG_BOX.OK
+            );
+            return;
+        }
+
         let header = {
             "routeCode":         lodash.cloneDeep( this.domain.workInstructions.header.routeCode ),
             "workOrder":         lodash.cloneDeep( this.domain.workInstructions.header.workOrder ),
@@ -423,8 +438,9 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     changeEvent() {
         let warningMessage = this.lang().DO_YOU_WISH_TO_INIT_CHANGE_EVENT;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
+            .then(async response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    if (!await this.verifyLockAndProceed()) return;
                     if (this.domain.workInstructions.header.planNumber == 0 && isNullOrEmpty(this.domain.planningApprovalType)) {
                         this.domain.planningApprovalTypeForChangeEvent = null;
                         showModal("#planApprovalTypeSelectModal");
@@ -445,8 +461,9 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     cancelChangeEvent () {
         let message = this.getVariMessage('DO_YOU_WISH_TO_CANCEL_CHANGE_EVENT');
-        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(async response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (!await this.verifyLockAndProceed()) return;
                 let params = {
                     "planItem":     "WORK ORDER",
                     "planNumber":   this.domain.workInstructions.selectedWo.planNumber,
@@ -480,6 +497,9 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                             this.domain.workInstructions.specificInstructions = this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex];
                             this.domain.workInstructions.specificInstructionsHeader = lodash.cloneDeep(this.domain.workInstructions.specificInstructions);
                         }
+                        this.isChangeCommentsEdited = false;
+                        this.unlockAndResetState();
+                        this.sendNotificationWithValue(0, this.domain.workInstructions.selectedWo?.workOrder, this.domain.wiLockModuleCode);
                         this.getInstructionText().then(()=>{
                             this.navigateWithReload(this.tipSharedService.navigationService.getCurrentState().url, {});
                         });
@@ -537,6 +557,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                     this.getWoStepRelation(this.domain.workInstructions.selectedWo, true);
                     this.setHeader();
                     this.domain.screenIsViewOnly = false;
+                    this.sendNotificationWithValue(0, this.domain.workInstructions.selectedWo?.workOrder, this.domain.wiLockModuleCode);
                     if (this.tipSharedService.navigationService.getCurrentState().name.includes("/app/workinstruction/workordersteprelation/workorderstepspecificinstructions/workorderstepspecificinstructionsdata")) {
                         this.navigate(['/app/workinstruction/workordersteprelation/workorderstepspecificinstructions/workorderstepspecificinstructionslist'], {});
                     } else {
@@ -798,6 +819,12 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     }
 
     planApprovalTypeChanged() {
+        this.acquireLockAndMarkDirty(
+            'Plan Approval Type',
+            () => this.isChangeCommentsEdited,
+            (value) => { this.isChangeCommentsEdited = value; },
+            () => this.isChangeCommentsDisabled()
+        );
         this.approvalTypeChanged = true;
     }
 
@@ -817,6 +844,11 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                         this.warningMessage = data.message;
                         showModal( '#generalWorkInstructionWarningModal' );
                     } else {
+                        this.releaseLockAndMarkClean(
+                            'Plan Approval Type',
+                            () => this.isChangeCommentsEdited,
+                            (value) => { this.isChangeCommentsEdited = value; }
+                        );
                         this.approvalTypeChanged = false;
                     }
                 } );
@@ -882,6 +914,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                 } else {
                     this.handleUpdatedWorkOrders(data.updatedWorkOrderList);
                     this.updateCurrentWorkOrderData(data.workOrder);
+                    this.sendNotificationWithValue(0, this.getCurrentWorkOrderCode(), this.domain.wiLockModuleCode);
                 }
             });
     }
@@ -939,7 +972,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     }
 
     isHoldStepEditable() {
-        return (!this.domain.screenIsViewOnly) && this.getCurrentApprovalStatus() == "NEW" && !this.domain.recordEdited && !lodash.get(this, "domain.workInstructions.selectedWo.changeEventParentWorkOrder", null);
+        return (!this.domain.screenIsViewOnly) && this.getCurrentApprovalStatus() == "NEW" && !this.domain.recordEdited && !lodash.get(this, "domain.workInstructions.selectedWo.changeEventParentWorkOrder", null) && !this.domain.wiLockState.lockedByOther;
     }
 
     isOperationStepOnHold(operationStep) {
@@ -951,6 +984,21 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             (operationStep.stepOrder < holdStepOrder ||
                 (operationStep.stepOrder == holdStepOrder && operationStep.stepOrderSub < holdStepOrderSub)
             );
+    }
+
+    handleTabNavigation(event: Event, targetState?: string): void {
+        event.preventDefault();
+        event.stopPropagation();
+        const currentState = this.tipSharedService.navigationService.getCurrentState().name;
+        const isOnStepOrderPage = currentState.includes('workordersteprelation') ||
+                                  currentState.includes('workinstructionsteprelation');
+
+        if (isOnStepOrderPage && this.isStepOrderOrSpecificInstructionsDirty()) {
+            return;
+        }
+        if (targetState) {
+            this.navigate([targetState], {});
+        }
     }
 
     headerPartNumberChanged() {
@@ -1016,14 +1064,12 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         let editorConfig = getDefaultHtmlEditorConfig();
         editorConfig.height = 70;
         editorConfig.toolbar = null;
+        editorConfig.onFocusIn = (e) => {
+            self.updateChangeComments();
+        };
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', function(delta, oldDelta, source) {
-                if (source == 'user') {
-                    self.updateChangeComments();
-                }
-            });
             removeFontOnPasteFromHtml(quillInstane);
         };
         setHtmlConfigToComponent(this.changeCommentsContainerComponent, editorConfig);
@@ -1042,7 +1088,11 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                         this.warningMessage = data.message;
                         showModal( '#generalWorkInstructionWarningModal' );
                     } else {
-                        this.isChangeCommentsEdited = false;
+                        this.releaseLockAndMarkClean(
+                            'Change Comments',
+                            () => this.isChangeCommentsEdited,
+                            (value) => { this.isChangeCommentsEdited = value; }
+                        );
                         this.domain.workInstructions.selectedWo = data.workOrder;
                         this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
                         this.updateDmWhereUsedList();
@@ -1056,7 +1106,11 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     cancelChangeComments(): void {
         this.copyWorOrder(this.domain.workInstructions.selectedWo, this.domain.workInstructions.header);
         this.initChangeCommentsAttachBar();
-        this.isChangeCommentsEdited = false;
+        this.releaseLockAndMarkClean(
+            'Change Comments',
+            () => this.isChangeCommentsEdited,
+            (value) => { this.isChangeCommentsEdited = value; }
+        );
     }
 
     copyWorOrder(fromWo: any, toWo: any) {
@@ -1066,12 +1120,22 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     }
 
     updateChangeComments(): void {
-        this.isChangeCommentsEdited = true;
+        this.acquireLockAndMarkDirty(
+            'Change Comments',
+            () => this.isChangeCommentsEdited,
+            (value) => { this.isChangeCommentsEdited = value; },
+            () => this.isChangeCommentsDisabled()
+        );
     }
 
     saveChangeCommentsAttachments(attachmentGrp: number): void {
         this.domain.workInstructions.header.attachGrpChangeComments = attachmentGrp ? attachmentGrp : 0;
-        this.isChangeCommentsEdited = true;
+        this.acquireLockAndMarkDirty(
+            'Change Comments Attachments',
+            () => this.isChangeCommentsEdited,
+            (value) => { this.isChangeCommentsEdited = value; },
+            () => this.isChangeCommentsDisabled()
+        );
     }
 
     isCommentsSaveCancelButtonDisabled(): boolean {

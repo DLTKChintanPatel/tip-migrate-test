@@ -15,6 +15,7 @@ import { NotificationTemplateFindFormComponent, NotificationTemplateFindFormEven
 import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm } from 'src/sm_client/app/utils/dateUtils';
 import { QueryBuilderRowType, RelationSrcType, ValueSourceType, OperationSourceType, QueryOperationType } from '../../query-builder/query-builder.types';
 import { TipQaUiElement, TipQaUiElementId } from '../../tip-qa-ui/tip-qa-ui.types';
+import { TipQaUiComponent } from '../../tip-qa-ui/tip-qa-ui.component';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { ConditionalFormatSetupResultDTO } from 'src/sm_client/app/common/dataservice/dto/conditionalFormatSetupResultDTO.model';
 import { QueryChoiceDTO } from 'src/sm_client/app/common/dataservice/dto/queryChoiceDTO.model';
@@ -22,6 +23,7 @@ import { getListDelimiters } from 'src/sm_client/app/utils/tipUtils';
 import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { DxColorBoxModule } from 'devextreme-angular/ui/color-box';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
   selector: 'tip-condition-format-detail',
@@ -31,7 +33,11 @@ import { DxColorBoxModule } from 'devextreme-angular/ui/color-box';
         CommonModule,
         GridComponent,
         FormsModule,
-        DxColorBoxModule
+        DxColorBoxModule,
+        TipTrueFalseValueDirective,
+        LoginIdFindFormComponent,
+        NotificationTemplateFindFormComponent,
+        TipQaUiComponent
     ],})
 export class TipConditionFormatDetailComponent implements AfterViewInit, OnInit {
     @Input() moduleType: string = "";

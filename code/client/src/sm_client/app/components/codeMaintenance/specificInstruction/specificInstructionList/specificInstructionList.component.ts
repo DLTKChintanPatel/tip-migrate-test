@@ -295,7 +295,9 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
             const data = e.selectedRowsData[0];
             if(data){
                 this.domain.currentSelectedSpecificInstructionRecord.set(data);
-            }
+                if (data.specInstSn && data.specInstSn > 0) {
+                    this.checkAndSubscribeToLock(data.specInstSn);
+                }
             const currentRecordIndex = ( this.domain.currentSpecificInstructionGridResults() && this.domain.currentSpecificInstructionGridResults().length > 0) ? this.domain.currentSpecificInstructionGridResults().findIndex(row => row.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord().snSpecInstructionsPk)
                 : (this.domain.currentRecordIndex() != null ? this.domain.currentRecordIndex() : -1);
             this.domain.currentRecordIndex.set(currentRecordIndex);
@@ -338,15 +340,18 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
     }
 
     changeSelectedRow() {
-        let dataGrid = this.specificInstructionListGridComponent()!.getGridInstance();
-        // if (this.domain.currentSelectedSpecificInstructionRecord()) {
-        dataGrid.selectRows(this.domain.currentSelectedSpecificInstructionRecord(), false);
-        // }
-        // if (this.domain.currentRecordIndex() > -1) {
-        //     this.scrollToSelectedListRow(dataGrid, this.domain.currentRowIndex());
-        //     let element = dataGrid.getRowElement(this.domain.currentRowIndex());
-        //     dataGrid.getScrollable().scrollToElement(element);
-        // }
+        let dataGrid = this.specificInstructionListGridComponent.getGridInstance();
+        const recordIndex = (this.specificInstructionGridData || []).findIndex(row =>
+            row.snSpecInstructionsPk === this.domain.currentSelectedSpecificInstructionRecord?.snSpecInstructionsPk
+        );
+
+        if (recordIndex >= 0) {
+            dataGrid.selectRowsByIndexes([recordIndex]).then(() => {
+                setTimeout(() => {
+                    GridHelper.scrollToSelectedListRowAndPage(dataGrid, recordIndex, this.specificInstructionGridData[recordIndex]);
+                }, 300);
+            });
+        }
     }
 
     // scrollToSelectedListRow ( dataGrid, rowIndex ) {

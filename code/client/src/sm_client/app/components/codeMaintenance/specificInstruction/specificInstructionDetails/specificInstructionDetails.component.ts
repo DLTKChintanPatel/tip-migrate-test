@@ -210,7 +210,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
         this.subscribeToEventQueueService(this.domain, "SPECIFIC_INSTRUCTION_RECORD_CHANGED", () => {
             if (self.domain?.currentSelectedSpecificInstructionRecord()?.specInstSn) {
-                self.lockStatusCheck(self.domain.currentSelectedSpecificInstructionRecord().specInstSn, self.notificationService, self.domain);
+                self.checkAndSubscribeToLock(self.domain.currentSelectedSpecificInstructionRecord().specInstSn);
             }
             this.domain.screenIsViewOnly.set(false);
             self.initializeVariables();
@@ -1087,7 +1087,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         this.isSpecificInstructionCommentUpdated.set(false);
                         this.domain.cancelDataModified(this);
                         if (this.domain.isNew()) {
-                            this.lockStatusCheck(this.domain.currentSelectedSpecificInstructionRecord().specInstSn, this.notificationService, this.domain);
+                            this.checkAndSubscribeToLock(this.domain.currentSelectedSpecificInstructionRecord().specInstSn);
                         } else {
                             this.unlockRecord(this.domain.currentSelectedSpecificInstructionRecord().specInstSn, this.domain)
                         }
@@ -2605,7 +2605,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             }
             this.initializeVariables();
             if (this.specificInstructionRecord?.specInstSn > 0) {
-                this.lockStatusCheck(this.specificInstructionRecord.specInstSn, this.notificationService, this.domain);
+                this.checkAndSubscribeToLock(this.specificInstructionRecord.specInstSn);
             }
         });
     }

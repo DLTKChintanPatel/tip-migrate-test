@@ -1353,8 +1353,9 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     shouldWarnSiForLotCode(): string {
         let missingParam = null;
         let currentTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+        // Bug 2480930: Check specific traceability flag instead of generic isPartNumLotControlled()
         if (this.isSourceInspRecord()
-        && (this.domain.currentSelectedRI.isLotControlled == 'T' || this.isPartNumLotControlled())
+        && (this.domain.currentSelectedRI.isLotControlled == 'T' || this.itemMasterData?.traceByLotCode == 'T')
         && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0 ||
         currentTransactList.some(row => !row.lotCode))) {
             missingParam = "Lot Code";
@@ -1365,8 +1366,9 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     shouldWarnSiForDateCode(): string {
         let missingParam = null;
         let currentTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+        // Bug 2480930: Check specific traceability flag instead of generic isPartNumLotControlled()
         if (this.isSourceInspRecord()
-        && (this.domain.currentSelectedRI.isLotControlled == 'T' || this.isPartNumLotControlled())
+        && (this.domain.currentSelectedRI.isLotControlled == 'T' || this.itemMasterData?.traceByDateCode == 'T')
         && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0
         || currentTransactList.some(row => !row.dateCode))) {
             missingParam = "Date Code";
@@ -1377,8 +1379,9 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     shouldWarnSiForHeatCode(): string {
         let missingParam = null;
         let currentTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+        // Bug 2480930: Check specific traceability flag instead of generic isPartNumLotControlled()
         if (this.isSourceInspRecord()
-        && (this.domain.currentSelectedRI.isLotControlled == 'T' || this.isPartNumLotControlled())
+        && (this.domain.currentSelectedRI.isLotControlled == 'T' || this.itemMasterData?.traceByHeatCode == 'T')
         && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0 ||
         currentTransactList.some(row => !row.heatCode)
         )) {

@@ -4,6 +4,8 @@ import { WorkInstructionCommonController } from '../workInstructionCommon.contro
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { WorkInstructionDomain } from "../workInstruction.domain";
 import { WorkInstructionQueryService } from "./workInstructionQuery.service";
+import { workInstructionService } from "../workInstruction.service";
+import { NotificationService } from "../../../common/notification/notification.service";
 import { dateToFrmtDate } from "src/sm_client/app/utils/dateUtils";
 import { isNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
@@ -181,8 +183,9 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
         this.infoDrillDown.componentSetter(element);
     }
 
-    constructor ( public workInstructionService: WorkInstructionQueryService, public workInstructionDomain: WorkInstructionDomain, tipSharedService: TipSharedService, protected router: Router ) {
-        super('workinstructionquery', workInstructionDomain, tipSharedService, router);
+    constructor ( public workInstructionQueryService: WorkInstructionQueryService, public workInstructionSvc: workInstructionService, public workInstructionDomain: WorkInstructionDomain, tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router ) {
+        super('workinstructionquery', workInstructionDomain, tipSharedService, workInstructionSvc, notificationService, router);
+
 
     }
 
@@ -274,6 +277,8 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     }
 
     queryRouting() {
+        this.clearLockedWorkOrdersCache();
+
         if (this.domain.queryData.workCenter) {
             this.angularDataService.addMRUEntry('workCenterMRU', this.domain.queryData.workCenter);
         }
@@ -431,6 +436,8 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     }
 
     queryApply() {
+        this.clearLockedWorkOrdersCache();
+
         this.domain.workInstructions = {
             header: {},
             selectedWo:{},

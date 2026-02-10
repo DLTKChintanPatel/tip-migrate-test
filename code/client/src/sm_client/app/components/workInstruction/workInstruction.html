@@ -85,16 +85,22 @@
                         <div class="row" style="margin-top: 5px;">
                             <div class="col-sm-12">
                                 <div class="pull-right">
-                                    <button id='workInstructionListButton1' class="btn" attr.title="{{lang().BEGINNING}}" [disabled]="!allowPrev()" (click)="firstRecord()">
+                                    <button id='lockRecordBtn' class="btn btn-primary" *ngIf="domain.wiLockState.lockedByOther || hasWorkOrderLock()" [attr.title]="domain.wiLockState.recordLockStatusMessage">
+                                        <i class="fa fa-lock fa-lg"></i>
+                                    </button>
+                                    <button id='unlockRecordBtn' class="btn" [hidden]="domain.wiLockState.lockedByOther || hasWorkOrderLock()" title="{{vari[0].RECORD_IS_NOT_LOCKED || 'Record is not Locked'}}">
+                                        <i class="fa fa-unlock fa-lg"></i>
+                                    </button>
+                                    <button id='workInstructionListButton1' class="btn" attr.title="{{lang().BEGINNING}}" [disabled]="!allowPrev() || hasWorkOrderLock()" (click)="firstRecord()">
                                         <i class="glyphicon glyphicon-step-backward noMargin"></i>
                                     </button>
-                                    <button id='workInstructionListButton2' class="btn" attr.title="{{lang().BACK}}" [disabled]="!allowPrev()" (click)="prevRecord()">
+                                    <button id='workInstructionListButton2' class="btn" attr.title="{{lang().BACK}}" [disabled]="!allowPrev() || hasWorkOrderLock()" (click)="prevRecord()">
                                         <i class="glyphicon glyphicon-backward noMargin"></i>
                                     </button>
-                                    <button id='workInstructionListButton3' class="btn" attr.title="{{lang().FORWARD}}" [disabled]="!allowNext()" (click)="nextRecord()">
+                                    <button id='workInstructionListButton3' class="btn" attr.title="{{lang().FORWARD}}" [disabled]="!allowNext() || hasWorkOrderLock()" (click)="nextRecord()">
                                         <i class="glyphicon glyphicon-forward noMargin"></i>
                                     </button>
-                                    <button id='workInstructionListButton4' class="btn" attr.title="{{lang().END}}" [disabled]="!allowNext()" (click)="lastRecord()">
+                                    <button id='workInstructionListButton4' class="btn" attr.title="{{lang().END}}" [disabled]="!allowNext() || hasWorkOrderLock()" (click)="lastRecord()">
                                         <i class="glyphicon glyphicon-step-forward noMargin"></i>
                                     </button>
                                 </div>
@@ -103,28 +109,28 @@
                         <div class="row" style="margin-top: 14px;">
                             <div class="col-sm-12">
                                 <div class="pull-right">
-                                    <button id='workInstructionButton5' class="btn btn-primary" type="button" [disabled]="!massUpdateAllowed()" title="{{lang().MASS_UPDATE}}" (click)="massUpdate()">
-                                        {{lang().MASS_UPDATE}}
+                                    <button id='workInstructionButton5' class="btn btn-primary" type="button" [disabled]="!massUpdateAllowed() || domain.wiLockState.lockedByOther" title="{{lang().MASS_UPDATE}}" (click)="massUpdate()">
+                                        {{vari[0].MASS_UPDATE}}
                                     </button>
-                                    <button id='workInstructionButton6' class="btn btn-primary" [disabled]="changeEventDisabled()" 
+                                    <button id='workInstructionButton6' class="btn btn-primary" [disabled]="changeEventDisabled()  || domain.wiLockState.lockedByOther"
                                         *ngIf="domain.workInstructions.queryType != 'routing' && domain.workInstructions.selectedWo" (click)="changeEvent()">
                                         {{lang().CHANGE_EVENT}}
                                     </button>
-                                    <button id='workInstructionButton7' class="btn btn-md btn-primary ng-binding" [disabled]="cancelChangeEventDisabled()"
+                                    <button id='workInstructionButton7' class="btn btn-md btn-primary ng-binding" [disabled]="cancelChangeEventDisabled()  || domain.wiLockState.lockedByOther"
                                         *ngIf="domain.workInstructions.queryType != 'routing' && domain.workInstructions.selectedWo" (mousedown)="cancelChangeEvent()"
                                         attr.title="{{lang().CANCEL_CHANGE_EVENT}}">
                                         {{lang().CANCEL_CHANGE_EVENT}}
                                     </button>
-                                    <button id='workInstructionButton8' class="btn btn-primary" [disabled]="changeReportEnabled()" (click)="changeReport()"
+                                    <button id='workInstructionButton8' class="btn btn-primary" [disabled]="changeReportEnabled() || domain.wiLockState.lockedByOther" (click)="changeReport()"
                                         *ngIf="domain.workInstructions.queryType != 'routing' && domain.workInstructions.selectedWo">
                                         {{lang().CHANGE_REPORT}}
                                     </button>
-                                    <button id='workInstructionSaveButton' class="btn btn-primary" [disabled]="isCommentsSaveCancelButtonDisabled()" 
+                                    <button id='workInstructionSaveButton' class="btn btn-primary" [disabled]="isCommentsSaveCancelButtonDisabled()  || domain.wiLockState.lockedByOther"
                                         *ngIf="domain.workInstructions.queryType != 'routing'"
                                         (click)="saveChangeComments()" type="button" title="{{lang().SAVE}}">
                                         {{lang().SAVE}}
                                     </button>
-                                    <button id='workInstructionCancelButton' class="btn btn-primary" [disabled]="isCommentsSaveCancelButtonDisabled()" 
+                                    <button id='workInstructionCancelButton' class="btn btn-primary" [disabled]="isCommentsSaveCancelButtonDisabled()  || domain.wiLockState.lockedByOther"
                                         *ngIf="domain.workInstructions.queryType != 'routing'"
                                         (click)="cancelChangeComments()" type="button" title="{{lang().CANCEL}}">
                                         {{lang().CANCEL}}
@@ -162,7 +168,7 @@
                     <div class="col-sm-6 has-feedback">
                         <label>{{lang().PLANNING_APPROVAL_TYPE}}</label>
                         <span>
-                            <select [(ngModel)]="domain.planningApprovalType" (change)="planApprovalTypeChanged()" (blur)="planApprovalTypeSave()"  [disabled]="planApprovalTypeDisabled()" class="form-control input" id="approvalTypeList">
+                            <select [(ngModel)]="domain.planningApprovalType" (change)="planApprovalTypeChanged()" (blur)="planApprovalTypeSave()"  [disabled]="planApprovalTypeDisabled() || domain.wiLockState.lockedByOther" class="form-control input" id="approvalTypeList">
                                 <option *ngFor="let approvalType of planApprovalTypes">{{approvalType}}</option>
                             </select>
                         </span>
@@ -178,14 +184,16 @@
             <div class="col-sm-6">
                 <div [hidden]="domain.workInstructions.queryType != 'workOrder'">
                     <label>{{lang().CHANGE_COMMENTS}}</label>
-                    <label (click)="openZoomMemoFormChangeComments()" 
-                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" 
+                    <label (click)="openZoomMemoFormChangeComments()"
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px"
                         class="form-control-feedback glyphicon glyphicon-fullscreen"
+                        [style.pointer-events]="domain.wiLockState.lockedByOther ? 'none' : 'auto'"
+                        [style.opacity]="domain.wiLockState.lockedByOther ? '0.5' : '1'"
                     ></label>
                     <dx-html-editor id='woChangeCommentsContainerId' #changeCommentsContainer
                         [ngStyle]="{'resize': isChangeCommentsDisabled() ? '' : 'vertical'}"
                         [(value)]="domain.workInstructions.header.changeCommentsText"
-                        [readOnly]="isChangeCommentsDisabled()">
+                        [readOnly]="isChangeCommentsDisabled() || domain.wiLockState.lockedByOther">
                     </dx-html-editor>
                     <tip-attachment-bar #changeCommentsAttachment
                         [lang]="lang()"
@@ -202,20 +210,20 @@
         <div class="col-sm-12">
             <ul class="nav nav-tabs" role="tablist">
                 <li id="workInstructionQuery" role="presentation" routerLinkActive="active" style="max-width:18em">
-                    <a id="sfe_workinstruction_query" attr.title="{{lang().QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/workinstruction/workinstructionquery']"
+                    <a id="sfe_workinstruction_query" attr.title="{{lang().QUERY}}" class="inner_tab wrap-lablel" (click)="handleTabNavigation($event, '/app/workinstruction/workinstructionquery')"
                         aria-controls="tab_disposition" role="tab">
                         {{lang().QUERY}}
                     </a>
                 </li>
                 <li id="workInstructionList" role="presentation" routerLinkActive="active" style="max-width:18em">
-                    <a id="sfe_workinstruction_list" attr.title="{{lang().LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/app/workinstruction/workinstructionlist']"
+                    <a id="sfe_workinstruction_list" attr.title="{{lang().LIST}}" class="inner_tab wrap-lablel" (click)="handleTabNavigation($event, '/app/workinstruction/workinstructionlist')"
                         aria-controls="tab_disposition" role="tab">
                         {{lang().LIST}}
                     </a>
                 </li>
                 <li id="workInstructionOperationStepRelation" role="presentation" routerLinkActive="active" style="max-width:18em" [hidden]="domain.workInstructions.queryType != 'routing'">
                     <span [routerLink]="['/app/workinstruction/workinstructionsteprelation']" style="display: none"></span>
-                    <a id="sfe_workinstruction_operationsteprelation" attr.title="{{lang().OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificinstructions/workinstructionstepspecificinstructionslist']"
+                    <a id="sfe_workinstruction_operationsteprelation" attr.title="{{lang().OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel" (click)="handleTabNavigation($event, '/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificinstructions/workinstructionstepspecificinstructionslist')"
                         aria-controls="tab_disposition"
                         role="tab">
                         {{lang().WORK_INSTRUCTIONS}}
@@ -223,14 +231,14 @@
                 </li>
                 <li id="workOrderOperationStepRelation" role="presentation" routerLinkActive="active" style="max-width:18em" [hidden]="domain.workInstructions.queryType != 'workOrder'">
                     <span [routerLink]="['/app/workinstruction/workordersteprelation']" style="display: none"></span>
-                    <a id="sfe_workorder_operationsteprelation" attr.title="'Work Order Operation Step Relation'" class="inner_tab wrap-lablel" [routerLink]="['/app/workinstruction/workordersteprelation/workorderstepspecificinstructions/workorderstepspecificinstructionslist']"
+                    <a id="sfe_workorder_operationsteprelation" attr.title="'Work Order Operation Step Relation'" class="inner_tab wrap-lablel" (click)="handleTabNavigation($event, '/app/workinstruction/workordersteprelation/workorderstepspecificinstructions/workorderstepspecificinstructionslist')"
                         aria-controls="tab_disposition"
                         role="tab">
                         {{lang().WORK_INSTRUCTIONS}}
-                    </a> 
+                    </a>
                 </li>
                 <li id="workOrderApproval" role="presentation" routerLinkActive="active" style="max-width:18em" [hidden]="domain.workInstructions.disallowApprove">
-                    <a id="sfe_workinstruction_workorderapproval" attr.title="{{lang().WORK_ORDER_APPROVAL}}" class="inner_tab wrap-lablel" [routerLink]="['/app/workinstruction/workorderapproval']"
+                    <a id="sfe_workinstruction_workorderapproval" attr.title="{{lang().WORK_ORDER_APPROVAL}}" class="inner_tab wrap-lablel" (click)="handleTabNavigation($event, '/app/workinstruction/workorderapproval')"
                        aria-controls="tab_disposition"
                        role="tab">
                         {{lang().WORK_ORDER_APPROVAL}}

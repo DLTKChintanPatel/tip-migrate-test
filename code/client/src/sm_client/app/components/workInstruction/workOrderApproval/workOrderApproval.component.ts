@@ -6,6 +6,8 @@ import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import { WorkInstructionDomain } from "../workInstruction.domain";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { workInstructionService } from "../workInstruction.service";
+import { NotificationService } from "../../../common/notification/notification.service";
 import { showModal } from '../../../utils/htmlComponentUtils';
 import { map } from 'rxjs/operators';
 import { GenericApprovalComponent } from 'src/sm_client/app/components/common/genericApproval/genericApproval.component';
@@ -24,9 +26,11 @@ export class WorkOrderApprovalComponent extends WorkInstructionCommonController 
 
     gridIsViewOnly: boolean;
     thisContext: any;
-    
-    constructor(public domain: WorkInstructionDomain, tipSharedService: TipSharedService, protected router: Router) {
-        super('workOrderApproval', domain, tipSharedService, router);
+    constructor(public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router) {
+        super('workOrderApproval', domain, tipSharedService, workInstructionService, notificationService, router);
+        if (!this.vari) {
+            this.initLanguage();
+        }
 
         this.gridIsViewOnly = true;
 
