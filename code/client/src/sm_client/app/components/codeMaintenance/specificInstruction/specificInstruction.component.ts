@@ -224,6 +224,7 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     }
 
     refreshSpecificInstructionsList() {
+      this.domain.lastCheckedLockSn = null;
       this.domain.dispatchEvent("MANUFACTURING_PLAN_RECORD_CHANGED");
     }
 

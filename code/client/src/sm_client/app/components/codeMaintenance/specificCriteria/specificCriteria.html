@@ -20,10 +20,10 @@
                     </div>
                 </div>
                 <div class="col-md-8 col-sm-8">
-                    <button id='specificCriteriaButton1' class="btn btn-md btn-default" [disabled]="domain.viewOnly || !domain.currentGridResults || !(domain.currentGridResults.length > 0) || domain.disableCopyHeader" (click)="copyHeader()">{{lang().COPY_HEADER}}</button>
-                    <button id='specificCriteriaButton2' class="btn btn-md btn-default" [disabled]="domain.viewOnly" (click)="openCopyWizard()">{{lang().COPY_WIZARD}}</button>
-                    <button id='specificCriteriaButton3' class="btn btn-md btn-default" *ngIf="domain.ipSetup?.enableIpCriteriaImport === 'T' && domain.ipPwadmin?.allowIpCriteriaImport === 'T'" 
-                        [disabled]="domain.viewOnly" (click)="importIpCriteria()">{{lang().IMPORT_CRITERIA}}</button>
+                    <button id='specificCriteriaButton1' class="btn btn-md btn-default" [disabled]="getWorkInstructionLockedByOther() || domain.viewOnly || !domain.currentGridResults || !(domain.currentGridResults.length > 0) || domain.disableCopyHeader" (click)="copyHeader()">{{lang().COPY_HEADER}}</button>
+                    <button id='specificCriteriaButton2' class="btn btn-md btn-default" [disabled]="getWorkInstructionLockedByOther() || domain.viewOnly" (click)="openCopyWizard()">{{lang().COPY_WIZARD}}</button>
+                    <button id='specificCriteriaButton3' class="btn btn-md btn-default" *ngIf="domain.ipSetup?.enableIpCriteriaImport === 'T' && domain.ipPwadmin?.allowIpCriteriaImport === 'T'"
+                        [disabled]="getWorkInstructionLockedByOther() || domain.viewOnly" (click)="importIpCriteria()">{{lang().IMPORT_CRITERIA}}</button>
                 </div>
             </div>
         </div>
@@ -96,12 +96,13 @@
         </div>
     </div>
     
-    <tip-code-maintenance-header-button-row headerButtonRow 
+    <tip-code-maintenance-header-button-row headerButtonRow
 		[lang]="lang()" [domain]="domain"
-        (onDelete)="deleteSelectedRecord()" 
+        (onDelete)="deleteSelectedRecord()"
 		[showReactivateButton]="true"
 		[statusFieldName]="'rStatus'"
-		(onReactivate)="reactivateSelectedRecord()">
+		(onReactivate)="reactivateSelectedRecord()"
+		[externalLockedByOther]="getWorkInstructionLockedByOther()">
     </tip-code-maintenance-header-button-row>
 
     <tip-code-maintenance-tabs tabs [lang]="lang()" [tabInfoList]="domain.getTabInfoList()">

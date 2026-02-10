@@ -59,28 +59,34 @@ export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeM
 
     // TODO: replace with computed signal after all code maintenance components are migrated to signals
     isNewDisable() {
-        return this.domain.isRecordEdited() || this.disableNewButton() || this.domain.isViewOnly() || this.isDisabledForSampling();
+        return this.domain.isRecordEdited() || this.hasUnsavedChangesInParent() || this.disableNewButton() || this.domain.isViewOnly() || this.isDisabledForSampling();
     }
 
     // TODO: replace with computed signal after all code maintenance components are migrated to signals
     isDeleteDisable() {
-        return this.domain.isRecordEdited() || this.disableDeleteButton() || this.domain.isViewOnly() || isObjectNullOrEmpty(this.domain.getCurrentSelectedRecord())
+        return this.domain.isRecordEdited() || this.hasUnsavedChangesInParent() || this.disableDeleteButton() || this.domain.isViewOnly() || isObjectNullOrEmpty(this.domain.getCurrentSelectedRecord())
             || this.checkBusinessUnit() || this.isDisabledForSampling();
     }
 
     // TODO: replace with computed signal after all code maintenance components are migrated to signals
     isSaveDisable() {
-        return !this.domain.isRecordEdited() || this.domain.isViewOnly() || this.disalbeSaveCancelButton();
+        return !this.domain.isRecordEdited() || this.hasUnsavedChangesInParent() || this.domain.isViewOnly() || this.disalbeSaveCancelButton();
     }
 
     // TODO: replace with computed signal after all code maintenance components are migrated to signals
     isCancelDisable() {
-        return !this.domain.isRecordEdited() || this.disalbeSaveCancelButton();
+        return !this.domain.isRecordEdited() || this.hasUnsavedChangesInParent() || this.disalbeSaveCancelButton();
     }
 
     // TODO: replace with computed signal after all code maintenance components are migrated to signals
     isReactiveDisable() {
         return this.domain.isViewOnly() || this.checkBusinessUnit();
+    }
+
+    hasUnsavedChangesInParent(): boolean {
+        // For Module 4, only check if record is locked by another user
+        // Same user should be able to use buttons even with unsaved changes
+        return this.externalLockedByOther === true;
     }
 
 	prevRecord() {
