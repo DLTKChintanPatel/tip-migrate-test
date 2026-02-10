@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable, signal } from "@angular/core";
 import { EventQueueService } from "src/sm_client/app/appEvent/event.queue.service";
 import { AcIdAssociation } from "src/sm_client/app/common/dataservice/domain/acIdAssociation.model";
 import { AcPwadmin } from "src/sm_client/app/common/dataservice/domain/acPwadmin.model";
@@ -36,30 +36,37 @@ type HeaderDataType = {
 })
 export class LoginIdDomain extends PaginatedGridDomain<LoginIdDTO, loginIdEvent> implements DomainInterface {
 
+   // Converted to signals for reactive UI updates
+    loginIdGridData = signal<LoginIdDTO[]>([]);
+    currentSelectedLoginIdRecord = signal<LoginIdDTO>({});
+    currentSelectedLoginIdDetail = signal<AcIdsDTOMod>({});
+    currentBusinessUnitDetail = signal<CurrentBusinessUnitDTOMod>({});
+    securityGroupGridData = signal<LoginIdSecurityGroupDTO[]>([]);
+    loginIdCountryCodeGridData = signal<GCountryCode[]>([]);
+    loginIdAssociationGridData = signal<AcIdAssociation[]>([]);
+    loginIdSupplierAccessGridData = signal<LoginIdSupplierAccessDTO[]>([]);
+    isEditMode = signal<boolean>(false);
+    isCreatingNew = signal<boolean>(false);
+    dataChanged = signal<boolean>(false);
+    isScreenReadOnly = signal<boolean>(false);
+
+
     acPwAdmin: AcPwadmin;
     savedQuery: LoginIdQueryRequestDTO;
     gridRefreshClicked: boolean;
-    loginIdGridData: LoginIdDTO[];
     currentLoginIdGridResults: LoginIdDTO[];
-    loginIdCountryCodeGridData: GCountryCode[];
-    currentSelectedLoginIdRecord: LoginIdDTO;
-    currentSelectedLoginIdDetail: AcIdsDTOMod;
     preserveCurrentSelectedLoginIdDetail: AcIdsDTOMod;
     preserveLoginIdCountryCodeGridData: any;
-    currentBusinessUnitDetail: CurrentBusinessUnitDTOMod; 
     preserveCurrentBusinessUnitDetail: CurrentBusinessUnitDTO;
-    addedCountryCodeList: GCountryCode[];  
+    addedCountryCodeList: GCountryCode[];
     deletedCountryCodeList: GCountryCode[];
     digitalSignatureAttachmentSettings: TipAttachmentSettings;
-    isEditMode: boolean;
     currentBusinessUnitDataModified: boolean;
     loginIdDataModified: boolean;
     countryCodeDataModified: boolean;
-    isCreatingNew: boolean;
     showingInactiveRecords: boolean;
     currentRecordIndex: number;
     loginIdQuery: loginIdQueryType;
-    loginIdAssociationGridData: AcIdAssociation[];
     preserveLoginIdAssociationGridData: AcIdAssociation[];
     addedAssociationList: AcIdAssociation[];
     deletedAssociationList: AcIdAssociation[];
@@ -69,16 +76,13 @@ export class LoginIdDomain extends PaginatedGridDomain<LoginIdDTO, loginIdEvent>
     allAttachmentSettings: TipAttachmentSettings[];
     addOrDeleteProgramCodeAccessList: GProgramCode[];
     currentSelectedProgramCodeAccessRecordIndex: number;
-    isScreenReadOnly: boolean;
     cantAddNewLoginId: boolean;
     disablePersonnelId: boolean;
-    securityGroupGridData: LoginIdSecurityGroupDTO[];
     currentLoginIdRStatus: string;
     firstLoad: boolean;
     digitalSignatureImageSrc: any;
-    defaultSupplier: any; 
+    defaultSupplier: any;
     currentSelectedSupplierAccessRecord: LoginIdSupplierAccessDTO;
-    loginIdSupplierAccessGridData: LoginIdSupplierAccessDTO[];
     newSupplierAccessList: LoginIdSupplierAccessDTO[];
     deletedSupplierAccessList: LoginIdSupplierAccessDTO[];
     defaultProject: any;
@@ -88,7 +92,6 @@ export class LoginIdDomain extends PaginatedGridDomain<LoginIdDTO, loginIdEvent>
     currentSelectedProgramCodeAccessRecord: ProgramCodeAccessLoginIdDTO;
     userData: any;
     dataGrid: GridComponent;
-    dataChanged: boolean;
     headerData: HeaderDataType;
     recordCreationInProcess: boolean;
     
@@ -118,25 +121,34 @@ export class LoginIdDomain extends PaginatedGridDomain<LoginIdDTO, loginIdEvent>
     shouldClear(userData: any): boolean {
         return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
     }
-    
+
     clear () {
         this.acPwAdmin = null;
         this.savedQuery = null;
         this.gridRefreshClicked = false;
         this.clearNonSetupAttributes();
         this.initGridStateInfo();
-        this.dataChanged = false;
+        this.dataChanged.set(false);
     }
 
     clearNonSetupAttributes() {
-        this.loginIdGridData = [];
+        // Signal properties
+        this.loginIdGridData.set([]);
+        this.currentSelectedLoginIdRecord.set({});
+        this.currentSelectedLoginIdDetail.set({});
+        this.currentBusinessUnitDetail.set({});
+        this.securityGroupGridData.set([]);
+        this.loginIdCountryCodeGridData.set([]);
+        this.loginIdAssociationGridData.set([]);
+        this.loginIdSupplierAccessGridData.set([]);
+        this.isEditMode.set(false);
+        this.isCreatingNew.set(false);
+        this.isScreenReadOnly.set(false);
+
+        // Regular properties
         this.currentLoginIdGridResults = [];
-        this.loginIdCountryCodeGridData = [];
-        this.currentSelectedLoginIdRecord = {};
-        this.currentSelectedLoginIdDetail = {};
         this.preserveCurrentSelectedLoginIdDetail = {};
         this.preserveLoginIdCountryCodeGridData = {};
-        this.currentBusinessUnitDetail = {};
         this.preserveCurrentBusinessUnitDetail = {};
         this.addedCountryCodeList = [];
         this.deletedCountryCodeList = [];
@@ -144,17 +156,14 @@ export class LoginIdDomain extends PaginatedGridDomain<LoginIdDTO, loginIdEvent>
             businessUnit: "",
             moduleType: ""
         };
-        this.isEditMode = false;
         this.currentBusinessUnitDataModified = false;
         this.loginIdDataModified = false;
         this.countryCodeDataModified = false;
-        this.isCreatingNew = false;
         this.showingInactiveRecords = false;
         this.currentRecordIndex = 0;
         this.loginIdQuery = {
             "activeRecords": true
         };
-        this.loginIdAssociationGridData = [];
         this.preserveLoginIdAssociationGridData = [];
         this.addedAssociationList = [];
         this.deletedAssociationList = [];
@@ -167,10 +176,10 @@ export class LoginIdDomain extends PaginatedGridDomain<LoginIdDTO, loginIdEvent>
     }
 
     validateAssociationRowData() {
-        if (this.addedAssociationList.length < 1 || this.loginIdAssociationGridData.length < 1) {
+        if (this.addedAssociationList.length < 1 || this.loginIdAssociationGridData().length < 1) {
             return null;
         }
-        var lastRow = this.loginIdAssociationGridData[this.loginIdAssociationGridData.length - 1];
+        var lastRow = this.loginIdAssociationGridData()[this.loginIdAssociationGridData().length - 1];
         if (!lastRow.association) {
             return "ENTER_ASSOCIATION";
         } else if (!lastRow.associationType) {
@@ -180,10 +189,10 @@ export class LoginIdDomain extends PaginatedGridDomain<LoginIdDTO, loginIdEvent>
         }
     }
     getCurrentSelectedRecord(): LoginIdDTO {
-         return this.currentSelectedLoginIdRecord;
+         return this.currentSelectedLoginIdRecord();
      }
     setCurrentSelectedRecord(currentSelectedRecord: LoginIdDTO) {
-        this.currentSelectedLoginIdRecord = currentSelectedRecord;
+        this.currentSelectedLoginIdRecord.set(currentSelectedRecord);
         this.gridStateInfo.selectedHeaderRowIndex = this.currentRecordIndex;
     }
 

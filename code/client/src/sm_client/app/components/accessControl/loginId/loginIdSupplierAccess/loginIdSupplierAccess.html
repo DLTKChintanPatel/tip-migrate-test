@@ -2,8 +2,8 @@
 <div id="reporting" class=" white-bk" style="padding:20px">
     <div class="row equal-margin">
         <div class="col-sm-12 col-md-12 text-center">
-                <button id='loginIdSupplierAccessButton1' class="btn" title="New" [disabled]="!domain.currentSelectedLoginIdRecord.loginid || domain.isScreenReadOnly" (click)="addSupplierAccess()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button id='loginIdSupplierAccessButton2' class="btn" title="Delete" [disabled]="!domain.currentSelectedLoginIdRecord.loginid || domain.isScreenReadOnly" (click)="deleteSupplierAccess()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='loginIdSupplierAccessButton1' class="btn" title="New" [disabled]="!domain.currentSelectedLoginIdRecord().loginid || domain.isScreenReadOnly()" (click)="addSupplierAccess()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='loginIdSupplierAccessButton2' class="btn" title="Delete" [disabled]="!domain.currentSelectedLoginIdRecord().loginid || domain.isScreenReadOnly()" (click)="deleteSupplierAccess()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button id='loginIdSupplierAccessButton3' class="btn btn-md  btn-primary" (click)="openAuditTrailModal()" attr.title="{{lang().AUDIT_TRAIL}}" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ lang().AUDIT_TRAIL }}</button>
                 <button id='loginIdSupplierAccessButton4' class="btn btn-md  btn-primary" (click)="openAllBusinessUnitsModal()" attr.title="{{lang().ALL_BUSINESS_UNITS}}">{{ lang().ALL_BUSINESS_UNITS }}</button>
         </div>
@@ -13,8 +13,8 @@
           
             <tip-grid
             [gridContainer]="loginIdSupplierAccessGridContainer"
-            [gridConfig]="loginIdSupplierAccessGridConfig"
-            [results]="loginIdSupplierAccessGridData"
+            [gridConfig]="loginIdSupplierAccessGridConfig()"
+            [results]="loginIdSupplierAccessGridData()"
             [stateGenericName]="loginIdSupplierAccessGenericName"
             [lang]="lang()"
             [gridHelper]="loginIdSupplierAccessGridHelper"
@@ -36,8 +36,8 @@
              
                 <tip-grid
                 [gridContainer]="supplierHistoryGridContainer"
-                [gridConfig]="supplierHistoryGridConfig"
-                [results]="supplierHistoryData"
+                [gridConfig]="supplierHistoryGridConfig()"
+                [results]="supplierHistoryData()"
                 [stateGenericName]="supplierHistoryGenericName"
                 [lang]="lang()"
                 [gridHelper]="supplierHistoryGridHelper"
@@ -61,8 +61,8 @@
             <div class="modal-body">
                 <tip-grid
                 [gridContainer]="allBusinessUnitsGridContainer"
-                [gridConfig]="allBusinessUnitsGridConfig"
-                [results]="allBusinessUnitsData"
+                [gridConfig]="allBusinessUnitsGridConfig()"
+                [results]="allBusinessUnitsData()"
                 [stateGenericName]="allBusinessUnitsGenericName"
                 [lang]="lang()"
                 [gridHelper]="allBusinessUnitsGridHelper"
@@ -78,4 +78,6 @@
 
 <!-- Supplier Find Form -->
 
-<tip-supplier-find-form [lang]="lang()" *ngIf="supplierFindForm.componentLoaded"  (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+@if (supplierFindForm.componentLoaded) {
+  <tip-supplier-find-form [lang]="lang()" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+}
