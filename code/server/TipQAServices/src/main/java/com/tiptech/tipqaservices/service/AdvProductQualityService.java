@@ -1657,13 +1657,8 @@ public class AdvProductQualityService extends BaseDAO {
                                                    ApqRecord apqRecord, ApqTypeHist apqType, boolean isAssignToChanged) throws Exception {
 
         updateTaskPlanFields(taskPlan, loginId, currentDate);
-        // Send email on assignedTo - DISABLED to prevent duplicate emails
-        // Email sending is now handled by the bulk email API (TaskPlanService.sendTaskPlanAssigneeEmailForApq)
-        // Called from client after save completes via /sendTaskPlanAssignEmails endpoint
-//         if (!isNull(apqRecord) && "T".equals(apqType.getSendTaskEmailAssigned()) && !isNullorEmpty(taskPlan.getAssignTo()) && isAssignToChanged) {
-//             notificationTemplateService.writeEmailRecordForApq(apqRecord, apqType.getNotifiTempltTaskCompleted(),
-//                     "", taskPlan.getAssignTo(), "",  false, true, taskPlan, false);
-//         }
+        // Bug 2288695: Email sending moved to bulk email API (TaskPlanService.sendTaskPlanAssigneeEmailForApq)
+        // Client calls /sendTaskPlanAssignEmails after save to send grouped emails per assignee
         return taskPlan;
     }
 

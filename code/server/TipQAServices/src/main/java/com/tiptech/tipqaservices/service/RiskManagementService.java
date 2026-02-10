@@ -1501,12 +1501,8 @@ public class RiskManagementService extends BaseDAO {
                     Correct caRecord = correctiveActionDAO.getCaRecordByCaNumber(taskPlanToSave.getBusinessUnit(), taskPlanToSave.getCaNumber());
                     dto.setCaStatus(caRecord.getCaStatus());
                 }
-                // Send email on assignedTo - DISABLED to prevent duplicate emails
-                // Email sending is now handled by the bulk email API (TaskPlanService.sendTaskPlanAssigneeEmailForRsk)
-                // Called from client after save completes via /sendTaskPlanAssignEmails endpoint
-//                if ("T".equals(rskType.getSendTaskEmailAssigned()) && isAssignToUpdated) {
-//                     notificationTemplateService.writeEmailRecordForRsk(rskRecord, rskType.getNotifiTempltTaskCompleted(), "", taskPlanToSave.getAssignTo(), "",  false, true, dto, false); //TODO: Add notification template support
-//                }
+                // Bug 2288695: Email sending moved to bulk email API (TaskPlanService.sendTaskPlanAssigneeEmailForRsk)
+                // Client calls /sendTaskPlanAssignEmails after save to send grouped emails per assignee
             }
 
             priorTaskCompleted = taskComplete;
