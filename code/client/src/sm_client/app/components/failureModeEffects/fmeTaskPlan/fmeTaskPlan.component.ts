@@ -2629,6 +2629,8 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 this.resequence();
                 this.assignSpanGroupIds();
                 this.originalFmeTaskPlanGridData = lodash.cloneDeep(this.fmeTaskPlanGridData);
+                // Bug 2288695: Update snapshot after grid refresh to ensure accurate change detection
+                this.fmeTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.fmeTaskPlanGridData);
 
 
                 // Restore selection after data update

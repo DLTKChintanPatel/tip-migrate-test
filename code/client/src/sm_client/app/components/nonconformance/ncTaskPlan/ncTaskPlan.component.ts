@@ -1079,6 +1079,8 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                         this.resetRevisionFlag();
                         this.updateDmWhereUsedList();
                         this.taskPlanGridDataCopy = lodash.cloneDeep(this.ncTaskPlanGridData);
+                        // Bug 2288695: Update snapshot after grid refresh to prevent duplicate emails in cleanup()
+                        this.ncTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.ncTaskPlanGridData);
                         this.updateViews();
                         this.fillMemoText();
                         this.isRowUpdated = false;
