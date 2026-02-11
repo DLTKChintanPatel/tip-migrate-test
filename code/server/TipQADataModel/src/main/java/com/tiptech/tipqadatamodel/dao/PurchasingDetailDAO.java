@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.dto.PurchasingDetailClauseListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PurchasingDetailRequestDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.INSP_PLAN_CRIT_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -903,11 +904,14 @@ public class PurchasingDetailDAO extends BaseDAO {
         return getInspectionPlanForSpecificCriteria(session,businessUnits, ignorePartRev, substPartRev, request, customer);
     }
     
-    public List<InspectionPlanDTO> getInspectionPlanForSpecificCriteria(Session session, List<String> businessUnits,  
+    public List<InspectionPlanDTO> getInspectionPlanForSpecificCriteria(Session session, List<String> businessUnits,
             String ignorePartRev, String substPartRev, InspectionPlanRequestDTO request, String customer) {
 
         List<InspectionPlanDTO> response = new ArrayList<>();
-            
+
+        // Detect database type for database-specific SQL handling
+        boolean isOracle = ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE);
+
             StringBuilder sql = new StringBuilder(512);
             //CRIT_TYPE = 'S' - Specific
             sql.append("SELECT RIC.CRIT_CODE, RIC.CRIT_DESC, 'S' as CRIT_TYPE, ");
@@ -955,18 +959,34 @@ public class PurchasingDetailDAO extends BaseDAO {
                 sql.append(" AND (RIC.PART_NUMBER IS NULL) \n");
             }
             if (isNull(request.getPartRev()) || request.getPartRev().trim().isEmpty()) {
-                sql.append(" AND (((RIC.PART_REVISION IS NULL OR RIC.PART_REVISION = ''");
+                // Oracle treats empty strings as NULL, so only check IS NULL for Oracle
+                if (isOracle) {
+                    sql.append(" AND (((RIC.PART_REVISION IS NULL");
+                } else {
+                    sql.append(" AND (((RIC.PART_REVISION IS NULL OR RIC.PART_REVISION = ''");
+                }
             } else {
                 sql.append(" AND (((RIC.PART_REVISION = :partRevision");
                 if ("T".equals(ignorePartRev)) {
-                    sql.append(" OR RIC.PART_REVISION IS NULL OR RIC.PART_REVISION = ''");
+                    // Oracle treats empty strings as NULL, so only check IS NULL for Oracle
+                    if (isOracle) {
+                        sql.append(" OR RIC.PART_REVISION IS NULL");
+                    } else {
+                        sql.append(" OR RIC.PART_REVISION IS NULL OR RIC.PART_REVISION = ''");
+                    }
                 }
             }
             if (!isNullorEmpty(substPartRev)) {
                 sql.append(" OR RIC.PART_REVISION = :substPartRev");
             }
-            sql.append(") AND (RIC.PART_NUMBER IS NOT NULL AND RIC.PART_NUMBER <> '')) ");
-            sql.append("OR (RIC.PART_NUMBER IS NULL OR RIC.PART_NUMBER = '')) \n");
+            // Oracle treats empty strings as NULL, comparisons with '' don't work
+            if (isOracle) {
+                sql.append(") AND RIC.PART_NUMBER IS NOT NULL) ");
+                sql.append("OR RIC.PART_NUMBER IS NULL) \n");
+            } else {
+                sql.append(") AND (RIC.PART_NUMBER IS NOT NULL AND RIC.PART_NUMBER <> '')) ");
+                sql.append("OR (RIC.PART_NUMBER IS NULL OR RIC.PART_NUMBER = '')) \n");
+            }
             
             if (!isNullorEmpty(request.getSupplier())) {
                 sql.append(" AND ((RIC.SUPPLIER = :supplier) ");
