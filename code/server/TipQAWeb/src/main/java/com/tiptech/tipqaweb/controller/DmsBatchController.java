@@ -70,8 +70,8 @@ public class DmsBatchController {
     private com.tiptech.dela.repository.DelaSkippedDocumentRepository skippedDocRepository;
 
     /**
-     * Start the DMS Vector Sync batch job
-     * POST /sm/dela/admin/batch/start
+     * Start or restart the DMS Vector Sync batch job
+     * POST /sm/dela/admin/batch/start?restart=true
      *
      * This endpoint starts the one-time sync job that exports all TIP DMS documents
      * into the SQLite vector database. The job includes:
@@ -82,6 +82,11 @@ public class DmsBatchController {
      * - Writing to SQLite vector database
      * - Checkpointing for resume capability
      *
+     * Task 2591407: Restart Support
+     * - If restart=true AND a STOPPED job exists → Restart from checkpoint
+     * - If restart=false OR no stopped job → Start new job from beginning
+     * - Restart is ONLY allowed for STOPPED jobs (not FAILED, COMPLETED, etc.)
+     *
      * Safety Mechanisms:
      * - Checks dms.sync.enabled property flag
      * - Checks DMS_SYNC_STATUS table for previous successful completion
@@ -89,16 +94,33 @@ public class DmsBatchController {
      *
      * Example:
      * curl -X POST http://localhost:8080/TipQAWeb/sm/dela/admin/batch/start
+     * curl -X POST "http://localhost:8080/TipQAWeb/sm/dela/admin/batch/start?restart=true"
      *
+     * @param restart If true, attempt to restart most recent STOPPED job from checkpoint
      * @return Job execution details with jobExecutionId, status, and timestamps
      */
     @RequestMapping(value = "/start", method = RequestMethod.POST, produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<Map<String, Object>> startBatchJob(HttpServletRequest request) {
+    public ResponseEntity<Map<String, Object>> startBatchJob(
+            @RequestParam(name = "restart", defaultValue = "false") boolean restart,
+            HttpServletRequest request) {
         logger.info("═══════════════════════════════════════════════════════════════");
-        logger.info("  DMS Vector Sync Batch Job - START Request");
+        logger.info("  DMS Vector Sync Batch Job - {} Request", restart ? "RESTART" : "START");
         logger.info("═══════════════════════════════════════════════════════════════");
         logger.info("User: {}", userInfo.getLoginId());
         logger.info("Remote Address: {}", request.getRemoteAddr());
+        logger.info("Restart requested: {}", restart);
+
+        // Task 2591407: Check if restart requested and stopped job exists
+        if (restart) {
+            Long stoppedJobId = findStoppedJobExecution();
+
+            if (stoppedJobId != null) {
+                logger.info("Found STOPPED job execution: {} - restarting from checkpoint", stoppedJobId);
+                return restartStoppedJob(stoppedJobId);
+            } else {
+                logger.warn("Restart requested but no STOPPED job found - will start new job instead");
+            }
+        }
 
         // Check if sync is allowed (property flag + database status check)
         if (!syncStatusManager.isSyncAllowed()) {
@@ -348,6 +370,162 @@ public class DmsBatchController {
     }
 
     /**
+     * Find the most recent STOPPED job execution
+     *
+     * Task 2591407: Restart stopped batch job
+     *
+     * IMPORTANT: Only searches for STOPPED status (not FAILED, COMPLETED, etc.)
+     * This ensures restart is only triggered for jobs that were gracefully stopped
+     * and have valid checkpoints for resumption.
+     *
+     * @return Job execution ID of most recent stopped job, or null if none found
+     */
+    private Long findStoppedJobExecution() {
+        try {
+            logger.info("Searching for STOPPED job execution...");
+
+            // Get recent job instances
+            List<org.springframework.batch.core.JobInstance> jobInstances =
+                jobExplorer.findJobInstancesByJobName("dmsVectorSyncJob", 0, 10);
+
+            // Search for a STOPPED execution
+            for (org.springframework.batch.core.JobInstance jobInstance : jobInstances) {
+                List<org.springframework.batch.core.JobExecution> executions =
+                    jobExplorer.getJobExecutions(jobInstance);
+
+                // Check executions in reverse order (most recent first)
+                for (int i = executions.size() - 1; i >= 0; i--) {
+                    org.springframework.batch.core.JobExecution execution = executions.get(i);
+
+                    // CRITICAL: Only restart if status is STOPPED
+                    if (execution.getStatus() == org.springframework.batch.core.BatchStatus.STOPPED) {
+                        logger.info("✓ Found STOPPED job execution: {} (stopped at: {})",
+                            execution.getId(), execution.getEndTime());
+                        return execution.getId();
+                    }
+                }
+            }
+
+            logger.info("No STOPPED job execution found");
+            return null;
+
+        } catch (Exception e) {
+            logger.error("Error searching for stopped job execution", e);
+            return null;
+        }
+    }
+
+    /**
+     * Restart a stopped job execution from checkpoint
+     *
+     * Task 2591407: Restart stopped batch job
+     *
+     * This method uses JobOperator.restart() to resume a stopped job from its last checkpoint.
+     * Spring Batch will automatically:
+     * - Read the checkpoint data (last processed DMSN, Business Unit)
+     * - Skip already-processed items
+     * - Continue processing from where it stopped
+     *
+     * CRITICAL VALIDATION: Only allows restart if job status is STOPPED.
+     * Jobs in other states (FAILED, COMPLETED, RUNNING, etc.) cannot be restarted.
+     *
+     * @param stoppedJobExecutionId The job execution ID that was stopped
+     * @return Response with restart status and new execution details
+     */
+    private ResponseEntity<Map<String, Object>> restartStoppedJob(Long stoppedJobExecutionId) {
+        try {
+            logger.info("═══════════════════════════════════════════════════════════════");
+            logger.info("  DMS Vector Sync Batch Job - RESTART from Checkpoint");
+            logger.info("═══════════════════════════════════════════════════════════════");
+            logger.info("Original (stopped) Job Execution ID: {}", stoppedJobExecutionId);
+
+            // Verify the stopped job exists and is in STOPPED state
+            org.springframework.batch.core.JobExecution stoppedExecution =
+                jobExplorer.getJobExecution(stoppedJobExecutionId);
+
+            if (stoppedExecution == null) {
+                logger.warn("❌ Job execution not found: {}", stoppedJobExecutionId);
+                logger.info("═══════════════════════════════════════════════════════════════");
+                return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(createErrorResponse("EXECUTION_NOT_FOUND",
+                        "Job execution not found: " + stoppedJobExecutionId));
+            }
+
+            // CRITICAL VALIDATION: Only restart if status is STOPPED
+            if (stoppedExecution.getStatus() != org.springframework.batch.core.BatchStatus.STOPPED) {
+                logger.warn("❌ Cannot restart - job status is {} (must be STOPPED)",
+                    stoppedExecution.getStatus());
+                logger.info("═══════════════════════════════════════════════════════════════");
+                return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(createErrorResponse("INVALID_STATUS_FOR_RESTART",
+                        "Cannot restart job - status is " + stoppedExecution.getStatus() +
+                        ". Restart is only allowed for STOPPED jobs."));
+            }
+
+            // Use JobOperator to restart from checkpoint
+            logger.info("Calling jobOperator.restart({})...", stoppedJobExecutionId);
+            Long newExecutionId = jobOperator.restart(stoppedJobExecutionId);
+
+            logger.info("✓ Job restarted successfully from checkpoint!");
+            logger.info("New Job Execution ID: {}", newExecutionId);
+
+            // Get new execution details
+            org.springframework.batch.core.JobExecution newExecution =
+                jobExplorer.getJobExecution(newExecutionId);
+
+            // Record sync restart in DMS_SYNC_STATUS table
+            syncStatusManager.recordSyncStart(newExecutionId);
+
+            // Build response
+            Map<String, Object> response = new HashMap<>();
+            response.put("status", "RESTARTED");
+            response.put("message", "Job restarted successfully from checkpoint");
+            response.put("originalJobExecutionId", stoppedJobExecutionId);
+            response.put("newJobExecutionId", newExecutionId);
+            response.put("jobInstanceId", newExecution.getJobInstance().getId());
+            response.put("startTime", newExecution.getStartTime() != null ?
+                java.sql.Timestamp.valueOf(newExecution.getStartTime()).getTime() : null);
+            response.put("jobStatus", newExecution.getStatus().toString());
+            response.put("triggeredBy", userInfo.getLoginId());
+            response.put("restartMode", true);
+            response.put("note", "Job resumed from checkpoint. Already-processed documents will be skipped.");
+
+            logger.info("═══════════════════════════════════════════════════════════════");
+
+            return ResponseEntity.ok(response);
+
+        } catch (org.springframework.batch.core.repository.JobInstanceAlreadyCompleteException e) {
+            logger.warn("❌ Cannot restart - job already completed successfully");
+            logger.info("═══════════════════════════════════════════════════════════════");
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(createErrorResponse("JOB_ALREADY_COMPLETE",
+                    "Cannot restart job - it has already completed successfully. " +
+                    "Completed jobs cannot be restarted."));
+
+        } catch (org.springframework.batch.core.launch.NoSuchJobExecutionException e) {
+            logger.warn("❌ Job execution not found: {}", e.getMessage());
+            logger.info("═══════════════════════════════════════════════════════════════");
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(createErrorResponse("EXECUTION_NOT_FOUND",
+                    "Job execution not found: " + e.getMessage()));
+
+        } catch (org.springframework.batch.core.repository.JobRestartException e) {
+            logger.warn("❌ Job restart failed: {}", e.getMessage());
+            logger.info("═══════════════════════════════════════════════════════════════");
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(createErrorResponse("JOB_RESTART_FAILED",
+                    "Job restart failed: " + e.getMessage()));
+
+        } catch (Exception e) {
+            logger.error("❌ Failed to restart job", e);
+            logger.info("═══════════════════════════════════════════════════════════════");
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(createErrorResponse("RESTART_FAILED",
+                    "Failed to restart job: " + e.getMessage()));
+        }
+    }
+
+    /**
      * Check if sync can be started (pre-flight check)
      * GET /sm/dela/admin/batch/can-start
      *
@@ -411,6 +589,10 @@ public class DmsBatchController {
      * - Duration
      * - Step execution details (read count, write count, etc.)
      *
+     * Task 2591407: Fixed to return the truly most recent execution across all instances
+     * This ensures that after a restart, the new execution's status is returned,
+     * not the old stopped execution's status.
+     *
      * Example:
      * curl http://localhost:8080/TipQAWeb/sm/dela/admin/batch/status
      *
@@ -421,9 +603,9 @@ public class DmsBatchController {
         logger.info("Job status requested by user: {}", userInfo.getLoginId());
 
         try {
-            // Find the most recent job instance
+            // Find recent job instances (get multiple to cover restart scenarios)
             List<org.springframework.batch.core.JobInstance> jobInstances =
-                jobExplorer.findJobInstancesByJobName("dmsVectorSyncJob", 0, 1);
+                jobExplorer.findJobInstancesByJobName("dmsVectorSyncJob", 0, 10);
 
             if (jobInstances.isEmpty()) {
                 logger.info("No job executions found - job has never been run");
@@ -433,17 +615,26 @@ public class DmsBatchController {
                 return ResponseEntity.ok(response);
             }
 
-            org.springframework.batch.core.JobInstance jobInstance = jobInstances.get(0);
-            List<org.springframework.batch.core.JobExecution> jobExecutions =
-                jobExplorer.getJobExecutions(jobInstance);
+            // Find the most recent execution across ALL instances
+            // This is important for restart scenarios where multiple executions
+            // may exist for the same instance
+            org.springframework.batch.core.JobExecution latestExecution = null;
 
-            if (jobExecutions.isEmpty()) {
-                return ResponseEntity.ok(createErrorResponse("NO_EXECUTIONS", "No executions found"));
+            for (org.springframework.batch.core.JobInstance jobInstance : jobInstances) {
+                List<org.springframework.batch.core.JobExecution> executions =
+                    jobExplorer.getJobExecutions(jobInstance);
+
+                for (org.springframework.batch.core.JobExecution execution : executions) {
+                    if (latestExecution == null ||
+                        execution.getId() > latestExecution.getId()) {
+                        latestExecution = execution;
+                    }
+                }
             }
 
-            // Get the most recent execution
-            org.springframework.batch.core.JobExecution latestExecution =
-                jobExecutions.get(jobExecutions.size() - 1);
+            if (latestExecution == null) {
+                return ResponseEntity.ok(createErrorResponse("NO_EXECUTIONS", "No executions found"));
+            }
 
             logger.info("Latest execution ID: {}, Status: {}", latestExecution.getId(), latestExecution.getStatus());
 
