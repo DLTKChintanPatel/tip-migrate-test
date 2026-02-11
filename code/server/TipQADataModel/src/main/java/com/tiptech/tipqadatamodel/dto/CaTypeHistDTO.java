@@ -247,6 +247,8 @@ public class CaTypeHistDTO {
     private String sendTaskEmailAssigned;
     private String sendTaskEmailApproved;
     private String sendTaskEmailPrior;
+    private Integer taskEscNotify;
+    private Integer taskEscOverdue;
 
     private Long dfltEffectivenessDays;
     private String useDateEffectivenessDue;
@@ -2119,6 +2121,22 @@ public class CaTypeHistDTO {
 
     public void setDfltEffectivenessDays(Long dfltEffectivenessDays) {
         this.dfltEffectivenessDays = dfltEffectivenessDays;
+    }
+
+    public Integer getTaskEscNotify() {
+        return taskEscNotify;
+    }
+
+    public void setTaskEscNotify(Integer taskEscNotify) {
+        this.taskEscNotify = taskEscNotify;
+    }
+
+    public Integer getTaskEscOverdue() {
+        return taskEscOverdue;
+    }
+
+    public void setTaskEscOverdue(Integer taskEscOverdue) {
+        this.taskEscOverdue = taskEscOverdue;
     }
 
     public String getUseDateEffectivenessDue() {

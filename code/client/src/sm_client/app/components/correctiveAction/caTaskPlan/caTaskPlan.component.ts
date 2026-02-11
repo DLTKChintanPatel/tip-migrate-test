@@ -1416,9 +1416,6 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
 	cleanup ( eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info( "cleanup eventType =" + eventType );
-		if (this.caRecord) {
-			this.sendCaTaskPlanAssigneeEmail();
-		}
         switch ( eventType ) {
             case "stateChange":
 				if (this.isModified) {

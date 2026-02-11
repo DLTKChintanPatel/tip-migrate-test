@@ -1651,7 +1651,8 @@ public class InterfaceCronsService extends InterfaceERPService {
         if (caTaskPlanList != null && caTaskPlanList.size() > 0) {
             for (CaTaskPlan record : caTaskPlanList) {
                 Correct caRecord = correctiveActionDAO.getCaRecords(record.getBusinessUnit(), record.getCasn());
-                if ("VD".equals(caRecord.getCaStatus()) || "NEW".equals(caRecord.getCaStatus()) || "WCA".equals(caRecord.getCaStatus()) || "WA".equals(caRecord.getCaStatus()) || "CLS".equals(caRecord.getCaStatus())) {
+                // Skip voided and closed CA records only (removed WCA skip to allow escalation at WCA status)
+                if ("VD".equals(caRecord.getCaStatus()) || "CLS".equals(caRecord.getCaStatus())) {
                     continue;
                 }
                 CaTypeHistDTO caTypeHist = caTypeDAO.getCaTypeHistDTO(caRecord.getCaType(),
@@ -1665,11 +1666,14 @@ public class InterfaceCronsService extends InterfaceERPService {
                 }
                 EmailResponseDTO emailResponse = null;
                 Date dateEscalationDue = null;
-                Integer taskEscOverdue = caTypeHist.getEscOverdueWfl();
+                // Use task-specific escalation field instead of CA record WFL escalation
+                Integer taskEscOverdue = caTypeHist.getTaskEscOverdue();
                 if ( taskEscOverdue != null && taskEscOverdue != 0 ) {
                     dateEscalationDue = nextDateInRange.calculateNextDate(currentDate, taskEscOverdue.intValue(), record.getBusinessUnit());
                 }
-                if (record.getNextEscDate() != null && record.getNextEscDate().compareTo(currentDate) < 1 && record.getDateVerified() == null) {
+                // Check if task is overdue and incomplete
+                if (record.getNextEscDate() != null && record.getNextEscDate().compareTo(currentDate) < 1
+                    && record.getDateVerified() == null) {
                     if (!StringHelper.isNullorEmpty(record.getLastEscLoginid())) {
                         String templateDescription = caTypeHist.getNotiTempltReassigned(); //TODO - change it to correct template
                         try {
@@ -1730,7 +1734,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                         "Started to send email for CA Task Planning : " + record.getCasn() + ".",
                                         logs);
                                 emailResponse = notificationTemplateService.writeEmailRecordForCa(caRecord,
-                                        templateDescription, null, false, false, record.getAssignTo(), "", true, record);
+                                        templateDescription, null, true, false, record.getAssignTo(), "", true, record);
                             } else {
                                 emailResponse = mockingEmailSent();
                             }
