@@ -1737,7 +1737,53 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                 // This ensures program code, location code, and other fields are transferred to the identification tab
                 // even when validation warnings were shown and accepted by the user
                 this.domain.dispatchEvent("UPDATE_IDENTIFICATION_FIELDS");
-                this.checkSkipLotAndLoadCriteria();
+
+                // BUGFIX: Save transact data (serials + traceability) before loading criteria when validation warnings are accepted
+                // Background: The transactList contains serial numbers (beginningSn) AND traceability fields (dateCode, heatCode, lotCode)
+                // Previously: When validation warnings existed, transact data was NOT saved - it remained in memory only
+                // Impact: After criteria loading triggered RECEIVING_INSPECTION_RECORD_CHANGED event, transact data was lost
+                // Solution: Save transact data to server BEFORE criteria loading, matching the no-warning flow behavior
+                // Applies to: Both RI and SI, with serials and/or traceability data
+                const serialList = this.domain.modifiedRiIdentRec?.transactList;
+                const hasTransactData = serialList && serialList.length > 0;  // True for serials OR traceability OR both
+
+                if (hasTransactData) {
+                    // Clone and format transact list for server (same logic as RIInitiation.saveSerialNumbersWithErrorHandling)
+                    this.transactList = lodash.cloneDeep(serialList);
+                    let hasSerialNumber = this.transactList.filter(item => item.beginningSn).length > 0;
+
+                    // Format dates for server
+                    this.transactList.forEach(item => {
+                        if (item.shelfLifeExpire != null) {
+                            item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
+                        }
+                    });
+
+                    // Save transact data with validation (same params as RIInitiation flow)
+                    // Parameters: (hasSerialNumber, validateSerialNumber=true, showWarning=true)
+                    // This method works for both RI and SI, and handles serials + traceability together
+                    this.saveRITransactList(hasSerialNumber, true, true).then((res: any) => {
+                        // Handle reinspection case
+                        if (res.yes) {
+                            this.reinspectRecord();
+                        }
+
+                        // Update the transact list with server response (includes server-generated IDs, etc.)
+                        this.domain.modifiedRiIdentRec.transactList = res.transactList;
+                        this.domain.initiationRecordsSavedLocally = false;
+
+                        // Now load criteria with transact data safely persisted to database
+                        this.checkSkipLotAndLoadCriteria();
+                    }).catch((error) => {
+                        // Save failed - log error but don't block criteria loading
+                        console.log("❌ [Validation Warning Flow - LookUp] Transact data save failed:", error);
+                        // Still try to load criteria even if transact save failed (graceful degradation)
+                        this.checkSkipLotAndLoadCriteria();
+                    });
+                } else {
+                    // No transact data to save, proceed directly to criteria loading
+                    this.checkSkipLotAndLoadCriteria();
+                }
             }
         }
     }
@@ -1795,7 +1841,53 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                 // This ensures program code, location code, and other fields are transferred to the identification tab
                 // even when validation warnings were shown and accepted by the user
                 this.domain.dispatchEvent("UPDATE_IDENTIFICATION_FIELDS");
-                this.checkSkipLotAndLoadCriteria();
+
+                // BUGFIX: Save transact data (serials + traceability) before loading criteria when validation warnings are accepted
+                // Background: The transactList contains serial numbers (beginningSn) AND traceability fields (dateCode, heatCode, lotCode)
+                // Previously: When validation warnings existed, transact data was NOT saved - it remained in memory only
+                // Impact: After criteria loading triggered RECEIVING_INSPECTION_RECORD_CHANGED event, transact data was lost
+                // Solution: Save transact data to server BEFORE criteria loading, matching the no-warning flow behavior
+                // Applies to: Both RI and SI, with serials and/or traceability data
+                const serialList = this.domain.modifiedRiIdentRec?.transactList;
+                const hasTransactData = serialList && serialList.length > 0;  // True for serials OR traceability OR both
+
+                if (hasTransactData) {
+                    // Clone and format transact list for server (same logic as RIInitiation.saveSerialNumbersWithErrorHandling)
+                    this.transactList = lodash.cloneDeep(serialList);
+                    let hasSerialNumber = this.transactList.filter(item => item.beginningSn).length > 0;
+
+                    // Format dates for server
+                    this.transactList.forEach(item => {
+                        if (item.shelfLifeExpire != null) {
+                            item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
+                        }
+                    });
+
+                    // Save transact data with validation (same params as RIInitiation flow)
+                    // Parameters: (hasSerialNumber, validateSerialNumber=true, showWarning=true)
+                    // This method works for both RI and SI, and handles serials + traceability together
+                    this.saveRITransactList(hasSerialNumber, true, true).then((res: any) => {
+                        // Handle reinspection case
+                        if (res.yes) {
+                            this.reinspectRecord();
+                        }
+
+                        // Update the transact list with server response (includes server-generated IDs, etc.)
+                        this.domain.modifiedRiIdentRec.transactList = res.transactList;
+                        this.domain.initiationRecordsSavedLocally = false;
+
+                        // Now load criteria with transact data safely persisted to database
+                        this.checkSkipLotAndLoadCriteria();
+                    }).catch((error) => {
+                        // Save failed - log error but don't block criteria loading
+                        console.log("❌ [Validation Warning Flow] Transact data save failed:", error);
+                        // Still try to load criteria even if transact save failed (graceful degradation)
+                        this.checkSkipLotAndLoadCriteria();
+                    });
+                } else {
+                    // No transact data to save, proceed directly to criteria loading
+                    this.checkSkipLotAndLoadCriteria();
+                }
             }
         }
     }
