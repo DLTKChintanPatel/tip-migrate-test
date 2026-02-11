@@ -3158,10 +3158,14 @@ export class IpInspectCommonController extends BaseComponentController {
     }
 
     selectWorkOrderFind ( rowData ) {
-        if (rowData && rowData.length > 0) {
-            this.newRec.workOrder = rowData[0].workOrder;
-            this.setWorkOrderRelatedData(rowData[0]);
-            $('#operationCode').focus();
+        // Handle both single object (from WorkOrderFindFormEvent) and array
+        if (rowData) {
+            let workOrderData = Array.isArray(rowData) ? rowData[0] : rowData;
+            if (workOrderData) {
+                this.newRec.workOrder = workOrderData.workOrder;
+                this.setWorkOrderRelatedData(workOrderData);
+                $('#operationCode').focus();
+            }
         }
     }
 
