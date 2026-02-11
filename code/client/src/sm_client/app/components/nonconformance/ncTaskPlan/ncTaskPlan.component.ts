@@ -1583,8 +1583,6 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         if (this.ncRecord) {
-            this.sendNcTaskPlanAssigneeEmail();
-        
             switch (eventType) {
                 case "stateChange": {
                     if (this.isRowUpdated) {

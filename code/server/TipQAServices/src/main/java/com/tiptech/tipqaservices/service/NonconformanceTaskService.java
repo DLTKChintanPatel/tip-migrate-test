@@ -180,9 +180,10 @@ public class NonconformanceTaskService {
             }
         }
         boolean priorTaskCompleted = false;
+        boolean emailSentForPriorCompletion = false;
         List<NcTaskPlanDTO> selectedTaskPlansForPriorTaskCompleteEmail = new ArrayList<>();
         List<NcTaskPlan> selectedTaskPlansForAssignedEmail = new ArrayList<>();
-        
+
         for(NcTaskPlanDTO ncTaskPlanDTO: ncTaskPlans){
             boolean isNew = !ncTaskPlanDTO.isIsExistInDb();
             boolean canSave = false;
@@ -229,17 +230,18 @@ public class NonconformanceTaskService {
 
             //We need to send this notification regardless of saving
             boolean isSelectedForEmail = false;
-            boolean sendEmailOnPriorTaskCompletion = "T".equals(ncTypeHistObj.getSendTaskEmailPrior()) && priorTaskCompleted && !isTaskPlanCompleted(ncTaskPlanDTO);
-            
+            boolean sendEmailOnPriorTaskCompletion = "T".equals(ncTypeHistObj.getSendTaskEmailPrior()) && priorTaskCompleted && !emailSentForPriorCompletion && !isTaskPlanCompleted(ncTaskPlanDTO);
+
             //NC Type - Send Email When Previous Task in Sequence is Completed
             if(sendEmailOnPriorTaskCompletion && "P".equals(ncTypeHistObj.getStatusForTaskEmail()) && !"WCL".equals(ncRecord.getNcStatus())) {
                 isSelectedForEmail = true;
             } else if (sendEmailOnPriorTaskCompletion && "W".equals(ncTypeHistObj.getStatusForTaskEmail()) && "WCL".equals(ncRecord.getNcStatus())) {
                 isSelectedForEmail = true;
             }
-            
-            if (isSelectedForEmail && !isNullorEmpty(ncTaskPlanDTO.getAssignTo())) { 
+
+            if (isSelectedForEmail && !isNullorEmpty(ncTaskPlanDTO.getAssignTo())) {
                 selectedTaskPlansForPriorTaskCompleteEmail.add(ncTaskPlanDTO);
+                emailSentForPriorCompletion = true;
             } 
             
             if (canSave) {
@@ -256,6 +258,9 @@ public class NonconformanceTaskService {
 //                }
             }
             if (!(priorTaskCompleted && isNullorEmpty(ncTaskPlanDTO.getAssignTo()))) {
+                if (taskPlanCompleted) {
+                    emailSentForPriorCompletion = false;
+                }
                 priorTaskCompleted = taskPlanCompleted;
             }
             BeanUtils.copyProperties(ncTaskPlan, ncTaskPlanDTO);
