@@ -118,12 +118,14 @@ import java.io.File;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.logging.Level;
 import java.util.stream.Collectors;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
@@ -1454,6 +1456,7 @@ public class FailureModeEffectsService extends BaseDAO {
         }
 
         List<FmeTaskPlan> responseTaskPlanList = new ArrayList<>();
+        List<Long> newlyCompletedTaskSequences = new ArrayList<>();
         boolean priorTaskCompleted = true;  // for 1st row all prior task are completed
         FmeTaskPlan priorTaskPlan = new FmeTaskPlan();
         for (FmeTaskPlanDTO taskPlanFromReq : fmeTaskPlans) {
@@ -1488,6 +1491,10 @@ public class FailureModeEffectsService extends BaseDAO {
 
             taskComplete = "T".equals(taskPlanFromReq.getTaskCompleting());
 
+            if (taskComplete && taskPlanToSave.getTaskSequence() != null) {
+                newlyCompletedTaskSequences.add(taskPlanToSave.getTaskSequence());
+            }
+
             // Bug 2288695: Email sending moved to bulk email API (TaskPlanService.sendTaskPlanAssigneeEmailForFme)
             // Client calls /sendTaskPlanAssignEmails after save to send grouped emails per assignee
 
@@ -1507,6 +1514,10 @@ public class FailureModeEffectsService extends BaseDAO {
             priorTaskCompleted = taskComplete;
             priorTaskPlan = priorTaskCompleted ? taskPlanToSave : new FmeTaskPlan();
             responseTaskPlanList.add(taskPlanToSave);
+        }
+
+        if (fmeType != null && "T".equals(fmeType.getSendTaskEmailPrior()) && !newlyCompletedTaskSequences.isEmpty()) {
+            sendEmailsForNextTasksInSequence(responseTaskPlanList, newlyCompletedTaskSequences, fmeType, fmeRecord);
         }
 
         // Reload FmeRecord fresh to ensure Hibernate properly tracks changes
@@ -1609,6 +1620,53 @@ public class FailureModeEffectsService extends BaseDAO {
                 taskPlanFromReq.setNextEscDate(nextDateInRange.calculateNextDate(taskPlanFromReq.getDateActionDue(), fmeType.getEscNotifyWp().intValue(), taskPlanFromReq.getBusinessUnit()));
             }
 //            taskPlanFromReq.setScheduledStartDate(dateToday);
+        }
+    }
+
+    private void sendEmailsForNextTasksInSequence(List<FmeTaskPlan> taskPlanList, List<Long> newlyCompletedTaskSequences,
+                                                   FmeTypeHist fmeType, FmeRecord fmeRecord) {
+        if (taskPlanList == null || newlyCompletedTaskSequences == null || newlyCompletedTaskSequences.isEmpty()) {
+            return;
+        }
+
+        taskPlanList.sort(Comparator.comparing(FmeTaskPlan::getTaskSequence, Comparator.nullsLast(Comparator.naturalOrder())));
+
+        Set<Long> emailedTaskSequences = new HashSet<>();
+
+        for (Long completedSequence : newlyCompletedTaskSequences) {
+            FmeTaskPlan nextTask = null;
+
+            for (FmeTaskPlan task : taskPlanList) {
+                if (task.getTaskSequence() != null &&
+                    task.getTaskSequence() > completedSequence &&
+                    !"T".equals(task.getTaskComplete()) &&
+                    !isNullorEmpty(task.getAssignTo()) &&
+                    !emailedTaskSequences.contains(task.getTaskSequence())) {
+                    nextTask = task;
+                    break;
+                }
+            }
+
+            if (nextTask != null) {
+                try {
+                    FmeTaskPlanDTO fmeTaskPlanDTO = new FmeTaskPlanDTO();
+                    String taskDescription = nextTask.getItem() != null ? nextTask.getItem() :
+                                            (nextTask.getAction() != null ? nextTask.getAction() :
+                                            String.valueOf(nextTask.getTaskSequence()));
+                    fmeTaskPlanDTO.setAction(taskDescription);
+                    fmeTaskPlanDTO.setAssignTo(nextTask.getAssignTo());
+                    fmeTaskPlanDTO.setWhoModified(fmeRecord.getWhoModified());
+
+                    notificationTemplateService.writeEmailRecordForFme(fmeRecord, fmeType.getNotiTempltAssigned(), null,
+                            nextTask.getAssignTo(), null, false, true, fmeTaskPlanDTO, false);
+
+                    emailedTaskSequences.add(nextTask.getTaskSequence());
+                } catch (Exception ex) {
+                    java.util.logging.Logger.getLogger(FailureModeEffectsService.class.getName()).log(Level.SEVERE,
+                            String.format("Email not sent for next task in sequence: FME record (%s), Task sequence (%s)",
+                                    fmeRecord.getFmesn(), nextTask.getTaskSequence()), ex);
+                }
+            }
         }
     }
 

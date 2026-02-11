@@ -98,6 +98,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     fmeTaskPlanRecordsForCaGridHelper: GridHelper;
     editableColumns: string[] = [];
     isSaving: boolean = false;
+    isSendingEmails: boolean = false;
     assignToChangedTaskPlanList: TaskPlanEmailRequestDTO = {fmeTaskPlans: []};
     fmeTaskPlanListBeforeSendingEmail: FmeTaskPlanDTO[] = [];
     isReopening: boolean = false;
@@ -3373,6 +3374,10 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     sendFmeTaskPlanAssigneeEmail(): void {
+        if (this.isSendingEmails) {
+            return;
+        }
+
         const changedTaskPlans = this.fmeTaskPlanGridData.filter(item1 => {
             const sameTaskCodes = this.fmeTaskPlanListBeforeSendingEmail.find(item2 => item1.fmeTaskPlanPk === item2.fmeTaskPlanPk);
             return !isNullOrEmpty(item1.assignTo) && (!sameTaskCodes || (sameTaskCodes && item1.assignTo !== sameTaskCodes.assignTo));
@@ -3381,15 +3386,16 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         this.fmeTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.fmeTaskPlanGridData);
 
         if(!isNullOrEmpty(changedTaskPlans)) {
-            // Send complete task plan objects so the email template has all the data
+            this.isSendingEmails = true;
             this.assignToChangedTaskPlanList.fmeTaskPlans = changedTaskPlans;
 
             this.fmeTaskPlanService.sendTaskPlanAssignEmails(this.assignToChangedTaskPlanList).subscribe((data) => {
+                this.isSendingEmails = false;
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
-                console.log('✅ Email API call completed');
             }, (error) => {
+                this.isSendingEmails = false;
                 console.error('❌ Email API call failed:', error);
             });
         }
