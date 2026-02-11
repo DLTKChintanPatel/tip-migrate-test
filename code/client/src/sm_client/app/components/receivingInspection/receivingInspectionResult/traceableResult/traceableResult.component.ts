@@ -987,7 +987,13 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
 
     openRITraceabilityModal() {
         this.riTraceabilityModal.loadComponent().then(element => {
-            element.openRITraceabilityModal(false, this.domain);
+            if (element) {
+                element.openRITraceabilityModal(false, this.domain);
+            } else {
+                console.error('RITraceability modal element not initialized');
+            }
+        }).catch(err => {
+            console.error('Failed to load RITraceability modal:', err);
         });
         // openRITraceabilityModal(false, { "parentscope": this, "saveevent": 'updateTransactList' });
     }

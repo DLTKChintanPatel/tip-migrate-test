@@ -140,7 +140,18 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
                         this.riTraceGridData = data.riTransactList;
                     });
                 } else {
-                    this.riTraceGridData = this.objectIsEmpty(this.domain.modifiedRiIdentRec.transactList) ? [] : lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+                    // Bug 2566317: Properly handle existing traceability data
+                    // Check if transactList is an array with items, not just an empty object
+                    let transactList = this.domain.modifiedRiIdentRec.transactList;
+                    if (Array.isArray(transactList) && transactList.length > 0) {
+                        this.riTraceGridData = lodash.cloneDeep(transactList);
+                    } else if (this.objectIsEmpty(transactList)) {
+                        this.riTraceGridData = [];
+                    } else {
+                        // transactList exists but might be in unexpected format
+                        console.warn('RI Traceability: transactList exists but is not a valid array', transactList);
+                        this.riTraceGridData = [];
+                    }
                     promise = new Promise((resolve)=>{
                          resolve([]);
                     });
@@ -247,9 +258,12 @@ export class RITraceability extends  ReceivingInspectionCommonController impleme
                     this.saveTransactListLocally();
                     this.updateRiRecordLocally(this.riTraceGridData, false);
                 } else {
+                   // Bug 2566317: Ensure we have valid traceability data before saving with deleteMissing
+                   // If riTraceGridData is empty or undefined, don't delete existing traceability
+                   let hasTraceData = this.riTraceGridData && this.riTraceGridData.length > 0;
                    let response = {
-                    "data": lodash.cloneDeep(this.riTraceGridData),
-                    "deleteMissing": true
+                    "data": lodash.cloneDeep(this.riTraceGridData || []),
+                    "deleteMissing": hasTraceData  // Only delete missing if we have actual data
                    }
                    this.saveEvent.emit(response);
 
