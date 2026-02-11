@@ -2,10 +2,15 @@ package com.tiptech.dela.batch.config;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.batch.core.configuration.JobRegistry;
 import org.springframework.batch.core.configuration.annotation.EnableBatchProcessing;
+import org.springframework.batch.core.configuration.support.JobRegistryBeanPostProcessor;
+import org.springframework.batch.core.configuration.support.MapJobRegistry;
 import org.springframework.batch.core.explore.JobExplorer;
 import org.springframework.batch.core.explore.support.JobExplorerFactoryBean;
 import org.springframework.batch.core.launch.JobLauncher;
+import org.springframework.batch.core.launch.JobOperator;
+import org.springframework.batch.core.launch.support.SimpleJobOperator;
 import org.springframework.batch.core.launch.support.TaskExecutorJobLauncher;
 import org.springframework.batch.core.repository.JobRepository;
 import org.springframework.batch.core.repository.support.JobRepositoryFactoryBean;
@@ -106,5 +111,66 @@ public class BatchConfiguration {
 
         logger.info("Job Explorer configured successfully");
         return factory.getObject();
+    }
+
+    /**
+     * Job Operator - Provides stop and restart capabilities
+     *
+     * Task 2577997: Stop running batch job
+     * Task 2591407: Restart stopped batch job from checkpoint
+     *
+     * JobOperator provides operational control over batch jobs including:
+     * - stop(jobExecutionId) - Gracefully stop a running job
+     * - restart(jobExecutionId) - Restart a stopped job from checkpoint
+     */
+    @Bean
+    public JobOperator jobOperator(JobExplorer jobExplorer,
+                                   JobRepository jobRepository,
+                                   JobRegistry jobRegistry,
+                                   JobLauncher jobLauncher) throws Exception {
+        logger.info("Configuring Job Operator");
+
+        SimpleJobOperator jobOperator = new SimpleJobOperator();
+        jobOperator.setJobExplorer(jobExplorer);
+        jobOperator.setJobRepository(jobRepository);
+        jobOperator.setJobRegistry(jobRegistry);
+        jobOperator.setJobLauncher(jobLauncher);
+
+        jobOperator.afterPropertiesSet();
+
+        logger.info("Job Operator configured successfully");
+        return jobOperator;
+    }
+
+    /**
+     * Job Registry - Tracks all registered batch jobs
+     *
+     * Task 2591407: Required by JobOperator for restart functionality
+     *
+     * The JobRegistry maintains a mapping of job names to Job bean instances.
+     * When JobOperator.restart() is called, it uses this registry to locate
+     * the actual Job bean that needs to be restarted.
+     */
+    @Bean
+    public JobRegistry jobRegistry() {
+        logger.info("Configuring Job Registry");
+        return new MapJobRegistry();
+    }
+
+    /**
+     * Job Registry Bean Post Processor
+     *
+     * Task 2591407: Auto-register Job beans into JobRegistry
+     *
+     * This post processor automatically registers all @Bean Job definitions
+     * into the JobRegistry when the Spring context is initialized.
+     * Without this, jobs would need to be manually registered.
+     */
+    @Bean
+    public JobRegistryBeanPostProcessor jobRegistryBeanPostProcessor(JobRegistry jobRegistry) {
+        logger.info("Configuring Job Registry Bean Post Processor");
+        JobRegistryBeanPostProcessor postProcessor = new JobRegistryBeanPostProcessor();
+        postProcessor.setJobRegistry(jobRegistry);
+        return postProcessor;
     }
 }
