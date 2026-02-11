@@ -245,14 +245,14 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">Remove Data</h5>
+                <h5 class="modal-title text-center">{{vari[0].REMOVE_DATA}}</h5>
             </div>
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
-                <div class="row">Clear data from Evaluation Screen</div>
+                <div class="row">{{vari[0].CLEAR_DATA_FROM_EVALUATION_SCREEN}}</div>
             </div>
             <div class="modal-footer">
-                <button id='removeDataYesButton' type="button" class="btn btn-primary" (click)="removeDataClickYes()">Yes</button>
-                <button id='removeDataNoButton' type="button" class="btn btn-primary" (click)="removeDataClickNo()">No</button>
+                <button id='removeDataYesButton' type="button" class="btn btn-primary" (click)="removeDataClickYes()">{{vari[0].YES}}</button>
+                <button id='removeDataNoButton' type="button" class="btn btn-primary" (click)="removeDataClickNo()">{{vari[0].NO}}</button>
             </div>
         </div>
     </div>
