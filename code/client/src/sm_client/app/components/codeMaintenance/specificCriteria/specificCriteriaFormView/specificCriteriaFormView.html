@@ -5,36 +5,44 @@
         <div class="row margin-btn-rows">   
             <div class="col-md-3">
                 <label>{{lang().SPECIFIC_CRIT_CODE }}</label>
-                <input type="text" maxlength="20" id="critCode" [disabled]="!domain.isNewRecord()" [(ngModel)]="domain.record.critCode" class="form-control"
-                (ngModelChange)="dataChanged()" ngClass="{'required-field': element.drawRedBorder}" capitalize="true" name="critCode" autocomplete="off"
+                <input type="text" maxlength="20" id="critCode" [disabled]="!domain.isNewRecord()" [ngModel]="domain.record().critCode" class="form-control"
+                (ngModelChange)="updateRecordProperty('critCode', $event)" ngClass="{'required-field': element.drawRedBorder}" capitalize="true" name="critCode" autocomplete="off"
                 (focus)="helpModalListener(lang().SPECIFIC_CRIT_CODE, 'Specific_Criteria_Code', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:0')"/>
             </div>
             <div class="col-md-3">
                 <label>{{lang().DESCRIPTION }}</label>
-                <input id='specificCriteriaFormView1' type="text" maxlength="30" [(ngModel)]="domain.record.critDesc" [disabled]="readOnly" class="form-control" (ngModelChange)="dataChanged()"
+                <input id='specificCriteriaFormView1' type="text" maxlength="30" [ngModel]="domain.record().critDesc" (ngModelChange)="updateRecordProperty('critDesc', $event)" [disabled]="readOnly" class="form-control"
                 ngClass="{'required-field': element.drawRedBorder}" name="critDesc" autocomplete="off"
                 (focus)="helpModalListener(lang().DESCRIPTION, 'Description', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:1')" />
             </div>
             <div class="col-md-3">
                 <label>{{ lang().CLASSIFICATION_CODE }}</label>
-                <span *ngIf="isRequired" class="required">*</span>
+                @if (isRequired) {
+                    <span class="required">*</span>
+                }
                 <div class="row no-gutters">
                     <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                        <select id='specificCriteriaFormViewDropdown1' [(ngModel)]="domain.record.classification" name="classification" (ngModelChange)="classificationCodeToggle()" class="form-control" ngClass="{'required-field': element.drawRedBorder}"
+                        <select id='specificCriteriaFormViewDropdown1' [ngModel]="domain.record().classification" name="classification" (ngModelChange)="updateRecordProperty('classification', $event); classificationCodeToggle()" class="form-control" ngClass="{'required-field': element.drawRedBorder}"
                             [disabled]="readOnly" (focus)="helpModalListener(lang().CLASSIFICATION_CODE, 'Classification_Code', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:2')" >
-                            <option *ngFor="let classCode of classCodeElementArrayList" name="classificationSelect" [value]="classCode.value">{{ classCode.label }}</option>
+                            @for (classCode of classCodeElementArrayList(); track classCode.value) {
+                                <option name="classificationSelect" [value]="classCode.value">{{ classCode.label }}</option>
+                            }
                         </select>
                     </div>
                 </div>
             </div>
             <div class="col-md-3">
                 <label>{{ lang().SKILL_LEVEL }}</label>
-                <span *ngIf="isRequired" class="required">*</span>
+                @if (isRequired) {
+                    <span class="required">*</span>
+                }
                 <div class="row no-gutters">
                     <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                        <select id='specificCriteriaFormViewDropdown2' [(ngModel)]="domain.record.skillLevel" (ngModelChange)="dataChanged()" name="skillLevel" class="form-control" ngClass="{'required-field': element.drawRedBorder}"
+                        <select id='specificCriteriaFormViewDropdown2' [ngModel]="domain.record().skillLevel" (ngModelChange)="updateRecordProperty('skillLevel', $event)" name="skillLevel" class="form-control" ngClass="{'required-field': element.drawRedBorder}"
                             [disabled]="readOnly" (focus)="helpModalListener(lang().CLASSIFICATION_CODE, 'Classification_Code', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:3')" >
-                            <option *ngFor="let skillLevel of skillLevelElementArrayList" name="skillLevelSelect" [value]="skillLevel.value">{{ skillLevel.label }}</option>
+                            @for (skillLevel of skillLevelElementArrayList(); track skillLevel.value) {
+                                <option name="skillLevelSelect" [value]="skillLevel.value">{{ skillLevel.label }}</option>
+                            }
                         </select>
                     </div>
                 </div>
@@ -43,27 +51,29 @@
         <div class="row margin-btn-rows">   
             <div class="col-md-3">
                 <label>{{lang().DISPLAY_ORDER }}</label>
-                <input id='specificCriteriaFormView2' type="number" validate-number max="9999999999" min="0" [(ngModel)]="domain.record.displayOrder" [disabled]="readOnly" class="form-control"
-                (ngModelChange)="dataChanged()" ngClass="{'required-field': drawRedBorder}" name="displayOrder" autocomplete="off"
+                <input id='specificCriteriaFormView2' type="number" validate-number max="9999999999" min="0" [ngModel]="domain.record().displayOrder" (ngModelChange)="updateRecordProperty('displayOrder', $event)" [disabled]="readOnly" class="form-control"
+                ngClass="{'required-field': drawRedBorder}" name="displayOrder" autocomplete="off"
                 (focus)="helpModalListener(lang().DISPLAY_ORDER, 'Display_Order_global', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:4')"/>
             </div>
             <div class="col-md-3">
                 <label>{{lang().DEFECT_LOCATION }}</label>
-                <select id='specificCriteriaFormViewDropdown3' [(ngModel)]="domain.record.defectLocation" (ngModelChange)="dataChanged()" class="form-control" name="defectLocation" ngClass="{'required-field': element.drawRedBorder}"
+                <select id='specificCriteriaFormViewDropdown3' [ngModel]="domain.record().defectLocation" (ngModelChange)="updateRecordProperty('defectLocation', $event)" class="form-control" name="defectLocation" ngClass="{'required-field': element.drawRedBorder}"
                     [disabled]="readOnly" (focus)="helpModalListener(lang().CLASSIFICATION_CODE, 'Classification_Code', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:5')" >
-                    <option *ngFor="let defectLocation of defectLocationElementArrayList" name="defectLocationSelect" [value]="defectLocation.value">{{ defectLocation.label }}</option>
+                    @for (defectLocation of defectLocationElementArrayList(); track defectLocation.value) {
+                        <option name="defectLocationSelect" [value]="defectLocation.value">{{ defectLocation.label }}</option>
+                    }
                 </select>
             </div>
             <div class="col-md-3">
                 <label>{{lang().REFERENCE_LOCATION }}</label>
-                <input id='specificCriteriaFormView3' type="text" maxlength="20" [(ngModel)]="domain.record.referenceLocation" [disabled]="readOnly" class="form-control" (ngModelChange)="dataChanged()"
+                <input id='specificCriteriaFormView3' type="text" maxlength="20" [ngModel]="domain.record().referenceLocation" (ngModelChange)="updateRecordProperty('referenceLocation', $event)" [disabled]="readOnly" class="form-control"
                 ngClass="{'required-field': drawRedBorder}" name="referenceLocation" autocomplete="off"
                 (focus)="helpModalListener(lang().REFERENCE_LOCATION, 'Reference_Location', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:6')" />
             </div>
             <div class="col-md-3">
                 <label>{{lang().COMPONENT_PART_NUMBER }}</label>
                 <div class="input-group" style="width: 100%;">
-                    <input id='specificCriteriaFormView4' maxlength="50" type="text" [(ngModel)]="domain.record.componentPartNumber" [disabled]="readOnly" class="form-control" (ngModelChange)="dataChanged()"
+                    <input id='specificCriteriaFormView4' maxlength="50" type="text" [ngModel]="domain.record().componentPartNumber" [disabled]="readOnly" class="form-control" (ngModelChange)="updateRecordProperty('componentPartNumber', $event)"
                     ngClass="{'required-field': drawRedBorder}" name="componentPartNumber" autocomplete="off"
                     (focus)="helpModalListener(lang().COMPONENT_PART_NUMBER, 'Component', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:7')" />
                     <span (click)="!readOnly && openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
@@ -75,26 +85,28 @@
         <div class="row margin-btn-rows">   
             <div class="col-md-3">
                 <label>{{lang().FORCE_COMPONENT_REPLACEMENT_VALUE }}</label>
-                <input id='specificCriteriaFormView5' type="number" maxlength="10" validate-number [(ngModel)]="domain.record.forceCompReplacementCount" [disabled]="readOnly" class="form-control"
-                (ngModelChange)="dataChanged()" ngClass="{'required-field': drawRedBorder}" name="forceCompReplacementCount"
+                <input id='specificCriteriaFormView5' type="number" maxlength="10" validate-number [ngModel]="domain.record().forceCompReplacementCount" [disabled]="readOnly" class="form-control"
+                (ngModelChange)="updateRecordProperty('forceCompReplacementCount', $event)" ngClass="{'required-field': drawRedBorder}" name="forceCompReplacementCount"
                 (focus)="helpModalListener(lang().FORCE_COMPONENT_REPLACEMENT_VALUE, 'Force_Component_Replacement', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:8')" />
             </div>
             <div class="col-md-3">
                     <label>{{lang().ACCOUNTABILITY_TYPE }}</label>
-                    <select id='specificCriteriaFormViewDropdown4' [(ngModel)]="domain.record.accountability" (ngModelChange)="dataChanged()" class="form-control" name="accountability" ngClass="{'required-field': element.drawRedBorder}"
+                    <select id='specificCriteriaFormViewDropdown4' [ngModel]="domain.record().accountability" (ngModelChange)="updateRecordProperty('accountability', $event)" class="form-control" name="accountability" ngClass="{'required-field': element.drawRedBorder}"
                         [disabled]="readOnly" (focus)="helpModalListener(lang().ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '77e4837be3b36659f9cd4de875f317ca13adb78f0f1f04f3bccc03a02918b842:9')" >
-                        <option *ngFor="let accountability of accountabilityValues" name="accountabilitySelect" [value]="accountability.value">{{ accountability.label }}</option>
+                        @for (accountability of accountabilityValues; track accountability.value) {
+                            <option name="accountabilitySelect" [value]="accountability.value">{{ accountability.label }}</option>
+                        }
                     </select>           
                 </div>
             <div class="col-md-3">
                 <label>{{lang().BUSINESS_UNIT }}</label>
-                <input id='specificCriteriaFormView6' type="text" [ngModel]="domain.record.businessUnit" class="form-control" readonly  name="businessUnit" autocomplete="off"
+                <input id='specificCriteriaFormView6' type="text" [ngModel]="domain.record().businessUnit" class="form-control" readonly  name="businessUnit" autocomplete="off"
                 (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:9')" />
             </div>
             <div class="col-md-3">
                 <div style="margin-top:14px">
                     <label>
-                        <input id='specificCriteriaFormView7' type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.requireRevision" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" 
+                        <input id='specificCriteriaFormView7' type="checkbox" [disabled]="readOnly" [ngModel]="domain.record().requireRevision" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="updateRecordProperty('requireRevision', $event)"
                         name="requireRevision" (focus)="helpModalListener(lang().REVISION_REQUIRED, 'Revision_Required', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:10')" >
                         {{lang().REVISION_REQUIRED}}
                     </label>
@@ -103,7 +115,7 @@
             <div class="col-md-3">
                 <div style="margin-top:14px">
                     <label>
-                        <input id='specificCriteriaFormView8' type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.prvntIfPriorCritIncmp" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" 
+                        <input id='specificCriteriaFormView8' type="checkbox" [disabled]="readOnly" [ngModel]="domain.record().prvntIfPriorCritIncmp" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="updateRecordProperty('prvntIfPriorCritIncmp', $event)"
                         name="prvntIfPriorCritIncmp" (focus)="helpModalListener(lang().PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP, 'Prevent_Processing_if_Prior_Ops', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:11')" >
                         {{lang().PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP}}
                     </label>
@@ -112,7 +124,7 @@
             <div class="col-md-3">
                 <div style="margin-top:14px">
                     <label>
-                        <input id='specificCriteriaFormView9' type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.configurationReportable" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" 
+                        <input id='specificCriteriaFormView9' type="checkbox" [disabled]="readOnly" [ngModel]="domain.record().configurationReportable" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="updateRecordProperty('configurationReportable', $event)"
                         name="configurationReportable" (focus)="helpModalListener(lang().CONFIGURATION_REPORTABLE, 'Configuration_Reportable', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:12')" />
                         {{lang().CONFIGURATION_REPORTABLE}}
                     </label>
@@ -127,7 +139,7 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
                                 <label>
-                                    <input id='specificCriteriaFormView10' type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.firstarticle" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" 
+                                    <input id='specificCriteriaFormView10' type="checkbox" [disabled]="readOnly" [ngModel]="domain.record().firstarticle" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="updateRecordProperty('firstarticle', $event)"
                                     name="firstarticle" (focus)="helpModalListener(lang().FIRST_ARTICLE, 'First_Article', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:13')" >
                                     {{lang().FIRST_ARTICLE}}</label>
                             </div>
@@ -135,7 +147,7 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
                                 <label>
-                                    <input id='specificCriteriaFormView11' type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.lotByLot" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" 
+                                    <input id='specificCriteriaFormView11' type="checkbox" [disabled]="readOnly" [ngModel]="domain.record().lotByLot" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="updateRecordProperty('lotByLot', $event)"
                                     name="lotByLot" (focus)="helpModalListener(lang().STANDARD_LOT, 'Standard_Lot', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:14')" >
                                     {{lang().STANDARD_LOT}}
                                 </label>
@@ -146,7 +158,7 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
                                 <label>
-                                    <input id='specificCriteriaFormView12' type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.rework" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" 
+                                    <input id='specificCriteriaFormView12' type="checkbox" [disabled]="readOnly" [ngModel]="domain.record().rework" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="updateRecordProperty('rework', $event)"
                                     name="rework" (focus)="helpModalListener(lang().REWORK, 'Rework', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:15')" >
                                     {{lang().REWORK}}
                                 </label>
@@ -155,7 +167,7 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
                                 <label>
-                                    <input id='specificCriteriaFormView13' type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.engineering" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="dataChanged()" 
+                                    <input id='specificCriteriaFormView13' type="checkbox" [disabled]="readOnly" [ngModel]="domain.record().engineering" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="updateRecordProperty('engineering', $event)"
                                     name="engineering" (focus)="helpModalListener(lang().ENGINEERING, 'Engineering', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:16')" >
                                     {{lang().ENGINEERING}}
                                 </label>
@@ -168,7 +180,9 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6" style="height:58px;">
                         <label>{{ lang().DM_TEMPLATE_TOOLBAR }}</label>
-                        <span *ngIf="isRequired" class="required">*</span>
+                        @if (isRequired) {
+                            <span class="required">*</span>
+                        }
                         <tip-attachment-bar 
                             #dmTemplateAttachment
                             [lang]="lang()"
@@ -179,7 +193,9 @@
                     </div>
                     <div class="col-sm-6" style="height:58px;">
                         <label>{{ lang().VISIBLE_ATTACHMENT }}</label>
-                        <span *ngIf="isRequired" class="required">*</span>
+                        @if (isRequired) {
+                            <span class="required">*</span>
+                        }
                         <tip-attachment-bar 
                             #visibleAttachment
                             [lang]="lang()"
@@ -198,39 +214,49 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{ lang().METHOD }}</label>
-                            <span *ngIf="isRequired" class="required">*</span>
+                            @if (isRequired) {
+                            <span class="required">*</span>
+                        }
                             <div class="row no-gutters">
                                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                                    <select id='specificCriteriaFormViewDropdown5' [(ngModel)]="domain.record.planCode" (ngModelChange)="methodToggle()" class="form-control" ngClass="{'required-field': element.drawRedBorder}" name="planCode"
+                                    <select id='specificCriteriaFormViewDropdown5' [ngModel]="domain.record().planCode" (ngModelChange)="updateRecordProperty('planCode', $event); methodToggle()" class="form-control" ngClass="{'required-field': element.drawRedBorder}" name="planCode"
                                         [disabled]="readOnly" (focus)="helpModalListener(lang().METHOD, 'Sample_Method', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:19')" >
-                                        <option *ngFor="let method of methodElementArrayList" name="planCodeSelect" [value]="method.value">{{ method.label }}</option>
+                                        @for (method of methodElementArrayList(); track method.value) {
+                                            <option name="planCodeSelect" [value]="method.value">{{ method.label }}</option>
+                                        }
                                     </select>
                                 </div>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{lang().QUANTITY_OR_PERCENTAGE }}</label>
-                            <input id='specificCriteriaFormView14' type="number" validate-number max="9999999999" min="0" [(ngModel)]="domain.record.percentQty" name="percentQty"
-                            [disabled]="readOnly || percentQtyDisable" (ngModelChange)="dataChanged()" class="form-control" ngClass="{'required-field': drawRedBorder}"
-                            (focus)="helpModalListener(lang().QUANTITY_OR_PERCENTAGE, 'Quantity_Percent', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:20')"/>                
+                            <input id='specificCriteriaFormView14' type="number" validate-number max="9999999999" min="0" [ngModel]="domain.record().percentQty" name="percentQty"
+                            [disabled]="readOnly || percentQtyDisable()" (ngModelChange)="updateRecordProperty('percentQty', $event)" class="form-control" ngClass="{'required-field': drawRedBorder}"
+                            (focus)="helpModalListener(lang().QUANTITY_OR_PERCENTAGE, 'Quantity_Percent', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:20')"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{lang().AQL }}</label>
-                            <select id='specificCriteriaFormViewDropdown6' [(ngModel)]="domain.record.aql" (ngModelChange)="dataChanged()" class="form-control" name="aql" ngClass="{'required-field': element.drawRedBorder}"
-                                [disabled]="readOnly || aqlDisable" (focus)="helpModalListener(lang().AQL, 'AQL', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:21')" >
-                                <option *ngFor="let aqlRecord of aqlArrayList" name="aqlSelect" [value]="aqlRecord.aql">{{ aqlRecord.aql }}</option>
+                            <select id='specificCriteriaFormViewDropdown6' [ngModel]="domain.record().aql" (ngModelChange)="updateRecordProperty('aql', $event)" class="form-control" name="aql" ngClass="{'required-field': element.drawRedBorder}"
+                                [disabled]="readOnly || aqlDisable()" (focus)="helpModalListener(lang().AQL, 'AQL', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:21')" >
+                                @for (aqlRecord of aqlArrayList(); track aqlRecord.order) {
+                                    <option name="aqlSelect" [value]="aqlRecord.aql">{{ aqlRecord.aql }}</option>
+                                }
                             </select>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{ lang().INSPECTION_LEVEL }}</label>
-                            <span *ngIf="isRequired" class="required">*</span>
+                            @if (isRequired) {
+                            <span class="required">*</span>
+                        }
                             <div class="row no-gutters">
                                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                                    <select id='specificCriteriaFormViewDropdown7' [(ngModel)]="domain.record.inspectionLevel" (ngModelChange)="dataChanged()" class="form-control" ngClass="{'required-field': element.drawRedBorder}" name="inspectionLevel"
-                                        [disabled]="readOnly || inspectionLevelDisable" (focus)="helpModalListener(lang().INSPECTION_LEVEL, 'Inspection_Level', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:22')" >
-                                        <option *ngFor="let inspectionLevel of levelElementArrayList" name="inspectionLevelSelect" [value]="inspectionLevel.value">{{ inspectionLevel.label }}</option>
+                                    <select id='specificCriteriaFormViewDropdown7' [ngModel]="domain.record().inspectionLevel" (ngModelChange)="updateRecordProperty('inspectionLevel', $event)" class="form-control" ngClass="{'required-field': element.drawRedBorder}" name="inspectionLevel"
+                                        [disabled]="readOnly || inspectionLevelDisable()" (focus)="helpModalListener(lang().INSPECTION_LEVEL, 'Inspection_Level', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:22')" >
+                                        @for (inspectionLevel of levelElementArrayList(); track inspectionLevel.value) {
+                                            <option name="inspectionLevelSelect" [value]="inspectionLevel.value">{{ inspectionLevel.label }}</option>
+                                        }
                                     </select>
                                 </div>
                             </div>
@@ -244,34 +270,34 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
                             <label class="fixed-length">
-                                <input id='specificCriteriaFormView15' type="radio" [disabled]="readOnly  || isToleranceControlCustom" name="measurementType" [(ngModel)]="domain.record.measurementType" value="A" 
-                                (ngModelChange)="measurementTypeChanged()" (focus)="helpModalListener(lang().ATTRIBUTE, 'Attribute_Variable', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:24')">
+                                <input id='specificCriteriaFormView15' type="radio" [disabled]="readOnly  || isToleranceControlCustom" name="measurementType" [ngModel]="domain.record().measurementType" value="A"
+                                (ngModelChange)="updateRecordProperty('measurementType', $event); measurementTypeChanged()" (focus)="helpModalListener(lang().ATTRIBUTE, 'Attribute_Variable', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:24')">
                                 {{lang().ATTRIBUTE}}
                             </label>              
                         </div>
                         <div class="col-sm-6" >
                             <div>
                                 <label>
-                                    <input id='specificCriteriaFormView16' type="checkbox" [(ngModel)]="domain.record.measurementReq" name="measurementReq"
-                                    [disabled]="readOnly || measurementReqDisable  || isToleranceControlCustom" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="measurementRequiredToggle()" 
+                                    <input id='specificCriteriaFormView16' type="checkbox" [ngModel]="domain.record().measurementReq" name="measurementReq"
+                                    [disabled]="readOnly || measurementReqDisable()  || isToleranceControlCustom" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="updateRecordProperty('measurementReq', $event); measurementRequiredToggle()"
                                     (focus)="helpModalListener(lang().MEASUREMENT_REQUIRED_FIELD, 'Measurements_Required', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:25')">
                                     {{lang().MEASUREMENT_REQUIRED_FIELD}}
                                 </label>
-                            </div>                 
+                            </div>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6" >
                             <label class="fixed-length" >
-                                <input id='specificCriteriaFormView17' type="radio" [disabled]="readOnly  || isToleranceControlCustom" [(ngModel)]="domain.record.measurementType" value="V" (ngModelChange)="measurementTypeChanged()"
+                                <input id='specificCriteriaFormView17' type="radio" [disabled]="readOnly  || isToleranceControlCustom" [ngModel]="domain.record().measurementType" value="V" (ngModelChange)="updateRecordProperty('measurementType', $event); measurementTypeChanged()"
                                 (focus)="helpModalListener(lang().VARIABLE, 'Attribute_Variable', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:26')" name="measurementType">
                                 {{lang().VARIABLE}}
-                            </label>                
+                            </label>
                         </div>
                         <div class="col-sm-6" >
                             <div>
                                 <label>
-                                    <input id='specificCriteriaFormView18' type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.allowAttributeSpecs" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="measurementRequiredToggle()"
+                                    <input id='specificCriteriaFormView18' type="checkbox" [disabled]="readOnly" [ngModel]="domain.record().allowAttributeSpecs" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="updateRecordProperty('allowAttributeSpecs', $event); measurementRequiredToggle()"
                                     (focus)="helpModalListener(lang().SHOW_MEASUREMENT_LIMITS, 'Show_Measurement_Limits', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:27')" name="allowAttributeSpecs">
                                     {{lang().SHOW_MEASUREMENT_LIMITS}}
                                 </label>
@@ -282,13 +308,13 @@
                     <div class="tipitem margin-betn-divs">
                         <div class="row">
                             <div class="col-sm-6">
-                                <label><input id='specificCriteriaFormView19' type="checkbox" [disabled]="toleranceControlDisable || readOnly" [(ngModel)]="domain.record.machineCapable" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="setDfltMachineDataTestName()"
+                                <label><input id='specificCriteriaFormView19' type="checkbox" [disabled]="toleranceControlDisable() || readOnly" [ngModel]="domain.record().machineCapable" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="setDfltMachineDataTestName()"
                                     (focus)="helpModalListener(lang().MACHINE_CAPABLE, 'MACHINE_CAPABLE', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:28')" name="machineCapable">
                                     {{ lang().MACHINE_CAPABLE }}</label><br>
                             </div>
                             <div class="col-sm-6">
                                 <label class="wrap-lablel">{{ lang().TEST_NAME }}</label>
-                                <input id='specificCriteriaFormView20' type="text" [(ngModel)]="domain.record.machineDataTestName" [disabled]="readOnly || domain.record.machineCapable != 'T'" (ngModelChange)="dataChanged()" capitalize="true" class="form-control"
+                                <input id='specificCriteriaFormView20' type="text" [ngModel]="domain.record().machineDataTestName" [disabled]="readOnly || domain.record().machineCapable != 'T'" (ngModelChange)="updateRecordProperty('machineDataTestName', $event)" capitalize="true" class="form-control"
                                 name="machineDataTestName" (focus)="helpModalListener(lang().TEST_NAME, 'TEST_NAME', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:29')"/>
                             </div>
                         </div>
@@ -296,21 +322,21 @@
                         <div class="tipitem margin-betn-divs">
                             <div class="col-sm-4" >
                                 <label class="fixed-length">
-                                    <input id='specificCriteriaFormView21' type="radio" [disabled]="domain.record.machineCapable != 'T' || readOnly " [(ngModel)]="domain.record.machineDataRetrievalMethod" value="S" (ngModelChange)="dataChanged()"
+                                    <input id='specificCriteriaFormView21' type="radio" [disabled]="domain.record().machineCapable != 'T' || readOnly " [ngModel]="domain.record().machineDataRetrievalMethod" value="S" (ngModelChange)="updateRecordProperty('machineDataRetrievalMethod', $event)"
                                     (focus)="helpModalListener(lang().STATIC, 'STATIC', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:30')" name="machineDataRetrievalMethod">
                                     {{ lang().STATIC }}
                                 </label>                
                             </div>
                             <div class="col-sm-4" >
                                 <label class="fixed-length">
-                                    <input id='specificCriteriaFormView22' type="radio" [disabled]="domain.record.machineCapable != 'T' || readOnly" [(ngModel)]="domain.record.machineDataRetrievalMethod" value="P" (ngModelChange)="dataChanged()"
+                                    <input id='specificCriteriaFormView22' type="radio" [disabled]="domain.record().machineCapable != 'T' || readOnly" [ngModel]="domain.record().machineDataRetrievalMethod" value="P" (ngModelChange)="updateRecordProperty('machineDataRetrievalMethod', $event)"
                                     (focus)="helpModalListener(lang().POLLING, 'POLLING', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:31')" name="machineDataRetrievalMethod">
                                     {{ lang().POLLING }}
                                 </label>                
                             </div>
                             <div class="col-sm-4" >
                                 <label class="fixed-length">
-                                    <input id='specificCriteriaFormView23' type="radio" [disabled]="domain.record.machineCapable != 'T' || readOnly" [(ngModel)]="domain.record.machineDataRetrievalMethod" value="A" (ngModelChange)="dataChanged()"
+                                    <input id='specificCriteriaFormView23' type="radio" [disabled]="domain.record().machineCapable != 'T' || readOnly" [ngModel]="domain.record().machineDataRetrievalMethod" value="A" (ngModelChange)="updateRecordProperty('machineDataRetrievalMethod', $event)"
                                     (focus)="helpModalListener(lang().AUTO_ACCEPT, 'AUTO_ACCEPT', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:32')" name="machineDataRetrievalMethod">
                                     {{ lang().AUTO_ACCEPT }}
                                 </label>                
@@ -318,18 +344,18 @@
                         </div>
                         <div>
                             <label class="wrap-lablel">{{ lang().DEVICE_ID }}</label>
-                            <input id='specificCriteriaFormView24' type="text" [(ngModel)]="domain.record.machineDataDeviceId" name="machineDataDeviceId" [disabled]="readOnly ||domain.record.machineCapable != 'T'" (ngModelChange)="dataChanged()" class="form-control"
+                            <input id='specificCriteriaFormView24' type="text" [ngModel]="domain.record().machineDataDeviceId" name="machineDataDeviceId" [disabled]="readOnly ||domain.record().machineCapable != 'T'" (ngModelChange)="updateRecordProperty('machineDataDeviceId', $event)" class="form-control"
                             maxlength="40" (focus)="helpModalListener(lang().DEVICE_ID, 'DEVICE_ID', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:33')"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
-                            <button id='specificCriteriaFormViewButton1' class="btn btn-md btn-primary" [disabled]="disableCustomFunction() || !domain.record.ipCriteriaPk" (click)="loadCustomElements()">
+                            <button id='specificCriteriaFormViewButton1' class="btn btn-md btn-primary" [disabled]="disableCustomFunction() || !domain.record().ipCriteriaPk" (click)="loadCustomElements()">
                                 {{lang().CUSTOM}}
                             </button>
                         </div>
                         <div class="col-md-3" style="padding-left: 0">
-                            <button id='specificCriteriaFormViewButton2' type="button" class="btn btn-primary" [disabled]="readOnly || domain.record.machineCapable != 'T'" (click)="testConnection()">
+                            <button id='specificCriteriaFormViewButton2' type="button" class="btn btn-primary" [disabled]="readOnly || domain.record().machineCapable != 'T'" (click)="testConnection()">
                                 {{lang().TEST_CONNECTION}}
                             </button>
                         </div>
@@ -344,27 +370,27 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="fixed-length">
-                                <input id='specificCriteriaFormView25' type="radio" [disabled]="readOnly" [(ngModel)]="domain.record.preloadQtyType" value="1" name="preloadQtyType" (ngModelChange)="preloadQtyTypeChanged()"
+                                <input id='specificCriteriaFormView25' type="radio" [disabled]="readOnly" [ngModel]="domain.record().preloadQtyType" value="1" name="preloadQtyType" (ngModelChange)="updateRecordProperty('preloadQtyType', $event); preloadQtyTypeChanged()"
                                 (focus)="helpModalListener(lang().ONE_ROW_PER_CRITERIA, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:35')" > {{ lang().ONE_ROW_PER_CRITERIA }}
-                            </label>  
+                            </label>
                         </div>
-                        <div class="col-md-6 col-sm-6 col-xs-12"> 
+                        <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="fixed-length">
-                                <input id='specificCriteriaFormView26' type="radio" [disabled]="readOnly" [(ngModel)]="domain.record.preloadQtyType" value="M" name="preloadQtyType" (ngModelChange)="preloadQtyTypeChanged()"
+                                <input id='specificCriteriaFormView26' type="radio" [disabled]="readOnly" [ngModel]="domain.record().preloadQtyType" value="M" name="preloadQtyType" (ngModelChange)="updateRecordProperty('preloadQtyType', $event); preloadQtyTypeChanged()"
                                 (focus)="helpModalListener(lang().MINIMUM_SMAPLE_QUANTITY, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:36')"> {{ lang().MINIMUM_SMAPLE_QUANTITY }}
-                            </label>                     
+                            </label>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="fixed-length">
-                                <input id='specificCriteriaFormView27' type="radio" [disabled]="readOnly" [(ngModel)]="domain.record.preloadQtyType" value="S" name="preloadQtyType" (ngModelChange)="preloadQtyTypeChanged()"
+                                <input id='specificCriteriaFormView27' type="radio" [disabled]="readOnly" [ngModel]="domain.record().preloadQtyType" value="S" name="preloadQtyType" (ngModelChange)="updateRecordProperty('preloadQtyType', $event); preloadQtyTypeChanged()"
                                 (focus)="helpModalListener(lang().SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:37')" > {{ lang().SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}
-                            </label> 
+                            </label>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <input type="number" validate-number max="9999999999" min="1" step="1" id="numberRowsPerPiece" [disabled]="readOnly || domain.record.preloadQtyType != 'S'" [(ngModel)]="domain.record.numberRowsPerPiece" 
-                            (ngModelChange)="dataChanged()" class="form-control" ngClass="{'required-field': drawRedBorder}" name="numberRowsPerPiece" autocomplete="off"/>
+                            <input type="number" validate-number max="9999999999" min="1" step="1" id="numberRowsPerPiece" [disabled]="readOnly || domain.record().preloadQtyType != 'S'" [ngModel]="domain.record().numberRowsPerPiece"
+                            (ngModelChange)="updateRecordProperty('numberRowsPerPiece', $event)" class="form-control" ngClass="{'required-field': drawRedBorder}" name="numberRowsPerPiece" autocomplete="off"/>
                         </div>
                     </div>          
                 </div>
@@ -375,13 +401,13 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
                             <div>
-                                <label><input id='specificCriteriaFormView28' type="checkbox" [disabled]="readOnly" [(ngModel)]="domain.record.toolNumbersRequired" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="requiredAssetToggle()" name="toolNumbersRequired"
+                                <label><input id='specificCriteriaFormView28' type="checkbox" [disabled]="readOnly" [ngModel]="domain.record().toolNumbersRequired" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="updateRecordProperty('toolNumbersRequired', $event); requiredAssetToggle()" name="toolNumbersRequired"
                                     (focus)="helpModalListener(lang().REQUIRE_TOOL_NUMBER_ENTRY, 'Tool_Usage_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:39')" > {{lang().REQUIRE_TOOL_NUMBER_ENTRY}}</label>
                             </div>
                             <div class="col-sm-12" >
                                 <label class="fixed-length">{{lang().MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
-                                <input id='specificCriteriaFormView29' type="number" validate-number max="9999999999" min="0" [(ngModel)]="domain.record.minimumNumberToolsRequired" [disabled]="readOnly || isToolNumberDisable" class="form-control" 
-                                (ngModelChange)="dataChanged()" ngClass="{'required-field': drawRedBorder}" name="minimumNumberToolsRequired"
+                                <input id='specificCriteriaFormView29' type="number" validate-number max="9999999999" min="0" [ngModel]="domain.record().minimumNumberToolsRequired" [disabled]="readOnly || isToolNumberDisable" class="form-control"
+                                (ngModelChange)="updateRecordProperty('minimumNumberToolsRequired', $event)" ngClass="{'required-field': drawRedBorder}" name="minimumNumberToolsRequired"
                                 (focus)="helpModalListener(lang().MINIMUM_NUMBER_OF_TOOL_REQUIRED, 'Tool_Usage_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:40')" />                     
                             </div>
                         </div>
@@ -393,11 +419,11 @@
                                 <div class="row">
                                     <div id="navBar"class="col-sm-12">
                                         <button id='specificCriteriaFormViewButton3' class="btn" title="New" (click)="addNewRequiredTool()"
-                                            [disabled]=" domain.record.toolNumbersRequired == 'F' || readOnly || toolNumberBtnDisable.add">
+                                            [disabled]=" domain.record().toolNumbersRequired == 'F' || readOnly || toolNumberBtnDisable.add">
                                             <i class=" glyphicon glyphicon-plus noMargin"></i>
                                         </button>
                                         <button id='specificCriteriaFormViewButton4' class="btn" title="Delete" (click)="deleteRequiredTool()"
-                                            [disabled]=" domain.record.toolNumbersRequired == 'F' || readOnly || toolNumberBtnDisable.delete">
+                                            [disabled]=" domain.record().toolNumbersRequired == 'F' || readOnly || toolNumberBtnDisable.delete">
                                             <i class="glyphicon glyphicon-minus noMargin"></i>
                                         </button>
                                         <button id='specificCriteriaFormViewButton5' class="btn" title="Save" (click)="saveRequiredToolRecord()"
@@ -443,70 +469,70 @@
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label>
-                                <input id='specificCriteriaFormView30' type="radio" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="B" (ngModelChange)="toleranceTypeToggle()"
+                                <input id='specificCriteriaFormView30' type="radio" [disabled]="readOnly || toleranceControlDisable()  || isToleranceControlCustom" [ngModel]="domain.record().toleranceType" value="B" (ngModelChange)="updateRecordProperty('toleranceType', $event); toleranceTypeToggle()"
                                 name="toleranceType" (focus)="helpModalListener(lang().BI_LATETERAL, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:41')" > {{ lang().BI_LATETERAL }}
-                            </label>                      
+                            </label>
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label>
-                                <input id='specificCriteriaFormView31' type="radio" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="U" (ngModelChange)="toleranceTypeToggle()"
+                                <input id='specificCriteriaFormView31' type="radio" [disabled]="readOnly || toleranceControlDisable()  || isToleranceControlCustom" [ngModel]="domain.record().toleranceType" value="U" (ngModelChange)="updateRecordProperty('toleranceType', $event); toleranceTypeToggle()"
                                 name="toleranceType" (focus)="helpModalListener(lang().UNILATERAL, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:42')" > {{ lang().UNILATERAL }}
-                            </label> 
-    
+                            </label>
+
                         </div>
-                        <div class="col-md-3 col-sm-3 col-xs-6">  
+                        <div class="col-md-3 col-sm-3 col-xs-6">
                             <label>
-                                <input id='specificCriteriaFormView32' type="radio" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="X" (ngModelChange)="toleranceTypeToggle()"
+                                <input id='specificCriteriaFormView32' type="radio" [disabled]="readOnly || toleranceControlDisable()  || isToleranceControlCustom" [ngModel]="domain.record().toleranceType" value="X" (ngModelChange)="updateRecordProperty('toleranceType', $event); toleranceTypeToggle()"
                                 name="toleranceType" (focus)="helpModalListener(lang().UNILATERAL_MAX_ONLY, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:43')" > {{ lang().UNILATERAL_MAX_ONLY }}
-                            </label>                   
+                            </label>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label>
-                                <input id='specificCriteriaFormView33' type="radio" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="N" (ngModelChange)="toleranceTypeToggle()"
+                                <input id='specificCriteriaFormView33' type="radio" [disabled]="readOnly || toleranceControlDisable()  || isToleranceControlCustom" [ngModel]="domain.record().toleranceType" value="N" (ngModelChange)="updateRecordProperty('toleranceType', $event); toleranceTypeToggle()"
                                 name="toleranceType" (focus)="helpModalListener(lang().UNILATERAL_MIN_ONLY, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:44')" > {{ lang().UNILATERAL_MIN_ONLY }}
-                            </label> 
-                        </div>
-                        <div class="col-md-3 col-sm-3 col-xs-6">  
-                            <label>
-                                <input id='specificCriteriaFormView34' type="radio" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="M" (ngModelChange)="toleranceTypeToggle()"
-                                name="toleranceType" (focus)="helpModalListener(lang().UNILATERAL_MIN_MAX, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:45')" > {{ lang().UNILATERAL_MIN_MAX }}
-                            </label>                   
+                            </label>
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label>
-                                <input id='specificCriteriaFormView35' type="radio" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="T" (ngModelChange)="toleranceTypeToggle()"
+                                <input id='specificCriteriaFormView34' type="radio" [disabled]="readOnly || toleranceControlDisable()  || isToleranceControlCustom" [ngModel]="domain.record().toleranceType" value="M" (ngModelChange)="updateRecordProperty('toleranceType', $event); toleranceTypeToggle()"
+                                name="toleranceType" (focus)="helpModalListener(lang().UNILATERAL_MIN_MAX, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:45')" > {{ lang().UNILATERAL_MIN_MAX }}
+                            </label>
+                        </div>
+                        <div class="col-md-3 col-sm-3 col-xs-6">
+                            <label>
+                                <input id='specificCriteriaFormView35' type="radio" [disabled]="readOnly || toleranceControlDisable()  || isToleranceControlCustom" [ngModel]="domain.record().toleranceType" value="T" (ngModelChange)="updateRecordProperty('toleranceType', $event); toleranceTypeToggle()"
                                 name="toleranceType" (focus)="helpModalListener(lang().TARGET_ONLY, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:46')"> {{ lang().TARGET_ONLY }}
-                            </label> 
+                            </label>
                         </div>
-                        <div class="col-md-3 col-sm-3 col-xs-6">  
+                        <div class="col-md-3 col-sm-3 col-xs-6">
                             <label>
-                                <input id='specificCriteriaFormView36' type="radio" name="toleranceType" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="K" (ngModelChange)="toleranceTypeToggle()"> {{ lang().DATE_CAPTURE }}
-                            </label>                   
+                                <input id='specificCriteriaFormView36' type="radio" name="toleranceType" [disabled]="readOnly || toleranceControlDisable()  || isToleranceControlCustom" [ngModel]="domain.record().toleranceType" value="K" (ngModelChange)="updateRecordProperty('toleranceType', $event); toleranceTypeToggle()"> {{ lang().DATE_CAPTURE }}
+                            </label>
                         </div>
-                        <div class="col-md-3 col-sm-3 col-xs-6">  
+                        <div class="col-md-3 col-sm-3 col-xs-6">
                             <label>
-                                <input id='specificCriteriaFormView37' type="radio" name="toleranceType" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="D" (ngModelChange)="toleranceTypeToggle()"
+                                <input id='specificCriteriaFormView37' type="radio" name="toleranceType" [disabled]="readOnly || toleranceControlDisable()  || isToleranceControlCustom" [ngModel]="domain.record().toleranceType" value="D" (ngModelChange)="updateRecordProperty('toleranceType', $event); toleranceTypeToggle()"
                                 (focus)="helpModalListener(lang().DATA_COLLECTION, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:47')" > {{ lang().DATA_COLLECTION }}
-                            </label>                   
+                            </label>
                         </div>
-                        <div class="col-md-3 col-sm-3 col-xs-6">  
+                        <div class="col-md-3 col-sm-3 col-xs-6">
                             <label>
-                                <input id='specificCriteriaFormView38' type="radio" name="toleranceType" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="A" (ngModelChange)="toleranceTypeToggle()"> {{ lang().DATA_COLLECTION_ALPHA_NUMERIC }}
-                            </label>                   
+                                <input id='specificCriteriaFormView38' type="radio" name="toleranceType" [disabled]="readOnly || toleranceControlDisable()  || isToleranceControlCustom" [ngModel]="domain.record().toleranceType" value="A" (ngModelChange)="updateRecordProperty('toleranceType', $event); toleranceTypeToggle()"> {{ lang().DATA_COLLECTION_ALPHA_NUMERIC }}
+                            </label>
                         </div>
-                        <div class="col-md-3 col-sm-3 col-xs-6">  
+                        <div class="col-md-3 col-sm-3 col-xs-6">
                             <label>
-                                <input id='specificCriteriaFormView39' type="radio" name="toleranceType" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" [(ngModel)]="domain.record.toleranceType" value="C" (ngModelChange)="toleranceTypeToggle()"
+                                <input id='specificCriteriaFormView39' type="radio" name="toleranceType" [disabled]="readOnly || toleranceControlDisable()  || isToleranceControlCustom" [ngModel]="domain.record().toleranceType" value="C" (ngModelChange)="updateRecordProperty('toleranceType', $event); toleranceTypeToggle()"
                                 (focus)="helpModalListener(lang().CUSTOM, 'Tolerance_Control_GB', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:48')" > {{ lang().CUSTOM }}
-                            </label>                   
+                            </label>
                         </div>
-                        <div class="col-md-3 col-sm-3 col-xs-6">  
+                        <div class="col-md-3 col-sm-3 col-xs-6">
                             <label>
-                                <input id='specificCriteriaFormView40' type="radio" name="toleranceType" [disabled]="readOnly || toleranceControlDisable  || isToleranceControlCustom" 
-                                [(ngModel)]="domain.record.toleranceType" value="P" (ngModelChange)="toleranceTypeToggle()"> {{ lang().POSITION }}
-                            </label>                   
+                                <input id='specificCriteriaFormView40' type="radio" name="toleranceType" [disabled]="readOnly || toleranceControlDisable()  || isToleranceControlCustom"
+                                [ngModel]="domain.record().toleranceType" value="P" (ngModelChange)="updateRecordProperty('toleranceType', $event); toleranceTypeToggle()"> {{ lang().POSITION }}
+                            </label>
                         </div>
                     </div>        
                 </div>
@@ -521,24 +547,24 @@
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{lang().MINIMUM_DECIMAL_PRECISION }}</label>
-                            <input  type="number" validate-number max="6" min="0" step="1" id="minDecimalPrecision" [disabled]="readOnly || toleranceControlDisable || toleranceControlDisable" 
-                            [(ngModel)]="domain.record.minimumDecimalPrecision" (ngModelChange)="precisionChanged()" class="form-control" name="minimumDecimalPrecision"
-                            ngClass="{'required-field': drawRedBorder}" (focus)="helpModalListener(lang().MINIMUM_DECIMAL_PRECISION, 'Minimum_Decimal_Precision', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:50')"/>                      
+                            <input  type="number" validate-number max="6" min="0" step="1" id="minDecimalPrecision" [disabled]="readOnly || toleranceControlDisable() || toleranceControlDisable()"
+                            [ngModel]="domain.record().minimumDecimalPrecision" (ngModelChange)="updateRecordProperty('minimumDecimalPrecision', $event); precisionChanged()" class="form-control" name="minimumDecimalPrecision"
+                            ngClass="{'required-field': drawRedBorder}" (focus)="helpModalListener(lang().MINIMUM_DECIMAL_PRECISION, 'Minimum_Decimal_Precision', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:50')"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{lang().MINIMUM }}</label>
                             <input id='specificCriteriaFormView41' type="number" validate-number max="9999999.999999" min="-9999999.999999" step="stepValue"
-                            [disabled]="readOnly ||specMinDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()" [(ngModel)]="domain.record.specMin"
-                            class="form-control" ngClass="{'required-field': drawRedBorder}" name="specMin" autocomplete="off" (ngModelChange)="dataChanged()"
+                            [disabled]="readOnly ||specMinDisable || toleranceControlDisable()" (blur)="calculateToleranceFieldValues()" [ngModel]="domain.record().specMin"
+                            class="form-control" ngClass="{'required-field': drawRedBorder}" name="specMin" autocomplete="off" (ngModelChange)="updateRecordProperty('specMin', $event)"
                             (focus)="helpModalListener(lang().MINIMUM, 'Minimum_Measurement', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:51')"/>                      
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{lang().NEGATIVE_TOLERANCE }}</label>
                             <input id='specificCriteriaFormView42' type="number" validate-number max="9999999.999999" min="-9999999.999999" step="stepValue"
-                            [disabled]="readOnly || negativeToleranceDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()" [(ngModel)]="domain.record.negativeTolerance" 
-                            class="form-control" ngClass="{'required-field': drawRedBorder}" name="negativeTolerance" autocomplete="off" (ngModelChange)="dataChanged()"
+                            [disabled]="readOnly || negativeToleranceDisable || toleranceControlDisable()" (blur)="calculateToleranceFieldValues()" [ngModel]="domain.record().negativeTolerance"
+                            class="form-control" ngClass="{'required-field': drawRedBorder}" name="negativeTolerance" autocomplete="off" (ngModelChange)="updateRecordProperty('negativeTolerance', $event)"
                             (focus)="helpModalListener(lang().NEGATIVE_TOLERANCE, 'Tolerance', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:52')" />                      
                         </div>
                     </div>    
@@ -546,15 +572,15 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{lang().TARGET }}</label>
                             <input id='specificCriteriaFormView43' type="number" validate-number max="9999999.999999" min="-9999999.999999" step="stepValue"
-                            [disabled]="readOnly ||targetDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()"  [(ngModel)]="domain.record.target"
-                            class="form-control" ngClass="{'required-field': drawRedBorder}" name="target" autocomplete="off" (ngModelChange)="dataChanged()"
+                            [disabled]="readOnly ||targetDisable || toleranceControlDisable()" (blur)="calculateToleranceFieldValues()"  [ngModel]="domain.record().target"
+                            class="form-control" ngClass="{'required-field': drawRedBorder}" name="target" autocomplete="off" (ngModelChange)="updateRecordProperty('target', $event)"
                             (focus)="helpModalListener(lang().TARGET, 'Target', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:53')" />                      
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{lang().BILETERAL_TOLERANCE }}</label>
-                            <input id='specificCriteriaFormView44' type="text" validate-number max="9999999.999999" min="-9999999.999999" step="stepValue" 
-                            makeValidFloatingPointData [integerLen]="7" [floatLen]="6" [disabled]="readOnly ||bilateralToleranceDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()"
-                            [(ngModel)]="domain.record.bilateralTolerance" class="form-control" ngClass="{'required-field': drawRedBorder}" name="bilateralTolerance" autocomplete="off" (ngModelChange)="dataChanged()"
+                            <input id='specificCriteriaFormView44' type="text" validate-number max="9999999.999999" min="-9999999.999999" step="stepValue"
+                            makeValidFloatingPointData [integerLen]="7" [floatLen]="6" [disabled]="readOnly ||bilateralToleranceDisable || toleranceControlDisable()" (blur)="calculateToleranceFieldValues()"
+                            [ngModel]="domain.record().bilateralTolerance" class="form-control" ngClass="{'required-field': drawRedBorder}" name="bilateralTolerance" autocomplete="off" (ngModelChange)="updateRecordProperty('bilateralTolerance', $event)"
                             (focus)="helpModalListener(lang().BILETERAL_TOLERANCE, 'Tolerance', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:54')" />                      
                         </div>
                     </div>      
@@ -562,15 +588,15 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{lang().MAXIMUM }}</label>
                             <input id='specificCriteriaFormView45' type="number" validate-number max="9999999.999999" min="-9999999.999999" step="stepValue"
-                            [disabled]="readOnly ||specMaxDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()"
-                            [(ngModel)]="domain.record.specMax" class="form-control" ngClass="{'required-field': drawRedBorder}" name="specMax" autocomplete="off" (ngModelChange)="dataChanged()"
+                            [disabled]="readOnly ||specMaxDisable || toleranceControlDisable()" (blur)="calculateToleranceFieldValues()"
+                            [ngModel]="domain.record().specMax" class="form-control" ngClass="{'required-field': drawRedBorder}" name="specMax" autocomplete="off" (ngModelChange)="updateRecordProperty('specMax', $event)"
                             (focus)="helpModalListener(lang().MAXIMUM, 'Maximum_Measurement', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:55')" />                      
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{lang().POSITIVE_TOLERANCE }}</label>
                             <input id='specificCriteriaFormView46' type="number" validate-number max="9999999.999999" min="-9999999.999999" step="stepValue"
-                            [disabled]="readOnly ||positiveToleranceDisable || toleranceControlDisable" (blur)="calculateToleranceFieldValues()"
-                            [(ngModel)]="domain.record.positiveTolerance" class="form-control" ngClass="{'required-field': drawRedBorder}" name="positiveTolerance" autocomplete="off" (ngModelChange)="dataChanged()"
+                            [disabled]="readOnly ||positiveToleranceDisable || toleranceControlDisable()" (blur)="calculateToleranceFieldValues()"
+                            [ngModel]="domain.record().positiveTolerance" class="form-control" ngClass="{'required-field': drawRedBorder}" name="positiveTolerance" autocomplete="off" (ngModelChange)="updateRecordProperty('positiveTolerance', $event)"
                             (focus)="helpModalListener(lang().POSITIVE_TOLERANCE, 'Tolerance', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:56')"/>                      
                         </div>
                     </div>   
@@ -578,38 +604,38 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>
                                 <input id='specificCriteriaFormView47' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
-                                    [disabled]="readOnly || domain.record.toleranceType != 'A'"
-                                    [(ngModel)]="domain.record.validateAlphanumVal" name="validateAlphanumVal" autocomplete="off" (ngModelChange)="dataChanged()"/>{{lang().VALIDATE_ALPHA_NUMERIC}}
+                                    [disabled]="readOnly || domain.record().toleranceType != 'A'"
+                                    [ngModel]="domain.record().validateAlphanumVal" name="validateAlphanumVal" autocomplete="off" (ngModelChange)="updateRecordProperty('validateAlphanumVal', $event)"/>{{lang().VALIDATE_ALPHA_NUMERIC}}
                             </label>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label>{{lang().ALPHA_NUMERIC_TARGET }}</label>
-                            <input id='specificCriteriaFormView48' type="text" maxlength="50" [disabled]="readOnly || domain.record.toleranceType != 'A' || domain.record.validateAlphanumVal != 'T'"
-                                [(ngModel)]="domain.record.alphaNumericTarget" class="form-control" name="alphaNumericTarget" autocomplete="off" (ngModelChange)="dataChanged()"/>                      
+                            <input id='specificCriteriaFormView48' type="text" maxlength="50" [disabled]="readOnly || domain.record().toleranceType != 'A' || domain.record().validateAlphanumVal != 'T'"
+                                [ngModel]="domain.record().alphaNumericTarget" class="form-control" name="alphaNumericTarget" autocomplete="off" (ngModelChange)="updateRecordProperty('alphaNumericTarget', $event)"/>                      
                         </div>
                     </div>  
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;">{{lang().DIM_X_MAX }}</label>
-                            <input id='specificCriteriaFormView49' type="text" [disabled]="readOnly || positionDimEnabled || toleranceControlDisable"
-                            [(ngModel)]="domain.charDimProperties.dimXMax" class="form-control" ngClass="{'required-field': drawRedBorder}" name="dimXMax" autocomplete="off" (ngModelChange)="charDimPropertiesChanged()"/>                      
+                            <input id='specificCriteriaFormView49' type="text" [disabled]="readOnly || positionDimEnabled || toleranceControlDisable()"
+                            [ngModel]="domain.charDimProperties().dimXMax" class="form-control" ngClass="{'required-field': drawRedBorder}" name="dimXMax" autocomplete="off" (ngModelChange)="updateCharDimProperty('dimXMax', $event); charDimPropertiesChanged()"/>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;">{{lang().DIM_X_MIN }}</label>
-                            <input id='specificCriteriaFormView50' type="text" [disabled]="readOnly || positionDimEnabled || toleranceControlDisable"
-                            [(ngModel)]="domain.charDimProperties.dimXMin" class="form-control" ngClass="{'required-field': drawRedBorder}" name="dimXMin" autocomplete="off" (ngModelChange)="charDimPropertiesChanged()"/>                     
+                            <input id='specificCriteriaFormView50' type="text" [disabled]="readOnly || positionDimEnabled || toleranceControlDisable()"
+                            [ngModel]="domain.charDimProperties().dimXMin" class="form-control" ngClass="{'required-field': drawRedBorder}" name="dimXMin" autocomplete="off" (ngModelChange)="updateCharDimProperty('dimXMin', $event); charDimPropertiesChanged()"/>
                         </div>
-                    </div> 
+                    </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;">{{lang().DIM_Y_MAX }}</label>
-                            <input id='specificCriteriaFormView51' type="text" [disabled]="readOnly || positionDimEnabled || toleranceControlDisable"
-                            [(ngModel)]="domain.charDimProperties.dimYMax" class="form-control" ngClass="{'required-field': drawRedBorder}" name="dimYMax" autocomplete="off" (ngModelChange)="charDimPropertiesChanged()"/>                      
+                            <input id='specificCriteriaFormView51' type="text" [disabled]="readOnly || positionDimEnabled || toleranceControlDisable()"
+                            [ngModel]="domain.charDimProperties().dimYMax" class="form-control" ngClass="{'required-field': drawRedBorder}" name="dimYMax" autocomplete="off" (ngModelChange)="updateCharDimProperty('dimYMax', $event); charDimPropertiesChanged()"/>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <label class="wrap-lablel" style="width:160px;">{{lang().DIM_Y_MIN }}</label>
-                            <input id='specificCriteriaFormView52' type="text" [disabled]="readOnly || positionDimEnabled || toleranceControlDisable"
-                            [(ngModel)]="domain.charDimProperties.dimYMin" class="form-control" ngClass="{'required-field': drawRedBorder}" name="dimYMin" autocomplete="off" (ngModelChange)="charDimPropertiesChanged()"/>                         
+                            <input id='specificCriteriaFormView52' type="text" [disabled]="readOnly || positionDimEnabled || toleranceControlDisable()"
+                            [ngModel]="domain.charDimProperties().dimYMin" class="form-control" ngClass="{'required-field': drawRedBorder}" name="dimYMin" autocomplete="off" (ngModelChange)="updateCharDimProperty('dimYMin', $event); charDimPropertiesChanged()"/>
                         </div>
                     </div> 
                 </div>
@@ -621,22 +647,24 @@
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
                                     <label>{{lang().GD_AND_T }}</label>
-                                    <select id='specificCriteriaFormViewDropdown8' [(ngModel)]="domain.record.gdtPrimary" (ngModelChange)="dataChanged()" class="form-control" name="gdtPrimary" ngClass="{'required-field': element.drawRedBorder}" style="font-family: verisurfgdt;"
-                                        [disabled]="readOnly || toleranceControlDisable" (focus)="helpModalListener(lang().GD_AND_T, 'GD_AND_T', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:57')" >
-                                        <option *ngFor="let gd_t of gdtPrimaryList" name="gdtPrimarySelect" [value]="gd_t">{{ gd_t }}</option>
+                                    <select id='specificCriteriaFormViewDropdown8' [ngModel]="domain.record().gdtPrimary" (ngModelChange)="updateRecordProperty('gdtPrimary', $event)" class="form-control" name="gdtPrimary" ngClass="{'required-field': element.drawRedBorder}" style="font-family: verisurfgdt;"
+                                        [disabled]="readOnly || toleranceControlDisable()" (focus)="helpModalListener(lang().GD_AND_T, 'GD_AND_T', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:57')" >
+                                        @for (gd_t of gdtPrimaryList; track gd_t) {
+                                            <option name="gdtPrimarySelect" [value]="gd_t">{{ gd_t }}</option>
+                                        }
                                     </select>
                                 </div>
                                 <div class="col-sm-6">
                                     <label>{{lang().DESCRIPTION }}</label>
-                                    <input id='specificCriteriaFormView53' type="text" [(ngModel)]="domain.record.gdtDescription" (ngModelChange)="dataChanged()" style="font-family: verisurfgdt;"
-                                    maxlength="30" [disabled]="readOnly || toleranceControlDisable" class="form-control" ngClass="{'required-field': drawRedBorder}" name="gdtDescription"
+                                    <input id='specificCriteriaFormView53' type="text" [ngModel]="domain.record().gdtDescription" (ngModelChange)="updateRecordProperty('gdtDescription', $event)" style="font-family: verisurfgdt;"
+                                    maxlength="30" [disabled]="readOnly || toleranceControlDisable()" class="form-control" ngClass="{'required-field': drawRedBorder}" name="gdtDescription"
                                     autocomplete="off" (focus)="helpModalListener(lang().DESCRIPTION, 'Description', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:58')" /> 
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
                                     <label>{{lang().UNIT_OF_MEASURE }}</label>
-                                    <input id='specificCriteriaFormView54' type="text" [disabled]="readOnly || toleranceControlDisable" [(ngModel)]="domain.record.units2" (ngModelChange)="dataChanged()"
+                                    <input id='specificCriteriaFormView54' type="text" [disabled]="readOnly || toleranceControlDisable()" [ngModel]="domain.record().units2" (ngModelChange)="updateRecordProperty('units2', $event)"
                                     maxlength="4" class="form-control" ngClass="{'required-field': drawRedBorder}" name="units2" autocomplete="off"
                                     (focus)="helpModalListener(lang().UNIT_OF_MEASURE, 'Unit_of_Measure', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:59')"/> 
                                 </div>
@@ -649,16 +677,17 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
                             <label>{{lang().SPC_CRITERIA_SN }}</label>
-                            <input id='specificCriteriaFormView55' type="number" validate-number [(ngModel)]="domain.record.spcCritSn" class="form-control" name="spcCritSn" readonly ngClass="{'required-field': drawRedBorder}"
+                            <input id='specificCriteriaFormView55' type="number" validate-number [ngModel]="domain.record().spcCritSn" (ngModelChange)="updateRecordProperty('spcCritSn', $event)" class="form-control" name="spcCritSn" readonly ngClass="{'required-field': drawRedBorder}"
                             (focus)="helpModalListener(lang().SPC_CRITERIA_SN, 'SPC_Criteria_SN', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:60')" />   
-                            <span (click)="showInfoDrilldownFrom(domain.record.spcCritSn)" 
-                                    *ngIf="((domain.record.spcCritSn != null) && (domain.record.spcCritSn > 0))" 
-                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: calc(100% - 35px)" class="form-control-feedback">
-                                <i class="glyphicon glyphicon-info-sign"></i>
-                            </span>        
+                            @if ((domain.record().spcCritSn != null) && (domain.record().spcCritSn > 0)) {
+                                <span (click)="showInfoDrilldownFrom(domain.record().spcCritSn)"
+                                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: calc(100% - 35px)" class="form-control-feedback">
+                                    <i class="glyphicon glyphicon-info-sign"></i>
+                                </span>
+                            }        
                         </div>
                         <div class="col-sm-6" >
-                            <button id='specificCriteriaFormViewButton7' class="btn btn-md btn-primary" (click)="toggleSpcCriteria()" [disabled]="readOnly || toleranceControlDisable || domain.record.spcCritSn != null ">{{ lang().CREATE_SPC_CRITERIA }}</button>              
+                            <button id='specificCriteriaFormViewButton7' class="btn btn-md btn-primary" (click)="toggleSpcCriteria()" [disabled]="readOnly || toleranceControlDisable() || domain.record().spcCritSn != null ">{{ lang().CREATE_SPC_CRITERIA }}</button>              
                         </div>
                     </div>
                 </div>
@@ -673,28 +702,28 @@
                         <div class="row margin-btn-rows">
                             <div class="col-sm-6">
                                 <label>
-                                    <input id='specificCriteriaFormView56' type="radio" name="periodType" [disabled]="readOnly" [(ngModel)]="domain.record.periodType" value="N" (ngModelChange)="scheduleTypeToggle()"
+                                    <input id='specificCriteriaFormView56' type="radio" name="periodType" [disabled]="readOnly" [ngModel]="domain.record().periodType" value="N" (ngModelChange)="updateRecordProperty('periodType', $event); scheduleTypeToggle()"
                                     (focus)="helpModalListener(lang().NONE, 'Schedule_Type', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:62')" >
                                     {{ lang().NONE }}
-                                </label> 
-                            </div>
-                            <div class="col-sm-6">   
-                                <label>
-                                    <input id='specificCriteriaFormView57' type="radio" name="periodType" [disabled]="readOnly" [(ngModel)]="domain.record.periodType" value="S" (ngModelChange)="scheduleTypeToggle()"
-                                    (focus)="helpModalListener(lang().TIME, 'Schedule_Type', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:63')" >
-                                    {{ lang().TIME }}
-                                </label>  
-                            </div>
-                            <div class="col-sm-6"> 
-                                <label>
-                                    <input id='specificCriteriaFormView58' type="radio" name="periodType" [disabled]="readOnly" [(ngModel)]="domain.record.periodType" value="Q" (ngModelChange)="scheduleTypeToggle()"
-                                    (focus)="helpModalListener(lang().QUANTITY, 'Schedule_Type', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:64')" >
-                                    {{ lang().QUANTITY }}
-                                </label>                     
+                                </label>
                             </div>
                             <div class="col-sm-6">
                                 <label>
-                                    <input id='specificCriteriaFormView59' type="radio" name="periodType" [disabled]="readOnly" [(ngModel)]="domain.record.periodType" value="E" (ngModelChange)="scheduleTypeToggle()"
+                                    <input id='specificCriteriaFormView57' type="radio" name="periodType" [disabled]="readOnly" [ngModel]="domain.record().periodType" value="S" (ngModelChange)="updateRecordProperty('periodType', $event); scheduleTypeToggle()"
+                                    (focus)="helpModalListener(lang().TIME, 'Schedule_Type', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:63')" >
+                                    {{ lang().TIME }}
+                                </label>
+                            </div>
+                            <div class="col-sm-6">
+                                <label>
+                                    <input id='specificCriteriaFormView58' type="radio" name="periodType" [disabled]="readOnly" [ngModel]="domain.record().periodType" value="Q" (ngModelChange)="updateRecordProperty('periodType', $event); scheduleTypeToggle()"
+                                    (focus)="helpModalListener(lang().QUANTITY, 'Schedule_Type', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:64')" >
+                                    {{ lang().QUANTITY }}
+                                </label>
+                            </div>
+                            <div class="col-sm-6">
+                                <label>
+                                    <input id='specificCriteriaFormView59' type="radio" name="periodType" [disabled]="readOnly" [ngModel]="domain.record().periodType" value="E" (ngModelChange)="updateRecordProperty('periodType', $event); scheduleTypeToggle()"
                                     (focus)="helpModalListener(lang().EXPIRES, 'Schedule_Type', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:65')" >
                                     {{ lang().EXPIRES }}
                                 </label> 
@@ -706,37 +735,41 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
                             <label>{{lang().FREQUENCY_TYPE }}</label>
-                            <select id='specificCriteriaFormViewDropdown9' [(ngModel)]="domain.record.frequencyType" class="form-control" (ngModelChange)="dataChanged()" name="frequencyType"
-                                [disabled]="readOnly || frequencyTypeDisable" (focus)="helpModalListener(lang().FREQUENCY_TYPE, 'Frequency_Type', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:66')" >
-                                <option *ngFor="let frequency of frequencyTypeList" name="frequencyTypeSelect" [value]="frequency">{{ frequency }}</option>
+                            <select id='specificCriteriaFormViewDropdown9' [ngModel]="domain.record().frequencyType" class="form-control" (ngModelChange)="updateRecordProperty('frequencyType', $event)" name="frequencyType"
+                                [disabled]="readOnly || frequencyTypeDisable()" (focus)="helpModalListener(lang().FREQUENCY_TYPE, 'Frequency_Type', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:66')" >
+                                @for (frequency of frequencyTypeList; track frequency) {
+                                    <option name="frequencyTypeSelect" [value]="frequency">{{ frequency }}</option>
+                                }
                             </select>              
                         </div> 
                         <div class="col-sm-6">
                             <label>{{lang().FREQUENCY }}</label>
-                            <input type="number" validate-number min="0" max="9999" id="frequency" [(ngModel)]="domain.record.frequency"  [disabled]="readOnly || frequencyDisable"
-                            class="form-control" ngClass="{'required-field': drawRedBorder}" name="frequency"
+                            <input type="number" validate-number min="0" max="9999" id="frequency" [ngModel]="domain.record().frequency"  [disabled]="readOnly || frequencyDisable()"
+                            class="form-control" ngClass="{'required-field': drawRedBorder}" name="frequency" (ngModelChange)="updateRecordProperty('frequency', $event)"
                             (focus)="helpModalListener(lang().FREQUENCY, 'Frequency', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:67')" />                
                         </div>
                         <div class="col-sm-6">
                             <label>{{lang().PEICES_AND_LOTS }}</label>
-                            <select id='specificCriteriaFormViewDropdown10' [(ngModel)]="domain.record.quantityType" class="form-control" (ngModelChange)="dataChanged()" name="quantityType"
-                                [disabled]="readOnly || quantityTypeDisable" (focus)="helpModalListener(lang().PEICES_AND_LOTS, 'Pieces_Lots', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:68')" >
-                                <option *ngFor="let qtyType of qtyTypeList" name="quantityTypeSelect" [value]="qtyType">{{ qtyType }}</option>
+                            <select id='specificCriteriaFormViewDropdown10' [ngModel]="domain.record().quantityType" class="form-control" (ngModelChange)="updateRecordProperty('quantityType', $event)" name="quantityType"
+                                [disabled]="readOnly || quantityTypeDisable()" (focus)="helpModalListener(lang().PEICES_AND_LOTS, 'Pieces_Lots', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:68')" >
+                                @for (qtyType of qtyTypeList; track qtyType) {
+                                    <option name="quantityTypeSelect" [value]="qtyType">{{ qtyType }}</option>
+                                }
                             </select>               
                         </div>
                         <div class="col-sm-6">
                             <label>{{lang().QUANTITY }}</label>
-                            <input type="number" validate-number id="quantity" step='0.0001' [(ngModel)]="domain.record.quantity" [disabled]="readOnly || quantityDisable" class="form-control" name="quantity"
-                            ngClass="{'required-field': drawRedBorder}" (focus)="helpModalListener(lang().QUANTITY, 'Quantity', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:69')" />                
+                            <input type="number" validate-number id="quantity" step='0.0001' [ngModel]="domain.record().quantity" [disabled]="readOnly || quantityDisable()" class="form-control" name="quantity"
+                            ngClass="{'required-field': drawRedBorder}" (ngModelChange)="updateRecordProperty('quantity', $event)" (focus)="helpModalListener(lang().QUANTITY, 'Quantity', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:69')" />                
                         </div>
                         <div class="col-sm-6">
                             <label>{{lang().DATE_EXPIRES }}</label>
                             <tip-date-field
                                 inputId="specificCriteriaFormView60"
                                 className="form-control"
-                                [(value)]="domain.record.dateExpires"
+                                [(value)]="domain.record().dateExpires"
                                 (onValueChanged)="dataChanged()"
-                                [readOnly]="readOnly || dateExpiresDisable"
+                                [readOnly]="readOnly || dateExpiresDisable()"
                                 (onFocusIn)="helpModalListener(lang().DATE_EXPIRES, 'Date_Expires', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:70')">
                             </tip-date-field>                
                         </div>
@@ -748,14 +781,20 @@
             <div class="row">
                 <div class="col-sm-12">
                     <label>{{ lang().CRITERIA_INSTRUCTION }}</label>
-                    <span *ngIf="isRequired" class="required">*</span>
+                    @if (isRequired) {
+                        <span class="required">*</span>
+                    }
                     <span class="pull-right">
                         <button id='specificCriteriaFormViewButton8' class="btn btn-md btn-sm btn-default" title="" (click)="changeExpand()">
-                            <span *ngIf="!expanded"><i class="fa fa-expand noMargin"></i></span>
-                            <span *ngIf="expanded"><i class="fa fa-compress noMargin"></i></span>
+                            @if (!expanded()) {
+                                <span><i class="fa fa-expand noMargin"></i></span>
+                            }
+                            @if (expanded()) {
+                                <span><i class="fa fa-compress noMargin"></i></span>
+                            }
                         </button>
                     </span>
-                    <dx-html-editor id='specificCriteriaFormViewHTMLEditor1' #htmlEditorContainer [(value)]="domain.memoText" [readOnly]="readOnly"
+                    <dx-html-editor id='specificCriteriaFormViewHTMLEditor1' #htmlEditorContainer [value]="domain.memoText()" (valueChange)="updateMemoText($event)" [readOnly]="readOnly"
                     (onFocusIn)="helpModalListener(lang().CRITERIA_INSTRUCTION, 'Criteria_Instructions', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:71')"></dx-html-editor>
                 </div>
             </div>
@@ -774,21 +813,23 @@
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
                 <label>{{lang().DATE_REVISED }}</label>
-                <input id='specificCriteriaFormView61' [ngModel]="domain.record.critDate" class="form-control" ngClass="{'required-field': drawRedBorder}" readonly name="critDate"
+                <input id='specificCriteriaFormView61' [ngModel]="domain.record().critDate" class="form-control" ngClass="{'required-field': drawRedBorder}" readonly name="critDate"
                 (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:73')" />                
             </div>
             <div class="col-sm-3">
                 <label>{{lang().REVISED_BY }}</label>
-                <input id='specificCriteriaFormView62' type="text" [ngModel]="domain.record.whoModified" class="form-control" ngClass="{'required-field': drawRedBorder}" readonly name="whoModified"
+                <input id='specificCriteriaFormView62' type="text" [ngModel]="domain.record().whoModified" class="form-control" ngClass="{'required-field': drawRedBorder}" readonly name="whoModified"
                 autocomplete="off" (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:74')" />                
             </div>
             <div class="col-sm-3">
                 <label>{{lang().REVISION }}</label>
-                <input id='specificCriteriaFormView63' type="text" [ngModel]="domain.record.critRev" class="form-control" ngClass="{'required-field': drawRedBorder}" readonly name="critRev"
+                <input id='specificCriteriaFormView63' type="text" [ngModel]="domain.record().critRev" class="form-control" ngClass="{'required-field': drawRedBorder}" readonly name="critRev"
                 autocomplete="off" (focus)="helpModalListener(lang().REVISION, 'Revision', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:75')" />                
             </div>
             <div class="col-sm-3">
-                <button id='specificCriteriaFormViewButton9' class="btn btn-primary" [disabled]="objectIsEmpty(domain.record) || domain.isNewRecord() || domain.isRecordEdited()" (click)="openIpCriteriaHistory()" *ngIf="userData.consolidatedSecurityGroup.allowAcAuditTrail != 'F'">{{ lang().AUDIT_TRAIL }}</button>
+                @if (userData.consolidatedSecurityGroup.allowAcAuditTrail != 'F') {
+                    <button id='specificCriteriaFormViewButton9' class="btn btn-primary" [disabled]="objectIsEmpty(domain.record()) || domain.isNewRecord() || domain.isRecordEdited()" (click)="openIpCriteriaHistory()">{{ lang().AUDIT_TRAIL }}</button>
+                }
             </div>
         </div>
     </div>
@@ -798,22 +839,24 @@
 <ng-template #requiredToolViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.assetName}}
-        <i *ngIf="!screenIsViewONly"
-            class="fa fa-ellipsis-v absolute-icon-middle-right" 
-            (click)="openSearchOnTypeFindForm('show')">
-        </i>
+        @if (!screenIsViewONly) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+                (click)="openSearchOnTypeFindForm('show')">
+            </i>
+        }
     </div>
 </ng-template>
 
 <ng-template #requiredToolEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.assetName" [maxLength]="8" (onValueChanged)="onAssetNumberValueChanged($event)" 
+        <dx-text-box [value]="options.data.assetName" [maxLength]="8" (onValueChanged)="onAssetNumberValueChanged($event)"
             >
         </dx-text-box>
-        <i *ngIf="!screenIsViewOnly"
-            class="fa fa-ellipsis-v absolute-icon-middle-right" 
-            (click)="openSearchOnTypeFindForm('show')">
-        </i>
+        @if (!screenIsViewOnly) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+                (click)="openSearchOnTypeFindForm('show')">
+            </i>
+        }
     </div>
 </ng-template>
 
@@ -841,7 +884,7 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
-                            <dx-html-editor id='specificCriteriaFormViewHTMLEditor2' #auditMemoTextContainer [value]="auditMemoText"></dx-html-editor>
+                            <dx-html-editor id='specificCriteriaFormViewHTMLEditor2' #auditMemoTextContainer [value]="auditMemoText()"></dx-html-editor>
                         </div>
                         <div class="col-sm-12">
                             <tip-attachment-bar 
@@ -874,14 +917,14 @@
             <div class="modal-body">
                 <div class="col-md-6">
                     <label>
-                        <input id='specificCriteriaFormView64' type="radio" name="searchOnAssetTypeAsset" [(ngModel)]="searchOnAssetType" (checked)="searchOnAssetType" value="assetNumber"
+                        <input id='specificCriteriaFormView64' type="radio" name="searchOnAssetTypeAsset" [ngModel]="searchOnAssetType" (ngModelChange)="searchOnAssetType = $event" (checked)="searchOnAssetType" value="assetNumber"
                         (focus)="helpModalListener(lang().ASSET_NUMBER, 'Asset_Number', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:76')">
                         {{ lang().ASSET_NUMBER }}
                     </label>                      
                 </div>
                 <div class="col-md-6">
                     <label>
-                        <input id='specificCriteriaFormView65' type="radio" name="searchOnAssetTypeAsset" [(ngModel)]="searchOnAssetType" (checked)="searchOnAssetType" value="assetFamily"
+                        <input id='specificCriteriaFormView65' type="radio" name="searchOnAssetTypeAsset" [ngModel]="searchOnAssetType" (ngModelChange)="searchOnAssetType = $event" (checked)="searchOnAssetType" value="assetFamily"
                         (focus)="helpModalListener(lang().ASSET_FAMILY, 'Asset_Number', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:77')">
                         {{ lang().ASSET_FAMILY }}
                     </label>                      
@@ -906,63 +949,63 @@
                 <table class="table table-borderless">
                     <tr>
                         <th scope="row">{{lang().CRITERIA_SN}}</th>
-                        <td>{{ domain.record.spcCritSn }}</td>
+                        <td>{{ domain.record().spcCritSn }}</td>
                     </tr>
                     <tr>
                         <th scope="row">{{lang().PART_NUMBER}}</th>
-                        <td>{{ domain.record.partNumber }}</td>
+                        <td>{{ domain.record().partNumber }}</td>
                     </tr>
                     <tr>
                         <th scope="row">{{lang().PART_REVISION}}</th>
-                        <td>{{ domain.record.partRevision }}</td>
+                        <td>{{ domain.record().partRevision }}</td>
                     </tr>
                     <tr>
                         <th scope="row">{{lang().OPERATION_CODE}}</th>
-                        <td>{{ domain.record.operationCode }}</td>
+                        <td>{{ domain.record().operationCode }}</td>
                     </tr>
                     <tr>
                         <th scope="row">{{lang().CRITERIA}}</th>
-                        <td>{{ domain.record.critCode }}</td>
+                        <td>{{ domain.record().critCode }}</td>
                     </tr>
                     <tr>
                         <th scope="row">{{lang().CRITERIA_DESCRIPTION}}</th>
-                        <td>{{ domain.record.critDesc }}</td>
+                        <td>{{ domain.record().critDesc }}</td>
                     </tr>
                     <tr>
                         <th scope="row">{{lang().CRITERIA_REVISION}}</th>
-                        <td>{{ domain.record.critRev }}</td>
+                        <td>{{ domain.record().critRev }}</td>
                     </tr>
                     <tr>
                         <th scope="row">{{lang().AQL}}</th>
-                        <td>{{ domain.record.aql }}</td>
+                        <td>{{ domain.record().aql }}</td>
                     </tr>
                     <tr>
                         <th scope="row">{{lang().MEASUREMENT_REQUIRED_FIELD}}</th>
-                        <td>{{ domain.record.measurementReq }}</td>
+                        <td>{{ domain.record().measurementReq }}</td>
                     </tr>
                     <tr>
                         <th scope="row">{{lang().DATE_REVISED}}</th>
-                        <td>{{ domain.record.critDate }}</td>
+                        <td>{{ domain.record().critDate }}</td>
                     </tr>
                     <tr>
                         <th scope="row">{{lang().LOGIN_ID}}</th>
-                        <td>{{ domain.record.whoModified }}</td>
+                        <td>{{ domain.record().whoModified }}</td>
                     </tr>
                     <tr>
                         <th scope="row">{{lang().MINIMUM}}</th>
-                        <td>{{ domain.record.specMin }}</td>
+                        <td>{{ domain.record().specMin }}</td>
                     </tr>
                     <tr>
                         <th scope="row">{{lang().TARGET}}</th>
-                        <td>{{ domain.record.target }}</td>
+                        <td>{{ domain.record().target }}</td>
                     </tr>
                     <tr>
                         <th scope="row">{{lang().MAXIMUM}}</th>
-                        <td>{{ domain.record.specMax }}</td>
+                        <td>{{ domain.record().specMax }}</td>
                     </tr>
                     <tr>
                         <th scope="row">{{lang().UNIT_OF_MEASURE}}</th>
-                        <td>{{ domain.record.units2 }}</td>
+                        <td>{{ domain.record().units2 }}</td>
                     </tr>
                     <tr>
                         <th scope="row">{{lang().CHART_UCL_LCL}}</th>
@@ -1034,7 +1077,13 @@
     </div>
 </div>
 
-<tip-asset-number-find-form [lang]="lang()" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
-<tip-asset-family-find-form [lang]="lang()" *ngIf="assetFamilyFindForm.componentLoaded" (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
-<tip-part-number-find-form [lang]="lang()" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+@if (assetNumberFindForm.componentLoaded) {
+    <tip-asset-number-find-form [lang]="lang()" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+}
+@if (assetFamilyFindForm.componentLoaded) {
+    <tip-asset-family-find-form [lang]="lang()" (onOkClicked)="assetFamilyFindFormGridClickOK($event)"></tip-asset-family-find-form>
+}
+@if (partNumberFindForm.componentLoaded) {
+    <tip-part-number-find-form [lang]="lang()" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+}
 <tip-info-drill-down [lang]='lang()'></tip-info-drill-down>

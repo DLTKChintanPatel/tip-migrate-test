@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, Input, OnInit, ChangeDetectionStrategy, input, output } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy, input, output, isSignal, WritableSignal } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -12,8 +12,8 @@ import { CodeMaintenanceDomainInterface } from 'src/sm_client/app/interfaces/cod
 import { GenericCodeMaintenanceCommonController } from '../../genericCodeMaintenanceCommon.controller';
 
 @Component({
-	selector: 'tip-code-maintenance-query-button-row',
-	templateUrl: './genericCodeMaintenanceQueryButtonRow.html',
+    selector: 'tip-code-maintenance-query-button-row',
+    templateUrl: './genericCodeMaintenanceQueryButtonRow.html',
     standalone: true,
     imports: [
         CommonModule,
@@ -24,7 +24,7 @@ import { GenericCodeMaintenanceCommonController } from '../../genericCodeMainten
 })
 export class GenericCodeMaintenanceQueryButtonRowComponent extends GenericCodeMaintenanceCommonController implements OnInit {
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
-	showActiveCheckBox = input<boolean>(true);
+    showActiveCheckBox = input<boolean>(true);
     showChildQueryCheckBox = input<boolean>(true);
 
     onQuery = output<void>();
@@ -41,8 +41,21 @@ export class GenericCodeMaintenanceQueryButtonRowComponent extends GenericCodeMa
         this.onQuery.emit();
     }
 
-    // Query data is a regular property - no signal needed (just filter storage)
+    // Handle both signal-based and plain object queryData
     onQueryDataChange(property: string, event: any) {
-        this.domain.queryData[property] = event.value;
+        if (isSignal(this.domain.queryData) && typeof (this.domain.queryData as any).update === 'function') {
+            (this.domain.queryData as any).update(q => ({...q, [property]: event.value}));
+        } else {
+            this.domain.queryData[property] = event.value;
+        }
+    }
+
+    // Get queryData value - handles both signals and plain objects
+    getQueryDataValue(property: string): any {
+        if (isSignal(this.domain.queryData)) {
+            return this.domain.queryData()[property];
+        } else {
+            return this.domain.queryData[property];
+        }
     }
 }

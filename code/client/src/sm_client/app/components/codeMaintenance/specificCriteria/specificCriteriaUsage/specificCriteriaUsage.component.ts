@@ -1,6 +1,6 @@
 'use strict';
 import { SpecificCriteriaCommonController } from '../specificCriteriaCommon.controller';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { SpecificCriteriaUsageService } from './specificCriteriaUsage.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -19,18 +19,19 @@ import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/compo
 	selector: 'specific-criteria-usage',
 	templateUrl: './specificCriteriaUsage.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [GenericCodeMaintenanceFormViewComponent, GridComponent]
 })
 export class SpecificCriteriaUsage extends SpecificCriteriaCommonController implements OnInit, OnDestroy {
     specificCriteriaUsageService: SpecificCriteriaUsageService;
     domain: SpecificCriteriaDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    @ViewChild(GridComponent) dataGrid: GridComponent;
-    specificCriteriaUsageListGridConfig: TipGridConfig<any>;
+    dataGrid = viewChild(GridComponent);
+    specificCriteriaUsageListGridConfig = signal<TipGridConfig<any>>(null);
     specificCriteriaUsageGridHelper: GridHelper;
     specificCriteriaUsageGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     specificCriteriaUsageGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    specificCriteriaUsage: CriteriaUsageDTO[];
+    specificCriteriaUsage = signal<CriteriaUsageDTO[]>([]);
 
     constructor(specificCriteriaUsageService: SpecificCriteriaUsageService, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService, protected router: Router) {
         super("specificCriteriaUsage", specificCriteriaDomain, tipSharedService, specificCriteriaUsageService, router);
@@ -50,9 +51,9 @@ export class SpecificCriteriaUsage extends SpecificCriteriaCommonController impl
         super.onDestroy();
     }
     ngAfterViewInit() {
-        this.specificCriteriaUsageGridHelper = new GridHelper(this.angularDataService, this.specificCriteriaUsageGridContainer, 
-            this.specificCriteriaUsageGenericName, this.dataGrid.getGridInstance());
-        this.specificCriteriaUsageListGridConfig = this.getSpecificCriteriaUsageGridConfig();
+        this.specificCriteriaUsageGridHelper = new GridHelper(this.angularDataService, this.specificCriteriaUsageGridContainer,
+            this.specificCriteriaUsageGenericName, this.dataGrid().getGridInstance());
+        this.specificCriteriaUsageListGridConfig.set(this.getSpecificCriteriaUsageGridConfig());
         this.loadListData(this.domain.getCurrentSelectedRecord());
     }
 
@@ -73,7 +74,7 @@ export class SpecificCriteriaUsage extends SpecificCriteriaCommonController impl
                     let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.specificCriteriaUsage = data.criteriaUsageList;
+                    this.specificCriteriaUsage.set(data.criteriaUsageList || []);
                 }
             });
         }
