@@ -12448,3 +12448,5 @@ HOST_MANAGED=Host Managed
 HOST_ORG_REQUIRED=Please enter a Host Organization
 ROUTING_REVISION_REQUIRED=Please enter a Routing Revision
 DELETE_HOST_STEP_CONFIRM=Do you wish to continue to delete the Host Step?
+REMOVE_DATA=Remove Data
+CLEAR_DATA_FROM_EVALUATION_SCREEN=Clear data from Evaluation Screen
