@@ -230,6 +230,11 @@
                 <comment>When checked (true) an email is sent when the task is assigned to a login ID. (Default = 'T')</comment>
             </column>
         </property>
+        <property name="statusForTaskEmail" type="string">
+            <column length="1" name="STATUS_FOR_TASK_EMAIL" not-null="true">
+                <comment>Determines at which status an email is sent. Values (P)rior to Waiting Closure and (W)aiting Closure. (Default = 'P')</comment>
+            </column>
+        </property>
         <property name="sendTaskEmailPrior" type="string">
             <column name="SEND_TASK_EMAIL_PRIOR" length="1" not-null="true">
                 <comment>When checked (true) an email is sent when the prior task in the sequence is completed. (Default = 'F')</comment>

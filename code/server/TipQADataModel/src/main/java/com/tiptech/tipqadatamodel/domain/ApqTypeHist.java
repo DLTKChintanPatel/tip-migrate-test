@@ -47,6 +47,7 @@ public class ApqTypeHist extends DomainBase {
     private String notifiTempltEscalation;
     private String reqTaskActionDueDate;
     private String sendTaskEmailAssigned;
+    private String statusForTaskEmail;
     private String sendTaskEmailPrior;
     private String notiTempltAssigned;
     private String notifiTempltTaskCompleted;
@@ -378,6 +379,14 @@ public class ApqTypeHist extends DomainBase {
 
     public void setSendTaskEmailAssigned(String sendTaskEmailAssigned) {
         this.sendTaskEmailAssigned = sendTaskEmailAssigned;
+    }
+
+    public String getStatusForTaskEmail() {
+        return statusForTaskEmail;
+    }
+
+    public void setStatusForTaskEmail(String statusForTaskEmail) {
+        this.statusForTaskEmail = statusForTaskEmail;
     }
 
     public String getSendTaskEmailPrior() {

@@ -196,7 +196,9 @@ public class TaskPlanService {
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(apqRecord.getBusinessUnit());
         ApqTypeHist apqTypeHistObj = apqTypeDAO.getApqTypeHist(apqRecord.getApqType(), apqRecord.getTypeRev(), businessUnitList);
 
-        if (apqTypeHistObj != null && "T".equals(apqTypeHistObj.getSendTaskEmailAssigned())) {
+        if (apqTypeHistObj != null && "T".equals(apqTypeHistObj.getSendTaskEmailAssigned())
+                && (("P".equals(apqTypeHistObj.getStatusForTaskEmail()) && !"WCL".equals(apqRecord.getApqStatus()))
+                || ("W".equals(apqTypeHistObj.getStatusForTaskEmail()) && "WCL".equals(apqRecord.getApqStatus())))) {
 
             selectedTaskPlansForAssignedEmail.sort(Comparator.comparing(ApqTaskPlan::getTaskSequence, Comparator.nullsLast(Comparator.naturalOrder())).thenComparing(ApqTaskPlan::getTaskCode));
             selectedTaskPlansForAssignedEmail.stream().collect(groupingBy(ApqTaskPlan::getAssignTo)).forEach((assignTo, apqTaskPlanGroup) -> {
