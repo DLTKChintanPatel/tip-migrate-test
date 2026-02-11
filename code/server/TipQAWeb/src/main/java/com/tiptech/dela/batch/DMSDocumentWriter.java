@@ -4,6 +4,8 @@ import com.tiptech.dela.repository.DelaSQLiteRepository;
 import com.tiptech.dela.repository.DelaSkippedDocumentRepository;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.batch.core.StepExecution;
+import org.springframework.batch.core.annotation.BeforeStep;
 import org.springframework.batch.item.Chunk;
 import org.springframework.batch.item.ItemWriter;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -12,7 +14,9 @@ import org.springframework.stereotype.Component;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
@@ -24,6 +28,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  *
  * THREAD SAFETY:
  * - Uses AtomicInteger for thread-safe counters
+ * - Uses ConcurrentHashMap.newKeySet() for thread-safe unique document tracking
  * - Spring Batch synchronizes write() calls automatically
  * - Only ONE thread writes to SQLite at a time (prevents lock contention)
  *
@@ -44,7 +49,7 @@ public class DMSDocumentWriter implements ItemWriter<ProcessedDocument> {
 
     @Autowired
     private ErrorLogger errorLogger;
-    
+
     @Autowired
     private DelaSkippedDocumentRepository skippedDocRepository;
 
@@ -52,6 +57,25 @@ public class DMSDocumentWriter implements ItemWriter<ProcessedDocument> {
     // Thread-safe counters (used by multiple threads in parallel processing)
     private final AtomicInteger successCount = new AtomicInteger(0);
     private final AtomicInteger failureCount = new AtomicInteger(0);
+
+    // Track unique (DMSN, Business Unit) pairs processed in current execution
+    // Thread-safe Set for concurrent access
+    private Set<String> uniqueDocuments;
+
+    // Reference to current step execution for storing unique count
+    private StepExecution stepExecution;
+
+    /**
+     * Initialize unique document tracking at the start of each step
+     */
+    @BeforeStep
+    public void beforeStep(StepExecution stepExecution) {
+        this.stepExecution = stepExecution;
+        this.uniqueDocuments = ConcurrentHashMap.newKeySet();
+        this.successCount.set(0);
+        this.failureCount.set(0);
+        logger.info("Initialized unique document tracking for step execution: {}", stepExecution.getId());
+    }
 
     @Override
     public void write(Chunk<? extends ProcessedDocument> items) throws Exception {
@@ -121,7 +145,18 @@ public class DMSDocumentWriter implements ItemWriter<ProcessedDocument> {
                         doc.getDmsn(), retryEx.getMessage());
                 }
 
+                // 5. Track unique document (DMSN:BusinessUnit) and update execution context
+                String documentKey = doc.getDmsn() + ":" + doc.getBusinessUnit();
+                uniqueDocuments.add(documentKey);
+
+                // Store unique count in step execution context for status API
+                if (stepExecution != null) {
+                    stepExecution.getExecutionContext().putInt("uniqueFileCount", uniqueDocuments.size());
+                }
+
                 successCount.incrementAndGet();  // Thread-safe increment
+
+                logger.debug("Unique documents count: {}", uniqueDocuments.size());
 
             } catch (Exception e) {
                 logger.error("  └─ ✗ Write failed for DMSN:{}: {}", doc.getDmsn(), e.getMessage());

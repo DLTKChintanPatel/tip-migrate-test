@@ -638,7 +638,10 @@ public class DmsBatchController {
 
             logger.info("Latest execution ID: {}, Status: {}", latestExecution.getId(), latestExecution.getStatus());
 
-            return ResponseEntity.ok(buildJobExecutionResponse(latestExecution));
+            // Build response with fileCount in steps
+            Map<String, Object> response = buildJobExecutionResponse(latestExecution);
+
+            return ResponseEntity.ok(response);
 
         } catch (Exception e) {
             logger.error("Failed to get job status", e);
@@ -674,7 +677,10 @@ public class DmsBatchController {
                     .body(createErrorResponse("EXECUTION_NOT_FOUND", "Job execution not found: " + executionId));
             }
 
-            return ResponseEntity.ok(buildJobExecutionResponse(jobExecution));
+            // Build response with fileCount in steps
+            Map<String, Object> response = buildJobExecutionResponse(jobExecution);
+
+            return ResponseEntity.ok(response);
 
         } catch (Exception e) {
             logger.error("Failed to get job execution", e);
@@ -948,6 +954,12 @@ public class DmsBatchController {
             step.put("skipCount", stepExecution.getSkipCount());
             step.put("commitCount", stepExecution.getCommitCount());
             step.put("rollbackCount", stepExecution.getRollbackCount());
+
+            // Add unique file count from execution context
+            // Represents unique (DMSN, Business Unit) pairs processed in current execution
+            Integer uniqueFileCount = stepExecution.getExecutionContext().getInt("uniqueFileCount", 0);
+            step.put("fileCount", uniqueFileCount);
+
             steps.add(step);
         }
         response.put("steps", steps);
