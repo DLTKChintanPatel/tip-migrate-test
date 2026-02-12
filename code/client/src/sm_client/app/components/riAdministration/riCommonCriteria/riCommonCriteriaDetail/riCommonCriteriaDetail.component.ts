@@ -214,7 +214,6 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 		public riCommonCriteriaDetailService: RiCommonCriteriaDetailService, public riCommonCriteriaService: RiCommonCriteriaService, router: Router) {
 			super("riCommonCriteriaDetail", domain, tipSharedService, riCommonCriteriaService, router);
 
-			console.log('[RiCommonCriteriaDetail] Constructor called');
 
 			// MIGRATION: Connect viewChild() signals to LazyLoadedChildHelper using effect()
 			effect(() => {
@@ -242,7 +241,6 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 			// React to CREATE_NEW_CRIT event
 			effect(() => {
 				const inProcess = this.domain.recordCreationInProcess();
-				console.log('[RiCommonCriteriaDetail] effect() - recordCreationInProcess:', inProcess);
 				if (inProcess) {
 					// Wrap side effects in untracked() to prevent potential signal tracking issues
 					untracked(() => {
@@ -254,12 +252,12 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 			// React to CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED event
 			effect(() => {
 				const selectedRowPk = this.selectedRowPk();
-				const recordModified = this.domain.recordModfied();
+				const recordModified = this.domain.recordModified();
 				const initialized = this.componentInitialized();
-				console.log('[RiCommonCriteriaDetail] effect() - selectedRowPk:', selectedRowPk, 'initialized:', initialized, 'recordModified:', recordModified);
+				const recordCreationInProcess = this.domain.recordCreationInProcess();
 				// Only react when record is not modified (saved/canceled) AND component is initialized
-				if (initialized && selectedRowPk && !recordModified) {
-					console.log('[RiCommonCriteriaDetail] effect() - Loading data on screen');
+				// AND not creating a new record (to avoid double initialization)
+				if (initialized && selectedRowPk && selectedRowPk !== 0 && !recordModified && !recordCreationInProcess) {
 					// Wrap side effects in untracked() to prevent infinite loop
 					untracked(() => {
 						this.isDataModified.set(false);
@@ -272,7 +270,6 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 			});
     }
 	ngOnInit(): void {
-		console.log('[RiCommonCriteriaDetail] ngOnInit called');
 		super.onInit();
 		this.userData = this.angularDataService.getUser().getUserData();
         this.gdtPrimaryList = [ "", "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
@@ -297,14 +294,11 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         this.requiredToolsGenericName = GRID_CONTAINERS_GENERIC_NAMES.REQUIRED_TOOLS_GENERIC_NAME;
         this.domain.requiredToolsList = [];
         this.isToleranceTypeCustom.set(false);
-		console.log('[RiCommonCriteriaDetail] ngOnInit completed');
 	}
 	ngOnDestroy(): void {
-		console.log('[RiCommonCriteriaDetail] ngOnDestroy called - cleaning up component');
 		super.onDestroy();
 	}
 	ngAfterViewInit(): void {
-		console.log('[RiCommonCriteriaDetail] ngAfterViewInit called');
         this.initAttachmentBars();
         this.requiredToolsGridConfig = this.requiredToolsListGridConfig();
         this.initializeCustomDataVariables();
@@ -315,7 +309,6 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
             this.loadDataOnScreen();
             // Mark component as fully initialized - enables effect() reactions
             this.componentInitialized.set(true);
-			console.log('[RiCommonCriteriaDetail] Component fully initialized - componentInitialized set to true');
         } );
 	}
 
@@ -431,7 +424,9 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
             this.isToleranceTypeCustom.set(selectedRow.toleranceType == "C");
             this.methodChanged();
             if (!this.domain.recordCreationInProcess() || this.domain.isReactivatingRecord()) {
-                if (!selectedRow.isInstTextRevised || selectedRow.isInstTextRevised == "F") {
+                if (selectedRow.instText && selectedRow.instText.trim() !== '') {
+                    this.instructionMemoText.set(selectedRow.instText);
+                } else if (!selectedRow.isInstTextRevised || selectedRow.isInstTextRevised == "F") {
                     this.loadInstructionMemoText();
                 } else {
                     this.instructionMemoText.set(selectedRow.instText);
@@ -813,15 +808,14 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 				"rStatus":      "A",
 				"mtsn":         selectedRow.instMtsn,
 				"businessUnit": selectedRow.businessUnit,
-                "useHistory":   this.domain.isReactivatingRecord ? "T" : "F"
+                "useHistory":   this.domain.isReactivatingRecord() ? "T" : "F"
 			};
 
 			if (memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
 				return this.riCommonCriteriaDetailService.getMemoText(memoTextReqDto)
 					.subscribe(data => {
-						if (data && data.memoHtml !== null && data.memoHtml !== "") {
+						if (data && data.memoHtml !== null && data.memoHtml !== "" && data.memoHtml !== undefined) {
 							this.instructionMemoText.set(data.memoHtml);
-							this.dataLoading.set(true);
 							this.domain.selectedListRow.update(row => ({
 								...row,
 								instText: this.instructionMemoText()
@@ -829,7 +823,6 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 						} else {
 							this.instructionMemoText.set("");
 						}
-						this.dataLoading.set(false);
 						resolve();
 					});
 			} else {
@@ -944,12 +937,50 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         this.dataChanged();
     }
 
+    /**
+     * Called when instruction text is modified in the HTML editor (valueChange event)
+     * This is bound in the HTML template: (valueChange)="updateInstructionText($event)"
+     */
+    updateInstructionText(newText: string): void {
+        if (this.dataLoading()) {
+            this.instructionMemoText.set(newText);
+            return;
+        }
+
+        this.instructionMemoText.set(newText);
+
+        this.domain.selectedListRow.update(row => ({
+            ...row,
+            isInstTextRevised: 'T',
+            instText: newText
+        }));
+
+        this.dataChanged();
+    }
+
     instructionsModified(): void {
         this.domain.selectedListRow.update(row => ({
             ...row,
             isInstTextRevised: 'T',
             instText: this.instructionMemoText()
         }));
+        this.dataChanged();
+    }
+
+    /**
+     * Helper method to convert string 'T'/'F' to boolean for checkbox binding
+     * Usage: [ngModel]="stringToBoolean(domain.selectedListRow()?.firstarticle)"
+     */
+    stringToBoolean(value: string | undefined | null): boolean {
+        return value === 'T';
+    }
+
+    /**
+     * Helper method to convert boolean to string 'T'/'F' for checkbox updates
+     * Usage: (ngModelChange)="updateCheckboxField('firstarticle', $event)"
+     */
+    updateCheckboxField(field: string, value: boolean): void {
+        this.domain.selectedListRow.update(row => ({ ...row, [field]: value ? 'T' : 'F' }));
         this.dataChanged();
     }
 
@@ -1316,8 +1347,14 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
             "mtsn":         rowData.instMtsn,
             "businessUnit": rowData.businessUnit
         };
-        this.auditTextAttachSettings.attachmentGrp = rowData.attachmentGrp;
-        this.auditTextAttachSettings.businessUnit = rowData.businessUnit;
+
+        // Create new settings object to trigger change detection
+        this.auditTextAttachSettings = {
+            ...this.auditTextAttachSettings,
+            attachmentGrp: rowData.attachmentGrp,
+            businessUnit: rowData.businessUnit
+        };
+
         if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {
             this.riCommonCriteriaDetailService.getMemoHistText( memoTextReqDto )
                 .subscribe( data => {
@@ -1349,11 +1386,9 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 
     handleAssetType(): void {
         if (this.searchOnAssetType == "assetNumber") {
-            console.log('assetNumber');
             this.searchOnAssetNumber.set(true);
             this.searchOnAssetFamily.set(false);
         } else if (this.searchOnAssetType == "assetFamily") {
-            console.log('assetFamily');
             this.searchOnAssetFamily.set(true);
             this.searchOnAssetNumber.set(false);
         }
@@ -1995,26 +2030,20 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
-        console.log('[RiCommonCriteriaDetail] cleanup called - eventType:', eventType);
-        console.log('[RiCommonCriteriaDetail] cleanup - isDataModified:', this.isDataModified(), 'requiredToolChanged:', this.requiredToolChanged());
 
         // Check for modal backdrops
         const backdrops = document.querySelectorAll('.modal-backdrop');
-        console.log('[RiCommonCriteriaDetail] cleanup - modal backdrops found:', backdrops.length);
 
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                console.log('[RiCommonCriteriaDetail] cleanup - goingToState:', transitionInfo?.goingToState);
                 if (this.isDataModified() || this.requiredToolChanged()) {
-                    console.log('[RiCommonCriteriaDetail] cleanup - BLOCKING navigation due to unsaved changes');
                     this.showOkWarningMessage("SAVE_DATA_WARNING");
                     return false;
                 }
             }
             break;
         }
-        console.log('[RiCommonCriteriaDetail] cleanup - allowing navigation');
         return true;
     }
 }

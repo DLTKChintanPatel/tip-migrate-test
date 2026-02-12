@@ -298,7 +298,7 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
         this.domain.originalRecord.set(lodash.cloneDeep(record));
         this.domain.recordCreationInProcess.set(false);
         this.domain.isReactivatingRecord.set(false);
-        this.domain.recordModfied.set(false);
+        this.domain.recordModified.set(false);
         this.domain.deleteDisable.set(this.domain.accessType != "E" ? true : false);
         this.domain.createNewDisable.set(this.domain.accessType != "E" ? true : false);
         this.domain.headerDisable.set(this.domain.accessType != "E" ? true : false);
@@ -310,6 +310,11 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
     updateDmWhereUsedList(): void {
         const selectedRow = this.domain.selectedListRow();
         if (lodash.size(this.domain.allAttachmentBarComponents)) {
+            // Initialize allAttachmentBarSettings if undefined
+            if (!this.domain.allAttachmentBarSettings) {
+                this.domain.allAttachmentBarSettings = [];
+            }
+
             // First update all attachment bars with prevAttachGrp
             this.domain.allAttachmentBarComponents.forEach((att, index) => {
                 const currentSettings = att.settings();
@@ -411,7 +416,6 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
     }
 
     navigateToListTab(): void {
-        console.log('[RiCommonCriteriaCommon] navigateToListTab called');
         this.navigate(['/app/ricommoncriteria/ricommoncriterialist']);
     }
 }
