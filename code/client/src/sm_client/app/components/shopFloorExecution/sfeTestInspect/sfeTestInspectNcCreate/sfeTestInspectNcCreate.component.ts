@@ -71,12 +71,33 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
     }
 	ngOnInit(): void {
 		super.onInit();
-		this.entryStateParams = this.navigationService.getCurrentParams().data;
-        this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
-		this.siRecordData = this.navigationService.getCurrentParams().data?.nonconformanceListDto;
+
+        const currentParams = this.navigationService.getCurrentParams();
+
+        // Retrieve params from sessionStorage (fallback to router state)
+        const storedParams = sessionStorage.getItem('ncCreateParams');
+
+        if (storedParams) {
+            try {
+                this.entryStateParams = JSON.parse(storedParams);
+                // Clear it after reading to avoid stale data
+                sessionStorage.removeItem('ncCreateParams');
+            } catch (e) {
+                this.entryStateParams = currentParams.data || currentParams || window.history.state?.data || window.history.state;
+            }
+        } else {
+            // Fallback to router state if sessionStorage is empty
+            this.entryStateParams = currentParams.data || currentParams || window.history.state?.data || window.history.state;
+        }
+
+        this.stateParams = currentParams;
+		this.siRecordData = this.entryStateParams?.nonconformanceListDto;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.serialNums = (this.navigationService.getCurrentParams().data?.nonconformanceListDto?.defects.length>0 && this.navigationService.getCurrentParams().data?.nonconformanceListDto?.defects[0].serials) ? this.navigationService.getCurrentParams().data?.nonconformanceListDto?.defects[0].serials : {};
+
+        this.serialNums = (this.entryStateParams?.nonconformanceListDto?.defects?.length>0 && this.entryStateParams?.nonconformanceListDto?.defects[0]?.serials) ? this.entryStateParams?.nonconformanceListDto?.defects[0].serials : {};
+
         this.defects = this.siRecordData?.defects;
+
         if(this.siRecordData){
             this.createDefectList(this.defects);
         }
@@ -113,7 +134,15 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
 
     createDefectList(defectList: any): void {
         const newDefectList: any[] = [];
+
+        if (!defectList || defectList.length === 0) {
+            return;
+        }
+
         for (let defectData of defectList) {
+            // Use serials from defectData if available, fallback to this.serialNums
+            let serials = defectData.serials || this.serialNums;
+
             let param = {
                 "critCode":        defectData.critCode,
                 "critSN":          defectData.critSN,
@@ -127,20 +156,21 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
                 "loginId":         defectData.loginId,
                 "modLinkFrom":     defectData.modLinkFrom,
                 "modLinkSn":       defectData.modLinkSn,
-                "serials":         defectData.serials,
+                "serials":         serials,
                 "componentPart":   defectData.componentPart,
                 "componentSerial": defectData.componentSerial,
                 "refDesignator":   defectData.refDesignator,
                 "supplier":        defectData.supplier,
                 "siteCode":        defectData.siteCode,
                 "serial":          null,
-                "lineQty":         (this.serialNums && this.serialNums.length > 0) ? 1 : this.siRecordData.ncQtyNc
+                "lineQty":         (serials && serials.length > 0) ? 1 : this.siRecordData.ncQtyNc
             };
-            if (this.serialNums && this.serialNums.length > 0) {
-                for (let i = 0; i < this.serialNums.length; i++) {
+
+            if (serials && serials.length > 0) {
+                for (let i = 0; i < serials.length; i++) {
                     let tempParam = lodash.cloneDeep(param);
-                    tempParam.serial = this.serialNums[i];
-                    newDefectList.push(tempParam);
+                    tempParam.serial = serials[i];
+                    this.defectList.push(tempParam);
                 }
             } else {
                 newDefectList.push(param);

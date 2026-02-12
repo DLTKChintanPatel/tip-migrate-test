@@ -931,6 +931,11 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         }
 
         this.dataObject.inspPartRevision = this.dataObject.inspPartRevision ? this.dataObject.inspPartRevision.toUpperCase() : "";
+        // Extract serial numbers from serial objects for API
+        const serialNumbers = this.dataObject.selectedSerials?.map((serial: any) =>
+            typeof serial === 'string' ? serial : (serial.serialNumber || serial.serialNum)
+        ) || [];
+
         return {
             "businessUnit":           this.userData.businessUnit,
             "masterBusinessUnit":     this.userData.masterBusinessUnit,
@@ -938,7 +943,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             "operationCode":          this.dataObject.operationCode,
             "stepOrder":              this.dataObject.stepOrder,
             "stepOrderSub":           this.dataObject.stepOrderSub,
-            "selectedSerials":        this.dataObject.selectedSerials,
+            "selectedSerials":        serialNumbers,
             "components":             componentArr,
             "retestInsp":             this.dataObject.isRetest,
             "partNumber":             this.dataObject.partNumber,
@@ -1007,20 +1012,28 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     saveTestInspect(params: TestInspectSaveRequestDTO) {
         this.testInspectCreateService.saveTestInspect(params).subscribe(response => {
-            // Check for error messages in response before proceeding
-            if (response && response.message && response.messageType != "INFO") {
-                // Display error message and do not proceed with save completion
+            // Check for ERROR messages - show error and stop processing
+            if (response && response.message && response.messageType == "ERROR") {
                 this.warningMessage = this.getVariMessage(response.message);
                 this.showOkWarningMessageForTestInspCret(this.warningMessage);
                 return;
             }
 
             this.updateDmWhereUsedList();
-            let woCloseVerificationMsgPromise: any = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
-            if (response && !isNullOrEmpty(response.woCloseVerificationMsg)) {
-                woCloseVerificationMsgPromise = this.messageDialogBoxService.show(response.woCloseVerificationMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
+
+            // Handle INFO/WARNING messages first, then show woCloseVerificationMsg, then success
+            let infoWarningMsgPromise: any = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
+            if (response && response.message && (response.messageType == "INFO" || response.messageType == "WARNING")) {
+                this.warningMessage = this.getVariMessage(response.message);
+                infoWarningMsgPromise = this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
-            woCloseVerificationMsgPromise.then(() => {
+
+            infoWarningMsgPromise.then(() => {
+                let woCloseVerificationMsgPromise: any = Promise.resolve(this.enums.MESSAGE_DIALOG_BOX.OK);
+                if (response && !isNullOrEmpty(response.woCloseVerificationMsg)) {
+                    woCloseVerificationMsgPromise = this.messageDialogBoxService.show(response.woCloseVerificationMsg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                woCloseVerificationMsgPromise.then(() => {
                 this.dataObject.ncsn = null; //Clear out any saved nonconformance.
                 if (this.needsFailChain) { //TI record needs to generate a Fail Chain (FC)
                     if (this.isMultiple && !this.dataObject.isMultipleDefectFC) { //Multiple Defects and the parent can have multiple child FCs. Here we setup the first FC and the list of defects to generate the rest.
@@ -1119,6 +1132,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 this.showCompletionModal();
                 this.queryParamsChanged();
                 this.skipRetestValidation = false;
+                });
             });
         });
     }
@@ -2103,10 +2117,12 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     navigateToCreateNC(ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState) {
         let params = { "ncCreateObj": ncCreateObj, "nonconformanceListDto": nonconformanceListDto, "ncSerial": ncSerial, "ipStateData": ipStateData, fromState };
+
+        // Store params in sessionStorage to preserve data during navigation
+        sessionStorage.setItem('ncCreateParams', JSON.stringify(params));
+
         //save current state
         this.saveCurrentState();
-        //this.saveCurrentState();
-        // TODO: Fix hlog usage - $log.info('navigateToCreateNC', [ ncCreateObj, nonconformanceListDto, ncSerial, ipStateData, fromState ]);
         this.navigate(['/app/testinspect/testinspectnccreate'], { "data": params });
     }
 
@@ -2125,11 +2141,20 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
     doCreateNC() {
         let traceableElements = [];
         if (this.isSerialized) {
+            // Check if selectedSerials is properly populated
+            if (!this.dataObject.selectedSerials || this.dataObject.selectedSerials.length === 0) {
+                this.showOkWarningMessageForTestInspCret(this.vari[0].NC_ENTER_SERIAL_NUMBERS);
+                return;
+            }
+
             this.dataObject.selectedSerials.forEach(serial => {
+                // Extract serial number string from object or use as-is if already string
+                const serialNumber = typeof serial === 'string' ? serial : (serial.serialNumber || serial.serialNum || serial);
+
                 traceableElements.push({
                     "businessUnit":      this.userData.businessUnit,
                     "transactSn":        0,
-                    "serialNumber":      serial,
+                    "serialNumber":      serialNumber,
                     "dateCode":          null,
                     "heatCode":          null,
                     "lotCode":           null,
@@ -2144,8 +2169,13 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         let defects = [];
         if (this.isMultiple) {
             this.dataObject.component.forEach(row => {
+                // Extract serial numbers as strings
+                let serialNumbers = this.dataObject.selectedSerials ? this.dataObject.selectedSerials.map(s =>
+                    typeof s === 'string' ? s : (s.serialNumber || s.serialNum || s)
+                ) : [];
+
                 let param = {
-                    "serials":                  this.dataObject.selectedSerials,
+                    "serials":                  serialNumbers,
                     "defectCode":               row.defectCode,
                     "defectQty":                row.defectQty,
                     "snSpecialInstructionText": this.dataObject.snSpecialInstructionHtmlText,
@@ -2161,8 +2191,13 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 defects.push(this.createNCDefectRecord(param));
             });
         } else {
+            // Extract serial numbers as strings
+            let serialNumbers = this.dataObject.selectedSerials ? this.dataObject.selectedSerials.map(s =>
+                typeof s === 'string' ? s : (s.serialNumber || s.serialNum || s)
+            ) : [];
+
             let param = {
-                "serials":                  this.dataObject.selectedSerials,
+                "serials":                  serialNumbers,
                 "defectCode":               this.dataObject.selectedDefectCode.defectCode,
                 "defectQty":                this.dataObject.defectQty,
                 "snSpecialInstructionText": this.dataObject.snSpecialInstructionHtmlText,
@@ -2532,6 +2567,46 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
 
     createNCButtonClick(): void {
         $log.info("createNCButtonClick");
+
+        // VALIDATION: Check if serial numbers are selected for serialized inspections
+        if (this.isSerialized) {
+            if (!this.dataObject.selectedSerials || this.dataObject.selectedSerials.length === 0) {
+                this.showOkWarningMessageForTestInspCret(this.vari[0].NC_ENTER_SERIAL_NUMBERS_BEFORE_CREATE);
+                return;
+            }
+        }
+
+        // VALIDATION: Check if defect code is selected
+        if (!this.isMultiple) {
+            if (!this.dataObject.selectedDefectCode ||
+                !this.dataObject.selectedDefectCode.defectCode ||
+                this.dataObject.selectedDefectCode.defectCode === '0') {
+                this.showOkWarningMessageForTestInspCret(this.vari[0].NC_SELECT_VALID_DEFECT_CODE);
+                return;
+            }
+        } else {
+            // For multiple defects, check if component array has valid defects
+            if (!this.dataObject.component || this.dataObject.component.length === 0) {
+                this.showOkWarningMessageForTestInspCret(this.vari[0].NC_ADD_AT_LEAST_ONE_DEFECT);
+                return;
+            }
+
+            // Check if all rows have valid defect codes
+            let hasInvalidDefect = this.dataObject.component.some(row =>
+                !row.defectCode || row.defectCode === '0' || row.defectCode === ''
+            );
+            if (hasInvalidDefect) {
+                this.showOkWarningMessageForTestInspCret(this.vari[0].NC_SELECT_VALID_DEFECT_CODES_FOR_ALL_ROWS);
+                return;
+            }
+        }
+
+        // VALIDATION: Check defect quantity for non-serialized
+        if (!this.isSerialized && (!this.dataObject.defectQty || this.dataObject.defectQty <= 0)) {
+            this.showOkWarningMessageForTestInspCret(this.vari[0].NC_ENTER_VALID_DEFECT_QUANTITY);
+            return;
+        }
+
         if (this.isMultiple) {
             this.multiDefectDataGrid.getGridInstance().saveEditData();
         }
