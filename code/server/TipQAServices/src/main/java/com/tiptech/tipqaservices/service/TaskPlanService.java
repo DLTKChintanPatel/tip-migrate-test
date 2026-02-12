@@ -197,7 +197,7 @@ public class TaskPlanService {
         ApqTypeHist apqTypeHistObj = apqTypeDAO.getApqTypeHist(apqRecord.getApqType(), apqRecord.getTypeRev(), businessUnitList);
 
         if (apqTypeHistObj != null && "T".equals(apqTypeHistObj.getSendTaskEmailAssigned())
-                && (("P".equals(apqTypeHistObj.getStatusForTaskEmail()) && !"WCL".equals(apqRecord.getApqStatus()))
+                && ((("P".equals(apqTypeHistObj.getStatusForTaskEmail()) || apqTypeHistObj.getStatusForTaskEmail() == null) && !"WCL".equals(apqRecord.getApqStatus()))
                 || ("W".equals(apqTypeHistObj.getStatusForTaskEmail()) && "WCL".equals(apqRecord.getApqStatus())))) {
 
             selectedTaskPlansForAssignedEmail.sort(Comparator.comparing(ApqTaskPlan::getTaskSequence, Comparator.nullsLast(Comparator.naturalOrder())).thenComparing(ApqTaskPlan::getTaskCode));

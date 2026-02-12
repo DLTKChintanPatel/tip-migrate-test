@@ -1716,9 +1716,6 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     cleanup(eventType: CleanUpEvents, transitionInfo?: StateTransitionInfo): boolean {
         // TODO: Fix hlog usage - $log.info("cleanup eventType =" + eventType);
-        if (this.apqRecord) {
-            this.sendApqTaskPlanAssigneeEmail();
-        }
         if (eventType != "stateChange") {
             super.cleanup(eventType, transitionInfo);
         } else if (this.isModified && transitionInfo.goingToState != transitionInfo.leavingState) {

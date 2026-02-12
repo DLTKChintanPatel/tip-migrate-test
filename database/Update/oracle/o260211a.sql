@@ -29,13 +29,15 @@ BEGIN
         -- Add STATUS_FOR_TASK_EMAIL column to APQ_TYPE_HIST table
         -- =====================================================================
 
-        -- Add STATUS_FOR_TASK_EMAIL column to APQ_TYPE_HIST
+        -- Add or modify STATUS_FOR_TASK_EMAIL column in APQ_TYPE_HIST
         SELECT COUNT(*) INTO col_exists FROM user_tab_columns WHERE table_name = 'APQ_TYPE_HIST' AND column_name = 'STATUS_FOR_TASK_EMAIL';
         IF col_exists = 0 THEN
-            EXECUTE IMMEDIATE 'ALTER TABLE APQ_TYPE_HIST ADD STATUS_FOR_TASK_EMAIL CHAR(1) DEFAULT ''P'' NOT NULL';
+            EXECUTE IMMEDIATE 'ALTER TABLE APQ_TYPE_HIST ADD STATUS_FOR_TASK_EMAIL CHAR(1) DEFAULT ''P'' NULL';
             dbms_output.put_line('Added STATUS_FOR_TASK_EMAIL column to APQ_TYPE_HIST with default value P');
         ELSE
-            dbms_output.put_line('Column STATUS_FOR_TASK_EMAIL already exists in APQ_TYPE_HIST');
+            -- If column exists, ensure it allows NULL
+            EXECUTE IMMEDIATE 'ALTER TABLE APQ_TYPE_HIST MODIFY STATUS_FOR_TASK_EMAIL CHAR(1) NULL';
+            dbms_output.put_line('Modified STATUS_FOR_TASK_EMAIL column in APQ_TYPE_HIST to allow NULL values');
         END IF;
 
         -- Commit DDL changes

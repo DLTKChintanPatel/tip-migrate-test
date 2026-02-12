@@ -30,15 +30,17 @@
     -- =====================================================================
      BEGIN
 
-        -- Add STATUS_FOR_TASK_EMAIL column to APQ_TYPE_HIST if it doesn't exist
+        -- Add or modify STATUS_FOR_TASK_EMAIL column in APQ_TYPE_HIST
         IF NOT EXISTS (SELECT * FROM sys.columns WHERE object_id = OBJECT_ID('APQ_TYPE_HIST') AND name = 'STATUS_FOR_TASK_EMAIL')
         BEGIN
-            ALTER TABLE APQ_TYPE_HIST ADD STATUS_FOR_TASK_EMAIL CHAR(1) NOT NULL DEFAULT 'P';
+            ALTER TABLE APQ_TYPE_HIST ADD STATUS_FOR_TASK_EMAIL CHAR(1) NULL DEFAULT 'P';
             PRINT 'Added STATUS_FOR_TASK_EMAIL column to APQ_TYPE_HIST with default value P';
         END
         ELSE
         BEGIN
-            PRINT 'Column STATUS_FOR_TASK_EMAIL already exists in APQ_TYPE_HIST';
+            -- If column exists, ensure it allows NULL
+            ALTER TABLE APQ_TYPE_HIST ALTER COLUMN STATUS_FOR_TASK_EMAIL CHAR(1) NULL;
+            PRINT 'Modified STATUS_FOR_TASK_EMAIL column in APQ_TYPE_HIST to allow NULL values';
         END
 
      END
