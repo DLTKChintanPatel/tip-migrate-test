@@ -770,6 +770,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					}
 				}
 				this.enableDisableFields();
+				this.applyDataSegmentEditLogic();
 				if (!this.isFromCaUIConfig) {
 					this.lookUpUIElementById.get('owner').isReadOnly = this.isFieldReadOnly('editOwnerWoReverse');
 				}
@@ -931,6 +932,42 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				}
 			}
 		}
+	}
+
+	/**
+	 * Applies the "Edit without Reversing" logic to data segments based on:
+	 * - CA status
+	 * - Element's canEditWithoutReversing toggle
+	 * - Module-level permissions
+	 */
+	applyDataSegmentEditLogic(): void {
+		if (this.isFromCaUIConfig) {
+			return;
+		}
+		if (this.domain.getIsCaCreating() && (!this.caRecord?.casn || this.caRecord.casn === 0)) {
+			return;
+		}
+		if (!this.canEditWithoutReverse && !this.canEditThisStatus) {
+			return;
+		}
+		const allowedStatuses = ['NEW', 'NA'];
+		const allViews = [
+			this.criticalView,
+			this.quantityView,
+			this.standardView,
+			this.partView,
+			this.adminDrawerView,
+			this.popupView
+		];
+		allViews.forEach(view => {
+			if (view) {
+				view.forEach(element => {
+					if (element.isCustomElement) {
+						element.isReadOnly = this.isSegmentReadOnly(element, allowedStatuses);
+					}
+				});
+			}
+		});
 	}
 
 	showCaLinkedDocuments(): void {

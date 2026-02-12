@@ -3151,6 +3151,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 }
                 this.enableDisableFields();
                 this.disableCaGenerate();
+                this.applyDataSegmentEditLogic();
 
                 //Auto add letter if not letter exist and user has permission to create a letter
                 if (this.objectIsEmpty(this.ncLineItem)) {
@@ -3193,6 +3194,54 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
                 this.expendOrHideSubAssyPanel();
             });
+        });
+    }
+
+    /**
+     * Applies the "Edit without Reversing" logic to data segments based on:
+     * - NC status
+     * - Element's canEditWithoutReversing toggle
+     * - Module-level permissions
+     *
+     * Note: Discrepancy tab logic applies per NC Letter (Line)
+     */
+    applyDataSegmentEditLogic(): void {
+        // Skip if in UI Config mode - all fields should be editable for configuration
+        if (this.isFromNcUIConfig) {
+            return;
+        }
+
+        if (this.domain.isNcCreating && (!this.ncRecord?.ncsn || this.ncRecord.ncsn === 0)) {
+            return;
+        }
+        
+        if (!this.canEditWithoutReverse && !this.canEditThisStatus) {
+            // Let the global lock remain in place for ALL elements
+            return;
+        }
+
+        // Discrepancy tab allowed statuses: NEW, SPR, WPD
+        const allowedStatuses = ['NEW', 'SPR', 'WPD'];
+
+        // Apply granular edit logic to data segments only when global permission allows
+        const allViews = [
+            this.generalView,
+            this.subAssyView,
+            this.standardView,
+            this.NCDrawerView,
+            this.childView,
+            this.popupView
+        ];
+
+        allViews.forEach(view => {
+            if (view) {
+                view.forEach(element => {
+                    // Only apply to custom elements (data segments)
+                    if (element.isCustomElement) {
+                        element.isReadOnly = this.isSegmentReadOnly(element, allowedStatuses);
+                    }
+                });
+            }
         });
     }
 

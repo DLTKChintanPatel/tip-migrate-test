@@ -390,6 +390,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 				this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "WCL" || canEditWithoutReverse);
 
 				this.enableDisableFields();
+				this.applyDataSegmentEditLogic();
 				if (this.isViewOnlyUIConfig()) {
 					uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
 					uiLayoutUtils.disableValidationIcons(this.generalView);
@@ -467,6 +468,42 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			this.lookUpUIElementById.get("effectivenessText").isReadOnly = true;
 			this.lookUpUIElementById.get("closureComment").isReadOnly = true;
 		}
+	}
+
+	/**
+	 * Applies the "Edit without Reversing" logic to data segments based on:
+	 * - CA status
+	 * - Element's canEditWithoutReversing toggle
+	 * - Module-level permissions
+	 *
+	 * Note: Closure tab logic applies per CA Letter (Line)
+	 */
+	applyDataSegmentEditLogic(): void {
+		if (this.isFromCaUIConfig) {
+			return;
+		}
+		if (this.domain.getIsCaCreating() && (!this.caRecord?.casn || this.caRecord.casn === 0)) {
+			return;
+		}
+		if (!this.canEditWithoutReverse && !this.canEditThisStatus) {
+			return;
+		}
+		const allowedStatuses = ['WCL'];
+		const allViews = [
+			this.generalView,
+			this.d7EffectivenessView,
+			this.teamRecognitionView,
+			this.adminDrawerView
+		];
+		allViews.forEach(view => {
+			if (view) {
+				view.forEach(element => {
+					if (element.isCustomElement) {
+						element.isReadOnly = this.isSegmentReadOnly(element, allowedStatuses);
+					}
+				});
+			}
+		});
 	}
 
 	defaultUiFields (): void {
