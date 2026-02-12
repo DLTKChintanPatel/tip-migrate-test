@@ -3598,6 +3598,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     this.isFirstLoad = true;
                 }
                 this.enableDisableFields();
+                this.applyDataSegmentEditLogic();
 
                 if (!this.canEditThisRecord(this.ncRecord) || this.isShopFloorNcViewOnly()) {
                     this.setScreenViewOnly(false);
@@ -3670,6 +3671,44 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 this.setIsStatusViewOnly(false);
             }
         }
+    }
+
+    /**
+     * Applies the "Edit without Reversing" logic to data segments based on:
+     * - NC status
+     * - Element's canEditWithoutReversing toggle
+     * - Module-level permissions
+     *
+     * Note: Disposition tab logic applies per NC Letter (Line)
+     */
+    applyDataSegmentEditLogic(): void {
+        if (this.isFromNcUIConfig) {
+            return;
+        }
+        if (this.domain.isNcCreating && (!this.ncRecord?.ncsn || this.ncRecord.ncsn === 0)) {
+            return;
+        }
+        if (!this.canEditWithoutReverse && !this.canEditThisStatus) {
+            return;
+        }
+        const allowedStatuses = ['WD'];
+        const allViews = [
+            this.generalView,
+            this.subAssyView,
+            this.standardView,
+            this.NCDrawerView,
+            this.childView,
+            this.popupView
+        ];
+        allViews.forEach(view => {
+            if (view) {
+                view.forEach(element => {
+                    if (element.isCustomElement) {
+                        element.isReadOnly = this.isSegmentReadOnly(element, allowedStatuses);
+                    }
+                });
+            }
+        });
     }
 
     validatePartNum(): void {
