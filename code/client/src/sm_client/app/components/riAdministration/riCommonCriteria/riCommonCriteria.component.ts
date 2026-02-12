@@ -26,13 +26,10 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
     constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, public riCommonCriteriaService: RiCommonCriteriaService, router: Router) {
 		super("riCommonCriteria", domain, tipSharedService, riCommonCriteriaService, router);
 
-		console.log('[RiCommonCriteria] Constructor called');
-
 		// Add effect() for reactive logic - will react to domain signal changes
 		effect(() => {
 			// React to selectedListRow changes
 			const selectedRow = this.domain.selectedListRow();
-			console.log('[RiCommonCriteria] effect() triggered - selectedRow:', selectedRow);
 			if (selectedRow) {
 				// Components can react to selection changes here
 				// This replaces the old EventQueueService pattern
@@ -40,7 +37,6 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
 		});
     }
 	ngOnInit(): void {
-		console.log('[RiCommonCriteria] ngOnInit called');
 		super.onInit();
         this.domain.selectedListRow.set({} as ExtendedRiCommCrit);
         this.userData = this.angularDataService.getUser().getUserData();
@@ -51,7 +47,6 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
         this.validateUnAuthorizedAccess("RIfrmRICommCrit70");
 	}
 	ngOnDestroy(): void {
-		console.log('[RiCommonCriteria] ngOnDestroy called');
 		super.onDestroy();
 	}
 
@@ -72,7 +67,7 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
     }
 
     checkIfUnsavedDataAvailable(): boolean {
-        if (this.domain.recordModfied()) {
+        if (this.domain.recordModified()) {
             this.warningMessage = this.lang().SAVE_DATA_WARNING;
             this.showOkWarningMessage(this.warningMessage);
             return true;
@@ -82,11 +77,9 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
 
     // Navigation
     prevRecord(): void {
-        console.log('[RiCommonCriteria] prevRecord called');
         if (!this.checkIfUnsavedDataAvailable()) {
             const currentResults = this.domain.currentGridResults();
             const currentIndex = this.domain.currentCritRecordIndex();
-            console.log('[RiCommonCriteria] prevRecord - currentIndex:', currentIndex, 'results length:', currentResults?.length);
             if (currentResults && currentResults.length > 1 && currentIndex > 0) {
                 this.domain.currentCritRecordIndex.update(idx => idx - 1);
                 this.setRecord(currentResults[currentIndex - 1]);
@@ -95,11 +88,9 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
     }
 
     nextRecord(): void {
-        console.log('[RiCommonCriteria] nextRecord called');
         if (!this.checkIfUnsavedDataAvailable()) {
             const currentResults = this.domain.currentGridResults();
             const currentIndex = this.domain.currentCritRecordIndex();
-            console.log('[RiCommonCriteria] nextRecord - currentIndex:', currentIndex, 'results length:', currentResults?.length);
             if (currentResults && currentResults.length > 1
 				&& currentIndex < currentResults.length - 1) {
                 this.domain.currentCritRecordIndex.update(idx => idx + 1);
@@ -149,6 +140,9 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
     });
 
     cancelEdit(): void {
+        // Set flag to prevent validation during cancel
+        this.domain.isCanceling.set(true);
+
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.domain.modifiedCritRecord = null;
             this.domain.saveDataDisable.set(true);
@@ -157,14 +151,20 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
             this.domain.recordCreationInProcess.set(false);
             this.domain.headerDisable.set(false);
             this.domain.selectedListRow.set(lodash.cloneDeep(this.domain.originalRecord()));
+            // Reset recordModified to trigger effect in child components
+            this.domain.recordModified.set(false);
             // Note: Removed dispatchEvent - components react via effect() to signal changes
             this.domain.customDataEdited.set(false);
             this.domain.isReactivatingRecord.set(false);
+
+            // Clear the canceling flag after a short delay to ensure blur event completes
+            setTimeout(() => {
+                this.domain.isCanceling.set(false);
+            }, 100);
         });
     }
 
     createNewCrit(): void {
-        console.log('[RiCommonCriteria] createNewCrit called');
         this.domain.originalRecord.set(lodash.cloneDeep(this.domain.selectedListRow()));
         this.domain.selectedListRow.set({} as ExtendedRiCommCrit);
         this.domain.recordCreationInProcess.set(true);
@@ -206,20 +206,6 @@ export class RiCommonCriteria extends RiCommonCriteriaCommonController implement
     }
 
 	logTabClick(tabName: string): void {
-		console.log(`[RiCommonCriteria] Tab clicked: ${tabName}`);
-		console.log('[RiCommonCriteria] Current domain state - recordModified:', this.domain.recordModfied());
-		console.log('[RiCommonCriteria] Current domain state - saveDataDisable:', this.domain.saveDataDisable());
-		console.log('[RiCommonCriteria] Current domain state - selectedListRow:', this.domain.selectedListRow());
-
-		// Check for modal backdrops
-		const backdrops = document.querySelectorAll('.modal-backdrop');
-		console.log('[RiCommonCriteria] Modal backdrops found:', backdrops.length);
-		if (backdrops.length > 0) {
-			console.warn('[RiCommonCriteria] WARNING: Modal backdrops detected - these may block tab clicks!');
-		}
-
-		// Check if any overlays are blocking
-		const overlays = document.querySelectorAll('[style*="z-index"]');
-		console.log('[RiCommonCriteria] Elements with z-index:', overlays.length);
+		// Tab click logging removed
 	}
 }

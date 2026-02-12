@@ -65,6 +65,7 @@ export class RiCommonCriteriaDomain implements DomainInterface {
     headerDisable = signal<boolean>(false);
     includeChildBu = signal<boolean>(false);
     isReactivatingRecord = signal<boolean>(false);
+    isCanceling = signal<boolean>(false);
 
     // Grid Data - converted to signals (bound to templates)
     criteriaGridData = signal<ExtendedRiCommCrit[]>([]);
@@ -111,6 +112,7 @@ export class RiCommonCriteriaDomain implements DomainInterface {
         this.currentGridResults.set([]);
         this.customDataEdited.set(false);
         this.isReactivatingRecord.set(false);
+        this.isCanceling.set(false);
 
         // Initialize regular properties
         this.modifiedCritRecord = {};
@@ -118,6 +120,9 @@ export class RiCommonCriteriaDomain implements DomainInterface {
         this.queryObject = {};
         this.segmentRecord = {};
         this.gridSettings = {};
+        this.allAttachmentBarComponents = [];
+        this.allAttachmentBarSettings = [];
+        this.requiredToolsList = [];
     }
 
     clear(): void {

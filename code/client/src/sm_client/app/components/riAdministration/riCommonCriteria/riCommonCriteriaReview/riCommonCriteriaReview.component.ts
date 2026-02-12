@@ -32,7 +32,7 @@ export class RiCommonCriteriaReview extends  RiCommonCriteriaCommonController im
         // MIGRATION: Replace EventQueueService subscriptions with effect()
         effect(() => {
             const selectedRow = this.domain.selectedListRow();
-            const recordModified = this.domain.recordModfied();
+            const recordModified = this.domain.recordModified();
             const initialized = this.componentInitialized();
             // React when record changes and is not currently being modified AND component is initialized
             if (initialized && selectedRow && !recordModified) {

@@ -81,7 +81,7 @@
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <div>
                             <label>
-                                <input id='riCommonCriteriaDetail4' type="checkbox" [disabled]="isScreenReadOnly()" [ngModel]="domain.selectedListRow()?.firstarticle" (ngModelChange)="updateSelectedRowField('firstarticle', $event); dataChanged()" (focus)="helpModalListener(lang().FIRST_ARTICLE, 'First_Article', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:9')" >
+                                <input id='riCommonCriteriaDetail4' type="checkbox" [disabled]="isScreenReadOnly()" [ngModel]="stringToBoolean(domain.selectedListRow()?.firstarticle)" (ngModelChange)="updateCheckboxField('firstarticle', $event)" (focus)="helpModalListener(lang().FIRST_ARTICLE, 'First_Article', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:9')" >
                                 {{lang().FIRST_ARTICLE}}
                             </label>
                         </div>
@@ -89,7 +89,7 @@
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <div>
                             <label>
-                                <input id='riCommonCriteriaDetail5' type="checkbox" [disabled]="isScreenReadOnly()" [ngModel]="domain.selectedListRow()?.lotByLot" (ngModelChange)="updateSelectedRowField('lotByLot', $event); dataChanged()" (focus)="helpModalListener(lang().STANDARD_LOT, 'Standard_Lot', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:10')" >
+                                <input id='riCommonCriteriaDetail5' type="checkbox" [disabled]="isScreenReadOnly()" [ngModel]="stringToBoolean(domain.selectedListRow()?.lotByLot)" (ngModelChange)="updateCheckboxField('lotByLot', $event)" (focus)="helpModalListener(lang().STANDARD_LOT, 'Standard_Lot', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:10')" >
                                 {{lang().STANDARD_LOT}}
                             </label>
                         </div>
@@ -99,7 +99,7 @@
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <div>
                             <label>
-                                <input id='riCommonCriteriaDetail6' type="checkbox" [disabled]="isScreenReadOnly()" [ngModel]="domain.selectedListRow()?.periodicInsp" (ngModelChange)="updateSelectedRowField('periodicInsp', $event); dataChanged()" (focus)="helpModalListener(lang().PERIODIC_INSP, 'Periodic', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:11')" >
+                                <input id='riCommonCriteriaDetail6' type="checkbox" [disabled]="isScreenReadOnly()" [ngModel]="stringToBoolean(domain.selectedListRow()?.periodicInsp)" (ngModelChange)="updateCheckboxField('periodicInsp', $event)" (focus)="helpModalListener(lang().PERIODIC_INSP, 'Periodic', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:11')" >
                                 {{lang().PERIODIC_INSP}}
                             </label>
                         </div>
@@ -107,7 +107,7 @@
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <div>
                             <label>
-                                <input id='riCommonCriteriaDetail7' type="checkbox" [disabled]="isScreenReadOnly()" [ngModel]="domain.selectedListRow()?.engineering" (ngModelChange)="updateSelectedRowField('engineering', $event); dataChanged()" (focus)="helpModalListener(lang().ENGINEERING, 'Engineering', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:12')" >
+                                <input id='riCommonCriteriaDetail7' type="checkbox" [disabled]="isScreenReadOnly()" [ngModel]="stringToBoolean(domain.selectedListRow()?.engineering)" (ngModelChange)="updateCheckboxField('engineering', $event)" (focus)="helpModalListener(lang().ENGINEERING, 'Engineering', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:12')" >
                                 {{lang().ENGINEERING}}
                             </label>
                         </div>
@@ -117,7 +117,7 @@
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <div>
                             <label>
-                                <input id='riCommonCriteriaDetail8' type="checkbox" [disabled]="isScreenReadOnly()" [ngModel]="domain.selectedListRow()?.sourceInsp" (ngModelChange)="updateSelectedRowField('sourceInsp', $event); dataChanged()" (focus)="helpModalListener(lang().SOURCE_INSPECTION, 'Source_Inspection', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:13')" >
+                                <input id='riCommonCriteriaDetail8' type="checkbox" [disabled]="isScreenReadOnly()" [ngModel]="stringToBoolean(domain.selectedListRow()?.sourceInsp)" (ngModelChange)="updateCheckboxField('sourceInsp', $event)" (focus)="helpModalListener(lang().SOURCE_INSPECTION, 'Source_Inspection', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:13')" >
                                 {{lang().SOURCE_INSPECTION}}
                             </label>
                         </div>
@@ -125,7 +125,7 @@
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <div>
                             <label>
-                                <input id='riCommonCriteriaDetail9' type="checkbox" [disabled]="isScreenReadOnly()" [ngModel]="domain.selectedListRow()?.appliesToCertify" (ngModelChange)="updateSelectedRowField('appliesToCertify', $event); dataChanged()" (focus)="helpModalListener(lang().CERTIFIED, 'Certified', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:14')" >
+                                <input id='riCommonCriteriaDetail9' type="checkbox" [disabled]="isScreenReadOnly()" [ngModel]="stringToBoolean(domain.selectedListRow()?.appliesToCertify)" (ngModelChange)="updateCheckboxField('appliesToCertify', $event)" (focus)="helpModalListener(lang().CERTIFIED, 'Certified', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:14')" >
                                 {{lang().CERTIFIED}}
                             </label>
                         </div>
@@ -214,7 +214,7 @@
                         <div class="col-sm-6">
                             <div>
                                 <label>
-                                    <input id='riCommonCriteriaDetail11' [disabled]="isScreenReadOnly()" type="checkbox" [ngModel]="domain.selectedListRow()?.toolNumbersRequired" (ngModelChange)="updateSelectedRowField('toolNumbersRequired', $event); handleRequiredToolChanged()" (focus)="helpModalListener(lang().REQUIRE_TOOL_NUMBER_ENTRY, 'Tool_Usage_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:22')" >
+                                    <input id='riCommonCriteriaDetail11' [disabled]="isScreenReadOnly()" type="checkbox" [ngModel]="stringToBoolean(domain.selectedListRow()?.toolNumbersRequired)" (ngModelChange)="updateCheckboxField('toolNumbersRequired', $event); handleRequiredToolChanged()" (focus)="helpModalListener(lang().REQUIRE_TOOL_NUMBER_ENTRY, 'Tool_Usage_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:22')" >
                                     {{lang().REQUIRE_TOOL_NUMBER_ENTRY}}</label>
                             </div>
                             <div class="col-sm-12" >
@@ -281,8 +281,7 @@
                     <div class="col-sm-6" >
                         <div>
                             <label>
-                                <input id='riCommonCriteriaDetail14' type="checkbox" [ngModel]="domain.selectedListRow()?.measurementReq" (ngModelChange)="updateSelectedRowField('measurementReq', $event)" [disabled]="isScreenReadOnly() || measurementReqDisable() || isToleranceTypeCustom()"
-                                tipTrueFalseValue trueValue="T" falseValue="F" (change)="changeMeasurementReq()"
+                                <input id='riCommonCriteriaDetail14' type="checkbox" [ngModel]="stringToBoolean(domain.selectedListRow()?.measurementReq)" (ngModelChange)="updateCheckboxField('measurementReq', $event); changeMeasurementReq()" [disabled]="isScreenReadOnly() || measurementReqDisable() || isToleranceTypeCustom()"
                                 (focus)="helpModalListener(lang().MEASUREMENT_REQUIRED_FIELD, 'Measurements_Required', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:26')">
                                 {{lang().MEASUREMENT_REQUIRED_FIELD}}</label>
                         </div>                 
@@ -300,7 +299,7 @@
                         <div>
                             <label>
                                 <input id='riCommonCriteriaDetail16' type="checkbox" [disabled]="isScreenReadOnly()"
-                                [ngModel]="domain.selectedListRow()?.allowAttributeSpecs" (ngModelChange)="updateSelectedRowField('allowAttributeSpecs', $event)" tipTrueFalseValue trueValue="T" falseValue="F" (change)="changeMeasurementReq()"
+                                [ngModel]="stringToBoolean(domain.selectedListRow()?.allowAttributeSpecs)" (ngModelChange)="updateCheckboxField('allowAttributeSpecs', $event); changeMeasurementReq()"
                                 (focus)="helpModalListener(lang().SHOW_MEASUREMENT_LIMITS, 'Show_Measurement_Limits', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:28')" >
                                 {{lang().SHOW_MEASUREMENT_LIMITS}}</label>
                         </div>                 
@@ -310,7 +309,7 @@
                 <div class="tipitem margin-betn-divs">
                     <div class="row">
                         <div class="col-sm-6">
-                            <label><input id='riCommonCriteriaDetail17' type="checkbox" [disabled]="isScreenReadOnly() || toleranceControlDisable()" [ngModel]="domain.selectedListRow()?.machineCapable" (ngModelChange)="updateSelectedRowField('machineCapable', $event); setDfltMachineDataTestName()" (focus)="helpModalListener(lang().MACHINE_CAPABLE, 'Capability', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:29')"> {{ lang().MACHINE_CAPABLE }}</label><br>
+                            <label><input id='riCommonCriteriaDetail17' type="checkbox" [disabled]="isScreenReadOnly() || toleranceControlDisable()" [ngModel]="stringToBoolean(domain.selectedListRow()?.machineCapable)" (ngModelChange)="updateCheckboxField('machineCapable', $event); setDfltMachineDataTestName()" (focus)="helpModalListener(lang().MACHINE_CAPABLE, 'Capability', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:29')"> {{ lang().MACHINE_CAPABLE }}</label><br>
                         </div>
                         <div class="col-sm-6">
                             <label class="wrap-lablel">{{ lang().TEST_NAME }}</label>
@@ -604,7 +603,7 @@
                     </button>
                 </span>
                     <dx-html-editor id='riCommonCriteriaDetailHTMLEditor1' #instructionsMemoContainer
-                    [value]="instructionMemoText()" (valueChange)="instructionMemoText.set($event)"
+                    [value]="instructionMemoText()" (valueChange)="updateInstructionText($event)"
                     [readOnly]="isScreenReadOnly()"
                     [disabled]="false"
                     [height]="250"
