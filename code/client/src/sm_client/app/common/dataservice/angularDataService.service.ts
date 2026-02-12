@@ -11384,6 +11384,14 @@ export class AngularDataService {
         return this.doGet<any>('sm/dela/admin/batch/status');
     }
 
+    getSkippedDocuments() {
+        return this.doGet<any>('sm/dela/admin/batch/skipped-documents');
+    }
+
+    retrySkippedDocuments() {
+        return this.doPost<any>('sm/dela/admin/batch/retry-skipped', {}, true);
+    }
+
     //Global product Parameters
     getGSetup(params?) {
         return this.doPut<GSetupDTO>("gSetup/get", params);

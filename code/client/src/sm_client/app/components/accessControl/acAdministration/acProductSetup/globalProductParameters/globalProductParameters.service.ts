@@ -42,4 +42,16 @@ export class GlobalProductParametersService {
             map((response: any) => response.body)
         );
     }
+
+    getSkippedDocuments(): Observable<any> {
+        return this.angularDataService.getSkippedDocuments().pipe(
+            map((response: any) => response.body)
+        );
+    }
+
+    retrySkippedDocuments(): Observable<any> {
+        return this.angularDataService.retrySkippedDocuments().pipe(
+            map((response: any) => response.body)
+        );
+    }
 }
