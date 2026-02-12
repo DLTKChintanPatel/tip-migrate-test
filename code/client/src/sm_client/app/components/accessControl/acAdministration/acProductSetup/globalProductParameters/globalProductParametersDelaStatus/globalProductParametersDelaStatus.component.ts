@@ -53,7 +53,11 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
 
     // Error dialog state
     showErrorDialog = false;
-    errorDocuments: Array<{documentName: string, timestamp: string, error: string}> = [];
+    errorDocuments: Array<{documentName: string, timestamp: string, error: string, fileName: string, errorType: string}> = [];
+    isLoadingErrors = false;
+    isRetrying = false;
+    retryMessage: string = '';
+    retryMessageType: 'success' | 'error' | '' = '';
 
     constructor(
         globalProductParametersDomain: GlobalProductParametersDomain,
@@ -159,23 +163,114 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
     }
 
     showErrorDetails(): void {
-        // TODO: Replace with actual API call to fetch error details
-        // Mock data for now - will be replaced with API call later
-        this.errorDocuments = [
-            { documentName: 'name.xls', timestamp: '11/12/2025 : 1:30pm', error: 'File format not supported' },
-            { documentName: 'name.xls', timestamp: '11/12/2025 : 1:30pm', error: 'File format not supported' },
-            { documentName: 'name.xls', timestamp: '11/12/2025 : 1:30pm', error: 'File format not supported' }
-        ];
+        this.isLoadingErrors = true;
         this.showErrorDialog = true;
+
+        this.globalProductParametersService.getSkippedDocuments().subscribe({
+            next: (response: any) => {
+                this.isLoadingErrors = false;
+
+                if (response.status === 'SUCCESS' && response.documents) {
+                    // Map the backend response to the UI format
+                    this.errorDocuments = response.documents.map((doc: any) => ({
+                        documentName: doc.documentTitle || doc.fileName || 'Unknown Document',
+                        fileName: doc.fileName || '',
+                        timestamp: this.formatSkipDate(doc.skipDate),
+                        error: doc.errorMessage || 'Unknown error',
+                        errorType: doc.errorType || 'ERROR'
+                    }));
+                } else {
+                    // No documents or error status
+                    this.errorDocuments = [];
+                }
+            },
+            error: (error) => {
+                console.error('Error loading skipped documents:', error);
+                this.isLoadingErrors = false;
+                this.errorDocuments = [];
+                // Optionally show error message to user
+            }
+        });
+    }
+
+    private formatSkipDate(skipDate: any): string {
+        if (!skipDate) return 'Unknown';
+
+        const date = new Date(skipDate);
+
+        // Format: MM/DD/YYYY : H:MMam/pm
+        const month = (date.getMonth() + 1).toString().padStart(2, '0');
+        const day = date.getDate().toString().padStart(2, '0');
+        const year = date.getFullYear();
+
+        const hours = date.getHours();
+        const minutes = date.getMinutes();
+        const ampm = hours >= 12 ? 'pm' : 'am';
+        const displayHours = hours % 12 || 12;
+        const displayMinutes = minutes < 10 ? '0' + minutes : minutes;
+
+        return `${month}/${day}/${year} : ${displayHours}:${displayMinutes}${ampm}`;
     }
 
     closeErrorDialog(): void {
         this.showErrorDialog = false;
+        this.retryMessage = '';
+        this.retryMessageType = '';
+        this.isRetrying = false;
     }
 
     retryFailedDocuments(): void {
-        // TODO: Implement retry logic when backend endpoint is ready
-        console.log('Retry failed documents');
-        this.closeErrorDialog();
+        if (this.errorDocuments.length === 0) {
+            this.retryMessage = 'No documents to retry';
+            this.retryMessageType = 'error';
+            return;
+        }
+
+        this.isRetrying = true;
+        this.retryMessage = '';
+        this.retryMessageType = '';
+
+        this.globalProductParametersService.retrySkippedDocuments().subscribe({
+            next: (response: any) => {
+                this.isRetrying = false;
+
+                if (response.status === 'STARTED') {
+                    // Success - job started
+                    this.retryMessage = `Retry job started successfully. Processing ${response.documentsToRetry} documents.`;
+                    this.retryMessageType = 'success';
+
+                    // Close dialog after a short delay and refresh status
+                    setTimeout(() => {
+                        this.closeErrorDialog();
+                        this.loadBatchStatus(); // Refresh the status to show updated progress
+                    }, 2000);
+
+                } else if (response.status === 'NO_DOCUMENTS') {
+                    // No documents to retry
+                    this.retryMessage = response.message || 'No documents to retry';
+                    this.retryMessageType = 'error';
+
+                } else {
+                    // Unexpected status
+                    this.retryMessage = 'Retry request completed with unexpected status';
+                    this.retryMessageType = 'error';
+                }
+            },
+            error: (error) => {
+                console.error('Error retrying failed documents:', error);
+                this.isRetrying = false;
+
+                // Extract error message
+                let errorMsg = 'Failed to start retry job';
+                if (error.error && error.error.message) {
+                    errorMsg = error.error.message;
+                } else if (error.message) {
+                    errorMsg = error.message;
+                }
+
+                this.retryMessage = errorMsg;
+                this.retryMessageType = 'error';
+            }
+        });
     }
 }
