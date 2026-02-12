@@ -404,6 +404,8 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                 if (this.domain.goToFormViewWithSingleInst && this.specificInstructionGridData.length == 1) {
                     document.getElementById("tab_2_spec").click();
                 }
+            } else {
+                this.clearLockStateAndUnsubscribe();
             }
         } else {
             this.specificInstructionGridData = lodash.cloneDeep(this.domain.specificInstructionGridData);

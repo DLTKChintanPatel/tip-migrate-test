@@ -71,7 +71,7 @@
             </div>
         </div>
         <div class="col-md-2 col-sm-2">
-                <button id='specificInstructionDetailsButton1' class="btn btn-md" *ngIf="isInMfgPlanSpecificInstruction()" [ngClass]="{'btn-default': displaySpecInstHeader == false, 'btn-primary': displaySpecInstHeader == true}" (click)="toggleSpecInstHeader()">{{vari[0].HEADER}}</button>
+                <button id='specificInstructionDetailsButton1' class="btn btn-md" *ngIf="isInMfgPlanSpecificInstruction()" [ngClass]="{'btn-default': displaySpecInstHeader == false, 'btn-primary': displaySpecInstHeader == true}" [disabled]="domain.lockedByOther" (click)="toggleSpecInstHeader()">{{vari[0].HEADER}}</button>
         </div>
     </div>
     <!-- <div class="row">

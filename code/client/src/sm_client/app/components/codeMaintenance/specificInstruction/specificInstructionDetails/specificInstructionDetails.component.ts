@@ -271,6 +271,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     ngOnDestroy(): void {
+        this.clearLockStateAndUnsubscribe();
         super.onDestroy();
     }
 
@@ -1041,6 +1042,9 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         this.domain.auditTrailDisable = false;
                         this.domain.isCopyHeaderDisable = true;
                         data.snSpecificInstruction.specificInstruction = lodash.cloneDeep(this.specificInstructionRecord.specificInstruction);
+                        // Save the RStatus and SN before overwriting (needed for delete notification)
+                        const wasDeleted = this.specificInstructionRecord.RStatus === 'I';
+                        const deletedSpecInstSn = this.specificInstructionRecord.specInstSn;
                         this.specificInstructionRecord = data.snSpecificInstruction;
                         if (this.currentInstOpPk) {
                             this.specificInstructionRecord.goperationPk = this.currentInstOpPk;
@@ -1059,7 +1063,23 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         if (this.domain.isNew) {
                             this.checkAndSubscribeToLock(this.domain.currentSelectedSpecificInstructionRecord.specInstSn);
                         } else {
-                            this.unlockRecord(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.domain)
+                            const snToUnlock = this.domain.currentSelectedSpecificInstructionRecord.specInstSn || deletedSpecInstSn;
+                            if (wasDeleted && deletedSpecInstSn) {
+                                // Record was deleted - unlock and send notification
+                                this.unlockRecord(snToUnlock, this.domain);
+                                setTimeout(() => {
+                                    const params = {
+                                        businessUnit: this.userData.businessUnit,
+                                        loginId: this.userData.loginId,
+                                        lockSN: 0,
+                                        lockValue: deletedSpecInstSn.toString(),
+                                        moduleCode: this.domain.recordLockModuleCode
+                                    };
+                                    this.angularDataService.recordNotify(params).subscribe();
+                                }, 500);
+                            } else {
+                                this.unlockRecord(snToUnlock, this.domain);
+                            }
                         }
                         this.domain.isNew = false;
                         this.updateDmWhereUsedList();

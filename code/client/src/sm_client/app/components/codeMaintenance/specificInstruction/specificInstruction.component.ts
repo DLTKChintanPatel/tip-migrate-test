@@ -706,11 +706,11 @@ export class SpecificInstructionComponent extends SpecificInstructionCommonContr
     // }
 
     isCreateButtonDisabled() {
-        return this.domain.accessType != 'E' || this.domain.createNewDisable || (this.isFromMfgPlan && (this.isDisabledFromMfgPlan() || this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus()));
+        return this.domain.accessType != 'E' || this.domain.createNewDisable || this.domain.lockedByOther || (this.isFromMfgPlan && (this.isDisabledFromMfgPlan() || this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus()));
     }
 
     isDeleteButtonDisabled() {
-        return this.domain.accessType != 'E' || this.domain.deleteDisable || (this.isFromMfgPlan && (this.isDisabledFromMfgPlan() || this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus())) || !this.canCurrentSelectedRecordBeDeleted();
+        return this.domain.accessType != 'E' || this.domain.deleteDisable || this.domain.lockedByOther || (this.isFromMfgPlan && (this.isDisabledFromMfgPlan() || this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus())) || !this.canCurrentSelectedRecordBeDeleted();
     }
 
     isDisabledFromMfgPlan() {
