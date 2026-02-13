@@ -2,13 +2,13 @@
     <div class = "col-md-2">
     </div>
     <div class= "col-md-3">
-        <button id='workOrderStepRelationButton1' class="btn" attr.title="" [disabled] = "!(firstPaneVisible && secondPaneVisible)" (click)="hideFirstPane()">
+        <button id='workOrderStepRelationButton1' class="btn" attr.title="" [disabled] = "!(firstPaneVisible() && secondPaneVisible())" (click)="hideFirstPane()">
             <i class="glyphicon glyphicon-arrow-left noMargin"></i>
         </button>
-        <button id='workOrderStepRelationButton2' class="btn" attr.title="" [disabled] = "(firstPaneVisible && secondPaneVisible)" (click)="showBothPane()">
+        <button id='workOrderStepRelationButton2' class="btn" attr.title="" [disabled] = "(firstPaneVisible() && secondPaneVisible())" (click)="showBothPane()">
             <i class="glyphicon glyphicon-arrow-up noMargin"></i>
         </button>
-        <button id='workOrderStepRelationButton3' class="btn" attr.title="" [disabled] = "!(firstPaneVisible && secondPaneVisible)"  (click)="hideSecondPane()">
+        <button id='workOrderStepRelationButton3' class="btn" attr.title="" [disabled] = "!(firstPaneVisible() && secondPaneVisible())"  (click)="hideSecondPane()">
             <i class="glyphicon glyphicon-arrow-right noMargin"></i>
         </button>
     </div>
@@ -16,46 +16,46 @@
 <div style="height: 900px; width: 100%">
 
     <as-split direction="horizontal">
-        <as-split-area minSize="10" [order]="0">
+        <as-split-area minSize="10" [order]="0" [visible]="firstPaneVisible()">
     <!-- <tip-splitter orientation="horizontal" pagescope="vm" id="workOrderStepSplitter" after-drag="afterSplitterDrag()"> -->
-        
+
         <!-- <tip-pane min-size="0"> -->
             <div id="operationStepsView" style="height:100%;z-index: 1;overflow-x: hidden;transition: 0.5s;">
                 <div class="white-bk" style="margin-bottom: 100px">
                     <div class="row">
                         <div class="col-sm-12 col-md-4 col-lg-4">
                             <label for="mdRoutingNum">{{lang().CURR_AUDIT_TRAIL_REVISION}}</label>  <!-- TFS-2506375: Re-labeled from "Current Routing Header Revision" to "Current Audit Trail Revision" -->
-                            <input id='workOrderStepRelation1' class="form-control   input-sm" [disabled]="domain.wiLockState.lockedByOther" [(ngModel)]="domain.workInstructions.selectedWo.auditTrailRevision" readonly capitalize="true">
+                            <input id='workOrderStepRelation1' class="form-control   input-sm" [disabled]="domain.wiLockState.lockedByOther" [ngModel]="domain.workInstructions().selectedWo.auditTrailRevision" readonly capitalize="true">
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
                             <label for="mdRoutingNum">{{lang().AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>
-                            <input id='workOrderStepRelation2' type="text" validateNumber class="form-control input-sm" [(ngModel)]="domain.auditTrailRouteRev" [disabled]="domain.wiLockState.lockedByOther || domain.screenIsViewOnly" (change)="getRouteCodeData()" min="1" max="{{domain.maxRouteRev}}">
-                        </div>  
+                            <input id='workOrderStepRelation2' type="text" validateNumber class="form-control input-sm" [(ngModel)]="domain.auditTrailRouteRev" [disabled]="domain.wiLockState.lockedByOther || domain.screenIsViewOnly()" (change)="getRouteCodeData()" min="1" max="{{domain.maxRouteRev}}">
+                        </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
                             <div style="padding-bottom: 10px" class="pull-right">
-                                <button id='workOrderStepRelationButton4' class="btn btn-md btn-primary" [disabled]="domain.wiLockState.lockedByOther || isCopyStepsDisabled()" (click)="chooseCopyStepsOption()">{{vari[0].COPY_STEPS}}</button>
-                                <button id="serialNumberButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.wiLockState.lockedByOther || isDisabledSerialNumber()" (click)="showSerialNumbersModal()"> {{ vari[0].SERIAL_NUMBERS }}</button>
-                                <button id='workOrderStepRelationButton5' class="btn btn-md btn-primary" [disabled]="domain.wiLockState.lockedByOther || !domain.recordEdited == true || domain.active == false || domain.screenIsViewOnly == true || opRecordedEdited == true" (mousedown)="cancelRequest()">{{lang().CANCEL}}</button>
-                                <button id='workOrderStepRelationButton6' class="btn btn-md btn-primary" [disabled]="domain.wiLockState.lockedByOther || !domain.recordEdited == true || !hasWorkOrderLock() || domain.active == false || domain.screenIsViewOnly == true || opRecordedEdited == true" (click)="applyRequest()">{{lang().APPLY}}</button>
-                                <button id='workOrderStepRelationButton7' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="domain.wiLockState.lockedByOther || domain.workInstructions.selectedWo.planApprovalStatus != 'NEW' || opRecordedEdited == true || domain.active == false || domain.screenIsViewOnly == true || hasChangeEventParent()"
+                                <button id='workOrderStepRelationButton4' class="btn btn-md btn-primary" [disabled]="domain.wiLockState.lockedByOther || isCopyStepsDisabled()" (click)="chooseCopyStepsOption()">{{lang().COPY_STEPS}}</button>
+                                <button id="serialNumberButton" class="btn btn-md btn-sm btn-primary" [disabled]="domain.wiLockState.lockedByOther || isDisabledSerialNumber()" (click)="showSerialNumbersModal()"> {{ lang().SERIAL_NUMBERS }}</button>
+                                <button id='workOrderStepRelationButton5' class="btn btn-md btn-primary" [disabled]="domain.wiLockState.lockedByOther || !domain.recordEdited() == true || domain.active == false || domain.screenIsViewOnly() == true || opRecordedEdited() == true" (mousedown)="cancelRequest()">{{lang().CANCEL}}</button>
+                                <button id='workOrderStepRelationButton6' class="btn btn-md btn-primary" [disabled]="domain.wiLockState.lockedByOther || !domain.recordEdited() == true || !hasWorkOrderLock() || domain.active == false || domain.screenIsViewOnly() == true || opRecordedEdited() == true" (click)="applyRequest()">{{lang().APPLY}}</button>
+                                <button id='workOrderStepRelationButton7' class="btn" attr.title="{{lang().NEW}}" [disabled]="domain.wiLockState.lockedByOther || domain.workInstructions().selectedWo.planApprovalStatus != 'NEW' || opRecordedEdited() == true || domain.active == false || domain.screenIsViewOnly() == true || hasChangeEventParent()"
                                     (click)="addStepRelation()">
                                     <i class="glyphicon glyphicon-plus noMargin"></i>
                                 </button>
                                 <button id='workOrderStepRelationButton8' class="btn" attr.title="{{lang().DELETE}}"
-                                    [disabled]="domain.wiLockState.lockedByOther || domain.workInstructions.selectedWo.planApprovalStatus != 'NEW'
-                                    || opRecordedEdited == true || domain.active == false || domain.screenIsViewOnly == true
-                                    || (domain.workInstructions.selectedOperationStep && (domain.workInstructions.selectedOperationStep.operationStatus == 'C'))
+                                    [disabled]="domain.wiLockState.lockedByOther || domain.workInstructions().selectedWo.planApprovalStatus != 'NEW'
+                                    || opRecordedEdited() == true || domain.active == false || domain.screenIsViewOnly() == true
+                                    || (domain.workInstructions().selectedOperationStep && (domain.workInstructions().selectedOperationStep.operationStatus == 'C'))
                                     || hasChangeEventParent()
-                                    || isStepOnHold(domain.workInstructions.selectedOperationStep, true)
-                                    || !canEditOpStep(this, domain.workInstructions.selectedOperationStep)"
+                                    || isStepOnHold(domain.workInstructions().selectedOperationStep, true)
+                                    || !canEditOpStep(this, domain.workInstructions().selectedOperationStep)"
                                     (click)="deleteStepRelation()">
                                     <i class="glyphicon glyphicon-minus noMargin"></i>
                                 </button>
-                                <button id='workOrderStepRelationButton9' class="btn" attr.title="{{lang().SAVE}}" [disabled]="domain.wiLockState.lockedByOther || opRecordedEdited == false || !hasWorkOrderLock() || domain.active == false || domain.screenIsViewOnly == true"
+                                <button id='workOrderStepRelationButton9' class="btn" attr.title="{{lang().SAVE}}" [disabled]="domain.wiLockState.lockedByOther || opRecordedEdited() == false || !hasWorkOrderLock() || domain.active == false || domain.screenIsViewOnly() == true"
                                     (click)="saveStepRelation(null)">
                                     <i class="glyphicon glyphicon-ok noMargin"></i>
                                 </button>
-                                <button id='workOrderStepRelationButton10' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="domain.wiLockState.lockedByOther || opRecordedEdited == false || !hasWorkOrderLock() || domain.active == false || domain.screenIsViewOnly == true"
+                                <button id='workOrderStepRelationButton10' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="domain.wiLockState.lockedByOther || opRecordedEdited() == false || !hasWorkOrderLock() || domain.active == false || domain.screenIsViewOnly() == true"
                                     (click)="rowCancelChanges()">
                                     <i class="glyphicon glyphicon-remove noMargin"></i>
                                 </button>
@@ -67,9 +67,9 @@
                             <tip-grid
                                 #workOrderStepGrid
                                 [gridContainer]="workOrderStepGridContainer"
-                                [gridConfig]="gridListConfig"
-                                [results]="opStepListGridData"
-                                [gridHelper]="workOrderStepGridHelper"
+                                [gridConfig]="gridListConfig()"
+                                [results]="opStepListGridData()"
+                                [gridHelper]="workOrderStepGridHelper()"
                                 [stateGenericName]="workOrderStepGridGenericName"
                                 [templates]="[
                                 {templateName: 'findFormDataEditTemplate', template: findFormDataEditTemplate},
@@ -86,19 +86,20 @@
                     <div class="row">
                         <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
                             <textarea (focus)="onNotesFocus()" (change)="updateText()"
-                            [disabled]="domain.wiLockState.lockedByOther || domain.active == false || domain.screenIsViewOnly == true
-                            || (domain.workInstructions.selectedOperationStep && (domain.workInstructions.selectedOperationStep.operationStatus == 'C'
-                            || (domain.workInstructions.header.approvalStatus !== 'NEW' && domain.workInstructions.header.planNumber !== 0)))
-                            || !canEditOpStep(this, domain.workInstructions.selectedOperationStep)"
+                            [disabled]="domain.wiLockState.lockedByOther || domain.active == false || domain.screenIsViewOnly() == true
+                            || (domain.workInstructions().selectedOperationStep && (domain.workInstructions().selectedOperationStep.operationStatus == 'C'
+                            || (domain.workInstructions().header.approvalStatus !== 'NEW' && domain.workInstructions().header.planNumber !== 0)))
+                            || !canEditOpStep(this, domain.workInstructions().selectedOperationStep)"
                             id="instructionsMemo" class="form-control textarea-smaller" rows="7"
-                            [(ngModel)]="operationNotes"></textarea>
+                            [ngModel]="operationNotes()" (ngModelChange)="operationNotes.set($event)" [ngModelOptions]="{updateOn: 'change'}"></textarea>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12 col-md-12 col-lg-12">
                             <tip-attachment-bar #stepOrderAttachment
                                 [lang]="lang()"
-                                [(settings)]="stepOrderAttachSettings"
+                                [settings]="stepOrderAttachSettings()"
+                                (settingsChange)="stepOrderAttachSettings.set($event)"
                                 (saveAttachmentGrp)="saveAttachments($event)">
                             </tip-attachment-bar>
                         </div>
@@ -108,7 +109,7 @@
         </as-split-area>
         <!-- </tip-pane>
         <tip-pane min-size="10"> -->
-        <as-split-area minSize="10" [order]="2">
+        <as-split-area minSize="10" [order]="2" [visible]="secondPaneVisible()">
             <div class="Header-drawable-wrapper">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="workInstructionSpecificInstructions" role="presentation" routerLinkActive="active" style="max-width:18em">
@@ -119,14 +120,16 @@
                             {{lang().SPECIFIC_INSTRUCTIONS}}
                         </a>
                     </li>
-                    <li id="workInstructionIpSpecificCriteria" role="presentation" routerLinkActive="active" style="max-width:18em" *ngIf="domain.ipSetup.inclIpSpecCritInSfe == 'T'">
+                    @if (domain.ipSetup.inclIpSpecCritInSfe == 'T') {
+                    <li id="workInstructionIpSpecificCriteria" role="presentation" routerLinkActive="active" style="max-width:18em">
                         <span [routerLink]="['/app/workinstruction/workordersteprelation/workorderstepspecificcriteria']" style="display: none"></span>
                         <a id="sfe_workinstruction_ipspecificcriteria" attr.title="{{lang().IP_SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" [routerLink]="['/app/workinstruction/workordersteprelation/workorderstepspecificcriteria/workorderstepspeccritlist']"
-                            aria-controls="tab_disposition"                                                                                                         
+                            aria-controls="tab_disposition"
                             role="tab">
                             {{lang().IP_SPECIFIC_CRITERIA}}
                         </a>
                     </li>
+                    }
                 </ul>
                 <router-outlet></router-outlet>
             </div>
@@ -171,7 +174,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content" style="min-width: 750px;">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{selectCopyStepsGridModalHeader}}</h5>
+                <h5 class="modal-title text-center">{{selectCopyStepsGridModalHeader()}}</h5>
             </div>
             <div class="modal-header">
                 <div class="row">
@@ -180,8 +183,8 @@
                             <h5 class="text-center">{{lang().STEP_ORDER_AND_SUB_STEP_ORDER_CAN_BE_EDITED}}</h5>
                         </div>
                         <div class="pull-right">
-                            <button id='workOrderStepRelationButton14' class="btn btn-md btn-sm btn-primary" [disabled] = "!enableEditOption" (click)="saveTempCopySteps()">{{lang().SAVE}}</button>
-                            <button id='workOrderStepRelationButton15' class="btn btn-md btn-sm btn-primary" [disabled] = "!enableEditOption" (click)="cancelTempCopySteps()">{{lang().CANCEL}}</button>
+                            <button id='workOrderStepRelationButton14' class="btn btn-md btn-sm btn-primary" [disabled] = "!enableEditOption()" (click)="saveTempCopySteps()">{{lang().SAVE}}</button>
+                            <button id='workOrderStepRelationButton15' class="btn btn-md btn-sm btn-primary" [disabled] = "!enableEditOption()" (click)="cancelTempCopySteps()">{{lang().CANCEL}}</button>
                         </div>
                     </div>
                 </div>
@@ -189,7 +192,7 @@
                     <div class="col-md-12">
                         <div class="pull-left">
                             <label>{{lang().STEP_QUANTITY}}</label>
-                            <input id='workOrderStepRelation3' type="number" (blur)="updateStepQuantity()" [(ngModel)]="stepQuantity" [disabled]="isDisabledStepQuantity()"/>
+                            <input id='workOrderStepRelation3' type="number" (blur)="updateStepQuantity()" [ngModel]="stepQuantity()" (ngModelChange)="stepQuantity.set($event)" [disabled]="isDisabledStepQuantity()"/>
                         </div>
                     </div>
                 </div>
@@ -198,14 +201,14 @@
                 <tip-grid
                     #selectCopyStepsGrid
                     [gridContainer]="selectCopyStepsGridContainer"
-                    [gridConfig]="selectCopyStepsGridConfig"
-                    [results]="selectCopyStepsGridData"
+                    [gridConfig]="selectCopyStepsGridConfig()"
+                    [results]="selectCopyStepsGridData()"
                     [lang]="lang()">
                 </tip-grid>
             </div>
             <div class="modal-footer">
-                <button id='workOrderStepRelationButton16' type="button" class="btn btn-primary" data-dismiss="modal" [disabled] = "enableEditOption">{{lang().CANCEL}}</button>
-                <button id='workOrderStepRelationButton17' type="button" class="btn btn-primary" data-dismiss="modal" (click)="continueCopySteps()" [disabled] = "enableEditOption">{{lang().OK}}</button>
+                <button id='workOrderStepRelationButton16' type="button" class="btn btn-primary" data-dismiss="modal" [disabled] = "enableEditOption()">{{lang().CANCEL}}</button>
+                <button id='workOrderStepRelationButton17' type="button" class="btn btn-primary" data-dismiss="modal" (click)="continueCopySteps()" [disabled] = "enableEditOption()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -224,13 +227,13 @@
                     <div class="row" style="margin-left: 10px;">
                         <div class="row">
                             <div class="col-md-12">
-                                <input id='workOrderStepRelation4' type="radio" [(ngModel)]="copyStepsOption" value="routing"/>
+                                <input id='workOrderStepRelation4' type="radio" [ngModel]="copyStepsOption()" (ngModelChange)="copyStepsOption.set($event)" value="routing"/>
                                 <label>{{lang().ROUTING}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input id='workOrderStepRelation5' type="radio" [(ngModel)]="copyStepsOption" value="workOrder"/>
+                                <input id='workOrderStepRelation5' type="radio" [ngModel]="copyStepsOption()" (ngModelChange)="copyStepsOption.set($event)" value="workOrder"/>
                                 <label>{{lang().WORK_ORDER}}</label>
                             </div>
                         </div>
@@ -261,12 +264,14 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <tip-grid #serialNumbersGrid [gridContainer]="serialNumbersGridContainer" [gridConfig]="serialNumbersGridConfig" [results]="assignedSerialNumbersGridData"></tip-grid>
+                        <tip-grid #serialNumbersGrid [gridContainer]="serialNumbersGridContainer" [gridConfig]="serialNumbersGridConfig()" [results]="assignedSerialNumbersGridData()"></tip-grid>
                     </div>
                 </div>
-                <div class="margin-btn-rows red-color" *ngIf="hasDestroyedSerial">
+                @if (hasDestroyedSerial()) {
+                <div class="margin-btn-rows red-color">
                     <label>{{lang().RED_DENOTES_SCRAP_DESTROYED_SERIAL}}</label>
                 </div>
+                }
             </div>
             <div class="modal-footer">
                 <button id='workOrderStepRelationButton18' type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{lang().OK}}</button>
@@ -286,11 +291,11 @@
                 <div class="row">
                     <div class="col-sm-6">
                         <label for="serialPartNumber" >{{lang().PART_NUMBER}}</label>
-                        <input type="text" class="form-control " style="width: 250px" id="serialPartNumber" [(ngModel)]="domain.workInstructions.selectedWo.partNumber" readonly capitalize="true" name="serialPartNumber" autocomplete="off">
+                        <input type="text" class="form-control " style="width: 250px" id="serialPartNumber" [ngModel]="domain.workInstructions().selectedWo.partNumber" readonly capitalize="true" name="serialPartNumber" autocomplete="off">
                     </div>
                     <div class="col-xs-6">
                         <label for="serialWorkOrder" >{{lang().WORK_ORDER}}</label>
-                        <input type="text" class="form-control " style="width: 250px" id="serialWorkOrder" [(ngModel)]="domain.workInstructions.selectedWo.workOrder" readonly capitalize="true" name="serialWorkOrder" autocomplete="off" (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:18')">
+                        <input type="text" class="form-control " style="width: 250px" id="serialWorkOrder" [ngModel]="domain.workInstructions().selectedWo.workOrder" readonly capitalize="true" name="serialWorkOrder" autocomplete="off" (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:18')">
                     </div>
                 </div>
                 <div class="row" style="padding-top:10px">
@@ -327,9 +332,11 @@
                         <input id="inputAssignedSerial" (keydown)="($event.keyCode == 13 || $event.keyCode == 9) && inputSerial()" style="margin-left:auto;margin-right:auto ;display:block;width:40%" class="form-control input-sm" type="text"  name="inputAssignedSerial" autocomplete="off"/>
                     </div>
                 </div>
-                <div class="red-color" *ngIf="hasDestroyedSerial && !(domain.failedPreReleaseMaterialSerialNumbers?.keys()?.length > 0 || domain.failedOpSerialNumbers?.keys()?.length > 0 || domain.openNcSerialNumbers?.keys()?.length > 0)">
+                @if (hasDestroyedSerial() && !(domain.failedPreReleaseMaterialSerialNumbers?.keys()?.length > 0 || domain.failedOpSerialNumbers?.keys()?.length > 0 || domain.openNcSerialNumbers?.keys()?.length > 0)) {
+                <div class="red-color">
                     <label>{{lang().RED_DENOTES_SCRAP_DESTROYED_SERIAL}}</label>
                 </div>
+                }
             </div>
             <div class="modal-footer">
                 <button id='workOrderStepRelationButton23' type="button" [disabled]="!domain.assignedSerialNumbers.length" class="btn btn-sm btn-primary" (click)="selectSerialModalClickOk()">{{lang().OK}}</button>
@@ -338,11 +345,21 @@
     </div>
 </div>
 
-<tip-department-find-form [lang]="lang()" *ngIf="departmentFindForm.componentLoaded" (onOkClicked)="departmentFindFormGridClickOK($event)" ></tip-department-find-form>
-<tip-work-center-find-form [lang]="lang()" *ngIf="workCenterFindForm.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
-<tip-operation-find-form [lang]="lang()" *ngIf="operationFindForm.componentLoaded" (onOkClicked)="selectOperationFind($event)" [lookupParams]="lookUpParams"></tip-operation-find-form>
-<tip-route-code-find-form [lang]="lang()" *ngIf="routeCodeFindForm.componentLoaded" (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
-<tip-work-order-find-form [lang]="lang()"  *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+@if (departmentFindForm.componentLoaded) {
+<tip-department-find-form [lang]="lang()" (onOkClicked)="departmentFindFormGridClickOK($event)" ></tip-department-find-form>
+}
+@if (workCenterFindForm.componentLoaded) {
+<tip-work-center-find-form [lang]="lang()" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+}
+@if (operationFindForm.componentLoaded) {
+<tip-operation-find-form [lang]="lang()" (onOkClicked)="selectOperationFind($event)" [lookupParams]="lookUpParams()"></tip-operation-find-form>
+}
+@if (routeCodeFindForm.componentLoaded) {
+<tip-route-code-find-form [lang]="lang()" (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
+}
+@if (workOrderFindFormComponent.componentLoaded) {
+<tip-work-order-find-form [lang]="lang()" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+}
 
 
 <ng-template #findFormDataViewTemplate let-options="options">
@@ -354,11 +371,11 @@
 
 <ng-template #findFormDataEditTemplate let-options="options">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data[options.column.name]" (onValueChanged)="onValueChanged($event, options)" 
+        <dx-text-box [value]="options.data[options.column.name]" (onValueChanged)="onValueChanged($event, options)"
             [inputAttr]="{'style': 'text-transform: uppercase'}">
         </dx-text-box>
-        <i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-        style="pointer-events: auto;cursor: pointer;margin-top: 5px; 
+        <i class="fa fa-ellipsis-v pull-right form-control-feedback"
+        style="pointer-events: auto;cursor: pointer;margin-top: 5px;
         width: 20.57px; height: 25.74px; padding-right: 6px"
         *ngIf="showFindFormEllipses(options)"
         (click)="openFindFormFromGridRow(options)">

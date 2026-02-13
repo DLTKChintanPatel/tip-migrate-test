@@ -1,5 +1,5 @@
 'use strict';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit , input} from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, AfterViewInit, input, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -23,6 +23,7 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     selector: 'mass-update-route',
     templateUrl: './massUpdateRoute.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
@@ -38,31 +39,36 @@ export class MassUpdateRouteController implements AfterViewInit {
     userData: any;
     enums: Enums = new Enums();
     messageDialogBoxService: MessageDialogBoxService;
+
+    // Constants (keep as is)
     upperGridContainer: string;
     lowerGridContainer: string;
-    lowerGridData: GRouteOperationStepsDetails[];
-    currentStep: GRouteOperationStepsDetails;
-    currentStepSn: number | null;
-    upperToLowerMap: any;
-    attachmentSettings: TipAttachmentSettings;
-    instructionData: SFEInstructionDataResponseDTO;
-    specificInstructionText: string | undefined;
-    instructionToUpdate: string | undefined;
-    upperGridData: upperDataObject[];
-    routeCodeList: upperDataObject[];
-    currentRouteCode: upperDataObject;
-    applyOnce: boolean;
-    specificInstruction: any;
-    upperGridConfig: any;
-    lowerGridConfig: any;
-    mtsnToHtmlMap: any;
-    lowerGridHelper: GridHelper;
-    upperGridHelper: GridHelper;
     upperGridGenericName: string;
     lowerGridGenericName: string;
 
-    @ViewChild("upperGrid") upperGridComponent: GridComponent;
-    @ViewChild("lowerGrid") lowerGridComponent: GridComponent;
+    // Phase 2: Property to Signal Conversion
+    lowerGridData = signal<GRouteOperationStepsDetails[]>([]);
+    currentStep = signal<GRouteOperationStepsDetails>({});
+    currentStepSn = signal<number | null>(null);
+    upperToLowerMap = signal<any>({});
+    attachmentSettings = signal<TipAttachmentSettings | null>(null);
+    instructionData = signal<SFEInstructionDataResponseDTO | null>(null);
+    specificInstructionText = signal<string | undefined>("");
+    instructionToUpdate = signal<string | undefined>("");
+    upperGridData = signal<upperDataObject[]>([]);
+    routeCodeList = signal<upperDataObject[]>([]);
+    currentRouteCode = signal<upperDataObject | null>(null);
+    applyOnce = signal<boolean>(false);
+    specificInstruction = signal<any>({});
+    upperGridConfig = signal<any>(null);
+    lowerGridConfig = signal<any>(null);
+    mtsnToHtmlMap = signal<any>({});
+    lowerGridHelper = signal<GridHelper | null>(null);
+    upperGridHelper = signal<GridHelper | null>(null);
+
+    // Phase 3: ViewChild to viewChild() signal migration
+    upperGridComponent = viewChild<GridComponent>("upperGrid");
+    lowerGridComponent = viewChild<GridComponent>("lowerGrid");
 
     constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
         this.angularDataService = angularDataService;
@@ -72,30 +78,39 @@ export class MassUpdateRouteController implements AfterViewInit {
         this.upperGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MASS_UPDATE_ROUTE_WORK_INSTRUCTION_GRID_GENERIC_NAME;
         this.lowerGridContainer = GRID_CONTAINERS_GENERIC_NAMES.MASS_UPDATE_ROUTE_OPERATION_STEPS_WORK_INSTRUCTION_GRID_CONTAINER;
         this.lowerGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.MASS_UPDATE_ROUTE_OPERATION_STEPS_WORK_INSTRUCTION_GENERIC_NAME;
-        this.specificInstruction = {};
+        this.specificInstruction.set({});
     }
 
     ngAfterViewInit(): void {
-        this.lowerGridHelper = new GridHelper(this.angularDataService, this.lowerGridContainer, this.lowerGridGenericName,
-            this.lowerGridComponent.getGridInstance());
+        const lowerGrid = this.lowerGridComponent();
+        const upperGrid = this.upperGridComponent();
 
-        this.upperGridHelper = new GridHelper(this.angularDataService, this.upperGridContainer, this.upperGridGenericName,
-                this.upperGridComponent.getGridInstance());
+        if (lowerGrid) {
+            this.lowerGridHelper.set(new GridHelper(this.angularDataService, this.lowerGridContainer, this.lowerGridGenericName,
+                lowerGrid.getGridInstance()));
+        }
+
+        if (upperGrid) {
+            this.upperGridHelper.set(new GridHelper(this.angularDataService, this.upperGridContainer, this.upperGridGenericName,
+                    upperGrid.getGridInstance()));
+        }
     };
 
     getSpecificInstructions( request, initializing) {
+        const currentStep = this.currentStep();
+        const currentRouteCode = this.currentRouteCode();
         let params : SFEInstructionDataRequestDTO = {};
         if (!request) {
             params = {
-                "operationCode":  this.currentStep.operationCode,
-                "partNumber":     this.currentRouteCode.partNumber,
-                "partRevision":   this.currentRouteCode.partRevision,
-                "workOrder":      this.currentStep.workOrder,
-                "stepOrder":      this.currentStep.stepOrder,
-                "subStepOrder":   this.currentStep.stepOrderSub,
-                "opcodeRevision": this.currentStep.opcodeRevision ? this.currentStep.opcodeRevision : 0,
-                "routeCode":      this.currentRouteCode.routeCode,
-                "routeNumber":    this.currentRouteCode.routeNumber,
+                "operationCode":  currentStep.operationCode,
+                "partNumber":     currentRouteCode?.partNumber,
+                "partRevision":   currentRouteCode?.partRevision,
+                "workOrder":      currentStep.workOrder,
+                "stepOrder":      currentStep.stepOrder,
+                "subStepOrder":   currentStep.stepOrderSub,
+                "opcodeRevision": currentStep.opcodeRevision ? currentStep.opcodeRevision : 0,
+                "routeCode":      currentRouteCode?.routeCode,
+                "routeNumber":    currentRouteCode?.routeNumber,
                 "businessUnit":   this.userData.businessUnit
             };
         } else {
@@ -110,37 +125,40 @@ export class MassUpdateRouteController implements AfterViewInit {
                 if (data.message && data.messageType == 'ERROR') {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.instructionConcatenated) {
-                    this.instructionData = data;
+                    this.instructionData.set(data);
                     this.setAttachment();
                     setTimeout(() => {
+                        const instructionData = this.instructionData();
                         if (initializing) {
-                            this.specificInstructionText = this.instructionData.instructionConcatenated.memoText;
-                            this.instructionToUpdate = this.instructionData.instructionConcatenated.memoText;
+                            this.specificInstructionText.set(instructionData.instructionConcatenated.memoText);
+                            this.instructionToUpdate.set(instructionData.instructionConcatenated.memoText);
                         } else {
-                            let instruction = this.instructionData.instructionConcatenated.memoText;
+                            let instruction = instructionData.instructionConcatenated.memoText;
                             instruction += "<p style=\"margin-bottom:11px;\"><span style=\"font-family:'Open Sans',sans-serif;color:#000000;font-size:14px;\">*************************************************</span></p>";
-                            this.specificInstructionText = instruction + this.instructionToUpdate;
+                            this.specificInstructionText.set(instruction + this.instructionToUpdate());
                         }
                     }, 0);
-                    this.attachmentSettings.attachmentGrp = 0;
-                    this.attachmentSettings.businessUnit = this.userData.businessUnit;
-                    this.attachmentSettings.attachmentGrpList = this.instructionData.instructionConcatenated.attatchmentGrp;
-                    if (this.instructionData.nonViewableAttachments && this.instructionData.nonViewableAttachments.length) {
-                        this.instructionData.nonViewableAttachments.forEach(grp => {
-                            this.attachmentSettings.attachmentGrpList.push(grp);
+                    const settings = this.attachmentSettings();
+                    settings.attachmentGrp = 0;
+                    settings.businessUnit = this.userData.businessUnit;
+                    settings.attachmentGrpList = data.instructionConcatenated.attatchmentGrp;
+                    if (data.nonViewableAttachments && data.nonViewableAttachments.length) {
+                        data.nonViewableAttachments.forEach(grp => {
+                            settings.attachmentGrpList.push(grp);
                         });
                     }
+                    this.attachmentSettings.set(settings);
                 } else {
                     this.setAttachment();
                     setTimeout(() => {
-                        this.specificInstructionText = this.instructionToUpdate;
+                        this.specificInstructionText.set(this.instructionToUpdate());
                     }, 0);
                 }
             });
     }
 
     setAttachment() {
-        this.attachmentSettings = {
+        this.attachmentSettings.set({
             "isViewOnly":          true,
             "moduleType":          "SN",
             "canInsertAttachment": false,
@@ -150,20 +168,20 @@ export class MassUpdateRouteController implements AfterViewInit {
             "businessUnit":        this.userData.businessUnit,
             "attachmentGrp":       0,
             "viewingDoc":          false
-        };
+        });
     }
 
     initialize() {
-        this.upperGridData = [];
-        this.applyOnce = false;
-        this.upperGridConfig = this.getRouteCodeGridConfig();
-        this.lowerGridData = [];
-        this.lowerGridConfig = this.getRouteCodeOperationStepsGridConfig();
-        this.upperToLowerMap = {};
-        this.mtsnToHtmlMap = {};
-        this.specificInstructionText = "";
-        this.instructionToUpdate = "";
-        this.getSpecificInstructions(this.specificInstruction, true);
+        this.upperGridData.set([]);
+        this.applyOnce.set(false);
+        this.upperGridConfig.set(this.getRouteCodeGridConfig());
+        this.lowerGridData.set([]);
+        this.lowerGridConfig.set(this.getRouteCodeOperationStepsGridConfig());
+        this.upperToLowerMap.set({});
+        this.mtsnToHtmlMap.set({});
+        this.specificInstructionText.set("");
+        this.instructionToUpdate.set("");
+        this.getSpecificInstructions(this.specificInstruction(), true);
         this.loadRouteCode();
         this.setAttachment();
     }
@@ -196,7 +214,7 @@ export class MassUpdateRouteController implements AfterViewInit {
 
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                this.currentRouteCode = e.data;
+                this.currentRouteCode.set(e.data);
                 this.loadRouteCodeStepOperations();
             }
         };
@@ -209,52 +227,62 @@ export class MassUpdateRouteController implements AfterViewInit {
 
     loadRouteCode() {
         setTimeout(()=>{
-            this.upperGridData = this.routeCodeList.map(row => {
+            this.upperGridData.set(this.routeCodeList().map(row => {
                 row.selected = false;
                 row.updated = false;
                 return row;
-            });
-            this.lowerGridData = [];
-            this.upperToLowerMap = {};
+            }));
+            this.lowerGridData.set([]);
+            this.upperToLowerMap.set({});
         }, 0);
     }
 
     loadRouteCodeStepOperations() {
-        if (this.upperToLowerMap[this.currentRouteCode.routeCode]) {
-            this.lowerGridData = this.upperToLowerMap[this.currentRouteCode.routeCode];
+        const currentRouteCode = this.currentRouteCode();
+        const upperToLowerMap = this.upperToLowerMap();
+        if (upperToLowerMap[currentRouteCode.routeCode]) {
+            this.lowerGridData.set(upperToLowerMap[currentRouteCode.routeCode]);
         } else {
             let params = {
-                "routeCode":         this.currentRouteCode.routeCode,
-                "auditTrailRevision":this.currentRouteCode.auditTrailRevision,
-                "routeNumber":       this.currentRouteCode.routeNumber,
-                "routingSequenceId": this.currentRouteCode.routingSequenceId,
-                "planNumber":        this.currentRouteCode.planNumber,
-                "planRevision":      this.currentRouteCode.planRevision,
-                "businessUnit":      this.currentRouteCode.businessUnit ? this.currentRouteCode.businessUnit : this.userData.businessUnit
+                "routeCode":         currentRouteCode.routeCode,
+                "auditTrailRevision":currentRouteCode.auditTrailRevision,
+                "routeNumber":       currentRouteCode.routeNumber,
+                "routingSequenceId": currentRouteCode.routingSequenceId,
+                "planNumber":        currentRouteCode.planNumber,
+                "planRevision":      currentRouteCode.planRevision,
+                "businessUnit":      currentRouteCode.businessUnit ? currentRouteCode.businessUnit : this.userData.businessUnit
             };
             this.angularDataService.getRouteOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data)
                 .then(data => {
                     if (data.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else if (data.routeOperationStepList) {
-                        this.lowerGridData = data.routeOperationStepList;
-                        this.upperToLowerMap[this.currentRouteCode.routeCode] = this.lowerGridData;
+                        this.lowerGridData.set(data.routeOperationStepList);
+                        const map = this.upperToLowerMap();
+                        map[currentRouteCode.routeCode] = data.routeOperationStepList;
+                        this.upperToLowerMap.set(map);
                         setTimeout(() => {
-                            this.specificInstructionText = "";
+                            this.specificInstructionText.set("");
                         }, 0);
                         this.setAttachment();
-                        this.currentStepSn = null;
-                        this.currentStep = {};
+                        this.currentStepSn.set(null);
+                        this.currentStep.set({});
                     }
                 });
         }
     }
 
     refreshDataGrids() {
-        let dataGrid = this.upperGridComponent.getGridInstance();
-        dataGrid.refresh();
-        dataGrid = this.lowerGridComponent.getGridInstance();
-        dataGrid.refresh();
+        const upperGrid = this.upperGridComponent();
+        const lowerGrid = this.lowerGridComponent();
+        if (upperGrid) {
+            let dataGrid = upperGrid.getGridInstance();
+            dataGrid.refresh();
+        }
+        if (lowerGrid) {
+            let dataGrid = lowerGrid.getGridInstance();
+            dataGrid.refresh();
+        }
     }
 
     getRouteCodeOperationStepsGridConfig() {
@@ -270,8 +298,8 @@ export class MassUpdateRouteController implements AfterViewInit {
         };
         gridConfig.onRowClick = (e) => {
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                this.currentStepSn = e.data.stepOrder;
-                this.currentStep = e.data;
+                this.currentStepSn.set(e.data.stepOrder);
+                this.currentStep.set(e.data);
                 this.getSpecificInstructions(null, false);
             }
         };
@@ -279,7 +307,8 @@ export class MassUpdateRouteController implements AfterViewInit {
     }
 
     disableStepOrderNotes() {
-        return !this.currentStep || Object.keys(this.currentStep).length == 0;
+        const currentStep = this.currentStep();
+        return !currentStep || Object.keys(currentStep).length == 0;
     }
 
     getRouteCodeGridColumns(lang) {
@@ -443,7 +472,7 @@ export class MassUpdateRouteController implements AfterViewInit {
     }
 
     done() {
-        if (this.applyOnce) {
+        if (this.applyOnce()) {
             showModal('#massUpdateRouteCodeWorkInstruction');
         } else {
             this.messageDialogBoxService.show(this.getVariMessage('NO_CHANGES_HAVE_BEEN_APPLIED_DO_YOU_WISH_TO_CONTINUE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
@@ -455,26 +484,31 @@ export class MassUpdateRouteController implements AfterViewInit {
     }
 
     selectAll() {
-        this.upperGridData.forEach(row => {
+        const gridData = this.upperGridData();
+        gridData.forEach(row => {
             if (!row.updated) {
                 row.selected = true;
             }
         });
+        this.upperGridData.set([...gridData]);
     }
 
     unSelectAll() {
-        this.upperGridData.forEach(row => {
+        const gridData = this.upperGridData();
+        gridData.forEach(row => {
             if (!row.updated) {
                 row.selected = false;
             }
         });
+        this.upperGridData.set([...gridData]);
     }
 
     applyUpdates() {
-        let selectedRows = this.upperGridData.filter(row => row.selected == true);
+        const gridData = this.upperGridData();
+        let selectedRows = gridData.filter(row => row.selected == true);
         let params = {
             "routeCodeList":       selectedRows,
-            "specificInstruction": this.specificInstruction,
+            "specificInstruction": this.specificInstruction(),
             "businessUnit":        this.userData.businessUnit
         };
         this.angularDataService.massUpdateWorkInstructionForRouteCode(params).then(result => result.data)
@@ -486,17 +520,20 @@ export class MassUpdateRouteController implements AfterViewInit {
                         row.updated = true;
                         row.selected = false;
                     });
-                    this.applyOnce = true;
+                    this.upperGridData.set([...gridData]);
+                    this.applyOnce.set(true);
                 }
             });
     }
 
     allowSelect() {
-        return this.upperGridData && this.upperGridData.length;
+        const gridData = this.upperGridData();
+        return gridData && gridData.length;
     }
 
     allowUpdate() {
-        return this.upperGridData && this.upperGridData.filter(row => row.selected == true).length;
+        const gridData = this.upperGridData();
+        return gridData && gridData.filter(row => row.selected == true).length;
     }
 
     getEditorConfig() {
@@ -518,8 +555,8 @@ export class MassUpdateRouteController implements AfterViewInit {
     }
 
     showFindForm(specificInstruction: any, routeCodeList: any) {
-        this.specificInstruction = specificInstruction;
-        this.routeCodeList = routeCodeList;
+        this.specificInstruction.set(specificInstruction);
+        this.routeCodeList.set(routeCodeList);
         showModal('#massUpdateRouteCodeWorkInstruction');
     }
 }

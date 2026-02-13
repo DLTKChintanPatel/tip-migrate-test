@@ -75,10 +75,10 @@ export class SpecificCriteriaList extends SpecificCriteriaCommonController imple
 
     // Below Code is related to IP Spec Crit in SFE Work Instruction
     performQueryForWorkInsSpecCrit(): Promise<boolean> {
-        if (this.workInstructionDomain.workInstructions.selectedOperationStep) {
-            let currentRecord = this.workInstructionDomain.workInstructions.queryType == "routing" ? this.workInstructionDomain.workInstructions.selectedRouting 
-                : this.workInstructionDomain.workInstructions.selectedWo;
-            let selectedOperationStep = this.workInstructionDomain.workInstructions.selectedOperationStep;
+        if (this.workInstructionDomain.workInstructions().selectedOperationStep) {
+            let currentRecord = this.workInstructionDomain.workInstructions().queryType == "routing" ? this.workInstructionDomain.workInstructions().selectedRouting
+                : this.workInstructionDomain.workInstructions().selectedWo;
+            let selectedOperationStep = this.workInstructionDomain.workInstructions().selectedOperationStep;
             let params: IpSpecificCriteriaRequestDTO = {
                 "operationCode": selectedOperationStep.operationCode,
                 "stepOrderSub":  selectedOperationStep.stepOrderSub,

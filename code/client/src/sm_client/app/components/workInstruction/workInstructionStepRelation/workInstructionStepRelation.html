@@ -16,37 +16,37 @@
         </div>
     </div>
     <div class= "col-md-3">
-        <button id='workInstructionStepRelationButton5' class="btn" [disabled]="!(firstPaneVisible && secondPaneVisible)" (click)="hideFirstPane()">
+        <button id='workInstructionStepRelationButton5' class="btn" [disabled]="!(firstPaneVisible() && secondPaneVisible())" (click)="hideFirstPane()">
             <i class="glyphicon glyphicon-arrow-left noMargin"></i>
         </button>
-        <button id='workInstructionStepRelationButton6' class="btn" [disabled]="(firstPaneVisible && secondPaneVisible)" (click)="showBothPane()">
+        <button id='workInstructionStepRelationButton6' class="btn" [disabled]="(firstPaneVisible() && secondPaneVisible())" (click)="showBothPane()">
             <i class="glyphicon glyphicon-arrow-up noMargin"></i>
         </button>
-        <button id='workInstructionStepRelationButton7' class="btn" [disabled]="!(firstPaneVisible && secondPaneVisible)"  (click)="hideSecondPane()">
+        <button id='workInstructionStepRelationButton7' class="btn" [disabled]="!(firstPaneVisible() && secondPaneVisible())"  (click)="hideSecondPane()">
             <i class="glyphicon glyphicon-arrow-right noMargin"></i>
         </button>
     </div>
 </div>
 <div style="height: 750px; width: 100%">
     <as-split direction="horizontal">
-        <as-split-area minSize="10" [visible]="firstPaneVisible" [order]="0">
+        <as-split-area minSize="10" [visible]="firstPaneVisible()" [order]="0">
             <div id="operationStepsView" style="height:100%;z-index: 1;overflow-x: hidden;transition: 0.5s;">
                 <div class="white-bk">
                     <div class="row">
                         <div class='col-xs-12'>
                             <tip-grid #opListGridGrid
-                                [gridContainer]="opListGridContainer" 
-                                [gridConfig]="opListGridConfig" 
-                                [results]="opListGridData"
+                                [gridContainer]="opListGridContainer"
+                                [gridConfig]="opListGridConfig()"
+                                [results]="opListGridData()"
                                 [lang]="lang()"
                                 >
-                            </tip-grid>      
+                            </tip-grid>
                         </div>
                     </div>
                 </div>
             </div>
         </as-split-area>
-        <as-split-area minSize="10" [visible]="secondPaneVisible" [order]="2">
+        <as-split-area minSize="10" [visible]="secondPaneVisible()" [order]="2">
             <div class="Header-drawable-wrapper">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="workInstructionSpecificInstructions" role="presentation" routerLinkActive="active" style="max-width:18em">
@@ -59,8 +59,8 @@
                     </li>
                     <li id="workInstructionIpSpecificCriteria" role="presentation" routerLinkActive="active" style="max-width:18em" *ngIf="domain.ipSetup.inclIpSpecCritInSfe == 'T'">
                         <span [routerLink]="['/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificcriteria']" style="display: none"></span>
-                        <a id="sfe_workinstruction_ipspecificcriteria" attr.title="{{lang().IP_SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" [routerLink]="['/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificcriteria/workinstructionstepspeccritlist']" [queryParams]="{accessType: domain.accessType}"
-                            aria-controls="tab_disposition"                                                                                                         
+                        <a id="sfe_workinstruction_ipspecificcriteria" attr.title="{{lang().IP_SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" [routerLink]="['/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificcriteria/workinstructionstepspeccritlist']" [queryParams]="{accessType: domain.accessType()}"
+                            aria-controls="tab_disposition"
                             role="tab">
                             {{lang().IP_SPECIFIC_CRITERIA}}
                         </a>
