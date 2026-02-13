@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ChangeDetectionStrategy, signal, viewChild, viewChildren } from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -30,6 +30,7 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
     selector: 'sm-current-rating',
     templateUrl: './smCurrentRating.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -62,8 +63,8 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
-    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
-    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
+    adminUiDrawer = viewChild.required<TipAdminUiDrawerComponent>(TipAdminUiDrawerComponent);
+    elementComponentList = viewChildren<TipQaUiComponent>(TipQaUiComponent);
 
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain, public supplierMasterService: SupplierMasterService, public smCurrentRatingService: SmCurrentRatingService, router: Router) {
         super('smCurrentRating', domain, tipSharedService, notificationService, supplierMasterService, router);
@@ -142,7 +143,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
 
     ngAfterViewInit(): void {
         if ( this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin) {
-            this.adminUiDrawer.handleAdminUIPaneOpenClose("SMGeneralParentId", false);
+            this.adminUiDrawer().handleAdminUIPaneOpenClose("SMGeneralParentId", false);
         }
     }
     
@@ -630,7 +631,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                     this.loadCustomElementsData(params1, true);
                 }
                 // this.updateViews();
-                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
 
             });
         });

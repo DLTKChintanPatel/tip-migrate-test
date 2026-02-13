@@ -1,5 +1,5 @@
 import * as lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ChangeDetectionStrategy, signal, viewChild, effect } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -41,20 +41,21 @@ import { GDmVendorRelRequestDTO } from 'src/sm_client/app/common/dataservice/dto
     selector: 'sm-part-status',
     templateUrl: './smPartStatus.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         PartNumberFindFormComponent,
         TipInfoDrilldownComponent,
         GridComponent,
         FormsModule
-    ],    
+    ],
 })
 export class SmPartStatusComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smPartStatusGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     smPartStatusGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    smPartStatusGridConfig: TipGridConfig<PartStatusResponseDTO>;
+    smPartStatusGridConfig = signal<TipGridConfig<PartStatusResponseDTO>>(null);
     smPartStatusGridHelper: GridHelper;
-    smPartStatusGridData: PartStatusResponseDTO[];
+    smPartStatusGridData = signal<PartStatusResponseDTO[]>([]);
     originalGridData: PartStatusResponseDTO[];
     srSetup: SrSetup;
     massUpdateRecords: PartStatusSaveRequestDTO[];
@@ -65,27 +66,38 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     stateName: string;
     gridCanEdit: boolean;
     userCanEdit: boolean;
-    isSmPartStatusViewOnly: boolean;
-    multipleSelection: boolean;
+    isSmPartStatusViewOnly = signal<boolean>(false);
+    multipleSelection = signal<boolean>(false);
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    infoDrillDownViewChild = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
+    partNumberFindFormViewChild = viewChild<PartNumberFindFormComponent>(PartNumberFindFormComponent);
     dmDocumentGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     dmDocumentGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     dmDocumentGridConfig: TipGridConfig<DmDocumentResultDTO>;
     dmDocumentGridData: DmDocumentResultDTO[];
     isPartStatusDeleting: boolean;
 
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(element);
-    }
-    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
-        this.partNumberFindForm.componentSetter(element);
-    }
-    @ViewChild('smPartStatusGrid') smPartStatusGrid: GridComponent;
-    @ViewChild('dmDocumentGrid') dmDocumentGrid: GridComponent;
+    smPartStatusGrid = viewChild.required<GridComponent>('smPartStatusGrid');
+    dmDocumentGrid = viewChild.required<GridComponent>('dmDocumentGrid');
 
     constructor(public smPartStatusService: SmPartStatusService, domain: SupplierMasterDomainNew, tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService, router: Router) {
         super("smPartStatus", domain, tipSharedService, notificationService, supplierMasterService, router);
+
+        // Effects for LazyLoadedChildHelper initialization
+        effect(() => {
+            const element = this.infoDrillDownViewChild();
+            if (element) {
+                this.infoDrillDown.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.partNumberFindFormViewChild();
+            if (element) {
+                this.partNumberFindForm.componentSetter(element);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -107,8 +119,8 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
             this.userCanEdit = false;
         }
 
-        this.isSmPartStatusViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
-        this.gridCanEdit = !this.isSmPartStatusViewOnly;
+        this.isSmPartStatusViewOnly.set(this.domain.getSupplierReadOnly() || !this.userCanEdit);
+        this.gridCanEdit = !this.isSmPartStatusViewOnly();
         this.applyMenuItemAccess();
 
         this.subscribeToEventQueueService(this.domain, 'SITE_CODE_CHANGED',() => {
@@ -117,8 +129,8 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                 this.setScreenViewOnly();
             } else {
                 this.domain.setSupplierReadOnly(false);
-                this.isSmPartStatusViewOnly = !this.userCanEdit;
-                if (this.isSmPartStatusViewOnly) {
+                this.isSmPartStatusViewOnly.set(!this.userCanEdit);
+                if (this.isSmPartStatusViewOnly()) {
                     this.setScreenViewOnly();
                 } else {
                     this.gridCanEdit = true;
@@ -136,8 +148,8 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                 this.setScreenViewOnly();
             } else {
                 this.domain.setSupplierReadOnly(false);
-                this.isSmPartStatusViewOnly = !this.userCanEdit;
-                if (this.isSmPartStatusViewOnly) {
+                this.isSmPartStatusViewOnly.set(!this.userCanEdit);
+                if (this.isSmPartStatusViewOnly()) {
                     this.setScreenViewOnly();
                 } else {
                     this.gridCanEdit = true;
@@ -163,9 +175,9 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     }
 
     ngAfterViewInit(): void {
-        this.smPartStatusGridHelper = new GridHelper(this.angularDataService, this.smPartStatusGridContainer, this.smPartStatusGenericName, this.smPartStatusGrid.getGridInstance());
+        this.smPartStatusGridHelper = new GridHelper(this.angularDataService, this.smPartStatusGridContainer, this.smPartStatusGenericName, this.smPartStatusGrid().getGridInstance());
         this.loadData().then(() => {
-            this.smPartStatusGridConfig = this.getListGridConfig();
+            this.smPartStatusGridConfig.set(this.getListGridConfig());
             this.dmDocumentGridConfig = this.getDmDocumentModalListGridConfig();
         });
     }
@@ -179,7 +191,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     }
 
     setScreenViewOnly(): void {
-        this.isSmPartStatusViewOnly = true;
+        this.isSmPartStatusViewOnly.set(true);
         this.gridCanEdit = false;
     }
 
@@ -209,8 +221,8 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                     }
                 });
             } else {
-                this.smPartStatusGridData = data.partStatusResponseDTO;
-                this.originalGridData = lodash.cloneDeep(this.smPartStatusGridData);
+                this.smPartStatusGridData.set(data.partStatusResponseDTO);
+                this.originalGridData = lodash.cloneDeep(this.smPartStatusGridData());
             }
         });
     }
@@ -392,9 +404,9 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     }
 
     prepareDataBeforeSave() {
-        this.smPartStatusGrid.getGridInstance().saveEditData();
+        this.smPartStatusGrid().getGridInstance().saveEditData();
         this.massUpdateRecords = [];
-        for (let row of this.smPartStatusGridData) {
+        for (let row of this.smPartStatusGridData()) {
             if (!this.originalGridData.some(orig => {
                 return lodash.isEqual(orig, row);
             })) {
@@ -491,7 +503,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     }
 
     isAdditionalPartStatusExist(selectedPartStatus: PartStatusResponseDTO): boolean {
-        let isExist: boolean = this.smPartStatusGridData.some( (row: PartStatusResponseDTO) => 
+        let isExist: boolean = this.smPartStatusGridData().some( (row: PartStatusResponseDTO) => 
             row.partNumber === selectedPartStatus.partNumber &&
             row.supplierNumber === selectedPartStatus.supplierNumber &&
             row.siteCode === selectedPartStatus.siteCode &&
@@ -524,8 +536,12 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
 
     deleteRows(rowKeys: PartStatusResponseDTO[]): void {
         rowKeys.forEach(row => {
-            let index: number = this.smPartStatusGridData.indexOf(row);
-            this.smPartStatusGridData.splice(index, 1);
+            let index: number = this.smPartStatusGridData().indexOf(row);
+            this.smPartStatusGridData.update(data => {
+                const newData = [...data];
+                newData.splice(index, 1);
+                return newData;
+            });
             this.deleteRow(row);
         });
     }
@@ -547,13 +563,13 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     }
 
     clickCancel(): void {
-        this.smPartStatusGridData = lodash.cloneDeep(this.originalGridData);
+        this.smPartStatusGridData.set(lodash.cloneDeep(this.originalGridData));
     }
 
     insertRow(): void {
         if (this.userData?.consolidatedSecurityGroup?.itarAllowFindPartForm == 'T') {
             this.partNumberFindForm.loadComponent().then(element => {
-                element.showFindForm(this.multipleSelection ? true : false);
+                element.showFindForm(this.multipleSelection() ? true : false);
             });
         } else {
             this.clickAdd();
@@ -561,12 +577,12 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     }
 
     clickAdd(): void {
-        this.smPartStatusGrid.getGridInstance().addRow();
+        this.smPartStatusGrid().getGridInstance().addRow();
     }
 
     partNumberFindFormGridClickOK(selectedRows: PartNumberFindFormEvent): void {
         if (selectedRows) {
-            let isPartNumberExist: boolean = selectedRows.some(item => this.smPartStatusGridData.some(item2 => item2.partNumber == item.partNumber));
+            let isPartNumberExist: boolean = selectedRows.some(item => this.smPartStatusGridData().some(item2 => item2.partNumber == item.partNumber));
             if (isPartNumberExist) {
                 this.warningMessage = "A duplicate Part Number already exist in the database. Please re-enter.";
                 this.showMessageBox(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -588,7 +604,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
                     }else if (this.hostOrganizationList.length == 1) {
                         element.hostOrganization = this.hostOrganizationList[0].name;
                     }
-                    this.smPartStatusGridData.push(element);
+                    this.smPartStatusGridData.update(data => [...data, element]);
                 }
                 this.domain.dataEdited = true;
             }
@@ -596,8 +612,8 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     }
 
     toggleSelection(): void {
-        let dataGrid: dxDataGrid = this.smPartStatusGrid.getGridInstance();
-        if (this.multipleSelection) {
+        let dataGrid: dxDataGrid = this.smPartStatusGrid().getGridInstance();
+        if (this.multipleSelection()) {
             dataGrid.option('selection.allowSelectAll', true);
             dataGrid.option('selection.mode', 'multiple');      
             dataGrid.option('selection.showCheckBoxesMode', 'always');
@@ -607,7 +623,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     }
 
     massUpdatePopup(): void {
-        let dataGrid: dxDataGrid = this.smPartStatusGrid.getGridInstance();
+        let dataGrid: dxDataGrid = this.smPartStatusGrid().getGridInstance();
         let keys: PartStatusResponseDTO[]= dataGrid.getSelectedRowKeys();
         if (keys.length > 1) {
             showModal('#massUpdate');
@@ -651,7 +667,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
 
     saveDataAfterMassUpdate() {
         this.saveData();
-        this.multipleSelection = false;
+        this.multipleSelection.set(false);
         this.toggleSelection();
     }
 
@@ -707,7 +723,7 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
 
     dmDocumentModalOkClicked() {
         let dmDocuments: DmDocumentResultDTO[] = this.isPartStatusDeleting 
-            ? this.dmDocumentGridData : this.dmDocumentGrid.getGridInstance().getSelectedRowsData();
+            ? this.dmDocumentGridData : this.dmDocumentGrid().getGridInstance().getSelectedRowsData();
         if (dmDocuments.length > 0) {
             let dataToSave: GDmVendorRel[] = [];
             dmDocuments.forEach((dmDocument) => { 
@@ -760,6 +776,6 @@ export class SmPartStatusComponent extends SupplierMasterCommonController implem
     }
 
     getSmPartStatusGridSelectedRowKeys(): PartStatusResponseDTO[] {
-        return this.smPartStatusGrid.getGridInstance().getSelectedRowKeys();
+        return this.smPartStatusGrid().getGridInstance().getSelectedRowKeys();
     }
 }

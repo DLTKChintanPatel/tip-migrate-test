@@ -3,7 +3,7 @@
     <div id="SMListParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-7" style="margin-bottom:5px;">
-                <button id='smProcessCapabilityButton1' class="btn btn-default" [disabled]="isSmProcessViewOnly" (click)="openProcessCodeSelectGrid()">
+                <button id='smProcessCapabilityButton1' class="btn btn-default" [disabled]="isSmProcessViewOnly()" (click)="openProcessCodeSelectGrid()">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
                 <button id='smProcessCapabilityButton2' class="btn btn-default" [disabled]="isSmProcessViewOnly || domain.dataEdited" (click)="clickDeleteModal()">
@@ -13,10 +13,10 @@
         </div>
         <tip-grid #smProcessCapabilityGrid
             [gridContainer]="smProcessCapabilityGridContainer"
-            [gridConfig]="smProcessCapabilityGridConfig"
+            [gridConfig]="smProcessCapabilityGridConfig()"
             [stateGenericName]="smProcessCapabilityGenericName"
             [gridHelper]="smProcessCapabilityGridHelper"
-            [results]="smProcessCapabilityGridData"
+            [results]="smProcessCapabilityGridData()"
             [lang]="lang()">
         </tip-grid>
         <div>
@@ -29,7 +29,7 @@
                 <div class="col-sm-12">
                     <dx-html-editor id='smProcessCapabilityHTMLEditor1' #commentsEditor
                         [(value)]="commentsText" 
-                        [readOnly]="isSmProcessViewOnly">
+                        [readOnly]="isSmProcessViewOnly()">
                     </dx-html-editor>
                     <tip-attachment-bar #commentAttachment
                         [lang]="lang()"
@@ -78,10 +78,10 @@
                             <div class="col-sm-12">
                                 <tip-grid #processCodesSelectGrid
                                     [gridContainer]="processCodesSelectGridContainer"
-                                    [gridConfig]="processCodesSelectGridConfig"
+                                    [gridConfig]="processCodesSelectGridConfig()"
                                     [stateGenericName]="processCodesSelectGenericName"
                                     [gridHelper]="processCodesSelectGridHelper"
-                                    [results]="processCodesSelectGridData"
+                                    [results]="processCodesSelectGridData()"
                                     [lang]="lang()">
                                 </tip-grid>
                             </div>

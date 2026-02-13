@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChildren, QueryList, ChangeDetectionStrategy, signal, viewChild, viewChildren, effect } from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -52,6 +52,7 @@ import { TipValidationTypeInfoComponent } from "../../tipBasicComponents/tip-val
     selector: 'sm-general',
     templateUrl: './smGeneral.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -96,23 +97,38 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     smLineItem: any;
     smRecord: any;
     assetManagementArray: TipQaUiElement[] = [];
-    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
+    adminUiDrawer = viewChild.required<TipAdminUiDrawerComponent>(TipAdminUiDrawerComponent);
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
+    infoDrillDownViewChild = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
-    @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
-        this.supplierFindForm.componentSetter(element);
-    }
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(element);
-    }
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element);
-    }
-    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
+    supplierFindFormViewChild = viewChild<SupplierFindFormComponent>(SupplierFindFormComponent);
+    dataSegmentFindFormViewChild = viewChild<DataSegmentFindFormComponent>(DataSegmentFindFormComponent);
+    elementComponentList = viewChildren<TipQaUiComponent>(TipQaUiComponent);
     
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain, public supplierMasterService: SupplierMasterService, public smGeneralService: SmGeneralService, router: Router) {
         super('smGeneral', domain, tipSharedService, notificationService, supplierMasterService, router);
+
+        // Effects for LazyLoadedChildHelper initialization
+        effect(() => {
+            const element = this.infoDrillDownViewChild();
+            if (element) {
+                this.infoDrillDown.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.supplierFindFormViewChild();
+            if (element) {
+                this.supplierFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.dataSegmentFindFormViewChild();
+            if (element) {
+                this.dataSegmentFindForm.componentSetter(element);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -230,7 +246,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
 
     ngAfterViewInit(): void {
         if (this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin) {
-            this.adminUiDrawer.handleAdminUIPaneOpenClose("SMGeneralParentId", false);
+            this.adminUiDrawer().handleAdminUIPaneOpenClose("SMGeneralParentId", false);
         }
         this.initUISortingOptions();
         if (this.domain.isCreating) {
@@ -1057,7 +1073,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 }
                 this.loadCustomElementsData(this.smRecord, true);
                 this.updateViews();
-                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
             });
         });
     }

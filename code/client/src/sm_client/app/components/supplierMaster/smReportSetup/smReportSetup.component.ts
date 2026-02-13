@@ -1,5 +1,4 @@
-import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ChangeDetectionStrategy, signal, viewChild, viewChildren, effect } from "@angular/core";
 import * as lodash from 'lodash';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -9,7 +8,7 @@ import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmReportSetupService } from "./smReportSetup.svc";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipUiSortableComponent, TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
 import { SaveLayoutRequestDTO } from "src/sm_client/app/common//dataservice/dto/saveLayoutRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
@@ -45,6 +44,7 @@ export interface VendorReportSetupResponseDTOExtended extends VendorReportSetupR
     selector: 'sm-report-setup',
     templateUrl: './smReportSetup.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -80,21 +80,34 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
     stateName: string;
     internalUser: boolean;
     userCanEdit: boolean;
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element);
-    }
 
+    dataSegmentFindFormViewChild = viewChild<DataSegmentFindFormComponent>(DataSegmentFindFormComponent);
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(e: LoginIdFindFormComponent) {
-        this.loginIdFindForm.componentSetter(e);
-    }
-    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
-    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
+    loginIdFindFormViewChild = viewChild<LoginIdFindFormComponent>(LoginIdFindFormComponent);
+    elementComponentList = viewChildren<TipQaUiComponent>(TipQaUiComponent);
+    adminUiDrawer = viewChild.required<TipAdminUiDrawerComponent>(TipAdminUiDrawerComponent);
+
+    // Refresh signal for triggering UI updates after async operations with OnPush
+    refreshDataSource = signal<number>(0);
 
     performClickOk: (warningMess?: string) => void;
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain, public supplierMasterService: SupplierMasterService, public smReportSetupService: SmReportSetupService, router: Router) {
         super('smReportSetup', domain, tipSharedService, notificationService, supplierMasterService, router);
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
+
+        effect(() => {
+            const element = this.dataSegmentFindFormViewChild();
+            if (element) {
+                this.dataSegmentFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.loginIdFindFormViewChild();
+            if (element) {
+                this.loginIdFindForm.componentSetter(element);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -204,6 +217,8 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
             } else {
                 this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
                 this.loadUILayout();
+                // Trigger UI update for OnPush
+                this.refreshDataSource.update(v => v + 1);
             }
         });
 
@@ -211,6 +226,8 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
             this.domain.clear();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.loadUILayout();
+            // Trigger UI update for OnPush
+            this.refreshDataSource.update(v => v + 1);
         });
 
         this.subscribeToEventQueueService(this.supplierCategoryDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
@@ -225,7 +242,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
 
     ngAfterViewInit(): void {
         if (this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin) {
-            this.adminUiDrawer.handleAdminUIPaneOpenClose("SMReportSetupParentId", false);
+            this.adminUiDrawer().handleAdminUIPaneOpenClose("SMReportSetupParentId", false);
         }
         
     }
@@ -267,6 +284,8 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                     this.lookupCodes.alertUseRate = this.smRecord.alertUseRate;
                     this.populateCodes();
                     this.loadUILayout();
+                    // Trigger UI update for OnPush (same pattern as Address tab save)
+                    this.refreshDataSource.update(v => v + 1);
                 }
             });
     }
@@ -663,6 +682,8 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                             // this.getSrSetupRecord(this.smRecord).then(data => {
                             //     this.domain.setSrSetup(data);
                             this.loadUILayout();
+                            // Trigger UI update for OnPush after save (same pattern as Address tab)
+                            this.refreshDataSource.update(v => v + 1);
                             // });
                         });
                     }
@@ -865,7 +886,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                     this.loadCustomElementsData(this.smRecord, false);
                 }
                 this.updateViews();
-                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
             });
         });
     }
@@ -886,6 +907,8 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
             this.supplierCategoryDomain.srCategorySpecificData.supplierCategory = data;
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.saveConfiguration();
+            // Trigger UI update for OnPush after loading SR setup
+            this.refreshDataSource.update(v => v + 1);
         });
     }
 

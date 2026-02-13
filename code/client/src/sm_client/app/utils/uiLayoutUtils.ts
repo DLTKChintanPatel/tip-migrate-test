@@ -284,7 +284,8 @@ class UiLayoutUtils {
             ? elementComponentList
             : (elementComponentList as QueryList<TipQaUiComponent | TipQaUiSignalComponent>).toArray();
         components.forEach(component => {
-            if (component.getElement().elementType.startsWith("attachmentbar")) {
+            const element = component?.getElement?.();
+            if (element && element.elementType && element.elementType.startsWith("attachmentbar")) {
                 attachmentBarComponentList.push(component.getAttachmentBarComponent());
             }
         });
