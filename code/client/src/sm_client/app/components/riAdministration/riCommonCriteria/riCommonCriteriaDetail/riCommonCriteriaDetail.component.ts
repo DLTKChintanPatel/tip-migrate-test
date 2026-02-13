@@ -174,8 +174,8 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 		const hasChanges = this.requiredToolChanged();
 
 		return {
-			add: !toolsRequired || editMode,
-			delete: !toolsRequired || editMode || !selectedRow,
+			add: !toolsRequired || editMode || hasChanges,
+			delete: !toolsRequired || editMode || hasChanges || !selectedRow,
 			save: !hasChanges,
 			cancel: !hasChanges
 		};
@@ -469,6 +469,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     measurementTypeChanged(): void {
         this.dataChanged();
         this.enableDisableMeasurmentReq();
+        this.changeMeasurementReq();
         this.defaultPreloadDataCaptureInfo();
         this.domain.selectedListRow.update(row => ({ ...row, numberRowsPerPiece: null }));
     }
@@ -863,6 +864,8 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 						resolve();
 					}
 				} );
+			} else {
+				resolve();
 			}
 		})
     }
@@ -1918,40 +1921,52 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
 
         switch (field) {
             case "specMin":
-                this.domain.selectedListRow.update(row => ({
-                    ...row,
-                    specMin: Number(this.getValidFloatingNumber(selectedRow.specMin.toString()))
-                }));
+                if (selectedRow.specMin != null) {
+                    this.domain.selectedListRow.update(row => ({
+                        ...row,
+                        specMin: Number(this.getValidFloatingNumber(selectedRow.specMin.toString()))
+                    }));
+                }
                 break;
             case "specMax":
-                this.domain.selectedListRow.update(row => ({
-                    ...row,
-                    specMax: Number(this.getValidFloatingNumber(selectedRow.specMax.toString()))
-                }));
+                if (selectedRow.specMax != null) {
+                    this.domain.selectedListRow.update(row => ({
+                        ...row,
+                        specMax: Number(this.getValidFloatingNumber(selectedRow.specMax.toString()))
+                    }));
+                }
                 break;
             case "target":
-                this.domain.selectedListRow.update(row => ({
-                    ...row,
-                    target: Number(this.getValidFloatingNumber(selectedRow.target.toString()))
-                }));
+                if (selectedRow.target != null) {
+                    this.domain.selectedListRow.update(row => ({
+                        ...row,
+                        target: Number(this.getValidFloatingNumber(selectedRow.target.toString()))
+                    }));
+                }
                 break;
             case "positiveTolerance":
-                this.domain.selectedListRow.update(row => ({
-                    ...row,
-                    positiveTolerance: Number(this.getValidFloatingNumber(selectedRow.positiveTolerance.toString()))
-                }));
+                if (selectedRow.positiveTolerance != null) {
+                    this.domain.selectedListRow.update(row => ({
+                        ...row,
+                        positiveTolerance: Number(this.getValidFloatingNumber(selectedRow.positiveTolerance.toString()))
+                    }));
+                }
                 break;
             case "negativeTolerance":
-                this.domain.selectedListRow.update(row => ({
-                    ...row,
-                    negativeTolerance: Number(this.getValidFloatingNumber(selectedRow.negativeTolerance.toString()))
-                }));
+                if (selectedRow.negativeTolerance != null) {
+                    this.domain.selectedListRow.update(row => ({
+                        ...row,
+                        negativeTolerance: Number(this.getValidFloatingNumber(selectedRow.negativeTolerance.toString()))
+                    }));
+                }
                 break;
             case "bilateralTolerance":
-                this.domain.selectedListRow.update(row => ({
-                    ...row,
-                    bilateralTolerance: Number(this.getValidFloatingNumber(selectedRow.bilateralTolerance.toString()))
-                }));
+                if (selectedRow.bilateralTolerance != null) {
+                    this.domain.selectedListRow.update(row => ({
+                        ...row,
+                        bilateralTolerance: Number(this.getValidFloatingNumber(selectedRow.bilateralTolerance.toString()))
+                    }));
+                }
                 break;
         }
         this.dataChanged();
@@ -1983,6 +1998,11 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
     }
 
     onCritCodeFocusOut(): void {
+        // Skip validation if canceling
+        if (this.domain.isCanceling()) {
+            return;
+        }
+
         const selectedRow = this.domain.selectedListRow();
         if (selectedRow && !isNullOrEmptyString(selectedRow.critCode)) {
             this.validateAndUpdateCommonCriteria(this);

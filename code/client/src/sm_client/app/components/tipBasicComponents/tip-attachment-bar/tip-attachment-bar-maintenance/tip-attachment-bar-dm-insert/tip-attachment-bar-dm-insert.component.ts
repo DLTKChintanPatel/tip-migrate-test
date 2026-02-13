@@ -9,7 +9,6 @@ import { ExtendedTipAttachment } from '../../tip-attachment-bar-core.component';
 import { ApplyDMTemplateRequestDTO } from 'src/sm_client/app/common/dataservice/dto/applyDMTemplateRequestDTO.model';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { first } from 'rxjs/operators'
-import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
@@ -38,7 +37,7 @@ export class TipAttachmentBarDmInsertComponent implements OnDestroy {
     currentSelectedDm = signal<DMDocumentDTO | null>(null);
     linkingDmTemplate = signal<boolean>(false);
 
-    dmDocumentFindForm = new LazyLoadedChildHelper<DmDocumentFindFormComponent>();
+    // Removed: dmDocumentFindForm (LazyLoadedChildHelper) - now using viewChild signal dmDocumentFindFormElement
     userData: any;
     modalRef: BsModalRef;
     restoreTabIndex: Function;
@@ -54,12 +53,12 @@ export class TipAttachmentBarDmInsertComponent implements OnDestroy {
 
     open(linkingDmTemplate: boolean) {
         this.linkingDmTemplate.set(linkingDmTemplate);
-        this.dmDocumentFindForm.loadComponent()
-            .then(element => {
-                this.pageNumber.set(1);
-                this.currentSelectedDm.set(null);
-                element.showFindForm(this.linkingDmTemplate(), false, this.linkingDmTemplate());
-            });
+        const element = this.dmDocumentFindFormElement();
+        if (element) {
+            this.pageNumber.set(1);
+            this.currentSelectedDm.set(null);
+            element.showFindForm(this.linkingDmTemplate(), false, this.linkingDmTemplate());
+        }
     }
 
     actuallySelectDmDocument() {

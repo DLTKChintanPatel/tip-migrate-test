@@ -3,7 +3,7 @@
     <div class="row margin-btn-rows">   
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;"  [attr.title]="lang().SPECIFIC_CRIT_CODE">{{lang().COMMON_CRITERIA_CODE }}</label>
-            <input type="text" id="critCode" [disabled]="!domain.recordCreationInProcess" [ngModel]="domain.selectedListRow()?.critCode" (ngModelChange)="updateSelectedRowField('critCode', $event); dataChanged()"  capitalize="true" name="critCode" autocomplete="off" maxlength="20"
+            <input type="text" id="critCode" [disabled]="!domain.recordCreationInProcess()" [ngModel]="domain.selectedListRow()?.critCode" (ngModelChange)="updateSelectedRowField('critCode', $event); dataChanged()"  capitalize="true" name="critCode" autocomplete="off" maxlength="20"
             (blur)="onCritCodeFocusOut()"
             (focus)="helpModalListener(lang().COMMON_CRITERIA_CODE, 'Common_Criteria_Code', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:0')" />
         </div>
@@ -178,7 +178,8 @@
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <label class="wrap-lablel" style="width:160px;" [attr.title]="lang().QUANTITY_OR_PERCENTAGE">{{lang().QUANTITY_OR_PERCENTAGE }}</label>
                         <input id='riCommonCriteriaDetail10' max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" type="text" validate-number [ngModel]="domain.selectedListRow()?.percentQty" (ngModelChange)="updateSelectedRowField('percentQty', $event); dataChanged()" class="form-control"
-                         (focus)="helpModalListener(lang().QUANTITY_OR_PERCENTAGE, 'Quantity_Percent', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:18')"/>    
+                         [disabled]="isScreenReadOnly() || percentQtyDisable()"
+                         (focus)="helpModalListener(lang().QUANTITY_OR_PERCENTAGE, 'Quantity_Percent', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:18')"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
