@@ -1216,10 +1216,12 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         this.critRecord.inspectionLevel = this.ipCommonCriteriaDomain.ipSetup.inspLevelDflt ? this.ipCommonCriteriaDomain.ipSetup.inspLevelDflt : "";
         this.critRecord.units2 = this.ipCommonCriteriaDomain.ipSetup.defUnits ? this.ipCommonCriteriaDomain.ipSetup.defUnits : "";
         this.critRecord.classification = this.ipCommonCriteriaDomain.ipSetup.dfltClassification ? this.ipCommonCriteriaDomain.ipSetup.dfltClassification : "";
+
         this.critRecord.firstarticle = this.ipCommonCriteriaDomain.ipSetup.dfltFirstarticle == "T" ? "T" : "F";
         this.critRecord.lotByLot = this.ipCommonCriteriaDomain.ipSetup.dfltLotByLot == "T" ? "T" : "F";
         this.critRecord.rework = this.ipCommonCriteriaDomain.ipSetup.dfltRework == "T" ? "T" : "F";
         this.critRecord.engineering = this.ipCommonCriteriaDomain.ipSetup.dfltEngineering == "T" ? "T" : "F";
+
         this.critRecord.partNumber = null;
         this.critRecord.operationCode = null;
         this.critRecord.processCode = null;

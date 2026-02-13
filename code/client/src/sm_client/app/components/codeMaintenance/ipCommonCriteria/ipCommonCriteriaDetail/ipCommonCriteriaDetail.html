@@ -99,8 +99,10 @@
             <div style="margin-top:14px">
                 <!-- <label><div dx-check-box="checkBoxState" [(ngModel)]="requireRevision"  (ngModelChange)="dataChanged()"></div> {{lang().REVISION_REQUIRED}}</label> -->
                 <label>
-                    <input id='ipCommonCriteriaDetail6' type="checkbox" [disabled]="isScreenReadOnly()" [(ngModel)]="critRecord.requireRevision" tipTrueFalseValue trueValue="T" falseValue="F"
-                    (ngModelChange)="dataChanged()" (focus)="helpModalListener(lang().REVISION_REQUIRED, 'Revision_Required', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:7')">
+                    <input id='ipCommonCriteriaDetail6' type="checkbox" [disabled]="isScreenReadOnly()"
+                    [checked]="critRecord.requireRevision === 'T'"
+                    (change)="critRecord.requireRevision = $any($event.target).checked ? 'T' : 'F'; dataChanged()"
+                    (focus)="helpModalListener(lang().REVISION_REQUIRED, 'Revision_Required', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:7')">
                     {{lang().REVISION_REQUIRED}}
                 </label>
             </div>
@@ -109,8 +111,10 @@
             <div style="margin-top:14px">
                 <!-- <label><div dx-check-box="checkBoxState" (ngModelChange)="dataChanged()"  [(ngModel)]="prvntIfPriorCritIncmp" ></div> {{lang().PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP}}</label> -->
                 <label>
-                    <input id='ipCommonCriteriaDetail7' type="checkbox" [disabled]="isScreenReadOnly()" [(ngModel)]="critRecord.prvntIfPriorCritIncmp" tipTrueFalseValue trueValue="T" falseValue="F"
-                    (ngModelChange)="dataChanged()" (focus)="helpModalListener(lang().PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP, 'PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:8')">
+                    <input id='ipCommonCriteriaDetail7' type="checkbox" [disabled]="isScreenReadOnly()"
+                    [checked]="critRecord.prvntIfPriorCritIncmp === 'T'"
+                    (change)="critRecord.prvntIfPriorCritIncmp = $any($event.target).checked ? 'T' : 'F'; dataChanged()"
+                    (focus)="helpModalListener(lang().PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP, 'PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:8')">
                     {{lang().PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP}}
                 </label>
             </div>
@@ -125,8 +129,10 @@
                         <div>
                             <!-- <label><div dx-check-box="checkBoxState" (ngModelChange)="dataChanged()" [(ngModel)]="firstarticle" ></div> {{lang().FIRST_ARTICLE}}</label> -->
                             <label>
-                                <input id='ipCommonCriteriaDetail8' type="checkbox" [disabled]="isScreenReadOnly()" [(ngModel)]="critRecord.firstarticle" tipTrueFalseValue trueValue="T" falseValue="F"
-                                (ngModelChange)="dataChanged()" (focus)="helpModalListener(lang().FIRST_ARTICLE, 'First_Article', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:10')">
+                                <input id='ipCommonCriteriaDetail8' type="checkbox" [disabled]="isScreenReadOnly()"
+                                [checked]="critRecord.firstarticle === 'T'"
+                                (change)="critRecord.firstarticle = $any($event.target).checked ? 'T' : 'F'; dataChanged()"
+                                (focus)="helpModalListener(lang().FIRST_ARTICLE, 'First_Article', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:10')">
                                 {{lang().FIRST_ARTICLE}}
                             </label>
                         </div>
@@ -135,8 +141,10 @@
                         <div>
                             <!-- <label><div dx-check-box="checkBoxState" (ngModelChange)="dataChanged()" [(ngModel)]="lotByLot" ></div> {{lang().STANDARD_LOT}}</label> -->
                             <label>
-                                <input id='ipCommonCriteriaDetail9' type="checkbox" [disabled]="isScreenReadOnly()" [(ngModel)]="critRecord.lotByLot" tipTrueFalseValue trueValue="T" falseValue="F"
-                                (ngModelChange)="dataChanged()" (focus)="helpModalListener(lang().STANDARD_LOT, 'Standard_Lot', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:11')">
+                                <input id='ipCommonCriteriaDetail9' type="checkbox" [disabled]="isScreenReadOnly()"
+                                [checked]="critRecord.lotByLot === 'T'"
+                                (change)="critRecord.lotByLot = $any($event.target).checked ? 'T' : 'F'; dataChanged()"
+                                (focus)="helpModalListener(lang().STANDARD_LOT, 'Standard_Lot', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:11')">
                                 {{lang().STANDARD_LOT}}
                             </label>
                         </div>
@@ -147,8 +155,10 @@
                         <div>
                             <!-- <label><div dx-check-box="checkBoxState" (ngModelChange)="dataChanged()" [(ngModel)]="rework" ></div> {{lang().REWORK}}</label> -->
                             <label>
-                                <input id='ipCommonCriteriaDetail10' type="checkbox" [disabled]="isScreenReadOnly()" [(ngModel)]="critRecord.rework" tipTrueFalseValue trueValue="T" falseValue="F"
-                                (ngModelChange)="dataChanged()" (focus)="helpModalListener(lang().REWORK, 'Rework', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:12')" >
+                                <input id='ipCommonCriteriaDetail10' type="checkbox" [disabled]="isScreenReadOnly()"
+                                [checked]="critRecord.rework === 'T'"
+                                (change)="critRecord.rework = $any($event.target).checked ? 'T' : 'F'; dataChanged()"
+                                (focus)="helpModalListener(lang().REWORK, 'Rework', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:12')" >
                                 {{lang().REWORK}}
                             </label>
                         </div>
@@ -157,8 +167,10 @@
                         <div>
                             <!-- <label><div dx-check-box="checkBoxState" (ngModelChange)="dataChanged()" [(ngModel)]="engineering" ></div> {{lang().ENGINEERING}}</label> -->
                             <label>
-                                <input id='ipCommonCriteriaDetail11' type="checkbox" [disabled]="isScreenReadOnly()" [(ngModel)]="critRecord.engineering" tipTrueFalseValue trueValue="T" falseValue="F"
-                                (ngModelChange)="dataChanged()" (focus)="helpModalListener(lang().ENGINEERING, 'Engineering', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:13')">
+                                <input id='ipCommonCriteriaDetail11' type="checkbox" [disabled]="isScreenReadOnly()"
+                                [checked]="critRecord.engineering === 'T'"
+                                (change)="critRecord.engineering = $any($event.target).checked ? 'T' : 'F'; dataChanged()"
+                                (focus)="helpModalListener(lang().ENGINEERING, 'Engineering', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:13')">
                                 {{lang().ENGINEERING}}
                             </label>
                         </div>
@@ -273,8 +285,10 @@
                     <div class="col-sm-6" >
                         <div>
                             <label>
-                                <input id='ipCommonCriteriaDetail14' type="checkbox" [(ngModel)]="critRecord.measurementReq" [disabled]="isScreenReadOnly() || measurementReqDisable() || isToleranceTypeCustom()"
-                                tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="changeMeasurementReq()" (focus)="helpModalListener(lang().MEASUREMENT_REQUIRED_FIELD, 'Measurements_Required', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:23')">
+                                <input id='ipCommonCriteriaDetail14' type="checkbox" [disabled]="isScreenReadOnly() || measurementReqDisable() || isToleranceTypeCustom()"
+                                [checked]="critRecord.measurementReq === 'T'"
+                                (change)="critRecord.measurementReq = $any($event.target).checked ? 'T' : 'F'; changeMeasurementReq()"
+                                (focus)="helpModalListener(lang().MEASUREMENT_REQUIRED_FIELD, 'Measurements_Required', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:23')">
                                 {{lang().MEASUREMENT_REQUIRED_FIELD}}
                             </label>
                         </div>                 
@@ -292,8 +306,10 @@
                         <div>
                             <!-- <label><div dx-check-box="checkBoxState" (ngModelChange)="dataChanged()" [(ngModel)]="allowAttributeSpecs" ></div> {{lang().SHOW_MEASUREMENT_LIMITS}}</label> -->
                             <label>
-                                <input id='ipCommonCriteriaDetail16' type="checkbox" [disabled]="isScreenReadOnly()" [(ngModel)]="critRecord.allowAttributeSpecs"
-                                tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="changeMeasurementReq()" (focus)="helpModalListener(lang().SHOW_MEASUREMENT_LIMITS, 'Show_Measurement_Limits', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:25')">
+                                <input id='ipCommonCriteriaDetail16' type="checkbox" [disabled]="isScreenReadOnly()"
+                                [checked]="critRecord.allowAttributeSpecs === 'T'"
+                                (change)="critRecord.allowAttributeSpecs = $any($event.target).checked ? 'T' : 'F'; changeMeasurementReq()"
+                                (focus)="helpModalListener(lang().SHOW_MEASUREMENT_LIMITS, 'Show_Measurement_Limits', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:25')">
                                 {{lang().SHOW_MEASUREMENT_LIMITS}}
                             </label>
                         </div>                 
@@ -316,7 +332,9 @@
                     <div class="row">
                         <div class="col-sm-6">
                             <label>
-                                <input id='ipCommonCriteriaDetail17' type="checkbox" [disabled]="isScreenReadOnly() || toleranceControlDisable()" [(ngModel)]="critRecord.machineCapable" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="setDfltMachineDataTestName()"
+                                <input id='ipCommonCriteriaDetail17' type="checkbox" [disabled]="isScreenReadOnly() || toleranceControlDisable()"
+                                [checked]="critRecord.machineCapable === 'T'"
+                                (change)="critRecord.machineCapable = $any($event.target).checked ? 'T' : 'F'; setDfltMachineDataTestName()"
                                 (focus)="helpModalListener(lang().MACHINE_CAPABLE, 'MACHINE_CAPABLE', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:26')">
                                 {{ lang().MACHINE_CAPABLE }}</label><br>
                         </div>
@@ -398,8 +416,10 @@
                         <div>
                             <!-- <label><div dx-check-box="checkBoxState" (ngModelChange)="dataChanged()" [(ngModel)]="toolNumbersRequired" ></div> {{lang().REQUIRE_TOOL_NUMBER_ENTRY}}</label> -->
                             <label>
-                                <input id='ipCommonCriteriaDetail26' type="checkbox" [disabled]="isScreenReadOnly()" [(ngModel)]="critRecord.toolNumbersRequired" tipTrueFalseValue trueValue="T" falseValue="F"
-                                (ngModelChange)="handleRequiredToolChanged()" (focus)="helpModalListener(lang().REQUIRE_TOOL_NUMBER_ENTRY, 'Tool_Usage_Control_GB', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:37')">
+                                <input id='ipCommonCriteriaDetail26' type="checkbox" [disabled]="isScreenReadOnly()"
+                                [checked]="critRecord.toolNumbersRequired === 'T'"
+                                (change)="critRecord.toolNumbersRequired = $any($event.target).checked ? 'T' : 'F'; handleRequiredToolChanged()"
+                                (focus)="helpModalListener(lang().REQUIRE_TOOL_NUMBER_ENTRY, 'Tool_Usage_Control_GB', 'bc12729cc249a399d5f4486cbcdef4ff5da811edf9ac8f72a2006dbf1e05deff:37')">
                                 {{lang().REQUIRE_TOOL_NUMBER_ENTRY}}
                             </label>
                         </div>                
