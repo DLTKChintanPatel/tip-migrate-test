@@ -1,5 +1,5 @@
 'use strict';
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
@@ -22,14 +22,7 @@ export type RiSpecificCriteriaDomainEventTypes = DomainEventTypes | "COPY_HEADER
   providedIn: 'root',
 })
 export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriteriaDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RiCriteria, RiSpecificCriteriaDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (RiCriteria) [];
-    recordEdited: boolean;
-    currentSelectedRecord: RiCriteria;
-    record: RiCriteria;
-    originalGridData: (RiCriteria) [];
-    newRecord: boolean;
-    queryData: RiSpecificCriteriaQueryData;
+    // Regular properties (non-reactive)
     userData: RiSpecificCriteriaQueryData;
     businessUnit: string;
     dataGrid: GridComponent;
@@ -37,37 +30,50 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
     buIndependent: boolean;
     menuAccessKey: string;
     tabInfoList: TabInfo[];
-    viewOnly: boolean;
-    partNumberMRUValues: string[];
-    customerNumberMRUValues: string[];
-    supplierMRUValues: string[];
-    siteCodeList: string[];
-    memoText: string;
-    memoTextEdited: boolean;
+    partNumberMRUValues = signal<string[]>([]);
+    customerNumberMRUValues = signal<string[]>([]);
+    supplierMRUValues = signal<string[]>([]);
+    siteCodeList = signal<string[]>([]);
     customTabSettings: CustomTabInfoListSettings;
     segmentRecord: CustomElementDTO;
-    disableCopyHeader: boolean;
-    requiredToolsList: RiCritRequiredTools[];
-    copycurrentSelectedRecord: RiCriteria;
-    requiredToolChanged: boolean;
-    riSetup: RiSetup;
-    riPwadmin: RiPwadmin;
-    copyWizQuery: RiSpecificCriteriaCopyWizardData;
-    newHeaderObj: RiSpecificCriteriaCopyWizardData;
     userAcceptedWarnings: string[];
-    customDataEdited: boolean;
-    charDimPropertiesChanged: boolean;
-    charDimProperties: { dimXMax?: string; dimXMin?: string; dimYMax?: string; dimYMin?: string; };
-    focusId: string;
-    savedDataWarningMsgs: string[][];
     workInstructions: any;
-    isCritCreated: boolean;
-    newSpecCritList: RiCriteria[];
     instructionAttachmentBarCommon: TipAttachmentBarComponent;
     dmTemplateAttachmentBarCommon: TipAttachmentBarComponent;
     visibleAttachmentBarCommon: TipAttachmentBarComponent;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
-    allAttachmentBarSettings: TipAttachmentSettings[];
+    allAttachmentBarSettings: TipAttachmentSettings[] = [];
+
+    // Interface-required properties (CodeMaintenanceDomainInterface)
+    originalGridData: RiCriteria[] = []; // Backward compatibility - delegates to signal
+
+    // Signal properties (reactive)
+    originalGridDataSignal = signal<RiCriteria[]>([]); // Actual signal storage
+    queryData = signal<RiSpecificCriteriaQueryData>({}); 
+    currentRecordIndex = signal<number>(0);
+    currentGridResults = signal<RiCriteria[]>([]);
+    currentSelectedRecord = signal<RiCriteria>({});
+    record = signal<RiCriteria>({});
+    newRecord = signal<boolean>(false);
+    viewOnly = signal<boolean>(false);
+    recordEdited = signal<boolean>(false);
+    memoText = signal<string>('');
+    memoTextEdited = signal<boolean>(false);
+    disableCopyHeader = signal<boolean>(true);
+    requiredToolsList = signal<RiCritRequiredTools[]>([]);
+    copycurrentSelectedRecord = signal<RiCriteria>({});
+    requiredToolChanged = signal<boolean>(false);
+    riSetup = signal<RiSetup>({});
+    riPwadmin = signal<RiPwadmin>({});
+    copyWizQuery = signal<RiSpecificCriteriaCopyWizardData>({});
+    newHeaderObj = signal<RiSpecificCriteriaCopyWizardData>({});
+    customDataEdited = signal<boolean>(false);
+    charDimPropertiesChanged = signal<boolean>(false);
+    charDimProperties = signal<{ dimXMax?: string; dimXMin?: string; dimYMax?: string; dimYMin?: string; }>({});
+    focusId = signal<string>('');
+    isCritCreated = signal<boolean>(false);
+    newSpecCritList = signal<RiCriteria[]>([]);
+    savedDataWarningMsgs = signal<string[][]>([]);
 
     constructor () {
         super();
@@ -117,32 +123,33 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
 
     clear () {
         this.clearQueryData();
-        this.recordEdited = false;
-        this.newRecord = false;
+        this.recordEdited.set(false);
+        this.newRecord.set(false);
         this.originalGridData = [];
-        this.currentGridResults = [];
-        this.record = {};
-        this.copyWizQuery = {};
-        this.newHeaderObj = {};
-        this.charDimProperties = {};
-        this.riPwadmin = {};
-        this.riSetup = {};
+        this.originalGridDataSignal.set([]);
+        this.currentGridResults.set([]);
+        this.record.set({});
+        this.copyWizQuery.set({});
+        this.newHeaderObj.set({});
+        this.charDimProperties.set({});
+        this.riPwadmin.set({});
+        this.riSetup.set({});
     }
 
     getOriginalGridData() {
-        return this.originalGridData;
+        return this.originalGridDataSignal();
     }
 
     getCurrentGridResults() {
-        return this.currentGridResults;
+        return this.currentGridResults();
     }
 
     getCurrentSelectedRecord() {
-        return this.currentSelectedRecord;
+        return this.currentSelectedRecord();
     }
 
     getCurrentRecordIndex() {
-        return this.currentRecordIndex;
+        return this.currentRecordIndex();
     }
 
     getGridSetting() {
@@ -151,19 +158,22 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
 
     setOriginalGridData(originalGridData: RiCriteria[]) {
         this.originalGridData = originalGridData;
+        this.originalGridDataSignal.set(originalGridData);
+        this.currentGridResults.set(originalGridData);
+        
     }
 
     setCurrentGridResults(currentGridResults: RiCriteria[]) {
-        this.currentGridResults = currentGridResults;
+        this.currentGridResults.set(currentGridResults);
     }
 
     setCurrentSelectedRecord(currentSelectedRecord: RiCriteria) {
-        this.currentSelectedRecord = currentSelectedRecord;
-        this.record = lodash.cloneDeep(this.currentSelectedRecord);
+        this.currentSelectedRecord.set(currentSelectedRecord);
+        this.record.set(lodash.cloneDeep(currentSelectedRecord));
     }
 
     setCurrentRecordIndex(currentRecordIndex: number) {
-        this.currentRecordIndex = currentRecordIndex;
+        this.currentRecordIndex.set(currentRecordIndex);
     }
 
     setGridSetting(gridSetting) {
@@ -183,27 +193,27 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
     }
 
     clearFlags() {
-        this.recordEdited = false;
-        this.newRecord = false;
+        this.recordEdited.set(false);
+        this.newRecord.set(false);
     }
 
     getNewRecord(userData: any): RiCriteria {
-        this.copyWizQuery = {};
-        this.newHeaderObj = {};
-        this.requiredToolsList = [];
+        this.copyWizQuery.set({});
+        this.newHeaderObj.set({});
+        this.requiredToolsList.set([]);
         return {
             measurementType:            'A',
-            planCode:                   this.riSetup.sampMthdDflt ?? "",
-            aql:                        this.riSetup.aqlDflt ?? 0,
-            inspectionLevel:            this.riSetup.inspLevelDflt ?? "",
-            units2:                     this.riSetup.defUnits ?? "",
+            planCode:                   this.riSetup().sampMthdDflt ?? "",
+            aql:                        this.riSetup().aqlDflt ?? 0,
+            inspectionLevel:            this.riSetup().inspLevelDflt ?? "",
+            units2:                     this.riSetup().defUnits ?? "",
             classification:             "",
-            firstarticle:               this.riSetup.inspTypeDflt == "F" ? "T" : "F",
-            lotByLot:                   this.riSetup.inspTypeDflt == "L" ? "T" : "F",
-            periodicInsp:               this.riSetup.inspTypeDflt == "P" ? "T" : "F",
+            firstarticle:               this.riSetup().inspTypeDflt == "F" ? "T" : "F",
+            lotByLot:                   this.riSetup().inspTypeDflt == "L" ? "T" : "F",
+            periodicInsp:               this.riSetup().inspTypeDflt == "P" ? "T" : "F",
             sourceInsp:                 "F",
             appliesToCertify:           "F",
-            engineering:                this.riSetup.inspTypeDflt == "E" ? "T" : "F",
+            engineering:                this.riSetup().inspTypeDflt == "E" ? "T" : "F",
             partNumber:                 null,
             customerNumber:             userData.restrictCustomer ?? null,
             preloadQtyType:             "1",
@@ -218,7 +228,7 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
             measurementReq:             "F",
             periodType:                 "N",
             accountability:             "C",
-            critStatus:                 this.riSetup.reqCritApproval == "F" ? "A" : "W",
+            critStatus:                 this.riSetup().reqCritApproval == "F" ? "A" : "W",
             toleranceType:              "T",
             dateExpires:                null,
             spcCritSn:                  null,
@@ -238,35 +248,35 @@ export class RiSpecificCriteriaDomain extends EventQueueService<RiSpecificCriter
     }
 
     setViewOnly(viewOnly: boolean) {
-        this.viewOnly = viewOnly;
+        this.viewOnly.set(viewOnly);
     }
 
     isViewOnly() {
-        return this.viewOnly;
+        return this.viewOnly();
     }
 
     setRecordEdited(recordEdited: boolean) {
-        this.recordEdited = recordEdited;
+        this.recordEdited.set(recordEdited);
     }
 
     isRecordEdited() {
-        return this.recordEdited;
+        return this.recordEdited();
     }
 
     setNewRecord(newRecord: boolean) {
-        this.newRecord = newRecord;
+        this.newRecord.set(newRecord);
     }
 
     isNewRecord() {
-        return this.newRecord;
+        return this.newRecord();
     }
 
     clearQueryData(){
-        this.queryData = {
+        this.queryData.set({
             active: true,
             usingChildren: false,
-        };
-        this.copyWizQuery = {};
+        });
+        this.copyWizQuery.set({});
     }
     
     setAttachmentBarsInCommon(instructionAttachmentBar: TipAttachmentBarComponent, dmTemplateAttachmentBar: TipAttachmentBarComponent, visibleAttachmentBar: TipAttachmentBarComponent) {

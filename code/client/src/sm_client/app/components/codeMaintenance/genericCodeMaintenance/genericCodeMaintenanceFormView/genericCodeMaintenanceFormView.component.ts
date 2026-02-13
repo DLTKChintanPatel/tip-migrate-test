@@ -64,8 +64,8 @@ export class GenericCodeMaintenanceFormViewComponent extends GenericCodeMaintena
     }
 
     changeRecordTo(record) {
-        this.record = record ? structuredClone(record) : {};
-        this.recordChange.emit(this.record);
+        const clonedRecord = record ? structuredClone(record) : {};                                                           
+        this.recordChange.emit(clonedRecord); 
     }
 
     valueChanged() {

@@ -1,7 +1,7 @@
 'use strict';
 import { RiSpecificCriteriaCommonController } from '../riSpecificCriteriaCommon.controller';
 import { Router } from '@angular/router';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, signal, AfterViewInit, ChangeDetectionStrategy } from '@angular/core';
 import { RiSpecificCriteriaUsageService } from './riSpecificCriteriaUsage.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiSpecificCriteriaDomain } from '../riSpecificCriteria.domain';
@@ -19,21 +19,22 @@ import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/compo
 	selector: 'specific-criteria-usage',
 	templateUrl: './riSpecificCriteriaUsage.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         GenericCodeMaintenanceFormViewComponent,
         GridComponent
     ]
 })
-export class RiSpecificCriteriaUsage extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy {
+export class RiSpecificCriteriaUsage extends RiSpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     riSpecificCriteriaUsageService: RiSpecificCriteriaUsageService;
     domain: RiSpecificCriteriaDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    @ViewChild(GridComponent) dataGrid: GridComponent;
+    dataGrid = viewChild.required(GridComponent);
     riSpecificCriteriaUsageListGridConfig: TipGridConfig<any>;
     riSpecificCriteriaUsageGridHelper: GridHelper;
     riSpecificCriteriaUsageGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     riSpecificCriteriaUsageGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    riSpecificCriteriaUsage: RiCriteriaUsageDTO[];
+    riSpecificCriteriaUsage = signal<RiCriteriaUsageDTO[]>([]);
 
     constructor(riSpecificCriteriaUsageService: RiSpecificCriteriaUsageService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService, router: Router) {
         super("riSpecificCriteriaUsage", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaUsageService, router);
@@ -53,8 +54,8 @@ export class RiSpecificCriteriaUsage extends RiSpecificCriteriaCommonController 
         super.onDestroy();
     }
     ngAfterViewInit() {
-        this.riSpecificCriteriaUsageGridHelper = new GridHelper(this.angularDataService, this.riSpecificCriteriaUsageGridContainer, 
-            this.riSpecificCriteriaUsageGenericName, this.dataGrid.getGridInstance());
+        this.riSpecificCriteriaUsageGridHelper = new GridHelper(this.angularDataService, this.riSpecificCriteriaUsageGridContainer,
+            this.riSpecificCriteriaUsageGenericName, this.dataGrid().getGridInstance());
         this.riSpecificCriteriaUsageListGridConfig = this.getRiSpecificCriteriaUsageGridConfig();
         this.loadListData(this.domain.getCurrentSelectedRecord());
     }
@@ -76,7 +77,7 @@ export class RiSpecificCriteriaUsage extends RiSpecificCriteriaCommonController 
                     let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.riSpecificCriteriaUsage = data.criteriaUsageList;
+                    this.riSpecificCriteriaUsage.set(data.criteriaUsageList);
                 }
             });
         }

@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, viewChild, signal, effect, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
@@ -15,7 +15,7 @@ import { PartNumberFindFormComponent, PartNumberFindFormEvent } from 'src/sm_cli
 import { RiSpecificCriteriaCommonController } from '../riSpecificCriteriaCommon.controller';
 import { CustomerFindFormComponent, CustomerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/customerFindForm/customerFindForm.component';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
-import * as lodash from 'lodash';
+import  lodash from 'lodash';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { ManufacturerFindFormComponent, ManufacturerFindFormEvent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
 import { RiSpecCritQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riSpecCritQueryRequestDTO.model';
@@ -32,6 +32,7 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 	selector: 'specific-criteria-query',
 	templateUrl: './riSpecificCriteriaQuery.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         LoginIdFindFormModule,
         TipDateFieldModule,
@@ -59,29 +60,21 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
     manufacturerFindForm = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     skillLevelFindForm = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();
-    siteCodeList: string[];
-    drawRedBorder: boolean;
-    @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(e: SupplierFindFormComponent) {
-        this.supplierFindForm.componentSetter(e);
-    }
-    @ViewChild(CustomerFindFormComponent) set customerFindFormInit(e: CustomerFindFormComponent) {
-        this.customerFindForm.componentSetter(e);
-    }
-    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(e: PartNumberFindFormComponent) {
-        this.partNumberFindForm.componentSetter(e);
-    }
-    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(e: LoginIdFindFormComponent) {
-        this.loginIdFindForm.componentSetter(e);
-    }
-    @ViewChild(ManufacturerFindFormComponent) set manufacturerFindFormInit(e: ManufacturerFindFormComponent) {
-        this.manufacturerFindForm.componentSetter(e);
-    }
-    @ViewChild(SkillLevelFindFormComponent) set skillLevelFindFormInit(e: SkillLevelFindFormComponent) {
-        this.skillLevelFindForm.componentSetter(e);
-    }
-    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
+
+    // Signal-based ViewChild references
+    supplierFindFormRef = viewChild(SupplierFindFormComponent);
+    customerFindFormRef = viewChild(CustomerFindFormComponent);
+    partNumberFindFormRef = viewChild(PartNumberFindFormComponent);
+    loginIdFindFormRef = viewChild(LoginIdFindFormComponent);
+    manufacturerFindFormRef = viewChild(ManufacturerFindFormComponent);
+    skillLevelFindFormRef = viewChild(SkillLevelFindFormComponent);
+    // Signal properties (reactive)
+    siteCodeList = signal<string[]>([]);
+    drawRedBorder = signal<boolean>(false);
+    accountabilityArray = signal<string[]>([]);
+   
+    queryComponent = viewChild<GenericCodeMaintenanceQueryComponent>(GenericCodeMaintenanceQueryComponent);
     critStatusArray: string[];
-    accountabilityArray: string[];
 
     constructor(riSpecificCriteriaQueryService: RiSpecificCriteriaQueryService, riSpecificCriteriaDomain: RiSpecificCriteriaDomain, tipSharedService: TipSharedService, router: Router) {
         super("riSpecificCriteriaQuery", riSpecificCriteriaDomain, tipSharedService, riSpecificCriteriaQueryService, router);
@@ -90,11 +83,37 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = riSpecificCriteriaDomain;
         // Removed UI-Router reference - replaced with NavigationService
-        this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
-        this.domain.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
-        this.domain.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
+        this.domain.partNumberMRUValues.set(this.angularDataService.getMRUList("partNumberMRU"));
+        this.domain.customerNumberMRUValues.set(this.angularDataService.getMRUList("customerNumberMRU"));
+        this.domain.supplierMRUValues.set(this.angularDataService.getMRUList("supplierMRU"));
         // this.critStatusArray = [ '', 'A', 'W', 'N' ];
-        this.accountabilityArray = [ "", "C", "P", "F", "A" ];
+        this.accountabilityArray.set([ "", "C", "P", "F", "A" ]);
+
+        // Effects to sync viewChild signals with LazyLoadedChildHelper
+        effect(() => {
+            const component = this.supplierFindFormRef();
+            if (component) this.supplierFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.customerFindFormRef();
+            if (component) this.customerFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.partNumberFindFormRef();
+            if (component) this.partNumberFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.loginIdFindFormRef();
+            if (component) this.loginIdFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.manufacturerFindFormRef();
+            if (component) this.manufacturerFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.skillLevelFindFormRef();
+            if (component) this.skillLevelFindForm.componentSetter(component);
+        });
     }
 
     ngOnInit(): void {
@@ -105,17 +124,17 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
         super.onDestroy();
     }
 
-    queryData(){
-        if (this.domain.queryData.partNumber) {
-            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData.partNumber);
+    submitQuery(){
+        if (this.domain.queryData().partNumber) {
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.queryData().partNumber);
         }
-        if (this.domain.queryData.customer) {
-            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.queryData.customer);
+        if (this.domain.queryData().customer) {
+            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.queryData().customer);
         }
-        if (this.domain.queryData.supplierNumber) {
-            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.queryData.supplierNumber);
+        if (this.domain.queryData().supplierNumber) {
+            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.queryData().supplierNumber);
         }
-        let queryDataCopy = lodash.cloneDeep(this.domain.queryData);
+        let queryDataCopy = lodash.cloneDeep(this.domain.queryData());
         this.convertDataForServer(queryDataCopy);
         let params: RiSpecCritQueryRequestDTO = {
             "rStatus":               queryDataCopy.active ? 'A' : 'I',
@@ -144,39 +163,42 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
                     let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.riSpecCritList;
-                    this.domain.originalGridData.forEach(item => {
+                    this.domain.setOriginalGridData(data.riSpecCritList);
+                    this.domain.getOriginalGridData().forEach(item => {
                         this.convertDataForUI(item);
                     });
-                    this.domain.currentRecordIndex = 0;
-                    this.domain.currentSelectedRecord = {};
-                    this.domain.record = {};
-                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    this.domain.currentRecordIndex.set(0);
+                    this.domain.currentSelectedRecord.set({});
+                    this.domain.record.set({});
+                    this.queryComponent()?.navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
             } );
     }
 
     updateSiteCode () {
-        if (this.domain.queryData.supplierNumber) {
-            this.siteCodeList = [];
+        if (this.domain.queryData().supplierNumber) {
+            this.siteCodeList.set([]);
             if (this.userData.activateSupplierBySiteCode) {
                 this.validateSupplierAndGetSiteCodes();
             }
         }
     }
 
-    validateSupplierAndGetSiteCodes () { 
-        if (this.domain.queryData.supplierNumber) {
+    validateSupplierAndGetSiteCodes () {
+        if (this.domain.queryData().supplierNumber) {
             let params: SupplierNameRequestDTO = {
                 businessUnit: this.userData.businessUnit,
-                supplier:     this.domain.queryData.supplierNumber
+                supplier:     this.domain.queryData().supplierNumber
             };
             this.riSpecificCriteriaQueryService.getSupplierName(params).subscribe(data => {
-                this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
-                if (this.siteCodeList && this.domain.queryData.siteCode && this.siteCodeList.indexOf(this.domain.queryData.siteCode) < 0) {
-                    this.domain.queryData.siteCode = "";
+                this.siteCodeList.set(data.siteCodeList ? data.siteCodeList : []);
+                if (this.siteCodeList() && this.domain.queryData().siteCode && this.siteCodeList().indexOf(this.domain.queryData().siteCode) < 0) {
+                    this.domain.queryData.update(q => ({
+                        ...q,
+                        siteCode: ""
+                    }));
                 }
-                this.siteCodeList.sort();
+                this.siteCodeList.update(list => [...list].sort());
             });
         }
     }
@@ -189,7 +211,10 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
      
     supplierFindFormGridClickOK(rows: SupplierFindFormEvent) {
         if (rows && rows.length > 0 && rows[0] && rows[0].supplierNumber) {
-            this.domain.queryData.supplierNumber = rows[0].supplierNumber;
+            this.domain.queryData.update(q => ({
+                ...q,
+                supplierNumber: rows[0].supplierNumber
+            }));
             this.updateSiteCode();
         }
     }
@@ -202,7 +227,10 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
      
     partNumberFindFormGridClickOK(rows: PartNumberFindFormEvent) {
         if (rows && rows.length > 0 && rows[0] && rows[0].partNumber) {
-            this.domain.queryData.partNumber = rows[0].partNumber;
+            this.domain.queryData.update(q => ({
+                ...q,
+                partNumber: rows[0].partNumber
+            }));
         }
     }
 
@@ -213,7 +241,10 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
     }
 
     customerFindFormGridClickOK (rows: CustomerFindFormEvent) {
-        this.domain.queryData.customer = rows[0].customer;
+        this.domain.queryData.update(q => ({
+            ...q,
+            customer: rows[0].customer
+        }));
     }
 
     openLoginIdFindForm () {
@@ -224,7 +255,10 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
 
     loginIdFindFormGridClickOK (rows: LoginIdFindFormEvent) {
         if (rows && rows[0].loginId) {
-            this.domain.queryData.revisedBy = rows[0].loginId;
+            this.domain.queryData.update(q => ({
+                ...q,
+                revisedBy: rows[0].loginId
+            }));
         }
     }
 
@@ -236,7 +270,10 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
 
     manufacturerFindFormGridClickOK (rows: ManufacturerFindFormEvent) {
         if (rows && rows[0].manufacturer) {
-            this.domain.queryData.manufacturer = rows[0].manufacturer;
+            this.domain.queryData.update(q => ({
+                ...q,
+                manufacturer: rows[0].manufacturer
+            }));
         }
     }
 
@@ -248,11 +285,43 @@ export class RiSpecificCriteriaQuery extends RiSpecificCriteriaCommonController 
      
     skillLevelFindFormGridClickOK(rows: SkillLevelFindFormEvent) {
         if (rows && rows.length > 0 && rows[0] && rows[0].skillLevel) {
-            this.domain.queryData.skillLevel = rows[0].skillLevel;
+            this.domain.queryData.update(q => ({
+                ...q,
+                skillLevel: rows[0].skillLevel
+            }));
         }
     }
 
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
+    }
+
+    // Signal update helper functions
+    onQueryDataChange(property: string, event: any, isCheckbox: boolean = false): void {
+        if (isCheckbox) {
+            this.checkBoxToggled(event);
+            this.updateQueryDataProperty(property, event.value);
+        } else {
+            this.updateQueryDataProperty(property, event);
+        }
+    }
+
+    updateQueryDataProperty(property: string, value: any): void {
+        this.domain.queryData.update(q => ({
+            ...q,
+            [property]: value
+        }));
+    }
+
+    updateActiveStatus(value: boolean): void {
+        this.domain.queryData.update(q => ({
+            ...q,
+            active: value
+        }));
+    }
+
+    onSupplierChange(value: any): void {
+        this.updateQueryDataProperty('supplierNumber', value);
+        this.updateSiteCode();
     }
 }
