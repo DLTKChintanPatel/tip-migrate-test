@@ -41,8 +41,11 @@ export class GenericCodeMaintenanceQueryButtonRowComponent extends GenericCodeMa
         this.onQuery.emit();
     }
 
-    // Query data is a regular property - no signal needed (just filter storage)
+    // Update queryData signal immutably
     onQueryDataChange(property: string, event: any) {
-        this.domain.queryData[property] = event.value;
+        this.domain.queryData.update(q => ({
+            ...q,
+            [property]: event.value
+        }));
     }
 }
