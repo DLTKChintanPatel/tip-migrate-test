@@ -24,10 +24,10 @@
             <div class="col-sm-12 col-md-12">
                 <tip-grid #smQAGrid
                     [gridContainer]="smQAGridContainer"
-                    [gridConfig]="smQAGridConfig"
+                    [gridConfig]="smQAGridConfig()"
                     [stateGenericName]="smQAGenericName"
                     [gridHelper]="smQAGridHelper"
-                    [results]="smQAGridData"
+                    [results]="smQAGridData()"
                     [lang]="lang()">
                 </tip-grid>
             </div>
@@ -35,15 +35,15 @@
         <div class="row">
             <div class="col-sm-3 col-md-3 col-xs-3">
                 <label class="wrap-lablel" style="width:130px;" attr.title="{{lang().TOTAL_SCORE}}">{{lang().TOTAL_SCORE}}</label>
-                <input id='smQualitativeAnalysis3' type="text" class="form-control" [(ngModel)]="totalScore" [readonly]="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().TOTAL_SCORE, 'Total_Score', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:2')" >
+                <input id='smQualitativeAnalysis3' type="text" class="form-control" [ngModel]="totalScore()" [readonly]="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().TOTAL_SCORE, 'Total_Score', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:2')" >
             </div>
             <div class=" col-sm-3 col-md-3 col-xs-3">
                 <label class="wrap-lablel" style="width:130px;" attr.title="{{lang().TOTAL_WEIGHT}}">{{lang().TOTAL_WEIGHT}}</label>
-                <input id='smQualitativeAnalysis4' type="text" class="form-control" [(ngModel)]="totalWeight" [readonly]="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().TOTAL_WEIGHT, 'Total_Weighted_Score', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:3')" >
+                <input id='smQualitativeAnalysis4' type="text" class="form-control" [ngModel]="totalWeight()" [readonly]="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().TOTAL_WEIGHT, 'Total_Weighted_Score', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:3')" >
             </div>
             <div class=" col-sm-6 col-md-6 col-xs-6">
                 <label>{{ lang().COMMENTS }}</label>
-            <textarea id="commentArea" class="form-control" rows="4" [(ngModel)]="selectedRow.commentText" [disabled]="isSmQualitativeViewOnly || selectedQaRowIndex < 0" (ngModelChange)="memoChanged()" (focus)="helpModalListener(lang().COMMENTS, 'Comments_Global', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:4')" ></textarea>
+            <textarea id="commentArea" class="form-control" rows="4" [(ngModel)]="selectedRow.commentText" [disabled]="isSmQualitativeViewOnly() || selectedQaRowIndex < 0" (ngModelChange)="memoChanged()" (focus)="helpModalListener(lang().COMMENTS, 'Comments_Global', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:4')" ></textarea>
             <tip-attachment-bar #commentAttachment
                 [lang]="lang()"
                 [(settings)]="commentAttachSettings"
@@ -67,10 +67,10 @@
                     <div class="col-md-12 col-sm-12 col-xs-12">
                         <tip-grid #smQAAuditGrid
                             [gridContainer]="smQAAuditGridContainer"
-                            [gridConfig]="smQAAuditGridConfig"
+                            [gridConfig]="smQAAuditGridConfig()"
                             [stateGenericName]="smQAAuditGenericName"
                             [gridHelper]="smQAAuditGridHelper"
-                            [results]="smQAAuditGridData"
+                            [results]="smQAAuditGridData()"
                             [lang]="lang()">
                         </tip-grid>
                     </div>

@@ -4,10 +4,10 @@
         <div class="row">
             <div class="col-sm-7">
                 <div class="div-display-inline"> 
-                    <button id='smAssociatedSubtiersButton1' class="btn btn-default" title="New" [disabled]="!subtAdd || isSmAssocSubViewOnly" (click)="clickAdd()">
+                    <button id='smAssociatedSubtiersButton1' class="btn btn-default" title="New" [disabled]="!subtAdd() || isSmAssocSubViewOnly()" (click)="clickAdd()">
                         <i class="glyphicon glyphicon-plus"></i>
                     </button>
-                    <button id='smAssociatedSubtiersButton2' class="btn btn-default" title="Delete" [disabled]="!subtDel || isSmAssocSubViewOnly" (click)="clickDelete(false)">
+                    <button id='smAssociatedSubtiersButton2' class="btn btn-default" title="Delete" [disabled]="!subtDel() || isSmAssocSubViewOnly()" (click)="clickDelete(false)">
                         <i class="glyphicon glyphicon-minus"></i>
                     </button>
                 </div>
@@ -16,13 +16,15 @@
 
         <tip-grid #smAssociatedSubtiersGrid
             [gridContainer]="smAssociatedSubtiersGridContainer"
-            [gridConfig]="smAssociatedSubtiersGridConfig"
+            [gridConfig]="smAssociatedSubtiersGridConfig()"
             [stateGenericName]="smAssociatedSubtiersGenericName"
             [gridHelper]="smAssociatedSubtiersGridHelper"
-            [results]="smAssociatedSubtiersGridData"
+            [results]="smAssociatedSubtiersGridData()"
             [lang]="lang()">
         </tip-grid>
     </div>
 </div>
 
-<tip-supplier-find-form [lang]="lang()" *ngIf="supplierFindForm.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+@if (supplierFindForm.componentLoaded) {
+    <tip-supplier-find-form [lang]="lang()" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+}
