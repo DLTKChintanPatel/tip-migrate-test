@@ -1,7 +1,7 @@
 
 'use strict';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
-import { Component} from "@angular/core";
+import { Component, signal, ChangeDetectionStrategy } from "@angular/core";
 import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import { WorkInstructionDomain } from "../workInstruction.domain";
@@ -17,6 +17,7 @@ import { CommonModule } from '@angular/common';
     selector: 'work-order-approval',
     templateUrl: './workOrderApproval.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GenericApprovalComponent
@@ -24,20 +25,21 @@ import { CommonModule } from '@angular/common';
 })
 export class WorkOrderApprovalComponent extends WorkInstructionCommonController  {
 
-    gridIsViewOnly: boolean;
-    thisContext: any;
+
+    gridIsViewOnly = signal<boolean>(true);
+    thisContext = signal<any>(this);
     constructor(public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router) {
         super('workOrderApproval', domain, tipSharedService, workInstructionService, notificationService, router);
         if (!this.vari) {
             this.initLanguage();
         }
 
-        this.gridIsViewOnly = true;
+        this.gridIsViewOnly.set(true);
 
-        if (this.domain.accessType == 'E') {
-            this.gridIsViewOnly = false;
+        if (this.domain.accessType() == 'E') {
+            this.gridIsViewOnly.set(false);
         }
-        this.thisContext = this;
+        this.thisContext.set(this);
 
         this.subscribeToEventQueueService(this.domain, "WO_RECORD_CHANGED", () => {
             this.navigateWithReload(this.tipSharedService.navigationService.getCurrentState().url, {});
@@ -60,17 +62,20 @@ export class WorkOrderApprovalComponent extends WorkInstructionCommonController 
 
     refreshWorkOrder(updatedWorkOrder, updatedWorkOrderList) {
         if (updatedWorkOrder) {
-            lodash.merge(this.domain.workInstructions.selectedWo, updatedWorkOrder);
-            this.domain.workInstructions.selectedWo.woplanningApprovalType = updatedWorkOrder.planningApprovalType;
-            this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
-            this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
-            this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
+            this.domain.workInstructions.update(wi => {
+                lodash.merge(wi.selectedWo, updatedWorkOrder);
+                wi.selectedWo.woplanningApprovalType = updatedWorkOrder.planningApprovalType;
+                this.domain.auditTrailRouteRev = wi.selectedWo.auditTrailRevision;
+                this.domain.maxRouteRev = wi.selectedWo.auditTrailRevision;
+                wi.workOrderList[wi.selectedWoIndex] = wi.selectedWo;
+                return wi;
+            });
             this.setHeader();
             this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
         } else {
             var params = {
                 "businessUnit": this.userData.businessUnit,
-                "workOrder":    this.domain.workInstructions.selectedWo.workOrder
+                "workOrder":    this.domain.workInstructions().selectedWo.workOrder
             };
 
             this.angularDataService.getWOQueryResult( params ).pipe(map(response => response.body)).subscribe( data => {

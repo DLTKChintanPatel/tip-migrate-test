@@ -727,9 +727,9 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
             });
         },
         init_instance_callback: (editor) => {
-            self.tinyMceLoaded = true;
+            self.tinyMceLoaded.set(true);
 
-            self.tinyMceEditor.editor.off('blur');
+            self.tinyMceEditor()?.editor?.off('blur');
         },
         content_style: `
             body {

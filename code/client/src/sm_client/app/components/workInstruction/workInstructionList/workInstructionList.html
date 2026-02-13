@@ -17,29 +17,31 @@
             </div>
         </div>
     </div>
-    <div [hidden]="domain.workInstructions.queryType != 'routing'" class="row">
-        <div class='col-xs-12'>   
+    <div [hidden]="domain.workInstructions().queryType != 'routing'" class="row">
+        <div class='col-xs-12'>
             <tip-grid
                 #routeListGrid
                 [gridContainer]="routeListGridContainer"
-                [gridConfig]="routeListGridConfig"
-                [results]="domain.routeListGridData"
+                [gridConfig]="routeListGridConfig()"
+                [results]="domain.routeListGridData()"
                 [stateGenericName]="routeListGridGenericName"
-                [gridHelper]="routeListGridHelper"
+                [gridHelper]="routeListGridHelper()"
                 [lang]="lang()">
-            </tip-grid> 
+            </tip-grid>
         </div>
     </div>
-    <div [hidden]="domain.workInstructions.queryType != 'workOrder'" class="row">
-        <tip-grid
-            #woListGrid
-            [gridContainer]="woListGridContainer"
-            [gridConfig]="woListGridConfig"
-            [results]="domain.woListGridData"
-            [stateGenericName]="woListGridGenericName"
-            [gridHelper]="woListGridHelper"
-            [lang]="lang()">
-        </tip-grid> 
+    <div [hidden]="domain.workInstructions().queryType != 'workOrder'" class="row">
+        <div class='col-xs-12'>
+            <tip-grid
+                #woListGrid
+                [gridContainer]="woListGridContainer"
+                [gridConfig]="woListGridConfig()"
+                [results]="domain.woListGridData()"
+                [stateGenericName]="woListGridGenericName"
+                [gridHelper]="woListGridHelper()"
+                [lang]="lang()">
+            </tip-grid>
+        </div>
     </div>
 </div>
 
@@ -48,7 +50,7 @@
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
+                {{warningMessage()}}
             </div>
             <div class="modal-footer">
                 <button id='workInstructionListButton5' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}"><div class="fixed-length" style="width: 30px;">{{lang().OK }}</div></button>

@@ -1585,8 +1585,8 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             || (!this.domain.newRecord && !objectIsEmpty(record) && record.rStatus == 'I')
             || this.domain.record.businessUnit !== this.userData.businessUnit;
         if (this.domain.isNewRecord() && this.workInstructionDomain && this.workInstructionDomain.workInstructions) {
-            let currentRecord = this.workInstructionDomain.workInstructions.queryType == "routing" ? this.workInstructionDomain.workInstructions.selectedRouting  : this.workInstructionDomain.workInstructions.selectedWo;
-            let selectedOperationStep = this.workInstructionDomain.workInstructions.selectedOperationStep;
+            let currentRecord = this.workInstructionDomain.workInstructions().queryType == "routing" ? this.workInstructionDomain.workInstructions().selectedRouting  : this.workInstructionDomain.workInstructions().selectedWo;
+            let selectedOperationStep = this.workInstructionDomain.workInstructions().selectedOperationStep;
             this.domain.record.operationCode = selectedOperationStep ? selectedOperationStep.operationCode : null;
             this.domain.record.stepOrderSub = selectedOperationStep ? selectedOperationStep.stepOrderSub : null;
             this.domain.record.stepOrder = selectedOperationStep ? selectedOperationStep.stepOrder : null;

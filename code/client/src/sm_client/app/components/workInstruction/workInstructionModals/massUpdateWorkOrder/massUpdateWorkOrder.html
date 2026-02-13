@@ -17,10 +17,10 @@
                         <tip-grid
                             #upperGrid
                             [gridContainer]="upperGridContainer"
-                            [gridConfig]="upperGridConfig"
-                            [results]="upperGridData"
+                            [gridConfig]="upperGridConfig()"
+                            [results]="upperGridData()"
                             [stateGenericName]="upperGridGenericName"
-                            [gridHelper]="upperGridHelper"
+                            [gridHelper]="upperGridHelper()"
                             [lang]="lang()">
                         </tip-grid> 
                     </div>
@@ -30,10 +30,10 @@
                         <tip-grid
                             #lowerGrid
                             [gridContainer]="lowerGridContainer"
-                            [gridConfig]="lowerGridConfig"
-                            [results]="lowerGridData"
+                            [gridConfig]="lowerGridConfig()"
+                            [results]="lowerGridData()"
                             [stateGenericName]="lowerGridGenericName"
-                            [gridHelper]="lowerGridHelper"
+                            [gridHelper]="lowerGridHelper()"
                             [lang]="lang()">
                         </tip-grid> 
                     </div>
@@ -42,13 +42,15 @@
                     <div class="col-md-12">
                         <label>{{lang().SPECIFIC_INSTRUCTIONS}}</label>
                         <dx-html-editor id='massUpdateWorkOrderHTMLEditor1' #specInstEditorContainer
-                            [(value)]="specificInstructionText"
+                            [value]="specificInstructionText()"
+                            (valueChange)="specificInstructionText.set($event)"
                             [readOnly]="true"
                             [disabled]="false">
                         </dx-html-editor>
                         <tip-attachment-bar #specInstAttachments
                             [lang]="lang()"
-                            [(settings)]="attachmentSettings">
+                            [settings]="attachmentSettings()"
+                            (settingsChange)="attachmentSettings.set($event)">
                         </tip-attachment-bar>
                     </div>
                 </div>
@@ -59,7 +61,9 @@
                     <div class="col-md-8 text-left">
                         <button id='massUpdateWorkOrderButton2' type="button" class="btn btn-md btn-default" [disabled]="!allowSelect()" (click)="selectAll()">{{ lang().SELECT_ALL}}</button>
                         <button id='massUpdateWorkOrderButton3' type="button" class="btn btn-md btn-default" [disabled]="!allowSelect()" (click)="unSelectAll()">{{lang().UNSELECT_ALL}}</button>
-                        <button id='massUpdateWorkOrderButton4' type="button" class="btn btn-md btn-default" [disabled]="!allowUpdate()" (click)="applyUpdates()" *ngIf="!changeEventMassUpdateData">{{lang().APPLY_UPDATES}}</button>
+                        @if (!changeEventMassUpdateData()) {
+                            <button id='massUpdateWorkOrderButton4' type="button" class="btn btn-md btn-default" [disabled]="!allowUpdate()" (click)="applyUpdates()">{{lang().APPLY_UPDATES}}</button>
+                        }
                     </div>
                     <div class="col-md-4 text-right">
                         <button id='massUpdateWorkOrderButton5' type="button" class="btn btn-md btn-primary" (click)="stepOrderNotes()" [disabled] = "disableStepOrderNotes()">{{lang().STEP_ORDER_NOTES}}</button>
@@ -79,13 +83,15 @@
             </div>
             <div class="modal-body">
                 <dx-html-editor id='massUpdateWorkOrderHTMLEditor2' #stepOrderEditorContainer
-                    [(value)]="stepOrderNoteText"
+                    [value]="stepOrderNoteText()"
+                    (valueChange)="stepOrderNoteText.set($event)"
                     [readOnly]="true"
                     [disabled]="false">
                 </dx-html-editor>
                 <tip-attachment-bar #stepOrderAttachments
                     [lang]="lang()"
-                    [(settings)]="stepOrderAttachmentSettings">
+                    [settings]="stepOrderAttachmentSettings()"
+                    (settingsChange)="stepOrderAttachmentSettings.set($event)">
                 </tip-attachment-bar>
             </div>
             <div class="modal-footer">
