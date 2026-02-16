@@ -14,8 +14,8 @@ DECLARE
    v_res  INTEGER;
    v_ex  INTEGER;
 BEGIN
-   v_filename := 'o251125a';
-   update_begin_step(v_filename, '10.20', v_res);
+   v_filename := 'o251204a';
+   v_res := update_begin_step(v_filename, '10.20');
    IF v_res = 1 THEN
       DBMS_OUTPUT.PUT_LINE('skipped ' || v_filename);
       RETURN;
@@ -27,7 +27,10 @@ BEGIN
       ----------------------------------------------------------------------
 
       -- APQ_TYPE_HIST --
-      v_ex := columnExists('APQ_TYPE_HIST', 'NOTIFI_TEMPLT_ASSIGNED');
+      SELECT COUNT(*) INTO v_ex
+      FROM user_tab_columns
+      WHERE table_name = 'APQ_TYPE_HIST' AND column_name = 'NOTIFI_TEMPLT_ASSIGNED';
+
       IF v_ex < 1 THEN
          EXECUTE IMMEDIATE 'ALTER TABLE APQ_TYPE_HIST ADD NOTIFI_TEMPLT_ASSIGNED VARCHAR2(100)';
          DBMS_OUTPUT.PUT_LINE('Column NOTIFI_TEMPLT_ASSIGNED added to APQ_TYPE_HIST');
@@ -38,7 +41,7 @@ BEGIN
       ----------------------------------------------------------------------
       --              Log the mod - do not modify this procedure call
       ----------------------------------------------------------------------
-      update_end_step(v_filename, '10.20');
+      update_end_step(v_filename);
    END IF;
 END;
 /

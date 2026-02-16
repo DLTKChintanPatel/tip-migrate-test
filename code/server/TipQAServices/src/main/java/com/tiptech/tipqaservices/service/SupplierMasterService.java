@@ -953,13 +953,14 @@ public class SupplierMasterService {
 
     public SubtierSupplierListResponseDTO getSupplierSubtiersList ( SupplierListRequestDTO req ) {
         SubtierSupplierListResponseDTO response = new SubtierSupplierListResponseDTO();
-        if ( StringUtils.isEmpty(req.getSiteCode()) ) {
+        GBusinessUnit businessUnit = businessUnitDao.getGBusinessUnit(req.getBusinessUnit());
+
+        if (businessUnit.getActivateSupplierBySiteCode().equals("T") && StringUtils.isEmpty(req.getSiteCode())) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
             response.setMessage("PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING");
             return response;
         }
 
-        GBusinessUnit businessUnit = businessUnitDao.getGBusinessUnit(req.getBusinessUnit());
         if(businessUnit.getActivateSupplierBySiteCode().equals("F")) {
             req.setSiteCode(userInfo.getDefaultSiteCode());
         }

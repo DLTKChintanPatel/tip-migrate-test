@@ -1,0 +1,78 @@
+<div class="tip-ag-grid-container" [attr.id]="gridContainer">
+    <!-- Grid toolbar with clear filter button and export button -->
+    <div class="tip-ag-grid-toolbar" *ngIf="gridConfig?.filtering?.showClearFilterButton || gridConfig?.export?.showExportButton">
+        <button class="btn btn-default btn-sm tip-clear-filter-btn"
+                *ngIf="gridConfig?.filtering?.showClearFilterButton"
+                [class.has-active-filters]="hasActiveFilters"
+                type="button"
+                (click)="clearAllFilters()"
+                title="Clear All Filters">
+            <img src="images/icons/black_icons/clear-filter.png" alt="filter" class="filter-icon">
+            <span class="filter-count-badge" *ngIf="hasActiveFilters">{{activeFilterCount}}</span>
+        </button>
+        <button class="btn btn-default btn-sm tip-export-btn"
+                *ngIf="gridConfig?.export?.showExportButton"
+                type="button"
+                (click)="exportToExcel()"
+                [disabled]="!rowData || rowData.length === 0"
+                title="Export to Excel">
+            <img src="images/icons/black_icons/export.png" alt="excel" class="excel-icon">
+        </button>
+    </div>
+    <!-- Debug: columnDefs length = {{columnDefs?.length}}, rowData length = {{rowData?.length}} -->
+    <ag-grid-angular
+        [class]="'ag-theme-balham ' + (gridContainer || '')"
+        [style.width]="gridConfig?.width || '100%'"
+        [style.height]="(gridConfig?.height || 500) + 'px'"
+
+        theme="legacy"
+        [enableCellSpan]="true"
+
+        [rowData]="rowData"
+        [columnDefs]="columnDefs"
+        [defaultColDef]="defaultColDef"
+
+        [rowSelection]="rowSelection"
+        [rowMultiSelectWithClick]="false"
+        [suppressRowClickSelection]="true"
+
+        [enableRangeSelection]="true"
+        [enableFillHandle]="true"
+        [undoRedoCellEditing]="true"
+        [undoRedoCellEditingLimit]="20"
+
+        [suppressCopyRowsToClipboard]="false"
+        [suppressCopySingleCellRanges]="false"
+        [processDataFromClipboard]="processDataFromClipboard"
+        [processCellFromClipboard]="processCellFromClipboard"
+
+        [animateRows]="true"
+        [enableCellTextSelection]="true"
+        [suppressCellFocus]="false"
+
+        [rowHeight]="gridConfig.rowHeight"
+        [headerHeight]="gridConfig.headerHeight"
+
+        [suppressColumnVirtualisation]="false"
+        [suppressRowVirtualisation]="false"
+
+        [rowDragManaged]="gridConfig.rowDragging?.enabled || false"
+        [rowDragMultiRow]="true"
+        [rowGroupPanelShow]="rowGroupPanelShow"
+        [sideBar]="sideBar"
+        [statusBar]="statusBar"
+
+        [tabToNextCell]="tabToNextCell"
+
+        (gridReady)="onGridReady($event)"
+        (firstDataRendered)="onFirstDataRendered($event)"
+        (rowClicked)="onRowClicked($event)"
+        (cellClicked)="onCellClicked($event)"
+        (selectionChanged)="onSelectionChanged($event)"
+        (cellEditingStarted)="onCellEditingStarted($event)"
+        (cellValueChanged)="onCellValueChanged($event)"
+        (rowDragEnd)="onRowDragEnd($event)"
+        (filterChanged)="onFilterChanged($event)"
+    >
+    </ag-grid-angular>
+</div>

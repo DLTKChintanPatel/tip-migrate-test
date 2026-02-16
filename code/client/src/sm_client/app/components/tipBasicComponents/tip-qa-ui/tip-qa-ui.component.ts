@@ -34,6 +34,7 @@ interface TipQaUiState {
     readOnlyState: any;
     attachmentLen: any;
     elementType: string;  // BUG FIX: Track elementType changes for OnPush change detection
+    isRequired: boolean | string;  // BUG FIX: Track isRequired changes for OnPush change detection
 }
 
 @Component({
@@ -76,7 +77,8 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
         elementValue: null,
         readOnlyState: null,
         attachmentLen: null,
-        elementType: null  // BUG FIX: Track elementType changes
+        elementType: null,  // BUG FIX: Track elementType changes
+        isRequired: null  // BUG FIX: Track isRequired changes
     };
 
     constructor(angularDataService: AngularDataService, tipSharedService: TipSharedService, private cdr: ChangeDetectorRef) {
@@ -214,7 +216,8 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
             elementValue: this.getElementCurrentValue(),
             readOnlyState: this.element?.isReadOnly,
             attachmentLen: this.element?.attachmentBarComponent?.coreComponent?.attachments?.length,
-            elementType: this.element?.elementType  // BUG FIX: Capture elementType for comparison
+            elementType: this.element?.elementType,  // BUG FIX: Capture elementType for comparison
+            isRequired: this.element?.isRequired  // BUG FIX: Capture isRequired for comparison
         };
     }
 
@@ -227,6 +230,7 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
         return currentState.elementValue !== this.previousState.elementValue ||
                currentState.readOnlyState !== this.previousState.readOnlyState ||
                currentState.attachmentLen !== this.previousState.attachmentLen ||
-               currentState.elementType !== this.previousState.elementType;  // BUG FIX: Detect elementType changes
+               currentState.elementType !== this.previousState.elementType ||  // BUG FIX: Detect elementType changes
+               currentState.isRequired !== this.previousState.isRequired;  // BUG FIX: Detect isRequired changes
     }
 }
