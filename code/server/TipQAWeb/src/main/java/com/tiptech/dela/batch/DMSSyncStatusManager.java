@@ -112,6 +112,39 @@ public class DMSSyncStatusManager {
     }
 
     /**
+     * Get last sync status from database
+     * Task 2591407: Used to determine if checkpoint should be reset on fresh start
+     *
+     * @return Last sync status (COMPLETED, IN_PROGRESS, STOPPED, FAILED, etc.) or null if no previous sync
+     */
+    public String getLastSyncStatus() {
+        init();
+
+        try {
+            String sql = """
+                SELECT TOP 1 SYNC_STATUS
+                FROM DMS_SYNC_STATUS
+                WHERE JOB_NAME = ?
+                ORDER BY ID DESC
+            """;
+
+            List<String> statuses = jdbcTemplate.query(sql,
+                (rs, rowNum) -> rs.getString("SYNC_STATUS"),
+                JOB_NAME);
+
+            if (statuses.isEmpty()) {
+                return null;  // No previous sync found
+            }
+
+            return statuses.get(0);
+
+        } catch (Exception e) {
+            logger.error("Error getting last sync status: {}", e.getMessage());
+            return null;
+        }
+    }
+
+    /**
      * Get blocking reason (for error messages)
      */
     public String getBlockingReason() {

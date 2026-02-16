@@ -198,6 +198,33 @@ public class CheckpointManager {
         }
     }
 
+    /**
+     * Reset checkpoint for fresh job start
+     * Task 2591407: Reset checkpoint when starting a fresh job (not a restart)
+     *
+     * Called when:
+     * - Starting a new job (not restart) after previous job completed/failed
+     * - Allows job to start from DMSN 0 instead of continuing from old checkpoint
+     */
+    public void resetCheckpoint() {
+        synchronized (lock) {
+            logger.info("═══════════════════════════════════════════════════");
+            logger.info("  RESETTING CHECKPOINT FOR FRESH JOB START");
+            logger.info("═══════════════════════════════════════════════════");
+            logger.info("Previous checkpoint: DMSN {}, processed {}, status {}",
+                checkpoint != null ? checkpoint.lastProcessedDmsn : 0,
+                checkpoint != null ? checkpoint.processedCount : 0,
+                checkpoint != null ? checkpoint.status : "null");
+
+            checkpoint = new CheckpointData();
+            checkpoint.startTime = new Date();
+            save();
+
+            logger.info("✓ Checkpoint reset to initial state (lastProcessedDmsn: 0)");
+            logger.info("═══════════════════════════════════════════════════");
+        }
+    }
+
     @PreDestroy
     public void cleanup() {
         save();
