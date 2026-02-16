@@ -52,7 +52,7 @@ public class DelaConfiguration {
 
     // RAG Pipeline Configuration
     private Integer ragTopKResults = 5;
-    private Double ragSimilarityThreshold = 0.5;
+    private Double ragSimilarityThreshold = 0.35;  // FEB 2026: Lowered from 0.5 for better recall
     private Boolean ragEnableHybridSearch = true;
 
     // Security Configuration

@@ -11384,6 +11384,10 @@ export class AngularDataService {
         return this.doGet<any>('sm/dela/admin/batch/status');
     }
 
+    stopDelaBatchJob() {
+        return this.doPost<any>('sm/dela/admin/batch/stop', {}, true);
+    }
+
     getSkippedDocuments() {
         return this.doGet<any>('sm/dela/admin/batch/skipped-documents');
     }

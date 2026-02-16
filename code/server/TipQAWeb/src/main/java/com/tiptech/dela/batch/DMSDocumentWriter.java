@@ -86,6 +86,15 @@ public class DMSDocumentWriter implements ItemWriter<ProcessedDocument> {
         logger.info("═══════════════════════════════════════════════════════════════");
         logger.info("WRITER: Writing batch of {} documents to vector DB", items.size());
 
+        // Track documents in this write batch for rollback detection
+        StringBuilder batchDocuments = new StringBuilder();
+        for (ProcessedDocument doc : items) {
+            batchDocuments.append(String.format("DMSN:%d(BU:%s,File:%s) ",
+                doc.getDmsn(), doc.getBusinessUnit(),
+                doc.getSourceDocument() != null ? doc.getSourceDocument().getFilename() : "unknown"));
+        }
+        logger.info("WRITER: Batch contains: {}", batchDocuments);
+
         for (ProcessedDocument doc : items) {
             try {
                 logger.info("  └─ Inserting DMSN:{} ({} chunks, {} embeddings)",

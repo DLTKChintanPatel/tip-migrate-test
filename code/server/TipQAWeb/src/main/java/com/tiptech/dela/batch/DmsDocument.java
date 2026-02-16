@@ -27,6 +27,7 @@ public class DmsDocument {
     private Date dateReleased;
     private String documentStoredAs;
     private long fileSizeBytes;
+    private Date revisionDate;
 
     // Getters and setters
     public long getDmsn() { return dmsn; }
@@ -70,6 +71,8 @@ public class DmsDocument {
 
     public Date getDateReleased() { return dateReleased; }
     public void setDateReleased(Date dateReleased) { this.dateReleased = dateReleased; }
+
+    public void setRevisionDate(Date dateReleased) { this.revisionDate = revisionDate; }
 
     public String getDocumentStoredAs() { return documentStoredAs; }
     public void setDocumentStoredAs(String documentStoredAs) { this.documentStoredAs = documentStoredAs; }

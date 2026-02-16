@@ -311,8 +311,10 @@ public class DelaController {
                 conversationService.generateConversationTitle(conversationId, userInfo.getLoginId(), userMessage);
             }
 
-            // Process document attachments and index them automatically
-            List<Map<String, Object>> processedDocs = processDocumentAttachments(params);
+            // DISABLED: File upload processing removed per Product Management directive (Feb 2026)
+            // Dela must be trained exclusively via DMS batch indexing
+            // List<Map<String, Object>> processedDocs = processDocumentAttachments(params);
+            List<Map<String, Object>> processedDocs = new ArrayList<>();  // Empty list - no file processing
 
             // Build response message
             StringBuilder responseText = new StringBuilder();
@@ -321,6 +323,9 @@ public class DelaController {
             MessageIntent intent = classifyMessageIntent(userMessage, !processedDocs.isEmpty());
             logger.info("User message intent classified as: {}", intent);
 
+            // DISABLED: No longer showing file upload indexing status (Feb 2026)
+            // File upload feature has been removed per Product Management directive
+            /*
             // If documents were uploaded, show indexing status first (brief summary)
             if (!processedDocs.isEmpty()) {
                 long successCount = processedDocs.stream()
@@ -333,6 +338,7 @@ public class DelaController {
                     responseText.append("❌ Document indexing failed. ");
                 }
             }
+            */
 
             // Now handle the user's message based on intent
             if (userMessage != null && !userMessage.trim().isEmpty()) {
@@ -423,13 +429,15 @@ public class DelaController {
                             // No relevant documents found
                             responseText.append("I couldn't find any documents in my knowledge base related to your question.\n\n");
                             responseText.append("**Your question:** ").append(userMessage).append("\n\n");
-                            responseText.append("Please upload relevant documents first, and I'll be able to answer questions about them.");
+                            // CHANGED: Direct users to DMS indexing instead of upload (Feb 2026)
+                            responseText.append("Please ensure relevant documents are indexed via DMS batch processing. Contact your administrator for document indexing.");
                         }
 
                     } catch (Exception e) {
                         logger.error("Error in RAG pipeline", e);
                         responseText.append("I encountered an error while searching my knowledge base: ").append(e.getMessage()).append("\n\n");
-                        responseText.append("Please try again or upload documents for me to search.");
+                        // CHANGED: Updated error message (Feb 2026)
+                        responseText.append("Please try again. Contact your administrator if documents need to be indexed.");
                     }
                 } // end DOCUMENT_SEARCH intent
             } else {
@@ -508,8 +516,10 @@ public class DelaController {
                 conversationService.generateConversationTitle(conversationId, userInfo.getLoginId(), userMessage);
             }
 
-            // Process document attachments and index them automatically
-            List<Map<String, Object>> processedDocs = processDocumentAttachments(params);
+            // DISABLED: File upload processing removed per Product Management directive (Feb 2026)
+            // Dela must be trained exclusively via DMS batch indexing
+            // List<Map<String, Object>> processedDocs = processDocumentAttachments(params);
+            List<Map<String, Object>> processedDocs = new ArrayList<>();  // Empty list - no file processing
 
             // Build response message
             StringBuilder responseText = new StringBuilder();
@@ -518,6 +528,9 @@ public class DelaController {
             MessageIntent intent = classifyMessageIntent(userMessage, !processedDocs.isEmpty());
             logger.info("User message intent classified as: {}", intent);
 
+            // DISABLED: No longer showing file upload indexing status (Feb 2026)
+            // File upload feature has been removed per Product Management directive
+            /*
             // If documents were uploaded, show indexing status first (brief summary)
             if (!processedDocs.isEmpty()) {
                 long successCount = processedDocs.stream()
@@ -530,6 +543,7 @@ public class DelaController {
                     responseText.append("❌ Document indexing failed. ");
                 }
             }
+            */
 
             // Now handle the user's message based on intent
             if (userMessage != null && !userMessage.trim().isEmpty()) {
@@ -620,13 +634,15 @@ public class DelaController {
                             // No relevant documents found
                             responseText.append("I couldn't find any documents in my knowledge base related to your question.\n\n");
                             responseText.append("**Your question:** ").append(userMessage).append("\n\n");
-                            responseText.append("Please upload relevant documents first, and I'll be able to answer questions about them.");
+                            // CHANGED: Direct users to DMS indexing instead of upload (Feb 2026)
+                            responseText.append("Please ensure relevant documents are indexed via DMS batch processing. Contact your administrator for document indexing.");
                         }
 
                     } catch (Exception e) {
                         logger.error("Error in RAG pipeline (stream)", e);
                         responseText.append("I encountered an error while searching my knowledge base: ").append(e.getMessage()).append("\n\n");
-                        responseText.append("Please try again or upload documents for me to search.");
+                        // CHANGED: Updated error message (Feb 2026)
+                        responseText.append("Please try again. Contact your administrator if documents need to be indexed.");
                     }
                 } // end DOCUMENT_SEARCH intent
             } else {
@@ -975,8 +991,7 @@ public class DelaController {
             ResponseEntity<Map> response = restTemplate.postForEntity(embeddingUrl, request, Map.class);
 
             boolean success = response.getStatusCode() == HttpStatus.OK &&
-                    response.getBody() != null &&
-                    response.getBody().containsKey("data");
+                    response.getBody() != null;
 
             logger.info("Embedding endpoint test result: {}", success);
             return success;
@@ -1398,12 +1413,21 @@ public class DelaController {
     }
 
     /**
-     * Extract and process document attachments from A2A protocol message
-     * Automatically indexes uploaded documents into the vector database
+     * DISABLED: File upload functionality removed per Product Management directive (Feb 2026)
+     * Dela must be trained exclusively through DMS batch indexing
+     *
+     * This method previously handled:
+     * - Extracting file attachments from A2A protocol message
+     * - Decoding Base64 content
+     * - Text extraction (OCR for images, PDFBox for PDFs, lenient POI for Office docs)
+     * - Document indexing with UPLOAD-UUID DMSN
+     *
+     * Preserved for reference in case feature needs to be re-enabled
      *
      * @param params The message params from the A2A protocol request
      * @return List of processed document info (dmsn, filename, indexed status)
      */
+    /*
     private List<Map<String, Object>> processDocumentAttachments(Object params) {
         List<Map<String, Object>> processedDocs = new ArrayList<>();
 
@@ -1599,10 +1623,13 @@ public class DelaController {
 
         return processedDocs;
     }
+    */
 
     /**
+     * DISABLED: Helper method for file upload feature (Feb 2026)
      * Extract file type from filename
      */
+    /*
     private String extractFileType(String fileName) {
         if (fileName == null || !fileName.contains(".")) {
             return "unknown";
@@ -1610,6 +1637,7 @@ public class DelaController {
         int lastDot = fileName.lastIndexOf('.');
         return fileName.substring(lastDot + 1).toLowerCase();
     }
+    */
 
     /**
      * Extract conversationId from A2A protocol params

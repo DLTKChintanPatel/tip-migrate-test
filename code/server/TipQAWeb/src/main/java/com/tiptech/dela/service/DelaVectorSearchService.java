@@ -38,7 +38,7 @@ public class DelaVectorSearchService {
 
     // Configuration (Phase 1: Improved for better recall with questions)
     private int topK = 10;  // Increased from 5 for better coverage
-    private double similarityThreshold = 0.5;  // Lowered from 0.7 for question-statement matching
+    private double similarityThreshold = 0.35;  // Lowered from 0.5 for better recall (can be tuned based on data)
 
     // Setters for Spring injection
 
@@ -128,7 +128,28 @@ public class DelaVectorSearchService {
             );
             long searchTime = System.currentTimeMillis() - startTime;
 
-            logger.info("Vector search completed in {}ms, found {} results", searchTime, rawResults.size());
+            logger.info("Vector search completed in {}ms, found {} results (threshold={})",
+                searchTime, rawResults.size(), similarityThreshold);
+
+            // DEBUG: Log top 3 results with similarity scores for troubleshooting
+            if (!rawResults.isEmpty()) {
+                logger.debug("Top {} results (showing similarity scores):", Math.min(3, rawResults.size()));
+                for (int i = 0; i < Math.min(3, rawResults.size()); i++) {
+                    Map<String, Object> raw = rawResults.get(i);
+                    String chunkText = (String) raw.get("chunkText");
+                    String preview = chunkText != null && chunkText.length() > 100
+                        ? chunkText.substring(0, 100) + "..."
+                        : chunkText;
+                    logger.debug("  [{}] Score: {:.4f} | Doc: {} | Chunk: {}",
+                        i + 1,
+                        raw.get("similarityScore"),
+                        raw.get("documentTitle"),
+                        preview);
+                }
+            } else {
+                logger.warn("No results found for query '{}' with threshold {} - consider lowering threshold or checking data",
+                    query, similarityThreshold);
+            }
 
             // Step 3: Convert to SearchResult DTOs
             List<SearchResult> searchResults = new ArrayList<>();

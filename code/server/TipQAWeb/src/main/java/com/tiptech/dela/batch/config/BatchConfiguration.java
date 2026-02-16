@@ -82,8 +82,8 @@ public class BatchConfiguration {
         jobLauncher.setJobRepository(jobRepository);
 
         // Asynchronous execution - job runs in background
-        // taskExecutor can be configured here if needed
-        // jobLauncher.setTaskExecutor(new SimpleAsyncTaskExecutor());
+        // Using SimpleAsyncTaskExecutor to launch jobs in separate threads
+        jobLauncher.setTaskExecutor(new org.springframework.core.task.SimpleAsyncTaskExecutor());
 
         jobLauncher.afterPropertiesSet();
 

@@ -122,13 +122,29 @@ public class DMSDocumentProcessor implements ItemProcessor<DmsDocument, Processe
             errorLogger.log(doc.getDmsn(), doc.getBusinessUnit(), "TIMEOUT", errorMsg);
             throw new ProcessingTimeoutException(errorMsg);
         } catch (ExecutionException e) {
+            // CRITICAL FIX: Log error BEFORE re-throwing to ensure it's captured
+            // ExecutionException wraps the actual exception from the executor thread
             Throwable cause = e.getCause();
-            logger.error("  └─ ✗ FAILED: {}", cause.getMessage(), cause);  // Added 'cause' for full stack trace
+            String errorMsg = cause.getMessage() != null ? cause.getMessage() : cause.getClass().getSimpleName();
+
+            // Log with full stack trace for debugging
+            logger.error("  └─ ✗ EXECUTION FAILED: DMSN:{}, BU:{}, File:{}, Error:{}",
+                doc.getDmsn(), doc.getBusinessUnit(), doc.getFilename(), errorMsg);
+            logger.error("  └─ ✗ Stack trace:", cause);
+
+            // Ensure error is logged before skip listener (multi-threading safety)
+            errorLogger.log(doc.getDmsn(), doc.getBusinessUnit(), "EXECUTION_FAILED", errorMsg);
+
+            // Re-throw to trigger Spring Batch skip mechanism
             throw (Exception) cause;
         } catch (InterruptedException e) {
             future.cancel(true);
+            String errorMsg = "Processing interrupted: " + e.getMessage();
+            logger.error("  └─ ✗ INTERRUPTED: DMSN:{}, BU:{}, File:{}",
+                doc.getDmsn(), doc.getBusinessUnit(), doc.getFilename());
+            errorLogger.log(doc.getDmsn(), doc.getBusinessUnit(), "INTERRUPTED", errorMsg);
             Thread.currentThread().interrupt();
-            throw new Exception("Processing interrupted", e);
+            throw new Exception(errorMsg, e);
         }
     }
 
@@ -138,11 +154,21 @@ public class DMSDocumentProcessor implements ItemProcessor<DmsDocument, Processe
     private ProcessedDocument processDocumentWithTimeout(DmsDocument doc) throws Exception {
         try {
             // 1. Retrieve document content from DMS
+            logger.info("  └─ Calling attachmentsService.getDMDocumentFile() for DMSN:{}, File:{}",
+                doc.getDmsn(), doc.getFilename());
+
             byte[] content = retrieveDocumentContent(doc);
+
+            logger.info("  └─ attachmentsService returned: content {} null, length: {}",
+                content == null ? "IS" : "is NOT",
+                content != null ? content.length : 0);
+
             if (content == null || content.length == 0) {
-                errorLogger.log(doc.getDmsn(), doc.getBusinessUnit(), "EMPTY_CONTENT",
-                    "No content retrieved from AttachmentsService");
-                throw new DocumentProcessingException("No content retrieved from AttachmentsService");
+                String errorMsg = "No content retrieved from " + doc.getFilename();
+                logger.error("  └─ ✗ EMPTY CONTENT: DMSN:{}, BU:{}, File:{}",
+                    doc.getDmsn(), doc.getBusinessUnit(), doc.getFilename());
+                errorLogger.log(doc.getDmsn(), doc.getBusinessUnit(), "EMPTY_CONTENT", errorMsg);
+                throw new DocumentProcessingException(errorMsg);
             }
 
             logger.info("  └─ Retrieved {} bytes", content.length);
@@ -249,9 +275,19 @@ public class DMSDocumentProcessor implements ItemProcessor<DmsDocument, Processe
 
     /**
      * Retrieve document content from DMS via AttachmentsService
+     *
+     * CRITICAL: This method wraps the attachmentsService call with comprehensive
+     * exception handling to prevent silent failures in multi-threaded execution.
      */
     private byte[] retrieveDocumentContent(DmsDocument doc) throws Exception {
         try {
+            logger.debug("  └─ Calling attachmentsService.getDMDocumentFile():");
+            logger.debug("      DMSN: {}", doc.getDmsn());
+            logger.debug("      DocRev: {}", doc.getDocRev());
+            logger.debug("      Filename: {}", doc.getFilename());
+            logger.debug("      BusinessUnit: {}", doc.getBusinessUnit());
+            logger.debug("      DocumentStoredAs: {}", doc.getDocumentStoredAs());
+
             AttachmentResponseDTO attachment = attachmentsService.getDMDocumentFile(
                 doc.getDmsn(),
                 doc.getDocRev(),
@@ -261,10 +297,32 @@ public class DMSDocumentProcessor implements ItemProcessor<DmsDocument, Processe
                 doc.getDocumentStoredAs()
             );
 
-            return attachment != null ? attachment.getAttachment() : null;
+            if (attachment == null) {
+                logger.warn("  └─ attachmentsService returned NULL for DMSN:{}, File:{}",
+                    doc.getDmsn(), doc.getFilename());
+                return null;
+            }
+
+            byte[] content = attachment.getAttachment();
+            if (content == null) {
+                logger.warn("  └─ attachment.getAttachment() returned NULL for DMSN:{}, File:{}",
+                    doc.getDmsn(), doc.getFilename());
+            }
+
+            return content;
 
         } catch (Exception e) {
-            logger.error("Failed to retrieve document content: {}", e.getMessage());
+            // CRITICAL: Log full exception details before re-throwing
+            logger.error("  └─ ✗ RETRIEVAL EXCEPTION: DMSN:{}, BU:{}, File:{}",
+                doc.getDmsn(), doc.getBusinessUnit(), doc.getFilename());
+            logger.error("  └─ ✗ Exception type: {}", e.getClass().getName());
+            logger.error("  └─ ✗ Exception message: {}", e.getMessage());
+            logger.error("  └─ ✗ Full stack trace:", e);
+
+            // Log to error file for tracking
+            errorLogger.log(doc.getDmsn(), doc.getBusinessUnit(),
+                "RETRIEVAL_FAILED", e.getClass().getSimpleName() + ": " + e.getMessage());
+
             throw e;
         }
     }

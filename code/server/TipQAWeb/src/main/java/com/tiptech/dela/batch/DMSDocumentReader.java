@@ -1,6 +1,8 @@
 package com.tiptech.dela.batch;
 
 import com.tiptech.dela.batch.DmsDocument;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.batch.item.database.AbstractPagingItemReader;
@@ -10,12 +12,17 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.batch.core.configuration.annotation.StepScope;
+import org.springframework.batch.core.StepExecution;
+import org.springframework.batch.core.annotation.BeforeStep;
 import org.springframework.stereotype.Component;
 
 import javax.sql.DataSource;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
 
@@ -54,7 +61,14 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
     @Autowired
     private CheckpointManager checkpointManager;
 
+    @Autowired
+    private GSetupDAO gSetupDAO;
+
     private JdbcTemplate jdbcTemplate;
+
+    // Indexing configuration from G_SETUP
+    private String indexingOption;  // "fromDate", "newOnly", or null (default: all documents)
+    private Date indexStartDate;    // For "fromDate" option
 
     @Value("${dms.sync.page.size:10}")
     private int pageSize;
@@ -96,6 +110,9 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
 
         long resumeDmsn = checkpointManager.getLastProcessedDmsn();
 
+        // Load indexing configuration from G_SETUP
+        loadIndexingConfiguration();
+
         // Task 2568750: Detect retry mode and parse DMSN:BU pair list
         if ("RETRY".equalsIgnoreCase(jobMode) && retryDmsnList != null && !retryDmsnList.isEmpty()) {
             retryMode = true;
@@ -135,7 +152,106 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
         logger.info("  Max file size: {} MB", maxFileSizeBytes / 1048576);
         logger.info("  Resume from DMSN: {}", resumeDmsn);
         logger.info("  Retry mode: {}", retryMode);
+        logger.info("  Indexing option: {}", indexingOption != null ? indexingOption : "All Documents (Option 1)");
+        if ("fromDate".equalsIgnoreCase(indexingOption) && indexStartDate != null) {
+            logger.info("  Index from date: {}", new SimpleDateFormat("MM/dd/yyyy").format(indexStartDate));
+        }
         logger.info("DEBUG: Initial page index: {}", getPage());
+    }
+
+    /**
+     * Load indexing configuration from G_SETUP table
+     * Supports three indexing options:
+     * - Option 1 (default/121): Index all historical & future documents
+     * - Option 2 ("fromDate"): Index from specific date
+     * - Option 3 ("newOnly"): Index only new/updated documents
+     */
+    private void loadIndexingConfiguration() {
+        try {
+            logger.info("Loading indexing configuration from G_SETUP...");
+
+            // Query G_SETUP for configuration (MENU_HEADING = 'WEB')
+            GSetup gSetup = gSetupDAO.getGSetup("WEB");
+
+            if (gSetup == null) {
+                logger.warn("G_SETUP record not found - defaulting to Option 1 (Index All Documents)");
+                this.indexingOption = null;
+                this.indexStartDate = null;
+                return;
+            }
+
+            // Get INDEXING_OPTION column value
+            String indexingOptionValue = gSetup.getIndexingOption();
+            String indexStartDateStr = gSetup.getIndexStartDate();
+
+            logger.info("G_SETUP Configuration:");
+            logger.info("  GSETUP_SN: {}", gSetup.getGsetupSn());
+            logger.info("  INDEXING_OPTION: {}", indexingOptionValue);
+            logger.info("  INDEX_START_DATE: {}", indexStartDateStr);
+
+            // CRITICAL FIX: Check INDEXING_OPTION column FIRST (not INDEX_START_DATE)
+            // Priority: INDEXING_OPTION determines behavior, INDEX_START_DATE is only used for "fromDate" option
+
+            if ("all".equals(indexingOptionValue) || indexingOptionValue == null) {
+                // Option 1: Index All Historical & Future Documents (no date filtering)
+                logger.info("Indexing Option 1: Index All Historical & Future Documents");
+                this.indexingOption = null;  // null = no filtering, index ALL REL documents
+                this.indexStartDate = null;
+
+            } else if ("fromDate".equals(indexingOptionValue)) {
+                // Option 2: Index From Date (filter by DATE_RELEASED >= INDEX_START_DATE)
+                logger.info("Indexing Option 2: Index From Date");
+                this.indexingOption = "fromDate";
+
+                // Parse INDEX_START_DATE (required for this option)
+                if (indexStartDateStr != null && !indexStartDateStr.trim().isEmpty()) {
+                    try {
+                        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+                        sdf.setLenient(false);
+                        this.indexStartDate = sdf.parse(indexStartDateStr);
+                        logger.info("  Parsed start date: {}", this.indexStartDate);
+                    } catch (ParseException e) {
+                        logger.error("Failed to parse INDEX_START_DATE '{}': {}", indexStartDateStr, e.getMessage());
+                        logger.warn("Falling back to Option 1 (Index All Documents)");
+                        this.indexingOption = null;
+                        this.indexStartDate = null;
+                    }
+                } else {
+                    logger.warn("INDEX_START_DATE not provided for 'fromDate' option - falling back to Index All");
+                    this.indexingOption = null;
+                    this.indexStartDate = null;
+                }
+
+            } else if ("newOnly".equals(indexingOptionValue)) {
+                // Option 3: Index Only New Documents (recent documents only)
+                logger.info("Indexing Option 3: Index Only New Documents");
+                this.indexingOption = "newOnly";
+                try {
+                    SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
+                    sdf.setLenient(false);
+                    this.indexStartDate = sdf.parse(indexStartDateStr);
+                    logger.info("  Parsed start date: {}", this.indexStartDate);
+                } catch (ParseException e) {
+                    logger.error("Failed to parse INDEX_START_DATE '{}': {}", indexStartDateStr, e.getMessage());
+                    logger.warn("Falling back to Option 1 (Index All Documents)");
+                    this.indexingOption = null;
+                    this.indexStartDate = null;
+                }
+                // For newOnly, we'll use the last batch run timestamp from checkpoint
+
+            } else {
+                // Unknown INDEXING_OPTION value - default to Index All for safety
+                logger.warn("Unknown INDEXING_OPTION value: '{}' - defaulting to Index All Documents", indexingOptionValue);
+                this.indexingOption = null;
+                this.indexStartDate = null;
+            }
+
+        } catch (Exception e) {
+            logger.error("Error loading indexing configuration from G_SETUP: {}", e.getMessage(), e);
+            logger.warn("Falling back to Option 1 (Index All Documents)");
+            this.indexingOption = null;
+            this.indexStartDate = null;
+        }
     }
 
     @Override
@@ -157,6 +273,7 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
         }
 
         List<DmsDocument> documents;
+        loadIndexingConfiguration();
 
         if (retryMode && retryDmsnBuPairs != null && !retryDmsnBuPairs.isEmpty()) {
             // RETRY MODE: Fetch only specific (DMSN, BUSINESS_UNIT) pairs from retry list
@@ -175,6 +292,7 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
     /**
      * Normal mode: Read all released documents with pagination
      * Task 2536144: Original batch job behavior
+     * Extended: Support for Index From Date (Option 2) and Index Only New Documents (Option 3)
      */
     private List<DmsDocument> readNormalDocuments() {
         long lastProcessedDmsn = checkpointManager.getLastProcessedDmsn();
@@ -183,8 +301,37 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
         logger.info("READER (NORMAL): Fetching page {} (offset {}, checkpoint at DMSN {})",
             getPage(), pageOffset, lastProcessedDmsn);
 
-        String sql = """
-            SELECT
+        // Build WHERE clause based on indexing option
+        StringBuilder whereClause = new StringBuilder();
+        whereClause.append("WHERE d.DM_STATUS IN ('REL') AND d.FILENAME IS NOT NULL");
+
+        List<Object> queryParams = new ArrayList<>();
+
+        // Option 2: Index From Date - Filter by DATE_RELEASED >= INDEX_START_DATE
+        if ("fromDate".equalsIgnoreCase(indexingOption) && indexStartDate != null) {
+            whereClause.append(" AND d.DATE_RELEASED >= ?");
+            queryParams.add(new java.sql.Timestamp(indexStartDate.getTime()));
+            logger.info("Applying 'Index From Date' filter: DATE_RELEASED >= {}",
+                new SimpleDateFormat("dd/MM/yyyy").format(indexStartDate));
+        }
+        // Option 3: Index Only New Documents - Filter by DATE_RELEASED >= INDEX_START_DATE
+        // INDEX_START_DATE is auto-set to current date when this option is selected
+        else if ("newOnly".equalsIgnoreCase(indexingOption) && indexStartDate != null) {
+            whereClause.append(" AND d.DATE_RELEASED >= ?");
+            queryParams.add(new java.sql.Timestamp(indexStartDate.getTime()));
+            logger.info("Applying 'Index Only New Documents' filter: DATE_RELEASED >= {}",
+                new SimpleDateFormat("dd/MM/yyyy").format(indexStartDate));
+            logger.info("INDEX_START_DATE was auto-set to current date when 'newOnly' option was selected");
+        }
+        // Option 1 (default): No additional filtering - index all documents
+
+        // ═══════════════════════════════════════════════════════════════
+        // ⚠️ TESTING MODE: Limited to TOP 10 records for faster testing
+        // REVERSION: To process all ~125 records, restore from DMSDocumentReader.java.bak
+        //            Or remove "TOP 10", uncomment OFFSET/FETCH NEXT lines below
+        // ═══════════════════════════════════════════════════════════════
+        String sql = String.format("""
+            SELECT TOP 10
                 d.DMSN, d.BUSINESS_UNIT, d.DOC_REV, d.FILENAME,
                 d.DOC_PATH, d.DOC_TITLE, d.DM_STATUS, d.DEPT_NUMBER,
                 d.DM_CATEGORY, d.DM_TYPE_CODE, d.DOC_AUTHOR, d.OWNER,
@@ -194,28 +341,42 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
             LEFT JOIN DM_RELEASED r ON d.DMSN = r.DMSN
                 AND d.BUSINESS_UNIT = r.BUSINESS_UNIT
                 AND d.DMRSN = r.DMRSN
-            WHERE d.DM_STATUS IN ('REL')
-                AND d.FILENAME IS NOT NULL
+            %s
             ORDER BY d.DMSN ASC
-            OFFSET ? ROWS
-            FETCH NEXT ? ROWS ONLY
-        """;
+        """, whereClause.toString());
+        // PAGINATION DISABLED FOR TESTING (uncomment for production):
+        // OFFSET ? ROWS
+        // FETCH NEXT ? ROWS ONLY
+        // ═══════════════════════════════════════════════════════════════
 
-        logger.info("DEBUG: Executing NORMAL mode SQL query");
-        logger.info("  - offset: {}", pageOffset);
-        logger.info("  - pageSize: {}", getPageSize());
+        logger.info("DEBUG: Executing TESTING mode SQL query (TOP 10 records only)");
+        logger.info("  - Testing limit: 10 records");
+        logger.info("  - Original count: ~125 REL records");
+        logger.info("  - WHERE clause: {}", whereClause);
+        logger.info("  - Parameters: {}", queryParams);
 
         long queryStartTime = System.currentTimeMillis();
         List<DmsDocument> documents = jdbcTemplate.query(
             sql,
             new DmsDocumentRowMapper(),
-            pageOffset,
-            getPageSize()
+            queryParams.toArray()
         );
 
         long queryDurationMs = System.currentTimeMillis() - queryStartTime;
         logger.info("DEBUG: Query completed in {} ms, returned {} documents",
             queryDurationMs, documents.size());
+
+        // CRITICAL: Log all retrieved documents for dropout tracking
+        if (!documents.isEmpty()) {
+            logger.info("═══════════════════════════════════════════════════════════════");
+            logger.info("READER: Retrieved {} documents in this page:", documents.size());
+            for (int i = 0; i < documents.size(); i++) {
+                DmsDocument d = documents.get(i);
+                logger.info("  [{}] DMSN:{}, BU:{}, File:{}",
+                    i + 1, d.getDmsn(), d.getBusinessUnit(), d.getFilename());
+            }
+            logger.info("═══════════════════════════════════════════════════════════════");
+        }
 
         return documents;
     }
@@ -330,6 +491,7 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
             doc.setOwner(rs.getString("OWNER"));
             doc.setDateModified(rs.getTimestamp("DATE_MODIFIED"));
             doc.setDateReleased(rs.getTimestamp("DATE_RELEASED"));
+            //doc.setRevisionDate(rs.getTimestamp("REVISION_DATE"));
             doc.setDocumentStoredAs(rs.getString("DOCUMENT_STORED_AS"));
             doc.setFileSizeBytes(0L); // File size not available in DM_RELEASED table
             return doc;
