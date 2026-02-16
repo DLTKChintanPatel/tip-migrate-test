@@ -1,5 +1,6 @@
 <!-- --ignore-html-conversion -->
-<div class="page-bar" *ngIf="!domain.fromWorkInstruction">
+@if (!domain.fromWorkInstruction()) {
+<div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
             <a [routerLink]="['/app/dashboard']">{{lang().HOME}}</a>
@@ -10,52 +11,61 @@
         </li>
     </ul>
 </div>
+}
 <tip-code-maintenance titleLabel="SPECIFIC_CRITERIA" [lang]="lang()" [domain]="domain">
     <div headerFields>
         <div class="row margin-btn-rows">
             <div class="pull-right">
-                <div class="col-md-2 col-sm-2" *ngIf="!domain.fromWorkInstruction">
-                    <div style="text-align: center; color: red;" *ngIf="displayToleranceWarning">
+                @if (!domain.fromWorkInstruction()) {
+                <div class="col-md-2 col-sm-2">
+                    @if (displayToleranceWarning()) {
+                    <div style="text-align: center; color: red;">
                         <h4>{{lang().CUSTOM_DATA_NOT_DEFINED}}</h4>
                     </div>
+                    }
                 </div>
+                }
                 <div class="col-md-8 col-sm-8">
-                    <button id='specificCriteriaButton1' class="btn btn-md btn-default" [disabled]="getWorkInstructionLockedByOther() || domain.viewOnly || !domain.currentGridResults || !(domain.currentGridResults.length > 0) || domain.disableCopyHeader" (click)="copyHeader()">{{lang().COPY_HEADER}}</button>
-                    <button id='specificCriteriaButton2' class="btn btn-md btn-default" [disabled]="getWorkInstructionLockedByOther() || domain.viewOnly" (click)="openCopyWizard()">{{lang().COPY_WIZARD}}</button>
-                    <button id='specificCriteriaButton3' class="btn btn-md btn-default" *ngIf="domain.ipSetup?.enableIpCriteriaImport === 'T' && domain.ipPwadmin?.allowIpCriteriaImport === 'T'"
-                        [disabled]="getWorkInstructionLockedByOther() || domain.viewOnly" (click)="importIpCriteria()">{{lang().IMPORT_CRITERIA}}</button>
+                    <button id='specificCriteriaButton1' class="btn btn-md btn-default" [disabled]="getWorkInstructionLockedByOther() || domain.viewOnly() || !domain.currentGridResults() || !(domain.currentGridResults().length > 0) || domain.disableCopyHeader()" (click)="copyHeader()">{{lang().COPY_HEADER}}</button>
+                    <button id='specificCriteriaButton2' class="btn btn-md btn-default" [disabled]="getWorkInstructionLockedByOther() || domain.viewOnly()" (click)="openCopyWizard()">{{lang().COPY_WIZARD}}</button>
+                    @if (domain.ipSetup()?.enableIpCriteriaImport === 'T' && domain.ipPwadmin()?.allowIpCriteriaImport === 'T') {
+                    <button id='specificCriteriaButton3' class="btn btn-md btn-default"
+                        [disabled]="getWorkInstructionLockedByOther() || domain.viewOnly()" (click)="importIpCriteria()">{{lang().IMPORT_CRITERIA}}</button>
+                    }
                 </div>
             </div>
         </div>
         <div class="row margin-btn-rows">
             <div class="col-md-3 col-sm-3 has-feedback">
                 <label>{{ lang().OPERATION_CODE}}</label>
-                <input type="text" id="operationCode" [(ngModel)]="domain.record.operationCode" class="form-control"
+                <input type="text" id="operationCode" [ngModel]="domain.record().operationCode" (ngModelChange)="updateRecordProperty('operationCode', $event)" class="form-control"
                 [disabled]="!domain.isNewRecord()" capitalize="true" name="operationCode" autocomplete="off"
                 maxlength="15" (focus)="helpModalListener(lang().OPERATION_CODE, 'Operation_Code', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:0')" >
-                <span (click)="(domain.isNewRecord() && !domain.viewOnly) && openOperationFindForm('main')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <span (click)="(domain.isNewRecord() && !domain.viewOnly()) && openOperationFindForm('main')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="col-md-3 col-sm-3">
                 <label>{{ lang().STEP_ORDER}}</label>
-                <input id='specificCriteria1' type="number" validate-number max="9999999999" min="0" [(ngModel)]="domain.record.stepOrder" class="form-control"
+                <input id='specificCriteria1' type="number" validate-number max="9999999999" min="0" [ngModel]="domain.record().stepOrder" (ngModelChange)="updateRecordProperty('stepOrder', $event)" class="form-control"
                 [disabled]="!domain.isNewRecord()"
                 (focus)="helpModalListener(lang().STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:1')" >
             </div>
             <div class="col-md-3 col-sm-3">
                 <label>{{ lang().SUB_STEP_ORDER}}</label>
-                <input id='specificCriteria2' type="number" validate-number max="9999999999" min="0" [(ngModel)]="domain.record.stepOrderSub" class="form-control"
+                <input id='specificCriteria2' type="number" validate-number max="9999999999" min="0" [ngModel]="domain.record().stepOrderSub" (ngModelChange)="updateRecordProperty('stepOrderSub', $event)" class="form-control"
                 [disabled]="!domain.isNewRecord()"
                 (focus)="helpModalListener(lang().SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:2')">
             </div>
             <div class="col-md-3 col-sm-3 has-feedback">
                 <label>{{ lang().CUSTOMER}}</label>
-                <input id='specificCriteria3' type="text" list="customerNumberMRUList" [(ngModel)]="domain.record.customerNumber" class="form-control"
+                <input id='specificCriteria3' type="text" list="customerNumberMRUList" [ngModel]="domain.record().customerNumber" (ngModelChange)="updateRecordProperty('customerNumber', $event)" class="form-control"
                 maxlength="30" [disabled]="!domain.isNewRecord() || userData.restrictCustomer" capitalize="true" name="none" autocomplete="off"
                 (focus)="helpModalListener(lang().CUSTOMER, 'Customer', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:3')" >
                 <datalist id="customerNumberMRUList">
-                    <option *ngFor="let mruData of domain.customerNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
+                    @for (mruData of domain.customerNumberMRUValues(); track mruData) {
+                    <option value="{{mruData}}">{{mruData}}</option>
+                    }
                 </datalist>
-                <span (click)="(domain.isNewRecord() && !domain.viewOnly) && openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                <span (click)="(domain.isNewRecord() && !domain.viewOnly()) && openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
             </div>
@@ -63,34 +73,36 @@
         <div class="row margin-btn-rows">
             <div class="col-md-3 col-sm-3 has-feedback">
                 <label>{{ lang().PART_NUMBER}}</label>
-                <input id="partNumber" list="partNumberMRUList" type="text" [(ngModel)]="domain.record.partNumber" class="form-control" (blur)="populatePartRevForPartNumber(false)"
+                <input id="partNumber" list="partNumberMRUList" type="text" [ngModel]="domain.record().partNumber" (ngModelChange)="updateRecordProperty('partNumber', $event)" class="form-control" (blur)="populatePartRevForPartNumber(false)"
                 maxlength="50" [disabled]="!domain.isNewRecord()" capitalize="true" name="partNumber" autocomplete="off"
                 (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:4')" >
                 <datalist id="partNumberMRUList">
-                    <option *ngFor="let mruData of domain.partNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
+                    @for (mruData of domain.partNumberMRUValues(); track mruData) {
+                    <option value="{{mruData}}">{{mruData}}</option>
+                    }
                 </datalist>
-                <span (click)="(domain.isNewRecord() && !domain.viewOnly) && openPartNumberFindForm('main')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                <span (click)="(domain.isNewRecord() && !domain.viewOnly()) && openPartNumberFindForm('main')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
             </div>
             <div class="col-md-3 col-sm-3">
                 <label>{{lang().PART_REVISION}}</label>
-                <input id='specificCriteria4' type="text" [(ngModel)]="domain.record.partRevision" maxlength = "20" class="form-control"
-                [disabled]="!domain.isNewRecord() || domain.ipSetup?.ignorePartRev == 'T'" capitalize="true" name="none" autocomplete="off"
+                <input id='specificCriteria4' type="text" [ngModel]="domain.record().partRevision" (ngModelChange)="updateRecordProperty('partRevision', $event)" maxlength = "20" class="form-control"
+                [disabled]="!domain.isNewRecord() || domain.ipSetup()?.ignorePartRev == 'T'" capitalize="true" name="none" autocomplete="off"
                 (focus)="helpModalListener(lang().PART_REVISION, 'Part_Revision', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:5')" >
             </div>
             <div class="col-md-3 col-sm-3 has-feedback">
                 <label>{{ lang().PROCESS_CODE}}</label>
-                <input id="processCode" type="text" [(ngModel)]="domain.record.processCode" class="form-control"
+                <input id="processCode" type="text" [ngModel]="domain.record().processCode" (ngModelChange)="updateRecordProperty('processCode', $event)" class="form-control"
                 maxlength="20" [disabled]="!domain.isNewRecord()" capitalize="true" name="processCode" autocomplete="off"
                 (focus)="helpModalListener(lang().PROCESS_CODE, 'Process_Code', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:6')">
-                <span (click)="(domain.isNewRecord() && !domain.viewOnly) && openProcessFindForm('main')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                <span (click)="(domain.isNewRecord() && !domain.viewOnly()) && openProcessFindForm('main')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
             </div>
             <div class="col-md-3 col-sm-3">
                 <label>{{ lang().CRITERIA_STATUS}}</label>
-                <input id='specificCriteria5' type="text" [ngModel]="domain.record.critStatus" class="form-control" readOnly name="none" autocomplete="off"
+                <input id='specificCriteria5' type="text" [ngModel]="domain.record().critStatus" class="form-control" readOnly name="none" autocomplete="off"
                 (focus)="helpModalListener(lang().CRITERIA_STATUS, 'Criteria_Status', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:7')" >
             </div>
         </div>
@@ -110,10 +122,18 @@
 
 </tip-code-maintenance>
 
-<tip-operation-find-form [lang]="lang()" *ngIf="operationFindForm.componentLoaded" (onOkClicked)="operationFindFormGridClickOK($event)"></tip-operation-find-form>
-<tip-process-find-form [lang]="lang()" *ngIf="processFindForm.componentLoaded" (onOkClicked)="processFindFormGridClickOK($event)"></tip-process-find-form>
-<tip-customer-find-form [lang]="lang()" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
-<tip-part-number-find-form [lang]="lang()" [modalClass]="'modal2'" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+@if (operationFindForm.componentLoaded) {
+<tip-operation-find-form [lang]="lang()" (onOkClicked)="operationFindFormGridClickOK($event)"></tip-operation-find-form>
+}
+@if (processFindForm.componentLoaded) {
+<tip-process-find-form [lang]="lang()" (onOkClicked)="processFindFormGridClickOK($event)"></tip-process-find-form>
+}
+@if (customerFindForm.componentLoaded) {
+<tip-customer-find-form [lang]="lang()" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+}
+@if (partNumberFindForm.componentLoaded) {
+<tip-part-number-find-form [lang]="lang()" [modalClass]="'modal2'" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+}
 
 
 <!-- Copy Wizard Modal -->
@@ -161,7 +181,7 @@
                         </div>
                         <div class="col-sm-6">
                             <div class="input-group add-on" style="width: 100%;">
-                                <input id='specificCriteria6' type="text" class="form-control input-sm" [(ngModel)]="domain.copyWizQuery.operationCode" capitalize="true"  name="none" autocomplete="off"
+                                <input id='specificCriteria6' type="text" class="form-control input-sm" [ngModel]="domain.copyWizQuery().operationCode" (ngModelChange)="updateCopyWizQueryProperty('operationCode', $event)" capitalize="true"  name="none" autocomplete="off"
                                 (focus)="helpModalListener(lang().OPERATION_CODE, 'Operation_Code', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:8')" />
                                 <span (click)="openOperationFindForm('copyCriteria')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -174,14 +194,14 @@
                             <label>{{lang().STEP_ORDER}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input id='specificCriteria7' type="text" validate-number class="form-control input-sm " [(ngModel)]="domain.copyWizQuery.stepOrder"
+                            <input id='specificCriteria7' type="text" validate-number class="form-control input-sm " [ngModel]="domain.copyWizQuery().stepOrder" (ngModelChange)="updateCopyWizQueryProperty('stepOrder', $event)"
                             (focus)="helpModalListener(lang().STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:9')"/>
                         </div>
                         <div class="col-sm-2">
                             <label>{{lang().SUB_STEP_ORDER}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input id='specificCriteria8' type="text" validate-number class="form-control input-sm " [(ngModel)]="domain.copyWizQuery.stepOrderSub"
+                            <input id='specificCriteria8' type="text" validate-number class="form-control input-sm " [ngModel]="domain.copyWizQuery().stepOrderSub" (ngModelChange)="updateCopyWizQueryProperty('stepOrderSub', $event)"
                             (focus)="helpModalListener(lang().SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:10')" />
                         </div>
                     </div>
@@ -191,10 +211,12 @@
                         </div>
                         <div class="col-sm-6 has-feedback">
                             <div class="input-group add-on" style="width: 100%;">
-                                <input type="text" id="partNumberInputCC" list="partNumberMRUListCC" class="form-control input-sm" [(ngModel)]="domain.copyWizQuery.partNumber" capitalize="true"  name="none" autocomplete="off"
+                                <input type="text" id="partNumberInputCC" list="partNumberMRUListCC" class="form-control input-sm" [ngModel]="domain.copyWizQuery().partNumber" (ngModelChange)="updateCopyWizQueryProperty('partNumber', $event)" capitalize="true"  name="none" autocomplete="off"
                                 (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:11')" />
                                 <datalist id="partNumberMRUListCC">
-                                    <option *ngFor="let mruData of domain.partNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
+                                    @for (mruData of domain.partNumberMRUValues(); track mruData) {
+                                    <option value="{{mruData}}">{{mruData}}</option>
+                                    }
                                 </datalist>
                                 <span (click)="openPartNumberFindForm('copyCriteria')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -207,7 +229,7 @@
                             <label>{{lang().PART_REVISION}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input id='specificCriteria9' type="text" class="form-control input-sm" maxlength = "20" [(ngModel)]="domain.copyWizQuery.partRevision" capitalize="true" name="none"
+                            <input id='specificCriteria9' type="text" class="form-control input-sm" maxlength = "20" [ngModel]="domain.copyWizQuery().partRevision" (ngModelChange)="updateCopyWizQueryProperty('partRevision', $event)" capitalize="true" name="none"
                             autocomplete="off" (focus)="helpModalListener(lang().PART_REVISION, 'Part_Revision', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:12')" />
                         </div>
                     </div>
@@ -217,7 +239,7 @@
                         </div>
                         <div class="col-sm-6">
                             <div class="input-group add-on" style="width: 100%;">
-                                <input id='specificCriteria10' type="text" class="form-control input-sm" [(ngModel)]="domain.copyWizQuery.processCode" capitalize="true" name="none" autocomplete="off"
+                                <input id='specificCriteria10' type="text" class="form-control input-sm" [ngModel]="domain.copyWizQuery().processCode" (ngModelChange)="updateCopyWizQueryProperty('processCode', $event)" capitalize="true" name="none" autocomplete="off"
                                 (focus)="helpModalListener(lang().PROCESS_CODE, 'Process_Code', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:13')" />
                                 <span (click)="openProcessFindForm('copyCriteria')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -235,13 +257,13 @@
                                 <button id='specificCriteriaButton11' type="button" class="btn btn-primary" (click)="openNewHeader()">{{lang().NEXT_ARROW }}</button>
                             </div>
                     </div>
-                    <div class="row">   
+                    <div class="row">
                         <div class="col-md-12 col-sm-12 col-xs-12">
-                            <tip-grid 
+                            <tip-grid
                                 #specCritWizDataGrid
                                 [gridContainer]="specCritWizListGridContainer"
-                                [gridConfig]="specCritWizListGridConfig"
-                                [results]="specCritWizList"
+                                [gridConfig]="specCritWizListGridConfig()"
+                                [results]="specCritWizList()"
                                 [stateGenericName]="specCritWizListGenericName"
                                 [gridHelper]="specCritWizDataGridHelper"
                                 [lang]="lang()">
@@ -264,7 +286,7 @@
                         </div>
                         <div class="col-sm-6">
                             <div class="input-group add-on" style="width: 100%;">
-                                <input id='specificCriteria11' type="text" class="form-control input-sm" [(ngModel)]="domain.newHeaderObj.operationCode" capitalize="true" name="none" autocomplete="off"
+                                <input id='specificCriteria11' type="text" class="form-control input-sm" [ngModel]="domain.newHeaderObj().operationCode" (ngModelChange)="updateNewHeaderProperty('operationCode', $event)" capitalize="true" name="none" autocomplete="off"
                                 (focus)="helpModalListener(lang().OPERATION_CODE, 'Operation_Code', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:14')" />
                                 <span (click)="openOperationFindForm('newHeader')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -277,14 +299,14 @@
                             <label>{{lang().STEP_ORDER}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input id='specificCriteria12' type="text" validate-number class="form-control input-sm " [(ngModel)]="domain.newHeaderObj.stepOrder"
+                            <input id='specificCriteria12' type="text" validate-number class="form-control input-sm " [ngModel]="domain.newHeaderObj().stepOrder" (ngModelChange)="updateNewHeaderProperty('stepOrder', $event)"
                             (focus)="helpModalListener(lang().STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:15')" />
                         </div>
                         <div class="col-sm-2">
                             <label>{{lang().SUB_STEP_ORDER}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input id='specificCriteria13' type="text" validate-number class="form-control input-sm " [(ngModel)]="domain.newHeaderObj.stepOrderSub"
+                            <input id='specificCriteria13' type="text" validate-number class="form-control input-sm " [ngModel]="domain.newHeaderObj().stepOrderSub" (ngModelChange)="updateNewHeaderProperty('stepOrderSub', $event)"
                             (focus)="helpModalListener(lang().SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:16')" />
                         </div>
                     </div>
@@ -294,10 +316,12 @@
                         </div>
                         <div class="col-sm-6 has-feedback">
                             <div class="input-group add-on" style="width: 100%;">
-                                <input type="text" id="partNumberInputNH" list="partNumberMRUListNH" class="form-control input-sm" [(ngModel)]="domain.newHeaderObj.partNumber" (blur)="populatePartRevForPartNumber(true)"
+                                <input type="text" id="partNumberInputNH" list="partNumberMRUListNH" class="form-control input-sm" [ngModel]="domain.newHeaderObj().partNumber" (ngModelChange)="updateNewHeaderProperty('partNumber', $event)" (blur)="populatePartRevForPartNumber(true)"
                                 capitalize="true"  name="none" autocomplete="off" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:17')" />
                                 <datalist id="partNumberMRUListNH">
-                                    <option *ngFor="let mruData of domain.partNumberMRUValues" value="{{mruData}}">{{mruData}}</option>
+                                    @for (mruData of domain.partNumberMRUValues(); track mruData) {
+                                    <option value="{{mruData}}">{{mruData}}</option>
+                                    }
                                 </datalist>
                                 <span (click)="openPartNumberFindForm('newHeader')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -310,9 +334,9 @@
                             <label>{{lang().PART_REVISION}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input id='specificCriteria14' type="text" class="form-control input-sm" maxlength = "20" 
-                            [disabled]="domain.ipSetup?.ignorePartRev == 'T'"
-                            [(ngModel)]="domain.newHeaderObj.partRevision"  capitalize="true"  name="none" autocomplete="off"
+                            <input id='specificCriteria14' type="text" class="form-control input-sm" maxlength = "20"
+                            [disabled]="domain.ipSetup()?.ignorePartRev == 'T'"
+                            [ngModel]="domain.newHeaderObj().partRevision" (ngModelChange)="updateNewHeaderProperty('partRevision', $event)"  capitalize="true"  name="none" autocomplete="off"
                             (focus)="helpModalListener(lang().PART_REVISION, 'Part_Revision', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:18')" />
                         </div>
                     </div>
@@ -322,7 +346,7 @@
                         </div>
                         <div class="col-sm-6">
                             <div class="input-group add-on" style="width: 100%;">
-                                <input id='specificCriteria15' type="text" class="form-control input-sm" [(ngModel)]="domain.newHeaderObj.processCode" capitalize="true" name="none" autocomplete="off"
+                                <input id='specificCriteria15' type="text" class="form-control input-sm" [ngModel]="domain.newHeaderObj().processCode" (ngModelChange)="updateNewHeaderProperty('processCode', $event)" capitalize="true" name="none" autocomplete="off"
                                 (focus)="helpModalListener(lang().PROCESS_CODE, 'Process_Code', '1c5f8136f662ca1aec7e3f8012c10f39716f92f8ceec1ae3f45cff846a0645ea:19')" />
                                 <span (click)="openProcessFindForm('newHeader')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -334,22 +358,26 @@
                 <div id="copyCriteriaResult" class="tabcontent-copywizard white-bk" style="display: none;">
                         <div class="row margin-btn-rows">
                             <div class="pull-right">
-                                <button id='specificCriteriaButton16' type="button" class="btn btn-default" (click)="copyCritCancelClick()" *ngIf="domain.isCritCreated">{{lang().CANCEL}}</button>
-                                <button id='specificCriteriaButton17' type="button" class="btn btn-default" (click)="copyCritCancelClick()" *ngIf="!domain.isCritCreated">{{lang().OK}}</button>
+                                @if (domain.isCritCreated()) {
+                                <button id='specificCriteriaButton16' type="button" class="btn btn-default" (click)="copyCritCancelClick()">{{lang().CANCEL}}</button>
+                                }
+                                @if (!domain.isCritCreated()) {
+                                <button id='specificCriteriaButton17' type="button" class="btn btn-default" (click)="copyCritCancelClick()">{{lang().OK}}</button>
+                                }
                                 <!-- <button id='specificCriteriaButton18' type="button" class="btn btn-default" [disabled]="true" ng-attr-title="{{lang().CLEAR}}" >{{lang().CLEAR }}</button> -->
                                 <button id='specificCriteriaButton19' type="button" class="btn btn-primary" (click)="navBackTab('copyCriteriaResultTab')" (click)="openTab($event, 'newHeader')">{{lang().BACK_ARROW }}</button>
-                                <button id='specificCriteriaButton20' type="button" class="btn btn-primary" [disabled]="domain.isCritCreated" (click)="copyCritDoneClick()">{{lang().DONE }}</button>
+                                <button id='specificCriteriaButton20' type="button" class="btn btn-primary" [disabled]="domain.isCritCreated()" (click)="copyCritDoneClick()">{{lang().DONE }}</button>
                                 <button id='specificCriteriaButton21' type="button" class="btn btn-primary" (click)="againFunction()">{{lang().AGAIN }}</button>
                             </div>
                         </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12 col-xs-12">
                             <label>{{ lang().NEWLY_CREATED_CRITERIA }}</label>
-                            <tip-grid 
+                            <tip-grid
                                 #newSpecCritWizDataGrid
                                 [gridContainer]="newSpecCritGridContainer"
-                                [gridConfig]="newSpecCritGridConfig"
-                                [results]="domain.newSpecCritList"
+                                [gridConfig]="newSpecCritGridConfig()"
+                                [results]="domain.newSpecCritList()"
                                 [stateGenericName]="newSpecCritGenericName"
                                 [gridHelper]="newSpecCritWizDataGridHelper"
                                 [lang]="lang()">
@@ -359,11 +387,11 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12 col-xs-12">
                             <label>{{ lang().PREVIOUSLY_ENTERED_CRITERIA }}</label>
-                            <tip-grid 
+                            <tip-grid
                                 #prevSpecCritWizDataGrid
                                 [gridContainer]="prevSpecCritGridContainer"
-                                [gridConfig]="prevSpecCritGridConfig"
-                                [results]="prevSpecCritList"
+                                [gridConfig]="prevSpecCritGridConfig()"
+                                [results]="prevSpecCritList()"
                                 [stateGenericName]="prevSpecCritGenericName"
                                 [gridHelper]="prevSpecCritWizDataGridHelper"
                                 [lang]="lang()">
