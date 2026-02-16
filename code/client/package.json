@@ -22,7 +22,6 @@
     "fs": false
   },
   "dependencies": {
-<<<<<<< HEAD
     "@angular/common": "^20.3.15",
     "@angular/compiler": "^20.3.15",
     "@angular/core": "^20.3.15",
@@ -31,7 +30,6 @@
     "@angular/platform-browser": "^20.3.15",
     "@angular/platform-browser-dynamic": "^20.3.15",
     "@angular/router": "^20.3.15",
-=======
     "@angular/common": "^20.1.7",
     "@angular/compiler": "^20.1.7",
     "@angular/core": "^20.1.7",
@@ -40,18 +38,14 @@
     "@angular/platform-browser": "^20.1.7",
     "@angular/platform-browser-dynamic": "^20.1.7",
     "@angular/router": "^20.1.7",
->>>>>>> bcbee22009e7e55fa0517740a283bd7c79dc255b
     "@npmcli/move-file": "^3.0.0",
     "@tinymce/tinymce-angular": "^8.0.1",
     "@types/devexpress-web": "^202.5.1",
     "@types/jquery": "^3.5.30",
-<<<<<<< HEAD
     "@uirouter/angular": "^21.0.0",
-=======
     "ag-grid-angular": "34.2.0",
     "ag-grid-community": "34.2.0",
     "ag-grid-enterprise": "34.2.0",
->>>>>>> bcbee22009e7e55fa0517740a283bd7c79dc255b
     "angular-mocks": "^1.8.2",
     "angular-post-message": "^1.4.1",
     "angular-split": "^13.2.0",
@@ -104,17 +98,14 @@
     "zone.js": "^0.14.7"
   },
   "devDependencies": {
-<<<<<<< HEAD
     "@angular-devkit/build-angular": "^20.1.6",
     "@angular/build": "^20.2.0",
     "@angular/cli": "^20.1.6",
     "@angular/compiler-cli": "^20.1.7",
-=======
     "@angular-devkit/build-angular": "~20.3.0",
     "@angular/build": "~20.3.0",
     "@angular/cli": "~20.3.0",
     "@angular/compiler-cli": "^20.3.15",
->>>>>>> bcbee22009e7e55fa0517740a283bd7c79dc255b
     "@babel/core": "^7.26.0",
     "@babel/plugin-proposal-class-properties": "^7.16.7",
     "@babel/plugin-proposal-decorators": "^7.17.9",
