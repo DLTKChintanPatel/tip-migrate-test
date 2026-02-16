@@ -7,6 +7,7 @@ import {
     SimpleChanges,
     inject,
 } from "@angular/core";
+import { CommonModule } from "@angular/common";
 import { AgGridAngular } from "ag-grid-angular";
 import {
     GridApi,
@@ -41,6 +42,7 @@ import {
 } from "./tip-ag-grid.types";
 import { TipAgGridHelper } from "./tip-ag-grid-helper.util";
 import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.service";
+import * as ExcelJS from 'exceljs';
 
 /**
  * TIP AG Grid Component
@@ -53,7 +55,7 @@ import MessageDialogBoxService from "../../messageDialogBox/messageDialogBox.ser
     templateUrl: "./tip-ag-grid.component.html",
     styleUrls: ["./tip-ag-grid.component.css"],
     standalone: true,
-    imports: [AgGridAngular],
+    imports: [CommonModule, AgGridAngular],
 })
 export class TipAgGridComponent implements OnInit, OnChanges {
     @Input() rowData: any[];
@@ -82,6 +84,13 @@ export class TipAgGridComponent implements OnInit, OnChanges {
 
     // Selection tracking
     shouldTriggerGridSelectionChange = true;
+
+    // Filter tracking
+    activeFilterCount = 0;
+    hasActiveFilters = false;
+
+    // Auto-edit on tab navigation
+    enableAutoEditOnTab = false;
 
     statusBar = {
     statusPanels: [
@@ -236,8 +245,8 @@ export class TipAgGridComponent implements OnInit, OnChanges {
                 spanRows: true,
                 wrapHeaderText: true,
                 autoHeaderHeight: true,
-                wrapText: true,
-                autoHeight: true,
+                // wrapText: true,
+                // autoHeight: true,
             };
 
             // Only set flex if columnAutoWidth is enabled
@@ -254,7 +263,10 @@ export class TipAgGridComponent implements OnInit, OnChanges {
             this.pagination = this.gridConfig.paging?.enabled || false;
             this.paginationPageSize = this.gridConfig.paging?.pageSize || 20;
             this.cacheBlockSize = this.gridConfig.paging?.pageSize || 20;
-            
+
+            // Auto-edit on tab navigation
+            this.enableAutoEditOnTab = this.gridConfig.enableAutoEditOnTab || false;
+
         } catch (error) {
             console.error("Error setting up grid configuration:", error);
         }
@@ -492,6 +504,59 @@ export class TipAgGridComponent implements OnInit, OnChanges {
     }
 
     /**
+     * Handle filter changed event
+     * Updates the filter count badge when filters are applied or removed
+     */
+    onFilterChanged(event: any): void {
+        if (this.gridApi) {
+            const filterModel = this.gridApi.getFilterModel();
+            this.activeFilterCount = Object.keys(filterModel).length;
+            this.hasActiveFilters = this.activeFilterCount > 0;
+        }
+    }
+
+    /**
+     * Handle Tab key navigation - automatically start editing the next cell
+     * This provides Excel-like behavior where Tab moves and enters edit mode
+     */
+    tabToNextCell = (params: any): any => {
+        const nextCell = params.nextCellPosition;
+
+        if (nextCell && this.enableAutoEditOnTab && this.gridApi) {
+            setTimeout(() => {
+                const colDef = nextCell.column.colDef;
+                let isEditable = colDef.editable;
+
+                // Evaluate editable function if needed
+                if (typeof isEditable === 'function') {
+                    const node = this.gridApi.getDisplayedRowAtIndex(nextCell.rowIndex);
+                    if (node) {
+                        isEditable = colDef.editable({
+                            data: node.data,
+                            node: node,
+                            column: nextCell.column,
+                            colDef: colDef,
+                            api: this.gridApi
+                        });
+                    }
+                }
+
+                // Start editing if cell is editable
+                if (isEditable) {
+                    this.gridApi.setFocusedCell(nextCell.rowIndex, nextCell.column);
+                    this.gridApi.startEditingCell({
+                        rowIndex: nextCell.rowIndex,
+                        colKey: nextCell.column.colId,
+                        key: null
+                    });
+                }
+            }, 50);
+        }
+
+        return nextCell;
+    };
+
+    /**
      * Get current scroll position
      */
     private getScrollPosition(): number {
@@ -535,13 +600,13 @@ export class TipAgGridComponent implements OnInit, OnChanges {
                             if (rowData[index] !== undefined) {
                                 let processedValue: any = rowData[index];
 
-                                // Extract actual values from composite values with __SPAN__
+                                // Extract actual values from composite values with ###
                                 if (
                                     typeof processedValue === "string" &&
-                                    processedValue.includes("__SPAN__")
+                                    processedValue.includes("###")
                                 ) {
                                     const parts =
-                                        processedValue.split("__SPAN__");
+                                        processedValue.split("###");
                                     processedValue =
                                         parts.length > 1
                                             ? parts[1]
@@ -575,14 +640,14 @@ export class TipAgGridComponent implements OnInit, OnChanges {
 
     /**
      * Process cell from clipboard for single cell paste
-     * Extracts values from composite __SPAN__ format
+     * Extracts values from composite ### format
      */
     processCellFromClipboard = (params: ProcessCellForExportParams): any => {
         let value = params.value;
 
-        // Extract actual values from composite values with __SPAN__
-        if (typeof value === "string" && value.includes("__SPAN__")) {
-            const parts = value.split("__SPAN__");
+        // Extract actual values from composite values with ###
+        if (typeof value === "string" && value.includes("###")) {
+            const parts = value.split("###");
             value = parts.length > 1 ? parts[1] : value;
         }
 
@@ -622,6 +687,338 @@ export class TipAgGridComponent implements OnInit, OnChanges {
 
             this.gridApi.refreshCells();
         }
+    }
+
+    /**
+     * Clear all active filters on the grid
+     * This method only clears filters, leaving sorting and other settings intact
+     */
+    clearAllFilters(): void {
+        if (this.gridApi) {
+            this.gridApi.setFilterModel(null);
+        }
+    }
+
+    /**
+     * Export grid data to Excel with styling, cell merging, and formatting
+     */
+    async exportToExcel(): Promise<void> {
+        if (!this.rowData || this.rowData.length === 0) {
+            alert('No data to export');
+            return;
+        }
+
+        // Get visible columns (exclude checkbox, rowDrag)
+        const columns = this.columnDefs.filter((col: any) => {
+            if (!col.field) return true;
+            if (col.field === 'checkbox' || col.field === 'rowDrag') return false;
+            return true;
+        });
+
+        // Flatten column groups and prepare headers
+        const { flatColumns, firstHeaderRow, secondHeaderRow, columnGroups } = this.prepareHeaders(columns);
+
+        if (!flatColumns || flatColumns.length === 0) {
+            alert('No valid columns to export');
+            return;
+        }
+
+        const workbook = new ExcelJS.Workbook();
+        const sheetName = this.gridConfig?.export?.fileName || 'Grid Export';
+        const worksheet = workbook.addWorksheet(sheetName);
+
+        // Add first header row with styling
+        const headerRow1 = worksheet.addRow(firstHeaderRow);
+        headerRow1.eachCell((cell) => {
+            cell.font = { bold: true, size: 11 };
+            cell.fill = {
+                type: 'pattern',
+                pattern: 'solid',
+                fgColor: { argb: 'FFCCCCCC' }
+            };
+            cell.alignment = { horizontal: 'center', vertical: 'middle' };
+            cell.border = {
+                top: { style: 'thin' },
+                bottom: { style: 'thin' },
+                left: { style: 'thin' },
+                right: { style: 'thin' }
+            };
+        });
+
+        // Add second header row with styling
+        const headerRow2 = worksheet.addRow(secondHeaderRow);
+        headerRow2.eachCell((cell) => {
+            cell.font = { bold: true, size: 11 };
+            cell.fill = {
+                type: 'pattern',
+                pattern: 'solid',
+                fgColor: { argb: 'FFCCCCCC' }
+            };
+            cell.alignment = { horizontal: 'center', vertical: 'middle' };
+            cell.border = {
+                top: { style: 'thin' },
+                bottom: { style: 'thin' },
+                left: { style: 'thin' },
+                right: { style: 'thin' }
+            };
+        });
+
+        // Merge header cells for column groups
+        columnGroups.forEach((group: any) => {
+            if (group.start < group.end) {
+                worksheet.mergeCells(1, group.start + 1, 1, group.end + 1);
+            }
+        });
+
+        // Merge non-grouped headers vertically
+        const groupedColumns = new Set<number>();
+        columnGroups.forEach((group: any) => {
+            for (let i = group.start; i <= group.end; i++) {
+                groupedColumns.add(i);
+            }
+        });
+
+        flatColumns.forEach((col: any, index: number) => {
+            if (!groupedColumns.has(index)) {
+                worksheet.mergeCells(1, index + 1, 2, index + 1);
+            }
+        });
+
+        // Add data rows
+        this.rowData.forEach((row: any) => {
+            const dataRow: any[] = [];
+            flatColumns.forEach((col: any) => {
+                let cellValue = this.getCellValue(row, col);
+
+                if (typeof cellValue === 'string' && cellValue.includes('###')) {
+                    const parts = cellValue.split('###');
+                    cellValue = parts.length > 1 ? parts[1] : parts[0];
+                }
+
+                if (cellValue instanceof Date) {
+                    cellValue = cellValue.toLocaleDateString('en-US', {
+                        month: '2-digit',
+                        day: '2-digit',
+                        year: 'numeric',
+                    });
+                }
+
+                cellValue = this.sanitizeCellValue(cellValue);
+
+                dataRow.push(cellValue);
+            });
+
+            const excelRow = worksheet.addRow(dataRow);
+            excelRow.eachCell((cell) => {
+                cell.alignment = { horizontal: 'center', vertical: 'top' };
+                cell.border = {
+                    top: { style: 'thin' },
+                    bottom: { style: 'thin' },
+                    left: { style: 'thin' },
+                    right: { style: 'thin' }
+                };
+            });
+        });
+
+        // Apply cell merging for spanning columns
+        try {
+            this.applyCellMergingExcelJS(worksheet, flatColumns);
+        } catch (error) {
+            console.warn('Cell merging skipped due to error:', error);
+        }
+
+        // Set column widths (AutoFit)
+        flatColumns.forEach((col: any, colIndex: number) => {
+            let maxWidth = (col.headerName || col.field || '').length;
+
+            this.rowData.forEach((row: any) => {
+                let cellValue = this.getCellValue(row, col);
+
+                if (typeof cellValue === 'string' && cellValue.includes('###')) {
+                    const parts = cellValue.split('###');
+                    cellValue = parts.length > 1 ? parts[1] : parts[0];
+                }
+
+                if (cellValue instanceof Date) {
+                    cellValue = cellValue.toLocaleDateString('en-US', {
+                        month: '2-digit',
+                        day: '2-digit',
+                        year: 'numeric',
+                    });
+                }
+
+                const cellLength = (cellValue?.toString() || '').length;
+                if (cellLength > maxWidth) {
+                    maxWidth = cellLength;
+                }
+            });
+
+            worksheet.getColumn(colIndex + 1).width = Math.max(10, Math.min(maxWidth + 2, 50));
+        });
+
+        // Generate and download file
+        const filename = `${sheetName}.xlsx`;
+        const buffer = await workbook.xlsx.writeBuffer();
+        const blob = new Blob([buffer], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+        const url = window.URL.createObjectURL(blob);
+        const anchor = document.createElement('a');
+        anchor.href = url;
+        anchor.download = filename;
+        anchor.click();
+        window.URL.revokeObjectURL(url);
+    }
+
+    /**
+     * Prepare headers for export (flatten column groups)
+     */
+    private prepareHeaders(columns: any[]): any {
+        const flatColumns: any[] = [];
+        const firstHeaderRow: string[] = [];
+        const secondHeaderRow: string[] = [];
+        const columnGroups: any[] = [];
+
+        columns.forEach((col: any) => {
+            if (col.children && Array.isArray(col.children)) {
+                // Column group
+                const groupStart = flatColumns.length;
+                col.children.forEach((child: any) => {
+                    if (child.field) {
+                        flatColumns.push(child);
+                        firstHeaderRow.push(col.headerName || '');
+                        secondHeaderRow.push(child.headerName || child.field);
+                    }
+                });
+                const groupEnd = flatColumns.length - 1;
+                if (groupEnd >= groupStart) {
+                    columnGroups.push({
+                        headerName: col.headerName,
+                        start: groupStart,
+                        end: groupEnd,
+                    });
+                }
+            } else if (col.field) {
+                // Regular column
+                flatColumns.push(col);
+                firstHeaderRow.push(col.headerName || col.field);
+                secondHeaderRow.push(col.headerName || col.field);
+            }
+        });
+
+        return { flatColumns, firstHeaderRow, secondHeaderRow, columnGroups };
+    }
+
+    /**
+     * Get cell value from row data using column definition
+     */
+    private getCellValue(row: any, col: any): any {
+        if (col.valueGetter && typeof col.valueGetter === 'function') {
+            return col.valueGetter({ data: row });
+        }
+        return row[col.field];
+    }
+
+    /**
+     * Sanitize cell value for Excel export
+     */
+    private sanitizeCellValue(cellValue: any): any {
+        if (cellValue === null || cellValue === undefined || cellValue === '') {
+            return '';
+        }
+
+        // Handle strings
+        if (typeof cellValue === 'string') {
+            // Remove control characters and invalid XML characters
+            let sanitized = cellValue.replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g, '').trim();
+
+            // Limit length to Excel's cell limit
+            if (sanitized.length > 32767) {
+                sanitized = sanitized.substring(0, 32767);
+            }
+
+            // Try to convert to number if it looks like a number
+            const numValue = Number(sanitized);
+            if (!isNaN(numValue) && sanitized !== '') {
+                return numValue;
+            }
+
+            return sanitized;
+        }
+
+        // Handle numbers
+        if (typeof cellValue === 'number') {
+            // Ensure number is valid (not Infinity or NaN)
+            return isFinite(cellValue) ? cellValue : '';
+        }
+
+        // Handle objects (convert to string)
+        if (typeof cellValue === 'object') {
+            return String(cellValue);
+        }
+
+        return cellValue;
+    }
+
+    /**
+     * Apply cell merging for spanning columns
+     */
+    private applyCellMergingExcelJS(worksheet: any, flatColumns: any[]): void {
+        // Track merge ranges for each column
+        const mergeCandidates: { [key: number]: { start: number; end: number; value: any }[] } = {};
+
+        // Only skip columns that explicitly have spanRows: false
+        flatColumns.forEach((col: any, colIndex: number) => {
+            if (col.spanRows === false) {
+                return;
+            }
+            mergeCandidates[colIndex] = [];
+        });
+
+        // Identify consecutive rows with same values for merging
+        this.rowData.forEach((row: any, rowIndex: number) => {
+            const dataRowIndex = rowIndex + 3; // +3 for two header rows (1-based indexing in ExcelJS)
+
+            flatColumns.forEach((col: any, colIndex: number) => {
+                if (mergeCandidates[colIndex] === undefined) {
+                    return;
+                }
+
+                let value = this.getCellValue(row, col);
+
+                let mergeKey = value;
+                if (typeof value === 'string' && value.includes('###')) {
+                    mergeKey = value;
+                }
+
+                const lastMerge = mergeCandidates[colIndex][mergeCandidates[colIndex].length - 1];
+
+                const canExtendMerge =
+                    lastMerge &&
+                    lastMerge.value === mergeKey &&
+                    lastMerge.end === dataRowIndex - 1;
+
+                if (canExtendMerge) {
+                    lastMerge.end = dataRowIndex;
+                } else {
+                    mergeCandidates[colIndex].push({
+                        start: dataRowIndex,
+                        end: dataRowIndex,
+                        value: mergeKey,
+                    });
+                }
+            });
+        });
+
+        // Apply merges to worksheet
+        Object.keys(mergeCandidates).forEach((key: any) => {
+            const colIndex = parseInt(key);
+
+            mergeCandidates[colIndex].forEach((range: any) => {
+                // Only merge if there are at least 2 consecutive rows
+                if (range.start < range.end) {
+                    worksheet.mergeCells(range.start, colIndex + 1, range.end, colIndex + 1);
+                }
+            });
+        });
     }
 
     /**

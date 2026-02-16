@@ -1,4 +1,24 @@
 <div class="tip-ag-grid-container" [attr.id]="gridContainer">
+    <!-- Grid toolbar with clear filter button and export button -->
+    <div class="tip-ag-grid-toolbar" *ngIf="gridConfig?.filtering?.showClearFilterButton || gridConfig?.export?.showExportButton">
+        <button class="btn btn-default btn-sm tip-clear-filter-btn"
+                *ngIf="gridConfig?.filtering?.showClearFilterButton"
+                [class.has-active-filters]="hasActiveFilters"
+                type="button"
+                (click)="clearAllFilters()"
+                title="Clear All Filters">
+            <img src="images/icons/black_icons/clear-filter.png" alt="filter" class="filter-icon">
+            <span class="filter-count-badge" *ngIf="hasActiveFilters">{{activeFilterCount}}</span>
+        </button>
+        <button class="btn btn-default btn-sm tip-export-btn"
+                *ngIf="gridConfig?.export?.showExportButton"
+                type="button"
+                (click)="exportToExcel()"
+                [disabled]="!rowData || rowData.length === 0"
+                title="Export to Excel">
+            <img src="images/icons/black_icons/export.png" alt="excel" class="excel-icon">
+        </button>
+    </div>
     <!-- Debug: columnDefs length = {{columnDefs?.length}}, rowData length = {{rowData?.length}} -->
     <ag-grid-angular
         [class]="'ag-theme-balham ' + (gridContainer || '')"
@@ -42,6 +62,8 @@
         [sideBar]="sideBar"
         [statusBar]="statusBar"
 
+        [tabToNextCell]="tabToNextCell"
+
         (gridReady)="onGridReady($event)"
         (firstDataRendered)="onFirstDataRendered($event)"
         (rowClicked)="onRowClicked($event)"
@@ -50,6 +72,7 @@
         (cellEditingStarted)="onCellEditingStarted($event)"
         (cellValueChanged)="onCellValueChanged($event)"
         (rowDragEnd)="onRowDragEnd($event)"
+        (filterChanged)="onFilterChanged($event)"
     >
     </ag-grid-angular>
 </div>

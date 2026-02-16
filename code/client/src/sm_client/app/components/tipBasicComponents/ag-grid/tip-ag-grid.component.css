@@ -146,9 +146,64 @@
     background-color: #e6f2ff !important;
 }
 
+/* Hover state for spanning cells - ensures hover highlight shows through merged cells */
+.ag-theme-balham .ag-row-hover .fme-spanned-cell,
+.ag-theme-balham .ag-row-hover .prevention-control-span-top,
+.ag-theme-balham .ag-row-hover .prevention-control-span-middle,
+.ag-theme-balham .ag-row-hover .prevention-control-span-bottom {
+    background-color: #e6f2ff !important;
+}
+
+.ag-theme-balham .ag-row-hover .ag-cell {
+    background-color: #e6f2ff !important;
+}
+
 /* Selected row styling */
 .ag-theme-balham .ag-row-selected {
     background-color: #cce5ff !important;
+}
+
+/* Selected row styling for spanning cells - ensures selection highlight shows through merged cells */
+.ag-theme-balham .ag-row-selected .fme-spanned-cell {
+    background-color: #cce5ff !important;
+}
+
+.ag-theme-balham .ag-row-selected .prevention-control-span-top,
+.ag-theme-balham .ag-row-selected .prevention-control-span-middle,
+.ag-theme-balham .ag-row-selected .prevention-control-span-bottom {
+    background-color: #cce5ff !important;
+}
+
+/* Ensure all cells in selected row get the highlight */
+.ag-theme-balham .ag-row-selected .ag-cell {
+    background-color: #cce5ff !important;
+}
+
+/* Read-only cells in selected rows should also show selection highlight */
+.ag-theme-balham .ag-row-selected .ag-cell.readonly {
+    background-color: #b3d9ff !important;
+}
+
+/* Read-only cells in hover rows should show hover highlight */
+.ag-theme-balham .ag-row-hover .ag-cell.readonly {
+    background-color: #d6e9ff !important;
+}
+
+/* RPN cells in selected rows - maintain color but add slight blue tint to show selection */
+.ag-theme-balham .ag-row-selected .rpn-critical {
+    box-shadow: inset 0 0 0 2px #0066cc !important;
+}
+
+.ag-theme-balham .ag-row-selected .rpn-high {
+    box-shadow: inset 0 0 0 2px #0066cc !important;
+}
+
+.ag-theme-balham .ag-row-selected .rpn-medium {
+    box-shadow: inset 0 0 0 2px #0066cc !important;
+}
+
+.ag-theme-balham .ag-row-selected .rpn-low {
+    box-shadow: inset 0 0 0 2px #0066cc !important;
 }
 
 /* Record count display */
@@ -349,4 +404,125 @@
 :host ::ng-deep .ag-theme-balham .ag-header-cell[col-id="rowDrag"] .ag-header-cell-menu-button,
 :host ::ng-deep .ag-theme-balham .ag-header-cell[col-id="checkbox"] .ag-header-cell-menu-button {
     display: none !important;
+}
+
+/* Grid toolbar with clear filter button */
+.tip-ag-grid-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    background-color: #f5f5f5;
+    border-bottom: 1px solid #dde2eb;
+    gap: 10px;
+}
+
+.tip-clear-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    padding: 1px 1px;
+    position: relative;
+    transition: background-color 0.2s, border-color 0.2s;
+    outline: none;
+}
+
+.tip-clear-filter-btn:hover {
+    background-color: #e6e6e6;
+    border-color: #adadad;
+}
+
+.tip-clear-filter-btn i {
+    font-size: 12px;
+}
+
+/* Custom filter icon styling */
+.tip-clear-filter-btn .filter-icon {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+    margin-right: 2px;
+}
+
+/* Active filters indicator */
+.tip-clear-filter-btn.has-active-filters {
+    background-color: #d9534f;
+    border-color: #d43f3a;
+    color: #fff;
+}
+
+.tip-clear-filter-btn.has-active-filters:hover {
+    background-color: #c9302c;
+    border-color: #ac2925;
+    color: #fff;
+}
+
+.tip-clear-filter-btn.has-active-filters i {
+    color: #fff;
+}
+
+/* Ensure icon is visible on active filter button */
+.tip-clear-filter-btn.has-active-filters .filter-icon {
+    filter: brightness(0) invert(1); /* Makes icon white on red background */
+}
+
+/* Filter count badge */
+.filter-count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 1;
+    color: #d9534f;
+    background-color: #fff;
+    border-radius: 9px;
+    margin-left: 3px;
+}
+
+.tip-clear-filter-btn.has-active-filters .filter-count-badge {
+    color: #d9534f;
+    background-color: #fff;
+}
+
+/* Export button styling */
+.tip-export-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 13px;
+    padding: 1px 1px;
+    transition: background-color 0.2s, border-color 0.2s;
+    outline: none;
+}
+
+.tip-export-btn:hover:not(:disabled) {
+    background-color: #e6e6e6;
+    border-color: #adadad;
+}
+
+.tip-export-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.tip-export-btn i {
+    font-size: 12px;
+    color: #217346;
+}
+
+/* Custom Excel icon styling */
+.tip-export-btn .excel-icon {
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+    margin-right: 2px;
+}
+
+/* Ensure icon is visible when button is disabled */
+.tip-export-btn:disabled .excel-icon {
+    opacity: 0.5;
 }
