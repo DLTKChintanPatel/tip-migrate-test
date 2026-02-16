@@ -87,30 +87,49 @@ public class DMSDocumentSkipListener implements SkipListener<DmsDocument, Proces
      * - Processing timeout exceeded (300 seconds)
      * - Chunking fails
      *
+     * CRITICAL: This listener MUST capture ALL processor exceptions to prevent silent dropouts
+     *
      * @param doc The document that failed processing
      * @param t Exception that caused the skip
      */
     @Override
     public void onSkipInProcess(DmsDocument doc, Throwable t) {
         String errorType = determineErrorType(t);
-        String errorMessage = t.getMessage();
+        String errorMessage = t.getMessage() != null ? t.getMessage() : t.getClass().getSimpleName();
 
-        logger.warn("Document skipped during PROCESS phase: DMSN={}, BU={}, ErrorType={}, Message={}",
-            doc.getDmsn(), doc.getBusinessUnit(), errorType, errorMessage);
+        // ENHANCED LOGGING: Include thread info for multi-threading debugging
+        logger.warn("═══════════════════════════════════════════════════════════════");
+        logger.warn("SKIP LISTENER: Document skipped during PROCESS phase");
+        logger.warn("  DMSN: {}", doc.getDmsn());
+        logger.warn("  BusinessUnit: {}", doc.getBusinessUnit());
+        logger.warn("  Filename: {}", doc.getFilename());
+        logger.warn("  ErrorType: {}", errorType);
+        logger.warn("  ErrorMessage: {}", errorMessage);
+        logger.warn("  Exception Class: {}", t.getClass().getName());
+        logger.warn("  Thread: {}", Thread.currentThread().getName());
+        logger.warn("═══════════════════════════════════════════════════════════════");
+
+        // Log full stack trace for debugging
+        logger.debug("Skip exception stack trace:", t);
 
         // Log to flat file (existing behavior - maintains backwards compatibility)
         errorLogger.log(doc.getDmsn(), doc.getBusinessUnit(), errorType, errorMessage);
 
         // Record in skipped documents table (NEW - enables retry and UI display)
-        skippedDocRepository.recordSkippedDocument(
-            String.valueOf(doc.getDmsn()),
-            doc.getBusinessUnit(),
-            doc.getFilename(),
-            doc.getDocTitle(),
-            errorType,
-            errorMessage,
-            jobExecutionId
-        );
+        try {
+            skippedDocRepository.recordSkippedDocument(
+                String.valueOf(doc.getDmsn()),
+                doc.getBusinessUnit(),
+                doc.getFilename(),
+                doc.getDocTitle(),
+                errorType,
+                errorMessage,
+                jobExecutionId
+            );
+            logger.info("✓ Skipped document recorded in DELA_SKIPPED_DOCUMENTS table");
+        } catch (Exception e) {
+            logger.error("✗ Failed to record skipped document in database: {}", e.getMessage());
+        }
     }
 
     /**

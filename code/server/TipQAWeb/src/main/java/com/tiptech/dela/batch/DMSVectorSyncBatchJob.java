@@ -60,6 +60,12 @@ public class DMSVectorSyncBatchJob {
 
     @Autowired
     private DMSDocumentSkipListener skipListener;
+
+    @Autowired
+    private DMSDocumentWriteListener writeListener;
+
+    @Autowired
+    private DMSDocumentRetryListener retryListener;
     @Value("${dms.sync.batch.chunk.size:10}")
     private int chunkSize;
 
@@ -74,6 +80,12 @@ public class DMSVectorSyncBatchJob {
 
     @Value("${dms.sync.throttle.limit:4}")
     private int throttleLimit;
+
+    @Value("${dms.sync.write.retry.limit:3}")
+    private int writeRetryLimit;
+
+    @Value("${dms.sync.write.retry.backoff.delay:2000}")
+    private long writeRetryBackoffDelay;
 
     /**
      * TaskExecutor for multi-threaded document processing
@@ -175,10 +187,29 @@ public class DMSVectorSyncBatchJob {
             .skip(Throwable.class)  // Skip any throwable (exceptions and errors like NoClassDefFoundError)
             .noSkip(OutOfMemoryError.class)  // Don't skip critical JVM errors
             .noSkip(StackOverflowError.class)  // Don't skip stack overflow errors
-            .noRetry(Throwable.class)  // Disable retry for all throwables - only skip failed documents
+
+            // *** RETRY CONFIGURATION - CRITICAL FIX FOR ROLLBACKS ***
+            .noRetry(Throwable.class)  // Disable retry by default (performance)
+            // Enable retry ONLY for write failures (transaction rollbacks)
+            .retryLimit(writeRetryLimit)  // Retry up to N times (default: 3)
+            .retry(org.springframework.dao.TransientDataAccessException.class)  // DB lock/timeout
+            .retry(org.springframework.dao.ConcurrencyFailureException.class)   // Concurrent access
+            .retry(org.springframework.dao.DataIntegrityViolationException.class)  // Constraint violations
+            .retry(org.springframework.transaction.TransactionException.class)  // Transaction errors
+            .retry(java.sql.SQLException.class)  // General SQL errors (includes SQLite BUSY)
+            // Exponential backoff: wait 2s, 4s, 8s between retries
+            .backOffPolicy(new org.springframework.retry.backoff.ExponentialBackOffPolicy() {{
+                setInitialInterval(writeRetryBackoffDelay);  // Start with 2 seconds
+                setMaxInterval(writeRetryBackoffDelay * 4);  // Max 8 seconds
+                setMultiplier(2.0);  // Double each time
+            }})
+            // Add retry listener to log all retry attempts
+            .listener(retryListener)
+
             .processorNonTransactional()  // Prevent chunk rollback from re-processing items (saves ~2.5 hours per job)
             .listener(new DMSVectorSyncStepListener())
             .listener(skipListener)  // Task 2568750: Capture skip events for retry mechanism
+            .listener(writeListener)  // CRITICAL: Capture transaction rollback events
             .build();
     }
 
@@ -302,12 +333,49 @@ public class DMSVectorSyncBatchJob {
 
         @Override
         public ExitStatus afterStep(StepExecution stepExecution) {
-            logger.info("────────────────────────────────────────────────────────────────");
+            logger.info("════════════════════════════════════════════════════════════════");
             logger.info("STEP: {} [COMPLETED]", stepExecution.getStepName());
-            logger.info("Read Count: {}", stepExecution.getReadCount());
-            logger.info("Write Count: {}", stepExecution.getWriteCount());
-            logger.info("Skip Count: {}", stepExecution.getSkipCount());
+            logger.info("════════════════════════════════════════════════════════════════");
+
+            // Core metrics
+            long readCount = stepExecution.getReadCount();
+            long writeCount = stepExecution.getWriteCount();
+            long skipCount = stepExecution.getSkipCount();
+            long filterCount = stepExecution.getFilterCount();
+            long commitCount = stepExecution.getCommitCount();
+            long rollbackCount = stepExecution.getRollbackCount();
+
+            logger.info("CORE METRICS:");
+            logger.info("  Read Count:     {} (documents read from DB)", readCount);
+            logger.info("  Write Count:    {} (documents written to vector DB)", writeCount);
+            logger.info("  Skip Count:     {} (documents that failed with exceptions)", skipCount);
+            logger.info("  Filter Count:   {} (documents filtered by processor returning null)", filterCount);
+            logger.info("  Commit Count:   {}", commitCount);
+            logger.info("  Rollback Count: {}", rollbackCount);
+
+            // CRITICAL: Detect silent dropouts
+            long expectedWrites = readCount - skipCount - filterCount;
+            long actualWrites = writeCount;
+            long silentDropouts = expectedWrites - actualWrites;
+
             logger.info("────────────────────────────────────────────────────────────────");
+            logger.info("DROPOUT DETECTION:");
+            logger.info("  Expected writes: {} (read - skip - filter)", expectedWrites);
+            logger.info("  Actual writes:   {}", actualWrites);
+
+            if (silentDropouts > 0) {
+                logger.error("  ✗ SILENT DROPOUTS DETECTED: {} documents", silentDropouts);
+                logger.error("  ✗ {} documents were read but NOT written and NOT skipped!", silentDropouts);
+                logger.error("  ✗ This indicates a critical bug in multi-threaded processing");
+            } else if (silentDropouts < 0) {
+                logger.warn("  ⚠ Write count exceeds expected ({} extra writes)", Math.abs(silentDropouts));
+                logger.warn("  ⚠ This may indicate duplicate processing");
+            } else {
+                logger.info("  ✓ No dropouts detected - all documents accounted for");
+            }
+
+            logger.info("════════════════════════════════════════════════════════════════");
+
             return stepExecution.getExitStatus();
         }
     }

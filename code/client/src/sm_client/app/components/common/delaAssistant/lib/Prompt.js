@@ -13,12 +13,15 @@ export class SendEvent extends Event {
 
 export class Prompt extends HTMLElement {
   #connectingAnim;
-  #attachments;
+  // DISABLED: File upload removed per Product Management directive (Feb 2026)
+  // Dela must be trained exclusively via DMS batch indexing
+  // #attachments;
 
   constructor() {
     super();
 
-    this.#attachments = new Map();
+    // DISABLED: File upload removed per Product Management directive (Feb 2026)
+    // this.#attachments = new Map();
     this.#audiobuffer = [];
     this.#audioclips = new Map();
 
@@ -48,9 +51,13 @@ export class Prompt extends HTMLElement {
     this.audioclips.classList.add("audioclips");
     this.wrapper.appendChild(this.audioclips);
 
+    // DISABLED: File attachments UI removed per Product Management directive (Feb 2026)
+    // Dela must be trained exclusively via DMS batch indexing
+    /*
     this.attachments = document.createElement("div");
     this.attachments.classList.add("attachments");
     this.wrapper.appendChild(this.attachments);
+    */
 
     this.actions = document.createElement("div");
     this.actions.classList.add("actions");
@@ -60,10 +67,15 @@ export class Prompt extends HTMLElement {
     this.microphone.classList.add("microphone");
     this.actions.appendChild(this.microphone);
 
+    // DISABLED: Camera capture removed per Product Management directive (Feb 2026)
+    /*
     this.camera = document.createElement("button");
     this.camera.classList.add("camera");
     this.actions.appendChild(this.camera);
+    */
 
+    // DISABLED: File upload button removed per Product Management directive (Feb 2026)
+    /*
     this.attach = document.createElement("label");
     this.attach.classList.add("attach");
     this.attach.setAttribute("for", "inputfile");
@@ -80,6 +92,7 @@ export class Prompt extends HTMLElement {
       ".doc,.docx,.xml,application/rtf,text/plain,text/html,text/css,application/json,application/javascript,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation",
     );
     this.actions.appendChild(this.inputfile);
+    */
 
     this.send = document.createElement("button");
     this.send.classList.add("send");
@@ -90,7 +103,10 @@ export class Prompt extends HTMLElement {
     this.wrapper.appendChild(this.clear);
 
     this.send.addEventListener("click", this.onsend.bind(this));
-    this.inputfile.addEventListener("change", this.attachfiles.bind(this));
+
+    // DISABLED: File input event listener removed (Feb 2026)
+    // this.inputfile.addEventListener("change", this.attachfiles.bind(this));
+
     this.microphone.addEventListener(
       "pointerdown",
       this.startaudiocapture.bind(this),
@@ -102,6 +118,9 @@ export class Prompt extends HTMLElement {
         this.stopaudiocapture();
       }
     });
+
+    // DISABLED: Camera capture functionality removed per Product Management directive (Feb 2026)
+    /*
     this.camera.addEventListener("click", async () => {
       let stream = await navigator.mediaDevices.getUserMedia({
         audio: false,
@@ -263,6 +282,7 @@ export class Prompt extends HTMLElement {
 
       document.body.appendChild(captureContainer);
     });
+    */
   }
 
   #connectingAnimTick() {
@@ -317,27 +337,31 @@ export class Prompt extends HTMLElement {
   }
 
   onsend() {
+    // DISABLED: File upload removed (Feb 2026) - removed this.#attachments.size check
     if (
       this.input.value ||
-      this.#audioclips.size > 0 ||
-      this.#attachments.size > 0
+      this.#audioclips.size > 0
+      // || this.#attachments.size > 0  // DISABLED: No longer checking for file attachments
     ) {
       this.dispatchEvent(
         new SendEvent(
           this.input.value,
           Array.from(this.#audioclips.values()),
-          Array.from(this.#attachments.values()),
+          []  // DISABLED: Always send empty file array (was: Array.from(this.#attachments.values()))
         ),
       );
       this.input.value = "";
       this.#audioclips.clear();
-      this.#attachments.clear();
+      // this.#attachments.clear();  // DISABLED: No longer managing file attachments
 
       this.updateaudioclips();
-      this.updateattachments();
+      // this.updateattachments();  // DISABLED: No longer updating attachment display
     }
   }
 
+  // DISABLED: File attachment methods removed per Product Management directive (Feb 2026)
+  // Dela must be trained exclusively via DMS batch indexing
+  /*
   async attachfiles() {
     const files = this.inputfile.files;
 
@@ -400,6 +424,7 @@ export class Prompt extends HTMLElement {
 
     this.attachments.appendChild(list);
   }
+  */
 
   #recorder;
   #audioclipcurrent;
