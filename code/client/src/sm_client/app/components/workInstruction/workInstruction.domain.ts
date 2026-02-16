@@ -10,6 +10,7 @@ import * as lodash from 'lodash';
 import { SnSpecInstructions } from 'src/sm_client/app/common/dataservice/domain/snSpecInstructions.model';
 import { WoOpStepResultTextDTO } from 'src/sm_client/app/common/dataservice/dto/woOpStepResultTextDTO.model';
 import { GWorkOrders } from 'src/sm_client/app/common/dataservice/domain/gWorkOrders.model';
+import { MODULE_NAME } from '../common/enums-angular';
 import { DomainInterface } from "../../interfaces/domain.interface";
 
 export type WorkInstructionDomainEventTypes = 'OPERATION_CHANGED' |
@@ -23,7 +24,8 @@ export type WorkInstructionDomainEventTypes = 'OPERATION_CHANGED' |
     'SPECIFIC_INSTRUCTION_LIST_CHANGED' |
     'APPROVAL_PARENT_RECORD_CHANGED' |
     'WO_RECORD_CHANGED' |
-    'SPECIFIC_LIST_GRID_DATA_CLEARED';
+    'SPECIFIC_LIST_GRID_DATA_CLEARED' |
+    'RESET_ALL_DIRTY_FLAGS';
 
 const TIC = new WeakMap();
 const AP = new WeakMap();
@@ -31,6 +33,24 @@ const AP = new WeakMap();
 export type PartitionedHtmlStringsAndSpanIds = {
     instructionStringsPartionedBySpan: string[];
     customElementSpanIds: number[];
+}
+
+export interface WILockState {
+    lockedWorkOrder: string;
+    lockedByOther: boolean;
+    recordLockStatusMessage: string;
+    pendingSaveCount: number;
+    isStepOrderDirty: boolean;
+    lastWorkOrder: string;
+    lockedWorkOrdersByOthers: string[];
+}
+
+export interface WISpecificInstructionLockState {
+    lockedSn: number;
+    lockedByOther: boolean;
+    recordLockStatusMessage: string;
+    lastCheckedLockSn: number;
+    lockedWorkOrdersByOthers: string[];
 }
 
 @Injectable({
@@ -84,6 +104,44 @@ export class WorkInstructionDomain extends EventQueueService<WorkInstructionDoma
     scrapStatusBySerial: Map<any,any>;
     openNcSerialNumbers: any;
     changeCommentsAttachSettings: TipAttachmentSettings;
+    wiLockState: WILockState = {
+        lockedWorkOrder: '',
+        lockedByOther: false,
+        recordLockStatusMessage: '',
+        pendingSaveCount: 0,
+        isStepOrderDirty: false,
+        lastWorkOrder: '',
+        lockedWorkOrdersByOthers: []
+    };
+    topicSubscribers: any[] = [];
+
+    // Specific Instruction Lock (independent of work order lock)
+    wiSpecInstLockState: WISpecificInstructionLockState = {
+        lockedSn: 0,
+        lockedByOther: false,
+        recordLockStatusMessage: '',
+        lastCheckedLockSn: null,
+        lockedWorkOrdersByOthers: []
+    };
+    wiSpecInstTopicSubscribers: any[] = [];
+    readonly wiSpecInstLockModuleCode: string = MODULE_NAME.SN;
+    readonly wiLockModuleCode: string = MODULE_NAME.WO;
+
+    // Method required by lock infrastructure
+    setScreenReadOnlyForSpecInst(): void {}
+
+    /**
+     * Clear Specific Instruction lock state
+     * @param resetLastChecked - Optional: also reset lastCheckedLockSn (used on component destroy)
+     */
+    clearSpecificInstructionLockState(resetLastChecked: boolean = false): void {
+        this.wiSpecInstLockState.lockedSn = 0;
+        this.wiSpecInstLockState.lockedByOther = false;
+        this.wiSpecInstLockState.recordLockStatusMessage = '';
+        if (resetLastChecked) {
+            this.wiSpecInstLockState.lastCheckedLockSn = null;
+        }
+    }
 
     constructor () {
         super();

@@ -1759,6 +1759,50 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     }
 
     processIPInitiate() {
+        // Validate inspection quantity before proceeding with initiation
+        // Check data in domain.inspectDetails.ipRec (used by ipInspectIdent UI)
+        let lotQty = 0;
+        let workOrder = null;
+        let stepQty = this.domain.stepQty;
+
+        if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec) {
+            lotQty = this.domain.inspectDetails.ipRec.lotQty;
+            workOrder = this.domain.inspectDetails.ipRec.workOrder;
+        }
+
+        // Try multiple sources for work order quantity
+        if (!stepQty && this.domain.woInfo && this.domain.woInfo.orderQty) {
+            stepQty = this.domain.woInfo.orderQty;
+        }
+
+        // Also check if stepQty is available in inspectDetails
+        if (!stepQty && this.domain.inspectDetails && this.domain.inspectDetails.stepQty) {
+            stepQty = this.domain.inspectDetails.stepQty;
+        }
+
+        // Perform validation: quantity cannot be 0 or exceed work order quantity
+        if (lotQty === 0) {
+            let warningMessage = this.getVariMessage("INSP_QTY_WARNING_IP_CREATE");
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                    // Focus on the lot quantity field if available
+                    // The user needs to correct the quantity before proceeding
+                }
+            });
+            return; // Prevent initiation if validation fails
+        }
+
+        // Validate that inspection quantity does not exceed work order quantity
+        if (!isNullOrEmpty(workOrder) && stepQty && lotQty > stepQty) {
+            // Bug 2559320: Use language variable for translator support
+            // Check if language variable exists, otherwise use fallback
+            let warningMessage = this.vari[0].IP_INSP_QTY_EXCEEDS_WO_QTY
+                ? this.vari[0].IP_INSP_QTY_EXCEEDS_WO_QTY.replace("%1%", lotQty.toString()).replace("%2%", stepQty.toString())
+                : `Inspection quantity (${lotQty}) exceeds the work order quantity (${stepQty}). Please adjust the inspection quantity before initiating.`;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return; // Prevent initiation if validation fails
+        }
+
          TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
             this.domain.processCodeByOperationStep = null;
             this.inspectionProcessCodeGridData = lodash.cloneDeep(this.domain.inspectDetails.processCodeRel);
@@ -1938,10 +1982,12 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
                 if (visibleIndex >= 0) {
                     this.domain.currentIpGridResults.splice(visibleIndex, 1);
                 }
+
                 this.domain.dispatchEvent("RECORD_REFRESHED");
                 if (this.domain.currentIpGridResults.length) {
                     this.domain.currentIpRecordIndex--;
                     this.domain.ipSelectRow = this.domain.currentIpGridResults[this.domain.currentIpRecordIndex];
+                    this.domain.dispatchEvent("IP_RECORD_CHANGED");
                 } else {
                     this.domain.currentIpRecordIndex = 0;
                     this.domain.ipSelectRow = null;

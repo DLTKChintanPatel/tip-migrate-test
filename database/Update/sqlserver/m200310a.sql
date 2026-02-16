@@ -53,19 +53,24 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	-- Conditional logic for renamed column: ROUTE_REV → AUDIT_TRAIL_REVISION
+	-- Conditional logic for renamed column: ROUTE_REV -> AUDIT_TRAIL_REVISION
 	DECLARE @useNewColumnNames bit = 0;
-	IF COL_LENGTH('G_WORK_ORDERS', 'AUDIT_TRAIL_REVISION') IS NOT NULL
-		SET @useNewColumnNames = 1;
+	DECLARE @routeRevCol NVARCHAR(50);
+	DECLARE @sql NVARCHAR(MAX);
 
-	IF @useNewColumnNames = 1
+	IF COL_LENGTH('G_WORK_ORDERS', 'AUDIT_TRAIL_REVISION') IS NOT NULL
 	BEGIN
-		UPDATE G_WORK_ORDERS SET WORK_ORDER_REVISION = AUDIT_TRAIL_REVISION WHERE WORK_ORDER_REVISION IS NULL;
+		SET @useNewColumnNames = 1;
+		SET @routeRevCol = 'AUDIT_TRAIL_REVISION';
 	END
 	ELSE
 	BEGIN
-		UPDATE G_WORK_ORDERS SET WORK_ORDER_REVISION = ROUTE_REV WHERE WORK_ORDER_REVISION IS NULL;
+		SET @routeRevCol = 'ROUTE_REV';
 	END
+
+	-- Update G_WORK_ORDERS using dynamic SQL
+	SET @sql = N'UPDATE G_WORK_ORDERS SET WORK_ORDER_REVISION = ' + @routeRevCol + ' WHERE WORK_ORDER_REVISION IS NULL';
+	EXEC sp_executesql @sql;
 
 	IF NOT EXISTS (SELECT * FROM sys.all_columns c
 	JOIN sys.tables t ON t.object_id = c.object_id
@@ -75,14 +80,9 @@ Begin
 		ALTER TABLE G_WORK_ORDERS ADD DEFAULT(1) FOR WORK_ORDER_REVISION;
 	END
 
-	IF @useNewColumnNames = 1
-	BEGIN
-		UPDATE G_WORK_ORDERS_AUDIT SET WORK_ORDER_REVISION = AUDIT_TRAIL_REVISION WHERE WORK_ORDER_REVISION IS NULL;
-	END
-	ELSE
-	BEGIN
-		UPDATE G_WORK_ORDERS_AUDIT SET WORK_ORDER_REVISION = ROUTE_REV WHERE WORK_ORDER_REVISION IS NULL;
-	END
+	-- Update G_WORK_ORDERS_AUDIT using dynamic SQL
+	SET @sql = N'UPDATE G_WORK_ORDERS_AUDIT SET WORK_ORDER_REVISION = ' + @routeRevCol + ' WHERE WORK_ORDER_REVISION IS NULL';
+	EXEC sp_executesql @sql;
 	ALTER TABLE G_WORK_ORDERS_AUDIT ALTER COLUMN WORK_ORDER_REVISION NUMERIC(10, 0) NOT NULL;
 	
 	IF NOT EXISTS (SELECT * FROM sys.all_columns c

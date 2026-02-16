@@ -34,6 +34,15 @@ public class CustomElementSaveRequestDto extends BaseDTO {
     private boolean customDataEdited;
     private boolean workOrderSerializable;
     private SfeWorkOrderGroups groupRecord;
+    private String batchNumber;
+
+    public String getBatchNumber() {
+        return batchNumber;
+    }
+
+    public void setBatchNumber(String batchNumber) {
+        this.batchNumber = batchNumber;
+    }
 
     public boolean isWorkOrderSerializable() {
         return workOrderSerializable;

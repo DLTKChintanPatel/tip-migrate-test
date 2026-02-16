@@ -354,6 +354,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             });
             e.component.endUpdate();
             this.tcListGridDataSource.storeState(e.component, this.domain.setListGridSetting.bind(this.domain));
+            this.focusElementById("barCodeInput", 0);
         };
 
         gridConfig.onRowClick = ( e ) => {

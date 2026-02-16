@@ -1,0 +1,120 @@
+/* Vertical header styling for Task Plan grid */
+::ng-deep .vertical-header {
+    min-height: 60px !important;
+    height: auto !important;
+    padding: 0 !important;
+}
+
+::ng-deep .vertical-header .ag-header-cell-label {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    padding: 8px 0;
+}
+
+::ng-deep .vertical-header .ag-header-cell-text {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    white-space: nowrap;
+}
+
+::ng-deep .vertical-header-centered {
+    min-height: 60px !important;
+    height: auto !important;
+    padding: 0 !important;
+    top: -12px !important;
+}
+
+::ng-deep .vertical-header-centered .ag-header-cell-text {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    transform: rotate(180deg);
+    white-space: nowrap;
+}
+
+::ng-deep .vertical-header-centered .ag-header-cell-label {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    padding: 8px 0;
+}
+
+/* FME Task Plan - Highlight RPN contributing values */
+::ng-deep .rpn-contributing-value {
+  color: #ff0000 !important;
+  font-weight: bold !important;
+}
+
+/* Center checkbox in CA Required column */
+::ng-deep .ag-cell-center-checkbox {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+::ng-deep .ag-cell-center-checkbox .ag-checkbox {
+  margin: 0 !important;
+}
+
+::ng-deep .ag-cell-center-checkbox .ag-checkbox-input-wrapper {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+/* Keep checkboxes centered during edit mode */
+::ng-deep .ag-cell-center-checkbox {
+  padding: 0 !important;
+}
+
+::ng-deep .ag-cell-center-checkbox.ag-cell-inline-editing {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 0 !important;
+}
+
+::ng-deep .ag-cell-center-checkbox .ag-cell-wrapper {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+::ng-deep .ag-cell-center-checkbox .ag-cell-editor {
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+::ng-deep .ag-cell-center-checkbox .ag-cell-edit-wrapper {
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+}
+
+/* Remove edit mode visual indicators */
+::ng-deep .ag-cell-center-checkbox.ag-cell-inline-editing::before,
+::ng-deep .ag-cell-center-checkbox.ag-cell-inline-editing::after {
+  display: none !important;
+}
+
+/* Center checkbox input itself */
+::ng-deep .ag-cell-center-checkbox input[type="checkbox"] {
+  margin: 0 auto !important;
+  display: block !important;
+}

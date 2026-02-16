@@ -1442,7 +1442,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             // prep and open serial/lot split
             this.splitSelectCount = 0;
             this.splitLabel = this.vari[0].SELECT_SERIAL_TO_SPLIT;
-            this.splitGridData = lodash.cloneDeep(this.domain.getNcData().serialMaster);
+            // Filter out already-split serials (those with modLinkFrom property indicating they came from a split)
+            let allSerials = lodash.cloneDeep(this.domain.getNcData().serialMaster);
+            this.splitGridData = this.filterAvailableSerialsForSplit(allSerials);
             if (!this.splitGridConfig) {
                 this.splitGridConfig = this.getTraceableSplitGridConfig(false);
             } else {
@@ -1454,7 +1456,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             // prep and open serial/lot split
             this.splitSelectCount = 0;
             this.splitLabel = this.vari[0].SELECT_TRACEABLE_TO_SPLIT;
-            this.splitGridData = lodash.cloneDeep(this.domain.getNcData().serialMaster);
+            // Filter out already-split traceables
+            let allTraceables = lodash.cloneDeep(this.domain.getNcData().serialMaster);
+            this.splitGridData = this.filterAvailableSerialsForSplit(allTraceables);
             if (!this.splitGridConfig) {
                 this.splitGridConfig = this.getTraceableSplitGridConfig(false);
             } else {
@@ -1481,6 +1485,52 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             this.disabledValues = this.letterValues.length > 1 ? this.letterValues.slice(0, this.letterValues.length - 1) : this.letterValues;
             showModal("#splitLetterChoose");
         }
+    }
+
+    /**
+     * Filter out serials/traceables that have already been split
+     * Bug Fix 2497413: Prevent selecting already-split serial numbers
+     * @param serials - Array of TraceableElementDTO to filter
+     * @returns Filtered array containing only serials available for splitting
+     */
+    filterAvailableSerialsForSplit(serials: TraceableElementDTO[]): TraceableElementDTO[] {
+        if (listNullOrEmpty(serials)) {
+            return [];
+        }
+
+        // Get all serials that have been allocated to serialCreate
+        // These are the serials currently assigned to letters in the NC
+        let allocatedSerials = new Set<number>();
+        if (this.domain.getNcData().serialCreate && this.domain.getNcData().serialCreate.length > 0) {
+            this.domain.getNcData().serialCreate.forEach(serial => {
+                if (serial.ncTransactSn) {
+                    allocatedSerials.add(serial.ncTransactSn);
+                }
+            });
+        }
+
+        // Filter serials to only include those that:
+        // 1. Are currently allocated to this NC (exist in serialCreate)
+        // 2. Don't have modLinkFrom property (haven't been split away to another NC)
+        return serials.filter(serial => {
+            // If serial has modLinkFrom, it came from a split and shouldn't be splitable again
+            if (serial.modLinkFrom && serial.modLinkFrom.trim() !== '') {
+                return false;
+            }
+
+            // Only show serials that are currently allocated to letters in this NC
+            // If transactSn exists in serialCreate, it's allocated and can be split
+            if (serial.transactSn && allocatedSerials.has(serial.transactSn)) {
+                return true;
+            }
+
+            // If no serialCreate records yet (early in process), show all unlinked serials
+            if (allocatedSerials.size === 0) {
+                return true;
+            }
+
+            return false;
+        });
     }
 
     getTraceableSplitGridConfig(splitLetter: boolean): TipGridConfig<SplitLetterDataType|TraceableElementDTO> {
@@ -1736,12 +1786,15 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     ncTraceableSplit(selected: TraceableElementDTO[]): void {
         let params: NonconformSplitTraceRequestDTO = {};
-        params.ncsn = this.domain.selectedListRow.ncsn;
+        // Bug Fix: Use ncData.ncsn (current NC) instead of selectedListRow.ncsn (list grid)
+        // This matches the pattern used in ncLetterSplit() at line 1782
+        params.ncsn = this.domain.ncData.ncsn;
         params.businessUnit = this.userData.businessUnit;
         params.splitToSingle = this.splitToSingle;
         params.splitList = selected;
         params.copyNcTaskPlan = this.domain.copyNcTaskPlan;
-        if (this.domain.selectedListRow.ncStatus === 'WD') {
+        // Bug Fix: Use ncData.ncStatus (current NC) instead of selectedListRow.ncStatus
+        if (this.domain.ncData.ncStatus === 'WD') {
             params.splitFromDisposition = true;
         } else {
             params.splitFromDisposition = false;
@@ -1750,6 +1803,11 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                // Bug Fix 2497413: Process createdNC array and update split references
+                if (data.createdNC && data.createdNC.length > 0) {
+                    this.updateSplitReferences(data.nonconformanceDTO, data.createdNC, selected);
+                }
+
                 this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = {};
                 this.domain.setNcData(data.nonconformanceDTO);
                 this.ncDataCopy = lodash.cloneDeep(this.domain.getNcData());
@@ -1761,6 +1819,75 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             }
             this.unlockNc(this.domain.ncData.ncsn, false);
         });
+    }
+
+    /**
+     * Update split references in parent NC after successful split
+     * Bug Fix 2497413: Populate splitToNcnumber field with child NC references
+     * @param parentNC - Updated parent NC data from backend
+     * @param createdNCs - Array of created child NCs
+     * @param splitSerials - Array of serials that were split
+     */
+    updateSplitReferences(parentNC: NonconformanceDTO, createdNCs: NonconformanceDTO[], splitSerials: TraceableElementDTO[]): void {
+        if (!createdNCs || createdNCs.length === 0) {
+            return;
+        }
+
+        // Build comma-separated list of child NC numbers
+        const childNcNumbers = createdNCs.map(nc => nc.ncnumber).join(', ');
+
+        // Get the transact SNs of serials that were split
+        const splitTransactSns = new Set(splitSerials.map(s => s.transactSn));
+
+        // Determine which letters these serials belonged to
+        const affectedLetters = new Set<string>();
+        if (parentNC.serialCreate && parentNC.serialCreate.length > 0) {
+            parentNC.serialCreate.forEach(serial => {
+                if (serial.ncTransactSn && splitTransactSns.has(serial.ncTransactSn)) {
+                    affectedLetters.add(serial.ncLetter);
+                }
+            });
+        }
+
+        // Update Disposition lines (nclinesD) with split references
+        if (parentNC.nclinesD && parentNC.nclinesD.length > 0) {
+            parentNC.nclinesD.forEach(line => {
+                if (affectedLetters.has(line.ncLetter)) {
+                    // Append to existing splitToNcnumber if present, otherwise set it
+                    if (line.splitToNcnumber && line.splitToNcnumber.trim() !== '') {
+                        line.splitToNcnumber += ', ' + childNcNumbers;
+                    } else {
+                        line.splitToNcnumber = childNcNumbers;
+                    }
+
+                    // Also update Instruction field (dispDescription) with split reference note
+                    const splitNote = '\n[Split to: ' + childNcNumbers + ']';
+                    if (line.dispDescription && line.dispDescription.trim() !== '') {
+                        // Append to existing instruction text if not already present
+                        if (!line.dispDescription.includes('[Split to:')) {
+                            line.dispDescription += splitNote;
+                        }
+                    } else {
+                        // Set as new instruction if field is empty
+                        line.dispDescription = 'NC split.' + splitNote;
+                    }
+                }
+            });
+        }
+
+        // Update Discrepancy lines (nclines) with split references for instruction field
+        if (parentNC.nclines && parentNC.nclines.length > 0) {
+            parentNC.nclines.forEach(line => {
+                if (affectedLetters.has(line.ncLetter)) {
+                    // Update splitToNcnumber in discrepancy lines as well
+                    if (line.splitToNcnumber && line.splitToNcnumber.trim() !== '') {
+                        line.splitToNcnumber += ', ' + childNcNumbers;
+                    } else {
+                        line.splitToNcnumber = childNcNumbers;
+                    }
+                }
+            });
+        }
     }
 
     ncLetterSplitClickOK() {

@@ -234,11 +234,9 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         this.timeLapseInfoGridDataCollection = this.timeLapseInfoGridDataCollection || new Map();
         this.domain.currentSelectedBatchIndex = (doNotResetBatch && this.domain.currentSelectedBatchIndex) ? this.domain.currentSelectedBatchIndex : 0;
         this.timeLapseInfoGridConfig = this.getTimeLapseInfoGridConfig();
-        if ( this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord
-            && this.domain.current.gridData[this.domain.current.recordIndex] &&
-            (this.domain.current.gridData[this.domain.current.recordIndex].manufacturingPlanRequired != "T"
-            || (this.domain.current.gridData[this.domain.current.recordIndex].planNumber
-                && this.domain.current.gridData[this.domain.current.recordIndex].planRevision))) {
+        const workOrderObj = this.domain.selectedWorkOrderData;
+        if (this.domain.currentOperationInfo?.woOperationStepRecord && workOrderObj
+            && (workOrderObj.manufacturingPlanRequired != "T" || (workOrderObj.planNumber && workOrderObj.planRevision))) {
             /*There has been another get instruction api call for operation completion process on shopFloorExecution.controller
             (method name: loadInstCustomElements()), any parameter chagnes made to this request object should be reflected to that
             method also to keep things consistent */
@@ -251,7 +249,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 "stepOrder":              this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
                 "subStepOrder":           this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
                 "routeCode":              this.domain.selectedWorkOrderData.templateRouteCodeUsed,
-                "routeNumber":            this.domain.selectedWorkOrderData.routingNumber,
+                "routeNumber":            this.domain.selectedWorkOrderData.templateRouteNumberUsed,
                 "businessUnit":           this.userData.businessUnit,
                 'planNumber':             this.domain.currentOperationInfo.woOperationStepRecord.planNumber,
                 'planRevision':           this.domain.currentOperationInfo.woOperationStepRecord.planRevision,
@@ -278,6 +276,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                     this.getSavedElementsInstData();
                     this.loadSnTransHist(null).then( () => {
                         this.dataCaptureIndex = this.domain.snTransHistSnList.length - 1;
+                        this.focusElementById("barCodeInput", 0);
                     });
                 } );
             this.setInstructionHeader();
@@ -2009,69 +2008,6 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
             }
         });
     }
-
-    //Comment it out because the intention is to use the common method from the common controller
-    // getSpcDataEntryGridConfig(element) {
-    //     let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-    //     gridConfig.columns = this.sfeInstructionsService.getSpcDataEntryGridColumns(this.vari[0], element);
-    //     gridConfig.columnAutoWidth = true;
-    //     gridConfig.editing = {
-    //         "mode": 'cell'
-    //     };
-    //     gridConfig.bindingOptions = {
-    //         'editing.allowUpdating': 'gridcanedit',
-    //         'dataSource':            'results'
-    //     };
-    //     gridConfig.height = 300;
-    //     gridConfig.width = "100%";
-    //     gridConfig.onRowClick = (e) => {
-    //         $log.info('onRowClick', e);
-    //         if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-    //             e.component.selectRows(e.key, false);
-    //         }
-    //     };
-
-    //     let superCustomizeColumns = gridConfig.customizeColumns;
-    //     gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-    //         superCustomizeColumns(columns);
-    //         if (refreshColumnOnly) {
-    //             return;
-    //         }
-    //         $.each(columns, function (index, col) {
-    //             if (col.dataField === 'variable') {
-    //                 col.editCellTemplate = (cellElement, options) => {
-    //                     $('<div>')
-    //                         .appendTo(cellElement)
-    //                         .dxTextBox({
-    //                             "value":          options.data.variable,
-    //                             "onValueChanged": (e) => {
-    //                                 options.setValue(e.value ? e.value : null);
-    //                             },
-    //                             "onKeyDown": (e) => {
-    //                                 if (e.event.keyCode == 9 ) {
-    //                                     let variable = lodash.get(e, 'event.target.value');
-    //                                     options.setValue(variable ? variable : null);
-    //                                 }
-    //                             }
-    //                         });
-    //                 };
-    //             }
-    //         });
-    //     };
-
-    //     gridConfig.onRowUpdating = (e) => {
-    //         e.newData.whoModified = this.userData.loginId;
-    //         e.newData.dateModified = this.getCurrentDate();
-    //     };
-    //     gridConfig.onRowUpdated = (e) => {
-    //         this.customeElementDataInstUpdated();
-    //     };
-    //     gridConfig.stateStoring = initGridStateStoring(this, element.spcDataEntryListContainer, element.spcDataEntryGenericName);
-    //     gridConfig.onToolbarPreparing = (e) => {
-    //         getToolBarConfig(e, this, element.spcDataEntryListContainer, element.spcDataEntryGenericName, this.gridConfigList, this.vari[0]);
-    //     };
-    //     return gridConfig;
-    // }
 
     prevRecordDataCapture(): void {
         if (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex > 0) {

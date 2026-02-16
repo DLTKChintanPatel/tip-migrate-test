@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.RowReader;
 import com.tiptech.tipqadatamodel.util.UTCDateDeserializer;
 import com.tiptech.tipqadatamodel.util.UTCDateSerializer;
 
@@ -21,7 +22,6 @@ import java.util.Date;
  * @author Paul
  */
 public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
-    private String workOrder;
     private String partNumber;
     private String partRevision;
     private String workOrderStatus;
@@ -58,10 +58,9 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private String workSupervisor;
     private String templateRouteCodeUsed;
     private Long templateRouteRevUsed;
-    private Long routingNumber;
+    private Long templateRouteNumberUsed;
     private String workOrderTemplateUsed;  // TFS-2506375: Renamed from woRoutingTemplate
     private Long woRoutingTemplateRev;
-    private long auditTrailRevision;
     private String whoModifiedRouting;
     @JsonSerialize( using = UTCDateSerializer.class )
     @JsonDeserialize( using = UTCDateDeserializer.class )
@@ -70,8 +69,6 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     // private String mrpRouteRev;
     private String routingRevision;  // TFS-2506375: Renamed from mrpRouteRev
     private String repairNumber;
-    private String hostOrganization;
-    private String businessUnit;
     private String routeType;
     private String routeReleased;
     private String partIsOnHold;
@@ -93,14 +90,9 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private String partBuyer;
     private String partFamily;
     private String priorityRating;
-    private Long planNumber;
-    private Long planRevision;
     private long attachmentGrp;
     private long routeNumber;
-    
-    private String planApprovalStatus;
     private String manufacturingPlanRequired;
-    
     private Long projectId;
     private Long taskId;
     private String planningGroup;
@@ -110,7 +102,6 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private String projectPriorityRating;
     private Long prioritySequence;
     private Long hostWorkOrderPriority;
-    private long changeEventNum;
     private Long holdStepOrder;
     private Long holdStepOrderSub;
     private Long shopFloorHeaderMtsn;
@@ -123,33 +114,97 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private Long nextStepOrder;
     private Long lastSubStepOrder;
     private Long nextSubStepOrder;
-    private Long stepOrderPlanNumber;
-    private Long stepOrderPlanRevision;
-    private boolean dataCapture;
     private Long changeCommentsMtsn;
     private Long attachGrpChangeComments;
-
-    private String nextWorkCenter;
-    private Date dateAdded; // G_WORK_ORDER_CALL_BOARD
-    
-    public String getPlanApprovalStatus() {
-        return planApprovalStatus;
-    }
-
-    public void setPlanApprovalStatus(String planApprovalStatus) {
-        this.planApprovalStatus = planApprovalStatus;
-    }
+    private Long totalCount;
 
     public SFEWorkOrderDTO () {
         super();
     }
 
-    public String getWorkOrder () {
-        return workOrder;
-    }
+    public SFEWorkOrderDTO(Object[] element) {
+        super(element, true);
 
-    public void setWorkOrder ( String workOrder ) {
-        this.workOrder = workOrder;
+        RowReader r = RowReader.of(element, 73);
+
+        this.partNumber = r.nextString();
+        this.partRevision = r.nextString();
+        this.workOrderStatus = r.nextString();
+        this.priority = r.nextString();
+        this.snPattern = r.nextString();
+        this.adddate = r.nextDate();
+        this.jobdate = r.nextDate();
+        this.project = r.nextString();
+        this.contract = r.nextString();
+        this.schCompleteDate = r.nextDate();
+        this.planner = r.nextString();
+        this.subjobNum = r.nextString();
+        this.customerId = r.nextString();
+        this.woOffset = r.nextBigDecimalOrZero();
+        this.partStdCost = r.nextBigDecimalOrZero();
+        this.actualCost = r.nextBigDecimalOrZero();
+        this.totalIncurredCost = r.nextBigDecimalOrZero();
+        this.workOrderType = r.nextString();
+        this.acctClassCode = r.nextString();
+        this.configEffDate = r.nextDate();
+        this.bomConfigId = r.nextString();
+        this.productGroup = r.nextString();
+        this.productSubgroup = r.nextString();
+        this.fracasIdentifier = r.nextString();
+        this.workSupervisor = r.nextString();
+        this.templateRouteCodeUsed = r.nextString();
+        this.templateRouteRevUsed = r.nextLongOrNull();
+        this.templateRouteNumberUsed = r.nextLongOrNull();
+        this.workOrderTemplateUsed = r.nextString();
+        this.woRoutingTemplateRev = r.nextLongOrNull();
+        this.whoModifiedRouting = r.nextString();
+        this.dateModifiedRouting = r.nextDate();
+        this.routingFromHost = r.nextString();
+        this.routingRevision = r.nextString();
+        this.repairNumber = r.nextString();
+        this.routeType = r.nextString();
+        this.routeReleased = r.nextString();
+        this.partIsOnHold = r.nextString();
+        this.partDesc = r.nextString();
+        this.workOrderNoteMtsn = r.nextLongOrNull();
+        this.rStatus = r.nextString();
+        this.traceBySerialNumber = r.nextString();
+        this.woSerialCount = r.nextLongOrNull();
+        this.warehouse = r.nextString();
+        this.factoryCode = r.nextString();
+        this.attachmentGrp = r.nextLongOrZero();
+        this.partFamily = r.nextString();
+        this.commodityCode = r.nextString();
+        this.partCriticalityCode = r.nextString();
+        this.moistureSensitivityLevel = r.nextString();
+        this.unitOfMeasure = r.nextString();
+        this.manufacturingPlanRequired = r.nextString();
+        this.projectId = r.nextLongOrNull();
+        this.taskId = r.nextLongOrNull();
+        this.planningGroup = r.nextString();
+        this.task = r.nextString();
+        this.alternate = r.nextString();
+        this.lotCode = r.nextString();
+        this.projectPriorityRating = r.nextString();
+        this.prioritySequence = r.nextLongOrNull();
+        this.hostWorkOrderPriority = r.nextLongOrNull();
+        this.holdStepOrder = r.nextLongOrNull();
+        this.holdStepOrderSub = r.nextLongOrNull();
+        this.shopFloorHeaderMtsn = r.nextLongOrNull();
+        this.shopFloorHeaderAttachGrp = r.nextLongOrZero();
+        this.shopFloorHeaderEnable = r.nextString();
+        this.routeNumber = r.nextLongOrZero();
+        this.projectDesc = r.nextString();
+        this.nextOperation = r.nextString();
+        this.lastOperation = r.nextString();
+        this.nextStepOrder = r.nextLongOrNull();
+        this.nextSubStepOrder = r.nextLongOrNull();
+        this.changeCommentsMtsn = r.nextLongOrNull();
+        this.attachGrpChangeComments = r.nextLongOrNull();
+        this.lastStepOrder = r.nextLongOrNull();
+        this.lastSubStepOrder = r.nextLongOrNull();
+        r.setIndex(element.length - 1);
+        this.totalCount = r.nextLong();
     }
 
     public String getPartNumber () {
@@ -376,12 +431,12 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
         this.templateRouteRevUsed = templateRouteRevUsed;
     }
 
-    public Long getRoutingNumber () {
-        return routingNumber;
+    public Long getTemplateRouteNumberUsed () {
+        return templateRouteNumberUsed;
     }
 
-    public void setRoutingNumber ( Long routingNumber ) {
-        this.routingNumber = routingNumber;
+    public void setTemplateRouteNumberUsed ( Long templateRouteNumberUsed ) {
+        this.templateRouteNumberUsed = templateRouteNumberUsed;
     }
 
     // TFS-2506375: Renamed from getWoRoutingTemplate
@@ -400,14 +455,6 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
 
     public void setWoRoutingTemplateRev ( Long woRoutingTemplateRev ) {
         this.woRoutingTemplateRev = woRoutingTemplateRev;
-    }
-
-    public long getAuditTrailRevision () {
-        return auditTrailRevision;
-    }
-
-    public void setAuditTrailRevision ( long auditTrailRevision ) {
-        this.auditTrailRevision = auditTrailRevision;
     }
 
     public String getWhoModifiedRouting () {
@@ -449,22 +496,6 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
 
     public void setRepairNumber ( String repairNumber ) {
         this.repairNumber = repairNumber;
-    }
-
-    public String getHostOrganization () {
-        return hostOrganization;
-    }
-
-    public void setHostOrganization ( String hostOrganization ) {
-        this.hostOrganization = hostOrganization;
-    }
-
-    public String getBusinessUnit () {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit ( String businessUnit ) {
-        this.businessUnit = businessUnit;
     }
 
     public String getRouteType () {
@@ -690,22 +721,6 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     public void setPlanningGroup(String planningGroup) {
         this.planningGroup = planningGroup;
     }
-    
-    public Long getPlanNumber() {
-        return (planNumber != null ? planNumber : 0L);
-    }
-
-    public void setPlanNumber(Long planNumber) {
-        this.planNumber = (planNumber != null ? planNumber : 0L);
-    }
-
-    public Long getPlanRevision() {
-        return (planRevision != null ? planRevision : 0L);
-    }
-
-    public void setPlanRevision(Long planRevision) {
-        this.planRevision = (planRevision != null ? planRevision : 0L);
-    }
 
     public String getAlternate() {
         return alternate;
@@ -746,16 +761,6 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     public void setHostWorkOrderPriority(Long hostWorkOrderPriority) {
         this.hostWorkOrderPriority = hostWorkOrderPriority;
     }
-
-    public long getChangeEventNum() {
-        return changeEventNum;
-    }
-
-    public void setChangeEventNum(long changeEventNum) {
-        this.changeEventNum = changeEventNum;
-    }
-
-
 
     public Long getHoldStepOrder() {
         return holdStepOrder;
@@ -861,30 +866,6 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
         this.nextSubStepOrder = nextSubStepOrder;
     }
 
-    public Long getStepOrderPlanNumber() {
-        return stepOrderPlanNumber;
-    }
-
-    public void setStepOrderPlanNumber(Long stepOrderPlanNumber) {
-        this.stepOrderPlanNumber = stepOrderPlanNumber;
-    }
-
-    public Long getStepOrderPlanRevision() {
-        return stepOrderPlanRevision;
-    }
-
-    public void setStepOrderPlanRevision(Long stepOrderPlanRevision) {
-        this.stepOrderPlanRevision = stepOrderPlanRevision;
-    }
-
-    public boolean isDataCapture() {
-        return dataCapture;
-    }
-
-    public void setDataCapture(boolean dataCapture) {
-        this.dataCapture = dataCapture;
-    }
-
     public Long getChangeCommentsMtsn() {
         return changeCommentsMtsn;
     }
@@ -901,19 +882,11 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
         this.attachGrpChangeComments = attachGrpChangeComments;
     }
 
-    public String getNextWorkCenter() {
-        return nextWorkCenter;
+    public Long getTotalCount() {
+        return totalCount;
     }
 
-    public void setNextWorkCenter(String nextWorkCenter) {
-        this.nextWorkCenter = nextWorkCenter;
-    }
-
-    public Date getDateAdded() {
-        return dateAdded;
-    }
-
-    public void setDateAdded(Date dateAdded) {
-        this.dateAdded = dateAdded;
+    public void setTotalCount(Long totalCount) {
+        this.totalCount = totalCount;
     }
 }

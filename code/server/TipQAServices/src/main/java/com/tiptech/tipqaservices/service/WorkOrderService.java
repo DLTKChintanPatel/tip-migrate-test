@@ -66,8 +66,8 @@ import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
+import com.tiptech.tipqadatamodel.domain.SnCustomDataSummary;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
-import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
@@ -94,8 +94,6 @@ import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
-import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEOperationNotesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SerialOperationStepRelationRequestDTO;
@@ -208,7 +206,6 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
-import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -225,7 +222,6 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.OutputStream;
 import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.sql.SQLException;
@@ -242,7 +238,6 @@ import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.zip.ZipOutputStream;
@@ -1225,7 +1220,7 @@ public class WorkOrderService {
                         allOldWoOpSteps.stream().filter(step ->
                                         step.getStepOrder() == op.getStepOrder() && step.getStepOrderSub() == op.getStepOrderSub())
                                 .findAny().ifPresent(oldOpStep -> gWorkOrderOperationSteps.setGroupId(oldOpStep.getGroupId()));
-                        workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, true);
+                        shopFloorService.saveOperationStepWithCustomData(gWorkOrderOperationSteps, true);
                         if ("I".equals(gWorkOrderOperationSteps.getRStatus())) {
                             List<ActionItem> actionItemList = shopFloorDAO.getActionItemList(
                                     gWorkOrderOperationSteps.getWorkOrder(),
@@ -1420,7 +1415,7 @@ public class WorkOrderService {
                 gWorkOrderOperationSteps.setStepQty(workOrder.getOrderQty());
                 gWorkOrderOperationSteps.setBusinessUnit(workOrder.getBusinessUnit());
                 workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
-                workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
+                shopFloorService.saveOperationStepWithCustomData(gWorkOrderOperationSteps, false);
             }
         } else if(!isNullorEmpty(workOrder.getWorkOrderTemplateUsed())) {
             List<WoOpStepResultDTO> woOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(workOrder.getWorkOrderTemplateUsed(), workOrder.getBusinessUnit(), businessUnits, workOrder.getWoRoutingTemplateRev());
@@ -1441,7 +1436,7 @@ public class WorkOrderService {
                 gWorkOrderOperationSteps.setBusinessUnit(workOrder.getBusinessUnit());
                 decideStepPlanNumberWhileAddingWoOpStep(gWorkOrderOperationSteps);
                 workOrderDAO.updateOperationStepTotalRunHours(gWorkOrderOperationSteps, workOrder);
-                workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, true);
+                shopFloorService.saveOperationStepWithCustomData(gWorkOrderOperationSteps, true);
             }
         }
     }

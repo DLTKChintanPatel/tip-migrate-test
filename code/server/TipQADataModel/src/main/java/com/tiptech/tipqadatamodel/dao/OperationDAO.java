@@ -138,15 +138,6 @@ public class OperationDAO extends BaseDAO {
             return null;
         }
     }
-
-    public boolean isOperationCommonByHist(Long GOperationHistPk) {
-        GOperation gOp = getOperationByHist(GOperationHistPk);
-        if (!isNull(gOp)) {
-            return "T".equals(gOp.getCommonOperation());
-        } else {
-            return false;
-        }
-    }
     
     public GOperation getOperationByRev(String operationCode, List<String> businessUnits, long revision) {
         return getOperationByRev(operationCode, businessUnits, null, null, revision);
