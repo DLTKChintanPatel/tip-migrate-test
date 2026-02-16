@@ -6,7 +6,7 @@
                 <span>
                     <dx-check-box
                         id='genericCodeMaintenanceQueryButtonRowCheckbox1'
-                        [value]="domain.queryData().usingChildren"
+                        [value]="getQueryDataValue('usingChildren')"
                         (onValueChanged)="onQueryDataChange('usingChildren', $event)"
                         [text]="lang().INCLUDE_CHILD_BU"
                         class="dx-check-box-font-fix">
@@ -17,7 +17,7 @@
                 <span>
                     <dx-check-box
                         id='genericCodeMaintenanceQueryButtonRowCheckbox2'
-                        [value]="domain.queryData().active"
+                        [value]="getQueryDataValue('active')"
                         (onValueChanged)="onQueryDataChange('active', $event)"
                         [text]="lang()['ACTIVE']"
                         (focus)="helpModalListener(lang()['ACTIVE'], 'Active_Status', 'a111f3dd4673eac698bb1447d8feaa7c7fdebaaaad7935f1a17718fd0a8c8808:0')">
