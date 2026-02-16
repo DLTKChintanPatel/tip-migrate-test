@@ -175,16 +175,21 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
     /**
      * Normal mode: Read all released documents with pagination
      * Task 2536144: Original batch job behavior
+     * Task 2591407: Added checkpoint-based filtering for true resumption
+     * Task 2588926: Fixed double-skipping issue (removed OFFSET when using checkpoint)
      */
     private List<DmsDocument> readNormalDocuments() {
         long lastProcessedDmsn = checkpointManager.getLastProcessedDmsn();
-        int pageOffset = getPage() * getPageSize();
 
-        logger.info("READER (NORMAL): Fetching page {} (offset {}, checkpoint at DMSN {})",
-            getPage(), pageOffset, lastProcessedDmsn);
+        logger.info("READER (NORMAL): Fetching page {} (checkpoint at DMSN {})",
+            getPage(), lastProcessedDmsn);
 
+        // Task 2588926: Remove OFFSET when using checkpoint filtering
+        // The checkpoint (WHERE DMSN > ?) already skips processed documents
+        // Using OFFSET causes double-skipping and misses documents entirely
+        // Use TOP instead of FETCH NEXT (SQL Server doesn't allow FETCH without OFFSET)
         String sql = """
-            SELECT
+            SELECT TOP (?)
                 d.DMSN, d.BUSINESS_UNIT, d.DOC_REV, d.FILENAME,
                 d.DOC_PATH, d.DOC_TITLE, d.DM_STATUS, d.DEPT_NUMBER,
                 d.DM_CATEGORY, d.DM_TYPE_CODE, d.DOC_AUTHOR, d.OWNER,
@@ -196,21 +201,20 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
                 AND d.DMRSN = r.DMRSN
             WHERE d.DM_STATUS IN ('REL')
                 AND d.FILENAME IS NOT NULL
+                AND d.DMSN > ?
             ORDER BY d.DMSN ASC
-            OFFSET ? ROWS
-            FETCH NEXT ? ROWS ONLY
         """;
 
         logger.info("DEBUG: Executing NORMAL mode SQL query");
-        logger.info("  - offset: {}", pageOffset);
+        logger.info("  - checkpoint (lastProcessedDmsn): {}", lastProcessedDmsn);
         logger.info("  - pageSize: {}", getPageSize());
 
         long queryStartTime = System.currentTimeMillis();
         List<DmsDocument> documents = jdbcTemplate.query(
             sql,
             new DmsDocumentRowMapper(),
-            pageOffset,
-            getPageSize()
+            getPageSize(),
+            lastProcessedDmsn
         );
 
         long queryDurationMs = System.currentTimeMillis() - queryStartTime;

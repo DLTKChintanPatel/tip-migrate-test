@@ -67,6 +67,9 @@ public class DmsBatchController {
     private com.tiptech.dela.batch.DMSSyncStatusManager syncStatusManager;
 
     @Autowired
+    private com.tiptech.dela.batch.CheckpointManager checkpointManager;
+
+    @Autowired
     private com.tiptech.dela.repository.DelaSkippedDocumentRepository skippedDocRepository;
 
     /**
@@ -129,6 +132,26 @@ public class DmsBatchController {
             logger.info("═══════════════════════════════════════════════════════════════");
             return ResponseEntity.status(HttpStatus.FORBIDDEN)
                 .body(createErrorResponse("SYNC_BLOCKED", blockingReason));
+        }
+
+        // Task 2591407: Smart checkpoint reset for fresh job start
+        // If this is NOT a restart and last job status is COMPLETED/FAILED/NOT_STARTED, reset checkpoint
+        if (!restart) {
+            String lastStatus = syncStatusManager.getLastSyncStatus();
+
+            if (lastStatus == null ||
+                "COMPLETED".equals(lastStatus) ||
+                "FAILED".equals(lastStatus) ||
+                "NOT_STARTED".equals(lastStatus)) {
+
+                logger.info("Fresh job start detected (last status: {}) - resetting checkpoint",
+                    lastStatus != null ? lastStatus : "none");
+                checkpointManager.resetCheckpoint();
+            } else {
+                logger.info("Continuing with existing checkpoint (last status: {})", lastStatus);
+            }
+        } else {
+            logger.info("Restart mode - preserving checkpoint from stopped job");
         }
 
         try {

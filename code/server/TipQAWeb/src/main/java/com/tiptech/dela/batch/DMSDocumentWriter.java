@@ -62,11 +62,16 @@ public class DMSDocumentWriter implements ItemWriter<ProcessedDocument> {
     // Thread-safe Set for concurrent access
     private Set<String> uniqueDocuments;
 
+    // Base file count from previous executions (for restart resumption)
+    // Task 2591407: fileCount should resume from last count on restart
+    private int baseFileCount = 0;
+
     // Reference to current step execution for storing unique count
     private StepExecution stepExecution;
 
     /**
      * Initialize unique document tracking at the start of each step
+     * Task 2591407: Resume fileCount from previous execution on restart
      */
     @BeforeStep
     public void beforeStep(StepExecution stepExecution) {
@@ -74,6 +79,15 @@ public class DMSDocumentWriter implements ItemWriter<ProcessedDocument> {
         this.uniqueDocuments = ConcurrentHashMap.newKeySet();
         this.successCount.set(0);
         this.failureCount.set(0);
+
+        // Restore fileCount from previous execution on restart
+        // This ensures fileCount is cumulative across job restarts
+        this.baseFileCount = stepExecution.getExecutionContext().getInt("uniqueFileCount", 0);
+
+        if (baseFileCount > 0) {
+            logger.info("✓ Resuming fileCount from previous execution: {}", baseFileCount);
+        }
+
         logger.info("Initialized unique document tracking for step execution: {}", stepExecution.getId());
     }
 
@@ -149,14 +163,17 @@ public class DMSDocumentWriter implements ItemWriter<ProcessedDocument> {
                 String documentKey = doc.getDmsn() + ":" + doc.getBusinessUnit();
                 uniqueDocuments.add(documentKey);
 
-                // Store unique count in step execution context for status API
+                // Store cumulative unique count in step execution context for status API
+                // Task 2591407: fileCount = base count from previous executions + new documents in current execution
                 if (stepExecution != null) {
-                    stepExecution.getExecutionContext().putInt("uniqueFileCount", uniqueDocuments.size());
+                    int cumulativeFileCount = baseFileCount + uniqueDocuments.size();
+                    stepExecution.getExecutionContext().putInt("uniqueFileCount", cumulativeFileCount);
                 }
 
                 successCount.incrementAndGet();  // Thread-safe increment
 
-                logger.debug("Unique documents count: {}", uniqueDocuments.size());
+                logger.debug("Unique documents count (current execution): {}, cumulative fileCount: {}",
+                    uniqueDocuments.size(), baseFileCount + uniqueDocuments.size());
 
             } catch (Exception e) {
                 logger.error("  └─ ✗ Write failed for DMSN:{}: {}", doc.getDmsn(), e.getMessage());
