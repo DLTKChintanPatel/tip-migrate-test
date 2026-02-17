@@ -959,9 +959,15 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         // Update status in both records
                         if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
                             this.domain.modifiedRiIdentRec.riRecord.inspStatus = data.riRecord.inspStatus;
+                            if (data.riRecord.dateInsp) {
+                                this.domain.modifiedRiIdentRec.riRecord.dateInsp = data.riRecord.dateInsp;
+                            }
                         }
                         if (this.domain.currentSelectedRI) {
                             this.domain.currentSelectedRI.inspStatus = data.riRecord.inspStatus;
+                            if (data.riRecord.dateInsp) {
+                                this.domain.currentSelectedRI.dateInsp = data.riRecord.dateInsp;
+                            }
                         }
                         
                         // If status is now "S", update UI for editing
