@@ -1,36 +1,38 @@
 <!-- --ignore-html-conversion -->
 <div class="container">
     <div [hidden]="!showShelfWarningMessage()">
-        <strong style="color: blue">WARNING: Material will expire in less than {{record.shelfLifeWarningHours}}
+        <strong style="color: blue">WARNING: Material will expire in less than {{record().shelfLifeWarningHours}}
             Hours!!</strong>
     </div>
     <div class="row">
         <div class="col-xs-4">
             <div class="row">
                 <label >{{lang().LOT_CODE}}</label>
-                <span class="required" [hidden]="!domain.newRecord">*</span>
+                <span class="required" [hidden]="!domain.newRecord()">*</span>
             </div>
             <div class="row">
-                <input id="lotCodeInput" class="form-control" [ngClass]="{'required-field': domain.newRecord}"  capitalize="true" [disabled]="!domain.newRecord || domain.copyRecordWIP"
+                <input id="lotCodeInput" class="form-control" [ngClass]="{'required-field': domain.newRecord()}"  capitalize="true" [disabled]="!domain.newRecord() || domain.copyRecordWIP()"
                        type="text" maxlength="50"
-                       [(ngModel)]="record.lotCode" style="width:80%" name="lotCodeInput" autocomplete="off" (focus)="helpModalListener(lang().LOT_CODE, 'Lot_Code', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:0')">
+                       [ngModel]="record().lotCode" (ngModelChange)="updateRecordField('lotCode', $event)" style="width:80%" name="lotCodeInput" autocomplete="off" (focus)="helpModalListener(lang().LOT_CODE, 'Lot_Code', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:0')">
             </div>
         </div>
         <div class="col-xs-4">
             <div class="row">
                 <label>{{lang().CONTAINER}}</label>
-                <span class="required" [hidden]="!domain.newRecord">*</span>
+                <span class="required" [hidden]="!domain.newRecord()">*</span>
             </div>
             <div class="row">
-                <input id="containerInput" (ngModelChange)="dataChanged()" class="form-control col-xs-10" [ngClass]="{'required-field': domain.newRecord}" type="text"
-                       [(ngModel)]="record.container" maxlength="50"
+                <input id="containerInput" class="form-control col-xs-10" [ngClass]="{'required-field': domain.newRecord()}" type="text"
+                       [ngModel]="record().container" (ngModelChange)="updateRecordField('container', $event); dataChanged()" maxlength="50"
                        [disabled]="disableField()"
                        style="width:70%" name="containerInput" autocomplete="off"
                        (focus)="helpModalListener(lang().CONTAINER, 'CONTAINER', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:1')">
-                <button id='inventoryButton1' class="btn btn-default col-xs-2" *ngIf="record.lotCode && domain.newRecord"
-                        [disabled]="!domain.newRecord"
-                        (click)="getNextContainerValue()" type="button"
-                        style="display:inline-block"><strong>#</strong></button>
+                @if (record().lotCode && domain.newRecord()) {
+                    <button id='inventoryButton1' class="btn btn-default col-xs-2"
+                            [disabled]="!domain.newRecord()"
+                            (click)="getNextContainerValue()" type="button"
+                            style="display:inline-block"><strong>#</strong></button>
+                }
             </div>
         </div>
         <div class="col-xs-4">
@@ -40,12 +42,14 @@
             </div>
             <div class="row">
                 <input id="toolNumInput" [disabled]="disableFldForStorageLocationAssetNumber()" capitalize="true" maxlength="50"
-                       (ngModelChange)="dataChanged()" class="form-control" [ngClass]="{'required-field': assetNumberRequired()}" 
-                       type="text" [(ngModel)]="record.toolNum" (blur)="findStorageLocationOnBlur(true)"
+                       class="form-control" [ngClass]="{'required-field': assetNumberRequired()}"
+                       type="text" [ngModel]="record().toolNum" (ngModelChange)="updateRecordField('toolNum', $event); dataChanged()" (blur)="findStorageLocationOnBlur(true)"
                        style="width:80%" name="toolNumInput" autocomplete="off" list="storageLocMRUList"
                        (focus)="helpModalListener(lang().STORAGE_LOCATION_ASSET_NUMBER, 'STORAGE_LOCATION_ASSET_NUMBER', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:2')">
                 <datalist id="storageLocMRUList">
-                    <option *ngFor="let mruData of storageLocMRUValues" value="{{mruData}}">{{mruData}}</option>
+                    @for (mruData of storageLocMRUValues; track mruData) {
+                        <option [value]="mruData">{{mruData}}</option>
+                    }
                 </datalist>
                 <span [hidden]="disableFldForStorageLocationAssetNumber()"
                 (click)="openAssetNumberFindForm()"
@@ -62,15 +66,17 @@
             </div>
             <div class="row">
                 <input [disabled]="isWorkOrderDisabled()" id="woInput"
-                        (ngModelChange)="dataChanged();clearWorkOrderFields();" class="form-control" type="text"
-                        [(ngModel)]="record.workOrder"  maxlength="50"
+                        class="form-control" type="text"
+                        [ngModel]="record().workOrder" (ngModelChange)="updateRecordField('workOrder', $event); dataChanged(); clearWorkOrderFields()" maxlength="50"
                         (blur)="findWoOnBlur()"
                         style="width:80%" list="workOrderMRUList" name="woInput" autocomplete="off" (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:3')">
                         <datalist id="workOrderMRUList">
-                            <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}">{{mruData}}</option>
+                            @for (mruData of workOrderMRUValues; track mruData) {
+                                <option [value]="mruData">{{mruData}}</option>
+                            }
                         </datalist>
                         <span
-                [hidden]="isWorkOrderDisabled() || poNumChanged"
+                [hidden]="isWorkOrderDisabled() || poNumChanged()"
                 (click)="openWorkOrderFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -82,13 +88,13 @@
             </div>
             <div class="row">
                 <input capitalize="true" id="receiverNumberFld"
-                        [disabled]="disableFldBasedOnConditionForReceiver() || record.workOrder || poNumChanged || domain.partNumberOnly || domain.supplierRestricted"
+                        [disabled]="disableFldBasedOnConditionForReceiver() || record().workOrder || poNumChanged() || domain.partNumberOnly() || domain.supplierRestricted()"
                         class="form-control" type="text"
                         (blur)="findReceiverOnBlur()" maxlength="50"
-                        (ngModelChange)="clearReveiverFields();"
-                        [(ngModel)]="record.receiverNumber" style="width:80%" name="none" autocomplete="off" (focus)="helpModalListener(lang().RECEIVER_NUMBER, 'Receiver_Number', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:4')">
+                        [ngModel]="record().receiverNumber" (ngModelChange)="updateRecordField('receiverNumber', $event); clearReveiverFields()"
+                        style="width:80%" name="none" autocomplete="off" (focus)="helpModalListener(lang().RECEIVER_NUMBER, 'Receiver_Number', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:4')">
                         <span
-                            [hidden]="disableFldBasedOnConditionForReceiver() || record.workOrder || poNumChanged || domain.supplierRestricted"
+                            [hidden]="disableFldBasedOnConditionForReceiver() || record().workOrder || poNumChanged() || domain.supplierRestricted()"
                             (click)="openRecNumberFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -100,8 +106,8 @@
             </div>
             <div class="row">
                 <input [disabled]="isPoNumberDisabled()" id="poNumberInput"
-                       (ngModelChange)="dataChanged(); enableDisableWoRecFld();clearPoNumberFields(); " class="form-control" type="text"
-                       [(ngModel)]="record.poNumber" maxlength="50"
+                       class="form-control" type="text"
+                       [ngModel]="record().poNumber" (ngModelChange)="updateRecordField('poNumber', $event); dataChanged(); enableDisableWoRecFld(); clearPoNumberFields()" maxlength="50"
                        (blur)="getDataByPoNumber()"
                        style="width:80%" name="poNumberInput" autocomplete="off"
                        (focus)="helpModalListener(lang().PO_NUMBER, 'PO_Number', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:5')" capitalize="true"><span
@@ -118,8 +124,8 @@
                 <label >{{lang().PO_RELEASE_NUMBER}}</label>
             </div>
             <div class="row">
-                <input id='inventory1' [disabled]="disablePoNumberFields() || domain.supplierRestricted || domain.partNumberOnly" class="form-control"
-                        (ngModelChange)="dataChanged()" type="text" validate-number [(ngModel)]="record.poReleaseNum"
+                <input id='inventory1' [disabled]="disablePoNumberFields() || domain.supplierRestricted() || domain.partNumberOnly()" class="form-control"
+                        type="text" validate-number [ngModel]="record().poReleaseNum" (ngModelChange)="updateRecordField('poReleaseNum', $event); dataChanged()"
                         (blur)="getDataByPoNumber()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
                         style="width:80%"
                         (focus)="helpModalListener(lang().PO_RELEASE_NUMBER, 'Release_Number', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:6')">
@@ -130,8 +136,8 @@
                 <label >{{lang().PO_LINE_NUMBER}}</label>
             </div>
             <div class="row">
-                <input id='inventory2' [disabled]="disablePoNumberFields() || domain.supplierRestricted || domain.partNumberOnly"
-                        class="form-control" (ngModelChange)="dataChanged()" type="text" validate-number [(ngModel)]="record.poLine"
+                <input id='inventory2' [disabled]="disablePoNumberFields() || domain.supplierRestricted() || domain.partNumberOnly()"
+                        class="form-control" type="text" validate-number [ngModel]="record().poLine" (ngModelChange)="updateRecordField('poLine', $event); dataChanged()"
                         (blur)="getDataByPoNumber()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
                         style="width:80%"
                         (focus)="helpModalListener(lang().PO_LINE_NUMBER, 'PO_Line_Number', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:7')">
@@ -140,18 +146,24 @@
         <div class="col-xs-4">
             <div class="row">
                 <label>{{lang().INVENTORY_STATUS}}</label>
-                <span class="required" [hidden]="!domain.newRecord">*</span>
+                <span class="required" [hidden]="!domain.newRecord()">*</span>
             </div>
             <div class="row">
-                <input id='inventory3' class="form-control" *ngIf="!domain.newRecord || domain.copyRecordWIP" type="text" [(ngModel)]="record.inventoryStatus"
-                    [disabled]="disableFieldAdvanced()"
+                @if (!domain.newRecord() || domain.copyRecordWIP()) {
+                    <input id='inventory3' class="form-control" type="text" [ngModel]="record().inventoryStatus" (ngModelChange)="updateRecordField('inventoryStatus', $event)"
+                        [disabled]="disableFieldAdvanced()"
                     style="width:80%" name="none" autocomplete="off" (focus)="helpModalListener(lang().INVENTORY_STATUS, 'INVENTORY_STATUS', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:8')">
-                <select id="inventoryStatusSelect" *ngIf="domain.newRecord && !domain.copyRecordWIP" class="form-control" 
-                    [ngClass]="{'required-field': domain.newRecord}" style="width:80%" 
-                    [(ngModel)]="record.inventoryStatus" 
-                    [disabled]="disableFieldAdvanced()">
-                    <option *ngFor="let x of domain.activeStatuses" [value]="x">{{x}}</option>
-                </select>    
+                }
+                @if (domain.newRecord() && !domain.copyRecordWIP()) {
+                    <select id="inventoryStatusSelect" class="form-control"
+                        [ngClass]="{'required-field': domain.newRecord()}" style="width:80%"
+                        [ngModel]="record().inventoryStatus" (ngModelChange)="updateRecordField('inventoryStatus', $event)"
+                        [disabled]="disableFieldAdvanced()">
+                        @for (x of domain.activeStatuses(); track x) {
+                            <option [value]="x">{{x}}</option>
+                        }
+                    </select>
+                }
             </div>
         </div>
     </div>
@@ -161,7 +173,7 @@
                 <label >{{lang().SUPPLIER}}</label>
             </div>
             <div class="row">
-                <input id='inventory4' class="form-control" [disabled]="true" type="text" [(ngModel)]="record.supplier"
+                <input id='inventory4' class="form-control" [disabled]="true" type="text" [ngModel]="record().supplier" (ngModelChange)="updateRecordField('supplier', $event)"
                         style="width:80%" name="none" autocomplete="off" (focus)="helpModalListener(lang().SUPPLIER, 'Supplier', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:10')">
             </div>
         </div>
@@ -170,7 +182,7 @@
                 <label >{{lang().SUPPLIER_NAME}}</label>
             </div>
             <div class="row">
-                <input id='inventory5' class="form-control" [disabled]="true" type="text" [(ngModel)]="record.supplierName"
+                <input id='inventory5' class="form-control" [disabled]="true" type="text" [ngModel]="record().supplierName" (ngModelChange)="updateRecordField('supplierName', $event)"
                         style="width:80%" name="none" autocomplete="off" (focus)="helpModalListener(lang().SUPPLIER_NAME, 'Supplier_Name', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:11')">
             </div>
         </div>
@@ -179,7 +191,7 @@
                 <label >{{lang().SITE_CODE}}</label>
             </div>
             <div class="row">
-                <input id='inventory6' class="form-control" [disabled]="true" type="text" [(ngModel)]="record.siteCode"
+                <input id='inventory6' class="form-control" [disabled]="true" type="text" [ngModel]="record().siteCode" (ngModelChange)="updateRecordField('siteCode', $event)"
                        style="width:80%" name="none" autocomplete="off" (focus)="helpModalListener(lang().SITE_CODE, 'Site_Code', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:12')">
             </div>
         </div>
@@ -191,7 +203,7 @@
             </div>
             <div class="row">
                 <input id='inventory7' class="form-control" [disabled]="true" type="text"
-                        [(ngModel)]="record.customerId" style="width:80%" (focus)="helpModalListener(lang().CUSTOMER, 'Customer', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:13')">
+                        [ngModel]="record().customerId" (ngModelChange)="updateRecordField('customerId', $event)" style="width:80%" (focus)="helpModalListener(lang().CUSTOMER, 'Customer', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:13')">
             </div>
         </div>
         <div class="col-xs-4">
@@ -203,8 +215,9 @@
                     <tip-date-field
                         [elementId]="'dateOfInventoryElementId'"
                         [inputId]="'dateOfInventoryInputId'"
-                        [(value)]="record.dateOfInventory"
-                        [readOnly]="disableFldBasedOnCondition() || !domain.newRecord"
+                        [value]="record().dateOfInventory"
+                        (onValueChanged)="updateRecordField('dateOfInventory', $event)"
+                        [readOnly]="disableFldBasedOnCondition() || !domain.newRecord()"
                         min="1900-01-01"
                         max="9999-12-31"
                         type="datetime"
@@ -217,7 +230,7 @@
         </div>
         <div class="col-xs-4">
             <div class="row" style="margin-top:20px">
-                <input id='inventory9' type="checkbox"  [disabled]="disableFldBasedOnCondition() || record.workOrder || record.receiverNumber || record.poNumber || domain.supplierRestricted" [(ngModel)]="domain.partNumberOnly"
+                <input id='inventory9' type="checkbox"  [disabled]="disableFldBasedOnCondition() || record().workOrder || record().receiverNumber || record().poNumber || domain.supplierRestricted()" [ngModel]="domain.partNumberOnly()" (ngModelChange)="domain.partNumberOnly.set($event)"
                 (focus)="helpModalListener(lang().PART_NUMBER_ONLY, 'PART_NUMBER_ONLY', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:15')"/> <label>{{ lang().PART_NUMBER_ONLY }} </label>
             </div>
         </div>
@@ -229,7 +242,7 @@
             </div>
             <div class="row">
                 <input id='inventory10' class="form-control uppercase" [disabled]="true" type="text"
-                        [(ngModel)]="record.purchasingUom" style="width:80%">
+                        [ngModel]="record().purchasingUom" (ngModelChange)="updateRecordField('purchasingUom', $event)" style="width:80%">
             </div>
         </div>
         <div class="col-xs-4">
@@ -238,7 +251,7 @@
             </div>
             <div class="row">
                 <input id='inventory11' class="form-control" [disabled]="true" type="number"
-                        [(ngModel)]="record.receiverQuantity" style="width:80%">
+                        [ngModel]="record().receiverQuantity" (ngModelChange)="updateRecordField('receiverQuantity', $event)" style="width:80%">
             </div>
         </div>
          
@@ -250,13 +263,15 @@
             <div class="col-xs-4">
                 <div class="row">
                     <label >{{lang().PART_NUMBER}}</label>
-                    <span class="required" [hidden]="!domain.partNumberOnly || (!domain.newRecord && record.partNumber)">*</span>
+                    <span class="required" [hidden]="!domain.partNumberOnly() || (!domain.newRecord() && record().partNumber)">*</span>
                 </div>
                 <div class="row">
-                    <input class="form-control" [disabled]="isPartNumberDisabled()" capitalize="true" type="text" [(ngModel)]="record.partNumber" (ngModelChange)="clearPartNumberFields();"  (blur)="findPartNumberOnBlur()" id="partNumberInput" list="partNumberMRUList" style="width:80%" name="none" autocomplete="off"
-                    [ngClass]="{'required-field': domain.partNumberOnly && (domain.newRecord || !record.partNumber)}" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:16')">
+                    <input class="form-control" [disabled]="isPartNumberDisabled()" capitalize="true" type="text" [ngModel]="record().partNumber" (ngModelChange)="updateRecordField('partNumber', $event); clearPartNumberFields()"  (blur)="findPartNumberOnBlur()" id="partNumberInput" list="partNumberMRUList" style="width:80%" name="none" autocomplete="off"
+                    [ngClass]="{'required-field': domain.partNumberOnly() && (domain.newRecord() || !record().partNumber)}" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:16')">
                         <datalist id="partNumberMRUList">
-                            <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
+                            @for (partNumberMRUData of partNumberMRUValues; track partNumberMRUData) {
+                                <option value="{{partNumberMRUData}}">{{partNumberMRUData}}</option>
+                            }
                         </datalist>
                         <span [hidden]="isPartNumberDisabled()"
                         (click)="insertPartNumber()"
@@ -269,7 +284,7 @@
                     <label >{{lang().DESCRIPTION}}</label>
                 </div>
                 <div class="row">
-                    <input id='inventory12' class="form-control" [disabled]="true" type="text" [(ngModel)]="record.partDesc"
+                    <input id='inventory12' class="form-control" [disabled]="true" type="text" [ngModel]="record().partDesc" (ngModelChange)="updateRecordField('partDesc', $event)"
                         style="width:80%" name="none" autocomplete="off" (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:17')">
                 </div>
             </div>
@@ -278,7 +293,7 @@
                     <label >{{lang().BUYER}}</label>
                 </div>
                 <div class="row">
-                    <input id='inventory13' class="form-control" [disabled]="true" type="text" [(ngModel)]="record.partBuyer"
+                    <input id='inventory13' class="form-control" [disabled]="true" type="text" [ngModel]="record().partBuyer" (ngModelChange)="updateRecordField('partBuyer', $event)"
                         style="width:80%" name="none" autocomplete="off" (focus)="helpModalListener(lang().BUYER, 'Buyer', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:18')">
                         <span
                             (click)="drilldownInfoOpen('BUYER')"
@@ -293,7 +308,7 @@
                     <label >{{lang().PLANNER}}</label>
                 </div>
                 <div class="row">
-                    <input id='inventory14' class="form-control" type="text" [disabled]="true" [(ngModel)]="record.partPlanner"
+                    <input id='inventory14' class="form-control" type="text" [disabled]="true" [ngModel]="record().partPlanner" (ngModelChange)="updateRecordField('partPlanner', $event)"
                         style="width:80%" name="none" autocomplete="off" (focus)="helpModalListener(lang().PLANNER, 'Planner', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:19')">
                         <span
                             (click)="drilldownInfoOpen('PLANNER')"
@@ -306,7 +321,7 @@
                     <label >{{lang().SHELF_LIFE_DAYS}}</label>
                 </div>
                 <div class="row">
-                    <input id='inventory15' class="form-control" [disabled]="true" type="text" validate-number [(ngModel)]="record.shelfLife"
+                    <input id='inventory15' class="form-control" [disabled]="true" type="text" validate-number [ngModel]="record().shelfLife" (ngModelChange)="updateRecordField('shelfLife', $event)"
                         style="width:80%" (focus)="helpModalListener(lang().SHELF_LIFE_DAYS, 'Shelf_Life_Days', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:20')">
                 </div>
             </div>
@@ -315,7 +330,7 @@
                     <label>{{lang().SHELF_LIFE_DAYS_WIP}}</label>
                 </div>
                 <div class="row">
-                    <input id='inventory16' class="form-control" [disabled]="true" type="text" validate-number [(ngModel)]="record.shelfLifeDaysWip"
+                    <input id='inventory16' class="form-control" [disabled]="true" type="text" validate-number [ngModel]="record().shelfLifeDaysWip" (ngModelChange)="updateRecordField('shelfLifeDaysWip', $event)"
                         style="width:80%" (focus)="helpModalListener(lang().SHELF_LIFE_DAYS_WIP, 'SHELF_LIFE_DAYS_WIP', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:21')">
                 </div>
             </div>
@@ -326,7 +341,7 @@
                     <label>{{lang().MECHANICAL_LIFE_MINUTES}}</label>
                 </div>
                 <div class="row">
-                    <input id='inventory17' class="form-control" [disabled]="true" type="text" validate-number [(ngModel)]="record.roomLifeMinutes"
+                    <input id='inventory17' class="form-control" [disabled]="true" type="text" validate-number [ngModel]="record().roomLifeMinutes" (ngModelChange)="updateRecordField('roomLifeMinutes', $event)"
                         style="width:80%" (focus)="helpModalListener(lang().MECHANICAL_LIFE_MINUTES, 'MECHANICAL_LIFE_MINUTES', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:22')">
                 </div>
             </div>
@@ -335,7 +350,7 @@
                     <label>{{lang().LIFE_LIMIT_DAYS}}</label>
                 </div>
                 <div class="row">
-                    <input id='inventory18' class="form-control" [disabled]="true" type="text" validate-number [(ngModel)]="record.lifeLimitDays"
+                    <input id='inventory18' class="form-control" [disabled]="true" type="text" validate-number [ngModel]="record().lifeLimitDays" (ngModelChange)="updateRecordField('lifeLimitDays', $event)"
                         style="width:80%" (focus)="helpModalListener(lang().LIFE_LIMIT_DAYS, 'LIFE_LIMIT_DAYS', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:23')">
                 </div>
             </div>
@@ -345,7 +360,7 @@
                 </div>
                 <div class="row">
                     <input id='inventory19' class="form-control" [disabled]="true" type="text" validate-number
-                        [(ngModel)]="record.requalificationLimit" style="width:80%"
+                        [ngModel]="record().requalificationLimit" (ngModelChange)="updateRecordField('requalificationLimit', $event)" style="width:80%"
                         (focus)="helpModalListener(lang().REQUALIFICATION_LIMIT, 'REQUALIFICATION_LIMIT', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:24')">
                 </div>
             </div>
@@ -356,7 +371,7 @@
                     <label>{{lang().COOLER_LIFE_MINUTES}}</label>
                 </div>
                 <div class="row">
-                    <input id='inventory20' class="form-control" [disabled]="true" type="text" validate-number [(ngModel)]="record.coolerLifeMinutes"
+                    <input id='inventory20' class="form-control" [disabled]="true" type="text" validate-number [ngModel]="record().coolerLifeMinutes" (ngModelChange)="updateRecordField('coolerLifeMinutes', $event)"
                         style="width:80%">
                 </div>
             </div>
@@ -366,7 +381,7 @@
                     <label>{{lang().COOLER_LIFE_WARNING_MINUTES}}</label>
                 </div>
                 <div class="row">
-                    <input id='inventory21' class="form-control" [disabled]="true" type="text" validate-number [(ngModel)]="record.coolerLifeWarningMinutes"
+                    <input id='inventory21' class="form-control" [disabled]="true" type="text" validate-number [ngModel]="record().coolerLifeWarningMinutes" (ngModelChange)="updateRecordField('coolerLifeWarningMinutes', $event)"
                         style="width:80%">
                 </div>
             </div>
@@ -376,7 +391,7 @@
                     <label >{{lang().MOISTURE_SENSITIVITY_LEVEL}}</label>
                 </div>
                 <div class="row">
-                    <input id='inventory22' class="form-control" [disabled]="true" type="string" [(ngModel)]="record.mslLevel"
+                    <input id='inventory22' class="form-control" [disabled]="true" type="string" [ngModel]="record().mslLevel" (ngModelChange)="updateRecordField('mslLevel', $event)"
                         style="width:80%" (focus)="helpModalListener(lang().MOISTURE_SENSITIVITY_LEVEL, 'Moisture_Sensitivity_Lvl', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:25')">
                 </div>
             </div>
@@ -387,7 +402,7 @@
                     <label>{{lang().SDS_NUMBER}}</label>
                 </div>
                 <div class="row">
-                    <input id='inventory23' class="form-control" [disabled]="true" type="string" [(ngModel)]="record.msdsNumber"
+                    <input id='inventory23' class="form-control" [disabled]="true" type="string" [ngModel]="record().msdsNumber" (ngModelChange)="updateRecordField('msdsNumber', $event)"
                         style="width:80%" (focus)="helpModalListener(lang().SDS_NUMBER, 'SDS_NUMBER', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:26')">
                 </div>
             </div>
@@ -397,7 +412,7 @@
                 </div>
                 <div class="row">
                     <input id='inventory24' class="form-control" [disabled]="true" type="text"
-                            [(ngModel)]="record.itemMasterUom" style="width:80%">
+                            [ngModel]="record().itemMasterUom" (ngModelChange)="updateRecordField('itemMasterUom', $event)" style="width:80%">
                 </div>
             </div>
         </div>
@@ -407,7 +422,7 @@
                     <label>{{lang().HANDLING_LIFE_MINUTES}}</label>
                 </div>
                 <div class="row">
-                    <input id='handlingLifeMinutes' class="form-control" [disabled]="true" type="text" validate-number [(ngModel)]="record.handlingLifeMinutes"
+                    <input id='handlingLifeMinutes' class="form-control" [disabled]="true" type="text" validate-number [ngModel]="record().handlingLifeMinutes" (ngModelChange)="updateRecordField('handlingLifeMinutes', $event)"
                      max="9999999999" min="0" style="width:80%">
                 </div>
             </div>
@@ -416,7 +431,7 @@
                     <label>{{lang().HANDLING_LIFE_WARNING_MINUTES}}</label>
                 </div>
                 <div class="row">
-                    <input id='handlingLifeWarningMinutes' class="form-control" [disabled]="true" type="text" validate-number [(ngModel)]="record.handlingLifeWarningMinutes"
+                    <input id='handlingLifeWarningMinutes' class="form-control" [disabled]="true" type="text" validate-number [ngModel]="record().handlingLifeWarningMinutes" (ngModelChange)="updateRecordField('handlingLifeWarningMinutes', $event)"
                      max="9999999999" min="0" style="width:80%">
                 </div>
             </div>
@@ -425,9 +440,9 @@
                     <label>{{lang().REMAINING_HANDLING_LIFE_MINUTES}}</label>
                 </div>
                 <div class="row">
-                    <input class="form-control" [disabled]="!allowEditRemainingRoomMinsFields() || disableEditRecord()" type="text" validate-number [(ngModel)]="record.remainingHandlingLifeMinutes"
+                    <input class="form-control" [disabled]="!allowEditRemainingRoomMinsFields() || disableEditRecord()" type="text" validate-number [ngModel]="record().remainingHandlingLifeMinutes"
                     id="remainingHandlingLifeMinutes" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
-                    (ngModelChange)="dataChanged()" style="width:80%">
+                    (ngModelChange)="updateRecordField('remainingHandlingLifeMinutes', $event); dataChanged()" style="width:80%">
                 </div>
             </div>
         </div>
@@ -443,9 +458,9 @@
                 <tip-date-field
                     inputId="inventory25"
                     className="form-control"
-                    [(value)]="record.shelfLifeExpirationDate"
-                    (onValueChanged)="dataChanged()"
-                    [readOnly]="!allowShelfAndStorageLifeExpirationDate() || disableEditRecord()" 
+                    [value]="record().shelfLifeExpirationDate"
+                    (onValueChanged)="updateRecordField('shelfLifeExpirationDate', $event); dataChanged()"
+                    [readOnly]="!allowShelfAndStorageLifeExpirationDate() || disableEditRecord()"
                     width="80%"
                     (onFocusIn)="helpModalListener(lang().SHELF_LIFE_EXPIRATION_DATE, 'SHELF_LIFE_EXPIRATION_DATE', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:27')">
                 </tip-date-field>
@@ -457,7 +472,7 @@
             </div>
             <div class="row">
                 <!-- DDD: 38939 : Made this field read-only -->
-                <input id='inventory26' class="form-control" [disabled]="true" type="text" [value]="dateToFrmtDate(record.shelfLifeWipExpirationDate)"
+                <input id='inventory26' class="form-control" [disabled]="true" type="text" [value]="dateToFrmtDate(record().shelfLifeWipExpirationDate)"
                 id="shelfLifeWIPExpirationDate" style="width:80%"
                 (focus)="helpModalListener(lang().SHELF_LIFE_WIP_EXPIRATION_DATE, 'SHELF_LIFE_WIP_EXPIRATION_DATE', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:28')">
             </div>
@@ -467,9 +482,9 @@
                 <label>{{lang().REMAINING_MECHANICAL_LIFE_MINUTES}}</label>
             </div>
             <div class="row">
-                <input id='inventory27' class="form-control" [disabled]="!allowEditRemainingRoomMinsFields() || disableEditRecord()" type="text" validate-number [(ngModel)]="record.remainingRoomMinutes"
+                <input id='inventory27' class="form-control" [disabled]="!allowEditRemainingRoomMinsFields() || disableEditRecord()" type="text" validate-number [ngModel]="record().remainingRoomMinutes"
                 id="remainingRoomMinutes" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
-                (ngModelChange)="dataChanged()" style="width:80%"
+                (ngModelChange)="updateRecordField('remainingRoomMinutes', $event); dataChanged()" style="width:80%"
                 (focus)="helpModalListener(lang().REMAINING_ROOM_MINUTES, 'REMAINING_ROOM_MINUTES', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:29')">
             </div>
         </div>
@@ -484,12 +499,11 @@
                 <tip-date-field
                     inputId="inventory28"
                     className="form-control"
-                    [(value)]="record.manufactureDate"
-                    (onValueChanged)="dataChanged()"
-                    [readOnly]="disableEditRecord()" 
-                    [cssClassMap]="{'required-field': domain.newRecord && record.requireManufactureDate == 'T'}" 
-                    width="80%" 
-                    (onValueChanged)="updateExpirationDate()" 
+                    [value]="record().manufactureDate"
+                    (onValueChanged)="updateRecordField('manufactureDate', $event); dataChanged(); updateExpirationDate()"
+                    [readOnly]="disableEditRecord()"
+                    [cssClassMap]="{'required-field': domain.newRecord() && record().requireManufactureDate == 'T'}"
+                    width="80%"
                     (onFocusIn)="helpModalListener(lang().DATE_OF_INV_MANUFACTURE_SHIPPED, 'DATE_OF_INV_MANUFACTURE_SHIPPED', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:30')">
                 </tip-date-field>
             </div>
@@ -502,9 +516,9 @@
                 <tip-date-field
                     inputId="inventory29"
                     className="form-control"
-                    [(value)]="record.lifeLimitExpDate"
-                    (onValueChanged)="dataChanged()"
-                    [readOnly]="true" 
+                    [value]="record().lifeLimitExpDate"
+                    (onValueChanged)="updateRecordField('lifeLimitExpDate', $event); dataChanged()"
+                    [readOnly]="true"
                     width="80%"
                     (onFocusIn)="helpModalListener(lang().LIFE_LIMIT_EXPIRATION_DATE, 'LIFE_LIMIT_EXPIRATION_DATE', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:31')">
                 </tip-date-field>
@@ -527,14 +541,14 @@
                 <label>{{lang().DATE_CONTAINER_OPENED}}</label>
             </div>
             <div class="row">
-                <input id='inventory31' class="form-control" [disabled]="true" type="text" [value]="dateToFrmtDateDetailedCorrectHours(record.dateContainerOpened)"
+                <input id='inventory31' class="form-control" [disabled]="true" type="text" [value]="dateToFrmtDateDetailedCorrectHours(record().dateContainerOpened)"
                        style="width:80%" (focus)="helpModalListener(lang().DATE_CONTAINER_OPENED, 'DATE_CONTAINER_OPENED', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:33')">
             </div>
         </div>
         <div class="col-xs-4">
             <div class="row">
-               <input id='inventory32' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" 
-                [(ngModel)]="record.containerOpened" (ngModelChange)="dataChanged()" 
+               <input id='inventory32' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F"
+                [ngModel]="record().containerOpened" (ngModelChange)="updateRecordField('containerOpened', $event); dataChanged()"
                 [disabled]="true"
                (focus)="helpModalListener(lang().CONTAINER_OPENED, 'Open_Container_Transaction', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:34')">
                <label>{{lang().CONTAINER_OPENED}}</label>
@@ -547,7 +561,7 @@
                 <label>{{lang().STORAGE_LIFE_DAYS}}</label>
             </div>
             <div class="row">
-                <input id='storageLifeDays' class="form-control" type="text" validate-number min="0" max="999999999" [(ngModel)]="record.storageLifeDays" [disabled]="true" style="width:80%"/>
+                <input id='storageLifeDays' class="form-control" type="text" validate-number min="0" max="999999999" [ngModel]="record().storageLifeDays" (ngModelChange)="updateRecordField('storageLifeDays', $event)" [disabled]="true" style="width:80%"/>
             </div>
         </div>
         <div class="col-xs-4">
@@ -558,9 +572,9 @@
                 <tip-date-field
                     inputId="storageLifeExpirationDate"
                     className="form-control"
-                    [(value)]="record.storageLifeExpirationDate"
-                    (onValueChanged)="dataChanged()"
-                    [readOnly]="!allowShelfAndStorageLifeExpirationDate() || disableEditRecord()" 
+                    [value]="record().storageLifeExpirationDate"
+                    (onValueChanged)="updateRecordField('storageLifeExpirationDate', $event); dataChanged()"
+                    [readOnly]="!allowShelfAndStorageLifeExpirationDate() || disableEditRecord()"
                     width="80%">
                 </tip-date-field>
             </div>
@@ -573,7 +587,7 @@
             </div>
             <div class="row">
                 <input id='inventory33' class="form-control" [disabled]="true" type="text" validate-number
-                        [(ngModel)]="record.requalificationPerformed"
+                        [ngModel]="record().requalificationPerformed" (ngModelChange)="updateRecordField('requalificationPerformed', $event)"
                         style="width:80%"
                         (focus)="helpModalListener(lang().REQUALIFICATIONS_PERFORMED, 'REQUALIFICATIONS_PERFORMED', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:32')">
             </div>
@@ -586,8 +600,9 @@
                 <tip-date-field
                     inputId="inventory34"
                     className="form-control"
-                    [(value)]="record.dateReceiverCompleted"
-                    [readOnly]="true" 
+                    [value]="record().dateReceiverCompleted"
+                    (onValueChanged)="updateRecordField('dateReceiverCompleted', $event)"
+                    [readOnly]="true"
                     width="80%"
                     (onFocusIn)="helpModalListener(lang().DATE_RECEIVER_COMPLETED, 'DATE_RECEIVER_COMPLETED', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:36')">
                 </tip-date-field>
@@ -598,7 +613,7 @@
                 <label >{{lang().INSPECTED_BY}}</label>
             </div>
             <div class="row">
-                <input id='inventory35' class="form-control" [disabled]="true" type="text" [(ngModel)]="record.inspectedBy"
+                <input id='inventory35' class="form-control" [disabled]="true" type="text" [ngModel]="record().inspectedBy" (ngModelChange)="updateRecordField('inspectedBy', $event)"
                         style="width:80%" name="none" autocomplete="off" (focus)="helpModalListener(lang().INSPECTED_BY, 'Inspected_By', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:37')">
                     <span
                         (click)="drilldownInfoOpen('INSPECTED_BY')"
@@ -613,7 +628,7 @@
                 <label>{{lang().RECEIVER_DISPOSITION}}</label>
             </div>
             <div class="row">
-                <input id='inventory36' class="form-control" [disabled]="true" type="text" [(ngModel)]="record.receiverDisposition"
+                <input id='inventory36' class="form-control" [disabled]="true" type="text" [ngModel]="record().receiverDisposition" (ngModelChange)="updateRecordField('receiverDisposition', $event)"
                        style="width:80%" name="none" autocomplete="off"
                        (focus)="helpModalListener(lang().RECEIVER_DISPOSITION, 'RECEIVER_DISPOSITION', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:35')">
             </div>
@@ -623,9 +638,9 @@
                 <label>{{lang().CERTIFICATE_NUMBER}}</label>
             </div>
             <div class="row">
-                <input id='inventory37' capitalize="true" [disabled]="domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || domain.isScreenReadOnly"
-                       (ngModelChange)="dataChanged()" class="form-control" type="text"
-                       [(ngModel)]="record.certificateNumber" maxlength="60"
+                <input id='inventory37' capitalize="true" [disabled]="domain.pwAdmin().limitChangeInventoryStatusOnly === 'T' || domain.isScreenReadOnly()"
+                       class="form-control" type="text"
+                       [ngModel]="record().certificateNumber" (ngModelChange)="updateRecordField('certificateNumber', $event); dataChanged()" maxlength="60"
                        style="width:80%" name="none" autocomplete="off"
                        (focus)="helpModalListener(lang().CERTIFICATE_NUMBER, 'CERTIFICATE_NUMBER', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:39')">
             </div>
@@ -635,9 +650,9 @@
                 <label>{{lang().PRE_RELEASE_NUMBER}}</label>
             </div>
             <div class="row">
-                <input id='inventory38' capitalize="true" [disabled]="domain.pwAdmin.limitChangeInventoryStatusOnly === 'T' || domain.isScreenReadOnly"
-                       (ngModelChange)="dataChanged()" class="form-control" type="text"
-                       [(ngModel)]="record.preReleaseNumber"  maxlength="50"
+                <input id='inventory38' capitalize="true" [disabled]="domain.pwAdmin().limitChangeInventoryStatusOnly === 'T' || domain.isScreenReadOnly()"
+                       class="form-control" type="text"
+                       [ngModel]="record().preReleaseNumber" (ngModelChange)="updateRecordField('preReleaseNumber', $event); dataChanged()"  maxlength="50"
                        style="width:80%" name="none" autocomplete="off"
                        (focus)="helpModalListener(lang().PRE_RELEASE_NUMBER, 'RELEASE_NUMBER', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:40')">
             </div>
@@ -651,7 +666,7 @@
             <div class="row">
                 <input id='inventory39' capitalize="true" [disabled]="true"
                          class="form-control" type="text"
-                        [(ngModel)]="record.receivedBy"
+                        [ngModel]="record().receivedBy" (ngModelChange)="updateRecordField('receivedBy', $event)"
                         style="width:80%" name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().RECEIVED_BY, 'RECEIVED_BY', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:38')">
                     <span
@@ -666,12 +681,12 @@
                 <label>{{lang().LOCATION_CODE}}</label>
             </div>
             <div class="row">
-                <select id="locationCode" class="form-control" [(ngModel)]="record.locationCode" 
-                    [disabled]="record.statusType != 'OUT' && domain.pwAdmin.limitChangeInventoryStatusOnly == 'F'"
-                    (ngModelChange)="locationCodeChanged()" style="width:80%">
-                    <option *ngFor="let location of locationList" value="{{location}}">
-                        {{location}}
-                    </option>
+                <select id="locationCode" class="form-control" [ngModel]="record().locationCode"
+                    [disabled]="record().statusType != 'OUT' && domain.pwAdmin().limitChangeInventoryStatusOnly == 'F'"
+                    (ngModelChange)="updateRecordField('locationCode', $event); locationCodeChanged()" style="width:80%">
+                    @for (location of locationList; track location) {
+                        <option [value]="location">{{location}}</option>
+                    }
                 </select>
             </div>
         </div>
@@ -680,11 +695,10 @@
                 <label>{{lang().INITIAL_CONTAINER_QTY}}</label>
             </div>
             <div class="row">
-                <input id="initContainerQty" 
-                    (ngModelChange)="initialContainerQtyChanged($event)"
-                    onkeypress="return this.value.split('.').length == 1 || (this.value.split('.').length == 2 && this.value.split('.')[1].length <= 3)" 
+                <input id="initContainerQty"
+                    onkeypress="return this.value.split('.').length == 1 || (this.value.split('.').length == 2 && this.value.split('.')[1].length <= 3)"
                     class="form-control" type="number"
-                    [(ngModel)]="record.initialContainerQty" validate-number 
+                    [ngModel]="record().initialContainerQty" (ngModelChange)="updateRecordField('initialContainerQty', $event); initialContainerQtyChanged($event)" validate-number
                     style="width:80%" name="none" autocomplete="off">
             </div>
         </div>
@@ -695,14 +709,14 @@
                 <label>{{lang().STOCK_ROOM_LOCATION}}</label>
             </div>
             <div class="row">
-                <select id="stockRoomLocation" [(ngModel)]="record.stockRoomLocation"
-                    class="form-control" (ngModelChange)="dataChanged()"
-                    [ngClass]="{'required-field': domain.imSetup.stockRoomLocationValidate === 'V'}"
+                <select id="stockRoomLocation" [ngModel]="record().stockRoomLocation"
+                    class="form-control" (ngModelChange)="updateRecordField('stockRoomLocation', $event); dataChanged()"
+                    [ngClass]="{'required-field': domain.imSetup().stockRoomLocationValidate === 'V'}"
                     [disabled]="disableEditRecord()"
                     style="width:80%" autocomplete="off">
-                    <option *ngFor="let temp of gtLocationList" value="{{temp.location}}">
-                        {{temp.location + (temp.locationDesc ? ' - ' + temp.locationDesc : '')}}
-                    </option>
+                    @for (temp of gtLocationList; track temp.location) {
+                        <option [value]="temp.location">{{temp.location + (temp.locationDesc ? ' - ' + temp.locationDesc : '')}}</option>
+                    }
                 </select>
             </div>
         </div>
@@ -712,7 +726,7 @@
             </div>
             <div class="row">
                 <input id='inventory40' class="form-control" [disabled]="true" type="text"
-                        [(ngModel)]="record.parentInventoryItemNumber" style="width:80%">
+                        [ngModel]="record().parentInventoryItemNumber" (ngModelChange)="updateRecordField('parentInventoryItemNumber', $event)" style="width:80%">
             </div>
         </div>
         <div class="col-xs-4">
@@ -721,12 +735,11 @@
             </div>
             <div class="row">
                 <div class="col-xs-8 pull-left" style="padding:0px; margin:0px;">
-                    <input id="remainingContainerQty" 
+                    <input id="remainingContainerQty"
                         [disabled]="true"
-                        (ngModelChange)="dataChanged()"
-                        onkeypress="return this.value.split('.').length == 1 || (this.value.split('.').length == 2 && this.value.split('.')[1].length <= 3)" 
+                        onkeypress="return this.value.split('.').length == 1 || (this.value.split('.').length == 2 && this.value.split('.')[1].length <= 3)"
                         class="form-control" type="number"
-                        [(ngModel)]="record.remainingContainerQty" validate-number 
+                        [ngModel]="record().remainingContainerQty" (ngModelChange)="updateRecordField('remainingContainerQty', $event); dataChanged()" validate-number
                         style="width:80%" name="none" autocomplete="off">
                 </div>
                 <div class="col-xs-4" style="margin-left:-10%;">
@@ -747,8 +760,8 @@
                 <div id="inventoryTabMemoContainer"
                     (focus)="helpModalListener(lang().COMMENTS, 'Comments_Global', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:41')">
                     <dx-html-editor id='inventoryHTMLEditor1' #inventoryTabMemoEditor
-                        [(value)]="memoText"
-						(onValueChanged)="onCommentUpdated()"
+                        [value]="memoText()"
+						(onValueChanged)="memoText.set($event.value); onCommentUpdated()"
                         [readOnly]="disableEditRecord()">
                     </dx-html-editor>
                 </div>
@@ -768,7 +781,7 @@
                 <label >{{lang().DATE_REVISED}}</label>
             </div>
             <div class="row">
-                <input id='inventory41' class="form-control" [disabled]="true" type="text" [value]="dateToFrmtDateDetailed(record.dateRevised)"
+                <input id='inventory41' class="form-control" [disabled]="true" type="text" [value]="dateToFrmtDateDetailed(record().dateRevised)"
                        style="width:80%" name="none" autocomplete="off" (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:42')">
             </div>
         </div>
@@ -777,7 +790,7 @@
                 <label >{{lang().REVISED_BY}}</label>
             </div>
             <div class="row">
-                <input id='inventory42' class="form-control" [disabled]="true" type="text" [(ngModel)]="record.revisedBy"
+                <input id='inventory42' class="form-control" [disabled]="true" type="text" [ngModel]="record().revisedBy" (ngModelChange)="updateRecordField('revisedBy', $event)"
                        style="width:80%" name="none" autocomplete="off" (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:43')">
                     <span
                        (click)="drilldownInfoOpen('REVISED_BY')"
@@ -790,7 +803,7 @@
                 <label >{{lang().REVISION}}</label>
             </div>
             <div class="row">
-                <input id='inventory43' class="form-control" [disabled]="true" type="text" [(ngModel)]="record.revision"
+                <input id='inventory43' class="form-control" [disabled]="true" type="text" [ngModel]="record().revision" (ngModelChange)="updateRecordField('revision', $event)"
                        style="width:80%" name="none" autocomplete="off" (focus)="helpModalListener(lang().REVISION, 'Revision', '99a643371b13041d9cb0e97aa8ae52f2891af7eeef358212061c1b5d0348e0e2:44')">
             </div>
         </div>
@@ -846,13 +859,13 @@
                     <div class="col-md-6">
                         <label class="formText">{{lang().CURRENT_REMAINING_CONTAINER_QUANTITY}}</label>
                         <input id='currentRemainingContainerQty' type="number" [disabled]="true"
-                               [(ngModel)]="record.remainingContainerQty" class="form-control"
+                               [ngModel]="record().remainingContainerQty" (ngModelChange)="updateRecordField('remainingContainerQty', $event)" class="form-control"
                                style="width:80%" name="none" autocomplete="off">
                     </div>
                     <div class="col-md-6">
                         <label class="formText">{{lang().NEW_REMAINING_CONTAINER_QUANTITY}}</label>
                         <input id='newRemainingContainerQty' type="number"
-                               [(ngModel)]="newRemainingContainerQty" class="form-control"
+                               [ngModel]="newRemainingContainerQty()" (ngModelChange)="newRemainingContainerQty.set($event)" class="form-control"
                                style="width:80%" name="none" autocomplete="off">
                     </div>
                 </div>
@@ -860,11 +873,11 @@
                     <div class="col-md-6">
                         <label class="formText">{{lang().ADJUSTMENT_QUANTITY_PLUS_MINUS}}</label>
                         <input id='adjustmentQty' type="number"
-                               [(ngModel)]="adjustmentQty" class="form-control col-md-9"
+                               [ngModel]="adjustmentQty()" (ngModelChange)="adjustmentQty.set($event)" class="form-control col-md-9"
                                style="width:80%" name="none" autocomplete="off">
                         <div class="col-md-2 pull-right" style="margin-top:1%">
                             <button id='adjustmentModalRefresh' class="btn btn-sm btn-default pull-right" 
-                            [disabled]="isNullOrUndefined(adjustmentQty)"
+                            [disabled]="isNullOrUndefined(adjustmentQty())"
                             (click)="refreshAdjustmentQty()" attr.title="{{lang().REFRESH}}">
                             <i class="fa fa-refresh"></i></button>
                         </div>
@@ -872,7 +885,7 @@
                     <div class="col-md-6">
                         <label class="wrap-lablel" attr.title="{{lang().REASON_FOR_ADJUSTMENT}}" >{{lang().REASON_FOR_ADJUSTMENT}}</label>
                         <textarea id="reasonForAdjustmentTextId" [ngClass]="'required-field'" maxlength="200"
-                            [(ngModel)]="reasonForAdjustmentText" class="form-control textarea-smaller" rows="5">
+                            [ngModel]="reasonForAdjustmentText()" (ngModelChange)="reasonForAdjustmentText.set($event)" class="form-control textarea-smaller" rows="5">
                         </textarea>
                     </div>
                 </div>
@@ -889,8 +902,8 @@
                     <div class="pull-right">
                         <button id='adjustmentModalCancel' type="button" class="btn btn-default" 
                         data-dismiss="modal" attr.title="{{lang().CANCEL}}" (click)="clearAdjustmentModalData()">{{lang().CANCEL }}</button>
-                        <button id='adjustmentModalOk' type="button" class="btn btn-primary" 
-                        [disabled]="isNullOrUndefined(newRemainingContainerQty)" (click)="adjustmentModalClickOk()" 
+                        <button id='adjustmentModalOk' type="button" class="btn btn-primary"
+                        [disabled]="isNullOrUndefined(newRemainingContainerQty())" (click)="adjustmentModalClickOk()"
                         attr.title="{{lang().OK}}">{{lang().OK }}</button>
                     </div>
                 </div>
@@ -900,10 +913,22 @@
 </div>
 
 <!--findforms-->
-<tip-asset-number-find-form [lang]="lang()" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)" ></tip-asset-number-find-form>
-<tip-po-number-find-form [lang]="lang()" *ngIf="poNumberFindForm.componentLoaded" (onOkClicked)="poNumberFindFormGridClickOK($event)" ></tip-po-number-find-form>
-<tip-receiver-find-form [lang]="lang()" *ngIf="receiverFindForm.componentLoaded" (onOkClicked)="receiverFindFormGridClickOK($event)" ></tip-receiver-find-form>
-<tip-work-order-find-form [lang]="lang()" *ngIf="workOrderFindForm.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)" ></tip-work-order-find-form>
-<tip-part-number-find-form [lang]="lang()" *ngIf="partNumberFindForm.componentLoaded" (onOkClicked)="partNumberFindFormGridClickOK($event)" ></tip-part-number-find-form>
-<tip-info-drill-down [lang]="lang()" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
+@if (assetNumberFindForm.isComponentLoaded()) {
+    <tip-asset-number-find-form [lang]="lang()" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+}
+@if (poNumberFindForm.isComponentLoaded()) {
+    <tip-po-number-find-form [lang]="lang()" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
+}
+@if (receiverFindForm.isComponentLoaded()) {
+    <tip-receiver-find-form [lang]="lang()" (onOkClicked)="receiverFindFormGridClickOK($event)"></tip-receiver-find-form>
+}
+@if (workOrderFindForm.isComponentLoaded()) {
+    <tip-work-order-find-form [lang]="lang()" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+}
+@if (partNumberFindForm.isComponentLoaded()) {
+    <tip-part-number-find-form [lang]="lang()" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+}
+@if (infoDrillDown.isComponentLoaded()) {
+    <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+}
 <tip-download-file [lang]="lang()"></tip-download-file>
