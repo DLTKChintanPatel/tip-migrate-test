@@ -180,6 +180,28 @@
                                                         (focus)="helpModalListener(vari[0].SEND_EMAIL_WHEN_ASSIGNED, 'Send_Email_When_Assigned')" />
                                                         <label [attr.title]="vari[0].SEND_EMAIL_WHEN_ASSIGNED">{{vari[0].SEND_EMAIL_WHEN_ASSIGNED}}</label>
                                                     </div>
+                                                    <div class="col-md-6 col-sm-6"
+                                                        *ngIf="domain.currentSelectedRecord.sendTaskEmailAssigned == 'T'">
+                                                        <div class="row margin-btn-rows">
+                                                            <div class="col-md-4 col-sm-4">
+                                                                <label>{{vari[0].NOTIFICATION_TEMPLATE}}</label>
+                                                            </div>
+                                                            <div class="col-md-8 col-sm-8">
+                                                                <input id="notiTempltAssigned" type="text" class="form-control"
+                                                                    [(ngModel)]="domain.currentSelectedRecord.notiTempltAssigned"
+                                                                    (ngModelChange)="dataModified()"
+                                                                    [disabled]="domain.isScreenReadOnly"
+                                                                    (blur)="validateNotificationTemplate('notiTempltAssigned')"
+                                                                    (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'Notification_Template')" />
+                                                                <span
+                                                                    (click)="openNotificationTemplateFindForm('notiTempltAssigned')"
+                                                                    *ngIf="!domain.isScreenReadOnly"
+                                                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                                                    class="form-control-feedback"><i
+                                                                        class="fa fa-ellipsis-v"></i></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                                 <div class="row margin-btn-rows">
                                                     <div class="col-md-6 col-sm-6">
