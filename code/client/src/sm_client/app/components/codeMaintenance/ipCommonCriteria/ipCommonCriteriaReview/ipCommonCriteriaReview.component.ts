@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Component, OnDestroy, OnInit, viewChild, signal, ChangeDetectionStrategy } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
@@ -24,21 +24,26 @@ import { Router } from '@angular/router';
         CommonModule,
         DxHtmlEditorModule,
         FormsModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class IpCommonCriteriaReview extends IpCommonCriteriaController implements OnInit, OnDestroy {
 
+    // Reactive properties (used in template with bindings)
+    readonly dateApproved = signal<string>('');
+    readonly dateCompleted = signal<string>('');
+    readonly isScreenReadOnly = signal<boolean>(false);
+
+    // Non-reactive properties (complex DTOs and internal state)
     ipCommonCriteriaReviewService: IpCommonCriteriaReviewService;
     ipCommonCriteriaDomain: IpCommonCriteriaDomain;
     isDataModified: boolean;
     dataLoading: boolean;
     critRecord: any;
-    dateApproved: string;
-    dateCompleted: string;
-    isScreenReadOnly: boolean;
     reviewComment: string;
 
-    @ViewChild("commentsHtmlEditor") commentsHtmlEditorComponent: DxHtmlEditorComponent;
+    // ViewChild as signal
+    commentsHtmlEditorComponent = viewChild<DxHtmlEditorComponent>('commentsHtmlEditor');
 
     constructor(ipCommonCriteriaReviewService: IpCommonCriteriaReviewService, angularDataService: AngularDataService, navigationService:
         NavigationService, ipCommonCriteriaDomain: IpCommonCriteriaDomain, tipSharedService: TipSharedService, ipCommonCriteriaService: IpCommonCriteriaService, router: Router) {
@@ -76,10 +81,10 @@ export class IpCommonCriteriaReview extends IpCommonCriteriaController implement
     loadDataOnScreen () {
         let self = this;
         this.dataLoading = true;
-        this.critRecord = !this.objectIsEmpty(this.ipCommonCriteriaDomain.modifiedCritRecord) ? lodash.cloneDeep( this.ipCommonCriteriaDomain.modifiedCritRecord ) : lodash.cloneDeep( this.ipCommonCriteriaDomain.selectedListRow );
+        this.critRecord = !this.objectIsEmpty(this.ipCommonCriteriaDomain.getModifiedCritRecord()) ? lodash.cloneDeep( this.ipCommonCriteriaDomain.getModifiedCritRecord() ) : lodash.cloneDeep( this.ipCommonCriteriaDomain.getSelectedListRow() );
         if (!this.objectIsEmpty(this.critRecord) ) {
-            this.dateApproved = dateToFrmtDateDetailed(this.critRecord.dateApproved);
-            this.dateCompleted = dateToFrmtDateDetailed(this.critRecord.dateCompleted);
+            this.dateApproved.set(dateToFrmtDateDetailed(this.critRecord.dateApproved));
+            this.dateCompleted.set(dateToFrmtDateDetailed(this.critRecord.dateCompleted));
 
             if ( this.critRecord.isReviewTextRevised == 'F' ) {
                 this.loadReviewCommentMemoText();
@@ -96,14 +101,20 @@ export class IpCommonCriteriaReview extends IpCommonCriteriaController implement
     }
 
     manageScreenAccess () {
-        this.isScreenReadOnly = false;
-        this.ipCommonCriteriaDomain.createNewDisable = false;
-        this.ipCommonCriteriaDomain.saveDataDisable = !this.objectIsEmpty(this.ipCommonCriteriaDomain.modifiedCritRecord) ? false : true;
-        if ( this.userData.menuAccessMap.IPfrmIpCommCrit121.accessType != 'E' || this.ipCommonCriteriaDomain.ipSetup.reqCritApproval == "F" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) || this.objectIsEmpty(this.ipCommonCriteriaDomain.selectedListRow)) {
-            this.isScreenReadOnly = true;
-            this.ipCommonCriteriaDomain.deleteDisable = true;
+        this.isScreenReadOnly.set(false);
+        this.ipCommonCriteriaDomain.setCreateNewDisable(false);
+        this.ipCommonCriteriaDomain.setSaveDataDisable(!this.objectIsEmpty(this.ipCommonCriteriaDomain.getModifiedCritRecord()) ? false : true);
+
+        const condition1 = this.userData.menuAccessMap.IPfrmIpCommCrit121.accessType != 'E';
+        const condition2 = this.ipCommonCriteriaDomain.ipSetup.reqCritApproval == "F";
+        const condition3 = this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit;
+        const condition4 = this.objectIsEmpty(this.ipCommonCriteriaDomain.getSelectedListRow());
+
+        if ( condition1 || condition2 || condition3 || condition4 ) {
+            this.isScreenReadOnly.set(true);
+            this.ipCommonCriteriaDomain.setDeleteDisable(true);
             if ( this.userData.menuAccessMap.IPfrmIpCommCrit121.accessType != 'E') {
-                this.ipCommonCriteriaDomain.createNewDisable = true;
+                this.ipCommonCriteriaDomain.setCreateNewDisable(true);
             }
         }
     }
@@ -114,9 +125,9 @@ export class IpCommonCriteriaReview extends IpCommonCriteriaController implement
     }
 
     dataChanged () {
-        if ( !this.dataLoading && !this.isScreenReadOnly ) {
+        if ( !this.dataLoading && !this.isScreenReadOnly() ) {
             this.isDataModified = true;
-            this.ipCommonCriteriaDomain.createNewDisable = true;
+            this.ipCommonCriteriaDomain.setCreateNewDisable(true);
             this.dataChangedParentClass();
         }
     }
@@ -150,10 +161,11 @@ export class IpCommonCriteriaReview extends IpCommonCriteriaController implement
 
     updateDomainCritObjectOnTabChange () {
         if ( this.critRecord ) {
-            if ( this.isDataModified && !this.isScreenReadOnly ) {
-                this.ipCommonCriteriaDomain.modifiedCritRecord = this.critRecord;
+            if ( this.isDataModified && !this.isScreenReadOnly() ) {
+                this.ipCommonCriteriaDomain.setModifiedCritRecord(this.critRecord);
             } else {
-                this.ipCommonCriteriaDomain.modifiedCritRecord = this.ipCommonCriteriaDomain.modifiedCritRecord ? this.ipCommonCriteriaDomain.modifiedCritRecord : null;
+                const modifiedRecord = this.ipCommonCriteriaDomain.getModifiedCritRecord();
+                this.ipCommonCriteriaDomain.setModifiedCritRecord(modifiedRecord ? modifiedRecord : null);
             }
         }
     }
@@ -209,7 +221,10 @@ export class IpCommonCriteriaReview extends IpCommonCriteriaController implement
             removeFontOnPasteFromHtml(quillInstane);
         };
 
-        setHtmlConfigToComponent(this.commentsHtmlEditorComponent, editorConfig);
+        const editorComponent = this.commentsHtmlEditorComponent();
+        if (editorComponent) {
+            setHtmlConfigToComponent(editorComponent, editorConfig);
+        }
         return editorConfig;
     }
 }
