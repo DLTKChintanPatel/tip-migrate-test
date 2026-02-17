@@ -3,6 +3,7 @@ import * as lodash from 'lodash';
 import moment from 'moment';
 import QRCode from 'qrcode';
 import { Router } from '@angular/router';
+import { Injector, signal } from '@angular/core';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import BaseComponentController from "../../baseComponent.controller";
 import { InventoryMasterService } from "./inventoryMaster.service";
@@ -36,7 +37,7 @@ export interface TcmInventoryRecordType extends Omit<TCMInventoryRecordDTOExtene
 
 export class InventoryMasterCommonController extends BaseComponentController {
     gtLocationList: GtLocationResponseDTO[];
-    record: TcmInventoryRecordType;
+    record = signal<TcmInventoryRecordType>({} as TcmInventoryRecordType);
     qrOpts: { margin: number; };
     qrImage: HTMLImageElement;
     massReasonForAdjustmentOfContainerQty: string;
@@ -52,6 +53,21 @@ export class InventoryMasterCommonController extends BaseComponentController {
             "margin": 1,
         };
     }
+   
+    updateRecordField<K extends keyof TcmInventoryRecordType>(
+        field: K,
+        value: TcmInventoryRecordType[K]
+    ): void {
+        this.record.update(r => ({ ...r, [field]: value }));
+    }
+    
+    loadRecord(data: TcmInventoryRecordType): void {
+        this.record.set(data);
+    }
+
+    getRecordValue(): TcmInventoryRecordType {
+        return this.record();
+    }
 
     cancelChanges() {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarSettingsComponent).then(() => {
@@ -62,15 +78,15 @@ export class InventoryMasterCommonController extends BaseComponentController {
 
     clearFlags() {
         this.domain.recordEdited = false;
-        this.domain.copyRecordWIP = false;
-        this.domain.newRecord = false;
+        this.domain.copyRecordWIP.set(false);
+        this.domain.newRecord.set(false);
     }
 
     loadGtLocationList() {
         if (!this.domain.gtLocationList || this.domain.gtLocationList.length == 0) {
             let params: GtLocationRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
-                "rStatus":       "A",
+                "rStatus": "A",
             };
             this.tipSharedService.angularDataService.listStockRoomLocation(params)
                 .subscribe(data => {
@@ -80,7 +96,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
                     } else {
                         this.gtLocationList = data.gtLocationList;
                         this.domain.gtLocationList = data.gtLocationList;
-                        this.domain.gtLocationList.unshift({location: ""});
+                        this.domain.gtLocationList.unshift({ location: "" });
                     }
                 });
         }
@@ -88,7 +104,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
 
     getNextContainerVal(lotCode: string, partNumber: string) {
         let params: TCMInventoryFindFormQueryRequestDTO = {
-            "lotCode":    lotCode,
+            "lotCode": lotCode,
             "partNumber": partNumber
         };
         return firstValueFrom(this.inventoryMasterService.getMaxContainerVal(params))
@@ -104,7 +120,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
 
     calculateNextContainerVal(val) {
         let nextContainer = lodash.cloneDeep(val);
-        nextContainer =  '' + (parseInt(nextContainer) + 1);
+        nextContainer = '' + (parseInt(nextContainer) + 1);
         return nextContainer;
     }
 
@@ -113,17 +129,17 @@ export class InventoryMasterCommonController extends BaseComponentController {
             params.inventory.dateRevised = dateToFrmtDateDetailed(new Date());
         }
 
-        if (this.domain.recordEdited && !this.domain.newRecord) {
+        if (this.domain.recordEdited && !this.domain.newRecord()) {
             params.inventory.revision++;
             params.inventory.revisedBy = this.userData.loginId;
         }
 
-        if (this.domain.newRecord) {
+        if (this.domain.newRecord()) {
             if (!params.inventory.dateOfInventory) {
                 params.inventory.dateOfInventory = dateToFrmtDateDetailedWithoutAmPm(new Date());
             }
-            if (!params.inventory.shelfLifeExpirationDate && this.record.shelfLife) {
-                params.inventory.shelfLifeExpirationDate = dateToFrmtDate(new Date(moment().add(this.record.shelfLife, 'days').toString()));
+            if (!params.inventory.shelfLifeExpirationDate && this.record().shelfLife) {
+                params.inventory.shelfLifeExpirationDate = dateToFrmtDate(new Date(moment().add(this.record().shelfLife, 'days').toString()));
             }
         }
 
@@ -139,7 +155,7 @@ export class InventoryMasterCommonController extends BaseComponentController {
 
     createIm() {
         this.domain.recordEdited = true;
-        this.domain.newRecord = true;
+        this.domain.newRecord.set(true);
         this.domain.dispatchEvent('INVENTORY_MASTER_RECORD_CHANGED');
         this.navigate(['/app/inventorymaster/inventory']);
         if (this.qrImage) {
