@@ -1221,11 +1221,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "ngClickEvent":            this.insertPartNumber.bind(this),
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "ngEnterEvent":            this.handleNcLineItemPartNumberBarcode.bind(this),
-                "isLockIconVisible":       true,
+                "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
-                "isValidationIconVisible": true,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
                 "helpdoc_key":             "PART_NUMBER"
             },
             {
@@ -1239,7 +1239,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "bindValue":         "dispPnSn",
                 "ngChangeEvent":     this.dataModified.bind(this),
                 "ngEnterEvent":      this.handleNcLineItemSerialNumberBarcode.bind(this),
-                "isLockIconVisible": true,
+                "isLockIconVisible": false,
                 "helpdoc_key":       "SERIAL_NUMBERS_NC"
             },
             {
@@ -1253,7 +1253,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "cssClass":              'uppercase',
                 "bindValue":             "referenceDesignator",
                 "ngChangeEvent":         this.dataModified.bind(this),
-                "isRequiredIconVisible": this.ncType.activateDispositionManager === 'F',
+                "isRequiredIconVisible": false,
                 "helpdoc_key":           "REFERENCE_DESIGNATOR"
             }
     ];
