@@ -678,7 +678,8 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
   private performSINavigationLockSequence(): void {
       const previousSI = this.domain.wiSpecInstLockState.lastCheckedLockSn;
 
-      if (previousSI && previousSI > 0) {
+      // Only unlock if THIS USER has the lock (not if we just checked status)
+      if (previousSI && previousSI > 0 && !this.domain.wiSpecInstLockState.lockedByOther) {
           this.unsubscribeFromSpecInstTopic(previousSI);
 
           const requestBody = {

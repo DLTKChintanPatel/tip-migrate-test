@@ -271,6 +271,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     canEditOrDeleteSpecificInstruction() {
+        if (this.domain.wiSpecInstLockState.lockedByOther) {return false;}
         let record = this.domain.workInstructions.specificInstructionsHeader;
         let header = this.domain.workInstructions.header;
         let clonedRecord = this.domain.workInstructions.specificInstructions;

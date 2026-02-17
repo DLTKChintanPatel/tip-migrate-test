@@ -78,7 +78,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
 
     ngOnInit(): void {
         super.onInit();
-        this.onConstructor();        
+        this.onConstructor();
     }
 
     ngOnDestroy(): void {
@@ -348,6 +348,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     canEditOrDeleteSpecificInstruction(): boolean {
+        if (this.domain.wiSpecInstLockState.lockedByOther) {return false;}
         let record = this.domain.workInstructions.specificInstructionsHeader;
         let header = this.domain.workInstructions.header;
         let clonedRecord = this.domain.workInstructions.specificInstructions;
@@ -876,7 +877,10 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         this.angularDataService.recordLockStatus(params).pipe(map(response => response.body)).subscribe(
             (data: any) => {
                 if (data) {
-                    if (data.isLocked && data.lockedBy != this.userData.loginId) {
+                    // Check if locked by another user OR same user in different session
+                    const isLockedByOther = data.isLocked && (data.lockedBy != this.userData.loginId || data.lockedInOtherSession === 'T');
+
+                    if (isLockedByOther) {
                         this.domain.wiSpecInstLockState.lockedSn = specInstSn;
                         this.domain.wiSpecInstLockState.lockedByOther = true;
                         this.domain.wiSpecInstLockState.recordLockStatusMessage =
@@ -887,7 +891,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                             this.enums.MESSAGE_DIALOG_BOX.OK
                         );
                     } else if (!data.isLocked) {
-                        this.domain.clearSpecificInstructionLockState();
+                        this.domain.clearSpecificInstructionLockState(true);  // Reset lastCheckedLockSn too
                     }
 
                     const topic = this.domain.wiSpecInstLockModuleCode + specInstSn + this.userData.businessUnit;
@@ -934,7 +938,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                     const specInstSn = this.domain.workInstructions.specificInstructions?.specInstSn;
 
                     if (data.isLocked && data.lockedBy != this.userData.loginId) {
-                        // OTHER user locked it - set lock state and show message
+                        // Different user locked it - set lock state and show message
                         this.domain.wiSpecInstLockState.lockedSn = specInstSn;
                         this.domain.wiSpecInstLockState.lockedByOther = true;
                         let warningMessage = this.generateRecordLockInfoMessage(data);
@@ -944,6 +948,9 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                             warningMessage,
                             this.enums.MESSAGE_DIALOG_BOX.OK
                         );
+                    } else if (data.isLocked && data.lockedBy === this.userData.loginId && !data.lockedInOtherSession) {
+                        // Same user, but lockedInOtherSession is null - verify via API call
+                        this.lockStatusCheckForSpecInst(specInstSn);
                     }
                 }
             } catch (error) {

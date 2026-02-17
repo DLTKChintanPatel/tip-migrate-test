@@ -1,3 +1,6 @@
+<div [style.pointer-events]="domain.wiSpecInstLockState.lockedByOther ? 'none' : 'auto'"
+     [style.opacity]="domain.wiSpecInstLockState.lockedByOther ? '0.6' : '1'"
+     [style.user-select]="domain.wiSpecInstLockState.lockedByOther ? 'none' : 'auto'">
 <div id="reporting" class="white-bk" style="margin-bottom: 100px">
     <div class="row">
         <div class="col-md-4">
@@ -29,14 +32,14 @@
         </div>
         <div class="col-md-8">
             <div class="pull-right" style="padding-top:10px">
-                <button id='workInstructionSpecificInstructionsDataButton1' class="btn btn-md btn-primary"  (click)="openAuditTrailModal()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button> 
+                <button id='workInstructionSpecificInstructionsDataButton1' class="btn btn-md btn-primary"  (click)="openAuditTrailModal()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vari[0].AUDIT_TRAIL}}</button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-12 col-sm-12">
             <button id='workInstructionSpecificInstructionsDataButton2' class="btn btn-md btn-primary" [disabled]="!canEditOrDeleteSpecificInstruction()" (click)="addDataSegment()">{{vari[0].ADD_SEGMENT}}</button>
-            <editor #tinyMceEditor 
+            <editor #tinyMceEditor
             id="tinymce-editor"
             [init]="tinyMceConfig"
             [(ngModel)]="htmlElementTemp"
@@ -112,20 +115,20 @@
                 <div class="row">
                     <div class="col-lg-12 col-sm-12">
                         <tip-grid #specificInstructionAuditListComponent
-                            [gridContainer]="specificInstructionAuditTrailListGridContainer" 
-                            [gridConfig]="specificInstructionAuditTrailListGridConfig" 
-                            [results]="specificInstructionAuditTrailListGridData" 
+                            [gridContainer]="specificInstructionAuditTrailListGridContainer"
+                            [gridConfig]="specificInstructionAuditTrailListGridConfig"
+                            [results]="specificInstructionAuditTrailListGridData"
                             [stateGenericName]="specificInstructionAuditTrailListGenericName"
                             [lang]="vari[0]"
                             >
-                        </tip-grid> 
+                        </tip-grid>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].VISIBLE_ATTACHMENT}}" >{{vari[0].VISIBLE_ATTACHMENT}}</label>
-                            <tip-attachment-bar 
+                            <tip-attachment-bar
                                         [vari]="vari"
                                         [(settings)]="auditTrailVisibleAttachmentSettings"
                                         (focus)="helpModalListener(vari[0].VISIBLE_ATTACHMENT, 'Visible_Attachment', 'a129ca93a6c906afdc29317468efc4c166d4412978d0d5325967871fb6b1f6bd:7')"
@@ -139,7 +142,7 @@
                         <div class="equal-margin">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}" >{{vari[0].SPECIFIC_INSTRUCTIONS}}</label>
                             <div contenteditable="false" style="height: 200px; overflow: auto" id="auditTrialDataSegment" class="form-control" [innerHTML]="specificInstructionAuditTrailSelectedRecord.specificInstruction" (focus)="helpModalListener(vari[0].SPECIFIC_INSTRUCTIONS, 'Specific_Instructions', '84a067a2f3d31f61cd53496276794254a54e5825e04db7494915f14ec3d984fd:6')"></div>
-                            <tip-attachment-bar 
+                            <tip-attachment-bar
                                 [vari]="vari"
                                 [(settings)]="specificInstructionAuditTrailAttachmentSettings"
                                 (focus)="helpModalListener(vari[0].SPECIFIC_INSTRUCTIONS, 'Specific_Instructions', 'a129ca93a6c906afdc29317468efc4c166d4412978d0d5325967871fb6b1f6bd:8')"
@@ -165,7 +168,7 @@
 
 <ng-template #assetNumberEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.assetValue" [maxLength]="8" 
+        <dx-text-box [value]="options.data.assetValue" [maxLength]="8"
             (onValueChanged)="onAssetValueChange($event)">
         </dx-text-box>
         <i class="fa fa-ellipsis-v pull-right cell-findform"
@@ -183,7 +186,7 @@
 
 <ng-template #assetFamilyEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.assetValue" [maxLength]="8" 
+        <dx-text-box [value]="options.data.assetValue" [maxLength]="8"
             (onValueChanged)="onAssetValueChange($event)">
         </dx-text-box>
         <i class="fa fa-ellipsis-v pull-right cell-findform"
@@ -224,9 +227,9 @@
             </div>
             <div class='col-xs-12 margin-btn-rows'>
                 <tip-grid #timeLapseEventListGridComponent
-                    [gridContainer]= "element.timeLapseEventListGridConainer" 
-                    [gridConfig]= "element.timeLapseEventListGridConfig" 
-                    [results]= "element.attributes" 
+                    [gridContainer]= "element.timeLapseEventListGridConainer"
+                    [gridConfig]= "element.timeLapseEventListGridConfig"
+                    [results]= "element.attributes"
                     [stateGenericName]= "element.timeLapseEventListGenericName"
                     [lang]= "vari[0]"
                     >
@@ -251,6 +254,7 @@
     </tip-grid>
 </div>
 
+</div>
 <!-- Data segment find form -->
 <tip-data-segment-find-form [lang]='vari[0]' (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
 <tip-asset-number-find-form [lang]='vari[0]' (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>

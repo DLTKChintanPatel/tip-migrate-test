@@ -56,7 +56,7 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
         this.subscribeToEventQueueService(this.domain, 'WORK_INSTRUCTIONS_CLEARED', () => {
             this.specificListGridData = [];
         });
-        
+
         this.subscribeToEventQueueService(this.domain, 'SPECIFIC_LIST_GRID_DATA_CLEARED', () => {
             this.specificListGridData = [];
         });
@@ -134,10 +134,10 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
                 self.domain.workInstructions.specificInstructionsIndex = self.domain.workInstructions.specificInstructionList.indexOf(e.selectedRowsData[0]);
                 self.domain.workInstructions.specificInstructions = self.domain.workInstructions.specificInstructionList[self.domain.workInstructions.specificInstructionsIndex];
                 self.domain.workInstructions.specificInstructionsHeader = lodash.cloneDeep(self.domain.workInstructions.specificInstructions);
-                //self.checkAndSubscribeToLock(self.domain.workInstructions.specificInstructions?.specInstSn);
+                self.domain.wiSpecInstLockState.lastCheckedLockSn = null;
+                self.checkAndSubscribeToLock(self.domain.workInstructions.specificInstructions?.specInstSn);
                 self.getInstructionText();
             }
-            self.checkAndSubscribeToLock(self.domain.workInstructions.specificInstructions?.specInstSn);
         };
         gridConfig.onRowClick = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
@@ -305,7 +305,10 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
             (data: any) => {
                 if (data) {
                     let warningMessage = '';
-                    if (data.isLocked && data.lockedBy != this.userData.loginId) {
+                    // Check if locked by another user OR same user in different session
+                    const isLockedByOther = data.isLocked && (data.lockedBy != this.userData.loginId || data.lockedInOtherSession === 'T');
+
+                    if (isLockedByOther) {
                         this.domain.wiSpecInstLockState.lockedSn = specInstSn;
                         this.domain.wiSpecInstLockState.lockedByOther = true;
                         warningMessage = this.generateRecordLockInfoMessage(data);
@@ -383,6 +386,8 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
                             warningMessage,
                             this.enums.MESSAGE_DIALOG_BOX.OK
                         );
+                    } else if (data.isLocked && data.lockedBy === this.userData.loginId && !data.lockedInOtherSession) {
+                        this.lockStatusCheckForSpecInst(specInstSn);
                     }
                 }
             } catch (error) {
