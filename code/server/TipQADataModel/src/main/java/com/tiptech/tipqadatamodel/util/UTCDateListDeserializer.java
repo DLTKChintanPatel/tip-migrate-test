@@ -23,7 +23,23 @@ public class UTCDateListDeserializer extends JsonDeserializer<List<Date>> {
         List<Date> dates = new ArrayList<>();
         List<Object> dateList = jsonParser.readValueAs(List.class);
 
-        String fieldName = jsonParser.getCurrentName();
+        // Get the actual field name from the parent FilterOptionsDTO object
+        String fieldName = null;
+        Object currentValue = jsonParser.getParsingContext().getCurrentValue();
+        if (currentValue != null) {
+            try {
+                // Use reflection to get the fieldName from FilterOptionsDTO
+                java.lang.reflect.Field field = currentValue.getClass().getDeclaredField("fieldName");
+                field.setAccessible(true);
+                fieldName = (String) field.get(currentValue);
+            } catch (Exception e) {
+                // Fallback to getCurrentName if reflection fails
+                fieldName = jsonParser.getCurrentName();
+            }
+        } else {
+            fieldName = jsonParser.getCurrentName();
+        }
+
         boolean isDateOnlyField = FieldTypeRegistry.isDateOnlyField(fieldName);
 
         for (Object obj : dateList) {
@@ -35,9 +51,12 @@ public class UTCDateListDeserializer extends JsonDeserializer<List<Date>> {
 
                     Date date;
                     if (isDateOnlyField) {
-                        // For date-only fields: Parse as UTC midnight, NO timezone conversion
+                        // For date-only fields: Parse as-is without timezone conversion
+                        // Set timezone to UTC to ensure the date is interpreted as UTC
                         sdf.setTimeZone(TimeZone.getTimeZone("UTC"));
                         date = sdf.parse(dateStr);
+                        // Remove any time component to ensure it's exactly midnight UTC
+                        date = DateUtils.removeTime(date);
                     } else {
                         // For datetime fields: Apply timezone conversion
                         date = sdf.parse(dateStr);
