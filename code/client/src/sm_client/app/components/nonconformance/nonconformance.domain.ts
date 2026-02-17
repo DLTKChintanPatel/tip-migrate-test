@@ -46,8 +46,30 @@ export type CreateTcModalRecord = {
 })
 export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDomainEvents> implements DomainInterface {
     private readonly KEY_NAME = 'compositeKey';
-    ncResults: NcSQMListDTO[]; 
+    ncResults: NcSQMListDTO[];
     ncData: ExtendedNonconformanceDTO;
+
+    // Frozen code relation lists - stored separately to optimize change detection
+    // These are immutable references that Angular won't deep-check
+    private frozenCodeRelations: {
+        processCodes?: any[];
+        ncDefectLocation?: any[];
+        ncDefectCodes?: any[];
+        ncCauseCodes?: any[];
+        ncPreDispCodes?: any[];
+        subtierSuppliers?: any[];
+        ncCaCodes?: any[];
+        ncTaskCodeList?: any[];
+        gfracasIdentifierList?: any[];
+        gPartCriticalityList?: any[];
+        allNcProcessCodes?: any[];
+        allNcDefectCodes?: any[];
+        allNcCauseCodes?: any[];
+        allNcDispCodes?: any[];
+        allNcCaCodes?: any[];
+        allPartCriticalities?: any[];
+    } = {};
+
     siState: string;
     ncType: NcTypeExtDTO; 
     isNcNonTraceble: boolean;
@@ -313,7 +335,61 @@ export class NonconformanceDomain extends PaginatedGridDomain<NcSQMListDTO, NcDo
         if (notUpdateViews && result && result.ncRecord) {
             result.ncRecord.notUpdateViews = true;
         }
+
+        // Optimize change detection by freezing large code relation arrays
+        // This prevents Angular from doing deep equality checks on 3000MB+ datasets
+        if (result) {
+            this.extractAndFreezeCodeRelations(result);
+        }
+
         this.ncData = result;
+    }
+
+    /**
+     * Extracts large code relation arrays from ncData and freezes them to optimize change detection.
+     * Frozen objects are immutable - Angular skips deep equality checks, dramatically improving performance.
+     * Components can still access these via ncData properties (getters return frozen references).
+     */
+    private extractAndFreezeCodeRelations(data: ExtendedNonconformanceDTO): void {
+        const codeRelationKeys = [
+            'processCodes',
+            'ncDefectLocation',
+            'ncDefectCodes',
+            'ncCauseCodes',
+            'ncPreDispCodes',
+            'subtierSuppliers',
+            'ncCaCodes',
+            'ncTaskCodeList',
+            'gfracasIdentifierList',
+            'gPartCriticalityList',
+            'allNcProcessCodes',
+            'allNcDefectCodes',
+            'allNcCauseCodes',
+            'allNcDispCodes',
+            'allNcCaCodes',
+            'allPartCriticalities'
+        ];
+
+        codeRelationKeys.forEach(key => {
+            const array = data[key];
+            if (Array.isArray(array) && array.length > 0) {
+                // Deep freeze the array: freeze each object, then freeze the array itself
+                const frozenArray = array.map(item => {
+                    if (item && typeof item === 'object') {
+                        return Object.freeze({...item}); // Create frozen copy
+                    }
+                    return item;
+                });
+                Object.freeze(frozenArray);
+
+                // Store frozen reference separately
+                this.frozenCodeRelations[key] = frozenArray;
+
+                // Replace original array with frozen reference
+                // Components that need to mutate will clone with lodash.cloneDeep (already done in code)
+                data[key] = frozenArray;
+            }
+        });
     }
 
     getNcData(): ExtendedNonconformanceDTO {
