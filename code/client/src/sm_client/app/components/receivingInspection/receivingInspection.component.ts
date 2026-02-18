@@ -962,11 +962,17 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                             if (data.riRecord.dateInsp) {
                                 this.domain.modifiedRiIdentRec.riRecord.dateInsp = data.riRecord.dateInsp;
                             }
+                            if (data.riRecord.startedBy) {
+                                this.domain.modifiedRiIdentRec.riRecord.startedBy = data.riRecord.startedBy;
+                            }
                         }
                         if (this.domain.currentSelectedRI) {
                             this.domain.currentSelectedRI.inspStatus = data.riRecord.inspStatus;
                             if (data.riRecord.dateInsp) {
                                 this.domain.currentSelectedRI.dateInsp = data.riRecord.dateInsp;
+                            }
+                            if (data.riRecord.startedBy) {
+                                this.domain.currentSelectedRI.startedBy = data.riRecord.startedBy;
                             }
                         }
                         // If status is now "S", update UI for editing
