@@ -8338,6 +8338,7 @@ public class NonconformanceService {
 
         List<NcMultipleWorkOrders> deletionList = new ArrayList();
         List<NcMultipleWorkOrders> insertionList = new ArrayList();
+        List<NcMultipleWorkOrders> updateList = new ArrayList();
         BigDecimal addedWoQty = BigDecimal.ZERO;
         BigDecimal deleteWoQty = BigDecimal.ZERO;
         BigDecimal totalOrderQty = BigDecimal.ZERO;
@@ -8369,9 +8370,42 @@ public class NonconformanceService {
             }
         };
 
-        if (deletionList.size() > 0 || insertionList.size() > 0) {
+        // NEW: Handle quantity UPDATES for work orders that exist in both lists but with different qty
+        for (NcAssocWorkOrder requestWo : aRequest.getWorkOrderList()) {
+            for (NcAssocWorkOrder dbWo : multipleWo) {
+                if (requestWo.getWorkOrder().equals(dbWo.getWorkOrder())) {
+                    // Work order exists in both lists - check if quantity changed
+                    if (requestWo.getAddedWoQty() != null && dbWo.getAddedWoQty() != null
+                            && requestWo.getAddedWoQty().compareTo(dbWo.getAddedWoQty()) != 0) {
+                        NcMultipleWorkOrders workOrder = new NcMultipleWorkOrders(ncsn, requestWo.getWorkOrder(), businessUnit, requestWo.getAddedWoQty());
+                        updateList.add(workOrder);
+
+                        // Calculate the difference for NC qty adjustment
+                        BigDecimal qtyDiff = requestWo.getAddedWoQty().subtract(dbWo.getAddedWoQty());
+                        if (qtyDiff.compareTo(BigDecimal.ZERO) > 0) {
+                            addedWoQty = addedWoQty.add(qtyDiff);
+                        } else {
+                            deleteWoQty = deleteWoQty.add(qtyDiff.abs());
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+
+        if (deletionList.size() > 0 || insertionList.size() > 0 || updateList.size() > 0) {
             try {
-                nonconformanceDAO.updateNcMultipleWorkOrders(deletionList, insertionList);
+                // Process updates using direct SQL UPDATE instead of delete+insert
+                if (updateList.size() > 0) {
+                    for (NcMultipleWorkOrders wo : updateList) {
+                        nonconformanceDAO.updateNcMultipleWorkOrderQty(wo.getNcsn(), wo.getWorkOrder(), wo.getBusinessUnit(), wo.getAddedWoQty());
+                    }
+                }
+
+                // Process deletions and insertions
+                if (deletionList.size() > 0 || insertionList.size() > 0) {
+                    nonconformanceDAO.updateNcMultipleWorkOrders(deletionList, insertionList);
+                }
             } catch (Exception ex) {
                logger.error("Exception occured in updateAssociatedWorkOrders ", ex);
                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -8390,13 +8424,17 @@ public class NonconformanceService {
                 nonconformanceDAO.deleteNcSerialMasterCascading(ncsn, userInfo.getLoginId(), businessUnit, serialMasters, totalOrderQty);
             } else {
                 Nonconform nonconform = nonconformanceDAO.getNonconformance(ncsn, businessUnit);
-                BigDecimal newCount = nonconform.getNcLotQty().subtract(deleteWoQty);
+
+                // BUG FIX: Lot Qty should subtract totalOrderQty (work order lot quantities), NOT deleteWoQty (NC quantities)
+                BigDecimal newCount = nonconform.getNcLotQty().subtract(totalOrderQty);
                 nonconform.setNcLotQty(newCount);
                 if(!isNull(nonconform.getNcQtyInsp())){
-                    newCount = nonconform.getNcQtyInsp().subtract(deleteWoQty);
+                    newCount = nonconform.getNcQtyInsp().subtract(totalOrderQty);
                     nonconform.setNcQtyInsp(newCount);
                 }
+                // For deletions, ncQtyNc is set directly (not added/subtracted)
                 nonconform.setNcQtyNc(aRequest.getNcQtyToAddOrRemove());
+
                 nonconformanceDAO.updateNonconformance(nonconform);
             }
         }
@@ -8417,14 +8455,18 @@ public class NonconformanceService {
                 }
             } else {
                 Nonconform nonconform = nonconformanceDAO.getNonconformance(ncsn, businessUnit);
-                BigDecimal newCount = nonconform.getNcLotQty().add(addedWoQty);
+
+                // BUG FIX: Lot Qty should add totalOrderQty (work order lot quantities), NOT addedWoQty (NC quantities)
+                BigDecimal newCount = nonconform.getNcLotQty().add(totalOrderQty);
                 nonconform.setNcLotQty(newCount);
                 if(!isNull(nonconform.getNcQtyInsp())){
-                    newCount = nonconform.getNcQtyInsp().add(addedWoQty);
+                    newCount = nonconform.getNcQtyInsp().add(totalOrderQty);
                     nonconform.setNcQtyInsp(newCount);
                 }
+                // NC Qty adds the ncQtyToAddOrRemove value
                 BigDecimal newNcCount = nonconform.getNcQtyNc().add(aRequest.getNcQtyToAddOrRemove());
                 nonconform.setNcQtyNc(newNcCount);
+
                 nonconform.setWorkOrder(aRequest.getWorkOrder());
                 nonconformanceDAO.updateNonconformance(nonconform);
             }
