@@ -6,6 +6,9 @@ import com.tiptech.dela.model.ai.AIBatchEmbeddingRequest;
 import com.tiptech.dela.model.ai.AIBatchEmbeddingResponse;
 
 import com.tiptech.dela.service.DelaDocumentIndexingService;
+import com.tiptech.dela.parser.ParserRegistry;
+import com.tiptech.dela.parser.ParsedDocument;
+import com.tiptech.dela.parser.ParseException;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqaservices.service.AttachmentsService;
 import org.apache.logging.log4j.LogManager;
@@ -74,6 +77,11 @@ public class DMSDocumentProcessor implements ItemProcessor<DmsDocument, Processe
 
     @Autowired
     private ErrorLogger errorLogger;
+
+    // CRITICAL FIX: Use ParserRegistry for all document types (including images with OCR)
+    // This ensures DMS batch processing uses the same parser infrastructure as UI uploads
+    @Autowired
+    private ParserRegistry parserRegistry;
 
     @Value("${dms.sync.text.chunk.size:1024}")
     private int chunkSize;
@@ -173,9 +181,14 @@ public class DMSDocumentProcessor implements ItemProcessor<DmsDocument, Processe
 
             logger.info("  └─ Retrieved {} bytes", content.length);
 
-            // 2. Extract text using Apache Tika
-            logger.info("  └─ Extracting text with Apache Tika...");
-            String extractedText = extractText(content);
+            // 2. Extract text using ParserRegistry (supports ALL formats including images with OCR)
+            // CRITICAL FIX: Use same parser infrastructure as UI uploads for consistency
+            // - Standard documents (PDF, DOCX, TXT, HTML, PPT) → TikaFallbackParser (same Tika code as before)
+            // - Images (JPG, PNG, etc.) → ImageOCRParser (NEW: OCR support)
+            // - Excel files → ExcelStructuredParser (better structured extraction)
+            // - Email files → EmailParser/MsgParser (specialized email handling)
+            logger.info("  └─ Extracting text using ParserRegistry (filename: {})...", doc.getFilename());
+            String extractedText = extractTextWithParser(content, doc.getFilename());
 
             if (extractedText == null || extractedText.trim().isEmpty()) {
                 errorLogger.log(doc.getDmsn(), doc.getBusinessUnit(), "EXTRACTION_FAILED",
@@ -328,8 +341,63 @@ public class DMSDocumentProcessor implements ItemProcessor<DmsDocument, Processe
     }
 
     /**
-     * Extract text from document bytes using Apache Tika
+     * Extract text from document bytes using ParserRegistry.
+     *
+     * This method uses the same parser infrastructure as UI uploads, ensuring
+     * consistent behavior across all document processing flows.
+     *
+     * Supports:
+     * - Standard documents (PDF, DOCX, TXT, HTML, PPT) → TikaFallbackParser (same Tika code)
+     * - Images (JPG, PNG, TIFF, BMP, GIF) → ImageOCRParser (with Tesseract OCR)
+     * - Excel files (.xlsx, .xls) → ExcelStructuredParser (structured extraction)
+     * - Email files (.eml, .msg) → EmailParser/MsgParser (specialized handling)
+     * - Scanned PDFs → ScannedPDFParser (with OCR if needed)
+     *
+     * CRITICAL FIX: This replaces direct Tika usage to enable OCR for image files
+     * Bug: DMS indexing failed for images with "No text extracted from document"
+     * Fix: Use ParserRegistry which automatically selects ImageOCRParser for images
+     *
+     * @param content document bytes
+     * @param fileName original filename (used for parser selection)
+     * @return extracted text
+     * @throws Exception if parsing fails
      */
+    private String extractTextWithParser(byte[] content, String fileName) throws Exception {
+        try {
+            // Detect MIME type for parser selection
+            String mimeType = tika.detect(content);
+            logger.debug("  └─ Detected MIME type: {} for file: {}", mimeType, fileName);
+
+            // Use ParserRegistry to find and execute the best parser
+            ParsedDocument parsedDoc = parserRegistry.parse(content, mimeType, fileName);
+
+            if (parsedDoc == null || parsedDoc.getFullText() == null) {
+                logger.warn("  └─ Parser returned null text for: {}", fileName);
+                return "";
+            }
+
+            String text = parsedDoc.getFullText();
+            logger.info("  └─ Successfully extracted {} characters using parser", text.length());
+
+            return text;
+
+        } catch (ParseException e) {
+            logger.error("  └─ Parser failed for {}: {}", fileName, e.getMessage());
+            logger.debug("  └─ Full stack trace:", e);
+            throw new Exception("Text extraction failed: " + e.getMessage(), e);
+        } catch (Exception e) {
+            logger.error("  └─ Unexpected error extracting text from {}: {}", fileName, e.getMessage());
+            throw e;
+        }
+    }
+
+    /**
+     * Legacy method - kept for backward compatibility if needed.
+     * Extract text from document bytes using Apache Tika directly.
+     *
+     * @deprecated Use extractTextWithParser() instead for better format support
+     */
+    @Deprecated
     private String extractText(byte[] content) throws Exception {
         try {
             return tika.parseToString(new ByteArrayInputStream(content));

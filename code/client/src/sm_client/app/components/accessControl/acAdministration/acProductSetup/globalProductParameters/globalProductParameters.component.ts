@@ -65,7 +65,7 @@ export class GlobalProductParametersComponent extends GlobalProductParametersCom
             // FIRE-AND-FORGET: Start the batch job in parallel with save (don't wait for save to complete)
             // This runs immediately in the background without blocking the UI or waiting for save
             // Trigger batch job whenever saving with any indexing option selected
-            if (currentIndexingOption &&
+            /*if (currentIndexingOption &&
                 (currentIndexingOption === 'all' || currentIndexingOption === 'fromDate' || currentIndexingOption === 'newOnly')) {
 
                 // Fire the batch job start immediately - runs in parallel with save
@@ -83,7 +83,7 @@ export class GlobalProductParametersComponent extends GlobalProductParametersCom
                         }
                     }
                 });
-            }
+            } */
 
             let params : GSetupDTO = {
                 ...this.domain.currentSelectedRecord,

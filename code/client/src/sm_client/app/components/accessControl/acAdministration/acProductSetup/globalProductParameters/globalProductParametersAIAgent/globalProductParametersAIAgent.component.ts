@@ -113,6 +113,23 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
     }
 
     onFieldChange(): void {
+        // CRITICAL FIX: Auto-set INDEX_START_DATE when "Index Only New Documents" is selected
+        if (this.domain.currentSelectedRecord.indexingOption === 'newOnly') {
+            // Set INDEX_START_DATE to current date (DD/MM/YYYY format - backend expects this!)
+            const today = new Date();
+            const day = today.getDate().toString().padStart(2, '0');
+            const month = (today.getMonth() + 1).toString().padStart(2, '0');
+            const year = today.getFullYear();
+            this.domain.currentSelectedRecord.indexStartDate = `${day}/${month}/${year}`;
+            console.log('[DEBUG] Auto-set INDEX_START_DATE for newOnly option (DD/MM/YYYY):', this.domain.currentSelectedRecord.indexStartDate);
+        }
+        // Clear INDEX_START_DATE when "Index All" is selected (not needed)
+        else if (this.domain.currentSelectedRecord.indexingOption === 'all') {
+            this.domain.currentSelectedRecord.indexStartDate = null;
+            console.log('[DEBUG] Cleared INDEX_START_DATE for "all" option');
+        }
+        // For "fromDate", keep user-selected date (no change needed)
+
         this.domain.recordIsEdited();
     }
 

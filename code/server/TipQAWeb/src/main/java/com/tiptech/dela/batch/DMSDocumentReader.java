@@ -295,6 +295,11 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
      * Extended: Support for Index From Date (Option 2) and Index Only New Documents (Option 3)
      * Task 2591407: Added checkpoint-based filtering for true resumption
      * Task 2588926: Fixed double-skipping issue (removed OFFSET when using checkpoint)
+     *
+     * Indexing Options:
+     * - "all" (or null): WHERE DM_STATUS = 'REL' (all released documents)
+     * - "fromDate": WHERE DM_STATUS = 'REL' AND DATE_RELEASED >= indexStartDate
+     * - "newOnly": WHERE DM_STATUS = 'REL' AND DATE_RELEASED >= indexStartDate
      */
     private List<DmsDocument> readNormalDocuments() {
         long lastProcessedDmsn = checkpointManager.getLastProcessedDmsn();
@@ -302,11 +307,9 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
         logger.info("READER (NORMAL): Fetching page {} (checkpoint at DMSN {})",
             getPage(), lastProcessedDmsn);
 
-        // Task 2588926: Remove OFFSET when using checkpoint filtering
-        // The checkpoint (WHERE DMSN > ?) already skips processed documents
-        // Using OFFSET causes double-skipping and misses documents entirely
-        // Use TOP instead of FETCH NEXT (SQL Server doesn't allow FETCH without OFFSET)
-        String sql = """
+        // Build SQL query with indexing option filters
+        StringBuilder sqlBuilder = new StringBuilder();
+        sqlBuilder.append("""
             SELECT TOP (?)
                 d.DMSN, d.BUSINESS_UNIT, d.DOC_REV, d.FILENAME,
                 d.DOC_PATH, d.DOC_TITLE, d.DM_STATUS, d.DEPT_NUMBER,
@@ -317,22 +320,48 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
             LEFT JOIN DM_RELEASED r ON d.DMSN = r.DMSN
                 AND d.BUSINESS_UNIT = r.BUSINESS_UNIT
                 AND d.DMRSN = r.DMRSN
-            WHERE d.DM_STATUS IN ('REL')
+            WHERE d.DM_STATUS = 'REL'
                 AND d.FILENAME IS NOT NULL
                 AND d.DMSN > ?
-            ORDER BY d.DMSN ASC
-        """;
+        """);
+
+        // Prepare query parameters
+        List<Object> params = new ArrayList<>();
+        params.add(getPageSize());
+        params.add(lastProcessedDmsn);
+
+        // Apply indexing option filters
+        if ("fromDate".equalsIgnoreCase(indexingOption) && indexStartDate != null) {
+            // Option 2: Index documents from specific date onwards
+            sqlBuilder.append("    AND d.DATE_RELEASED >= ?\n");
+            params.add(new java.sql.Timestamp(indexStartDate.getTime()));
+            logger.info("  - Applying 'fromDate' filter: DATE_RELEASED >= {}",
+                new SimpleDateFormat("MM/dd/yyyy").format(indexStartDate));
+        } else if ("newOnly".equalsIgnoreCase(indexingOption) && indexStartDate != null) {
+            // Option 3: Index only new documents (from date onwards)
+            sqlBuilder.append("    AND d.DATE_RELEASED >= ?\n");
+            params.add(new java.sql.Timestamp(indexStartDate.getTime()));
+            logger.info("  - Applying 'newOnly' filter: DATE_RELEASED >= {}",
+                new SimpleDateFormat("MM/dd/yyyy").format(indexStartDate));
+        } else {
+            // Option 1 (default): Index all released documents (no date filter)
+            logger.info("  - Applying 'all' filter: All released documents (DM_STATUS = 'REL')");
+        }
+
+        sqlBuilder.append("    ORDER BY d.DMSN ASC\n");
+
+        String sql = sqlBuilder.toString();
 
         logger.info("DEBUG: Executing NORMAL mode SQL query");
         logger.info("  - checkpoint (lastProcessedDmsn): {}", lastProcessedDmsn);
         logger.info("  - pageSize: {}", getPageSize());
+        logger.info("  - indexingOption: {}", indexingOption != null ? indexingOption : "all");
 
         long queryStartTime = System.currentTimeMillis();
         List<DmsDocument> documents = jdbcTemplate.query(
             sql,
             new DmsDocumentRowMapper(),
-            getPageSize(),
-            lastProcessedDmsn
+            params.toArray()
         );
 
         long queryDurationMs = System.currentTimeMillis() - queryStartTime;
@@ -350,7 +379,6 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
             }
             logger.info("═══════════════════════════════════════════════════════════════");
         }
-
         return documents;
     }
 

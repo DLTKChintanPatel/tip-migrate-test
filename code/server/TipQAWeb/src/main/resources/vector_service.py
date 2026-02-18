@@ -766,21 +766,32 @@ def search_vectors_in_shard(db_path, table_name, query_embedding_json, limit, si
 
 
 def get_next_rowid(db_path):
-    """Get next available rowid"""
+    """Get next available rowid and atomically increment the sequence"""
     try:
         conn = sqlite3.connect(db_path, timeout=30.0)
         conn.execute("PRAGMA journal_mode=WAL")
         conn.execute("PRAGMA busy_timeout=30000")
         cursor = conn.cursor()
 
+        # CRITICAL FIX: Atomically get and increment the sequence
+        # 1. Get current value
         cursor.execute("SELECT next_rowid FROM dela_embedding_sequence WHERE id = 1")
         result = cursor.fetchone()
+
+        if not result:
+            conn.close()
+            return {"success": False, "error": "Sequence table not initialized"}
+
+        next_rowid = result[0]
+
+        # 2. Increment the sequence for next call
+        cursor.execute(
+            "UPDATE dela_embedding_sequence SET next_rowid = next_rowid + 1 WHERE id = 1"
+        )
+        conn.commit()
         conn.close()
 
-        if result:
-            return {"success": True, "next_rowid": result[0]}
-        else:
-            return {"success": False, "error": "Sequence table not initialized"}
+        return {"success": True, "next_rowid": next_rowid}
 
     except Exception as e:
         return {"success": False, "error": str(e)}

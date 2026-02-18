@@ -96,12 +96,22 @@ public class OCREngine {
     /**
      * Extract text from image bytes using Tesseract OCR.
      *
+     * CRITICAL FIX: Tesseract is NOT thread-safe!
+     * When used in multi-threaded DMS batch processing, concurrent calls to tesseract.doOCR()
+     * cause "Invalid memory access" errors in the native library (JNA).
+     *
+     * Solution: Synchronize all OCR operations to ensure only ONE thread uses Tesseract at a time.
+     * This prevents native memory corruption in multi-threaded environments.
+     *
+     * Performance impact: OCR operations now run sequentially, but this is acceptable
+     * because the alternative is crashing all threads.
+     *
      * @param imageBytes raw image data (PNG, JPEG, TIFF, etc.)
      * @param fileName original filename (for logging)
      * @return extracted text or metadata if OCR fails
      * @throws OCRException if image processing fails completely
      */
-    public String extractText(byte[] imageBytes, String fileName) throws OCRException {
+    public synchronized String extractText(byte[] imageBytes, String fileName) throws OCRException {
         if (!config.isEnabled()) {
             throw new OCRException("OCR is disabled in configuration");
         }
@@ -127,7 +137,9 @@ public class OCREngine {
                 throw new OCRException("Cannot read image file - unsupported format");
             }
 
-            // Perform OCR
+            // CRITICAL: Perform OCR - synchronized to prevent concurrent access
+            // Tesseract native library is NOT thread-safe - concurrent calls cause
+            // "Invalid memory access" errors in JNA Native.invokeInt()
             String text = tesseract.doOCR(image);
 
             if (text == null || text.trim().isEmpty()) {
@@ -155,12 +167,14 @@ public class OCREngine {
     /**
      * Extract text from BufferedImage using OCR.
      *
+     * CRITICAL FIX: Synchronized to prevent concurrent Tesseract access (NOT thread-safe).
+     *
      * @param image BufferedImage to process
      * @param imageName name for logging
      * @return extracted text
      * @throws OCRException if OCR processing fails
      */
-    public String extractText(BufferedImage image, String imageName) throws OCRException {
+    public synchronized String extractText(BufferedImage image, String imageName) throws OCRException {
         if (!config.isEnabled()) {
             throw new OCRException("OCR is disabled in configuration");
         }

@@ -1006,37 +1006,76 @@ public class DelaSQLiteRepository {
      */
     public long insertEmbedding(List<Double> embedding) {
         // ===================================================================
-        // MULTI-DIMENSION SUPPORT (v2.0.0)
+        // MULTI-DIMENSION SUPPORT (v2.0.0) + SHARDING SUPPORT (v3.0.0)
         // ===================================================================
-        // Validate dimension is supported and get the appropriate table
+        // Validate dimension is supported
         validateEmbeddingDimension(embedding);
         int dimension = embedding.size();
-        String tableName = getVectorTableForDimension(dimension);
 
         try {
             System.out.println("INSERT: Using Python bridge to insert embedding (bypassing Java/JNI crash)");
             System.out.println("INSERT: Embedding dimensions: " + dimension);
-            System.out.println("INSERT: Target table: " + tableName);
             System.out.println("INSERT: First few values: " + embedding.subList(0, Math.min(5, embedding.size())));
 
             // Get next rowid via Python
             long nextRowid = pythonVectorService.getNextRowid();
             System.out.println("INSERT: Next available rowid: " + nextRowid);
 
-            // Insert via Python into dimension-specific table (NO JVM CRASH!)
-            long insertedRowid = pythonVectorService.insertEmbeddingWithDimension(nextRowid, embedding, tableName, dimension);
+            // CRITICAL FIX: Check if sharding is enabled
+            if (shardManager != null && shardManager.isShardingEnabled()) {
+                // SHARDING ENABLED: Insert into appropriate shard
+                System.out.println("INSERT: Sharding is ENABLED, using ShardManager");
 
-            if (insertedRowid > 0) {
-                System.out.println("INSERT: ✓ Embedding inserted successfully via Python into " + tableName + " (rowid=" + insertedRowid + ")");
-                return insertedRowid;
+                // Get or create available shard for this dimension
+                com.tiptech.dela.model.ShardInfo shard = shardManager.getOrCreateShard(dimension);
+                String shardTableName = shard.getTableName();
+
+                System.out.println("INSERT: Target shard: " + shardTableName +
+                    " (" + shard.getCurrentCount() + "/" + shard.getMaxElements() + " vectors)");
+
+                // Insert into shard via Python
+                long insertedRowid = pythonVectorService.insertEmbeddingIntoShard(
+                    shardTableName, nextRowid, embedding, dimension
+                );
+
+                if (insertedRowid > 0) {
+                    // Increment shard count
+                    shardManager.incrementShardCount(shard.getShardId(), 1);
+                    System.out.println("INSERT: ✓ Embedding inserted into shard " + shardTableName +
+                        " (rowid=" + insertedRowid + ")");
+                    return insertedRowid;
+                } else {
+                    throw new RuntimeException("Python insertion failed for shard " + shardTableName);
+                }
+
             } else {
-                throw new RuntimeException("Python insertion failed for table " + tableName);
+                // SHARDING DISABLED: Insert into non-sharded table
+                String tableName = getVectorTableForDimension(dimension);
+                System.out.println("INSERT: Sharding is DISABLED, using non-sharded table: " + tableName);
+
+                // Insert via Python into dimension-specific table (NO JVM CRASH!)
+                long insertedRowid = pythonVectorService.insertEmbeddingWithDimension(
+                    nextRowid, embedding, tableName, dimension
+                );
+
+                if (insertedRowid > 0) {
+                    System.out.println("INSERT: ✓ Embedding inserted into " + tableName +
+                        " (rowid=" + insertedRowid + ")");
+                    return insertedRowid;
+                } else {
+                    throw new RuntimeException("Python insertion failed for table " + tableName);
+                }
             }
 
         } catch (Exception e) {
             System.out.println("Failed to insert embedding via Python: " + e.getMessage());
+            System.out.println("Exception type: " + e.getClass().getName());
             e.printStackTrace(System.out);
-            throw new RuntimeException("Failed to insert embedding into " + tableName, e);
+
+            // Log to logger as well for visibility in DelaAI.log
+            logger.error("Failed to insert embedding (dimension={}): {}", dimension, e.getMessage(), e);
+
+            throw new RuntimeException("Failed to insert embedding: " + e.getMessage(), e);
         }
 
         /* OLD CRASHING JDBC CODE - COMMENTED OUT FOR FUTURE REFERENCE
