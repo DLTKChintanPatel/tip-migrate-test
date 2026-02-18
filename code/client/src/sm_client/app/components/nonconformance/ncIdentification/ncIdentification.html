@@ -802,8 +802,13 @@
                         <label *ngIf="!isAssocWoDeleting">{{vari[0].WO_NC_QTY_TO_ADD}}</label>
                         <label *ngIf="isAssocWoDeleting">{{vari[0].WO_NC_QTY_TO_REMOVE}}</label>
                     </div>
-                    <div class="col-sm-3">
+                    <div class="col-sm-3" style="margin-top:10px;">
                         <input id='ncIdentification23' type="number" validate-number class="form-control" [(ngModel)]="ncQtyToAddOrRemove" min="1" max="{{woQtyMax}}" />
+                    </div>
+                </div>
+                <div class="row margin-betn-divs" *ngIf="isAssocWoDeleting">
+                    <div class="col-sm-12">
+                        <small class="text-muted">{{vari[0].WO_NC_QTY_REMOVE_FOOTNOTE}}</small>
                     </div>
                 </div>
             </div>
