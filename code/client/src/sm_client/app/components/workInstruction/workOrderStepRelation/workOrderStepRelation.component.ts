@@ -820,6 +820,9 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             }
         }
 
+        // Enable Apply button since we now have pending work order changes
+        this.domain.recordEdited = true;
+
         this.releaseLockAndMarkClean(
             'Step Order',
             () => this.domain.wiLockState.isStepOrderDirty,

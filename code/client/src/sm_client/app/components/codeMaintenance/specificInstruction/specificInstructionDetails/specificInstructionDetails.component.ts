@@ -2567,6 +2567,39 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         });
     }
 
+    /**
+     * Override base class notification handler to check for delete notifications (lockSn: 0)
+     */
+    onNotificationArrived(data: any, topic?: string, domain?: any): void {
+        // Use helper method to handle record notifications
+        console.log("Before handleRecordNotificationSI - Code Maint SI Details", { data, specInstSn: this.specificInstructionRecord?.specInstSn });
+        if (this.handleRecordNotificationSI(data)) {
+            return;
+        }
+
+        // Delegate to parent for other notifications
+        super.onNotificationArrived(data, topic, domain || this.domain);
+    }
+
+    /**
+     * Handle record notifications for Code Maintenance SI (lockSn: 0)
+     * Checks only Specific Instruction lock
+     */
+    handleRecordNotificationSI(data: any): boolean {
+        if (data && data.lockSn === 0) {
+            const specInstSn = this.specificInstructionRecord?.specInstSn;
+            if (data.lockValue && data.lockValue == specInstSn) {
+                this.domain.lockedByOther = true;
+                this.domain.screenIsViewOnly = true;
+                const message = 'Record is locked by ' + (data.lockedBy || 'another user');
+                this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return true;
+            }
+            return true;
+        }
+        return false;
+    }
+
 }
 
 

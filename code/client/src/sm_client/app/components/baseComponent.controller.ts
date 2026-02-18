@@ -2148,6 +2148,38 @@ class BaseComponentController {
         }
     }
 
+    /**
+     * Handle lock notifications sent via recordNotify with lockSn: 0
+     * Returns true if the notification was handled (lockSn: 0 notification for current record)
+     * Returns false if notification should be processed normally (not a lockSn: 0 or for different record)
+     */
+    handleDeleteNotification(data: any, currentRecordSn: number, domain: any): boolean {
+        console.log("called handleDeleteNotification");
+        // Check if this is a lockSn: 0 notification (record removed/deleted)
+        if (data && data.lockSn === 0) {
+            // Only process if notification is for the current record
+            if (data.lockValue && data.lockValue == currentRecordSn) {
+                // Lock the UI to prevent editing removed record
+                domain.lockedByOther = true;
+                domain.screenIsViewOnly = true;
+
+                // Show warning message
+                const message = 'This record has been deleted by ' + (data.lockedBy || 'another user');
+                domain.recordLockStatusMessage = message;
+                this.tipSharedService.messageDialogBoxService.show(
+                    message,
+                    this.enums.MESSAGE_DIALOG_BOX.OK
+                );
+
+                return true; // Notification handled
+            } else {
+                return true; // Still handled (don't process as normal lock)
+            }
+        }
+
+        return false; // Not a lockSn: 0 notification, process normally
+    }
+
     //Notification
     onNotificationArrived(data, topic, domain) {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {

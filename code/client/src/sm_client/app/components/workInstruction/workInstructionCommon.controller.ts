@@ -815,6 +815,12 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
   }
 
   onNotificationArrived(data: any): void {
+      // Check for record notifications (lockSn: 0) first
+      console.log("Before handleRecordNotificationWI - WI Common", { data });
+      if (this.handleRecordNotificationWI(data)) {
+          return;
+      }
+
       const currentWorkOrder = this.domain.workInstructions.selectedWo?.workOrder;
 
       if (!currentWorkOrder || !data.lockValue || data.lockValue !== currentWorkOrder) {return;}
@@ -846,6 +852,50 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
           }, true);
       }
 
+  }
+
+  /**
+   * Handle record notifications for Work Instructions (lockSn: 0)
+   * Checks both Work Order and Specific Instruction locks
+   */
+  handleRecordNotificationWI(data: any): boolean {
+      if (data && data.lockSn === 0) {
+          // Check if it's for the Work Order
+          const workOrder = this.domain.workInstructions.header?.workOrder;
+          console.log("handleRecordNotificationWI - WO check", {
+              lockValue: data.lockValue,
+              currentWO: workOrder,
+              matches: data.lockValue == workOrder
+          });
+          if (data.lockValue && data.lockValue == workOrder) {
+              console.log("LOCKING Work Order!");
+              this.domain.wiLockState.lockedByOther = true;
+              this.domain.screenIsViewOnly = true;
+              const message = 'Record is locked by ' + (data.lockedBy || 'another user');
+              this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+              return true;
+          }
+
+          // Check if it's for the Specific Instruction
+          const specInstSn = this.domain.workInstructions.specificInstructions?.specInstSn;
+          console.log("handleRecordNotificationWI - SI check", {
+              lockValue: data.lockValue,
+              currentSI: specInstSn,
+              matches: data.lockValue == specInstSn
+          });
+          if (data.lockValue && data.lockValue == specInstSn) {
+              console.log("LOCKING Specific Instruction!");
+              this.domain.wiSpecInstLockState.lockedByOther = true;
+              this.domain.wiSpecInstLockState.lockedSn = specInstSn;
+              const message = 'Record is locked by ' + (data.lockedBy || 'another user');
+              this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+              return true;
+          }
+
+          console.log("No match - returning true (handled but no lock)");
+          return true;
+      }
+      return false;
   }
 
 }

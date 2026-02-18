@@ -573,6 +573,9 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     }
 
     requestServerToDeleteSpecificInstruction(): void {
+        // Save the specInstSn before delete (needed for unlock)
+        const deletedSpecInstSn = this.domain.workInstructions.specificInstructions?.specInstSn;
+
         let params = {
             "specInstructions": this.domain.workInstructions.specificInstructions,
         };
@@ -583,6 +586,23 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                     this.warningMessage = data.message;
                     showModal('#generalWorkSpecInstructionWarningModal');
                 } else {
+                    // Record was deleted - unlock and send notification to other users
+                    if (deletedSpecInstSn && deletedSpecInstSn > 0) {
+                        this.unlockSpecInstRecordOnExit(deletedSpecInstSn);
+
+                        // Send notification to other users viewing this record
+                        setTimeout(() => {
+                            const notifyParams = {
+                                businessUnit: this.userData.businessUnit,
+                                loginId: this.userData.loginId,
+                                lockSN: 0,
+                                lockValue: deletedSpecInstSn.toString(),
+                                moduleCode: this.domain.wiSpecInstLockModuleCode
+                            };
+                            this.angularDataService.recordNotify(notifyParams).subscribe();
+                        }, 500);
+                    }
+
                     //After deleting wo specific instruction, non wo specific instructions should be fetched.
                     this.getSpecificInstructionList(this.domain.workInstructions.selectedOperationStep);
                 }
@@ -936,6 +956,12 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
             try {
                 if (data) {
                     const specInstSn = this.domain.workInstructions.specificInstructions?.specInstSn;
+
+                    // Use helper method to handle record notifications
+                    console.log("Before handleRecordNotificationWI - WI SI Parent", { data, specInstSn });
+                    if (this.handleRecordNotificationWI(data)) {
+                        return;
+                    }
 
                     if (data.isLocked && data.lockedBy != this.userData.loginId) {
                         // Different user locked it - set lock state and show message
