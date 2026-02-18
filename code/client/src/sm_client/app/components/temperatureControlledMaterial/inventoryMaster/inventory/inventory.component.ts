@@ -60,7 +60,6 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     memoEdited: boolean;
     memoText: string;
     poNumChanged: boolean;
-    receiverNumberList: RiRecord[];
     gtLocationList: GtLocationResponseDTO[];
     partNumberMRUValues: string[];
     workOrderMRUValues: string[];
@@ -121,7 +120,6 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
         this.memoEdited = false;
         this.memoText = '';
         this.poNumChanged = false;
-        this.receiverNumberList = null;
         this.gtLocationList = [];
         this.shelfLifeCalcDateType = 'N/A';
         this.partNumberMRUValues = this.tipSharedService.angularDataService.getMRUList('partNumberMRU');
@@ -1229,36 +1227,29 @@ export class InventoryComponent extends InventoryMasterCommonController implemen
     }
 
     queryCurrentReceiverNumber(onQuerySuccess: any) {
-        if (!this.receiverNumberList) {
-            let receiverQueryParams: FindFormReceiverRequestDTO = {
-                "receiverNumber":  "",
-                "businessUnit":    this.record.businessUnit || this.userData.businessUnit,
-                "isNotTraceble":   false,
-                "isSerialized":    false,
-                "isLotControlled": false
-            };
+        // Query for the specific receiver instead of loading all receivers
+        // Bug 2565697: This eliminates the 17-second delay from loading 50k+ receivers
+        let receiverQueryParams: FindFormReceiverRequestDTO = {
+            "receiverNumber":  this.record.receiverNumber,  // ✅ Query specific receiver only
+            "businessUnit":    this.record.businessUnit || this.userData.businessUnit,
+            "isNotTraceble":   false,
+            "isSerialized":    false,
+            "isLotControlled": false
+        };
 
-            this.tipSharedService.angularDataService.findReceiverList( receiverQueryParams ).subscribe( data =>{
-                if ( data.message ) {
-                    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.receiverNumberList = data.receiverList ? data.receiverList : [];
-                    let result = this.receiverNumberList.filter(item => item.receiverNum == this.record.receiverNumber);
-                    if (result.length > 0) {
-                        onQuerySuccess(result[0]);
-                    } else {
-                        onQuerySuccess(null);
-                    }
-                }
-            });
-        } else {
-            let result = this.receiverNumberList.filter(item => item.receiverNum == this.record.receiverNumber);
-            if (result.length > 0) {
-                onQuerySuccess(result[0]);
+        this.tipSharedService.angularDataService.findReceiverList( receiverQueryParams ).subscribe( data =>{
+            if ( data.message ) {
+                this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                onQuerySuccess(null);
+                // The API should return only matching receivers
+                let receiverList = data.receiverList ? data.receiverList : [];
+                if (receiverList.length > 0) {
+                    onQuerySuccess(receiverList[0]);
+                } else {
+                    onQuerySuccess(null);
+                }
             }
-        }
+        });
     }
 
     receiverFindFormGridClickOK(selectedRows: ReceiverFindFormEvent) {
