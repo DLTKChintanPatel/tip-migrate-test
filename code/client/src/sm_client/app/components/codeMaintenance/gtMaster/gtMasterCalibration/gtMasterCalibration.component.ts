@@ -45,10 +45,10 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     receiving: boolean;
     isStatusViewOnly: boolean;
     dataLoading: any;
-    
+
     @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
     @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    
+
     procedureCodeFindForm = new LazyLoadedChildHelper<ProcedureCodeFindFormComponent>();
     @ViewChild(ProcedureCodeFindFormComponent) set procedureCodeFindFormInit(e: ProcedureCodeFindFormComponent) {
         this.procedureCodeFindForm.componentSetter(e);
@@ -69,14 +69,14 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         if(element) {
             element.handleAdminUIPaneOpenClose('GTMasterIdentificationParentId', false);
         }
-    }   
+    }
 
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormComponentInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
 
-    constructor(private gtMasterCalibrationService: GtMasterCalibrationService, public gtMasterService: GtMasterService, 
-        public domain: GtMasterDomain, 
+    constructor(private gtMasterCalibrationService: GtMasterCalibrationService, public gtMasterService: GtMasterService,
+        public domain: GtMasterDomain,
         public notificationService: NotificationService,
         public tipSharedService: TipSharedService,
         public gtTypeDomain: GtTypeDomain) {
@@ -133,7 +133,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
             this.setLanguageFromUiConfiguration();
         });
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()});
         });
     }
@@ -455,10 +455,31 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
                         uiLayoutUtils.disableValidationIcons(this.GTDrawerView);
                     }
                 }
-                this.loadCustomElementsData();
-                this.updateViews();
-                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+                const customDataSub = this.loadCustomElementsData();
+                if (customDataSub) {
+                    customDataSub.add(() => {
+                        // Execute these AFTER custom data is loaded
+                        this.updateViews();
+                        this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+                        this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+                        // Manually trigger attachment bar refresh after data is loaded
+                        // Use setTimeout(0) to defer to next tick, allowing Angular to complete current cycle
+                        setTimeout(() => {
+                            this.refreshAllAttachmentBars();
+                            // Manually trigger change detection on tip-qa-ui components
+                            this.elementComponentList.forEach(component => {
+                                if (component.getElement().elementType.startsWith("attachmentbar")) {
+                                    component['cdr'].markForCheck();
+                                }
+                            });
+                        }, 0);
+                    });
+                } else {
+                    // No custom data to load (new record or no custom elements)
+                    this.updateViews();
+                    this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+                    this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+                }
             });
         });
     }
@@ -467,6 +488,23 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         let attachmentSettingsArray = [];
         this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
+    }
+
+    /**
+     * Manually refresh all attachment bars after custom data is loaded.
+     * This forces attachment bars to reload with the updated attachmentGrp values by creating
+     * new attachmentSettings object references on the criticalView elements.
+     * This triggers Angular's input binding change detection.
+     * Note: GTDrawerView elements are not refreshed as they are only visible on the Asset Type
+     * UI Configuration tab, not on the Calibration tab where users view records.
+     */
+    refreshAllAttachmentBars() {
+        // Update attachmentSettings in criticalView elements (visible to users on Calibration tab)
+        this.criticalView.forEach(element => {
+            if (element.elementType && element.elementType.startsWith("attachmentbar") && element.attachmentSettings) {
+                element.attachmentSettings = { ...element.attachmentSettings };
+            }
+        });
     }
 
     setAccess() {
@@ -536,8 +574,8 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     updateGtType() {
         if (this.gtTypeDomain && this.gtTypeDomain.screenIsViewOnly == false) {
             this.updateCustomElementValidations();
-            this.gtTypeDomain.gtType.toolFamilyValidate = this.lookUpUIElementById.get('toolFamily').validationType;   
-            this.gtTypeDomain.gtType.procedureValidate = this.lookUpUIElementById.get('commRefNum').validationType;    
+            this.gtTypeDomain.gtType.toolFamilyValidate = this.lookUpUIElementById.get('toolFamily').validationType;
+            this.gtTypeDomain.gtType.procedureValidate = this.lookUpUIElementById.get('commRefNum').validationType;
             this.gtTypeDomain.setRecordEdited();
         }
     }
@@ -928,7 +966,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     saveConfiguration() {
         //First save CH Type then use new revision of CH type to go with UI layout
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
-        
+
         this.updateRecordsToElementsRelation();
         let gtType = this.gtTypeDomain.gtType.gtype;
         let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
