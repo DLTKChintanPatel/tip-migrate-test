@@ -25,6 +25,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.servlet.http.HttpSession;
+import java.util.Date;
 import java.util.Map;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
@@ -60,6 +61,39 @@ public class RecordLockingController {
                     response = recordLockingService.lockRecord(lockSN, moduleCode, loginId, businessUnit, false);
                     if (response.isSuccess()) {
                         pushNotificationService.publish(req.getModuleCode() + req.getLockSN() + req.getBusinessUnit(), response.getLockStatus());
+                    }
+                }
+            }else{
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RecordLockingResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/lockRecordWithValue", method = RequestMethod.PUT)
+    public RecordLockingResponseDTO lockRecordWithValue(@RequestBody RecordLockingRequestDTO req) {
+        RecordLockingResponseDTO response = null;
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"APQfrmApqProcess1075", "AMfrmAmType472", "AMfrmAMAudit384", "CMfrmCmProcess1130", "DMfrmDmProcess646", "FMEfrmFmeProcess1098", "GTfrmGTCalibration231", "IPfrmIpInspect4", "RIfrmRIInspect2", "RSKfrmRskProcess1114",
+        "SFEfrmSfeProcess822", "SNfrmSnConfiguration5", "SFEfrmSnSpecInstruct828", "SNfrmSnSpecInstruct218", "SFEfrmManufacturingPlan822", "SFEfrmGOperation828", "MDfrmOperation953", "MDfrmRouting953", "SFEfrmSfeWorkInstructions822", "SFEfrmGRouting829"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    Long lockSN = req.getLockSN();
+                    String moduleCode = req.getModuleCode();
+                    String loginId = req.getLoginId();
+                    String lockValue = req.getLockValue();
+                    String businessUnit = req.getBusinessUnit();
+                    response = recordLockingService.lockRecordWithValue(lockSN, moduleCode, loginId, lockValue, businessUnit, false);
+                    if (response.isSuccess()) {
+                        // Use lockValue instead of lockSN for topic when lockValue is provided (for alphanumeric identifiers like work orders)
+                        String topic = req.getModuleCode() + (lockValue != null ? lockValue : req.getLockSN()) + req.getBusinessUnit();
+                        logger.info("lockRecordWithValue: Publishing lock notification to topic: {}, lockStatus: {}", topic, response.getLockStatus());
+                        pushNotificationService.publish(topic, response.getLockStatus());
                     }
                 }
             }else{
@@ -272,6 +306,51 @@ public class RecordLockingController {
             response = new SaveRecordLockResponseDTO();
             response.setSuccess(false);
             response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/recordNotify", method = RequestMethod.PUT)
+    public RecordLockingResponseDTO recordNotify(@RequestBody RecordLockingRequestDTO req) {
+        RecordLockingResponseDTO response = new RecordLockingResponseDTO();
+        Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
+        String[] menuAccessMapValues = {"APQfrmApqProcess1075", "AMfrmAmType472", "AMfrmAMAudit384", "CMfrmCmProcess1130", "DMfrmDmProcess646", "FMEfrmFmeProcess1098", "GTfrmGTCalibration231", "IPfrmIpInspect4", "RIfrmRIInspect2", "RSKfrmRskProcess1114",
+                "SFEfrmSfeProcess822", "SNfrmSnConfiguration5", "SFEfrmSnSpecInstruct828", "SNfrmSnSpecInstruct218", "SFEfrmManufacturingPlan822", "SFEfrmGOperation828", "MDfrmOperation953", "MDfrmRouting953", "SFEfrmSfeWorkInstructions822", "SFEfrmGRouting829"};
+        try {
+            if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
+                if (req != null && req.validate()) {
+                    // Build notification topic: use lockValue if provided (for alphanumeric identifiers), otherwise use lockSN
+                    String topic = req.getModuleCode() + (req.getLockValue() != null ? req.getLockValue() : req.getLockSN()) + req.getBusinessUnit();
+
+                    // Create notification payload with lock status structure
+                    RecordLockStatusDTO payload = new RecordLockStatusDTO();
+                    payload.setLockSn(req.getLockSN());
+                    payload.setModuleCode(req.getModuleCode());
+                    payload.setLockedBy(req.getLoginId());
+                    payload.setLockValue(req.getLockValue());
+                    payload.setIsLocked(true);
+                    payload.setDateLocked(new Date());
+
+                    // Send notification
+                    pushNotificationService.publish(topic, payload);
+
+                    response.setSuccess(true);
+                    response.setMessage("Notification sent successfully");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                    logger.info("Record notification sent for module: {}, SN: {}", req.getModuleCode(), req.getLockSN());
+                } else {
+                    response.setSuccess(false);
+                    response.setMessage("Invalid request parameters");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                }
+            } else {
+                throw new IllegalStateException("Unauthorized Access");
+            }
+        } catch (Exception e) {
+            logger.error("Error sending record notification: {}", e.getMessage(), e);
+            response.setSuccess(false);
+            response.setMessage("Error sending notification: " + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

@@ -6,7 +6,9 @@ import { RouterOutlet, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AngularSplitModule } from 'angular-split';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { WorkInstructionDomain } from "../workInstruction.domain"
+import { WorkInstructionDomain } from "../workInstruction.domain";
+import { workInstructionService } from "../workInstruction.service";
+import { NotificationService } from "../../../common/notification/notification.service";
 // import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
@@ -36,8 +38,8 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
 
     @ViewChild('opListGridGrid') opListGridGrid : GridComponent
 
-    constructor ( public domain: WorkInstructionDomain, tipSharedService: TipSharedService, protected router: Router ) {
-        super( 'workInstructionStepRelation', domain, tipSharedService, router );
+    constructor ( public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router ) {
+        super( 'workInstructionStepRelation', domain, tipSharedService, workInstructionService, notificationService, router );
 
         if ( !this.vari ) {
             this.initLanguage( );

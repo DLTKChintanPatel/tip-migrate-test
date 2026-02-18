@@ -1688,7 +1688,24 @@ public class CorrectiveActionService extends BaseDAO {
                         if(!isNull(calineCaCo)){
                             correctiveActionDAO.deleteCaCoLetter(calineCaCo);
                         }
-                        
+
+                        // Bug 2532902: Delete CA custom element data for this letter
+                        // This prevents data from deleted letters from appearing on other letters
+                        try {
+                            int deletedCount = customElementDao.deleteCaCustomDataBySnAndLetter(
+                                calineDFromDb.getCasn(),
+                                calineDFromDb.getCaLetter(),
+                                calineDFromDb.getBusinessUnit()
+                            );
+                            Logger.getLogger(CorrectiveActionService.class.getName()).log(Level.INFO,
+                                "Bug 2532902: Deleted " + deletedCount + " CA custom element data records for CA letter " +
+                                calineDFromDb.getCaLetter() + " (CASN: " + calineDFromDb.getCasn() + ")");
+                        } catch (Exception deleteEx) {
+                            Logger.getLogger(CorrectiveActionService.class.getName()).log(Level.SEVERE,
+                                "Bug 2532902: Failed to delete CA custom element data for CA letter " +
+                                calineDFromDb.getCaLetter(), deleteEx);
+                        }
+
                     } catch (Exception ex) {
                         Logger.getLogger(CorrectiveActionService.class.getName()).log(Level.SEVERE, null, ex);
                     }
