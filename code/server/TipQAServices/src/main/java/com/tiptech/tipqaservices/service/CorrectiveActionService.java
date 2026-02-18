@@ -2679,8 +2679,18 @@ public class CorrectiveActionService extends BaseDAO {
         CaProcessResponseDTO response = new CaProcessResponseDTO();
         List<CaAppr> approvalGroups = correctiveActionDAO.getCaApprovals(request.getCasn(), request.getBusinessUnit());
         CaTypeHistDTO caTypeObj = caTypeDAO.getCaTypeHistDTO(correctObj.getCaType(), correctObj.getTypeRev(), businessUnitList);
+
+        // Bug 2577201: Filter approvals to current revision only
+        // Root Cause: getCaApprovals returns approvals for ALL revisions, causing incorrect
+        // reassignment to approvers from previous revisions instead of current revision
+        // Solution: Filter to current revision before determining next approver
+        String currentRevision = correctObj.getCaRev();
+        List<CaAppr> currentRevisionApprovals = approvalGroups.stream()
+            .filter(appr -> currentRevision != null && currentRevision.equals(appr.getRevision()))
+            .collect(Collectors.toList());
+
         //get first record that you are not completing to assign to || get same record if rejecting
-        for (CaAppr apprList : approvalGroups) {
+        for (CaAppr apprList : currentRevisionApprovals) {
             if (apprList.getDatetimeAppr() == null && (!apprList.getPresp().equals(request.getGroupId()) || ("REJ").equals(request.getApprovalStatus()))) {
                 ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(apprList.getPresp(),"CA", correctObj.getBusinessUnit()), true);
                 //added in for incorrect setup
