@@ -212,6 +212,11 @@
                 <comment>Notification template to be used for escalation</comment>
             </column>
         </property>
+        <property name="notiTempltAssigned" type="string">
+            <column name="NOTI_TEMPLT_ASSIGNED" length="100">
+                <comment>Notification template to be used when task is assigned</comment>
+            </column>
+        </property>
         <property name="reqTaskActionDueDate" type="string">
             <column name="REQ_TASK_ACTION_DUE_DATE" length="1" not-null="true" default="'T'">
                 <comment>When true, an action due date is required for any task assigned to a login ID. (Default = 'T')</comment>
