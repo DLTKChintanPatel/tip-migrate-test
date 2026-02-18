@@ -43,6 +43,12 @@ export class GlobalProductParametersService {
         );
     }
 
+    stopDelaBatchJob(): Observable<any> {
+        return this.angularDataService.stopDelaBatchJob().pipe(
+            map((response: any) => response.body)
+        );
+    }
+
     getSkippedDocuments(): Observable<any> {
         return this.angularDataService.getSkippedDocuments().pipe(
             map((response: any) => response.body)

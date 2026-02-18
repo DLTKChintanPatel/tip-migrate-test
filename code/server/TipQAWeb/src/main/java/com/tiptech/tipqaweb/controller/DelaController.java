@@ -415,12 +415,13 @@ public class DelaController {
 
                                 responseText.append(aiAnswer);
 
-                                // Add source documents footer
-                                responseText.append("\n\n---\n**Sources:** ");
-                                for (int i = 0; i < searchResults.size() && i < 3; i++) {
-                                    if (i > 0) responseText.append(", ");
-                                    responseText.append(searchResults.get(i).getDocumentTitle());
-                                }
+                                // Add source documents footer (deduplicated)
+                                String sources = searchResults.stream()
+                                    .map(result -> result.getDocumentTitle())
+                                    .distinct()  // Remove duplicate document names from different chunks
+                                    .limit(3)
+                                    .collect(java.util.stream.Collectors.joining(", "));
+                                responseText.append("\n\n---\n**Sources:** ").append(sources);
                             } else {
                                 responseText.append("I found relevant documents but couldn't generate a response. Please try again.");
                             }
@@ -620,12 +621,13 @@ public class DelaController {
 
                                 responseText.append(aiAnswer);
 
-                                // Add source documents footer
-                                responseText.append("\n\n---\n**Sources:** ");
-                                for (int i = 0; i < searchResults.size() && i < 3; i++) {
-                                    if (i > 0) responseText.append(", ");
-                                    responseText.append(searchResults.get(i).getDocumentTitle());
-                                }
+                                // Add source documents footer (deduplicated)
+                                String sources = searchResults.stream()
+                                    .map(result -> result.getDocumentTitle())
+                                    .distinct()  // Remove duplicate document names from different chunks
+                                    .limit(3)
+                                    .collect(java.util.stream.Collectors.joining(", "));
+                                responseText.append("\n\n---\n**Sources:** ").append(sources);
                             } else {
                                 responseText.append("I found relevant documents but couldn't generate a response. Please try again.");
                             }

@@ -158,7 +158,6 @@ public class DelaShardManager {
      * @param dimension Embedding dimension (1024, 1536, 3072)
      * @return Shard information
      */
-    @Transactional
     public ShardInfo getOrCreateShard(int dimension) {
         if (!shardingEnabled) {
             throw new IllegalStateException(
@@ -335,7 +334,6 @@ public class DelaShardManager {
     /**
      * Increment shard count after successful insertion
      */
-    @Transactional
     public void incrementShardCount(String shardId, int count) {
         String sql = """
             UPDATE dela_vector_shards
