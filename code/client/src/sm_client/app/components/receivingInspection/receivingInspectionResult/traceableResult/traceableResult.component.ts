@@ -689,7 +689,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
             "ngChangeEvent":            this.valueChanged.bind(this),
         }, {
             "id":                "dateInsp",
-            "elementType":       "date",
+            "elementType":       "datetime",
             "displayLabelID":    "DATE_INSP_STARTED",
             "isVisible":         true,
             "isReadOnly":        this.fieldReadOnly || this.domain.riSetup.alwDtEntOnLot != 'T',
