@@ -7177,6 +7177,9 @@ public class ReceivingInspectionService {
             logger.debug("Moving from complete to started.");
             riRecord.setInspStatus("S");
             riRecord.setWhoModified(userInfo.getLoginId());
+            riRecord.setDateCompleted(null);
+            riRecord.setInspBy(null);
+            
             // Bug 2082463: Add reversal comment handling for C → S reversals
             if (!StringHelper.isNullorEmpty(req.getReversalComment())) {
                 long mtsn = memoService.saveMemo("RI", req.getBusinessUnit(), req.getReversalComment(), riRecord.getEditReversalMtsn());
@@ -7282,6 +7285,10 @@ public class ReceivingInspectionService {
             riRecord.setApprovedBy(null);
             riRecord.setDateApproved(null);
             riRecord.setRiApproved("F");
+            riRecord.setDateInsp(null);
+            riRecord.setDateCompleted(null);
+            riRecord.setStartedBy(null);
+            riRecord.setInspBy(null);
             if(!"S".equals(riRecord.getInspOrigin())) {
                 if (!isNullorEmpty(riRecord.getTraceFromHost())) {
                     if (riRecord.getTraceFromHost().contains("SERIAL") && riRecord.getTraceFromHost().contains("LOT")) {
