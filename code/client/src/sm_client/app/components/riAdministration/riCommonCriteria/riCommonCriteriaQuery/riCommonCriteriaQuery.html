@@ -6,7 +6,8 @@
                 <div [hidden]="!(userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && userData.businessUnitObj.buIsMasterBu == 'T')">
                     <label>{{lang().INCLUDE_CHILD_BU}}</label>
                     <dx-check-box id='riCommonCriteriaQueryCheckbox1'
-                        [(value)]="domain.includeChildBu">
+                        [value]="domain.includeChildBu()"
+                        (valueChange)="domain.includeChildBu.set($event)">
                     </dx-check-box>
                 </div>
                 <button id='riCommonCriteriaQueryButton1' class="btn btn-default" (click)="initializeVariables()">{{ lang().CLEAR }}</button>
@@ -99,8 +100,10 @@
                     <span>
                         <select id='riCommonCriteriaQueryDropdown1' class="form-control" [(ngModel)]="domain.queryObject.accountabilityType" name="none"
                         (focus)="helpModalListener(lang().ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '5e129b86ca881ae90c3d6c0b87b63c8e1d43f1d51afb538dd98691a0a0c542e7:7')" >
-                            <option *ngFor="let select of accountabilityArray" [value]="select">{{select}}</option>
-                        </select> 
+                            @for (select of accountabilityArray; track select) {
+                                <option [value]="select">{{select}}</option>
+                            }
+                        </select>
                     </span>
                 </div>
             </div>
@@ -117,27 +120,31 @@
     </div>
 </div>
 
-<tip-common-criteria-find-form 
-    [lang]="lang()" 
-    *ngIf="commonCriteriaFindFormComponent.componentLoaded" 
-    (onOkClicked)="commonCriteriaFindFormGridClickOK($event)">
-</tip-common-criteria-find-form>
+@if (commonCriteriaFindFormComponent.componentLoaded) {
+    <tip-common-criteria-find-form
+        [lang]="lang()"
+        (onOkClicked)="commonCriteriaFindFormGridClickOK($event)">
+    </tip-common-criteria-find-form>
+}
 
-<tip-login-id-find-form 
-    *ngIf="loginIdFindFormComponent.componentLoaded" 
-    [lang]="lang()"
-    (onOkClicked)="loginIdFindFormGridClickOK($event)">
-</tip-login-id-find-form>
+@if (loginIdFindFormComponent.componentLoaded) {
+    <tip-login-id-find-form
+        [lang]="lang()"
+        (onOkClicked)="loginIdFindFormGridClickOK($event)">
+    </tip-login-id-find-form>
+}
 
-<tip-skill-level-find-form 
-    *ngIf="skillLevelFindFormComponent.componentLoaded" 
-    [lang]="lang()"
-    [moduleType]="'RI'"
-    (onOkClicked)="skillLevelFindFormGridClickOK($event)">
-</tip-skill-level-find-form>
+@if (skillLevelFindFormComponent.componentLoaded) {
+    <tip-skill-level-find-form
+        [lang]="lang()"
+        [moduleType]="'RI'"
+        (onOkClicked)="skillLevelFindFormGridClickOK($event)">
+    </tip-skill-level-find-form>
+}
 
-<tip-criteria-class-code-find-form 
-    *ngIf="criteriaClassCodeFindFormComponent.componentLoaded"
-    [lang]="lang()"  
-    (onOkClicked)="criteriaClassCodeFindFormGridClickOK($event)">
-</tip-criteria-class-code-find-form>
+@if (criteriaClassCodeFindFormComponent.componentLoaded) {
+    <tip-criteria-class-code-find-form
+        [lang]="lang()"
+        (onOkClicked)="criteriaClassCodeFindFormGridClickOK($event)">
+    </tip-criteria-class-code-find-form>
+}

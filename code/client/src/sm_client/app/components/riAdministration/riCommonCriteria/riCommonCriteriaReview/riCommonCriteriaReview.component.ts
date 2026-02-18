@@ -1,4 +1,4 @@
-import { OnInit, OnDestroy, Component } from '@angular/core';
+import { OnInit, OnDestroy, Component, ChangeDetectionStrategy, effect, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -11,32 +11,45 @@ import { RiCommonCriteriaService } from '../riCommonCriteria.service';
 @Component({
 	selector: 'ri-common-criteria-review',
 	templateUrl: './riCommonCriteriaReview.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
     imports: [
         CommonModule,
         FormsModule
     ]})
 export class RiCommonCriteriaReview extends  RiCommonCriteriaCommonController implements OnInit, OnDestroy {
-	isDataModified: boolean;
-	dataLoading: boolean;
+	// MIGRATION: Converted reactive properties to signals
+	readonly componentInitialized = signal<boolean>(false);
+	readonly isDataModified = signal<boolean>(false);
+	readonly dataLoading = signal<boolean>(false);
 	dateApproved: string;
-	isScreenReadOnly: boolean;
+	readonly isScreenReadOnly = signal<boolean>(false);
 
-	constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, 
+	constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService,
 		public riCommonCriteriaUsageService: RiCommonCriteriaUsageService, public riCommonCriteriaService: RiCommonCriteriaService, protected router: Router) {
 		super("riCommonCriteriaReview", domain, tipSharedService, riCommonCriteriaService, router);
+
+        // MIGRATION: Replace EventQueueService subscriptions with effect()
+        effect(() => {
+            const selectedRow = this.domain.selectedListRow();
+            const recordModified = this.domain.recordModified();
+            const initialized = this.componentInitialized();
+            // React when record changes and is not currently being modified AND component is initialized
+            if (initialized && selectedRow && !recordModified) {
+                this.isDataModified.set(false);
+                this.loadDataOnScreen();
+            }
+        });
     }
 
 	ngOnInit(): void {
 		super.onInit();
-		
-        this.subscribeToEventQueueService(this.domain, 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', () => {
-            this.isDataModified = false;
-            this.loadDataOnScreen();
-        });
+		// MIGRATION: Removed EventQueueService subscriptions - replaced with effect() in constructor
 
-        this.isDataModified = false;
+        this.isDataModified.set(false);
         this.loadDataOnScreen();
+        // Mark component as fully initialized - enables effect() reactions
+        this.componentInitialized.set(true);
 	}
 	
 	ngOnDestroy(): void {
@@ -44,44 +57,50 @@ export class RiCommonCriteriaReview extends  RiCommonCriteriaCommonController im
 	}
 
     loadDataOnScreen(): void {
-        this.dataLoading = true;
-        if (this.domain.selectedListRow && this.domain.selectedListRow.riCommCritPk && this.domain.selectedListRow.riCommCritPk > 0) {
-            this.dateApproved = this.angularDataService.dateToFrmtDateDetailed(this.domain.selectedListRow.dateApproved);
-            this.getRequiredToolsGridList(this.domain.selectedListRow);
+        this.dataLoading.set(true);
+        const selectedRow = this.domain.selectedListRow();
+        if (selectedRow && selectedRow.riCommCritPk && selectedRow.riCommCritPk > 0) {
+            this.dateApproved = this.angularDataService.dateToFrmtDateDetailed(selectedRow.dateApproved);
+            this.getRequiredToolsGridList(selectedRow);
         }
         this.manageScreenAccess();
-        setTimeout(  () => {
-            this.dataLoading = false;
-        }, 300 );
+        setTimeout(() => {
+            this.dataLoading.set(false);
+        }, 300);
     }
 
     manageScreenAccess(): void {
-        this.isScreenReadOnly = false;
-        this.domain.saveDataDisable = this.domain.modifiedCritRecord ? false : true;
-        if (this.domain.accessType != "E" || this.domain.riSetup.reqCritApproval == "F" || !this.domain.selectedListRow || ( this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit)) {
-            this.isScreenReadOnly = true;
-            this.domain.deleteDisable = true;
+        this.isScreenReadOnly.set(false);
+        this.domain.saveDataDisable.set(this.domain.modifiedCritRecord ? false : true);
+        const selectedRow = this.domain.selectedListRow();
+        if (this.domain.accessType != "E" || this.domain.riSetup.reqCritApproval == "F" || !selectedRow || (selectedRow && selectedRow.businessUnit != this.userData.businessUnit)) {
+            this.isScreenReadOnly.set(true);
+            this.domain.deleteDisable.set(true);
         }
     }
 
     dataChanged(): void {
-        if (!this.dataLoading && !this.isScreenReadOnly) {
-            this.isDataModified = true;
+        if (!this.dataLoading() && !this.isScreenReadOnly()) {
+            this.isDataModified.set(true);
             this.dataChangedParentClass();
         }
     }
 
     markAsApproved(): void {
         if (!this.isLoginIdSameAsRevisedBy() && !this.isLoginIdApprGrpInRiSetupApprGrp()) {
-            this.domain.selectedListRow.approvedBy = this.userData.loginId;
-            this.domain.selectedListRow.isApprovedByModified = "T";
-            this.isDataModified = true;
+            this.domain.selectedListRow.update(row => ({
+                ...row,
+                approvedBy: this.userData.loginId,
+                isApprovedByModified: "T"
+            }));
+            this.isDataModified.set(true);
             this.saveRecord();
         }
     }
 
     isLoginIdSameAsRevisedBy(): boolean {
-        if (this.domain.riSetup.reqApprovalDiff == "T" && this.domain.selectedListRow.whoModified == this.userData.loginId) {
+        const selectedRow = this.domain.selectedListRow();
+        if (this.domain.riSetup.reqApprovalDiff == "T" && selectedRow && selectedRow.whoModified == this.userData.loginId) {
             this.warningMessage = this.lang().CRITERIA_CANNOT_BE_REVISED_AND_APPROVED_BY_THE_SAME_PERSON;
             this.showOkWarningMessage(this.warningMessage);
             return true;

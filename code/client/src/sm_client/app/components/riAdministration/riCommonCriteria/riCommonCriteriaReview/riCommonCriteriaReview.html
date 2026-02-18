@@ -4,7 +4,7 @@
         <label class="section-font-size-header">{{ lang().APPROVAL }} </label>
         <div class="row margin-btn-rows">   
             <div class="col-sm-3">
-                <button id='riCommonCriteriaReviewButton1' class="btn btn-md btn-primary" (click)="markAsApproved()" [disabled]="isScreenReadOnly || !domain.selectedListRow || domain.selectedListRow.critStatus =='N' || domain.selectedListRow.critStatus =='A' ">{{lang().MARK_AS_APPROVED}}</button>
+                <button id='riCommonCriteriaReviewButton1' class="btn btn-md btn-primary" (click)="markAsApproved()" [disabled]="isScreenReadOnly() || !domain.selectedListRow() || domain.selectedListRow()?.critStatus =='N' || domain.selectedListRow()?.critStatus =='A' ">{{lang().MARK_AS_APPROVED}}</button>
             </div>
             <div class="col-sm-3">
                 <label>{{ lang().DATE_APPROVED }}</label>
@@ -13,7 +13,7 @@
             </div>
             <div class="col-sm-3">
                 <label>{{ lang().APPROVED_BY }}</label>
-                <input id='riCommonCriteriaReview2' type="text" class="form-control" [(ngModel)]="domain.selectedListRow.approvedBy" readonly name="none" autocomplete="off"
+                <input id='riCommonCriteriaReview2' type="text" class="form-control" [ngModel]="domain.selectedListRow()?.approvedBy" readonly name="none" autocomplete="off"
                 (focus)="helpModalListener(lang().APPROVED_BY, 'Approved_By', '33c8ced70b22ccb87a4b2eea4e7dfbb61f413b5616129fe6f736b958c1aab948:1')" >
             </div>
         </div>

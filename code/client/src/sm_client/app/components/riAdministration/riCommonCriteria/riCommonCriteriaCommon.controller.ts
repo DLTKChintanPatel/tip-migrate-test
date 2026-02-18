@@ -19,11 +19,12 @@ import { dateToFrmtDate } from 'src/sm_client/app/utils/dateUtils';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { RiCommonCritListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/riCommonCritListResponseDTO.model';
+import { signal } from '@angular/core';
 
 export class RiCommonCriteriaCommonController extends BaseCommonCriteriaController {
 
     messageDialogBoxService: MessageDialogBoxService
-    displayToleranceWarning: boolean;
+    displayToleranceWarning = signal<boolean>(false);
 
     constructor(public name: string, public domain: RiCommonCriteriaDomain, public tipSharedService: TipSharedService, public riCommonCriteriaService: RiCommonCriteriaService, router: Router) {
 		
@@ -66,16 +67,18 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
     }
 
     dataChangedParentClass(): void {
-        this.domain.saveDataDisable = false;
-        this.domain.createNewDisable = true;
-        this.domain.deleteDisable = true;
+        this.domain.saveDataDisable.set(false);
+        this.domain.createNewDisable.set(true);
+        this.domain.deleteDisable.set(true);
     }
 
     saveRecord(): void {
-        if (this.domain.selectedListRow) {
-            this.domain.selectedListRow.instText = removeHeadAndBodyTagsFromHTML(this.domain.selectedListRow.instText);
-            if (this.domain.recordCreationInProcess) {
-                if (!this.domain.selectedListRow.critCode || this.domain.selectedListRow.critCode.trim() == '') {
+        const selectedRow = this.domain.selectedListRow();
+        if (selectedRow) {
+            selectedRow.instText = removeHeadAndBodyTagsFromHTML(selectedRow.instText);
+            this.domain.selectedListRow.set(selectedRow);
+            if (this.domain.recordCreationInProcess()) {
+                if (!selectedRow.critCode || selectedRow.critCode.trim() == '') {
                     this.warningMessage = this.lang().ENTER_CRIT_CODE_BEFORE_CONTINUING;
                     this.showOkWarningMessage(this.warningMessage).then(() => {
 						this.doFocus('critCode');
@@ -91,13 +94,14 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
     }
 
     validateCriteriaBeforeSaving(): boolean {
+        const selectedRow = this.domain.selectedListRow();
         let isValid: boolean = true;
 		let focusId: string = null;
-        if (this.domain.selectedListRow.planCode == '1916' && !this.domain.selectedListRow.classification) {
+        if (selectedRow.planCode == '1916' && !selectedRow.classification) {
             isValid = false;
             this.warningMessage = this.lang().ENTER_CLASSIFICATION_CODE;
             focusId = 'classification';
-        } else if (this.domain.selectedListRow.planCode == '1916' && !this.domain.selectedListRow.inspectionLevel) {
+        } else if (selectedRow.planCode == '1916' && !selectedRow.inspectionLevel) {
             isValid = false;
             this.warningMessage = this.lang().ENTER_INSPECTION_LEVEL;
             focusId = 'inspectionLevel';
@@ -108,14 +112,14 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
 			this.warningMessage = this.lang().PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
             isValid = false;
         } else if (this.checkIfNoQuantityOrPercentageSpecified()) {
-			if (this.domain.selectedListRow.planCode == 'F') {
+			if (selectedRow.planCode == 'F') {
 				this.warningMessage = this.lang().SPECIFY_A_VALID_SAMPLING_QUANTITY;
             } else {
 				this.warningMessage = this.lang().SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
             }
             isValid = false;
-        } else if (this.domain.selectedListRow.preloadQtyType == 'S' && (!this.domain.selectedListRow.numberRowsPerPiece 
-					|| this.domain.selectedListRow.numberRowsPerPiece < 1)) {
+        } else if (selectedRow.preloadQtyType == 'S' && (!selectedRow.numberRowsPerPiece
+					|| selectedRow.numberRowsPerPiece < 1)) {
 			this.warningMessage = this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE');
 			focusId = 'numberRowsPerPiece';
             isValid = false;
@@ -131,28 +135,31 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
     }
 
     checkIfNoApplies(): boolean {
-        return (this.domain.selectedListRow.firstarticle != 'T' && this.domain.selectedListRow.lotByLot != 'T' 
-			/*&& this.domain.selectedListRow.rework != 'T'*/ && this.domain.selectedListRow.engineering != 'T' 
-			&& this.domain.selectedListRow.sourceInsp != 'T' && this.domain.selectedListRow.appliesToCertify != 'T');
+        const selectedRow = this.domain.selectedListRow();
+        return (selectedRow.firstarticle != 'T' && selectedRow.lotByLot != 'T'
+			/*&& selectedRow.rework != 'T'*/ && selectedRow.engineering != 'T'
+			&& selectedRow.sourceInsp != 'T' && selectedRow.appliesToCertify != 'T');
     }
 
     checkIfNoMethodSpecified(): boolean {
-        return !this.domain.selectedListRow.planCode ? true : false;
+        const selectedRow = this.domain.selectedListRow();
+        return !selectedRow.planCode ? true : false;
     }
 
     checkIfNoQuantityOrPercentageSpecified(): boolean {
-        return (this.domain.selectedListRow.planCode == 'F' || this.domain.selectedListRow.planCode == '%') 
-				&& (!this.domain.selectedListRow.percentQty || this.domain.selectedListRow.percentQty < 1 
-					|| Math.ceil(this.domain.selectedListRow.percentQty) != this.domain.selectedListRow.percentQty);
+        const selectedRow = this.domain.selectedListRow();
+        return (selectedRow.planCode == 'F' || selectedRow.planCode == '%')
+				&& (!selectedRow.percentQty || selectedRow.percentQty < 1
+					|| Math.ceil(selectedRow.percentQty) != selectedRow.percentQty);
     }
 
     checkCustomTolerance(saveToDb: boolean): void {
-        let record = this.domain.selectedListRow;
+        let record = this.domain.selectedListRow();
         if (!record) {
             return;
         }
         if (record.toleranceType == "C") {
-            if (!this.domain.customDataEdited) {
+            if (!this.domain.customDataEdited()) {
                 let params: CustomElementGetRequestDTO = {
                     "moduleFk":   record.riCommCritPk,
                     "moduleRev":  record.critRev,
@@ -186,9 +193,9 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
             if (saveToDb) {
                 this.saveDataToDb();
             }
-            this.displayToleranceWarning = false;
+            this.displayToleranceWarning.set(false);
         } else {
-            this.displayToleranceWarning = true;
+            this.displayToleranceWarning.set(true);
             if (saveToDb && record.isApprovedByModified && record.isApprovedByModified == 'T') {
                 let warningMessage = this.lang().NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA_APPROVAL;
                 this.showOkWarningMessage(warningMessage)
@@ -207,15 +214,16 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
     saveDataToDb(isDeleting?: boolean) {
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             // TODO: Fix hlog usage - $log.info("saveDataToDb");
+            const selectedRow = this.domain.selectedListRow();
             let params: SaveDeleteRiCommonCritRequestDTO = {
-                "critRecord":        this.domain.selectedListRow,
+                "critRecord":        selectedRow,
                 "requiredToolsList": this.domain.requiredToolsList,
                 "businessUnit":      this.userData.businessUnit,
-                "isCreating":        ( this.domain.selectedListRow.riCommCritPk != 0 && this.domain.selectedListRow.riCommCritPk > 0 ) ? false : true,
-                "isUpdating":        !isDeleting && this.domain.selectedListRow.riCommCritPk > 0 ? true : false,
+                "isCreating":        ( selectedRow.riCommCritPk != 0 && selectedRow.riCommCritPk > 0 ) ? false : true,
+                "isUpdating":        !isDeleting && selectedRow.riCommCritPk > 0 ? true : false,
                 "isDeleting":        isDeleting ? true : false,
-                "isReactivating":    this.domain.isReactivatingRecord,
-                "customElement":     ( this.domain.customDataEdited && this.domain.selectedListRow.toleranceType == 'C' ) ? this.domain.segmentRecord : null
+                "isReactivating":    this.domain.isReactivatingRecord(),
+                "customElement":     ( this.domain.customDataEdited() && selectedRow.toleranceType == 'C' ) ? this.domain.segmentRecord : null
             };
             return this.riCommonCriteriaService.saveUpdateDeleteRiCommonCriteriaRecord( params ).subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( "saveDataToDb result: ", data );
@@ -225,36 +233,56 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
                 } else {
                     this.updateDmWhereUsedList();
                     this.fixDecimalPrecision(data.critRecord);
-                    let index = this.domain.criteriaGridData.findIndex(row => row.critCode == this.domain.selectedListRow.critCode 
-											&& row.businessUnit == this.domain.selectedListRow.businessUnit);
+                    const criteriaGrid = this.domain.criteriaGridData();
+                    const currentResults = this.domain.currentGridResults();
+                    const currentIndex = this.domain.currentCritRecordIndex();
+
+                    let index = criteriaGrid.findIndex(row => row.critCode == selectedRow.critCode
+											&& row.businessUnit == selectedRow.businessUnit);
                     if (params.isUpdating) {
                         if (index != -1) {
-                            this.domain.criteriaGridData[index] = data.critRecord;
+                            this.domain.criteriaGridData.update(grid => {
+                                const newGrid = [...grid];
+                                newGrid[index] = data.critRecord;
+                                return newGrid;
+                            });
                         }
-                        this.domain.currentGridResults[this.domain.currentCritRecordIndex] = data.critRecord;
+                        this.domain.currentGridResults.update(results => {
+                            const newResults = [...results];
+                            newResults[currentIndex] = data.critRecord;
+                            return newResults;
+                        });
                     } else if (params.isCreating) {
-                        this.domain.criteriaGridData.push(data.critRecord);
-                        this.domain.currentGridResults.push(data.critRecord);
-                        this.domain.currentCritRecordIndex = this.domain.currentGridResults.length - 1;
+                        this.domain.criteriaGridData.update(grid => [...grid, data.critRecord]);
+                        this.domain.currentGridResults.update(results => [...results, data.critRecord]);
+                        this.domain.currentCritRecordIndex.set(this.domain.currentGridResults().length - 1);
                     } else if (params.isDeleting) {
                         if (index != -1) {
-                            this.domain.criteriaGridData.splice(index, 1);
+                            this.domain.criteriaGridData.update(grid => {
+                                const newGrid = [...grid];
+                                newGrid.splice(index, 1);
+                                return newGrid;
+                            });
                         }
-                        if (this.domain.currentGridResults.length > 0) {
-                            this.domain.currentGridResults.splice(this.domain.currentCritRecordIndex, 1);
-                            if (this.domain.currentCritRecordIndex > 0) {
-                                this.domain.currentCritRecordIndex--;
+                        if (currentResults.length > 0) {
+                            this.domain.currentGridResults.update(results => {
+                                const newResults = [...results];
+                                newResults.splice(currentIndex, 1);
+                                return newResults;
+                            });
+                            if (currentIndex > 0) {
+                                this.domain.currentCritRecordIndex.update(idx => idx - 1);
                             }
                         }
 
-                        if (this.domain.criteriaGridData.length == 0) {
-                            this.domain.selectedListRow = null;
-                            this.domain.originalRecord = null;
+                        if (this.domain.criteriaGridData().length == 0) {
+                            this.domain.selectedListRow.set(null);
+                            this.domain.originalRecord.set(null);
                             this.navigate(['/app/ricommoncriteria/ricommoncriteriaquery']);
                         }
 
-                        this.setRecord(this.domain.currentGridResults[this.domain.currentCritRecordIndex]);
-                        this.domain.dispatchEvent('DATA_DELETED');
+                        this.setRecord(this.domain.currentGridResults()[this.domain.currentCritRecordIndex()]);
+                        // Note: Removed dispatchEvent - no longer using EventQueueService
 
                         return;
                     }
@@ -266,21 +294,27 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
     }
 
     setRecord(record: RiCommCrit): void {
-        this.domain.selectedListRow = lodash.cloneDeep(record);
-        this.domain.originalRecord = lodash.cloneDeep(record);
-        this.domain.recordCreationInProcess = false;
-        this.domain.isReactivatingRecord = false;
-        this.domain.recordModfied = false;
-        this.domain.deleteDisable = this.domain.accessType != "E" ? true : false;
-        this.domain.createNewDisable = this.domain.accessType != "E" ? true : false;
-        this.domain.headerDisable = this.domain.accessType != "E" ? true : false;
-        this.domain.customDataEdited = false;
+        this.domain.selectedListRow.set(lodash.cloneDeep(record));
+        this.domain.originalRecord.set(lodash.cloneDeep(record));
+        this.domain.recordCreationInProcess.set(false);
+        this.domain.isReactivatingRecord.set(false);
+        this.domain.recordModified.set(false);
+        this.domain.deleteDisable.set(this.domain.accessType != "E" ? true : false);
+        this.domain.createNewDisable.set(this.domain.accessType != "E" ? true : false);
+        this.domain.headerDisable.set(this.domain.accessType != "E" ? true : false);
+        this.domain.customDataEdited.set(false);
         this.checkCustomTolerance(false);
-        this.domain.dispatchEvent( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
+        // Note: Removed dispatchEvent - components will react via effect() to signal changes
     }
 
     updateDmWhereUsedList(): void {
+        const selectedRow = this.domain.selectedListRow();
         if (lodash.size(this.domain.allAttachmentBarComponents)) {
+            // Initialize allAttachmentBarSettings if undefined
+            if (!this.domain.allAttachmentBarSettings) {
+                this.domain.allAttachmentBarSettings = [];
+            }
+
             // First update all attachment bars with prevAttachGrp
             this.domain.allAttachmentBarComponents.forEach((att, index) => {
                 const currentSettings = att.settings();
@@ -295,9 +329,9 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
             if (instructionIdx !== -1) {
                 this.domain.allAttachmentBarSettings[instructionIdx] = {
                     ...this.domain.allAttachmentBarSettings[instructionIdx],
-                    attachmentGrp: this.domain.selectedListRow.attachmentGrp,
+                    attachmentGrp: selectedRow.attachmentGrp,
                     additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
-                        this.domain.selectedListRow.critCode, "Criteria Instructions", null)
+                        selectedRow.critCode, "Criteria Instructions", null)
                 };
             }
 
@@ -305,9 +339,9 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
             if (dmTemplateIdx !== -1) {
                 this.domain.allAttachmentBarSettings[dmTemplateIdx] = {
                     ...this.domain.allAttachmentBarSettings[dmTemplateIdx],
-                    attachmentGrp: this.domain.selectedListRow.attachmentGrpTemplate,
+                    attachmentGrp: selectedRow.attachmentGrpTemplate,
                     additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
-                        this.domain.selectedListRow.critCode, "DM Template Toolbar", null)
+                        selectedRow.critCode, "DM Template Toolbar", null)
                 };
             }
 
@@ -345,7 +379,7 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
             "accountabilityType":  this.domain.queryObject.accountabilityType,
             "revisedDateFrom":     this.domain.queryObject.revisedDateFrom ? dateToFrmtDate(this.domain.queryObject.revisedDateFrom) : this.domain.queryObject.revisedDateFrom,
             "revisedDateTo":       this.domain.queryObject.revisedDateTo ?  dateToFrmtDate(this.domain.queryObject.revisedDateTo) : this.domain.queryObject.revisedDateTo,
-            "includeChildBu":      this.domain.includeChildBu,
+            "includeChildBu":      this.domain.includeChildBu(),
             "businessUnit":        this.userData.businessUnit,
             "machineDataDeviceId": this.domain.queryObject.machineDataDeviceId
         };
@@ -373,11 +407,11 @@ export class RiCommonCriteriaCommonController extends BaseCommonCriteriaControll
 
     populateListGridData(data: ExtendedRiCommCrit[]) {
         this.domain.clear();
-        this.domain.criteriaGridData = data;
-        this.domain.criteriaGridData = this.domain.criteriaGridData.map((data) => {
-            return this.fixDecimalPrecision(data);
+        const processedData = data.map((item) => {
+            return this.fixDecimalPrecision(item);
         });
-        this.domain.newQueryExecuted = true;
+        this.domain.criteriaGridData.set(processedData);
+        this.domain.newQueryExecuted.set(true);
         this.domain.modifiedCritRecord = null;
     }
 

@@ -134,8 +134,10 @@ export class DmDocumentFindFormComponent implements OnInit {
         }
         const useAsFillInTemplate = this.findFillInTemplates ? "T" : "F";
         this.filteredDmTypeCodes = this.dmTypeList
-            .filter(dmType => dmType.useAsFillInTemplate == useAsFillInTemplate)
-            .map(dmType =>  dmType.dmTypeCode);
+            ? this.dmTypeList
+                .filter(dmType => dmType.useAsFillInTemplate == useAsFillInTemplate)
+                .map(dmType =>  dmType.dmTypeCode)
+            : [];
     }
 
     prepareGridInfo() {
@@ -536,11 +538,18 @@ export class DmDocumentFindFormComponent implements OnInit {
             businessUnit:        this.userData.businessUnit,
             forDmFindForm:       true
         };
-        const data = await firstValueFrom(this.angularDataService.getDmTypeList(params).pipe(map(response => response.body)));
-        if (data.message) {
-            this.messageDialogBoxService.show(data.message, new Enums().MESSAGE_DIALOG_BOX.OK);
-        } else {
-            this.dmTypeList = data.dmTypeList;
+        try {
+            const data = await firstValueFrom(this.angularDataService.getDmTypeList(params).pipe(map(response => response.body)));
+            if (data.message) {
+                this.messageDialogBoxService.show(data.message, new Enums().MESSAGE_DIALOG_BOX.OK);
+                this.dmTypeList = [];
+            } else {
+                this.dmTypeList = data.dmTypeList || [];
+            }
+        } catch (error) {
+            this.dmTypeList = [];
+            const errorMessage = error?.error?.message || error?.message || 'Error loading DM Type list';
+            this.messageDialogBoxService.show(errorMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
         }
     }
 
