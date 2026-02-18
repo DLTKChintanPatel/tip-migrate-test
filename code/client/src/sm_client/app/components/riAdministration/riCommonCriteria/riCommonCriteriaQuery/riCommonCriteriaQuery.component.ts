@@ -3,7 +3,7 @@ import { RiCommonCriteriaCommonController } from '../riCommonCriteriaCommon.cont
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { RiCommonCriteriaDomain } from '../riCommonCriteria.domain';
 import { RiCommonCriteriaQueryService } from './riCommonCriteriaQuery.service';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy, signal, viewChild, effect } from '@angular/core';
 import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -23,6 +23,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 @Component({
 	selector: 'ri-common-criteria-query',
 	templateUrl: './riCommonCriteriaQuery.html',
+    changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
     imports: [
         CommonModule,
@@ -39,31 +40,52 @@ export class RiCommonCriteriaQuery extends RiCommonCriteriaCommonController impl
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
 	stateParams: any;
 	accountabilityArray: string[];
-	activeDeactive: boolean;
-	commonCriteriaFindFormComponent:  LazyLoadedChildHelper<CommonCriteriaFindFormComponent> = new LazyLoadedChildHelper();
-	@ViewChild(CommonCriteriaFindFormComponent) set commonCriteriaFindFormComponentInit(element : CommonCriteriaFindFormComponent) {
-        this.commonCriteriaFindFormComponent.componentSetter(element);
-    }
 
-	loginIdFindFormComponent:  LazyLoadedChildHelper<LoginIdFindFormComponent> = new LazyLoadedChildHelper();
-	@ViewChild(LoginIdFindFormComponent) set loginIdFindFormComponentInit(element : LoginIdFindFormComponent) {
-        this.loginIdFindFormComponent.componentSetter(element);
-    }
+	// MIGRATION: Hybrid pattern - Keep LazyLoadedChildHelper + add viewChild() signals
+	// LazyLoadedChildHelper for lazy loading functionality
+	commonCriteriaFindFormComponent = new LazyLoadedChildHelper<CommonCriteriaFindFormComponent>();
+	loginIdFindFormComponent = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
+	skillLevelFindFormComponent = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();
+	criteriaClassCodeFindFormComponent = new LazyLoadedChildHelper<CriteriaClassCodeFindFormComponent>();
 
-	skillLevelFindFormComponent:  LazyLoadedChildHelper<SkillLevelFindFormComponent> = new LazyLoadedChildHelper();
-	@ViewChild(SkillLevelFindFormComponent) set skillLevelFindFormComponentInit(element : SkillLevelFindFormComponent) {
-        this.skillLevelFindFormComponent.componentSetter(element);
-    }
-
-	criteriaClassCodeFindFormComponent:  LazyLoadedChildHelper<CriteriaClassCodeFindFormComponent> = new LazyLoadedChildHelper();
-	@ViewChild(CriteriaClassCodeFindFormComponent) set criteriaClassCodeFindFormComponentInit(element : CriteriaClassCodeFindFormComponent) {
-        this.criteriaClassCodeFindFormComponent.componentSetter(element);
-    }
+	// viewChild() signals for component references (replaces @ViewChild decorators)
+	commonCriteriaFindFormComponentRef = viewChild<CommonCriteriaFindFormComponent>(CommonCriteriaFindFormComponent);
+	loginIdFindFormComponentRef = viewChild<LoginIdFindFormComponent>(LoginIdFindFormComponent);
+	skillLevelFindFormComponentRef = viewChild<SkillLevelFindFormComponent>(SkillLevelFindFormComponent);
+	criteriaClassCodeFindFormComponentRef = viewChild<CriteriaClassCodeFindFormComponent>(CriteriaClassCodeFindFormComponent);
 	
-	constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService, 
+	constructor(domain: RiCommonCriteriaDomain, tipSharedService: TipSharedService,
 		public riCommonCriteriaQueryService: RiCommonCriteriaQueryService, public riCommonCriteriaService: RiCommonCriteriaService, protected router: Router) {
 		super("riCommonCriteriaQuery", domain, tipSharedService, riCommonCriteriaService, router);
 
+		// MIGRATION: Connect viewChild() signals to LazyLoadedChildHelper using effect()
+		effect(() => {
+			const component = this.commonCriteriaFindFormComponentRef();
+			if (component) {
+				this.commonCriteriaFindFormComponent.componentSetter(component);
+			}
+		});
+
+		effect(() => {
+			const component = this.loginIdFindFormComponentRef();
+			if (component) {
+				this.loginIdFindFormComponent.componentSetter(component);
+			}
+		});
+
+		effect(() => {
+			const component = this.skillLevelFindFormComponentRef();
+			if (component) {
+				this.skillLevelFindFormComponent.componentSetter(component);
+			}
+		});
+
+		effect(() => {
+			const component = this.criteriaClassCodeFindFormComponentRef();
+			if (component) {
+				this.criteriaClassCodeFindFormComponent.componentSetter(component);
+			}
+		});
     }
 
 	ngOnInit(): void {
@@ -80,16 +102,15 @@ export class RiCommonCriteriaQuery extends RiCommonCriteriaCommonController impl
             this.initializeVariables();
         }
 
-        this.domain.setCurrentGridResults(this.domain.criteriaGridData);
-        this.domain.includeChildBu = false;
+        this.domain.setCurrentGridResults(this.domain.criteriaGridData());
+        this.domain.includeChildBu.set(false);
 	}
 	ngOnDestroy(): void {
 		super.onDestroy();
 	}
 
     initializeVariables(): void {
-        this.activeDeactive = true;
-        this.domain.includeChildBu = false;
+        this.domain.includeChildBu.set(false);
         this.domain.queryObject.critCode = "";
         this.domain.queryObject.critDesc = "";
         this.domain.queryObject.classification = "";
@@ -99,7 +120,7 @@ export class RiCommonCriteriaQuery extends RiCommonCriteriaCommonController impl
         this.domain.queryObject.skillLevel = "";
         this.domain.queryObject.accountabilityType = "";
         this.domain.queryObject.machineDataDeviceId = null;
-        this.domain.saveDataDisable = true;
+        this.domain.saveDataDisable.set(true);
     }
 
     performQuery(): void {
