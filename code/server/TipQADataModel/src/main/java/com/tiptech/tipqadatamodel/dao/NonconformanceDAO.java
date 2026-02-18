@@ -3271,6 +3271,34 @@ public class NonconformanceDAO extends BaseDAO {
         return ncAssocWorkOrderList;
     }
 
+    public void updateNcMultipleWorkOrderQty(long ncsn, String workOrder, String businessUnit, BigDecimal newQty) throws Exception {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        try {
+            StringBuilder sql = new StringBuilder();
+            sql.append("UPDATE nc_multiple_work_orders SET added_wo_qty = :qty ");
+            sql.append("WHERE ncsn = :ncsn AND business_unit = :bu AND work_order = :wo");
+
+            NativeQuery query = session.createNativeQuery(sql.toString());
+            query.setParameter("qty", newQty);
+            query.setParameter("ncsn", ncsn);
+            query.setParameter("bu", businessUnit);
+            query.setParameter("wo", workOrder);
+
+            int rowsAffected = query.executeUpdate();
+            System.out.println("DEBUG_DAO: Updated " + rowsAffected + " rows for WO: " + workOrder);
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+
     public void updateNcMultipleWorkOrders(List<NcMultipleWorkOrders> deletionList, List<NcMultipleWorkOrders> insertionList) throws Exception {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();

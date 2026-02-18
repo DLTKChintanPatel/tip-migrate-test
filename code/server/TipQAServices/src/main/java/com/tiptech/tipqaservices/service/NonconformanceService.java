@@ -8338,9 +8338,15 @@ public class NonconformanceService {
 
         List<NcMultipleWorkOrders> deletionList = new ArrayList();
         List<NcMultipleWorkOrders> insertionList = new ArrayList();
+        List<NcMultipleWorkOrders> updateList = new ArrayList();
         BigDecimal addedWoQty = BigDecimal.ZERO;
         BigDecimal deleteWoQty = BigDecimal.ZERO;
         BigDecimal totalOrderQty = BigDecimal.ZERO;
+
+        System.out.println("DEBUG_SERVER: updateAssociatedWorkOrders called");
+        System.out.println("DEBUG_SERVER: ncQtyToAddOrRemove = " + aRequest.getNcQtyToAddOrRemove());
+        System.out.println("DEBUG_SERVER: associatedWorkOrder = " + aRequest.getAssociatedWorkOrder());
+        System.out.println("DEBUG_SERVER: workOrderList size = " + (aRequest.getWorkOrderList() != null ? aRequest.getWorkOrderList().size() : 0));
 
         // rjw: Original design was to batch the insert/delete's and perform all
         //  at once. Complexity comes in from the serial # updateRelation/deletes. So
@@ -8351,6 +8357,7 @@ public class NonconformanceService {
         // if there are rows in existing list that aren't in new list, remove them
         for (NcAssocWorkOrder element: multipleWo) {
             if (!containsWorkOrder(aRequest.getWorkOrderList(), element.getWorkOrder())) {
+                System.out.println("DEBUG_SERVER: Deleting WO: " + element.getWorkOrder() + ", qty: " + element.getAddedWoQty());
                 NcMultipleWorkOrders workOrder = new NcMultipleWorkOrders(ncsn, element.getWorkOrder(), businessUnit, element.getAddedWoQty());
                 deletionList.add(workOrder);
                 deleteWoQty = deleteWoQty.add(element.getAddedWoQty());
@@ -8362,6 +8369,7 @@ public class NonconformanceService {
 //        aRequest.getWorkOrderList().forEach((element) -> {
         for (NcAssocWorkOrder element: aRequest.getWorkOrderList()) {
             if (!containsWorkOrder(multipleWo, element.getWorkOrder())) {
+                System.out.println("DEBUG_SERVER: Inserting WO: " + element.getWorkOrder() + ", qty: " + element.getAddedWoQty());
                 NcMultipleWorkOrders workOrder = new NcMultipleWorkOrders(ncsn, element.getWorkOrder(), businessUnit, element.getAddedWoQty());
                 insertionList.add(workOrder);
                 addedWoQty = addedWoQty.add(element.getAddedWoQty());
@@ -8369,9 +8377,50 @@ public class NonconformanceService {
             }
         };
 
-        if (deletionList.size() > 0 || insertionList.size() > 0) {
+        // NEW: Handle quantity UPDATES for work orders that exist in both lists but with different qty
+        for (NcAssocWorkOrder requestWo : aRequest.getWorkOrderList()) {
+            for (NcAssocWorkOrder dbWo : multipleWo) {
+                if (requestWo.getWorkOrder().equals(dbWo.getWorkOrder())) {
+                    // Work order exists in both lists - check if quantity changed
+                    if (requestWo.getAddedWoQty() != null && dbWo.getAddedWoQty() != null
+                            && requestWo.getAddedWoQty().compareTo(dbWo.getAddedWoQty()) != 0) {
+                        System.out.println("DEBUG_SERVER: Updating WO: " + requestWo.getWorkOrder()
+                                + ", old qty: " + dbWo.getAddedWoQty() + ", new qty: " + requestWo.getAddedWoQty());
+                        NcMultipleWorkOrders workOrder = new NcMultipleWorkOrders(ncsn, requestWo.getWorkOrder(), businessUnit, requestWo.getAddedWoQty());
+                        updateList.add(workOrder);
+
+                        // Calculate the difference for NC qty adjustment
+                        BigDecimal qtyDiff = requestWo.getAddedWoQty().subtract(dbWo.getAddedWoQty());
+                        if (qtyDiff.compareTo(BigDecimal.ZERO) > 0) {
+                            addedWoQty = addedWoQty.add(qtyDiff);
+                        } else {
+                            deleteWoQty = deleteWoQty.add(qtyDiff.abs());
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+
+        if (deletionList.size() > 0 || insertionList.size() > 0 || updateList.size() > 0) {
             try {
-                nonconformanceDAO.updateNcMultipleWorkOrders(deletionList, insertionList);
+                System.out.println("DEBUG_SERVER: Calling DAO - deletions: " + deletionList.size()
+                        + ", insertions: " + insertionList.size() + ", updates: " + updateList.size());
+
+                // Process updates using direct SQL UPDATE instead of delete+insert
+                if (updateList.size() > 0) {
+                    for (NcMultipleWorkOrders wo : updateList) {
+                        System.out.println("DEBUG_SERVER: Updating database - WO: " + wo.getWorkOrder() + ", new qty: " + wo.getAddedWoQty());
+                        nonconformanceDAO.updateNcMultipleWorkOrderQty(wo.getNcsn(), wo.getWorkOrder(), wo.getBusinessUnit(), wo.getAddedWoQty());
+                    }
+                }
+
+                // Process deletions and insertions
+                if (deletionList.size() > 0 || insertionList.size() > 0) {
+                    nonconformanceDAO.updateNcMultipleWorkOrders(deletionList, insertionList);
+                }
+
+                System.out.println("DEBUG_SERVER: DAO update completed successfully");
             } catch (Exception ex) {
                logger.error("Exception occured in updateAssociatedWorkOrders ", ex);
                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
@@ -8389,20 +8438,31 @@ public class NonconformanceService {
                 }
                 nonconformanceDAO.deleteNcSerialMasterCascading(ncsn, userInfo.getLoginId(), businessUnit, serialMasters, totalOrderQty);
             } else {
+                System.out.println("DEBUG_SERVER: Processing deletions - updating NC record");
                 Nonconform nonconform = nonconformanceDAO.getNonconformance(ncsn, businessUnit);
-                BigDecimal newCount = nonconform.getNcLotQty().subtract(deleteWoQty);
+                System.out.println("DEBUG_SERVER: Current NC - LotQty: " + nonconform.getNcLotQty() + ", NcQty: " + nonconform.getNcQtyNc());
+                System.out.println("DEBUG_SERVER: totalOrderQty to subtract: " + totalOrderQty + ", deleteWoQty: " + deleteWoQty);
+
+                // BUG FIX: Lot Qty should subtract totalOrderQty (work order lot quantities), NOT deleteWoQty (NC quantities)
+                BigDecimal newCount = nonconform.getNcLotQty().subtract(totalOrderQty);
                 nonconform.setNcLotQty(newCount);
                 if(!isNull(nonconform.getNcQtyInsp())){
-                    newCount = nonconform.getNcQtyInsp().subtract(deleteWoQty);
+                    newCount = nonconform.getNcQtyInsp().subtract(totalOrderQty);
                     nonconform.setNcQtyInsp(newCount);
                 }
+                // For deletions, ncQtyNc is set directly (not added/subtracted)
                 nonconform.setNcQtyNc(aRequest.getNcQtyToAddOrRemove());
+                System.out.println("DEBUG_SERVER: New NC - LotQty: " + nonconform.getNcLotQty() + ", NcQty: " + nonconform.getNcQtyNc());
+
                 nonconformanceDAO.updateNonconformance(nonconform);
+                System.out.println("DEBUG_SERVER: NC record updated successfully");
             }
         }
 
         if (insertionList.size() > 0) {
+            System.out.println("DEBUG_SERVER: Processing insertions - isSerialized: " + aRequest.isIsSerialized());
             if (aRequest.isIsSerialized()) {
+                System.out.println("DEBUG_SERVER: Taking serialized path");
                 if (!isNull(aRequest.getTraceabilityList()) && aRequest.getTraceabilityList().size() > 0) {
                     List<NcSerialMaster> serialMasterList = new ArrayList();
                     for(String item: aRequest.getTraceabilityList()){
@@ -8416,17 +8476,26 @@ public class NonconformanceService {
                     nonconformanceDAO.insertNcSerialMasterCascading(ncsn, businessUnit, userInfo.getLoginId(), serialMasterList, aRequest.getSelectedNcLetterLines(), totalOrderQty, aRequest.getWorkOrder());
                 }
             } else {
+                System.out.println("DEBUG_SERVER: Taking non-serialized path - updating NC record");
                 Nonconform nonconform = nonconformanceDAO.getNonconformance(ncsn, businessUnit);
-                BigDecimal newCount = nonconform.getNcLotQty().add(addedWoQty);
+                System.out.println("DEBUG_SERVER: Current NC - LotQty: " + nonconform.getNcLotQty() + ", NcQty: " + nonconform.getNcQtyNc());
+                System.out.println("DEBUG_SERVER: totalOrderQty: " + totalOrderQty + ", addedWoQty: " + addedWoQty + ", ncQtyToAddOrRemove: " + aRequest.getNcQtyToAddOrRemove());
+
+                // BUG FIX: Lot Qty should add totalOrderQty (work order lot quantities), NOT addedWoQty (NC quantities)
+                BigDecimal newCount = nonconform.getNcLotQty().add(totalOrderQty);
                 nonconform.setNcLotQty(newCount);
                 if(!isNull(nonconform.getNcQtyInsp())){
-                    newCount = nonconform.getNcQtyInsp().add(addedWoQty);
+                    newCount = nonconform.getNcQtyInsp().add(totalOrderQty);
                     nonconform.setNcQtyInsp(newCount);
                 }
+                // NC Qty adds the ncQtyToAddOrRemove value
                 BigDecimal newNcCount = nonconform.getNcQtyNc().add(aRequest.getNcQtyToAddOrRemove());
                 nonconform.setNcQtyNc(newNcCount);
+                System.out.println("DEBUG_SERVER: New NC - LotQty: " + nonconform.getNcLotQty() + ", NcQty: " + nonconform.getNcQtyNc());
+
                 nonconform.setWorkOrder(aRequest.getWorkOrder());
                 nonconformanceDAO.updateNonconformance(nonconform);
+                System.out.println("DEBUG_SERVER: NC record updated successfully");
             }
         }
 
