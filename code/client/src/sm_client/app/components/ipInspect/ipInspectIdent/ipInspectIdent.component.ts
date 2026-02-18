@@ -1666,9 +1666,13 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     selectWorkOrderFind ( rowData ) {
+        // Handle both single object (from WorkOrderFindFormEvent) and array
         if (rowData) {
-            this.domain.inspectDetails().ipRec.workOrder = rowData[0].workOrder;
-            this.valChanged();
+            let workOrderData = Array.isArray(rowData) ? rowData[0] : rowData;
+            if (workOrderData) {
+                this.domain.inspectDetails().ipRec.workOrder = workOrderData.workOrder;
+                this.valChanged();
+            }
         }
     }
 
