@@ -3288,7 +3288,6 @@ public class NonconformanceDAO extends BaseDAO {
             query.setParameter("wo", workOrder);
 
             int rowsAffected = query.executeUpdate();
-            System.out.println("DEBUG_DAO: Updated " + rowsAffected + " rows for WO: " + workOrder);
 
             tx.commit();
             session.close();

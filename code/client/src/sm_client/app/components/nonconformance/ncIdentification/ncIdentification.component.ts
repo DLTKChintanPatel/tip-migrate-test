@@ -6730,8 +6730,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     getAssociatedWo(): void {
-        console.log('DEBUG_RELOAD 1: getAssociatedWo() called! Current data:', JSON.stringify(this.associatedWoListGridData));
-        console.log('DEBUG_RELOAD 2: Stack trace:', new Error().stack);
         if (this.ncRecord && this.ncRecord.ncsn) {
             let params = {
                 "ncsn":         this.ncRecord.ncsn,
@@ -6803,7 +6801,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
                     // Recalculate lot qty based on all loaded work orders
                     this.checkNcQuantity();
-                    console.log('DEBUG_RELOAD 3: getAssociatedWo() finished setting data:', JSON.stringify(this.associatedWoListGridData));
                 }
             });
         }
@@ -6859,7 +6856,14 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     addAssocWO() {
         this.addingAssociatedWO = true;
         this.associatedWorkOrders = this.getAssociatedWorkOrderStrings();
-        const findFormParams = this.ncRecord.ncSerials == 'T' ? { requiresSerial: true } : undefined;
+
+        // Pass excludingWorkOrders to filter out work orders already associated with this NC
+        // This prevents users from selecting the same work order multiple times
+        const findFormParams = {
+            requiresSerial: this.ncRecord.ncSerials == 'T',
+            excludingWorkOrders: this.associatedWorkOrders
+        };
+
         this.workOrderFindForm.loadComponent().then(element => {
             element.showFindForm(false, false, this.ncRecord.ncSerials == 'T' ? "S" : "", null, this.ncRecord.ncPn, undefined, findFormParams);
         });
@@ -6994,8 +6998,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     deleteAssocWO(): void {
-        console.log('=== DELETE OPERATION START ===');
-        console.log('DEBUG_DELETE 1: Current data before delete:', JSON.stringify(this.associatedWoListGridData));
         let dataGrid = this.associatedWoListGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         if (selectedRows && selectedRows.length > 0) {
@@ -7021,7 +7023,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
             // Force grid to refresh and pick up the changes
             dataGrid.refresh();
-            console.log('DEBUG_DELETE 2: Data after local modification:', JSON.stringify(this.associatedWoListGridData));
         }
         // Old code - completely deleted row without decrementing
         // if (selectedRows) {
@@ -7202,35 +7203,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "workOrder":                      this.ncRecord.workOrder
         };
 
-        console.log('DEBUG_REQUEST: Sending to server:', JSON.stringify(params.workOrderList));
-        console.log('DEBUG_REQUEST: ncQtyToAddOrRemove:', params.ncQtyToAddOrRemove);
-        console.log('DEBUG_REQUEST: associatedWorkOrder:', params.associatedWorkOrder);
-
         this.ncIdentificationService.updateAssociatedWorkOrders(params).subscribe(data => {
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                console.log('DEBUG_RESPONSE 1: Server returned:', data.workOrderList);
-                console.log('DEBUG_RESPONSE 2: Comparing sent vs received...');
-
-                // Compare what we sent vs what we received
-                if (params.workOrderList && data.workOrderList) {
-                    params.workOrderList.forEach(sentWo => {
-                        const receivedWo = data.workOrderList.find(wo => wo.workOrder === sentWo.workOrder);
-                        if (receivedWo) {
-                            if (sentWo.addedWoQty !== receivedWo.addedWoQty) {
-                                console.error('DEBUG_RESPONSE MISMATCH:', sentWo.workOrder,
-                                    'SENT:', sentWo.addedWoQty, 'RECEIVED:', receivedWo.addedWoQty);
-                            }
-                        }
-                    });
-                }
-
-                console.log('DEBUG 1: updateAssociatedWorkOrders response:', data.workOrderList);
-
                 // Create a new array reference to trigger Angular change detection
                 this.associatedWoListGridData = [...(data.workOrderList || [])];
-                console.log('DEBUG 2: After setting from response:', JSON.stringify(this.associatedWoListGridData));
 
                 // Ensure default work order is always first
                 this.sortAssociatedWorkOrders();
@@ -7248,7 +7226,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
                 // Recalculate NC lot qty based on updated work order list
                 this.checkNcQuantity();
-                console.log('DEBUG 3: After checkNcQuantity, final data:', JSON.stringify(this.associatedWoListGridData));
 
                 // Force grid to refresh with new data
                 if (this.associatedWoListGrid) {
@@ -7258,13 +7235,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     }
                 }
 
-                console.log('=== UPDATE COMPLETE ===');
-
                 // OLD CODE - Commented out because getNcRecord returns incomplete workOrderList
                 // The updateAssociatedWorkOrders response already has complete data with all fields
                 // Calling getNcRecord was causing issues and is unnecessary for work order updates
                 /*
-                console.log('DEBUG 3: Before setTimeout, current data:', JSON.stringify(this.associatedWoListGridData));
 
                 // WORKAROUND: Delay getNcRecord call to allow server transaction to commit
                 // This is a CLIENT-SIDE FIX for a SERVER-SIDE ISSUE where getNcRecord returns stale data
