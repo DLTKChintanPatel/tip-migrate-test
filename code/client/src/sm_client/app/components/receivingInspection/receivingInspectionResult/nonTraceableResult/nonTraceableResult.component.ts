@@ -716,7 +716,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         ];
         this.criticalView = [ {
             "id":                "dateInsp",
-            "elementType":       "date",
+            "elementType":       "datetime",
             "displayLabelID":    "DATE_INSP_STARTED",
             "isVisible":         true,
             "isReadOnly":        this.fieldReadOnly || this.domain.riSetup.alwDtEntOnLot != 'T',

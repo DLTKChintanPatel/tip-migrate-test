@@ -298,6 +298,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     assignGridDataIndexMap: string[] = [];
     associatedWoListGridData: NcAssocWorkOrder[] = [];
     associatedWoListGridConfig: TipGridConfig<NcAssocWorkOrder>;
+    isDefaultWorkOrderSelected: boolean = false;
     associatedReceiversGridCanEdit: boolean = false;
     traceByLotGridCanEdit: boolean = true;
     addNewReceiversFlag: boolean = false;
@@ -3184,19 +3185,23 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     checkNcQuantity(): void {
         // Bug 2522419 Fix: Handle multiple associated work orders
         if (!listNullOrEmpty(this.associatedWoListGridData)) {
-            // Calculate total lot qty from all associated work orders
+            // Calculate total lot qty and NC qty from all associated work orders
             let totalLotQty = 0;
+            let totalNcQty = 0;
             this.associatedWoListGridData.forEach(wo => {
+                if (wo.orderQty && wo.orderQty > 0) {
+                    totalLotQty += wo.orderQty;
+                }
                 if (wo.addedWoQty && wo.addedWoQty > 0) {
-                    totalLotQty += wo.addedWoQty;
+                    totalNcQty += wo.addedWoQty;
                 }
             });
 
-            // Preserve the calculated total lot qty (allow user to manually increase if needed)
-            // Bug 2509100: Don't force lot qty to match total - allow it to be greater
-            if (totalLotQty > 0 && (!this.ncRecord.ncLotQty || this.ncRecord.ncLotQty < totalLotQty)) {
-                this.ncRecord.ncLotQty = totalLotQty;
-            }
+            // Update lot qty from work order totals (should always match the current work order list)
+            this.ncRecord.ncLotQty = totalLotQty;
+
+            // Update NC qty to match total from all work orders
+            this.ncRecord.ncQtyNc = totalNcQty;
         } else if (this.workOrder && this.stepQty > 0) {
             // Original logic for single work order
             if (!this.ncRecord.ncLotQty) {
@@ -5379,6 +5384,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             if (e.selectedRowsData.length > 0) {
                 this.assocWoIndex = e.component.getRowIndexByKey(e.selectedRowsData[0]);
                 this.currentAssocWo = e.selectedRowsData[0];
+                // Check if selected work order is the default one from identification tab
+                this.isDefaultWorkOrderSelected = (this.currentAssocWo.workOrder === this.ncRecord.workOrder);
             }
         };
         gridConfig.onRowRemoved = (e) => {
@@ -6735,6 +6742,49 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     this.associatedWoListGridConfig = this.getAssociatedWoGridConfig();
                     this.addingAssociatedWO = true;
                     this.associatedWoListGridData = data.workOrderList ? data.workOrderList : [];
+
+                    // Include main work order in grid if not already present
+                    if (this.ncRecord.workOrder && !isNullOrEmpty(this.ncRecord.workOrder) && this.workOrder) {
+                        const mainWoExists = this.associatedWoListGridData.some(wo => wo.workOrder === this.ncRecord.workOrder);
+                        if (!mainWoExists) {
+                            // Calculate NC qty for main work order (total minus associated WOs)
+                            let mainWoNcQty = this.ncRecord.ncQtyNc || 0;
+                            this.associatedWoListGridData.forEach(wo => {
+                                if (wo.addedWoQty) {
+                                    mainWoNcQty -= wo.addedWoQty;
+                                }
+                            });
+
+                            // Create grid entry for main work order
+                            let mainWoRecord: NcAssocWorkOrder = {
+                                "workOrder":         this.workOrder.workOrder,
+                                "partNumber":        this.workOrder.partNumber,
+                                "partRevision":      this.workOrder.partRevision,
+                                "orderQty":          this.workOrder.orderQty,
+                                "project":           this.workOrder.project,
+                                "planner":           this.workOrder.planner,
+                                "subjobNum":         this.workOrder.subjobNum,
+                                "customerId":        this.workOrder.customerId,
+                                "acctClassCode":     this.workOrder.acctClassCode,
+                                "workOrderType":     this.workOrder.workOrderType,
+                                "woOffset":          this.workOrder.woOffset,
+                                "woPriority":        this.workOrder.woPriority,
+                                "workSupervisor":    this.workOrder.workSupervisor,
+                                "businessUnit":      this.workOrder.businessUnit,
+                                "addedWoQty":        mainWoNcQty > 0 ? mainWoNcQty : 0,
+                                "adddate":           this.workOrder.adddate ? dateToFrmtDateDetailed(this.workOrder.adddate) : null,
+                                "jobdate":           this.workOrder.jobdate ? dateToFrmtDateDetailed(this.workOrder.jobdate) : null,
+                                "schCompleteDate":   this.workOrder.schCompleteDate ? dateToFrmtDateDetailed(this.workOrder.schCompleteDate) : null
+                            };
+
+                            // Add main work order at the beginning
+                            this.associatedWoListGridData.unshift(mainWoRecord);
+                        }
+                    }
+
+                    // Ensure default work order is always first
+                    this.sortAssociatedWorkOrders();
+
                     this.assocWoCount = this.associatedWoListGridData.length;
                     this.assocWoIndex = 0;
                     this.repaintGrid = true;
@@ -6748,6 +6798,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                             }
                         }
                     }
+
+                    // Recalculate lot qty based on all loaded work orders
+                    this.checkNcQuantity();
                 }
             });
         }
@@ -6803,7 +6856,14 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     addAssocWO() {
         this.addingAssociatedWO = true;
         this.associatedWorkOrders = this.getAssociatedWorkOrderStrings();
-        const findFormParams = this.ncRecord.ncSerials == 'T' ? { requiresSerial: true } : undefined;
+
+        // Pass excludingWorkOrders to filter out work orders already associated with this NC
+        // This prevents users from selecting the same work order multiple times
+        const findFormParams = {
+            requiresSerial: this.ncRecord.ncSerials == 'T',
+            excludingWorkOrders: this.associatedWorkOrders
+        };
+
         this.workOrderFindForm.loadComponent().then(element => {
             element.showFindForm(false, false, this.ncRecord.ncSerials == 'T' ? "S" : "", null, this.ncRecord.ncPn, undefined, findFormParams);
         });
@@ -6839,10 +6899,13 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             return;
         }
         if (this.isAssocWoDeleting) {
+            // Modify the local data to reflect the change
             this.deleteAssocWO();
             this.isAssocWoDeleting = false;
+            // Send the updated workOrderList to server
+            this.updateAssociatedWO(null, null);
         } else {
-            if (this.ncRecord.ncSerials == "F") {     
+            if (this.ncRecord.ncSerials == "F") {
                 this.appendAssocWO(this.assocWo);
                 this.updateAssociatedWO(null, null);
             } else {
@@ -6851,7 +6914,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 } else {
                     this.autoAllocateWorkOrderTracebility(this.assocWo.workOrder);
                 }
-            }     
+            }
         }
         hideModal('#assocWoQty'); 
     }
@@ -6872,7 +6935,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "woPriority":     workOrder.woPriority,
             "workSupervisor": workOrder.workSupervisor,
             "businessUnit":   workOrder.businessUnit,
-            "addedWoQty":     this.woQtyToAdd,
+            "addedWoQty":     this.ncQtyToAddOrRemove || this.woQtyToAdd, // Use user-entered NC qty, fallback to lot qty for serialized parts
+            // Old: "addedWoQty":     this.woQtyToAdd,
         };
 
         if (workOrder.adddate) {
@@ -6892,16 +6956,38 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
 
         this.associatedWoListGridData.push(element);
+
+        // Sort to keep default work order (from identification tab) as first row
+        this.sortAssociatedWorkOrders();
+
         this.assocWoCount = this.associatedWoListGridData.length;
         this.navigateAssocWo(this.assocWoCount);
+    }
+
+    sortAssociatedWorkOrders(): void {
+        // Sort array to ensure default work order (from identification tab) is always first
+        if (this.ncRecord && this.ncRecord.workOrder && this.associatedWoListGridData) {
+            const defaultWo = this.ncRecord.workOrder;
+            this.associatedWoListGridData.sort((a, b) => {
+                // Default WO comes first
+                if (a.workOrder === defaultWo) return -1;
+                if (b.workOrder === defaultWo) return 1;
+                // Keep other work orders in their existing order
+                return 0;
+            });
+        }
     }
 
     showModalForDeleteAssocWO(): void {
         this.isAssocWoDeleting = true;
         let dataGrid = this.associatedWoListGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
-        this.ncQtyToAddOrRemove = this.ncRecord.ncQtyNc;
-        this.woQtyMax = this.ncRecord.ncLotQty - selectedRows[0].orderQty;
+        this.assocWo = selectedRows[0]; // Set the work order being deleted/reduced
+        this.ncQtyToAddOrRemove = null;
+        this.woQtyMax = selectedRows[0].addedWoQty || 0; // Max is the current NC qty assigned to this WO
+        // Old code - incorrect calculation for deletion
+        // this.ncQtyToAddOrRemove = this.ncRecord.ncQtyNc;
+        // this.woQtyMax = this.ncRecord.ncLotQty - selectedRows[0].orderQty;
 
         if (this.ncRecord.ncSerials == "F") {
             showModal('#assocWoQty');
@@ -6914,14 +7000,39 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     deleteAssocWO(): void {
         let dataGrid = this.associatedWoListGrid.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
-        if (selectedRows) {
-            let rowKeys = dataGrid.getSelectedRowKeys();
-            let self = this;
-            lodash.forEach(rowKeys, (row) => {
-                let rIndex = dataGrid.getRowIndexByKey(row);          
-                dataGrid.deleteRow(rIndex);
-            });
+        if (selectedRows && selectedRows.length > 0) {
+            let selectedRow = selectedRows[0];
+            let currentQty = selectedRow.addedWoQty || 0;
+            let qtyToRemove = this.ncQtyToAddOrRemove || 0;
+            let newQty = currentQty - qtyToRemove;
+
+            if (newQty <= 0) {
+                // Delete the entire row if qty becomes 0 or negative
+                // Find and remove from the actual data array
+                let indexToRemove = this.associatedWoListGridData.findIndex(wo => wo.workOrder === selectedRow.workOrder);
+                if (indexToRemove > -1) {
+                    this.associatedWoListGridData.splice(indexToRemove, 1);
+                }
+            } else {
+                // Update the addedWoQty in the actual data array
+                let actualRow = this.associatedWoListGridData.find(wo => wo.workOrder === selectedRow.workOrder);
+                if (actualRow) {
+                    actualRow.addedWoQty = newQty;
+                }
+            }
+
+            // Force grid to refresh and pick up the changes
+            dataGrid.refresh();
         }
+        // Old code - completely deleted row without decrementing
+        // if (selectedRows) {
+        //     let rowKeys = dataGrid.getSelectedRowKeys();
+        //     let self = this;
+        //     lodash.forEach(rowKeys, (row) => {
+        //         let rIndex = dataGrid.getRowIndexByKey(row);
+        //         dataGrid.deleteRow(rIndex);
+        //     });
+        // }
     }
 
     cleanupAssocWO(): void {
@@ -7077,7 +7188,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     updateAssociatedWO(selectedNcLetterLines: string[], serialNumbers: string[]): void {
-        selectedNcLetterLines = Array.from(new Set(selectedNcLetterLines));
+        selectedNcLetterLines = selectedNcLetterLines ? Array.from(new Set(selectedNcLetterLines)) : [];
+        serialNumbers = serialNumbers || [];
+
         let params: NcAssocWorkOrdersListRequestDTO = {
             "ncsn":                           this.ncRecord.ncsn,
             "businessUnit":                   this.userData.businessUnit,
@@ -7094,8 +7207,13 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.associatedWoListGridData = data.workOrderList ? data.workOrderList : [];
+                // Create a new array reference to trigger Angular change detection
+                this.associatedWoListGridData = [...(data.workOrderList || [])];
 
+                // Ensure default work order is always first
+                this.sortAssociatedWorkOrders();
+
+                // Lock/unlock work order field based on associated work orders
                 if (this.lookUpUIElementById) {
                     if (!listNullOrEmpty(this.associatedWoListGridData)) {
                         this.lookUpUIElementById.get("workOrder").isReadOnly = true;
@@ -7106,34 +7224,69 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     }
                 }
 
-                let reqParams: NonconformanceGetRequestDTO = {
-                    "ncnumber":       this.ncRecord.ncnumber,
-                    "loginId":        this.userData.loginId,
-                    "businessUnit":   this.userData.businessUnit,
-                    "ncsn":           this.ncRecord.ncsn,
-                    "siteCode":       this.ncRecord.siteCode,
-                    "supplierNumber": this.ncRecord.ncSupplier,
-                    "securityGroups": this.userData.securityGroups
-                };
-                this.ncIdentificationService.getNcRecord(reqParams).subscribe(ncData => {
+                // Recalculate NC lot qty based on updated work order list
+                this.checkNcQuantity();
+
+                // Force grid to refresh with new data
+                if (this.associatedWoListGrid) {
+                    const gridInstance = this.associatedWoListGrid.getGridInstance();
+                    if (gridInstance) {
+                        gridInstance.refresh();
+                    }
+                }
+
+                // OLD CODE - Commented out because getNcRecord returns incomplete workOrderList
+                // The updateAssociatedWorkOrders response already has complete data with all fields
+                // Calling getNcRecord was causing issues and is unnecessary for work order updates
+                /*
+
+                // WORKAROUND: Delay getNcRecord call to allow server transaction to commit
+                // This is a CLIENT-SIDE FIX for a SERVER-SIDE ISSUE where getNcRecord returns stale data
+                // TODO: Fix on server - ensure transaction commits before returning OR invalidate cache
+                setTimeout(() => {
+                    console.log('DEBUG 4: Inside setTimeout, before getNcRecord:', JSON.stringify(this.associatedWoListGridData));
+                    let reqParams: NonconformanceGetRequestDTO = {
+                        "ncnumber":       this.ncRecord.ncnumber,
+                        "loginId":        this.userData.loginId,
+                        "businessUnit":   this.userData.businessUnit,
+                        "ncsn":           this.ncRecord.ncsn,
+                        "siteCode":       this.ncRecord.siteCode,
+                        "supplierNumber": this.ncRecord.ncSupplier,
+                        "securityGroups": this.userData.securityGroups
+                    };
+                    this.ncIdentificationService.getNcRecord(reqParams).subscribe(ncData => {
                     if (ncData.message) {
                         this.tipSharedService.messageDialogBoxService.show(ncData.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
+                        console.log('DEBUG 5: getNcRecord response received:', ncData);
+                        console.log('DEBUG 6: Before setNcData:', JSON.stringify(this.associatedWoListGridData));
                         this.dataLoading = true;
                         if (ncData) {
                             this.domain.setNcData(ncData);
+                            console.log('DEBUG 7: After setNcData:', JSON.stringify(this.associatedWoListGridData));
                             this.ncData = this.domain.getNcData();
+                            console.log('DEBUG 8: After getNcData:', JSON.stringify(this.associatedWoListGridData));
                             this.ncRecord = ncData.ncRecord;
                             this.serialMasterList = ncData.serialMaster;
                             this.setHoldRelData();
+                            console.log('DEBUG 9: After setHoldRelData:', JSON.stringify(this.associatedWoListGridData));
                             this.updateWithNcRecord(this.ncRecord);
+                            console.log('DEBUG 10: After updateWithNcRecord:', JSON.stringify(this.associatedWoListGridData));
                             this.updateViews();
+                            console.log('DEBUG 11: After updateViews:', JSON.stringify(this.associatedWoListGridData));
+
+                            // Recalculate lot qty after work order is added/updated
+                            this.checkNcQuantity();
+                            console.log('DEBUG 12: After checkNcQuantity:', JSON.stringify(this.associatedWoListGridData));
                         }
                         setTimeout(() => {
                             this.dataLoading = false;
+                            console.log('DEBUG 13: FINAL - End of flow:', JSON.stringify(this.associatedWoListGridData));
                         }, 250);
                     }
-                });
+                    });
+                }, 500); // 500ms delay to allow server transaction to commit
+                */
             }
         });
     }
