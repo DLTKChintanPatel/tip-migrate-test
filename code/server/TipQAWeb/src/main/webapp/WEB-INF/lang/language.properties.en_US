@@ -7511,6 +7511,7 @@ PLEASE_SELECT_AT_LEAST_ONE_BUSINESS_UNIT=Please Select At Least One Business Uni
 PLEASE_SELECT_AT_LEAST_ONE_HEADER_BEFORE_CONTINUING=Please select at least one Header before continuing
 PLEASE_SELECT_AT_LEAST_ONE_OPERATION_STEP=Please select at least one Operation Step record to print
 PLEASE_SELECT_AT_LEAST_ONE_REP=%1%\: Please select at least one.
+PLEASE_SELECT_A_CUSTOMER_BEFORE_ENTERING_PART_NUMBER=Please select a customer before entering a part number.
 PLEASE_SELECT_A_LOWER_LEVEL_BOM=Please Select a Lower Level BOM
 PLEASE_SELECT_A_PLANNING_APPROVAL_TYPE_TO_BE_USED_AS_THE_DEFAULT_FOR_THE_MANUFACTURING_PLAN=Please select a Planning Approval Type to be used as the default for the Manufacturing Plan
 PLEASE_SELECT_A_ROW_BEFORE_CONTINUING=Please select a row before continuing
