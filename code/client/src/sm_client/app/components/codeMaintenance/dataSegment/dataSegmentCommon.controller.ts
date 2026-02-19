@@ -8,6 +8,7 @@ import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 
 export interface DataSegmentQueryParams {
     segmentName?: string;
+    defaultSegmentLabel?: string;
     segmentTypeId?: string;
     appliesToOperation?: boolean;
     appliesToAM?: boolean;
@@ -83,6 +84,7 @@ export class DataSegmentCommonController extends BaseComponentController {
         let params: any = {
             // Core properties
             "label":                    queryParams.segmentName,
+            "defaultSegmentLabel":      queryParams.defaultSegmentLabel,
             "elementType":              elementType,
             "businessUnit":             this.userData.businessUnit,
 
@@ -167,25 +169,26 @@ export class DataSegmentCommonController extends BaseComponentController {
             // Convert array parameters to object format
             const queryParams = {
                 segmentName: params[0],
-                segmentTypeId: params[1],
-                appliesToOperation: params[2],
-                appliesToAM: params[3],
-                appliesToDM: params[4],
-                appliesToGT: params[5],
-                appliesToSN: params[6],
-                appliesToCA: params[7],
-                appliesToNC: params[8],
-                appliesToRI: params[9],
-                appliesToIP: params[10],
-                appliesToCH: params[11],
-                appliesToSR: params[12],
-                appliesToAPQ: params[13],
-                appliesToRSK: params[14],
-                appliesToFME: params[15],
-                appliesToCM: params[16],
-                appliesToFleetManagement: params[17],
-                dataCaptureLevel: params[18],
-                navigateToList: params[19] !== undefined ? params[19] : false,
+                defaultSegmentLabel: params[1],
+                segmentTypeId: params[2],
+                appliesToOperation: params[3],
+                appliesToAM: params[4],
+                appliesToDM: params[5],
+                appliesToGT: params[6],
+                appliesToSN: params[7],
+                appliesToCA: params[8],
+                appliesToNC: params[9],
+                appliesToRI: params[10],
+                appliesToIP: params[11],
+                appliesToCH: params[12],
+                appliesToSR: params[13],
+                appliesToAPQ: params[14],
+                appliesToRSK: params[15],
+                appliesToFME: params[16],
+                appliesToCM: params[17],
+                appliesToFleetManagement: params[18],
+                dataCaptureLevel: params[19],
+                navigateToList: params[20] !== undefined ? params[20] : false,
                 loadOptions: params.loadOptions,
                 exportingData: params.exportingData,
                 requireTotalCount: params.requireTotalCount
@@ -202,6 +205,7 @@ export class DataSegmentCommonController extends BaseComponentController {
     createQueryParams(overrides: Partial<DataSegmentQueryParams> = {}): DataSegmentQueryParams {
         return {
             segmentName: null,
+            defaultSegmentLabel: null,
             segmentTypeId: "",
             appliesToOperation: undefined,
             appliesToAM: undefined,
