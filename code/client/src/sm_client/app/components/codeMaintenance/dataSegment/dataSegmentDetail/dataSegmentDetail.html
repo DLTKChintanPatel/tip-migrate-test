@@ -18,6 +18,13 @@
                     (focus)="helpModalListener(vari[0].SEGMENT_NAME, 'Segment_Name')" />
                 </div>
                 <div class="equal-margin">
+                    <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DEFAULT_SEGMENT_LABEL}}">{{vari[0].DEFAULT_SEGMENT_LABEL}}</label>
+                    <input type="text" id="defaultSegmentLabel" class="form-control" [maxlength]="40" name="defaultSegmentLabel" autocomplete="off"
+                    [(ngModel)]="segmentRecord.defaultSegmentLabel" (ngModelChange)="dataModified();"
+                    [readonly]="screenIsViewOnly || domain.viewOnly"
+                    (focus)="helpModalListener(vari[0].DEFAULT_SEGMENT_LABEL, 'Default_Segment_Label')" />
+                </div>
+                <div class="equal-margin">
                     <label>{{vari[0].SEGMENT_TYPE}}</label>
                     <select id='dataSegmentDetailDropdown1' class="form-control"
                     [disabled]="screenIsViewOnly || segmentRecord?.guiElementsPk || !isAppliesToSelected() || domain.viewOnly"

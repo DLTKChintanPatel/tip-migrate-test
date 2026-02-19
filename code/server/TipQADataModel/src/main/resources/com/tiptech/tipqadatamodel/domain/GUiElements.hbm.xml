@@ -15,6 +15,9 @@
         <property name="label" type="string">
             <column name="LABEL" length="40" not-null="true" />
         </property>
+        <property name="defaultSegmentLabel" type="string">
+            <column name="DEFAULT_SEGMENT_LABEL" length="40" />
+        </property>
         <property name="elementType" type="string">
             <column name="ELEMENT_TYPE" length="30" not-null="true" />
         </property>

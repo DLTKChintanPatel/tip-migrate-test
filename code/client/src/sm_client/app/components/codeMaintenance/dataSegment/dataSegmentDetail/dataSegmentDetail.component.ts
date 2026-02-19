@@ -552,6 +552,11 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             this.previewElement = lodash.cloneDeep(this.segmentRecord);
             this.previewElement.elementType = this.selectedElementType.id;
 
+            // Use defaultSegmentLabel for preview if populated, otherwise use label
+            if (this.previewElement.defaultSegmentLabel) {
+                this.previewElement.label = this.previewElement.defaultSegmentLabel;
+            }
+
             if (this.previewElement.elementType == 'radiogroup') {
                 this.prepareRadioOptionsForPreview();
             }
@@ -645,6 +650,11 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             this.saveTimeLapseGridChanges(true).always(() => {
                 this.timeLapseEventListGridComponent.getGridInstance().refresh();
             });
+        }
+
+        // WR-2329766-JMW-0001.02: Auto-populate Default Segment Label on new record
+        if (this.newRecord && this.segmentRecord.label && !this.segmentRecord.defaultSegmentLabel) {
+            this.segmentRecord.defaultSegmentLabel = this.segmentRecord.label;
         }
     }
 
@@ -1046,6 +1056,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         newElement.loginId = this.userData.loginId;
         newElement.elementType = this.selectedElementType.id == 'datetimewithstamp' ? 'datetime' : this.selectedElementType.id; // reset elementType to datetime
         newElement.label = this.segmentRecord.label;
+        newElement.defaultSegmentLabel = this.segmentRecord.defaultSegmentLabel;
         newElement.isVisible = true;
         newElement['canDelete'] = true; //! property does not exist on DTO
         newElement.mruCapable = this.segmentRecord.mruCapable;
@@ -1279,6 +1290,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         newElement.loginId = this.userData.loginId;
         newElement.elementType = this.selectedElementType.id;
         newElement.label = this.segmentRecord.label;
+        newElement.defaultSegmentLabel = this.segmentRecord.defaultSegmentLabel;
         newElement.isVisible = true;
         newElement['canDelete'] = true; //! property does not exist in DTO
         newElement.mruCapable = this.segmentRecord.mruCapable;
@@ -1497,6 +1509,11 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         || (this.segmentRecord.appliesToCH == true));
         if (!isValid) {
             this.warningMessage = this.vari[0].APPLIES_TO_SELECTION_IS_REQUIRED;
+            showModal('#warningModal');
+            return false;
+        }
+        if (!this.selectedElementType || !this.selectedElementType.id) {
+            this.warningMessage = this.vari[0].PLEASE_SELECT_A_SEGMENT_TYPE_BEFORE_CONTINUING;
             showModal('#warningModal');
             return false;
         }
