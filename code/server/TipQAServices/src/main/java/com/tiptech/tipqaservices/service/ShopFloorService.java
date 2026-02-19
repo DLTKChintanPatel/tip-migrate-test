@@ -3686,7 +3686,20 @@ public class ShopFloorService {
             // Replace table references if needed (similar to how partNumberList does it)
           //  filterString = filterString.replaceAll("G_WORK_ORDERS", "WO");
         }
-        
+
+        // Filter out work orders that are already associated (excludingWorkOrders parameter)
+        if (request.getExcludingWorkOrders() != null && !request.getExcludingWorkOrders().isEmpty()) {
+            String concatenatedWorkOrders = request.getExcludingWorkOrders()
+                    .stream()
+                    .map(excludingWorkOrder -> "'" + excludingWorkOrder + "'")
+                    .collect(Collectors.joining(","));
+            StringBuilder sb = new StringBuilder();
+            sb.append("G_WORK_ORDERS.WORK_ORDER NOT IN (");
+            sb.append(concatenatedWorkOrders);
+            sb.append(")");
+            criteria.add(sb.toString());
+        }
+
         // Get total count and paginated data
         boolean isSupplierRestricted = !isNull(supplierSiteCodeMap) && supplierSiteCodeMap.keySet().size() > 0;
         Pair<Long, List<SFEWorkOrderDTO>> result = shopFloorDAO.findWorkOrderListWithPagination(
