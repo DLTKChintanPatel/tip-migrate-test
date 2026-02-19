@@ -437,8 +437,8 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
 
         let apqRecordParams: ApqCreateOrUpdateRequestDTO = {
             "apqRecord":               this.getReadOnlyApqRecordOnThisScreen() as ApqRecord,
-            "isCreating":              this.domain.isApqCreating,
-            "isUpdating":              this.domain.isApqUpdating,
+            "isCreating":              this.domain.isApqCreating(),
+            "isUpdating":              this.domain.isApqUpdating(),
             "isDeleting":              false,
             "userAcceptedAllWarnings": userAcceptedAllWarnings,
             "businessUnit":            this.userData.businessUnit,

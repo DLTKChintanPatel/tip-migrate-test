@@ -30,7 +30,7 @@ export class WorkOrderApprovalComponent extends WorkInstructionCommonController 
     thisContext = signal<any>(this);
     constructor(public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router) {
         super('workOrderApproval', domain, tipSharedService, workInstructionService, notificationService, router);
-        if (!this.vari) {
+        if (!this.lang()) {
             this.initLanguage();
         }
 

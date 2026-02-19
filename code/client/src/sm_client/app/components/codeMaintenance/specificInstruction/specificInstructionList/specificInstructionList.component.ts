@@ -307,7 +307,7 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
             this.domain.auditTrailDisable.set(true); // no functionality was implemented in this screen to show audit for a row
             this.specificInstructionListGridCanEdit.set(!this.canEditSpecificInstruction());
             this.scrollToSelectedListRow(e.component, this.domain.currentRecordIndex());
-            // }
+            }
         };
 
         gridConfig.onRowClick = (e) => {
@@ -340,15 +340,15 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
     }
 
     changeSelectedRow() {
-        let dataGrid = this.specificInstructionListGridComponent.getGridInstance();
-        const recordIndex = (this.specificInstructionGridData || []).findIndex(row =>
-            row.snSpecInstructionsPk === this.domain.currentSelectedSpecificInstructionRecord?.snSpecInstructionsPk
+        let dataGrid = this.specificInstructionListGridComponent()!.getGridInstance();
+        const recordIndex = (this.specificInstructionGridData() || []).findIndex(row =>
+            row.snSpecInstructionsPk === this.domain.currentSelectedSpecificInstructionRecord()?.snSpecInstructionsPk
         );
 
         if (recordIndex >= 0) {
             dataGrid.selectRowsByIndexes([recordIndex]).then(() => {
                 setTimeout(() => {
-                    GridHelper.scrollToSelectedListRowAndPage(dataGrid, recordIndex, this.specificInstructionGridData[recordIndex]);
+                    GridHelper.scrollToSelectedListRowAndPage(dataGrid, recordIndex, this.specificInstructionGridData()[recordIndex]);
                 }, 300);
             });
         }
@@ -504,4 +504,5 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
         return selectedRowsData;
     }
 }
+
 

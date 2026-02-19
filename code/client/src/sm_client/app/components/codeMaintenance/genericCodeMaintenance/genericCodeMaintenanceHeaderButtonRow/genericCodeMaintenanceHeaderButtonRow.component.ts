@@ -26,6 +26,7 @@ import * as lodash from 'lodash';
 })
 export class GenericCodeMaintenanceHeaderButtonRowComponent extends GenericCodeMaintenanceCommonController implements OnInit {
     @Input() domain: CodeMaintenanceDomainInterface<any, any>;
+    @Input() externalLockedByOther: boolean = false;
     statusFieldName = input<string>("rstatus");
     tabMoveTo = input<string>("formView");
     sampleType = input<string>("");

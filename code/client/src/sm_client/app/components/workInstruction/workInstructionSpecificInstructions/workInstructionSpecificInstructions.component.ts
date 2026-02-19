@@ -66,8 +66,8 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
     routeCodeFindForm = new LazyLoadedChildHelper<RouteCodeFindFormComponent>();
     routeCodeFindFormRef = viewChild<RouteCodeFindFormComponent>(RouteCodeFindFormComponent);
 
-    constructor(public workInstructionSpecificinstructionsService: workInstructionSpecificInstructionsService, public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, private elementRef: ElementRef, protected router: Router, private cdr: ChangeDetectorRef) {
-        super( 'workInstructionSpecificinstructions', domain, tipSharedService, router);
+    constructor(public workInstructionSpecificinstructionsService: workInstructionSpecificInstructionsService, public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, public notificationService: NotificationService, private elementRef: ElementRef, protected router: Router, private cdr: ChangeDetectorRef) {
+        super( 'workInstructionSpecificinstructions', domain, tipSharedService, workInstructionService, notificationService, router);
 
         // Effects for lazy-loaded components
         effect(() => { const comp = this.workOrderFindFormRef(); if (comp) this.workOrderFindForm.componentSetter(comp); });

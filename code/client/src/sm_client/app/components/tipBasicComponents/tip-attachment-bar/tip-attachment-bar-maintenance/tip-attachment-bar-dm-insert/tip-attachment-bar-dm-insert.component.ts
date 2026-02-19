@@ -45,11 +45,7 @@ export class TipAttachmentBarDmInsertComponent implements OnDestroy {
     constructor(angularDataService: AngularDataService, private attachmentService: TipAttachmentBarService, private bsModalService: BsModalService) {
         this.userData = angularDataService.getUser().getUserData()
 
-        // Connect viewChild signal to LazyLoadedChildHelper
-        effect(() => {
-            const element = this.dmDocumentFindFormElement();
-            this.dmDocumentFindForm.componentSetter(element);
-        });
+
     }
     ngOnDestroy(): void {
         if (this.restoreTabIndex) {

@@ -435,8 +435,8 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
 
         let isDisabled: boolean = this.domain.screenIsViewOnly() ||                                                                                                             
                                     this.domain.workInstructions().selectedWo.planApprovalStatus !== "NEW" ||                                                                                                           this.domain.wiLockState.lockedByOther === true;                                                                                                 
-          if(this.domain.changeCommentsAttachSettings) {
-              this.domain.changeCommentsAttachSettings.isViewOnly = isDisabled;
+          if(this.domain.changeCommentsAttachSettings()) {
+              this.domain.changeCommentsAttachSettings().isViewOnly = isDisabled;
           }
           return isDisabled;
     }
@@ -488,8 +488,8 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                 return wi;
             });
             this.performSINavigationLockSequence();
-            if (this.domain.workInstructions.queryType == 'workOrder' && this.domain.workInstructions.selectedWo?.workOrder) {
-                this.performNavigationLockSequence(this.domain.workInstructions.selectedWo.workOrder);
+            if (this.domain.workInstructions().queryType == 'workOrder' && this.domain.workInstructions().selectedWo?.workOrder) {
+                this.performNavigationLockSequence(this.domain.workInstructions().selectedWo.workOrder);
             }
             this.domain.dispatchEvent("UPDATE_WORK_ORDER_SELECTION");
             this.domain.dispatchEvent("WO_RECORD_CHANGED", true);
@@ -553,7 +553,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
       this.domain.wiLockState.recordLockStatusMessage = this.generateRecordLockInfoMessage(lockStatusData);
       this.setLockState(workOrder, lockedByOther);
 
-      const woForCache = this.domain.workInstructions.selectedWo?.workOrder;
+      const woForCache = this.domain.workInstructions().selectedWo?.workOrder;
 
       if (lockedByOther && woForCache && !this.domain.wiLockState.lockedWorkOrdersByOthers.includes(woForCache)) {
           this.domain.wiLockState.lockedWorkOrdersByOthers.push(woForCache);
@@ -621,7 +621,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
       isDisabled: boolean | (() => boolean),
       onPrepare?: () => void
   ): void {
-    const workOrder = this.domain.workInstructions.selectedWo?.workOrder;
+    const workOrder = this.domain.workInstructions().selectedWo?.workOrder;
     const disabled = typeof isDisabled === 'function' ? isDisabled() : isDisabled;
 
       if (dirtyFlagGetter() === true ||
@@ -711,7 +711,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
 
 
   unlockAndResetState(workOrder?: string, cleanup?: boolean): void {
-      let woToUnlock = workOrder || this.domain.workInstructions.selectedWo?.workOrder;
+      let woToUnlock = workOrder || this.domain.workInstructions().selectedWo?.workOrder;
 
       if (!woToUnlock || woToUnlock == '' || this.domain.wiLockState.lockedWorkOrder == '') {return;}
 
@@ -847,7 +847,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
    EG: if (!await this.verifyLockAndProceed()) return;
    **/
   async verifyLockAndProceed(): Promise<boolean> {
-      let workOrder = this.domain.workInstructions.selectedWo?.workOrder;
+      let workOrder = this.domain.workInstructions().selectedWo?.workOrder;
       if (!workOrder) {
           return false;
       }
@@ -876,7 +876,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
   }
 
   onNotificationArrived(data: any): void {
-      const currentWorkOrder = this.domain.workInstructions.selectedWo?.workOrder;
+      const currentWorkOrder = this.domain.workInstructions().selectedWo?.workOrder;
 
       if (!currentWorkOrder || !data.lockValue || data.lockValue !== currentWorkOrder) {return;}
 

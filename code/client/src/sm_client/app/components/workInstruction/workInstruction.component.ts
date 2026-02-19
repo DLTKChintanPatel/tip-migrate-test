@@ -12,8 +12,8 @@ import { NotificationService } from "../../common/notification/notification.serv
 import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
 import { RouteCodeFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.component"
 import { WorkOrderFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.component"
-import { MassUpdateRouteController } from './workInstructionModals/massUpdateRoute/massUpdateRoute.component';
-import { MassUpdateWorkOrderController } from './workInstructionModals/massUpdateWorkOrder/massUpdateWorkOrder.component';
+import { MassUpdateRouteController } from 'src/sm_client/app/components/workInstruction/workInstructionModals/massUpdateRoute/massUpdateRoute.component';
+import { MassUpdateWorkOrderController } from './workInstructionModals/massUpdateWorkOrder/massUpdateWorkOrder.component';//C:\TIPGit\TIP\code\client\src\sm_client\app\components\workInstruction\workInstructionModals\massUpdateWorkOrder\massUpdateWorkOrder.component.ts
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -23,15 +23,15 @@ import { WorkOrderQueryRequestDTO } from "src/sm_client/app/common/dataservice/d
 import { GPlanningApprovalTypeListRequestDTO } from "src/sm_client/app/common/dataservice/dto/gPlanningApprovalTypeListRequestDTO.model";
 import { WorkInstChangeEventResponseDTO } from "src/sm_client/app/common/dataservice/dto/WorkInstChangeEventResponseDTO.model";
 import { GItemMaster } from 'src/sm_client/app/common/dataservice/domain/gItemMaster.model';
-import { hideModal, showModal } from "../../utils/htmlComponentUtils";
+import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import lodash, { cloneDeep } from 'lodash';
 import { map } from 'rxjs/operators';
-import { firstValueFrom } from '../../utils/observableUtils';
+import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, removeFontOnPasteFromHtml, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipZoomMemoFormComponent, ZoomElementDataType } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
-import { getAdditionalDmWhereUsedData } from '../../utils/tipUtils';
+import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 import { CommonModule } from '@angular/common';
@@ -240,8 +240,8 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                !this.domain.wiLockState.lockedByOther;
     });
 
-    constructor(public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, protected router: Router, private cdr: ChangeDetectorRef, private ngZone: NgZone) {
-        super( 'workInstruction', domain, tipSharedService, router );
+    constructor(public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router, private cdr: ChangeDetectorRef, private ngZone: NgZone) {
+        super( 'workInstruction', domain, tipSharedService, workInstructionService, notificationService, router );
     }
 
 

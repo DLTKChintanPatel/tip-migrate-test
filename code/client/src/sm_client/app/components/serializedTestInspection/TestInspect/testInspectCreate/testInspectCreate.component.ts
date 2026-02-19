@@ -2143,7 +2143,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         if (this.isSerialized) {
             // Check if selectedSerials is properly populated
             if (!this.dataObject.selectedSerials || this.dataObject.selectedSerials.length === 0) {
-                this.showOkWarningMessageForTestInspCret(this.vari[0].NC_ENTER_SERIAL_NUMBERS);
+                this.showOkWarningMessageForTestInspCret(this.lang().NC_ENTER_SERIAL_NUMBERS);
                 return;
             }
 
@@ -2571,7 +2571,7 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
         // VALIDATION: Check if serial numbers are selected for serialized inspections
         if (this.isSerialized) {
             if (!this.dataObject.selectedSerials || this.dataObject.selectedSerials.length === 0) {
-                this.showOkWarningMessageForTestInspCret(this.vari[0].NC_ENTER_SERIAL_NUMBERS_BEFORE_CREATE);
+                this.showOkWarningMessageForTestInspCret(this.lang().NC_ENTER_SERIAL_NUMBERS_BEFORE_CREATE);
                 return;
             }
         }
@@ -2581,13 +2581,13 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
             if (!this.dataObject.selectedDefectCode ||
                 !this.dataObject.selectedDefectCode.defectCode ||
                 this.dataObject.selectedDefectCode.defectCode === '0') {
-                this.showOkWarningMessageForTestInspCret(this.vari[0].NC_SELECT_VALID_DEFECT_CODE);
+                this.showOkWarningMessageForTestInspCret(this.lang().NC_SELECT_VALID_DEFECT_CODE);
                 return;
             }
         } else {
             // For multiple defects, check if component array has valid defects
             if (!this.dataObject.component || this.dataObject.component.length === 0) {
-                this.showOkWarningMessageForTestInspCret(this.vari[0].NC_ADD_AT_LEAST_ONE_DEFECT);
+                this.showOkWarningMessageForTestInspCret(this.lang().NC_ADD_AT_LEAST_ONE_DEFECT);
                 return;
             }
 
@@ -2596,14 +2596,14 @@ export class TestInspectCreateComponent extends TestInspectCommonController impl
                 !row.defectCode || row.defectCode === '0' || row.defectCode === ''
             );
             if (hasInvalidDefect) {
-                this.showOkWarningMessageForTestInspCret(this.vari[0].NC_SELECT_VALID_DEFECT_CODES_FOR_ALL_ROWS);
+                this.showOkWarningMessageForTestInspCret(this.lang().NC_SELECT_VALID_DEFECT_CODES_FOR_ALL_ROWS);
                 return;
             }
         }
 
         // VALIDATION: Check defect quantity for non-serialized
         if (!this.isSerialized && (!this.dataObject.defectQty || this.dataObject.defectQty <= 0)) {
-            this.showOkWarningMessageForTestInspCret(this.vari[0].NC_ENTER_VALID_DEFECT_QUANTITY);
+            this.showOkWarningMessageForTestInspCret(this.lang().NC_ENTER_VALID_DEFECT_QUANTITY);
             return;
         }
 

@@ -68,7 +68,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
             this.lang.set(langObj[0]);
         }
 
-        this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.APQfrmApqProcess1075.accessType') == 'E';
+        this.domain.userHasEditAccess.set(lodash.get(this, 'userData.menuAccessMap.APQfrmApqProcess1075.accessType') == 'E');
     }
 
     onInit(): void {
@@ -101,10 +101,10 @@ export class AdvProductQualityCommonController extends BaseComponentController {
 
     setCurrentRecord(record: ApqListResultDTO, changeSelectedRow?: Function) {
         this.cleanUpForPreviousRecord();
-        this.domain.selectedApqListRow = record;
+        this.domain.selectedApqListRow.set(record);
         this.setOriginalCurrentApqRecord();
         // Uses findIndex with property comparison instead of indexOf because the record parameter may be a cloned object
-        this.domain.currentApqRecordIndex = this.domain.currentGridResults.findIndex(r => r.apqsn === record.apqsn);
+        this.domain.currentApqRecordIndex.set(this.domain.currentGridResults().findIndex(r => r.apqsn === record.apqsn));
         this.domain.setApqData({});
         if (changeSelectedRow) {
             changeSelectedRow(false);
@@ -210,7 +210,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     setOriginalCurrentApqRecord() {
-        let currentSelectedRow = lodash.cloneDeep(this.domain.selectedApqListRow);
+        let currentSelectedRow = lodash.cloneDeep(this.domain.selectedApqListRow());
         this.domain.setOriginalCurrentSelectedRow(currentSelectedRow);
     }
 
@@ -236,7 +236,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
 
     dataModified(lockRecord = true) {
         this.domain.setIsApqUpdating(true);
-        if (lockRecord && !this.domain.isApqCreating) {
+        if (lockRecord && !this.domain.isApqCreating()) {
             this.lockApqRecord(this.domain.getApqRecord().apqsn);
         }
     }
@@ -922,7 +922,7 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     lockApqRecord(apqsn): Promise<RecordLockStatusDTO> {
-        if (this.domain.lockedSnInCurrentSession != this.domain.getApqRecord().apqsn && !this.recordLockIsProcessing) {
+        if (this.domain.lockedSnInCurrentSession() != this.domain.getApqRecord().apqsn && !this.recordLockIsProcessing) {
             this.recordLockIsProcessing = true;
             return this.lockApq(apqsn).then((result)=>{
                 this.recordLockIsProcessing = false;
@@ -989,11 +989,11 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     getRecordLockedInCurrentSession() {
-        return this.domain.lockedSnInCurrentSession;
+        return this.domain.lockedSnInCurrentSession();
     }
 
     isCurrentRecordLockedByOther() {
-        return this.domain.currentRecordLockedByOther;
+        return this.domain.currentRecordLockedByOther();
     }
 
     isCurrentRecordLockedByCurrentSession() {
@@ -1001,11 +1001,11 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     getRecordLockStatusMessage() {
-        return this.domain.recordLockStatusMessage;
+        return this.domain.recordLockStatusMessage();
     }
 
     checkRecordLockStatus(lockSn: number, showInfoMessageIfLockedByOther: boolean) {
-        let previouslock = lodash.cloneDeep(this.domain.currentRecordLockedByOther);
+        let previouslock = lodash.cloneDeep(this.domain.currentRecordLockedByOther());
         this.resetRecordLockInformation();
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
@@ -1081,32 +1081,32 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     setRecordLockedByOther(recordLockStatus: RecordLockStatusDTO) {
-        this.domain.lockedSnInCurrentSession = 0;
-        this.domain.currentRecordLockedByOther = true;
+        this.domain.lockedSnInCurrentSession.set(0);
+        this.domain.currentRecordLockedByOther.set(true);
         if (!objectIsEmpty(recordLockStatus)) {
-            this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), recordLockStatus);
+            this.domain.recordLockStatusMessage.set(generateRecordLockInfoMessage(this.lang(), recordLockStatus));
         }
         this.makeScreenViewOnly();
     }
 
     resetRecordLockInformation() {
-        this.domain.lockedSnInCurrentSession = 0;
-        this.domain.currentRecordLockedByOther = false;
-        this.domain.recordLockStatusMessage = "";
+        this.domain.lockedSnInCurrentSession.set(0);
+        this.domain.currentRecordLockedByOther.set(false);
+        this.domain.recordLockStatusMessage.set("");
     }
 
     setRecordLockedInCurrentSession(sn: number, recordLockStatus: RecordLockStatusDTO) {
-        this.domain.lockedSnInCurrentSession = sn;
-        this.domain.currentRecordLockedByOther = false;
-        this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), recordLockStatus);
+        this.domain.lockedSnInCurrentSession.set(sn);
+        this.domain.currentRecordLockedByOther.set(false);
+        this.domain.recordLockStatusMessage.set(generateRecordLockInfoMessage(this.lang(), recordLockStatus));
     }
 
     isScreenReadOnly() {
-        return !this.doesUserHasEditMenuAccessOnScreen() || objectIsEmpty(this.domain.apqData) || this.domain.isApqRecordViewOnly();
+        return !this.doesUserHasEditMenuAccessOnScreen() || objectIsEmpty(this.domain.apqData()) || this.domain.isApqRecordViewOnly();
     }
 
     doesUserHasEditMenuAccessOnScreen() {
-        return true && this.domain.userHasEditAccess;
+        return true && this.domain.userHasEditAccess();
     }
 
     getSubscriptionTokenForCurrentApqRecord(apqsn?) {
@@ -1117,15 +1117,15 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     getCurrentRecordSn(): number {
-        return lodash.get(this, "domain.selectedApqListRow.apqsn", 0);
+        return this.domain.selectedApqListRow()?.apqsn || 0;
     }
 
     unsubscribeApqRecord() {
         if (this.notificationService) {
-            this.domain.subscribedRecords.forEach(record => {
+            this.domain.subscribedRecords().forEach(record => {
                 this.notificationService.unsubscribe(this.getSubscriptionTokenForCurrentApqRecord(record.topicSn), record.scope);
             });
-            this.domain.subscribedRecords = [];
+            this.domain.subscribedRecords.set([]);
         }
     }
 
@@ -1133,10 +1133,10 @@ export class AdvProductQualityCommonController extends BaseComponentController {
         if (this.notificationService) {
             this.unsubscribeApqRecord(); // to make sure only one subscription at a time
             this.notificationService.subscribe(this.getSubscriptionTokenForCurrentApqRecord(), this);
-            this.domain.subscribedRecords.push({
+            this.domain.subscribedRecords.update(arr => [...arr, {
                 topicSn: this.getCurrentRecordSn(),
                 scope: this
-            });
+            }]);
         }
     }
 
@@ -1164,11 +1164,11 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     isEditingRecord() {
-        return (this.domain.isApqCreating || this.domain.isApqUpdating);
+        return (this.domain.isApqCreating() || this.domain.isApqUpdating());
     }
 
     isGoingToIdentificationToCreate(goingToState) {
-        return goingToState.includes("/app/advproductquality/apqidentification") && this.domain.isApqCreating;
+        return goingToState.includes("/app/advproductquality/apqidentification") && this.domain.isApqCreating();
     }
 
     isViewOnlyUIConfig() {
@@ -1221,22 +1221,22 @@ export class AdvProductQualityCommonController extends BaseComponentController {
 
         gridListResult.push(listRow);
         originalGridList.push(listRow);
-        this.domain.currentApqRecordIndex = gridListResult.length - 1;
+        this.domain.currentApqRecordIndex.set(gridListResult.length - 1);
         this.domain.setSelectedListRow(listRow);
     }
 
     getCurrentGridRecords() {
-        if (!this.domain.currentGridResults) {
-            this.domain.currentGridResults = [];
+        if (!this.domain.currentGridResults()) {
+            this.domain.currentGridResults.set([]);
         }
-        return this.domain.currentGridResults;
+        return this.domain.currentGridResults();
     }
 
     getOriginalGridRecords() {
-        if (!this.domain.originalApqGridData) {
-            this.domain.originalApqGridData = [];
+        if (!this.domain.originalApqGridData()) {
+            this.domain.originalApqGridData.set([]);
         }
-        return this.domain.originalApqGridData;
+        return this.domain.originalApqGridData();
     }
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
@@ -1303,10 +1303,10 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     refreshSelectedRecord(): void {
 
         let self = this;
-        this.domain.isRecordRefreshing = true;
+        this.domain.isRecordRefreshing.set(true);
 
         let params: AdvProductQualityRequestDTO = {
-            "apqsn":        this.domain.apqData.apqRecord.apqsn,
+            "apqsn":        this.domain.apqData().apqRecord.apqsn,
             "businessUnit": self.userData.businessUnit,
         };
         this.advProductQualityService.getApqData(params)
@@ -1330,9 +1330,9 @@ export class AdvProductQualityCommonController extends BaseComponentController {
     }
 
     override hasUnsavedChanges(): boolean {
-        $log.info("APQ hasUnsavedChanges called - isApqCreating:", this.domain.isApqCreating, "isApqUpdating:", this.domain.isApqUpdating);
+        $log.info("APQ hasUnsavedChanges called - isApqCreating:", this.domain.isApqCreating(), "isApqUpdating:", this.domain.isApqUpdating());
         // Check if user is currently creating or updating a record
-        if (this.domain.isApqCreating || this.domain.isApqUpdating) {
+        if (this.domain.isApqCreating() || this.domain.isApqUpdating()) {
             $log.info("APQ has unsaved changes - creating/updating flag is true");
             return true;
         }
