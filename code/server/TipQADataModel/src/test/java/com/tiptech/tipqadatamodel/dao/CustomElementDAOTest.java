@@ -105,8 +105,8 @@ class CustomElementDAOTest extends BaseDAOTest {
                 
                 // Act
                 Map<Long, List<GUiElements>> result = customElementDAO.findCustomElementsPagination(
-                        session, "Test", "TEXT", businessUnits, "T", null, null, null, null, null,
-                        null, null, null, null, null, null, null, null, null, null, 
+                        session, "Test", null, "TEXT", businessUnits, "T", null, null, null, null, null,
+                        null, null, null, null, null, null, null, null, null, null,
                         "LEVEL1", true, null, null, null, null, loadOptions, null
                 );
 
@@ -133,8 +133,8 @@ class CustomElementDAOTest extends BaseDAOTest {
             executeWithConnectionStatsMock(ConnectionStats.SUPPORTED_DATABASES.MSSQL, () -> {
                 // Act
                 Map<Long, List<GUiElements>> result = customElementDAO.findCustomElementsPagination(
-                        session, "NonExistent", "TEXT", businessUnits, null, null, null, null, null, null,
-                        null, null, null, null, null, null, null, null, null, null, 
+                        session, "NonExistent", null, "TEXT", businessUnits, null, null, null, null, null, null,
+                        null, null, null, null, null, null, null, null, null, null,
                         "LEVEL1", true, null, null, null, null, loadOptions, null
                 );
 
@@ -166,11 +166,11 @@ class CustomElementDAOTest extends BaseDAOTest {
                     mockQueryResults.add(resultRow);
                 }
                 doReturn(mockQueryResults).when(nativeQuery).list();
-                
+
                 // Act
                 Map<Long, List<GUiElements>> result = customElementDAO.findCustomElementsPagination(
-                        session, "Test", "TEXT", businessUnits, null, null, null, null, null, null,
-                        null, null, null, null, null, null, null, null, null, null, 
+                        session, "Test", null, "TEXT", businessUnits, null, null, null, null, null, null,
+                        null, null, null, null, null, null, null, null, null, null,
                         "LEVEL1", true, null, null, null, null, loadOptions, null
                 );
 
@@ -178,7 +178,7 @@ class CustomElementDAOTest extends BaseDAOTest {
                 assertThat(result).isNotNull();
                 assertThat(result).hasSize(1);
                 assertThat(result.keySet().iterator().next()).isEqualTo(100L);
-                
+
                 verify(paginationUtilDAO, times(1)).getSortOptions("label:asc");
                 verify(paginationUtilDAO, times(1)).getSkipAndTakeRowQueryString(eq(loadOptions), any());
             });
@@ -207,11 +207,11 @@ class CustomElementDAOTest extends BaseDAOTest {
                     mockQueryResults.add(resultRow);
                 }
                 doReturn(mockQueryResults).when(nativeQuery).list();
-                
+
                 // Act
                 Map<Long, List<GUiElements>> result = customElementDAO.findCustomElementsPagination(
-                        session, "Test", "TEXT", businessUnits, null, null, null, null, null, null,
-                        null, null, null, null, null, null, null, null, null, null, 
+                        session, "Test", null, "TEXT", businessUnits, null, null, null, null, null, null,
+                        null, null, null, null, null, null, null, null, null, null,
                         "LEVEL1", true, null, null, null, null, loadOptions, null
                 );
 
@@ -240,11 +240,11 @@ class CustomElementDAOTest extends BaseDAOTest {
                     mockQueryResults.add(resultRow);
                 }
                 doReturn(mockQueryResults).when(nativeQuery).list();
-                
+
                 // Act
                 Map<Long, List<GUiElements>> result = customElementDAO.findCustomElementsPagination(
-                        session, "Test", "TEXT", businessUnits, null, null, null, null, null, null,
-                        null, null, null, null, null, null, null, null, null, null, 
+                        session, "Test", null, "TEXT", businessUnits, null, null, null, null, null, null,
+                        null, null, null, null, null, null, null, null, null, null,
                         "LEVEL1", true, null, null, null, null, loadOptions, true
                 );
 
@@ -252,7 +252,7 @@ class CustomElementDAOTest extends BaseDAOTest {
                 assertThat(result).isNotNull();
                 assertThat(result).hasSize(1);
                 assertThat(result.keySet().iterator().next()).isEqualTo(1000L);
-                
+
                 // When exporting, skip and take should not be applied
                 verify(paginationUtilDAO, never()).getSkipAndTakeRowQueryString(any(), any());
             });
@@ -274,11 +274,11 @@ class CustomElementDAOTest extends BaseDAOTest {
                     mockQueryResults.add(resultRow);
                 }
                 doReturn(mockQueryResults).when(nativeQuery).list();
-                
+
                 // Act
                 Map<Long, List<GUiElements>> result = customElementDAO.findCustomElementsPagination(
-                        session, "Test", "TEXT", businessUnits, "T", "T", "T", "T", "T", "T",
-                        "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", 
+                        session, "Test", null, "TEXT", businessUnits, "T", "T", "T", "T", "T", "T",
+                        "T", "T", "T", "T", "T", "T", "T", "T", "T", "T",
                         "LEVEL1", true, "MACHINE001", null, null, null, loadOptions, null
                 );
 
@@ -286,7 +286,7 @@ class CustomElementDAOTest extends BaseDAOTest {
                 assertThat(result).isNotNull();
                 assertThat(result).hasSize(1);
                 assertThat(result.keySet().iterator().next()).isEqualTo(25L);
-                
+
                 verify(session, atLeastOnce()).createNativeQuery(anyString());
             });
         }
@@ -307,11 +307,11 @@ class CustomElementDAOTest extends BaseDAOTest {
                     mockQueryResults.add(resultRow);
                 }
                 doReturn(mockQueryResults).when(nativeQuery).list();
-                
+
                 // Act
                 Map<Long, List<GUiElements>> result = customElementDAO.findCustomElementsPagination(
-                        session, "Test", "TEXT", businessUnits, null, null, null, null, null, null,
-                        null, null, null, null, null, null, null, null, null, null, 
+                        session, "Test", null, "TEXT", businessUnits, null, null, null, null, null, null,
+                        null, null, null, null, null, null, null, null, null, null,
                         "LEVEL1", true, null, "EVENT001", "BU001", null, loadOptions, null
                 );
 
@@ -319,7 +319,7 @@ class CustomElementDAOTest extends BaseDAOTest {
                 assertThat(result).isNotNull();
                 assertThat(result).hasSize(1);
                 assertThat(result.keySet().iterator().next()).isEqualTo(15L);
-                
+
                 verify(session, atLeastOnce()).createNativeQuery(anyString());
             });
         }
@@ -337,8 +337,8 @@ class CustomElementDAOTest extends BaseDAOTest {
             executeWithConnectionStatsMock(ConnectionStats.SUPPORTED_DATABASES.MSSQL, () -> {
                 // Act
                 Map<Long, List<GUiElements>> result = customElementDAO.findCustomElementsPagination(
-                        session, null, null, businessUnits, null, null, null, null, null, null,
-                        null, null, null, null, null, null, null, null, null, null, 
+                        session, null, null, null, businessUnits, null, null, null, null, null, null,
+                        null, null, null, null, null, null, null, null, null, null,
                         null, false, null, null, null, null, loadOptions, null
                 );
 
@@ -363,8 +363,8 @@ class CustomElementDAOTest extends BaseDAOTest {
             executeWithConnectionStatsMock(ConnectionStats.SUPPORTED_DATABASES.MSSQL, () -> {
                 // Act
                 Map<Long, List<GUiElements>> result = customElementDAO.findCustomElementsPagination(
-                        session, "Test Label", "TEXT", businessUnits, "T", "T", "T", "T", "T", "T",
-                        "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", 
+                        session, "Test Label", null, "TEXT", businessUnits, "T", "T", "T", "T", "T", "T",
+                        "T", "T", "T", "T", "T", "T", "T", "T", "T", "T",
                         "LEVEL1", true, "MACHINE001", "EVENT001", "BU001", "ACTIVE", loadOptions, null
                 );
 
@@ -392,8 +392,8 @@ class CustomElementDAOTest extends BaseDAOTest {
 
             // Act
             CteQueryResponseDTO result = customElementDAO.getBaseCustomElementQuery(
-                    cteName, lockString, "Test", "TEXT", businessUnits, "T", null, null, null, null, null,
-                    null, null, null, null, null, null, null, null, null, null, 
+                    cteName, lockString, "Test", null, "TEXT", businessUnits, "T", null, null, null, null, null,
+                    null, null, null, null, null, null, null, null, null, null,
                     "LEVEL1", true, null, null, null, null, ""
             );
 
@@ -415,8 +415,8 @@ class CustomElementDAOTest extends BaseDAOTest {
 
             // Act
             CteQueryResponseDTO result = customElementDAO.getBaseCustomElementQuery(
-                    cteName, lockString, "Test", "TEXT", businessUnits, null, null, null, null, null, null,
-                    null, null, null, null, null, null, null, null, null, null, 
+                    cteName, lockString, "Test", null, "TEXT", businessUnits, null, null, null, null, null, null,
+                    null, null, null, null, null, null, null, null, null, null,
                     "LEVEL1", true, null, "EVENT001", "BU001", null, ""
             );
 
@@ -439,8 +439,8 @@ class CustomElementDAOTest extends BaseDAOTest {
 
             // Act
             CteQueryResponseDTO result = customElementDAO.getBaseCustomElementQuery(
-                    cteName, lockString, "Test", "TEXT", businessUnits, null, null, null, null, null, null,
-                    null, null, null, null, null, null, null, null, null, null, 
+                    cteName, lockString, "Test", null, "TEXT", businessUnits, null, null, null, null, null, null,
+                    null, null, null, null, null, null, null, null, null, null,
                     "LEVEL1", true, null, null, null, null, filterString
             );
 
@@ -461,8 +461,8 @@ class CustomElementDAOTest extends BaseDAOTest {
 
             // Act
             CteQueryResponseDTO result = customElementDAO.getBaseCustomElementQuery(
-                    cteName, lockString, "Test", "TEXT", businessUnits, null, null, null, null, null, null,
-                    null, null, null, null, null, null, null, null, null, null, 
+                    cteName, lockString, "Test", null, "TEXT", businessUnits, null, null, null, null, null, null,
+                    null, null, null, null, null, null, null, null, null, null,
                     "LEVEL1", true, null, null, null, null, ""
             );
 
@@ -483,8 +483,8 @@ class CustomElementDAOTest extends BaseDAOTest {
 
             // Act
             CteQueryResponseDTO result = customElementDAO.getBaseCustomElementQuery(
-                    cteName, lockString, "Test", "TEXT", businessUnits, "T", "T", "T", "T", "T", "T",
-                    "T", "T", "T", "T", "T", "T", "T", "T", "T", "T", 
+                    cteName, lockString, "Test", null, "TEXT", businessUnits, "T", "T", "T", "T", "T", "T",
+                    "T", "T", "T", "T", "T", "T", "T", "T", "T", "T",
                     "LEVEL1", true, null, null, null, null, ""
             );
 
@@ -507,8 +507,8 @@ class CustomElementDAOTest extends BaseDAOTest {
 
             // Act
             CteQueryResponseDTO result = customElementDAO.getBaseCustomElementQuery(
-                    cteName, lockString, "Test", "TEXT", businessUnits, null, null, null, null, null, null,
-                    null, null, null, null, null, null, null, null, null, null, 
+                    cteName, lockString, "Test", null, "TEXT", businessUnits, null, null, null, null, null, null,
+                    null, null, null, null, null, null, null, null, null, null,
                     "LEVEL1", true, "MACHINE001", null, null, null, ""
             );
 
@@ -529,8 +529,8 @@ class CustomElementDAOTest extends BaseDAOTest {
 
             // Act
             CteQueryResponseDTO result = customElementDAO.getBaseCustomElementQuery(
-                    cteName, lockString, null, null, businessUnits, null, null, null, null, null, null,
-                    null, null, null, null, null, null, null, null, null, null, 
+                    cteName, lockString, null, null, null, businessUnits, null, null, null, null, null, null,
+                    null, null, null, null, null, null, null, null, null, null,
                     null, false, null, null, null, null, ""
             );
 

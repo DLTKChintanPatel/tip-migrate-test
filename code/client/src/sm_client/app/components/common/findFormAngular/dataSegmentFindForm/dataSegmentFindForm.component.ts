@@ -87,6 +87,11 @@ export class DataSegmentFindFormComponent implements OnInit {
                 "caption":   this.lang.SEGMENT_NAME
             },
             {
+                "alignment": 'center',
+                "dataField": 'defaultSegmentLabel',
+                "caption":   this.lang.DEFAULT_SEGMENT_LABEL
+            },
+            {
                 "alignment":    'center',
                 "dataField":    'elementType',
                 "caption":      this.lang.SEGMENT_TYPE,
@@ -258,6 +263,7 @@ export class DataSegmentFindFormComponent implements OnInit {
         this.gridInfo.gridData = [];
         let params: FindCustomElementsRequestDTO = {
             "label":                    this.findFormData.segmentName,
+            "defaultSegmentLabel":      this.findFormData.defaultSegmentLabel,
             "elementType":              elementType,
             "businessUnit":             this.userData.businessUnit,
             "appliesToOperation":       prepareCheckboxParams(this.findFormData, "appliesToOperation"),
@@ -429,6 +435,7 @@ export class DataSegmentFindFormComponent implements OnInit {
 type DataSegmentFindFormType = {
     segmentType?: string;
     segmentName?: string;
+    defaultSegmentLabel?: string;
     appliesToAM?: boolean;
     appliesToCA?: boolean;
     appliesToCH?: boolean;
