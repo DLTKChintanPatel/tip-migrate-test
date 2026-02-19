@@ -1212,6 +1212,53 @@ public class CorrectiveActionService extends BaseDAO {
             } else {
                 caTaskPlanDTO.setVerifiedBy(request.getLoginId());
                 caTaskPlanDTO.setDateVerified(dateToday);
+
+                // Update CalineCaCo REVISED_BY and REVISED_DATE
+                // For consolidated plans, complete corresponding tasks for all letters
+                boolean isConsolidated = "T".equals(caTypeHistObj.getConsolidateTaskPlan());
+                List<CalineCaCo> allLetters = calineCaCoDAO.getCalineCaCoForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
+
+                if (isConsolidated) {
+                    // For consolidated plans: Find and complete corresponding tasks by matching TASK_SEQUENCE and CORRECT_CODE
+                    List<CaTaskPlan> allTasksForCA = caTaskPlanDAO.getCaTaskPlans(caRecord.getBusinessUnit(), caRecord.getCasn(), new ArrayList<>());
+
+                    for (CaTaskPlan otherTask : allTasksForCA) {
+                        // Find tasks with same TASK_SEQUENCE and CORRECT_CODE but different letter
+                        if (!otherTask.getCaLetter().equals(caTaskPlanDTO.getCaLetter())
+                            && otherTask.getTaskSequence().equals(caTaskPlanDTO.getTaskSequence())
+                            && otherTask.getCorrectCode().equals(caTaskPlanDTO.getCorrectCode())) {
+
+                            // Complete this corresponding task
+                            otherTask.setVerifiedBy(request.getLoginId());
+                            otherTask.setDateVerified(dateToday);
+                            otherTask.setLastEscLoginid(null);
+                            otherTask.setNextEscDate(null);
+                            otherTask.setWhoModified(request.getLoginId());
+                            otherTask.setDateModified(dateToday);
+                            otherTask.setRevision(otherTask.getRevision() + 1);
+                            caTaskPlanDAO.saveTaskPlan(otherTask);
+                        }
+                    }
+
+                    // Update REVISED_BY and REVISED_DATE for ALL letters
+                    for (CalineCaCo letter : allLetters) {
+                        letter.setRevisedBy(request.getLoginId());
+                        letter.setRevisedDate(dateToday);
+                        letter.setRevision(letter.getRevision() + 1);
+                        correctiveActionDAO.updateCalineCaCo(letter);
+                    }
+                } else {
+                    // For non-consolidated plans, update only the specific letter
+                    for (CalineCaCo letter : allLetters) {
+                        if (letter.getCaLetter().equals(caTaskPlanDTO.getCaLetter())) {
+                            letter.setRevisedBy(request.getLoginId());
+                            letter.setRevisedDate(dateToday);
+                            letter.setRevision(letter.getRevision() + 1);
+                            correctiveActionDAO.updateCalineCaCo(letter);
+                            break;
+                        }
+                    }
+                }
             }
         }
         //Fill in action due date if null   - 07/12/19 - njp - 37261 - it should not auto populate the due date
@@ -2436,6 +2483,20 @@ public class CorrectiveActionService extends BaseDAO {
 
         List<CaTaskPlanDTO> taskPlans = new ArrayList<>();
         List<String > letterList = new ArrayList<>();
+        boolean isConsolidated = "T".equals(caTypeHist.getConsolidateTaskPlan());
+
+        // Get all letters for this CA when consolidated
+        List<String> lettersToProcess = new ArrayList<>();
+        if (isConsolidated) {
+            List<CalineCaCo> allLetters = calineCaCoDAO.getCalineCaCoForCa(correct.getBusinessUnit(), correct.getCasn());
+            for (CalineCaCo letter : allLetters) {
+                if ("T".equals(letter.getDetailTaskPlanReq())) {
+                    lettersToProcess.add(letter.getCaLetter());
+                }
+            }
+        } else {
+            lettersToProcess.add(calineCaCo.getCaLetter());
+        }
 
         if (caTypeTaskPlanTemplate != null && caTypeTaskPlanTemplate.size() == 1) {
 
@@ -2444,6 +2505,8 @@ public class CorrectiveActionService extends BaseDAO {
             }
 
             List<CaTaskPlan> caTaskPlanFromDb = caTaskPlanDAO.getCaTaskPlans(correct.getBusinessUnit(), correct.getCasn(), letterList);
+            // For consolidated task plans, check if ANY plans exist (prevents duplicate creation)
+            // For non-consolidated, check if plans exist for this specific letter
             if(!caTaskPlanFromDb.isEmpty()) {
                 return ;
             }
@@ -2457,56 +2520,60 @@ public class CorrectiveActionService extends BaseDAO {
                 lowerTaskPlanList = caTaskPlanDAO.getTaskPlanTemplateLower(caTaskPlanTemplateUpperList.get(0).getTemplateUlsn(), caTaskPlanTemplateUpperList.get(0).getBusinessUnit());
             }
 
-            for(CaTaskPlanTemplateLowerDTO caTaskPlanTemplateLower: lowerTaskPlanList) {
+            // For consolidated plans: create identical full task plans for ALL letters
+            // For non-consolidated: create task plans for the current letter only
+            for (String letterToCreate : lettersToProcess) {
+                for(CaTaskPlanTemplateLowerDTO caTaskPlanTemplateLower: lowerTaskPlanList) {
 
-                MemoRequestDTO memoRequestDTO = new MemoRequestDTO("CA", "A", caTaskPlanTemplateLower.getTaskPlanMtsn(), caTaskPlanTemplateLower.getBusinessUnit());
-                MemoResponseDTO memoResponseDTO = memoService.getMemoText(memoRequestDTO, memoRequestDTO.getBusinessUnit());
+                    MemoRequestDTO memoRequestDTO = new MemoRequestDTO("CA", "A", caTaskPlanTemplateLower.getTaskPlanMtsn(), caTaskPlanTemplateLower.getBusinessUnit());
+                    MemoResponseDTO memoResponseDTO = memoService.getMemoText(memoRequestDTO, memoRequestDTO.getBusinessUnit());
 
-                AttachmentRequestDTO copyFromAttachment = new AttachmentRequestDTO("G", "A", caTaskPlanTemplateLower.getAttachGrpTaskPlan(), caTaskPlanTemplateLower.getBusinessUnit());
-                AttachmentRequestDTO copyToAttachment = new AttachmentRequestDTO("CA", "A", 0L, caTaskPlanTemplateLower.getBusinessUnit());;
-                AttachmentCopyRequestDTO attachmentCopyRequestDTO = new AttachmentCopyRequestDTO(copyFromAttachment, copyToAttachment);
+                    AttachmentRequestDTO copyFromAttachment = new AttachmentRequestDTO("G", "A", caTaskPlanTemplateLower.getAttachGrpTaskPlan(), caTaskPlanTemplateLower.getBusinessUnit());
+                    AttachmentRequestDTO copyToAttachment = new AttachmentRequestDTO("CA", "A", 0L, caTaskPlanTemplateLower.getBusinessUnit());
+                    AttachmentCopyRequestDTO attachmentCopyRequestDTO = new AttachmentCopyRequestDTO(copyFromAttachment, copyToAttachment);
 
-                caTaskPlanTemplateLower.setAttachGrpTaskPlan(attachmentsService.copyAttachments(attachmentCopyRequestDTO));
+                    Long attachGrp = attachmentsService.copyAttachments(attachmentCopyRequestDTO);
 
-                CaTaskPlanDTO caTaskPlan = new CaTaskPlanDTO(
-                        0,                                                         // index
-                        0L,                                                             // caTaskPlanPk
-                        0L,                                                             // tpsn
-                        0L,                                                             // parentTpsn
-                        calineCaCo.getCasn(),                                          // casn
-                        calineCaCo.getCaLetter(),                                      // caLetter
-                        caTypeHist.getBusinessUnit(),                                  // businessUnit
-                        caTaskPlanTemplateLower.getCorrectCode(),                      // correctCode
-                        caTaskPlanTemplateLower.getCorrectLongDesc(),                  // correctLongDesc
-                        0L,                                                             // taskPlanMtsn
-                        caTaskPlanTemplateLower.getAttachGrpTaskPlan(),                // attachGrpTaskPlan
-                        memoResponseDTO.getText() != null && !memoResponseDTO.getText().isEmpty() ? "T" : "F", // isTaskPlanTextRevised
-                        "C",                                                            // correctOrPrevent
-                        null,                                                           // assignTo
-                        (short) 0,                                                      // daysRequired
-                        null,                                                           // dateActionDue
-                        null,                                                           // dateExtended
-                        null,                                                           // extendedBy
-                        null,                                                           // dateVerified
-                        null,                                                           // verifiedBy
-                        null,                                                           // nextEscDate
-                        null,                                                           // lastEscLoginid
-                        1,                                                              // revision
-                        loginId,                                                        // whoModified
-                        null,                                                           // dateModified
-                        1L,                                                             // taskId
-                        0L,                                                             // predecessorId
-                        null,                                                           // caLetterOrd
-                        0L,                                                             // followupMtsn
-                        0L,                                                             // attachGrpFollowup
-                        "F",                                                            // isFollowupTextRevised
-                        1L,                                                             // escsn
-                        caTaskPlanTemplateLower.getTaskSequence(),                      // taskSequence
-                        null,                                                           // followupText
-                        memoResponseDTO.getMemoHtml(),                                 // taskPlanText
-                        ""                                                              // reasonDateExtended
-                );
-                taskPlans.add(caTaskPlan);
+                    CaTaskPlanDTO taskPlan = new CaTaskPlanDTO(
+                            0,                                                         // index
+                            0L,                                                             // caTaskPlanPk
+                            0L,                                                             // tpsn
+                            0L,                                                             // parentTpsn
+                            calineCaCo.getCasn(),                                          // casn
+                            letterToCreate,                                                // caLetter - create for each letter
+                            caTypeHist.getBusinessUnit(),                                  // businessUnit
+                            caTaskPlanTemplateLower.getCorrectCode(),                      // correctCode
+                            caTaskPlanTemplateLower.getCorrectLongDesc(),                  // correctLongDesc
+                            0L,                                                             // taskPlanMtsn
+                            attachGrp,                                                     // attachGrpTaskPlan
+                            memoResponseDTO.getText() != null && !memoResponseDTO.getText().isEmpty() ? "T" : "F", // isTaskPlanTextRevised
+                            "C",                                                            // correctOrPrevent
+                            null,                                                           // assignTo
+                            (short) 0,                                                      // daysRequired
+                            null,                                                           // dateActionDue
+                            null,                                                           // dateExtended
+                            null,                                                           // extendedBy
+                            null,                                                           // dateVerified
+                            null,                                                           // verifiedBy
+                            null,                                                           // nextEscDate
+                            null,                                                           // lastEscLoginid
+                            1,                                                              // revision
+                            loginId,                                                        // whoModified
+                            null,                                                           // dateModified
+                            1L,                                                             // taskId
+                            0L,                                                             // predecessorId
+                            null,                                                           // caLetterOrd
+                            0L,                                                             // followupMtsn
+                            0L,                                                             // attachGrpFollowup
+                            "F",                                                            // isFollowupTextRevised
+                            1L,                                                             // escsn
+                            caTaskPlanTemplateLower.getTaskSequence(),                      // taskSequence
+                            null,                                                           // followupText
+                            memoResponseDTO.getMemoHtml(),                                 // taskPlanText
+                            ""                                                              // reasonDateExtended
+                    );
+                    taskPlans.add(taskPlan);
+                }
             }
 
             CaTaskPlanUpdateDTO caTaskPlanUpdateDTO = new CaTaskPlanUpdateDTO();
@@ -2518,7 +2585,6 @@ public class CorrectiveActionService extends BaseDAO {
             if(!taskPlans.isEmpty()) {
                 caTaskPlanUpdateDTO.setCaTaskPlans(taskPlans);
                 updateCaTaskPlan(caTaskPlanUpdateDTO);
-
             }
         }
     }
