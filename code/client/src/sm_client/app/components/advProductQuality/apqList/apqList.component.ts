@@ -118,7 +118,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         if (this.tipSharedService.navigationService.getCurrentParams().data) {
             this.passedQuery = this.tipSharedService.navigationService.getCurrentParams().data.params;
             // TODO: Fix hlog usage - $log.info("passedQuery: ", this.passedQuery);
-            this.domain.showTaskPlanningDetail = this.passedQuery.taskPlanQuery ? true : false;
+            this.domain.showTaskPlanningDetail.set(this.passedQuery.taskPlanQuery ? true : false);
 
         }
 
@@ -127,7 +127,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             this.passedQuery = null;
         } else if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 && this.isCurrentBusinessUnit()) {
             this.qfQuery = this.domain.qfQuery;
-            this.apqListGridData.set(this.domain.originalApqGridData);
+            this.apqListGridData.set(this.domain.originalApqGridData());
             this.apqMapSource = new DataSource( {
                 "store":    this.apqListGridData(),
                 "paginate": false,
@@ -136,7 +136,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             setTimeout(() => {
                 this.buildAdditionalGridColumns();
             }, 0);
-            this.domain.currentGridResults = lodash.cloneDeep(this.domain.originalApqGridData);
+            this.domain.currentGridResults.set(lodash.cloneDeep(this.domain.originalApqGridData()));
         } else {
             this.refreshData();
         }
@@ -175,13 +175,13 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
 
     private isCurrentBusinessUnit(): boolean {
         // Check if any existing data belongs to the current business unit
-        if (!this.domain.originalApqGridData || this.domain.originalApqGridData.length === 0) {
+        if (!this.domain.originalApqGridData() || this.domain.originalApqGridData().length === 0) {
             return true; // No data to validate
         }
 
         const currentBU = this.userData.businessUnit;
         // Check if all records in the grid are from the current business unit
-        return this.domain.originalApqGridData.every(record => record.businessUnit === currentBU);
+        return this.domain.originalApqGridData().every(record => record.businessUnit === currentBU);
     }
 
     ngAfterViewInit(): void {
@@ -212,10 +212,10 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             superOnContentReady( e );
             // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             let dataGrid = e.component;
-            if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0 && this.firstLoad) {
+            if (this.domain.currentGridResults() && this.domain.currentGridResults().length > 0 && this.firstLoad()) {
                 this.firstLoad.set(false);
                 dataGrid.option("paging.pageIndex", 0);
-                let lastSelectedRow = this.domain.selectedApqListRow;
+                let lastSelectedRow = this.domain.selectedApqListRow();
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && lastSelectedRow == null) {
                     e.component.selectRowsByIndexes([0]);
@@ -236,14 +236,14 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
                     if (this.apqMapSource) {
                         this.apqMapSource.filter(this.filter ? this.filter : null);
                         this.apqMapSource.sort(this.sortOptions ? this.sortOptions : null);
-                        this.domain.currentGridResults = this.apqMapSource.store() ? (this.apqMapSource.store() as any)._array.slice() : [];
+                        this.domain.currentGridResults.set(this.apqMapSource.store() ? (this.apqMapSource.store() as any)._array.slice() : []);
                         if (newFilter || newSortOptions) {
                             this.apqMapSource.load()
                                 .then((items) => {
                                     // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
-                                    this.domain.currentGridResults = items;
-                                    if (this.domain.selectedApqListRow) {
-                                        this.domain.currentApqRecordIndex = this.domain.currentGridResults.indexOf(this.domain.selectedApqListRow);
+                                    this.domain.currentGridResults.set(items);
+                                    if (this.domain.selectedApqListRow()) {
+                                        this.domain.currentApqRecordIndex.set(this.domain.currentGridResults().indexOf(this.domain.selectedApqListRow()));
                                         this.changeSelectedRow(false);
                                     }
                                 });
@@ -256,7 +256,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
-            this.domain.allSelectedApqListRows = e.selectedRowsData;
+            this.domain.allSelectedApqListRows.set(e.selectedRowsData);
         };
 
         gridConfig.onRowClick = ( e ) => {
@@ -308,22 +308,22 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             if ( data.message ) {
                 this.showWarningMessage(data.message);
             } else if ( data ) {
-                this.domain.currentApqRecordIndex = this.domain.currentGridResults.findIndex(item => item.apqsn == source.apqsn && item.businessUnit == source.businessUnit);
-                this.domain.selectedApqListRow = this.domain.currentGridResults[this.domain.currentApqRecordIndex];
+                this.domain.currentApqRecordIndex.set(this.domain.currentGridResults().findIndex(item => item.apqsn == source.apqsn && item.businessUnit == source.businessUnit));
+                this.domain.selectedApqListRow.set(this.domain.currentGridResults()[this.domain.currentApqRecordIndex()]);
                 this.setApqDataInScreen(data);
                 if(!this.domain.isRecordRefreshing) {
                     this.navigateToIdentification();
                 }
-                this.domain.isRecordRefreshing = false;
+                this.domain.isRecordRefreshing.set(false);
             }
         } );
     }
 
     loadApqList (params: ApqProcessQueryParams) {
-        this.domain.currentApqRecordIndex = 0;
+        this.domain.currentApqRecordIndex.set(0);
         this.domain.query = params;
         params.showTaskPlanningDetail = this.queryArg.addCol["showTaskPlanningDetail"].val;
-        this.domain.showTaskPlanningDetail = params.showTaskPlanningDetail;
+        this.domain.showTaskPlanningDetail.set(params.showTaskPlanningDetail);
         this.domain.query.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         this.tipSharedService.angularDataService.queryApqList( params )
             .subscribe( data => {
@@ -335,16 +335,16 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
                     this.apqListGridData.set(data.body.apqResultDTOList ? data.body.apqResultDTOList : []);
                     this.buildAdditionalGridColumns();
                     this.firstLoad.set(true);
-                    this.domain.originalApqGridData = this.apqListGridData();
+                    this.domain.originalApqGridData.set(this.apqListGridData());
                     this.apqMapSource = new DataSource( {
                         "store":    this.apqListGridData(),
                         "paginate": false,
                         "pageSize": this.pageSize
                     } );
-                    this.domain.currentGridResults = lodash.cloneDeep(this.apqListGridData());
-                    this.domain.currentApqRecordIndex = 0;
-                    this.domain.selectedApqListRow = this.apqListGridData()[0];
-                    this.domain.setHeaderInfo(this.domain.selectedApqListRow);
+                    this.domain.currentGridResults.set(lodash.cloneDeep(this.apqListGridData()));
+                    this.domain.currentApqRecordIndex.set(0);
+                    this.domain.selectedApqListRow.set(this.apqListGridData()[0]);
+                    this.domain.setHeaderInfo(this.domain.selectedApqListRow());
                     if (this.apqListGridData() && this.apqListGridData().length == 1 && params.previewQuery != true) {
                         this.getDataAndGo(this.domain.selectedApqListRow);
                     }
@@ -363,12 +363,12 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
     changeSelectedRow (preserve) {
         let dataGrid = this.apqListGrid().getGridInstance();
         if (dataGrid) {
-            if (this.domain.allSelectedApqListRows && this.domain.allSelectedApqListRows.length > 1) {
-                dataGrid.selectRows( this.domain.allSelectedApqListRows, preserve );
+            if (this.domain.allSelectedApqListRows() && this.domain.allSelectedApqListRows().length > 1) {
+                dataGrid.selectRows( this.domain.allSelectedApqListRows(), preserve );
             } else {
                 dataGrid.selectRows( [this.domain.selectedApqListRow], preserve );
             }
-            this.scrollToSelectedListRow(dataGrid, this.domain.currentApqRecordIndex);
+            this.scrollToSelectedListRow(dataGrid, this.domain.currentApqRecordIndex());
         }
     }
 

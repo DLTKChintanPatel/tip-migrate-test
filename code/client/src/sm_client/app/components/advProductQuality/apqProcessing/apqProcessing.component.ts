@@ -555,8 +555,8 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
 
         let apqRecordParams: ApqCreateOrUpdateRequestDTO = {
             "apqRecord":                 this.getReadOnlyApqRecordOnThisScreen() as ApqRecord,
-            "isCreating":                this.domain.isApqCreating,
-            "isUpdating":                this.domain.isApqUpdating,
+            "isCreating":                this.domain.isApqCreating(),
+            "isUpdating":                this.domain.isApqUpdating(),
             "isDeleting":                false,
             "userAcceptedAllWarnings":   userAcceptedAllWarnings,
             "businessUnit":              this.userData.businessUnit,
@@ -720,7 +720,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         };
         return firstValueFrom(this.apqProcessingService.getApqTaskPlanList(params))
             .then(data => {
-                this.domain.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
+                this.domain.apqTaskPlanGridData.set(data.apqTaskPlanList ? data.apqTaskPlanList : []);
             });
     }
 
@@ -739,11 +739,11 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
 
     isValidForRiskComplete() {
         let errorMessage = '';
-        if (this.isNotCompletedTaskPlanExist(this.domain.apqTaskPlanGridData) || this.isNotTaskPlansApproved(this.domain.apqTaskPlanGridData)) {
+        if (this.isNotCompletedTaskPlanExist(this.domain.apqTaskPlanGridData()) || this.isNotTaskPlansApproved(this.domain.apqTaskPlanGridData())) {
             errorMessage += this.getVariMessage('RISK_ASSESMENT_CANNOT_COMPLETED_AS_TASK_PLAN_NOT_COMPLETED_OR_APPROVED') + '\n';
             this.focusId = 'riskCompleted';
         }
-        if (!this.isTaskExist(this.domain.apqTaskPlanGridData)) {
+        if (!this.isTaskExist(this.domain.apqTaskPlanGridData())) {
             errorMessage += this.getVariMessage('RISK_ASSESSMENT_CANNOT_BE_COMPLETED_AS_NO_TASK_PLAN_EXISTS') + '\n';
             this.focusId = 'riskCompleted';
         }

@@ -18,13 +18,13 @@
             </span>
         </div>
         <div class="hidden-xs" style="display: inline-block;" title="{{lang().APQ_NUMBER}}">{{lang().APQ_NUMBER}} : &nbsp;</div>
-        <div class="blue-text" style="max-width: 8em; display: inline-block;" title="{{domain.headerInfo.apqnumber}}">{{domain.headerInfo.apqnumber}}</div>
+        <div class="blue-text" style="max-width: 8em; display: inline-block;" title="{{domain.headerInfo().apqnumber}}">{{domain.headerInfo().apqnumber}}</div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
         <div class="hidden-xs" style="display: inline-block;" title="{{lang().STATUS}}">{{lang().STATUS}} : &nbsp;</div>
-        <div class="blue-text" style="max-width: 4em; display: inline-block;" title="{{lang()[domain.headerInfo.apqStatus]}}">{{domain.headerInfo.apqStatus}}</div>
+        <div class="blue-text" style="max-width: 4em; display: inline-block;" title="{{lang()[domain.headerInfo().apqStatus]}}">{{domain.headerInfo().apqStatus}}</div>
         <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
         <div class="hidden-xs" style="display: inline-block;" title="{{lang().ASSIGNED_TO}}">{{lang().ASSIGNED_TO}} : &nbsp;</div>
-        <div class="blue-text" style="max-width: 8em; display: inline-block;" title="{{domain.headerInfo.apqWhoResp}}">{{domain.headerInfo.apqWhoResp}}</div>
+        <div class="blue-text" style="max-width: 8em; display: inline-block;" title="{{domain.headerInfo().apqWhoResp}}">{{domain.headerInfo().apqWhoResp}}</div>
         <div class="hidden-xs" style="display: inline-block;">
             <a class="open-assignTo" (click)="drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
         </div>
@@ -49,34 +49,34 @@
 
     <div>
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-            @if (domain.userHasEditAccess) {
+            @if (domain.userHasEditAccess()) {
                 <button id='advProductQualityButton13' class="btn btn-primary" type="button" name="button" (click)="reassignApqPrompt()" [disabled]="!canReassign()">{{lang().REASSIGN}}</button>
             }
-            @if (domain.userHasEditAccess) {
+            @if (domain.userHasEditAccess()) {
                 <button id='advProductQualityButton14' class="btn btn-primary" type="button" name="button" title="{{lang().REVERSE}}" [disabled]="!allowReverse()" (click)="reverseClicked()">{{lang().REVERSE}}</button>
             }
-            <button id='advProductQualityButton15' class="btn btn-primary" type="button" name="button" title="{{lang().SUBSCRIPTION}}" [disabled]="!subscriptionEnabled() || !domain.selectedApqListRow || domain.getApqRecord().apqStatus == 'VD'" (click)="openSubscriptionPrompt()">{{lang().SUBSCRIPTION}}</button>
-            @if (domain.userHasEditAccess) {
+            <button id='advProductQualityButton15' class="btn btn-primary" type="button" name="button" title="{{lang().SUBSCRIPTION}}" [disabled]="!subscriptionEnabled() || !domain.selectedApqListRow() || domain.getApqRecord()?.apqStatus == 'VD'" (click)="openSubscriptionPrompt()">{{lang().SUBSCRIPTION}}</button>
+            @if (domain.userHasEditAccess()) {
                 <button id='advProductQualityButton16' class="btn btn-primary" type="button" name="button" (click)="process()" [disabled]="!canProcessApqRecord()">{{lang().PROCESS}}</button>
             }
             <button id='advProductQualityButton17' class="btn btn-primary btn-md" type="button" name="button" title="{{lang().CHART}}"
-                [disabled]="!domain.headerInfo.hasTaskPlan" (click)="openPresentationModal()">{{lang().CHART}}
+                [disabled]="!domain.headerInfo().hasTaskPlan" (click)="openPresentationModal()">{{lang().CHART}}
             </button>
         </div>
     </div>
 
     <div style="clear:both;">
         <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
-            <p>{{lang().SEQUENCE_NUMBER}}: <span class="blue-text">{{domain.headerInfo.apqsn}}</span></p>
-            <p>{{lang().REVISION}}: <span class="blue-text">{{domain.headerInfo.revision}}</span></p>
-            <p>{{lang().REVISION_LETTER}}: <span class="blue-text">{{domain.headerInfo.apqRev}}</span></p>
-            <p>{{lang().STATUS}}: <span class="blue-text">{{domain.headerInfo.apqStatus}}</span></p>
-            <p>{{lang().REVISED_BY}}: <span class="blue-text">{{domain.headerInfo.whoModified}}</span><i class="glyphicon glyphicon-info-sign" (click)="drilldownRevisedBy()"></i></p>
-            <p>{{lang().DATE_REVISED}}: <span class="blue-text">{{domain.headerInfo.dateModified | date: 'MM/dd/yyyy hh:mm:ss a'}}</span></p>
-            <p>{{lang().ASSIGNED_TO}}: <span class="blue-text">{{domain.headerInfo.apqWhoResp}}</span><i class="glyphicon glyphicon-info-sign" (click)="drilldownAssignedTo()"></i></p>
-            <p>{{lang().SUPPLIER_NUMBER}}: <span class="blue-text">{{domain.headerInfo.apqSupplier}}</span></p>
-            <p>{{lang().SITE_CODE}}: <span class="blue-text">{{domain.headerInfo.siteCode}}</span></p>
-            <p>{{lang().BUSINESS_UNIT}}: <span class="blue-text">{{domain.headerInfo.businessUnit}}</span></p>
+            <p>{{lang().SEQUENCE_NUMBER}}: <span class="blue-text">{{domain.headerInfo().apqsn}}</span></p>
+            <p>{{lang().REVISION}}: <span class="blue-text">{{domain.headerInfo().revision}}</span></p>
+            <p>{{lang().REVISION_LETTER}}: <span class="blue-text">{{domain.headerInfo().apqRev}}</span></p>
+            <p>{{lang().STATUS}}: <span class="blue-text">{{domain.headerInfo().apqStatus}}</span></p>
+            <p>{{lang().REVISED_BY}}: <span class="blue-text">{{domain.headerInfo().whoModified}}</span><i class="glyphicon glyphicon-info-sign" (click)="drilldownRevisedBy()"></i></p>
+            <p>{{lang().DATE_REVISED}}: <span class="blue-text">{{domain.headerInfo().dateModified | date: 'MM/dd/yyyy hh:mm:ss a'}}</span></p>
+            <p>{{lang().ASSIGNED_TO}}: <span class="blue-text">{{domain.headerInfo().apqWhoResp}}</span><i class="glyphicon glyphicon-info-sign" (click)="drilldownAssignedTo()"></i></p>
+            <p>{{lang().SUPPLIER_NUMBER}}: <span class="blue-text">{{domain.headerInfo().apqSupplier}}</span></p>
+            <p>{{lang().SITE_CODE}}: <span class="blue-text">{{domain.headerInfo().siteCode}}</span></p>
+            <p>{{lang().BUSINESS_UNIT}}: <span class="blue-text">{{domain.headerInfo().businessUnit}}</span></p>
         </div>
     </div>
 
@@ -138,10 +138,10 @@
                                     #apqTypeGrid
                                     [gridContainer]="apqTypeListGridContainer"
                                     [stateGenericName]="apqTypeListConfigGenericName"
-                                    [gridConfig]="apqTypeListGridConfig"
+                                    [gridConfig]="apqTypeListGridConfig()"
                                     [gridHelper]="apqTypeListGridHelper"
                                     [lang]="lang()"
-                                    [results]="apqTypeListGridData"
+                                    [results]="apqTypeListGridData()"
                                 ></tip-grid>
                             </div>
                         </div>
@@ -164,20 +164,21 @@
                 <h5 class="modal-title text-center">{{lang().DOCUMENT_REVERSALS}}</h5>
             </div>
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
-                <div class="row">{{lang().DO_YOU_WANT_TO_REVERSE_THE_CURRENT.replace('%1%', lang().ADV_PRODUCT_QUALITY_RECORD).replace('%2%', documentReversalApqStatus)}}</div>
-                <div class="row" [hidden]="!documentReversalAskComments" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row">{{lang().DO_YOU_WANT_TO_REVERSE_THE_CURRENT.replace('%1%', lang().ADV_PRODUCT_QUALITY_RECORD).replace('%2%', documentReversalApqStatus())}}</div>
+                <div class="row" [hidden]="!documentReversalAskComments()" style="margin-left: 15px; margin-right: 15px;">
                     <hr>
                     <div class="row">{{lang().COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
                     <div class="row">
                         <dx-html-editor id='advProductQualityHTMLEditor1'
                             #documentReversalCommentsContainer
-                            [(value)]="documentReversalComment"
+                            [value]="documentReversalCommentModel()"
+                            (valueChange)="documentReversalCommentModel.set($event)"
                         ></dx-html-editor>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='advProductQualityButton20' type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments">{{lang().CLEAR}}</button>
+                <button id='advProductQualityButton20' type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments()">{{lang().CLEAR}}</button>
                 <button id='advProductQualityButton21' type="button" class="btn btn-primary" (click)="documentReversalClickOk()">{{lang().OK}}</button>
                 <button id='advProductQualityButton22' type="button" class="btn btn-primary" data-dismiss="modal">{{lang().CANCEL}}</button>
             </div>
@@ -186,19 +187,19 @@
 </div>
 
 <!-- Audit Trail modal -->
-<tip-audit-trail [vari]="vari"></tip-audit-trail>
+<tip-audit-trail [lang]="lang()"></tip-audit-trail>
 
 <!-- APQ Process Print -->
 <div class="modal" id="processReport" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
-        @if (processReport) {
+        @if (processReport()) {
             <div class="modal-content">
             <div class="modal-header">
                 <button id='advProductQualityButton23' type="button" class="close" data-dismiss="modal">&times;</button>
                 <h5 class="modal-title text-center">{{lang().APQ_PROCESS}}</h5>
                 <div class="modal-title text-right">
                     <button id='advProductQualityButton24' type="button" class="btn-sm" data-dismiss="modal">{{lang().CANCEL}}</button>
-                    <button id='advProductQualityButton25' type="button" class="btn-sm btn-primary" [disabled]="(!reportTypeList || reportTypeList.length == 0) && processReport.reportOption != 'listOfAllApq'"
+                    <button id='advProductQualityButton25' type="button" class="btn-sm btn-primary" [disabled]="(!reportTypeList() || reportTypeList().length == 0) && processReport().reportOption != 'listOfAllApq'"
                     (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
             </div>
@@ -209,27 +210,27 @@
                             <legend class="scheduler-border">{{lang().REPORT_OPTION}}</legend>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input id='advProductQuality1' type="radio" [(ngModel)]="processReport.reportOption" (change)="apqReportOptionChanged()"
-                                    value="selectedCurApq" [disabled]="!domain.selectedApqListRow || !domain.selectedApqListRow.apqsn"/>
+                                    <input id='advProductQuality1' type="radio" [ngModel]="processReport().reportOption" (ngModelChange)="setProcessReportOption($event)"
+                                    value="selectedCurApq" [disabled]="!domain.selectedApqListRow() || !domain.selectedApqListRow()?.apqsn"/>
                                     <label>{{lang().PRINT_CURRENTLY_SELECTED_APQ_RECORD}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input id='advProductQuality2' type="radio" [(ngModel)]="processReport.reportOption" (change)="apqReportOptionChanged()" value="listOfAllApq"/>
+                                    <input id='advProductQuality2' type="radio" [ngModel]="processReport().reportOption" (ngModelChange)="setProcessReportOption($event)" value="listOfAllApq"/>
                                     <label>{{lang().PRINT_LIST_OF_ALL_APQ_RECORDS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input id='advProductQuality3' type="radio" [(ngModel)]="processReport.reportOption" (change)="apqReportOptionChanged()" value="allApqInCq"/>
+                                    <input id='advProductQuality3' type="radio" [ngModel]="processReport().reportOption" (ngModelChange)="setProcessReportOption($event)" value="allApqInCq"/>
                                     <label>{{lang().PRINT_ALL_APQ_RECORDS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:5px">
                                 <div class="col-sm-12">
-                                    <input id='advProductQuality4' type="radio" [(ngModel)]="processReport.reportOption" (change)="apqReportOptionChanged()"
-                                    [disabled]="!domain.allSelectedApqListRows || domain.allSelectedApqListRows.length <= 0" value="selectedApq"/>
+                                    <input id='advProductQuality4' type="radio" [ngModel]="processReport().reportOption" (ngModelChange)="setProcessReportOption($event)"
+                                    [disabled]="!domain.allSelectedApqListRows() || domain.allSelectedApqListRows().length <= 0" value="selectedApq"/>
                                     <label>{{lang().PRINT_SELECTED_APQ_RECORDS}}</label>
                                 </div>
                             </div>
@@ -242,8 +243,8 @@
                                     <label>{{lang().REPORT_SETUP_TYPE}}</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <select id='advProductQualityDropdown1' [disabled]="reportTypeDisable" class="form-control" [(ngModel)]="processReport.reportType" (change)="apqProcessReportTypeChanged()">
-                                        @for (type of reportTypeList; track type) {
+                                    <select id='advProductQualityDropdown1' [disabled]="reportTypeDisable()" class="form-control" [ngModel]="processReport().reportType" (ngModelChange)="setProcessReportType($event)">
+                                        @for (type of reportTypeList(); track type) {
                                             <option [value]="type">{{type}}</option>
                                         }
                                     </select>
@@ -253,7 +254,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{lang().PRINT_RELATED_ATTACHMENTS}}</label>
-                                        <input id='advProductQuality5' type="checkbox" [(ngModel)]="processReport.printRelatedAttachments" [disabled]="printRelAttachDisable"/>
+                                        <input id='advProductQuality5' type="checkbox" [ngModel]="processReport().printRelatedAttachments" (ngModelChange)="setProcessReportField('printRelatedAttachments', $event)" [disabled]="printRelAttachDisable()"/>
                                     </div>
                                 </div>
                             </div>
@@ -261,7 +262,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{lang().INCLUDE_TASK_PLANNING}}</label>
-                                        <input id='advProductQuality6' type="checkbox" [(ngModel)]="processReport.includeTaskPlanning" [disabled]="taskPlanningDisable"/>
+                                        <input id='advProductQuality6' type="checkbox" [ngModel]="processReport().includeTaskPlanning" (ngModelChange)="setProcessReportField('includeTaskPlanning', $event)" [disabled]="taskPlanningDisable()"/>
                                     </div>
                                 </div>
                             </div>
@@ -269,7 +270,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{lang().INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
-                                        <input id='advProductQuality7' type="checkbox" [(ngModel)]="processReport.headerImage"/>
+                                        <input id='advProductQuality7' type="checkbox" [ngModel]="processReport().headerImage" (ngModelChange)="setProcessReportField('headerImage', $event)"/>
                                     </div>
                                 </div>
                             </div>
@@ -282,12 +283,12 @@
     </div>
 </div>
 
-<tip-download-file [vari]="vari"></tip-download-file>
+<tip-download-file [lang]="lang()"></tip-download-file>
 @if(infoDrillDown.componentLoaded) {
     <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
 }
 @if(apqSubscriptionComponent.componentLoaded) {
-    <tip-apq-subscription [vari]="vari" ></tip-apq-subscription>
+    <tip-apq-subscription [lang]="lang()"></tip-apq-subscription>
 }
 @if(reassignFindForm.componentLoaded) {
     <tip-reassignee-find-form [lang]="lang()"

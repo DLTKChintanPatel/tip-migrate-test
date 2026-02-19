@@ -3434,7 +3434,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 // Check if Operation is missing
                 if (!currentRowData.operation || currentRowData.operation.trim() === '') {
                     this.isShowingValidationMessage = true;
-                    this.showMessageBox(this.vari[0].OPERATION_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.showMessageBox(this.lang().OPERATION_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         setTimeout(() => {
                             this.focusCellByTaskPlan("operation", currentRowData);
                             setTimeout(() => {
@@ -3449,7 +3449,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 // Check if Step is missing
                 if (!currentRowData.step || currentRowData.step.trim() === '') {
                     this.isShowingValidationMessage = true;
-                    this.showMessageBox(this.vari[0].STEP_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.showMessageBox(this.lang().STEP_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         setTimeout(() => {
                             this.focusCellByTaskPlan("step", currentRowData);
                             setTimeout(() => {

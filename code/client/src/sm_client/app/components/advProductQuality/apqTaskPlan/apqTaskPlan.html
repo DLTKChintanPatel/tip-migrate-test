@@ -62,7 +62,7 @@
                         ></dx-html-editor>
                         <tip-attachment-bar
                             #taskDescriptionAttachmentComponent
-                            [vari]="vari"
+                            [lang]="lang()"
                             [(settings)]="taskDescriptionAttachSettings"
                             (saveAttachmentGrp)="saveTaskDescriptionAttachments($event)"
                         ></tip-attachment-bar>
@@ -83,7 +83,7 @@
                         ></dx-html-editor>
                         <tip-attachment-bar
                             #taskResultAttachmentComponent
-                            [vari]="vari"
+                            [lang]="lang()"
                             [(settings)]="taskResultsAttachSettings"
                             (saveAttachmentGrp)="saveTaskResultsAttachments($event)"
                         ></tip-attachment-bar>
@@ -228,7 +228,7 @@
                                     [disabled]="true"
                                 ></dx-html-editor>
                                 <tip-attachment-bar
-                                    [vari]="vari"
+                                    [lang]="lang()"
                                     [(settings)]="apqTaskCodeAttachSettings"
                                 ></tip-attachment-bar>
                             </div>
@@ -279,7 +279,7 @@
                                     style="overflow:auto;height:100px" id="apqTaskTemplateText" readonly
                                     [innerHtml]="apqTaskTemplateText" rows="4" cols="55"></div>v
                                 <tip-attachment-bar
-                                    [vari]="vari"
+                                    [lang]="lang()"
                                     [(settings)]="apqTaskTemplateAttachSettings"
                                 ></tip-attachment-bar>
                             </div>
@@ -330,7 +330,7 @@
                 <div class="row">
                     <div class="col-md-6">
                         <select id='apqTaskPlanDropdown1' class="form-control" [(ngModel)]="riskAssessmentLevel" (ngModelChange)="setRiskModalModified()" [disabled]="calculateRiskNumber() === 0">
-                            @for (x of domain.riskAssessmentLevelList; track x) {
+                            @for (x of domain.riskAssessmentLevelList(); track x) {
                                 <option [value]="x">{{x}}</option>
                             }
                         </select>

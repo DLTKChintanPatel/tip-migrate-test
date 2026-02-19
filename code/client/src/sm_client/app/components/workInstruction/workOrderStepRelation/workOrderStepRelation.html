@@ -47,7 +47,7 @@
                                     || (domain.workInstructions().selectedOperationStep && (domain.workInstructions().selectedOperationStep.operationStatus == 'C'))
                                     || hasChangeEventParent()
                                     || isStepOnHold(domain.workInstructions().selectedOperationStep, true)
-                                    || !canEditOpStep(this, domain.workInstructions().selectedOperationStep)"
+                                    || !canEditCurrentOpStep(domain.workInstructions().selectedOperationStep)"
                                     (click)="deleteStepRelation()">
                                     <i class="glyphicon glyphicon-minus noMargin"></i>
                                 </button>
@@ -89,7 +89,7 @@
                             [disabled]="domain.wiLockState.lockedByOther || domain.active == false || domain.screenIsViewOnly() == true
                             || (domain.workInstructions().selectedOperationStep && (domain.workInstructions().selectedOperationStep.operationStatus == 'C'
                             || (domain.workInstructions().header.approvalStatus !== 'NEW' && domain.workInstructions().header.planNumber !== 0)))
-                            || !canEditOpStep(this, domain.workInstructions().selectedOperationStep)"
+                            || !canEditCurrentOpStep(domain.workInstructions().selectedOperationStep)"
                             id="instructionsMemo" class="form-control textarea-smaller" rows="7"
                             [ngModel]="operationNotes()" (ngModelChange)="operationNotes.set($event)" [ngModelOptions]="{updateOn: 'change'}"></textarea>
                         </div>
@@ -302,7 +302,9 @@
                     <div class="col-sm-5">
                         <label>{{lang().UNASSIGNED}}</label>
                         <select style="width:100%" id="unassignedSerial" size="15" multiple >
-                            <option *ngFor="let options of domain.serialNumbers" value="{{options}}">{{options}}</option>
+                            @for (options of domain.serialNumbers; track options) {
+                            <option value="{{options}}">{{options}}</option>
+                            }
                         </select>
                     </div>
                     <div class="col-sm-2 text-center" style="margin-top: 100px">
@@ -322,7 +324,9 @@
                     <div class="col-sm-5">
                         <label >{{lang().ASSIGNED}}</label>
                         <select style="width:100%" id="assignedSerial" size="15" multiple>
-                            <option *ngFor="let options of domain.assignedSerialNumbers" value="{{options}}">{{options}}</option>
+                            @for (options of domain.assignedSerialNumbers; track options) {
+                            <option value="{{options}}">{{options}}</option>
+                            }
                         </select>
 
                     </div>
@@ -365,7 +369,9 @@
 <ng-template #findFormDataViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i class="fa fa-ellipsis-v pull-right cell-findform"  *ngIf="showFindFormEllipses(options)" (click)="openFindFormFromGridRow(options)"></i>
+        @if (showFindFormEllipses(options)) {
+        <i class="fa fa-ellipsis-v pull-right cell-findform" (click)="openFindFormFromGridRow(options)"></i>
+        }
     </div>
 </ng-template>
 
@@ -374,11 +380,12 @@
         <dx-text-box [value]="options.data[options.column.name]" (onValueChanged)="onValueChanged($event, options)"
             [inputAttr]="{'style': 'text-transform: uppercase'}">
         </dx-text-box>
+        @if (showFindFormEllipses(options)) {
         <i class="fa fa-ellipsis-v pull-right form-control-feedback"
         style="pointer-events: auto;cursor: pointer;margin-top: 5px;
         width: 20.57px; height: 25.74px; padding-right: 6px"
-        *ngIf="showFindFormEllipses(options)"
         (click)="openFindFormFromGridRow(options)">
         </i>
+        }
     </div>
 </ng-template>

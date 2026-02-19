@@ -252,9 +252,9 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         this.setApqTaskPlanGridEditPermission(!this.isScreenReadOnly() && this.apqRecord.apqStatus === "WP");
         this.isScreenViewOnly = !this.gridCanEdit;
         this.isTaskPlanRestrictToClose = false;
-        this.restrictedDiffLoginApprovalCompletion = lodash.get(this.domain.apqData, 'apqType.restrictTaskCompletion', "F") == "T";
+        this.restrictedDiffLoginApprovalCompletion = lodash.get(this.domain.apqData(), 'apqType.restrictTaskCompletion', "F") == "T";
 
-        if (this.domain.apqData.apqType.restrictTaskCompletion === 'T' && (this.userData.loginId !== this.apqRecord.apqWhoResp)) {
+        if (this.domain.apqData().apqType.restrictTaskCompletion === 'T' && (this.userData.loginId !== this.apqRecord.apqWhoResp)) {
             this.isTaskPlanRestrictToClose = true;
         }
 
@@ -283,8 +283,8 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         if (loadGridData) {
             this.loadApqTaskPlanGrid(true);
         } else {
-            this.apqTaskPlanGridData = this.domain.apqTaskPlanGridData;
-            this.apqTaskPlanGridData = lodash.sortBy(this.domain.apqTaskPlanGridData, 'taskSequence');
+            this.apqTaskPlanGridData = this.domain.apqTaskPlanGridData();
+            this.apqTaskPlanGridData = lodash.sortBy(this.domain.apqTaskPlanGridData(), 'taskSequence');
             this.prepareApqTaskPlanGridData(true);
         }
 
@@ -303,7 +303,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 			module: "APQ",
 			container: this.apqTaskCodeGridContainer,
 			gridCanEdit: this.gridCanEdit,
-			columns: this.apqTaskPlanService.getApqTaskPlanGridColumns(this, this.domain.apqData.apqType),
+			columns: this.apqTaskPlanService.getApqTaskPlanGridColumns(this, this.domain.apqData().apqType),
 			taskPlanGridDataName: "apqTaskPlanGridData",
 			taskPlanGridName: "apqTaskPlanGrid",
 			gridHelper: this.apqTaskPlanGridHelper,
@@ -427,7 +427,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
         gridConfig.onCellPrepared = (e) => {
             if (e.rowType == "data" && e.data) {
-                if (this.domain.apqData.apqType.editTaskPlanDateComplete == 'T') {
+                if (this.domain.apqData().apqType.editTaskPlanDateComplete == 'T') {
                     e.component.columnOption("dateCompleted", "allowEditing", true);
                     e.component.columnOption("completedBy", "allowEditing", true);
                 } else {
@@ -467,7 +467,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             }
             this.indexNeedsToBeSelectedAfterUpdate = -1;
             this.isTaskPlanGridCellUpdating = false;
-            if (!this.isScreenViewOnly && this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
+            if (!this.isScreenViewOnly && this.domain.lockedSnInCurrentSession() != this.apqRecord.apqsn) {
                 this.lockApqRecord(this.apqRecord.apqsn);
                 this.subscribeApqRecord();
             }
@@ -532,7 +532,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 if(dataFields.indexOf(e.dataField) != -1) {
                     e.editorOptions.onValueChanged = (args) => {
                         e.row.data[e.dataField] = args.value;
-                        if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
+                        if (this.domain.lockedSnInCurrentSession() != this.apqRecord.apqsn) {
                             this.lockApq(this.apqRecord.apqsn);
                             this.isModified = true;
                         }
@@ -590,7 +590,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     allowEditDateCompleteAndCompleteBy() {
-        return this.loginIdApprGrpValidity() && (lodash.get(this.currentSelectedTask, "taskComplete", "F") == "F" || this.domain.apqData.apqType.editTaskPlanDateComplete == 'T');
+        return this.loginIdApprGrpValidity() && (lodash.get(this.currentSelectedTask, "taskComplete", "F") == "F" || this.domain.apqData().apqType.editTaskPlanDateComplete == 'T');
     }
 
     loginIdApprGrpValidity() {
@@ -704,7 +704,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
         for (let index = 0; index < this.apqTaskPlanGridData.length; index++) {
 			const row = this.apqTaskPlanGridData[index];
 
-            if (this.domain.apqData.apqType.reqTaskActionDueDate == 'T' &&
+            if (this.domain.apqData().apqType.reqTaskActionDueDate == 'T' &&
                 !isNullOrEmpty(row.assignTo) &&
                 isNullOrEmpty(row.dateActionDue) &&
                 isNullOrEmpty(row.daysRequired)) {
@@ -845,7 +845,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             this.isModified = true;
             row.isTaskPlanTextRevised = 'T';
             row.taskPlanText = this.zoomDataSource.taskDescText;
-            if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
+            if (this.domain.lockedSnInCurrentSession() != this.apqRecord.apqsn) {
                 this.lockApqRecord(this.apqRecord.apqsn);
             }
         }
@@ -871,7 +871,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     updateTaskResultsText() {
-        if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
+        if (this.domain.lockedSnInCurrentSession() != this.apqRecord.apqsn) {
             this.lockApqRecord(this.apqRecord.apqsn);
         }
         let row = this.getSelectedRow();
@@ -1081,7 +1081,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     insertTaskByApqTaskCode() {
-        if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
+        if (this.domain.lockedSnInCurrentSession() != this.apqRecord.apqsn) {
             this.lockApq(this.apqRecord.apqsn);
         }
         let dataGrid = this.apqTaskCodeGrid().getGridInstance();
@@ -1271,7 +1271,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     insertTaskUsingTemplate() {
         hideModal('#ApqTaskPlanTemplateModal');
-        if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
+        if (this.domain.lockedSnInCurrentSession() != this.apqRecord.apqsn) {
             this.lockApq(this.apqRecord.apqsn);
         }
         let lastSequence = 0;
@@ -1309,7 +1309,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     }
 
     navBackToApqProcessing() {
-        this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentApqRecordIndex]).then(() => {
+        this.setCurrentRecord(this.domain.currentGridResults()[this.domain.currentApqRecordIndex()]).then(() => {
             this.navigate(['/app/advproductquality/apqprocessing']);
         });
     }
@@ -1325,7 +1325,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.apqTaskPlanGridData = data.apqTaskPlanList ? data.apqTaskPlanList : [];
-                    this.domain.apqTaskPlanGridData = this.apqTaskPlanGridData;
+                    this.domain.apqTaskPlanGridData.set(this.apqTaskPlanGridData);
                     this.prepareApqTaskPlanGridData(sortGridData);
                 }
             } );
@@ -1352,7 +1352,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
                 } else if (rows[0].loginId) {
                     this.apqTaskPlanGridData[index].assignTo = rows[0].loginId;
                 }
-                if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
+                if (this.domain.lockedSnInCurrentSession() != this.apqRecord.apqsn) {
                     this.lockApq(this.apqRecord.apqsn);
                 }
             }
@@ -1389,7 +1389,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             row.riskDesc = this.riskDesc;
             row.riskMitigations = this.riskMitigations;
             this.isModified = true;
-            if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
+            if (this.domain.lockedSnInCurrentSession() != this.apqRecord.apqsn) {
                 this.lockApqRecord(this.apqRecord.apqsn);
             }
         }
@@ -1492,7 +1492,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             this.apqTaskPlanGridData[index].isHeader = taskCodeData.header;
             this.apqTaskPlanGridData[index].approvalRequired = taskCodeData.taskApprovalRequired;
             this.isModified = true;
-            if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
+            if (this.domain.lockedSnInCurrentSession() != this.apqRecord.apqsn) {
                 this.lockApqRecord(this.apqRecord.apqsn);
             }
         }
@@ -1510,7 +1510,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
             return false;
         }
         options.setValue(e.value);
-        if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
+        if (this.domain.lockedSnInCurrentSession() != this.apqRecord.apqsn) {
             this.lockApqRecord(this.apqRecord.apqsn);
             this.isModified = true;
         }
@@ -1626,7 +1626,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
 
     approveDisapproveDisabled() {
         let btnDisabled = false;
-        if (this.isScreenViewOnly || "T" != this.domain.apqPwadmin.allowPerformTaskApproval) {
+        if (this.isScreenViewOnly || "T" != this.domain.apqPwadmin().allowPerformTaskApproval) {
             btnDisabled = true;
         } else {
             let dataGrid = this.apqTaskPlanGrid()?.getGridInstance();
@@ -1747,7 +1747,7 @@ export class ApqTaskPlanComponent extends AdvProductQualityCommonController impl
     onKeyPressInput(options: ColumnEditCellTemplateData<ApqTaskPlanDTO, ApqTaskPlanDTO>, event: ValueChangedEvent): void {
         options.setValue(event.value);
         this.isModified = true;
-        if (this.domain.lockedSnInCurrentSession != this.apqRecord.apqsn) {
+        if (this.domain.lockedSnInCurrentSession() != this.apqRecord.apqsn) {
             this.lockApqRecord(this.apqRecord.apqsn);
         }
     }

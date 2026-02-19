@@ -1813,8 +1813,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         }
 
         // Also check if stepQty is available in inspectDetails
-        if (!stepQty && this.domain.inspectDetails && this.domain.inspectDetails.stepQty) {
-            stepQty = this.domain.inspectDetails.stepQty;
+        if (!stepQty && this.domain.inspectDetails() && this.domain.inspectDetails().stepQty) {
+            stepQty = this.domain.inspectDetails().stepQty;
         }
 
         // Perform validation: quantity cannot be 0 or exceed work order quantity
@@ -1833,8 +1833,8 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         if (!isNullOrEmpty(workOrder) && stepQty && lotQty > stepQty) {
             // Bug 2559320: Use language variable for translator support
             // Check if language variable exists, otherwise use fallback
-            let warningMessage = this.vari[0].IP_INSP_QTY_EXCEEDS_WO_QTY
-                ? this.vari[0].IP_INSP_QTY_EXCEEDS_WO_QTY.replace("%1%", lotQty.toString()).replace("%2%", stepQty.toString())
+            let warningMessage = this.lang().IP_INSP_QTY_EXCEEDS_WO_QTY
+                ? this.lang().IP_INSP_QTY_EXCEEDS_WO_QTY.replace("%1%", lotQty.toString()).replace("%2%", stepQty.toString())
                 : `Inspection quantity (${lotQty}) exceeds the work order quantity (${stepQty}). Please adjust the inspection quantity before initiating.`;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return; // Prevent initiation if validation fails

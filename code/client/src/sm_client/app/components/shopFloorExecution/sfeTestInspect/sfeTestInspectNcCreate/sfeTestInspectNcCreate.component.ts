@@ -170,7 +170,7 @@ export class SfeTestInspectNcCreateComponent extends ShopFloorExecutionCommonCon
                 for (let i = 0; i < serials.length; i++) {
                     let tempParam = lodash.cloneDeep(param);
                     tempParam.serial = serials[i];
-                    this.defectList.push(tempParam);
+                    newDefectList.push(tempParam);
                 }
             } else {
                 newDefectList.push(param);

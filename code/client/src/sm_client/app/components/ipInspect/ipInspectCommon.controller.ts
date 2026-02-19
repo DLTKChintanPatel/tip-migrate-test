@@ -1008,8 +1008,8 @@ export class IpInspectCommonController extends BaseComponentController {
                     this.domain.setFlagChange( false );
 
                     // Set domain.stepQty from inspectDetails for validation purposes
-                    if (this.domain.inspectDetails.stepQty) {
-                        this.domain.stepQty = this.domain.inspectDetails.stepQty;
+                    if (this.domain.inspectDetails().stepQty) {
+                        this.domain.stepQty = this.domain.inspectDetails().stepQty;
                     }
                 }
                 return Promise.resolve([]);
@@ -1427,13 +1427,13 @@ export class IpInspectCommonController extends BaseComponentController {
         }
 
         // Validate inspection quantity does not exceed work order quantity
-        if (this.newRec && this.newRec.lotQty && this.newRec.workOrder) {
-            let inspectionQty = this.newRec.lotQty;
+        if (this.newRec() && this.newRec().lotQty && this.newRec().workOrder) {
+            let inspectionQty = this.newRec().lotQty;
             let workOrderQty = this.domain.stepQty;
 
             // Try to get work order quantity from multiple sources
-            if (!workOrderQty && this.domain.woInfo && this.domain.woInfo.orderQty) {
-                workOrderQty = this.domain.woInfo.orderQty;
+            if (!workOrderQty && this.domain.woInfo() && this.domain.woInfo().orderQty) {
+                workOrderQty = this.domain.woInfo().orderQty;
             }
 
             if (!workOrderQty && this.domain.externalDomain &&
@@ -1446,8 +1446,8 @@ export class IpInspectCommonController extends BaseComponentController {
             if (workOrderQty && inspectionQty > workOrderQty) {
                 // Bug 2559320: Use language variable for translator support
                 // Check if language variable exists, otherwise use fallback
-                let warningMessage = this.vari[0].IP_INSP_QTY_EXCEEDS_WO_QTY
-                    ? this.vari[0].IP_INSP_QTY_EXCEEDS_WO_QTY.replace("%1%", inspectionQty.toString()).replace("%2%", workOrderQty.toString())
+                let warningMessage = this.lang().IP_INSP_QTY_EXCEEDS_WO_QTY
+                    ? this.lang().IP_INSP_QTY_EXCEEDS_WO_QTY.replace("%1%", inspectionQty.toString()).replace("%2%", workOrderQty.toString())
                     : `Inspection quantity (${inspectionQty}) exceeds the work order quantity (${workOrderQty}). Please adjust the inspection quantity before proceeding.`;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
@@ -2577,7 +2577,7 @@ export class IpInspectCommonController extends BaseComponentController {
         if (rowData) {
             let workOrderData = Array.isArray(rowData) ? rowData[0] : rowData;
             if (workOrderData) {
-                this.newRec.workOrder = workOrderData.workOrder;
+                this.newRec().workOrder = workOrderData.workOrder;
                 this.setWorkOrderRelatedData(workOrderData);
                 $('#operationCode').focus();
             }
@@ -2776,10 +2776,10 @@ export class IpInspectCommonController extends BaseComponentController {
         this.newRec.update(rec => ({...rec, contract: woRec.contract}));
 
         // Store work order quantity for validation
-        if (!this.domain.woInfo) {
-            this.domain.woInfo = {};
+        if (!this.domain.woInfo()) {
+            this.domain.woInfo.set({});
         }
-        this.domain.woInfo.orderQty = woRec.orderQty;
+        this.domain.woInfo().orderQty = woRec.orderQty;
         this.domain.stepQty = woRec.orderQty;
 
         this.populateStepSubStep();

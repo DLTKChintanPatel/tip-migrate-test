@@ -223,9 +223,9 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     showAuditTrail() {
         this.auditTrailComponent.loadComponent()
             .then(element => {
-                element.showAuditTrail("APQ", this.domain.apqData.apqRecord.apqsn, this.domain.apqData.apqRecord.businessUnit)
+                element.showAuditTrail("APQ", this.domain.apqData().apqRecord.apqsn, this.domain.apqData().apqRecord.businessUnit)
             })
-        
+
     }
 
     drilldownAssignedTo() {
@@ -254,15 +254,15 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     }
 
     allowPrev() {
-        return (this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentApqRecordIndex > 0);
+        return (this.domain.currentGridResults() && !this.isEditingRecord() && this.domain.currentApqRecordIndex() > 0);
     }
 
     allowNext() {
-        return (this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentApqRecordIndex < (this.domain.currentGridResults.length - 1));
+        return (this.domain.currentGridResults() && !this.isEditingRecord() && this.domain.currentApqRecordIndex() < (this.domain.currentGridResults().length - 1));
     }
 
     canCreateApqRecord() {
-        return !this.isEditingRecord() && this.domain.userHasEditAccess && lodash.get(this, "domain.apqPwadmin.allowDocumentCreation", "F") == "T";
+        return !this.isEditingRecord() && this.domain.userHasEditAccess() && this.domain.apqPwadmin()?.allowDocumentCreation == "T";
     }
 
     canDeleteApqRecord() {
@@ -283,15 +283,16 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
     canProcessApqRecordOnProcessingTab() {
         const record = this.getApqRecordToRead();
+        const apqPwadmin = this.domain.apqPwadmin();
         return record && (
-            (record.apqStatus == "NEW" && lodash.get(this, "domain.apqPwadmin.allowProcNew", "F") == "T") ||
-            (record.apqStatus == "WP" && lodash.get(this, "domain.apqPwadmin.allowProcWp", "F") == "T")
+            (record.apqStatus == "NEW" && apqPwadmin?.allowProcNew == "T") ||
+            (record.apqStatus == "WP" && apqPwadmin?.allowProcWp == "T")
         );
     }
 
     canProcessApqRecordOnClosureTab() {
         const record = this.getApqRecordToRead();
-        return record && (record.apqStatus == "WCL" && lodash.get(this, "domain.apqPwadmin.allowProcWcl", "F") == "T" && !this.isClsAssignedToUser(record, this.domain.getApqType()));
+        return record && (record.apqStatus == "WCL" && this.domain.apqPwadmin()?.allowProcWcl == "T" && !this.isClsAssignedToUser(record, this.domain.getApqType()));
     }
 
     saveOrCancelEnabled() {
@@ -311,7 +312,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     }
 
     lastRecord() {
-        this.navigateApqRecord(this.domain.currentGridResults.length);
+        this.navigateApqRecord(this.domain.currentGridResults().length);
     }
 
     createApqRecord() {
@@ -386,7 +387,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         apqData.apqType = apqType;
         apqData.isApqViewOnly = false;
         this.setOriginalCurrentApqRecord();
-        this.domain.selectedApqListRow = {};
+        this.domain.selectedApqListRow.set({});
         this.setDomainFlagsForApqCreation();
         this.setApqDataInScreen(apqData);
         this.navigateToIdentification({}, "CREATE_APQ");
@@ -433,27 +434,28 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
     doDeleteRecord() {
         let params: ApqDeleteRequestDTO = {
-            "apqsn": this.domain.selectedApqListRow.apqsn,
-            "businessUnit": this.domain.selectedApqListRow.businessUnit ? this.domain.selectedApqListRow.businessUnit : this.userData.businessUnit,
+            "apqsn": this.domain.selectedApqListRow()?.apqsn,
+            "businessUnit": this.domain.selectedApqListRow()?.businessUnit ? this.domain.selectedApqListRow()?.businessUnit : this.userData.businessUnit,
         };
         this.tipSharedService.angularDataService.deleteApq(params).pipe(map(result => result.body)).subscribe(data => {
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 // deal with real result list here
-                let index = this.domain.originalApqGridData.indexOf(this.domain.selectedApqListRow);
+                const selectedRow = this.domain.selectedApqListRow();
+                let index = this.domain.originalApqGridData().indexOf(selectedRow);
                 if (index >= 0) {
-                    this.domain.originalApqGridData.splice(index, 1);
+                    this.domain.originalApqGridData.update(arr => { const newArr = [...arr]; newArr.splice(index, 1); return newArr; });
                 }
-                let visibleIndex = this.domain.currentGridResults.indexOf(this.domain.selectedApqListRow);
+                let visibleIndex = this.domain.currentGridResults().indexOf(selectedRow);
                 if (visibleIndex >= 0) {
-                    this.domain.currentGridResults.splice(visibleIndex, 1);
+                    this.domain.currentGridResults.update(arr => { const newArr = [...arr]; newArr.splice(visibleIndex, 1); return newArr; });
                 }
-                if (this.domain.currentGridResults.length) {
-                    this.domain.currentApqRecordIndex--;
-                    this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentApqRecordIndex]);
+                if (this.domain.currentGridResults().length) {
+                    this.domain.currentApqRecordIndex.update(v => v - 1);
+                    this.setCurrentRecord(this.domain.currentGridResults()[this.domain.currentApqRecordIndex()]);
                 } else {
-                    this.domain.currentApqRecordIndex = 0;
+                    this.domain.currentApqRecordIndex.set(0);
                     this.navigate(['/app/advproductquality/apqlist']);
                 }
             }
@@ -469,8 +471,8 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     cancelChanges() {
         TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             this.resetEditFlags();
-            if (!objectIsEmpty(this.domain.originalCurrentSelectedRow)) {
-                this.setCurrentRecord(this.domain.originalCurrentSelectedRow);
+            if (!objectIsEmpty(this.domain.originalCurrentSelectedRow())) {
+                this.setCurrentRecord(this.domain.originalCurrentSelectedRow());
             } else {
                 this.setApqDataInScreen(this.getEmptyApqData());
                 this.navigate(['/app/advproductquality/apqlist']);
@@ -547,11 +549,11 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         const currentReport = this.processReport();
 
         if (currentReport.reportOption == "selectedCurApq") {
-            selectedApqType.push(this.domain.apqData.apqType.type);
+            selectedApqType.push(this.domain.apqData().apqType?.type);
         } else if (currentReport.reportOption == "selectedApq") {
-            selectedApqType = this.domain.allSelectedApqListRows.map(item => item.apqType);
+            selectedApqType = this.domain.allSelectedApqListRows().map(item => item.apqType);
         } else {
-            selectedApqType = this.domain.originalApqGridData.map(item => item.apqType);
+            selectedApqType = this.domain.originalApqGridData().map(item => item.apqType);
         }
 
         let reportTypeRelList = this.apqTypeToApqProcessReportList
@@ -609,29 +611,29 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
         if (currentReport.reportOption == "selectedCurApq") {
             params.apqsnList = [];
-            if (this.domain.selectedApqListRow && this.domain.selectedApqListRow.apqsn) {
-                params.apqsnList.push(this.domain.selectedApqListRow.apqsn);
+            if (this.domain.selectedApqListRow() && this.domain.selectedApqListRow()?.apqsn) {
+                params.apqsnList.push(this.domain.selectedApqListRow()?.apqsn);
             }
         } else if (currentReport.reportOption == "selectedApq") {
-            let selectedRows = this.domain.allSelectedApqListRows;
+            let selectedRows = this.domain.allSelectedApqListRows();
             params.apqsnList = selectedRows.map(item => item.apqsn);
         } else if (!currentReport || !currentReport.reportOption) {
-            params.apqsn = this.domain.selectedApqListRow.apqsn;
+            params.apqsn = this.domain.selectedApqListRow()?.apqsn;
         } else {
-            params.apqsnList = this.domain.originalApqGridData.map(item => item.apqsn);
+            params.apqsnList = this.domain.originalApqGridData().map(item => item.apqsn);
         }
-        params.apqsn = this.domain.selectedApqListRow.apqsn;
+        params.apqsn = this.domain.selectedApqListRow()?.apqsn;
         return params;
     }
 
     navigateApqRecord(indexMove: number): void {
-        if (this.domain.currentGridResults) {
+        if (this.domain.currentGridResults()) {
             if (indexMove == 0) {
                 this.selectApqGridRow(0);
-            } else if (indexMove >= this.domain.currentGridResults.length - 1) {
-                this.selectApqGridRow(this.domain.currentGridResults.length - 1);
+            } else if (indexMove >= this.domain.currentGridResults().length - 1) {
+                this.selectApqGridRow(this.domain.currentGridResults().length - 1);
             } else {
-                this.selectApqGridRow(this.domain.currentApqRecordIndex + indexMove);
+                this.selectApqGridRow(this.domain.currentApqRecordIndex() + indexMove);
             }
         }
     }
@@ -643,13 +645,13 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                 // this.unlockApq( this.domain.getApqRecord().apqsn );
             }
 
-            this.domain.currentApqRecordIndex = index;
-            this.setCurrentRecord(this.domain.currentGridResults[this.domain.currentApqRecordIndex]);
+            this.domain.currentApqRecordIndex.set(index);
+            this.setCurrentRecord(this.domain.currentGridResults()[this.domain.currentApqRecordIndex()]);
         }
     }
 
     getApqAuxiliaryData() {
-        if (objectIsEmpty(this.domain.apqPwadmin)) {
+        if (objectIsEmpty(this.domain.apqPwadmin())) {
             let params: BaseRequestDTO = {
                 "businessUnit": this.userData.businessUnit
             };
@@ -658,14 +660,16 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                     if (data.message) {
                         this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.domain.categoryList = data.categoryList ? data.categoryList : [];
+                        this.domain.categoryList.set(data.categoryList ? data.categoryList : []);
                         if (data.riskAssessmentLevelList) {
-                            this.domain.riskAssessmentLevelList = data.riskAssessmentLevelList
-                                .map(item => item.riskAssessmentLevel)
-                                .sort();
+                            this.domain.riskAssessmentLevelList.set(
+                                data.riskAssessmentLevelList
+                                    .map(item => item.riskAssessmentLevel)
+                                    .sort()
+                            );
                         }
                         if (data.apqPwadmin) {
-                            this.domain.apqPwadmin = data.apqPwadmin;
+                            this.domain.apqPwadmin.set(data.apqPwadmin);
                         }
                     }
                 });
@@ -673,7 +677,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     }
 
     subscriptionEnabled() {
-        return this.domain.getApqRecord() && this.domain.getApqRecord().apqsn && this.domain.apqPwadmin && (this.domain.apqPwadmin.allowSubscribeOwnLogin === 'T' || this.domain.apqPwadmin.allowSubscribeAllLogin === 'T');
+        return this.domain.getApqRecord() && this.domain.getApqRecord().apqsn && this.domain.apqPwadmin() && (this.domain.apqPwadmin()?.allowSubscribeOwnLogin === 'T' || this.domain.apqPwadmin()?.allowSubscribeAllLogin === 'T');
     }
 
     openSubscriptionPrompt() {
@@ -681,7 +685,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
             .then(element => {
                 element.openApqSubscriptionPrompt(
                     this.domain.getApqRecord(),
-                    this.domain.apqPwadmin,
+                    this.domain.apqPwadmin(),
                     this.domain.supplierRestrictionObj.supplierRestricted
                 );
             });
@@ -692,13 +696,13 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     }
 
     setCurrentGridRecords(recordList: ApqListResultDTO[]) {
-        this.domain.currentGridResults = recordList;
+        this.domain.currentGridResults.set(recordList);
     }
 
     // #Record Lock
 
     process(approvalOrLoginId?: string){
-        if(this.domain.apqData.apqRecord && this.domain.apqData.apqRecord.apqsn){
+        if(this.domain.apqData().apqRecord && this.domain.apqData().apqRecord.apqsn){
             this.getApqTaskPlanGridAndValidate(approvalOrLoginId);
         }else{
             this.processToNextStatus(approvalOrLoginId);
@@ -772,27 +776,28 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         if (!row) {
             return false;
         }
-        if (this.domain.currentRecordLockedByOther) {
+        if (this.domain.currentRecordLockedByOther()) {
             return false;
         }
         if (row.apqStatus === 'NEW' || row.apqStatus === 'VD') {
             return false;
         }
-        if ((this.domain.apqPwadmin.alwRvrsRvsCls !== 'T' || (this.domain.getApqType() && this.domain.getApqType().alwRvrsFromCls !== 'T')) && row.apqStatus === 'CLS') {
+        const apqPwadmin = this.domain.apqPwadmin();
+        if ((apqPwadmin?.alwRvrsRvsCls !== 'T' || (this.domain.getApqType() && this.domain.getApqType().alwRvrsFromCls !== 'T')) && row.apqStatus === 'CLS') {
             return false;
         }
         let tabList = ['list', 'actionhistory', 'closure', 'approvals', 'processing'];
 
-        if (this.domain.apqPwadmin.alwRvrsRvsOther === 'T' && row.apqStatus === 'WCL' && !this.checkCurrentPage(tabList.splice(0, 3))) {
+        if (apqPwadmin?.alwRvrsRvsOther === 'T' && row.apqStatus === 'WCL' && !this.checkCurrentPage(tabList.splice(0, 3))) {
             return true;
         }
-        if (this.domain.apqPwadmin.alwRvrsRvsOther === 'T' && row.apqStatus === 'WA' && !this.checkCurrentPage(tabList.splice(0, 4))) {
+        if (apqPwadmin?.alwRvrsRvsOther === 'T' && row.apqStatus === 'WA' && !this.checkCurrentPage(tabList.splice(0, 4))) {
             return true;
         }
-        if (this.domain.apqPwadmin.alwRvrsRvsOther === 'T' && row.apqStatus === 'WP' && !this.checkCurrentPage(tabList)) {
+        if (apqPwadmin?.alwRvrsRvsOther === 'T' && row.apqStatus === 'WP' && !this.checkCurrentPage(tabList)) {
             return true;
         }
-        if (this.domain.apqPwadmin.alwRvrsRvsCls === 'T' && row.apqStatus === 'CLS' &&
+        if (apqPwadmin?.alwRvrsRvsCls === 'T' && row.apqStatus === 'CLS' &&
             !this.checkCurrentPage(tabList.splice(0, 2)) &&
             this.domain.getApqType() && this.domain.getApqType().alwRvrsFromCls === 'T') {
             return true;
@@ -879,8 +884,8 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
     reverseApqRecord() {
         let params: ApqReverseRequestDTO = {
-            apqsn: this.domain.selectedApqListRow.apqsn,
-            businessUnit: this.domain.selectedApqListRow.businessUnit || this.userData.businessUnit,
+            apqsn: this.domain.selectedApqListRow()?.apqsn,
+            businessUnit: this.domain.selectedApqListRow()?.businessUnit || this.userData.businessUnit,
             reverseToStatus: this.documentReversalApqStatus(),
             comments: this.documentReversalCommentModel(),
             conditions: this.getListQueryConditions()
@@ -897,8 +902,8 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
     canReassign() {
         return (
-            this.domain.apqPwadmin && this.domain.apqPwadmin.alwReassign == 'T' &&
-            this.domain.selectedApqListRow && this.domain.selectedApqListRow.apqsn > 0 &&
+            this.domain.apqPwadmin() && this.domain.apqPwadmin()?.alwReassign == 'T' &&
+            this.domain.selectedApqListRow() && this.domain.selectedApqListRow()?.apqsn > 0 &&
             !this.isEditingRecord() && this.isReassignAuthorOnly()
         );
     }
@@ -912,7 +917,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     
     reassignApqPrompt() {
         let apqRecord = this.domain.getApqRecord();
-        let apqType = lodash.cloneDeep(this.domain.apqData.apqType);
+        let apqType = lodash.cloneDeep(this.domain.apqData().apqType);
         if (!isNullOrEmpty(apqRecord?.apqsn)) {
             this.lockApqRecord(apqRecord.apqsn).then(() => {
                 if (this.getRecordLockedInCurrentSession() == apqRecord.apqsn) {
@@ -922,7 +927,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                     this.reassignFindFormSettings = {
                         fromModule: "APQ",
                         parentType: apqType,
-                        showCCLoginFld: this.domain.apqPwadmin.allowReassignEmailCc == 'T'
+                        showCCLoginFld: this.domain.apqPwadmin()?.allowReassignEmailCc == 'T'
                     }
 
                     this.reassignFindForm.loadComponent()
@@ -978,7 +983,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
                             this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.domain.setApqData(data.apqData);
                             this.domain.setSelectedListRow(data.apqData.apqRecord);
-                            this.domain.currentGridResults[this.domain.currentApqRecordIndex] = data.apqData.apqRecord;
+                            this.domain.currentGridResults.update(arr => { const newArr = [...arr]; newArr[this.domain.currentApqRecordIndex()] = data.apqData.apqRecord; return newArr; });
                             this.domain.setHeaderInfo(data.apqData.apqRecord);
                             this.domain.dispatchEvent("APQ_RECORD_CHANGED");
                         }
@@ -993,20 +998,20 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
     cancelReassignModal() {
         this.reassignFindForm.unloadComponent();
-        this.unlockApq(this.domain.apqData.apqRecord.apqsn);
+        this.unlockApq(this.domain.apqData().apqRecord.apqsn);
     }
 
     updateTaskPlanData() {
         // Don't update task plan data if no valid APQ record is selected or if it's from a different business unit
-        if (!this.domain.headerInfo.apqsn || 
-            !this.domain.getApqRecord() || 
+        if (!this.domain.headerInfo().apqsn ||
+            !this.domain.getApqRecord() ||
             this.domain.getApqRecord().businessUnit !== this.userData.businessUnit) {
             return;
         }
-        
+
         let params: ApqTaskPlanListRequestDTO = {
             "businessUnit": this.userData.businessUnit,
-            "apqsn": this.domain.headerInfo.apqsn
+            "apqsn": this.domain.headerInfo().apqsn
         };
         this.advProductQualityService.getApqTaskPlanList(params)
             .subscribe(data => {
@@ -1023,7 +1028,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
         this.apqStatusPresentationModal
             .loadComponent()
             .then(element => {
-                element.openApqStatusPresentationModal(this.domain.headerInfo.taskPlanData, this.domain.headerInfo);
+                element.openApqStatusPresentationModal(this.domain.headerInfo().taskPlanData, this.domain.headerInfo());
             })
     }
 
@@ -1050,15 +1055,15 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 
     getApqTaskPlanGridAndValidate(approvalOrLoginId?:string){
         // Don't get task plan data if no valid APQ record is selected or if it's from a different business unit
-        if (!this.domain.apqData.apqRecord || 
-            !this.domain.apqData.apqRecord.apqsn || 
-            this.domain.apqData.apqRecord.businessUnit !== this.userData.businessUnit) {
+        if (!this.domain.apqData().apqRecord ||
+            !this.domain.apqData().apqRecord.apqsn ||
+            this.domain.apqData().apqRecord.businessUnit !== this.userData.businessUnit) {
             return;
         }
-        
+
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "apqsn":        this.domain.apqData.apqRecord.apqsn
+            "apqsn":        this.domain.apqData().apqRecord.apqsn
         };
         this.angularDataService.getApqTaskPlanList( params ).pipe( map( result => result.body ))
             .subscribe( data => {
@@ -1080,7 +1085,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
 	    let assignToList: any[] = [];
         const taskPlanData = this.apqTaskPlanGridData();
         taskPlanData.forEach(row => {
-            if(this.domain.apqData.apqRecord?.apqStatus == 'WP' && this.domain.apqData.apqType?.validateAssignedToDueDateWp == 'T' && (isNullOrEmpty(row.assignTo) || isNullOrEmpty(row.dateActionDue)))
+            if(this.domain.apqData().apqRecord?.apqStatus == 'WP' && this.domain.apqData().apqType?.validateAssignedToDueDateWp == 'T' && (isNullOrEmpty(row.assignTo) || isNullOrEmpty(row.dateActionDue)))
             {
                 if(isNullOrEmpty(row.dateActionDue) && isNullOrEmpty(row.assignTo)){
                     dateAndAssgnToList.push(row.taskCode);
@@ -1141,5 +1146,19 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
             ...pr,
             [property]: checked
         }));
+    }
+
+    setProcessReportOption(value: string): void {
+        this.processReport.update(p => ({...p, reportOption: value}));
+        this.apqReportOptionChanged();
+    }
+
+    setProcessReportType(value: any): void {
+        this.processReport.update(p => ({...p, reportType: value}));
+        this.apqProcessReportTypeChanged();
+    }
+
+    setProcessReportField(field: keyof ProcessReportOption, value: any): void {
+        this.processReport.update(p => ({...p, [field]: value}));
     }
 }

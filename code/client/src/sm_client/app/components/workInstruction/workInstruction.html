@@ -94,7 +94,7 @@
                                     <button id='lockRecordBtn' class="btn btn-primary" *ngIf="domain.wiLockState.lockedByOther || hasWorkOrderLock()" [attr.title]="domain.wiLockState.recordLockStatusMessage">
                                         <i class="fa fa-lock fa-lg"></i>
                                     </button>
-                                    <button id='unlockRecordBtn' class="btn" [hidden]="domain.wiLockState.lockedByOther || hasWorkOrderLock()" title="{{vari[0].RECORD_IS_NOT_LOCKED || 'Record is not Locked'}}">
+                                    <button id='unlockRecordBtn' class="btn" [hidden]="domain.wiLockState.lockedByOther || hasWorkOrderLock()" title="{{lang().RECORD_IS_NOT_LOCKED || 'Record is not Locked'}}">
                                         <i class="fa fa-unlock fa-lg"></i>
                                     </button>
                                     <button id='workInstructionListButton1' class="btn" attr.title="{{lang().BEGINNING}}" [disabled]="!allowPrev() || hasWorkOrderLock()" (click)="firstRecord()">
@@ -116,7 +116,7 @@
                             <div class="col-sm-12">
                                 <div class="pull-right">
                                     <button id='workInstructionButton5' class="btn btn-primary" type="button" [disabled]="!massUpdateAllowed() || domain.wiLockState.lockedByOther" title="{{lang().MASS_UPDATE}}" (click)="massUpdate()">
-                                        {{vari[0].MASS_UPDATE}}
+                                        {{lang().MASS_UPDATE}}
                                     </button>
                                     @if (domain.workInstructions().queryType != 'routing' && domain.workInstructions().selectedWo) {
                                         <button id='workInstructionButton6' class="btn btn-primary" [disabled]="changeEventDisabled() || domain.wiLockState.lockedByOther" (click)="changeEvent()">

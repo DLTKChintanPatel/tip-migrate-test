@@ -38,14 +38,14 @@
                 <div class="col-sm-12" id="approvalsContainer">
                     <dx-html-editor id='apqApprovalsHTMLEditor1'
                         #instructionsMemo
-                        [value]="apqData.descriptionText"
+                        [value]="apqData()?.descriptionText"
                         [readOnly]="true"
                     ></dx-html-editor>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <tip-attachment-bar [settings]="commentsAttachSettings" [vari]="vari"></tip-attachment-bar>
+                    <tip-attachment-bar [settings]="commentsAttachSettings" [lang]="lang()"></tip-attachment-bar>
                 </div>
             </div>
         </div>
@@ -79,13 +79,13 @@
                     <div class="col-sm-12">
                         <dx-html-editor id='apqApprovalsHTMLEditor2'
                             #instructionsMemoForModal
-                            [(value)]="apqData.descriptionText"
+                            [value]="apqData()?.descriptionText" (valueChange)="updateApqDataDescriptionText($event)"
                         ></dx-html-editor>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <tip-attachment-bar #updateCommentAttachment [(settings)]="updateCommentsAttachSettings" [vari]="vari" (saveAttachmentGrp)="saveAttachmentGrpForComment($event)"></tip-attachment-bar>
+                        <tip-attachment-bar #updateCommentAttachment [(settings)]="updateCommentsAttachSettings" [lang]="lang()" (saveAttachmentGrp)="saveAttachmentGrpForComment($event)"></tip-attachment-bar>
                     </div>
                 </div>
             </div>

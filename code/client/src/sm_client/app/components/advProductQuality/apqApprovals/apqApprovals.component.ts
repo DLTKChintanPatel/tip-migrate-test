@@ -157,7 +157,7 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
     activate() {
         this.apqData.set(this.domain.getApqData());
         this.apqRecord.set(this.domain.getApqRecord());
-        this.apqPwadmin.set(this.domain.apqPwadmin);
+        this.apqPwadmin.set(this.domain.apqPwadmin());
         this.currentRevision.set(this.apqRecord() ? this.apqRecord().apqRev : "");
         this.apqData().descriptionText = "";
         this.addApprovalGrp.set(false);
@@ -424,9 +424,9 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
     }
 
     setApqRecordAndHeader(apqRecord) {
-        this.domain.apqData.apqRecord = apqRecord;
+        this.domain.apqData().apqRecord = apqRecord;
         this.updateSelectedListRow(apqRecord);
-        this.setApqDataInScreen(this.domain.apqData);
+        this.setApqDataInScreen(this.domain.apqData());
         this.apqRecord.set(apqRecord);
     }
 
@@ -674,7 +674,7 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
     }
 
     canAddApprovalGroup(): boolean {
-        return this.isStatusViewOnly() || this.domain.currentRecordLockedByOther;
+        return this.isStatusViewOnly() || this.domain.currentRecordLockedByOther();
     }
 
     canAddNewRequirements(): boolean {
@@ -683,5 +683,9 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
 
     canMarkRequirementAsNotApplicable(): boolean {
         return this.canAddApprovalGroup() || this.apqPwadmin().apprOverride == 'F';
+    }
+
+    updateApqDataDescriptionText(value: string): void {
+        this.apqData.update(d => d ? {...d, descriptionText: value} : {descriptionText: value} as ApqApprovalData);
     }
 }
