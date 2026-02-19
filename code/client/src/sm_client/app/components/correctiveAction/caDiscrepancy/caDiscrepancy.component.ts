@@ -580,25 +580,30 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		});
 	}
 
-	updateViews(): void {
+	updateViews(): Promise<void> {
 		// TODO: Fix hlog usage - $log.info('updateViews');
 		this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem);
-		this.loadCustomElementsData(this.caLineItem.caLetter);
-		this.forcedProcessCode();
-		this.formatDate();
-		this.populateCodes();
-		this.discrepancyAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
-		this.eraAttachSettings.attachmentGrp = this.caLineItem.eraAttachmentGrp;
-		this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
-		this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
-		// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView);
-		// this.updateUiElementDataSource();
-		this.assingViewDataSources(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView);
-		this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-		setTimeout(() => {
-			this.loadMemoTextForLetter(this.caLineItem);
-		}, 100);
-		this.userAcceptedAllWarnings = false;
+		// Bug 2532902 fix: Wait for custom element data to load before proceeding
+		// This prevents data from being saved before it's loaded from the database
+		const loadDataPromise = this.loadCustomElementsData(this.caLineItem.caLetter) || Promise.resolve();
+
+		return loadDataPromise.then(() => {
+			this.forcedProcessCode();
+			this.formatDate();
+			this.populateCodes();
+			this.discrepancyAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
+			this.eraAttachSettings.attachmentGrp = this.caLineItem.eraAttachmentGrp;
+			this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
+			this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
+			// this.setEmptyDataSourceIfNullAndDefaultValues(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView);
+			// this.updateUiElementDataSource();
+			this.assingViewDataSources(this.generalView, this.responseActionView, this.containmentActionView, this.riskAssessmentView, this.adminDrawerView, this.popupView);
+			this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+			setTimeout(() => {
+				this.loadMemoTextForLetter(this.caLineItem);
+			}, 100);
+			this.userAcceptedAllWarnings = false;
+		});
 	}
 
 	updateViewsSave(): void {
@@ -1555,7 +1560,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
             if ( this.caDiscrepancyData.calineD[i].riskCompleted === 'F' && caType.useRiskAssessment === 'T' ) {
                 this.addWarningMessageToList(this.vari[0].WARN_RISK_ASSESSMENT_COMPLETE_LETTER + ": " + this.caDiscrepancyData.calineD[i].caLetter);
             }
-            
+
 			// TWJ-8387 Shall no longer warn is ERA CHECKBOX IS CHECKED OR NOT
             // if ( this.caDiscrepancyData.calineD[i].eraImplemented === 'F' && caType.emergencyResponse === 'T' ) {
             //     this.addWarningMessageToList(this.vari[0].WARN_ERA_IMPLEMENTED_LETTER  + ": " + this.caDiscrepancyData.calineD[i].caLetter);
@@ -2172,16 +2177,15 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 					this.currentLetterScope.currentNumber--;
 					this.caLineItem = this.getCALine(this.getLetterFromNumber(this.currentLetterScope.currentNumber));
 					this.currentLetterScope.letterHighest = this.getHighestCALine().caLetter ? this.getHighestCALine().caLetter : '';
-  
-					// Force view update
-					this.updateViews();
-  
-					// Save with callback to ensure view is refreshed after save
-					this.saveData(false, true).then(() => {
-						// Force another view update after save completes
-						setTimeout(() => {
+
+					// Bug 2532902 fix: Wait for view update to complete before saving
+					// This ensures custom element data is loaded from DB before save
+					this.updateViews().then(() => {
+						// Now that data is loaded, save it
+						this.saveData(false, true).then(() => {
+							// Force another view update after save completes
 							this.updateViews();
-						}, 0);
+						});
 					});
 				}
 				// If result is false (user clicked No), do nothing
@@ -2755,7 +2759,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			});
 		}
 	}
-	
+
 	getAllAttachments() {
 		this.discrepancyAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
 		this.eraAttachSettings.attachmentGrp = 	 this.caLineItem.eraAttachmentGrp;
@@ -2856,7 +2860,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 						.then(response => {
 							if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 								this.contWithoutSave();
-							} 
+							}
 						});
 						return false;
 					} else if (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && this.continueWithoutSaving) {
