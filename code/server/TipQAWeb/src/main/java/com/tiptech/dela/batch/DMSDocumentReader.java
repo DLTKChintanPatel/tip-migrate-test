@@ -87,6 +87,11 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
     // Store (DMSN, BUSINESS_UNIT) pairs as String arrays: [dmsn, businessUnit]
     private List<String[]> retryDmsnBuPairs;
 
+    // Task 2588926: Reader-owned cursor — tracks the highest DMSN fetched so far.
+    // Independent of checkpointManager (which is updated by async writer threads).
+    // Prevents re-reading documents already dispatched to writer threads.
+    private volatile long lastReadDmsn = 0;
+
     public DMSDocumentReader() {
         setName("dmsDocumentReader");
     }
@@ -109,6 +114,7 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
         super.afterPropertiesSet();
 
         long resumeDmsn = checkpointManager.getLastProcessedDmsn();
+        this.lastReadDmsn = resumeDmsn;  // Task 2588926: init reader cursor from checkpoint for resume/restart
 
         // Load indexing configuration from G_SETUP
         loadIndexingConfiguration();
@@ -302,9 +308,9 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
      * - "newOnly": WHERE DM_STATUS = 'REL' AND DATE_RELEASED >= indexStartDate
      */
     private List<DmsDocument> readNormalDocuments() {
-        long lastProcessedDmsn = checkpointManager.getLastProcessedDmsn();
+        long lastProcessedDmsn = this.lastReadDmsn;  // Task 2588926: use reader cursor, not checkpoint
 
-        logger.info("READER (NORMAL): Fetching page {} (checkpoint at DMSN {})",
+        logger.info("READER (NORMAL): Fetching page {} (lastReadDmsn at DMSN {})",
             getPage(), lastProcessedDmsn);
 
         // Build SQL query with indexing option filters
@@ -353,7 +359,7 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
         String sql = sqlBuilder.toString();
 
         logger.info("DEBUG: Executing NORMAL mode SQL query");
-        logger.info("  - checkpoint (lastProcessedDmsn): {}", lastProcessedDmsn);
+        logger.info("  - lastReadDmsn (reader cursor): {}", lastProcessedDmsn);
         logger.info("  - pageSize: {}", getPageSize());
         logger.info("  - indexingOption: {}", indexingOption != null ? indexingOption : "all");
 
@@ -377,6 +383,11 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
                 logger.info("  [{}] DMSN:{}, BU:{}, File:{}",
                     i + 1, d.getDmsn(), d.getBusinessUnit(), d.getFilename());
             }
+            // Task 2588926: Advance reader cursor to max DMSN in this page.
+            // This prevents re-reading documents already dispatched to async writer threads.
+            long maxDmsn = documents.stream().mapToLong(DmsDocument::getDmsn).max().getAsLong();
+            this.lastReadDmsn = maxDmsn;
+            logger.info("READER: Advanced lastReadDmsn cursor to {}", this.lastReadDmsn);
             logger.info("═══════════════════════════════════════════════════════════════");
         }
         return documents;

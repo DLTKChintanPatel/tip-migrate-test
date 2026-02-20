@@ -110,7 +110,7 @@ public class CheckpointManager {
      */
     public void updateProgress(long dmsn, String businessUnit, String status, int chunksCreated) {
         synchronized (lock) {
-            checkpoint.lastProcessedDmsn = dmsn;
+            checkpoint.lastProcessedDmsn = Math.max(checkpoint.lastProcessedDmsn, dmsn);  // Task 2588926: always track highest DMSN, not last written (multi-thread safe)
             checkpoint.lastProcessedBusinessUnit = businessUnit;
             checkpoint.processedCount++;
             checkpoint.totalChunksCreated += chunksCreated;
