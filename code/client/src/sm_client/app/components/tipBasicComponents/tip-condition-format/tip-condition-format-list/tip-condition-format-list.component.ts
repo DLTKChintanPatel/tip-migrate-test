@@ -8,6 +8,7 @@ import { hideModal, showModal } from 'src/sm_client/app/utils/htmlComponentUtils
 import * as lodash from 'lodash';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
   selector: 'tip-condition-format-list',
@@ -15,7 +16,8 @@ import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-an
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        TipTrueFalseValueDirective
     ],})
 export class TipConditionFormatListComponent {
     @Input() isQueryViewOnly: boolean = false;
