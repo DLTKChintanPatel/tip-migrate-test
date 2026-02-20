@@ -7098,12 +7098,20 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.shopFloorExecutionService.getItemMaster(params).subscribe(result =>{
             this.tempInventoryGridData = inventoryItem;
             let itemMaster = result.itemMaster;
-            if (!this.isNull(itemMaster.roomLifeWarningMinutes) && !this.isNull(inventoryItem.remainingRoomMinutes) && itemMaster.roomLifeWarningMinutes  > (+inventoryItem.remainingRoomMinutes)) {
-                let warningMessage = this.getVariMessage("THE_REMAINING_MECHANICAL_LIFE_MINUTES_IS_LESS_THAN_THE_MECHANICAL_LIFE_WARNING_MINUTES");
-                warningMessage = warningMessage.replace("%1%", inventoryItem.remainingRoomMinutes);
+            if (!this.isNull(itemMaster.roomLifeWarningMinutes) && !this.isNull(inventoryItem.remainingRoomMinutes) && itemMaster.roomLifeWarningMinutes > (+inventoryItem.remainingRoomMinutes)) {
+                const remainingMs = (+inventoryItem.remainingRoomMinutes) * 60 * 1000;
+                const expirationDate = new Date(Date.now() + remainingMs);
+                const formattedDate = expirationDate.toLocaleString('en-US', {
+                    month: '2-digit', day: '2-digit', year: 'numeric',
+                    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+                });
+                let warningMessage = this.getVariMessage("MECHANICAL_LIFE_EXPIRATION_DATE_IS_LESS_THAN_MECHANICAL_LIFE_WARNING_MINUTES");
+                warningMessage = warningMessage.replace("%1%", formattedDate);
                 warningMessage = warningMessage.replace("%2%", itemMaster.roomLifeWarningMinutes?.toString());
-                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.continueTransaction();
+                this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    if (response === MESSAGE_DIALOG_BOX.YES) {
+                        this.continueTransaction();
+                    }
                 });
             } else {
                 this.continueTransaction();
