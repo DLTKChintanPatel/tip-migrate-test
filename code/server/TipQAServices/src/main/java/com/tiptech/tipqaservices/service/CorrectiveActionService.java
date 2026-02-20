@@ -2500,15 +2500,26 @@ public class CorrectiveActionService extends BaseDAO {
 
         if (caTypeTaskPlanTemplate != null && caTypeTaskPlanTemplate.size() == 1) {
 
-            if("F".equals(caTypeHist.getConsolidateTaskPlan())){
+            if("T".equals(caTypeHist.getConsolidateTaskPlan())){
+                letterList.addAll(lettersToProcess);
+            } else {
                 letterList.add(calineCaCo.getCaLetter());
             }
 
             List<CaTaskPlan> caTaskPlanFromDb = caTaskPlanDAO.getCaTaskPlans(correct.getBusinessUnit(), correct.getCasn(), letterList);
-            // For consolidated task plans, check if ANY plans exist (prevents duplicate creation)
+            // For consolidated task plans, only check if plans exist for the current letter (not all)
             // For non-consolidated, check if plans exist for this specific letter
-            if(!caTaskPlanFromDb.isEmpty()) {
+            if(!isConsolidated && !caTaskPlanFromDb.isEmpty()) {
                 return ;
+            }
+            // For consolidated, only skip if this specific letter already has plans
+            if(isConsolidated) {
+                List<String> currentLetterList = new ArrayList<>();
+                currentLetterList.add(calineCaCo.getCaLetter());
+                List<CaTaskPlan> currentLetterPlans = caTaskPlanDAO.getCaTaskPlans(correct.getBusinessUnit(), correct.getCasn(), currentLetterList);
+                if(!currentLetterPlans.isEmpty()) {
+                    return ;
+                }
             }
 
             List<CaTaskPlanTemplateUpperDTO> caTaskPlanTemplateUpperList = caTaskPlanDAO.getTaskPlanTemplateUpper(caTypeTaskPlanTemplate.get(0).getTemplateName(),
