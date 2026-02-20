@@ -5034,6 +5034,27 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.traceByLotGridData.push(element);
             }
         }
+
+        // Fix: Load existing lot traceability from ncSerialMasterList when grid is empty
+        // This occurs when editing saved NC with lot-only traceability due to cached data not including serialMaster
+        // or when traceBySerialGridData doesn't contain lot records (serialNumber = null)
+        if (!this.domain.isNcCreateInit && this.isTraceabilityUpdating &&
+            !listNullOrEmpty(this.ncSerialMasterList) &&
+            listNullOrEmpty(this.traceByLotGridData)) {
+            for (let i = 0; i < this.ncSerialMasterList.length; i++) {
+                let masterRecord = this.ncSerialMasterList[i];
+                let element = {
+                    "serialNumber": masterRecord.sn ? masterRecord.sn : null,
+                    "lotCode":      masterRecord.lotCode ? masterRecord.lotCode : null,
+                    "dateCode":     masterRecord.dateCode ? masterRecord.dateCode : null,
+                    "heatCode":     masterRecord.heatCode ? masterRecord.heatCode : null,
+                    "quantity":     masterRecord.quantity ? masterRecord.quantity : (this.isTraceBySerial ? 1 : null),
+                    "transactSn":   masterRecord.ncTransactSn ? masterRecord.ncTransactSn : 0
+                };
+                this.traceByLotGridData.push(element);
+            }
+        }
+
         this.traceByLotGridConfig = this.getTraceByLotGridConfig();
         let dataGrid = this.traceByLotGrid.getGridInstance();
         if (dataGrid != null) {
@@ -6993,6 +7014,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             showModal('#assocWoQty');
             document.getElementById('ncIdentification23').focus();
         } else {
+            // Fix: For serialized work orders, set qty to remove as the full added qty
+            // This ensures the work order is completely removed since serialized WOs can't be partially removed
+            this.ncQtyToAddOrRemove = selectedRows[0].addedWoQty || 0;
             this.assocWoQtyAccept();
         }
     }
