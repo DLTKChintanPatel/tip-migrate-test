@@ -9904,7 +9904,8 @@ public class ReceivingInspectionService {
     }
 
     private boolean isReceiverTracebilityMeetItemMasterTracebility(RiRecord riRecord) {
-        GItemMaster itemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
+        List<String> buList = businessUnitService.getBusinessUnitList(riRecord.getBusinessUnit());
+        GItemMaster itemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), buList);
         if(itemMaster == null) {
             return false;
         }
