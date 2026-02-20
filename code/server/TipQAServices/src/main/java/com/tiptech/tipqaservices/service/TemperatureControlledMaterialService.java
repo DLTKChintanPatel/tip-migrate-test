@@ -358,7 +358,11 @@ public class TemperatureControlledMaterialService {
             compareDate.set(Calendar.MILLISECOND, 0);
             compareDate.add(Calendar.DATE, record.getShelfLifeWarningDays() == null ? 0 : record.getShelfLifeWarningDays().intValue());
             DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+            boolean shelfLifeWipWarningFired = false;
+            boolean shelfLifeWarningFired = false;
             if (record.getShelfLifeWipExpirationDate() != null && record.getShelfLifeWipExpirationDate().compareTo(currentDate.getTime()) < 0) {
+                shelfLifeWipWarningFired = true;
+                shelfLifeWarningFired = true;
                 if(tcmInventoryStatusRecord != null && "T".equals(tcmInventoryStatusRecord.getPreventUseExpiredMaterial())) {
                     if(!valid) {
                         modifyPreviousWarnings(invalidInventoryList, false);
@@ -369,7 +373,8 @@ public class TemperatureControlledMaterialService {
                     continue;
                 } else {
                     if(!valid) {
-                        modifyPreviousWarnings(invalidInventoryList, true);
+                        // REQ-3.3.1 NOTE: Shelf-Life warnings suppress Mechanical Life warnings
+                        modifyPreviousWarnings(invalidInventoryList, false);
                     }
                     valid = false;
                     invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(true, record,
@@ -377,23 +382,29 @@ public class TemperatureControlledMaterialService {
                                 .replace("%1%", df.format(record.getShelfLifeWipExpirationDate()))));
                 }
             }
-            if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(currentDate.getTime()) < 0
-                && tcmInventoryStatusRecord != null && "T".equals(tcmInventoryStatusRecord.getPreventUseExpiredMaterial())) {
-                if (!valid) {
-                    modifyPreviousWarnings(invalidInventoryList, false);
+            // REQ-3.3.1: Suppress Shelf-Life near-expiration warning when Shelf-Life WIP warning is already shown
+            if (!shelfLifeWipWarningFired) {
+                if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(currentDate.getTime()) < 0
+                    && tcmInventoryStatusRecord != null && "T".equals(tcmInventoryStatusRecord.getPreventUseExpiredMaterial())) {
+                    shelfLifeWarningFired = true;
+                    if (!valid) {
+                        modifyPreviousWarnings(invalidInventoryList, false);
+                    }
+                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
+                            PropertyUtil.getString("SHELF_LIFE_EXPIRED_CANNOT_CHECK_OUT")
+                                    .replace("%1%", df.format(record.getShelfLifeExpirationDate()))));
+                    continue;
+                } else if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) < 0) {
+                    shelfLifeWarningFired = true;
+                    if (!valid) {
+                        // REQ-3.3.1 NOTE: Shelf-Life warnings suppress Mechanical Life warnings
+                        modifyPreviousWarnings(invalidInventoryList, false);
+                    }
+                    valid = false;
+                    invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(true, record,
+                            PropertyUtil.getString("SHELF_LIFE_EXPIRED_OR_NEAR_EXPIRATION")
+                                    .replace("%1%", df.format(record.getShelfLifeExpirationDate()))));
                 }
-                invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(false, record,
-                        PropertyUtil.getString("SHELF_LIFE_EXPIRED_CANNOT_CHECK_OUT")
-                                .replace("%1%", df.format(record.getShelfLifeExpirationDate()))));
-                continue;
-            } else if (record.getShelfLifeExpirationDate() != null && record.getShelfLifeExpirationDate().compareTo(compareDate.getTime()) < 0) {
-                if (!valid) {
-                    modifyPreviousWarnings(invalidInventoryList, true);
-                }
-                valid = false;
-                invalidInventoryList.add(new GetInventoryRecordForTransactionOutResponseDTO(true, record,
-                        PropertyUtil.getString("SHELF_LIFE_EXPIRED_OR_NEAR_EXPIRATION")
-                                .replace("%1%", df.format(record.getShelfLifeExpirationDate()))));
             }
             if (inventoryRecord.getLifeLimitExpDate() != null && dateUtils.getTruncateDBDate().after(inventoryRecord.getLifeLimitExpDate())) {
                 if(!valid) {
@@ -403,7 +414,8 @@ public class TemperatureControlledMaterialService {
                         "ITEM_EXCEEDED_LIFE_LIMIT_EXP_DATE"));
                 continue;
             }
-            if(!isNullorEmpty(inventoryRecord.getPartNumber())){
+            // REQ-3.3.1 NOTE: Shelf-Life warnings take precedence over Handling Life warnings
+            if(!shelfLifeWarningFired && !isNullorEmpty(inventoryRecord.getPartNumber())){
                 TCMInventoryPartDataDTO tcmInventoryPartDataDTO = new TCMInventoryPartDataDTO();
                 tcmInventoryPartDataDTO.setPartNumber(inventoryRecord.getPartNumber());
                 tcmInventoryPartDataDTO.setBusinessUnit(req.getBusinessUnit());
