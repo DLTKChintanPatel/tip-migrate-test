@@ -1793,8 +1793,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         params.splitToSingle = this.splitToSingle;
         params.splitList = selected;
         params.copyNcTaskPlan = this.domain.copyNcTaskPlan;
-        // Bug Fix: Use ncData.ncStatus (current NC) instead of selectedListRow.ncStatus
-        if (this.domain.ncData.ncStatus === 'WD') {
+        // Bug Fix: Use nclinesD existence (same as ncLetterSplit) instead of ncStatus === 'WD'
+        // ncStatus 'WD' is too narrow - NC may have disposition lines in other statuses
+        if (!listNullOrEmpty(this.domain.getNcData().nclinesD)) {
             params.splitFromDisposition = true;
         } else {
             params.splitFromDisposition = false;
