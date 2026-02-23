@@ -119,6 +119,20 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
         // Load indexing configuration from G_SETUP
         loadIndexingConfiguration();
 
+        // Set totalDocuments in checkpoint for accurate status API reporting
+        // Only in normal mode — retry mode has a fixed list, not a full scan
+        if (!"RETRY".equalsIgnoreCase(jobMode)) {
+            try {
+                String countSql = "SELECT COUNT(*) FROM DM_DOCUMENT WHERE DM_STATUS = 'REL' AND FILENAME IS NOT NULL";
+                Long total = jdbcTemplate.queryForObject(countSql, Long.class);
+                if (total != null) {
+                    checkpointManager.setTotalDocuments(total);
+                }
+            } catch (Exception e) {
+                logger.warn("Could not query total document count: {}", e.getMessage());
+            }
+        }
+
         // Task 2568750: Detect retry mode and parse DMSN:BU pair list
         if ("RETRY".equalsIgnoreCase(jobMode) && retryDmsnList != null && !retryDmsnList.isEmpty()) {
             retryMode = true;
@@ -316,7 +330,7 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
         // Build SQL query with indexing option filters
         StringBuilder sqlBuilder = new StringBuilder();
         sqlBuilder.append("""
-            SELECT TOP (?)
+            SELECT DISTINCT TOP (?)
                 d.DMSN, d.BUSINESS_UNIT, d.DOC_REV, d.FILENAME,
                 d.DOC_PATH, d.DOC_TITLE, d.DM_STATUS, d.DEPT_NUMBER,
                 d.DM_CATEGORY, d.DM_TYPE_CODE, d.DOC_AUTHOR, d.OWNER,
