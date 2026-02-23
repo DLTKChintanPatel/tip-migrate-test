@@ -8,6 +8,8 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 public class OpCriteriaReqToolListRequestDTO extends BaseRequestDTO{
     private String operationCode;
     private long revision;
+    private Long planNumber;
+    private Long planRevision;
 
     public String getOperationCode() {
         return operationCode;
@@ -24,5 +26,21 @@ public class OpCriteriaReqToolListRequestDTO extends BaseRequestDTO{
     public void setRevision(long revision) {
         this.revision = revision;
     }
-    
+
+    public Long getPlanNumber() {
+        return planNumber;
+    }
+
+    public void setPlanNumber(Long planNumber) {
+        this.planNumber = planNumber;
+    }
+
+    public Long getPlanRevision() {
+        return planRevision;
+    }
+
+    public void setPlanRevision(Long planRevision) {
+        this.planRevision = planRevision;
+    }
+
 }

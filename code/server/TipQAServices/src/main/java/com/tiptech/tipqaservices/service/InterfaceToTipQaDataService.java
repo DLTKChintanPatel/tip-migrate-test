@@ -6373,6 +6373,7 @@ public class InterfaceToTipQaDataService {
                         gOperation.setCommonOperation("T");
                         propertiesToSkip = nullPropertyNames;
                     } else {
+                        long oldRevision = gOperation.getRevision();
                         gOperation.setRevision(gOperation.getRevision() + 1L);
                         String[] defaultProperties = {"reqSfeWitness", "setRouteCode", "setDefectPopupSn",
                         "setAppliesToIp", "setAppliesToRouting", "setAppliesToNc", "setAppliesToSpc", "setSnPopupType"
@@ -6403,9 +6404,31 @@ public class InterfaceToTipQaDataService {
                     gOperation.setHostOrganization(stgOperation.getHostOrganization());
                     gOperation.setOperationDesc(stgOperation.getOperationDesc());
 
+                    // Copy asset requirements from previous revision if updating existing operation
+                    List<OpCritRequiredTools> requiredToolsToSave = null;
+                    if (!newRecord) {
+                        long oldRevision = gOperation.getRevision() - 1L; // We just incremented it above
+                        List<OpCritRequiredTools> previousRevisionTools = gOperationDAO.getOpCriteriaReqToolList(
+                            gOperation.getOperationCode(),
+                            oldRevision,
+                            gOperation.getBusinessUnit(),
+                            gOperation.getPlanNumber(),
+                            gOperation.getPlanRevision()
+                        );
+                        if(previousRevisionTools != null && !previousRevisionTools.isEmpty()) {
+                            requiredToolsToSave = new ArrayList<>();
+                            for(OpCritRequiredTools oldTool : previousRevisionTools) {
+                                OpCritRequiredTools newTool = new OpCritRequiredTools();
+                                newTool.setAssetName(oldTool.getAssetName());
+                                newTool.setAssetType(oldTool.getAssetType());
+                                requiredToolsToSave.add(newTool);
+                            }
+                        }
+                    }
+
                     Boolean saveResult = true;
                     try {
-                        gOperationDAO.saveOrUpdateOperationCode(gOperation, newRecord, null, null);
+                        gOperationDAO.saveOrUpdateOperationCode(gOperation, newRecord, null, requiredToolsToSave);
                         if (newRecord) {
                             GOperationExt routingExt = gOperationDAO.getGRoutingExt(gOperation);
                             gOperationDAO.UpdateOperationCodePlanApprovalStatus(routingExt);
