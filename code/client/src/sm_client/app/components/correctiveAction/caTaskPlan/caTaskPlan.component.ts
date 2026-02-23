@@ -26,7 +26,7 @@ import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid
 import { CaTaskPlanDTO } from "src/sm_client/app/common/dataservice/dto/caTaskPlanDTO.model";
 import { CaTaskPlan } from "src/sm_client/app/common/dataservice/domain/caTaskPlan.model";
 import { CaTaskPlanService } from "./caTaskPlan.service";
-import { dateToFrmtDate, frmtDateToDate } from "../../../utils/dateUtils";
+import { dateToFrmtDate, dateToFrmtDateDetailedWithoutAmPm, frmtDateToDate } from "../../../utils/dateUtils";
 import { AttachmentCopyRequestDTO } from "src/sm_client/app/common/dataservice/dto/attachmentCopyRequestDTO.model";
 import { MemoRequestDTO } from "src/sm_client/app/common/dataservice/dto/memoRequestDTO.model";
 import { AssigneeRecordDataDTO } from "src/sm_client/app/common/dataservice/dto/assigneeRecordDataDTO.model";
@@ -608,8 +608,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			"letter": this.caData?.caTypes?.consolidateTaskPlan === 'T' ? null : (this.currentLetter ? [this.currentLetter] : null) //Don't send anything if tasks are consolidated into one letter
 		};
 		this.caTaskPlanService.caTaskPlanGridData(params)
-			.subscribe(data => {
-				// TODO: Fix hlog usage - $log.info('Received: ', data);
+			.subscribe({
+				next: (data) => {
 				let message = data?.message;
 				if (message && data?.messageType === 'ERROR') {
 					if (message.indexOf("exception") >= 0) {
@@ -630,7 +630,15 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 					}
 				}
-			});
+			},
+			error: (error) => {
+
+				if (error?.error && typeof error.error === 'string' && error.error.includes('JSON parse error')) {
+					console.error('!!! FOUND IT IN LOAD !!! This is the JSON parse error from loadTaskPlanGrid!');
+					console.error('Full error string:', error.error);
+				}
+			}
+		});
 	}
 
 	updateViews() {
@@ -761,8 +769,6 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
     }
 
 	saveTaskPlans(hideLoadPanel: boolean = false, cleanup: boolean = false, isButtonClicked: boolean = false, isFromDateExtension: boolean = false): Promise<void> {
-		// let deferred = this.$q.defer();
-		// deferred.resolve([]);
 		this.validFail = false;
 		// TODO: Fix hlog usage - $log.info('saveTaskPlans');
 		if (this.isModified) {
@@ -776,10 +782,6 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 				return Promise.resolve();
 			} else if (this.caType.requireCommentOnDateExtended == 'T' && !this.dateExtendedValidation()) {
 			 	return Promise.resolve();
-			}
-
-			if(isButtonClicked) {
-				this.sendCaTaskPlanAssigneeEmail();
 			}
 
 			return TipAttachmentBarComponent.saveAttachmentBars(this.taskPlanAttachmentBarComponents).then(() => {
@@ -824,7 +826,9 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 								this.resetRevisionFlag();
 								this.updateDmWhereUsedList();
 								this.taskPlanGridDataCopy = lodash.cloneDeep(this.caTaskPlanGridData);
-								this.caTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.caTaskPlanGridData);
+								if(isButtonClicked) {
+									this.sendCaTaskPlanAssigneeEmail();
+								}
 								let self = this;
 								setTimeout(() => {
 									self.updateViews();
@@ -837,6 +841,9 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 									super.unlockCa( this.caRecord.casn );
 								}
 							}
+						})
+						.catch(error => {
+							throw error;
 						});
 				}
 			});
@@ -863,16 +870,35 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		});
 	}
 
+	private formatTaskPlanDates(taskPlan: CaTaskPlanDTO): void {
+		const formatFields = (fields: string[], formatter: (date: Date) => string) => {
+			fields.forEach(field => {
+				const value = taskPlan[field];
+				if (value) {
+					try {
+						taskPlan[field] = formatter(new Date(value));
+					} catch (e) {
+						console.error(`Error converting date field ${field}:`, value, e);
+					}
+				}
+			});
+		};
+
+		formatFields(['dateActionDue', 'dateExtended'], dateToFrmtDate);
+		formatFields(['dateVerified', 'dateModified'], dateToFrmtDateDetailedWithoutAmPm);
+
+		if (taskPlan.nextEscDate) {
+			try {
+				taskPlan.nextEscDate = new Date(taskPlan.nextEscDate).toISOString();
+			} catch (e) {
+				console.error('Error converting nextEscDate:', taskPlan.nextEscDate, e);
+			}
+		}
+	}
+
 	dateToString() {
-		/**Convert date object to string before saving */
 		for (var i = 0; i < this.caTaskPlanGridData.length; i++) {
-			/**Check if object is date type
-				 * If we modify date in grid, it change string into yyyy/mm/dd format instead of mm/dd/yyyy
-				 * So we need to convert date yyyy/mm/dd strig into date object then convert that date object into mm/dd/yyyy string.
-			 */
-			this.caTaskPlanGridData[i].dateExtended = this.caTaskPlanGridData[i].dateExtended ? dateToFrmtDate(this.caTaskPlanGridData[i].dateExtended) : this.caTaskPlanGridData[i].dateExtended ? dateToFrmtDate(new Date(this.caTaskPlanGridData[i].dateExtended)) : null;
-			this.caTaskPlanGridData[i].dateActionDue = this.caTaskPlanGridData[i].dateActionDue ? dateToFrmtDate(this.caTaskPlanGridData[i].dateActionDue) : this.caTaskPlanGridData[i].dateActionDue ? dateToFrmtDate(new Date(this.caTaskPlanGridData[i].dateActionDue)) : null;
-			this.caTaskPlanGridData[i].dateVerified = this.caTaskPlanGridData[i].dateVerified ? dateToFrmtDate(this.caTaskPlanGridData[i].dateVerified) : this.caTaskPlanGridData[i].dateVerified ? dateToFrmtDate(new Date(this.caTaskPlanGridData[i].dateVerified)) : null;
+			this.formatTaskPlanDates(this.caTaskPlanGridData[i]);
 		}
 	}
 
@@ -1548,8 +1574,10 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		this.caTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.caTaskPlanGridData);
 
 		if(!isNullOrEmpty(changedTaskPlans)) {
-			// Send complete task plan objects so the email template has all the data
-			this.assignToChangedTaskPlanList.caTaskPlans = changedTaskPlans;
+			const formattedTaskPlans = lodash.cloneDeep(changedTaskPlans);
+			formattedTaskPlans.forEach(taskPlan => this.formatTaskPlanDates(taskPlan));
+
+			this.assignToChangedTaskPlanList.caTaskPlans = formattedTaskPlans;
 
 			this.caTaskPlanService.sendTaskPlanAssignEmails(this.assignToChangedTaskPlanList).subscribe((data) => {
 				if (data.message) {
