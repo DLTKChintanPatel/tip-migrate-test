@@ -7,6 +7,12 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 public class BaseDTO {
     String message;
     private MESSAGE_TYPE messageType;
+    private boolean success = true;  // Default to true for backward compatibility
+
+    // Issue 2407204: Optimistic Locking Version Tracking
+    private Long currentVersion;   // Latest version in database (for conflict messages)
+    private Long expectedVersion;  // Version user had when loading (for conflict detection)
+    private String lastModifiedBy; // User who last modified the record (for conflict messages)
 
     public BaseDTO() {
     }
@@ -50,5 +56,39 @@ public class BaseDTO {
     public boolean hasMessage() {
         return !StringHelper.isNullorEmpty(message);
     }
-    
+
+    // Issue 2407204: Success flag for operation status
+    public boolean isSuccess() {
+        return success;
+    }
+
+    public void setSuccess(boolean success) {
+        this.success = success;
+    }
+
+    // Issue 2407204: Optimistic Locking Version Getters/Setters
+    public Long getCurrentVersion() {
+        return currentVersion;
+    }
+
+    public void setCurrentVersion(Long currentVersion) {
+        this.currentVersion = currentVersion;
+    }
+
+    public Long getExpectedVersion() {
+        return expectedVersion;
+    }
+
+    public void setExpectedVersion(Long expectedVersion) {
+        this.expectedVersion = expectedVersion;
+    }
+
+    public String getLastModifiedBy() {
+        return lastModifiedBy;
+    }
+
+    public void setLastModifiedBy(String lastModifiedBy) {
+        this.lastModifiedBy = lastModifiedBy;
+    }
+
 }

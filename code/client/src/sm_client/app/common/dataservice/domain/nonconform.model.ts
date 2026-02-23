@@ -63,7 +63,8 @@ export interface Nonconform extends BaseInterface {
     workCenter?: string;
     businessUnit?: string;
     customerNumber?: string;
-    revision?: number
+    revision?: number;
+    version?: number;  // Issue 2407204: Optimistic Locking Version Control
     ncEndItemSn?: string;
     approvalMtsn?: number;
     attachGrpAppr?: number;

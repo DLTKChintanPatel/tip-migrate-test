@@ -11,6 +11,9 @@
                 <param name="sequence">NONCONFORM_SEQ</param>
             </generator>
         </id>
+        <!-- Issue 2407204: Optimistic Locking Version Control -->
+        <!-- Optimistic locking version number. Incremented on every UPDATE to detect concurrent modifications. -->
+        <version name="version" type="java.lang.Long" column="VERSION" unsaved-value="null" />
         <property name="ncsn" type="long">
             <column name="NCSN" not-null="true" precision="10" scale="0">
                 <comment>Unique Nonconformance Number. Key field. Notes Section</comment>

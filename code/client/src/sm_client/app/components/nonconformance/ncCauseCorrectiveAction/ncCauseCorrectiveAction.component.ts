@@ -43,6 +43,8 @@ import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import { TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular";
 import { PopupAdditionalParamsType } from "src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component";
+// Issue 2407204: Optimistic Locking Import
+import { ConflictHandlerService } from '../../../common/services/conflict-handler.service';
 
 @Component({
     selector: 'nc-cause-corrective-action',
@@ -106,9 +108,9 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     stateParams: any;
     ncLineItemCauseCodesList: GCauseCodesExtended[];
 
-	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncCaCoService: NcCauseCorrectiveActionService, router: Router) {
-        super('ncCauseCorrectiveAction', domain, tipSharedService, notificationService, nonconformanceService, router);
-		
+	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncCaCoService: NcCauseCorrectiveActionService, router: Router, protected conflictHandler: ConflictHandlerService) {
+        super('ncCauseCorrectiveAction', domain, tipSharedService, notificationService, nonconformanceService, router, conflictHandler);
+
         this.siState = this.domain.getSiStateData();
         this.screenPerm =  this.userData.menuAccessMap.NCtsCauseCorrect349 && this.userData.menuAccessMap.NCtsCauseCorrect349.accessType == 'E';
         this.ncLineItem = {};
@@ -118,7 +120,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         this.domain.updateNcType = this.updateNcType.bind(this);
 	}
 
-	ngOnInit(): void {		
+	ngOnInit(): void {
 		super.onInit();
         this.isScreenViewOnly = false;
         this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
@@ -178,11 +180,11 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             this.setScreenViewOnly(true);
         });
 	}
-	
+
 	ngOnDestroy(): void {
 		super.onDestroy();
 	}
-	
+
 	ngAfterViewInit(): void {
         if (this.isFromNcUIConfig && this.userData.isWebAdmin) {
             this.adminUiDrawer.handleAdminUIPaneOpenClose("NCCauseParentId", false);
@@ -551,7 +553,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             this.ncLineItem.causeCodeList = this.ncDomainData.ncCauseCodes.filter(row => row.ncTraceCauseScr === "T") ;
             this.ncLineItem.causeCodeList.sort((a, b) => (a.causeCode > b.causeCode) ? 1 : -1);
             this.ncLineItem.causeCodeList.unshift({"causeCode": ""});
-        
+
             this.addDeletedItemToListIfSelected(this.ncLineItem, 'causeCodeList', 'caCode', ['causeCode']);
             let selectedCauseCode: GCauseCodesExtended = this.ncLineItem.causeCodeList.find(x => x.causeCode == this.ncLineItem.caCode);
             if (selectedCauseCode && isNullOrUndefined(selectedCauseCode.causeLongDesc)) {
@@ -1286,13 +1288,16 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                         if (!this.objectIsEmpty(data)) {
                             if (data.message) {
                                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            } else if (data.isLocked && this.domain.lockedByOther) {
-                                this.setScreenViewOnly(false);
-                                if (data.lockedBy != this.userData.loginId) {
-                                    let warningMessage = generateRecordLockInfoMessage(this.vari, data);
-                                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                }
-                            } else {
+                            }
+                            // Issue 2407204: Disabled lock warning - optimistic locking handles conflicts on save
+                            // else if (data.isLocked && this.domain.lockedByOther) {
+                            //     this.setScreenViewOnly(false);
+                            //     if (data.lockedBy != this.userData.loginId) {
+                            //         let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                            //         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            //     }
+                            // }
+                            else {
                                 this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                             }
                         }
@@ -1316,7 +1321,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         if (readOnlyValue == 'T' || this.getIsStatusViewOnly() || this.domain.readOnlyForSupplierRestrictedUser) {
             this.lookUpUIElementById.get(element).isReadOnly = true;
         } else {
-            this.lookUpUIElementById.get(element).isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse)); 
+            this.lookUpUIElementById.get(element).isReadOnly = !(this.canEditThisStatus || (editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
         }
         if(this.lookUpUIElementById.get(element).attachmentSettings){
             this.lookUpUIElementById.get(element).attachmentSettings.isViewOnly =  this.lookUpUIElementById.get(element).isReadOnly;
@@ -1336,7 +1341,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             this.setElementState("causeDescription", "F", "O", "F", this.ncType.editCauseDescOnCauseTab);
             this.setElementState("corrCode", "F", "O", this.ncType.fillCaWca, this.ncType.editCaOnCauseTab);
             this.setElementState("correctiveActionDescription", "F", "O", "F", this.ncType.editCaDescOnCauseTab);
-            
+
         } else {
             setTimeout(() => this.enableDisableFields(), 0);
         }
@@ -1510,7 +1515,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                         if(!this.checkBeforeGoingToTestInspection(goingToState)) {
                             return false;
                         }
-                        
+
                         //Need to show warning when user wants to navigate to different screen without creating a NC
                         if (!this.isFromNcUIConfig && this.ncRecord && this.ncRecord.ncsn && !this.continueWithoutSaving && this.domain.isNcUpdating) {
                             this.goingToStateWithoutSaving = transitionInfo.goingToState;
@@ -1519,7 +1524,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                                 .then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                         this.contWithoutSave();
-                                    } 
+                                    }
                                 });
                             return false;
                         }
@@ -1651,7 +1656,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
             }
         });
 	}
-    
+
     clickSplittedWarningYes(): void {
         this.splittedWarningMsgs.splice(0, 1);
         this.showNextSplittedWarningMessage();
@@ -1701,7 +1706,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     canEditPopup(): boolean {
-        return !this.isStatusViewOnly 
+        return !this.isStatusViewOnly
             && this.screenPerm
             && (this.canEditPopupInStatus(this.ncRecord.ncStatus) || this.canEditPopupWithoutrevesing(this.ncRecord.ncStatus));
     }
@@ -1711,7 +1716,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     canEditPopupWithoutrevesing(status: string): boolean {
-        return this.ncType.editPopupWoReverseWca === 'T' 
+        return this.ncType.editPopupWoReverseWca === 'T'
             && this.doesPwAdminAllowEditWithoutRevese(status);
     }
 
@@ -1748,10 +1753,10 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
     }
 
     isPopupDetailsDisabled(): boolean {
-        return !this.ncType?.typeCaPopup 
-                || this.isFromNcUIConfig 
-                || !this.domain.relatedNcTypeAllowsEdit 
-                || !this.ncLineItem 
+        return !this.ncType?.typeCaPopup
+                || this.isFromNcUIConfig
+                || !this.domain.relatedNcTypeAllowsEdit
+                || !this.ncLineItem
                 || !this.ncLineItem?.ncLetter;
     }
 

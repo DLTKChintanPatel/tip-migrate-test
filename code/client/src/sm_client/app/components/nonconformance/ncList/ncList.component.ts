@@ -46,6 +46,8 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
+// Issue 2407204: Optimistic Locking Import
+import { ConflictHandlerService } from '../../../common/services/conflict-handler.service';
 
 @Component({
     selector: 'nc-list',
@@ -140,8 +142,8 @@ export class NcListComponent extends NonconformanceCommonController implements O
     constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService, public shopfloorexecutiondomain: ShopFloorExecutionDomain,
         public nonconformanceService: NonconformanceService, public ncListService: NcListService,
-        router: Router, private activatedRoute: ActivatedRoute) {
-		super('ncList', domain, tipSharedService, notificationService, nonconformanceService, router);
+        router: Router, protected conflictHandler: ConflictHandlerService, private activatedRoute: ActivatedRoute) {
+		super('ncList', domain, tipSharedService, notificationService, nonconformanceService, router, conflictHandler);
 
         this.ncListGridContainer = 'ncListGridContainer';
         this.ncListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NONCONFORMANCE_LIST_GENERIC_NAME;
@@ -625,10 +627,13 @@ export class NcListComponent extends NonconformanceCommonController implements O
             if (!this.objectIsEmpty(data)) {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (data.isLocked && data.lockedBy != this.userData.loginId) {
-                    let warningMessage = generateRecordLockInfoMessage(this.vari, data);
-                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
+                }
+                // Issue 2407204: Disabled lock warning - optimistic locking handles conflicts on save
+                // else if (data.isLocked && data.lockedBy != this.userData.loginId) {
+                //     let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                //     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                // }
+                else {
                     this.manageSubscription("NC" + ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                 }
             }

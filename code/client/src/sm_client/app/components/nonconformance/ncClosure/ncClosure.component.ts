@@ -51,6 +51,8 @@ import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
 import { TIP_POPUP_IDS } from "src/sm_client/app/components/common/enums-angular";
 import { PopupAdditionalParamsType } from "src/sm_client/app/components/tipBasicComponents/tip-popup/tip-popup.component";
 import { TipSfeClockComponent } from "src/sm_client/app/components/common/tipSfeClockAngular/tipSfeClock.component";
+// Issue 2407204: Optimistic Locking Import
+import { ConflictHandlerService } from '../../../common/services/conflict-handler.service';
 
 interface NcSerialClosure extends NcSerialMaster {
     serialNumber?: string;
@@ -154,8 +156,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     splittedWarningMsgs: string[];
     ClockOffCompletingSFEOP: boolean;
 
-	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncClosureService: NcClosureService, router: Router) {
-        super('ncClosure', domain, tipSharedService, notificationService, nonconformanceService, router);
+	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncClosureService: NcClosureService, router: Router, protected conflictHandler: ConflictHandlerService) {
+        super('ncClosure', domain, tipSharedService, notificationService, nonconformanceService, router, conflictHandler);
 
         this.ncLineItem = {};
         this.ncLineItem.isTaskPlanEnable = false;
@@ -928,7 +930,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
-                    if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" || data.message == "OPERATION_COMPLETED" 
+                    if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" || data.message == "OPERATION_COMPLETED"
                         || data.message == "COMPLETE_LINKED_FAI_FROM_IP" || data.message == "COMPLETE_LINKED_FAI_FROM_RI") {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
@@ -1265,13 +1267,16 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         if (!this.objectIsEmpty(data)) {
                             if (data.message) {
                                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            } else if (data.isLocked && this.domain.lockedByOther) {
-                                this.setScreenViewOnly();
-                                if (data.lockedBy != this.userData.loginId) {
-                                    let warningMessage = generateRecordLockInfoMessage(this.vari, data);
-                                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                }
-                            } else {
+                            }
+                            // Issue 2407204: Disabled lock warning - optimistic locking handles conflicts on save
+                            // else if (data.isLocked && this.domain.lockedByOther) {
+                            //     this.setScreenViewOnly();
+                            //     if (data.lockedBy != this.userData.loginId) {
+                            //         let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                            //         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            //     }
+                            // }
+                            else {
                                 this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                             }
                         }
@@ -1544,12 +1549,12 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         for (let i = 0; i < moveData.length; i++) {
             this.ncLineItem.physicalQty += moveData[i].quantity;
         }
-        
+
         // Use existing validation method and show error message if validation fails
         if (this.isPhysicalQtyGreaterThanNcQty()) {
             let warningMessage = this.getVariMessage("NC_CLOSURE_QTY_VALIDATION");
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            
+
             // Revert the physical quantity changes since validation failed
             for (let i = 0; i < moveData.length; i++) {
                 this.ncLineItem.physicalQty -= moveData[i].quantity;

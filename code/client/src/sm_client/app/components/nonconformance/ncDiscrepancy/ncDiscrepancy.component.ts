@@ -91,6 +91,8 @@ import { NcTypeListParams } from "../../common/ncTypeListModal/ncTypeListModal.c
 import { NcTypeRecResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRecResponseDTO.model";
 import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+// Issue 2407204: Optimistic Locking Import
+import { ConflictHandlerService } from '../../../common/services/conflict-handler.service';
 
 interface NcSerialDiscrepancy extends NcSerialMaster {
     ncLetter?: string;
@@ -316,8 +318,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     ncLineItemCauseCodesList: GCauseCodesExtended[];
     forceNavigate: boolean;
 
-	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncDiscrepancyService: NcDiscrepancyService, router: Router) {
-        super('ncDiscrepancy', domain, tipSharedService, notificationService, nonconformanceService, router);
+	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncDiscrepancyService: NcDiscrepancyService, router: Router, protected conflictHandler: ConflictHandlerService) {
+        super('ncDiscrepancy', domain, tipSharedService, notificationService, nonconformanceService, router, conflictHandler);
 
         this.screenPermNew = (this.userData.menuAccessMap.NCtsCreatePreNew349 && this.userData.menuAccessMap.NCtsCreatePreNew349.accessType == 'E');
         this.screenPermSpr = (this.userData.menuAccessMap.NCtsCreatePreSupRvw349 && this.userData.menuAccessMap.NCtsCreatePreSupRvw349.accessType == 'E');
@@ -3173,13 +3175,16 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                         if (!this.objectIsEmpty(data)) {
                             if (data.message) {
                                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            } else if (data.isLocked && this.domain.lockedByOther) {
-                                this.setScreenViewOnly(false);
-                                if (data.lockedBy != this.userData.loginId) {
-                                    let warningMessage = generateRecordLockInfoMessage(this.vari, data);
-                                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                }
-                            } else {
+                            }
+                            // Issue 2407204: Disabled lock warning - optimistic locking handles conflicts on save
+                            // else if (data.isLocked && this.domain.lockedByOther) {
+                            //     this.setScreenViewOnly(false);
+                            //     if (data.lockedBy != this.userData.loginId) {
+                            //         let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                            //         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            //     }
+                            // }
+                            else {
                                 this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                             }
                         }

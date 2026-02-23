@@ -953,7 +953,9 @@ public class NonconformanceControllerTest {
             NcCreateAndUpdateRequestDTO expResult = null;
 
             //Act
-            NcCreateAndUpdateRequestDTO result = instance.createOrUpdateNc(req);
+            // Issue 2407204: createOrUpdateNc now returns ResponseEntity, extract body
+            ResponseEntity<NcCreateAndUpdateRequestDTO> responseEntity = instance.createOrUpdateNc(req);
+            NcCreateAndUpdateRequestDTO result = responseEntity != null ? responseEntity.getBody() : null;
 
             //Assert
             assertEquals(expResult, result);
@@ -975,8 +977,10 @@ public class NonconformanceControllerTest {
             NonconformanceController instance = new NonconformanceController();
 
             //Act
-            NcCreateAndUpdateRequestDTO result = instance.createOrUpdateNc(req);
-            resultValue = result.getMessage();
+            // Issue 2407204: createOrUpdateNc now returns ResponseEntity, extract body
+            ResponseEntity<NcCreateAndUpdateRequestDTO> responseEntity = instance.createOrUpdateNc(req);
+            NcCreateAndUpdateRequestDTO result = responseEntity != null ? responseEntity.getBody() : null;
+            resultValue = result != null ? result.getMessage() : null;
 
             //Assert
             assertTrue(resultValue.contains(expValue));

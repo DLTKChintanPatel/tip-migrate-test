@@ -127,6 +127,8 @@ import { GStandardDisp } from "src/sm_client/app/common/dataservice/domain/gStan
 import { NcTypeListParams } from "src/sm_client/app/components/common/ncTypeListModal/ncTypeListModal.component";
 import { NcTypeRecResponseDTO } from "src/sm_client/app/common/dataservice/dto/ncTypeRecResponseDTO.model";
 import { PopupAdditionalParamsType } from "../../tipBasicComponents/tip-popup/tip-popup.component";
+// Issue 2407204: Optimistic Locking Import
+import { ConflictHandlerService } from '../../../common/services/conflict-handler.service';
 
 type SerialNumberObjectType = {
     serialNumber: string;
@@ -461,8 +463,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     originalReleaseNumber: number;
     allowItemMastertoFlowdata: boolean = true;
 
-    constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncIdentificationService: NcIdentificationService, router: Router) {
-        super('ncIdentification', domain, tipSharedService, notificationService, nonconformanceService, router);
+    constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, private ncIdentificationService: NcIdentificationService, router: Router, protected conflictHandler: ConflictHandlerService) {
+        super('ncIdentification', domain, tipSharedService, notificationService, nonconformanceService, router, conflictHandler);
 
         this.isFromNcUIConfig = false;
         this.ncTypeSetupDomain = ncTypeSetupDomain;
@@ -1252,39 +1254,52 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     }
                 });
             } else {
-                this.ncIdentificationService.saveNcIdentification(ncRecordParams).subscribe(data => {
-                    let message = data.message;
-                    if (message) {
-                        this.handleValidationErrors(message);
-                        resolve();
-                    } else {
-                        this.getNcRecordInfo(data).then(() => {
-                            //Can not save cutom element data without NCSN
-                            this.saveCustomElementsData(null, null, null, this.domain.ncData.revision).then(() => {
-                                this.saveCustomDataFromOtherModule = false;
+                this.ncIdentificationService.saveNcIdentification(ncRecordParams).subscribe(
+                    data => {
+                        let message = data.message;
+                        if (message) {
+                            this.handleValidationErrors(message);
+                            resolve();
+                        } else {
+                            this.getNcRecordInfo(data).then(() => {
+                                //Can not save cutom element data without NCSN
+                                this.saveCustomElementsData(null, null, null, this.domain.ncData.revision).then(() => {
+                                    this.saveCustomDataFromOtherModule = false;
 
-                                super.ncDataWasSaved();
-                                if (this.domain.isShopFloorNc) {
-                                    if(this.stateParams.isCreateFromOtherMod) {
-                                        this.handleCreatedNcRecordFromOtherMods();
-                                    }
+                                    super.ncDataWasSaved();
+                                    if (this.domain.isShopFloorNc) {
+                                        if(this.stateParams.isCreateFromOtherMod) {
+                                            this.handleCreatedNcRecordFromOtherMods();
+                                        }
 
-                                    this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
-                                    this.domain.externalDomain.dispatchEvent('UPDATE_OP_STATUS');
-                                } else {
-                                    if (this.stateParams.isCreateFromOtherMod) {
-                                        this.handleCreatedNcRecordFromOtherMods();
+                                        this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
+                                        this.domain.externalDomain.dispatchEvent('UPDATE_OP_STATUS');
+                                    } else {
+                                        if (this.stateParams.isCreateFromOtherMod) {
+                                            this.handleCreatedNcRecordFromOtherMods();
+                                        }
                                     }
-                                }
-                                resolve();
+                                    resolve();
+                                });
                             });
-                        });
-                        if(this.domain.childNcNotSaved) {
-                            this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineItem.childDocNcsn = data.nonconformance.ncsn;
-                            this.domain.childNcNotSaved = false;
+                            if(this.domain.childNcNotSaved) {
+                                this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineItem.childDocNcsn = data.nonconformance.ncsn;
+                                this.domain.childNcNotSaved = false;
+                            }
                         }
+                    },
+                    error => {
+                        // Issue 2407204: Handle optimistic locking conflicts (HTTP 409)
+                        if (this.conflictHandler.isConflict(error)) {
+                            this.conflictHandler.handleConflict(error, null, this.tipSharedService.messageDialogBoxService);
+                            resolve();
+                            return;
+                        }
+                        // Handle other HTTP errors
+                        console.error('NC Identification save error:', error);
+                        resolve();
                     }
-                });
+                );
             }
         });
     }
@@ -2655,13 +2670,16 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         if (!this.objectIsEmpty(data)) {
                             if (data.message) {
                                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            } else if ( data.isLocked && this.domain.lockedByOther) {
-                                this.setScreenViewOnly(false);
-                                if (data.lockedBy != this.userData.loginId) {
-                                    this.warningMessage = generateRecordLockInfoMessage(this.vari, data);
-                                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                }
-                            } else {
+                            }
+                            // Issue 2407204: Disabled lock warning - optimistic locking handles conflicts on save
+                            // else if ( data.isLocked && this.domain.lockedByOther) {
+                            //     this.setScreenViewOnly(false);
+                            //     if (data.lockedBy != this.userData.loginId) {
+                            //         this.warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                            //         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            //     }
+                            // }
+                            else {
                                 this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                             }
                         }

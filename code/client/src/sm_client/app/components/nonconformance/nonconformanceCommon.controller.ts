@@ -73,6 +73,8 @@ import { ShopFloorWorkOrderItem } from "../shopFloorExecution/shopFloorExecution
 import { QueryBuilderQueryType } from "../tipBasicComponents/query-builder/query-builder.types";
 import { ItemMasterRequestDTO } from "../../common/dataservice/dto/itemMasterRequestDTO.model";
 import { ItemMasterDTO } from "../../common/dataservice/dto/itemMasterDTO.model";
+// Issue 2407204: Optimistic Locking Import
+import { ConflictHandlerService } from '../../common/services/conflict-handler.service';
 
 export type NcLineAny = Ncline & NclineD & NclineC & NclineCls;
 
@@ -237,7 +239,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 	ncLineItemOrig: NcLineItem;
     combinedArrayOfAllSection: TipQaUiElement[][];
 
-	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, router: Router) {
+	constructor(public name: string, public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, router: Router, protected conflictHandler: ConflictHandlerService) {
 
 			super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
 
@@ -603,18 +605,21 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     onNotificationArrived(data) {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-            this.setScreenReadOnly();
-            let message = generateRecordLockInfoMessage(this.vari, data);
-            this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
-            this.domain.lockedByOther = true;
-            this.domain.lockedNcsn = 0;
-            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            // Issue 2407204: Completely disabled record lock UI for optimistic locking
+            // Do NOT set lock status flags - this prevents the lock icon and message from showing
+            // let message = generateRecordLockInfoMessage(this.vari, data);
+            // this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
+            // this.domain.lockedByOther = true;
+            // this.domain.lockedNcsn = 0;
+            // this.setScreenReadOnly();
+            // this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "NC", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.tipSharedService.messageDialogBoxService,
                 "handleLockInOtherSession": () => {
-                    this.setScreenReadOnly();
+                    // Issue 2407204: Disabled record lock UI restrictions - optimistic locking handles save conflicts
+                    // this.setScreenReadOnly();
                     this.updateLockStatus(0, true);
                 },
                 "onClickOkInPrompt": () => this.resetEditFlags()

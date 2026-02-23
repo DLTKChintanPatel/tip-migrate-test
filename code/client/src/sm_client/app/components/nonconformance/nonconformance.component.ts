@@ -80,6 +80,8 @@ import { NcTypeListModal, NcTypeListParams } from '../common/ncTypeListModal/ncT
 import { NcTypeRecResponseDTO } from '../../common/dataservice/dto/ncTypeRecResponseDTO.model';
 import { NcTypeExtDTO } from '../../common/dataservice/dto/ncTypeExtDTO.model';
 import { TipNavigationBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
+// Issue 2407204: Optimistic Locking Import
+import { ConflictHandlerService } from '../../common/services/conflict-handler.service';
 
 class ProcessReportType implements NcReportRequestDTO {
 	letters?: string[];
@@ -284,8 +286,8 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.domain.ncTypeListModal.componentSetter(element);
     }
 
-    constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, public shopfloorexecutiondomain: ShopFloorExecutionDomain, router: Router) {
-        super('nonconformance', domain, tipSharedService, notificationService, nonconformanceService, router);
+    constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public ncTypeSetupDomain: NcTypeSetupDomain, public nonconformanceService: NonconformanceService, public shopfloorexecutiondomain: ShopFloorExecutionDomain, router: Router, protected conflictHandler: ConflictHandlerService) {
+        super('nonconformance', domain, tipSharedService, notificationService, nonconformanceService, router, conflictHandler);
 
         this.vari = this.tipSharedService.angularDataService.returnLanguage();
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
@@ -1313,7 +1315,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                             .then(element => {
                                 element.openReassignModal(false, supplierRestObj);
                             })
-                    } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+                    } else if (this.objectIsEmpty(data)) {
+                        // Issue 2407204: Removed lock check - optimistic locking handles conflicts on save
+                        // || (data.isLocked && data.lockedBy != this.userData.loginId)
                         this.tipSharedService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 });
@@ -2263,7 +2267,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                             showModal('#modifyKeyDataModal')
                         }
                     });
-                } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+                } else if (this.objectIsEmpty(data)) {
+                    // Issue 2407204: Removed lock check - optimistic locking handles conflicts on save
+                    // || (data.isLocked && data.lockedBy != this.userData.loginId)
                     this.tipSharedService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
@@ -2524,15 +2530,27 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 }
             }
         }
-        this.nonconformanceService.updateNcKeyData(params).subscribe(data => {
-            if (data.message) {
-                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.domain.dispatchEvent('NC_MODIFY_KEY_DATA_UPDATED');
-                hideModal('#modifyKeyDataModal');
+        this.nonconformanceService.updateNcKeyData(params).subscribe(
+            data => {
+                if (data.message) {
+                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.dispatchEvent('NC_MODIFY_KEY_DATA_UPDATED');
+                    hideModal('#modifyKeyDataModal');
+                }
+                this.unlockNc(this.domain.ncData.ncsn, false);
+            },
+            error => {
+                // Issue 2407204: Handle optimistic locking conflicts (HTTP 409)
+                if (this.conflictHandler.isConflict(error)) {
+                    this.conflictHandler.handleConflict(error, null, this.tipSharedService.messageDialogBoxService);
+                    return;
+                }
+                // Handle other HTTP errors
+                console.error('NC Key Data update error:', error);
+                this.unlockNc(this.domain.ncData.ncsn, false);
             }
-            this.unlockNc(this.domain.ncData.ncsn, false);
-        });
+        );
     }
 
     drilldownAssignedTo(): void {
@@ -2689,13 +2707,15 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
             params.defaultLine = this.domain.ncData.nclines[0];
         }
         this.lockNc(this.domain.ncData.ncRecord.ncsn).then( data => {
-            if (this.domain.lockedNcsn == this.domain.ncData.ncRecord.ncsn && !this.domain.lockedByOther) {
+            // Issue 2407204: Removed lock check - optimistic locking handles conflicts on save
+            // Allow CA creation regardless of lock status
+            // if (this.domain.lockedNcsn == this.domain.ncData.ncRecord.ncsn && !this.domain.lockedByOther) {
                 this.linkedCaCreationPrompt.loadComponent().then(element => {
                     element.openLinkedCaCreationPrompt(params)
                 });
-            } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
-                this.tipSharedService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
-            }
+            // } else if (objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
+            //     this.tipSharedService.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
+            // }
         });
     }
 

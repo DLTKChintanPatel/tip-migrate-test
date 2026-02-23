@@ -37,6 +37,8 @@ import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controll
 import { SupplierDefaultContactRequestDTO } from "src/sm_client/app/common/dataservice/dto/supplierDefaultContactRequestDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
+// Issue 2407204: Optimistic Locking Import
+import { ConflictHandlerService } from '../../../common/services/conflict-handler.service';
 
 @Component({
     selector: 'nc-approvals',
@@ -44,22 +46,22 @@ import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
     standalone: true,
     imports: [
         CommonModule,
-        ReassigneeFindFormComponent,        
-        TipAttachmentBarComponent,        
-        DxHtmlEditorModule,        
+        ReassigneeFindFormComponent,
+        TipAttachmentBarComponent,
+        DxHtmlEditorModule,
         FormsModule,
         GridComponent
     ]
 })
-export class NcApprovalsComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {   
+export class NcApprovalsComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 
 	@ViewChild('loginIdGrid') loginIdGrid: GridComponent;
 	@ViewChild('ncApprovalsGrid') ncApprovalsGrid: GridComponent;
 	ncApprovalsGridHelper: GridHelper;
-	
+
     @ViewChild("approvalComments") approvalComments: DxHtmlEditorComponent;
     @ViewChild("instructionComments") instructionComments: DxHtmlEditorComponent;
-	
+
     @ViewChild("updateCommentsAttachment") updateCommentsAttachment: TipAttachmentBarComponent;
     @ViewChild("commentsAttachment") commentsAttachment: TipAttachmentBarComponent;
 	updateCommentsAttachSettings: TipAttachmentSettings;
@@ -68,7 +70,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
     @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
         this.reassignFindForm.componentSetter(element);
     }
-	
+
 	stateName: string;
 	// MIGRATION: StateParams replaced with any type for Angular Router compatibility
 	stateParams: any;
@@ -105,9 +107,9 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	reqApprRejectReason: boolean;
 	reqApprRejectComment: boolean;
 
-	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, private ncApprovalsService: NcApprovalsService, router: Router) {
-        super('ncDiscrepancy', domain, tipSharedService, notificationService, nonconformanceService, router);
-		
+	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, private ncApprovalsService: NcApprovalsService, router: Router, protected conflictHandler: ConflictHandlerService) {
+        super('ncDiscrepancy', domain, tipSharedService, notificationService, nonconformanceService, router, conflictHandler);
+
 			this.internalUser = (this.userData.restrictSupplier == null ? true : false);
 			this.ncData = {};
 			this.ncRecord = {};
@@ -120,21 +122,21 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
 		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
 		this.siState = this.domain.getSiStateData();
-		
+
 		this.setIsStatusViewOnly(false);
 
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
             this.isStatusViewOnly = true;
         });
-		
+
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
             this.ncRecordChangedEvent();
         });
-		
+
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_SAVE", () => {
 			this.saveData();
         });
-		
+
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_PROCESS", () => {
 			this.process(true, true);
 		});
@@ -191,14 +193,17 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 				if (!this.objectIsEmpty(data)) {
 					if (data.message) {
 						this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-					} else if (data.isLocked && this.domain.lockedByOther) {
-						this.setIsStatusViewOnly(false);
-						if (data.lockedBy != this.userData.loginId) {
-                            this.isStatusViewOnly = true;
-							let warningMessage = generateRecordLockInfoMessage(this.vari, data);
-							this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-						}
-					} else {
+					}
+					// Issue 2407204: Disabled record lock UI check - optimistic locking handles conflicts on save
+					// else if (data.isLocked && this.domain.lockedByOther) {
+					// 	this.setIsStatusViewOnly(false);
+					// 	if (data.lockedBy != this.userData.loginId) {
+                    //         this.isStatusViewOnly = true;
+					// 		let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+					// 		this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+					// 	}
+					// }
+					else {
 						if (this.notificationService) {
 							this.manageSubscription("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
 						}
@@ -372,7 +377,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                 return;
             }
 			// Could not migrate, not sure what is the functionality
-            // e.rowElement.addClass('myRow').data('keyValue', e.key); 
+            // e.rowElement.addClass('myRow').data('keyValue', e.key);
         };
 		gridConfig.rowDragging = {
             allowReordering: this.ncPwAdmin.alwApprGroupAdd == "T" && !this.ncData.recordAlreadyLocked,
@@ -382,7 +387,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         gridConfig.hoverStateEnabled = true;
         return gridConfig;
     }
-	
+
     handleApprovalReorder(e: RowDraggingReorderEvent) {
         const visibleRows = e.component.getVisibleRows();
         const targetIndex = this.ncApprovalsGridData.indexOf(visibleRows[e.toIndex].data);
@@ -809,23 +814,34 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             "isCreateApprovalGroup":      true,
             "ncWhoResp":                  this.userData.loginId
         };
-        this.ncApprovalsService.createOrUpdateNcApproval(params).subscribe(data => {
-            let message = data.message;
-            if (message) {
-                if (message.indexOf("exception") >= 0) {
-                    this.warningMessage = message;
+        this.ncApprovalsService.createOrUpdateNcApproval(params).subscribe(
+            data => {
+                let message = data.message;
+                if (message) {
+                    if (message.indexOf("exception") >= 0) {
+                        this.warningMessage = message;
+                    } else {
+                        this.warningMessage = this.vari[0][message];
+                    }
+                    this.showNcApprovalsWarning();
                 } else {
-                    this.warningMessage = this.vari[0][message];
+                    hideModal('#findAssigneeModel');
+                    this.ncData.ncRecord = data.ncRecord;
+                    this.updateWithNcRecord(this.ncData.ncRecord);
+                    super.unlockNc(this.ncRecord.ncsn);
+                    super.navigateToPage('ncapprovals', {}, true);
                 }
-                this.showNcApprovalsWarning();
-            } else {
-                hideModal('#findAssigneeModel');
-                this.ncData.ncRecord = data.ncRecord;
-                this.updateWithNcRecord(this.ncData.ncRecord);
-                super.unlockNc(this.ncRecord.ncsn);
-                super.navigateToPage('ncapprovals', {}, true);
+            },
+            error => {
+                // Issue 2407204: Handle optimistic locking conflicts (HTTP 409)
+                if (this.conflictHandler.isConflict(error)) {
+                    this.conflictHandler.handleConflict(error, null, this.tipSharedService.messageDialogBoxService);
+                    return;
+                }
+                // Handle other HTTP errors
+                console.error('NC Approvals save error:', error);
             }
-        });
+        );
     }
 
     approvalGroupFindFormGridClickCancel(): void {
@@ -1391,10 +1407,10 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	}
 
 	isApprovalActionDisabled(): boolean {
-		return !this.domain.userHasEditAccess || 
-			   this.isStatusViewOnly || 
-			   (this.selectedRowData?.revision != this.ncRecord?.ncRev) || 
-			   !this.domain.relatedNcTypeAllowsEdit || 
+		return !this.domain.userHasEditAccess ||
+			   this.isStatusViewOnly ||
+			   (this.selectedRowData?.revision != this.ncRecord?.ncRev) ||
+			   !this.domain.relatedNcTypeAllowsEdit ||
 			   !!this.selectedRowData?.approvalStatus;
 	}
 
@@ -1565,7 +1581,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             }
         });
 	}
-    
+
     clickSplittedWarningYes(): void {
         this.splittedWarningMsgs.splice(0, 1);
         this.showNextSplittedWarningMessage();

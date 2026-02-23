@@ -271,6 +271,10 @@ import java.util.function.Function;
 import java.util.logging.Level;
 import java.util.stream.Collectors;
 
+// Issue 2407204: Optimistic Locking Imports
+import com.tiptech.tipqaservices.error.OptimisticLockException;
+import org.hibernate.StaleObjectStateException;
+
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 import static com.tiptech.tipqadatamodel.util.StringHelper.booleanToSimpleString;
@@ -1068,7 +1072,7 @@ public class NonconformanceService {
 //                }
 //            }
         } else {
-            nonconformanceDAO.updateNonconformance(nonconformance);
+            updateNcRecordWithOptimisticLock(nonconformance);
         }
 
         //if(!isNull(aRequest.getIsFromSFE()) && aRequest.getIsFromSFE() && isNew && !isNull(aRequest.getSerialMaster()) && (aRequest.getSerialMaster().size() > 0) && !isNull(aRequest.getIsIPReinspect()) && aRequest.getIsIPReinspect()){
@@ -1255,7 +1259,7 @@ public class NonconformanceService {
 
             fetched.setRevision(revision);
 
-            nonconformanceDAO.updateNonconformance(fetched);
+            updateNcRecordWithOptimisticLock(fetched);
 
             if (!previousStatus.equals(fetched.getNcStatus()) || !previousResp.equals(fetched.getNcWhoResp())) {
                 agingService.saveAgingInfo("NC", fetched.getNcsn(), previousStatus, fetched.getNcStatus(),
@@ -2077,6 +2081,61 @@ public class NonconformanceService {
         }
     }
 
+    /**
+     * Issue 2407204: Optimistic Locking Helper Method
+     * Wraps NC record update with optimistic lock exception handling.
+     * Catches Hibernate StaleObjectStateException and converts to OptimisticLockException
+     * with full context (current version, last modified by, etc.)
+     *
+     * @param record The NC domain record to update
+     * @throws OptimisticLockException if concurrent modification detected
+     * @throws Exception for other errors
+     */
+    private void updateNcRecordWithOptimisticLock(Nonconform record) throws Exception {
+        try {
+            nonconformanceDAO.updateNonconformance(record);
+        } catch (StaleObjectStateException e) {
+            logger.warn("Hibernate StaleObjectStateException for NC {}: {}", record.getNcsn(), e.getMessage());
+            // Fetch current record to get latest version and who modified it
+            Nonconform currentRecord = nonconformanceDAO.getNonconformance(record.getNcsn(), record.getBusinessUnit());
+            throw new OptimisticLockException(
+                "This NC record was modified by another user while you were editing. Please refresh and try again.",
+                record.getVersion(),
+                currentRecord != null ? currentRecord.getVersion() : null,
+                "NC",
+                record.getNcsn(),
+                currentRecord != null ? currentRecord.getWhoModified() : null
+            );
+        } catch (jakarta.persistence.OptimisticLockException e) {
+            logger.warn("JPA OptimisticLockException for NC {}: {}", record.getNcsn(), e.getMessage());
+            // Fetch current record to get latest version and who modified it
+            Nonconform currentRecord = nonconformanceDAO.getNonconformance(record.getNcsn(), record.getBusinessUnit());
+            throw new OptimisticLockException(
+                "This NC record was modified by another user while you were editing. Please refresh and try again.",
+                record.getVersion(),
+                currentRecord != null ? currentRecord.getVersion() : null,
+                "NC",
+                record.getNcsn(),
+                currentRecord != null ? currentRecord.getWhoModified() : null
+            );
+        } catch (Exception e) {
+            if (e.getMessage() != null && e.getMessage().contains("Row was updated or deleted")) {
+                logger.warn("Optimistic lock exception detected by message for NC {}: {} ({})",
+                    record.getNcsn(), e.getMessage(), e.getClass().getName());
+                // Fetch current record to get latest version and who modified it
+                Nonconform currentRecord = nonconformanceDAO.getNonconformance(record.getNcsn(), record.getBusinessUnit());
+                throw new OptimisticLockException(
+                    "This NC record was modified by another user while you were editing. Please refresh and try again.",
+                    record.getVersion(),
+                    currentRecord != null ? currentRecord.getVersion() : null,
+                    "NC",
+                    record.getNcsn(),
+                    currentRecord != null ? currentRecord.getWhoModified() : null
+                );
+            }
+            throw e;
+        }
+    }
 
     private List<NcLineDTO> saveNcLines(List<NcLineDTO> dtos, long aNcsn, String loginId, String businessUnit) throws Exception {
         return saveNcLines(dtos, aNcsn, loginId, businessUnit, null);
@@ -2541,7 +2600,7 @@ public class NonconformanceService {
         fetched.setNcDateCca(null);
         fetched.setNcDatePre(null);
 
-        nonconformanceDAO.updateNonconformance(fetched);
+        updateNcRecordWithOptimisticLock(fetched);
         //mwi 6/6/2016 #31965 - write out the G_HOST_TRANS records
         doMrbUploadHold(fetched);
         //mwi 6/6/2016 #31965 - updateRelation the NC Aging data
@@ -2576,7 +2635,7 @@ public class NonconformanceService {
             saveTraceableElements(params.getTraceableElements(), fetched.getNcsn());
             BigDecimal ncQty = nonconformanceDAO.getNcSerialMasterQty(fetched.getNcsn(), businessUnit);
             fetched.setNcQtyNc(ncQty);
-            nonconformanceDAO.updateNonconformance(fetched);
+            updateNcRecordWithOptimisticLock(fetched);
         }
 
         //mwi 6/6/2016 #31965 - updateRelation the IP Transact and IP Result data - for serialized records
@@ -2967,7 +3026,7 @@ public class NonconformanceService {
                         }
                     }
 
-                    nonconformanceDAO.updateNonconformance(ncRecord);
+                    updateNcRecordWithOptimisticLock(ncRecord);
                     ncSerialMasterBeforeUpdates = nonconformanceDAO.getNcSerialMasters(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
 
                     saveNcSerialMaster(req.getSerialMaster(), ncRecord.getNcsn(), req.getBusinessUnit(), false);
@@ -3506,7 +3565,7 @@ public class NonconformanceService {
         if (!isNull(session)) {
             nonconformanceDAO.writeNonconformance(session, fetched, false);
         } else {
-            nonconformanceDAO.updateNonconformance(fetched);
+            updateNcRecordWithOptimisticLock(fetched);
         }
         //mwi 6/6/2016 #31965 - write out the G_HOST_TRANS records
         doMrbUploadHold(fetched);
@@ -5528,7 +5587,7 @@ public class NonconformanceService {
             fetched.setNcDeptResp(ncDeptResp);
         }
 
-        nonconformanceDAO.updateNonconformance(fetched);
+        updateNcRecordWithOptimisticLock(fetched);
 
         if (!previousStatus.equals(fetched.getNcStatus()) || !previousResp.equals(fetched.getNcWhoResp())) {
             agingService.saveAgingInfo("NC", fetched.getNcsn(), previousStatus, fetched.getNcStatus(),
@@ -7581,7 +7640,7 @@ public class NonconformanceService {
                             ncRecord.getNcWhoResp(), ncRecord.getNcDeptResp(), ncRecord.getNcRev(),
                             null, userInfo.getLoginId(), userInfo.getBusinessUnit());
                 } else if(req.isIsNcUpdating()) {
-                    nonconformanceDAO.updateNonconformance(ncRecord);
+                    updateNcRecordWithOptimisticLock(ncRecord);
 //                    if (!previousStatus.equals(ncRecord.getNcStatus()) || !previousResp.equals(ncRecord.getNcWhoResp())) {
 //                        agingService.saveAgingInfo("NC", ncRecord.getNcsn(), previousStatus, ncRecord.getNcStatus(),
 //                            ncRecord.getNcWhoResp(), ncRecord.getNcDeptResp(), ncRecord.getNcRev(),
@@ -7884,7 +7943,7 @@ public class NonconformanceService {
         ncRecord.setApprovalMtsn(memoService.saveMemo("NC", req.getBusinessUnit(), req.getApprovalDescription(), 0L));
         ncRecord.setDateModified(dateUtils.getCurrentUTCDate());
         ncRecord.setWhoModified(userInfo.getLoginId());
-        nonconformanceDAO.updateNonconformance(ncRecord);
+        updateNcRecordWithOptimisticLock(ncRecord);
         response.setNcRecord(ncRecord);
         return response;
     }
@@ -8199,7 +8258,7 @@ public class NonconformanceService {
         return qtyToDeduct;
     }
 
-     private Nonconform updateNcData(BigDecimal qtyToAdd, BigDecimal qtyToDeduct, long ncsn, String businessUnit, Nonconform potentiallyUpdatedNcRecord) throws SQLException, IllegalAccessException, InvocationTargetException{
+     private Nonconform updateNcData(BigDecimal qtyToAdd, BigDecimal qtyToDeduct, long ncsn, String businessUnit, Nonconform potentiallyUpdatedNcRecord) throws SQLException, IllegalAccessException, InvocationTargetException, Exception{
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(ncsn, businessUnit);
         String[] excludedProperties = {"ncPnDesc", "binLocationCode","unitOfMeasure","mslLevel","ncDateCreat","ncDatePre","ncDateCls","ncDateCca","ncDateDis","ncDateAppr","dueDate","dateModified"};
         Boolean isModified = (PropertyHelper.isModified(ncRecord, potentiallyUpdatedNcRecord, false, excludedProperties));
@@ -8215,7 +8274,7 @@ public class NonconformanceService {
             ncRecord.setNcQtyInsp(ncRecord.getNcQtyInsp().subtract(qtyToDeduct));
             ncRecord.setNcLotQty(ncRecord.getNcLotQty().add(qtyToAdd));
             ncRecord.setNcLotQty(ncRecord.getNcLotQty().subtract(qtyToDeduct));
-            nonconformanceDAO.updateNonconformance(ncRecord);
+            updateNcRecordWithOptimisticLock(ncRecord);
          }
          return ncRecord;
      }
@@ -8418,7 +8477,7 @@ public class NonconformanceService {
                 default:
                     continue;
             }
-            nonconformanceDAO.updateNonconformance(record);
+            updateNcRecordWithOptimisticLock(record);
             response.setData(true);
         }
         return response;
@@ -8516,7 +8575,7 @@ public class NonconformanceService {
                     nonconform.setNcQtyInsp(newCount);
                 }
                 nonconform.setNcQtyNc(aRequest.getNcQtyToAddOrRemove());
-                nonconformanceDAO.updateNonconformance(nonconform);
+                updateNcRecordWithOptimisticLock(nonconform);
             }
         }
 
@@ -8545,7 +8604,7 @@ public class NonconformanceService {
                 BigDecimal newNcCount = nonconform.getNcQtyNc().add(aRequest.getNcQtyToAddOrRemove());
                 nonconform.setNcQtyNc(newNcCount);
                 nonconform.setWorkOrder(aRequest.getWorkOrder());
-                nonconformanceDAO.updateNonconformance(nonconform);
+                updateNcRecordWithOptimisticLock(nonconform);
             }
         }
 
@@ -9176,7 +9235,7 @@ public class NonconformanceService {
                 nc.setModLinkSn(0L);
                 nc.setModLinkFrom(null);
             }
-            nonconformanceDAO.updateNonconformance(nc);
+            updateNcRecordWithOptimisticLock(nc);
 
             // save memo text if present
             long mtsn = memosDAO.updateMemo("NC", req.getVoidComment(), req.getBusinessUnit(), 0L);

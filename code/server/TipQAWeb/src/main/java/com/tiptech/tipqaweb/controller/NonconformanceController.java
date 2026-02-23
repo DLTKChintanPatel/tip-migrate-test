@@ -90,6 +90,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+// Issue 2407204: Optimistic Locking Import
+import com.tiptech.tipqaservices.error.OptimisticLockException;
+
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import jakarta.servlet.http.HttpSession;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -688,7 +691,7 @@ public class NonconformanceController {
 
     @RequestMapping(value = "/nc/createOrUpdate", method = RequestMethod.PUT)
     public @ResponseBody
-    NcCreateAndUpdateRequestDTO createOrUpdateNc(@RequestBody NcCreateAndUpdateRequestDTO req) {
+    ResponseEntity<NcCreateAndUpdateRequestDTO> createOrUpdateNc(@RequestBody NcCreateAndUpdateRequestDTO req) {
         NcCreateAndUpdateRequestDTO response = null;
 
         // Implementation is in exploded view, unsure if this can/should be condensed or not before further implementation.
@@ -702,12 +705,30 @@ public class NonconformanceController {
             }else{
                 throw new IllegalStateException("Unauthorized Access");
             }
+            return ResponseEntity.ok(response);  // HTTP 200
+
+        } catch (OptimisticLockException e) {
+            // Issue 2407204: HTTP 409 Conflict for concurrent modification
+            logger.warn("Optimistic lock conflict for NC {}: {}",
+                req != null && req.getNonconformance() != null ? req.getNonconformance().getNcsn() : "unknown", e.getMessage());
+
+            response = new NcCreateAndUpdateRequestDTO();
+            response.setSuccess(false);
+            response.setMessage(e.getDetailedMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setCurrentVersion(e.getCurrentVersion());
+            response.setExpectedVersion(e.getExpectedVersion());
+            response.setLastModifiedBy(e.getLastModifiedBy());  // Include who modified the record
+
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(response);  // HTTP 409
+
         } catch (Exception e) {
             response = new NcCreateAndUpdateRequestDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);  // HTTP 500
         }
-        return response;
     }
 
     @RequestMapping(value = "/nc/holdOrRelease", method = RequestMethod.PUT)

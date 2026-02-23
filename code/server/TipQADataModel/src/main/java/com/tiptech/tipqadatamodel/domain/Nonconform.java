@@ -164,6 +164,8 @@ public class Nonconform  extends DomainBase {
      @JsonSerialize(using= UTCDateSerializer.class)
      @JsonDeserialize(using= UTCDateDeserializer.class)
      private Date hostLastImportDate;
+     // Issue 2407204: Optimistic Locking Version Control
+     private Long version;
      // non-db fields
      private String ncPnDesc;
      private String unitOfMeasure;   // WR-II-35481-0155
@@ -1072,6 +1074,15 @@ public class Nonconform  extends DomainBase {
 
     public void setHostLastImportDate(Date hostLastImportDate) {
         this.hostLastImportDate = hostLastImportDate;
+    }
+
+    // Issue 2407204: Optimistic Locking Version Control
+    public Long getVersion() {
+        return version;
+    }
+
+    public void setVersion(Long version) {
+        this.version = version;
     }
 
     public BigDecimal getSupplierRespQty() {

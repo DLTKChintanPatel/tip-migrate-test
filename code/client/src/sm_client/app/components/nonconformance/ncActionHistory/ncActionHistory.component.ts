@@ -18,6 +18,8 @@ import { NcActionHistoryService } from "./ncActionHistory.service";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { TipAttachmentBarSaveAttachmentGrpEvent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
+// Issue 2407204: Optimistic Locking Import
+import { ConflictHandlerService } from '../../../common/services/conflict-handler.service';
 
 @Component({
     selector: 'nc-action-history',
@@ -27,7 +29,7 @@ import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
         CommonModule,
         FormsModule,
         GenericHistory
-    ],    
+    ],
 })
 export class NcActionHistoryComponent extends NonconformanceCommonController implements OnInit, OnDestroy, AfterViewInit {
 
@@ -42,8 +44,8 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
     latestActionHistoryRecord: NcAging;
     canEditActionHistory: boolean = false;
 
-	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, private ncActionHistoryService: NcActionHistoryService, router: Router) {
-        super('ncActionHistory', domain, tipSharedService, notificationService, nonconformanceService, router);
+	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, private ncActionHistoryService: NcActionHistoryService, router: Router, protected conflictHandler: ConflictHandlerService) {
+        super('ncActionHistory', domain, tipSharedService, notificationService, nonconformanceService, router, conflictHandler);
 
         this.ncActionHistoryGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NONCONFORMANCE_ACTION_HISTORY_GRID_CONTAINER;
         this.ncActionHistoryGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.NONCONFORMANCE_ACTION_HISTORY_GENERIC_NAME;
@@ -61,10 +63,13 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
                 if (!this.objectIsEmpty(data)) {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else if (data.isLocked && data.lockedBy != this.userData.loginId) {
-                        let warningMessage = generateRecordLockInfoMessage(this.vari, data);
-                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
+                    }
+                    // Issue 2407204: Disabled lock warning - optimistic locking handles conflicts on save
+                    // else if (data.isLocked && data.lockedBy != this.userData.loginId) {
+                    //     let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                    //     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    // }
+                    else {
                         if (this.notificationService) {
                             this.manageSubscription("NC" + this.ncRec.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
                         }
@@ -112,7 +117,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
     }
 
     ngAfterViewInit(): void {
-        
+
     }
 
     loadData(): void {
@@ -204,7 +209,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
                 e.event.stopPropagation();
             }
         };
-        
+
         gridConfig.stateStoring = this.genericHistoryComponent.gridHelper.initGridStateStoring();
         gridConfig.toolbar = this.genericHistoryComponent.gridHelper.getToolBarConfig(gridConfig.columns);
         return gridConfig;
