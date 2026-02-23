@@ -1090,7 +1090,12 @@ public class CorrectiveActionService extends BaseDAO {
         Correct caRecord = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         CaTypeHistDTO caTypeHistObj = caTypeDAO.getCaTypeHistDTO(caRecord.getCaType(), caRecord.getTypeRev(), businessUnitList);
-        List<CaTaskPlan> caTaskPlansFromDb = caTaskPlanDAO.getCaTaskPlans(request.getBusinessUnit(), request.getCasn(), request.getLetters());
+        
+        // For consolidated task plans, fetch ALL task plans (not just current letter)
+        // This allows proper matching and completion of tasks across all letters
+        boolean isConsolidated = "T".equals(caTypeHistObj.getConsolidateTaskPlan());
+        List<String> lettersToFetch = isConsolidated ? new ArrayList<>() : request.getLetters();
+        List<CaTaskPlan> caTaskPlansFromDb = caTaskPlanDAO.getCaTaskPlans(request.getBusinessUnit(), request.getCasn(), lettersToFetch);
 
         if (!isNull(caTaskPlansFromDb)) {
             for (int j = 0; j < caTaskPlansFromDb.size(); j++) {
@@ -1102,11 +1107,20 @@ public class CorrectiveActionService extends BaseDAO {
                         caTaskPlans.get(i).setIndex(j);
                     }
                 }
+                // For consolidated plans: only delete if task is for current letter (avoid deleting other letters' tasks)
+                // For non-consolidated plans: delete as normal
                 if (!found) {
-                    try {
-                        caTaskPlanDAO.deleteTaskPlan(caTaskPlansFromDb.get(j));
-                    } catch (Exception ex) {
-                        Logger.getLogger(CorrectiveActionService.class.getName()).log(Level.SEVERE, null, ex);
+                    boolean shouldDelete = true;
+                    if (isConsolidated && !request.getLetters().isEmpty()) {
+                        // Only delete if this task belongs to the letter being processed
+                        shouldDelete = request.getLetters().contains(caTaskPlansFromDb.get(j).getCaLetter());
+                    }
+                    if (shouldDelete) {
+                        try {
+                            caTaskPlanDAO.deleteTaskPlan(caTaskPlansFromDb.get(j));
+                        } catch (Exception ex) {
+                            Logger.getLogger(CorrectiveActionService.class.getName()).log(Level.SEVERE, null, ex);
+                        }
                     }
                 }
             }
@@ -1160,6 +1174,35 @@ public class CorrectiveActionService extends BaseDAO {
             responseList.add(caTaskPlanDTO);
             response.setCaTaskPlans(responseList);
         }
+        // If this is a consolidated CA and any task was completed in this request,
+        // ensure all CA letters have their revised date/by updated.
+        boolean anyCompletedInRequest = false;
+        if (!isNull(caTaskPlans)) {
+            for (CaTaskPlanDTO dto : caTaskPlans) {
+                if (dto.isIsTaskCompleting() || dto.getDateVerified() != null || !isNullorEmpty(dto.getVerifiedBy())) {
+                    anyCompletedInRequest = true;
+                    break;
+                }
+            }
+        }
+
+        if (isConsolidated && anyCompletedInRequest) {
+            Date dateToday = dateUtils.getCurrentUTCDate();
+            List<CalineCaCo> allLetters = calineCaCoDAO.getCalineCaCoForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
+            if (!isNull(allLetters)) {
+                for (CalineCaCo letter : allLetters) {
+                    letter.setRevisedBy(request.getLoginId());
+                    letter.setRevisedDate(dateToday);
+                    letter.setRevision(letter.getRevision() + 1);
+                    try {
+                        correctiveActionDAO.updateCalineCaCo(letter);
+                    } catch (Exception ex) {
+                        Logger.getLogger(CorrectiveActionService.class.getName()).log(Level.SEVERE, null, ex);
+                    }
+                }
+            }
+        }
+
         return response;
     }
 
@@ -1961,7 +2004,7 @@ public class CorrectiveActionService extends BaseDAO {
                 setDeafultValuesCalineCaCo(calineCaCoUpdate);
             } else {
                 updatesCalineCaCo.setRevision(fetchedCalineCaCo.getRevision());
-                String[] excludedProperties = {"calineCaCoPk", "revisedDate", "dateRcaDefined", "datePcaDefined", "causeDescription", "correctiveActionDescription", "preventiveActionDescription", "isCauseAttachmentRevised", "isCaAttachmentRevised", "isPaAttachmentRevised"};
+                String[] excludedProperties = {"calineCaCoPk", "revisedDate", "revisedBy", "dateRcaDefined", "datePcaDefined", "causeDescription", "correctiveActionDescription", "preventiveActionDescription", "isCauseAttachmentRevised", "isCaAttachmentRevised", "isPaAttachmentRevised", "isCurrentlyBeingModified"};
                 canSave = PropertyHelper.isModified(fetchedCalineCaCo, updatesCalineCaCo, false, excludedProperties)
                         || ("T".equalsIgnoreCase(calineCaCo.getIsCauseTextRevised()))
                         || ("T".equalsIgnoreCase(calineCaCo.getIsCaTextRevised()))
@@ -2987,12 +3030,19 @@ public class CorrectiveActionService extends BaseDAO {
 
     private BaseDTO hasTaskPlans(Correct carecord, CaTypeHistDTO caType) throws Exception {
         BaseDTO response = new BaseDTO();
-//        boolean hasTaskPlan = true;
-        Set letterWithTaskPlan = caTaskPlanDAO.getLetterByTaskPlan(carecord.getBusinessUnit(), carecord.getCasn());
+        // Build set of letters that have at least one completed (verified) task plan.
+        // Auto-fill creates unverified records for all letters in consolidated CAs, so checking
+        // record existence alone is not sufficient — we require at least one verified task per letter.
+        List<CaTaskPlan> allTaskPlans = caTaskPlanDAO.getCaTaskPlans(carecord.getBusinessUnit(), carecord.getCasn(), new ArrayList<>());
+        Set<String> letterWithCompletedTaskPlan = new HashSet<>();
+        for (CaTaskPlan tp : allTaskPlans) {
+            if (tp.getDateVerified() != null) {
+                letterWithCompletedTaskPlan.add(tp.getCaLetter());
+            }
+        }
         List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(carecord.getBusinessUnit(), carecord.getCasn());
         for (int i = 0; i < calineCaCo.size(); i++) {
-            if ("F".equals(caType.getDisableTaskPlan()) && "T".equals(calineCaCo.get(i).getDetailTaskPlanReq()) && !letterWithTaskPlan.contains(calineCaCo.get(i).getCaLetter())) {
-//                hasTaskPlan = false;
+            if ("F".equals(caType.getDisableTaskPlan()) && "T".equals(calineCaCo.get(i).getDetailTaskPlanReq()) && !letterWithCompletedTaskPlan.contains(calineCaCo.get(i).getCaLetter())) {
                 response.setMessage("INSERT_TASK_PLAN_WARN");
                 return response;
             }
