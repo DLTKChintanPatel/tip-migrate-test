@@ -110,8 +110,11 @@ public class CheckpointManager {
      */
     public void updateProgress(long dmsn, String businessUnit, String status, int chunksCreated) {
         synchronized (lock) {
-            checkpoint.lastProcessedDmsn = Math.max(checkpoint.lastProcessedDmsn, dmsn);  // Task 2588926: always track highest DMSN, not last written (multi-thread safe)
-            checkpoint.lastProcessedBusinessUnit = businessUnit;
+            // Task 2588926: always retain highest DMSN and its paired BU across all writer threads
+            if (dmsn >= checkpoint.lastProcessedDmsn) {
+                checkpoint.lastProcessedDmsn = dmsn;
+                checkpoint.lastProcessedBusinessUnit = businessUnit;
+            }
             checkpoint.processedCount++;
             checkpoint.totalChunksCreated += chunksCreated;
 
@@ -152,6 +155,17 @@ public class CheckpointManager {
             } catch (IOException e) {
                 logger.error("Failed to save checkpoint: {}", e.getMessage());
             }
+        }
+    }
+
+    /**
+     * Set total document count at job start
+     * Called once from reader after COUNT(*) query so status API can show progress percentage
+     */
+    public void setTotalDocuments(long totalDocuments) {
+        synchronized (lock) {
+            checkpoint.totalDocuments = totalDocuments;
+            logger.info("Total documents to process: {}", totalDocuments);
         }
     }
 

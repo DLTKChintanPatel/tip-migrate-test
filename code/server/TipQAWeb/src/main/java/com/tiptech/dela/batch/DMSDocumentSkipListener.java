@@ -33,6 +33,7 @@ public class DMSDocumentSkipListener implements SkipListener<DmsDocument, Proces
 
     private final DelaSkippedDocumentRepository skippedDocRepository;
     private final ErrorLogger errorLogger;
+    private final CheckpointManager checkpointManager;
 
     private Long jobExecutionId;
 
@@ -41,11 +42,14 @@ public class DMSDocumentSkipListener implements SkipListener<DmsDocument, Proces
      *
      * @param skippedDocRepository Repository for recording skipped documents
      * @param errorLogger Logger for flat file error logging (existing behavior)
+     * @param checkpointManager Checkpoint manager to record processor skip failures
      */
     public DMSDocumentSkipListener(DelaSkippedDocumentRepository skippedDocRepository,
-                                  ErrorLogger errorLogger) {
+                                  ErrorLogger errorLogger,
+                                  CheckpointManager checkpointManager) {
         this.skippedDocRepository = skippedDocRepository;
         this.errorLogger = errorLogger;
+        this.checkpointManager = checkpointManager;
     }
 
     /**
@@ -114,6 +118,10 @@ public class DMSDocumentSkipListener implements SkipListener<DmsDocument, Proces
 
         // Log to flat file (existing behavior - maintains backwards compatibility)
         errorLogger.log(doc.getDmsn(), doc.getBusinessUnit(), errorType, errorMessage);
+
+        // Update checkpoint failureCount so processor skips are visible in metrics
+        // Previously only write failures were counted — processor skips were invisible
+        checkpointManager.updateProgress(doc.getDmsn(), doc.getBusinessUnit(), "FAILED", 0);
 
         // Record in skipped documents table (NEW - enables retry and UI display)
         try {
