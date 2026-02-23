@@ -3874,8 +3874,24 @@ public class CorrectiveActionService extends BaseDAO {
         List<CaAging> actionList = correctiveActionDAO.getCaActionHistoryList(req.getCasn(), req.getBusinessUnit());
 
         Date now = dateUtils.getCurrentUTCDate();
-        CaAging last = actionList.get(0);
-        long delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
+        CaAging last;
+        long delay;
+        if (actionList.isEmpty()) {
+            Correct ca = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
+            last = new CaAging();
+            last.setCasn(ca.getCasn());
+            last.setAfterStat(ca.getCaStatus());
+            last.setAfterResp(ca.getCaWhoResp());
+            last.setAfterDept(ca.getCaDeptResp());
+            last.setRevision(String.valueOf(ca.getRevision()));
+            last.setActionDate(ca.getProcessDateCls() != null ? ca.getProcessDateCls() : ca.getCaDateCreat());
+            last.setBusinessUnit(ca.getBusinessUnit());
+            delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
+            logger.warn("This CA has no aging records. So, Using fallback data from CA record for void operation.", ca.getCasn());
+        } else {
+            last = actionList.get(0);
+            delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
+        }
 
         Transaction tx = null;
         Session session = sessionFactory.openSession();
