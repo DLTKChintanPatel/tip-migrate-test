@@ -246,6 +246,7 @@ public class OperationCodeService {
                                 response.setConcatenatedRouteCode(concatenatedRouteCode);
                                 response.setMessage("HAS_ACTIVE_ROUTE_CODE_WITH_OPERATION_WARNING");
                             } else {
+                                long oldRevision = request.getOperationRecord().getRevision();
                                 request.getOperationRecord().setRevision(request.getOperationRecord().getRevision() + 1);
                                 request.getOperationRecord().setDateModified(dateModified);
                                 request.getOperationRecord().setWhoModified(userInfo.getLoginId());
@@ -258,7 +259,30 @@ public class OperationCodeService {
                                 if(!isNull(changeEvent)) {
                                     changeEvent.setDateModified(dateModified);
                                 }
-                                operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), false, changeEvent, request.getRequiredToolsList());
+
+                                // Copy asset requirements from previous revision if not provided
+                                List<OpCritRequiredTools> requiredToolsToSave = request.getRequiredToolsList();
+                                if(requiredToolsToSave == null || requiredToolsToSave.isEmpty()) {
+                                    // Get asset requirements from previous revision
+                                    List<OpCritRequiredTools> previousRevisionTools = operationDAO.getOpCriteriaReqToolList(
+                                        request.getOperationRecord().getOperationCode(),
+                                        oldRevision,
+                                        request.getOperationRecord().getBusinessUnit(),
+                                        request.getOperationRecord().getPlanNumber(),
+                                        request.getOperationRecord().getPlanRevision()
+                                    );
+                                    if(previousRevisionTools != null && !previousRevisionTools.isEmpty()) {
+                                        requiredToolsToSave = new ArrayList<>();
+                                        for(OpCritRequiredTools oldTool : previousRevisionTools) {
+                                            OpCritRequiredTools newTool = new OpCritRequiredTools();
+                                            newTool.setAssetName(oldTool.getAssetName());
+                                            newTool.setAssetType(oldTool.getAssetType());
+                                            requiredToolsToSave.add(newTool);
+                                        }
+                                    }
+                                }
+
+                                operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), false, changeEvent, requiredToolsToSave);
                                 if(!"N".equals(request.getOperationRecord().getLaunchExternalType())) {
                                     GUiCustomRecords latestCustomRecord = customElementDAO.getMaxVersionedCustomRecord(request.getOperationRecord().getGOperationPk(),
                                             request.getOperationRecord().getRevision(), "SN");
@@ -289,7 +313,9 @@ public class OperationCodeService {
                                 response.setOperationRecord(request.getOperationRecord());
                                 response.setRequiredToolsList(operationDAO.getOpCriteriaReqToolList(request.getOperationRecord().getOperationCode(),
                                     request.getOperationRecord().getRevision(),
-                                    request.getOperationRecord().getBusinessUnit()));
+                                    request.getOperationRecord().getBusinessUnit(),
+                                    request.getOperationRecord().getPlanNumber(),
+                                    request.getOperationRecord().getPlanRevision()));
                             }
                         }
                         else{
@@ -326,7 +352,9 @@ public class OperationCodeService {
                             response.setOperationRecord(request.getOperationRecord());
                             response.setRequiredToolsList(operationDAO.getOpCriteriaReqToolList(request.getOperationRecord().getOperationCode(),
                                     request.getOperationRecord().getRevision(),
-                                    request.getOperationRecord().getBusinessUnit()));
+                                    request.getOperationRecord().getBusinessUnit(),
+                                    request.getOperationRecord().getPlanNumber(),
+                                    request.getOperationRecord().getPlanRevision()));
                         }
                         else{
                             response.setMessage("DUPLICATE_OPERATION_CODE");
@@ -536,11 +564,32 @@ public class OperationCodeService {
         if(!isNull(existingOpCodeRecord)){
             // it's already been built
             if ("I".equals(existingOpCodeRecord.getRStatus())) {
+                long oldRevision = existingOpCodeRecord.getRevision();
                 existingOpCodeRecord.setRStatus("A");
                 existingOpCodeRecord.setDateModified(dateUtils.getCurrentUTCDate());
                 existingOpCodeRecord.setWhoModified(userInfo.getLoginId());
                 existingOpCodeRecord.setRevision(existingOpCodeRecord.getRevision() + 1);
-                operationDAO.saveOrUpdateOperationCodeInCurrentTransaction(existingOpCodeRecord, false, null, null);
+
+                // Copy asset requirements from previous revision
+                List<OpCritRequiredTools> requiredToolsToCopy = operationDAO.getOpCriteriaReqToolList(
+                    existingOpCodeRecord.getOperationCode(),
+                    oldRevision,
+                    existingOpCodeRecord.getBusinessUnit(),
+                    existingOpCodeRecord.getPlanNumber(),
+                    existingOpCodeRecord.getPlanRevision()
+                );
+                List<OpCritRequiredTools> requiredToolsToSave = null;
+                if(requiredToolsToCopy != null && !requiredToolsToCopy.isEmpty()) {
+                    requiredToolsToSave = new ArrayList<>();
+                    for(OpCritRequiredTools oldTool : requiredToolsToCopy) {
+                        OpCritRequiredTools newTool = new OpCritRequiredTools();
+                        newTool.setAssetName(oldTool.getAssetName());
+                        newTool.setAssetType(oldTool.getAssetType());
+                        requiredToolsToSave.add(newTool);
+                    }
+                }
+
+                operationDAO.saveOrUpdateOperationCodeInCurrentTransaction(existingOpCodeRecord, false, null, requiredToolsToSave);
             }
             newOperationRecord = existingOpCodeRecord;
         } else {
@@ -561,7 +610,27 @@ public class OperationCodeService {
                 newOperationRecord.setPlanNumber(req.getNewPlanNumber());
                 newOperationRecord.setPlanRevision(req.getNewPlanRevision());
                 newOperationRecord.setPlanApprovalStatus(req.getNewPlanApprovalStatus());
-                operationDAO.saveOrUpdateOperationCodeInCurrentTransaction(newOperationRecord, true, null, null);
+
+                // Copy asset requirements from old operation
+                List<OpCritRequiredTools> oldRequiredTools = operationDAO.getOpCriteriaReqToolList(
+                    oldOperationRecord.getOperationCode(),
+                    oldOperationRecord.getRevision(),
+                    oldOperationRecord.getBusinessUnit(),
+                    oldOperationRecord.getPlanNumber(),
+                    oldOperationRecord.getPlanRevision()
+                );
+                List<OpCritRequiredTools> newRequiredTools = null;
+                if(oldRequiredTools != null && !oldRequiredTools.isEmpty()) {
+                    newRequiredTools = new ArrayList<>();
+                    for(OpCritRequiredTools oldTool : oldRequiredTools) {
+                        OpCritRequiredTools newTool = new OpCritRequiredTools();
+                        newTool.setAssetName(oldTool.getAssetName());
+                        newTool.setAssetType(oldTool.getAssetType());
+                        newRequiredTools.add(newTool);
+                    }
+                }
+
+                operationDAO.saveOrUpdateOperationCodeInCurrentTransaction(newOperationRecord, true, null, newRequiredTools);
 
                 SaveOperationCodeDataRequestDTO operationRelationDataRequest = new SaveOperationCodeDataRequestDTO();
                 operationRelationDataRequest.setOperationRecord(newOperationRecord);
@@ -702,7 +771,27 @@ public class OperationCodeService {
             newOperationRecord.setPlanNumber(request.getNewPlanNumber());
             newOperationRecord.setPlanRevision(request.getNewPlanRevision());
             newOperationRecord.setPlanApprovalStatus(request.getNewPlanApprovalStatus());
-            operationDAO.saveOrUpdateOperationCode(newOperationRecord, true, null, null);
+
+            // Copy asset requirements from old operation
+            List<OpCritRequiredTools> oldRequiredTools = operationDAO.getOpCriteriaReqToolList(
+                oldOperationRecord.getOperationCode(),
+                oldOperationRecord.getRevision(),
+                oldOperationRecord.getBusinessUnit(),
+                oldOperationRecord.getPlanNumber(),
+                oldOperationRecord.getPlanRevision()
+            );
+            List<OpCritRequiredTools> newRequiredTools = null;
+            if(oldRequiredTools != null && !oldRequiredTools.isEmpty()) {
+                newRequiredTools = new ArrayList<>();
+                for(OpCritRequiredTools oldTool : oldRequiredTools) {
+                    OpCritRequiredTools newTool = new OpCritRequiredTools();
+                    newTool.setAssetName(oldTool.getAssetName());
+                    newTool.setAssetType(oldTool.getAssetType());
+                    newRequiredTools.add(newTool);
+                }
+            }
+
+            operationDAO.saveOrUpdateOperationCode(newOperationRecord, true, null, newRequiredTools);
 
             SaveOperationCodeDataRequestDTO operationRelationDataRequest = new SaveOperationCodeDataRequestDTO();
             operationRelationDataRequest.setOperationRecord(newOperationRecord);
@@ -873,7 +962,7 @@ public class OperationCodeService {
     public OpCriteriaReqToolListResponseDTO getOpCriteriaReqToolList(OpCriteriaReqToolListRequestDTO request){
         OpCriteriaReqToolListResponseDTO response = new OpCriteriaReqToolListResponseDTO();
         List<OpCritRequiredTools> results = operationDAO.getOpCriteriaReqToolList(request.getOperationCode(),
-                request.getRevision(), request.getBusinessUnit());
+                request.getRevision(), request.getBusinessUnit(), request.getPlanNumber(), request.getPlanRevision());
         response.setOpCritRequiredToolList(results);
         return response;
     }
