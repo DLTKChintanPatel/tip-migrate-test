@@ -11343,7 +11343,7 @@ stgSpecificCriteria.getSiteCode() : null,
             return true;
         }
 
-        Long receivedQuantity;
+        BigDecimal receivedQuantity;
         List<StgSerialNum> stgSerialNums;
 
         if("T".equals(stgReceiver.getIsSerialControlled()) || "T".equals(stgReceiver.getIsTraceableControlled())) {
@@ -11351,7 +11351,9 @@ stgSpecificCriteria.getSiteCode() : null,
             if(isNull(stgSerialNums) || stgSerialNums.isEmpty()) {
                 return false;
             } else if("T".equals(stgReceiver.getIsSerialControlled())) {
-                receivedQuantity = stgSerialNums.stream().mapToLong(s -> s.getQuantity().longValue()).sum();
+                receivedQuantity = stgSerialNums.stream()
+                        .map(s -> s.getQuantity())
+                        .reduce(BigDecimal.ZERO, BigDecimal::add);
             } else {
                 receivedQuantity = stgSerialNums.stream()
                         .filter(s -> !isNullorEmpty(s.getDateCode())
@@ -11359,9 +11361,10 @@ stgSpecificCriteria.getSiteCode() : null,
                                 || !isNullorEmpty(s.getHeatCode())
                                 || !isNullorEmpty(s.getTraceCode())
                                 || !isNull(s.getShelfLifeExpire()))
-                        .mapToLong(s -> s.getQuantity().longValue()).sum();
+                        .map(s -> s.getQuantity())
+                        .reduce(BigDecimal.ZERO, BigDecimal::add);
             }
-            return receivedQuantity.equals(stgReceiver.getLotQty().longValue());
+            return receivedQuantity.compareTo(stgReceiver.getLotQty()) == 0;
         }
         return true;
     }
