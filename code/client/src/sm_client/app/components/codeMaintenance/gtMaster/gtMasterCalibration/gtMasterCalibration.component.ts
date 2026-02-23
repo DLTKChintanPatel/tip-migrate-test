@@ -455,10 +455,14 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
                         uiLayoutUtils.disableValidationIcons(this.GTDrawerView);
                     }
                 }
+                // Call updateViews() immediately so the initial render has correct data regardless of which branch is taken
+                this.updateViews();
+                this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
                 const customDataSub = this.loadCustomElementsData();
                 if (customDataSub) {
                     customDataSub.add(() => {
-                        // Execute these AFTER custom data is loaded
+                        // Re-apply after custom data is loaded to reflect fetched attachment group values
                         this.updateViews();
                         this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
                         this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
@@ -476,9 +480,15 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
                     });
                 } else {
                     // No custom data to load (new record or no custom elements)
-                    this.updateViews();
-                    this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-                    this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+                    // updateViews() already called above; refresh attachment bars to ensure OnPush CD fires
+                    setTimeout(() => {
+                        this.refreshAllAttachmentBars();
+                        this.elementComponentList.forEach(component => {
+                            if (component.getElement().elementType.startsWith("attachmentbar")) {
+                                component['cdr'].markForCheck();
+                            }
+                        });
+                    }, 0);
                 }
             });
         });
@@ -503,6 +513,13 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         this.criticalView.forEach(element => {
             if (element.elementType && element.elementType.startsWith("attachmentbar") && element.attachmentSettings) {
                 element.attachmentSettings = { ...element.attachmentSettings };
+                // Sync lookUpUIElementById to the new object reference so saveCustomElementsData()
+                // reads the correct attachmentGrp when saving (fixes new-record scenario where
+                // the old reference had null attachmentGrp after clearCustomDataElementValues())
+                const lookupEl = this.lookUpUIElementById ? this.lookUpUIElementById.get(element.elementId) : null;
+                if (lookupEl) {
+                    lookupEl.attachmentSettings = element.attachmentSettings;
+                }
             }
         });
     }
