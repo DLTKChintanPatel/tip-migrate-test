@@ -13,7 +13,7 @@ DECLARE @res int
 DECLARE @cnt int
 select @filename = 'm260212a'
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = 'TBD';
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.19.10';
 if @res = 1
 Begin
   PRINT 'skipped ' + @filename
@@ -27,15 +27,11 @@ Begin
 	-- ----------------------------------------------------------------------
 
 	-- Add PLAN_NUMBER column if it doesn't exist
-	set @cnt = (SELECT COUNT(*)
-				FROM INFORMATION_SCHEMA.COLUMNS
-				WHERE TABLE_NAME = 'OP_CRIT_REQ_TOOLS'
-				AND COLUMN_NAME = 'PLAN_NUMBER');
-
-	if @cnt = 0
+	set @cnt = dbo.columnExists('OP_CRIT_REQ_TOOLS', 'PLAN_NUMBER');
+	if @cnt < 1
 	begin
 		PRINT 'Adding PLAN_NUMBER column to OP_CRIT_REQ_TOOLS';
-		ALTER TABLE OP_CRIT_REQ_TOOLS ADD PLAN_NUMBER BIGINT NOT NULL DEFAULT 0;
+		ALTER TABLE OP_CRIT_REQ_TOOLS ADD PLAN_NUMBER NUMERIC(10,0) NOT NULL DEFAULT 0;
 		PRINT 'Successfully added PLAN_NUMBER column';
 	end
 	else
@@ -44,15 +40,11 @@ Begin
 	end;
 
 	-- Add PLAN_REVISION column if it doesn't exist
-	set @cnt = (SELECT COUNT(*)
-				FROM INFORMATION_SCHEMA.COLUMNS
-				WHERE TABLE_NAME = 'OP_CRIT_REQ_TOOLS'
-				AND COLUMN_NAME = 'PLAN_REVISION');
-
-	if @cnt = 0
+	set @cnt = dbo.columnExists('OP_CRIT_REQ_TOOLS', 'PLAN_REVISION');
+	if @cnt < 1
 	begin
 		PRINT 'Adding PLAN_REVISION column to OP_CRIT_REQ_TOOLS';
-		ALTER TABLE OP_CRIT_REQ_TOOLS ADD PLAN_REVISION BIGINT NOT NULL DEFAULT 0;
+		ALTER TABLE OP_CRIT_REQ_TOOLS ADD PLAN_REVISION NUMERIC(10,0) NOT NULL DEFAULT 0;
 		PRINT 'Successfully added PLAN_REVISION column';
 	end
 	else
@@ -61,11 +53,7 @@ Begin
 	end;
 
 	-- Update index OP_CRIT_REQ_TOOLS001 to include PLAN_NUMBER and PLAN_REVISION
-	set @cnt = (SELECT COUNT(*)
-				FROM sys.indexes
-				WHERE name = 'OP_CRIT_REQ_TOOLS001'
-				AND object_id = OBJECT_ID('OP_CRIT_REQ_TOOLS'));
-
+	set @cnt = dbo.indexExists('OP_CRIT_REQ_TOOLS', 'OP_CRIT_REQ_TOOLS001');
 	if @cnt > 0
 	begin
 		PRINT 'Dropping existing index OP_CRIT_REQ_TOOLS001';
