@@ -181,7 +181,16 @@ public class PaginationUtilDAO extends BaseDAO {
             StringBuilder baseResultInfo = new StringBuilder();
             String operator = filterOptions.get(1).asText();
             boolean skipDateConversion = mappedColumn != null && "true".equals(mappedColumn.get("skipDateConversion")) || shouldSkipDateConversion;
-            String filterValue = getFilterValue(operator, filterOptions.get(2), skipDateConversion, filterParameters);
+
+            JsonNode filterValueNode = filterOptions.get(2);
+            String dataType = mappedColumn != null ? mappedColumn.get("dataType") : null;
+            if ("number".equals(dataType) && filterValueNode.isTextual() && !isNumericInput(filterValueNode.asText())) {
+                return "1=0";
+            }
+
+            // Pass column metadata to handle boolean-to-number conversion for numeric columns
+            String filterValue = getFilterValue(operator, filterValueNode, skipDateConversion, filterParameters, mappedColumn);
+
             if ("contains".equals(operator) || operator.equals("startswith") || operator.equals("endswith")) {
                 baseResultInfo.append("LOWER(").append(dbColumnInfo).append(") ").append("LIKE")
                         .append(" LOWER(").append(filterValue).append(") ");
@@ -300,7 +309,7 @@ public class PaginationUtilDAO extends BaseDAO {
     }
 
     private String getFilterValue(String operator, JsonNode filterValueNode, boolean skipDateConversion,
-                                  Map<String, Object> filterParameters) {
+                                  Map<String, Object> filterParameters, Map<String, String> columnMetadata) {
         String filterValue = "";
         // Handle numbers and strings
         if (filterValueNode.isNumber()) {
@@ -312,7 +321,12 @@ public class PaginationUtilDAO extends BaseDAO {
                 filterValue = filterValueNode.asText();
             }
         } else if (filterValueNode.isBoolean()) {
-            filterValue = filterValueNode.asBoolean() ? "'T'" : "'F'";
+            String dataType = columnMetadata != null ? columnMetadata.get("dataType") : null;
+            if ("number".equals(dataType)) {
+                filterValue = filterValueNode.asBoolean() ? "1" : "0";
+            } else {
+                filterValue = filterValueNode.asBoolean() ? "'T'" : "'F'";
+            }
         } else if (DateUtils.isValidDate(filterValueNode.asText())) {
             // Handle date values - dates are already validated so no escaping needed
             /*
@@ -603,6 +617,18 @@ public class PaginationUtilDAO extends BaseDAO {
             date = dateUtils.convertToUTCTimezone(date);
         }
         return dateUtils.convertDateToString(date, "yyyy-MM-dd HH:mm:ss");
+    }
+
+    private boolean isNumericInput(String input) {
+        if (input == null || input.trim().isEmpty()) {
+            return false;
+        }
+        try {
+            new java.math.BigDecimal(input.trim());
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 
     /**
