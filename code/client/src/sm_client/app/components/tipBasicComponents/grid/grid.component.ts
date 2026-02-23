@@ -401,6 +401,7 @@ export class GridComponent implements OnInit, OnChanges {
 		}
 
 		if (this.currentGridState.shouldUpdateSelectionOnNextLoad && this.currentGridState.selectedHeaderRow) {
+			if (!this.currentGridState.listQueryInitiated) {return;}
 			if (this.currentGridState.currentPageIndex !== this.currentGridState.selectedHeaderRow.pageIndex
 				&& this.currentGridState.pageData.get(this.currentGridState.selectedHeaderRow.pageIndex)?.length) {
 				e.component.pageIndex(this.currentGridState.selectedHeaderRow.pageIndex);
