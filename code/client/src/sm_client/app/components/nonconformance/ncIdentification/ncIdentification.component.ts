@@ -2817,8 +2817,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D' && !(element == "fracasIdentifier" && this.ncPwAdmin.allowFracasReporting != 'T')) {
             let alreadyHidden = false;
-            for (let i = 0; i < this.NCDrawerView.length; i++) {
-                let hiddenElement = this.NCDrawerView[i];
+            for (let i = 0; i < this.NCDrawerView().length; i++) {
+                let hiddenElement = this.NCDrawerView()[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
                     alreadyHidden = true;
@@ -3122,7 +3122,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.lookUpUIElementById.get("ncLn").isRequired = false;
             this.lookUpUIElementById.get("releaseNum").isRequired = false;
         }
-        uiLayoutUtils.setValidationIconDisableForAdminDrawerAndEnableForOtherViews(this.NCDrawerView, [this.criticalView(), this.quantityView(), this.standardView(), this.partView(), this.popupView]);
+        uiLayoutUtils.setValidationIconDisableForAdminDrawerAndEnableForOtherViews(this.NCDrawerView(), [this.criticalView(), this.quantityView(), this.standardView(), this.partView(), this.popupView()]);
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */

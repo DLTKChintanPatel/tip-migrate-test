@@ -1486,8 +1486,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
             let alreadyHidden = false;
-            for (let i = 0; i < this.NCDrawerView.length; i++) {
-                let hiddenElement = this.NCDrawerView[i];
+            for (let i = 0; i < this.NCDrawerView().length; i++) {
+                let hiddenElement = this.NCDrawerView()[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
                     alreadyHidden = true;
@@ -1543,9 +1543,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             validate = (this.ncPwAdmin.allowEditInvestigation == "1" || this.ncPwAdmin.allowEditInvestigation == "2") ? "O" : "D";
             this.setElementState("ncInvestigation", readOnly, validate, (this.ncType.mustEnterInvestigation == "P") ? "T" : "F", this.ncType.editInvestOnDispTab);
             this.investigationAttachSettings.isViewOnly = readOnly === 'T' || this.ncData?.nclinesD?.length == 0;
-            for (let i = 0; i < this.NCDrawerView.length; i++) {
+            for (let i = 0; i < this.NCDrawerView().length; i++) {
                 //this flag is needed to skip the validation of those which are moved to drawer
-                this.lookUpUIElementById.get(this.NCDrawerView[i].id).isHidden = true;
+                this.lookUpUIElementById.get(this.NCDrawerView()[i].id).isHidden = true;
             }
         } else {
             setTimeout(() => this.enableDisableFields(), 0);
