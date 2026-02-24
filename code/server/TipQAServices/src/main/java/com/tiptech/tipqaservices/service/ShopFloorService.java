@@ -564,6 +564,37 @@ public class ShopFloorService {
         Map<String, Boolean> workOrderOperationMap = new HashMap<>();
         workOrderService.specInstByWorkOrderAndOperation(workOrderOperationList, businessUnitList, workOrderOperationMap);
 
+        // Pre-populate customDataFields from element definitions if any operation has custom data enabled
+        // This ensures columns appear even when no data captured yet
+        SFEWorkOrderDTO firstOpWithCustomData = operationList.stream()
+                .filter(op -> "T".equals(op.getDataCapture()))
+                .findFirst()
+                .orElse(null);
+
+        if (firstOpWithCustomData != null) {
+            try {
+                CustomElementGetRequestDTO elementsRequest = new CustomElementGetRequestDTO(
+                        firstOpWithCustomData.getGOperationPk(), firstOpWithCustomData.getOpcodeRevision(),
+                        "SN", "", firstOpWithCustomData.getStepSn(), firstOpWithCustomData.getBusinessUnit());
+                CustomElementGetResponseDTO elemResponse = customDataCaptureService.getElementsByCustomRecord(elementsRequest);
+
+                if (elemResponse != null && elemResponse.getElements() != null) {
+                    for (CustomElementDTO element : elemResponse.getElements()) {
+                        if ("O".equals(element.getDataCaptureLevel())
+                                && !"sectionHeader".equals(element.getElementType())
+                                && !"textarea".equals(element.getElementType())
+                                && !"attachmentbarWithTextarea".equals(element.getElementType())
+                                && !"spcDataEntry".equals(element.getElementType())) {
+                            String elementId = String.valueOf(element.getElementId());
+                            customDataFields.put(elementId, new CustomDataFieldDTO(elementId, element.getLabel(), "string"));
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                logger.error("Error fetching custom element definitions", e);
+            }
+        }
+
         // Fetch all custom data for all operations in a single batch query
         Map<String, List<SnCustomDataSummary>> customDataByDynamicKey = fetchCustomDataInBatch(operationList);
 

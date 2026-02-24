@@ -7550,15 +7550,19 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             };
             //Add other modules with Active status here &&
             params.conditions = JSON.stringify(q);
-            this.domain.listQuery.loadFunction(params, fromDashboard);
             if (!this.tipSharedService.stateInfoService.getCurrentState().includes("/app/shopfloorexecution/sfelist")) {
+                if (!fromDashboard) {
+                    this.domain.current.lastQuery = params as any;
+                }
                 this.navigateToListTab();
+            } else {
+                this.domain.listQuery.loadFunction(params, fromDashboard);
             }
         } else {
             if (this.domain.current.lastQuery) {
-                // sfeList.refreshData
-                this.domain.listQuery.refreshFunction();
-                if (!this.tipSharedService.stateInfoService.getCurrentState().includes("/app/shopfloorexecution/sfelist")) {
+                if (this.tipSharedService.stateInfoService.getCurrentState().includes("/app/shopfloorexecution/sfelist")) {
+                    this.domain.listQuery.refreshFunction();
+                } else {
                     this.navigateToListTab();
                 }
             }
