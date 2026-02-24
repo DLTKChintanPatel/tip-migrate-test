@@ -58,6 +58,7 @@ export type TipAgGridExportConfig = {
     enabled?: boolean;
     fileName?: string;
     allowExportSelectedData?: boolean;
+    showExportButton?: boolean;
 };
 
 /**
@@ -67,6 +68,7 @@ export type TipAgGridFilterConfig = {
     enableFloatingFilter?: boolean;
     enableHeaderFilter?: boolean;
     enableFilterRow?: boolean;
+    showClearFilterButton?: boolean;
 };
 
 /**
@@ -146,6 +148,9 @@ export type TipAgGridConfig<TRowData = any> = {
     rowDragging?: TipAgGridRowDraggingConfig;
     scrolling?: TipAgGridScrollingConfig;
     remoteOperations?: TipAgGridRemoteOperationsConfig;
+
+    // Navigation behavior
+    enableAutoEditOnTab?: boolean;
 
     // Key expression for row identification
     keyExpr?: string | string[];

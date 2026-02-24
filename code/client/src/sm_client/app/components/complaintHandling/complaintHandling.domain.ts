@@ -46,7 +46,8 @@ export type ChDomaintEvents = "CH_RECORD_CHANGED"
     | "SAVE_CONFIGURATION"
     | "LANGUAGE_READY"
     | "UI_CONFIG_LANGUAGE_CHANGED"
-    | "RECORD_REFRESHED";
+    | "RECORD_REFRESHED"
+    | "CUSTOMER_PART_VALIDATION_FAILED";
 
 export type FindFormEventPayload = {
     "event": ReassignFindFormReassignEvent | StandardTextFindFormOkClickEvent | LoginIdFindFormEvent;
@@ -89,6 +90,7 @@ export class ComplaintHandlingDomain extends PaginatedGridDomain<ChListDTO, ChDo
     externalCreateFlag: boolean;
     isChUpdating: boolean;
     isChCreating: boolean;
+    isProcessing: boolean = false;
     userHasEditAccess: boolean;
     userHasViewAccessForChType: boolean;
     relatedChTypeAllowsEdit: boolean;

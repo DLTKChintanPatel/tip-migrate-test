@@ -38,6 +38,15 @@ BEGIN
 				dbms_output.put_line('Column NOTI_TEMPLT_ASSIGNED already exists in FME_TYPE_HIST');
 	  END;
 
+      -- Set default template for existing records where email is enabled
+      BEGIN
+        UPDATE FME_TYPE_HIST
+        SET NOTI_TEMPLT_ASSIGNED = 'Default FME Task Plan Template'
+        WHERE SEND_TASK_EMAIL_ASSIGNED = 'T'
+          AND (NOTI_TEMPLT_ASSIGNED IS NULL OR NOTI_TEMPLT_ASSIGNED = '');
+        dbms_output.put_line('Updated ' || SQL%ROWCOUNT || ' FME_TYPE_HIST records with default template');
+      END;
+
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
