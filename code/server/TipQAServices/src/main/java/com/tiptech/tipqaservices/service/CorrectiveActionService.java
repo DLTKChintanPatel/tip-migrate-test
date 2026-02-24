@@ -1107,8 +1107,6 @@ public class CorrectiveActionService extends BaseDAO {
                         caTaskPlans.get(i).setIndex(j);
                     }
                 }
-                // For consolidated plans: only delete if task is for current letter (avoid deleting other letters' tasks)
-                // For non-consolidated plans: delete as normal
                 if (!found) {
                     boolean shouldDelete = true;
                     if (isConsolidated && !request.getLetters().isEmpty()) {
