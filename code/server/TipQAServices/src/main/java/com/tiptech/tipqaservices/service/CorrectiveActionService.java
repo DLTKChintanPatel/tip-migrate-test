@@ -1174,19 +1174,9 @@ public class CorrectiveActionService extends BaseDAO {
             responseList.add(caTaskPlanDTO);
             response.setCaTaskPlans(responseList);
         }
-        // If this is a consolidated CA and any task was completed in this request,
-        // ensure all CA letters have their revised date/by updated.
-        boolean anyCompletedInRequest = false;
-        if (!isNull(caTaskPlans)) {
-            for (CaTaskPlanDTO dto : caTaskPlans) {
-                if (dto.isIsTaskCompleting() || dto.getDateVerified() != null || !isNullorEmpty(dto.getVerifiedBy())) {
-                    anyCompletedInRequest = true;
-                    break;
-                }
-            }
-        }
 
-        if (isConsolidated && anyCompletedInRequest) {
+        // For consolidated CAs, always update revisedBy/revisedDate for all letters on any save
+        if (isConsolidated) {
             Date dateToday = dateUtils.getCurrentUTCDate();
             List<CalineCaCo> allLetters = calineCaCoDAO.getCalineCaCoForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
             if (!isNull(allLetters)) {
