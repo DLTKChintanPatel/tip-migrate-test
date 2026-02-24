@@ -34,6 +34,7 @@ export interface FmeType extends BaseInterface {
      escOverdueWcl?: number;
      notifiTempltWarnUser?: string;
      notifiTempltEscalation?: string;
+     notiTempltAssigned?: string;
      reqTaskActionDueDate?: string;
      sendTaskEmailAssigned?: string;
      sendTaskEmailPrior?: string;

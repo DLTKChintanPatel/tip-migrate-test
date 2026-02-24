@@ -477,11 +477,15 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
         this.isFieldsReadOnly = this.domain.isScreenReadOnly || objectIsEmpty(this.domain.currentSelectedRI) ||
             this.getInspStatus() == 'W' || this.domain.readOnlyRiRecord;
         GridHelper.scrollToSelectedListRowStandard(this.dataGrid().getGridInstance(), rowData[this.domain.getKeyName()]);
-        this.initializeRiIdentificationFields().then(() => {
-            if (navigateToPage) {
+        if (!this.domain.modifiedRiIdentRec) {
+            this.domain.modifiedRiIdentRec = {};
+        }
+        this.domain.modifiedRiIdentRec.riRecord = { ...rowData } as any;
+        if (navigateToPage) {
+            this.initializeRiIdentificationFields().then(() => {
                 this.navigateToIdentification();
-            }
-        });
+            });
+        }
     }
 
     navigateToIdentification(): void {
@@ -563,7 +567,7 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
             } else {
                 this.formatDate(data.riRecord);
                 this.domain.riIdentRec = data;
-                this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
+                this.domain.modifiedRiIdentRec = {...this.domain.riIdentRec};
                 // Trigger refresh of parent component header data
                 this.domain.riHeaderDataRefreshSignal.set(this.domain.riHeaderDataRefreshSignal() + 1);
             }

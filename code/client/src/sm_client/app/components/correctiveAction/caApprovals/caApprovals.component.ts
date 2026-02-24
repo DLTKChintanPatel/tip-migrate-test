@@ -499,7 +499,8 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 				this.caData.set({ ...this.caData(), caResults: data.caRecord });
 				this.domain.setHeaderInfo(this.caData().caResults);
 				super.unlockCa(this.caRecord().casn);
-				this.navigate(['/app/correctiveaction/caapprovals'], {});
+				// Bug Fix: Use navigateWithReload to refresh approval grid after adding requirement
+				this.navigateWithReload('/app/correctiveaction/caapprovals', { 'reload': '/app/correctiveaction/caapprovals' });
 			}
 		});
 	}
