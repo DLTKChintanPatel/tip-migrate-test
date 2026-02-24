@@ -315,7 +315,7 @@ export class IpInspectListComponent extends IpInspectCommonController implements
         this.domain.setSelectedListRow({ ...rowData });
 
         // Fix Bug 2520210: Update ipSelectRow immediately from list data to ensure header updates
-        this.domain.ipSelectRow = { ...rowData };
+        this.domain.ipSelectRow.set({ ...rowData });
         this.changeSelectedRow(false, navigateToPage);
     }
 

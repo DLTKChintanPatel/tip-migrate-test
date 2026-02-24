@@ -118,7 +118,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
         });
 
         this.windowFocusHandler = () => {
-            if (this.domain.dmData?.dmRecord?.dmsn) {
+            if (this.domain.dmData()?.dmRecord?.dmsn) {
                 this.refreshApprovalsFromServer();
             }
         };
@@ -537,7 +537,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                         return dmData;
                     });
                     if (data.dmDocument) {
-                        this.domain.dmData.dmRecord = lodash.cloneDeep(data.dmDocument);
+                        this.domain.dmData().dmRecord = lodash.cloneDeep(data.dmDocument);
                     }
                     this.loadDMApprovalsGrid();
                     this.domain.makeDmCopy();
@@ -969,14 +969,14 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
 
     refreshApprovalsFromServer(): void {
         let params = {
-            dmsn: this.domain.dmData.dmRecord.dmsn,
+            dmsn: this.domain.dmData().dmRecord.dmsn,
             businessUnit: this.userData.businessUnit
         };
         this.dmApprovalsService.getDMApprovalsData(params).subscribe(data => {
             if (data && data.approvalsResponseDTO) {
-                this.domain.dmData.approvals = data.approvalsResponseDTO;
+                this.domain.dmData().approvals = data.approvalsResponseDTO;
                 if (data.dmDocument) {
-                    this.domain.dmData.dmRecord = lodash.cloneDeep(data.dmDocument);
+                    this.domain.dmData().dmRecord = lodash.cloneDeep(data.dmDocument);
                 }
                 this.domain.makeDmCopy();
                 this.setApprovalData();
@@ -1001,7 +1001,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                         return dmData;
                     });
                     if (data.dmDocument) {
-                        this.domain.dmData.dmRecord = lodash.cloneDeep(data.dmDocument);
+                        this.domain.dmData().dmRecord = lodash.cloneDeep(data.dmDocument);
                     }
                     this.getCurruntRevision( this.domain.dmData().approvals);
                     this.changeSelection( this.domain.dmData().approvals );
