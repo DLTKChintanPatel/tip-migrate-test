@@ -2679,8 +2679,18 @@ public class CorrectiveActionService extends BaseDAO {
         CaProcessResponseDTO response = new CaProcessResponseDTO();
         List<CaAppr> approvalGroups = correctiveActionDAO.getCaApprovals(request.getCasn(), request.getBusinessUnit());
         CaTypeHistDTO caTypeObj = caTypeDAO.getCaTypeHistDTO(correctObj.getCaType(), correctObj.getTypeRev(), businessUnitList);
+
+        // Bug 2577201: Filter approvals to current revision only
+        // Root Cause: getCaApprovals returns approvals for ALL revisions, causing incorrect
+        // reassignment to approvers from previous revisions instead of current revision
+        // Solution: Filter to current revision before determining next approver
+        String currentRevision = correctObj.getCaRev();
+        List<CaAppr> currentRevisionApprovals = approvalGroups.stream()
+            .filter(appr -> currentRevision != null && currentRevision.equals(appr.getRevision()))
+            .collect(Collectors.toList());
+
         //get first record that you are not completing to assign to || get same record if rejecting
-        for (CaAppr apprList : approvalGroups) {
+        for (CaAppr apprList : currentRevisionApprovals) {
             if (apprList.getDatetimeAppr() == null && (!apprList.getPresp().equals(request.getGroupId()) || ("REJ").equals(request.getApprovalStatus()))) {
                 ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(apprList.getPresp(),"CA", correctObj.getBusinessUnit()), true);
                 //added in for incorrect setup
@@ -3874,8 +3884,24 @@ public class CorrectiveActionService extends BaseDAO {
         List<CaAging> actionList = correctiveActionDAO.getCaActionHistoryList(req.getCasn(), req.getBusinessUnit());
 
         Date now = dateUtils.getCurrentUTCDate();
-        CaAging last = actionList.get(0);
-        long delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
+        CaAging last;
+        long delay;
+        if (actionList.isEmpty()) {
+            Correct ca = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
+            last = new CaAging();
+            last.setCasn(ca.getCasn());
+            last.setAfterStat(ca.getCaStatus());
+            last.setAfterResp(ca.getCaWhoResp());
+            last.setAfterDept(ca.getCaDeptResp());
+            last.setRevision(String.valueOf(ca.getRevision()));
+            last.setActionDate(ca.getProcessDateCls() != null ? ca.getProcessDateCls() : ca.getCaDateCreat());
+            last.setBusinessUnit(ca.getBusinessUnit());
+            delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
+            logger.warn("This CA has no aging records. So, Using fallback data from CA record for void operation.", ca.getCasn());
+        } else {
+            last = actionList.get(0);
+            delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
+        }
 
         Transaction tx = null;
         Session session = sessionFactory.openSession();

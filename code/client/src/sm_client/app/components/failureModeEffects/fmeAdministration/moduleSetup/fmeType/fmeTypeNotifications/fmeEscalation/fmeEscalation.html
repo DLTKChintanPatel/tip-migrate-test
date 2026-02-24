@@ -198,12 +198,12 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-2">
-                        <label [attr.title]="lang().TASK_PLAN_TEMPLATE">{{lang().TASK_PLAN_TEMPLATE}}</label>
+                        <label [attr.title]="lang().NOTIFICATION_TEMPLATE">{{vari[0].NOTIFICATION_TEMPLATE}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input id="notifiTempltTaskCompleted" type="text" class="form-control" maxlength="100" [(ngModel)]="domain.currentSelectedRecord.notifiTempltTaskCompleted"
-                            (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" (blur)="validateNotificationTemplate('notifiTempltTaskCompleted')" (focus)="helpModalListener(lang().TASK_PLAN_TEMPLATE, 'Task_Plan_Template')" />
-                        <span (click)="openNotificationTemplateFindForm('notifiTempltTaskCompleted')"
+                        <input id="notiTempltAssigned" type="text" class="form-control" maxlength="100" [(ngModel)]="domain.currentSelectedRecord.notiTempltAssigned"
+                            (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly" (blur)="validateNotificationTemplate('notiTempltAssigned')" (focus)="helpModalListener(vari[0].NOTIFICATION_TEMPLATE, 'Notification_Template')" />
+                        <span (click)="openNotificationTemplateFindForm('notiTempltAssigned')"
                             [hidden]="domain.isScreenReadOnly"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback">

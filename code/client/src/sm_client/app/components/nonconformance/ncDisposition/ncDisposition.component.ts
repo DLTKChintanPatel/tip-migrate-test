@@ -1452,8 +1452,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 obj.id = obj.name = "";
                 subtierSupplierData.push(obj);
                 for (let i = 0; i < this.ncDomainData.subtierSuppliers.length; i++) {
-                    obj.id = obj.name = this.ncDomainData.subtierSuppliers[i];
-                    subtierSupplierData.push(obj);
+                    let newObj : ExtendedStringCodes = {};
+                    newObj.id = newObj.name = this.ncDomainData.subtierSuppliers[i];
+                    subtierSupplierData.push(newObj);
                 }
                 this.ncLineItem.subtierSupplierList = lodash.cloneDeep(subtierSupplierData);
                 this.ncLineItem.subtierSupplierList.sort((a, b) => (a.name > b.name) ? 1 : -1);

@@ -313,6 +313,9 @@ export class IpInspectListComponent extends IpInspectCommonController implements
     listGridSelect(rowData: IPInspectRecord, navigateToPage: boolean): void {
         this.domain.currentIpRecordIndex = this.domain.gridStateInfo.selectedHeaderRowIndex;
         this.domain.setSelectedListRow({ ...rowData });
+
+        // Fix Bug 2520210: Update ipSelectRow immediately from list data to ensure header updates
+        this.domain.ipSelectRow = { ...rowData };
         this.changeSelectedRow(false, navigateToPage);
     }
 
