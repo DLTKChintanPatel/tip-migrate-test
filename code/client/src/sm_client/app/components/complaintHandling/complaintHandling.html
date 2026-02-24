@@ -38,15 +38,18 @@
 
     <div class = "row">
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
-            <button id='complaintHandlingButton1' class="btn btn-sm btn-primary noMargin" type="button" name="button" (click)="reassignChPrompt()" [disabled]="!isReassignEnabled()" *ngIf="domain.userHasEditAccess()">{{lang().REASSIGN}}</button>
-            <button id='complaintHandlingButton2' class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{lang().REVERSE}}" [disabled]="!allowReverse() || !domain.relatedChTypeAllowsEdit()" (click)="reverseCh()" *ngIf="domain.userHasEditAccess()">{{lang().REVERSE}}</button>
-            <button id='complaintHandlingButton3' class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{lang().SUBSCRIPTION}}" [disabled]="!allowSubscription()" (click)="showChSubscription()">{{lang().SUBSCRIPTION}}</button>
-            <button id='complaintHandlingButton4' class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{lang().CREATE_NC}}" [disabled]="!allowNcCreate()" (click)="ncCreateClick()">{{lang().CREATE_NC}}</button>
-            <button id='complaintHandlingButton5' class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{lang().CREATE_CA}}" [disabled]="!allowCaCreate()" (click)="caCreateClick()">{{lang().CREATE_CA}}</button>
-            <button id='complaintHandlingButton6' class="btn btn-sm btn-primary noMargin" type="button" name="button" (click)="process()" [disabled]="!isProcessEnabled()" *ngIf="domain.userHasEditAccess()">{{lang().PROCESS}}</button>
-            <button id='complaintHandlingButton7' class="btn btn-sm btn-primary noMargin" type="button" name="button" (click)="onDoneClick()" [disabled]="domain.isChUpdating()" *ngIf="canClickDone()">{{lang().DONE}}</button>
-            <button id='complaintHandlingButton8' class="btn btn-primary noMargin" [attr.title]="domain.recordLockStatusMessage" [hidden]="domain.lockedChsn() == 0 && !domain.lockedByOther()"><i class="fa fa-lock fa-lg"></i></button>
-            <button id='complaintHandlingButton9' class="btn" [attr.title]="lang().RECORD_IS_NOT_LOCKED" [hidden]="domain.lockedChsn() != 0 || domain.lockedByOther()"><i class="fa fa-unlock fa-lg"></i></button>    
+            <button id='complaintHandlingButton1' class="btn btn-sm btn-primary noMargin" type="button" name="button" (click)="reassignChPrompt()" [disabled]="!isReassignEnabled()" *ngIf="domain.userHasEditAccess">{{vari[0].REASSIGN}}</button>
+            <button id='complaintHandlingButton2' class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{vari[0].REVERSE}}" [disabled]="!allowReverse() || !domain.relatedChTypeAllowsEdit" (click)="reverseCh()" *ngIf="domain.userHasEditAccess">{{vari[0].REVERSE}}</button>
+            <button id='complaintHandlingButton3' class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{vari[0].SUBSCRIPTION}}" [disabled]="!allowSubscription()" (click)="showChSubscription()">{{vari[0].SUBSCRIPTION}}</button>
+            <button id='complaintHandlingButton4' class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{vari[0].CREATE_NC}}" [disabled]="!allowNcCreate()" (click)="ncCreateClick()">{{vari[0].CREATE_NC}}</button>
+            <button id='complaintHandlingButton5' class="btn btn-sm btn-primary noMargin" type="button" name="button" title="{{vari[0].CREATE_CA}}" [disabled]="!allowCaCreate()" (click)="caCreateClick()">{{vari[0].CREATE_CA}}</button>
+            <button id='complaintHandlingButton6' class="btn btn-sm btn-primary noMargin" type="button" name="button" (click)="process()" [disabled]="!isProcessEnabled() || domain.isProcessing" *ngIf="domain.userHasEditAccess">
+                <span *ngIf="!domain.isProcessing">{{vari[0].PROCESS}}</span>
+                <span *ngIf="domain.isProcessing"><i class="fa fa-spinner fa-spin"></i> {{vari[0].PROCESSING}}</span>
+            </button>
+            <button id='complaintHandlingButton7' class="btn btn-sm btn-primary noMargin" type="button" name="button" (click)="onDoneClick()" [disabled]="domain.isChUpdating" *ngIf="canClickDone()">{{vari[0].DONE}}</button>
+            <button id='complaintHandlingButton8' class="btn btn-primary noMargin" [attr.title]="domain.recordLockStatusMessage" [hidden]="domain.lockedChsn == 0 && !domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
+            <button id='complaintHandlingButton9' class="btn" [attr.title]="vari[0].RECORD_IS_NOT_LOCKED" [hidden]="domain.lockedChsn != 0 || domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
             <tip-nav-bar *ngIf="!areNavigationButtonsHidden()"
                 [lang]="lang()"
                 [currentGridState]="domain.gridStateInfo"
@@ -236,6 +239,24 @@
                 <button id='complaintHandlingButton25' type="button" class="btn btn-primary" (click)="documentReversalClickRestore()" [hidden]="!documentReversalAskComments()">{{lang().CLEAR}}</button>
                 <button id='complaintHandlingButton26' type="button" class="btn btn-primary" (click)="documentReversalClickOk()">{{lang().OK}}</button>
                 <button id='complaintHandlingButton27' type="button" class="btn btn-primary" data-dismiss="modal" (click)="documentReversalClickCancel()">{{lang().CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Remove Data Confirmation Modal -->
+<div class="modal" id="removeDataConfirmationModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vari[0].REMOVE_DATA}}</h5>
+            </div>
+            <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                <div class="row">{{vari[0].CLEAR_DATA_FROM_EVALUATION_SCREEN}}</div>
+            </div>
+            <div class="modal-footer">
+                <button id='removeDataYesButton' type="button" class="btn btn-primary" (click)="removeDataClickYes()">{{vari[0].YES}}</button>
+                <button id='removeDataNoButton' type="button" class="btn btn-primary" (click)="removeDataClickNo()">{{vari[0].NO}}</button>
             </div>
         </div>
     </div>

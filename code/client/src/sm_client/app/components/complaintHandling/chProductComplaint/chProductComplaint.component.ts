@@ -2368,13 +2368,18 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
     processToNextChStatus (): void {
         let self = this;
+        $log.info('[CH Process] Starting processToNextChStatus for CHSN:', this.chRecord.chsn, 'Current Status:', this.chRecord.chStatus);
+
         let params: ChProcessToNextStatusRequestDTO = {
             "chsn":                       this.chRecord.chsn,
             "businessUnit":               this.userData.businessUnit,
             "isCreateApprovalGroup":      false,
             "loginId":                    this.userData.loginId
         };
+
+        $log.info('[CH Process] Fetching next status assignee with params:', params);
         this.chProductComplaintService.getNextStatusAssignTo( params ).subscribe( data => {
+            $log.info('[CH Process] Next status assignee response:', data);
             if ( data.message ) {
                 self.warningMessage = this.getVariMessage(data.message);
                 showModal("#warningMessChDiscrep");
@@ -2426,6 +2431,10 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     processToNextStatus (): void {
         let self = this;
 
+        // Set processing flag to show loading spinner
+        this.domain.isProcessing = true;
+        $log.info('[CH Process] Starting processToNextStatus for CHSN:', this.chRecord.chsn, 'chWhoResp:', this.chRecord.chWhoResp, 'isProcessing:', this.domain.isProcessing);
+
         let params: ChProcessToNextStatusRequestDTO = {
             "chsn":                       this.chRecord.chsn,
             "businessUnit":               this.userData.businessUnit,
@@ -2433,15 +2442,35 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             "chWhoResp":                  this.chRecord.chWhoResp,
             "userAcceptedAllWarnings":    this.userAcceptedAllWarnings
         };
+
+        $log.info('[CH Process] Calling processToNextChStatus API with params:', params);
         this.chProductComplaintService.processToNextChStatus( params )
-            .subscribe( data =>{
-                if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
-                    this.handleValidationErrors(data.message);
-                } else {
+            .subscribe(
+                data => {
+                    $log.info('[CH Process] processToNextChStatus API response received:', data);
+
+                    // Validate response structure
+                    if (!data) {
+                        $log.error('[CH Process] Received null or undefined response');
+                        self.domain.isProcessing = false;
+                        this.messageDialogBoxService.show(
+                            this.getVariMessage('PROCESS_FAILED_INVALID_RESPONSE'),
+                            MESSAGE_DIALOG_BOX.OK
+                        );
+                        return;
+                    }
+
+                    if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
+                        $log.error('[CH Process] Validation error received:', data.message);
+                        self.domain.isProcessing = false;
+                        this.handleValidationErrors(data.message);
+                    } else {
                     if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                         this.messageDialogBoxService.show(this.getVariMessage("IP_MOD_LINK_CAN_NOT_BE_COMPLETED"), MESSAGE_DIALOG_BOX.OK);
                     }
                     if ( data.isCreateApprovalGroup ) {
+                        self.domain.isProcessing = false;
+                        $log.info('[CH Process] Approval group creation required, clearing isProcessing flag');
                         this.domain.thisContext = this;
                         this.domain.reassignFindFormSettings = {
                             fromModule: "CH_APPROVALS"
@@ -2451,6 +2480,23 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                             reassignFindForm.showPersonApprovalFindForm();
                         })
                     } else {
+                        // Validate chRecord exists in response
+                        if (!data.chRecord) {
+                            $log.error('[CH Process] Response missing chRecord:', data);
+                            self.domain.isProcessing = false;
+                            this.messageDialogBoxService.show(
+                                this.getVariMessage('PROCESS_FAILED_INVALID_RESPONSE'),
+                                MESSAGE_DIALOG_BOX.OK
+                            );
+                            return;
+                        }
+
+                        $log.info('[CH Process] Process successful, refreshing CH record');
+
+                        // Store old status for verification
+                        const oldStatus = self.chRecord.chStatus;
+                        $log.info('[CH Process] Old status before refresh:', oldStatus);
+
                         let reqParams: ChRecordGetRequestDTO = {
                             "chnumber":       data.chRecord.chnumber,
                             "loginId":        self.userData.loginId,
@@ -2461,28 +2507,92 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                         self.chProductComplaintService.getChRecord( reqParams )
                             .subscribe( chData => {
                                 if ( chData.message ) {
+                                    $log.error('[CH Process] Error refreshing CH record:', chData.message);
                                     this.messageDialogBoxService.show(this.getVariMessage(chData.message), MESSAGE_DIALOG_BOX.OK);
                                 } else {
+                                    $log.info('[CH Process] CH record refreshed successfully:', chData);
+
                                     self.domain.setChData( chData );
                                     this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
                                     self.chRecord = chData.chRecord;
                                     this.setHeaderInfo(this.chRecord);
+
+                                    const newStatus = self.chRecord.chStatus;
+                                    $log.info('[CH Process] Status after refresh - Old:', oldStatus, 'New:', newStatus);
+
+                                    // Verify status actually changed
+                                    if (oldStatus === newStatus) {
+                                        $log.warn('[CH Process] WARNING: Status did not change! Old:', oldStatus, 'New:', newStatus);
+                                        self.domain.isProcessing = false;
+                                        this.messageDialogBoxService.show(
+                                            this.getVariMessage('PROCESS_STATUS_NOT_CHANGED') || 'Processing completed, but status was not changed. Please verify the CH configuration.',
+                                            MESSAGE_DIALOG_BOX.OK
+                                        );
+                                        return;
+                                    }
+
+                                    $log.info('[CH Process] Status changed successfully from', oldStatus, 'to', newStatus);
+
                                     // this.eraseRedBorders();
                                     this.userAcceptedAllWarnings = false;
                                     if ( self.chRecord.chStatus == 'SPR' || self.chRecord.chStatus == 'WPD' ) {
                                         let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyCompPop == 'T' && self.chRecord.chStatus == 'WPD' && this.chTypeObject.typeCompPopup == 83) : false;
+                                        $log.info('[CH Process] Navigating to chproductcomplaint for status:', self.chRecord.chStatus);
                                         super.navigateToPage('chproductcomplaint', { "autoDisplayPopup83": isAutoDisplayPopup83 }, true);
                                     } else {
+                                        $log.info('[CH Process] Calling changeState for status:', self.chRecord.chStatus);
                                         self.changeState();
                                     }
+
+                                    // Log success message (UI feedback is provided by status change and navigation)
+                                    const statusLabel = this.getVariMessage(self.chRecord.chStatus) || self.chRecord.chStatus;
+                                    const successMessage = 'Complaint Handling has been successfully processed to status: ' + statusLabel;
+                                    $log.info('[CH Process] Success:', successMessage);
+
+                                    // Clear processing flag after successful completion
+                                    self.domain.isProcessing = false;
+                                    $log.info('[CH Process] Process completed successfully, isProcessing set to false');
+
+                                    // Dispatch event so other components can refresh
+                                    self.domain.dispatchEvent('CH_RECORD_CHANGED');
+                                    $log.info('[CH Process] Dispatched CH_RECORD_CHANGED event');
+
                                     if ( self.userData.restrictSupplier ) {
                                         self.getDefaultContacts();
                                     }
                                 }
                             } );
                     }
+                    }
+                },
+                error => {
+                    // HTTP error handling
+                    $log.error('[CH Process] HTTP error during processToNextChStatus:', error);
+                    self.domain.isProcessing = false;
+                    $log.info('[CH Process] Error occurred, isProcessing set to false');
+
+                    let errorMessage = 'PROCESS_FAILED_NETWORK_ERROR';
+
+                    if (error.status === 0) {
+                        // Network error or CORS issue
+                        errorMessage = 'PROCESS_FAILED_NETWORK_ERROR';
+                    } else if (error.status >= 500) {
+                        // Server error
+                        errorMessage = 'PROCESS_FAILED_SERVER_ERROR';
+                    } else if (error.status === 401 || error.status === 403) {
+                        // Authorization error
+                        errorMessage = 'PROCESS_FAILED_UNAUTHORIZED';
+                    } else if (error.status === 408 || error.name === 'TimeoutError') {
+                        // Timeout error
+                        errorMessage = 'PROCESS_TIMEOUT';
+                    }
+
+                    this.messageDialogBoxService.show(
+                        this.getVariMessage(errorMessage),
+                        MESSAGE_DIALOG_BOX.OK
+                    );
                 }
-            } );
+            );
     }
 
     handleValidationErrors(message: string): void {
@@ -2558,18 +2668,25 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     }
 
     changeState (): void {
-        $log.info ( 'changeState from ' + this.chRecord.chStatus );
+        $log.info('[CH Process] changeState called for status:', this.chRecord.chStatus);
+
         if ( this.chRecord.chStatus == 'WE' ) {
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyEvalPop == 'T' && this.chTypeObject.typeEvalPopup == 83) : false;
+            $log.info('[CH Process] Navigating to chevaluation for WE status');
             super.navigateToPage('chevaluation', { "autoDisplayPopup83": isAutoDisplayPopup83 });
         } else if ( this.chRecord.chStatus == 'WCA' ) {
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyCaPop == 'T' && this.chTypeObject.typeCaPopup == 83) : false;
+            $log.info('[CH Process] Navigating to chcausecorrectiveaction for WCA status');
             super.navigateToPage( 'chcausecorrectiveaction' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
         } else if ( this.chRecord.chStatus == 'WA' ) {
+            $log.info('[CH Process] Navigating to chapprovals for WA status');
             super.navigateToPage( 'chapprovals', {}, true );
         } else if ( this.chRecord.chStatus == 'WCL' || this.chRecord.chStatus == 'CLS' ) {
             let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyClsPop == 'T' && this.chTypeObject.typeClsPopup == 83 && this.chRecord.chStatus == 'WCL') : false;
+            $log.info('[CH Process] Navigating to chclosure for WCL/CLS status');
             super.navigateToPage( 'chclosure' , { "autoDisplayPopup83": isAutoDisplayPopup83 });
+        } else {
+            $log.warn('[CH Process] Unknown status for navigation:', this.chRecord.chStatus);
         }
     }
 
@@ -3407,12 +3524,22 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                                 // After user clicks OK, reset the part number field
                                 this.chProductComplaint.product.partNumber = "";
                                 this.chProductComplaint.product.partDescription = "";
-                                this.lookUpUIElementById.get("dispPn").drawRedBorder = false;
+
+                                // Safely clear red border if element exists
+                                const dispPnElement = this.lookUpUIElementById.get("dispPn");
+                                if (dispPnElement) {
+                                    dispPnElement.drawRedBorder = false;
+                                }
+
                                 resolve(false);
                             });
                         } else {
                             // Clear any red border if validation passes
-                            this.lookUpUIElementById.get("dispPn").drawRedBorder = false;
+                            const dispPnElement = this.lookUpUIElementById.get("dispPn");
+                            if (dispPnElement) {
+                                dispPnElement.drawRedBorder = false;
+                            }
+
                             resolve(true);
                         }
                     },
@@ -3932,14 +4059,13 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             let chTypeObj = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChTypeObject();
             let useCustomerToPartRel = chTypeObj.useCustomerToPartRel === 'T';
 
-            // Pass customer number and filtering flag to the find form
-            let params = {};
-            if (this.chRecord?.customerNumber) {
-                params = {
-                    "customerNumber": this.chRecord.customerNumber,
-                    "useCustomerToPartRel": useCustomerToPartRel
-                };
-            }
+            // Always pass useCustomerToPartRel flag to ensure proper filtering behavior
+            // When useCustomerToPartRel is true and no customer is selected, the find form will return empty results
+            let params = {
+                "customerNumber": this.chRecord?.customerNumber || null,
+                "useCustomerToPartRel": useCustomerToPartRel
+            };
+
             partNumberFindForm.showFindForm(false, params);
         });
     }

@@ -343,7 +343,8 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             "rowData":   rowData,
             "fromState": this.fromState
         };
-        let hasOriginalOperationSteps = lodash.size(this.domain.originalOperationGridData()) > 0;
+        const hasOriginalOperationSteps = this.domain.getQueryType() === 'SFE_WO_ROUTE'
+            || lodash.size(this.domain.originalOperationGridData()) > 0;
         if (hasOriginalOperationSteps) {
             this.tipSharedService.navigationService.navigate(['/app/shopfloorexecution/sfeinstructions'], params);
         } else if (!this.domain.operationListModifiedNotApproved?.length) {
@@ -433,14 +434,37 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         }
     }
 
+    private updateGridConfigForCurrentQueryType(): void {
+        const currentQueryType = this.domain.getQueryType();
+        switch (currentQueryType) {
+            case 'SFE_WO':
+                this.domain.infoWO.gridConfig = this.listGetGridConfig("SFE_WO");
+                break;
+            case 'SFE_WO_ROUTE':
+                this.domain.infoWORoute.gridConfig = this.listGetGridConfig("SFE_WO_ROUTE");
+                break;
+            case 'SFE_TI':
+                this.domain.infoTI.gridConfig = this.listGetGridConfig("SFE_TI");
+                break;
+        }
+    }
+
     setupCustomStoreForQuery(params: QueryBuilderQueryType, fromDashboard = false): void {
         if (fromDashboard) {
-            // override queryType for dashboard query
             this.domain.setQueryType("SFE_WO_ROUTE");
-            // reload the gridConfig to check the "Show Route Operations" checkbox
-            this.domain.infoWORoute.update(info => ({ ...info, gridConfig: this.listGetGridConfig("SFE_WO_ROUTE") }));
+        } else {
+            params.showRouteOperations = params.showRouteOperations ?? this.domain.current.showRouteOperations;
+
+            // Sync queryType with showRouteOperations state
+            const currentQueryType = this.domain.getQueryType();
+            if (params.showRouteOperations && currentQueryType !== 'SFE_WO_ROUTE') {
+                this.domain.setQueryType("SFE_WO_ROUTE");
+            } else if (!params.showRouteOperations && currentQueryType === 'SFE_WO_ROUTE') {
+                this.domain.setQueryType("SFE_WO");
+            }
         }
-        this.domain.gridStateInfo.listQueryInitiated  = true;
+        this.updateGridConfigForCurrentQueryType();
+        this.domain.gridStateInfo.listQueryInitiated = true;
         this.resetCustomtStoreByQueryType(this.domain.current.queryType);
         const dataGrid = this.getDataGridComponentBasedOnQueryType(this.domain.current.queryType);
         if(dataGrid && this.domain.current.queryType == "SFE_WO") {
@@ -458,8 +482,8 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 params.customDataFields = this.customDataFields;
             }
             const queryType = this.domain.getQueryType();
-            params.showRouteOperations = queryType == 'SFE_TI' 
-                                        ? false 
+            params.showRouteOperations = queryType == 'SFE_TI'
+                                        ? false
                                         : (params.showRouteOperations ?? this.domain.current.showRouteOperations);
             this.domain.current.lastQuery = params;
             if (queryType === 'SFE_WO') {
@@ -502,10 +526,22 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                     return info;
                 });
                 this.populateWoToBatchData();
+
+                const hadCustomDataFields = !objectIsEmpty(this.customDataFields);
                 this.customDataFields = data.customDataFields;
+
+                const nowHasCustomDataFields = !objectIsEmpty(this.customDataFields);
+                if (!hadCustomDataFields && nowHasCustomDataFields && queryType === 'SFE_WO_ROUTE') {
+                    setTimeout(() => {
+                        this.addCustomSegmentInGrid(queryType);
+                    }, 100);
+                }
             }
 
-            this.focusElementById("barCodeInput");
+            // Bug 2593713: Only focus barcode input on explicit user queries, not on sort/filter reloads.
+            if (this.domain.gridStateInfo.listQueryInitiated) {
+                this.focusElementById("barCodeInput");
+            }
             return {
                 "data": gridData ,
                 "totalCount": data.totalCount ?? 0
@@ -530,14 +566,12 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     addCustomSegmentInGrid(queryType: string): void {
         this.cleanupIntervals();
 
-        if (queryType == 'SFE_TI' || objectIsEmpty(this.customDataFields)) {
+        const currentQueryType = this.domain.getQueryType();
+        if (currentQueryType != 'SFE_WO_ROUTE' || objectIsEmpty(this.customDataFields)) {
             return;
         }
-
-        const dataGrid = this.getDataGridBasedOnQueryType(queryType);
-        if (!dataGrid) {
-            return;
-        }
+        // Use currentQueryType to get the correct grid instance
+        const dataGrid = this.getDataGridBasedOnQueryType(currentQueryType);
         const state = dataGrid.state();
 
         //Start incrementing elapsed time every minute
@@ -560,9 +594,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             }
         }
 
-        let columns = queryType === 'SFE_WO' 
-                    ? this.sfeListService.getListGridColumnsWO(this.lang()) 
-                    : this.sfeListService.getListGridColumnsWORoute(this.lang());
+        let columns = this.sfeListService.getListGridColumnsWORoute(this.lang());
         //Add columns for custom elements
         for (const [key, fieldData] of Object.entries(this.customDataFields)) {
             const dataField = 'customDataSegments.' + fieldData.elementId + '.elementValue';
@@ -729,28 +761,30 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
     
     executeFromQueryBuilder(params: QueryBuilderQueryType) {
-        if (params.showRouteOperations || params.showGroupOp == 'T') {
-            // Update showRouteOperations via signal to maintain reactivity
-            this.domain.updateCurrentInfo(info => {
-                info.showRouteOperations = true;
-                return info;
-            });
+        const useShowRouteOperations = params.showRouteOperations || params.showGroupOp == 'T';
+        this.domain.current.showRouteOperations = useShowRouteOperations;
+        params.showRouteOperations = useShowRouteOperations;
+
+        if (useShowRouteOperations) {
+
             this.domain.setQueryType("SFE_WO_ROUTE");
-            this.domain.infoWORoute.update(info => ({ ...info, gridConfig: this.listGetGridConfig("SFE_WO_ROUTE") }));
+            this.updateToolbarCheckbox("SFE_WO_ROUTE", true);
         } else {
-            // Update showRouteOperations via signal to maintain reactivity
-            this.domain.updateCurrentInfo(info => {
-                info.showRouteOperations = false;
-                return info;
-            });
             if (params.queryType == "SFE_WO") {
                 this.domain.setQueryType("SFE_WO");
-                this.domain.infoWO.update(info => ({ ...info, gridConfig: this.listGetGridConfig("SFE_WO") }));
+                this.updateToolbarCheckbox("SFE_WO", false);
             } else if (params.queryType == "SFE_TI") {
                 this.domain.setQueryType("SFE_TI");
             }
         }
         this.setupCustomStoreForQuery(params);
+    }
+
+    private updateToolbarCheckbox(queryType: string, checked: boolean): void {
+        const grid = this.getDataGridBasedOnQueryType(queryType);
+        if (grid) {
+            grid.option("toolbar.items[0].options.value", checked);
+        }
     }
 
     onQueryPopUpReady(val: TipBooleanType[]): void {
