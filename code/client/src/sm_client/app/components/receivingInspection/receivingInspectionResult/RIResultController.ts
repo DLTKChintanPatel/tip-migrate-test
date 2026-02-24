@@ -1011,6 +1011,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
 
         this.updateSiteCode();
         showModal(this.faiCompletionModal().nativeElement);
+        this.refreshDataSource.set(this.refreshDataSource() + 1);
         if (lodash.get(this, 'scopeMemoTextEditor().instance', null)) {
             this.scopeMemoTextEditor().instance.repaint();
         }
@@ -1041,6 +1042,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
             };
             this.receivingInspectionService.getSupplierName(params).subscribe(data => {
                 this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+                this.refreshDataSource.set(this.refreshDataSource() + 1);
                 this.initializeFaiCompletionContinue();
             });
         } else {
@@ -1059,6 +1061,7 @@ export class RIResultController extends ReceivingInspectionCommonController impl
         this.getMemoText(this.riFirstArticle.faiScopeMtsn).then((data: string) => {
             setTimeout(()=>{
                 this.scopeMemoText = data;
+                this.refreshDataSource.set(this.refreshDataSource() + 1);
             }, 0);
             this.actualScopeMemoText = data;
         }).catch(err => {
