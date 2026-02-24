@@ -359,6 +359,10 @@ public class CriteriaDAO extends BaseDAO{
                                                                String ignorePartRev, String substPartRev, String criteriaCert) {
 
         List<RiCriteria> response = new ArrayList<>();
+
+        // Detect database type for database-specific SQL handling
+        boolean isOracle = ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE);
+
         if (businessUnits == null) {
             throw new IllegalArgumentException("Business units cannot be null or empty");
         }
@@ -381,18 +385,35 @@ public class CriteriaDAO extends BaseDAO{
             }
 
             if (isNullorEmpty(partRevision)) {
-                sql.append(" AND (((RI_CRITERIA.PART_REVISION IS NULL OR RI_CRITERIA.PART_REVISION = ''");
+                // Oracle treats empty strings as NULL, so only check IS NULL for Oracle
+                // Oracle treats empty strings as NULL, so only check IS NULL for Oracle
+                if (isOracle) {
+                    sql.append(" AND (((RI_CRITERIA.PART_REVISION IS NULL");
+                } else {
+                    sql.append(" AND (((RI_CRITERIA.PART_REVISION IS NULL OR RI_CRITERIA.PART_REVISION = ''");
+                }
             } else {
                 sql.append(" AND (((RI_CRITERIA.PART_REVISION = :partRevision");
                 if ("T".equals(ignorePartRev)) {
-                    sql.append(" OR RI_CRITERIA.PART_REVISION IS NULL OR RI_CRITERIA.PART_REVISION = ''");
+                    // Oracle treats empty strings as NULL, so only check IS NULL for Oracle
+                    if (isOracle) {
+                        sql.append(" OR RI_CRITERIA.PART_REVISION IS NULL");
+                    } else {
+                        sql.append(" OR RI_CRITERIA.PART_REVISION IS NULL OR RI_CRITERIA.PART_REVISION = ''");
+                    }
                 }
             }
             if (!isNullorEmpty(substPartRev)) {
                 sql.append(" OR RI_CRITERIA.PART_REVISION = :substPartRev");
             }
-            sql.append(") AND (RI_CRITERIA.PART_NUMBER IS NOT NULL AND RI_CRITERIA.PART_NUMBER <> '')) ");
-            sql.append("OR (RI_CRITERIA.PART_NUMBER IS NULL OR RI_CRITERIA.PART_NUMBER = '')) \n");
+            // Oracle treats empty strings as NULL, comparisons with '' don't work
+            if (isOracle) {
+                sql.append(") AND RI_CRITERIA.PART_NUMBER IS NOT NULL) ");
+                sql.append("OR RI_CRITERIA.PART_NUMBER IS NULL) \n");
+            } else {
+                sql.append(") AND (RI_CRITERIA.PART_NUMBER IS NOT NULL AND RI_CRITERIA.PART_NUMBER <> '')) ");
+                sql.append("OR (RI_CRITERIA.PART_NUMBER IS NULL OR RI_CRITERIA.PART_NUMBER = '')) \n");
+            }
 
             if (!isNullorEmpty(supplier)) {
                 sql.append(" AND ((RI_CRITERIA.SUPPLIER = :supplier) ");
