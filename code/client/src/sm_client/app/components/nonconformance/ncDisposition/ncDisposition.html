@@ -150,13 +150,13 @@
                     }
                 </div>
             </div>
-            @if (isFromNcUIConfig() || (popupView && popupView.length > 0)) {
+            @if (isFromNcUIConfig() || (popupView() && popupView().length > 0)) {
                 <tip-ui-sortable
                     connectWith="#NCDispositionId .tipitem"
                     className="row tipitem margin-betn-divs"
-                    [(list)]="popupView"
+                    [list]="popupView()" (listChange)="popupView.set($event)"
                     [options]="sortableOptionsPopupView">
-                    @for (element of popupView; track element.id) {
+                    @for (element of popupView(); track element.id) {
                         <div class="tip-ui-sortable-item {{element.width}}"
                             [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}">
                             <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
@@ -903,7 +903,7 @@
                                     <label class>{{lang().SHOP_TIME}}:</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncDisposition8' type="number" [(ngModel)]="popup67Obj.shopTime" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('shopTime')" class="form-control" max="999.9">
+                                    <input id='ncDisposition8' type="number" [(ngModel)]="popup67Obj.shopTime" [disabled]="isStatusViewOnly()" (ngModelChange)="updateDecimalPlace('shopTime')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <label class="tip-font-bold">{{lang().ENGINEERING}}</label>
@@ -912,7 +912,7 @@
                                     <label>{{lang().MFG}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncDisposition9' type="number" [(ngModel)]="popup67Obj.engMfg" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('engMfg')" class="form-control" max="999.9">
+                                    <input id='ncDisposition9' type="number" [(ngModel)]="popup67Obj.engMfg" [disabled]="isStatusViewOnly()" (ngModelChange)="updateDecimalPlace('engMfg')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -920,7 +920,7 @@
                                     <label>{{lang().QE}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncDisposition10' type="number" [(ngModel)]="popup67Obj.engQe" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('engQe')" class="form-control" max="999.9">
+                                    <input id='ncDisposition10' type="number" [(ngModel)]="popup67Obj.engQe" [disabled]="isStatusViewOnly()" (ngModelChange)="updateDecimalPlace('engQe')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -928,7 +928,7 @@
                                     <label>{{lang().DESIGN}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncDisposition11' type="number" [(ngModel)]="popup67Obj.engDesign" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('engDesign')" class="form-control" max="999.9">
+                                    <input id='ncDisposition11' type="number" [(ngModel)]="popup67Obj.engDesign" [disabled]="isStatusViewOnly()" (ngModelChange)="updateDecimalPlace('engDesign')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <label class="tip-font-bold">{{lang().QA}} / {{lang().QC}}</label>
@@ -937,7 +937,7 @@
                                     <label>{{lang().OPEN_RINR}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncDisposition12' type="number" [(ngModel)]="popup67Obj.qaQcOpenRinr" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('qaQcOpenRinr')" class="form-control" max="999.9">
+                                    <input id='ncDisposition12' type="number" [(ngModel)]="popup67Obj.qaQcOpenRinr" [disabled]="isStatusViewOnly()" (ngModelChange)="updateDecimalPlace('qaQcOpenRinr')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -945,7 +945,7 @@
                                     <label>{{lang().CLOSE_RINR}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncDisposition13' type="number" [(ngModel)]="popup67Obj.qaQcCloseRinr" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('qaQcCloseRinr')" class="form-control" max="999.9">
+                                    <input id='ncDisposition13' type="number" [(ngModel)]="popup67Obj.qaQcCloseRinr" [disabled]="isStatusViewOnly()" (ngModelChange)="updateDecimalPlace('qaQcCloseRinr')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -953,7 +953,7 @@
                                     <label>{{lang().INSP}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncDisposition14' type="number" [(ngModel)]="popup67Obj.qaQcInsp" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('qaQcInsp')" class="form-control" max="999.9">
+                                    <input id='ncDisposition14' type="number" [(ngModel)]="popup67Obj.qaQcInsp" [disabled]="isStatusViewOnly()" (ngModelChange)="updateDecimalPlace('qaQcInsp')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -961,7 +961,7 @@
                                     <label>{{lang().VENDOR_QA}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncDisposition15' type="number" [(ngModel)]="popup67Obj.qaQcVendorQa" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('qaQcVendorQa')" class="form-control" max="999.9">
+                                    <input id='ncDisposition15' type="number" [(ngModel)]="popup67Obj.qaQcVendorQa" [disabled]="isStatusViewOnly()" (ngModelChange)="updateDecimalPlace('qaQcVendorQa')" class="form-control" max="999.9">
                                 </div>
                             </div>
                         </div>
@@ -972,7 +972,7 @@
                                     <label>{{lang().TIME}}:</label>
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncDisposition16' type="number" [(ngModel)]="popup67Obj.shipRecTime" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('shipRecTime')" class="form-control" max="999.9">
+                                    <input id='ncDisposition16' type="number" [(ngModel)]="popup67Obj.shipRecTime" [disabled]="isStatusViewOnly()" (ngModelChange)="updateDecimalPlace('shipRecTime')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <label class="tip-font-bold">{{lang().PURCHASING}}</label>
@@ -981,7 +981,7 @@
                                     <label>{{lang().TIME}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncDisposition17' type="number" [(ngModel)]="popup67Obj.purchTime" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('purchTime')" class="form-control" max="999.9">
+                                    <input id='ncDisposition17' type="number" [(ngModel)]="popup67Obj.purchTime" [disabled]="isStatusViewOnly()" (ngModelChange)="updateDecimalPlace('purchTime')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <label class="tip-font-bold">{{lang().ACCOUNTING}}</label>
@@ -990,7 +990,7 @@
                                     <label>{{lang().TIME}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncDisposition18' type="number" [(ngModel)]="popup67Obj.accountingTime" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace('accountingTime')" class="form-control" max="999.9">
+                                    <input id='ncDisposition18' type="number" [(ngModel)]="popup67Obj.accountingTime" [disabled]="isStatusViewOnly()" (ngModelChange)="updateDecimalPlace('accountingTime')" class="form-control" max="999.9">
                                 </div>
                             </div>
                             <label class="tip-font-bold">{{lang().SCRAP_REJECT_MATERIAL}} $$</label>
@@ -999,7 +999,7 @@
                                     <label>{{lang().COST_OF_EACH_UNIT}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncDisposition19' type="number" [(ngModel)]="popup67Obj.scrapRejectUnitCost" [disabled]="isStatusViewOnly" (ngModelChange)="costOfUnitChanged()" class="form-control" max="99999999">
+                                    <input id='ncDisposition19' type="number" [(ngModel)]="popup67Obj.scrapRejectUnitCost" [disabled]="isStatusViewOnly()" (ngModelChange)="costOfUnitChanged()" class="form-control" max="99999999">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -1024,7 +1024,7 @@
                                     <label>{{lang().VALUE}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input id='ncDisposition22' type="number" [(ngModel)]="popup67Obj.otherMaterialCost" [disabled]="isStatusViewOnly" (ngModelChange)="updateDecimalPlace2('otherMaterialCost')"  class="form-control" max="99999999">
+                                    <input id='ncDisposition22' type="number" [(ngModel)]="popup67Obj.otherMaterialCost" [disabled]="isStatusViewOnly()" (ngModelChange)="updateDecimalPlace2('otherMaterialCost')"  class="form-control" max="99999999">
                                 </div>
                             </div>
                         </div>
@@ -1035,7 +1035,7 @@
                 <button id='ncDispositionButton47' type="button" class="btn btn-default" attr.title="{{lang().CANCEL }}" data-dismiss="modal">
                     <div class="fixed-length">{{ lang().CANCEL }}</div>
                 </button>
-                <button id='ncDispositionButton48' type="button" class="btn btn-primary" [disabled]="isStatusViewOnly" attr.title="{{lang().OK }}" (click)="updateNcCostPopupData()" data-dismiss="modal">
+                <button id='ncDispositionButton48' type="button" class="btn btn-primary" [disabled]="isStatusViewOnly()" attr.title="{{lang().OK }}" (click)="updateNcCostPopupData()" data-dismiss="modal">
                     <div class="fixed-length">{{ lang().OK }}</div>
                 </button>
             </div>

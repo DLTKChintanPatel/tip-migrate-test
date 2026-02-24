@@ -64,7 +64,7 @@
                 <tip-ui-sortable
                     connectWith="#NCDiscrepancyParentId .tipitem"
                     className="row tipitem margin-betn-divs"
-                    [(list)]="generalView"
+                    [list]="generalView()" (listChange)="generalView.set($event)"
                     [options]="sortableOptionsGeneralView">
                     @for (element of generalView(); track element.id) {
                         <div class="tip-ui-sortable-item"
@@ -88,7 +88,7 @@
                                 <tip-ui-sortable
                                     connectWith="#NCDiscrepancyParentId .tipitem"
                                     className="row tipitem margin-betn-divs"
-                                    [(list)]="subAssyView"
+                                    [list]="subAssyView()" (listChange)="subAssyView.set($event)"
                                     [options]="sortableOptionsSubAssyView">
                                     @for (element of subAssyView(); track element.id) {
                                         <div class="tip-ui-sortable-item"
@@ -107,7 +107,7 @@
                 <tip-ui-sortable
                     connectWith="#NCDiscrepancyParentId .tipitem"
                     className="row tipitem margin-betn-divs"
-                    [(list)]="standardView"
+                    [list]="standardView()" (listChange)="standardView.set($event)"
                     [options]="sortableOptionsStandardView">
                     @if (!isNcNonTraceable()) {
                         <div class="form-group col-xs-12 col-sm-6 col-md-6">
@@ -135,7 +135,7 @@
                 <tip-ui-sortable
                     connectWith="#NCDiscrepancyParentId .tipitem"
                     className="row tipitem margin-betn-divs"
-                    [(list)]="childView"
+                    [list]="childView()" (listChange)="childView.set($event)"
                     [options]="sortableOptionsChildView">
                     @for (element of childView(); track element.id) {
                         <div class="tip-ui-sortable-item"
@@ -150,13 +150,13 @@
                     <div style="clear: both;"></div>
                 </tip-ui-sortable>
             }
-            @if (isFromNcUIConfig() || (popupView && popupView.length > 0)) {
+            @if (isFromNcUIConfig() || (popupView() && popupView().length > 0)) {
                 <tip-ui-sortable
                     connectWith="#NCDiscrepancyParentId .tipitem"
                     className="row tipitem margin-betn-divs"
-                    [(list)]="popupView"
+                    [list]="popupView()" (listChange)="popupView.set($event)"
                     [options]="sortableOptionsPopupView">
-                    @for (element of popupView; track element.id) {
+                    @for (element of popupView(); track element.id) {
                         <div class="tip-ui-sortable-item  {{element.width}}"
                         [ngClass]="{'form-group': element.isVisible, 'col-xs-6 col-sm-3 col-md-3': element.isVisible && element.width == null}">
                             <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
