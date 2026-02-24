@@ -3133,6 +3133,14 @@ public class DMDocumentService {
         DmApprovalsListResponseDTO response = new DmApprovalsListResponseDTO();
         List<DmAppr> approvalGroups = dmDocumentDAO.getDmApprovals(request.getdmsn(), request.getBusinessUnit());
         response.setApprovalsResponseDTO(approvalGroups);
+        try {
+            DmDocument dmDocument = dmDocumentDAO.getDmDocument(request.getBusinessUnit(), request.getdmsn());
+            if (dmDocument != null) {
+                response.setDmDocument(dmDocument);
+            }
+        } catch (Exception e) {
+            logger.error("Error fetching dmDocument for dmsn: " + request.getdmsn() + ", businessUnit: " + request.getBusinessUnit(), e);
+        }
         return response;
     }
 

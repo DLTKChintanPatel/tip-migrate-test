@@ -35,6 +35,7 @@ export interface FmeTypeHist extends DomainBase {
     notifiTempltEscalation?: string;
     reqTaskActionDueDate?: string;
     sendTaskEmailAssigned?: string;
+    notiTempltAssigned?: string;
     sendTaskEmailPrior?: string;
     notifiTempltTaskCompleted?: string;
     commentsMtsn?: number;
