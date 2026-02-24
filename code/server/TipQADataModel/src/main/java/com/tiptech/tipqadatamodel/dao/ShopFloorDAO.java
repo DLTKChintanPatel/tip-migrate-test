@@ -1198,7 +1198,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setPartDesc(rr.nextString());
             dto.setWorkOrderNoteMtsn(rr.nextLongOrNull());
             dto.setTemplateRoutingSeqIdUsed(rr.nextLongOrNull());
-            dto.setAuditTrailRevision(rr.nextLongOrNull());
+            dto.setAuditTrailRevision(rr.nextLongOrZero());
             dto.setRStatus(rr.nextString());
             dto.setWoSerialCount(rr.nextLongOrNull());
             dto.setPartFamily(rr.nextString());
