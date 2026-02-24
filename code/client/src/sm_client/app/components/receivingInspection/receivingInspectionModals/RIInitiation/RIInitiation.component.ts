@@ -1044,7 +1044,9 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
     factoryFindFormGridClickOK(rowData) {
         this.inspectionParams.factoryCode = rowData[0].factoryCode;
-        this.locationCodeOrFactoryCodeChanged();
+        this.locationCodeOrFactoryCodeChanged().then(() => {
+            this.refreshDataSource.set(this.refreshDataSource() + 1);
+        });
     }
 
     openLocationFindForm() {
@@ -1054,7 +1056,9 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
     locationFindFormGridClickOK(rowData) {
         this.inspectionParams.location = rowData[0].locateCode;
-        this.locationCodeOrFactoryCodeChanged();
+        this.locationCodeOrFactoryCodeChanged().then(() => {
+            this.refreshDataSource.set(this.refreshDataSource() + 1);
+        });
     }
 
     openManufacturerFindForm() {
@@ -1065,7 +1069,9 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     manufacturerFindFormGridClickOK(rowData) {
         if (rowData && rowData.length > 0) {
             this.inspectionParams.manufacturer = rowData[0].manufacturer;
-            this.manufacturerChanged();
+            this.manufacturerChanged().then(() => {
+                this.refreshDataSource.set(this.refreshDataSource() + 1);
+            });
         }
 
     }
@@ -1224,7 +1230,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
 
     locationCodeOrFactoryCodeChanged() {
-        this.hasRelLocationCodeWithFactoryCode(this.inspectionParams.factoryCode, this.inspectionParams.location).then((hasRelation) => {
+        return this.hasRelLocationCodeWithFactoryCode(this.inspectionParams.factoryCode, this.inspectionParams.location).then((hasRelation) => {
             if (!hasRelation) {
                 this.inspectionParams.factoryCode = "";
                 let warningMessage = this.getVariMessage("FACTORY_INVALID_AGAINST_LOCATION");
@@ -1250,6 +1256,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
     programFindFormGridClickOK(rowData: ProgramFindFormEvent) {
         this.inspectionParams.programCode = rowData[0].programCode;
+        this.refreshDataSource.set(this.refreshDataSource() + 1);
     }
 
     openProjectFindForm() {
@@ -1260,6 +1267,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
 
     projectFindFormGridClickOK(rowData: ProjectFindFormEvent) {
         this.inspectionParams.wdsProject = rowData[0].project;
+        this.refreshDataSource.set(this.refreshDataSource() + 1);
     }
 
     inspectParamsForValidation(riRecord: any, isValidatingIdentificationTab: boolean): RICriteriaRequestDTO {
