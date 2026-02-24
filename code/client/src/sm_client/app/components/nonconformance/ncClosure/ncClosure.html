@@ -45,7 +45,7 @@
                 <tip-ui-sortable
                     connectWith="#NCClosureId .tipitem"
                     className="row tipitem margin-betn-divs"
-                    [(list)]="generalView"
+                    [list]="generalView()" (listChange)="generalView.set($event)"
                     [options]="sortableOptionsGeneralView">
                     <b>{{lang().GENERAL}}</b>
                     <br/>
@@ -63,7 +63,7 @@
                 <tip-ui-sortable
                     connectWith="#NCClosureId .tipitem"
                     className="row tipitem margin-betn-divs"
-                    [(list)]="standardView"
+                    [list]="standardView()" (listChange)="standardView.set($event)"
                     [options]="sortableOptionsStandardView">
                     <div class="form-group col-xs-12 col-sm-6 col-md-6 col-lg-6" [hidden]="isNcNonTraceable()">
                         <tip-grid
@@ -86,13 +86,13 @@
                     <div style="clear: both;"></div>
                 </tip-ui-sortable>
             }
-            @if (isFromNcUIConfig() || (popupView && popupView.length > 0)) {
+            @if (isFromNcUIConfig() || (popupView() && popupView().length > 0)) {
                 <tip-ui-sortable
                     connectWith="#NCClosureId .tipitem"
                     className="row tipitem margin-betn-divs"
-                    [(list)]="popupView"
+                    [list]="popupView()" (listChange)="popupView.set($event)"
                     [options]="sortableOptionsPopupView">
-                    @for (element of popupView; track element.id) {
+                    @for (element of popupView(); track element.id) {
                         <div class="tip-ui-sortable-item {{element.width}}"
                             [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}" >
                             <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>

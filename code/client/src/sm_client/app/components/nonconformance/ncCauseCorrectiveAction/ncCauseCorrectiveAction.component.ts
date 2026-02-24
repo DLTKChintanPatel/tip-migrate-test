@@ -1453,13 +1453,14 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                     this.warningMessage = this.lang().VIEW_PERSON_APPR_GRP;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.defaultContacts.set([]);
+                    const contacts: any[] = [];
                     if (data.contactList.length > 0) {
-                        this.domain.defaultContacts[0] = data.contactList[0];
+                        contacts[0] = data.contactList[0];
                         if (data.contactList[1]) {
-                            this.domain.defaultContacts[1] = data.contactList[1];
+                            contacts[1] = data.contactList[1];
                         }
                     }
+                    this.domain.defaultContacts.set(contacts);
                 }
             });
         }
@@ -1796,11 +1797,11 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         });
 
         // Use new method with settings directly (avoids timing issues)
-        if (this.domain.allAttachmentBarComponents.length > 0) {
+        if (this.domain.allAttachmentBarComponents().length > 0) {
             TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
                 dmAttachmentSettings,
-                this.domain.allAttachmentBarComponents[0].attachmentService,
-                this.domain.allAttachmentBarComponents[0].lang()
+                this.domain.allAttachmentBarComponents()[0].attachmentService,
+                this.domain.allAttachmentBarComponents()[0].lang()
             );
         }
     }
