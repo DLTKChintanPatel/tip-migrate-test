@@ -2545,7 +2545,6 @@ public class CorrectiveActionService extends BaseDAO {
             if(!isConsolidated && !caTaskPlanFromDb.isEmpty()) {
                 return ;
             }
-            // For consolidated, only skip if this specific letter already has plans
             if(isConsolidated) {
                 List<String> currentLetterList = new ArrayList<>();
                 currentLetterList.add(calineCaCo.getCaLetter());
@@ -3020,9 +3019,6 @@ public class CorrectiveActionService extends BaseDAO {
 
     private BaseDTO hasTaskPlans(Correct carecord, CaTypeHistDTO caType) throws Exception {
         BaseDTO response = new BaseDTO();
-        // Build set of letters that have at least one completed (verified) task plan.
-        // Auto-fill creates unverified records for all letters in consolidated CAs, so checking
-        // record existence alone is not sufficient — we require at least one verified task per letter.
         List<CaTaskPlan> allTaskPlans = caTaskPlanDAO.getCaTaskPlans(carecord.getBusinessUnit(), carecord.getCasn(), new ArrayList<>());
         Set<String> letterWithCompletedTaskPlan = new HashSet<>();
         for (CaTaskPlan tp : allTaskPlans) {
