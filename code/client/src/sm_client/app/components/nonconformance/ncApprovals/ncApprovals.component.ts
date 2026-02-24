@@ -536,7 +536,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             this.ncApprovalsService.updateApprovalComment(descriptionMemoReqDto)
                 .subscribe(data => {
                     this.ncRecord = data.ncRecord;
-                    this.domain.ncData().ncRecord = this.ncRecord;
+                    this.domain.ncData.update(d => ({ ...d, ncRecord: this.ncRecord }));
                     super.unlockNc(this.ncRecord.ncsn);
                     this.previousComments.set(this.ncData.descriptionText);
                     this.previousMemoAttachement.set(this.ncRecord.attachGrpAppr);
@@ -1545,7 +1545,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		this.ncApprovalsService.updateApprovalComment(descriptionMemoReqDto)
 			.subscribe(data => {
 				this.ncRecord = data.ncRecord;
-				this.domain.ncData().ncRecord = this.ncRecord;
+				this.domain.ncData.update(d => ({ ...d, ncRecord: this.ncRecord }));
 				this.yesMarkAsReject();
 			});
 	}
