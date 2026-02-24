@@ -204,7 +204,7 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
         this.lastStepOrder = r.nextLongOrNull();
         this.lastSubStepOrder = r.nextLongOrNull();
         r.setIndex(element.length - 1);
-        this.totalCount = r.nextLong();
+        this.totalCount = r.nextLongOrNull();
     }
 
     public String getPartNumber () {
