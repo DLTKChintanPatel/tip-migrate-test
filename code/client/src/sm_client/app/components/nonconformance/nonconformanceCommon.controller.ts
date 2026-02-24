@@ -297,7 +297,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.caPwAdmin = data.caPwadmin;
+                    this.domain.caPwAdmin.set(data.caPwadmin);
                 }
             });
         }

@@ -813,6 +813,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                 }
             }
         })
+        this.domain.ncData.set({ ...this.domain.getNcData() });
     }
 
     saveData(cleanup: boolean = false, shouldCheckAutoDisplay?: boolean): Promise<void> {
