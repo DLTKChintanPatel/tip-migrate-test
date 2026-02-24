@@ -258,6 +258,9 @@ export class ProcedureToCommonRelationFormView extends ProcedureToCommonRelation
         gridConfig.columns = self.procedureToCommonRelationFormViewService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": !self.domain.viewOnly,

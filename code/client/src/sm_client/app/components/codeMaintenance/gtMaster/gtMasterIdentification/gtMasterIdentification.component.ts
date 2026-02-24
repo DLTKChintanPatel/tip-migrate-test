@@ -1217,7 +1217,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
             {
                 "id":                      "category",
                 "elementType":             "codeWithDescription",
-                "displayLabelID":          "CATEGORY_CODE",
+                "displayLabelID":          "ASSET_CATEGORY",
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSource":              this.domain.gtMaster,
@@ -1232,7 +1232,7 @@ export class GtMasterIdentificationComponent extends GtMasterCommonController im
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
-                "helpdoc_key":             "CATEGORY_CODE"
+                "helpdoc_key":             "ASSET_CATEGORY"
             },
             {
                 "id":                      "partNumber",

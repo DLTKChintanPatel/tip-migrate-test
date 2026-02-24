@@ -557,6 +557,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
             this.domain.selectedRows = this.domain.selectedRows.map(item => {
                 item.commentInText = commentsText;
                 item.inDate = this.transactionDate;
+                item.inEmployee = this.domain.header.loginId;
                 return item;
             });
             let params: TransactionInRequestDTO = {

@@ -348,6 +348,15 @@ export class PartNumberFindFormComponent implements AfterViewInit {
     }
 
 	performPartNumberQuery(params: FindPartNumberRequestDTO) {
+		// Bug Fix 2521526: When customer-part relation is required but no customer is selected,
+		// return empty results immediately without querying the backend
+		if (this.useCustomerToPartRel && !this.customerNumberOverride) {
+			return Promise.resolve({
+				"data":       [],
+				"totalCount": 0
+			});
+		}
+
 		return firstValueFrom(this.angularDataService.getPartNumberListWithPagination(params)).then((data) => {
 			if (data.message) {
 				let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
