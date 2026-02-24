@@ -1803,6 +1803,8 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                             }
                         }
                     });
+                } else {
+                    resolve(true);
                 }
             } else {
                 resolve(true);
