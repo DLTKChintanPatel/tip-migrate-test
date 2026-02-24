@@ -1108,17 +1108,10 @@ public class CorrectiveActionService extends BaseDAO {
                     }
                 }
                 if (!found) {
-                    boolean shouldDelete = true;
-                    if (isConsolidated && !request.getLetters().isEmpty()) {
-                        // Only delete if this task belongs to the letter being processed
-                        shouldDelete = request.getLetters().contains(caTaskPlansFromDb.get(j).getCaLetter());
-                    }
-                    if (shouldDelete) {
-                        try {
+                    try {
                             caTaskPlanDAO.deleteTaskPlan(caTaskPlansFromDb.get(j));
-                        } catch (Exception ex) {
+                    } catch (Exception ex) {
                             Logger.getLogger(CorrectiveActionService.class.getName()).log(Level.SEVERE, null, ex);
-                        }
                     }
                 }
             }
