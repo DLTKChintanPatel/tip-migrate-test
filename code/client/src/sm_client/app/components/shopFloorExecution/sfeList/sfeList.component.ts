@@ -438,13 +438,13 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         const currentQueryType = this.domain.getQueryType();
         switch (currentQueryType) {
             case 'SFE_WO':
-                this.domain.infoWO.gridConfig = this.listGetGridConfig("SFE_WO");
+                this.domain.infoWO().gridConfig = this.listGetGridConfig("SFE_WO");
                 break;
             case 'SFE_WO_ROUTE':
-                this.domain.infoWORoute.gridConfig = this.listGetGridConfig("SFE_WO_ROUTE");
+                this.domain.infoWORoute().gridConfig = this.listGetGridConfig("SFE_WO_ROUTE");
                 break;
             case 'SFE_TI':
-                this.domain.infoTI.gridConfig = this.listGetGridConfig("SFE_TI");
+                this.domain.infoTI().gridConfig = this.listGetGridConfig("SFE_TI");
                 break;
         }
     }

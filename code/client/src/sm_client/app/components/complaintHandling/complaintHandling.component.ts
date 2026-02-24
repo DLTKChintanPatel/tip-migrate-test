@@ -606,7 +606,7 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         hideModal("#removeDataConfirmationModal");
 
         // Execute reverse with stored comments AND flag to clear evaluation data on server
-        this.doReverseCh(this.documentReversalCommentModel, true);
+        this.doReverseCh(this.documentReversalCommentModel(), true);
     }
 
     removeDataClickNo(): void {
