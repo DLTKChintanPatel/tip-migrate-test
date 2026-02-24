@@ -1476,8 +1476,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
             let alreadyHidden = false;
-            for (let i = 0; i < this.NCDrawerView.length; i++) {
-                let hiddenElement = this.NCDrawerView[i];
+            for (let i = 0; i < this.NCDrawerView().length; i++) {
+                let hiddenElement = this.NCDrawerView()[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
                     alreadyHidden = true;

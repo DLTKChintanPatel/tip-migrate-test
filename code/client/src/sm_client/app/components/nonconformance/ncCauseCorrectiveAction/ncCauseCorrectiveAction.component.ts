@@ -1760,7 +1760,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                         additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.ncData().ncPn, null, "Corrective Action Description", this.ncRecord.ncsn)
                     };
                 }
-                this.domain.allAttachmentBarComponents().push(component.getAttachmentBarComponent());
+                this.domain.allAttachmentBarComponents.set([...this.domain.allAttachmentBarComponents(), component.getAttachmentBarComponent()]);
             }
         });
         // Update prevAttachGrp by updating local settings objects
