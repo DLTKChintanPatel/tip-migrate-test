@@ -465,7 +465,10 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 this.customDataFields = data.customDataFields;
             }
 
-            this.focusElementById("barCodeInput");
+            // Bug 2593713: Only focus barcode input on explicit user queries, not on sort/filter reloads.
+            if (this.domain.gridStateInfo.listQueryInitiated) {
+                this.focusElementById("barCodeInput");
+            }
             return {
                 "data": gridData ,
                 "totalCount": data.totalCount ?? 0

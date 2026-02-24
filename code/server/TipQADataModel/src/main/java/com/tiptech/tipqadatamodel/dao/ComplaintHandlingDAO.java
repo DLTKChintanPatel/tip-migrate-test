@@ -925,6 +925,96 @@ public class ComplaintHandlingDAO extends BaseDAO {
         }
     }
 
+    /**
+     * Delete all ChEvaluation records for a given CH record
+    */
+    public int deleteAllChEvaluations(long chsn, String businessUnit) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
+        int deletedCount = 0;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(10000);
+
+            // Bulk delete using HQL
+            String hql = "DELETE FROM ChEvaluation WHERE chsn = :chsn AND businessUnit = :businessUnit";
+            deletedCount = session.createQuery(hql)
+                    .setParameter("chsn", chsn)
+                    .setParameter("businessUnit", businessUnit)
+                    .executeUpdate();
+
+            tx.commit();
+            session.close();
+        } catch (Exception ex) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw ex;
+        }
+        return deletedCount;
+    }
+
+    /**
+     * Bulk delete all ChEvaluationStd records for a given CH record
+     */
+    public int deleteAllChEvaluationsStd(long chsn, String businessUnit) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
+        int deletedCount = 0;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(10000);
+
+            // Bulk delete using HQL
+            String hql = "DELETE FROM ChEvaluationStd WHERE chsn = :chsn AND businessUnit = :businessUnit";
+            deletedCount = session.createQuery(hql)
+                    .setParameter("chsn", chsn)
+                    .setParameter("businessUnit", businessUnit)
+                    .executeUpdate();
+
+            tx.commit();
+            session.close();
+        } catch (Exception ex) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw ex;
+        }
+        return deletedCount;
+    }
+
+    /**
+     * Bulk delete all ChSerialEvaluation records for a given CH record
+     */
+    public int deleteAllChSerialEvaluations(long chsn, String businessUnit) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
+        int deletedCount = 0;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(10000);
+
+            // Bulk delete using HQL
+            String hql = "DELETE FROM ChSerialEvaluation WHERE chsn = :chsn AND businessUnit = :businessUnit";
+            deletedCount = session.createQuery(hql)
+                    .setParameter("chsn", chsn)
+                    .setParameter("businessUnit", businessUnit)
+                    .executeUpdate();
+
+            tx.commit();
+            session.close();
+        } catch (Exception ex) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw ex;
+        }
+        return deletedCount;
+    }
+
     public void updateChSerialEvaluation(ChSerialEvaluation chSerialEvaluation) throws IllegalAccessException, InvocationTargetException {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();

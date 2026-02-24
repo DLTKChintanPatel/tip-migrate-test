@@ -507,6 +507,8 @@ BEGIN
             dbms_output.put_line('  Warning: Could not drop SN_CUSTOM_DATA_BATCH_CTRL table - ' || SQLERRM);
         END;
 
+        DECLARE
+          v_table_exists NUMBER;
         BEGIN
           SELECT COUNT(*) INTO v_table_exists FROM user_tables WHERE table_name = 'LATEST_OP_STEPS';
           IF v_table_exists > 0 THEN
@@ -518,6 +520,8 @@ BEGIN
             dbms_output.put_line('  Warning: Could not drop LATEST_OP_STEPS table - ' || SQLERRM);
         END;
 
+        DECLARE
+          v_table_exists NUMBER;
         BEGIN
           SELECT COUNT(*) INTO v_table_exists FROM user_tables WHERE table_name = 'STG_SN_CUSTOM_DATA_SUMMARY';
           IF v_table_exists > 0 THEN
