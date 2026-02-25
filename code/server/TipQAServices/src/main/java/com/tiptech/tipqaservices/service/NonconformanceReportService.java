@@ -321,98 +321,102 @@ public class NonconformanceReportService {
     @Transactional
     public ReportResponseDTO generateNcReportFromUI(NcReportRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        Session session = sessionFactory.getCurrentSession();
-        
-        if ("listOfAllNc".equals(request.getReportOption())) {
-            response = fillJasperReportForAllNc(session, request.getNcsnList(), request.getBusinessUnit(), request.isShowSqlQueryOnReport());
-        } else {
-            String webAppContextPath = context.getRealPath("");
-            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReport" + File.separator + "ncProcessReport.jasper";
-            String reportTempFolder = webAppContextPath + "WEB-INF"+File.separator+"reports"+File.separator+"NonConformanceProcReport";
-            File parentFolder = new File(webAppContextPath + "WEB-INF"+File.separator+"reports");
-            String strDate = getCurrentLocalDateTimeStamp();
-            String zipFileName = "NonconformanceProcessReports";
-            String folderName = zipFileName+ "_" +strDate;
-            String actualfolderPath = reportTempFolder + File.separator + folderName;
-            File file = new File(actualfolderPath);
-            if(file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
-                List<Long> ncSnList = request.getNcsnList();
-                List<Triple<Long, ReportResponseDTO, List<Long>>> reports = new ArrayList<>();
-                for(Long ncsn : ncSnList) {
-                    List <Long> attachmentList = new ArrayList<>();
-                    NcReportRequestDTO req = new NcReportRequestDTO();
-                    PropertyHelper.copyProperties(request, req);
-                    req.setNcsn(ncsn);
-                    ReportResponseDTO responsePdf =  this.fillJasperReportFromUI(session, compiledReportFilePath, req, attachmentList);
-                    reports.add(Triple.of(ncsn, responsePdf, attachmentList));
-                }
+        try {
+            Session session = sessionFactory.getCurrentSession();
 
-                for(Triple<Long, ReportResponseDTO, List<Long>> triple : reports) {
-                    ReportResponseDTO responsePdf = triple.getMiddle();
-                    List<Long> attachmentList = triple.getRight();
-                    if (ncSnList.size() == 1 && (!request.isPrintRelatedAttachments() || (request.isPrintRelatedAttachments() && attachmentList.isEmpty()))) {
-                        response = responsePdf;
-                        return response;
+            if ("listOfAllNc".equals(request.getReportOption())) {
+                response = fillJasperReportForAllNc(session, request.getNcsnList(), request.getBusinessUnit(), request.isShowSqlQueryOnReport());
+            } else {
+                String webAppContextPath = context.getRealPath("");
+                String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReport" + File.separator + "ncProcessReport.jasper";
+                String reportTempFolder = webAppContextPath + "WEB-INF"+File.separator+"reports"+File.separator+"NonConformanceProcReport";
+                File parentFolder = new File(webAppContextPath + "WEB-INF"+File.separator+"reports");
+                String strDate = getCurrentLocalDateTimeStamp();
+                String zipFileName = "NonconformanceProcessReports";
+                String folderName = zipFileName+ "_" +strDate;
+                String actualfolderPath = reportTempFolder + File.separator + folderName;
+                File file = new File(actualfolderPath);
+                if(file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
+                    List<Long> ncSnList = request.getNcsnList();
+                    List<Triple<Long, ReportResponseDTO, List<Long>>> reports = new ArrayList<>();
+                    for(Long ncsn : ncSnList) {
+                        List <Long> attachmentList = new ArrayList<>();
+                        NcReportRequestDTO req = new NcReportRequestDTO();
+                        PropertyHelper.copyProperties(request, req);
+                        req.setNcsn(ncsn);
+                        ReportResponseDTO responsePdf =  this.fillJasperReportFromUI(session, compiledReportFilePath, req, attachmentList);
+                        reports.add(Triple.of(ncsn, responsePdf, attachmentList));
                     }
 
-                    String insideFolderName = responsePdf.getFilename().replace(".pdf", "");
-                    File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
-                    if (insideFolder.mkdir()) {
-                        OutputStream pdfOutStream = new FileOutputStream(actualfolderPath + File.separator + insideFolderName
-                                + File.separator + responsePdf.getFilename());
-                        if(responsePdf.getAttachment() != null) {
-                            pdfOutStream.write(responsePdf.getAttachment());
+                    for(Triple<Long, ReportResponseDTO, List<Long>> triple : reports) {
+                        ReportResponseDTO responsePdf = triple.getMiddle();
+                        List<Long> attachmentList = triple.getRight();
+                        if (ncSnList.size() == 1 && (!request.isPrintRelatedAttachments() || (request.isPrintRelatedAttachments() && attachmentList.isEmpty()))) {
+                            response = responsePdf;
+                            return response;
                         }
-                        pdfOutStream.close();
-                        if (request.isPrintRelatedAttachments()) {
-                            for (Long attachmentGroup : attachmentList) {
-                                AttachmentRequestDTO attachmentRequest = new AttachmentRequestDTO();
-                                attachmentRequest.setAttachmentGrp(attachmentGroup);
-                                attachmentRequest.setBusinessUnit(request.getBusinessUnit());
-                                attachmentRequest.setrStatus("A");
-                                attachmentRequest.setModuleType("NC");
-                                List<AttachmentResponseDTO> attachmentResponseList = getAttachmentListForNcReport(attachmentRequest);
-                                for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
-                                    if("T".equals(attachmentResponse.getStoreFile())) {
-                                        OutputStream attachmentOutputStream = new FileOutputStream(actualfolderPath + File.separator + insideFolderName
-                                                + File.separator + attachmentResponse.getFilename());
-                                        if(attachmentResponse.getAttachment() != null) {
-                                            attachmentOutputStream.write(attachmentResponse.getAttachment());
+
+                        String insideFolderName = responsePdf.getFilename().replace(".pdf", "");
+                        File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
+                        if (insideFolder.mkdir()) {
+                            OutputStream pdfOutStream = new FileOutputStream(actualfolderPath + File.separator + insideFolderName
+                                    + File.separator + responsePdf.getFilename());
+                            if(responsePdf.getAttachment() != null) {
+                                pdfOutStream.write(responsePdf.getAttachment());
+                            }
+                            pdfOutStream.close();
+                            if (request.isPrintRelatedAttachments()) {
+                                for (Long attachmentGroup : attachmentList) {
+                                    AttachmentRequestDTO attachmentRequest = new AttachmentRequestDTO();
+                                    attachmentRequest.setAttachmentGrp(attachmentGroup);
+                                    attachmentRequest.setBusinessUnit(request.getBusinessUnit());
+                                    attachmentRequest.setrStatus("A");
+                                    attachmentRequest.setModuleType("NC");
+                                    List<AttachmentResponseDTO> attachmentResponseList = getAttachmentListForNcReport(attachmentRequest);
+                                    for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
+                                        if("T".equals(attachmentResponse.getStoreFile())) {
+                                            OutputStream attachmentOutputStream = new FileOutputStream(actualfolderPath + File.separator + insideFolderName
+                                                    + File.separator + attachmentResponse.getFilename());
+                                            if(attachmentResponse.getAttachment() != null) {
+                                                attachmentOutputStream.write(attachmentResponse.getAttachment());
+                                            }
+                                            attachmentOutputStream.close();
                                         }
-                                        attachmentOutputStream.close();
                                     }
                                 }
                             }
+                        } else {
+                            //TODO
+                            throw new IOException("No write permission");
                         }
-                    } else {
-                        //TODO
-                        throw new IOException("No write permission");
                     }
-                }
 
-                if(!reports.isEmpty()) {
-                    ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath+".zip"));
-                    ReportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
-                    reportZip.close();
-                    File zipFile = new File(actualfolderPath+".zip");
-                    byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
-                    response.setAttachment(zipByteArr);
-                    response.setFilename(zipFileName+".zip");
-                    if (file.exists()) {
-                        FileUtils.forceDelete(file);
-                    }
-                    if (zipFile.exists()) {
-                        FileUtils.forceDelete(zipFile);
-                    }
-                }  else {
+                    if(!reports.isEmpty()) {
+                        ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath+".zip"));
+                        ReportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
+                        reportZip.close();
+                        File zipFile = new File(actualfolderPath+".zip");
+                        byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
+                        response.setAttachment(zipByteArr);
+                        response.setFilename(zipFileName+".zip");
+                        if (file.exists()) {
+                            FileUtils.forceDelete(file);
+                        }
+                        if (zipFile.exists()) {
+                            FileUtils.forceDelete(zipFile);
+                        }
+                    }  else {
 //                    response = responsePdf;
-                  // TODO: no selection found.
-                    response.setFilename("No selection found.pdf");
+                      // TODO: no selection found.
+                        response.setFilename("No selection found.pdf");
+                    }
+                } else {
+                    //TODO
+                    throw new IOException("No write permission");
                 }
-            } else {
-                //TODO
-                throw new IOException("No write permission");
-            }  
+            }
+        } finally {
+            reportService.clearCollectedCustomDataAttachments();
         }
         return response;
     }
@@ -813,9 +817,13 @@ public class NonconformanceReportService {
     
     public ReportResponseDTO generateNcReport(NcKeyDataDTO request, List<Long> attachmentList) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReportWithoutSetup" + File.separator + "ncProcessReport.jasper";
-        response = this.fillJasperReport(compiledReportFilePath, request, attachmentList);
+        try {
+            String webAppContextPath = context.getRealPath("");
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReportWithoutSetup" + File.separator + "ncProcessReport.jasper";
+            response = this.fillJasperReport(compiledReportFilePath, request, attachmentList);
+        } finally {
+            reportService.clearCollectedCustomDataAttachments();
+        }
         return response;
     }
     
@@ -2248,27 +2256,38 @@ public class NonconformanceReportService {
     
     public ReportResponseDTO generateDailyActivityReport(NCDailyActivityLogRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncDailyActivityLog" + File.separator + "ncDailyActivityLog.jasper";
-        response = this.fillDailyActivityReport(compiledReportFilePath, request);
+        try {
+            String webAppContextPath = context.getRealPath("");
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncDailyActivityLog" + File.separator + "ncDailyActivityLog.jasper";
+            response = this.fillDailyActivityReport(compiledReportFilePath, request);
+        } finally {
+            reportService.clearCollectedCustomDataAttachments();
+        }
         return response;
     }
     
     public ReportResponseDTO generateNcToChRelationReport(NCToCHRelationRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncToChRelation" + File.separator + "ncToChRelation.jasper";
-        response = this.fillNcToChRelationReport(compiledReportFilePath, request);
+        try {
+            String webAppContextPath = context.getRealPath("");
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncToChRelation" + File.separator + "ncToChRelation.jasper";
+            response = this.fillNcToChRelationReport(compiledReportFilePath, request);
+        } finally {
+            reportService.clearCollectedCustomDataAttachments();
+        }
         return response;
     }
     
     public ReportResponseDTO generateAgingReport(NcAgingRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        String webAppContextPath = context.getRealPath("");
+        try {
+            String webAppContextPath = context.getRealPath("");
 
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncAging" + File.separator + "ncAging.jasper";
-        response = this.fillAging(compiledReportFilePath, request);
-
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncAging" + File.separator + "ncAging.jasper";
+            response = this.fillAging(compiledReportFilePath, request);
+        } finally {
+            reportService.clearCollectedCustomDataAttachments();
+        }
         return response;
     }
     
@@ -2362,9 +2381,13 @@ public class NonconformanceReportService {
 
     public ReportResponseDTO generateWorkOrderSpecificRouterReport(WorkOrderSpecificRouterRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncWorkOrderSpecificRouter" + File.separator + "ncWorkOrderSpecificRouter.jasper";
-        response = this.fillWorkOrderSpecificRouterReport(compiledReportFilePath, request);
+        try {
+            String webAppContextPath = context.getRealPath("");
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncWorkOrderSpecificRouter" + File.separator + "ncWorkOrderSpecificRouter.jasper";
+            response = this.fillWorkOrderSpecificRouterReport(compiledReportFilePath, request);
+        } finally {
+            reportService.clearCollectedCustomDataAttachments();
+        }
         return response;
     }
     
@@ -2574,26 +2597,29 @@ public class NonconformanceReportService {
 
     public ReportResponseDTO generateParetoReport(NcParetoRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = "";
-        if(request.getParetoOption().equals("N")){
-           if("C".equals(request.getReportStyle())){
-                compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncParetoChart.jasper";
-           }
-           else{
-                compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncPareto.jasper";
-           }
-           response = this.fillParetoNcCount(compiledReportFilePath, request); 
-        } else {
-            if("C".equals(request.getReportStyle())){
-                compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncParetoChart2.jasper";
+        try {
+            String webAppContextPath = context.getRealPath("");
+            String compiledReportFilePath = "";
+            if(request.getParetoOption().equals("N")){
+               if("C".equals(request.getReportStyle())){
+                    compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncParetoChart.jasper";
+               }
+               else{
+                    compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncPareto.jasper";
+               }
+               response = this.fillParetoNcCount(compiledReportFilePath, request);
+            } else {
+                if("C".equals(request.getReportStyle())){
+                    compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncParetoChart2.jasper";
+                }
+                else{
+                    compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncParetoCount.jasper";
+                }
+                response = this.fillParetoCount(compiledReportFilePath, request);
             }
-            else{
-                compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncParetoCount.jasper";
-            }
-            response = this.fillParetoCount(compiledReportFilePath, request);
+        } finally {
+            reportService.clearCollectedCustomDataAttachments();
         }
-        
         return response;
     }
 
@@ -2927,13 +2953,17 @@ public class NonconformanceReportService {
     }
     
     public ReportResponseDTO generateNcLabel(NcBaseDTO request) throws JRException, IOException, Exception {
-        
+
         ReportResponseDTO response = new ReportResponseDTO();
-        String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "ncLabelReport" + File.separator;
-        String fileName = (request.getNcLabelVersion() == 1) ? "NCLabelReport.jasper" : "NCLabelReport2.jasper";
-        compiledReportFilePath += fileName;
-        response = this.fillNcLabel(compiledReportFilePath, request);
+        try {
+            String webAppContextPath = context.getRealPath("");
+            String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "ncLabelReport" + File.separator;
+            String fileName = (request.getNcLabelVersion() == 1) ? "NCLabelReport.jasper" : "NCLabelReport2.jasper";
+            compiledReportFilePath += fileName;
+            response = this.fillNcLabel(compiledReportFilePath, request);
+        } finally {
+            reportService.clearCollectedCustomDataAttachments();
+        }
         return response;
     }
 
@@ -2980,9 +3010,13 @@ public class NonconformanceReportService {
 
     public ReportResponseDTO generateNcToCaRelReport(NcToCaReportRequestDTO request) throws JRException{
         ReportResponseDTO response = new ReportResponseDTO();
-        String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncToCaRelation" + File.separator + "ncToCaRelReport.jasper";
-        response = this.fillNcToCaRelReport(compiledReportFilePath, request); 
+        try {
+            String webAppContextPath = context.getRealPath("");
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncToCaRelation" + File.separator + "ncToCaRelReport.jasper";
+            response = this.fillNcToCaRelReport(compiledReportFilePath, request);
+        } finally {
+            reportService.clearCollectedCustomDataAttachments();
+        }
         return response;
     }
     
@@ -3050,15 +3084,19 @@ public class NonconformanceReportService {
     
     public ReportResponseDTO generateNcListingReport(NcListingReportRequestDTO request) throws JRException {
         ReportResponseDTO response = new ReportResponseDTO();
-        String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = "";
-        if(!request.isWithLineAndDesc()){
-            compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncListing" + File.separator + "ncListingReport.jasper";
+        try {
+            String webAppContextPath = context.getRealPath("");
+            String compiledReportFilePath = "";
+            if(!request.isWithLineAndDesc()){
+                compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncListing" + File.separator + "ncListingReport.jasper";
+            }
+            else{
+                compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncListing" + File.separator + "ncListingReportWithLineItem.jasper";
+            }
+            response = this.fillncListingReport(compiledReportFilePath, request);
+        } finally {
+            reportService.clearCollectedCustomDataAttachments();
         }
-        else{
-            compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncListing" + File.separator + "ncListingReportWithLineItem.jasper";
-        }
-        response = this.fillncListingReport(compiledReportFilePath, request);
         return response;
     }
     public ReportResponseDTO fillncListingReport(String compiledReportFilePath, NcListingReportRequestDTO request) throws  JRException, IllegalArgumentException {
@@ -3155,9 +3193,13 @@ public class NonconformanceReportService {
     
     public ReportResponseDTO generateNcHistoryReport(NcHistoryReportRequestDTO request) throws JRException {
         ReportResponseDTO response = new ReportResponseDTO();
-        String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncHistory" + File.separator + "ncHistory.jasper";
-        response = this.fillNcHistoryReport(compiledReportFilePath, request);
+        try {
+            String webAppContextPath = context.getRealPath("");
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncHistory" + File.separator + "ncHistory.jasper";
+            response = this.fillNcHistoryReport(compiledReportFilePath, request);
+        } finally {
+            reportService.clearCollectedCustomDataAttachments();
+        }
         return response;
     }
 
@@ -3483,44 +3525,50 @@ public class NonconformanceReportService {
     }
 
     public ReportResponseDTO generateNcDfctCsv(String fileName, NcDfctCSVGenerateRequestDTO req){
-        ArrayList<CSVField> header = new ArrayList<>();
-        header.add(new CSVField("ncnumber", "NCNUMBER"));
-        header.add(new CSVField("ncPn", "NC_PN"));
-        header.add(new CSVField("partDesc", "PART_DESC"));
-        header.add(new CSVField("ncPo", "NC_PO"));
-        header.add(new CSVField("ncQtyNc", "NC_QTY_NC"));
-        header.add(new CSVField("loginid", "LOGINID"));
-        header.add(new CSVField("ncSummary", "NC_SUMMARY"));
-        header.add(new CSVField("ncReferenceDoc", "NC_REFERENCE_DOC"));
+        ReportResponseDTO response = new ReportResponseDTO();
+        try {
+            ArrayList<CSVField> header = new ArrayList<>();
+            header.add(new CSVField("ncnumber", "NCNUMBER"));
+            header.add(new CSVField("ncPn", "NC_PN"));
+            header.add(new CSVField("partDesc", "PART_DESC"));
+            header.add(new CSVField("ncPo", "NC_PO"));
+            header.add(new CSVField("ncQtyNc", "NC_QTY_NC"));
+            header.add(new CSVField("loginid", "LOGINID"));
+            header.add(new CSVField("ncSummary", "NC_SUMMARY"));
+            header.add(new CSVField("ncReferenceDoc", "NC_REFERENCE_DOC"));
 
-        List<Map<String, String>> entries = new ArrayList<>();
-        Map<String, String> entry = new HashMap<>();
-        if(req.getNcnumber() != null) {
-            entry.put("ncnumber", req.getNcnumber());
+            List<Map<String, String>> entries = new ArrayList<>();
+            Map<String, String> entry = new HashMap<>();
+            if(req.getNcnumber() != null) {
+                entry.put("ncnumber", req.getNcnumber());
+            }
+            if(req.getNcPn() != null) {
+                entry.put("ncPn", req.getNcPn());
+            }
+            if(req.getPartDesc() != null) {
+                entry.put("partDesc", req.getPartDesc());
+            }
+            if(req.getNcPo() != null) {
+                entry.put("ncPo", req.getNcPo());
+            }
+            if(req.getNcQtyNc() != null) {
+                entry.put("ncQtyNc", String.valueOf(req.getNcQtyNc()));
+            }
+            if(req.getLoginid() != null) {
+                entry.put("loginid", req.getLoginid());
+            }
+            if(req.getNcSummary() != null) {
+                entry.put("ncSummary", req.getNcSummary());
+            }
+            if(req.getNcReferenceDoc() != null) {
+                entry.put("ncReferenceDoc", req.getNcReferenceDoc());
+            }
+            entries.add(entry);
+            response = csvFileGenerateService.generateCSV(fileName, header, entries);
+        } finally {
+            reportService.clearCollectedCustomDataAttachments();
         }
-        if(req.getNcPn() != null) {
-            entry.put("ncPn", req.getNcPn());
-        }
-        if(req.getPartDesc() != null) {
-            entry.put("partDesc", req.getPartDesc());
-        }
-        if(req.getNcPo() != null) {
-            entry.put("ncPo", req.getNcPo());
-        }
-        if(req.getNcQtyNc() != null) {
-            entry.put("ncQtyNc", String.valueOf(req.getNcQtyNc()));
-        }
-        if(req.getLoginid() != null) {
-            entry.put("loginid", req.getLoginid());
-        }
-        if(req.getNcSummary() != null) {
-            entry.put("ncSummary", req.getNcSummary());
-        }
-        if(req.getNcReferenceDoc() != null) {
-            entry.put("ncReferenceDoc", req.getNcReferenceDoc());
-        }
-        entries.add(entry);
-        return csvFileGenerateService.generateCSV(fileName, header, entries);
+        return response;
     }
 
     private List<NcConclusionPopupReportDTO> fetchNcConclusionPopupRecordForReport(String businessUnit, long ncSn, String letter, Long line) {

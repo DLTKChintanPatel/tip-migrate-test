@@ -185,33 +185,36 @@ public class AdvProductQualityReportService extends BaseDAO {
     public ReportResponseDTO generateApqReportFromUI(ApqReportRequestDTO request) throws Throwable {
         List<ReportRequestToWriteDTO> reportToWriteList = new ArrayList<>();
         ReportResponseDTO response = new ReportResponseDTO();
-
-        if ("listOfAllApq".equals(request.getReportOption())) {
-            response = fillJasperReportForAllApq(request.getApqsnList(), request.getBusinessUnit());
-            reportToWriteList.add(new ReportRequestToWriteDTO(response, null));
-        } else {
-            String webAppContextPath = context.getRealPath("");
-            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"apqProcessReport" + File.separator + "apqProcessReport.jasper";
-            List<Long> apqsnList = request.getApqsnList();
-            for(Long apqsn : apqsnList) {
-                List <Long> attachmentList = new ArrayList<>();
-                ApqReportRequestDTO req = new ApqReportRequestDTO();
-                PropertyHelper.copyProperties(request, req);
-                req.setApqsn(apqsn);
-                ReportResponseDTO responsePdf =  this.fillJasperReportFromUI(compiledReportFilePath, req, attachmentList);
-                List<AttachmentRequestDTO> attachmentRequestDTOList = new ArrayList<>();
-                for (Long attachmentGroup : attachmentList) {
-                    AttachmentRequestDTO attachmentRequest = new AttachmentRequestDTO();
-                    attachmentRequest.setAttachmentGrp(attachmentGroup);
-                    attachmentRequest.setBusinessUnit(request.getBusinessUnit());
-                    attachmentRequest.setrStatus("A");
-                    attachmentRequest.setModuleType("APQ");
-                    attachmentRequestDTOList.add(attachmentRequest);
+        try {
+            if ("listOfAllApq".equals(request.getReportOption())) {
+                response = fillJasperReportForAllApq(request.getApqsnList(), request.getBusinessUnit());
+                reportToWriteList.add(new ReportRequestToWriteDTO(response, null));
+            } else {
+                String webAppContextPath = context.getRealPath("");
+                String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"apqProcessReport" + File.separator + "apqProcessReport.jasper";
+                List<Long> apqsnList = request.getApqsnList();
+                for(Long apqsn : apqsnList) {
+                    List <Long> attachmentList = new ArrayList<>();
+                    ApqReportRequestDTO req = new ApqReportRequestDTO();
+                    PropertyHelper.copyProperties(request, req);
+                    req.setApqsn(apqsn);
+                    ReportResponseDTO responsePdf =  this.fillJasperReportFromUI(compiledReportFilePath, req, attachmentList);
+                    List<AttachmentRequestDTO> attachmentRequestDTOList = new ArrayList<>();
+                    for (Long attachmentGroup : attachmentList) {
+                        AttachmentRequestDTO attachmentRequest = new AttachmentRequestDTO();
+                        attachmentRequest.setAttachmentGrp(attachmentGroup);
+                        attachmentRequest.setBusinessUnit(request.getBusinessUnit());
+                        attachmentRequest.setrStatus("A");
+                        attachmentRequest.setModuleType("APQ");
+                        attachmentRequestDTOList.add(attachmentRequest);
+                    }
+                    reportToWriteList.add(new ReportRequestToWriteDTO(responsePdf, request.isPrintRelatedAttachments() && attachmentRequestDTOList.size() > 0 ? attachmentRequestDTOList : null));
                 }
-                reportToWriteList.add(new ReportRequestToWriteDTO(responsePdf, request.isPrintRelatedAttachments() && attachmentRequestDTOList.size() > 0 ? attachmentRequestDTOList : null));
             }
+            response = reportService.generateZipReport(reportToWriteList, "ApqProcessReport", request.getBusinessUnit(), request.isPrintRelatedAttachments());
+        } finally {
+            reportService.clearCollectedCustomDataAttachments();
         }
-        response = reportService.generateZipReport(reportToWriteList, "ApqProcessReport", request.getBusinessUnit(), request.isPrintRelatedAttachments());
         return response;
     }
 
