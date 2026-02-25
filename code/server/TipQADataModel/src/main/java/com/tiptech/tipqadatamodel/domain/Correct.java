@@ -197,6 +197,9 @@ public class Correct  extends DomainBase {
      private Date dateEffectivenessDue;
     private String caProjectDesc;
 
+    // Issue 2407204: Optimistic Locking Version Control
+    private Long version;
+
     //non-db fileds
     private String customerName;
 
@@ -1261,5 +1264,14 @@ public class Correct  extends DomainBase {
 
     public void setCustomerName(String customerName) {
         this.customerName = customerName;
+    }
+
+    // Issue 2407204: Optimistic Locking Version Control
+    public Long getVersion() {
+        return version;
+    }
+
+    public void setVersion(Long version) {
+        this.version = version;
     }
 }

@@ -133,6 +133,8 @@ import com.tiptech.tipqaservices.service.CorrectiveActionReportService;
 import com.tiptech.tipqaservices.service.CorrectiveActionService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
+// Issue 2407204: Optimistic Locking Import
+import com.tiptech.tipqaservices.error.OptimisticLockException;
 import com.tiptech.tipqaweb.service.PushNotificationService;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -457,7 +459,7 @@ public class CorrectiveActionController {
 
     @RequestMapping(value = "/ca/createOrUpdate", method = RequestMethod.PUT)
     public @ResponseBody
-    CaCreateOrUpdateResponseDTO createOrUpdate(@RequestBody CaCreateOrUpdateRequestDTO req) {
+    ResponseEntity<CaCreateOrUpdateResponseDTO> createOrUpdate(@RequestBody CaCreateOrUpdateRequestDTO req) {
         CaCreateOrUpdateResponseDTO response = null;
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"CAfrmCaProcess1", "CAtsClosure336", "CAtsFollowup336", "SPCfrmSpcPastResults302"};
@@ -469,13 +471,30 @@ public class CorrectiveActionController {
             }else{
                 throw new IllegalStateException("Unauthorized Access");
             }
+            return ResponseEntity.ok(response);  // HTTP 200
+
+        } catch (OptimisticLockException e) {
+            // Issue 2407204: HTTP 409 Conflict for concurrent modification
+            logger.warn("Optimistic lock conflict for CA {}: {}",
+                req != null && req.getCorrect() != null ? req.getCorrect().getCasn() : "unknown", e.getMessage());
+
+            response = new CaCreateOrUpdateResponseDTO();
+            response.setSuccess(false);
+            response.setMessage(e.getDetailedMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setCurrentVersion(e.getCurrentVersion());
+            response.setExpectedVersion(e.getExpectedVersion());
+            response.setLastModifiedBy(e.getLastModifiedBy());  // Include who modified the record
+
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(response);  // HTTP 409
+
         } catch (Exception e) {
             response = new CaCreateOrUpdateResponseDTO();
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(response);  // HTTP 500
         }
-        return response;
     }
 
     @RequestMapping(value = "/ca/saveDiscrepancy", method = RequestMethod.PUT)

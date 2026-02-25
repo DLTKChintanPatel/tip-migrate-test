@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { ConflictHandlerService } from '../../../common/services/conflict-handler.service';
 import $log from 'hlog';
 import lodash from "lodash";
 import { CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
@@ -304,8 +305,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	@ViewChild('associatedNcLetterListGrid') associatedNcLetterListGrid: GridComponent;
 	@ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
 
-	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caIdentificationService: CaIdentificationService, public nonconformancedomain: NonconformanceDomain, public complainthandlingdomain: ComplaintHandlingDomain, public changeManagementDomain: ChangeManagementDomain, router: Router, public route: ActivatedRoute) {
-        super('caIdentification', domain, tipSharedService, notificationService, correctiveActionService, router);
+	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caIdentificationService: CaIdentificationService, public nonconformancedomain: NonconformanceDomain, public complainthandlingdomain: ComplaintHandlingDomain, public changeManagementDomain: ChangeManagementDomain, router: Router, public route: ActivatedRoute, protected conflictHandler: ConflictHandlerService) {
+        super('caIdentification', domain, tipSharedService, notificationService, correctiveActionService, router, conflictHandler);
 
 		this.isFromCaUIConfig = false;
 		this.caTypeDomain = caTypeDomain;
@@ -786,8 +787,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 							} else if (data.isLocked && this.domain.lockedByOther) {
 								this.setScreenViewOnly();
 								if (data.lockedBy != this.userData.loginId) {
-									this.warningMessage = generateRecordLockInfoMessage(this.vari, data);
-									this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+									// this.warningMessage = generateRecordLockInfoMessage(this.vari, data);
+									// this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 								}
 							} else {
 								if (this.notificationService) {

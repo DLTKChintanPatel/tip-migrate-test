@@ -79,7 +79,18 @@ public class CaBaseDTO {
     public void setLoginIdList(List<GApprGroupsToLoginRel> loginIdList) {
         this.loginIdList = loginIdList;
     }
-    
+
+    // Issue 2407204: Optimistic Locking Version Control
+    private Long version;
+
+    public Long getVersion() {
+        return version;
+    }
+
+    public void setVersion(Long version) {
+        this.version = version;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) {

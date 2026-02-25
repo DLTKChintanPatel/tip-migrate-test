@@ -129,6 +129,9 @@ export interface Correct extends BaseInterface {
     dateEffectivenessDue?: string|Date;
     caProjectDesc?: string;
 
+    // Issue 2407204: Optimistic Locking Version Control
+    version?: number;
+
     //Non-DB fields
     customerName?: string;
 }

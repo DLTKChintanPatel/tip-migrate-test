@@ -48,6 +48,7 @@ import { ClipboardLinkParamsType } from "../../utils/utilTypes";
 import { popupOkClickType, TipPopupComponent } from "../tipBasicComponents/tip-popup/tip-popup.component";
 import { TipNavigationEvent } from "../tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
 import { CAListResultDTO } from "../../common/dataservice/dto/cAListResultDTO.model";
+import { ConflictHandlerService } from '../../common/services/conflict-handler.service';
 
 type ProcessReportOption = {
 	reportType?: any;
@@ -162,8 +163,8 @@ export class CorrectiveActionComponent extends CorrectiveActionCommonController 
         this.domain.tipPopupComponent.componentSetter(element);
     }
 
-	constructor(public navigationService: NavigationService, public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public correctiveActionService: CorrectiveActionService, router: Router) {
-        super('correctiveaction', domain, tipSharedService, notificationService, correctiveActionService, router);
+	constructor(public navigationService: NavigationService, public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public correctiveActionService: CorrectiveActionService, router: Router, protected conflictHandlerService: ConflictHandlerService) {
+        super('correctiveaction', domain, tipSharedService, notificationService, correctiveActionService, router, conflictHandlerService);
 		this.thisContext = this;
 		this.domain.setUserData(this.userData);
 		this.nextTaskAfterApprovalGroupFindFormClickOk = ""; // this property defines the next task to be done after createApqApprovalGroup method called in this class

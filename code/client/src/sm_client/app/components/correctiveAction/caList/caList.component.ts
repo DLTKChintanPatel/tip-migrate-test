@@ -40,6 +40,7 @@ import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponent
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { ConflictHandlerService } from '../../../common/services/conflict-handler.service';
 
 
 export interface CaProcessQueryParams extends QueryRequestDTO {
@@ -88,8 +89,8 @@ export class CaListComponent extends CorrectiveActionCommonController implements
 
     @ViewChild(TipConditionFormatComponent) conditionFormatComponent: TipConditionFormatComponent;
 
-    constructor(private caListService: CaListService, public navigationService: NavigationService, public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public correctiveActionService: CorrectiveActionService, router: Router) {
-        super('caList', domain, tipSharedService, notificationService, correctiveActionService, router);
+    constructor(private caListService: CaListService, public navigationService: NavigationService, public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public correctiveActionService: CorrectiveActionService, router: Router, protected conflictHandlerService: ConflictHandlerService) {
+        super('caList', domain, tipSharedService, notificationService, correctiveActionService, router, conflictHandlerService);
 
         let currentParams = this.navigationService.getCurrentParams();
         if (currentParams && currentParams.data) {

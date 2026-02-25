@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { ConflictHandlerService } from '../../../common/services/conflict-handler.service';
 import * as lodash from 'lodash';
 import { CaLineItem, CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CaData, CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
@@ -163,7 +164,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	@ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
 		this.reassignFindForm.componentSetter(element);
 	}
-	
+
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
         this.infoDrillDown.componentSetter(element);
@@ -174,8 +175,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
         this.taskPlanCommonComponent.componentSetter(element);
     }
 
-	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caTaskPlanService: CaTaskPlanService, router: Router) {
-        super('caClosure', domain, tipSharedService, notificationService, correctiveActionService, router);
+	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caTaskPlanService: CaTaskPlanService, router: Router, protected conflictHandler: ConflictHandlerService) {
+        super('caClosure', domain, tipSharedService, notificationService, correctiveActionService, router, conflictHandler);
 
 		this.caData = this.domain.getCaData();
 		this.caPwadmin = this.domain.getCaPwadmin();
@@ -236,7 +237,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	}
 
 	ngAfterViewInit(): void {
-		this.caTaskPlanGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.caCodesGridContainer, this.caTaskPlanGridGenericName, this.caTaskPlanGrid.getGridInstance());	
+		this.caTaskPlanGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.caCodesGridContainer, this.caTaskPlanGridGenericName, this.caTaskPlanGrid.getGridInstance());
 		if (this.vari) {
             this.activate();
         } else {
@@ -266,7 +267,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
         this.setEditorConfigForTaskPlan();
 		this.setEditorConfigForFollowUpText();
-		
+
 		this.caData = this.domain.getCaData();
 		this.caPwadmin = this.domain.getCaPwadmin();
 		this.caRecord = this.caData.caResults;
@@ -287,7 +288,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			this.canAddFollowupComments = false;
 			if(this.followUpAttachSettings)	{
 				this.followUpAttachSettings.isViewOnly = true;
-			}	
+			}
 		}
 		this.loadTaskPlanGrid();
 		if (!this.screenReadOnly) {
@@ -303,8 +304,8 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 					} else if (data.isLocked && this.domain.lockedByOther) {
 						if (data.lockedBy != this.userData.loginId) {
-							this.warningMessage = this.generateRecordLockInfoMessage(data);
-							this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+							// this.warningMessage = this.generateRecordLockInfoMessage(data);
+							// this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 						}
 					} else {
 						if (this.notificationService) {
@@ -353,14 +354,14 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 			module: "CA",
 			container: this.caTaskPlanGridContainer,
 			gridCanEdit: this.gridCanEdit,
-			columns: this.caTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.caData, 
+			columns: this.caTaskPlanService.getTaskPlanGridColumns(this.vari[0], this.caData,
 				this.caPwadmin, this.caRecord),
 			taskPlanGridDataName: "caTaskPlanGridData",
 			taskPlanGridName: "caTaskPlanGrid",
 			gridHelper: this.caTaskPlanGridHelper,
 		}
 		//Load default config for Task Plan Grid Component
-		let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<CaTaskPlanComponent, CaTaskPlanDTO>(params); 
+		let gridConfig = TaskPlanUtil.getTaskPlanGridConfig<CaTaskPlanComponent, CaTaskPlanDTO>(params);
 		this.editableColumns = GridHelper.getEditableColumns(params.columns);
 		let superCustomizeColumns = gridConfig.customizeColumns;
 		gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
@@ -411,7 +412,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
                     this.followUpTextChanged = false;
                 }
             }
-			
+
 			let dataGrid = this.caTaskPlanGrid.getGridInstance();
 			if (dataGrid && this.mapSource) {
 				let filter = dataGrid.getCombinedFilter();
@@ -466,7 +467,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					}
 				}
 			}
-			
+
 		};
 
 		gridConfig.onCellPrepared = (e) => {
@@ -718,7 +719,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             if (isNullOrUndefined(this.caTaskPlanGridData[i].tpsn)) {
                 if (this.caTaskPlanGridData[i].dateExtended && !!this.caTaskPlanGridData[i].isDateExtendedUpdated) {
                     isDateExtendedUpdated = true;
-					index = i;	
+					index = i;
                 }
             } else {
                 let caTaskPlanPk = this.caTaskPlanGridData[i].tpsn;
@@ -752,10 +753,10 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
             this.caTaskPlanGridData[this.dateExtendedRecordIndex].reasonDateExtended = reason;
             this.caTaskPlanGridData[this.dateExtendedRecordIndex].isDateExtendedUpdated = false;
 			this.isSelectionForceChanged = false;
-            
+
             this.saveTaskPlans(this.hideLoadPanel, this.cleanUp, this.isSaveButtonClicked, true);
         } else {
-			this.isSelectionForceChanged = true;			
+			this.isSelectionForceChanged = true;
 			this.caTaskPlanGrid.refocusGridRow(this.caTaskPlanGridData[this.dateExtendedRecordIndex]);
 		}
     }
@@ -920,7 +921,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 	cancelAndNavBack() {
 		TipAttachmentBarComponent.cancelAttachmentBars(this.taskPlanAttachmentBarComponents).then(() => {
 			this.isModified = false;
-			this.changeStateOnCloseOrCancel(); 
+			this.changeStateOnCloseOrCancel();
 		});
 	}
 
@@ -1005,7 +1006,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 
         for ( var i = 0; i < selectedRows.length; i++ ) {
             // Use the task sequence from the task plan template when lastSequence is 0
-            let taskSequence = lastSequence == 0? selectedRows[i].taskSequence : lastSequence; 
+            let taskSequence = lastSequence == 0? selectedRows[i].taskSequence : lastSequence;
             let taskObject = {
                 "index":                 0,
                 "tpsn":                  0,
@@ -1285,7 +1286,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
                 this.lockCaRecord(this.caRecord.casn);
             });
         }
-    
+
     }
 
 	drilldownAssignedTo(index: number): void {
@@ -1425,7 +1426,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("PLEASE_SAVE_OR_CANCEL_YOUR_CHANGES_BEFORE_CONTINUING"), this.enums.MESSAGE_DIALOG_BOX.OK);
 					return false;
 				}
-				
+
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 // this.saveData();

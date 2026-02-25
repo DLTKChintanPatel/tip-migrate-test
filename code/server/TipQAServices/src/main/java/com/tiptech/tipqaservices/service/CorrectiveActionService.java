@@ -262,11 +262,13 @@ import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import com.tiptech.tipqaservices.util.TipPopupMapUtilService;
+import com.tiptech.tipqaservices.error.OptimisticLockException;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.StaleObjectStateException;
 import org.hibernate.Transaction;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -1449,7 +1451,7 @@ public class CorrectiveActionService extends BaseDAO {
                 
                 // Insert/updateRelation record into CORRECT/history table.
                 if (canSave) {
-                    isSuccess = correctiveActionDAO.updateCaRecord(caRecord);
+                    isSuccess = updateCaRecordWithOptimisticLock(caRecord);
                     if (isSuccess) {
                         response.setCaRecord(caRecord);
                         if (request.isIsCaUpdating() && updateAging) {
@@ -1651,6 +1653,22 @@ public class CorrectiveActionService extends BaseDAO {
         CalineDListDTO response = new CalineDListDTO();
         List<CalineDDTO> calineDListResponse = new ArrayList<>();
         List<CalineDDTO> calineDList = req.getCaLineDList();
+
+        // Issue 2407204: Optimistic Locking - check Correct entity version before saving
+        Correct currentCaRecord = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
+        if (currentCaRecord != null && req.getCorrect() != null && req.getCorrect().getVersion() != null) {
+            if (!req.getCorrect().getVersion().equals(currentCaRecord.getVersion())) {
+                throw new OptimisticLockException(
+                    "This CA record was modified by another user while you were editing. Please refresh and try again.",
+                    req.getCorrect().getVersion(),
+                    currentCaRecord.getVersion(),
+                    "CA",
+                    req.getCasn(),
+                    currentCaRecord.getWhoModified()
+                );
+            }
+        }
+
         List<CalineD> calineDListFromDb = correctiveActionDAO.getCalineDList(req.getCasn(), req.getBusinessUnit());
 
         if (!isNull(calineDListFromDb)) {
@@ -1819,6 +1837,23 @@ public class CorrectiveActionService extends BaseDAO {
                 }
             }
         }
+        // Issue 2407204: Bump Correct entity version after saving CalineD records.
+        // This ensures the next concurrent save attempt by another user will detect a conflict.
+        // Skip if riskInitiated since createOrUpdate() already updates the Correct entity.
+        if (currentCaRecord != null && !req.isRiskInitiated()) {
+            try {
+                currentCaRecord.setWhoModified(req.getLoginId());
+                currentCaRecord.setDateModified(dateUtils.getCurrentUTCDate());
+                correctiveActionDAO.updateCaRecord(currentCaRecord);
+            } catch (Exception e) {
+                // If version bump fails (e.g., another concurrent save won the race), log and continue.
+                // The CalineD data was already committed; version will reflect the other user's save.
+                logger.warn("Issue 2407204: Failed to bump CA version after saveDiscrepancy for CASN {}: {}", req.getCasn(), e.getMessage());
+            }
+            // Issue 2407204: Return updated version to client so frontend can update its local state
+            response.setVersion(currentCaRecord.getVersion());
+        }
+
         response.setCaLineCls(calineClsDAO.getCaClosureForCa(req.getBusinessUnit(), req.getCasn()));
         response.setCaLineDList(calineDListResponse);
         return response;
@@ -1869,6 +1904,20 @@ public class CorrectiveActionService extends BaseDAO {
     }
 
     public CalineCaCoListDTO saveCauseCorrectiveAction(CalineCaCoListDTO req) throws Exception {
+        // Issue 2407204: Optimistic Locking - check Correct entity version before saving
+        Correct currentCaRecord = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
+        if (currentCaRecord != null && req.getVersion() != null) {
+            if (!req.getVersion().equals(currentCaRecord.getVersion())) {
+                throw new OptimisticLockException(
+                    "This CA record was modified by another user while you were editing. Please refresh and try again.",
+                    req.getVersion(),
+                    currentCaRecord.getVersion(),
+                    "CA",
+                    req.getCasn(),
+                    currentCaRecord.getWhoModified()
+                );
+            }
+        }
         List<CalineCaCo> calineCaCoList = req.getCalineCaCoList();
         List<CalineCaCo> calineCaCoRespList = new ArrayList<>();
         List<CalineCaCo> calineCaCoListFromDb = correctiveActionDAO.getCalineCaCoList(req.getCasn(), req.getBusinessUnit());
@@ -1968,6 +2017,18 @@ public class CorrectiveActionService extends BaseDAO {
         }
         CalineCaCoListDTO response = new CalineCaCoListDTO();
         response.setCalineCaCoList(calineCaCoRespList);
+        // Issue 2407204: Bump Correct entity version after saving CalineCaCo records.
+        if (currentCaRecord != null) {
+            try {
+                currentCaRecord.setWhoModified(req.getLoginId());
+                currentCaRecord.setDateModified(dateUtils.getCurrentUTCDate());
+                correctiveActionDAO.updateCaRecord(currentCaRecord);
+            } catch (Exception e) {
+                logger.warn("Issue 2407204: Failed to bump CA version after saveCauseCorrectiveAction for CASN {}: {}", req.getCasn(), e.getMessage());
+            }
+            // Issue 2407204: Return updated version to client so frontend can update its local state
+            response.setVersion(currentCaRecord.getVersion());
+        }
         return response;
     }
 
@@ -2017,6 +2078,20 @@ public class CorrectiveActionService extends BaseDAO {
     }
 
     public CalineClsListDTO saveClosure(CalineClsListDTO req) throws Exception {
+        // Issue 2407204: Optimistic Locking - check Correct entity version before saving
+        Correct currentCaRecord = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
+        if (currentCaRecord != null && req.getVersion() != null) {
+            if (!req.getVersion().equals(currentCaRecord.getVersion())) {
+                throw new OptimisticLockException(
+                    "This CA record was modified by another user while you were editing. Please refresh and try again.",
+                    req.getVersion(),
+                    currentCaRecord.getVersion(),
+                    "CA",
+                    req.getCasn(),
+                    currentCaRecord.getWhoModified()
+                );
+            }
+        }
         List<CalineCls> calineClsList = req.getCalineClsList();
         List<CalineCls> calineClsListResponse = new ArrayList<>();
         List<CalineCls> calineClsListFromDb = correctiveActionDAO.getCalineClsList(req.getCasn(), req.getBusinessUnit());
@@ -2095,6 +2170,18 @@ public class CorrectiveActionService extends BaseDAO {
         }
         CalineClsListDTO response = new CalineClsListDTO();
         response.setCalineClsList(calineClsListResponse);
+        // Issue 2407204: Bump Correct entity version after saving CalineCls records.
+        if (currentCaRecord != null) {
+            try {
+                currentCaRecord.setWhoModified(req.getLoginId());
+                currentCaRecord.setDateModified(dateUtils.getCurrentUTCDate());
+                correctiveActionDAO.updateCaRecord(currentCaRecord);
+            } catch (Exception e) {
+                logger.warn("Issue 2407204: Failed to bump CA version after saveClosure for CASN {}: {}", req.getCasn(), e.getMessage());
+            }
+            // Issue 2407204: Return updated version to client so frontend can update its local state
+            response.setVersion(currentCaRecord.getVersion());
+        }
         return response;
     }
 
@@ -2403,7 +2490,7 @@ public class CorrectiveActionService extends BaseDAO {
         }
 
         Boolean isCaUpdated = false;
-        isCaUpdated = correctiveActionDAO.updateCaRecord(correctObj);
+        isCaUpdated = updateCaRecordWithOptimisticLock(correctObj);
         if (isCaUpdated) {
             response.setCaRecord(correctObj);
             updateActionHistory(correctObj, req.getBusinessUnit(), req.getLoginId(), req.getNextState(), req.getCurrentState(), "");
@@ -2756,7 +2843,7 @@ public class CorrectiveActionService extends BaseDAO {
         fetched.setRevision(revision);
         fetched.setDateModified(dateUtils.getCurrentUTCDate());
         fetched.setWhoModified(userInfo.getLoginId());
-        correctiveActionDAO.updateCaRecord(fetched);
+        updateCaRecordWithOptimisticLock(fetched);
 
         if (!previousStatus.equals(fetched.getCaStatus()) || !previousResp.equals(fetched.getCaWhoResp())) {
             agingService.saveAgingInfo("CA", fetched.getCasn(), previousStatus, fetched.getCaStatus(),
@@ -2983,7 +3070,7 @@ public class CorrectiveActionService extends BaseDAO {
         caRecord.setApprovalMtsn(memoService.saveMemo("CA", req.getBusinessUnit(), req.getApprovalDescription(), 0L));
         caRecord.setRevision(caRecord.getRevision()+1);
         caRecord.setIsApprovalTextRevised("T");
-        correctiveActionDAO.updateCaRecord(caRecord);
+        updateCaRecordWithOptimisticLock(caRecord);
         response.setCaRecord(caRecord);
         return response;
     }
@@ -3437,7 +3524,7 @@ public class CorrectiveActionService extends BaseDAO {
         correct.setWhoModified(utilService.getCurrentLoginId());
         correct.setDateModified(dateUtils.getCurrentUTCDate());
 
-        boolean isSuccess = correctiveActionDAO.updateCaRecord(correct);
+        boolean isSuccess = updateCaRecordWithOptimisticLock(correct);
         if (isSuccess) {
             copyProperties(request, req);
             req.setSelectedCaType(request.getCaType());
@@ -3945,7 +4032,7 @@ public class CorrectiveActionService extends BaseDAO {
                 ca.setModLinkSn(0L);
                 ca.setModLinkFrom(null);
             }
-            correctiveActionDAO.updateCaRecord(ca);
+            updateCaRecordWithOptimisticLock(ca);
 
             // save memo text if present
             long mtsn = memosDAO.updateMemo("CA", req.getVoidComment(), req.getBusinessUnit(), 0L);
@@ -4064,7 +4151,7 @@ public class CorrectiveActionService extends BaseDAO {
         }
         //mwi 6/6/2016 #31965 - updateRelation the NC Escalation data
         setCaEscalationInfo(caType, fetched);
-        correctiveActionDAO.updateCaRecord(fetched);
+        updateCaRecordWithOptimisticLock(fetched);
         //mwi 6/6/2016 #31965 - write out the G_HOST_TRANS records
         //doMrbUploadHold(fetched);
         //mwi 6/6/2016 #31965 - updateRelation the NC Aging data
@@ -5305,6 +5392,56 @@ public class CorrectiveActionService extends BaseDAO {
                 }
                 notificationTemplateService.sendSingleTaskPlanEmailForCa(caRecord, caTypeHistObj.getNotiTempltAssigned(), assignTo, taskCodeList);
             });
+        }
+    }
+
+    /**
+     * Issue 2407204: Optimistic Locking Helper Method
+     * Wraps CA record update with optimistic lock exception handling.
+     *
+     * @param record The CA domain record to update
+     * @return true if update successful
+     * @throws OptimisticLockException if concurrent modification detected
+     */
+    private boolean updateCaRecordWithOptimisticLock(Correct record) throws Exception {
+        try {
+            return correctiveActionDAO.updateCaRecord(record);
+        } catch (StaleObjectStateException e) {
+            logger.warn("Hibernate StaleObjectStateException for CA {}: {}", record.getCasn(), e.getMessage());
+            Correct currentRecord = correctiveActionDAO.getCaRecords(record.getBusinessUnit(), record.getCasn());
+            throw new OptimisticLockException(
+                "This CA record was modified by another user while you were editing. Please refresh and try again.",
+                record.getVersion(),
+                currentRecord != null ? currentRecord.getVersion() : null,
+                "CA",
+                record.getCasn(),
+                currentRecord != null ? currentRecord.getWhoModified() : null
+            );
+        } catch (jakarta.persistence.OptimisticLockException e) {
+            logger.warn("JPA OptimisticLockException for CA {}: {}", record.getCasn(), e.getMessage());
+            Correct currentRecord = correctiveActionDAO.getCaRecords(record.getBusinessUnit(), record.getCasn());
+            throw new OptimisticLockException(
+                "This CA record was modified by another user while you were editing. Please refresh and try again.",
+                record.getVersion(),
+                currentRecord != null ? currentRecord.getVersion() : null,
+                "CA",
+                record.getCasn(),
+                currentRecord != null ? currentRecord.getWhoModified() : null
+            );
+        } catch (Exception e) {
+            if (e.getMessage() != null && e.getMessage().contains("Row was updated or deleted")) {
+                logger.warn("Optimistic lock exception detected by message for CA {}: {}", record.getCasn(), e.getMessage());
+                Correct currentRecord = correctiveActionDAO.getCaRecords(record.getBusinessUnit(), record.getCasn());
+                throw new OptimisticLockException(
+                    "This CA record was modified by another user while you were editing. Please refresh and try again.",
+                    record.getVersion(),
+                    currentRecord != null ? currentRecord.getVersion() : null,
+                    "CA",
+                    record.getCasn(),
+                    currentRecord != null ? currentRecord.getWhoModified() : null
+                );
+            }
+            throw e;
         }
     }
 }

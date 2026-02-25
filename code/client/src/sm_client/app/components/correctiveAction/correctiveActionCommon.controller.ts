@@ -56,6 +56,8 @@ import { CaTaskPlanDTO } from "../../common/dataservice/dto/caTaskPlanDTO.model"
 import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
 import { PopupAdditionalParamsType } from "../tipBasicComponents/tip-popup/tip-popup.component";
 import { TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../common/enums-angular";
+// Issue 2407204: Optimistic Locking Import
+import { ConflictHandlerService } from '../../common/services/conflict-handler.service';
 
 
 export type CaLineAny = CalineD & CalineCaCo & CalineCls;
@@ -144,7 +146,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     moduleName: string;
     recordLockIsProcessing: boolean = false;
 
-    constructor(public name: string, public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public correctiveActionService: CorrectiveActionService, router: Router) {
+    constructor(public name: string, public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public correctiveActionService: CorrectiveActionService, router: Router, protected conflictHandlerService: ConflictHandlerService) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
 
         this.domain.userHasEditAccess = lodash.get(this, 'userData.menuAccessMap.CAtsDiscrepancy336.accessType') == 'E';
@@ -1169,8 +1171,9 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                             this.updateLockStatus(casn, false);
                         }
                     } else {
-                        this.updateLockStatus(0, true);
-                        this.domain.setSelectedViewOnlyStatus(true);
+                        // Issue 2407204: Don't disable fields when locked by another user.
+                        // Optimistic locking (version check on save) handles concurrent edit conflicts.
+                        this.updateLockStatus(0, false);
                     }
                     return result.lockStatus;
                 }
@@ -1323,7 +1326,8 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             if (result) {
                 if (result.isLocked && result.lockedBy != this.userData.loginId) {
                     this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, result);
-                    this.updateLockStatus(0, true);
+                    // Issue 2407204: Don't disable fields - optimistic locking handles conflicts on save
+                    this.updateLockStatus(0, false);
                 } else if (result.isLocked && result.lockedBy == this.userData.loginId) {
                     this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, result);
                     if (result.lockedInOtherSession === 'T') {
@@ -1354,23 +1358,24 @@ export class CorrectiveActionCommonController extends BaseComponentController {
     }
 
     onNotificationArrived(data) {
-        if (data.isLocked && data.lockedBy != this.userData.loginId) {
-            this.setScreenViewOnly(true);
-            let message = generateRecordLockInfoMessage(this.vari, data);
-            this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
-            this.domain.lockedByOther = true;
-            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-        } else {
-            this.handleRecordLockForSameUserOnNotificationArrived(data, "CA", {
-                "showPromptIfLockedInOtherSession": true,
-                "messageDialogBoxService": this.tipSharedService.messageDialogBoxService,
-                "handleLockInOtherSession": () => {
-                    this.setScreenViewOnly(true);
-                    this.updateLockStatus(0, true);
-                },
-                "onClickOkInPrompt": () => this.resetEditFlags()
-            });
-        }
+        // Issue 2407204: Optimistic Locking - Disable pessimistic lock UI notifications
+        // if (data.isLocked && data.lockedBy != this.userData.loginId) {
+        //     this.setScreenViewOnly(true);
+        //     let message = generateRecordLockInfoMessage(this.vari, data);
+        //     this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
+        //     this.domain.lockedByOther = true;
+        //     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        // } else {
+        //     this.handleRecordLockForSameUserOnNotificationArrived(data, "CA", {
+        //         "showPromptIfLockedInOtherSession": true,
+        //         "messageDialogBoxService": this.tipSharedService.messageDialogBoxService,
+        //         "handleLockInOtherSession": () => {
+        //             this.setScreenViewOnly(true);
+        //             this.updateLockStatus(0, true);
+        //         },
+        //         "onClickOkInPrompt": () => this.resetEditFlags()
+        //     });
+        // }
     }
 
     getNumberFromLetter(letter?: any): number {

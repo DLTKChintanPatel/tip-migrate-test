@@ -502,10 +502,10 @@ public class CorrectiveActionControllerTest {
             CaCreateOrUpdateResponseDTO expResult = null;
 
             //Act
-            CaCreateOrUpdateResponseDTO result = instance.createOrUpdate(req);
+            ResponseEntity<CaCreateOrUpdateResponseDTO> result = instance.createOrUpdate(req);
 
             //Assert
-            assertEquals(expResult, result);
+            assertEquals(expResult, result.getBody());
             System.out.println(testCreateOrUpdate + nullRequest + testPassed);
         } catch (AssertionError e) {
             fail(testCreateOrUpdate + nullRequest + testFailed + e);
@@ -524,9 +524,9 @@ public class CorrectiveActionControllerTest {
             CorrectiveActionController instance = new CorrectiveActionController();
 
             //Act
-            CaCreateOrUpdateResponseDTO result = instance.createOrUpdate(req);
+            ResponseEntity<CaCreateOrUpdateResponseDTO> result = instance.createOrUpdate(req);
 
-            resultValue = result.getMessage();
+            resultValue = result.getBody().getMessage();
 
             //Assert
             assertTrue(resultValue.contains(expValue));

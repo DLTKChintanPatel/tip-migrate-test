@@ -7,6 +7,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { ConflictHandlerService } from '../../../common/services/conflict-handler.service';
 import { CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
@@ -119,8 +120,8 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 	@ViewChild("standardTextComments") standardTextComments: DxHtmlEditorComponent;
 	@ViewChild('forceLoginIdListGrid') forceLoginIdListGrid: GridComponent;
 
-	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caFollowUpService: CaFollowUpService, private changeDetectorRef: ChangeDetectorRef, router: Router) {
-        super('caFollowUp', domain, tipSharedService, notificationService, correctiveActionService, router);
+	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caFollowUpService: CaFollowUpService, private changeDetectorRef: ChangeDetectorRef, router: Router, protected conflictHandler: ConflictHandlerService) {
+        super('caFollowUp', domain, tipSharedService, notificationService, correctiveActionService, router, conflictHandler);
 
 		this.caData = this.domain.getCaData();
 		this.caPwadmin = this.domain.getCaPwadmin();
@@ -472,8 +473,8 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                             } else if ( data.isLocked && this.domain.lockedByOther) {
                                 this.setScreenViewOnly();
                                 if (data.lockedBy != this.userData.loginId) {
-                                    this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                    // this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                    // this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 }
                             } else {
                                 if (this.notificationService) {

@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { ConflictHandlerService } from '../../../common/services/conflict-handler.service';
 import * as lodash from 'lodash';
 import { CaLineItem, CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CaData, CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
@@ -89,8 +90,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	}
 	@ViewChild('forceLoginIdListGrid') forceLoginIdListGrid: GridComponent;
 
-	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caClosureService: CaClosureService, router: Router) {
-        super('caClosure', domain, tipSharedService, notificationService, correctiveActionService, router);
+	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caClosureService: CaClosureService, router: Router, protected conflictHandler: ConflictHandlerService) {
+        super('caClosure', domain, tipSharedService, notificationService, correctiveActionService, router, conflictHandler);
 
 		this.caData = this.domain.getCaData();
 		this.caPwadmin = this.domain.getCaPwadmin();
@@ -373,8 +374,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 							} else if (data.isLocked && this.domain.lockedByOther) {
 								this.setScreenViewOnly();
 								if (data.lockedBy != this.userData.loginId) {
-									this.warningMessage = this.generateRecordLockInfoMessage(data);
-									this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+									// this.warningMessage = this.generateRecordLockInfoMessage(data);
+									// this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 								}
 							} else {
 								if (this.notificationService) {
@@ -398,7 +399,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 				}
 				this.drawAsterisks();
 				this.updateViews();
-				
+
 			});
 		});
 	}
@@ -907,7 +908,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		if ((this.caRecord && this.caRecord.caStatus != "WCL") || this.domain.getCaPwadmin()?.allowProcWcl != "T") {
 			disabled = true;
 		}
-		this.domain.setProcessEnabled(!disabled);	
+		this.domain.setProcessEnabled(!disabled);
 	}
 
 	applyMenuItemAccess() {
@@ -998,7 +999,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 				"calineClsList": caClosureList,
 				"casn": this.caRecord.casn,
 				"businessUnit": this.userData.businessUnit,
-				"loginId": this.userData.loginId
+				"loginId": this.userData.loginId,
+				"version": this.caRecord.version
 			};
 
 			this.domain.clearMemoText();
@@ -1021,6 +1023,10 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 						} else {
 							this.caData.caClosure = data?.calineClsList;
 							this.caLineItem = this.getCALineItem(this.getLetterFromNumber(this.currentLetterScope.currentNumber));
+							// Issue 2407204: Update version BEFORE saveCAData so createOrUpdate gets current version
+							if (data?.version != null) {
+								this.caRecord.version = data.version;
+							}
 							this.caDataWasSaved();
 
 							this.saveCAData().then(() => {
@@ -1034,7 +1040,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		});
 	}
 
-	saveCAData(): Promise<void> {        
+	saveCAData(): Promise<void> {
 		//if auto processing flags are not resetting properly. setting default to false as closure does not have follow  up editability.
 		this.caRecord.isFollowupTextRevised = "F";
 		this.caRecord.isFollowupAttachmentRevised = "F";
@@ -1473,7 +1479,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 						businessUnit:   clsAttachment.settings.businessUnit,
 						partAssetNum:   this.domain.getCaRecord().caPn,
 						critTaskSerial: null,
-						seqSuppNum:     this.domain.getCaRecord().casn.toString(), 
+						seqSuppNum:     this.domain.getCaRecord().casn.toString(),
 						attachBarName:  "Closure Comments",
 					};
 					clsAttachment.settings.dmWhereUsedDTOList.push({
@@ -1484,7 +1490,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 					dmAttachmentBarComponents.push(clsAttachment);
 				}
 			}
-			
+
 		}
         let effectivenessAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "effectivenessText");
 		if (effectivenessAttachment) {
@@ -1493,7 +1499,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 					effectivenessAttachment.settings.prevAttachGrp = prevAttachGrp;
 					effectivenessAttachment.settings.attachmentGrp = this.domain.getCaRecord().effectAttachmentGrp;
 					effectivenessAttachment.settings.dmWhereUsedDTOList = [];
-					this.effectivenessAttachSettings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, 
+					this.effectivenessAttachSettings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null,
 					this.domain.getCaRecord().caPn, null, "Effectiveness Comments", this.domain.getCaRecord().casn);
 					dmAttachmentBarComponents.push(effectivenessAttachment);
 				}
@@ -1516,7 +1522,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
                                 .then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                         this.contWithoutSave();
-                                    } 
+                                    }
                                 });
                         return false;
                     } else if (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && this.continueWithoutSaving) {

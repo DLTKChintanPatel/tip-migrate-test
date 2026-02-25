@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { ConflictHandlerService } from '../../../common/services/conflict-handler.service';
 import $log from 'hlog';
 import lodash from "lodash";
 import { CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
@@ -54,8 +55,8 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 
 	@ViewChild(GenericHistory) genericHistoryComponent: GenericHistory;
 
-	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caActionHistoryService: CaActionHistoryService, router: Router) {
-        super('caActionHistory', domain, tipSharedService, notificationService, correctiveActionService, router);
+	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caActionHistoryService: CaActionHistoryService, router: Router, protected conflictHandler: ConflictHandlerService) {
+        super('caActionHistory', domain, tipSharedService, notificationService, correctiveActionService, router, conflictHandler);
 
 		this.caActionHistoryGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CORRECTIVE_ACTION_ACTION_HISTORY_GRID_CONTAINER;
 		this.caActionHistoryGenericName = GRID_CONTAINERS_GENERIC_NAMES.CORRECTIVE_ACTION_ACTION_HISTORY_GENERIC_NAME;
@@ -84,8 +85,8 @@ export class CaActionHistoryComponent extends CorrectiveActionCommonController i
 					if (data.message) {
 						this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
 					} else if (data.isLocked && data.lockedBy != this.userData.loginId) {
-						let warningMessage = generateRecordLockInfoMessage(this.vari, data);
-						this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+						// let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+						// this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 					} else {
 						if (this.notificationService) {
 							this.manageSubscription("CA" + this.caRecordRec.casn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);

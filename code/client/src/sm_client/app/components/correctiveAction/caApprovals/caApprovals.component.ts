@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { ConflictHandlerService } from '../../../common/services/conflict-handler.service';
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { DxHtmlEditorComponent } from "devextreme-angular/ui/html-editor";
@@ -57,7 +58,7 @@ import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirecti
         GridComponent,
         FormsModule,
 		TipTrimSpaceModule
-    ],    
+    ],
 })
 export class CaApprovalsComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	stateName: string;
@@ -125,8 +126,8 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 		this.reassignFindForm.componentSetter(element);
 	}
 
-	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caApprovalsService: CaApprovalsService, router: Router) {
-        super('caApprovals', domain, tipSharedService, notificationService, correctiveActionService, router);
+	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caApprovalsService: CaApprovalsService, router: Router, protected conflictHandler: ConflictHandlerService) {
+        super('caApprovals', domain, tipSharedService, notificationService, correctiveActionService, router, conflictHandler);
 		this.caData = {};
 		this.caRecord = {};
 		this.caTypeDomain = caTypeDomain;
@@ -245,8 +246,8 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 					} else if (data.isLocked && this.domain.lockedByOther) {
 						this.setScreenViewOnly(true);
 						if (data.lockedBy != this.userData.loginId) {
-							this.warningMessage = this.generateRecordLockInfoMessage(data);
-							this.showCaApprovalsWarning(this.warningMessage);
+							// this.warningMessage = this.generateRecordLockInfoMessage(data);
+							// this.showCaApprovalsWarning(this.warningMessage);
 						}
 					} else {
 						if (this.notificationService) {
@@ -1240,7 +1241,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
 			this.domain.dispatchEvent('CA_RECORD_PROCESS', { "assignTo": this.assignToTemp });
 
 		}
-		
+
 	}
 
 	getDefaultContacts(): void {
@@ -1284,7 +1285,7 @@ export class CaApprovalsComponent extends CorrectiveActionCommonController imple
         this.updateCommentsAttachment.settings.prevAttachGrp = this.previousMemoAttachement;
         this.updateCommentsAttachment.settings.attachmentGrp = this.caRecord.attachGrpAppr;
 		this.updateCommentsAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn,
-		null, "Approval Comments", this.domain.getCaRecord().casn);	
+		null, "Approval Comments", this.domain.getCaRecord().casn);
         TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentsAttachment]);
     }
 

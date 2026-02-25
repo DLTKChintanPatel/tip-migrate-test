@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { ConflictHandlerService } from '../../../common/services/conflict-handler.service';
 import * as lodash from 'lodash';
 import { CaLineItem, CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
@@ -142,8 +143,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	@ViewChild('forceLoginIdListGrid') forceLoginIdListGrid: GridComponent;
     @ViewChild(CaSupplierRecoveryPopUpComponent) caSupplierRecoveryPopUpComponent: CaSupplierRecoveryPopUpComponent;
 
-	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caCauseCorrectiveActionService: CaCauseCorrectiveActionService, router: Router) {
-		super('caCauseCorrectiveAction', domain, tipSharedService, notificationService, correctiveActionService, router);
+	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caCauseCorrectiveActionService: CaCauseCorrectiveActionService, router: Router, protected conflictHandler: ConflictHandlerService) {
+		super('caCauseCorrectiveAction', domain, tipSharedService, notificationService, correctiveActionService, router, conflictHandler);
 
 		this.caData = this.domain.getCaData();
         this.caDataCopy = lodash.cloneDeep(this.domain.getCaData());
@@ -604,8 +605,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 							} else if (data.isLocked && this.domain.lockedByOther) {
 								this.setScreenViewOnly(true);
 								if (data.lockedBy != this.userData.loginId) {
-									let warningMessage = generateRecordLockInfoMessage(this.vari, data);
-									this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+									// let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+									// this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 								}
 							} else {
 								if (this.notificationService) {
@@ -619,7 +620,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			});
 		});
 	}
-	
+
     updateViews () {
         // TODO: Fix hlog usage - $log.info( 'updateViews' );
         this.caLineItemOrig = jQuery.extend( true, {}, this.caLineItem );
@@ -634,7 +635,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         }
         // this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView );
         // this.updateUiElementDataSource();
-        this.assingViewDataSources(this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, 
+        this.assingViewDataSources(this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView,
             this.containmentActionView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView, this.popupView);
 		this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
     }
@@ -2005,7 +2006,8 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 				"calineCaCoList": caLineList,
 				"casn": this.caRecord.casn,
 				"businessUnit": this.userData.businessUnit,
-				"loginId": this.userData.loginId
+				"loginId": this.userData.loginId,
+				"version": this.caRecord.version
 			};
 
 			this.domain.clearMemoText();
@@ -2027,6 +2029,10 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 							this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 						} else {
                             this.updateDmWhereUsedList();
+							// Issue 2407204: Update version to prevent false conflicts on next save
+							if (data.version != null) {
+								this.caRecord.version = data.version;
+							}
 							this.caDataWasSaved();
 							this.caData.calineCaCo = data.calineCaCoList;
 							this.caLineItem = this.getCALine(this.caData.calineCaCo, this.getLetterFromNumber(this.currentLetterScope.currentNumber));
@@ -2195,7 +2201,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             if(!this.preventiveActionAttachSettings?.attachmentGrp) {
                 this.preventiveActionAttachSettings.attachmentGrp = null;
                 this.caLineItem.attachGrpPa = null;
-                this.preventiveActionAttachSettings.isViewOnly = true;    
+                this.preventiveActionAttachSettings.isViewOnly = true;
                 this.lookUpUIElementById.get("preventiveActionDescription").isReadOnly = true;
             }
         }
@@ -2245,7 +2251,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         this.caLineItem.isPaAttachmentRevised = 'T';
         this.dataModified();
     }
-	
+
 	drilldownRevisedBy(): void {
 		if (this.caRecord && this.caLineItem) {
 			this.showInfoDrillDown(this.vari[0].REVISED_BY, {
@@ -2637,7 +2643,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                                 .then(response => {
                                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                         this.contWithoutSave();
-                                    } 
+                                    }
                                 });
                         return false;
 					} else if (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && this.continueWithoutSaving) {
@@ -2743,7 +2749,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
     shouldHideAddDataSegmentButton() {
         return !this.isFromCaUIConfig || !this.userData.isWebAdmin || !this.caTypeDomain || this.caTypeDomain.isScreenReadOnly;
     }
-    
+
 	getAllAttachments() {
         this.causeAttachSettings.attachmentGrp = this.caLineItem.attachGrpCause;
         this.correctiveActionAttachSettings.attachmentGrp = this.caLineItem.attachGrpCa;
@@ -2757,28 +2763,28 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         if (causeAttachment) {
             dmAttachmentBarComponents.push(causeAttachment);
 			causeAttachment.settings.prevAttachGrp = causeAttachment.settings.attachmentGrp;
-            causeAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, null,  
+            causeAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, null,
             "Root Cause Analysis", this.domain.getCaRecord().casn);
         }
         let correctiveAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "correctiveActionDescription");
         if (correctiveAttachment) {
             dmAttachmentBarComponents.push(correctiveAttachment);
 			correctiveAttachment.settings.prevAttachGrp = correctiveAttachment.settings.attachmentGrp;
-            correctiveAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, null,  
+            correctiveAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, null,
             "Corrective Action Description", this.domain.getCaRecord().casn);
         }
         let preventiveAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "preventiveActionDescription");
         if (preventiveAttachment) {
             dmAttachmentBarComponents.push(preventiveAttachment);
 			preventiveAttachment.settings.prevAttachGrp = preventiveAttachment.settings.attachmentGrp;
-            preventiveAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, null,  
+            preventiveAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, null,
             "Preventive Action Description", this.domain.getCaRecord().casn);
         }
         let containmentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "containmentText");
         if (containmentAttachment) {
             dmAttachmentBarComponents.push(containmentAttachment);
 			containmentAttachment.settings.prevAttachGrp = containmentAttachment.settings.attachmentGrp;
-            containmentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, null,  
+            containmentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.getCaRecord().caPn, null,
             "Containment Comments", this.domain.getCaRecord().casn);
         }
         dmAttachmentBarComponents.forEach(att => att.settings.dmWhereUsedDTOList = []);

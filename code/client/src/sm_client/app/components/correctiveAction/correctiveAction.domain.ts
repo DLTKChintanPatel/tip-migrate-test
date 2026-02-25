@@ -82,6 +82,7 @@ export type CaDateTypeKeys = 'caDateCreat'| 'caDateReq' | 'caDateEff'| 'caFlwDat
 'datePcaVerified'|'dateEffectVerified'|'firstPassApprovalDate'|'dateEffectivenessDue'
 
 export interface ExtendedCaRecord extends Correct {
+    version?: number;  // Issue 2407204: Optimistic Locking Version Control
 }
 
 @Injectable({

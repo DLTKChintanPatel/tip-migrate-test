@@ -4,6 +4,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
+import { ConflictHandlerService } from '../../../common/services/conflict-handler.service';
 import * as lodash from 'lodash';
 import { CaLineItem, CorrectiveActionCommonController } from "../correctiveActionCommon.controller";
 import { CaData, CorrectiveActionDomain, ExtendedCaRecord } from "../correctiveAction.domain";
@@ -148,8 +149,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
     }
 	@ViewChild(CaSupplierRecoveryPopUpComponent) caSupplierRecoveryPopUpComponent: CaSupplierRecoveryPopUpComponent;
 
-	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caDiscrepancyService: CaDiscrepancyService, router: Router) {
-        super('caDiscrepancy', domain, tipSharedService, notificationService, correctiveActionService, router);
+	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caDiscrepancyService: CaDiscrepancyService, router: Router, protected conflictHandler: ConflictHandlerService) {
+        super('caDiscrepancy', domain, tipSharedService, notificationService, correctiveActionService, router, conflictHandler);
 
 		this.caData = this.domain.getCaData();
         this.caDataCopy = lodash.cloneDeep(this.domain.getCaData());
@@ -563,8 +564,8 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 							} else if (data.isLocked && this.domain.lockedByOther) {
 								this.setScreenViewOnly(true);
 								if (data.lockedBy != this.userData.loginId) {
-									let warningMessage = generateRecordLockInfoMessage(this.vari, data);
-									this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+									// let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+									// this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 								}
 							} else {
 								if (this.notificationService) {
@@ -1832,6 +1833,10 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 											this.caDataWasSaved();
 											this.navigate(["/app/correctiveaction/caidentification"], {});
 										}
+									}
+									// Issue 2407204: Update version to prevent false conflicts on next save
+									if (!this.caLineItem.riskInitiated && data.version != null) {
+										this.caRecord.version = data.version;
 									}
 									this.caDataWasSaved();
 									let isautoDisplayPopup82 = shouldCheckAutoDisplay && this.caType ? (this.caType.frcDsplyDisPop == 'T' && this.caType.typeDisPopup == 82) : false;
