@@ -1265,7 +1265,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         let removeList = [];
         for (let i = 0; i < this.bubblesToCombine.length; i++) {
             bubble = this.getBubbleElement(this.bubblesToCombine[i]);
-            combinedText = bubble.value + combinedText;
+            combinedText = bubble.value.trim() + (combinedText ? ' ' + combinedText : '');
             let values = this.updateCombinedParams(bubble.location.x, combinedX,
                 bubble.location.width, combinedWidth);
             combinedX = values[0];
