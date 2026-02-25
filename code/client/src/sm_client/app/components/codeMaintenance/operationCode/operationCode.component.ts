@@ -437,12 +437,13 @@ export class OperationCodeComponent extends  OperationCodeCommonController imple
                     showModal("#operationCodeWarningModal");
                 } else {
                     if (data.operationRecord) {
-                        this.domain.operationCodeGridData.push(data.operationRecord);
-                        this.domain.currentRecordIndex = this.domain.operationCodeGridData.indexOf(data.operationRecord);
-                        // this.domain.currentOperationCodeGridResults.push(data.data.operationRecord)
+                        this.domain.operationCodeGridData = [...this.domain.operationCodeGridData, data.operationRecord];
+                        this.domain.currentOperationCodeGridResults = [...this.domain.currentOperationCodeGridResults, data.operationRecord];
+                        this.domain.currentRecordIndex = this.domain.currentOperationCodeGridResults.length - 1;
                         this.domain.currentSelectedOperationRecord = data.operationRecord;
+                        this.domain.saveDataDisable.set(true);
+                        this.domain.copiedRecord = data.operationRecord;
                         this.domain.dispatchEvent('OPERATION_RECORD_CHANGED');
-                     //   this.opCodeScope.$broadcast('OPERATION_RECORD_CHANGED');
                     }
                 }
             });
