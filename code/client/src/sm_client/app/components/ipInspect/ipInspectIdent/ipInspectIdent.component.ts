@@ -2029,7 +2029,14 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
-
+        elementToView.segmentLabelEditEnabled = this.isFromIpUiConfig;
+        if (this.isFromIpUiConfig) {
+            elementToView.onSegmentLabelEdit = (newLabel: string) => {
+                elementToView.segmentLabel = newLabel;
+                this.isCustomElementUpdated = true;
+                this.updateIpType();
+            };
+        }
         if (this.name == "ipInspectIdent") {
             elementToView.canFlowOver = elementToView.canFlowOver === "T" ? true : false;
             //copy original value forcanFlowOver

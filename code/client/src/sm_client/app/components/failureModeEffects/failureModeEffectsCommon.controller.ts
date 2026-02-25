@@ -836,6 +836,31 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         }
     }
 
+    protected isSegmentLabelEditAllowed(): boolean {
+        return this.isFromUIConfig;
+    }
+
+    /**
+     * Resets segmentLabelEditEnabled on all elements in the given views.
+     * Called after processUILayoutString() because mergeUiLayout() may restore
+     * a stale segmentLabelEditEnabled:true from saved layout JSON.
+     */
+    protected resetSegmentLabelEditEnabled(views: TipQaUiElement[][]): void {
+        const allowed = this.isSegmentLabelEditAllowed();
+        views.forEach(view => {
+            if (view) {
+                view.forEach(element => {
+                    if (element.isCustomElement) {
+                        element.segmentLabelEditEnabled = allowed;
+                        if (!allowed) {
+                            element.onSegmentLabelEdit = undefined;
+                        }
+                    }
+                });
+            }
+        });
+    }
+
     /**Call this function for each custom element */
     prepareElementToDisplay(customElement: CustomElementDTO, isReadOnly: boolean): void {
         const elementToView: TipQaUiElement = customElement as unknown as TipQaUiElement;
@@ -846,6 +871,14 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
+        elementToView.segmentLabelEditEnabled = this.isSegmentLabelEditAllowed();
+        if (this.isSegmentLabelEditAllowed()) {
+            elementToView.onSegmentLabelEdit = (newLabel: string) => {
+                elementToView.segmentLabel = newLabel;
+                this.isCustomElementUpdated = true;
+                this.updateFmeType(this);
+            };
+        }
         if (this.isFromUIConfig) {
             elementToView.isRequiredIconVisible = true;
             elementToView.forceRequired = elementToView.isRequired;
@@ -1067,6 +1100,7 @@ export class FailureModeEffectsCommonController extends BaseComponentController 
                 let spec: ElementSpecificDataDTO = {};
                 spec.elementId = Number.parseInt(this.lookUpUIElementById.get(element).elementId + "");
                 spec.isRequired = this.lookUpUIElementById.get(element).isRequired ? "T" : "F";
+                spec.segmentLabel = this.lookUpUIElementById.get(element).segmentLabel;
                 elementSpecData.push(spec);
             }
         }

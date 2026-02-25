@@ -30,6 +30,7 @@ export class TipQaUiLabelComponent implements OnInit, OnChanges {
 
     name: string;
     editable: boolean;
+    segmentLabelEditing: boolean;
     sortableParent: any;
     displayLabelId: string;
     watchValue: string;
@@ -38,6 +39,7 @@ export class TipQaUiLabelComponent implements OnInit, OnChanges {
     constructor(private cdr: ChangeDetectorRef) {
         this.name = 'tipQaUiLabel';
         this.editable = false;
+        this.segmentLabelEditing = false;
         this.sortableParent = null;
         this.displayLabelId = '';
     }
@@ -60,6 +62,15 @@ export class TipQaUiLabelComponent implements OnInit, OnChanges {
 
     setDisplayLabelId(): void {
         this.displayLabelId = this.alternateLabelId ? this.alternateLabelId : this.element.displayLabelID;
+    }
+
+    get segmentDisplayLabel(): string {
+        const el = this.element as any;
+        return el.defaultSegmentLabel || this.element.label;
+    }
+
+    get showLabelInfoIcon(): boolean {
+        return !!(this.element as any).defaultSegmentLabel;
     }
 
     deNull(str: string): string {
@@ -104,5 +115,29 @@ export class TipQaUiLabelComponent implements OnInit, OnChanges {
         this.element.localizationService.modifyingLabel(this.displayLabelId);
         // Trigger change detection for OnPush strategy
         this.cdr.markForCheck();
+    }
+
+    startSegmentLabelEdit(): void {
+        const el = this.element as any;
+        if (el.segmentLabelEditEnabled && !this.editable) {
+            if (!el.segmentLabel) {
+                el.segmentLabel = el.defaultSegmentLabel ||
+                    (this.lang && this.lang[this.displayLabelId]) ||
+                    this.element.label;
+            }
+            this.segmentLabelEditing = true;
+            this.cdr.detectChanges();
+        }
+    }
+
+    finishSegmentLabelEdit(): void {
+        if (this.segmentLabelEditing) {
+            this.segmentLabelEditing = false;
+            const el = this.element as any;
+            if (el.onSegmentLabelEdit) {
+                el.onSegmentLabelEdit(el.segmentLabel);
+            }
+            this.cdr.detectChanges();
+        }
     }
 }

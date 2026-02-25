@@ -44,6 +44,11 @@
                 <comment>Value will be 'T' if segment is selected to print in report.</comment>
             </column>
         </property>
+        <property name="segmentLabel" type="string">
+            <column length="40" name="SEGMENT_LABEL">
+                <comment>Per-instance segment label override. Defaults to DEFAULT_SEGMENT_LABEL of G_UI_ELEMENTS when first added.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

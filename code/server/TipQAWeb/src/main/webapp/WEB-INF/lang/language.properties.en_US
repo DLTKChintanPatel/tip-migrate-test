@@ -12476,3 +12476,4 @@ FOOTER_TRUNCATION_WARNING=Note: Large footer contents may be truncated in the re
 IP_INSP_QTY_EXCEEDS_WO_QTY=Inspection quantity ()exceeds the work order quantity(). Please adjust the inspection quantity before proceeding.
 DEFAULT_SEGMENT_LABEL=Default Segment Label
 PLEASE_SELECT_A_SEGMENT_TYPE_BEFORE_CONTINUING=Please select a Segment Type before continuing
+SEGMENT_LABEL=Segment Label
