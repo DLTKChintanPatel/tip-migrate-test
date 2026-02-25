@@ -83,9 +83,13 @@ public class AuditReportService {
 
     public ReportResponseDTO generateAmToCaRelReport(AmToCaRelReportDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"amToCaRelReport" + File.separator + "amToCaRelReport.jasper";
-        response = this.fillAmToCaRelReport(compiledReportFilePath, request);
+        try {
+            String webAppContextPath = context.getRealPath("");
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"amToCaRelReport" + File.separator + "amToCaRelReport.jasper";
+            response = this.fillAmToCaRelReport(compiledReportFilePath, request);
+        } finally {
+            reportService.clearCollectedCustomDataAttachments();
+        }
         return response;
     }
     
@@ -136,13 +140,17 @@ public class AuditReportService {
     
     public ReportResponseDTO generateAuditCompletionReport(AuditCompletionReportDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        String webAppContextPath = context.getRealPath("");
-        if("D".equals(request.getReportOption())){
-            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"auditCompletionReport" + File.separator + "auditCompletionReport.jasper";
-            response = this.fillAuditCompletionDetailReport(compiledReportFilePath, request);
-        }else{
-            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"auditCompletionReport" + File.separator + "auditSummaryCompletionReport.jasper";
-            response = this.fillAuditCompletionSummaryDetailReport(compiledReportFilePath, request);
+        try {
+            String webAppContextPath = context.getRealPath("");
+            if("D".equals(request.getReportOption())){
+                String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"auditCompletionReport" + File.separator + "auditCompletionReport.jasper";
+                response = this.fillAuditCompletionDetailReport(compiledReportFilePath, request);
+            }else{
+                String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"auditCompletionReport" + File.separator + "auditSummaryCompletionReport.jasper";
+                response = this.fillAuditCompletionSummaryDetailReport(compiledReportFilePath, request);
+            }
+        } finally {
+            reportService.clearCollectedCustomDataAttachments();
         }
         return response;
     }
@@ -339,9 +347,13 @@ public class AuditReportService {
     
     public ReportResponseDTO generateAuditScheduleReport(AuditScheduleReportRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"auditScheduleReport" + File.separator + "auditScheduleReport.jasper";
-        response = this.fillAuditScheduleReport(compiledReportFilePath, request);
+        try {
+            String webAppContextPath = context.getRealPath("");
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"auditScheduleReport" + File.separator + "auditScheduleReport.jasper";
+            response = this.fillAuditScheduleReport(compiledReportFilePath, request);
+        } finally {
+            reportService.clearCollectedCustomDataAttachments();
+        }
         return response;
     }
     
@@ -428,9 +440,13 @@ public class AuditReportService {
     
     public ReportResponseDTO generateAuditScheduleCalendarReport(AuditScheduleCalendarReportRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"auditScheduleCalendarReport" + File.separator + "auditScheduleCalendarReport.jasper";
-        response = this.fillAuditScheduleCalendarReport(compiledReportFilePath, request);
+        try {
+            String webAppContextPath = context.getRealPath("");
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"auditScheduleCalendarReport" + File.separator + "auditScheduleCalendarReport.jasper";
+            response = this.fillAuditScheduleCalendarReport(compiledReportFilePath, request);
+        } finally {
+            reportService.clearCollectedCustomDataAttachments();
+        }
         return response;
     }
     
