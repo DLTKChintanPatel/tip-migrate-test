@@ -151,6 +151,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
     levelElementArrayList = signal<{ value?: string; label?: string; }[]>([]);
     aqlDisable = signal<boolean>(false);
     classCodeOrMethodToggling: boolean;
+    dataLoading: boolean;
 
     percentQtyDisable = signal<boolean>(false);
     isToolNumberDisable: boolean;
@@ -464,6 +465,7 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
 
     loadDataOnScreen (fromExternal?: boolean) {
         if ( this.domain.record()) {
+            this.dataLoading = true;
             this.domain.record.update(rec => ({
                 ...rec,
                 specMin: this.convertToDecimalPlaces(rec.specMin),
@@ -492,7 +494,10 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
                     this.readOnly = false;
                 }
             }
-            this.calculateToleranceFieldValues(true);
+            setTimeout(() => {
+                this.dataLoading = false;
+                this.calculateToleranceFieldValues(true);
+            }, 300);
         }
     }
 
@@ -586,13 +591,15 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             this.toleranceControlDisable.set(false);
         } else {
             this.toleranceControlDisable.set(true);
-            this.domain.record.update(rec => ({
-                ...rec,
-                units2: null,
-                allowAttributeSpecs: 'F',
-                machineCapable: 'F'
-            }));
-            this.resetMachineData();
+            if (!this.dataLoading) {
+                this.domain.record.update(rec => ({
+                    ...rec,
+                    units2: null,
+                    allowAttributeSpecs: 'F',
+                    machineCapable: 'F'
+                }));
+                this.resetMachineData();
+            }
         }
     }
 
@@ -933,6 +940,11 @@ export class SpecificCriteriaFormView extends SpecificCriteriaCommonController i
             this.resetMachineData();
         }
         this.dataChanged();
+    }
+
+    onMachineCapableChange(value: any): void {
+        this.updateRecordProperty('machineCapable', value);
+        this.setDfltMachineDataTestName();
     }
 
     resetMachineData() {

@@ -308,7 +308,7 @@
                     <div class="tipitem margin-betn-divs">
                         <div class="row">
                             <div class="col-sm-6">
-                                <label><input id='specificCriteriaFormView19' type="checkbox" [disabled]="toleranceControlDisable() || readOnly" [ngModel]="domain.record().machineCapable" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="setDfltMachineDataTestName()"
+                                <label><input id='specificCriteriaFormView19' type="checkbox" [disabled]="toleranceControlDisable() || readOnly" [ngModel]="domain.record().machineCapable" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="onMachineCapableChange($event)"
                                     (focus)="helpModalListener(lang().MACHINE_CAPABLE, 'MACHINE_CAPABLE', 'c1f4020a14cb2c9fcbe76759bef0ccccd739b8dc183039b72576cafa9755e33d:28')" name="machineCapable">
                                     {{ lang().MACHINE_CAPABLE }}</label><br>
                             </div>
@@ -441,8 +441,8 @@
                                         <tip-grid 
                                             #requiredToolGrid
                                             [gridContainer]="requiredToolsGridContainer"
-                                            [gridConfig]="requiredToolsGridConfig"
-                                            [results]="domain.requiredToolsList"
+                                            [gridConfig]="requiredToolsGridConfig()"
+                                            [results]="domain.requiredToolsList()"
                                             [stateGenericName]="requiredToolsGenericName"
                                             [gridHelper]="requiredToolsGridHelper"
                                             [templates]="[
@@ -874,7 +874,7 @@
                             <tip-grid 
                                 #specificCriteriaHistoryGrid
                                 [gridContainer]="specificCriteriaHistoryListGridContainer"
-                                [gridConfig]="specificCriteriaHistoryListGridConfig"
+                                [gridConfig]="specificCriteriaHistoryListGridConfig()"
                                 [results]="specificCriteriaHistoryList"
                                 [stateGenericName]="specificCriteriaHistoryListGenericName"
                                 [gridHelper]="specificCriteriaHistoryListGridHelper"
@@ -1062,7 +1062,7 @@
                             <tip-grid 
                                 #customDataCalcGrid
                                 [gridContainer]="customDataCalcGridContainer"
-                                [gridConfig]="customDataCalcGridConfig"
+                                [gridConfig]="customDataCalcGridConfig()"
                                 [results]="customDataCalcGridData"
                                 [stateGenericName]="customDataCalcGridGenericName"
                                 [gridHelper]="customDataCalcGridHelper"
