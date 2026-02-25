@@ -1445,7 +1445,13 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         this.requiredToolChanged.set(false);
         this.domain.requiredToolsList.splice(this.reToolsEditRowIndex, 1);
         // toolNumberBtnDisable is now a computed signal
-
+        const selectedRow = this.domain.selectedListRow();
+        if (selectedRow && selectedRow.minimumNumberToolsRequired > this.domain.requiredToolsList.length) {
+            this.domain.selectedListRow.update(row => ({
+                ...row,
+                minimumNumberToolsRequired: this.domain.requiredToolsList.length
+            }));
+        }
         this.dataChanged();
     }
 
