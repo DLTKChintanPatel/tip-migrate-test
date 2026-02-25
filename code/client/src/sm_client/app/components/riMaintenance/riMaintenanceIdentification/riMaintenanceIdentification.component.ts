@@ -955,7 +955,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     }
 
     loadLayout(shouldLoadCustomElements: boolean) {
-        if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
+        if (shouldLoadCustomElements && this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
             this.domain.modifiedRiIdentRec.riRecord.siteCodeList = this.getSiteCode(this.domain.modifiedRiIdentRec.riRecord.supplier);
         }
         let self = this;
@@ -997,6 +997,8 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 }).catch(error => {
                     reject(error);
                 });
+            } else {
+                resolve('');
             }
         });
     }

@@ -35,6 +35,7 @@ interface TipQaUiState {
     attachmentLen: any;
     elementType: string;  // BUG FIX: Track elementType changes for OnPush change detection
     isRequired: boolean | string;  // BUG FIX: Track isRequired changes for OnPush change detection
+    dropdownSelectionLength: number;  // BUG FIX: Track dropdown list length so OnPush re-renders when async siteCodeList populates
 }
 
 @Component({
@@ -77,7 +78,8 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
         readOnlyState: null,
         attachmentLen: null,
         elementType: null,  // BUG FIX: Track elementType changes
-        isRequired: null  // BUG FIX: Track isRequired changes
+        isRequired: null,  // BUG FIX: Track isRequired changes
+        dropdownSelectionLength: 0  // BUG FIX: Track dropdown list length changes
     };
 
     constructor(angularDataService: AngularDataService, tipSharedService: TipSharedService, private cdr: ChangeDetectorRef) {
@@ -211,12 +213,17 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
 
     // BUG FIX: Include elementType in current state snapshot for change detection
     private getCurrentState(): TipQaUiState {
+        const dropdownSel = this.element?.dropdownselection;
+        const dropdownSelectionLength = this.isString(dropdownSel)
+            ? (this.element?.dataSource?.[dropdownSel.toString()] as any[])?.length ?? 0
+            : (dropdownSel as TipQaDropDownSelectOptions[])?.length ?? 0;
         return {
             elementValue: this.getElementCurrentValue(),
             readOnlyState: this.element?.isReadOnly,
             attachmentLen: this.element?.attachmentBarComponent?.coreComponent()?.attachments?.length,
             elementType: this.element?.elementType,  // BUG FIX: Capture elementType for comparison
-            isRequired: this.element?.isRequired  // BUG FIX: Capture isRequired for comparison
+            isRequired: this.element?.isRequired,  // BUG FIX: Capture isRequired for comparison
+            dropdownSelectionLength  // BUG FIX: Capture dropdown list length for comparison
         };
     }
 
@@ -230,6 +237,7 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
                currentState.readOnlyState !== this.previousState.readOnlyState ||
                currentState.attachmentLen !== this.previousState.attachmentLen ||
                currentState.elementType !== this.previousState.elementType ||  // BUG FIX: Detect elementType changes
-               currentState.isRequired !== this.previousState.isRequired;  // BUG FIX: Detect isRequired changes
+               currentState.isRequired !== this.previousState.isRequired ||  // BUG FIX: Detect isRequired changes
+               currentState.dropdownSelectionLength !== this.previousState.dropdownSelectionLength;  // BUG FIX: Detect dropdown list changes
     }
 }
