@@ -84,7 +84,7 @@ public class OptimisticLockUtil {
                        recordType, recordId, expectedVersion, currentVersion);
 
             throw new OptimisticLockException(
-                "This record was modified by another user while you were editing.",
+                "Record was modified by another user. Please refresh and try again.",
                 expectedVersion,
                 currentVersion,
                 recordType,

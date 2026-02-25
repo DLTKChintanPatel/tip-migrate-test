@@ -714,11 +714,11 @@ public class NonconformanceController {
 
             response = new NcCreateAndUpdateRequestDTO();
             response.setSuccess(false);
-            response.setMessage(e.getDetailedMessage());
+            response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             response.setCurrentVersion(e.getCurrentVersion());
             response.setExpectedVersion(e.getExpectedVersion());
-            response.setLastModifiedBy(e.getLastModifiedBy());  // Include who modified the record
+            response.setLastModifiedBy(e.getLastModifiedBy());
 
             return ResponseEntity.status(HttpStatus.CONFLICT).body(response);  // HTTP 409
 

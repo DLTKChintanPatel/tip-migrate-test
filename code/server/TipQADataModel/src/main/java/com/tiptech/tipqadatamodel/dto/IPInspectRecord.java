@@ -795,4 +795,15 @@ public class IPInspectRecord {
         this.compositeKey = compositeKey;
     }
 
+    // Issue 2407204: Optimistic Locking Version Control
+    private Long version;
+
+    public Long getVersion() {
+        return version;
+    }
+
+    public void setVersion(Long version) {
+        this.version = version;
+    }
+
 }

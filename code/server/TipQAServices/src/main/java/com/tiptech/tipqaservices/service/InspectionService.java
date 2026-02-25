@@ -257,6 +257,8 @@ import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.dto.helper.DTOHelper;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
+import com.tiptech.tipqaservices.error.OptimisticLockException;
+import com.tiptech.tipqaservices.util.OptimisticLockUtil;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
@@ -1380,7 +1382,39 @@ public class InspectionService {
                 ipRecord.setPartNumber( ipSetup.getDfltKeyValue() );
             }
 
-            inspectionDAO.saveIpRecord( ipRecord );
+            try {
+                inspectionDAO.saveIpRecord( ipRecord );
+            } catch (Exception saveEx) {
+                // Issue 2407204: Detect version conflict from DAO OPTIMISTIC_LOCK marker.
+                // Covers ALL tabs using PUT /ip/update (Identification, and others).
+                Throwable check = saveEx;
+                boolean isVersionConflict = false;
+                while (check != null) {
+                    String checkMsg = check.getMessage();
+                    if (checkMsg != null && (
+                            checkMsg.contains("OPTIMISTIC_LOCK_IP_CONFLICT") ||
+                            checkMsg.contains("Row was updated or deleted by another transaction") ||
+                            checkMsg.contains("optimistic locking failed"))) {
+                        isVersionConflict = true;
+                        break;
+                    }
+                    String checkClass = check.getClass().getSimpleName();
+                    if ("StaleObjectStateException".equals(checkClass) || "StaleStateException".equals(checkClass)) {
+                        isVersionConflict = true;
+                        break;
+                    }
+                    check = check.getCause();
+                }
+                if (isVersionConflict) {
+                    Long requestedVersion = (req.getIpRec() != null) ? req.getIpRec().getVersion() : null;
+                    Long ipsn = (req.getIpRec() != null) ? req.getIpRec().getIpsn() : null;
+                    throw new OptimisticLockException(
+                        "Record was modified by another user. Please refresh and try again.",
+                        requestedVersion, null, "IP", ipsn
+                    );
+                }
+                throw saveEx;
+            }
             if (isCreate) {
                 inspectionDAO.saveIpRecordToProc( ipRecord, req.getProcessCodeList() );
             } else {
@@ -2812,6 +2846,14 @@ public class InspectionService {
         if ( req.isIsCompleting() || req.isIsSaving() ) {
             logger.debug( "saveInspectionRow Updating IP Record. IP Revision =>" + ipRecord.getRevision() );
 
+            // Issue 2407204: Optimistic Locking - check IpRecord version before saving
+            OptimisticLockUtil.validateVersion(
+                req.getVersion(),
+                ipRecord.getVersion(),
+                "IP",
+                req.getIpsn(),
+                ipRecord.getWhoModified());
+
             //Determine which disposition quanties have changed.
             IpInspectionQuantityDelta ipInspectionQuantityDelta = calculateInspectionQuantityDelta(req, ipRecord );
 
@@ -2902,7 +2944,49 @@ public class InspectionService {
 
             }
 
-            inspectionDAO.saveIpRecord( ipRecord );
+            // Issue 2407204: Wrap saveIpRecord to intercept Hibernate/Spring optimistic lock failures
+            // and convert them to our OptimisticLockException with a user-friendly message.
+            // This is necessary because @Repository on InspectionDAO causes Spring to translate
+            // StaleObjectStateException into HibernateOptimisticLockingFailureException before
+            // the exception reaches the controller's catch blocks.
+            try {
+                inspectionDAO.saveIpRecord( ipRecord );
+            } catch (Exception saveEx) {
+                // Issue 2407204: Check if this is an optimistic lock conflict.
+                // The DAO re-throws StaleObjectStateException as RuntimeException("OPTIMISTIC_LOCK_IP_CONFLICT:...")
+                // so that Spring's @Repository proxy does NOT translate it before we can detect it.
+                // We also check cause chain for any Hibernate/Spring version-related exceptions as fallback.
+                Throwable check = saveEx;
+                boolean isVersionConflict = false;
+                while (check != null) {
+                    String checkMsg = check.getMessage();
+                    if (checkMsg != null && (
+                            checkMsg.contains("OPTIMISTIC_LOCK_IP_CONFLICT") ||
+                            checkMsg.contains("Row was updated or deleted by another transaction") ||
+                            checkMsg.contains("optimistic locking failed"))) {
+                        isVersionConflict = true;
+                        break;
+                    }
+                    String className = check.getClass().getSimpleName();
+                    if ("StaleObjectStateException".equals(className) || "StaleStateException".equals(className)) {
+                        isVersionConflict = true;
+                        break;
+                    }
+                    check = check.getCause();
+                }
+                if (isVersionConflict) {
+                    throw new OptimisticLockException(
+                        "Record was modified by another user. Please refresh and try again.",
+                        req.getVersion(),
+                        null,
+                        "IP",
+                        req.getIpsn()
+                    );
+                }
+                throw saveEx;
+            }
+            // Issue 2407204: Return bumped version so frontend stays current
+            req.setVersion(ipRecord.getVersion());
             logger.debug( "IPRecord saved successfully :" + ipRecord );
 
             BigDecimal inspectionQtyToAddOrRemove = BigDecimal.ZERO;

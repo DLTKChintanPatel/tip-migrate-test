@@ -71,6 +71,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
+import org.hibernate.StaleObjectStateException;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
@@ -151,6 +152,14 @@ public class InspectionDAO extends BaseDAO {
             tx.setTimeout( 1000 );
             session.saveOrUpdate( ipRecord );
             tx.commit();
+        } catch ( StaleObjectStateException sose ) {
+            // Issue 2407204: Intercept BEFORE Spring @Repository proxy can translate it.
+            // Re-throw as plain RuntimeException (not HibernateException) so Spring does NOT
+            // apply PersistenceExceptionTranslation. The service layer detects the marker string.
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            throw new RuntimeException( "OPTIMISTIC_LOCK_IP_CONFLICT: " + sose.getMessage(), sose );
         } catch ( Exception e ) {
             if ( tx != null ) {
                 tx.rollback();
@@ -1009,7 +1018,9 @@ public class InspectionDAO extends BaseDAO {
         sb.append( "IP_RECORD.ORIG_LOT_QTY, \n" );
         sb.append( "IP_RECORD.AUDIT_COMMENTS_MTSN, \n" );
         sb.append( "G_PROJECT.PROJECT_DESC, \n" );
-        sb.append( "G_CUSTOMER.CUSTOMER_NAME \n" );
+        sb.append( "G_CUSTOMER.CUSTOMER_NAME, \n" );
+        sb.append( "IP_RECORD.VERSION \n" );
+        // Issue 2407204: VERSION is now column index 76 (0-based). Columns after this shift by 1.
     }
 
 
@@ -1118,13 +1129,17 @@ public class InspectionDAO extends BaseDAO {
         }
         newRec.setProjectDesc((String) item[74]);
         newRec.setCustomerName((String) item[75]);
-        int i = 75;
-        i++;
+        // Issue 2407204: VERSION is now at index 76 for optimistic locking
+        if (76 < item.length && !isNull(item[76])) {
+            newRec.setVersion(((Number) item[76]).longValue());
+        }
+        int i = 76;  // Start after VERSION (was 75 before VERSION was added at index 76)
+        i++;         // i = 77: compositeKey position
         if(i < item.length && !isNull(item[i])) {
             if (showTrace != null && showTrace) {
-                newRec.setCompositeKey((String) (item[76]));
+                newRec.setCompositeKey((String) (item[i]));
             } else {
-                newRec.setCompositeKey(item[76].toString());
+                newRec.setCompositeKey(item[i].toString());
             }
         }
         List<CustomDataDTO> addFields = new ArrayList<>();

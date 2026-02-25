@@ -39,6 +39,8 @@ import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.AddCommonCriteriaRequestDTO;
+import com.tiptech.tipqaservices.error.OptimisticLockException;
+import org.hibernate.StaleObjectStateException;
 import com.tiptech.tipqaservices.dto.AutoFillInspectionProcessCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.DefaultListsForCriteriaRequestDTO;
@@ -413,6 +415,12 @@ public class IPInspectionController {
             }else{
                 throw new IllegalStateException("Unauthorized Access");
             }
+        } catch (OptimisticLockException oe) {
+            // Issue 2407204: Optimistic lock conflict - friendly message for all tabs using ip/update
+            response = new IPInspectionResponseDTO();
+            logger.warn("Optimistic lock conflict for IP {}: {}", req != null && req.getIpRec() != null ? req.getIpRec().getIpsn() : "unknown", oe.getMessage());
+            response.setMessage(oe.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         } catch (Throwable th) {
             response = new IPInspectionResponseDTO();
             logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
@@ -438,11 +446,45 @@ public class IPInspectionController {
             }else{
                 throw new IllegalStateException("Unauthorized Access");
             }
-        } catch (Throwable th) {
-            logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
-            th.printStackTrace();
+        } catch (OptimisticLockException oe) {
+            // Issue 2407204: Optimistic lock conflict - version mismatch detected by service layer
+            logger.warn("Optimistic lock conflict for IP {}: {}", req != null ? req.getIpsn() : "unknown", oe.getMessage());
             response = new SaveInspectionRowRequestDTO();
-            response.setMessage(th.getMessage());
+            response.setMessage(oe.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        } catch (StaleObjectStateException se) {
+            // Issue 2407204: Hibernate stale object - version mismatch detected at DB level (fallback)
+            logger.warn("Hibernate stale object state for IP {}: {}", req != null ? req.getIpsn() : "unknown", se.getMessage());
+            response = new SaveInspectionRowRequestDTO();
+            response.setMessage("This IP record was modified by another user while you were editing. Please refresh and try again.");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        } catch (Throwable th) {
+            response = new SaveInspectionRowRequestDTO();
+            // Issue 2407204: Check if this is a Spring-wrapped Hibernate optimistic lock failure.
+            // Spring translates StaleObjectStateException into HibernateOptimisticLockingFailureException,
+            // so we traverse the cause chain to detect the original exception.
+            Throwable cause = th;
+            boolean isOptimisticLock = false;
+            while (cause != null) {
+                if (cause instanceof StaleObjectStateException) {
+                    isOptimisticLock = true;
+                    break;
+                }
+                String causeMsg = cause.getMessage();
+                if (causeMsg != null && causeMsg.contains("Row was updated or deleted by another transaction")) {
+                    isOptimisticLock = true;
+                    break;
+                }
+                cause = cause.getCause();
+            }
+            if (isOptimisticLock) {
+                logger.warn("Optimistic lock conflict (Spring-wrapped) for IP {}", req != null ? req.getIpsn() : "unknown");
+                response.setMessage("This IP record was modified by another user while you were editing. Please refresh and try again.");
+            } else {
+                logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
+                th.printStackTrace();
+                response.setMessage(th.getMessage());
+            }
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

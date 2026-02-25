@@ -505,7 +505,8 @@ export class IpInspectCommonController extends BaseComponentController {
             if (data) {
                 if ( data.isLocked && data.lockedBy != this.userData.loginId) {
                     this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
-                    this.updateLockStatus(0, true);
+                    // Issue 2407204: Don't disable fields - optimistic locking handles conflicts on save
+                    this.updateLockStatus(0, false);
                 } else if ( data.isLocked && data.lockedBy == this.userData.loginId) {
                     this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
                     if (data.lockedInOtherSession === 'T') {
@@ -937,7 +938,8 @@ export class IpInspectCommonController extends BaseComponentController {
                             this.updateLockStatus(lockSn, false);
                         }
                     } else {
-                        this.updateLockStatus(0, true);
+                        // Issue 2407204: Don't disable fields - optimistic locking handles conflicts on save
+                        this.updateLockStatus(0, false);
                     }
                     return result.lockStatus;
                 } else {
@@ -3722,25 +3724,26 @@ export class IpInspectCommonController extends BaseComponentController {
         }
     }
     onNotificationArrived(data) {
-        if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-            this.setScreenViewOnly(true);
-            let message = this.generateRecordLockInfoMessage(data);
-            this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
-            this.domain.lockedByOther = true;
-            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            });
-        } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
-            this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
-            this.handleRecordLockForSameUserOnNotificationArrived(data, "IP", {
-                "showPromptIfLockedInOtherSession": true,
-                "messageDialogBoxService":          this.tipSharedService.messageDialogBoxService,
-                "handleLockInOtherSession": () => {
-                    this.setScreenViewOnly(true);
-                    this.updateLockStatus(0, true);
-                },
-                "onClickOkInPrompt": () => this.clearRecordChanged()
-            });
-        }
+        // Issue 2407204: Optimistic Locking - Disable pessimistic lock UI notifications
+        // if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+        //     this.setScreenViewOnly(true);
+        //     let message = this.generateRecordLockInfoMessage(data);
+        //     this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
+        //     this.domain.lockedByOther = true;
+        //     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+        //     });
+        // } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
+        //     this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
+        //     this.handleRecordLockForSameUserOnNotificationArrived(data, "IP", {
+        //         "showPromptIfLockedInOtherSession": true,
+        //         "messageDialogBoxService":          this.tipSharedService.messageDialogBoxService,
+        //         "handleLockInOtherSession": () => {
+        //             this.setScreenViewOnly(true);
+        //             this.updateLockStatus(0, true);
+        //         },
+        //         "onClickOkInPrompt": () => this.clearRecordChanged()
+        //     });
+        // }
     }
 
     getNcRecordInfoAndNavigate ( ncNumber, businessUnit, loginId, ncsn ) {

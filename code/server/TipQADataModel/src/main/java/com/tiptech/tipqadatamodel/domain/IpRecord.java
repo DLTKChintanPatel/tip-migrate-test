@@ -789,6 +789,17 @@ public class IpRecord  extends DomainBase implements Cloneable{
         this.usedIn1916Samp = usedIn1916Samp;
     }
 
+    // Issue 2407204: Optimistic Locking Version Control
+    private Long version;
+
+    public Long getVersion() {
+        return version;
+    }
+
+    public void setVersion(Long version) {
+        this.version = version;
+    }
+
     @Override
     public IpRecord clone() throws CloneNotSupportedException {
         IpRecord clonedObj = (IpRecord) super.clone();

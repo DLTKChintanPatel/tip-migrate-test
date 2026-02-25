@@ -1659,7 +1659,7 @@ public class CorrectiveActionService extends BaseDAO {
         if (currentCaRecord != null && req.getCorrect() != null && req.getCorrect().getVersion() != null) {
             if (!req.getCorrect().getVersion().equals(currentCaRecord.getVersion())) {
                 throw new OptimisticLockException(
-                    "This CA record was modified by another user while you were editing. Please refresh and try again.",
+                    "Record was modified by another user. Please refresh and try again.",
                     req.getCorrect().getVersion(),
                     currentCaRecord.getVersion(),
                     "CA",
@@ -1909,7 +1909,7 @@ public class CorrectiveActionService extends BaseDAO {
         if (currentCaRecord != null && req.getVersion() != null) {
             if (!req.getVersion().equals(currentCaRecord.getVersion())) {
                 throw new OptimisticLockException(
-                    "This CA record was modified by another user while you were editing. Please refresh and try again.",
+                    "Record was modified by another user. Please refresh and try again.",
                     req.getVersion(),
                     currentCaRecord.getVersion(),
                     "CA",
@@ -2083,7 +2083,7 @@ public class CorrectiveActionService extends BaseDAO {
         if (currentCaRecord != null && req.getVersion() != null) {
             if (!req.getVersion().equals(currentCaRecord.getVersion())) {
                 throw new OptimisticLockException(
-                    "This CA record was modified by another user while you were editing. Please refresh and try again.",
+                    "Record was modified by another user. Please refresh and try again.",
                     req.getVersion(),
                     currentCaRecord.getVersion(),
                     "CA",
@@ -5410,7 +5410,7 @@ public class CorrectiveActionService extends BaseDAO {
             logger.warn("Hibernate StaleObjectStateException for CA {}: {}", record.getCasn(), e.getMessage());
             Correct currentRecord = correctiveActionDAO.getCaRecords(record.getBusinessUnit(), record.getCasn());
             throw new OptimisticLockException(
-                "This CA record was modified by another user while you were editing. Please refresh and try again.",
+                "Record was modified by another user. Please refresh and try again.",
                 record.getVersion(),
                 currentRecord != null ? currentRecord.getVersion() : null,
                 "CA",
@@ -5421,7 +5421,7 @@ public class CorrectiveActionService extends BaseDAO {
             logger.warn("JPA OptimisticLockException for CA {}: {}", record.getCasn(), e.getMessage());
             Correct currentRecord = correctiveActionDAO.getCaRecords(record.getBusinessUnit(), record.getCasn());
             throw new OptimisticLockException(
-                "This CA record was modified by another user while you were editing. Please refresh and try again.",
+                "Record was modified by another user. Please refresh and try again.",
                 record.getVersion(),
                 currentRecord != null ? currentRecord.getVersion() : null,
                 "CA",
@@ -5433,7 +5433,7 @@ public class CorrectiveActionService extends BaseDAO {
                 logger.warn("Optimistic lock exception detected by message for CA {}: {}", record.getCasn(), e.getMessage());
                 Correct currentRecord = correctiveActionDAO.getCaRecords(record.getBusinessUnit(), record.getCasn());
                 throw new OptimisticLockException(
-                    "This CA record was modified by another user while you were editing. Please refresh and try again.",
+                    "Record was modified by another user. Please refresh and try again.",
                     record.getVersion(),
                     currentRecord != null ? currentRecord.getVersion() : null,
                     "CA",

@@ -83,4 +83,5 @@ export interface IpRecord extends DomainBase {
     contract?: string;
     usedIn1916Samp?: string;
     editReversalMtsn?: number;
+    version?: number;
 }

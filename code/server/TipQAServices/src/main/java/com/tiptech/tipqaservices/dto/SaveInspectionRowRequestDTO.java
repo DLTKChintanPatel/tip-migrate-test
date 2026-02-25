@@ -480,4 +480,15 @@ public class SaveInspectionRowRequestDTO extends UserLoginResponseDTO {
     public void setNcsn(Long ncsn) {
         this.ncsn = ncsn;
     }
+
+    // Issue 2407204: Optimistic Locking Version Control
+    private Long version;
+
+    public Long getVersion() {
+        return version;
+    }
+
+    public void setVersion(Long version) {
+        this.version = version;
+    }
 }

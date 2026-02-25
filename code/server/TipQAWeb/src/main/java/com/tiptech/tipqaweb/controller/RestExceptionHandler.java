@@ -3,6 +3,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.TestInspectValidationResponseDTO;
+import com.tiptech.tipqaservices.error.OptimisticLockException;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.http.HttpStatus;
@@ -23,6 +24,26 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 public class RestExceptionHandler {
 
     final static Logger logger = LogManager.getLogger(RestExceptionHandler.class);
+
+    /**
+     * Issue 2407204: Generic handler for optimistic lock conflicts across ALL modules.
+     * Fires for any controller endpoint that does not catch OptimisticLockException itself.
+     * For future modules, simply let OptimisticLockException propagate — this handler
+     * will return the consistent error message automatically.
+     */
+    @ExceptionHandler(OptimisticLockException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    @ResponseBody
+    public TestInspectValidationResponseDTO handleOptimisticLockException(OptimisticLockException ex) {
+        logger.warn("Optimistic lock conflict: {}", ex.getMessage());
+
+        TestInspectValidationResponseDTO errorResponse = new TestInspectValidationResponseDTO();
+        errorResponse.setValidated(false);
+        errorResponse.setMessage(ex.getMessage());
+        errorResponse.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+
+        return errorResponse;
+    }
 
     /**
      * Handles HTTP 400 Bad Request errors (JSON parsing failures)

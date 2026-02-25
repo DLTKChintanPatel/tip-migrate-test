@@ -2099,7 +2099,7 @@ public class NonconformanceService {
             // Fetch current record to get latest version and who modified it
             Nonconform currentRecord = nonconformanceDAO.getNonconformance(record.getNcsn(), record.getBusinessUnit());
             throw new OptimisticLockException(
-                "This NC record was modified by another user while you were editing. Please refresh and try again.",
+                "Record was modified by another user. Please refresh and try again.",
                 record.getVersion(),
                 currentRecord != null ? currentRecord.getVersion() : null,
                 "NC",
@@ -2111,7 +2111,7 @@ public class NonconformanceService {
             // Fetch current record to get latest version and who modified it
             Nonconform currentRecord = nonconformanceDAO.getNonconformance(record.getNcsn(), record.getBusinessUnit());
             throw new OptimisticLockException(
-                "This NC record was modified by another user while you were editing. Please refresh and try again.",
+                "Record was modified by another user. Please refresh and try again.",
                 record.getVersion(),
                 currentRecord != null ? currentRecord.getVersion() : null,
                 "NC",
@@ -2125,7 +2125,7 @@ public class NonconformanceService {
                 // Fetch current record to get latest version and who modified it
                 Nonconform currentRecord = nonconformanceDAO.getNonconformance(record.getNcsn(), record.getBusinessUnit());
                 throw new OptimisticLockException(
-                    "This NC record was modified by another user while you were editing. Please refresh and try again.",
+                    "Record was modified by another user. Please refresh and try again.",
                     record.getVersion(),
                     currentRecord != null ? currentRecord.getVersion() : null,
                     "NC",

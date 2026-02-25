@@ -2047,6 +2047,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             "businessUnit":        this.userData.businessUnit,
             "remarksUpdated":      this.inspectionData.ipRec.remarksUpdated == true ? true : false,
             "inspectorRemarks":    this.currentInspectorRemarks,
+            "version":             this.inspectionData.ipRec.version,
             "inspectorAttachment": this.inspectionData.ipRec.attachmentGrp,
             "dateInsp":            this.inspectionData.ipRec.dateInsp ? dateToFrmtDateDetailedWithoutAmPm(new Date(this.inspectionData.ipRec.dateInsp)) : null,
             "country":             this.inspectionData.ipRec.country,
@@ -2395,7 +2396,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             "inspectorAttachment": this.inspectionData.ipRec.attachmentGrp,
             "dateInsp":            this.inspectionData.ipRec.dateInsp ? dateToFrmtDateDetailedWithoutAmPm(this.inspectionData.ipRec.dateInsp) : null,
             "country":             this.inspectionData.ipRec.country,
-            "additionalChanges":   this.inspectionData.ipRec.additionalChanges
+            "additionalChanges":   this.inspectionData.ipRec.additionalChanges,
+            "version":             this.inspectionData.ipRec.version
         };
         if (this.inspByFlag) {
             params.inspBy = this.inspectionData.ipRec.inspBy;

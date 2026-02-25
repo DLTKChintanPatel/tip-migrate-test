@@ -10,6 +10,8 @@
           <param name="sequence">IP_RECORD_SEQ</param>
         </generator>
     </id>
+    <!-- Issue 2407204: Optimistic Locking Version Control -->
+    <version name="version" type="java.lang.Long" column="VERSION" unsaved-value="null" />
     <property name="ipsn" type="long">
       <column name="IPSN" not-null="true" precision="10" scale="0">
         <comment>IP Sequence Number: The In Process Inspection sequence number which excludes the Alpha characters and left most zeros in a IP number, i.e.: IP number
