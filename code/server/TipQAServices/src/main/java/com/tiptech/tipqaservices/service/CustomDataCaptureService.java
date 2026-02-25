@@ -775,9 +775,16 @@ public class CustomDataCaptureService {
                 GUiRecordsToElements operationToCustomRecordRelation = null;
                 for(ElementSpecificDataDTO specData : request.getElementSpecData()) {
                     long elmentId = specData.getElementId();
-                    Long maxRev = Arrays.stream(modulesToSaveRevision).anyMatch(request.getModuleName()::equals) ? customElementDao.getUiElementByElementId(elmentId).getRevision() : null;
+                    GUiElements gUiElement = customElementDao.getUiElementByElementId(elmentId);
+                    Long maxRev = Arrays.stream(modulesToSaveRevision).anyMatch(request.getModuleName()::equals) ? gUiElement.getRevision() : null;
                     operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), elmentId, specData.getIsRequired(), specData.getIsLocked(), specData.getCanFlowOver(), request.getScreenName(), maxRev);
                     operationToCustomRecordRelation.setCanPrint(specData.getCanPrint());
+                    // Set segmentLabel: use provided value or auto-init from defaultSegmentLabel
+                    String segmentLabel = specData.getSegmentLabel();
+                    if (segmentLabel == null || segmentLabel.trim().isEmpty()) {
+                        segmentLabel = gUiElement.getDefaultSegmentLabel();
+                    }
+                    operationToCustomRecordRelation.setSegmentLabel(segmentLabel);
                     customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
 
                     LOGGER.debug("The operation to custom record relation is : "+ operationToCustomRecordRelation);
@@ -986,6 +993,7 @@ public class CustomDataCaptureService {
                 customElement.setCanFlowOver(recordToElementRel.getCanFlowOver());
                 customElement.setScreenName(recordToElementRel.getScreenName());
                 customElement.setCanPrint(!isNull(recordToElementRel.getCanPrint()) && recordToElementRel.getCanPrint().equals("T"));
+                customElement.setSegmentLabel(recordToElementRel.getSegmentLabel());
                 customElementsDto.add(customElement);
             }
         }

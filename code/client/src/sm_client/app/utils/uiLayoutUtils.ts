@@ -126,7 +126,7 @@ class UiLayoutUtils {
             numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, message, messageType, revision, whoModified, dateModified, businessUnit, 
             duration, isLockIconVisible, isRequiredIconVisible, isFlowOverIconVisible, isLookupIconVisible, isNullIconVisible, isSummaryElement, 
             isValidationIconVisible, validationType, isLocked, isAddEnabled, isDeleteEnabled, forceRequired, typeCodeSetup, isDrilldown, inputBindValue, 
-            isAddButtonEnable, cssClass, minimum, showSearch, localizationService, labelEditEnabled, ...elementWithoutDataSources } = element;
+            isAddButtonEnable, cssClass, minimum, showSearch, localizationService, labelEditEnabled, segmentLabelEditEnabled, onSegmentLabelEdit, ...elementWithoutDataSources } = element;
         /* eslint-enable */
         return elementWithoutDataSources;
     }

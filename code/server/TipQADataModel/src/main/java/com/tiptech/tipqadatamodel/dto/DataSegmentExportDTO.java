@@ -62,6 +62,7 @@ public class DataSegmentExportDTO {
     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date endTime;
     private Long elapsedTime;
+    private String defaultSegmentLabel;
 
     public DataSegmentExportDTO() {
 
@@ -130,6 +131,8 @@ public class DataSegmentExportDTO {
         this.endTime = element[i] != null ? (Date) element[i] : null;
         i++;
         this.elapsedTime = element[i] != null ? ((BigDecimal) element[i]).longValue() : null;
+        i++;
+        this.defaultSegmentLabel = (String) element[i];
     }
 
     public String getWorkOrder() {
@@ -455,6 +458,14 @@ public class DataSegmentExportDTO {
 
     public void setElapsedTime(Long elapsedTime) {
         this.elapsedTime = elapsedTime;
+    }
+
+    public String getDefaultSegmentLabel() {
+        return defaultSegmentLabel;
+    }
+
+    public void setDefaultSegmentLabel(String defaultSegmentLabel) {
+        this.defaultSegmentLabel = defaultSegmentLabel;
     }
 
 
