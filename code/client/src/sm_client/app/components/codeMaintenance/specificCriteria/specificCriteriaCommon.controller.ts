@@ -111,7 +111,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                         warningMessage = this.lang().SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
                     }
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        this.handleFocus(warningMessage, true);
+                        this.handleFocus(warningMessage);
                     });
                     return;
                 } else if ( this.checkIfHeaderValuesEmpty() ) {
