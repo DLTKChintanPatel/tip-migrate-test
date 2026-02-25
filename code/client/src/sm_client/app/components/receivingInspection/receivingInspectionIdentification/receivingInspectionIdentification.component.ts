@@ -2675,6 +2675,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
                     this.domain.modifiedRiIdentRec.riRecord.siteCode = "";
                 }
                 this.domain.modifiedRiIdentRec.riRecord.siteCodeList.sort();
+                this.refreshDataSource.set(this.refreshDataSource() + 1);
             });
         }
     }
