@@ -813,6 +813,31 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         return customElementDataDTO;
     }
 
+    protected isSegmentLabelEditAllowed(): boolean {
+        return this.isFromCaUIConfig;
+    }
+
+    /**
+     * Resets segmentLabelEditEnabled on all elements in the given views.
+     * Called after processUILayoutString() because mergeUiLayout() may restore
+     * a stale segmentLabelEditEnabled:true from saved layout JSON.
+     */
+    protected resetSegmentLabelEditEnabled(views: TipQaUiElement[][]): void {
+        const allowed = this.isSegmentLabelEditAllowed();
+        views.forEach(view => {
+            if (view) {
+                view.forEach(element => {
+                    if (element.isCustomElement) {
+                        element.segmentLabelEditEnabled = allowed;
+                        if (!allowed) {
+                            element.onSegmentLabelEdit = undefined;
+                        }
+                    }
+                });
+            }
+        });
+    }
+
     /**Call this function for each custom element */
     prepareElementToDisplay(element: CustomElementDTO, isFieldReadOnly: boolean = false): TipQaUiElement {
         let elementToView: TipQaUiElement = element as unknown as TipQaUiElement;
@@ -845,6 +870,14 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
+        elementToView.segmentLabelEditEnabled = this.isSegmentLabelEditAllowed();
+        if (this.isSegmentLabelEditAllowed()) {
+            elementToView.onSegmentLabelEdit = (newLabel: string) => {
+                elementToView.segmentLabel = newLabel;
+                this.isCustomElementUpdated = true;
+                this.domain.updateCaType();
+            };
+        }
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         } else if (elementToView.elementType == 'datetime') {
@@ -902,6 +935,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                 spec.isRequired = value.isRequired ? "T" : "F";
                 spec.isLocked = value.isLocked ? "T" : "F";
                 spec.canFlowOver = value.canFlowOver ? "T" : "F";
+                spec.segmentLabel = value.segmentLabel;
                 elementSpecData.push(spec);
             }
         }

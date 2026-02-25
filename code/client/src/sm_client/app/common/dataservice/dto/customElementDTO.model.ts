@@ -24,6 +24,7 @@ export interface CustomElementDTO extends BaseDTO {
     guiElementsPk?: number;
     label?: string;
     defaultSegmentLabel?: string;
+    segmentLabel?: string;
     elementType?: string;
     attributes?: string;
     mruCapable?: string;

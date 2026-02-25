@@ -470,6 +470,31 @@ export class GtMasterCommonController extends BaseComponentController  {
         }
     }
 
+    protected isSegmentLabelEditAllowed(): boolean {
+        return this.isFromGtMasterUIConfig;
+    }
+
+    /**
+     * Resets segmentLabelEditEnabled on all elements in the given views.
+     * Called after processUILayoutString() because mergeUiLayout() may restore
+     * a stale segmentLabelEditEnabled:true from saved layout JSON.
+     */
+    protected resetSegmentLabelEditEnabled(views: TipQaUiElement[][]): void {
+        const allowed = this.isSegmentLabelEditAllowed();
+        views.forEach(view => {
+            if (view) {
+                view.forEach(element => {
+                    if (element.isCustomElement) {
+                        element.segmentLabelEditEnabled = allowed;
+                        if (!allowed) {
+                            element.onSegmentLabelEdit = undefined;
+                        }
+                    }
+                });
+            }
+        });
+    }
+
     /**Call this function for each custom element */
     prepareElementToDisplay(customElement: CustomElementDTO) {
         const elementToView: TipQaUiElement = customElement as unknown as TipQaUiElement;
@@ -488,6 +513,14 @@ export class GtMasterCommonController extends BaseComponentController  {
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
+        elementToView.segmentLabelEditEnabled = this.isSegmentLabelEditAllowed();
+        if (this.isSegmentLabelEditAllowed()) {
+            elementToView.onSegmentLabelEdit = (newLabel: string) => {
+                elementToView.segmentLabel = newLabel;
+                this.isCustomElementUpdated = true;
+                this.updateGtType(this);
+            };
+        }
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         }
@@ -866,6 +899,7 @@ export class GtMasterCommonController extends BaseComponentController  {
                 let spec: ElementSpecificDataDTO = {};
                 spec.elementId = Number.parseInt(this.lookUpUIElementById.get(element).elementId + "");
                 spec.isRequired = this.lookUpUIElementById.get(element).isRequired ? "T" : "F";
+                spec.segmentLabel = this.lookUpUIElementById.get(element).segmentLabel;
                 elementSpecData.push(spec);
             }
         }

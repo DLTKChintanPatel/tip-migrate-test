@@ -2193,10 +2193,7 @@
 		<label>{{lang['REQUIRED']}}</label>
 	</span>
 	<span [ngClass]="{'elem-span': element.updateElement }">
-		<label (mouseover)="element.labelMouseEnterEvent && element.labelMouseEnterEvent($event, element)" 
-			(mouseout)="element.labelMouseLeaveEvent && element.labelMouseLeaveEvent($event, element)">
-			{{lang[element.displayLabelID] || element.label}}
-		</label>
+		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 		<span [hidden]="!element.isRequired" class="required">*</span>
 		<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
 		<dx-html-editor id='tip-qa-uiHTMLEditor4' name="{{element.bindValue}}" class="form-control" [ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" height="83px" valueType="html"

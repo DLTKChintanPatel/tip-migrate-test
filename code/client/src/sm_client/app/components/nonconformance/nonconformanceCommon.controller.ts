@@ -990,6 +990,16 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
     }
 
+    isSegmentLabelEditAllowed(): boolean {
+        return this.isFromNcUIConfig;
+    }
+
+    resetSegmentLabelEditEnabled(): void {
+        this.lookUpUIElementById.forEach((element) => {
+            element.segmentLabelEditEnabled = this.isSegmentLabelEditAllowed();
+        });
+    }
+
     /**Call this function for each custom element */
     prepareElementToDisplay(element: CustomElementDTO, isFieldsReadOnly: boolean): TipQaUiElement {
         let elementToView: TipQaUiElement = element as unknown as TipQaUiElement;
@@ -1029,6 +1039,14 @@ export class NonconformanceCommonController extends BaseComponentController {
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
+        elementToView.segmentLabelEditEnabled = this.isSegmentLabelEditAllowed();
+        if (this.isSegmentLabelEditAllowed()) {
+            elementToView.onSegmentLabelEdit = (newLabel: string) => {
+                elementToView.segmentLabel = newLabel;
+                this.isCustomElementUpdated = true;
+                this.domain.updateNcType();
+            };
+        }
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         } else if (elementToView.elementType == 'datetime') {
@@ -1409,6 +1427,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                 spec.isRequired = value.isRequired ? "T" : "F";
                 spec.isLocked = value.isLocked ? "T" : "F";
                 spec.canFlowOver = value.canFlowOver ? "T" : "F";
+                spec.segmentLabel = value.segmentLabel;
                 elementSpecData.push(spec);
             }
         }
