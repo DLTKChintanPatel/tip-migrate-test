@@ -90,6 +90,7 @@ export class OperationCodeListComponent extends BaseComponentController implemen
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.domain, 'OPERATION_RECORD_CHANGED', () => {
+            this.refreshListGrid.update(v => v + 1);
             this.changeSelectedRow();
         });
         this.subscribeToEventQueueService(this.domain, 'PLAN_ADDED_TO_OPERATION_CODE', () => {
@@ -198,8 +199,7 @@ export class OperationCodeListComponent extends BaseComponentController implemen
           
             if (self.domain.operationCodeGridData && self.domain.operationCodeGridData.length > 0) {
                 if (self.domain.firstLoad) {
-                    // ✅ FIX: Only restore grid state if DataSource is initialized to prevent OnPush timing issues
-                    if (!self.objectIsEmpty(self.domain.gridSettings)) {
+                    if (!self.domain.copiedRecord && !self.objectIsEmpty(self.domain.gridSettings)) {
                         const currentDataSource = e.component.getDataSource();
                         if (currentDataSource && currentDataSource.items) {
                             e.component.state(self.domain.gridSettings);
@@ -216,8 +216,19 @@ export class OperationCodeListComponent extends BaseComponentController implemen
 
                     let keys = e.component.getSelectedRowKeys();
 
-                    if ( keys.length == 0 && self.objectIsEmpty(self.domain.currentSelectedOperationRecord)) {
-                        // ✅ Check if array has data before accessing [0]
+                    if (self.domain.copiedRecord) {
+                        self.domain.copiedRecord = null;
+                        if (self.domain.currentOperationCodeGridResults &&
+                            self.domain.currentOperationCodeGridResults.length > 0) {
+                            self.domain.currentRecordIndex = 0;
+                            self.domain.currentSelectedOperationRecord = self.domain.currentOperationCodeGridResults[0];
+                            self.domain.commonOperationCheckbox = self.domain.currentSelectedOperationRecord?.commonOperation == 'T';
+                            self.changeSelectedRow();
+                        } else {
+                            self.domain.currentSelectedOperationRecord = {} as GOperation;
+                            self.domain.currentRecordIndex = -1;
+                        }
+                    } else if ( keys.length == 0 && self.objectIsEmpty(self.domain.currentSelectedOperationRecord)) {
                         if (self.domain.currentOperationCodeGridResults &&
                             self.domain.currentOperationCodeGridResults.length > 0) {
                             self.domain.currentRecordIndex = 0;
@@ -228,14 +239,20 @@ export class OperationCodeListComponent extends BaseComponentController implemen
                             self.domain.currentSelectedOperationRecord = {} as GOperation;
                             self.domain.currentRecordIndex = -1;
                         }
+                        self.changeSelectedRow();
                     } else  {
                         self.domain.currentRecordIndex = self.domain.currentOperationCodeGridResults.findIndex(row =>
                             self.domain.currentSelectedOperationRecord
                                 && row.operationCode == self.domain.currentSelectedOperationRecord.operationCode
                                 && row.planNumber == self.domain.currentSelectedOperationRecord.planNumber
                                 && row.planRevision == self.domain.currentSelectedOperationRecord.planRevision);
+                        self.changeSelectedRow();
                     }
-
+                } else if (self.domain.copiedRecord) {
+                    const copiedRec = self.domain.copiedRecord;
+                    self.domain.copiedRecord = null;
+                    self.domain.currentRecordIndex = self.domain.currentOperationCodeGridResults.length - 1;
+                    self.domain.currentSelectedOperationRecord = copiedRec;
                     self.changeSelectedRow();
                 }
 

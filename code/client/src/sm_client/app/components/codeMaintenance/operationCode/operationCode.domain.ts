@@ -66,6 +66,7 @@ export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEv
     readonly: boolean = false;
     readonly recordLockModuleCode: string = MODULE_NAME.OP;
     usingChildren: boolean;
+    copiedRecord: GOperation | null = null;
 
     constructor() {
         super();
@@ -93,6 +94,7 @@ export class OperationCodeDomain extends EventQueueService<OperationCodeDomainEv
         this.currentRecordIndex = 0;
         this.currentOperationCodeGridResults = [];
         this.firstLoad = true;
+        this.copiedRecord = null;
         this.deleteDisable.set(!this.isRecordEditableBasedOnOpMethod());
         this.saveDataDisable.set(true);
         this.isNewOperationCodeMode = false;
