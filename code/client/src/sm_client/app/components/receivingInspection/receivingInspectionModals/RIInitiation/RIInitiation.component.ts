@@ -977,6 +977,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 if (this.inspectionParams.siteCodeList && this.inspectionParams.siteCode && this.inspectionParams.siteCodeList.indexOf(this.inspectionParams.siteCode) < 0) {
                     this.inspectionParams.siteCode = "";
                 }
+                this.refreshDataSource.set(this.refreshDataSource() + 1);
             });
         }
     }
