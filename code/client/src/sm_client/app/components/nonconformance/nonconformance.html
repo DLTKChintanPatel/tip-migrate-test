@@ -124,7 +124,7 @@
     <div class="row">
         <div class="margin-btn-rows pull-right" style="margin-left: 0px;margin-right: 0px">
             @if (domain.userHasEditAccess()) {
-                <button id='nonconformanceButton14' class="btn btn-md btn-primary" (click)="createCa()" [disabled]="!domain.isCreateCAEnabled() || ncStatus == 'VD' || domain.hasCanumber() || !domain.relatedNcTypeAllowsEdit()">{{lang().CREATE_CA}}</button>
+                <button id='nonconformanceButton14' class="btn btn-md btn-primary" (click)="createCa()" [disabled]="!domain.isCreateCAEnabled() || ncStatus == 'VD' || domain.hasCaNumber() || !domain.relatedNcTypeAllowsEdit()">{{lang().CREATE_CA}}</button>
             }
             <button id='nonconformanceButton15' class="btn btn-sm btn-primary" type="button" name="button" title="{{lang().PRINT_LABEL}}" [hidden]="userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'" [disabled]="!allowPrintLabel() || domain.headerInfo().ncStatus == 'VD'" (click)="handlePrintLabelOption()">{{lang().PRINT_LABEL}}</button>
             @if (domain.userHasEditAccess()) {

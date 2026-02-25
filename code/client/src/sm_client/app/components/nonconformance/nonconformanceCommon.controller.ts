@@ -288,7 +288,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     getCAPwAdmin(): void {
-        if (this.objectIsEmpty(this.domain.caPwAdmin)) {
+        if (this.objectIsEmpty(this.domain.caPwAdmin())) {
             let params: pwAdminRequestDTO = {
                 "loginId":      this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
@@ -821,8 +821,8 @@ export class NonconformanceCommonController extends BaseComponentController {
         row.ncNumber = ncRecord.ncnumber;
         row.ncPartNumber = ncRecord.ncPn;
         row.isNcViewOnly = false;
-        row.appliesToMassProcess = lodash.get(this, "domain.ncData.ncTypeObject.appliesToMassProcess");
-        row.appliesToMassReverse = lodash.get(this, "domain.ncData.ncTypeObject.appliesToMassReverse");
+        row.appliesToMassProcess = this.domain.ncData()?.ncTypeObject?.appliesToMassProcess;
+        row.appliesToMassReverse = this.domain.ncData()?.ncTypeObject?.appliesToMassReverse;
         return row;
     }
 
@@ -1592,9 +1592,9 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     checkCommonEligibilityToUpdateConfig(): boolean {
-        return lodash.get(this, 'domain.ncTypeObject.allowConfigUpdateRr', null) == 'T'
+        return lodash.get(this.domain.ncTypeObject(), 'allowConfigUpdateRr', null) == 'T'
         && lodash.get(this, 'userData.businessUnitObj.materialTransaction') != 'T'
-        && lodash.get(this, 'domain.ncData.seralized', null) == true
+        && this.domain.ncData()?.seralized == true
         && lodash.get(this, 'userData.menuAccessMap.SNfrmSnConfiguration5.accessType', null) == 'E';
     }
 
@@ -1736,10 +1736,10 @@ export class NonconformanceCommonController extends BaseComponentController {
             "subAssySerialNumber": this.domain.subAssySerialNumberForTcUpdate,
             "replacePartNumber":   lodash.get(this, 'domain.updateTcModalRecord.replacePartNumber'),
             "replaceSerialNumber": lodash.get(this, 'domain.updateTcModalRecord.replaceSerialNumber'),
-            "ncsn":                lodash.get(this, 'domain.ncData.ncsn'),
-            "ncType":              lodash.get(this, 'domain.ncData.ncType'),
-            "ncTypeRev":           lodash.get(this, 'domain.ncData.ncTypeRev'),
-            "ncBusinessUnit":      lodash.get(this, 'domain.ncData.businessUnit'),
+            "ncsn":                this.domain.ncData()?.ncsn,
+            "ncType":              this.domain.ncData()?.ncType,
+            "ncTypeRev":           this.domain.ncData()?.ncTypeRev,
+            "ncBusinessUnit":      this.domain.ncData()?.businessUnit,
             "updateOption":        lodash.get(this, 'domain.updateTcModalRecord.updateOption'),
             "businessUnit":        this.userData.businessUnit
         };
@@ -1988,7 +1988,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     checkBeforeGoingToTestInspection(goingToState: string): boolean {
 
-        if (this.canClickDone() && !this.domain.isDoneButtonClicked && this.ncRecord && this.ncRecord.ncsn
+        if (this.canClickDone() && !this.domain.isDoneButtonClicked() && this.ncRecord && this.ncRecord.ncsn
         && (this.invalidGoingToStateForSFETestInspection(goingToState) || this.invalidGoingToStateForSNTestInspection(goingToState))) {
 
         let message = this.getVariMessage("PLEASE_COMPLETE_THE_NONCONFORMANCE_PROCESS_BY_HITTING_DONE_BUTTON");

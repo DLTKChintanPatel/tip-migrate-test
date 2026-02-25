@@ -427,71 +427,73 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     physicalAccountabilityModalOpened = signal<boolean>(false);
     ncQtyToAddOrRemove = signal<number>(0);
 
-    // ==================== COMPUTED SIGNALS - Phase 3 ====================
+    // ==================== METHODS - Phase 3 ====================
+    // (Regular methods used instead of computed() to correctly track plain class properties
+    //  such as ncRecord, ncType, ncLineItem, currentPhysAccountability, assocWoIndex)
 
-    // Button Permission Computed Signals
-    canPhysicalAccountabilityButton = computed(() => {
+    // Button Permission Methods
+    canPhysicalAccountabilityButton(): boolean {
         return this.domain.userHasEditAccess() &&
                !this.domain.isNcCreating() &&
                !this.domain.isNcCreateInit() &&
                this.ncRecord?.ncStatus !== 'VD' &&
                this.domain.relatedNcTypeAllowsEdit();
-    });
+    }
 
-    canShowPopupDetails = computed(() => {
+    canShowPopupDetails(): boolean {
         return this.ncType?.typeIdnPopup &&
                !this.isFromNcUIConfig() &&
                this.domain.relatedNcTypeAllowsEdit() &&
                this.ncRecord &&
                this.ncRecord.ncsn > 0;
-    });
+    }
 
-    canCheckOut = computed(() => {
+    canCheckOut(): boolean {
         return this.currentPhysAccountability.checkedStatus === 'I';
-    });
+    }
 
-    canCheckIn = computed(() => {
+    canCheckIn(): boolean {
         return this.currentPhysAccountability.checkedStatus === 'O';
-    });
+    }
 
-    canRelease = computed(() => {
+    canRelease(): boolean {
         return this.currentPhysAccountability.checkedStatus === 'O';
-    });
+    }
 
-    canUnrelease = computed(() => {
+    canUnrelease(): boolean {
         return this.currentPhysAccountability.checkedStatus === 'R';
-    });
+    }
 
-    canHoldNc = computed(() => {
+    canHoldNc(): boolean {
         return this.domain.userHasEditAccess() &&
                this.ncRecord?.ncStatus !== 'VD' &&
                this.domain.relatedNcTypeAllowsEdit() &&
                this.ncRecord?.ncsn > 0;
-    });
+    }
 
-    // Navigation Computed Signals
-    canNavigatePrevAssocWO = computed(() => {
+    // Navigation Methods
+    canNavigatePrevAssocWO(): boolean {
         return this.assocWoCount() > 0 && this.assocWoIndex > 0;
-    });
+    }
 
-    canNavigateNextAssocWO = computed(() => {
+    canNavigateNextAssocWO(): boolean {
         return this.assocWoCount() > 0 && this.assocWoIndex < (this.assocWoCount() - 1);
-    });
+    }
 
-    // Grid/Field Permission Computed Signals
+    // Grid/Field Permission Methods
     canRemoveSerial = computed(() => {
         return this.numberOfSn() > 0;
     });
 
-    isAssocReceiversEditable = computed(() => {
+    isAssocReceiversEditable(): boolean {
         return this.lookUpUIElementById?.get('ncRecNum')?.isAssociatedAddDeleteEnable || false;
-    });
+    }
 
-    isAssocWoEditable = computed(() => {
+    isAssocWoEditable(): boolean {
         return this.lookUpUIElementById?.get('workOrder')?.isAssociatedAddDeleteEnable || false;
-    });
+    }
 
-    // ==================== END COMPUTED SIGNALS ====================
+    // ==================== END METHODS ====================
 
     isAssocWoDeleting = signal<boolean>(false);
     stateName: string;

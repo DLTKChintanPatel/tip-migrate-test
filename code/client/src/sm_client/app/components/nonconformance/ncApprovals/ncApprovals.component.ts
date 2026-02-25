@@ -104,8 +104,8 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 	reqApprRejectReason: boolean;
 	reqApprRejectComment: boolean;
 
-	// ✨ Computed signals for derived state (Query Pattern)
-	allApprovalsCompleted = computed(() => {
+	// Methods for derived state (use regular methods to correctly track plain class properties)
+	allApprovalsCompleted(): boolean {
 		const data = this.ncApprovalsGridData();
 		const currentRev = this.ncRecord?.ncRev;
 
@@ -113,13 +113,13 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 
 		const currentRevApprovals = data.filter(item => item.revision === currentRev);
 		return currentRevApprovals.length > 0 && currentRevApprovals.every(item => item.datetimeAppr !== null);
-	});
+	}
 
-	canProcessToNextStatus = computed(() => {
+	canProcessToNextStatus(): boolean {
 		return this.allApprovalsCompleted() &&
 			   !this.isProcessing() &&
 			   this.ncRecord?.ncStatus === 'WA';
-	});
+	}
 
 	canCurrentUserApprove = computed(() => {
 		const selected = this.selectedRowData();
@@ -134,14 +134,13 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 		return !!config && data.length > 0;
 	});
 
-	// ✨ Computed signal replaces isApprovalActionDisabled() method
-	isApprovalActionDisabled = computed(() => {
+	isApprovalActionDisabled(): boolean {
 		return !this.domain.userHasEditAccess() ||
 			   this.isStatusViewOnly() ||
 			   (this.selectedRowData()?.revision !== this.ncRecord?.ncRev) ||
 			   !this.domain.relatedNcTypeAllowsEdit() ||
 			   !!this.selectedRowData()?.approvalStatus;
-	});
+	}
 
 	constructor(public domain: NonconformanceDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public nonconformanceService: NonconformanceService, private ncApprovalsService: NcApprovalsService, router: Router) {
         super('ncDiscrepancy', domain, tipSharedService, notificationService, nonconformanceService, router);
