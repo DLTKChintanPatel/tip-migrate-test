@@ -153,18 +153,18 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     ClockOffCompletingSFEOP = signal<boolean>(false);
 
     // Computed signals for derived state
-    isPopupRequired = computed(() => {
+    isPopupRequired(): boolean {
         return this.ncType?.frcCmpltClsPop === 'T' && this.ncRecord?.ncStatus === 'WCL';
-    });
+    }
 
-    isPopupDetailsDisabled = computed(() => {
+    isPopupDetailsDisabled(): boolean {
         return !(this.ncType?.typeClsPopup ||
             (!this.ncType?.typeClsPopup && this.ncType?.typePurchPopup && this.ncType?.purchPopupScreen !== 'D'))
             || !this.ncLineItem
             || !this.ncLineItem?.ncLetter
             || this.isFromNcUIConfig()
             || !this.domain.relatedNcTypeAllowsEdit();
-    });
+    }
 
     isSerialAssignGridReady = computed(() => {
         return !!this.serialAssignGridConfig() &&
@@ -184,10 +184,10 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                this.domain.relatedNcTypeAllowsEdit();
     });
 
-    canOpenTaskPlanning = computed(() => {
+    canOpenTaskPlanning(): boolean {
         return this.ncLineItem?.isTaskPlanEnable === true &&
                this.domain.relatedNcTypeAllowsEdit();
-    });
+    }
 
     // Helper method for updating popup67Obj properties
     updatePopup67Property(property: string, value: any): void {
@@ -340,6 +340,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         this.initUISortingOptions();
         this.loadNCClosureData();
         this.checkIfTaskPlanExist();
+        // Trigger UI refresh so OnPush detects isTaskPlanEnable mutation
+        this.refreshDataSource.update(v => v + 1);
         if (this.domain.failedLinkedRecMessage) {
             this.handleValidationErrors(this.domain.failedLinkedRecMessage);
             this.domain.failedLinkedRecMessage = "";

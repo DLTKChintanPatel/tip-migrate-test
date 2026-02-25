@@ -1603,6 +1603,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 this.domain.setProcessEnabled(false);
             }
         }
+        // Trigger UI refresh for OnPush change detection after field state mutations
+        this.refreshDataSource.update(v => v + 1);
     }
 
     /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
