@@ -115,6 +115,7 @@ import com.tiptech.tipqaservices.dto.SrReceiverUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateSiRecordTotalQtyRequestDTO;
+import com.tiptech.tipqaservices.error.OptimisticLockException;
 import com.tiptech.tipqaservices.service.ReceivingInspectionService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.RiToolUsageService;
@@ -511,6 +512,11 @@ public class ReceivingInspectionController {
             }else{
                 throw new IllegalStateException("Unauthorized Access");
             }
+        } catch (OptimisticLockException oe) {
+            // Issue 2407204: Optimistic lock conflict - friendly message for concurrent edits
+            response = new RIIdentificationRecordDTO();
+            logger.warn("Optimistic lock conflict for RI record: {}", oe.getMessage());
+            response.setMessage(oe.getMessage());
         } catch (Throwable e) {
             response = new RIIdentificationRecordDTO();
             logger.error(e.getMessage(), e);
@@ -1110,6 +1116,11 @@ public class ReceivingInspectionController {
             }else{
                 throw new IllegalStateException("Unauthorized Access");
             }
+        } catch (OptimisticLockException oe) {
+            // Issue 2407204: Optimistic lock conflict - friendly message for concurrent edits
+            response = new RiResultSaveResponseDTO();
+            logger.warn("Optimistic lock conflict for RI result record: {}", oe.getMessage());
+            response.setMessage(oe.getMessage());
         } catch (Throwable e) {
             response = new RiResultSaveResponseDTO();
             logger.error(e.getMessage(), e);

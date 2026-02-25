@@ -1174,6 +1174,10 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 if (data.message) {
                     self.handleValidationErrors(data.message);
                 } else {
+                    // Issue 2407204: Sync version from server response to prevent stale version on next save
+                    if (data.riRecord && data.riRecord.version != null && self.domain.modifiedRiIdentRec && self.domain.modifiedRiIdentRec.riRecord) {
+                        self.domain.modifiedRiIdentRec.riRecord.version = data.riRecord.version;
+                    }
 					self.updateDmWhereUsedList();
                     self.saveCustomElementsData().then(() => {
                         self.resultAcceptedWarnings = [];

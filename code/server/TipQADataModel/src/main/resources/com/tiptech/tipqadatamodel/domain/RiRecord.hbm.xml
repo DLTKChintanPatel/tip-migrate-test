@@ -10,6 +10,7 @@
           <param name="sequence">RI_RECORD_SEQ</param>
         </generator>
     </id>
+    <version name="version" type="java.lang.Long" column="VERSION" unsaved-value="null"/>
     <property name="risn" type="long">
       <column name="RISN" not-null="true" precision="10" scale="0">
         <comment>RI Sequence Number: The sequence number of the receipt which excludes the Alpha characters and left most zeros in a RI Receipt number; i.e., RI receipt

@@ -302,7 +302,9 @@ import com.tiptech.tipqaservices.dto.UpdateSiRecordTotalQtyRequestDTO;
 import com.tiptech.tipqaservices.dto.FindPartNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.error.OptimisticLockException;
 import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
+import com.tiptech.tipqaservices.util.OptimisticLockUtil;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
@@ -4461,6 +4463,14 @@ public class ReceivingInspectionService {
             }
         } else {
             RiRecord origRiRecord = receivingDAO.getRiRecord(session, dtoRec.getBusinessUnit(), dtoRec.getRisn(), null);
+            // Issue 2407204: Pre-check version before copy/update
+            OptimisticLockUtil.validateVersion(
+                dtoRec.getVersion(),
+                origRiRecord.getVersion(),
+                "RI",
+                dtoRec.getRisn(),
+                origRiRecord.getWhoModified()
+            );
             riRecord = new RiRecord();
             copyProperties(origRiRecord, riRecord);
             session.evict(origRiRecord);
@@ -4567,7 +4577,22 @@ public class ReceivingInspectionService {
                 riRecord.setEditReversalMtsn(mtsn);
             }
 
-            receivingDAO.saveRiRecord(session, riRecord);
+            // Issue 2407204: Catch version conflict from DAO
+            try {
+                receivingDAO.saveRiRecord(session, riRecord);
+            } catch (Exception saveEx) {
+                Throwable check = saveEx;
+                while (check != null) {
+                    if ("StaleObjectStateException".equals(check.getClass().getSimpleName())) {
+                        throw new OptimisticLockException(
+                            "Record was modified by another user. Please refresh and try again.",
+                            dtoRec.getVersion(), null, "RI", dtoRec.getRisn()
+                        );
+                    }
+                    check = check.getCause();
+                }
+                throw saveEx;
+            }
             if(isNew){
                 SrReceiver newSrRecRecord = new SrReceiver();
                 newSrRecRecord.setReceiverNum(riRecord.getReceiverNum());
@@ -6622,6 +6647,16 @@ public class ReceivingInspectionService {
         }
 
         RiRecord riRecord = req.getRiRecord();
+        // Issue 2407204: Pre-check version before save
+        if (existRecord.getVersion() != null) {
+            OptimisticLockUtil.validateVersion(
+                riRecord.getVersion(),
+                existRecord.getVersion(),
+                "RI",
+                req.getRisn(),
+                existRecord.getWhoModified()
+            );
+        }
 //        if(riRecord.getAttachmentGrp() == 0) {
 //            riRecord.setAttachmentGrp(existRecord.getAttachmentGrp());
 //        }
@@ -6701,7 +6736,22 @@ public class ReceivingInspectionService {
             riRecord.setHostInspId(riRecord.getHostInspId() == null ? 1L : riRecord.getHostInspId() + 1);
         }
         session.clear();
-        receivingDAO.saveRiRecord(session, riRecord);
+        // Issue 2407204: Catch version conflict from DAO
+        try {
+            receivingDAO.saveRiRecord(session, riRecord);
+        } catch (Exception saveEx) {
+            Throwable check = saveEx;
+            while (check != null) {
+                if ("StaleObjectStateException".equals(check.getClass().getSimpleName())) {
+                    throw new OptimisticLockException(
+                        "Record was modified by another user. Please refresh and try again.",
+                        riRecord.getVersion(), null, "RI", req.getRisn()
+                    );
+                }
+                check = check.getCause();
+            }
+            throw saveEx;
+        }
         response.setRiRecord(riRecord);
 
         // save riTransacts

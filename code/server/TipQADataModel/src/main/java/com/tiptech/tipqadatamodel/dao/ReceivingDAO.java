@@ -505,8 +505,15 @@ public class ReceivingDAO extends BaseDAO {
             }
         }
 
-        session.saveOrUpdate(riRecord);
-        session.flush();
+        // Issue 2407204: Catch version conflict at the point of flush
+        try {
+            session.saveOrUpdate(riRecord);
+            session.flush();
+        } catch (org.hibernate.StaleObjectStateException sose) {
+            // Issue 2407204: Re-throw as plain RuntimeException so message propagates cleanly
+            // to ALL callers (both covered service methods and auxiliary controller catch blocks)
+            throw new RuntimeException("Record was modified by another user. Please refresh and try again.", sose);
+        }
 
         RiRecordAudit riRecordAudit = new RiRecordAudit();
         BeanUtils.copyProperties(riRecordAudit, riRecord);

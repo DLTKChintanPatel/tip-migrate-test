@@ -99,6 +99,7 @@ public class RiRecord  extends DomainBase implements Cloneable {
      private Long releaseNum;
      private String autoReceiver;
      private long revision;
+     private Long version;
      private String isTextRevised;
      private String isAttachmentRevised;
      private String hasDateCodes;
@@ -1067,6 +1068,12 @@ public class RiRecord  extends DomainBase implements Cloneable {
 
     public void setRevision(long revision) {
         this.revision = revision;
+    }
+    public Long getVersion() {
+        return this.version;
+    }
+    public void setVersion(Long version) {
+        this.version = version;
     }
     public String getIsTextRevised() {
         return this.isTextRevised;

@@ -67,6 +67,7 @@ export interface RiRecord extends BaseInterface {
     releaseNum?: number;
     autoReceiver?: string;
     revision?: number;
+    version?: number;
     isTextRevised?: string;
     isAttachmentRevised?: string;
     hasDateCodes?: string;

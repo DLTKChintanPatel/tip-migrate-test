@@ -754,7 +754,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                                         return result.lockStatus;
                                     });
                                 } else {
-                                    this.updateLockStatus(0, true);
+                                    this.updateLockStatus(0, false);
                                 }
                                 return result.lockStatus;
                             });
@@ -763,7 +763,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                         }
                     } else {
                         this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.lockStatus);
-                        this.updateLockStatus(0, true);
+                        this.updateLockStatus(0, false);
                     }
                     return result.lockStatus;
                 }
@@ -787,7 +787,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             if (result && result) {
                 if ( result.isLocked && result.lockedBy != this.userData.loginId) {
                     this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result);
-                    this.updateLockStatus(0, true);
+                    this.updateLockStatus(0, false);
                 } else if ( result.isLocked && result.lockedBy == this.userData.loginId) {
                     this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result);
                     if (result.lockedInOtherSession === 'T') {
@@ -797,7 +797,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                                     return result;
                                 });
                             } else {
-                                this.updateLockStatus(0, true);
+                                this.updateLockStatus(0, false);
                             }
                             return result;
                         });
@@ -832,7 +832,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                 "messageDialogBoxService":         this.tipSharedService.messageDialogBoxService,
                 "handleLockInOtherSession": () => {
                     this.setScreenViewOnly(true);
-                    this.updateLockStatus(0, true);
+                    this.updateLockStatus(0, false);
                 },
                 "onClickOkInPrompt": () => this.clearRecordChanged()
             });
@@ -1288,6 +1288,11 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                 return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(result => false);
             } else {
                 this.domain.riIdentRec = lodash.cloneDeep(this.domain.modifiedRiIdentRec);
+                // Issue 2407204: Sync version from server response so next save uses updated version
+                if (data.riRecord && data.riRecord.version != null) {
+                    this.domain.modifiedRiIdentRec.riRecord.version = data.riRecord.version;
+                    this.domain.riIdentRec.riRecord.version = data.riRecord.version;
+                }
                 return true;
             }
         });
