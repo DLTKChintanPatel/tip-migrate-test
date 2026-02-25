@@ -93,12 +93,16 @@ export class TipDateFieldComponent {
 
   // Compute the effective date out of range message: custom override or default computed message
   readonly effectiveDateOutOfRangeMessage = computed<string>(() => {
+    const langValue = this.lang();
+    if (!langValue) {
+      return "";
+    }
     // Use custom message if provided via input, otherwise compute default
     return this.dateOutOfRangeMessage() ||
       TipDateFieldComponent.getDefaultDateOutOfRangeMessage(
         this.min(),
         this.max(),
-        this.lang(),
+        langValue,
         TipDateFieldComponent.getDefaultDateFormatForMessage(this.type(), this.showSeconds())
       );
   });
