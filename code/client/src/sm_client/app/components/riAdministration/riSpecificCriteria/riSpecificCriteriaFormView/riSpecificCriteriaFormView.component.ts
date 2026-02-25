@@ -1,6 +1,6 @@
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { Router } from '@angular/router';
-import { AfterViewInit, Component, OnDestroy, OnInit, output, viewChild, ChangeDetectionStrategy } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, output, viewChild, ChangeDetectionStrategy, effect } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { RiSpecificCriteriaFormViewService } from './riSpecificCriteriaFormView.service';
 import { RiSpecificCriteriaDomain } from '../riSpecificCriteria.domain';
@@ -216,6 +216,19 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
         this.domain.disableCopyHeader.set(false);
         this.toolNumberBtnDisable = {};
         this.selectedRequiredTool = {};
+
+        effect(() => {
+            const component = this.assetNumberFindFormViewChild();
+            if (component) this.assetNumberFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.assetFamilyFindFormViewChild();
+            if (component) this.assetFamilyFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.partNumberFindFormViewChild();
+            if (component) this.partNumberFindForm.componentSetter(component);
+        });
     }
 
     ngOnInit(): void {
@@ -239,14 +252,6 @@ export class RiSpecificCriteriaFormView extends RiSpecificCriteriaCommonControll
     }
 
     ngAfterViewInit(): void {
-        // Set up LazyLoadedChildHelper with viewChild signals
-        const assetNumberComp = this.assetNumberFindFormViewChild();
-        if (assetNumberComp) this.assetNumberFindForm.componentSetter(assetNumberComp);
-        const assetFamilyComp = this.assetFamilyFindFormViewChild();
-        if (assetFamilyComp) this.assetFamilyFindForm.componentSetter(assetFamilyComp);
-        const partNumberComp = this.partNumberFindFormViewChild();
-        if (partNumberComp) this.partNumberFindForm.componentSetter(partNumberComp);
-
         this.getAttachmentSettings();
         this.riSpecificCriteriaHistoryListGridHelper = new GridHelper(this.angularDataService, this.riSpecificCriteriaHistoryListGridContainer,
             this.riSpecificCriteriaHistoryListGenericName, this.auditDataGrid().getGridInstance());
