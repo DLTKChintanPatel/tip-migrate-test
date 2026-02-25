@@ -873,6 +873,31 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         }
     }
 
+    protected isSegmentLabelEditAllowed(): boolean {
+        return this.domain.isFromChUIConfig;
+    }
+
+    /**
+     * Resets segmentLabelEditEnabled on all elements in the given views.
+     * Called after processUILayoutString() because mergeUiLayout() may restore
+     * a stale segmentLabelEditEnabled:true from saved layout JSON.
+     */
+    protected resetSegmentLabelEditEnabled(views: TipQaUiElement[][]): void {
+        const allowed = this.isSegmentLabelEditAllowed();
+        views.forEach(view => {
+            if (view) {
+                view.forEach(element => {
+                    if (element.isCustomElement) {
+                        element.segmentLabelEditEnabled = allowed;
+                        if (!allowed) {
+                            element.onSegmentLabelEdit = undefined;
+                        }
+                    }
+                });
+            }
+        });
+    }
+
     // /**Call this function for each custom element */
     prepareElementToDisplay(element: CustomElementDTO, isFieldReadOnly: boolean = false): TipQaUiElement {
         let elementToView: TipQaUiElement = element as unknown as TipQaUiElement;
@@ -884,6 +909,14 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
+        elementToView.segmentLabelEditEnabled = this.isSegmentLabelEditAllowed();
+        if (this.isSegmentLabelEditAllowed()) {
+            elementToView.onSegmentLabelEdit = (newLabel: string) => {
+                elementToView.segmentLabel = newLabel;
+                this.isCustomElementUpdated = true;
+                this.domain.updateChType();
+            };
+        }
         elementToView.isRequiredIconVisible = true;
 
         if (this.name == "chIdentification") {
@@ -1202,6 +1235,7 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
                 spec.elementId = (value.elementId) as number;
                 spec.isRequired = value.isRequired ? "T" : "F";
                 spec.canFlowOver = value.canFlowOver ? "T" : "F";
+                spec.segmentLabel = value.segmentLabel;
                 elementSpecData.push(spec);
             }
         }

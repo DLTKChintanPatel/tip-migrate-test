@@ -1107,11 +1107,19 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                             item.GUiElementsId = element.elementId;
                         });
                     }
+                    elementSpecData.segmentLabel = element.segmentLabel;
                     elementList.push(elementSpecData);
                 });
             }
         }
         return elementList;
+    }
+
+    updateSegmentLabel(elementId: number, segmentLabel: string): void {
+        const element = this.customDataCaptureView.find(x => x.elementId == elementId);
+        if (element) {
+            element.segmentLabel = segmentLabel;
+        }
     }
 
     getElementIdFromID(id) {
