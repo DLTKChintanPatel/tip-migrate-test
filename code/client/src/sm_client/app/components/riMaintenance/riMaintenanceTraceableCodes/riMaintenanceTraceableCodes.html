@@ -132,7 +132,7 @@
                 <button id='riMaintenanceTraceableCodesButton6' class="btn" title="Delete" [disabled]="domain.isFieldsReadOnly || !canDeleteTraceableCode()" (click)="deleteTraceableCode()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button id='riMaintenanceTraceableCodesButton7' class="btn" title="Save" [disabled]="domain.isFieldsReadOnly || !canSaveTraceableCode()" (click)="saveTraceableCodeChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button id='riMaintenanceTraceableCodesButton8' class="btn" title="Cancel" [disabled]="domain.isFieldsReadOnly || !canCancelTraceableCode()" (mousedown)="cancelTraceableCodeChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button id='riMaintenanceTraceableCodesButton9' class="btn" title="{{lang().ADDREMOVE_SN}}"  [disabled]="domain.isFieldsReadOnly || domain.riIdentRec.riRecord.isSerialized === 'F'" (click)="openRiMaintenanceSerialNumberModal()">{{lang().ADDREMOVE_SN}}</button>
+                <button id='riMaintenanceTraceableCodesButton9' class="btn" title="{{lang().ADDREMOVE_SN}}"  [disabled]="domain.isFieldsReadOnly || domain.riIdentRec.riRecord.isSerialized !== 'T'" (click)="openRiMaintenanceSerialNumberModal()">{{lang().ADDREMOVE_SN}}</button>
             </div>
             
         </div>
