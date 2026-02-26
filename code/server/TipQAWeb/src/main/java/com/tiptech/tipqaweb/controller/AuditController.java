@@ -113,6 +113,7 @@ import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.UpdateBlankResultRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
+import com.tiptech.tipqaservices.error.OptimisticLockException;
 import com.tiptech.tipqaservices.service.AuditProcessReportService;
 import com.tiptech.tipqaservices.service.AuditReportService;
 import com.tiptech.tipqaservices.service.AuditService;
@@ -363,6 +364,11 @@ public class AuditController {
             }else{
                 throw new IllegalStateException("Unauthorized Access");
             }
+        } catch (OptimisticLockException oe) {
+            // Issue 2407204: Optimistic lock conflict - concurrent modification
+            response = new AuditSaveResponseDTO();
+            logger.warn("Optimistic lock conflict in updateCriteria for AM: {}", oe.getMessage());
+            response.setMessage(oe.getMessage());
         } catch (Exception e) {
             response = new AuditSaveResponseDTO();
             System.out.println(req.toString());
@@ -371,7 +377,7 @@ public class AuditController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/audit/save", method = RequestMethod.PUT)
     public @ResponseBody AuditSaveResponseDTO saveAuditRecord(@RequestBody SaveAuditRequestDTO req, HttpServletRequest request){
         AuditSaveResponseDTO response = null;
@@ -385,6 +391,11 @@ public class AuditController {
             }else{
                 throw new IllegalStateException("Unauthorized Access");
             }
+        } catch (OptimisticLockException oe) {
+            // Issue 2407204: Optimistic lock conflict - concurrent modification
+            response = new AuditSaveResponseDTO();
+            logger.warn("Optimistic lock conflict in saveAuditRecord for AM: {}", oe.getMessage());
+            response.setMessage(oe.getMessage());
         } catch (Exception e) {
             response = new AuditSaveResponseDTO();
             System.out.println(req.toString());
@@ -393,7 +404,7 @@ public class AuditController {
         }
         return response;
     }
-    
+
     @RequestMapping(value = "/audit/memotext", method = RequestMethod.PUT)
     public @ResponseBody MemoResponseDTO getAuditMemoText(@RequestBody MemoRequestDTO req){
         MemoResponseDTO response = null;
@@ -429,6 +440,11 @@ public class AuditController {
             }else{
                 throw new IllegalStateException("Unauthorized Access");
             }
+        } catch (OptimisticLockException oe) {
+            // Issue 2407204: Optimistic lock conflict - concurrent modification
+            response = new ReassignAuditResponseDTO();
+            logger.warn("Optimistic lock conflict in reassignAudit for AM: {}", oe.getMessage());
+            response.setMessage(oe.getMessage());
         } catch (Exception e) {
             response = new ReassignAuditResponseDTO();
             System.out.println(req.toString());
@@ -1435,13 +1451,20 @@ public class AuditController {
             }else{
                 throw new IllegalStateException("Unauthorized Access");
             }
+        } catch (OptimisticLockException oe) {
+            // Issue 2407204: Optimistic lock conflict - concurrent modification
+            logger.warn("Optimistic lock conflict in createOrUpdateAudit for AM: {}", oe.getMessage());
+            response = new CreateOrUpdateAuditRequestDTO();
+            response.setMessage(oe.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new CreateOrUpdateAuditRequestDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
-        }   
+        }
         return response;
     }
 
@@ -1559,16 +1582,23 @@ public class AuditController {
             }else{
                 throw new IllegalStateException("Unauthorized Access");
             }
+        } catch (OptimisticLockException oe) {
+            // Issue 2407204: Optimistic lock conflict - concurrent modification
+            logger.warn("Optimistic lock conflict in reverseAudit for AM: {}", oe.getMessage());
+            response = new AmReverseAuditResponseDTO();
+            response.setMessage(oe.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AmReverseAuditResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
-        }   
+        }
         return response;
     }
-    
+
     @RequestMapping(value = "/am/getReport", consumes=APPLICATION_FORM_URLENCODED_VALUE, method=RequestMethod.POST)
     public ResponseEntity<byte[]> downloadReport(@ModelAttribute AmReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
@@ -1933,16 +1963,23 @@ public class AuditController {
             }else{
                 throw new IllegalStateException("Unauthorized Access");
             }
+        } catch (OptimisticLockException oe) {
+            // Issue 2407204: Optimistic lock conflict - concurrent modification
+            logger.warn("Optimistic lock conflict in updateEscalation for AM: {}", oe.getMessage());
+            response = new SuccessDTO();
+            response.setMessage(oe.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new SuccessDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
-        }   
+        }
         return response;
     }
-    
+
     @RequestMapping(value = "audit/setApproval", method = RequestMethod.PUT)
     public @ResponseBody AmApprovalResponseDTO setAuditApproval(@RequestBody AmApprovalRequestDTO request) {
         AmApprovalResponseDTO response = null;
@@ -1956,13 +1993,20 @@ public class AuditController {
             }else{
                 throw new IllegalStateException("Unauthorized Access");
             }
+        } catch (OptimisticLockException oe) {
+            // Issue 2407204: Optimistic lock conflict - concurrent modification
+            logger.warn("Optimistic lock conflict in setAuditApproval for AM: {}", oe.getMessage());
+            response = new AmApprovalResponseDTO();
+            response.setMessage(oe.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new AmApprovalResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return response;
-        }   
+        }
         return response;
     }
 

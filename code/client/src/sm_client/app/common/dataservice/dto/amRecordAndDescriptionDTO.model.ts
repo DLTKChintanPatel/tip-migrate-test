@@ -72,4 +72,6 @@ export interface AmRecordAndDescriptionDTO {
     customerName?: string;
     isAuditViewOnly?: boolean;
     projectDesc?: string;
+    // Issue 2407204: Optimistic Locking Version Control
+    version?: number;
 }

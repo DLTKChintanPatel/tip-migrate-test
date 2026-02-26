@@ -9,4 +9,6 @@ export interface SaveAuditRequestDTO {
     memoChanged?: boolean;
     passFailCode?: string;
     auditPerformedBy?: string;
+    // Issue 2407204: Optimistic Locking Version Control
+    version?: number;
 }

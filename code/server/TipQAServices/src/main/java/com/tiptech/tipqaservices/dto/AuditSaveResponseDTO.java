@@ -13,6 +13,8 @@ public class AuditSaveResponseDTO extends BaseDTO{
     
     private Boolean isSuccess;
     private AmResult amResult;
+    // Issue 2407204: Return updated version after successful save
+    private Long version;
 
     public Boolean getIsSuccess() {
         return isSuccess;
@@ -28,6 +30,14 @@ public class AuditSaveResponseDTO extends BaseDTO{
 
     public void setAmResult(AmResult amResult) {
         this.amResult = amResult;
+    }
+
+    public Long getVersion() {
+        return version;
+    }
+
+    public void setVersion(Long version) {
+        this.version = version;
     }
 
     @Override

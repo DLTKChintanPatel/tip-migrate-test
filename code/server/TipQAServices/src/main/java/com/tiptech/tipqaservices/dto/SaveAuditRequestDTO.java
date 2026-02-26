@@ -23,6 +23,8 @@ public class SaveAuditRequestDTO {
     private boolean memoChanged;
     private String passFailCode;
     private String auditPerformedBy;
+    // Issue 2407204: Optimistic Locking Version Control
+    private Long version;
 
     public String getLoginId() {
         return loginId;
@@ -108,8 +110,16 @@ public class SaveAuditRequestDTO {
     public void setAuditPerformedBy(String auditPerformedBy) {
         this.auditPerformedBy = auditPerformedBy;
     }
-    
-    
+
+    public Long getVersion() {
+        return version;
+    }
+
+    public void setVersion(Long version) {
+        this.version = version;
+    }
+
+
 
     @Override
     public String toString() {

@@ -101,6 +101,8 @@ public class AmRecordAndDescriptionDTO {
     private String LocateCodeDesc;
     private String FactoryDesc;
     private String Add1;
+    // Issue 2407204: Optimistic Locking Version Control
+    private Long version;
     // Non Db fields
     private String standardObjectiveText;
     private String customerName;
@@ -682,6 +684,14 @@ public class AmRecordAndDescriptionDTO {
 
     public void setProjectDesc(String projectDesc) {
         this.projectDesc = projectDesc;
+    }
+
+    public Long getVersion() {
+        return version;
+    }
+
+    public void setVersion(Long version) {
+        this.version = version;
     }
 
     @Override

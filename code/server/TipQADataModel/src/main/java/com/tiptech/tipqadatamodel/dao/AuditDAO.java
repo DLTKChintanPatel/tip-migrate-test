@@ -282,7 +282,8 @@ public class AuditDAO extends BaseDAO{
         sql.append(" ' ' ");
         sql.append(addOp);
         sql.append(" LASTNAME FROM AC_IDS WHERE LOGINID = AM_RECORD.AUDIT_PERFORMED_BY) AS AUDIT_PERFORMED_BY_NAME, \n");
-        sql.append(" G_PROJECT.PROJECT_DESC \n");
+        sql.append(" G_PROJECT.PROJECT_DESC, \n");
+        sql.append(" AM_RECORD.VERSION \n"); // Issue 2407204: Include version for optimistic locking
         sql.append(" FROM AM_RECORD\n");
         sql.append(" LEFT JOIN G_VENDOR ON\n");
         sql.append("  (AM_RECORD.SUPPLIER = G_VENDOR.V_NUMBER)\n");

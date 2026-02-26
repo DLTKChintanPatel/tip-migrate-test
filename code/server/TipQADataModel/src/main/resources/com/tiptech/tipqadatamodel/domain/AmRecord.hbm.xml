@@ -10,6 +10,7 @@
           <param name="sequence">AM_RECORD_SEQ</param>
       </generator>
     </id>
+    <version name="version" type="java.lang.Long" column="VERSION" unsaved-value="null"/>
     <property name="amsn" type="long">
       <column name="AMSN" not-null="true" precision="10" scale="0">
         <comment>Sequence Number: The system generated sequence number for each Audit started within TIPQA(TM).</comment>

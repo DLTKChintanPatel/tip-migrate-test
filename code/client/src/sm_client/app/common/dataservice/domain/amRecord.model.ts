@@ -38,6 +38,7 @@ export interface AmRecord extends DomainBase {
     dateModified?: string | Date;
     attachmentGrp2?: number;
     revision?: number;
+    version?: number;
     isTextRevised?: string;
     auditPerformedBy?: string;
     programCode?: string;

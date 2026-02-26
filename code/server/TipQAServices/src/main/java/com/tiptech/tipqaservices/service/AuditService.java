@@ -208,9 +208,11 @@ import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.UpdateBlankResultRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidationResponse;
+import com.tiptech.tipqaservices.error.OptimisticLockException;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
+import com.tiptech.tipqaservices.util.OptimisticLockUtil;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import com.tiptech.tipqaservices.util.TipPopupMapUtilService;
@@ -219,6 +221,7 @@ import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.StaleObjectStateException;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -618,7 +621,7 @@ public class AuditService {
                         } else if (shouldUpdateEscalationFields(amRecord, null, amType)) {
                             setAmRecordEscalationFields(amRecord, amType);
                         }
-                        auditDAO.updateAmRecord(amRecord, true);
+                        updateAmRecordWithOptimisticLock(amRecord, true);
                         if(!isNull(amRecord.getAmsn()) && (amRecord.getAmsn() != 0)){
                             saveAttachedCodesList(req, amRecord);
                         }
@@ -629,7 +632,7 @@ public class AuditService {
                         } else if (shouldUpdateEscalationFields(amRecord, oldAmRecord, amType)) {
                             setAmRecordEscalationFields(amRecord, amType);
                         }
-                        auditDAO.updateAmRecord(amRecord, false);
+                        updateAmRecordWithOptimisticLock(amRecord, false);
                     }
 
                     if(isCompleting){
@@ -1232,6 +1235,11 @@ public class AuditService {
             amRecordAndDesc.setCompletedByName((String) temp[66]);
             amRecordAndDesc.setAuditPerformedByName((String) temp[67]);
             amRecordAndDesc.setProjectDesc((String) temp[68]);
+            // Issue 2407204: Set version for optimistic locking (added at index 69)
+            // Use Number superclass to handle both Oracle (BigDecimal) and SQL Server (Long)
+            if (temp.length > 69 && temp[69] != null) {
+                amRecordAndDesc.setVersion(((Number) temp[69]).longValue());
+            }
         } else {
             logger.debug("Audit identification information fetched from database is null or empty.");
         }
@@ -1522,6 +1530,8 @@ public class AuditService {
 
     public AuditSaveResponseDTO saveAudit(SaveAuditRequestDTO request, String remoteHost) throws Exception{
         AmRecord amRecord = auditDAO.getAmRecord(request.getAmSn(), request.getBusinessUnit());
+        // Issue 2407204: Optimistic Locking - validate version before saving to detect concurrent modifications
+        OptimisticLockUtil.validateVersion(request.getVersion(), amRecord.getVersion(), "AM", request.getAmSn(), amRecord.getWhoModified());
         //Todo : Check for updateRelation in memotext? and other fields.
         long inspMtsn = 0;
         boolean isSuccess = false;
@@ -1541,11 +1551,13 @@ public class AuditService {
         amRecord.setDateModified(currentDBDate);
 
         AuditSaveResponseDTO response = new AuditSaveResponseDTO();
-        isSuccess = auditDAO.updateAmRecord(amRecord, false);
+        isSuccess = updateAmRecordWithOptimisticLock(amRecord, false);
 
         if(isSuccess){
             transactionManagementService = transactionManagementService.getInstance();
             transactionManagementService.recordTransaction(EnumTypes.APPLICATION_ID.SQM.toString(), EnumTypes.AM_TRANSACTION_TYPE.auditSave.toString(), remoteHost, 1);
+            // Issue 2407204: Return updated version so frontend can track for next save
+            response.setVersion(amRecord.getVersion());
         }
         response.setIsSuccess(isSuccess);
         return response;
@@ -1617,7 +1629,7 @@ public class AuditService {
 //                amRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotify, amRecord.getBusinessUnit())); // should not calculate with current date
 //            }
 
-            isSuccess = auditDAO.updateAmRecord(amRecord, false);
+            isSuccess = updateAmRecordWithOptimisticLock(amRecord, false);
         }
 
         if(isSuccess){
@@ -3093,7 +3105,7 @@ public class AuditService {
                     amRecord.setWhoApproved(null);
                 }
 
-                auditDAO.updateAmRecord(session, amRecord, false);
+                updateAmRecordWithOptimisticLock(session, amRecord, false);
 
                 break;
             case "S":
@@ -3122,7 +3134,7 @@ public class AuditService {
                 auditDAO.deleteAmResult(session, request.getAmsn(), request.getBusinessUnit());
                 auditDAO.deleteAmResultHistory(session, request.getAmsn(), request.getBusinessUnit());
 
-                auditDAO.updateAmRecord(session, amRecord, false);
+                updateAmRecordWithOptimisticLock(session, amRecord, false);
 
                 break;
             default:
@@ -3201,7 +3213,7 @@ public class AuditService {
         if (!isNullorEmpty(request.getSiteCode())) {
             amRecord.setSiteCode(request.getSiteCode());
         }
-        auditDAO.updateAmRecord(amRecord, false);
+        updateAmRecordWithOptimisticLock(amRecord, false);
         response.setAmRecord(amRecord);
 
         return response;
@@ -3913,7 +3925,7 @@ public class AuditService {
         rec.setWhoModified(userInfo.getLoginId());
         rec.setDateModified(utilDAO.getCurrentUTCDate());
 
-        boolean res = auditDAO.updateAmRecord(session, rec, false);
+        boolean res = updateAmRecordWithOptimisticLock(session, rec, false);
 
         response.setSuccess(res);
 
@@ -3953,7 +3965,7 @@ public class AuditService {
             rec.setDateApproved(null);
         }
 
-        auditDAO.updateAmRecord(session, rec, false);
+        updateAmRecordWithOptimisticLock(session, rec, false);
 
         response.setAmsn(rec.getAmsn());
         response.setBusinessUnit(rec.getBusinessUnit());
@@ -4133,6 +4145,115 @@ public class AuditService {
         }
         codeMaintenanceUtilDAO.saveOrUpdateObjects(request.getAmMarineLocationPopupList());
         return new BaseDTO();
+    }
+
+    /**
+     * Issue 2407204: Optimistic Locking Helper Method (no-session variant)
+     * Wraps AM record update with optimistic lock exception handling.
+     * Catches Hibernate StaleObjectStateException and converts to OptimisticLockException.
+     *
+     * @param record The AM domain record to update
+     * @param isRecordNew true for INSERT, false for UPDATE
+     * @return true if update succeeded
+     * @throws OptimisticLockException if concurrent modification detected
+     * @throws Exception for other errors
+     */
+    private Boolean updateAmRecordWithOptimisticLock(AmRecord record, boolean isRecordNew) throws Exception {
+        try {
+            return auditDAO.updateAmRecord(record, isRecordNew);
+        } catch (StaleObjectStateException e) {
+            logger.warn("Hibernate StaleObjectStateException for AM {}: {}", record.getAmsn(), e.getMessage());
+            AmRecord currentRecord = auditDAO.getAmRecord(record.getAmsn(), record.getBusinessUnit());
+            throw new OptimisticLockException(
+                "Record was modified by another user. Please refresh and try again.",
+                record.getVersion(),
+                currentRecord != null ? currentRecord.getVersion() : null,
+                "AM",
+                record.getAmsn(),
+                currentRecord != null ? currentRecord.getWhoModified() : null
+            );
+        } catch (jakarta.persistence.OptimisticLockException e) {
+            logger.warn("JPA OptimisticLockException for AM {}: {}", record.getAmsn(), e.getMessage());
+            AmRecord currentRecord = auditDAO.getAmRecord(record.getAmsn(), record.getBusinessUnit());
+            throw new OptimisticLockException(
+                "Record was modified by another user. Please refresh and try again.",
+                record.getVersion(),
+                currentRecord != null ? currentRecord.getVersion() : null,
+                "AM",
+                record.getAmsn(),
+                currentRecord != null ? currentRecord.getWhoModified() : null
+            );
+        } catch (Exception e) {
+            if (e.getMessage() != null && e.getMessage().contains("Row was updated or deleted")) {
+                logger.warn("Optimistic lock exception detected by message for AM {}: {} ({})",
+                    record.getAmsn(), e.getMessage(), e.getClass().getName());
+                AmRecord currentRecord = auditDAO.getAmRecord(record.getAmsn(), record.getBusinessUnit());
+                throw new OptimisticLockException(
+                    "Record was modified by another user. Please refresh and try again.",
+                    record.getVersion(),
+                    currentRecord != null ? currentRecord.getVersion() : null,
+                    "AM",
+                    record.getAmsn(),
+                    currentRecord != null ? currentRecord.getWhoModified() : null
+                );
+            }
+            throw e;
+        }
+    }
+
+    /**
+     * Issue 2407204: Optimistic Locking Helper Method (session variant)
+     * Wraps AM record update with optimistic lock exception handling.
+     * Catches Hibernate StaleObjectStateException and converts to OptimisticLockException.
+     *
+     * @param session The Hibernate session
+     * @param record The AM domain record to update
+     * @param isRecordNew true for INSERT, false for UPDATE
+     * @return true if update succeeded
+     * @throws OptimisticLockException if concurrent modification detected
+     * @throws Exception for other errors
+     */
+    private boolean updateAmRecordWithOptimisticLock(Session session, AmRecord record, boolean isRecordNew) throws Exception {
+        try {
+            return auditDAO.updateAmRecord(session, record, isRecordNew);
+        } catch (StaleObjectStateException e) {
+            logger.warn("Hibernate StaleObjectStateException for AM {}: {}", record.getAmsn(), e.getMessage());
+            AmRecord currentRecord = auditDAO.getAmRecord(session, record.getAmsn(), record.getBusinessUnit());
+            throw new OptimisticLockException(
+                "Record was modified by another user. Please refresh and try again.",
+                record.getVersion(),
+                currentRecord != null ? currentRecord.getVersion() : null,
+                "AM",
+                record.getAmsn(),
+                currentRecord != null ? currentRecord.getWhoModified() : null
+            );
+        } catch (jakarta.persistence.OptimisticLockException e) {
+            logger.warn("JPA OptimisticLockException for AM {}: {}", record.getAmsn(), e.getMessage());
+            AmRecord currentRecord = auditDAO.getAmRecord(session, record.getAmsn(), record.getBusinessUnit());
+            throw new OptimisticLockException(
+                "Record was modified by another user. Please refresh and try again.",
+                record.getVersion(),
+                currentRecord != null ? currentRecord.getVersion() : null,
+                "AM",
+                record.getAmsn(),
+                currentRecord != null ? currentRecord.getWhoModified() : null
+            );
+        } catch (Exception e) {
+            if (e.getMessage() != null && e.getMessage().contains("Row was updated or deleted")) {
+                logger.warn("Optimistic lock exception detected by message for AM {}: {} ({})",
+                    record.getAmsn(), e.getMessage(), e.getClass().getName());
+                AmRecord currentRecord = auditDAO.getAmRecord(session, record.getAmsn(), record.getBusinessUnit());
+                throw new OptimisticLockException(
+                    "Record was modified by another user. Please refresh and try again.",
+                    record.getVersion(),
+                    currentRecord != null ? currentRecord.getVersion() : null,
+                    "AM",
+                    record.getAmsn(),
+                    currentRecord != null ? currentRecord.getWhoModified() : null
+                );
+            }
+            throw e;
+        }
     }
 }
 

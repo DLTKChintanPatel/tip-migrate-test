@@ -146,7 +146,8 @@ export class AuditProcessCommonController extends BaseComponentController {
                             this.updateLockStatus(lockSn, false);
                         }
                     } else {
-                        this.updateLockStatus(0, true);
+                        // Issue 2407204: Don't disable fields - optimistic locking handles conflicts on save
+                        this.updateLockStatus(0, false);
                     }
 
                     return result.lockStatus;
@@ -190,11 +191,9 @@ export class AuditProcessCommonController extends BaseComponentController {
 
     onNotificationArrived(data) {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-            this.setScreenViewOnly(true);
+            // Issue 2407204: Optimistic locking - don't show popup or disable fields when another user views the record
             let message = this.generateRecordLockInfoMessage(data);
             this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
-            this.domain.lockedByOther = true;
-            this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
             this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
             this.handleRecordLockForSameUserOnNotificationArrived(data, "AM", {
@@ -202,7 +201,8 @@ export class AuditProcessCommonController extends BaseComponentController {
                 "messageDialogBoxService":          this.tipSharedService.messageDialogBoxService,
                 "handleLockInOtherSession": () => {
                     this.setScreenViewOnly(true);
-                    this.updateLockStatus(0, true);
+                    // Issue 2407204: Don't disable fields - optimistic locking handles conflicts on save
+                    this.updateLockStatus(0, false);
                 },
                 "onClickOkInPrompt": () => this.clearRecordChanged()
             });
@@ -592,7 +592,8 @@ export class AuditProcessCommonController extends BaseComponentController {
             if (data) {
                 if (data.isLocked && data.lockedBy != this.userData.loginId) {
                     this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
-                    this.updateLockStatus(0, true);
+                    // Issue 2407204: Don't disable fields - optimistic locking handles conflicts on save
+                    this.updateLockStatus(0, false);
                 } else if ( data.isLocked && data.lockedBy == this.userData.loginId) {
                     this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
                     if (data.lockedInOtherSession === 'T') {

@@ -67,6 +67,7 @@ public class AmRecord  extends DomainBase {
      private Date dateModified;
      private long attachmentGrp2;
      private long revision;
+     private Long version;
      private String isTextRevised;
      private String auditPerformedBy;
      private String programCode;
@@ -431,6 +432,12 @@ public class AmRecord  extends DomainBase {
     
     public void setRevision(long revision) {
         this.revision = revision;
+    }
+    public Long getVersion() {
+        return this.version;
+    }
+    public void setVersion(Long version) {
+        this.version = version;
     }
     public String getIsTextRevised() {
         return this.isTextRevised;

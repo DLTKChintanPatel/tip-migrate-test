@@ -1137,7 +1137,9 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                     "attachmentGrp":    self2.auditorsRemarksAttachSettings.attachmentGrp,
                     "passFailCode":     self2.uiDataSource.passFail,
                     "auditPerformedBy": self2.uiDataSource.auditPerformedBy,
-                    "memoChanged": false
+                    "memoChanged":      false,
+                    // Issue 2407204: Optimistic Locking - send version for concurrent modification detection
+                    "version":          self2.domain.amRecord?.version
                 };
                 if (cleanup) {
                     self2.auditResultService.saveAuditRecordAndCleanup(params, cleanup).subscribe(() => {
@@ -1150,6 +1152,10 @@ export class AuditResultComponent extends AuditProcessCommonController implement
                         params.memoChanged = true;
                     }
                     self2.auditResultService.saveAuditRecord(params).subscribe(data => {
+                        // Issue 2407204: Update version from response so next save uses latest version
+                        if (data.version && self2.domain.amRecord) {
+                            self2.domain.amRecord.version = data.version;
+                        }
                         if (data.message) {
                             resolveFunc2(data.message);
                         } else {
