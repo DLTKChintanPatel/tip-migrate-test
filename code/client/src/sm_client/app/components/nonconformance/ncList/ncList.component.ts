@@ -415,6 +415,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     listGetGridConfig() {
         let gridConfig = this.ncListGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
+        gridConfig.groupPanel = { visible: false };
         gridConfig.columns = this.ncListService.getListGridColumns(this.vari[0]);
 
         gridConfig.export = {
@@ -777,10 +778,11 @@ export class NcListComponent extends NonconformanceCommonController implements O
         let dataGrid = this.ncListGrid.getGridInstance();
         if (dataGrid && shouldUpdateDatagrid) {
             let allSelectedListRows: NcSQMListDTO[] = this.domain.getAllSelectedListRows();
+            const keyName = this.domain.getKeyName();
             if (allSelectedListRows && allSelectedListRows.length > 1) {
-                dataGrid.selectRows(allSelectedListRows, false);
+                dataGrid.selectRows(allSelectedListRows.map(row => row[keyName]), false);
             } else {
-                dataGrid.selectRows([this.domain.getSelectedListRow()], false);
+                dataGrid.selectRows([this.domain.getSelectedListRow()?.[keyName]], false);
             }
             this.scrollToSelectedListRow(dataGrid, this.domain.gridStateInfo.currentPageIndex);
         }
@@ -1066,6 +1068,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
     formatConditionsUpdated(e: ConditionFormatEvent) {
         if(this.needRefreshForFormatting) {
+            this.needRefreshForFormatting = false;
             this.ncListGrid.getGridInstance().refresh();
         }
     }
