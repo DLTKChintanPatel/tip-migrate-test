@@ -92,6 +92,8 @@ public class ChIdentification  extends DomainBase {
      private String customerCountry;
      private String customerEmail;
      private long revision;
+     // Issue 2407204: Optimistic Locking Version Control
+     private Long version;
      private String customerContact;
      private String fracasIdentifier;
      private String isIdentPopupRevised;
@@ -585,6 +587,13 @@ public class ChIdentification  extends DomainBase {
     
     public void setRevision(long revision) {
         this.revision = revision;
+    }
+    // Issue 2407204: Optimistic Locking Version Control
+    public Long getVersion() {
+        return this.version;
+    }
+    public void setVersion(Long version) {
+        this.version = version;
     }
     public String getCustomerContact() {
         return this.customerContact;

@@ -854,9 +854,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     handleRecordLockStatusResponse(data, lockSn, showInfoMessageIfLockedByOther, previouslock?) {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
             this.setRecordLockedByOther(data);
-            if (showInfoMessageIfLockedByOther) {
-                this.showWarningMessage(this.getRecordLockStatusMessage());
-            }
+            // Issue 2407204: Optimistic locking - don't show popup when another user is viewing the record
         } else if ( data.isLocked && data.lockedBy == this.userData.loginId) {
             return this.handleRecordLockedByLoggedInUser(lockSn, data.lockedInOtherSession, data);
         } else {
@@ -885,14 +883,13 @@ export class ChangemanagementCommonController extends BaseComponentController {
 
     onNotificationArrived(data): void {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-            this.setRecordLockedByOther(data);
-            this.showWarningMessage(this.getRecordLockStatusMessage());
+            // Issue 2407204: Optimistic locking - don't show popup or disable fields when another user views the record
         } else {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "CM", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.messageDialogBoxService,
                 "handleLockInOtherSession": () => {
-                    this.setRecordLockedByOther(data);
+                    // Issue 2407204: Optimistic locking - don't disable fields for same user in other session
                 },
                 "onClickOkInPrompt": () => this.resetEditFlags()
             });
@@ -994,7 +991,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         if (!objectIsEmpty(recordLockStatus)) {
             this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, recordLockStatus);
         }
-        this.makeScreenViewOnly();
+        // Issue 2407204: Optimistic locking - don't disable screen when another user is viewing the record
     }
 
     resetRecordLockInformation(): void {

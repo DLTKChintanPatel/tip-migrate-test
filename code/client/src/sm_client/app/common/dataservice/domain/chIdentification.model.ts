@@ -69,4 +69,6 @@ export interface ChIdentification extends BaseInterface {
       product?: string;
       systemic?: string;
       approvalText?: string;
+      // Issue 2407204: Optimistic Locking Version Control
+      version?: number;
 }

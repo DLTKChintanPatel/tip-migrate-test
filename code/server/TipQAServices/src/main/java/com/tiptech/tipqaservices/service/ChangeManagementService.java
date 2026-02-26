@@ -128,6 +128,7 @@ import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
+import com.tiptech.tipqaservices.util.OptimisticLockUtil;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -656,6 +657,8 @@ public class ChangeManagementService {
                 //Eviction is necessary because going forward the application tries to save the same cmRecord with same session
                 // and the session throws an exception as the object has already been in the session
                 session.evict(originalCmRecordInDB);
+                // Issue 2407204: Optimistic Locking - validate version before saving
+                OptimisticLockUtil.validateVersion(requestCmRecord.getVersion(), originalCmRecordInDB.getVersion(), "CM", requestCmRecord.getCmsn(), originalCmRecordInDB.getWhoModified());
             } else {
                 invalidCmRecord = true;
             }

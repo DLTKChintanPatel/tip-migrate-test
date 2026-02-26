@@ -234,6 +234,7 @@ import com.tiptech.tipqaservices.enums.ComplaintHandlingStatus;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.NextDateInRange;
+import com.tiptech.tipqaservices.util.OptimisticLockUtil;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.ArrayUtils;
@@ -442,6 +443,8 @@ public class ComplaintHandlingService {
                     chPkTemp = chRecord.getChIdentificationPk();
 //                    previousChQtyCh = chRecord.getChQtyCh();
                     request.setRevision(chRecord.getRevision()+1);
+                    // Issue 2407204: Optimistic Locking - validate version before saving
+                    OptimisticLockUtil.validateVersion(request.getVersion(), chRecord.getVersion(), "CH", chRecord.getChsn(), chRecord.getWhoModified());
                 }
             }
             if(chRecord != null){

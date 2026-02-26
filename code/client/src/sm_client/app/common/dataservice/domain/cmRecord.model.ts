@@ -89,6 +89,9 @@ export interface CmRecord extends DomainBase {
     revision?: number;
     cmRecordPk?: number;
 
+    // Issue 2407204: Optimistic Locking Version Control
+    version?: number;
+
     //Non-Db fields
     customerName?: string;
 }

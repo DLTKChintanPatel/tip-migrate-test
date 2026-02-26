@@ -10,6 +10,8 @@
           <param name="sequence">CH_IDENTIFICATION_SEQ</param>
       </generator>
     </id>
+    <!-- Issue 2407204: Optimistic Locking Version Control -->
+    <version name="version" type="java.lang.Long" column="VERSION" unsaved-value="null"/>
     <property name="chsn" type="long">
       <column name="CHSN" not-null="true" precision="10" scale="0">
         <comment>The Complaint Handling system generated sequence number within the CH module.</comment>

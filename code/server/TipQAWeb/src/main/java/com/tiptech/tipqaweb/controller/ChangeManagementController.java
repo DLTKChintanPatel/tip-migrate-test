@@ -53,9 +53,11 @@ import com.tiptech.tipqaservices.dto.CmTaskPlanSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCmRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
+import com.tiptech.tipqaservices.error.OptimisticLockException;
 import com.tiptech.tipqaservices.service.ChangeManagementReportService;
 import com.tiptech.tipqaservices.service.ChangeManagementService;
 import com.tiptech.tipqaservices.service.CmProductQualityReportService;
+import org.hibernate.StaleObjectStateException;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -153,6 +155,11 @@ public class ChangeManagementController {
             }else{
                 throw new IllegalStateException("Unauthorized Access");
             }
+        } catch (OptimisticLockException | StaleObjectStateException oe) {
+            // Issue 2407204: Optimistic lock conflict - concurrent modification detected
+            response = new CmCreateOrUpdateResponseDTO();
+            logger.warn("Optimistic lock conflict in createOrUpdate for CM: {}", oe.getMessage());
+            response.setMessage(oe.getMessage());
         } catch (Exception e) {
             response = new CmCreateOrUpdateResponseDTO();
             logger.error(e.getMessage(), e);

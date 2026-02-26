@@ -617,18 +617,14 @@ export class ComplaintHandlingCommonController extends BaseComponentController {
 
     onNotificationArrived(data: RecordLockStatusDTO): void {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-            this.setScreenViewOnly(true);
-            let message: string = generateRecordLockInfoMessage(this.vari, data);
-            this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
-            this.domain.lockedByOther = true;
-            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            // Issue 2407204: Optimistic locking - don't show popup or disable fields when another user views the record
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
             this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, data);
             this.handleRecordLockForSameUserOnNotificationArrived(data, "CH", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.messageDialogBoxService,
                 "handleLockInOtherSession": () => {
-                    this.setScreenViewOnly(true);
+                    // Issue 2407204: Optimistic locking - don't disable fields for same user in other session
                     this.updateLockStatus(0, true);
                 },
                 "onClickOkInPrompt": () => this.resetEditFlags()

@@ -1356,11 +1356,7 @@ constructor(
                             if (data.message) {
                                 this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                             } else if ( data.isLocked && this.domain.lockedByOther) {
-                                this.setScreenViewOnly();
-                                if (data.lockedBy != this.userData.loginId) {
-                                    this.warningMessage = generateRecordLockInfoMessage(this.vari, data);
-                                    this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
-                                }
+                                // Issue 2407204: Optimistic locking - don't disable screen or show popup when another user is viewing the record
                             } else {
                                 this.subscribeRecordLockUpdate(this.chRecord);
                             }

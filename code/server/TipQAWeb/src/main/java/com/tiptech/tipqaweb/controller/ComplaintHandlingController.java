@@ -129,9 +129,11 @@ import com.tiptech.tipqaservices.dto.ValidateCustomerPartRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.VoidChIdentificationStatusRequestDTO;
 import com.tiptech.tipqaservices.service.ComplaintHandlingReportService;
 import com.tiptech.tipqaservices.service.ComplaintHandlingService;
+import com.tiptech.tipqaservices.error.OptimisticLockException;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.ValidationService;
+import org.hibernate.StaleObjectStateException;
 import com.tiptech.tipqaweb.service.PushNotificationService;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -200,6 +202,11 @@ public class ComplaintHandlingController {
             }else{
                 throw new IllegalStateException("Unauthorized Access");
             }
+        } catch (OptimisticLockException | StaleObjectStateException oe) {
+            // Issue 2407204: Optimistic lock conflict - concurrent modification detected
+            response = new ChCreateAndUpdateRequestDTO();
+            logger.warn("Optimistic lock conflict in createOrUpdate for CH: {}", oe.getMessage());
+            response.setMessage(oe.getMessage());
         } catch (Exception e) {
             response = new ChCreateAndUpdateRequestDTO();
             logger.error(e.getMessage(), e);
@@ -207,7 +214,7 @@ public class ComplaintHandlingController {
         }
         return response;
     }
-    
+
     @LoggableList
     @RequestMapping(value = "/ch/queryChList", method = RequestMethod.PUT)
     public ChListResponseDTO queryListCh(@RequestBody QueryRequestDTO request) {

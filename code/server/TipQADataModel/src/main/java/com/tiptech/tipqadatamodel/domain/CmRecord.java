@@ -116,6 +116,9 @@ public class CmRecord extends DomainBase {
     private long revision;
     private long cmRecordPk;
 
+    // Issue 2407204: Optimistic Locking Version Control
+    private Long version;
+
     //non-db field(s)
     private String customerName;
 
@@ -821,6 +824,14 @@ public class CmRecord extends DomainBase {
 
     public void setCmRecordPk(long cmRecordPk) {
         this.cmRecordPk = cmRecordPk;
+    }
+
+    public Long getVersion() {
+        return version;
+    }
+
+    public void setVersion(Long version) {
+        this.version = version;
     }
 
     public String getCustomerName() {

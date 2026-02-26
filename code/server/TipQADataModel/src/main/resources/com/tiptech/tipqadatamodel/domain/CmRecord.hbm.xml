@@ -9,6 +9,8 @@
                 <param name="sequence">CM_RECORD_SEQ</param>
             </generator>
         </id>
+        <!-- Issue 2407204: Optimistic Locking Version Control -->
+        <version name="version" type="java.lang.Long" column="VERSION" unsaved-value="null"/>
         <property name="cmsn" type="long">
             <column name="CMSN" precision="10" scale="0" not-null="true">
                 <comment>The CM number which excludes the Alpha characters and left most zeros in a CM number, i.e.:
