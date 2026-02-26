@@ -386,6 +386,60 @@ public class DelaSQLiteRepository {
     }
 
     /**
+     * Return all documents currently indexed in dela with REL status (dm_status = 'R').
+     *
+     * Used by ObsoleteCleanupTasklet to identify candidates for cross-checking
+     * against TIP DB. Each entry is a (dmsn, businessUnit) pair.
+     *
+     * @return List of maps with keys "dmsn" and "businessUnit"
+     */
+    public List<Map<String, String>> getIndexedRelDocuments() {
+        try {
+            return jdbcTemplate.query(
+                "SELECT dmsn, business_unit FROM dela_documents WHERE dm_status = 'R' ORDER BY dmsn",
+                (rs, rowNum) -> {
+                    Map<String, String> row = new HashMap<>();
+                    row.put("dmsn", rs.getString("dmsn"));
+                    row.put("businessUnit", rs.getString("business_unit"));
+                    return row;
+                });
+        } catch (Exception e) {
+            logger.error("Failed to query indexed REL documents", e);
+            return new ArrayList<>();
+        }
+    }
+
+    /**
+     * Delete a specific (DMSN, BUSINESS_UNIT) row from dela_documents.
+     * If no BU rows remain for that DMSN after deletion, also purges
+     * dela_document_chunks and dela_documents_fts (keyed by DMSN only).
+     * Called by ObsoleteCleanupTasklet for per-BU obsolete purge.
+     */
+    public void deleteDocumentForBu(String dmsn, String businessUnit) {
+        try {
+            jdbcTemplate.update(
+                "DELETE FROM dela_documents WHERE dmsn = ? AND business_unit = ?",
+                dmsn, businessUnit);
+
+            Integer remaining = jdbcTemplate.queryForObject(
+                "SELECT COUNT(*) FROM dela_documents WHERE dmsn = ?",
+                Integer.class, dmsn);
+
+            if (remaining == null || remaining == 0) {
+                jdbcTemplate.update("DELETE FROM dela_documents_fts WHERE dmsn = ?", dmsn);
+                jdbcTemplate.update("DELETE FROM dela_document_chunks WHERE dmsn = ?", dmsn);
+                logger.info("Deleted shared data (chunks, FTS) for DMSN={} — no BU rows remain", dmsn);
+            }
+
+            logger.info("Deleted dela_documents row for DMSN={} BU={}", dmsn, businessUnit);
+
+        } catch (Exception e) {
+            logger.error("Failed to delete document DMSN={} BU={}", dmsn, businessUnit, e);
+            throw new RuntimeException("Failed to delete document for BU", e);
+        }
+    }
+
+    /**
      * Delete document and all related data
      */
     public void deleteDocument(String dmsn) {

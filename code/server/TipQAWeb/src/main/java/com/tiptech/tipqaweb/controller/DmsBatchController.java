@@ -972,16 +972,20 @@ public class DmsBatchController {
             Map<String, Object> step = new HashMap<>();
             step.put("stepName", stepExecution.getStepName());
             step.put("status", stepExecution.getStatus().toString());
-            step.put("readCount", stepExecution.getReadCount());
-            step.put("writeCount", stepExecution.getWriteCount());
-            step.put("skipCount", stepExecution.getSkipCount());
             step.put("commitCount", stepExecution.getCommitCount());
             step.put("rollbackCount", stepExecution.getRollbackCount());
 
-            // Add unique file count from execution context
-            // Represents unique (DMSN, Business Unit) pairs processed in current execution
-            Integer uniqueFileCount = stepExecution.getExecutionContext().getInt("uniqueFileCount", 0);
-            step.put("fileCount", uniqueFileCount);
+            // Chunk-step metrics — not applicable for Tasklet steps (e.g. obsoleteCleanupStep)
+            if (!"obsoleteCleanupStep".equals(stepExecution.getStepName())) {
+                step.put("readCount", stepExecution.getReadCount());
+                step.put("writeCount", stepExecution.getWriteCount());
+                step.put("skipCount", stepExecution.getSkipCount());
+
+                // Add unique file count from execution context
+                // Represents unique (DMSN, Business Unit) pairs processed in current execution
+                Integer uniqueFileCount = stepExecution.getExecutionContext().getInt("uniqueFileCount", 0);
+                step.put("fileCount", uniqueFileCount);
+            }
 
             steps.add(step);
         }

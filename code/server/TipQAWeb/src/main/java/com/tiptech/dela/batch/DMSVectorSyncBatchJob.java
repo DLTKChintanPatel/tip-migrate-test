@@ -66,6 +66,10 @@ public class DMSVectorSyncBatchJob {
 
     @Autowired
     private DMSDocumentRetryListener retryListener;
+
+    @Autowired
+    private ObsoleteCleanupTasklet obsoleteCleanupTasklet;
+
     @Value("${dms.sync.batch.chunk.size:10}")
     private int chunkSize;
 
@@ -146,15 +150,31 @@ public class DMSVectorSyncBatchJob {
     }
 
     /**
-     * Main job bean
+     * Purge step: removes OBSOLETE documents from dela before the sync step runs.
+     * Runs as a single-threaded Tasklet — no Reader/Processor/Writer needed.
+     */
+    @Bean
+    public Step obsoleteCleanupStep(JobRepository jobRepository,
+                                    PlatformTransactionManager transactionManager) {
+        return new StepBuilder("obsoleteCleanupStep", jobRepository)
+            .tasklet(obsoleteCleanupTasklet, transactionManager)
+            .build();
+    }
+
+    /**
+     * Main job bean.
+     * obsoleteCleanupStep runs first; dmsVectorSyncStep follows.
      */
     @Bean(name = "dmsVectorSyncJob")
-    public Job dmsVectorSyncJob(JobRepository jobRepository, Step dmsVectorSyncStep) {
+    public Job dmsVectorSyncJob(JobRepository jobRepository,
+                                @Qualifier("obsoleteCleanupStep") Step obsoleteCleanupStep,
+                                @Qualifier("dmsVectorSyncStep") Step dmsVectorSyncStep) {
         logger.info("Configuring DMS Vector Sync Batch Job");
 
         return new JobBuilder("dmsVectorSyncJob", jobRepository)
             .incrementer(new RunIdIncrementer())
-            .start(dmsVectorSyncStep)
+            .start(obsoleteCleanupStep)   // ← purge obsolete docs first
+            .next(dmsVectorSyncStep)      // ← then run the normal sync
             .listener(new DMSVectorSyncJobListener(checkpointManager, syncStatusManager))
             .build();
     }
