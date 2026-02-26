@@ -312,6 +312,25 @@ public class DelaSkippedDocumentRepository {
     }
 
     /**
+     * Delete skipped document records for a specific (DMSN, BUSINESS_UNIT) pair.
+     * Called by ObsoleteCleanupTasklet for per-BU obsolete purge.
+     */
+    public int deleteByDmsnAndBu(String dmsn, String businessUnit) {
+        try {
+            int deleted = jdbcTemplate.update(
+                "DELETE FROM dela_skipped_documents WHERE dmsn = ? AND business_unit = ?",
+                dmsn, businessUnit);
+            if (deleted > 0) {
+                logger.info("Purged {} skip-doc record(s) for obsolete DMSN={} BU={}", deleted, dmsn, businessUnit);
+            }
+            return deleted;
+        } catch (Exception e) {
+            logger.error("Failed to purge skip-doc records for DMSN={} BU={}", dmsn, businessUnit, e);
+            return 0;
+        }
+    }
+
+    /**
      * Delete all successfully resolved skipped documents
      * Used for cleanup/maintenance
      *
