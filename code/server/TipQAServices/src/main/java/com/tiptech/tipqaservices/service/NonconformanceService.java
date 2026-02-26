@@ -230,6 +230,7 @@ import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.NcLetterLineNumberComparator;
 import com.tiptech.tipqaservices.util.NextDateInRange;
+import com.tiptech.tipqaservices.util.OptimisticLockUtil;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import com.tiptech.tipqaservices.util.TipPopupMapUtilService;
@@ -1241,6 +1242,8 @@ public class NonconformanceService {
         long revision = -1;
 
         Nonconform fetched = nonconformanceDAO.getNonconformance(updates.getNcsn(), updates.getBusinessUnit());
+        // Issue 2407204: Optimistic Locking - validate version before saving
+        OptimisticLockUtil.validateVersion(updates.getVersion(), fetched.getVersion(), "NC", updates.getNcsn(), fetched.getWhoModified());
         updates.setRevision(fetched.getRevision()); //lgh: trust the database over what was passed in. Set before we compare values.
 
         if (PropertyHelper.isModified(fetched, updates, true, updateProperties)) {

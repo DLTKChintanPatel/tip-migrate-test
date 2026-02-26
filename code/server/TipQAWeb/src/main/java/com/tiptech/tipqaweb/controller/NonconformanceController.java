@@ -92,6 +92,7 @@ import java.util.Map;
 
 // Issue 2407204: Optimistic Locking Import
 import com.tiptech.tipqaservices.error.OptimisticLockException;
+import org.hibernate.StaleObjectStateException;
 
 import com.tiptech.tipqadatamodel.dto.MenuItemDTO;
 import jakarta.servlet.http.HttpSession;
@@ -707,19 +708,28 @@ public class NonconformanceController {
             }
             return ResponseEntity.ok(response);  // HTTP 200
 
-        } catch (OptimisticLockException e) {
+        } catch (OptimisticLockException oe) {
             // Issue 2407204: HTTP 409 Conflict for concurrent modification
             logger.warn("Optimistic lock conflict for NC {}: {}",
-                req != null && req.getNonconformance() != null ? req.getNonconformance().getNcsn() : "unknown", e.getMessage());
+                req != null && req.getNonconformance() != null ? req.getNonconformance().getNcsn() : "unknown", oe.getMessage());
 
             response = new NcCreateAndUpdateRequestDTO();
             response.setSuccess(false);
-            response.setMessage(e.getMessage());
+            response.setMessage(oe.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-            response.setCurrentVersion(e.getCurrentVersion());
-            response.setExpectedVersion(e.getExpectedVersion());
-            response.setLastModifiedBy(e.getLastModifiedBy());
+            response.setCurrentVersion(oe.getCurrentVersion());
+            response.setExpectedVersion(oe.getExpectedVersion());
+            response.setLastModifiedBy(oe.getLastModifiedBy());
 
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(response);  // HTTP 409
+
+        } catch (StaleObjectStateException oe) {
+            // Issue 2407204: Fallback for raw Hibernate stale object exception
+            logger.warn("Stale object state conflict for NC: {}", oe.getMessage());
+            response = new NcCreateAndUpdateRequestDTO();
+            response.setSuccess(false);
+            response.setMessage(oe.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             return ResponseEntity.status(HttpStatus.CONFLICT).body(response);  // HTTP 409
 
         } catch (Exception e) {

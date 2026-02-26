@@ -260,6 +260,7 @@ import com.tiptech.tipqaservices.enums.CorrectiveActionStatus;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.CodeMaintenanceUtilService;
 import com.tiptech.tipqaservices.util.NextDateInRange;
+import com.tiptech.tipqaservices.util.OptimisticLockUtil;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import com.tiptech.tipqaservices.util.TipPopupMapUtilService;
 import com.tiptech.tipqaservices.error.OptimisticLockException;
@@ -1361,6 +1362,10 @@ public class CorrectiveActionService extends BaseDAO {
             }
             if ((request.isIsCaUpdating() || request.isIsCaCreating()) && isNullorEmpty(response.getMessage())) {
                 CaLinkedDocuments createdCaLinkedDocumentFromNC = null;
+                // Issue 2407204: Optimistic Locking - validate version before saving
+                if (request.isIsCaUpdating()) {
+                    OptimisticLockUtil.validateVersion(requestCaRecord.getVersion(), originalCaRecord.getVersion(), "CA", requestCaRecord.getCasn(), originalCaRecord.getWhoModified());
+                }
                 String[] excludedProperties1 = {"correctPk"};
                 BeanUtils.copyProperties(requestCaRecord, caRecord, excludedProperties1);
                 this.initializeOrUpdateCA(request, caRecord);
