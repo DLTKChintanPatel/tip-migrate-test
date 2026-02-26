@@ -580,11 +580,7 @@ public class ShopFloorService {
 
                 if (elemResponse != null && elemResponse.getElements() != null) {
                     for (CustomElementDTO element : elemResponse.getElements()) {
-                        if ("O".equals(element.getDataCaptureLevel())
-                                && !"sectionHeader".equals(element.getElementType())
-                                && !"textarea".equals(element.getElementType())
-                                && !"attachmentbarWithTextarea".equals(element.getElementType())
-                                && !"spcDataEntry".equals(element.getElementType())) {
+                        if ("O".equals(element.getDataCaptureLevel())) {
                             String elementId = String.valueOf(element.getElementId());
                             customDataFields.put(elementId, new CustomDataFieldDTO(elementId, element.getLabel(), "string"));
                         }
