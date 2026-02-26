@@ -42,6 +42,8 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
     tipSharedService: TipSharedService;
     private changeTimeout: any;
     private previousState: TipQaUiState | null = null;
+    private quillTextChangeHandler: ((...args: any[]) => void) | null = null;
+    private quillInstance: any = null;
     
     constructor(angularDataService: AngularDataService, tipSharedService: TipSharedService, private cdr: ChangeDetectorRef) {
         this.name = 'tipQaUi';
@@ -80,6 +82,11 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
     ngOnDestroy(): void {
         if (this.changeTimeout) {
             clearTimeout(this.changeTimeout);
+        }
+        if (this.quillTextChangeHandler && this.quillInstance) {
+            this.quillInstance.off('text-change', this.quillTextChangeHandler);
+            this.quillTextChangeHandler = null;
+            this.quillInstance = null;
         }
     }
 
@@ -159,17 +166,22 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
                 setupEditorLinkHandlers(editorContent, () => instance.option('readOnly'));
             }
 
-            // Use debounced change detection to reduce excessive calls
-            quillInstane.on('text-change', (delta, oldDelta, source) => {
+            // Remove any previously registered handler to prevent listener accumulation
+            // across multiple onContentReady calls (e.g. on repaints)
+            if (this.quillTextChangeHandler && this.quillInstance) {
+                this.quillInstance.off('text-change', this.quillTextChangeHandler);
+            }
+            this.quillInstance = quillInstane;
+            this.quillTextChangeHandler = (delta, oldDelta, source) => {
                 if (source == 'user') {
-                    // Debounce the change event to reduce excessive calls
                     clearTimeout(this.changeTimeout);
                     this.changeTimeout = setTimeout(() => {
                         this.element.ngChangeEvent && this.element.ngChangeEvent(new Event("text-change"), this.element);
                         this.cdr.markForCheck();
-                    }, 50); // Small delay to batch rapid typing
+                    }, 50);
                 }
-            });
+            };
+            quillInstane.on('text-change', this.quillTextChangeHandler);
         }
     }
 
