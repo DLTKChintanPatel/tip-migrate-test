@@ -96,6 +96,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     smLineItem: any;
     smRecord: any;
     assetManagementArray: TipQaUiElement[] = [];
+    private populateCodesPromise: Promise<void>;
     @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
@@ -153,7 +154,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         this.previewQicData = {};
         this.previewQicList = [];
         this.activate();
-        this.populateCodes();
+        this.populateCodesPromise = this.populateCodes();
 
         this.subscribeToEventQueueService(this.domain, "SUPPLIER_CHANGED", () => {
             this.loadGVendor();
@@ -236,8 +237,11 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         if (this.domain.isCreating) {
             this.clickAdd();
         } else {
-            this.loadSMGeneralData();
-            this.subtierTypeTransform();
+            this.populateCodesPromise.then(() => {
+                const subtierType = this.smGeneralData.smResults?.subtierType;
+                this.loadSMGeneralData();
+                this.subtierTypeTransform(subtierType);
+            });
         }
     }
 
@@ -261,21 +265,21 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         this.smGeneralData = this.domain.getDomainData();
     }
 
-    populateCodes(): void {
+    populateCodes(): Promise<void> {
         this.smLineItem.abc = [];
         this.smLineItem.abc.push("Primary");
         this.smLineItem.abc.push("Sub-tier");
         this.smLineItem.abc.push("Both");
 
         this.smLineItem.src = [];
-        this.getSRCategoryList().then(data => {
+        const srCategoryPromise = this.getSRCategoryList().then(data => {
             if (data.srCategoryList) {
                 this.smLineItem.src = data.srCategoryList.map(item => item.srCategory).sort();
             }
         });
 
         this.smLineItem.stList = [];
-        this.getSupplierTypeList().then(data => {
+        const supplierTypePromise = this.getSupplierTypeList().then(data => {
             this.smLineItem.stList = data.srVendorTypeList;
             this.smLineItem.smSupplierType = [];
             for (let item of this.smLineItem.stList) {
@@ -283,6 +287,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
             }
             this.smLineItem.smSupplierType.sort();
         });
+        return Promise.all([srCategoryPromise, supplierTypePromise]).then(() => {});
     }
 
         /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -1354,7 +1359,6 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
 
     updateViews(): void {
         this.formatDate();
-        this.populateCodes();
         this.loadMemoText();
         this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
     }

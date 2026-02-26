@@ -3545,7 +3545,7 @@ public class NonconformanceDAO extends BaseDAO {
                 + " WHERE NONCONFORM.BUSINESS_UNIT = :businessUnit \n"
                 + " AND NONCONFORM.MOD_LINK_SN = :moduleLinkSN \n"
                 + " AND NONCONFORM.MOD_LINK_FROM = :moduleLinkFrom \n"
-                + " AND NONCONFORM.NC_STATUS <> 'VD' \n"
+                + " AND NONCONFORM.NC_STATUS NOT IN ('VD', 'CLS') \n"
                 + " GROUP BY NONCONFORM.MOD_LINK_SN, NONCONFORM.MOD_LINK_FROM ");
 
         query = session.createNativeQuery(sql.toString());

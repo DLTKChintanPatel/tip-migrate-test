@@ -2862,6 +2862,7 @@ export enum MODULE_NAME {
   FME = 'FME',
   RSK = 'RSK',
   CM = 'CM',
+  WO = 'WO',
   SN = 'SN',
   OP = 'OP',
   RO = 'RO',

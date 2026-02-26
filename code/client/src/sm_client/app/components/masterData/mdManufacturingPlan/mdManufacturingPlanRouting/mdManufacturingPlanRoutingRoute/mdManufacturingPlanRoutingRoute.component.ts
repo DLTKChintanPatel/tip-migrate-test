@@ -154,6 +154,11 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
     }
 
     saveRecord () {
+        // Convert boolean hostManaged to string format expected by database
+        if (typeof this.gRouteCode.hostManaged === 'boolean') {
+            this.gRouteCode.hostManaged = this.gRouteCode.hostManaged ? 'T' : 'F';
+        }
+
         let params = {
             "businessUnit":   this.userData.businessUnit,
             "isNew":          this.domain.newRouteRecord,
@@ -250,7 +255,10 @@ export class MdManufacturingPlanRoutingRouteComponent extends MdManufacturingPla
                 this.lockStatusCheck(this.domain.routingData.gRouteCode.grouteCodePk, this.notificationService, this.mfgRoutingDomain);
             }
         } else {
-            this.gRouteCode = {};
+            // Initialize with default values to prevent undefined checkbox state
+            this.gRouteCode = {
+                hostManaged: "F"
+            };
         }
     }
 

@@ -64,7 +64,7 @@ class BaseComponentController {
     gridConfigList: any;
     enums: Enums;
     unloadHandler: () => void;
-    beforeunloadHandler: () => void;
+    beforeunloadHandler: (event?: BeforeUnloadEvent) => void;
     hasLanguageLoadedForUnAuthenticated: any;
     locale: any;
     language: any;
