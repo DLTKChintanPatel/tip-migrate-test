@@ -49,6 +49,7 @@ export class GridComponent implements OnInit, OnChanges {
 	@Input() templates?: TipGridDxTemplates[]
 	@ViewChild(DxDataGridComponent) dataGrid: DxDataGridComponent;
 	LOADING_WHEEL_PAUSE_LATENCY: number = 3000;
+	private loadIndicatorTimer: ReturnType<typeof setTimeout>;
 
 	@Input() currentGridState: TipPaginatedGridStateInfo;
 	rowClickTracker?: TipGridRowCickTrackerType;
@@ -383,6 +384,8 @@ export class GridComponent implements OnInit, OnChanges {
 			return;
 		}
 
+		this.hideLoadIndicator();
+
 		superOnContentReady(e);
 
 		const dataGrid = e.component;
@@ -439,21 +442,15 @@ export class GridComponent implements OnInit, OnChanges {
 
 				setTimeout(() => {
 					const pageData = this.currentGridState.pageData.get(0);
-					console.log('GRID COMPONENT DEBUG: First row selection - pageData:', pageData);
-					console.log('GRID COMPONENT DEBUG: First row selection - rowKeyProperty:', this.currentGridState.rowKeyProperty);
 					if (pageData && pageData.length > 0 && pageData[0]) {
 						const firstRowKey = pageData[0][this.currentGridState.rowKeyProperty];
-						console.log('GRID COMPONENT DEBUG: First row selection - firstRowKey:', firstRowKey);
 						const row: TipPaginatedGridRowMetaData = {
 							rowKey: firstRowKey,
 							rowIndex: 0,
 							pageIndex: 0,
 							rowData: pageData[0]
 						}
-						console.log('GRID COMPONENT DEBUG: First row selection - attempting to select row:', row);
-						this.selectGridPageRows([row], false, false, true);
-					} else {
-						console.log('GRID COMPONENT DEBUG: First row selection - no data available for selection');
+						this.selectGridPageRows([row], false, false, false);
 					}
 					if (this.performTaskAfterQueryFunc) {
 						this.performTaskAfterQueryFunc();
@@ -732,7 +729,7 @@ export class GridComponent implements OnInit, OnChanges {
 	}
 
 	setLoadIndicatorAfterPause(): void {
-		setTimeout(() => {
+		this.loadIndicatorTimer = setTimeout(() => {
 			this.gridConfig.loadPanel = {
 				showIndicator: true,
 				showPane: true,
@@ -742,6 +739,7 @@ export class GridComponent implements OnInit, OnChanges {
 	}
 
 	hideLoadIndicator(): void {
+		clearTimeout(this.loadIndicatorTimer);
 		this.gridConfig.loadPanel = {
 			showIndicator: false,
 			showPane: false,
@@ -803,24 +801,25 @@ export class GridComponent implements OnInit, OnChanges {
         const customStore = new CustomStore({
             "key": key,
             "load": (loadOptions) => {
-                if(this.isValidLoadOptions(loadOptions)) {
-
-                    const plainObject: { [key: string]: string } = this.extractValidLoadOptionsAsPlainObject(loadOptions);
-                    if (useParamsFilter) {
-                        plainObject.filter = params.loadOptions?.filter;
-                        useParamsFilter = false;
-                    }
-                    if (plainObject) {
-                        params.loadOptions = plainObject;
-                    }
-                    params.exportingData = !!this.isExporting;
-                    params.requireTotalCount = true;
-                    return queryFunc(params).then((response => {
-						const shouldUpdateGridState = !params.exportingData && !!params.loadOptions?.take && this.isListGrid;
-						this.doCommonTasksAfterQuery(response, shouldUpdateGridState);
-						return response;
-					}))
+                if(!this.isValidLoadOptions(loadOptions)) {
+                    return Promise.resolve([]);
                 }
+
+                const plainObject: { [key: string]: string } = this.extractValidLoadOptionsAsPlainObject(loadOptions);
+                if (useParamsFilter) {
+                    plainObject.filter = params.loadOptions?.filter;
+                    useParamsFilter = false;
+                }
+                if (plainObject) {
+                    params.loadOptions = plainObject;
+                }
+                params.exportingData = !!this.isExporting;
+                params.requireTotalCount = true;
+                return queryFunc(params).then((response => {
+					const shouldUpdateGridState = !params.exportingData && !!params.loadOptions?.take && this.isListGrid;
+					this.doCommonTasksAfterQuery(response, shouldUpdateGridState);
+					return response;
+				}))
             }
         });
 
