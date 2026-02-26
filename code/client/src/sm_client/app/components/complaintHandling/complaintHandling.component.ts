@@ -563,13 +563,35 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
         } else {
             hideModal("#documentReversalMess");
         }
-        this.doReverseCh(comments);
+
+        // Check if reversing from Product/Compliant page - show Remove Data modal
+        if (this.checkCurrentPage('productcomplaint')) {
+            showModal("#removeDataConfirmationModal");
+        } else {
+            this.doReverseCh(comments);
+        }
     }
 
     documentReversalClickCancel(): void {
     }
 
-    doReverseCh(comments: string) {
+    removeDataClickYes(): void {
+        // Hide Remove Data modal
+        hideModal("#removeDataConfirmationModal");
+
+        // Execute reverse with stored comments AND flag to clear evaluation data on server
+        this.doReverseCh(this.documentReversalCommentModel, true);
+    }
+
+    removeDataClickNo(): void {
+        // Hide Remove Data modal
+        hideModal("#removeDataConfirmationModal");
+
+        // Show Document Reversals modal again
+        showModal("#documentReversalMess");
+    }
+
+    doReverseCh(comments: string, clearEvaluationData: boolean = false) {
         let documentReversalChStatus = this.targetChStatusForPage();
         if (documentReversalChStatus) {
             let selectedListRow: ChListDTO = this.domain.chData?.chRecord;
@@ -578,7 +600,8 @@ export class ComplaintHandlingComponent extends ComplaintHandlingCommonControlle
                 "businessUnit": selectedListRow.businessUnit ? selectedListRow.businessUnit : this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
                 "newChStatus":  documentReversalChStatus,
-                "comments":     comments
+                "comments":     comments,
+                "clearEvaluationData": clearEvaluationData  // Flag to tell backend to clear evaluation data
             };
             this.complainthandlingservice.reverseCh(params).subscribe(data => {
                 if (data.message) {

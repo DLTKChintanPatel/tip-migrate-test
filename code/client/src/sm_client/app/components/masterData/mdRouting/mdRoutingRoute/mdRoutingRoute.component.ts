@@ -22,6 +22,7 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 import { AgentsInfoRequestDTO } from "../../../../common/dataservice/dto/agentsInfoRequestDTO.model";
 import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/validateNumber/validateNumber.directive';
 import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
     selector: 'md-routing-route',
@@ -32,7 +33,8 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
         FormsModule,
         MassUpdateWorkOrderComponent,
         ValidateNumber,
-        CapitalizeDirective
+        CapitalizeDirective,
+        TipTrueFalseValueDirective
     ]
 })
 export class MdRoutingRouteComponent extends MdRoutingCommonController implements OnInit, OnDestroy{
@@ -65,7 +67,15 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
                 this.routeCode.dateModifiedValue = dateToFrmtDateDetailedWithoutAmPm(this.routeCode.dateModified);
             }
         } else {
-            this.routeCode = {};
+            // Initialize with default values to prevent undefined checkbox state
+            this.routeCode = {
+                hostManaged: "F"
+            };
+        }
+
+        // Ensure hostManaged is always a valid string value, never undefined or boolean
+        if (this.routeCode && typeof this.routeCode.hostManaged !== 'string') {
+            this.routeCode.hostManaged = 'F';
         }
 
         this.historyRecord = {};
@@ -135,6 +145,11 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
         this.subscribeToEventQueueService(this.domain, 'ROUTING_CREATE', () => {
             self.routeCode = lodash.cloneDeep(self.domain.routingData.routeCode);
             self.routeCode.dateModifiedValue = dateToFrmtDateDetailedWithoutAmPm(self.routeCode.dateModified);
+
+            // Ensure hostManaged is always a valid string value, never undefined or boolean
+            if (typeof self.routeCode.hostManaged !== 'string' || (self.routeCode.hostManaged !== 'T' && self.routeCode.hostManaged !== 'F')) {
+                self.routeCode.hostManaged = 'F';
+            }
 
             // TFS-2093935-JMW-0005.11: Populate MRP Type ONLY when Host Managed is 'T' (checked)
             // When Host Managed is 'F' (unchecked), MRP Type should remain blank
@@ -382,7 +397,8 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
 
         // TFS-2093935-JMW-0005.15: PREVENT-UM-0005
         // If Host Managed is checked, Host Organization is required
-        if (this.routeCode.hostManaged === 'T' && (!this.routeCode.hostOrganization || !this.routeCode.hostOrganization.trim())) {
+        // Exception: Host Organization is not required for Generic interface (TIPQA) MRP Type
+        if (this.routeCode.hostManaged === 'T' && this.routeCode.hostMrpType !== 'TIPQA' && (!this.routeCode.hostOrganization || !this.routeCode.hostOrganization.trim())) {
             this.warningMessage = this.vari[0].HOST_ORG_REQUIRED;
             this.focusId = "hostOrganizationDropdown";
             showModal("#generalRoutingRouteWarningModal");
@@ -435,6 +451,11 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
     }
 
     saveRecord () {
+        // Convert boolean hostManaged to string format expected by database
+        if (typeof this.routeCode.hostManaged === 'boolean') {
+            this.routeCode.hostManaged = this.routeCode.hostManaged ? 'T' : 'F';
+        }
+
         let params = {
             "businessUnit":   this.userData.businessUnit,
             "isNew":          this.domain.newRecord,

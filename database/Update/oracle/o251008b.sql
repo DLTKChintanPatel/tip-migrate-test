@@ -37,11 +37,27 @@ BEGIN
         BEGIN
           RAISE_APPLICATION_ERROR(-20002, 'Prerequisite script o251008a.sql has not been executed successfully.');
         END;
-      END IF;                                                               
+      END IF;
+
+      -- Check if temporary tables exist, if not skip execution
+      DECLARE
+        v_table_count NUMBER;
+      BEGIN
+        SELECT COUNT(*) INTO v_table_count
+        FROM user_tables
+        WHERE table_name IN ('LATEST_OP_STEPS', 'STG_SN_CUSTOM_DATA_SUMMARY', 'SN_CUSTOM_DATA_BATCH_CTRL');
+
+        IF v_table_count < 3 THEN
+          dbms_output.put_line('Temporary tables not found. Skipping ' || filename || '. Run o251008a.sql to create tables.');
+          GOTO end_processing;
+        END IF;
+      END;
 
       -- Get max batch number
-      SELECT NVL(MAX(BATCH_NUMBER), 0) INTO v_max_batch
-      FROM SN_CUSTOM_DATA_BATCH_CTRL;
+      EXECUTE IMMEDIATE '
+        SELECT NVL(MAX(BATCH_NUMBER), 0)
+        FROM SN_CUSTOM_DATA_BATCH_CTRL'
+      INTO v_max_batch;
 
       IF v_max_batch = 0 THEN
         dbms_output.put_line('No batches to process');
@@ -52,9 +68,12 @@ BEGIN
       FOR v_current_batch IN 1..v_max_batch LOOP
 
         -- Check if this batch exists (may have been deleted if already processed)
-        SELECT COUNT(*) INTO v_has_pending
-        FROM SN_CUSTOM_DATA_BATCH_CTRL
-        WHERE BATCH_NUMBER = v_current_batch;
+        EXECUTE IMMEDIATE '
+          SELECT COUNT(*)
+          FROM SN_CUSTOM_DATA_BATCH_CTRL
+          WHERE BATCH_NUMBER = :batch_num'
+        INTO v_has_pending
+        USING v_current_batch;
 
         IF v_has_pending = 0 THEN
           CONTINUE;
@@ -67,6 +86,7 @@ BEGIN
           EXECUTE IMMEDIATE 'TRUNCATE TABLE STG_SN_CUSTOM_DATA_SUMMARY';
 
           -- Populate LATEST_OP_STEPS
+          EXECUTE IMMEDIATE '
           INSERT INTO LATEST_OP_STEPS (BUSINESS_UNIT, STEP_ORDER, STEP_ORDER_SUB, G_OPERATION_HIST_PK, minStepSn)
           SELECT
             t.BUSINESS_UNIT,
@@ -97,9 +117,10 @@ BEGIN
             INNER JOIN SN_CUSTOM_DATA_BATCH_CTRL scdbc
               ON scdbc.BUSINESS_UNIT = gws.BUSINESS_UNIT
               AND scdbc.WORK_ORDER = gws.WORK_ORDER
-              AND scdbc.BATCH_NUMBER = v_current_batch
+              AND scdbc.BATCH_NUMBER = :batch_num
           ) t
-          WHERE t.rn = 1;
+          WHERE t.rn = 1'
+          USING v_current_batch;
 
           -- Gather statistics for optimizer
           DBMS_STATS.GATHER_TABLE_STATS(NULL, 'LATEST_OP_STEPS', CASCADE => TRUE);
@@ -428,14 +449,16 @@ BEGIN
           );
 
           -- Delete successfully processed batch from control table
-          DELETE FROM SN_CUSTOM_DATA_BATCH_CTRL
-          WHERE BATCH_NUMBER = v_current_batch;
+          EXECUTE IMMEDIATE '
+            DELETE FROM SN_CUSTOM_DATA_BATCH_CTRL
+            WHERE BATCH_NUMBER = :batch_num'
+          USING v_current_batch;
 
           -- Commit batch
           COMMIT;
 
           v_total_batches_processed := v_total_batches_processed + 1;
-          dbms_output.put_line('  ✓ Batch ' || v_current_batch || ' completed successfully | Time: ' ||
+          dbms_output.put_line('  [OK] Batch ' || v_current_batch || ' completed successfully | Time: ' ||
                               ROUND(EXTRACT(SECOND FROM (SYSTIMESTAMP - v_batch_start_time)) +
                                     EXTRACT(MINUTE FROM (SYSTIMESTAMP - v_batch_start_time)) * 60, 2) || 's');
 
@@ -447,13 +470,15 @@ BEGIN
             v_error_message := SUBSTR(SQLERRM, 1, 200);
 
             -- Update ERROR_MESSAGE for failed batch
-            UPDATE SN_CUSTOM_DATA_BATCH_CTRL
-            SET ERROR_MESSAGE = v_error_message
-            WHERE BATCH_NUMBER = v_current_batch;
+            EXECUTE IMMEDIATE '
+              UPDATE SN_CUSTOM_DATA_BATCH_CTRL
+              SET ERROR_MESSAGE = :err_msg
+              WHERE BATCH_NUMBER = :batch_num'
+            USING v_error_message, v_current_batch;
             COMMIT;
 
             v_total_batches_failed := v_total_batches_failed + 1;
-            dbms_output.put_line('  ✗ Batch ' || v_current_batch || ' FAILED: ' || v_error_message);
+            dbms_output.put_line('  [FAIL] Batch ' || v_current_batch || ' FAILED: ' || v_error_message);
 
             -- Continue to next batch (don't abort entire process)
         END;
@@ -468,22 +493,41 @@ BEGIN
         dbms_output.put_line('Check SN_CUSTOM_DATA_BATCH_CTRL for failed batches');
         RAISE_APPLICATION_ERROR(-20001, 'Batch processing incomplete: ' || v_total_batches_failed || ' batches failed');
       ELSE
+        -- Drop temporary tables only if they exist
+        DECLARE
+          v_table_exists NUMBER;
         BEGIN
-          EXECUTE IMMEDIATE 'DROP TABLE SN_CUSTOM_DATA_BATCH_CTRL';
+          SELECT COUNT(*) INTO v_table_exists FROM user_tables WHERE table_name = 'SN_CUSTOM_DATA_BATCH_CTRL';
+          IF v_table_exists > 0 THEN
+            EXECUTE IMMEDIATE 'DROP TABLE SN_CUSTOM_DATA_BATCH_CTRL';
+            dbms_output.put_line('Dropped SN_CUSTOM_DATA_BATCH_CTRL table');
+          END IF;
         EXCEPTION
           WHEN OTHERS THEN
             dbms_output.put_line('  Warning: Could not drop SN_CUSTOM_DATA_BATCH_CTRL table - ' || SQLERRM);
         END;
 
+        DECLARE
+          v_table_exists NUMBER;
         BEGIN
-          EXECUTE IMMEDIATE 'DROP TABLE LATEST_OP_STEPS';
+          SELECT COUNT(*) INTO v_table_exists FROM user_tables WHERE table_name = 'LATEST_OP_STEPS';
+          IF v_table_exists > 0 THEN
+            EXECUTE IMMEDIATE 'DROP TABLE LATEST_OP_STEPS';
+            dbms_output.put_line('Dropped LATEST_OP_STEPS table');
+          END IF;
         EXCEPTION
           WHEN OTHERS THEN
             dbms_output.put_line('  Warning: Could not drop LATEST_OP_STEPS table - ' || SQLERRM);
         END;
 
+        DECLARE
+          v_table_exists NUMBER;
         BEGIN
-          EXECUTE IMMEDIATE 'DROP TABLE STG_SN_CUSTOM_DATA_SUMMARY';
+          SELECT COUNT(*) INTO v_table_exists FROM user_tables WHERE table_name = 'STG_SN_CUSTOM_DATA_SUMMARY';
+          IF v_table_exists > 0 THEN
+            EXECUTE IMMEDIATE 'DROP TABLE STG_SN_CUSTOM_DATA_SUMMARY';
+            dbms_output.put_line('Dropped STG_SN_CUSTOM_DATA_SUMMARY table');
+          END IF;
         EXCEPTION
           WHEN OTHERS THEN
             dbms_output.put_line('  Warning: Could not drop STG_SN_CUSTOM_DATA_SUMMARY table - ' || SQLERRM);

@@ -184,7 +184,7 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
 
     @ViewChild('letterDataGrid') letterDataGrid: GridComponent;
     @ViewChild('ncTypeListGrid') ncTypeListGrid: GridComponent;
-    
+
     router: Router;
     navigationService: NavigationService;
 
@@ -657,31 +657,66 @@ export class TipLinkedNcCreationPromptComponent implements OnInit, AfterViewInit
         if (this.parentModule == 'RI') {
             //For RI
             setTimeout(() => {
-                this.navigationService.navigate(['/app/nonconformance/ncidentification'], { "ncType": ncType });
+                this.navigationService.navigate(['/app/nonconformance/ncidentification'], {
+                    "ncType": ncType,
+                    "ncDataInfo": ncDataInfo,
+                    "stateToReturn": this.stateInfoService.getCurrentState(),
+                    "fromModule": "RI",
+                    "isCreateFromOtherMod": true
+                });
             }, 0);
         } else if (this.parentModule == 'GT' && this.screenName == "GT_REPAIR") {
             //For GT REPAIR
             setTimeout(() => {
-                this.navigationService.navigate(['/app/nonconformance/ncidentification'], { "ncType": ncType });
+                this.navigationService.navigate(['/app/nonconformance/ncidentification'], {
+                    "ncType": ncType,
+                    "ncDataInfo": ncDataInfo,
+                    "stateToReturn": this.stateInfoService.getCurrentState(),
+                    "fromModule": "GT_REPAIR",
+                    "isCreateFromOtherMod": true
+                });
             }, 0);
         } else if (this.parentModule == 'GT' && this.screenName == "GT_PROCESS") {
-            //For GT REPAIR
+            //For GT PROCESS
             setTimeout(() => {
-                this.navigationService.navigate(['/app/nonconformance/ncidentification'], { "ncType": ncType });
+                this.navigationService.navigate(['/app/nonconformance/ncidentification'], {
+                    "ncType": ncType,
+                    "ncDataInfo": ncDataInfo,
+                    "stateToReturn": this.stateInfoService.getCurrentState(),
+                    "fromModule": "GT_PROCESS",
+                    "isCreateFromOtherMod": true
+                });
             }, 0);
         } else if (this.parentModule == 'DM') {
             //For DM
             setTimeout(() => {
-                this.navigationService.navigate(['/app/nonconformance/ncidentification'], { "ncType": ncType });
+                this.navigationService.navigate(['/app/nonconformance/ncidentification'], {
+                    "ncType": ncType,
+                    "ncDataInfo": ncDataInfo,
+                    "stateToReturn": this.stateInfoService.getCurrentState(),
+                    "fromModule": "DM",
+                    "isCreateFromOtherMod": true
+                });
             }, 0);
         } else if (this.parentModule == 'SN' && this.screenName == "TRACEABLE_ELEMENT_TRANSACTIONS") {
             //For SN
             setTimeout(() => {
-                this.navigationService.navigate(['/app/nonconformance/ncidentification'], { "ncType": ncType });
+                this.navigationService.navigate(['/app/nonconformance/ncidentification'], {
+                    "ncType": ncType,
+                    "ncDataInfo": ncDataInfo,
+                    "stateToReturn": this.stateInfoService.getCurrentState(),
+                    "fromModule": "SN",
+                    "isCreateFromOtherMod": true
+                });
             }, 0);
         } else  if (this.parentModule == 'CH') {
             this.navigationService.navigate(['/app/nonconformance/ncidentification'], {
-                ncType: ncType });
+                "ncType": ncType,
+                "ncDataInfo": ncDataInfo,
+                "stateToReturn": this.stateInfoService.getCurrentState(),
+                "fromModule": "CH",
+                "isCreateFromOtherMod": true
+            });
         } else {
             //TODO - Need to handle other module similar to RI
             this.angularDataService.saveNcIdentification(ncRecordParams).pipe(map(response => response.body)).subscribe(data => {

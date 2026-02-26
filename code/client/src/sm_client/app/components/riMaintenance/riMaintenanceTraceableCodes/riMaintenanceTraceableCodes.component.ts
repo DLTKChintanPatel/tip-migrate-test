@@ -20,6 +20,9 @@ import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedC
 import { ManufacturerFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/manufacturerFindForm/manufacturerFindForm.component';
 import { RiMaintenanceSerialNumber } from '../riMaintenanceSerialNumber/riMaintenanceSerialNumber.component';
 import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
+import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
+import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirectives/capitalize/capitalize.directive';
+import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 @Component({
 	selector: 'ri-maintenance-traceable-codes',
 	templateUrl: './riMaintenanceTraceableCodes.html',
@@ -27,7 +30,12 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
     imports: [
         CommonModule,
         GridComponent,
-        FormsModule
+        FormsModule,
+        ManufacturerFindFormComponent,
+        RiMaintenanceSerialNumber,
+        TipTrueFalseValueDirective,
+        CapitalizeDirective,
+        DxTextBoxModule
     ],  })
 export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonController implements OnInit, OnDestroy, AfterViewInit  {
     fromState:string;
@@ -167,7 +175,7 @@ export class ReceivingInspectionTraceableCodes extends  RiMaintenanceCommonContr
 
     initializeRiTraceableCodesFields() {
         this.domain.isFieldsReadOnly = this.domain.isScreenReadOnly || this.domain.isRecordInactive();
-       this.domain.riMaintenanceTraceableCodesListData = this.domain.modifiedRiIdentRec.transactList;
+       this.domain.riMaintenanceTraceableCodesListData = this.domain.modifiedRiIdentRec.transactList || [];
         //this.createMapSource();
         
         this.updateTraceFromHost();
