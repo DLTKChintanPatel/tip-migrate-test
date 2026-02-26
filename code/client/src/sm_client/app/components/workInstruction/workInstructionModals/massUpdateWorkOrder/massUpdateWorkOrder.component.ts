@@ -169,16 +169,13 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                             this.specificInstructionText.set(data.instructionConcatenated.memoText);
                         }
                     }, 0);
-                    const settings = this.attachmentSettings();
-                    settings.attachmentGrp = 0;
-                    settings.businessUnit = this.userData.businessUnit;
-                    settings.attachmentGrpList = data.instructionConcatenated.attatchmentGrp;
-                    if (data.nonViewableAttachments && data.nonViewableAttachments.length) {
-                        data.nonViewableAttachments.forEach(grp => {
-                            settings.attachmentGrpList.push(grp);
-                        });
-                    }
-                    this.attachmentSettings.set(settings);
+                    this.attachmentSettings.update(s => {
+                        const attachmentGrpList = [...(data.instructionConcatenated.attatchmentGrp || [])];
+                        if (data.nonViewableAttachments && data.nonViewableAttachments.length) {
+                            data.nonViewableAttachments.forEach(grp => attachmentGrpList.push(grp));
+                        }
+                        return { ...s, attachmentGrp: 0, businessUnit: this.userData.businessUnit, attachmentGrpList };
+                    });
                 } else {
                     this.setAttachment();
                     setTimeout(() => {

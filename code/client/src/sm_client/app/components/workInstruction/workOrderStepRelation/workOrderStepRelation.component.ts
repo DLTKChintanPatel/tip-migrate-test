@@ -184,17 +184,9 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             }
         } );
 
-        console.error('[CopySteps Debug] WorkOrderStepRelation constructor - NEW CODE LOADED');
-
         // Subscribe to work order selection changes to update the signal
         this.subscribeToEventQueueService(this.domain, 'UPDATE_WORK_ORDER_SELECTION', () => {
             const wo = this.domain.workInstructions().selectedWo;
-            console.error('[CopySteps Debug] UPDATE_WORK_ORDER_SELECTION fired', {
-                workOrder: wo?.workOrder,
-                planApprovalStatus: wo?.planApprovalStatus,
-                planNumber: wo?.planNumber,
-                workOrderStatus: wo?.workOrderStatus
-            });
             this.selectedWoSignal.set(wo);
             this.evaluateScreenIsViewOnly();
         });
@@ -584,48 +576,20 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     evaluateScreenIsViewOnly(): void {
-        const wo = this.domain.workInstructions().selectedWo;
-        const menuAccess = this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822;
-        console.warn('[CopySteps Debug] evaluateScreenIsViewOnly called', {
-            menuAccessEmpty: this.objectIsEmpty(menuAccess),
-            menuAccessType: menuAccess?.accessType,
-            moduleSetupCanEdit: this.domain.moduleSetupCanEdit,
-            workOrderStatus: wo?.workOrderStatus,
-            planApprovalStatus: wo?.planApprovalStatus,
-            planNumber: wo?.planNumber,
-            manufacturingPlanRequired: wo?.manufacturingPlanRequired,
-            changeEventParentWorkOrder: wo?.changeEventParentWorkOrder,
-            woIsEmpty: this.objectIsEmpty(wo),
-            checkWorkOrderNotOpen: wo ? this.checkWorkOrderNotOpen(wo) : 'no wo'
-        });
         if (this.objectIsEmpty(this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822) || this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822.accessType != 'E') {
-            console.warn('[CopySteps Debug] -> screenIsViewOnly=true (menu access check failed)');
             this.domain.screenIsViewOnly.set(true);
         } else if (this.domain.workInstructions().selectedWo) {
             if (this.checkWorkOrderNotOpen(this.domain.workInstructions().selectedWo)) {
-                console.warn('[CopySteps Debug] -> screenIsViewOnly=true (WO not open)');
                 this.domain.screenIsViewOnly.set(true);
             } else if (this.domain.moduleSetupCanEdit === true && (this.domain.workInstructions().selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions().selectedWo.planApprovalStatus != "APPROVED")) {
-                console.warn('[CopySteps Debug] -> screenIsViewOnly=false (can edit)');
                 this.domain.screenIsViewOnly.set(false);
             } else {
-                console.warn('[CopySteps Debug] -> screenIsViewOnly=true (moduleSetupCanEdit false or plan APPROVED)');
                 this.domain.screenIsViewOnly.set(true);
             }
-        } else {
-            console.warn('[CopySteps Debug] -> no selectedWo, screenIsViewOnly unchanged');
         }
     }
 
     activate(isFromNavigation?: boolean) {
-        const wo = this.domain.workInstructions().selectedWo;
-        console.warn('[CopySteps Debug] activate() called', {
-            workOrder: wo?.workOrder,
-            planApprovalStatus: wo?.planApprovalStatus,
-            planNumber: wo?.planNumber,
-            workOrderStatus: wo?.workOrderStatus,
-            moduleSetupCanEdit: this.domain.moduleSetupCanEdit
-        });
         // Initialize the signal with current selectedWo
         if (this.domain.workInstructions() && this.domain.workInstructions().selectedWo) {
             this.selectedWoSignal.set(this.domain.workInstructions().selectedWo);
@@ -638,7 +602,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             this.domain.auditTrailRouteRev = null;
             this.domain.maxRouteRev = null;
         }
-        this.woOpStepRelGridCanEdit = this.gridCanEdit;
+        this.woOpStepRelGridCanEdit.set(this.gridCanEdit());
         this.workOrderStepGridContainer = GRID_CONTAINERS_GENERIC_NAMES.WO_OPERATION_STEP_GRID_CONTAINER;
         this.workOrderStepGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.WO_OPERATION_STEP_GRID_GENERIC_NAME;
         this.domain.canEditCurrentOperationStep = true;
@@ -731,10 +695,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             wi.selectedOperationStep = params;
             return wi;
         });
-        const stepOrderSettings = this.stepOrderAttachSettings();
-        if (stepOrderSettings) {
-            stepOrderSettings.attachmentGrp = 0;
-            this.stepOrderAttachSettings.set(stepOrderSettings);
+        if (this.stepOrderAttachSettings()) {
+            this.stepOrderAttachSettings.update(s => ({ ...s, attachmentGrp: 0 }));
         }
         this.getSpecificInstructionList(params);
     }
@@ -1225,17 +1187,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            const _wo = this.selectedWoSignal();
-            console.error('[CopySteps Debug] onContentReady fired', {
-                screenIsViewOnly: this.domain.screenIsViewOnly(),
-                isCopyStepsDisabled: this.isCopyStepsDisabled(),
-                recordEdited: this.domain.recordEdited(),
-                active: this.domain.active,
-                planNumber: _wo?.planNumber,
-                planApprovalStatus: _wo?.planApprovalStatus,
-                hasChangeEventParent: _wo ? !this.isNullOrEmpty(_wo.changeEventParentWorkOrder) : 'no wo',
-                workOrder: _wo?.workOrder
-            });
             $log.info('onContentReady', e);
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
@@ -1261,7 +1212,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         };
 
         gridConfig.onSelectionChanged = (e) => {
-            console.warn('[CopySteps Debug] onSelectionChanged fired - step selected:', e.selectedRowsData[0]?.operationCode);
             $log.info('onSelectionChanged', e);
             if (e.selectedRowsData[0] == self.selectedStep()) {
                 return;
@@ -1624,12 +1574,11 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             return wi;
         });
         datagrid.selectRows([this.gridKey], false);
-        const lookUpParamsValue = this.lookUpParams();
-        lookUpParamsValue.appliesTo = [ 'APPLIES_TO_MFG' ];
-        if (this.domain.alwEditRouteInspStepOnly()) {
-            lookUpParamsValue.launchExternalTypeList = this.domain.allowedOpMethods;
-        }
-        this.lookUpParams.set(lookUpParamsValue);
+        this.lookUpParams.update(p => ({
+            ...p,
+            appliesTo: ['APPLIES_TO_MFG'],
+            ...(this.domain.alwEditRouteInspStepOnly() ? { launchExternalTypeList: this.domain.allowedOpMethods } : {})
+        }));
 
         this.operationFindForm.loadComponent().then(element => {
             element.showFindForm();
@@ -1788,10 +1737,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         if (this.opRecordedEdited() == false) {
             this.selectedStepCopy.set(lodash.cloneDeep(this.selectedStep()));
         }
-        const selectedStepValue = this.selectedStep();
-        selectedStepValue.text = this.operationNotes();
-        selectedStepValue.textEdited = true;
-        this.selectedStep.set(selectedStepValue);
+        this.selectedStep.update(step => ({ ...step, text: this.operationNotes(), textEdited: true }));
         this.domain.recordEdited.set(true);
         this.opRecordedEdited.set(true);
     }
@@ -1800,12 +1746,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         if (this.opRecordedEdited() == false) {
             this.selectedStepCopy.set(lodash.cloneDeep(this.selectedStep()));
         }
-        const stepOrderSettings = this.stepOrderAttachSettings();
-        stepOrderSettings.attachmentGrp = grp;
-        this.stepOrderAttachSettings.set(stepOrderSettings);
-        const selectedStepValue = this.selectedStep();
-        selectedStepValue.stepOrderAttachmentGrp = grp;
-        this.selectedStep.set(selectedStepValue);
+        this.stepOrderAttachSettings.update(s => ({ ...s, attachmentGrp: grp }));
+        this.selectedStep.update(step => ({ ...step, stepOrderAttachmentGrp: grp }));
         this.domain.recordEdited.set(true);
         this.opRecordedEdited.set(true);
     }
@@ -2862,16 +2804,9 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         const recordEdited = this.domain.recordEdited();
         const active = this.domain.active;
         const screenIsViewOnly = this.domain.screenIsViewOnly();
-        const planNumber = selectedWo?.planNumber;
         const planApprovalStatus = selectedWo?.planApprovalStatus;
-        const result = recordEdited == true || active == false || screenIsViewOnly == true
-            || planNumber == 0 || (planApprovalStatus && planApprovalStatus != 'NEW') || hasChangeEventParent;
-        console.warn('[CopySteps Debug] isCopyStepsDisabled computed:', {
-            result,
-            recordEdited, active, screenIsViewOnly,
-            planNumber, planApprovalStatus, hasChangeEventParent
-        });
-        return result;
+        return recordEdited == true || active == false || screenIsViewOnly == true
+            || (planApprovalStatus && planApprovalStatus != 'NEW') || hasChangeEventParent;
     });
 
     updateDmWhereUsedList(): void {
