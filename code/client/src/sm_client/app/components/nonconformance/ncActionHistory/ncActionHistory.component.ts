@@ -56,7 +56,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
 
         if (!listNullOrEmpty(this.userData.suppliers)) {
-            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getPreviousState());
+            this.navigate([this.tipSharedService.stateInfoService.getPreviousState()], {});
         }
 
         this.ensureDomainNcDataLoaded().then(() => {

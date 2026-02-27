@@ -714,10 +714,12 @@ public class NonconformanceListDAO extends BaseDAO {
                 }
             }
 
-            Map<String, Object> filterParams = paginationUtilDAO.getParameterBindingFilterParameters();
-            for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
-                query.setParameter(entry.getKey(), entry.getValue());
-            }
+            //commenting out as this is causing an error after the 19.10 merge to master
+            //this may not be needed based on changes made in 2442284, but leaving here just in case
+            //Map<String, Object> filterParams = paginationUtilDAO.getParameterBindingFilterParameters();
+            //for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+            //    query.setParameter(entry.getKey(), entry.getValue());
+            //}
 
             List<Object[]> queryResponse = query.list();
 

@@ -31,7 +31,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 @Component({
     selector: 'inventory-master-list',
     templateUrl: './inventoryMasterList.html',
-    styleUrls: ['./revised-modal.css'],
     standalone: true,
     imports: [
         QueryBuilderComponent,

@@ -30,11 +30,11 @@ import { TipConditionFormatModule } from "../../tipBasicComponents/tip-condition
         TipTrimSpaceModule,
         // MIGRATION: Angular Router will be configured separately
         RouterModule.forChild([
-  {
-    path: '',
-    children: []
-  }
-]),
+          {
+            path: '',
+            children: []
+          }
+        ]),
         TipAttachmentBarModule,
         GridModule,
         DxHtmlEditorModule,
@@ -49,7 +49,8 @@ import { TipConditionFormatModule } from "../../tipBasicComponents/tip-condition
         TipDateFieldModule,
         DxCheckBoxModule,
         TipConditionFormatModule
-    ],
-    declarations: [InventoryMasterComponent]
+    ]
 })
-export class InventoryMasterModule {}
+class InventoryMasterModule { }
+
+export { InventoryMasterModule };
