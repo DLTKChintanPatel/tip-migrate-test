@@ -2114,6 +2114,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         let charDimList = [];
         let critRecordList = [];
         textRows = textRows.filter(row => !isNullOrEmptyString(row));
+        textRows = this.consolidateVerticalTextRows(textRows);
         let hasMultiple = textRows.length > 1;
         let index = 1;
         textRows.forEach(textRow => {
@@ -2153,6 +2154,48 @@ export class CharManagementFormView extends CharManagementCommonController imple
         });
         bubble.charDimProperties = JSON.stringify(charDimList);
         bubble.critRecordList = JSON.stringify(critRecordList);
+    }
+
+    // If every row in the list is a single non-whitespace character and the
+    // combined string contains at least one digit, merge all rows into one.
+    // This corrects vertical-text OCR output where each character lands on its
+    // own line (e.g. ["5", ".", "0", "0"] → ["5.00"]).
+    consolidateVerticalTextRows(textRows: string[]): string[] {
+        if (textRows.length <= 1) {
+            return textRows;
+        }
+        const allSingleChar = textRows.every(row => row.replace(/\s/g, '').length <= 1);
+        if (!allSingleChar) {
+            return textRows;
+        }
+        const combined = textRows.map(row => row.trim()).join('');
+        if (!/\d/.test(combined)) {
+            return textRows;
+        }
+        return [combined];
+    }
+
+    // Applies the same single-char consolidation to already-stored dimension rows
+    // so that bubbles saved before the fix are corrected when the viewer opens.
+    consolidateVerticalCharDimRows() {
+        if (!this.charDimensionsList || this.charDimensionsList.length <= 1) {
+            return;
+        }
+        const allSingleChar = this.charDimensionsList.every(
+            row => (row.rowText || '').replace(/\s/g, '').length <= 1
+        );
+        if (!allSingleChar) {
+            return;
+        }
+        const combined = this.charDimensionsList.map(row => (row.rowText || '').trim()).join('');
+        if (!/\d/.test(combined)) {
+            return;
+        }
+        this.initCharDimProperties(combined, this.currentBubbleRecord, this.currentBubbleId);
+        this.charDimensionsList = JSON.parse(this.currentBubbleRecord.charDimProperties);
+        this.critRecordList = JSON.parse(this.currentBubbleRecord.critRecordList);
+        this.charDimEdited = false;
+        this.bubbleUpdated(this.currentBubbleId, 0, false);
     }
 
     updateCharDimProperties(self?, charDimensionList?, bubbleRecord?) {
@@ -2196,13 +2239,18 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     addTextToCharDim(self, text, index) {
+        let container = document.createElement('div');
+        container.style.display = 'flex';
+        container.style.alignItems = 'center';
+        container.style.position = 'relative';
+        container.style.top = '20px';
+        container.style.marginBottom = '4px';
+
         let html = document.createElement('div');
         html.id = self.getCharDimensionTextId(index);
         html.innerHTML = self.prepareGdtSymbol(text);
         html.contentEditable = this.charDimEnabled ? "true" : "false";
-        html.style.width =  "300px";
-        html.style.position = "relative";
-        html.style.top = '20px';
+        html.style.width = '260px';
         html.style.left = '20px';
         html.style.border = "none";
         html.style.resize = "none";
@@ -2233,7 +2281,45 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 self.scopeApply();
             }
         };
-        $('#charBody').append(html);
+
+        container.appendChild(html);
+
+        if (self.charDimEnabled && self.charDimensionsList.length > 1) {
+            let deleteBtn = document.createElement('button');
+            deleteBtn.type = 'button';
+            deleteBtn.innerHTML = '&times;';
+            deleteBtn.style.marginLeft = '4px';
+            deleteBtn.style.border = 'none';
+            deleteBtn.style.background = 'transparent';
+            deleteBtn.style.cursor = 'pointer';
+            deleteBtn.style.color = '#999';
+            deleteBtn.style.fontSize = '16px';
+            deleteBtn.style.lineHeight = '1';
+            deleteBtn.onclick = function(e) {
+                e.stopPropagation();
+                self.deleteCharDimRow(index - 1);
+            };
+            container.appendChild(deleteBtn);
+        }
+
+        $('#charBody').append(container);
+    }
+
+    deleteCharDimRow(rowIndex: number) {
+        if (!this.charDimEnabled || this.charDimensionsList.length <= 1) {
+            return;
+        }
+        this.updateCharDimProperties(this);
+        this.charDimensionsList.splice(rowIndex, 1);
+        this.critRecordList.splice(rowIndex, 1);
+        this.currentBubbleRecord.charDimProperties = JSON.stringify(this.charDimensionsList);
+        this.currentBubbleRecord.critRecordList = JSON.stringify(this.critRecordList);
+        this.currentBubbleRowIndex = Math.min(this.currentBubbleRowIndex, this.charDimensionsList.length - 1);
+        this.currentBubbleRow = this.charDimensionsList[this.currentBubbleRowIndex] || {};
+        this.charDimModified();
+        this.bubbleUpdated(this.currentBubbleId, 0, false);
+        this.updateCharDim(this, this.charDimensionsList);
+        this.scopeApply();
     }
 
     replaceSpanTags(text) {
@@ -3740,10 +3826,13 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.currentBubbleRecord = this.getBubble(bubbleElement.id, this.domain.bubbleList);
         if (!isObjectNullOrEmpty(this.currentBubbleRecord)) {
             this.charDimensionsList = JSON.parse(this.currentBubbleRecord.charDimProperties);
+            this.critRecordList = JSON.parse(this.currentBubbleRecord.critRecordList);
+            if (this.currentBubbleRecord.bubbleState === 'N' && !this.isScreenReadOnly) {
+                this.consolidateVerticalCharDimRows();
+            }
             this.currentBubbleRow = (this.charDimensionsList && this.charDimensionsList.length > 0) ?
                 this.charDimensionsList[0] : {};
             this.currentBubbleRowIndex = 0;
-            this.critRecordList = JSON.parse(this.currentBubbleRecord.critRecordList);
             this.charDimEnabled = this.currentBubbleRecord.bubbleState == "N" && !this.isScreenReadOnly;
             this.acceptEditLabel = this.charDimEnabled ? this.getVariMessage("ACCEPT") : this.getVariMessage("EDIT");
             this.updateCharDim(this, this.charDimensionsList);
