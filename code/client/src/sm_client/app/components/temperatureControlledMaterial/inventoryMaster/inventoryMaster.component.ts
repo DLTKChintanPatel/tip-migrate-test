@@ -28,8 +28,6 @@ import { dateToFrmtDate, dateToFrmtDateDetailed, dateToFrmtDateDetailedWithoutAm
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { GridComponent } from '../../tipBasicComponents/grid/grid.component';
-import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
-import { InventoryMasterListService } from './inventoryMasterList/inventoryMasterList.service';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { MemoRequestDTO } from 'src/sm_client/app/common/dataservice/dto/memoRequestDTO.model';
@@ -49,6 +47,7 @@ import { ValueChangedEvent } from 'devextreme/ui/text_box';
 import { ColumnEditCellTemplateData } from 'devextreme/ui/data_grid';
 import { TCMInventoryReportRequestDTO } from 'src/sm_client/app/common/dataservice/dto/tCMInventoryReportRequestDTO.model';
 import { TcmLabelDTO } from 'src/sm_client/app/common/dataservice/dto/tcmLabelDTO.model';
+import { GridHelper } from '../../tipBasicComponents/grid/gridHelper.util';
 import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.module';
 import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
 
@@ -81,18 +80,13 @@ interface TcmInventoryRequalificationType extends TcmInventoryRequalification {
 export class InventoryMasterComponent extends InventoryMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     requalificationCommentText: string;
     inventoryMasterListGridContainer: string;
-    inventoryMasterListGridConfig: any;
-    inventoryMasterListGenericName: string;
-    inventoryMasterListGridHelper: any;
     copyRecordGeneratorGridContainer: string;
     copyRecordGeneratorGridConfig: TipGridConfig<CopyInventoryRecordDTO>;
-    showWarningMsgForRequalification = signal<boolean>(false);
     qrImage: HTMLImageElement;
     yesNoModalMessageList: string[];
     receiveNumberWarnMessages: string[];
     selectedInventoryData: TCMInventoryRecordDTOExtenedType[];
     requalificationAttachSettings: TipAttachmentSettings;
-    requalificationCommentsAttachmentSettings: TipAttachmentSettings;
     changeStatusAttachmentSettings: TipAttachmentSettings;
     memoEdited: boolean;
     warningMessageYesNoCancel: string;
@@ -123,7 +117,16 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
         this.auditTrailComponent.componentSetter(element);
     }
-
+    @ViewChild('massCommentsEditor') set initMassCommentsEditor(value: DxHtmlEditorComponent) {
+        this.domain.massCommentsEditorComponent = value;
+    }
+    @ViewChild('inventoryMassUpdateAttachement') set initInventoryMassUpdateAttachement(value: TipAttachmentBarComponent) {
+        this.domain.inventoryMassUpdateAttachementComponent = value;
+    }
+    @ViewChild(GridComponent) set initMassListGridComponent(value: GridComponent) {
+        this.domain.inventoryMasterMassListGridComponent = value;
+    }
+    
     constructor(public inventoryMasterService: InventoryMasterService, public domain: InventoryMasterDomain,
         public tipSharedService: TipSharedService, public inventoryMasterListService: InventoryMasterListService, router: Router) {
         super('inventorymaster', inventoryMasterService, domain, tipSharedService, router);
@@ -136,8 +139,15 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
         this.domain.supplierRestricted.set(this.domain.supplierRestrictionObj.supplierRestricted);
         this.inventoryMasterListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_MASTER_LIST_GRID_CONTAINER;
-        this.inventoryMasterListGenericName = GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_MASTER_LIST_GRID_CONTAINER;
         this.copyRecordGeneratorGridContainer = GRID_CONTAINERS_GENERIC_NAMES.COPY_RECORD_GENERATOR_GRID_CONTAINER;
+        
+
+        this.domain.inventoryMasterMassListGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_MASTER_MASS_LIST_GRID_CONTAINER;
+        this.domain.inventoryMasterMassListGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.INVENTORY_MASTER_MASS_LIST_GRID_GENERIC_NAME;
+        this.domain.massAttachmentGrp = 0;
+        if (!this.lang()) {
+            this.initLanguage();
+        }
 
     }
     ngOnInit(): void {
@@ -149,32 +159,8 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
         this.setAccess();
         this.getActiveStatuses();
         this.prepareWarningMessageList();
-
-        // Subscribe to enhanced modal events from list component (JMW-0001.06)
-        this.subscribeToEventQueueService(this.domain, 'OPEN_ENHANCED_MASS_UPDATE_MODAL', (data: any) => {
-
-            // Set modal state for mass update launch
-            this.modalMode.set(data.mode || 'update');
-            this.isModalReadOnly.set(false);
-            this.launchedFromHeader.set(false);
-
-            // Initialize modal with current data
-            this.populateModalWithCurrentData();
-
-            // Perform initial calculations
-            this.recalculateRemainingMechanicalLife();
-            this.recalculateHandlingLifeFields();
-        });
-
-        // Subscribe to grid selection changes to update header button state
-        this.subscribeToEventQueueService(this.domain, 'INVENTORY_MASTER_SELECTION_CHANGED', (data: any) => {
-            // Trigger change detection to update canRequalifyFromHeader()
-            setTimeout(() => {
-                // This will cause Angular to re-evaluate the canRequalifyFromHeader() method
-            }, 0);
-        });
     }
-
+    
     ngOnDestroy(): void {
         super.onDestroy();
     }
@@ -182,17 +168,17 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     ngAfterViewInit(): void {
         this.onAfterViewInit();
         this.copyRecordGeneratorGridConfig = this.getCopyRecordGeneratorGridConfig();
-        this.inventoryMasterListGridConfig = this.getInventoryMasterListGridConfig();
-        this.inventoryMasterListGridHelper = new GridHelper(this.tipSharedService.angularDataService,
-            this.inventoryMasterListGridContainer,
-            this.inventoryMasterListGenericName,
-            null);
         this.setRequalificationAttachmentConfig();
-        this.setRequalificationCommentsAttachmentConfig();
         this.setChangeStatusAttachmentConfig();
         this.getEditorConfigInvMasMemo();
         this.getEditorConfigChangeStatusMemo();
         this.auditTrailComponent.loadComponent();
+        this.domain.inventoryMasterMassListGridHelper = new GridHelper(this.tipSharedService.angularDataService,
+            this.domain.inventoryMasterMassListGridContainer,
+            this.domain.inventoryMasterMassListGenericName,
+            this.domain.inventoryMasterMassListGridComponent.getGridInstance());
+        this.loadAttachmentSettings();
+        this.setupMassUpdateModalDrag();
     }
 
     prepareWarningMessageList() {
@@ -290,10 +276,10 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                 "receiverNumber":               this.selectedInventoryData[inventoryItem].receiverNumber ?? '',
                 "requalificationLimit":         this.selectedInventoryData[inventoryItem].requalificationLimit ? this.selectedInventoryData[inventoryItem].requalificationLimit.toString() : null,
                 "requalificationPerformed":     this.selectedInventoryData[inventoryItem].reqLimitByPerformed ? this.selectedInventoryData[inventoryItem].reqLimitByPerformed.toString() : '0',
-                "storageLifeExpirationDate":    this.selectedInventoryData[inventoryItem].storageLifeExpirationDate? moment(this.selectedInventoryData[inventoryItem].storageLifeExpirationDate).format("MM/DD/YYYY").toString() : '',
+                "storageLifeExpirationDate":    this.selectedInventoryData[inventoryItem].storageLifeExpirationDate? moment(this.selectedInventoryData[inventoryItem].storageLifeExpirationDate).format("MM/DD/YYYY").toString() : '', 
                 "remainingHandlingLifeMinutes": this.selectedInventoryData[inventoryItem].remainingHandlingLifeMinutes ? this.selectedInventoryData[inventoryItem].remainingHandlingLifeMinutes.toString() : '',
                 "remainingContainerQty":        this.selectedInventoryData[inventoryItem].remainingContainerQty ? this.selectedInventoryData[inventoryItem].remainingContainerQty.toString() : '',
-                "handlingLifeMinutes":          this.selectedInventoryData[inventoryItem].handlingLifeMinutes ? this.selectedInventoryData[inventoryItem].handlingLifeMinutes.toString() : '',
+                "handlingLifeMinutes":          this.selectedInventoryData[inventoryItem].handlingLifeMinutes ? this.selectedInventoryData[inventoryItem].handlingLifeMinutes.toString() : '', 
                 "shelfLifeCalcDateType":        this.selectedInventoryData[inventoryItem].shelfLifeCalcDateType ? this.selectedInventoryData[inventoryItem].shelfLifeCalcDateType : '',
                 "statusType":                   this.selectedInventoryData[inventoryItem].statusType ?? ''
                // "dateOfReceiptCompletion": this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion ? moment(this.selectedInventoryData[inventoryItem].dateOfReceiptCompletion).format("MM/DD/YYYY").toString() : ''
@@ -421,179 +407,6 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
             return im;
         });
     }
-
-    setRequalificationCommentsAttachmentConfig() {
-        this.requalificationCommentsAttachmentSettings = {
-            'isViewOnly':          this.domain.isScreenReadOnly() || this.domain.pwAdmin().limitChangeInventoryStatusOnly === 'T',
-            'moduleType':          'TCM',
-            'canInsertAttachment': true,
-            'maxAttachmentSize':   2,
-            'allowProprietary':    false,
-            'canShowProprietary':  true,
-            'businessUnit':        '',
-            'attachmentGrp':       0,
-            'viewingDoc':          false
-        };
-        this.setupAttachBars(this.requalificationCommentsAttachmentSettings);
-    }
-
-    saveRequalificationCommentsAttachment(attachmentGrp: number) {
-        // Save the attachment group for comments section
-        // This can be linked to domain if needed
-    }
-
-    // Toggle switch methods for enhanced modal
-    selectContainerAction(action: 'increase' | 'decrease') {
-        this.containerQtyActionType.set(action);
-    }
-
-    selectMechanicalAction(action: 'increase' | 'decrease') {
-        this.mechanicalLifeActionType.set(action);
-        // Trigger calculation when toggle state changes
-        this.calculateNewAccumulatedTimeFromUpdate();
-    }
-
-    selectHandlingAction(action: 'increase' | 'decrease') {
-        this.handlingLifeActionType.set(action);
-    }
-
-    /**
-     * Handles changes to mechanical life update amount field
-     * Triggers recalculation of New Accumulated Time based on toggle state
-     */
-    onMechanicalLifeUpdateChange(): void {
-        this.calculateNewAccumulatedTimeFromUpdate();
-    }
-
-    // ===== FUNCTION-BASED UPDATE METHODS FOR SIGNAL BINDINGS =====
-
-    /**
-     * Updates mechanicalLifeUpdateValue signal and triggers recalculation
-     */
-    onMechanicalLifeUpdateValueChange(value: number): void {
-        this.mechanicalLifeUpdateValue.set(value);
-        this.recalculateRemainingMechanicalLife();
-        this.calculateNewAccumulatedTimeFromUpdate();
-    }
-
-    /**
-     * Updates handlingLifeUpdateValue signal and triggers recalculation
-     */
-    onHandlingLifeUpdateValueChange(value: number): void {
-        this.handlingLifeUpdateValue.set(value);
-        this.recalculateHandlingLifeFields();
-    }
-
-    /**
-     * Updates newRemainingMechanicalLifeMinutes signal
-     * Computed signal newAccumulatedTime will auto-update
-     */
-    onNewRemainingMechanicalLifeMinutesChange(value: number): void {
-        this.newRemainingMechanicalLifeMinutes.set(value);
-    }
-
-    /**
-     * Updates newRemainingHandlingLifeMinutes signal
-     * Computed signal newStagingLifeMinutes will auto-update
-     */
-    onNewRemainingHandlingLifeMinutesChange(value: number): void {
-        this.newRemainingHandlingLifeMinutes.set(value);
-    }
-
-    /**
-     * Updates newLifeLimitExpDate signal and syncs to grid data
-     */
-    onNewLifeLimitExpDateChange(value: string): void {
-        this.newLifeLimitExpDate.set(value);
-        this.updateGridDataWithNewLifeLimitExpDate();
-    }
-
-    /**
-     * Updates modalMode signal (for radio button selection)
-     */
-    onModalModeChange(value: 'requalification' | 'update'): void {
-        this.modalMode.set(value);
-    }
-
-    /**
-     * Updates mechanicalLifeUpdateAmount signal and triggers calculation
-     */
-    onMechanicalLifeUpdateAmountChange(value: number): void {
-        this.mechanicalLifeUpdateAmount.set(value);
-        this.calculateNewAccumulatedTimeFromUpdate();
-    }
-
-    /**
-     * Updates currentDateOfReceiptCompletion signal
-     */
-    onCurrentDateOfReceiptCompletionChange(value: string): void {
-        this.currentDateOfReceiptCompletion.set(value);
-    }
-
-    /**
-     * Handles changes to New Life Limit Expiration Date field
-     * Updates the mass update grid data with the new value
-     */
-    // onNewLifeLimitExpDateChange(): void {
-    //     this.updateGridDataWithNewLifeLimitExpDate();
-    // }
-
-    /**
-     * Updates the mass update grid data with the current newLifeLimitExpDate value
-     */
-    private updateGridDataWithNewLifeLimitExpDate(): void {
-        // Update the selected rows in curretnlySelectedInventoryMasterRows
-        if (this.domain.curretnlySelectedInventoryMasterRows() && this.domain.curretnlySelectedInventoryMasterRows().length > 0) {
-            const lifeLimitExp = this.newLifeLimitExpDate();
-            this.domain.curretnlySelectedInventoryMasterRows().forEach((selectedRow) => {
-                selectedRow.newLifeLimitExpDate = lifeLimitExp;
-            });
-        }
-
-        // Clear newLifeLimitExpDate from ALL grid rows first, then update only selected ones
-        if (this.domain.inventoryMasterListGridData() && this.domain.curretnlySelectedInventoryMasterRows()) {
-            // Clear all rows first
-            this.domain.inventoryMasterListGridData().forEach(row => {
-                row.newLifeLimitExpDate = null;
-            });
-
-            // Update only the currently selected rows
-            this.domain.curretnlySelectedInventoryMasterRows().forEach((selectedRow) => {
-                const gridRowIndex = this.domain.inventoryMasterListGridData().findIndex(gridRow =>
-                    gridRow.inventoryItemNumber === selectedRow.inventoryItemNumber &&
-                    gridRow.tcmInventoryPk === selectedRow.tcmInventoryPk
-                );
-
-                if (gridRowIndex !== -1) {
-                    this.domain.inventoryMasterListGridData()[gridRowIndex].newLifeLimitExpDate = this.newLifeLimitExpDate();
-                }
-            });
-        }
-    }
-
-    /**
-     * Calculates New Accumulated Time based on update amount and toggle state
-     * Formula: New Accumulated Time = (New Mechanical Life Minutes - Remaining Mechanical Life Minutes Update)
-     */
-    private calculateNewAccumulatedTimeFromUpdate(): void {
-        const mechanicalLife = this.mechanicalLifeUpdateValue();
-        const updateAmount = this.mechanicalLifeUpdateAmount();
-
-        if (mechanicalLife > 0 && updateAmount > 0) {
-            if (this.mechanicalLifeActionType() === 'decrease') {
-                // Decrease: New Remaining = Current Remaining - Update Amount
-                const newRemaining = Math.max(0, this.newRemainingMechanicalLifeMinutes() - updateAmount);
-                // newAccumulatedTime will auto-update via computed signal
-                this.newRemainingMechanicalLifeMinutes.set(newRemaining);
-            } else if (this.mechanicalLifeActionType() === 'increase') {
-                // Increase: New Remaining = Current Remaining + Update Amount
-                const newRemaining = this.newRemainingMechanicalLifeMinutes() + updateAmount;
-                // newAccumulatedTime will auto-update via computed signal
-                this.newRemainingMechanicalLifeMinutes.set(newRemaining);
-            }
-        }
-    }
-
     openChangeStatusPrompt() {
         this.getMemo();
         this.domain.statusChangedBy.set(this.userData.loginId);
@@ -736,16 +549,8 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     }
 
     allowRequalification() {
-        // JMW-0001.02: Disable when more than one row is selected on the List grid
-        if (this.domain.curretnlySelectedInventoryMasterRows() && this.domain.curretnlySelectedInventoryMasterRows().length > 1) {
-            return false;
-        }
-
-        return this.domain.pwAdmin().allowInventoryRequalification === 'T' &&
-               this.domain.currentSelectedIM().requalificationLimit > 0 &&
-               this.domain.currentSelectedIM().requalificationPerformed < this.domain.currentSelectedIM().requalificationLimit;
+        return !this.isMultipleRowsSelected() && this.domain.pwAdmin.allowInventoryRequalification === 'T' && this.domain.currentSelectedIM.requalificationLimit > 0 && this.domain.currentSelectedIM.requalificationPerformed < this.domain.currentSelectedIM.requalificationLimit;
     }
-
     canSave() {
         return !this.domain.isScreenReadOnly() && this.domain.recordEdited;
     }
@@ -774,60 +579,15 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
             this.domain.dispatchEvent('SAVE_CHANGES');
         });
     }
-
-    canEdit() {
-        return !(this.domain.isScreenReadOnly() || this.domain.pwAdmin().limitChangeInventoryStatusOnly === 'T');
-    }
-
-    /**
-     * Check if header requalification button should be enabled (JMW-0001.02)
-     * Disabled when multiple rows are selected, enabled for new inventory creation
-     */
-    canRequalifyFromHeader(): boolean {
-        if (!this.canEdit()) return false;
-
-        // Always enable for new inventory creation (check multiple conditions)
-        if (this.domain.isImCreating || this.domain.newRecord()) {
-            return true;
-        }
-
-        // Also enable if current selected record has no primary key (new record)
-        if (this.domain.currentSelectedIM() &&
-            (!this.domain.currentSelectedIM().tcmInventoryPk || this.domain.currentSelectedIM().tcmInventoryPk === 0)) {
-            return true;
-        }
-
-        // Enable if no inventory is selected (could be creating new)
-        if (!this.domain.currentSelectedIM() || !this.domain.currentSelectedIM().tcmInventoryPk) {
-            return true;
-        }
-
-        // Check if multiple rows are selected in the grid
-        if (this.domain.curretnlySelectedInventoryMasterRows() &&
-            this.domain.curretnlySelectedInventoryMasterRows().length > 1) {
-            return false;
-        }
-
-        return true;
-    }
-
     openRequalificationPrompt() {
-        if (!this.domain.currentSelectedIM() || !this.domain.currentSelectedIM().tcmInventoryPk) {
-            this.tipSharedService.messageDialogBoxService.show("Please select an inventory record first.", this.enums.MESSAGE_DIALOG_BOX.OK);
-            return;
-        }
-
         this.resetRequalificationData();
-
-        // JMW-0001.07: Launch the Enhanced Modal Design modal for header requalification
-        this.openEnhancedRequalificationModal();
+        this.domain.massUpdateType = 'requalification';
+        this.domain.isLauchedFromHeader = true;
+        this.massUpdateRequalificationOpen();
     }
 
     resetRequalificationData(): void {
-        this.domain.newLifeLimitExpDate.set("");
-        this.domain.newShelfLifeWipExpirationDate.set(undefined);
-        this.domain.newRemainingRoomMinutes.set(undefined);
-        this.domain.newShelfLifeExpirationDate.set(undefined);
+         this.domain.newLifeLimitExpDate.set("");
         this.domain.requalificationAttachmentGrp = 0;
         this.requalificationAttachSettings.attachmentGrp = 0;
         this.requalificationCommentText = '';
@@ -873,82 +633,6 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     cancelRequalification () {
         TipAttachmentBarComponent.cancelAttachmentBars([ this.requalificationAttachComponent() ]);
     }
-
-    saveRequalification(checkCured: boolean = true, updateCured: boolean = false) {
-        TipAttachmentBarComponent.saveAttachmentBars([ this.requalificationAttachComponent() ]).then(() => {
-            const params = {
-                "requalificationRecord": {
-                    "tcmInventoryPk":                 this.domain.currentSelectedIM().tcmInventoryPk,
-                    "requalifiedBy":                  this.domain.requalifiedBy(),
-                    "dateOfRequalification":          this.domain.dateOfRequalification() ? dateToFrmtDate(this.domain.dateOfRequalification()) : "",
-                    "authorizingDocument":            this.domain.authorizingDocument(),
-                    "currentShelfLifeExpirationDate": dateToFrmtDate(this.domain.currentSelectedIM().shelfLifeExpirationDate),
-                    "currrentRemainingRoomMinutes":   this.domain.currentSelectedIM().remaininingRoomMinutes,
-                    "newShelfLifeExpirationDate":     dateToFrmtDate(this.domain.newShelfLifeExpirationDate()),
-                    "newShelfLifeWipExpirationDate":  this.domain.newShelfLifeWipExpirationDate(),
-                    "newRemainingRoomMinutes":        this.domain.newRemainingRoomMinutes(),
-                    "newLifeLimitExpDate":            dateToFrmtDate(this.domain.newLifeLimitExpDate()),
-                    "currentLifeLimitExpDate":        dateToFrmtDate(this.domain.currentSelectedIM().lifeLimitExpDate),
-                    "commentsMtsn":                   0,
-                    "rStatus":                        'A',
-                    "businessUnit":                   this.userData.businessUnit,
-                    "attachmentGrp":                  this.domain.requalificationAttachmentGrp
-                },
-                "newShelfLifeWipExpirationDate": dateToFrmtDateDetailedWithoutAmPm(this.domain.newShelfLifeWipExpirationDate()),
-                "commentText":                   this.requalificationCommentText,
-                "commentUpdated":                true,
-                "businessUnit":                  this.userData.businessUnit,
-                "rStatus":                       'A',
-                "checkCured":                    checkCured,
-                "updateCured":                   updateCured
-            };
-
-            this.formatRequalificationRecord(params.requalificationRecord);
-
-            this.validateRequalificationData(params.requalificationRecord)
-                .then(validationData => {
-                    if (validationData.data === true) {
-                        this.inventoryMasterService.requalifyInventory(params)
-                            .subscribe(data => {
-                                if (data.message === 'INVALID_LOGIN_ID') {
-                                    let warningMessage = this.lang().ENTER_VALID_LOGIN_ID;
-                                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                    document.getElementById('#requalifiedByInput').focus();
-                                } else if (data.message === 'ALLOCATED_MATERIAL_NOT_CURED_YES_NO') {
-                                    this.warningMessageYesNoCancel = this.lang()[data.message];
-                                    showModal("#warningMessYesNoCancel");
-                                } else {
-                                    this.updateDmWhereUsedList(true);
-                                    hideModal('#requalification');
-                                    const newRequalificationPerformed = this.domain.currentSelectedIM().requalificationPerformed + 1;
-                                    this.updateCurrentImAfterRequalification('requalificationPerformed', newRequalificationPerformed);
-                                    this.updateCurrentImAfterRequalification('shelfLifeExpirationDate', this.domain.newShelfLifeExpirationDate());
-                                    this.updateCurrentImAfterRequalification('shelfLifeWipExpirationDate', this.domain.newShelfLifeWipExpirationDate());
-                                    this.updateCurrentImAfterRequalification('remainingRoomMinutes', this.domain.newRemainingRoomMinutes());
-                                    this.updateCurrentImAfterRequalification('lifeLimitExpDate', this.domain.newLifeLimitExpDate());
-                                    this.updateCurrentImAfterRequalification('dateRevised', new Date());
-                                    this.updateCurrentImAfterRequalification('revision', this.domain.currentSelectedIM().revision + 1);
-                                    this.domain.clearRequalificationData();
-                                    this.domain.dispatchEvent('INVENTORY_MASTER_RECORD_CHANGED');
-                                }
-                            });
-                    } else {
-                        if (validationData.warningMessage) {
-                            this.tipSharedService.messageDialogBoxService.show(validationData.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                setTimeout(() => {
-                                    $(validationData.focusElement).focus();
-                                }, 100);
-                            });
-                        } else {
-                            setTimeout(() => {
-                                $(validationData.focusElement).focus();
-                            }, 100);
-                        }
-                    }
-                });
-        });
-    }
-
     updateCurrentImAfterRequalification(key: string, value: any) {
         let index = this.domain.inventoryMasterListGridData().indexOf(this.domain.currentInventoryMasterListGridResults()[this.domain.currentIMIndex]);
         this.domain.currentSelectedIM.update(im => {
@@ -1268,7 +952,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
                 hideModal('#copyRecordModal');
                 this.domain.copyRecordWIP.set(true);
                 this.createIm();
-
+            
             } else {
                 hideModal('#copyRecordModal');
                 this.tipSharedService.messageDialogBoxService.show(numberOfCopiesValidation.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
@@ -1522,623 +1206,24 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     dateToFrmtDate(date: string) {
         return dateToFrmtDate(date);
     }
-
-    getInventoryMasterListGridConfig() {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.inventoryMasterListGridContainer);
-        gridConfig.columns = this.inventoryMasterListService.getInventoryMasterMassGridColumns(this.lang());
-        gridConfig.columnAutoWidth = true;
-        gridConfig.wordWrapEnabled = true;
-        gridConfig.export = {
-            "enabled": true,
-            "allowExportSelectedData": true
-        };
-        (gridConfig.export as any).texts = {
-            "exportTo": "Export",
-            "exportAll": "Export All Data",
-            "exportSelectedRows": "Export Selected Rows"
-        };
-        gridConfig.columnChooser = {
-            "enabled": true
-        };
-        (gridConfig.columnChooser as any).mode = "select";
-        gridConfig.groupPanel = {
-            "visible": true
-        };
-        (gridConfig.groupPanel as any).emptyPanelText = "Drag a column header here to group by that column";
-        gridConfig.headerFilter = {
-            "visible": true
-        };
-        gridConfig.filterRow = {
-            "visible": true
-        };
-        // Search panel configuration
-        (gridConfig as any).searchPanel = {
-            "visible": true,
-            "width": 250,
-            "placeholder": "Search all columns...",
-            "highlightSearchText": true,
-            "searchVisibleColumnsOnly": false
-        };
-        (gridConfig as any).toolbar = {
-            "items": [
-                "groupPanel",
-                {
-                    "location": "after",
-                    "widget": "dxButton",
-                    "options": {
-                        "icon": "trash",
-                        "hint": "Delete Selected",
-                        "onClick": () => {
-                            const gridInstance = this.inventoryMasterListGridHelper?.gridInstance;
-                            if (gridInstance) {
-                                const selectedRows = gridInstance.getSelectedRowsData();
-                                if (selectedRows.length > 0) {
-                                    // Add delete functionality here
-                                }
-                            }
-                        }
-                    }
-                },
-                {
-                    "location": "after",
-                    "widget": "dxButton",
-                    "options": {
-                        "icon": "save",
-                        "hint": "Save Grid Config"
-                    }
-                },
-                {
-                    "location": "after",
-                    "widget": "dxSelectBox",
-                    "options": {
-                        "width": 200,
-                        "placeholder": "Select..."
-                    }
-                },
-                {
-                    "location": "after",
-                    "widget": "dxButton",
-                    "options": {
-                        "icon": "clearformat",
-                        "hint": "Clear Filters",
-                        "onClick": () => {
-                            const gridInstance = this.inventoryMasterListGridHelper?.gridInstance;
-                            if (gridInstance) {
-                                gridInstance.clearFilter();
-                                gridInstance.clearSorting();
-                            }
-                        }
-                    }
-                },
-                "exportButton",
-                "columnChooserButton"
-            ]
-        };
-        // Enable header filter for advanced filtering
-        gridConfig.headerFilter = {
-            "visible": false,
-            "allowSearch": true
-        };
-        gridConfig.scrolling = {
-            "mode": 'infinite'
-        };
-        gridConfig.onSelectionChanged = (e) => {
-            // Clear newLifeLimitExpDate from ALL rows when selection changes
-            if (this.domain.inventoryMasterListGridData()) {
-                this.domain.inventoryMasterListGridData().forEach((row) => {
-                    if (row.newLifeLimitExpDate) {
-                        row.newLifeLimitExpDate = null;
-                    }
-                });
-            }
-
-            // Update the domain selection data with current grid selection
-            this.domain.curretnlySelectedInventoryMasterRows.set(e.selectedRowsData);
-
-            // Apply current form field value to newly selected rows if form has value
-            const lifeLimitExp = this.newLifeLimitExpDate();
-            if (lifeLimitExp && e.selectedRowsData.length > 0) {
-                e.selectedRowsData.forEach((row) => {
-                    const gridRowIndex = this.domain.inventoryMasterListGridData().findIndex(gridRow =>
-                        gridRow.inventoryItemNumber === row.inventoryItemNumber &&
-                        gridRow.tcmInventoryPk === row.tcmInventoryPk
-                    );
-                    if (gridRowIndex !== -1) {
-                        this.domain.inventoryMasterListGridData.update(data => {
-                            data[gridRowIndex].newLifeLimitExpDate = lifeLimitExp;
-                            return data;
-                        });
-                    }
-                });
-            }
-        };
-        gridConfig.height = 300;
-        return gridConfig;
-    }
-
-    // Enhanced Requalification Modal Methods (Bug TFS-2331817)
-
-    // Field calculation signals for enhanced modal
-    mechanicalLifeUpdateValue = signal<number>(0);
-    handlingLifeUpdateValue = signal<number>(0);
-    newRemainingMechanicalLifeMinutes = signal<number>(0);
-    newRemainingHandlingLifeMinutes = signal<number>(0);
-    newLifeLimitExpDate = signal<string>('');
-    isModalReadOnly = signal<boolean>(false);
-    launchedFromHeader = signal<boolean>(false);
-    modalMode = signal<'requalification' | 'update'>('requalification');
-    currentDateOfReceiptCompletion = signal<string>('');
-
-    // Computed signals for calculated values
-    newAccumulatedTime = computed(() => {
-        const mechanicalLife = this.newRemainingMechanicalLifeMinutes();
-        const selectedRows = this.domain.curretnlySelectedInventoryMasterRows();
-        if (mechanicalLife && selectedRows && selectedRows.length > 0) {
-            return mechanicalLife - (selectedRows[0].remainingRoomMinutes || 0);
-        }
-        return 0;
-    });
-
-    newStagingLifeMinutes = computed(() => {
-        const handlingLife = this.newRemainingHandlingLifeMinutes();
-        if (handlingLife) {
-            return Math.floor(handlingLife * 0.1);
-        }
-        return 0;
-    });
-
-    /**
-     * Handles field value changes and triggers recalculations (JMW-0002.01, JMW-0002.02)
-     * Provides real-time calculations as user types
-     */
-    public onFieldValueChange(fieldName: string): void {
-        switch (fieldName) {
-            case 'mechanicalLifeUpdateValue':
-                this.recalculateRemainingMechanicalLife();
-                // Also trigger the update-based calculation if amount is set
-                this.calculateNewAccumulatedTimeFromUpdate();
-                break;
-            case 'handlingLifeUpdateValue':
-                this.recalculateHandlingLifeFields();
-                break;
-            case 'newRemainingMechanicalLifeMinutes':
-                // Computed signal will auto-update newAccumulatedTime
-                break;
-            case 'newRemainingHandlingLifeMinutes':
-                // Computed signal will auto-update newStagingLifeMinutes
-                break;
+    private setupMassUpdateModalDrag(): void {
+        const modalDialog = $('#massUpdateRequalificationModal').find('.modal-dialog');
+        if (modalDialog.length) {
+            (modalDialog as any)?.draggable?.('option', 'handle', '.modal-header, .modal-footer');
         }
     }
 
-    /**
-     * Recalculates remaining mechanical life and accumulated time (JMW-0002.01)
-     */
-    private recalculateRemainingMechanicalLife(): void {
-        const mechanicalLife = this.mechanicalLifeUpdateValue();
-        if (mechanicalLife && mechanicalLife > 0) {
-            const currentAccumulatedTime = this.domain.currentSelectedIM()?.accumulatedTime || 0;
-
-            // Calculate new remaining time - newAccumulatedTime will auto-update via computed signal
-            this.newRemainingMechanicalLifeMinutes.set(Math.max(0, mechanicalLife - currentAccumulatedTime));
-        } else {
-            // Clear values when no mechanical life is entered
-            this.newRemainingMechanicalLifeMinutes.set(this.domain.currentSelectedIM()?.remaininingRoomMinutes || 0);
-        }
+    isMultipleRowsSelected(): boolean {
+        const selectedRows = this.domain.inventoryMasterListGridComponent?.getGridInstance()?.getSelectedRowsData() || [];
+        return selectedRows.length > 1;
     }
 
-    /**
-     * Recalculates handling life fields including staging life (JMW-0002.02)
-     */
-    private recalculateHandlingLifeFields(): void {
-        const handlingLife = this.handlingLifeUpdateValue();
-        if (handlingLife && handlingLife > 0) {
-            const currentAccumulatedTime = this.domain.currentSelectedIM()?.accumulatedTime || 0;
-            // New Remaining = New Handling Life - Current Accumulated Time
-            // newStagingLifeMinutes will auto-update via computed signal
-            this.newRemainingHandlingLifeMinutes.set(Math.max(0, handlingLife - currentAccumulatedTime));
-        } else {
-            this.newRemainingHandlingLifeMinutes.set(0);
-        }
+    isMassUpdateRadioDisabled(): boolean {
+        return !this.domain.requalificationEnabled || this.domain.isLauchedFromHeader || !this.allowRequalification();
     }
-
-    /**
-     * Opens enhanced requalification modal (JMW-0001.01, JMW-0001.07)
-     * Radio select defaults to "Requalification" when launched from header - COMPLETELY READ-ONLY
-     */
-    public openEnhancedRequalificationModal(): void {
-        // Reset modal state completely before opening
-        this.resetEnhancedModalData();
-
-        // Set modal properties for header launch (JMW requirement: Default to Requalification, read-only)
-        this.modalMode.set('requalification');
-        this.isModalReadOnly.set(false); // Form fields are read-only when launched from header
-        this.launchedFromHeader.set(true);
-
-        // Populate with current data
-        this.populateModalWithCurrentData();
-
-        // Trigger calculations to ensure fields are up-to-date
-        this.recalculateRemainingMechanicalLife();
-        this.recalculateHandlingLifeFields();
-
-        // Open modal
-        showModal('#inventoryMassUpdateModal');
+    shouldShowContainerQuantity(): boolean {
+        return this.domain.massUpdateType !== 'requalification';
     }
-
-    /**
-     * Opens enhanced mass update modal (JMW-0001.06)
-     * Radio select defaulted to "Update" and editable when launched from list
-     */
-    public openEnhancedMassUpdateModal(): void {
-        // Reset modal state completely before opening
-        this.resetEnhancedModalData();
-
-        // Set modal properties for list launch (JMW requirement: Update + editable)
-        this.modalMode.set('update');
-        this.isModalReadOnly.set(false);
-        this.launchedFromHeader.set(false);
-
-        // Populate with current data
-        this.populateModalWithCurrentData();
-
-        // Trigger calculations to ensure fields are up-to-date
-        this.recalculateRemainingMechanicalLife();
-        this.recalculateHandlingLifeFields();
-
-        // Open modal
-        showModal('#inventoryMassUpdateModal');
-    }
-
-    /**
-     * Opens enhanced requalification modal for new inventory creation (writable)
-     * Used when creating new inventory and need to set requalification fields
-     */
-    public openEnhancedRequalificationModalForNewRecord(): void {
-        // Reset modal state completely before opening
-        this.resetEnhancedModalData();
-
-        // Set modal properties for new record (JMW requirement: Requalification + editable)
-        this.modalMode.set('requalification');
-        this.isModalReadOnly.set(false); // Form fields are editable for new records
-        this.launchedFromHeader.set(false); // Not launched from header, so radio buttons are enabled
-
-        // Populate with current data (or defaults for new record)
-        this.populateModalWithCurrentData();
-
-        // Trigger calculations to ensure fields are up-to-date
-        this.recalculateRemainingMechanicalLife();
-        this.recalculateHandlingLifeFields();
-
-        // Open modal
-        showModal('#inventoryMassUpdateModal');
-    }
-
-    /**
-     * Populates modal fields with current inventory data (JMW-0001.13)
-     */
-    private populateModalWithCurrentData(): void {
-        if (this.domain.currentSelectedIM()) {
-            const currentIM = this.domain.currentSelectedIM();
-
-            // Populate basic fields
-            this.mechanicalLifeUpdateValue.set(currentIM.roomLifeMinutes || 0);
-            this.handlingLifeUpdateValue.set(currentIM.handlingLifeMinutes || 0);
-            this.newRemainingMechanicalLifeMinutes.set(currentIM.remaininingRoomMinutes || 0);
-            this.newRemainingHandlingLifeMinutes.set(currentIM.remainingHandlingLifeMinutes || 0);
-            // newAccumulatedTime and newStagingLifeMinutes are computed signals - they auto-update
-            this.newLifeLimitExpDate.set(currentIM.newLifeLimitExpDate || '');
-
-            // Handle date fields safely
-            this.currentDateOfReceiptCompletion.set(currentIM.dateOfReceiptCompletion || '');
-        }
-    }
-
-    /**
-     * Handles refresh icon click with ROUTING_REV_MISMATCH_WITH_MFG_PLAN_HEADER prompt (JMW-0001.17, JMW-0001.18)
-     * Shows ROUTING_REV_MISMATCH_WITH_MFG_PLAN_HEADER: "Do you wish to recalculate new values on the form based updated values provided?"
-     */
-    public refreshValues(): void {
-        this.tipSharedService.messageDialogBoxService.show(
-            this.getVariMessage('RECALCULATE_NEW_VALUES_BASED_ON_UPDATED'),
-            this.enums.MESSAGE_DIALOG_BOX.YESNO
-        ).then(response => {
-            if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
-                // Continue with refresh when 'Yes' is selected
-                this.performRefreshRecalculation();
-            }
-            // Cancel refresh when 'No' is selected (no action needed - just close prompt)
-        });
-    }
-
-    private performRefreshRecalculation(): void {
-        if (this.mechanicalLifeUpdateValue() > 0) {
-            this.recalculateRemainingMechanicalLife();
-        }
-
-        if (this.handlingLifeUpdateValue() > 0) {
-            this.recalculateHandlingLifeFields();
-        }
-
-        this.updateNewShelfLifeExpirationDate();
-        this.refreshAllNewDataElements();
-    }
-
-    private updateNewShelfLifeExpirationDate(): void {
-        if (this.currentDateOfReceiptCompletion) {
-            let shelfLifeDays = this.domain.currentSelectedIM()?.shelfLifeDaysWip || 365;
-
-            if (shelfLifeDays > 0) {
-                const baseDate = new Date(this.currentDateOfReceiptCompletion());
-                baseDate.setDate(baseDate.getDate() + shelfLifeDays);
-                this.domain.newShelfLifeExpirationDate.set(dateToFrmtDate(baseDate));
-            }
-        }
-    }
-
-    /**
-     * Refreshes all 'New...' data elements based on current form values
-     */
-    private refreshAllNewDataElements(): void {
-        // Refresh New Life Limit Expiration Date if applicable
-        if (this.domain.currentSelectedIM()?.lifeLimitExpDate) {
-            this.newLifeLimitExpDate.set(this.domain.currentSelectedIM().lifeLimitExpDate);
-        }
-
-        // Refresh New Shelf Life WIP Expiration Date if applicable
-        if (this.domain.currentSelectedIM()?.shelfLifeWipExpirationDate) {
-            this.domain.newShelfLifeWipExpirationDate.set(this.domain.currentSelectedIM().shelfLifeWipExpirationDate);
-        }
-
-        // Trigger UI update
-        setTimeout(() => {
-            // Force Angular change detection
-        }, 0);
-    }
-
-    /**
-     * Handles refresh icon click for Date of Inv./Manufacture/Receipt/Shipped field
-     * Shows ROUTING_REV_MISMATCH_WITH_MFG_PLAN_HEADER prompt and updates "New Shelf Life Expiration Date" when 'Yes' is selected
-     */
-    public refreshDateOfInvManRecShi(): void {
-        this.tipSharedService.messageDialogBoxService.show(
-            this.getVariMessage('RECALCULATE_NEW_VALUES_BASED_ON_UPDATED'),
-            this.enums.MESSAGE_DIALOG_BOX.YESNO
-        ).then(response => {
-            if (response === this.enums.MESSAGE_DIALOG_BOX.YES) {
-                // Update the "New Shelf Life Expiration Date" when 'Yes' is selected
-                this.updateNewShelfLifeExpirationDate();
-            }
-            // Cancel when 'No' is selected (no action needed)
-        });
-    }
-
-    /**
-     * Handles enhanced modal OK button click (JMW-0002.03)
-     */
-    public handleEnhancedModalOk(): void {
-        if (this.modalMode() === 'requalification') {
-            this.performEnhancedRequalification();
-        } else {
-            this.performEnhancedMassUpdate();
-        }
-    }
-
-    /**
-     * Main enhanced requalification save method called from modal footer (JMW-0002.03)
-     */
-    public saveEnhancedRequalification(): void {
-        if (this.modalMode() === 'requalification') {
-            this.performEnhancedRequalification();
-        } else {
-            this.performEnhancedMassUpdate();
-        }
-    }
-
-    /**
-     * Closes the enhanced modal and resets data
-     */
-    public closeEnhancedModal(): void {
-        // Reset modal data
-        this.resetEnhancedModalData();
-        // Close the modal using the same method as opening (consistent with showModal usage)
-        hideModal('#inventoryMassUpdateModal');
-    }
-
-    /**
-     * Resets enhanced modal data
-     */
-    private resetEnhancedModalData(): void {
-        this.mechanicalLifeUpdateValue.set(0);
-        this.handlingLifeUpdateValue.set(0);
-        this.newRemainingMechanicalLifeMinutes.set(0);
-        this.newRemainingHandlingLifeMinutes.set(0);
-        // newAccumulatedTime and newStagingLifeMinutes are computed signals - they auto-reset
-        this.newLifeLimitExpDate.set('');
-        this.currentDateOfReceiptCompletion.set('');
-    }
-
-    /**
-     * Handles successful enhanced save operation
-     */
-    private handleSuccessfulEnhancedSave(): void {
-        // Update the current inventory master record with new values (like original implementation)
-        const newRequalificationPerformed = this.domain.currentSelectedIM().requalificationPerformed + 1;
-        this.updateCurrentImAfterRequalification('requalificationPerformed', newRequalificationPerformed);
-
-        // Update enhanced fields in current record
-        const mechanicalLife = this.mechanicalLifeUpdateValue();
-        if (mechanicalLife > 0) {
-            this.updateCurrentImAfterRequalification('roomLifeMinutes', mechanicalLife);
-            this.updateCurrentImAfterRequalification('remainingRoomMinutes', this.newRemainingMechanicalLifeMinutes());
-            this.updateCurrentImAfterRequalification('accumulatedTime', this.newAccumulatedTime());
-        }
-
-        const handlingLife = this.handlingLifeUpdateValue();
-        if (handlingLife > 0) {
-            this.updateCurrentImAfterRequalification('handlingLifeMinutes', handlingLife);
-            this.updateCurrentImAfterRequalification('remainingHandlingLifeMinutes', this.newRemainingHandlingLifeMinutes());
-            this.updateCurrentImAfterRequalification('stagingLifeMinutes', this.newStagingLifeMinutes());
-        }
-
-        // Update traditional fields
-        if (this.domain.newShelfLifeExpirationDate()) {
-            this.updateCurrentImAfterRequalification('shelfLifeExpirationDate', this.domain.newShelfLifeExpirationDate());
-        }
-        if (this.domain.newShelfLifeWipExpirationDate()) {
-            this.updateCurrentImAfterRequalification('shelfLifeWipExpirationDate', this.domain.newShelfLifeWipExpirationDate());
-        }
-        const lifeLimitExp = this.newLifeLimitExpDate();
-        if (lifeLimitExp) {
-            this.updateCurrentImAfterRequalification('lifeLimitExpDate', lifeLimitExp);
-        }
-
-        // Update revision and date
-        this.updateCurrentImAfterRequalification('dateRevised', new Date());
-        this.updateCurrentImAfterRequalification('revision', this.domain.currentSelectedIM().revision + 1);
-
-        // Clear requalification data and dispatch event
-        this.domain.clearRequalificationData();
-        this.domain.dispatchEvent('INVENTORY_MASTER_RECORD_CHANGED');
-
-        // Reset modal state flags for next use
-        this.isModalReadOnly.set(false);
-        this.launchedFromHeader.set(false);
-        this.modalMode.set('requalification');
-
-        // Refresh grid data if available (without closing modal here - handled separately)
-        if (this.domain.inventoryMasterListGridData() && this.domain.inventoryMasterListGridData().length > 0) {
-            this.activate();
-        }
-    }
-
-    /**
-     * Performs enhanced requalification save (JMW-0002.03)
-     */
-    private performEnhancedRequalification(): void {
-        const requalificationData = this.buildEnhancedRequalificationRequest();
-
-        firstValueFrom(this.inventoryMasterService.requalifyInventory(requalificationData))
-            .then((response) => {
-                if (response && response.message === 'INVALID_LOGIN_ID') {
-                    let warningMessage = this.lang().ENTER_VALID_LOGIN_ID;
-                    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (response && response.message === 'ALLOCATED_MATERIAL_NOT_CURED_YES_NO') {
-                    this.warningMessageYesNoCancel = this.lang()[response.message];
-                    // For enhanced modal, show the warning in a different way since we don't have the yes/no modal
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessageYesNoCancel, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    // Success case - no specific error messages
-                    this.updateDmWhereUsedList(true);
-                    this.handleSuccessfulEnhancedSave();
-                    this.closeEnhancedModal();
-                    this.tipSharedService.messageDialogBoxService.show('Requalification completed successfully', this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-            })
-            .catch((error) => {
-                this.tipSharedService.messageDialogBoxService.show('Error during requalification: ' + error.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            });
-    }
-
-    /**
-     * Performs enhanced mass update save (JMW-0002.04)
-     */
-    private performEnhancedMassUpdate(): void {
-        const massUpdateData = this.buildEnhancedMassUpdateRequest();
-
-        firstValueFrom(this.inventoryMasterListService.massUpdateInventoryList(massUpdateData))
-            .then((response) => {
-                if (response && response.updatedInfo && response.updatedInfo.length > 0) {
-                    this.handleSuccessfulEnhancedSave();
-                    this.closeEnhancedModal();
-                    this.tipSharedService.messageDialogBoxService.show('Mass update completed successfully', this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.tipSharedService.messageDialogBoxService.show('Mass update failed', this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-            })
-            .catch((error) => {
-                this.tipSharedService.messageDialogBoxService.show('Error during mass update: ' + error.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            });
-    }
-
-    /**
-     * Builds enhanced requalification request with all new fields
-     */
-    private buildEnhancedRequalificationRequest(): any {
-        const params = {
-            "requalificationRecord": {
-                "tcmInventoryPk":                 this.domain.currentSelectedIM()?.tcmInventoryPk,
-                "requalifiedBy":                  this.domain.requalifiedBy() || this.userData.loginId,
-                "dateOfRequalification":          this.domain.dateOfRequalification() ? dateToFrmtDate(this.domain.dateOfRequalification()) : dateToFrmtDate(new Date()),
-                "authorizingDocument":            this.domain.authorizingDocument() || '',
-                "currentShelfLifeExpirationDate": dateToFrmtDate(this.domain.currentSelectedIM()?.shelfLifeExpirationDate),
-                "currrentRemainingRoomMinutes":   this.domain.currentSelectedIM()?.remaininingRoomMinutes,
-                "newShelfLifeExpirationDate":     this.domain.newShelfLifeExpirationDate() ? dateToFrmtDate(this.domain.newShelfLifeExpirationDate()) : null,
-                "newShelfLifeWipExpirationDate":  this.domain.newShelfLifeWipExpirationDate(),
-                "newRemainingRoomMinutes":        this.newRemainingMechanicalLifeMinutes(),
-                "newLifeLimitExpDate":            this.newLifeLimitExpDate() ? dateToFrmtDate(this.newLifeLimitExpDate()) : null,
-                "currentLifeLimitExpDate":        dateToFrmtDate(this.domain.currentSelectedIM()?.lifeLimitExpDate),
-                "commentsMtsn":                   0,
-                "rStatus":                        'A',
-                "businessUnit":                   this.userData.businessUnit,
-                "attachmentGrp":                  this.domain.requalificationAttachmentGrp,
-                // Enhanced fields (Bug TFS-2331817)
-                "newMechanicalLifeMinutes":       this.mechanicalLifeUpdateValue() || 0,
-                "newHandlingLifeMinutes":         this.handlingLifeUpdateValue() || 0,
-                "newAccumulatedTime":             this.newAccumulatedTime() || 0,
-                "newStagingLifeMinutes":          this.newStagingLifeMinutes() || 0,
-                "requalificationMode":            this.modalMode()?.toUpperCase() || 'REQUALIFICATION',
-                "newRemainingMechanicalLifeMinutes": this.newRemainingMechanicalLifeMinutes(),
-                "newRemainingHandlingLifeMinutes": this.newRemainingHandlingLifeMinutes(),
-                "launchedFromHeader":             this.launchedFromHeader() ? 'Y' : 'N'
-            },
-            "newShelfLifeWipExpirationDate": this.domain.newShelfLifeWipExpirationDate() ? dateToFrmtDateDetailedWithoutAmPm(this.domain.newShelfLifeWipExpirationDate()) : null,
-            "commentText":                   this.domain.requalificationCommentText() || '',
-            "commentUpdated":                true,
-            "businessUnit":                  this.userData.businessUnit,
-            "rStatus":                       'A',
-            "checkCured":                    true,
-            "updateCured":                   false
-        };
-
-        // Format the requalification record (same as original method)
-        this.formatRequalificationRecord(params.requalificationRecord);
-
-        return params;
-    }
-
-    /**
-     * Builds enhanced mass update request with all new fields (Bug TFS-2331817)
-     */
-    private buildEnhancedMassUpdateRequest(): any {
-        const selectedInventoryPks = (this.domain.curretnlySelectedInventoryMasterRows() || [this.domain.currentSelectedIM()])
-            .map(item => item.tcmInventoryPk)
-            .filter(pk => pk != null);
-
-        return {
-            "businessUnit": this.userData.businessUnit,
-            "massUpdateType": this.modalMode(),
-            "inverntoryPkList": selectedInventoryPks,
-            "commentUpdated": true,
-            "massComments": this.domain.requalificationCommentText() || '',
-            "attachmentGroup": this.domain.requalificationAttachmentGrp || 0,
-
-            // Enhanced Modal Fields (Bug TFS-2331817)
-            "newMechanicalLifeMinutes": this.mechanicalLifeUpdateValue() || 0,
-            "newHandlingLifeMinutes": this.handlingLifeUpdateValue() || 0,
-            "newAccumulatedTime": this.newAccumulatedTime() || 0,
-            "newStagingLifeMinutes": this.newStagingLifeMinutes() || 0,
-            "newLifeLimitExpDate": this.newLifeLimitExpDate() ? dateToFrmtDate(this.newLifeLimitExpDate()) : null,
-            "newRemainingMechanicalLifeMinutes": this.newRemainingMechanicalLifeMinutes(),
-            "newRemainingHandlingLifeMinutes": this.newRemainingHandlingLifeMinutes(),
-            "newShelfLifeExpirationDate": this.domain.newShelfLifeExpirationDate() ? dateToFrmtDate(this.domain.newShelfLifeExpirationDate()) : null,
-            "newShelfLifeWipExpirationDate": this.domain.newShelfLifeWipExpirationDate() ? dateToFrmtDateDetailedWithoutAmPm(this.domain.newShelfLifeWipExpirationDate()) : null,
-            "newStorageLifeExpirationDate": this.domain.newStorageLifeExpirationDate() ? dateToFrmtDate(this.domain.newStorageLifeExpirationDate()) : null,
-            "newRemainingRoomMinutes": this.domain.newRemainingRoomMinutes() || 0,
-            "dateOfRequalification": this.domain.dateOfRequalification() ? dateToFrmtDate(this.domain.dateOfRequalification()) : null,
-            "massReasonForAdjustmentOfContainerQty": this.massReasonForAdjustmentOfContainerQty
-        };
-    }
-
     // ===== HELPER METHODS FOR TEMPLATE SIGNAL UPDATES =====
     // Angular templates cannot use arrow functions, so we need component methods
 

@@ -82,6 +82,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	deleteTaskplanData: boolean = false;
 	isCreateApprovalGroup: boolean = false;
 	disStdTextElement: any;
+	attachmentRevision: number = 0; 
 	causeAttachSettings: TipAttachmentSettings;
 	correctiveActionAttachSettings: TipAttachmentSettings;
 	preventiveActionAttachSettings: TipAttachmentSettings;
@@ -788,19 +789,22 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         this.caLineItemOrig = jQuery.extend( true, {}, this.caLineItem() );
         this.loadCustomElementsData(this.caLineItem().caLetter);
         this.formatDate();
-     
         this.getAllAttachments();
-        this.resetMemoTextFlags();
         this.populateCodes();
+        this.resetMemoTextFlags();
         this.loadMemoTextForLetter();
         if (this.caLineItem().detailTaskPlanReq == 'T') {
             this.activateTaskPlanning();
         }
+		this.updateAttachmentSettingsInViewArrays();
         // this.setEmptyDataSourceIfNullAndDefaultValues( this.generalView(), this.subTierSupplierView(), this.causeDescriptionView(), this.correctiveActionDescView(), this.preventiveActionDescView(), this.rootCauseView(), this.humanFactorView(), this.firstPassYieldView(), this.permanentView(), this.adminDrawerView(), this.popupView() );
         // this.updateUiElementDataSource();
         this.assingViewDataSources(this.generalView(), this.subTierSupplierView(), this.causeDescriptionView(), this.correctiveActionDescView(), this.preventiveActionDescView(),
             this.containmentActionView(), this.rootCauseView(), this.humanFactorView(), this.firstPassYieldView(), this.permanentView(), this.adminDrawerView(), this.popupView());
+		this.updateAttachmentSettingsInUIElements();
+
 		this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+		this.refreshAllAttachmentBars();
     }
 
     assingViewDataSources(generalView, subTierSupplierView, causeDescriptionView, correctiveActionDescView, preventiveActionDescView, containmentActionView, rootCauseView, humanFactorView, firstPassYieldView, permanentView, adminDrawerView, popupView) {
@@ -2465,6 +2469,18 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             attachGrpCause: attachmentGrp,
             isCauseAttachmentRevised: 'T'
         }));
+        let lineIndex = this.getCALineIndex(this.caData.calineCaCo, this.caLineItem.caLetter);
+        if (lineIndex >= 0) {
+            this.caData.calineCaCo[lineIndex].attachGrpCause = attachmentGrp;
+            this.caData.calineCaCo[lineIndex].isCauseAttachmentRevised = 'T';
+        }
+        this.attachmentRevision++;
+        this.causeAttachSettings = {
+            ...this.causeAttachSettings,
+            attachmentGrp: attachmentGrp,
+            revision: this.attachmentRevision
+        };
+
         this.dataModified();
     }
 
@@ -2475,6 +2491,20 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             attachGrpCa: attachmentGrp,
             isCaAttachmentRevised: 'T'
         }));
+
+        let lineIndex = this.getCALineIndex(this.caData.calineCaCo, this.caLineItem.caLetter);
+        if (lineIndex >= 0) {
+            this.caData.calineCaCo[lineIndex].attachGrpCa = attachmentGrp;
+            this.caData.calineCaCo[lineIndex].isCaAttachmentRevised = 'T';
+        }
+
+        this.attachmentRevision++;
+        this.correctiveActionAttachSettings = {
+            ...this.correctiveActionAttachSettings,
+            attachmentGrp: attachmentGrp,
+            revision: this.attachmentRevision
+        };
+
         this.dataModified();
     }
 
@@ -2485,6 +2515,19 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             attachGrpPa: attachmentGrp,
             isPaAttachmentRevised: 'T'
         }));
+
+        let lineIndex = this.getCALineIndex(this.caData.calineCaCo, this.caLineItem.caLetter);
+        if (lineIndex >= 0) {
+            this.caData.calineCaCo[lineIndex].attachGrpPa = attachmentGrp;
+            this.caData.calineCaCo[lineIndex].isPaAttachmentRevised = 'T';
+        }
+        this.attachmentRevision++;
+        this.preventiveActionAttachSettings = {
+            ...this.preventiveActionAttachSettings,
+            attachmentGrp: attachmentGrp,
+            revision: this.attachmentRevision
+        };
+
         this.dataModified();
     }
 	
@@ -3013,11 +3056,83 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
         return !this.isFromCaUIConfig || !this.userData.isWebAdmin || !this.caTypeDomain || this.caTypeDomain.isScreenReadOnly;
     }
     
+	updateAttachmentSettingsInViewArrays(): void {
+		this.attachmentRevision++;
+        this.causeAttachSettings = { ...this.causeAttachSettings, attachmentGrp: this.caLineItem.attachGrpCause, revision: this.attachmentRevision };
+        this.correctiveActionAttachSettings = { ...this.correctiveActionAttachSettings, attachmentGrp: this.caLineItem.attachGrpCa, revision: this.attachmentRevision };
+        this.preventiveActionAttachSettings = { ...this.preventiveActionAttachSettings, attachmentGrp: this.caLineItem.attachGrpPa, revision: this.attachmentRevision };
+		this.containmentAttachSettings = { ...this.containmentAttachSettings, attachmentGrp: this.caLineItem.containAttachmentGrp, revision: this.attachmentRevision };
+		let causeIndex = this.causeDescriptionView.findIndex(el => el.id === 'causeDescription');
+		if (causeIndex >= 0) {
+			this.causeDescriptionView[causeIndex] = {
+				...this.causeDescriptionView[causeIndex],
+				attachmentSettings: this.causeAttachSettings
+			};
+		}
+
+		let correctiveIndex = this.correctiveActionDescView.findIndex(el => el.id === 'correctiveActionDescription');
+		if (correctiveIndex >= 0) {
+			this.correctiveActionDescView[correctiveIndex] = {
+				...this.correctiveActionDescView[correctiveIndex],
+				attachmentSettings: this.correctiveActionAttachSettings
+			};
+		}
+
+		let preventiveIndex = this.preventiveActionDescView.findIndex(el => el.id === 'preventiveActionDescription');
+		if (preventiveIndex >= 0) {
+			this.preventiveActionDescView[preventiveIndex] = {
+				...this.preventiveActionDescView[preventiveIndex],
+				attachmentSettings: this.preventiveActionAttachSettings
+			};
+		}
+
+		let containmentIndex = this.containmentActionView.findIndex(el => el.id === 'containmentText');
+		if (containmentIndex >= 0) {
+			this.containmentActionView[containmentIndex] = {
+				...this.containmentActionView[containmentIndex],
+				attachmentSettings: this.containmentAttachSettings
+			};
+		}
+	}
+
 	getAllAttachments() {
-        this.causeAttachSettings.attachmentGrp = this.caLineItem().attachGrpCause;
-        this.correctiveActionAttachSettings.attachmentGrp = this.caLineItem().attachGrpCa;
-        this.preventiveActionAttachSettings.attachmentGrp = this.caLineItem().attachGrpPa;
-		this.containmentAttachSettings.attachmentGrp = this.caLineItem().containAttachmentGrp;
+		this.attachmentRevision++;
+        this.causeAttachSettings = { ...this.causeAttachSettings, attachmentGrp: this.caLineItem().attachGrpCause, revision: this.attachmentRevision };
+        this.correctiveActionAttachSettings = { ...this.correctiveActionAttachSettings, attachmentGrp: this.caLineItem().attachGrpCa, revision: this.attachmentRevision };
+        this.preventiveActionAttachSettings = { ...this.preventiveActionAttachSettings, attachmentGrp: this.caLineItem().attachGrpPa, revision: this.attachmentRevision };
+		this.containmentAttachSettings = { ...this.containmentAttachSettings, attachmentGrp: this.caLineItem().containAttachmentGrp, revision: this.attachmentRevision };
+		this.updateAttachmentSettingsInUIElements();
+	}
+
+	updateAttachmentSettingsInUIElements(): void {
+		let causeElement = this.lookUpUIElementById.get('causeDescription');
+		if (causeElement) {
+			causeElement.attachmentSettings = this.causeAttachSettings;
+		}
+		let correctiveElement = this.lookUpUIElementById.get('correctiveActionDescription');
+		if (correctiveElement) {
+			correctiveElement.attachmentSettings = this.correctiveActionAttachSettings;
+		}
+		let preventiveElement = this.lookUpUIElementById.get('preventiveActionDescription');
+		if (preventiveElement) {
+			preventiveElement.attachmentSettings = this.preventiveActionAttachSettings;
+		}
+		let containmentElement = this.lookUpUIElementById.get('containmentText');
+		if (containmentElement) {
+			containmentElement.attachmentSettings = this.containmentAttachSettings;
+		}
+	}
+
+	refreshAllAttachmentBars(): void {
+		setTimeout(() => {
+			if (this.domain.allAttachmentBarComponents && this.domain.allAttachmentBarComponents.length > 0) {
+				this.domain.allAttachmentBarComponents.forEach(attachmentBar => {
+					if (attachmentBar) {
+						attachmentBar.refreshCount++;
+					}
+				});
+			}
+		}, 0);
 	}
 
     updateDmWhereUsedList(): void {
@@ -3192,6 +3307,10 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
     }
 
     allowPrevious() {
+		// Disable navigation if there are unsaved changes
+		if (this.domain.getIsCaUpdating()) {
+			return false;
+		}
 		if (this.currentLetterScope().currentNumber > 0) {
 			return true;
 		}
@@ -3199,14 +3318,21 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	}
 
     allowNext() {
-		const scope = this.currentLetterScope();
-		if (scope.currentNumber < this.getNumberFromLetter(scope.letterHighest)) {
+		// Disable navigation if there are unsaved changes
+		if (this.domain.getIsCaUpdating()) {
+			return false;
+		}
+		if (this.currentLetterScope().currentNumber < this.getNumberFromLetter(this.currentLetterScope().letterHighest)) {
 			return true;
 		}
 		return false;
 	}
 
     allowFirst() {
+		// Disable navigation if there are unsaved changes
+		if (this.domain.getIsCaUpdating()) {
+			return false;
+		}
 		if (this.currentLetterScope().currentNumber > 0) {
 			return true;
 		}
@@ -3215,6 +3341,10 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 
     allowLast() {
 		const scope = this.currentLetterScope();
+		// Disable navigation if there are unsaved changes
+		if (this.domain.getIsCaUpdating()) {
+			return false;
+		}
 		if (scope.currentNumber < this.getNumberFromLetter(scope.letterHighest)) {
 			return true;
 		}

@@ -1,3 +1,6 @@
+<div [style.pointer-events]="domain.wiSpecInstLockState.lockedByOther ? 'none' : 'auto'"
+     [style.opacity]="domain.wiSpecInstLockState.lockedByOther ? '0.6' : '1'"
+     [style.user-select]="domain.wiSpecInstLockState.lockedByOther ? 'none' : 'auto'">
 <div id="reporting" class="white-bk" style="margin-bottom: 100px">
     <div class="row">
         <div class="col-md-4">
@@ -252,6 +255,7 @@
     </tip-grid>
 </div>
 
+</div>
 <!-- Data segment find form -->
 <tip-data-segment-find-form [lang]='lang()' (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
 <tip-asset-number-find-form [lang]='lang()' (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>

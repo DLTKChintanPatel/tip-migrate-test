@@ -98,10 +98,21 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
         if (!this.domain.riPwadmin) {
             this.getRiPwadmin();
         }
+        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", (event) => {
+            this.vari = this.angularDataService.returnLanguage();
+        });
 
-        if (!isNullOrUndefined(this.tipSharedService.stateInfoService.getPreviousState())
-            && !this.tipSharedService.stateInfoService.getPreviousState().includes('receivinginspection')
-            && !this.tipSharedService.stateInfoService.getPreviousState().includes('/app/nonconformance')) {
+        // Performance optimization: Only clear riSetup when FIRST entering RI from outside, not on tab changes
+        // Check if we're truly coming from outside RI module (not just switching between RI tabs)
+        const currentState = this.tipSharedService.stateInfoService.getCurrentState();
+        const previousState = this.tipSharedService.stateInfoService.getPreviousState();
+        const isComingFromOutsideRI = !isNullOrUndefined(previousState)
+            && !previousState.includes('receivinginspection')
+            && !previousState.includes('app.nonconformance');
+        const isStayingWithinRI = currentState?.includes('receivinginspection');
+
+        // Only clear riSetup if coming from outside AND not staying within RI tabs
+        if (isComingFromOutsideRI && !objectIsEmpty(this.domain.riSetup)) {
             //this.domain.clear();  //Doing so RI doesn't work if user use MRU to come to RI screen
             this.domain.setRiSetup({});
             this.clearSourceInspQueryCheckBox();
@@ -114,7 +125,21 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
         }
         this.domain.readOnlyRiRecord = this.isReadOnlyInspectionRecord();
 
-        if (objectIsEmpty(this.domain.riSetup) || this.loadRiSetupData) {
+        // Performance optimization: Si/createBegin should only be called once per RI session (avoids redundant calls during tab navigation and modal loading)
+        // domain.riSetup is a singleton cached at root level, shared across all RI components
+        // Modal components (RIInitiation, RISkipLot, etc.) should NOT make this call - data is already cached from parent/list components
+        const isModalComponent = this.name && (
+            this.name === 'RIInitiation' ||
+            this.name === 'RISkipLot' ||
+            this.name === 'RISerialNumber' ||
+            this.name === 'riTraceableElementSelect' ||
+            this.name === 'RITraceability' ||
+            this.name === 'RiNcHistory' ||
+            this.name === 'riSelectSI' ||
+            this.name === 'riLabel'
+        );
+
+        if (!isModalComponent && (objectIsEmpty(this.domain.riSetup) || this.loadRiSetupData)) {
                this.riSetupData();
         } else {
             this.canCreateSiSetup.set(this.domain.riSetup.activateSrcInsp == 'T');
@@ -865,7 +890,12 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                         this.warningMessage = this.lang().SAVE_DATA_WARNING;
                         this.openSaveCancelWarningModal();
                     } else {
-                        if (this.name != 'receivingInspection') {
+                        // Performance optimization: Only unlock from the component that's actually leaving (avoids 3 redundant unlockRecord calls per tab change)
+                        // All active components (List, Identification, Criteria, Results) have registered transition hooks that fire on ANY state change
+                        // Check if THIS component's state is the one being left before unlocking
+                        const isLeavingThisComponent = transitionInfo.leavingState?.toLowerCase().includes(this.name.toLowerCase());
+
+                        if (this.name != 'receivingInspection' && isLeavingThisComponent) {
                             this.unlockRecord(this.domain.currentSelectedRI.risn);
                             this.domain.lockedByOther = false;
                             if (this.notificationService) { //This is being called from RiInspectionModals so we need to skip the execution if it's not defined
@@ -968,18 +998,23 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                 "deleteMissing":        deleteMissing,
                 "doValidation":         doValidation
             };
+
             this.receivingInspectionService.saveRITransactList(params).subscribe(data => {
                 if (data.message) {
                     return this.handleTransactListValidation(data.message, serialOnly).then((res:any) => {
                         res.yes = this.reinspectionConfirmed;
                         resolve(res);
-                    }).catch(err => reject(err));
+                    }).catch(err => {
+                        reject(err);
+                    });
                 } else {
                     this.domain.modifiedRiIdentRec.transactList = data.transactList;
                     this.domain.modifiedRiIdentRec.userAcceptedWarnings = this.userAcceptedWarnings;
                     this.userAcceptedWarnings = [];
+
                     resolve(data);
                 }
+            }, error => {
             });
         });
     }
@@ -1286,7 +1321,10 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             if (data.message) {
                 return this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(result => false);
             } else {
-                this.domain.riIdentRec = lodash.cloneDeep(this.domain.modifiedRiIdentRec);
+                this.domain.modifiedRiIdentRec.riRecord.whoModified = lodash.cloneDeep(data.riRecord.whoModified);
+                this.domain.modifiedRiIdentRec.riRecord.revision = lodash.cloneDeep(data.riRecord.revision);
+                this.domain.modifiedRiIdentRec.riRecord.dateModified = lodash.cloneDeep(data.riRecord.dateModified);
+                this.domain.riIdentRec = lodash.cloneDeep(this.domain.modifiedRiIdentRec); 
                 return true;
             }
         });
@@ -1692,7 +1730,57 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             } else if(this.domain.isInitiationCompleting) {
                 this.domain.dispatchEvent('COMPLETE_RI_INITIATION');
             } else if(this.domain.isInitiationStarted) {
-                this.loadCriteriaBeforeInitiation();
+                // Fix: Dispatch UPDATE_IDENTIFICATION_FIELDS event after all validation warnings are accepted
+                // This ensures program code, location code, and other fields are transferred to the identification tab
+                // even when validation warnings were shown and accepted by the user
+                this.domain.dispatchEvent("UPDATE_IDENTIFICATION_FIELDS");
+
+                // BUGFIX: Save transact data (serials + traceability) before loading criteria when validation warnings are accepted
+                // Background: The transactList contains serial numbers (beginningSn) AND traceability fields (dateCode, heatCode, lotCode)
+                // Previously: When validation warnings existed, transact data was NOT saved - it remained in memory only
+                // Impact: After criteria loading triggered RECEIVING_INSPECTION_RECORD_CHANGED event, transact data was lost
+                // Solution: Save transact data to server BEFORE criteria loading, matching the no-warning flow behavior
+                // Applies to: Both RI and SI, with serials and/or traceability data
+                const serialList = this.domain.modifiedRiIdentRec?.transactList;
+                const hasTransactData = serialList && serialList.length > 0;  // True for serials OR traceability OR both
+
+                if (hasTransactData) {
+                    // Clone and format transact list for server (same logic as RIInitiation.saveSerialNumbersWithErrorHandling)
+                    this.transactList = lodash.cloneDeep(serialList);
+                    let hasSerialNumber = this.transactList.filter(item => item.beginningSn).length > 0;
+
+                    // Format dates for server
+                    this.transactList.forEach(item => {
+                        if (item.shelfLifeExpire != null) {
+                            item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
+                        }
+                    });
+
+                    // Save transact data with validation (same params as RIInitiation flow)
+                    // Parameters: (hasSerialNumber, validateSerialNumber=true, showWarning=true)
+                    // This method works for both RI and SI, and handles serials + traceability together
+                    this.saveRITransactList(hasSerialNumber, true, true).then((res: any) => {
+                        // Handle reinspection case
+                        if (res.yes) {
+                            this.reinspectRecord();
+                        }
+
+                        // Update the transact list with server response (includes server-generated IDs, etc.)
+                        this.domain.modifiedRiIdentRec.transactList = res.transactList;
+                        this.domain.initiationRecordsSavedLocally = false;
+
+                        // Now load criteria with transact data safely persisted to database
+                        this.checkSkipLotAndLoadCriteria();
+                    }).catch((error) => {
+                        // Save failed - log error but don't block criteria loading
+                        console.log("❌ [Validation Warning Flow - LookUp] Transact data save failed:", error);
+                        // Still try to load criteria even if transact save failed (graceful degradation)
+                        this.checkSkipLotAndLoadCriteria();
+                    });
+                } else {
+                    // No transact data to save, proceed directly to criteria loading
+                    this.checkSkipLotAndLoadCriteria();
+                }
             }
         }
     }
@@ -1746,7 +1834,57 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             } else if(this.domain.isInitiationCompleting) {
                 this.domain.dispatchEvent('COMPLETE_RI_INITIATION');
             } else if(this.domain.isInitiationStarted) {
-                this.loadCriteriaBeforeInitiation();
+                // Fix: Dispatch UPDATE_IDENTIFICATION_FIELDS event after all validation warnings are accepted
+                // This ensures program code, location code, and other fields are transferred to the identification tab
+                // even when validation warnings were shown and accepted by the user
+                this.domain.dispatchEvent("UPDATE_IDENTIFICATION_FIELDS");
+
+                // BUGFIX: Save transact data (serials + traceability) before loading criteria when validation warnings are accepted
+                // Background: The transactList contains serial numbers (beginningSn) AND traceability fields (dateCode, heatCode, lotCode)
+                // Previously: When validation warnings existed, transact data was NOT saved - it remained in memory only
+                // Impact: After criteria loading triggered RECEIVING_INSPECTION_RECORD_CHANGED event, transact data was lost
+                // Solution: Save transact data to server BEFORE criteria loading, matching the no-warning flow behavior
+                // Applies to: Both RI and SI, with serials and/or traceability data
+                const serialList = this.domain.modifiedRiIdentRec?.transactList;
+                const hasTransactData = serialList && serialList.length > 0;  // True for serials OR traceability OR both
+
+                if (hasTransactData) {
+                    // Clone and format transact list for server (same logic as RIInitiation.saveSerialNumbersWithErrorHandling)
+                    this.transactList = lodash.cloneDeep(serialList);
+                    let hasSerialNumber = this.transactList.filter(item => item.beginningSn).length > 0;
+
+                    // Format dates for server
+                    this.transactList.forEach(item => {
+                        if (item.shelfLifeExpire != null) {
+                            item.shelfLifeExpire = dateToFrmtDate(item.shelfLifeExpire);
+                        }
+                    });
+
+                    // Save transact data with validation (same params as RIInitiation flow)
+                    // Parameters: (hasSerialNumber, validateSerialNumber=true, showWarning=true)
+                    // This method works for both RI and SI, and handles serials + traceability together
+                    this.saveRITransactList(hasSerialNumber, true, true).then((res: any) => {
+                        // Handle reinspection case
+                        if (res.yes) {
+                            this.reinspectRecord();
+                        }
+
+                        // Update the transact list with server response (includes server-generated IDs, etc.)
+                        this.domain.modifiedRiIdentRec.transactList = res.transactList;
+                        this.domain.initiationRecordsSavedLocally = false;
+
+                        // Now load criteria with transact data safely persisted to database
+                        this.checkSkipLotAndLoadCriteria();
+                    }).catch((error) => {
+                        // Save failed - log error but don't block criteria loading
+                        console.log("❌ [Validation Warning Flow] Transact data save failed:", error);
+                        // Still try to load criteria even if transact save failed (graceful degradation)
+                        this.checkSkipLotAndLoadCriteria();
+                    });
+                } else {
+                    // No transact data to save, proceed directly to criteria loading
+                    this.checkSkipLotAndLoadCriteria();
+                }
             }
         }
     }
@@ -1892,9 +2030,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                         }
                     });
                 }
-
                 this.domain.riAssociatedSubTierSuppliersGridData.set([]);
-                this.riSelectSIModalHasClosed = false;
                 this.domain.initiationRecordsSavedLocally = true;
                 this.domain.modifiedRiIdentRec.userAcceptedWarnings = [];
 
@@ -1962,6 +2098,16 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
         this.domain.initiationRecordsSavedLocally = false;
         return this.domain.riInitiationModal.loadComponent().then((element) => {
             element.hideModal();
+        });
+    }
+
+    checkSkipLotAndLoadCriteria(): void {
+        this.checkAndShowSkipLotModal().then((result) => {
+            if (result.action === 'none' || result.action === 'continue') {
+                return this.loadCriteriaBeforeInitiation();
+            }
+        }).catch(() => {
+            console.log("[Initiation] Criteria loading failed");
         });
     }
 }

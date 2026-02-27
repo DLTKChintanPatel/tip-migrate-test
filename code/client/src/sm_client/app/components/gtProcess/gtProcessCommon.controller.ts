@@ -338,11 +338,15 @@ export class GtProcessCommonController extends BaseComponentController {
                 console.log('DEBUG_INITIATION_FIX: - Using query context key:', identifierKey);
                 this.updateAllSelectedRowsStatus(identifierKey, this.domain.gtSelectRow());
 
-                this.loadGtProcessData();
-                this.domain.dispatchEvent('GT_PROCESS_CHANGED');
                 if (this.isInit) {
+                    // During initiation, we already have all the data from the init response
+                    // Don't reload or dispatch events - just navigate to let the component load fresh
                     this.isInit = false;
                     this.navigateWithReload('/app/gtprocess/gtprocesstoolcriteria', {});
+                } else {
+                    // For other operations (not initiation), reload data and notify components
+                    this.loadGtProcessData();
+                    this.domain.dispatchEvent('GT_PROCESS_CHANGED');
                 }
             }
         });
@@ -1255,6 +1259,20 @@ export class GtProcessCommonController extends BaseComponentController {
             return Promise.resolve(); // Skip the call and return resolved promise
         }
 
+        // Performance optimization: Check if gtPwadmin is already cached in userData for the same gtype/stockroom combination
+        // This avoids redundant server calls when navigating between GT screens or selecting asset types
+        // userData.gtData.gtPwadmin is populated by app.component.ts when GT menu item is clicked or asset type is selected
+        const cachedGtPwadmin = this.userData.gtData?.gtPwadmin;
+        const isSameAssetType = this.userData.gtData?.gtype === this.domain.gtData.gtype &&
+                                 this.userData.gtData?.stockRoom === this.domain.gtData.stockroom;
+
+        if (cachedGtPwadmin && isSameAssetType) {
+            $log.info('updatePwAdminForGt: Using cached gtPwadmin from userData (skipping server call)');
+            this.domain.gtData.gtPwadmin = cachedGtPwadmin;
+            return Promise.resolve();
+        }
+
+        $log.info('updatePwAdminForGt: Fetching gtPwadmin from server');
         let params: any = {};
         params.businessUnit = this.userData.businessUnit;
         params.gtype = this.domain.gtData().gtype;

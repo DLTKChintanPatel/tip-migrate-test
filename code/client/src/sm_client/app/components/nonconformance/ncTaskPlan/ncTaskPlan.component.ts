@@ -935,10 +935,12 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
                     }
                 }
             }
-            if (this.ncType.reqTaskActionDueDate == 'T' && this.ncTaskPlanGridData()[i].assignTo && !this.ncTaskPlanGridData()[i].dateActionDue && !skipDateActionDueValidation) {
-                dateActionDueRequiredButEmptyForTasks += "\n" + this.ncTaskPlanGridData()[i].taskCode + " " + this.lang().W_TASKSEQ + " " + this.ncTaskPlanGridData()[i].taskSequence;
-				this.ncTaskPlanGrid().refocusGridRow(this.ncTaskPlanGridData()[i]);
-                this.validFail.set(true);
+            if (((this.ncRecord.ncStatus == 'WD' && this.ncType.validateAssignedToDueDateWd == 'T') ||
+                 (this.ncRecord.ncStatus == 'WCL' && this.ncType.validateAssignedToDueDateWcl == 'T')) &&
+                this.ncTaskPlanGridData()[i].assignTo && !this.ncTaskPlanGridData()[i].dateActionDue && !skipDateActionDueValidation) {
+                dateActionDueRequiredButEmptyForTasks += "\n" + this.ncTaskPlanGridData()[i].taskCode + " " + this.vari[0].W_TASKSEQ + " " + this.ncTaskPlanGridData[i].taskSequence;
+				this.ncTaskPlanGrid.refocusGridRow(this.ncTaskPlanGridData()[i]);
+                this.validFail = true;
                 if (this.ncTaskPlanGridData()[i].taskComplete == true || this.ncTaskPlanGridData()[i].taskComplete == 'T') {
                     this.ncTaskPlanGridData()[i].taskComplete = 'F';
                     this.ncTaskPlanGridData()[i].isTaskCompleting = false;

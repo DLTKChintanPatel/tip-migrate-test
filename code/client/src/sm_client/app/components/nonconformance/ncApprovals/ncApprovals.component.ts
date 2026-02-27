@@ -203,14 +203,17 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 
 	ngAfterViewInit(): void {
 		this.setEditorConfig();
-		this.loadData();
+        this.ensureDomainNcDataLoaded().then(() => {
+            this.loadData();
 		if (isObjectNullOrEmpty(this.lang())) {
-			this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-				this.ncApprovalsGridConfig.set(this.getApprovalsGridConfig());  // ✨ Signal setter
-			});
-		} else {
-			this.ncApprovalsGridConfig.set(this.getApprovalsGridConfig());  // ✨ Signal setter
-		}
+                this.ncApprovalsGridConfig = this.getApprovalsGridConfig();
+            } else {
+                this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                    this.lang.set(this.tipSharedService.angularDataService.returnLanguage());
+                    this.ncApprovalsGridConfig.set(this.getApprovalsGridConfig());
+                });
+            }
+        });
 	}
 
     loadData(): void {

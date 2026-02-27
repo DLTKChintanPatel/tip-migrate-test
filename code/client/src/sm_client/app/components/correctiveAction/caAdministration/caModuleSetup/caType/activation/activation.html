@@ -9,7 +9,7 @@
                         <label>{{lang().CA_TYPE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input id='activation1' type="text" maxlength="2" class="form-control"(ngModelChange)="dataModified()" [disabled]="!domain.newRecord"
+                        <input id='activation1' type="text" maxlength="2" class="form-control uppercase"(ngModelChange)="dataModified()" [disabled]="!domain.newRecord"
                         [(ngModel)]="domain.currentSelectedRecord.type" capitalize="true" name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().CA_TYPE, 'CA_Type', '636e2c83fa981e38c85fd26a04fa5a431ad2b5a01ef22cdae8ba9344a46b0b88:0')" >
                     </div>

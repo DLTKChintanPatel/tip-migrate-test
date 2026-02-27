@@ -7,7 +7,7 @@
                     <label>{{lang().CA_TYPE}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input id='caType1' type="text" class="form-control" [ngModel]="domain.currentSelectedRecord.type" readonly name="none" autocomplete="off"
+                    <input id='caType1' type="text" class="form-control uppercase" [ngModel]="domain.currentSelectedRecord.type" readonly name="none" autocomplete="off"
                     (focus)="helpModalListener(lang().CA_TYPE, 'CA_Type', '63916b59e8e69b749a11ba7caa7124dca9e84a5fdf45ba6ed2c80b582f97088d:0')" >
                 </div>
                 <div class="col-sm-4">

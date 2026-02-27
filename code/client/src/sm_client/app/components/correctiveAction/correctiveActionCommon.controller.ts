@@ -56,7 +56,7 @@ import { CaPwadmin } from "../../common/dataservice/domain/caPwadmin.model";
 import { CaTaskPlanDTO } from "../../common/dataservice/dto/caTaskPlanDTO.model";
 import { BaseRequestDTO } from "../../common/dataservice/dto/baseRequestDTO.model";
 import { PopupAdditionalParamsType } from "../tipBasicComponents/tip-popup/tip-popup.component";
-import { TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../common/enums-angular";
+import { MESSAGE_DIALOG_BOX, TIP_POPUP_CODE_TYPES, TIP_POPUP_IDS } from "../common/enums-angular";
 
 
 export type CaLineAny = CalineD & CalineCaCo & CalineCls;
@@ -431,8 +431,6 @@ export class CorrectiveActionCommonController extends BaseComponentController {
 
         if ( selectedRows.length > 0 ) {
             let caType = selectedRows[0];
-            this.domain.clearDomainData();
-            this.domain.setCaData( {} );
 
             let params = {
                 "casn":         0,
@@ -445,7 +443,8 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             this.getCaData( params )
                 .then( data => {
                     if ( !data?.message || data.messageType === 'INFO' ) {
-                        this.domain.setCaData( data );
+                        this.domain.clearDomainData();
+                        this.domain.setCaData( {} );
                         newCaRecord.caDateReq = dateToFrmtDate(data?.caDateReq);
                         this.domain.setCaRecord( newCaRecord );
                         this.domain.setIsCaCreating( true );
@@ -453,6 +452,12 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                         this.domain.setCaType( caType );
                         this.domain.clearPreviousStateData();
                         this.navigateToIdentificationCreate();
+                    } else if (data?.message) {
+                        this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK).then(() => {
+                            this.domain.setIsCaCreating(false);
+                            this.domain.setIsCaUpdating(false);
+                            this.uiRouter.stateService.go('app.correctiveaction.calist');
+                        });
                     }
                 } );
         }

@@ -853,9 +853,13 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             if (recordAdded == false) {
                 currentUpdatedSteps.push(lodash.cloneDeep(selectedStep));
             }
-            this.updatedOpSteps.set(currentUpdatedSteps);
-        }
-
+        // Enable Apply button since we now have pending work order changes.
+        // Do NOT call releaseLockAndMarkClean here — that would drop pendingSaveCount
+        // to 0, releasing the WI lock and disabling button9 and Apply button.
+        this.domain.recordEdited = true;
+        this.selectedStepCopy = null;
+        this.opRecordedEdited = false;
+        this.opNewRecord = false;
         this.opRecordedEdited.set(false);
         this.opNewRecord.set(false);
     }
@@ -913,23 +917,31 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                     }
                 }
             } else {
-                const stepCopy = this.selectedStepCopy();
-                const currentStepIndex = this.selectedStepIndex();
-                this.selectedStep.set(stepCopy);
-                this.opStepListGridData.update(list => {
-                    list[currentStepIndex] = stepCopy;
-                    return list;
-                });
-                this.domain.workInstructions.update(wi => {
-                    wi.selectedOperationStepIndex = currentStepIndex;
-                    wi.selectedOperationStep = stepCopy;
-                    return wi;
-                });
-                this.getOperationNotesData(stepCopy);
+                this.selectedStep = this.selectedStepCopy;
+                this.opStepListGridData[this.selectedStepIndex] = this.selectedStepCopy;
+                this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
+                this.domain.workInstructions.selectedOperationStep = this.selectedStep;
+                this.getOperationNotesData(this.selectedStep);
             }
 
-            this.opRecordedEdited.set(false);
-            this.opNewRecord.set(false);
+            // Only release the WI lock if there are no staged changes waiting for Apply.
+            // If updatedOpSteps has entries, keep the lock so Apply button stays enabled.
+            if (this.updatedOpSteps.length > 0) {
+                this.selectedStepCopy = null;
+                this.opRecordedEdited = false;
+                this.opNewRecord = false;
+            } else {
+                this.releaseLockAndMarkClean(
+                    'Step Order',
+                    () => this.domain.wiLockState.isStepOrderDirty,
+                    (value) => { this.domain.wiLockState.isStepOrderDirty = value; },
+                    () => {
+                        this.selectedStepCopy = null;
+                        this.opRecordedEdited = false;
+                        this.opNewRecord = false;
+                    }
+                );
+            }
         });
     }
 
@@ -1127,16 +1139,20 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     cancelStepRelation() {
-        this.domain.recordEdited.set(false);
-        this.opNewRecord.set(false);
-        this.opRecordedEdited.set(false);
-        this.opStepListGridData.set([]);
-        this.initOpStepListGridData.set([]);
-        this.domain.workInstructions.update(wi => {
-            wi.header.approvalStatus = "APPROVED";
-            return wi;
-        });
-        this.deletedStepRelationList.set([]);
+        this.releaseLockAndMarkClean(
+            'Step Order',
+            () => this.domain.wiLockState.isStepOrderDirty,
+            (value) => { this.domain.wiLockState.isStepOrderDirty = value; },
+            () => {
+                this.domain.recordEdited = false;
+                this.opNewRecord = false;
+                this.opRecordedEdited = false;
+            }
+        );
+        this.opStepListGridData = [];
+        this.initOpStepListGridData = [];
+        this.domain.workInstructions.header.approvalStatus = "APPROVED";
+        this.deletedStepRelationList = [];
         this.activate();
     }
 

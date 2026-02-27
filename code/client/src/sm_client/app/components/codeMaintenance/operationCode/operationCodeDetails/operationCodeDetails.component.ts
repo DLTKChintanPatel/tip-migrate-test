@@ -1,4 +1,4 @@
-﻿'use strict';
+'use strict';
 import * as lodash from 'lodash';
 import { ChangeDetectionStrategy, Component, computed, effect, Inject, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
@@ -96,7 +96,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     approvalGrpField: any;
     templateField: any;
     shouldIncludeActionItem = signal<boolean>(false);
-   
+
     assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     gridKey: {assetName: any, assetRecordType: any, saveItem : true};
     approvalOnly = signal<boolean>(false);
@@ -170,8 +170,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         };
     });
 
-    constructor(operationCodeDetailsService : OperationCodeDetailsService, angularDataService : AngularDataService, 
-        operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, 
+    constructor(operationCodeDetailsService : OperationCodeDetailsService, angularDataService : AngularDataService,
+        operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService : TipSharedService, mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService, protected router: Router, private activatedRoute: ActivatedRoute ) {
         super("operationCodeDetails", angularDataService, navigationService, operationcodedomain, tipSharedService, router);   
    
@@ -206,6 +206,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.requiredToolsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.OPERATION_REQUIRED_TOOLS_GRID_CONTAINER;
         this.requiredToolsGenericName = GRID_CONTAINERS_GENERIC_NAMES.OPERATION_REQUIRED_TOOLS_GENERIC_NAME;
         this.selectedRelationKey ={};
+
+        this.lang = this.angularDataService.returnLanguage();
+
         this.subscribeToEventQueueService(this.domain, 'OPERATION_RECORD_CHANGED', () => {
             self1.initializeVariables();
             if (self1.domain?.currentSelectedOperationRecord?.goperationPk) {
@@ -288,7 +291,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             this.createNewOperationCode();
         }
         this.moduleType.set("OPERATION_CODE");
-       
+
     }
 
     ngAfterViewInit(): void {
@@ -426,7 +429,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         let params = {
             "operationCode": record.operationCode,
             "revision":      record.revision,
-            "businessUnit":  record.businessUnit
+            "businessUnit":  record.businessUnit,
+            "planNumber":    record.planNumber || 0,
+            "planRevision":  record.planRevision || 0
         };
         this.operationCodeDetailsService.getOpRequiredToolsGridList(params).subscribe(res => {
             if (res.message) {
@@ -531,7 +536,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.operationMethodChanged();
         this.screenIsViewOnly.set(false);
         this.isNew = true;
-       
+
         this.updateIsApprovalStatus();
         this.initializeDmTemplate();
         this.requiredToolChanged(false);
@@ -544,7 +549,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     requiredToolsListGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.requiredToolsGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.operationCodeDetailsService.getrequiredToolsGridColumns( this.lang() );
-        
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
@@ -557,7 +562,6 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                 // }else{
                 //     e.component.selectRowsByIndexes([this.reToolsEditRowIndex]);
                 // }
-
                 if (this.requiredToolsList().length > 0) {
                     let keys = e.component.getSelectedRowKeys();
                     if (keys.length == 0 && (!this.requiredToolselectedIndex || this.requiredToolselectedIndex < 0)) {
@@ -598,7 +602,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 				this.requiredToolselectedOriginalData = lodash.cloneDeep(this.customEditField());
 			}
 		};
-       
+
         gridConfig.height = 300;
         return gridConfig;
     }
@@ -976,7 +980,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 
     warningModalClickOk () {
         if ( this.warningMessage == this.lang().DUPLICATE_OPERATION_CODE ) {
-            this.doFocus("operationCodeField"); 
+            this.doFocus("operationCodeField");
         } else if ( this.warningMessage == this.lang().INVALID_APPROVAL_GROUP ) {
             this.doFocus(this.focusKey);
         }
@@ -1134,7 +1138,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     getSfeWitnessDropdown() {
-        return  [ 
+        return  [
             {
                 "id":   'N',
                 "name": this.lang().NMP_NO_MESSAGE
@@ -1147,6 +1151,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             }
         ]
     }
+
 
     isValidToSaveOperation() {
         return new Promise((resolve, reject) => {
@@ -1173,6 +1178,6 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             resolve(true);
         });
     }
-    
+
 }
 
