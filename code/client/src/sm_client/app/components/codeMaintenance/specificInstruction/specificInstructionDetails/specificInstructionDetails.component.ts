@@ -271,6 +271,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
     }
 
     ngOnDestroy(): void {
+        this.clearLockStateAndUnsubscribe();
         super.onDestroy();
     }
 
@@ -1047,6 +1048,16 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
                         }
                         this.dateModified = this.specificInstructionRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( this.specificInstructionRecord.dateModified ) : null;
                         this.saveUpdateElementsRelation(elementSpecs);
+                        if (this.specificInstructionRecord.RStatus === 'I') {
+                            this.angularDataService.recordNotify({
+                                businessUnit: this.userData.businessUnit,
+                                loginId: this.userData.loginId,
+                                lockSN: this.specificInstructionRecord.specInstSn,
+                                lockValue: null,
+                                moduleCode: this.domain.recordLockModuleCode
+                            }).subscribe();
+                            this.unsubscribeRecord(this.specificInstructionRecord.specInstSn, this.notificationService, this.domain);
+                        }
                         this.updateSpecificInstructionGridData ();
                         this.domain.currentSelectedSpecificInstructionRecord = this.specificInstructionRecord;
                         this.domain.currentRecordIndex = this.domain.currentSpecificInstructionGridResults.findIndex(item => item.snSpecInstructionsPk === this.specificInstructionRecord.snSpecInstructionsPk);
