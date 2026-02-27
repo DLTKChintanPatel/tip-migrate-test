@@ -5613,6 +5613,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 					this.ncRecord.siteCode = "";
 				}
                 this.ncRecord.siteCodeList.sort();
+                // Trigger TipQaUiSignalComponent's computed dropDownList to re-evaluate
+                this.refreshDataSource.update(v => v + 1);
             });
         }
     }
