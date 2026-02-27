@@ -26,7 +26,7 @@ public class  SiteDetailsRequestDTO {
         return supplierNumber;
     }
 
-    public void getSupplierNumber(String supplierNumber) {
+    public void setSupplierNumber(String supplierNumber) {
         this.supplierNumber = supplierNumber;
     }
     

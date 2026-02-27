@@ -712,8 +712,11 @@ public class SupplierMasterService {
         }
 
         if ( ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) || "T".equalsIgnoreCase( request.getIsSmCreating() ) ) && isNullorEmpty( response.getMessage() ) ) {
-            String[] excluded = { "dateLastLogin", "hostLastImportDate", "dockDate", "VLastRec" };
+            String[] excluded = { "dateLastLogin", "hostLastImportDate", "dockDate", "VLastRec", "VStatus" };
             BeanUtils.copyProperties( request, smRecord, excluded);
+            if ( "T".equalsIgnoreCase( request.getIsSmCreating() ) ) {
+                smRecord.setVStatus( "U" );
+            }
             //this.initializeOrUpdateSM(request, smRecord);
             if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) ) {
                 String[] excludedProperties = { "isCommentsRevised" };
@@ -847,12 +850,17 @@ public class SupplierMasterService {
             response.setMessage( result.getMessage() );
         } else {
             response.setDefualtSiteCreated( true );
+            response.setCreatedSiteCode( siteCode );
         }
     }
 
     public SiteDetailsResultDTO getSiteDetails ( SiteDetailsRequestDTO req ) {
 
         SiteDetailsResultDTO temp = supplierMasterDAO.getSiteDetails( req.getBusinessUnit(), req.getSupplierNumber(), req.getSiteCode(), true );
+        if ( temp == null ) {
+            temp = new SiteDetailsResultDTO();
+            temp.setSiteCode( req.getSiteCode() );
+        }
         List<GVendorSites> tempList = gVendorSitesDAO.getVendorSiteList( req.getSupplierNumber(), req.getBusinessUnit(), "A", null, userInfo.getDefaultSiteCode());
         if ( tempList.size() == 1 ) {
             temp.setIsOnlySiteCode( true );

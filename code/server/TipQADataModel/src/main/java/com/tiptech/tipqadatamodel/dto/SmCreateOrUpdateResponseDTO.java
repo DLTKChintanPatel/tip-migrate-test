@@ -17,6 +17,7 @@ public class SmCreateOrUpdateResponseDTO extends BaseDTO{
     private GVendor smRecord;
     private boolean defualtSiteCreated;
     private boolean validationFailed;
+    private String createdSiteCode;
 
     public boolean isIsSuccess() {
         return isSuccess;
@@ -56,6 +57,14 @@ public class SmCreateOrUpdateResponseDTO extends BaseDTO{
 
     public void setValidationFailed(boolean validationFailed) {
         this.validationFailed = validationFailed;
+    }
+
+    public String getCreatedSiteCode() {
+        return createdSiteCode;
+    }
+
+    public void setCreatedSiteCode(String createdSiteCode) {
+        this.createdSiteCode = createdSiteCode;
     }
 
     @Override

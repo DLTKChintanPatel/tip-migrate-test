@@ -5,4 +5,5 @@ export interface SmCreateOrUpdateResponseDTO extends BaseDTO {
     smRecord?: GVendor;
     defualtSiteCreated?: boolean;
     validationFailed?: boolean;
+    createdSiteCode?: string;
 }

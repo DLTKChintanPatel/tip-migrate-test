@@ -851,9 +851,10 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                         }
                     } else {
                         this.updateDmWhereUsedList();
-                        if (data.defualtSiteCreated) {
-                            this.domain.setCurrentSiteCode(this.userData.businessUnitObj.defaultSiteCode);
-                            this.smRecord.siteCode = this.userData.businessUnitObj.defaultSiteCode;
+                        if (this.domain.isCreating || data.defualtSiteCreated) {
+                            const siteCode = data.createdSiteCode ?? this.userData.businessUnitObj.defaultSiteCode ?? '';
+                            this.domain.setCurrentSiteCode(siteCode);
+                            this.smRecord.siteCode = siteCode;
                         }
                         if (this.domain.isCreating) {
 							this.domain.isGridUninitializedAfterRecordCreation = true;

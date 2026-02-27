@@ -112,6 +112,7 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         }
 
         this.isSmAddressViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit || this.isFromSupplierCategoryUIConfig);
+        this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode === 'T';
         this.activate();
         this.addressList = [];
 
@@ -120,6 +121,8 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 this.getSiteDetails();
             } else if (this.userData.businessUnitObj.activateSupplierBySiteCode != 'T') {
                 this.getSiteDetailsList();
+            } else if (!this.domain.currentSiteCode) {
+                this.showMessageBox('Please enter site code before continuing', this.enums.MESSAGE_DIALOG_BOX.OK);
             }
 
             if (this.domain.currentSupplier.businessUnit != this.userData.businessUnit || this.domain.currentSupplier.rStatus != 'A') {
@@ -143,6 +146,8 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                 this.getSiteDetails();
             } else if (this.userData.businessUnitObj.activateSupplierBySiteCode != 'T') {
                 this.getSiteDetailsList();
+            } else if (!this.domain.currentSiteCode) {
+                this.showMessageBox('Please enter site code before continuing', this.enums.MESSAGE_DIALOG_BOX.OK);
             }
             if (this.domain.currentSiteCode == null || this.domain.currentSiteCode == "" || this.domain.currentSiteCode == this.userData.businessUnitObj.defaultSiteCode) {
                 this.addressList = [];
@@ -215,7 +220,11 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
             if (!this.isFromSupplierCategoryUIConfig) {
                 this.loadSMAddressData();
                 if (this.activateBySiteCode) {
-                    this.getSiteDetails();
+                    if (!this.domain.currentSiteCode) {
+                        this.showMessageBox('Please enter site code before continuing', this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.getSiteDetails();
+                    }
                 } else {
                     this.getSiteDetailsList();
                 }
@@ -1297,6 +1306,9 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
         this.smAddressService.getSiteDetails(params).subscribe(data => {
             this.addressList = [];
             this.smRecord = data ? data : {};
+            if (!this.smRecord.siteCode && params.siteCode) {
+                this.smRecord.siteCode = params.siteCode;
+            }
             this.addressList.push(lodash.cloneDeep(this.smRecord));
             this.addressIdx = 0;
             this.smRecord.isSmUpdating = "T";
@@ -1327,6 +1339,16 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
                         this.addressIdx = 0;
                     }
                     this.gotoAddress();
+                } else if (this.userData.businessUnitObj.activateSupplierBySiteCode !== 'T') {
+                    // The list excludes the default site code (e.g. N/A). When no other sites
+                    // exist (e.g. newly created supplier), fall back to loading the default site
+                    // directly so the site code field is visible in the Address tab.
+                    // Ensure currentSiteCode is populated (it may be empty if the Address tab
+                    // was opened before the save API response set it).
+                    if (!this.domain.currentSiteCode) {
+                        this.domain.setCurrentSiteCode(this.userData.businessUnitObj.defaultSiteCode || '');
+                    }
+                    this.getSiteDetails();
                 }
             }
         });
