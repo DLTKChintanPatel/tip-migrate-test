@@ -72,7 +72,8 @@ public class DmsDocument {
     public Date getDateReleased() { return dateReleased; }
     public void setDateReleased(Date dateReleased) { this.dateReleased = dateReleased; }
 
-    public void setRevisionDate(Date dateReleased) { this.revisionDate = revisionDate; }
+    public Date getRevisionDate() { return revisionDate; }
+    public void setRevisionDate(Date revisionDate) { this.revisionDate = revisionDate; }
 
     public String getDocumentStoredAs() { return documentStoredAs; }
     public void setDocumentStoredAs(String documentStoredAs) { this.documentStoredAs = documentStoredAs; }

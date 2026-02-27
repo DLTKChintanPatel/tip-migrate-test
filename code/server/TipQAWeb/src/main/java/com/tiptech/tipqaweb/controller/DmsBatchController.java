@@ -1,10 +1,29 @@
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.dela.batch.CheckpointManager;
+import com.tiptech.dela.batch.DMSSyncStatusManager;
+import com.tiptech.dela.repository.DelaSkippedDocumentRepository;
 import com.tiptech.tipqaservices.service.UserInfo;
 import jakarta.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.springframework.batch.core.BatchStatus;
+import org.springframework.batch.core.Job;
+import org.springframework.batch.core.JobExecution;
+import org.springframework.batch.core.JobInstance;
+import org.springframework.batch.core.JobParameters;
+import org.springframework.batch.core.JobParametersBuilder;
+import org.springframework.batch.core.StepExecution;
+import org.springframework.batch.core.explore.JobExplorer;
+import org.springframework.batch.core.launch.JobExecutionNotRunningException;
+import org.springframework.batch.core.launch.JobLauncher;
+import org.springframework.batch.core.launch.JobOperator;
+import org.springframework.batch.core.launch.NoSuchJobExecutionException;
+import org.springframework.batch.core.repository.JobExecutionAlreadyRunningException;
+import org.springframework.batch.core.repository.JobInstanceAlreadyCompleteException;
+import org.springframework.batch.core.repository.JobRestartException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -14,7 +33,10 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.sql.Timestamp;
+import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -51,26 +73,26 @@ public class DmsBatchController {
     private UserInfo userInfo;
 
     @Autowired
-    private org.springframework.batch.core.launch.JobLauncher jobLauncher;
+    private JobLauncher jobLauncher;
 
     @Autowired
-    @org.springframework.beans.factory.annotation.Qualifier("dmsVectorSyncJob")
-    private org.springframework.batch.core.Job dmsVectorSyncJob;
+    @Qualifier("dmsVectorSyncJob")
+    private Job dmsVectorSyncJob;
 
     @Autowired
-    private org.springframework.batch.core.explore.JobExplorer jobExplorer;
+    private JobExplorer jobExplorer;
 
     @Autowired
-    private org.springframework.batch.core.launch.JobOperator jobOperator;
+    private JobOperator jobOperator;
 
     @Autowired
-    private com.tiptech.dela.batch.DMSSyncStatusManager syncStatusManager;
+    private DMSSyncStatusManager syncStatusManager;
 
     @Autowired
-    private com.tiptech.dela.batch.CheckpointManager checkpointManager;
+    private CheckpointManager checkpointManager;
 
     @Autowired
-    private com.tiptech.dela.repository.DelaSkippedDocumentRepository skippedDocRepository;
+    private DelaSkippedDocumentRepository skippedDocRepository;
 
     /**
      * Start or restart the DMS Vector Sync batch job
@@ -156,22 +178,18 @@ public class DmsBatchController {
 
         try {
             // Create job parameters with timestamp to ensure unique execution
-            org.springframework.batch.core.JobParameters jobParameters =
-                new org.springframework.batch.core.JobParametersBuilder()
+            JobParameters jobParameters = new JobParametersBuilder()
                 .addLong("startTime", System.currentTimeMillis())
                 .addString("triggeredBy", "REST_API")
-               // .addString("triggeredByUser", userInfo.getLoginId())
-                        // .addString("triggeredByUser", userInfo.getLoginId())
-                        // TODO:  Hardcoded for now, later getting user info details from the UI value
-                        .addString("triggeredByUser", "admin")
+                // TODO: Replace with userInfo.getLoginId() once user info is available from UI
+                .addString("triggeredByUser", "admin")
                 .toJobParameters();
 
             logger.info("Launching DMS Vector Sync Job...");
             logger.info("Job Parameters: {}", jobParameters);
 
             // Launch the job asynchronously
-            org.springframework.batch.core.JobExecution jobExecution =
-                jobLauncher.run(dmsVectorSyncJob, jobParameters);
+            JobExecution jobExecution = jobLauncher.run(dmsVectorSyncJob, jobParameters);
 
             logger.info("✓ Job launched successfully!");
             logger.info("Job Execution ID: {}", jobExecution.getId());
@@ -188,7 +206,7 @@ public class DmsBatchController {
             response.put("jobExecutionId", jobExecution.getId());
             response.put("jobInstanceId", jobExecution.getJobInstance().getId());
             response.put("startTime", jobExecution.getStartTime() != null ?
-                java.sql.Timestamp.valueOf(jobExecution.getStartTime()).getTime() : null);
+                Timestamp.valueOf(jobExecution.getStartTime()).getTime() : null);
             response.put("jobStatus", jobExecution.getStatus().toString());
             response.put("triggeredBy", userInfo.getLoginId());
 
@@ -196,19 +214,19 @@ public class DmsBatchController {
 
             return ResponseEntity.ok(response);
 
-        } catch (org.springframework.batch.core.repository.JobExecutionAlreadyRunningException e) {
+        } catch (JobExecutionAlreadyRunningException e) {
             logger.warn("❌ Job is already running");
             logger.info("═══════════════════════════════════════════════════════════════");
             return ResponseEntity.status(HttpStatus.CONFLICT)
                 .body(createErrorResponse("JOB_ALREADY_RUNNING", "Job is already running. Please wait for it to complete."));
 
-        } catch (org.springframework.batch.core.repository.JobRestartException e) {
+        } catch (JobRestartException e) {
             logger.warn("❌ Job restart failed: {}", e.getMessage());
             logger.info("═══════════════════════════════════════════════════════════════");
             return ResponseEntity.status(HttpStatus.CONFLICT)
                 .body(createErrorResponse("JOB_RESTART_FAILED", "Job restart failed: " + e.getMessage()));
 
-        } catch (org.springframework.batch.core.repository.JobInstanceAlreadyCompleteException e) {
+        } catch (JobInstanceAlreadyCompleteException e) {
             logger.warn("❌ Job instance already complete");
             logger.info("═══════════════════════════════════════════════════════════════");
             return ResponseEntity.status(HttpStatus.CONFLICT)
@@ -279,7 +297,7 @@ public class DmsBatchController {
             }
 
             // Verify the job execution exists and get its current status
-            org.springframework.batch.core.JobExecution jobExecution = jobExplorer.getJobExecution(jobExecutionId);
+            JobExecution jobExecution = jobExplorer.getJobExecution(jobExecutionId);
 
             if (jobExecution == null) {
                 logger.warn("❌ Job execution not found: {}", jobExecutionId);
@@ -290,7 +308,7 @@ public class DmsBatchController {
             }
 
             // Check if job is in a stoppable state
-            org.springframework.batch.core.BatchStatus currentStatus = jobExecution.getStatus();
+            BatchStatus currentStatus = jobExecution.getStatus();
             logger.info("Current job status: {}", currentStatus);
 
             if (!currentStatus.isRunning()) {
@@ -310,7 +328,6 @@ public class DmsBatchController {
                 logger.info("✓ Stop request sent successfully");
                 logger.info("Job will complete current chunk before stopping gracefully");
 
-                // Build response
                 Map<String, Object> response = new HashMap<>();
                 response.put("status", "STOP_REQUESTED");
                 response.put("message", "Stop request sent to job execution " + jobExecutionId);
@@ -319,7 +336,7 @@ public class DmsBatchController {
                 response.put("note", "Job will complete current chunk before stopping gracefully. " +
                                      "Checkpoint will be saved and job can be restarted later.");
                 response.put("stoppedBy", userInfo.getLoginId());
-                response.put("timestamp", new java.util.Date());
+                response.put("timestamp", new Date());
 
                 logger.info("═══════════════════════════════════════════════════════════════");
 
@@ -333,14 +350,14 @@ public class DmsBatchController {
                         "Failed to send stop request to job execution " + jobExecutionId));
             }
 
-        } catch (org.springframework.batch.core.launch.NoSuchJobExecutionException e) {
+        } catch (NoSuchJobExecutionException e) {
             logger.warn("❌ Job execution not found: {}", e.getMessage());
             logger.info("═══════════════════════════════════════════════════════════════");
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(createErrorResponse("EXECUTION_NOT_FOUND",
                     "Job execution not found: " + e.getMessage()));
 
-        } catch (org.springframework.batch.core.launch.JobExecutionNotRunningException e) {
+        } catch (JobExecutionNotRunningException e) {
             logger.warn("❌ Job is not running: {}", e.getMessage());
             logger.info("═══════════════════════════════════════════════════════════════");
             return ResponseEntity.status(HttpStatus.CONFLICT)
@@ -363,18 +380,15 @@ public class DmsBatchController {
      */
     private Long findRunningJobExecution() {
         try {
-            // Get recent job instances
-            List<org.springframework.batch.core.JobInstance> jobInstances =
+            List<JobInstance> jobInstances =
                 jobExplorer.findJobInstancesByJobName("dmsVectorSyncJob", 0, 10);
 
-            // Search for a running execution
-            for (org.springframework.batch.core.JobInstance jobInstance : jobInstances) {
-                List<org.springframework.batch.core.JobExecution> executions =
-                    jobExplorer.getJobExecutions(jobInstance);
+            for (JobInstance jobInstance : jobInstances) {
+                List<JobExecution> executions = jobExplorer.getJobExecutions(jobInstance);
 
                 // Check executions in reverse order (most recent first)
                 for (int i = executions.size() - 1; i >= 0; i--) {
-                    org.springframework.batch.core.JobExecution execution = executions.get(i);
+                    JobExecution execution = executions.get(i);
                     if (execution.getStatus().isRunning()) {
                         logger.info("Found running job execution: {} (status: {})",
                             execution.getId(), execution.getStatus());
@@ -407,21 +421,18 @@ public class DmsBatchController {
         try {
             logger.info("Searching for STOPPED job execution...");
 
-            // Get recent job instances
-            List<org.springframework.batch.core.JobInstance> jobInstances =
+            List<JobInstance> jobInstances =
                 jobExplorer.findJobInstancesByJobName("dmsVectorSyncJob", 0, 10);
 
-            // Search for a STOPPED execution
-            for (org.springframework.batch.core.JobInstance jobInstance : jobInstances) {
-                List<org.springframework.batch.core.JobExecution> executions =
-                    jobExplorer.getJobExecutions(jobInstance);
+            for (JobInstance jobInstance : jobInstances) {
+                List<JobExecution> executions = jobExplorer.getJobExecutions(jobInstance);
 
                 // Check executions in reverse order (most recent first)
                 for (int i = executions.size() - 1; i >= 0; i--) {
-                    org.springframework.batch.core.JobExecution execution = executions.get(i);
+                    JobExecution execution = executions.get(i);
 
                     // CRITICAL: Only restart if status is STOPPED
-                    if (execution.getStatus() == org.springframework.batch.core.BatchStatus.STOPPED) {
+                    if (execution.getStatus() == BatchStatus.STOPPED) {
                         logger.info("✓ Found STOPPED job execution: {} (stopped at: {})",
                             execution.getId(), execution.getEndTime());
                         return execution.getId();
@@ -463,8 +474,7 @@ public class DmsBatchController {
             logger.info("Original (stopped) Job Execution ID: {}", stoppedJobExecutionId);
 
             // Verify the stopped job exists and is in STOPPED state
-            org.springframework.batch.core.JobExecution stoppedExecution =
-                jobExplorer.getJobExecution(stoppedJobExecutionId);
+            JobExecution stoppedExecution = jobExplorer.getJobExecution(stoppedJobExecutionId);
 
             if (stoppedExecution == null) {
                 logger.warn("❌ Job execution not found: {}", stoppedJobExecutionId);
@@ -475,7 +485,7 @@ public class DmsBatchController {
             }
 
             // CRITICAL VALIDATION: Only restart if status is STOPPED
-            if (stoppedExecution.getStatus() != org.springframework.batch.core.BatchStatus.STOPPED) {
+            if (stoppedExecution.getStatus() != BatchStatus.STOPPED) {
                 logger.warn("❌ Cannot restart - job status is {} (must be STOPPED)",
                     stoppedExecution.getStatus());
                 logger.info("═══════════════════════════════════════════════════════════════");
@@ -493,13 +503,11 @@ public class DmsBatchController {
             logger.info("New Job Execution ID: {}", newExecutionId);
 
             // Get new execution details
-            org.springframework.batch.core.JobExecution newExecution =
-                jobExplorer.getJobExecution(newExecutionId);
+            JobExecution newExecution = jobExplorer.getJobExecution(newExecutionId);
 
             // Record sync restart in DMS_SYNC_STATUS table
             syncStatusManager.recordSyncStart(newExecutionId);
 
-            // Build response
             Map<String, Object> response = new HashMap<>();
             response.put("status", "RESTARTED");
             response.put("message", "Job restarted successfully from checkpoint");
@@ -507,7 +515,7 @@ public class DmsBatchController {
             response.put("newJobExecutionId", newExecutionId);
             response.put("jobInstanceId", newExecution.getJobInstance().getId());
             response.put("startTime", newExecution.getStartTime() != null ?
-                java.sql.Timestamp.valueOf(newExecution.getStartTime()).getTime() : null);
+                Timestamp.valueOf(newExecution.getStartTime()).getTime() : null);
             response.put("jobStatus", newExecution.getStatus().toString());
             response.put("triggeredBy", userInfo.getLoginId());
             response.put("restartMode", true);
@@ -517,7 +525,7 @@ public class DmsBatchController {
 
             return ResponseEntity.ok(response);
 
-        } catch (org.springframework.batch.core.repository.JobInstanceAlreadyCompleteException e) {
+        } catch (JobInstanceAlreadyCompleteException e) {
             logger.warn("❌ Cannot restart - job already completed successfully");
             logger.info("═══════════════════════════════════════════════════════════════");
             return ResponseEntity.status(HttpStatus.CONFLICT)
@@ -525,14 +533,14 @@ public class DmsBatchController {
                     "Cannot restart job - it has already completed successfully. " +
                     "Completed jobs cannot be restarted."));
 
-        } catch (org.springframework.batch.core.launch.NoSuchJobExecutionException e) {
+        } catch (NoSuchJobExecutionException e) {
             logger.warn("❌ Job execution not found: {}", e.getMessage());
             logger.info("═══════════════════════════════════════════════════════════════");
             return ResponseEntity.status(HttpStatus.NOT_FOUND)
                 .body(createErrorResponse("EXECUTION_NOT_FOUND",
                     "Job execution not found: " + e.getMessage()));
 
-        } catch (org.springframework.batch.core.repository.JobRestartException e) {
+        } catch (JobRestartException e) {
             logger.warn("❌ Job restart failed: {}", e.getMessage());
             logger.info("═══════════════════════════════════════════════════════════════");
             return ResponseEntity.status(HttpStatus.CONFLICT)
@@ -573,7 +581,7 @@ public class DmsBatchController {
         boolean allowed = syncStatusManager.isSyncAllowed();
 
         response.put("allowed", allowed);
-        response.put("timestamp", new java.util.Date());
+        response.put("timestamp", new Date());
 
         if (!allowed) {
             response.put("reason", syncStatusManager.getBlockingReason());
@@ -583,8 +591,7 @@ public class DmsBatchController {
         }
 
         // Include current sync status if available
-        com.tiptech.dela.batch.DMSSyncStatusManager.SyncStatus currentStatus =
-            syncStatusManager.getCurrentStatus();
+        DMSSyncStatusManager.SyncStatus currentStatus = syncStatusManager.getCurrentStatus();
 
         if (currentStatus != null) {
             Map<String, Object> statusInfo = new HashMap<>();
@@ -627,7 +634,7 @@ public class DmsBatchController {
 
         try {
             // Find recent job instances (get multiple to cover restart scenarios)
-            List<org.springframework.batch.core.JobInstance> jobInstances =
+            List<JobInstance> jobInstances =
                 jobExplorer.findJobInstancesByJobName("dmsVectorSyncJob", 0, 10);
 
             if (jobInstances.isEmpty()) {
@@ -641,13 +648,12 @@ public class DmsBatchController {
             // Find the most recent execution across ALL instances
             // This is important for restart scenarios where multiple executions
             // may exist for the same instance
-            org.springframework.batch.core.JobExecution latestExecution = null;
+            JobExecution latestExecution = null;
 
-            for (org.springframework.batch.core.JobInstance jobInstance : jobInstances) {
-                List<org.springframework.batch.core.JobExecution> executions =
-                    jobExplorer.getJobExecutions(jobInstance);
+            for (JobInstance jobInstance : jobInstances) {
+                List<JobExecution> executions = jobExplorer.getJobExecutions(jobInstance);
 
-                for (org.springframework.batch.core.JobExecution execution : executions) {
+                for (JobExecution execution : executions) {
                     if (latestExecution == null ||
                         execution.getId() > latestExecution.getId()) {
                         latestExecution = execution;
@@ -661,10 +667,7 @@ public class DmsBatchController {
 
             logger.info("Latest execution ID: {}, Status: {}", latestExecution.getId(), latestExecution.getStatus());
 
-            // Build response with fileCount in steps
-            Map<String, Object> response = buildJobExecutionResponse(latestExecution);
-
-            return ResponseEntity.ok(response);
+            return ResponseEntity.ok(buildJobExecutionResponse(latestExecution));
 
         } catch (Exception e) {
             logger.error("Failed to get job status", e);
@@ -691,8 +694,7 @@ public class DmsBatchController {
         logger.info("Job execution {} requested by user: {}", executionId, userInfo.getLoginId());
 
         try {
-            org.springframework.batch.core.JobExecution jobExecution =
-                jobExplorer.getJobExecution(executionId);
+            JobExecution jobExecution = jobExplorer.getJobExecution(executionId);
 
             if (jobExecution == null) {
                 logger.warn("Job execution not found: {}", executionId);
@@ -700,10 +702,7 @@ public class DmsBatchController {
                     .body(createErrorResponse("EXECUTION_NOT_FOUND", "Job execution not found: " + executionId));
             }
 
-            // Build response with fileCount in steps
-            Map<String, Object> response = buildJobExecutionResponse(jobExecution);
-
-            return ResponseEntity.ok(response);
+            return ResponseEntity.ok(buildJobExecutionResponse(jobExecution));
 
         } catch (Exception e) {
             logger.error("Failed to get job execution", e);
@@ -732,15 +731,14 @@ public class DmsBatchController {
         logger.info("Recent executions (count={}) requested by user: {}", count, userInfo.getLoginId());
 
         try {
-            List<org.springframework.batch.core.JobInstance> jobInstances =
+            List<JobInstance> jobInstances =
                 jobExplorer.findJobInstancesByJobName("dmsVectorSyncJob", 0, count);
 
             List<Map<String, Object>> executions = new ArrayList<>();
 
-            for (org.springframework.batch.core.JobInstance jobInstance : jobInstances) {
-                List<org.springframework.batch.core.JobExecution> jobExecutions =
-                    jobExplorer.getJobExecutions(jobInstance);
-                for (org.springframework.batch.core.JobExecution execution : jobExecutions) {
+            for (JobInstance jobInstance : jobInstances) {
+                List<JobExecution> jobExecutions = jobExplorer.getJobExecutions(jobInstance);
+                for (JobExecution execution : jobExecutions) {
                     executions.add(buildJobExecutionSummary(execution));
                 }
             }
@@ -792,7 +790,7 @@ public class DmsBatchController {
             response.put("status", "SUCCESS");
             response.put("totalCount", count);
             response.put("documents", skippedDocs);
-            response.put("timestamp", new java.util.Date());
+            response.put("timestamp", new Date());
 
             logger.info("Returning {} pending skipped documents", count);
 
@@ -837,7 +835,6 @@ public class DmsBatchController {
         logger.info("Remote Address: {}", request.getRemoteAddr());
 
         try {
-            // Get pending skipped documents
             List<Map<String, Object>> skippedDocs = skippedDocRepository.getPendingSkippedDocuments();
 
             if (skippedDocs.isEmpty()) {
@@ -866,30 +863,26 @@ public class DmsBatchController {
             logger.info("DMSN:BU pairs to retry: {}", dmsnBuPairList);
 
             // Create job parameters with RETRY mode
-            org.springframework.batch.core.JobParameters jobParameters =
-                new org.springframework.batch.core.JobParametersBuilder()
+            JobParameters jobParameters = new JobParametersBuilder()
                 .addLong("startTime", System.currentTimeMillis())
-                .addString("mode", "RETRY")  // Special mode flag
-                .addString("retryDmsnList", dmsnBuPairList)  // Pass DMSN:BU pair list
+                .addString("mode", "RETRY")
+                .addString("retryDmsnList", dmsnBuPairList)
                 .addString("triggeredBy", "REST_API_RETRY")
-                //.addString("triggeredByUser", userInfo.getLoginId())
-                        // TODO:  Hardcoded for now, later getting user info details from the UI value
-                        .addString("triggeredByUser", "admin")
+                // TODO: Replace with userInfo.getLoginId() once user info is available from UI
+                .addString("triggeredByUser", "admin")
                 .toJobParameters();
 
             logger.info("Launching DMS Vector Sync Job in RETRY mode...");
             logger.info("Job Parameters: {}", jobParameters);
 
             // Launch the job asynchronously
-            org.springframework.batch.core.JobExecution jobExecution =
-                jobLauncher.run(dmsVectorSyncJob, jobParameters);
+            JobExecution jobExecution = jobLauncher.run(dmsVectorSyncJob, jobParameters);
 
             logger.info("✓ Retry job launched successfully!");
             logger.info("Job Execution ID: {}", jobExecution.getId());
             logger.info("Job Instance ID: {}", jobExecution.getJobInstance().getId());
             logger.info("Initial Status: {}", jobExecution.getStatus());
 
-            // Build response
             Map<String, Object> response = new HashMap<>();
             response.put("status", "STARTED");
             response.put("message", "Retry job started successfully");
@@ -898,7 +891,7 @@ public class DmsBatchController {
             response.put("documentsToRetry", skippedDocs.size());
             response.put("retryMode", true);
             response.put("startTime", jobExecution.getStartTime() != null ?
-                java.sql.Timestamp.valueOf(jobExecution.getStartTime()).getTime() : null);
+                Timestamp.valueOf(jobExecution.getStartTime()).getTime() : null);
             response.put("jobStatus", jobExecution.getStatus().toString());
             response.put("triggeredBy", userInfo.getLoginId());
 
@@ -906,7 +899,7 @@ public class DmsBatchController {
 
             return ResponseEntity.ok(response);
 
-        } catch (org.springframework.batch.core.repository.JobExecutionAlreadyRunningException e) {
+        } catch (JobExecutionAlreadyRunningException e) {
             logger.warn("❌ Retry job is already running");
             logger.info("═══════════════════════════════════════════════════════════════");
             return ResponseEntity.status(HttpStatus.CONFLICT)
@@ -929,10 +922,9 @@ public class DmsBatchController {
     /**
      * Build detailed job execution response
      */
-    private Map<String, Object> buildJobExecutionResponse(org.springframework.batch.core.JobExecution jobExecution) {
+    private Map<String, Object> buildJobExecutionResponse(JobExecution jobExecution) {
         Map<String, Object> response = new HashMap<>();
 
-        // Job execution info
         response.put("jobExecutionId", jobExecution.getId());
         response.put("jobInstanceId", jobExecution.getJobInstance() != null ?
             jobExecution.getJobInstance().getId() : null);
@@ -943,13 +935,13 @@ public class DmsBatchController {
 
         // Convert LocalDateTime to timestamp for JSON serialization
         response.put("startTime", jobExecution.getStartTime() != null ?
-            java.sql.Timestamp.valueOf(jobExecution.getStartTime()).getTime() : null);
+            Timestamp.valueOf(jobExecution.getStartTime()).getTime() : null);
         response.put("endTime", jobExecution.getEndTime() != null ?
-            java.sql.Timestamp.valueOf(jobExecution.getEndTime()).getTime() : null);
+            Timestamp.valueOf(jobExecution.getEndTime()).getTime() : null);
         response.put("createTime", jobExecution.getCreateTime() != null ?
-            java.sql.Timestamp.valueOf(jobExecution.getCreateTime()).getTime() : null);
+            Timestamp.valueOf(jobExecution.getCreateTime()).getTime() : null);
         response.put("lastUpdated", jobExecution.getLastUpdated() != null ?
-            java.sql.Timestamp.valueOf(jobExecution.getLastUpdated()).getTime() : null);
+            Timestamp.valueOf(jobExecution.getLastUpdated()).getTime() : null);
 
         response.put("exitStatus", jobExecution.getExitStatus() != null ?
             jobExecution.getExitStatus().getExitCode() : "UNKNOWN");
@@ -958,7 +950,7 @@ public class DmsBatchController {
 
         // Calculate duration if job has ended
         if (jobExecution.getEndTime() != null && jobExecution.getStartTime() != null) {
-            long durationMs = java.time.Duration.between(
+            long durationMs = Duration.between(
                 jobExecution.getStartTime(),
                 jobExecution.getEndTime()
             ).toMillis();
@@ -968,7 +960,7 @@ public class DmsBatchController {
 
         // Step executions
         List<Map<String, Object>> steps = new ArrayList<>();
-        for (org.springframework.batch.core.StepExecution stepExecution : jobExecution.getStepExecutions()) {
+        for (StepExecution stepExecution : jobExecution.getStepExecutions()) {
             Map<String, Object> step = new HashMap<>();
             step.put("stepName", stepExecution.getStepName());
             step.put("status", stepExecution.getStatus().toString());
@@ -997,18 +989,17 @@ public class DmsBatchController {
     /**
      * Build summary job execution response
      */
-    private Map<String, Object> buildJobExecutionSummary(org.springframework.batch.core.JobExecution jobExecution) {
+    private Map<String, Object> buildJobExecutionSummary(JobExecution jobExecution) {
         Map<String, Object> summary = new HashMap<>();
         summary.put("jobExecutionId", jobExecution.getId());
         summary.put("status", jobExecution.getStatus().toString());
         summary.put("startTime", jobExecution.getStartTime() != null ?
-            java.sql.Timestamp.valueOf(jobExecution.getStartTime()).getTime() : null);
+            Timestamp.valueOf(jobExecution.getStartTime()).getTime() : null);
         summary.put("endTime", jobExecution.getEndTime() != null ?
-            java.sql.Timestamp.valueOf(jobExecution.getEndTime()).getTime() : null);
+            Timestamp.valueOf(jobExecution.getEndTime()).getTime() : null);
 
-        // Get write count from step execution
         long totalWriteCount = 0;
-        for (org.springframework.batch.core.StepExecution stepExecution : jobExecution.getStepExecutions()) {
+        for (StepExecution stepExecution : jobExecution.getStepExecutions()) {
             totalWriteCount += stepExecution.getWriteCount();
         }
         summary.put("documentsProcessed", totalWriteCount);
@@ -1024,7 +1015,7 @@ public class DmsBatchController {
         response.put("status", "ERROR");
         response.put("errorCode", errorCode);
         response.put("message", message);
-        response.put("timestamp", new java.util.Date());
+        response.put("timestamp", new Date());
         return response;
     }
 

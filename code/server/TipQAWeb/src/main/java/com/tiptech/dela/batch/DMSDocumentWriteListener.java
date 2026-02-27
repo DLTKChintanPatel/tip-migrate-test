@@ -68,7 +68,6 @@ public class DMSDocumentWriteListener implements ItemWriteListener<ProcessedDocu
 
         // Log to error file for tracking
         for (ProcessedDocument doc : items) {
-            // Note: ErrorLogger would need to be injected if we want to use it here
             logger.error("TRANSACTION_ROLLBACK: DMSN={}, BU={}, Error={}",
                 doc.getDmsn(), doc.getBusinessUnit(), exception.getMessage());
         }
