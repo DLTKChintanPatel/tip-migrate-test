@@ -15,6 +15,7 @@ import { DxHtmlEditorComponent } from "devextreme-angular";
 import { TipGridConfig } from "../../tipBasicComponents/grid/grid.types";
 import { GridHelper } from "../../tipBasicComponents/grid/gridHelper.util";
 import { GridComponent } from "../../tipBasicComponents/grid/grid.component";
+import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type InventoryMasterDomainEventType = "SAVE_CHANGES" | "INVENTORY_MASTER_RECORD_CHANGED";
 

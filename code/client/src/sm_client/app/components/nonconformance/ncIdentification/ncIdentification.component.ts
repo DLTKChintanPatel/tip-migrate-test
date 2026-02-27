@@ -709,7 +709,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                         super.setHeaderInfo(this.ncRecord);
                         this.updateWithNcRecord(this.ncRecord);
                         if (this.goToApprovals) {
-                            this.tipSharedService.uiRouter.stateService.go("app.nonconformance.ncapprovals", {});
+                            this.navigate(['/app/nonconformance/ncapprovals'], {});
                         } else {
                             this.stepQty = data.stepQty;
                             this.setAccess();

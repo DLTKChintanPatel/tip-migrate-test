@@ -18,6 +18,7 @@ import { TipQaUiLabelComponent } from './tip-qa-ui-label/tip-qa-ui-label.compone
 import { ValidationSetupComponent } from './validation-setup/validation-setup.component';
 import { TipQaUiDropDownComponent } from './tip-qa-ui-drop-down/tip-qa-ui-drop-down.component';
 import { TipQaUiCheckBoxComponent } from './tip-qa-ui-check-box/tip-qa-ui-check-box.component';
+import { setupEditorLinkHandlers } from '../../../utils/dxUtils/dxHtmlUtils';
 
 /**
  * BUG FIX: Part Number Quick Find - Numeric validation error on first character entry
@@ -37,7 +38,7 @@ interface TipQaUiState {
     isVisible: any;
     drawRedBorder: any;
     elementType: string;  // BUG FIX: Track elementType changes for OnPush change detection
-    isRequired: boolean | string;  // BUG FIX: Track isRequired changes for OnPush change detection
+    //isRequired: boolean | string;  // BUG FIX: Track isRequired changes for OnPush change detection
 }
 
 @Component({
@@ -81,7 +82,9 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
         readOnlyState: null,
         attachmentLen: null,
         elementType: null,  // BUG FIX: Track elementType changes
-        isRequired: null  // BUG FIX: Track isRequired changes
+        isRequired: null,  // BUG FIX: Track isRequired changes
+        isVisible: null,
+        drawRedBorder: null
     };
 
     constructor(angularDataService: AngularDataService, tipSharedService: TipSharedService, private cdr: ChangeDetectorRef) {
@@ -225,7 +228,7 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
             readOnlyState: this.element?.isReadOnly,
             attachmentLen: this.element?.attachmentBarComponent?.coreComponent?.attachments?.length,
             isVisible: this.element?.isVisible,
-            drawRedBorder: this.element?.drawRedBorder
+            drawRedBorder: this.element?.drawRedBorder,
             elementType: this.element?.elementType,  // BUG FIX: Capture elementType for comparison
             isRequired: this.element?.isRequired  // BUG FIX: Capture isRequired for comparison
         };

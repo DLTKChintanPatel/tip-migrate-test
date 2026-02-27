@@ -72,7 +72,7 @@ export class GtMasterCommonController extends BaseComponentController  {
         public notificationService: NotificationService,
         public gtTypeDomain: GtTypeDomain,
         router: Router) {
-        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService, router);
+        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
 
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.domain.enablePrintLable = false;
