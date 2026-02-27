@@ -321,6 +321,7 @@ export interface NcTypeExtDTO extends BaseDTO {
     gageValidate?: string;
     lockGageCode?: string;
     forceReferenceDesig?: string;
+    requireRefDesig?: string;
     editProgramCodeWoReverse?: string;
     restrictTaskComplete?: string;
     reqAssignBeforeComplete?: string;
