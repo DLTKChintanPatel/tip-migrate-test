@@ -2519,6 +2519,9 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                                         let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyCompPop == 'T' && self.chRecord.chStatus == 'WPD' && this.chTypeObject.typeCompPopup == 83) : false;
                                         $log.info('[CH Process] Navigating to chproductcomplaint for status:', self.chRecord.chStatus);
                                         super.navigateToPage('chproductcomplaint', { "autoDisplayPopup83": isAutoDisplayPopup83 }, true);
+                                        // Dispatch event so other components can refresh (stay-on-page path only)
+                                        self.domain.dispatchEvent('CH_RECORD_CHANGED');
+                                        $log.info('[CH Process] Dispatched CH_RECORD_CHANGED event');
                                     } else {
                                         $log.info('[CH Process] Calling changeState for status:', self.chRecord.chStatus);
                                         self.changeState();
@@ -2532,10 +2535,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                                     // Clear processing flag after successful completion
                                     self.domain.isProcessing = false;
                                     $log.info('[CH Process] Process completed successfully, isProcessing set to false');
-
-                                    // Dispatch event so other components can refresh
-                                    self.domain.dispatchEvent('CH_RECORD_CHANGED');
-                                    $log.info('[CH Process] Dispatched CH_RECORD_CHANGED event');
 
                                     if ( self.userData.restrictSupplier ) {
                                         self.getDefaultContacts();
