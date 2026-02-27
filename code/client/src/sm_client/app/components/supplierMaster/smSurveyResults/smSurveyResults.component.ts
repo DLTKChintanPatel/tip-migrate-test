@@ -129,11 +129,19 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         this.isSmViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit || this.isFromSupplierCategoryUIConfig);
 
         this.activate();
-        this.loadSurveyResults();
+        if (this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' && !this.domain.currentSiteCode) {
+            this.showMessageBox('Please enter site code before continuing', this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.loadSurveyResults();
+        }
 
         var self = this;
         this.subscribeToEventQueueService(this.domain, "SITE_CODE_CHANGED", () => {
-            self.loadSurveyResults();
+            if (self.userData.businessUnitObj.activateSupplierBySiteCode === 'T' && !self.domain.currentSiteCode) {
+                self.showMessageBox('Please enter site code before continuing', self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                self.loadSurveyResults();
+            }
         });
 
         this.subscribeToEventQueueService(this.domain, "SUPPLIER_CHANGED", () => {
@@ -147,7 +155,11 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                     this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState());
                 }
             }
-            self.loadSurveyResults();
+            if (self.userData.businessUnitObj.activateSupplierBySiteCode === 'T' && !self.domain.currentSiteCode) {
+                self.showMessageBox('Please enter site code before continuing', self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                self.loadSurveyResults();
+            }
             self.loadUILayout();
         });
 
@@ -625,7 +637,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                                 this.warningMessage = this.vari[0][message];
                             }
                             this.showWarningMessage(this.warningMessage);
-                        }             
+                        }
                     } else {
                         this.updateDmWhereUsedList();
                         this.saveCustomElementsData(data.smRecord, false).then(() => {
@@ -643,8 +655,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
     /**Validate required fields */
     validateRequiredField(): boolean {
         let isValid = true;
-        const isSiteCodeRequired = this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' && !this.userData.businessUnitObj.defaultSiteCode;
-        if (isSiteCodeRequired && !this.domain.currentSiteCode) {
+        if (!this.domain.currentSiteCode) {
             isValid = false;
         }
         this.criticalView.forEach((element) => {
@@ -655,7 +666,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             isValid = false;
         }
         if (!isValid) {
-            if (isSiteCodeRequired && !this.domain.currentSiteCode) {
+            if (!this.domain.currentSiteCode) {
                 this.warningMessage = this.vari[0]['PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING'];
             } else {
                 this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS'];
