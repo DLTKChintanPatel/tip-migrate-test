@@ -1121,18 +1121,10 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     }
 
     // Helper method to get record status
+    // BUG FIX TFS-2529010: Backend always sets inspStatus to match query status (CommonCodeMaintService.java:6053)
+    // Use inspStatus for both PM and Calibration to ensure consistency with query criteria
     private getRecordStatus(rowData: any, processChoice: string): string {
-
-        if (processChoice === 'C') {
-            const status = rowData.inspStatus;
-            return status;
-        } else {
-            const pmStatus = rowData.pmStatus;
-            console.log('GET RECORD STATUS DEBUG: PM pmStatus:', pmStatus);
-            if (pmStatus === 'C') return 'C';
-            if (pmStatus === 'S') return 'S';
-            return 'W';
-        }
+        return rowData.inspStatus;  // NEW FIX - use inspStatus for BOTH Calibration and PM
     }
 
     // RECONCILIATION: Helper methods for header management
