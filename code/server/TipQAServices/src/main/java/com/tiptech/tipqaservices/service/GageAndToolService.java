@@ -994,6 +994,13 @@ public class GageAndToolService {
         if(StringUtils.isNotEmpty(req.getSkippable())) {
             sb.append("AND (GT_MASTER.STOCK_ROOM = ").append(StringHelper.stringToSQLString(req.getSkippable())).append(") \n");
         }
+        // Filter by specific tool number if provided in loadOptions
+        if(req.getLoadOptions() != null && req.getLoadOptions().containsKey("toolNum")) {
+            String toolNum = req.getLoadOptions().get("toolNum");
+            if(StringUtils.isNotEmpty(toolNum)) {
+                sb.append("AND (GT_MASTER.TOOL_NUM = ").append(StringHelper.stringToSQLString(toolNum)).append(") \n");
+            }
+        }
         String temp = buildGtTypeRoomLimits(pairs);
         sb.append(temp);
 
@@ -3025,6 +3032,13 @@ public class GageAndToolService {
                     gtMasterUsage.setOperation(request.getOperationCode());
                     gtMasterUsage.setStepOrder(request.getStepOrder());
                     gtMasterUsage.setStepOrderSub(request.getStepOrderSub());
+                    // Populate matching fields from Work Order
+                    gtMasterUsage.setPartNumber(gWorkOrder.getPartNumber());
+                    gtMasterUsage.setProject(gWorkOrder.getProject());
+                    gtMasterUsage.setFactoryCode(gWorkOrder.getFactoryCode());
+                    gtMasterUsage.setContract(gWorkOrder.getContract());
+                    gtMasterUsage.setWorkCenter(gWorkOrderOperationSteps.getWorkCenter());
+                    gtMasterUsage.setDeptNumber(gWorkOrderOperationSteps.getDeptCode());
 
                     //Updateing GT_MASTER
                     oldGtMaster.setToolNumRev(oldGtMaster.getToolNumRev() + 1);

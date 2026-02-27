@@ -2817,7 +2817,9 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
         gridConfig.height = 400;
         gridConfig.onSelectionChanged = ( e ) => {
             this.hasSelected = e.selectedRowsData.length > 0;
-            this.selectAllRelated( e );
+            // Bug fix 2523978: Disable auto-selection of related criteria/serials
+            // to allow individual selection of defect codes for separate NC creation
+            // this.selectAllRelated( e );
         };
         return gridConfig;
     }
@@ -2893,6 +2895,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     ncTypeSelectClickOk () {
+        hideModal(this.ncTypeSelectModal.nativeElement)
         if ( this.traceableRecord ) {
             this.onclickCreateNC();
         } else {
@@ -4079,7 +4082,8 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             this.currentInspectorRemarks = data.memoText;
         }
         this.inspectionData.ipRec.remarksUpdated = true;
-        this.saveinspectorRemarksAttachments(data.attachmentGrp);
+        const attachmentGrp = data.attachmentGrp || this.inspectorRemarksAttachSettings.attachmentGrp;
+        this.saveinspectorRemarksAttachments(attachmentGrp);
     }
 
     viewSpcPastResults() {

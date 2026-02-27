@@ -65,15 +65,21 @@ export class GtMasterCommonController extends BaseComponentController  {
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
     recordLockIsProcessing: boolean = false;
 
-    constructor(public name: string, public gtMasterService: GtMasterService, public domain: GtMasterDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public gtTypeDomain: GtTypeDomain, router: Router) {
-        super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
-        
+    constructor(public name: string,
+        public gtMasterService: GtMasterService,
+        public domain: GtMasterDomain,
+        public tipSharedService: TipSharedService,
+        public notificationService: NotificationService,
+        public gtTypeDomain: GtTypeDomain,
+        router: Router) {
+        super(name, tipSharedService.angularDataService, tipSharedService.uiRouter, domain, tipSharedService, router);
+
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.domain.enablePrintLable = false;
         if (this.tipSharedService.navigationService.getCurrentState().name.includes("gtmasteridentification")) {
             this.domain.enablePrintLable = true;
         }
-        
+
         this.creationDisabled = !this.doesUserHaveEditAccessOnTab("GTtsFormView232"); // if identification is read-only then user should not have ability to create
         this.domain.viewOnly = !this.getUserHasEditAccess(this);
         this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
@@ -137,7 +143,7 @@ export class GtMasterCommonController extends BaseComponentController  {
         this.domain.gtDescriptionList.sort((a, b) => (a.toUpperCase() > b.toUpperCase()) ? 1 : -1);
         this.assignDescriptionListToGtMaster();
     }
-    
+
     assignDescriptionListToGtMaster() {
         if (!this.domain.gtDescriptionList || this.domain.gtDescriptionList.length == 0) {
             this.domain.gtMaster.gtDescriptionList = [];
@@ -526,6 +532,16 @@ export class GtMasterCommonController extends BaseComponentController  {
 
     attachmentModifiedCustomElement(elementToView, attachmentGrp): void {
         elementToView.attachmentSettings.attachmentGrp = attachmentGrp;
+        // When Cal Cert is moved from GTDrawerView to criticalView via mergeUiLayout(), Case 4 removes
+        // GTDrawerEl from GTDrawerView. createAndLoadLookUpMap() then maps calCertId → mergedCalCert
+        // (the criticalView element), NOT GTDrawerEl. refreshAllAttachmentBars() creates a new
+        // attachmentSettings object on mergedCalCert. So elementToView (GTDrawerEl) and the
+        // lookUpUIElementById entry (mergedCalCert) have DIFFERENT attachmentSettings objects.
+        // We must also update the lookUp element so createCustomElemenetDataDto() reads the correct value.
+        const lookupEl = this.lookUpUIElementById?.get(elementToView.id ?? elementToView.elementId);
+        if (lookupEl && lookupEl !== elementToView && lookupEl.attachmentSettings) {
+            lookupEl.attachmentSettings.attachmentGrp = attachmentGrp;
+        }
         this.dataModified(this);
     }
 
@@ -1083,6 +1099,7 @@ export class GtMasterCommonController extends BaseComponentController  {
         }
     }
 
+
     getAssetClassificationList() {
         if (!this.domain.assetClassificationList) {
             let params: GtToolClassRequestDTO = {
@@ -1203,7 +1220,7 @@ export class GtMasterCommonController extends BaseComponentController  {
             this.domain.gtMaster.securityClassificationList.sort((a, b) => (a.industrialSecClass > b.industrialSecClass) ? 1 : -1);
         }
     }
-    
+
     generateListStatusWithRecalDueDate() {
         this.recalStatusList = [];
         this.recalStatusList = this.domain.assetStatusList.filter(row => row.recalcCalDueChkOutEmp == 'T' || row.recalcCalDueChkOutSup == 'T' || row.recalcCalDueTransOut == 'T').map(ele => ele.gtStatusCode);
@@ -1267,7 +1284,7 @@ export class GtMasterCommonController extends BaseComponentController  {
         this.domain.recordEdited = false;
     }
 
-    getCurrentDate() {   
+    getCurrentDate() {
         let currentDate = dateToFrmtDate(new Date());
         return currentDate;
     }
@@ -1302,8 +1319,8 @@ export class GtMasterCommonController extends BaseComponentController  {
         if (this.domain.gtType.autoSequenceToolnumbers == "T") {
             if (this.domain.gtType.toolNumPrefix) {
                 toolNum = this.domain.gtType.toolNumPrefix + '-';
-            } 
-            
+            }
+
             toolNum += 'NEW';
         }
 
@@ -1335,7 +1352,7 @@ export class GtMasterCommonController extends BaseComponentController  {
 
     //update selected row after unlock from another user.
     refreshSelectedRecord(): void {
-        
+
         let self = this;
         this.domain.isRecordRefreshing = true;
 
