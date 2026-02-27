@@ -22,6 +22,8 @@ import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
+import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
+import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.UiLayoutDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
@@ -66,6 +68,8 @@ import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
 import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
 import com.tiptech.tipqadatamodel.domain.SnCustDataCalcHist;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SrCustomData;
 import com.tiptech.tipqadatamodel.domain.TraceableCustomData;
 import com.tiptech.tipqadatamodel.dto.AmCustomDataGetRequestDTO;
@@ -90,6 +94,7 @@ import com.tiptech.tipqadatamodel.dto.OperationStepBatchDTO;
 import com.tiptech.tipqadatamodel.dto.RiCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.TcGetLowerRequestDTO;
 import com.tiptech.tipqadatamodel.interfaces.CustomData;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -259,6 +264,15 @@ public class CustomDataCaptureService {
     private QueryService queryService;
 
     @Autowired
+    private SnSetupDAO snSetUpDAO;
+
+    @Autowired
+    private SnSpecInstDAO snSpecInstDAO;
+
+    @Autowired
+    private ZGlobalIdDAO zGlobalIdDAO;
+
+    @Autowired
     private SessionFactory sessionFactory;
 
     @Autowired
@@ -266,9 +280,6 @@ public class CustomDataCaptureService {
 
     @Autowired
     private SpcService spcService;
-
-    @Autowired
-    private ZGlobalIdDAO zGlobalIdDAO;
 
     @Autowired
     private UserInfo userInfo;
@@ -541,15 +552,33 @@ public class CustomDataCaptureService {
         return typeField;
     }
 
-    private void updateQueryBuilder(Session session, long elementID, String module, String screenName, Long maxRev) throws Throwable {
+    private void updateQueryBuilder(Session session, long elementID, String module, String screenName, Long maxRev, String businessUnit) throws Throwable {
         GUiElements elem;
         if(maxRev != null) {
-            elem = customElementDao.getGUiElementOfSpecificRevision(elementID, maxRev);
+            // Pass session to use the correct transaction context and see uncommitted changes
+            elem = customElementDao.getGUiElementOfSpecificRevision(session, elementID, maxRev);
+
+            // Validate business unit matches to catch data inconsistencies
+            // Since G_UI_ELEMENTS001 unique index is on (ELEMENT_ID, REVISION) without BUSINESS_UNIT,
+            // an element revision should only exist in one business unit
+            if(elem != null && !businessUnit.equals(elem.getBusinessUnit())) {
+                LOGGER.warn("Element {} revision {} belongs to BU '{}' but expected '{}'. Skipping query builder update.",
+                           elementID, maxRev, elem.getBusinessUnit(), businessUnit);
+                return;
+            }
         } else {
-            elem = customElementDao.getUiElementByElementId(elementID);
+            elem = customElementDao.getUiElementByElementIdAndBusinessUnit(session, elementID, businessUnit);
         }
 
         LOGGER.debug("The element retrieved for the session is : "+ elem);
+
+        // Check for null element - may have been deleted (R_STATUS='D') or doesn't exist
+        if(elem == null) {
+            LOGGER.warn("UI Element not found for elementID: {}, module: {}, screenName: {}, maxRev: {}, businessUnit: {}. " +
+                       "Element may have been deleted or doesn't exist. Skipping query builder update.",
+                       elementID, module, screenName, maxRev, businessUnit);
+            return;
+        }
 
         String fieldName = buildFieldName(elem, module, screenName);
         LOGGER.debug("The field name built is : "+ fieldName);
@@ -691,6 +720,24 @@ public class CustomDataCaptureService {
         }
     }
 
+    /**
+     * Public wrapper method for updateQueryBuilder to allow external services to register
+     * elements with Query Builder (e.g., during Data Segment import).
+     *
+     * @param elementID Element ID to register
+     * @param moduleName Module name (NC, CA, AM, etc.)
+     * @param screenName Screen name (shopData, identification, etc.)
+     * @param maxRev Maximum revision (can be null)
+     * @param businessUnit Business unit of the element
+     * @throws Throwable if registration fails
+     */
+    @Transactional
+    public void registerElementWithQueryBuilder(long elementID, String moduleName,
+                                                 String screenName, Long maxRev, String businessUnit) throws Throwable {
+        Session session = sessionFactory.getCurrentSession();
+        this.updateQueryBuilder(session, elementID, moduleName, screenName, maxRev, businessUnit);
+    }
+
     public CustomElementActivationResponseDTO updateRecordsToElementsRelation(EnableCustomDataCaptureRequestDTO request) throws Throwable {
         CustomElementActivationResponseDTO response = new CustomElementActivationResponseDTO();
 
@@ -784,7 +831,7 @@ public class CustomDataCaptureService {
 
                     if ("T".equals(customRecordToSave.getEnableCustomDataCapture())) {
                         // This call adds the pieces to the query builder tables to make the item searchable
-                        this.updateQueryBuilder(session, elmentId, request.getModuleName(), request.getScreenName(), maxRev);
+                        this.updateQueryBuilder(session, elmentId, request.getModuleName(), request.getScreenName(), maxRev, request.getBusinessUnit());
                     }
 
                     if (specData.getRecordAssetGroupsGrid() != null && !specData.getRecordAssetGroupsGrid().isEmpty()) {
@@ -837,6 +884,50 @@ public class CustomDataCaptureService {
                         operationDAO.updateOperationCode(session, operation, results);
                         response.setOperationRecord(operation);
                         response.setOperationUpdated(Boolean.TRUE);
+
+                        // Automatically create specific instructions for each data segment added
+                        // This allows data segments to appear in the Specific Instructions tab
+                        SnSetupDTO snSetup = snSetUpDAO.getSnSetup(userInfo.getBusinessUnit());
+                        for(ElementSpecificDataDTO specData : request.getElementSpecData()) {
+                            try {
+                                // Get the element details
+                                GUiElements element = customElementDao.getUiElementByElementId(specData.getElementId());
+                                if(element != null) {
+                                    // Create a new specific instruction for this data segment
+                                    SnSpecInstructions specInstruction = new SnSpecInstructions();
+                                    specInstruction.setSpecInstSn(0L); // 0 indicates new record
+                                    specInstruction.setOperationCode(operation.getOperationCode());
+                                    specInstruction.setBusinessUnit(operation.getBusinessUnit());
+                                    specInstruction.setPartNumber(snSetup.getSubstPartNumber()); // Generic - not part-specific
+                                    specInstruction.setPartRevision(snSetup.getSubstPartRevSpecInst());
+                                    specInstruction.setRStatus("A");
+                                    specInstruction.setWhoModified(request.getLoginId());
+                                    specInstruction.setDateModified(currentDate);
+                                    specInstruction.setStepOrder(0L);
+                                    specInstruction.setStepOrderSub(0L);
+                                    specInstruction.setAttachmentGrp(0L);
+                                    specInstruction.setAttachmentGrpViewable(0L);
+                                    specInstruction.setSpecInstRev(1L);
+                                    specInstruction.setWorkOrder(snSetup.getSubstWorkOrder());
+
+                                    // Set plan fields - the DAO will copy these to SnSpecInstructionsExt automatically
+                                    specInstruction.setPlanNumber(operation.getPlanNumber());
+                                    specInstruction.setPlanRevision(operation.getPlanRevision());
+                                    specInstruction.setPlanApprovalStatus("APPROVED");
+
+                                    // Save the specific instruction - the DAO handles creating the EXT record
+                                    snSpecInstDAO.saveOrUpdateSnSpecInstruction(session, specInstruction);
+
+                                    LOGGER.info("Automatically created specific instruction for data segment: " + element.getLabel() +
+                                               " on operation code: " + operation.getOperationCode() +
+                                               " (Plan " + operation.getPlanNumber() + " Rev " + operation.getPlanRevision() + ")");
+                                }
+                            } catch (Exception e) {
+                                LOGGER.warn("Failed to auto-create specific instruction for element " + specData.getElementId() +
+                                           " on operation " + operation.getOperationCode(), e);
+                                // Don't fail the entire transaction if one specific instruction fails
+                            }
+                        }
                     }
                 }
             }
@@ -1681,7 +1772,13 @@ public class CustomDataCaptureService {
         GUiElements uiElement = customElementDao.getUiElementByPk(session, request.getGUiElementsPk());
         if(!request.isNonUpdateRevision()) {
             //Create new element with updated data
+            // TFS-2445402: Detach the entity from Hibernate session and create a new instance
+            // This ensures Hibernate INSERTs a new row instead of UPDATing the existing one
+            session.evict(uiElement);  // Detach from session
+            long oldElementId = uiElement.getElementId();
+            uiElement.setGUiElementsPk(0);  // Force Hibernate to INSERT new row instead of UPDATE
             this.setElementProperties(uiElement, request);
+            uiElement.setElementId(oldElementId);  // Keep same ELEMENT_ID across revisions
         }
         boolean success = customElementDao.createCustomElement(session, uiElement, request.getAttributes());
         // custom Logic for timeLapse

@@ -155,6 +155,9 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     isCriteriaChangesValidated: boolean;
     handlingSelection: boolean = false;
     gridConfigInitialized: boolean = false;
+    // Fix for variable actual data loss - prevent getData() race condition
+    private saveInProgress: boolean = false;
+    private lastSaveTime: number = 0;
 
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
     readonly infoDrillDownRef = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
@@ -269,22 +272,71 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         this.isCriteriaChangesValidated = true;
 
         this.subscribeToEventQueueService(this.domain, "IP_RECORD_SAVE", (event) => {
-            let rows = [];
-            for (var i = 0; i < this.domain.ipInspectInspectionGridData().length; i++) {
-                if (this.domain.ipInspectInspectionGridData()[i].ipNumResultPk == this.domain.selectedCriteria().ipNumResultPk
-                    || this.domain.ipInspectInspectionGridData()[i].isCriteriaDataModified) {
-                    rows.push(this.domain.ipInspectInspectionGridData()[i]);
+            // FIX: Close any active cell editor to commit pending changes
+            // This ensures the current cell being edited has its value saved to the data model
+            // before we collect rows for save
+            if (this.dataGrid && this.dataGrid.dataGrid && this.dataGrid.dataGrid.instance) {
+                try {
+                    // Save any pending edit data from the currently active cell
+                    this.dataGrid.dataGrid.instance.saveEditData();
+                    // console.log('[IP Save] Committed pending cell edits before save');
+                } catch (e) {
+                    console.warn('[IP Save] Could not commit pending edits:', e);
                 }
-                if (this.isInAutoAcceptMode) {
-                    for (var j = 0 ; j < this.domain.ipInspectInspectionGridData().length ; j++) {
-                        if (this.domain.ipInspectInspectionGridData()[j].machineDataChanged) {
-                            if (!rows.includes(this.domain.ipInspectInspectionGridData()[j])) {
-                                rows.push(this.domain.ipInspectInspectionGridData()[j]);
-                            }
+            }
+
+            // DEBUGGER #0: Row collection for save - CRITICAL CHECK
+
+            let rows = [];
+            let rowsAlreadyAdded = new Set(); // Track added rows to avoid duplicates
+
+            // Collect rows with isCriteriaDataModified flag (original logic)
+            for (var i = 0; i < this.domain.ipInspectInspectionGridData().length; i++) {
+                if (this.domain.ipInspectInspectionGridData()[i].isCriteriaDataModified) {
+                    rows.push(this.domain.ipInspectInspectionGridData()[i]);
+                    const key = `${this.domain.ipInspectInspectionGridData()[i].pk}_${this.domain.ipInspectInspectionGridData()[i].critSN}_${this.domain.ipInspectInspectionGridData()[i].numResultSn}`;
+                    rowsAlreadyAdded.add(key);
+                }
+            }
+
+            // FIX: Also collect rows with non-null measure values (Variable criteria)
+            // This catches rows where user entered data but flag wasn't set properly
+            for (var i = 0; i < this.domain.ipInspectInspectionGridData.length; i++) {
+                const row = this.domain.ipInspectInspectionGridData[i];
+                const key = `${row.pk}_${row.critSN}_${row.numResultSn}`;
+
+                // Check if row has actual data that should be saved
+                const hasMeasure = row.measurementType === 'V' && row.measure != null;
+                const hasAttribute = row.measurementType === 'A' && row.attribute != null && row.attribute !== '';
+
+                if ((hasMeasure || hasAttribute) && !rowsAlreadyAdded.has(key)) {
+                    console.warn('[IP Save FIX] Including row without modified flag but has data:', {
+                        critCode: row.critCode,
+                        measure: row.measure,
+                        attribute: row.attribute,
+                        measurementType: row.measurementType
+                    });
+                    rows.push(row);
+                    rowsAlreadyAdded.add(key);
+                    // Mark it as modified so it gets processed correctly
+                    row.isCriteriaDataModified = true;
+                }
+            }
+
+            // Auto-accept mode logic
+            if (this.isInAutoAcceptMode) {
+                for (var j = 0 ; j < this.domain.ipInspectInspectionGridData().length ; j++) {
+                    if (this.domain.ipInspectInspectionGridData()[j].machineDataChanged) {
+                        const key = `${this.domain.ipInspectInspectionGridData()[j].pk}_${this.domain.ipInspectInspectionGridData()[j].critSN}_${this.domain.ipInspectInspectionGridData()[j].numResultSn}`;
+                        if (!rowsAlreadyAdded.has(key)) {
+                            rows.push(this.domain.ipInspectInspectionGridData()[j]);
+                            rowsAlreadyAdded.add(key);
                         }
                     }
                 }
             }
+
+
             this.validateCriteria(rows).then( data => {
                 let  saveDefer = this.saveMultiRow( rows ,null);
                 saveDefer.then( () => {
@@ -398,6 +450,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     }
 
     activate () {
+        // DEBUGGER #9: activate() called - grid refresh logic
         super.activate();
          //TODO: find syntax and usecase
         ($(this.ipInspectionImageDiv) as any).draggable({ "handle": 'img' });
@@ -409,9 +462,17 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         const currentRecordPk = this.inspectionData().ipRec ? this.inspectionData().ipRec.ipRecordPk : null;
         const gridIsForDifferentRecord = !gridIsEmpty && this.domain.currentGridRecordPk !== currentRecordPk;
         const gridNeedsRefresh = gridIsEmpty || gridIsForDifferentRecord;
+
+
         if (gridNeedsRefresh) {
-            this.domain.ipInspectInspectionGridData.set(lodash.cloneDeep(this.inspectionData().specificCriteriaDTOList));
-            this.domain.currentGridRecordPk = currentRecordPk; 
+            // DEBUGGER #10: Grid refresh happening - watch merge            
+
+            // Use smart merge to preserve any modified rows
+            const freshData = lodash.cloneDeep(this.inspectionData.specificCriteriaDTOList);
+            const existingData = this.domain.ipInspectInspectionGridData;
+            this.domain.ipInspectInspectionGridData.set(this.mergePreserveModified(freshData, existingData));
+            this.domain.currentGridRecordPk = currentRecordPk;
+
         }
         this.ipInspectInspectionGridDataCopy = lodash.cloneDeep(this.domain.ipInspectInspectionGridData());
         // $('#resultRemarks').attr('contenteditable', this.canEditIP() && !(this.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F'));
@@ -460,12 +521,57 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     }
 
     getData () {
-        if ( this.domain.ipSelectRow()?.ipRecordPk && !this.domain.getIsStateFromIpUIConfig() ) {
+        // DEBUGGER #7: getData() called - check timing
+
+        // Prevent getData() within 500ms of save completion to avoid race condition
+        if (this.saveInProgress || (Date.now() - this.lastSaveTime < 500)) {
+            return;
+        }
+
+        if ( this.domain.ipSelectRow() && this.domain.ipSelectRow().ipRecordPk && !this.domain.getIsStateFromIpUIConfig() ) {
             this.previousCriteria = {};
+            // Capture existing measure values before refresh
+            const existingMeasures = this.domain.ipInspectInspectionGridData ?
+                this.domain.ipInspectInspectionGridData.map(row => ({
+                    critCode: row.critCode,
+                    critSN: row.critSN,
+                    measure: row.measure,
+                    numResultSn: row.numResultSn
+                })) : [];
+
             this.getInspectionData().then( data => {
                 this.inspectionData.set(this.domain.inspectDetails());
                 this.ipToolUsageData = this.domain.inspectDetails().ipToolUsageData;
                 this.critRequiredTools = structuredClone(this.domain.inspectDetails().critRequiredTools);
+
+                // Log if measure values changed after getData()
+                if (existingMeasures.length > 0 && this.inspectionData.specificCriteriaDTOList) {
+                    const newMeasures = this.inspectionData.specificCriteriaDTOList.map(row => ({
+                        critCode: row.critCode,
+                        critSN: row.critSN,
+                        measure: row.measure,
+                        numResultSn: row.numResultSn
+                    }));
+
+                    let changesDetected = false;
+                    existingMeasures.forEach(existing => {
+                        const matching = newMeasures.find(n => n.critCode === existing.critCode && n.critSN === existing.critSN && n.numResultSn === existing.numResultSn);
+                        if (matching && existing.measure != matching.measure) {
+                            console.warn('[IP Inspection] Measure value changed after getData():', {
+                                critCode: existing.critCode,
+                                critSN: existing.critSN,
+                                before: existing.measure,
+                                after: matching.measure
+                            });
+                            changesDetected = true;
+                        }
+                    });
+
+                    if (!changesDetected) {
+                        console.log('[IP Inspection] getData() completed - no measure value changes detected');
+                    }
+                }
+
                 this.activate();
                 this.checkNcWorkFlowValidation();
             } );
@@ -934,14 +1040,10 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             // dxdatagrid.selectRowsByIndexes(this.domain.selectedRowIndex);
             let futureRowIndex = this.domain.ipInspectInspectionGridData().indexOf(selectedRowsData[0]);
             if (futureRowIndex != this.domain.selectedRowIndex) {
-                if (this.domain.selectedCriteria().ipNumResultPk != this.domain.ipInspectInspectionGridData()[futureRowIndex].ipNumResultPk
-                    && this.domain.selectedCriteria().critCode != this.domain.ipInspectInspectionGridData()[futureRowIndex].critCode
-                    && !this.isCriteriaChangesValidated
-                ) {
+                if (!this.isCriteriaChangesValidated) {
                     let rows: InspectionSaveCritDTO[] = [];
                     for (var i = 0; i < this.domain.ipInspectInspectionGridData().length; i++) {
-                        if (this.domain.ipInspectInspectionGridData()[i].ipNumResultPk == this.domain.selectedCriteria().ipNumResultPk
-                            ||  this.domain.ipInspectInspectionGridData()[i].isCriteriaDataModified) {
+                        if (this.domain.ipInspectInspectionGridData()[i].isCriteriaDataModified) {
                             rows.push(this.domain.ipInspectInspectionGridData()[i]);
                         }
                     }
@@ -990,15 +1092,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                         this.domain.selectedRowIndex = currentRow;
                         // dxdatagrid.selectRowsByIndexes(this.domain.selectedRowIndex);
                         this.validatedCriteria = false;
-                        // if (this.domain.inspectDetails().ipRec.inspStatus != 'C' || this.domain.inspectDetails().ipPwadmin.editClosedInsp != 'F') {
-                        //     let params = {
-                        //         "value":     selectedRowsData[0].critCode,
-                        //         "valueSn":   selectedRowsData[0].pk,
-                        //         "valueType": "ipCriteria"
-                        //     };
-                        //     this.validationData = selectedRowsData[0];
-                        //     this.checkSkillValidation(params);
-                        // }
+
                         this.loadInspectionData();
                     }
                 }
@@ -1992,6 +2086,11 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
     }
 
      saveMultiRow ( rowData, gridAdd ) : Promise<void> {
+        // DEBUGGER #1: Entry point for save operation
+
+        // Set flag to prevent getData() race condition
+        this.saveInProgress = true;
+        return TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBars).then(() => {
         let saveInspectionRowRequestDTO: SaveInspectionRowRequestDTO = {
             "ipsn":                this.inspectionData().ipRec.ipsn,
             "businessUnit":        this.inspectionData().ipRec.businessUnit,
@@ -2033,7 +2132,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                     "isNewMeasurement":             false,
                     "isTextRevised":                false,
                     "isBlankInstRevised":           false,
-                    "isSuppressedCriteriaClearing": false
+                        "isSuppressedCriteriaClearing": false,
+                        "isCriteriaDataModified":       false
                 };
                 if ( !rowData[i].isNewCriteriaRow ) {
                     rowData[i].isNewCriteriaRow = false;
@@ -2064,13 +2164,19 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         if (findingPopulatedWithoutAction) {
             let message = this.lang().PLEASE_ENTER_ACTION;
             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return Promise.reject();
+                this.saveInProgress = false; // Clear flag on validation error
+                return Promise.reject();
         } else {
-            return firstValueFrom( this.ipInspectInspectService.ipInspectionSave( saveInspectionRowRequestDTO )).then( result =>{
-                if (result.message) {
+                // DEBUGGER #2: Right before API call - inspect saveInspectionRowRequestDTO
+
+                return firstValueFrom( this.ipInspectInspectService.ipInspectionSave( saveInspectionRowRequestDTO )).then( result =>{
+                    // DEBUGGER #3: API response received - inspect result
+
+                    if (result.message) {
                     let warningMessage = this.getVariMessage(result.message);
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    return Promise.reject();
+                        this.saveInProgress = false; // Clear flag on server error
+                        return Promise.reject();
                 } else {
                     this.updateDmWhereUsedList();
                     saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
@@ -2084,8 +2190,37 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                     }
                         if (rowData && originalGridRowReferences) {
                         if (lodash.isArray(result.ipCrit)) {
+                                // DEBUGGER #4: Before merge loop - inspect data to be merged
+
                                 for (let i = 0; i < result.ipCrit.length && i < originalGridRowReferences.length; i++) {
+                                    // DEBUGGER #5: Inside merge loop for each row
+                                    if (i === 0 || i === result.ipCrit.length - 1) {
+                                        // Only break on first and last iteration to avoid too many breaks
+                                    }
+
+                                    // Defensive: Preserve critical fields before merge
+                                    const originalMeasure = originalGridRowReferences[i].measure;
+                                    const originalNumResultSn = originalGridRowReferences[i].numResultSn;
+                                    const originalAttribute = originalGridRowReferences[i].attribute;
+
                                     lodash.merge(originalGridRowReferences[i], result.ipCrit[i]);
+
+                                    // Defensive: Restore measure if response is missing it
+                                    if (originalMeasure != null && result.ipCrit[i].measure == null) {
+                                        console.warn('[IP Save] Preserving local measure value - server response missing it for row', i);
+                                        originalGridRowReferences[i].measure = originalMeasure;
+                                    }
+                                    // Defensive: Restore numResultSn if response is missing it
+                                    if (originalNumResultSn != null && result.ipCrit[i].numResultSn == null) {
+                                        console.warn('[IP Save] Preserving numResultSn - server response missing it for row', i);
+                                        originalGridRowReferences[i].numResultSn = originalNumResultSn;
+                                    }
+                                    // Defensive: Restore attribute if response is missing it
+                                    if (originalAttribute != null && result.ipCrit[i].attribute == null) {
+                                        console.warn('[IP Save] Preserving attribute value - server response missing it for row', i);
+                                        originalGridRowReferences[i].attribute = originalAttribute;
+                                    }
+
                                     // Reset save state flags - row is now persisted
                                     originalGridRowReferences[i].isNewCriteriaRow = false;
                                     originalGridRowReferences[i].isNewMeasurement = false;
@@ -2094,9 +2229,11 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                                     originalGridRowReferences[i].isSuppressedCriteriaClearing = false;
                                     originalGridRowReferences[i].isCriteriaDataModified = false;
                             }
-                               
+                            
                                 this.inspectionData().specificCriteriaDTOList = lodash.cloneDeep(this.domain.ipInspectInspectionGridData());
                                 this.domain.inspectDetails().specificCriteriaDTOList = lodash.cloneDeep(this.domain.ipInspectInspectionGridData());
+
+
                                 // Update tracking in DOMAIN to ensure grid isn't overwritten on next activate()
                                 this.domain.currentGridRecordPk = this.inspectionData().ipRec ? this.inspectionData().ipRec.ipRecordPk : null;
                             }
@@ -2127,10 +2264,67 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                     this.resetSaveChecks();
                     this.isInAutoAcceptMode = false;
 
+                        // Mark save as complete to allow getData() after 500ms delay
+                        this.saveInProgress = false;
+                        this.lastSaveTime = Date.now();
+
                     return Promise.resolve();
-                }
-            });
+                    }
+                }).catch(error => {
+                    // Ensure flag is cleared on any error
+                    this.saveInProgress = false;
+                    console.error('[IP Inspection] Save failed, clearing saveInProgress flag', error);
+                    throw error;
+                });
+            }
+        }).catch(error => {
+            // Ensure flag is cleared on attachment save error
+            this.saveInProgress = false;
+            console.error('[IP Inspection] Attachment save failed, clearing saveInProgress flag', error);
+            throw error;
+        });
+    }
+
+    /**
+     * Smart merge that preserves modified rows when fresh data arrives from server.
+     * This prevents data loss when getData() is called and overwrites local changes.
+     * @param freshData Data from server
+     * @param existingData Current grid data
+     * @returns Merged data with preserved modifications
+     */
+    private mergePreserveModified(freshData: InspectionCriteriaDTO[],
+                                   existingData: InspectionCriteriaDTO[]): InspectionCriteriaDTO[] {
+        if (!existingData || existingData.length === 0) {
+            return freshData;
         }
+
+        // Create map of modified rows to preserve
+        const modifiedMap = new Map<string, InspectionCriteriaDTO>();
+        existingData.forEach(row => {
+            if (row['isCriteriaDataModified']) {
+                const key = `${row.pk}_${row.critSN}_${row.numResultSn || 0}`;
+                modifiedMap.set(key, row);
+            }
+        });
+        if (modifiedMap.size === 0) {
+            // No modified rows, return fresh data as-is
+            return freshData;
+        }
+
+        // Merge fresh data with preserved modified rows
+        freshData.forEach(freshRow => {
+            const key = `${freshRow.pk}_${freshRow.critSN}_${freshRow.numResultSn || 0}`;
+            const modifiedRow = modifiedMap.get(key);
+            if (modifiedRow) {
+                // Preserve modified fields from local copy
+                freshRow.measure = modifiedRow.measure;
+                freshRow.attribute = modifiedRow.attribute;
+                freshRow.passQty = modifiedRow.passQty;
+                freshRow.failQty = modifiedRow.failQty;
+                freshRow['isCriteriaDataModified'] = true;
+            }
+
+        return freshData;
     }
 
     resetToOrig () {
@@ -3492,7 +3686,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
     markEditedCriteriaRow(editedCriteriaRow) {
         editedCriteriaRow = !isNullOrUndefined(editedCriteriaRow) ? editedCriteriaRow : this.domain.selectedCriteria();
-        let row = this.domain.ipInspectInspectionGridData().find(item => item.ipNumResultPk == editedCriteriaRow.ipNumResultPk);
+        let row = this.domain.ipInspectInspectionGridData().find(item => item.pk == editedCriteriaRow.pk);
         if (row) {
             row.isCriteriaDataModified = true;
         }

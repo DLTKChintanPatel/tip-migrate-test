@@ -774,7 +774,7 @@
                                 class="glyphicon glyphicon-step-forward noMargin"></i></button>
                         <button id='ncIdentificationButton47' class="btn" title="New" [disabled]="!isAssocWoEditable()" (click)="addAssocWO()"><i
                                 class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button id='ncIdentificationButton48' class="btn" title="Delete" [disabled]="!isAssocWoEditable()" (click)="showModalForDeleteAssocWO()"><i
+                        <button id='ncIdentificationButton48' class="btn" title="Delete" [disabled]="!lookUpUIElementById?.get('workOrder').isAssociatedAddDeleteEnable || isDefaultWorkOrderSelected" (click)="showModalForDeleteAssocWO()"><i
                                 class="glyphicon glyphicon-minus noMargin"></i></button>
                     </div>
                 </div>
@@ -837,6 +837,11 @@
                     </div>
                     <div class="col-sm-3">
                         <input id='ncIdentification23' type="number" validate-number class="form-control" [ngModel]="ncQtyToAddOrRemove()" (ngModelChange)="ncQtyToAddOrRemove.set($event)" min="1" max="{{woQtyMax()}}" />
+                    </div>
+                </div>
+                <div class="row margin-betn-divs" *ngIf="isAssocWoDeleting">
+                    <div class="col-sm-12">
+                        <small class="text-muted">{{vari[0].WO_NC_QTY_REMOVE_FOOTNOTE}}</small>
                     </div>
                 </div>
             </div>

@@ -320,18 +320,22 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         // No need to check where it came from, ncList always loads current record
         this.dataLoading.set(true);
         this.isScreenViewOnly.set(false);
-        this.ncData = this.domain.getNcData();
-        this.ncDataCopy = lodash.cloneDeep(this.ncData);
-        this.ncRecord = this.ncData.ncRecord;
-        this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
-        this.ncPwAdmin = this.domain.getPwAdmin();
-        if (this.userData.restrictSupplier) {
-            this.getDefaultContacts();
-        }
-        this.activate();
-        setTimeout(() => {
+
+        this.ensureDomainNcDataLoaded().then(() => {
+            this.ncData = this.domain.getNcData();
+            this.ncDataCopy = lodash.cloneDeep(this.ncData);
+            this.ncRecord = this.ncData.ncRecord;
+            this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+            this.ncPwAdmin = this.domain.getPwAdmin();
+            if (this.userData.restrictSupplier) {
+                this.getDefaultContacts();
+            }
+            this.activate();
+            setTimeout(() => {
+
             this.dataLoading.set(false);
-        }, 250);
+            }, 250);
+        });
     }
 
     activate(): void {
@@ -978,7 +982,7 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
-                    if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" || data.message == "OPERATION_COMPLETED" 
+                    if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" || data.message == "OPERATION_COMPLETED"
                         || data.message == "COMPLETE_LINKED_FAI_FROM_IP" || data.message == "COMPLETE_LINKED_FAI_FROM_RI") {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
@@ -1595,12 +1599,12 @@ export class NcClosureComponent extends NonconformanceCommonController implement
         for (let i = 0; i < moveData.length; i++) {
             this.ncLineItem.physicalQty += moveData[i].quantity;
         }
-        
+
         // Use existing validation method and show error message if validation fails
         if (this.isPhysicalQtyGreaterThanNcQty()) {
             let warningMessage = this.getVariMessage("NC_CLOSURE_QTY_VALIDATION");
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            
+
             // Revert the physical quantity changes since validation failed
             for (let i = 0; i < moveData.length; i++) {
                 this.ncLineItem.physicalQty -= moveData[i].quantity;
@@ -2025,7 +2029,8 @@ export class NcClosureComponent extends NonconformanceCommonController implement
                     ekey = errors[key][1];
                     str = this.lang()[ekey];
                     dkey = this.domain.displayLabelID[key];
-                    if (ekey == "CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS" || ekey == "CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT") {
+                    if (ekey == "CANNOT_COMPLETE_INSP_WITH_NO_CRIT_STATUS" || ekey == "CANNOT_COMPLETE_INSP_WITH_FAILED_CRIT" ||
+                        ekey == "NOT_ALL_REQUIRED_TOOLS_HAVE_BEEN_RECORDED_SOFT_WARN") {
                         errorMsg += (str.replace("%1%", key) + '\n');
                     } else {
                         errorMsg += (str.replace("%1%", this.lang()[dkey]) + '\n');

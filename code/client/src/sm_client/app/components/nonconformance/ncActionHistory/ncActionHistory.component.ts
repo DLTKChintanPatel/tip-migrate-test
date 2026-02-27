@@ -18,7 +18,7 @@ import { NcActionHistoryService } from "./ncActionHistory.service";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
 import { TipAttachmentBarSaveAttachmentGrpEvent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { listNullOrEmpty } from "src/sm_client/app/utils/listUtils";
-import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
+import { isObjectNullOrEmpty, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'nc-action-history',
@@ -89,26 +89,15 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
 
     ngOnInit(): void {
         super.onInit();
-        this.stateName.set(this.tipSharedService.stateInfoService.getCurrentState());  // ✨ Signal setter
-        this.ncData = this.domain.ncData();
-        this.ncRec.set(this.ncData ? this.ncData.ncRecord : {});
+        this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
 
-        if (this.ncRec()) {
-            this.checkRecordLockStatus(this.ncRec().ncsn).then(data => {
-                if (!this.objectIsEmpty(data)) {
-                    if (data.message) {
-                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else if (data.isLocked && data.lockedBy != this.userData.loginId) {
-                        let warningMessage = generateRecordLockInfoMessage(this.lang(), data);
-                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        if (this.notificationService) {
-                            this.manageSubscription("NC" + this.ncRec().ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers(), this.notificationService);
-                        }
-                    }
-                }
-            });
+        if (!listNullOrEmpty(this.userData.suppliers)) {
+            this.tipSharedService.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getPreviousState());
         }
+
+        this.ensureDomainNcDataLoaded().then(() => {
+            this.activate();
+        });
 
 		this.subscribeToEventQueueService(this.domain, "NC_RECORD_SAVE", () => {
             this.saveActionHistoryRecord();
@@ -122,33 +111,49 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
         this.subscribeToEventQueueService(this.domain, "NC_RECORD_CHANGED", () => {
             this.activate();
         });
+    }
 
         // Bug Fix: Commented out to allow users with supplier restrictions (view-only access) to access Action History tab
         // The tab will still be read-only as canEditActionHistory defaults to false and is controlled by setCanEditActionHistory()
         // if (!listNullOrEmpty(this.userData.suppliers)) {
         //     this.navigate(['/app/nonconformance/nclist']);
         // }
-    }
-
-    activate() {
-        this.ncData = this.domain.ncData();
-        this.ncRec.set(this.ncData ? this.ncData.ncRecord : {});
-        if (isObjectNullOrEmpty(this.lang())) {
-            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.ncActionHistoryGridConfig.set(this.getActionHistoryGridConfig());  // ✨ Signal setter
-            });
-        } else {
-            this.ncActionHistoryGridConfig.set(this.getActionHistoryGridConfig());  // ✨ Signal setter
-        }
-        this.loadData();
-    }
-
     ngOnDestroy(): void {
         super.onDestroy();
     }
 
     ngAfterViewInit(): void {
+        if (isObjectNullOrEmpty(this.lang())) {
+            this.ncActionHistoryGridConfig.set(this.getActionHistoryGridConfig());
+        } else {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.ncActionHistoryGridConfig.set(this.getActionHistoryGridConfig());  // ✨ Signal setter
+            });
+        }
+    }
+
+    activate() {
+        this.ncData = this.domain.getNcData();
+        this.ncRec = this.ncData ? this.ncData.ncRecord : {};
+
+        if (this.ncRec) {
+            this.checkRecordLockStatus(this.ncRec.ncsn).then(data => {
+                if (!objectIsEmpty(data)) {
+                    if (data.message) {
+                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else if (data.isLocked && data.lockedBy != this.userData.loginId) {
+                        let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                        this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        if (this.notificationService) {
+                            this.manageSubscription("NC" + this.ncRec.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
+                        }
+                    }
+                }
+            });
+        }
         
+        this.loadData();
     }
 
     loadData(): void {

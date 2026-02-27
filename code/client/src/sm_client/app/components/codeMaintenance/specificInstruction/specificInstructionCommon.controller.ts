@@ -443,6 +443,20 @@ export class SpecificInstructionCommonController extends BaseComponentController
         return this.isFromMfgPlan() && !objectIsEmpty(this.mdManufacturingPlanDomain) && this.mdManufacturingPlanDomain.getDisableUpdatedPlanStatus();
     }
 
+    clearLockStateAndUnsubscribe(): void {
+        if (this.domain.lockedSn > 0 && !this.domain.lockedByOther) {
+            this.unlockRecord(this.domain.lockedSn, this.domain);
+        }
+        this.domain.lockedByOther = false;
+        this.domain.lockedSn = 0;
+        this.domain.lastCheckedLockSn = undefined;
+        this.domain.recordLockStatusMessage = '';
+        while (this.domain.topicSubscribers.length > 0) {
+            const sub = this.domain.topicSubscribers.pop();
+            this.notificationService.unsubscribe(sub.topic, sub.scope);
+        }
+    }
+
     checkAndSubscribeToLock(specInstSn: number): void {
         if (specInstSn && specInstSn > 0 && specInstSn !== this.domain.lastCheckedLockSn) {
             while (this.domain.topicSubscribers.length > 0) {

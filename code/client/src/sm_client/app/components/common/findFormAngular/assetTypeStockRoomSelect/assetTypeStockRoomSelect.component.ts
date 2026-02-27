@@ -148,17 +148,20 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
                         if (this.gridInfo.gridData && this.gridInfo.gridData.length > 0) {
                             for (let gtStockRoom of this.gridInfo.gridData) {
                                 if (gtStockRoom.gtype == this.userData.gtData.gtype && gtStockRoom.stockRoom == this.userData.gtData.stockRoom) {
-                                    setTimeout(() => {
-                                        this.selectedRow = gtStockRoom;
-                                    }, 0);
+                                    // PERFORMANCE FIX: Set selectedRow directly instead of using nested setTimeout
+                                    // This prevents the race condition where line 149 checked selectedRow before the setTimeout executed
+                                    this.selectedRow = gtStockRoom;
                                     break;
                                 }
                             }
                         }
 
+                        // PERFORMANCE FIX: If no matching row found, pre-select first row for UX, but don't emit yet
+                        // Let the user interact with the modal and emit only when they click OK or double-click a row
                         if (this.selectedRow == null && this.gridInfo.gridData) {
                             this.selectedRow = this.gridInfo.gridData[0];
-                            this.onOkClicked.emit({ gtStockRoom: this.selectedRow, gtStockRoomList: this.gridInfo.gridData, noSelect: noSelect });
+                            // REMOVED: this.onOkClicked.emit() - this was causing duplicate server calls
+                            // The emit will happen when user clicks OK (line 176) or double-clicks a row (gridConfig)
                         }
                         dataGrid.selectRows(this.selectedRow, false);
                         this.isOKDisabled = false;

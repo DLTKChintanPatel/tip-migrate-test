@@ -709,7 +709,7 @@ class InterfaceToTipQaDataServiceTest extends BaseServiceTest {
             verify(receivingDAO).saveRiRecord(argThat(riRecord -> {
                 assertThat(riRecord.getPartNumber()).isEqualTo("PN123456");
                 assertThat(riRecord.getDrawingNumber()).isNull(); // No drawing number field in updateRiRecordDefaults
-                assertThat(riRecord.getPartFamily()).isEqualTo("DEFAULT_KEY"); // Set by updateRiRecordDefaults for new records
+                assertThat(riRecord.getPartFamily()).isNull(); // Bug fix 2508965: dfltKeyRelVal logic removed from updateRiRecordDefaults
                 assertThat(riRecord.getPartCriticalityCode()).isNull(); // No criticality code field in updateRiRecordDefaults
                 return true;
             }));

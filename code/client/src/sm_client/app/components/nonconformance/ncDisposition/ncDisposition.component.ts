@@ -513,7 +513,9 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         }
 
         this.setIsStatusViewOnly(false);
-        this.loadData();
+        this.ensureDomainNcDataLoaded().then(() => {
+            this.loadData();
+        });
 
         this.updateProcessEnabled();
 
@@ -677,7 +679,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         };
         setTimeout(() => {
             if(isFromChildNc) {
-                this.domain.childNcNotSaved.set(false);
+                this.domain.childNcNotSaved.set(false);        
+                this.updateChildNcFieldsVisibility();
                 this.tipSharedService.angularDataService.nonconformSavedData.tempNcData = lodash.cloneDeep(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.parentNcData);
             }
             this.dataLoading.set(false);
@@ -1301,7 +1304,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "id":             "childNcStatus",
                 "elementType":    "input",
                 "displayLabelID": "STATUS",
-                "isVisible":      true,
+                "isVisible":      this.shouldShowChildNcFields(),
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "dataSource":     this.ncLineItem.childNc,
@@ -1313,7 +1316,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "id":             "ncWhoResp",
                 "elementType":    "input",
                 "displayLabelID": "ASSIGNED_TO",
-                "isVisible":      true,
+                "isVisible":      this.shouldShowChildNcFields(),
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "dataSource":     this.ncLineItem.childNc,
@@ -1325,7 +1328,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "id":                    "childNcsn",
                 "elementType":           "input",
                 "displayLabelID":        "CHILD_NC",
-                "isVisible":             true,
+                "isVisible":             this.shouldShowChildNcFields(),
                 "isReadOnly":            true,
                 "isRequired":            false,
                 "dataSource":            this.ncLineItem,
@@ -2765,24 +2768,26 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         this.ncDispositionService.processToNextNcStatus(params)
             .subscribe(data => {
                 if (data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
-                    this.warningMessage = this.getVariMessage(data.message);
-                    if (!this.warningMessage) {
-                        this.warningMessage = this.lang().COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
-                    }
-                    this.displayErrorMessage(this.warningMessage);
-                } else if (data.message && data.message.includes(this.lang().A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
-                    this.warningMessage = data.message;
-                    this.displayErrorMessage(this.warningMessage);
-                } else if (data.message && data.message == "SUBASSY_COMPONENT_PART_NUMBER_INVALID") {
+                    if (data.message && data.message.includes(this.lang().A_CORRECTIVE_ACTION_DOCUMENT_IS_REQUIRED_BEFORE_PROCESSING_OF_THIS_NONCONFORMANCE_CAN_CONTINUE)) {
+                        this.warningMessage = data.message;
+                        this.displayErrorMessage(this.warningMessage);
+                    } else if (data.message && data.message == "SUBASSY_COMPONENT_PART_NUMBER_INVALID") {
                     this.warningMessage = this.lang().SUBASSY_COMPONENT_PART_NUMBER_INVALID;
-                    this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                            $("#dispPn").trigger("focus");
-                        }
-                    });
+                        this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                                $("#dispPn").trigger("focus");
+                            }
+                        });
                 } else if (data.message && data.messageType == "WARNING") {
-                    this.splittedWarningMsgs = data.message.split("%split%");
-                    this.showNextSplittedWarningMessage();
+                        this.splittedWarningMsgs = data.message.split("%split%");
+                        this.showNextSplittedWarningMessage();
+                    } else {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        if (!this.warningMessage) {
+                            this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
+                        }
+                        this.displayErrorMessage(this.warningMessage);
+                    }
                 } else {
                     if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                         this.displayErrorMessage(data.message);
@@ -6330,6 +6335,36 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     hasChildNc(): boolean {
         return !!(this.ncLineItem?.childDocNcsn && this.ncLineItem.childDocNcsn > 0) ||
                !!(this.ncLineItem?.childNc);
+    }
+
+    /**
+     * Determines if child NC fields should be visible.
+     * This is a getter function used for reactive visibility evaluation.
+     * @returns boolean indicating if child NC fields should be shown
+     */
+    shouldShowChildNcFields(): boolean {
+        return this.isFromNcUIConfig || !isNullOrUndefined(this.ncLineItem?.childNc);
+    }
+
+    /**
+     * Updates the visibility of child NC fields dynamically.
+     * Call this method after child NC data is loaded to show/hide the fields.
+     */
+    updateChildNcFieldsVisibility(): void {
+        const shouldShow = this.shouldShowChildNcFields();
+
+        // Update visibility for each child NC field
+        const childNcFieldIds = ['childNcStatus', 'ncWhoResp', 'childNcsn'];
+
+        childNcFieldIds.forEach(fieldId => {
+            const element = this.childView?.find(el => el.id === fieldId);
+            if (element) {
+                element.isVisible = shouldShow;
+            }
+        });
+
+        // Trigger UI update to reflect the visibility changes
+        this.updateUiElementDataSource();
     }
 
     /**

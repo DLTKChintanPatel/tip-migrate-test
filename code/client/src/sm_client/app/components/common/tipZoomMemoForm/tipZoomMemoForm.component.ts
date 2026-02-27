@@ -8,7 +8,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
-import { makeModalResizableAndDraggable, showModal, hideModal } from '../../../utils/htmlComponentUtils';
+import { makeModalResizableAndDraggable, showModal, hideModal, removeNegativeTabIndexFromExistingModals } from '../../../utils/htmlComponentUtils';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 
 @Component({
@@ -33,6 +33,7 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
     zoomElement: ZoomElementDataType;
     zoomMemoTextValue: string;
     textChanged: boolean;
+    private restoreTabIndex: (() => void) | null = null;
 
     constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.angularDataService = angularDataService;
@@ -46,53 +47,6 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
 
     ngAfterViewInit(): void {
         makeModalResizableAndDraggable(this.zoomMemoComponent.nativeElement);
-
-        // Bug #2372777: Install global keyboard handler for DevExtreme dialog inputs
-        if (!(window as any).tipKeyboardHandlerInstalled) {
-            window.addEventListener('keydown', function(e: KeyboardEvent) {
-                const input = document.activeElement as HTMLInputElement;
-                if (input?.classList.contains('dx-texteditor-input') &&
-                    (input.closest('.dx-formdialog') ||
-                     input.closest('.dx-htmleditor-add-image-popup') ||
-                     input.closest('.dx-popup-content'))) {
-                    const start = input.selectionStart || 0;
-                    const end = input.selectionEnd || 0;
-                    const val = input.value;
-                    if (e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey) {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        input.value = val.substring(0, start) + e.key + val.substring(end);
-                        input.setSelectionRange(start + 1, start + 1);
-                        input.dispatchEvent(new Event('input', { bubbles: true }));
-                    } else if (e.key === 'Backspace' && start > 0) {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        input.value = val.substring(0, start - 1) + val.substring(end);
-                        input.setSelectionRange(start - 1, start - 1);
-                        input.dispatchEvent(new Event('input', { bubbles: true }));
-                    } else if (e.key === 'Delete') {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        input.value = val.substring(0, start) + val.substring(end + 1);
-                        input.setSelectionRange(start, start);
-                        input.dispatchEvent(new Event('input', { bubbles: true }));
-                    }
-                }
-            }, true);
-
-            document.addEventListener('focus', function(e: FocusEvent) {
-                const target = e.target as HTMLElement;
-                if (target?.role === 'dialog' && target.tabIndex === -1) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    const firstInput = target.querySelector('.dx-texteditor-input') as HTMLInputElement;
-                    if (firstInput) setTimeout(() => firstInput.focus(), 0);
-                }
-            }, true);
-
-            (window as any).tipKeyboardHandlerInstalled = true;
-        }
-
         this.setEditorConfig()
     }
 
@@ -167,12 +121,24 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
             this.onOkClicked.emit(zoomMemoFormResponse);
         }
         hideModal(this.zoomMemoComponent.nativeElement);
+
+        if (this.restoreTabIndex) {
+            this.restoreTabIndex();
+            this.restoreTabIndex = null;
+        }
     }
 
     openZoomMemoForm(zoomElement: ZoomElementDataType, header?: string) {
         // TODO: Fix hlog usage - $log.info( "openTipZoomMemoForm" );
         this.textChanged = false;
+
         showModal(this.zoomMemoComponent.nativeElement);
+
+        // TFS-2528907: Remove tabindex=-1 from modals to allow nested DevExtreme dialog inputs to receive focus
+        setTimeout(() => {
+            this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
+        }, 100);
+
         this.setElement( zoomElement, header );
     }
 }

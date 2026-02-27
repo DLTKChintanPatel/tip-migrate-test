@@ -682,11 +682,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
     }
 
-    // updateScrollPos(e) {
-    //     // $('html').css('cursor', 'row-resize');
-    //     $(window).scrollTop($(window).scrollTop() + (this.clickY - e.clientY));
-    // }
-
     activate(): void {
         super.activate();
         this.isWorkflowEnabled = false;
@@ -717,143 +712,186 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
         this.ncRecord = {};
         this.serialMasterList = [];
-        this.ncData = this.domain.getNcData();
-        this.ncsn ||= this.ncData?.ncsn;
 
-        if (this.ncsn) {
-            setTimeout(() => {
-                //TDOO Migration Check after migrating sfe non conformance
-                $("#sfeNonconformance").addClass("active");
-            }, 20);
-            let request: NonconformanceGetRequestDTO = {
-                "loginId":        this.userData.loginId,
-                "businessUnit":   this.userData.businessUnit,
-                "ncsn":           this.ncsn,
-                "isNcViewOnly":   false,
-                "securityGroups": this.userData.securityGroups};
-            this.ncIdentificationService.getNcRecord(request).subscribe(data => {
-                if (!data.message || data.messageType === 'INFO') {
-                    this.domain.setNcData(data);
-                    this.ncData = this.domain.getNcData();
+        this.ensureDomainNcDataLoaded().then(() => {
+            // if user came here directly via record URL, then domain and header will not have NC info.
+            // so the promise above will be resolved without fetching data.
+            // the if block below will handle the data fetching then.
+            this.ncData = this.domain.getNcData();
+
+            // BUG FIX: Check if user selected a different record in the list but hasn't loaded its full data yet
+            // This happens when user selects a record with checkbox (updates selectedListRow) then clicks Identification tab
+            const selectedListRow = this.domain.getSelectedListRow();
+            if (selectedListRow && selectedListRow.ncsn &&
+                (!this.ncData || !this.ncData.ncRecord || this.ncData.ncRecord.ncsn !== selectedListRow.ncsn)) {
+                // User selected a different record - use the selected row's ncsn
+                this.ncsn = selectedListRow.ncsn;
+            } else {
+                // Use existing ncsn from state params or cached data
+                this.ncsn ||= this.ncData?.ncsn;
+            }
+
+            if (this.ncsn) {
+                setTimeout(() => {
+                    //TDOO Migration Check after migrating sfe non conformance
+                    $("#sfeNonconformance").addClass("active");
+                }, 20);
+
+                // Performance optimization (TFS-2528864): Check if record is already loaded
+                const currentNcData = this.domain.getNcData();
+                const isAlreadyLoaded = currentNcData &&
+                                       currentNcData.ncRecord &&
+                                       currentNcData.ncRecord.ncsn === this.ncsn &&
+                                       currentNcData.ncRecord.businessUnit === this.userData.businessUnit;
+
+                if (isAlreadyLoaded) {
+                    // Use cached data instead of making API call
+                    this.ncData = currentNcData;
                     this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
                     this.domain.setNcType(this.ncType);
-                    this.domain.ncTypeObject.set(this.ncType);
+                    this.domain.ncTypeObject = this.ncType;
                     this.ncRecord = this.ncData.ncRecord;
                     this.setHoldRelData();
                     super.setHeaderInfo(this.ncRecord);
                     this.updateWithNcRecord(this.ncRecord);
-                    if (this.goToApprovals) {
-                        this.navigate(['/app/nonconformance/ncapprovals'], {});
-                    } else {
-                        this.stepQty = data.stepQty;
-                        this.setAccess();
-                        this.initUISortingOptions();
-                        this.loadNcIdentificationData();
-                        this.getWorkOrder();
-                        this.getAssociatedWo();
-                        this.serialMasterList = this.ncData.serialMaster;
-                    }
-                    if(this.showPartSerialCombModal() || this.stateParams.ncCreatingFromCH) {
-                        this.stateParams.ncCreatingFromCH = false;
-                        this.checkDuplicateSerialsInOtherNC();
-
-                    }
+                    this.stepQty = currentNcData.stepQty;
+                    this.setAccess();
+                    this.initUISortingOptions();
+                    this.loadNcIdentificationData();
+                    this.getWorkOrder();
+                    this.getAssociatedWo();
+                    this.serialMasterList = this.ncData.serialMaster;
+                    return;
                 }
-            });
-            this.domain.isNcCreating.set(false);
-        } else {
-            this.serialMasterList = this.ncData.serialMaster;
-            this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
-            this.setHoldRelData();
-            this.serialsAlreadyAssigned.set(false);
-            if (!objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) {
-                // Creating new Child NC from Disposition and Discrepancy
-                this.ncRecord = this.ncData.ncRecord;
-                this.serialMasterList = [];
 
                 let request: NonconformanceGetRequestDTO = {
                     "loginId":        this.userData.loginId,
                     "businessUnit":   this.userData.businessUnit,
-                    "ncsn":           0,
+                    "ncsn":           this.ncsn,
                     "isNcViewOnly":   false,
                     "securityGroups": this.userData.securityGroups,
-                    "ncType":         this.ncRecord.ncType
                 };
                 this.ncIdentificationService.getNcRecord(request).subscribe(data => {
-                    if (data.message) {
-                        this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.ncData = data;
-                        this.populateNewChildNcRecord();
-                        this.ncData.ncRecord = this.ncRecord;
-                        this.domain.setNcData(this.ncData);
+                    if (!data.message || data.messageType === 'INFO') {
+                        this.domain.setNcData(data);
+                        this.ncData = this.domain.getNcData();
+                        this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+                        this.domain.setNcType(this.ncType);
+                        this.domain.ncTypeObject.set(this.ncType);
+                        this.ncRecord = this.ncData.ncRecord;
+                        this.setHoldRelData();
+                        super.setHeaderInfo(this.ncRecord);
+                        this.updateWithNcRecord(this.ncRecord);
+                        if (this.goToApprovals) {
+                            this.tipSharedService.uiRouter.stateService.go("app.nonconformance.ncapprovals", {});
+                        } else {
+                            this.stepQty = data.stepQty;
+                            this.setAccess();
+                            this.initUISortingOptions();
+                            this.loadNcIdentificationData();
+                            this.getWorkOrder();
+                            this.getAssociatedWo();
+                            this.serialMasterList = this.ncData.serialMaster;
+                        }
+                        if(this.showPartSerialCombModal() || this.stateParams.ncCreatingFromCH) {
+                            this.stateParams.ncCreatingFromCH = false;
+                            this.checkDuplicateSerialsInOtherNC();
+
+                        }
                     }
                 });
-                super.setHeaderInfo(this.ncRecord);
-                this.domain.isNcCreating.set(true);
-                if (this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineDCompSerialNum) {
-                    this.isTraceBySerial.set(true);
-                    this.createAndUpdateNcSerialMasterList(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineDCompSerialNum, null, null, null, null, 0);
-                    this.serialsAlreadyAssigned.set(true);
-                }
+            this.domain.isNcCreating.set(false);
+            } else {
+                this.serialMasterList = this.ncData.serialMaster;
+                this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+                this.setHoldRelData();
+                this.serialsAlreadyAssigned.set(false);
+                if (!objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData)) {
+                    // Creating new Child NC from Disposition and Discrepancy
+                    this.ncRecord = this.ncData.ncRecord;
+                    this.serialMasterList = [];
+
+                    let request: NonconformanceGetRequestDTO = {
+                        "loginId":        this.userData.loginId,
+                        "businessUnit":   this.userData.businessUnit,
+                        "ncsn":           0,
+                        "isNcViewOnly":   false,
+                        "securityGroups": this.userData.securityGroups,
+                        "ncType":         this.ncRecord.ncType
+                    };
+                    this.ncIdentificationService.getNcRecord(request).subscribe(data => {
+                        if (data.message) {
+                            this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            this.ncData = data;
+                            this.populateNewChildNcRecord();
+                            this.ncData.ncRecord = this.ncRecord;
+                            this.domain.setNcData(this.ncData);
+                        }
+                    });
+                    super.setHeaderInfo(this.ncRecord);
+                    this.domain.isNcCreating.set(true);
+                    if (this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineDCompSerialNum) {
+                        this.isTraceBySerial.set(true);
+                        this.createAndUpdateNcSerialMasterList(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncLineDCompSerialNum, null, null, null, null, 0);
+                        this.serialsAlreadyAssigned.set(true);
+                    }
             } else if (this.domain.isNcCreating() && this.domain.isShopFloorNc() && this.domain.sfeWorkOrder && !objectIsEmpty(this.domain.sfeWorkOrder) && this.stateParams.fromModule != "IP") {
-                // Creating new NC from ShopFloor
-                this.ncRecord.ncnumber = '';
-                this.ncRecord.workOrder = this.domain.sfeWorkOrder.workOrder;
-                this.ncRecord.lotCode = this.domain.sfeWorkOrder.lotCode;
-                this.setNcPn(this.domain.sfeWorkOrder.partNumber);
-                this.ncRecord.ncPnRev = this.domain.sfeWorkOrder.partRevision;
-                this.ncRecord.ncPnDesc = this.domain.sfeWorkOrder.partDesc;
-                this.ncRecord.modLinkFrom = 'SFE';
-                this.ncRecord.modLinkTransactSn = 0;
-                this.ncRecord.ncLotQty = this.domain.sfeOperation.woOperationStepRecord.stepQty;
-                this.ncRecord.ncQtyInsp = this.domain.sfeOperation.woOperationStepRecord.stepQty;
-                this.ncRecord.ncQtyNc = this.domain.sfeOperation.woOperationStepRecord.stepQty;
+                    // Creating new NC from ShopFloor
+                    this.ncRecord.ncnumber = '';
+                    this.ncRecord.workOrder = this.domain.sfeWorkOrder.workOrder;
+                    this.ncRecord.lotCode = this.domain.sfeWorkOrder.lotCode;
+                    this.setNcPn(this.domain.sfeWorkOrder.partNumber);
+                    this.ncRecord.ncPnRev = this.domain.sfeWorkOrder.partRevision;
+                    this.ncRecord.ncPnDesc = this.domain.sfeWorkOrder.partDesc;
+                    this.ncRecord.modLinkFrom = 'SFE';
+                    this.ncRecord.modLinkTransactSn = 0;
+                    this.ncRecord.ncLotQty = this.domain.sfeOperation.woOperationStepRecord.stepQty;
+                    this.ncRecord.ncQtyInsp = this.domain.sfeOperation.woOperationStepRecord.stepQty;
+                    this.ncRecord.ncQtyNc = this.domain.sfeOperation.woOperationStepRecord.stepQty;
 
-                this.ncRecord.workCenter = this.domain.sfeOperation.woOperationStepRecord.workCenter;
-                this.ncRecord.operationCode = this.domain.sfeOperation.woOperationStepRecord.operationCode;
-                this.ncRecord.stepOrder = this.domain.sfeOperation.woOperationStepRecord.stepOrder;
-                this.ncRecord.stepOrderSub = this.domain.sfeOperation.woOperationStepRecord.stepOrderSub;
-                this.ncRecord.ncProject = this.domain.sfeWorkOrder.project;
-                this.ncRecord.planner = this.domain.sfeWorkOrder.planner;
-                this.ncRecord.productGroup = this.domain.sfeWorkOrder.productGroup;
-                this.ncRecord.productSubgroup = this.domain.sfeWorkOrder.productSubgroup;
-                this.ncRecord.fracasIdentifier = this.domain.sfeWorkOrder.fracasIdentifier;
-                this.ncRecord.warehouse = this.domain.sfeWorkOrder.warehouse;
-                this.ncRecord.ncFactoryCode = this.domain.sfeWorkOrder.factoryCode;
-                this.ncRecord.ncContract = this.domain.sfeWorkOrder.contract;
-                this.ncRecord.ncCommodity = this.domain.sfeWorkOrder.commodityCode;
-                this.ncRecord.ncPartCriticality = this.domain.sfeWorkOrder.partCriticalityCode;
-                this.ncRecord.partFamily = this.domain.sfeWorkOrder.partFamily;
-                this.ncRecord.mslLevel = this.domain.sfeWorkOrder.moistureSensitivityLevel;
-                this.ncRecord.unitOfMeasure = this.domain.sfeWorkOrder.unitOfMeasure;
-                this.stepQty = this.domain.sfeOperation.woOperationStepRecord.stepQty;
+                    this.ncRecord.workCenter = this.domain.sfeOperation.woOperationStepRecord.workCenter;
+                    this.ncRecord.operationCode = this.domain.sfeOperation.woOperationStepRecord.operationCode;
+                    this.ncRecord.stepOrder = this.domain.sfeOperation.woOperationStepRecord.stepOrder;
+                    this.ncRecord.stepOrderSub = this.domain.sfeOperation.woOperationStepRecord.stepOrderSub;
+                    this.ncRecord.ncProject = this.domain.sfeWorkOrder.project;
+                    this.ncRecord.planner = this.domain.sfeWorkOrder.planner;
+                    this.ncRecord.productGroup = this.domain.sfeWorkOrder.productGroup;
+                    this.ncRecord.productSubgroup = this.domain.sfeWorkOrder.productSubgroup;
+                    this.ncRecord.fracasIdentifier = this.domain.sfeWorkOrder.fracasIdentifier;
+                    this.ncRecord.warehouse = this.domain.sfeWorkOrder.warehouse;
+                    this.ncRecord.ncFactoryCode = this.domain.sfeWorkOrder.factoryCode;
+                    this.ncRecord.ncContract = this.domain.sfeWorkOrder.contract;
+                    this.ncRecord.ncCommodity = this.domain.sfeWorkOrder.commodityCode;
+                    this.ncRecord.ncPartCriticality = this.domain.sfeWorkOrder.partCriticalityCode;
+                    this.ncRecord.partFamily = this.domain.sfeWorkOrder.partFamily;
+                    this.ncRecord.mslLevel = this.domain.sfeWorkOrder.moistureSensitivityLevel;
+                    this.ncRecord.unitOfMeasure = this.domain.sfeWorkOrder.unitOfMeasure;
+                    this.stepQty = this.domain.sfeOperation.woOperationStepRecord.stepQty;
 
-                if (this.stateParams.isCreateFromOtherMod) {
+                    if (this.stateParams.isCreateFromOtherMod) {
+                        this.assignDataFromOtherModToNc();
+                    }
+
+                    this.setPartExtendedCost();
+                    this.locationFactoryWorkCenterChanged();
+                    this.getWorkOrder();
+                } else if (this.stateParams.isCreateFromOtherMod) {
                     this.assignDataFromOtherModToNc();
-                }
-
-                this.setPartExtendedCost();
-                this.locationFactoryWorkCenterChanged();
-                this.getWorkOrder();
-                // if (this.isSfeLinkedSerializedNc() && this.stateParams && this.stateParams.stateToReturn !== "app.shopfloorexecution.sfetestinspect.sfetestinspectcreate") {
-                //     this.handleLinkedSerializedAssignment(true);
-                // }
-            } else if (this.stateParams.isCreateFromOtherMod) {
-                this.assignDataFromOtherModToNc();
             } else if (this.domain.isNcCreating() && this.ncType.activateDispositionManager === 'T') {
-                // TFS 1980102 The Nonconforming Qty field would be populated with quantity 1 and set to read-only
-                this.ncRecord.ncQtyNc = 1;
-                this.setPartExtendedCost();
-                this.isTraceByMandatory.set(true);
-                this.isTraceByNone.set(!this.isTraceByMandatory());
+                    // TFS 1980102 The Nonconforming Qty field would be populated with quantity 1 and set to read-only
+                    this.ncRecord.ncQtyNc = 1;
+                    this.setPartExtendedCost();
+                    this.isTraceByMandatory.set(true);
+                    this.isTraceByNone.set(!this.isTraceByMandatory());
+                }
+                this.initUISortingOptions();
+                this.loadNcIdentificationData();
+                this.getAssociatedWo();
             }
-            this.initUISortingOptions();
-            this.loadNcIdentificationData();
-            this.getAssociatedWo();
-        }
-        this.loadTraceBySerialGridData();
-        this.loadTraceByLotGrid();
+            this.loadTraceBySerialGridData();
+            this.loadTraceByLotGrid();
+        });
 
     }
 
@@ -904,17 +942,6 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         }
     }
 
-    isSfeLinkedSerializedNc(): boolean {
-        return this.domain.isShopFloorNc() && this.domain.sfeWorkOrder && this.domain.sfeWorkOrder.traceBySerialNumber == 'T';
-    }
-
-    //TODO: Remove this code upon successful testing for TFS 2332697
-    // handleLinkedSerializedAssignment(forceUseWoSerial: boolean): void {    //Always use work order serials if NC is created from SFE
-    //     if (this.ncType.autoAllocateWoSn == "F" || forceUseWoSerial) {
-    //         // Guard: Only call if we have partNumber or workOrder to filter serial numbers
-    //         // Without these, the query would return all serials for the business unit (Bug 2332697)
-    //         const hasPartNumber = !isNullOrEmptyString(this.ncRecord.ncPn);
-    //         const hasWorkOrder = !isNullOrEmptyString(this.ncRecord.workOrder);
 
     //         if (hasPartNumber || hasWorkOrder) {
     //             console.log("Calling openAllocateDeallocateWorkOrderModal right before ncRecord", this.ncRecord);
@@ -995,10 +1022,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 if (this.domain.isNcCreating() && (!this.serialsAlreadyAssigned() && (!this.stateParams.isCreateFromOtherMod || this.stateParams.fromModule == "GT_REPAIR")) ) {
                     if (pprom) {
                         pprom.then(() => {
-                                this.popUpTracebilityModal();
+                            this.popUpTracebilityModal();
                         });
                     } else {
-                            this.popUpTracebilityModal();
+                        this.popUpTracebilityModal();
                     }
                 } else {
                     this.saveNcDataToDb();
@@ -3295,7 +3322,27 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     checkNcQuantity(): void {
-        if (this.workOrder && this.stepQty > 0 && listNullOrEmpty(this.associatedWoListGridData())) {
+        // Bug 2522419 Fix: Handle multiple associated work orders
+        if (!listNullOrEmpty(this.associatedWoListGridData())) {
+            // Calculate total lot qty and NC qty from all associated work orders
+            let totalLotQty = 0;
+            let totalNcQty = 0;
+            this.associatedWoListGridData.forEach(wo => {
+                if (wo.orderQty && wo.orderQty > 0) {
+                    totalLotQty += wo.orderQty;
+                }
+                if (wo.addedWoQty && wo.addedWoQty > 0) {
+                    totalNcQty += wo.addedWoQty;
+                }
+            });
+
+            // Update lot qty from work order totals (should always match the current work order list)
+            this.ncRecord.ncLotQty = totalLotQty;
+
+            // Update NC qty to match total from all work orders
+            this.ncRecord.ncQtyNc = totalNcQty;
+        } else if (this.workOrder && this.stepQty > 0) {
+            // Original logic for single work order
             if (!this.ncRecord.ncLotQty) {
                 // default to WO orderQty if not already filled
                 this.ncRecord.ncLotQty = this.stepQty;
@@ -3306,16 +3353,18 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             if (this.ncRecord.ncRecNum == "1") {
                 this.ncRecord.ncQtyNc = parseInt(this.ncRecord.ncRecNum);
             }
-            // keep from being bigger than WO OrderQty
-            if (this.ncRecord.ncLotQty && this.ncRecord.ncLotQty > this.stepQty) {
-                this.ncRecord.ncLotQty = this.stepQty;
-            }
-            if (this.ncRecord.ncQtyInsp && this.ncRecord.ncQtyInsp > this.stepQty) {
-                this.ncRecord.ncQtyInsp = this.stepQty;
-            }
-            if (this.ncRecord.ncQtyNc && this.ncRecord.ncQtyNc > this.stepQty) {
-                this.ncRecord.ncQtyNc = this.stepQty;
-            }
+            // Bug 2509100 Fix: Remove validation that prevents lot qty from exceeding WO qty
+            // Customers need ability to set lot qty higher than work order qty (as in v10.18)
+            // Commented out the following validations:
+            // if (this.ncRecord.ncLotQty && this.ncRecord.ncLotQty > this.stepQty) {
+            //     this.ncRecord.ncLotQty = this.stepQty;
+            // }
+            // if (this.ncRecord.ncQtyInsp && this.ncRecord.ncQtyInsp > this.stepQty) {
+            //     this.ncRecord.ncQtyInsp = this.stepQty;
+            // }
+            // if (this.ncRecord.ncQtyNc && this.ncRecord.ncQtyNc > this.stepQty) {
+            //     this.ncRecord.ncQtyNc = this.stepQty;
+            // }
         }
 
         this.setPartExtendedCost();
@@ -5145,7 +5194,27 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             }
             this.traceByLotGridData.set(newLotData);
         }
-        this.traceByLotGridConfig.set(this.getTraceByLotGridConfig());
+        // Fix: Load existing lot traceability from ncSerialMasterList when grid is empty
+        // This occurs when editing saved NC with lot-only traceability due to cached data not including serialMaster
+        // or when traceBySerialGridData doesn't contain lot records (serialNumber = null)
+        if (!this.domain.isNcCreateInit && this.isTraceabilityUpdating &&
+            !listNullOrEmpty(this.ncSerialMasterList) &&
+            listNullOrEmpty(this.traceByLotGridData)) {
+            for (let i = 0; i < this.ncSerialMasterList.length; i++) {
+                let masterRecord = this.ncSerialMasterList[i];
+                let element = {
+                    "serialNumber": masterRecord.sn ? masterRecord.sn : null,
+                    "lotCode":      masterRecord.lotCode ? masterRecord.lotCode : null,
+                    "dateCode":     masterRecord.dateCode ? masterRecord.dateCode : null,
+                    "heatCode":     masterRecord.heatCode ? masterRecord.heatCode : null,
+                    "quantity":     masterRecord.quantity ? masterRecord.quantity : (this.isTraceBySerial ? 1 : null),
+                    "transactSn":   masterRecord.ncTransactSn ? masterRecord.ncTransactSn : 0
+                };
+                this.traceByLotGridData.push(element);
+            }
+        }
+
+        this.traceByLotGridConfig = this.getTraceByLotGridConfig();
         let dataGrid = this.traceByLotGrid()?.getGridInstance();
         if (dataGrid != null) {
             dataGrid.columnOption("serialNumber", "visible", this.isTraceBySerial());
@@ -5495,6 +5564,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             if (e.selectedRowsData.length > 0) {
                 this.assocWoIndex = e.component.getRowIndexByKey(e.selectedRowsData[0]);
                 this.currentAssocWo = e.selectedRowsData[0];
+                // Check if selected work order is the default one from identification tab
+                this.isDefaultWorkOrderSelected = (this.currentAssocWo.workOrder === this.ncRecord.workOrder);
             }
         };
         gridConfig.onRowRemoved = (e) => {
@@ -6899,7 +6970,50 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     this.associatedWoListGridConfig.set(this.getAssociatedWoGridConfig());
                     this.addingAssociatedWO = true;
                     this.associatedWoListGridData.set(data.workOrderList ? data.workOrderList : []);
-                    this.assocWoCount.set(this.associatedWoListGridData().length);
+
+                    // Include main work order in grid if not already present
+                    if (this.ncRecord.workOrder && !isNullOrEmpty(this.ncRecord.workOrder) && this.workOrder) {
+                        const mainWoExists = this.associatedWoListGridData().some(wo => wo.workOrder === this.ncRecord.workOrder);
+                        if (!mainWoExists) {
+                            // Calculate NC qty for main work order (total minus associated WOs)
+                            let mainWoNcQty = this.ncRecord.ncQtyNc || 0;
+                            this.associatedWoListGridData().forEach(wo => {
+                                if (wo.addedWoQty) {
+                                    mainWoNcQty -= wo.addedWoQty;
+                                }
+                            });
+
+                            // Create grid entry for main work order
+                            let mainWoRecord: NcAssocWorkOrder = {
+                                "workOrder":         this.workOrder.workOrder,
+                                "partNumber":        this.workOrder.partNumber,
+                                "partRevision":      this.workOrder.partRevision,
+                                "orderQty":          this.workOrder.orderQty,
+                                "project":           this.workOrder.project,
+                                "planner":           this.workOrder.planner,
+                                "subjobNum":         this.workOrder.subjobNum,
+                                "customerId":        this.workOrder.customerId,
+                                "acctClassCode":     this.workOrder.acctClassCode,
+                                "workOrderType":     this.workOrder.workOrderType,
+                                "woOffset":          this.workOrder.woOffset,
+                                "woPriority":        this.workOrder.woPriority,
+                                "workSupervisor":    this.workOrder.workSupervisor,
+                                "businessUnit":      this.workOrder.businessUnit,
+                                "addedWoQty":        mainWoNcQty > 0 ? mainWoNcQty : 0,
+                                "adddate":           this.workOrder.adddate ? dateToFrmtDateDetailed(this.workOrder.adddate) : null,
+                                "jobdate":           this.workOrder.jobdate ? dateToFrmtDateDetailed(this.workOrder.jobdate) : null,
+                                "schCompleteDate":   this.workOrder.schCompleteDate ? dateToFrmtDateDetailed(this.workOrder.schCompleteDate) : null
+                            };
+
+                            // Add main work order at the beginning
+                            this.associatedWoListGridData().unshift(mainWoRecord);
+                        }
+                    }
+
+                    // Ensure default work order is always first
+                    this.sortAssociatedWorkOrders();
+
+                    this.assocWoCount = this.associatedWoListGridData().length;
                     this.assocWoIndex = 0;
                     this.repaintGrid = true;
                     // lock workorder field
@@ -6912,6 +7026,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                             }
                         }
                     }
+
+                    // Recalculate lot qty based on all loaded work orders
+                    this.checkNcQuantity();
                 }
             });
         }
@@ -6967,7 +7084,14 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     addAssocWO() {
         this.addingAssociatedWO = true;
         this.associatedWorkOrders = this.getAssociatedWorkOrderStrings();
-        const findFormParams = this.ncRecord.ncSerials == 'T' ? { requiresSerial: true } : undefined;
+
+        // Pass excludingWorkOrders to filter out work orders already associated with this NC
+        // This prevents users from selecting the same work order multiple times
+        const findFormParams = {
+            requiresSerial: this.ncRecord.ncSerials == 'T',
+            excludingWorkOrders: this.associatedWorkOrders
+        };
+
         this.workOrderFindForm.loadComponent().then(element => {
             element.showFindForm(false, false, this.ncRecord.ncSerials == 'T' ? "S" : "", null, this.ncRecord.ncPn, undefined, findFormParams);
         });
@@ -7003,8 +7127,11 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             return;
         }
         if (this.isAssocWoDeleting()) {
+            // Modify the local data to reflect the change
             this.deleteAssocWO();
-            this.isAssocWoDeleting.set(false);
+            this.isAssocWoDeleting = false;
+            // Send the updated workOrderList to server
+            this.updateAssociatedWO(null, null);
         } else {
             if (this.ncRecord.ncSerials == "F") {
                 this.appendAssocWO(this.assocWo);
@@ -7036,7 +7163,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "woPriority":     workOrder.woPriority,
             "workSupervisor": workOrder.workSupervisor,
             "businessUnit":   workOrder.businessUnit,
-            "addedWoQty":     this.woQtyToAdd};
+            "addedWoQty":     this.ncQtyToAddOrRemove || this.woQtyToAdd, // Use user-entered NC qty, fallback to lot qty for serialized parts
 
         if (workOrder.adddate) {
             element.adddate = dateToFrmtDateDetailed(workOrder.adddate);
@@ -7054,22 +7181,47 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             element.schCompleteDate = null;
         }
 
-        this.associatedWoListGridData.set([...this.associatedWoListGridData(), element]);
-        this.assocWoCount.set(this.associatedWoListGridData().length);
-        this.navigateAssocWo(this.assocWoCount());
+        this.associatedWoListGridData.push(element);
+
+        // Sort to keep default work order (from identification tab) as first row
+        this.sortAssociatedWorkOrders();
+
+        this.assocWoCount = this.associatedWoListGridData.length;
+        this.navigateAssocWo(this.assocWoCount);
+    }
+
+    sortAssociatedWorkOrders(): void {
+        // Sort array to ensure default work order (from identification tab) is always first
+        if (this.ncRecord && this.ncRecord.workOrder && this.associatedWoListGridData) {
+            const defaultWo = this.ncRecord.workOrder;
+            this.associatedWoListGridData.sort((a, b) => {
+                // Default WO comes first
+                if (a.workOrder === defaultWo) return -1;
+                if (b.workOrder === defaultWo) return 1;
+                // Keep other work orders in their existing order
+                return 0;
+            });
+        }
     }
 
     showModalForDeleteAssocWO(): void {
         this.isAssocWoDeleting.set(true);
         let dataGrid = this.associatedWoListGrid()?.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
-        this.ncQtyToAddOrRemove.set(this.ncRecord.ncQtyNc);
-        this.woQtyMax.set(this.ncRecord.ncLotQty - selectedRows[0].orderQty);
+        this.assocWo = selectedRows[0]; // Set the work order being deleted/reduced
+        this.ncQtyToAddOrRemove.set(null);
+        this.woQtyMax.set(selectedRows[0].addedWoQty || 0); // Max is the current NC qty assigned to this WO
+        // Old code - incorrect calculation for deletion
+        // this.ncQtyToAddOrRemove = this.ncRecord.ncQtyNc;
+        // this.woQtyMax = this.ncRecord.ncLotQty - selectedRows[0].orderQty;
 
         if (this.ncRecord.ncSerials == "F") {
             showModal('#assocWoQty');
             document.getElementById('ncIdentification23').focus();
         } else {
+            // Fix: For serialized work orders, set qty to remove as the full added qty
+            // This ensures the work order is completely removed since serialized WOs can't be partially removed
+            this.ncQtyToAddOrRemove = selectedRows[0].addedWoQty || 0;
             this.assocWoQtyAccept();
         }
     }
@@ -7077,14 +7229,39 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     deleteAssocWO(): void {
         let dataGrid = this.associatedWoListGrid()?.getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
-        if (selectedRows) {
-            let rowKeys = dataGrid.getSelectedRowKeys();
-            let self = this;
-            lodash.forEach(rowKeys, (row) => {
-                let rIndex = dataGrid.getRowIndexByKey(row);
-                dataGrid.deleteRow(rIndex);
-            });
+        if (selectedRows && selectedRows.length > 0) {
+            let selectedRow = selectedRows[0];
+            let currentQty = selectedRow.addedWoQty || 0;
+            let qtyToRemove = this.ncQtyToAddOrRemove || 0;
+            let newQty = currentQty - qtyToRemove;
+
+            if (newQty <= 0) {
+                // Delete the entire row if qty becomes 0 or negative
+                // Find and remove from the actual data array
+                let indexToRemove = this.associatedWoListGridData.findIndex(wo => wo.workOrder === selectedRow.workOrder);
+                if (indexToRemove > -1) {
+                    this.associatedWoListGridData.splice(indexToRemove, 1);
+                }
+            } else {
+                // Update the addedWoQty in the actual data array
+                let actualRow = this.associatedWoListGridData.find(wo => wo.workOrder === selectedRow.workOrder);
+                if (actualRow) {
+                    actualRow.addedWoQty = newQty;
+                }
+            }
+
+            // Force grid to refresh and pick up the changes
+            dataGrid.refresh();
         }
+        // Old code - completely deleted row without decrementing
+        // if (selectedRows) {
+        //     let rowKeys = dataGrid.getSelectedRowKeys();
+        //     let self = this;
+        //     lodash.forEach(rowKeys, (row) => {
+        //         let rIndex = dataGrid.getRowIndexByKey(row);
+        //         dataGrid.deleteRow(rIndex);
+        //     });
+        // }
     }
 
     cleanupAssocWO(): void {
@@ -7188,16 +7365,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             }
         }
 
-        if (this.domain.isNcCreating() && this.isSfeLinkedSerializedNc()) {
-            this.addLinkedSerials(serialNumbers);
-        } else {
-            this.woQtyToAdd = this.assignGridData().length;
-            if ( this.assocWo ) {
-                this.assocWo.addedWoQty = this.woQtyToAdd;
-                this.appendAssocWO(this.assocWo);
-            }
-            this.updateAssociatedWO(selectedNcLetterLines, serialNumbers);
+        this.woQtyToAdd = this.assignGridData.length;
+        if ( this.assocWo ) {
+            this.assocWo.addedWoQty = this.woQtyToAdd;
+            this.appendAssocWO(this.assocWo);
         }
+        this.updateAssociatedWO(selectedNcLetterLines, serialNumbers);
     }
 
     autoAllocateWorkOrderTracebility(workOrder: string): void {
@@ -7221,16 +7394,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 for (let i = 0; i < serials.length; i++) {
                     serialNumbers.push(serials[i].serialnum);
                 }
-                if (this.isSfeLinkedSerializedNc()) {
-                    this.addLinkedSerials(serialNumbers);
-                } else {
-                    let selectedNcLetterLines = [];
-                    if (!listNullOrEmpty(this.ncData.nclines)) {
-                        selectedNcLetterLines.push(this.ncData.nclines[0].ncLetter);
-                    }
-                    this.appendAssocWO(this.assocWo);
-                    this.updateAssociatedWO(selectedNcLetterLines, serialNumbers);
+                let selectedNcLetterLines = [];
+                if (!listNullOrEmpty(this.ncData.nclines)) {
+                    selectedNcLetterLines.push(this.ncData.nclines[0].ncLetter);
                 }
+                this.appendAssocWO(this.assocWo);
+                this.updateAssociatedWO(selectedNcLetterLines, serialNumbers);
             }
         });
     }
@@ -7247,7 +7416,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     }
 
     updateAssociatedWO(selectedNcLetterLines: string[], serialNumbers: string[]): void {
-        selectedNcLetterLines = Array.from(new Set(selectedNcLetterLines));
+        selectedNcLetterLines = selectedNcLetterLines ? Array.from(new Set(selectedNcLetterLines)) : [];
+        serialNumbers = serialNumbers || [];
+
         let params: NcAssocWorkOrdersListRequestDTO = {
             "ncsn":                           this.ncRecord.ncsn,
             "businessUnit":                   this.userData.businessUnit,
@@ -7264,8 +7435,13 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.associatedWoListGridData.set(data.workOrderList ? data.workOrderList : []);
+                // Create a new array reference to trigger Angular change detection
+                this.associatedWoListGridData.set([...(data.workOrderList || [])]);
 
+                // Ensure default work order is always first
+                this.sortAssociatedWorkOrders();
+
+                // Lock/unlock work order field based on associated work orders
                 if (this.lookUpUIElementById) {
                     if (!listNullOrEmpty(this.associatedWoListGridData())) {
                         this.lookUpUIElementById.get("workOrder").isReadOnly = true;
@@ -7276,34 +7452,69 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     }
                 }
 
-                let reqParams: NonconformanceGetRequestDTO = {
-                    "ncnumber":       this.ncRecord.ncnumber,
-                    "loginId":        this.userData.loginId,
-                    "businessUnit":   this.userData.businessUnit,
-                    "ncsn":           this.ncRecord.ncsn,
-                    "siteCode":       this.ncRecord.siteCode,
-                    "supplierNumber": this.ncRecord.ncSupplier,
-                    "securityGroups": this.userData.securityGroups
-                };
-                this.ncIdentificationService.getNcRecord(reqParams).subscribe(ncData => {
+                // Recalculate NC lot qty based on updated work order list
+                this.checkNcQuantity();
+
+                // Force grid to refresh with new data
+                if (this.associatedWoListGrid) {
+                    const gridInstance = this.associatedWoListGrid.getGridInstance();
+                    if (gridInstance) {
+                        gridInstance.refresh();
+                    }
+                }
+
+                // OLD CODE - Commented out because getNcRecord returns incomplete workOrderList
+                // The updateAssociatedWorkOrders response already has complete data with all fields
+                // Calling getNcRecord was causing issues and is unnecessary for work order updates
+                /*
+
+                // WORKAROUND: Delay getNcRecord call to allow server transaction to commit
+                // This is a CLIENT-SIDE FIX for a SERVER-SIDE ISSUE where getNcRecord returns stale data
+                // TODO: Fix on server - ensure transaction commits before returning OR invalidate cache
+                setTimeout(() => {
+                    console.log('DEBUG 4: Inside setTimeout, before getNcRecord:', JSON.stringify(this.associatedWoListGridData));
+                    let reqParams: NonconformanceGetRequestDTO = {
+                        "ncnumber":       this.ncRecord.ncnumber,
+                        "loginId":        this.userData.loginId,
+                        "businessUnit":   this.userData.businessUnit,
+                        "ncsn":           this.ncRecord.ncsn,
+                        "siteCode":       this.ncRecord.siteCode,
+                        "supplierNumber": this.ncRecord.ncSupplier,
+                        "securityGroups": this.userData.securityGroups
+                    };
+                    this.ncIdentificationService.getNcRecord(reqParams).subscribe(ncData => {
                     if (ncData.message) {
                         this.tipSharedService.messageDialogBoxService.show(ncData.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.dataLoading.set(true);
+                        console.log('DEBUG 5: getNcRecord response received:', ncData);
+                        console.log('DEBUG 6: Before setNcData:', JSON.stringify(this.associatedWoListGridData));
                         if (ncData) {
                             this.domain.setNcData(ncData);
+                            console.log('DEBUG 7: After setNcData:', JSON.stringify(this.associatedWoListGridData));
                             this.ncData = this.domain.getNcData();
+                            console.log('DEBUG 8: After getNcData:', JSON.stringify(this.associatedWoListGridData));
                             this.ncRecord = ncData.ncRecord;
                             this.serialMasterList = ncData.serialMaster;
                             this.setHoldRelData();
+                            console.log('DEBUG 9: After setHoldRelData:', JSON.stringify(this.associatedWoListGridData));
                             this.updateWithNcRecord(this.ncRecord);
+                            console.log('DEBUG 10: After updateWithNcRecord:', JSON.stringify(this.associatedWoListGridData));
                             this.updateViews();
+                            console.log('DEBUG 11: After updateViews:', JSON.stringify(this.associatedWoListGridData));
+
+                            // Recalculate lot qty after work order is added/updated
+                            this.checkNcQuantity();
+                            console.log('DEBUG 12: After checkNcQuantity:', JSON.stringify(this.associatedWoListGridData));
                         }
                         setTimeout(() => {
                             this.dataLoading.set(false);
+                            console.log('DEBUG 13: FINAL - End of flow:', JSON.stringify(this.associatedWoListGridData));
                         }, 250);
                     }
-                });
+                    });
+                }, 500); // 500ms delay to allow server transaction to commit
+                */
             }
         });
     }

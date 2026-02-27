@@ -844,12 +844,38 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
 	updateViews() {
 		// TODO: Fix hlog usage - $log.info('updateViews');
+		this.hasUnsavedClosureAttachmentChanges = false;
 		this.caLineItemOrig.set(jQuery.extend(true, {}, this.caLineItem()));
-		this.effectivenessAttachSettings.attachmentGrp = this.caRecord() ? this.caRecord().effectAttachmentGrp : 0;
+
+		// Create new settings object for effectiveness attachments
+		let newEffectivenessAttachmentGrp = this.caRecord() ? this.caRecord().effectAttachmentGrp : 0;
+		this.effectivenessAttachSettings = {
+			...this.effectivenessAttachSettings,
+			attachmentGrp: newEffectivenessAttachmentGrp
+		};
+
+		// Update the reference in the UI element configuration
+		let effectivenessElement = this.lookUpUIElementById().get("effectivenessText");
+		if (effectivenessElement) {
+			effectivenessElement.attachmentSettings = this.effectivenessAttachSettings;
+		}
+
 		if (this.caRecord() && this.caLineItem()) {
 			this.loadCustomElementsData(this.caLineItem().caLetter);
 		}
-		this.closureAttachSettings.attachmentGrp = this.caRecord() ? this.caLineItem().attachmentGrp : 0;
+		// CRITICAL: Create new settings object to trigger Angular change detection
+		// Simply changing attachmentGrp property won't trigger the attachment component to reload
+		let newAttachmentGrp = this.caRecord() ? this.caLineItem().attachmentGrp : 0;
+		this.closureAttachSettings = {
+			...this.closureAttachSettings,
+			attachmentGrp: newAttachmentGrp
+		};
+		
+		let closureCommentElement = this.lookUpUIElementById().get("closureComment");
+		if (closureCommentElement) {
+			closureCommentElement.attachmentSettings = this.closureAttachSettings;
+		}
+
 		if (this.caRecord() && this.caLineItem()) {
 			this.resetMemoTextFlags();
 			setTimeout(() => {
@@ -920,6 +946,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
 	saveClosureAttachments(attachmentGrp) {
 		this.caLineItem.set({ ...this.caLineItem(), attachmentGrp: attachmentGrp, isAttachmentRevised: 'T' });
+		// Set flag to disable navigation buttons until save
+		this.hasUnsavedClosureAttachmentChanges = true;
 		this.dataModified();
 	}
 

@@ -362,11 +362,26 @@ public class GVendorDAO extends BaseDAO{
             }
         }
 
-        if (!StringHelper.isNullorEmpty(req.getMfgOnly()))  {
+        // Handle mfgOnly and calibrationSupplier with AND logic when both are present
+        boolean hasMfgOnly = !StringHelper.isNullorEmpty(req.getMfgOnly());
+        boolean hasCalibrationSupplier = !StringHelper.isNullorEmpty(req.getCalibrationSupplier());
+
+        if (hasMfgOnly && hasCalibrationSupplier) {
+            // Both parameters present - use AND logic to find vendors matching both conditions
+            sqlParamsStr.append(" AND ((G_VENDOR.TOOL_MFG_ONLY = :mfgOnly) AND (G_VENDOR.CALIBRATION_SUPPLIER = :calibrationSupplier)) \n");
+        } else if (hasMfgOnly) {
+            // Only mfgOnly
             if (req.getMfgOnly().contains("%")) {
                 sqlParamsStr.append(" AND (G_VENDOR.TOOL_MFG_ONLY like :mfgOnly) \n");
             } else {
                 sqlParamsStr.append(" AND (G_VENDOR.TOOL_MFG_ONLY = :mfgOnly) \n");
+            }
+        } else if (hasCalibrationSupplier) {
+            // Only calibrationSupplier
+            if (req.getCalibrationSupplier().contains("%")) {
+                sqlParamsStr.append(" AND (G_VENDOR.CALIBRATION_SUPPLIER like :calibrationSupplier) \n");
+            } else {
+                sqlParamsStr.append(" AND (G_VENDOR.CALIBRATION_SUPPLIER = :calibrationSupplier) \n");
             }
         }
 
@@ -466,13 +481,7 @@ public class GVendorDAO extends BaseDAO{
             sqlParamsStr.append(" AND G_VENDOR.SUBTIER_TYPE IN ('B', 'P') ");
         }
 
-        if (!StringHelper.isNullorEmpty(req.getCalibrationSupplier())) {
-            if (req.getCalibrationSupplier().contains("%")) {
-                sqlParamsStr.append(" AND (G_VENDOR.CALIBRATION_SUPPLIER like :calibrationSupplier) \n");
-            } else {
-                sqlParamsStr.append(" AND (G_VENDOR.CALIBRATION_SUPPLIER = :calibrationSupplier) \n");
-            }
-        }
+        // calibrationSupplier condition has been moved up to be combined with mfgOnly using AND logic (around line 342)
 
         sqlParamsStr.append(utilDAO.getSupplierRestrictSQL(req.getSupplierSiteCodeMap(), "G_VENDOR_SITES", "V_NUMBER", "SITE_CODE", isActiveBySiteCode));
         sqlParamsStr.append(" AND G_VENDOR.R_STATUS = 'A' \n")
