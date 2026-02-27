@@ -250,6 +250,7 @@ export class NcTypeSetupActivationGeneral extends NcTypeSetupCommonController im
             this.domain.setNcTypeAndEditedType('defLocValidate', 'O');
             this.domain.setNcTypeAndEditedType('processValidate', 'O');
             this.domain.setNcTypeAndEditedType('forceReferenceDesig', 'F');
+            this.domain.setNcTypeAndEditedType('requireRefDesig', 'F');
             this.domain.setNcTypeAndEditedType('mustEnterInvestigation', 'N');
             this.domain.setNcTypeAndEditedType('forceCostOfQuality', 'F');
             this.domain.setNcTypeAndEditedType('typeDisPopup', 0);

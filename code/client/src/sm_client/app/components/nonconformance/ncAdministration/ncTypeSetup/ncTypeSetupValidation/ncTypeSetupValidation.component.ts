@@ -26,6 +26,7 @@ export class NcTypeSetupValidation extends NcTypeSetupCommonController implement
     screenIsViewOnly: boolean;
     messageDialogBoxService: MessageDialogBoxService;
     validationTypes: NcTypeSetupValidationDropDownType[];
+    snRefDesigValidationTypes: NcTypeSetupValidationDropDownType[];
     nmpOptions: NcTypeSetupValidationDropDownType[];
     cdbOptions: NcTypeSetupValidationDropDownType[];
 
@@ -82,6 +83,13 @@ export class NcTypeSetupValidation extends NcTypeSetupCommonController implement
         }, {
             "id":   'N',
             "name": this.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES
+        }, {
+            "id":   'D',
+            "name": "D to (D)isable use of the field"
+        } ];
+        this.snRefDesigValidationTypes = [ {
+            "id":   'O',
+            "name": this.vari[0].O_TO_TURN_VALIDATIONS_OFF
         }, {
             "id":   'D',
             "name": "D to (D)isable use of the field"
