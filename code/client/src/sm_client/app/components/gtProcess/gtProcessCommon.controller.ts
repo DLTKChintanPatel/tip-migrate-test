@@ -1268,7 +1268,7 @@ export class GtProcessCommonController extends BaseComponentController {
 
         if (cachedGtPwadmin && isSameAssetType) {
             $log.info('updatePwAdminForGt: Using cached gtPwadmin from userData (skipping server call)');
-            this.domain.gtData().gtPwadmin = cachedGtPwadmin;
+            this.domain.gtData.update(d => ({ ...d, gtPwadmin: cachedGtPwadmin }));
             return Promise.resolve();
         }
 

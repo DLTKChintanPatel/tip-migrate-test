@@ -729,7 +729,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         if (this.domain.currentSelectedTimeLapseBatchRecord) {
             this.customDataCaptureInstView()[this.domain.timeLapseElementIndex].dateTimeRow.opCollectionBatchNumber = this.domain.currentSelectedTimeLapseBatchRecord.batchNumber;
             this.customDataCaptureInstView()[this.domain.timeLapseElementIndex].dateTimeRow.completionDate = frmtDateToDate(this.domain.currentSelectedTimeLapseBatchRecord.startDateTime);
-            this.domain.currentSelectedBatch().quantity = this.domain.currentSelectedTimeLapseBatchRecord.quantity;
+            this.domain.currentSelectedBatch.update(b => ({ ...b, quantity: this.domain.currentSelectedTimeLapseBatchRecord.quantity }));
             this.domain.currentSelectedTimeLapseBatchRecord = null;
         }
         this.setTimeLapseAttributeValuesToGridRows(tempTimeLapseBatchData.gridRows, this.domain.timeLapseOperationBatchData.attribute);
@@ -768,7 +768,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         } else {
             this.domain.isBatchRecordEdited.set(true);
             this.lockBatchRecord(this.domain.currentSelectedBatch().sfeBatchRecordsPk);
-            this.domain.currentSelectedBatch().quantity = this.domain.currentSelectedTimeLapseBatchRecords.length;
+            this.domain.currentSelectedBatch.update(b => ({ ...b, quantity: this.domain.currentSelectedTimeLapseBatchRecords.length }));
             this.domain.batchToSerialNumsMap.set(this.domain.currentSelectedBatch().batchNumber, []);
             let serialNumberList = this.domain.currentSelectedTimeLapseBatchRecords.map(row => row.serialNumber);
             this.formBatchToSerialNumsRelation(serialNumberList);

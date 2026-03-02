@@ -2590,6 +2590,15 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         this.customeElementDataUpdated();
     }
 
+    setCustomElementOvenData(key: string, value: any): void {
+        this.customElementData.update(data => ({ ...data, [key + 'oven']: value }));
+        this.customeElementDataUpdated();
+    }
+
+    setCustomElementDataValue(key: string, value: any): void {
+        this.customElementData.update(data => ({ ...data, [key]: value }));
+    }
+
     customeElementDataUpdated(): void {
         const isNewBatchRecord = isNullOrEmpty(lodash.get(this.domain.currentSelectedBatch(), "sfeBatchRecordsPk", 0));
         if (!isNewBatchRecord && (this.domain.lockedBatchPk() != this.domain.currentSelectedBatch().sfeBatchRecordsPk || this.domain.batchLockedByOther())) {
@@ -3778,7 +3787,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         if (this.domain.currentSelectedTimeLapseBatchRecord) {
             customElements[this.domain.timeLapseElementIndex].dateTimeRow.opCollectionBatchNumber = this.domain.currentSelectedTimeLapseBatchRecord.batchNumber;
             customElements[this.domain.timeLapseElementIndex].dateTimeRow.completionDate = frmtDateToDate(this.domain.currentSelectedTimeLapseBatchRecord.startDateTime);
-            this.domain.currentSelectedBatch().quantity = this.domain.currentSelectedTimeLapseBatchRecord.quantity;
+            this.domain.currentSelectedBatch.update(b => ({ ...b, quantity: this.domain.currentSelectedTimeLapseBatchRecord.quantity }));
             this.domain.currentSelectedTimeLapseBatchRecord = null;
         }
         this.setTimeLapseAttributeValuesToGridRows(tempTimeLapseBatchData.gridRows, this.domain.timeLapseOperationBatchData.attribute);
@@ -4791,7 +4800,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         if (this.enableCustomDataCapture() || !objectIsEmpty(groupManagementInfo)
             || (this.domain.fromSfeInstruction && this.domain.sfeInstEnableCustomDataCapture)) {
             if (!isNullOrEmpty(this.domain.currentSelectedBatch().batchNumber)) {
-                this.domain.currentSelectedBatch().quantity = serialNumberList.length;
+                this.domain.currentSelectedBatch.update(b => ({ ...b, quantity: serialNumberList.length }));
                 if (groupManagementInfo) {
                     groupManagementInfo.quantity = serialNumberList.length;
                 }
@@ -8090,9 +8099,9 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
         let orderQty = !objectIsEmpty(groupManagementInfo) ? groupManagementInfo.workOrderQty :
         this.getStepQty();
         if (orderQty === 1) {
-            this.domain.currentSelectedBatch().quantity = 1;
+            this.domain.currentSelectedBatch.update(b => ({ ...b, quantity: 1 }));
         } else if (!this.domain.workOrderSerializable()) {
-            this.domain.currentSelectedBatch().quantity = this.domain.nonSerializedWorkingQty === null ? orderQty - this.domain.totalBatchQty : this.domain.nonSerializedWorkingQty;
+            this.domain.currentSelectedBatch.update(b => ({ ...b, quantity: this.domain.nonSerializedWorkingQty === null ? orderQty - this.domain.totalBatchQty : this.domain.nonSerializedWorkingQty }));
         }
 
         let highestBatchNumber = this.domain.batchNumbers && this.domain.batchNumbers.length > 0
@@ -9004,7 +9013,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
                 preventionMsg = preventionMsg.replace("%1%", allowedQty.toString());
                 this.messageDialogBoxService.show(preventionMsg, MESSAGE_DIALOG_BOX.OK)
                     .then(() => {
-                        this.domain.currentSelectedBatch().quantity = allowedQty;
+                        this.domain.currentSelectedBatch.update(b => ({ ...b, quantity: allowedQty }));
                     });
                 return false;
             }
@@ -9093,6 +9102,11 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
 
     allowNextDataCapture(): boolean {
         return (this.domain.batchList && this.domain.batchList.length > 1 && this.domain.currentSelectedBatchIndex < (this.domain.batchList.length - 1) && !this.domain.isNewBatch);
+    }
+
+    updateBatchQuantity(qty: number): void {
+        this.domain.currentSelectedBatch.update(b => ({ ...b, quantity: qty }));
+        this.batchRecordChanged();
     }
 
     batchRecordChanged(): void {

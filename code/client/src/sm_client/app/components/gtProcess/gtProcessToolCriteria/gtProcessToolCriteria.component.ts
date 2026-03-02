@@ -306,9 +306,9 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
         self.screenViewOnly.set(false);
         if ( self.domain.gtSelectRow() && self.domain.gtSelectRow().inspStatus != "S") {
             if (self.domain.gtSelectRow().inspStatus == "C") {
-                if (self.domain.gtData().gtPwadmin?.editClosedCal === "T" && self.domain.gtData().gtPwadmin?.insertCriteria === "T" && self.domain.processChoice() == "C") {
+                if (self.domain.gtData().gtPwadmin?.editClosedCal === "T" && self.domain.gtData().gtPwadmin?.insertCriteria === "T" && self.domain.processChoice == "C") {
                     self.screenViewOnly.set(false);
-                } else if (self.domain.gtData().gtPwadmin?.allowEditClosedPm === "T" && self.domain.gtData().gtPwadmin?.insertCriteria === "T" && self.domain.processChoice() == "P") {
+                } else if (self.domain.gtData().gtPwadmin?.allowEditClosedPm === "T" && self.domain.gtData().gtPwadmin?.insertCriteria === "T" && self.domain.processChoice == "P") {
                     self.screenViewOnly.set(false);
                 } else {
                     self.screenViewOnly.set(true);
@@ -1949,4 +1949,20 @@ export class GtProcessToolCriteria extends GtProcessCommonController implements 
                 }
             }
         }
+
+    updateSelectedCriteriaResultText(value: string) {
+        this.selectedCriteria.update(c => ({ ...c, resultText: value }));
+    }
+
+    updateInsertCriteriaCommonCriteria(value: string) {
+        this.insertCriteriaObj.update(o => ({ ...o, commonCriteria: value }));
+    }
+
+    updateInsertCriteriaBlankCriteria(value: string) {
+        this.insertCriteriaObj.update(o => ({ ...o, blankCriteria: value }));
+    }
+
+    updateInsertCriteriaBlankDescription(value: string) {
+        this.insertCriteriaObj.update(o => ({ ...o, blankDescription: value }));
+    }
 }
