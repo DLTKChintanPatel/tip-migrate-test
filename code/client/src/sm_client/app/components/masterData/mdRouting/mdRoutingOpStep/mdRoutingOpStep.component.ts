@@ -774,7 +774,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 this.angularDataService.saveUpdateRouting(headerParams).pipe(map(response => response.body ))
                     .subscribe(data => {
                         if (data.message) {
-                            this.warningMessage = data.message;
+                            this.warningMessage = this.getVariMessage(data.message);
                             showModal("#generalRoutingOpWarningModal");
                         } else {
                             this.domain.routingData = data;
@@ -801,7 +801,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 this.angularDataService.saveUpdateRouting(params).pipe(map(response => response.body ))
                     .subscribe(data => {
                         if (data.message) {
-                            this.warningMessage = data.message;
+                            this.warningMessage = this.getVariMessage(data.message);
                             showModal("#generalRoutingOpWarningModal");
                         } else {
                             this.handleSuccessfulSave(data, routingPrevSn);
@@ -826,7 +826,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 this.angularDataService.saveUpdateRouting(params).pipe(map(response => response.body ))
                     .subscribe(data => {
                         if (data.message) {
-                            this.warningMessage = data.message;
+                            this.warningMessage = this.getVariMessage(data.message);
                             showModal("#generalRoutingOpWarningModal");
                         } else {
                             this.handleSuccessfulSave(data, routingPrevSn);
@@ -850,7 +850,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 this.angularDataService.saveUpdateRouting(params).pipe(map(response => response.body ))
                     .subscribe(data => {
                         if (data.message) {
-                            this.warningMessage = data.message;
+                            this.warningMessage = this.getVariMessage(data.message);
                             showModal("#generalRoutingOpWarningModal");
                         } else {
                             this.handleSuccessfulSave(data, routingPrevSn);
@@ -909,7 +909,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             .subscribe(data => {
                 $log.info('Operation steps apply response:', data);
                 if (data.message) {
-                    this.warningMessage = data.message;
+                    this.warningMessage = this.getVariMessage(data.message);
                     showModal("#generalRoutingOpWarningModal");
                 } else {
                     this.domain.routingData = data;

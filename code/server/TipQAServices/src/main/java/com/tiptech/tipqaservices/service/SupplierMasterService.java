@@ -712,8 +712,12 @@ public class SupplierMasterService {
         }
 
         if ( ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) || "T".equalsIgnoreCase( request.getIsSmCreating() ) ) && isNullorEmpty( response.getMessage() ) ) {
-            String[] excluded = { "dateLastLogin", "hostLastImportDate", "dockDate", "VLastRec" };
+            String[] excluded = { "dateLastLogin", "hostLastImportDate", "dockDate", "VLastRec", "VStatus" };
             BeanUtils.copyProperties( request, smRecord, excluded);
+            // Explicitly copy VStatus only if provided in request to prevent null overwrites
+            if ( !isNullorEmpty( request.getVStatus() ) ) {
+                smRecord.setVStatus( request.getVStatus() );
+            }
             //this.initializeOrUpdateSM(request, smRecord);
             if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) ) {
                 String[] excludedProperties = { "isCommentsRevised" };
@@ -1230,15 +1234,15 @@ public class SupplierMasterService {
         GVendorSurvey vendorSurvey = null;
         VendorSurveyResponseDTO vendorSurveyDTO;
         logger.debug( "getSurveyRecord: " + req.isManageSupplierBySiteCode() + ":" + req.getSiteCode() );
-        if ( req.isManageSupplierBySiteCode() && StringUtils.isEmpty( req.getSiteCode() ) ) {
+        String effectiveSiteCode = !StringUtils.isEmpty( req.getSiteCode() ) ? req.getSiteCode() : req.getDefaultBusinessUnitSiteCode();
+        if ( req.isManageSupplierBySiteCode() && StringUtils.isEmpty( effectiveSiteCode ) ) {
             vendorSurveyDTO = new VendorSurveyResponseDTO();
             vendorSurveyDTO.setMessageType( EnumTypes.MESSAGE_TYPE.WARNING );
             vendorSurveyDTO.setMessage( "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING" );
             return vendorSurveyDTO;
         }
 
-        vendorSurvey = gVendorSurveyDAO.getSurveyRecord( req.getBusinessUnit(), req.getSupplierNumber(),
-                                                         req.isManageSupplierBySiteCode() ? req.getSiteCode() : req.getDefaultBusinessUnitSiteCode() );
+        vendorSurvey = gVendorSurveyDAO.getSurveyRecord( req.getBusinessUnit(), req.getSupplierNumber(), effectiveSiteCode );
         vendorSurveyDTO = new VendorSurveyResponseDTO( vendorSurvey );
 
         return vendorSurveyDTO;
@@ -1257,10 +1261,10 @@ public class SupplierMasterService {
 
         GVendorSurvey smRecord = null;
         GVendorSurvey originalSmRecord = new GVendorSurvey();
+        String effectiveSiteCode = !StringUtils.isEmpty( request.getSiteCode() ) ? request.getSiteCode() : request.getDefaultBusinessUnitSiteCode();
 
         if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) ) {
-            smRecord = gVendorSurveyDAO.getSurveyRecord( request.getBusinessUnit(), request.getSupplier(),
-                                                         request.isManageSupplierBySiteCode() ? request.getSiteCode() : request.getDefaultBusinessUnitSiteCode() );
+            smRecord = gVendorSurveyDAO.getSurveyRecord( request.getBusinessUnit(), request.getSupplier(), effectiveSiteCode );
             if ( smRecord == null ) {
                 response.setMessage( "VENDOR_NOT_FOUND" );
                 response.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );
@@ -1285,7 +1289,7 @@ public class SupplierMasterService {
         String[] excludedProperties = { "GVendorSurveyPk" };
         BeanUtils.copyProperties( request, smRecord, excludedProperties );
 
-        smRecord.setSiteCode( request.isManageSupplierBySiteCode() ? request.getSiteCode() : request.getDefaultBusinessUnitSiteCode() );
+        smRecord.setSiteCode( effectiveSiteCode );
 
         if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) ) {
             canSave = ( PropertyHelper.isModified( originalSmRecord, smRecord, false ) );

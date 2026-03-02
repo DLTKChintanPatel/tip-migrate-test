@@ -84,6 +84,7 @@ export class DmProcessCommonController extends BaseComponentController {
     loginIdContainer: string;
     screenIsViewOnly: boolean;
     isRecordLockProcessing: boolean = false;
+    isLockWarningShowing: boolean = false;
 
     constructor(public name: string, public domain: DmProcessDomain, public tipSharedService: TipSharedService, public dmProcessService: DmProcessService, public notificationService: NotificationService, protected router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
@@ -1087,8 +1088,12 @@ export class DmProcessCommonController extends BaseComponentController {
             let message = generateRecordLockInfoMessage(this.vari, data);
             this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
             this.domain.lockedByOther = true;
-            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-            });
+            if (!this.isLockWarningShowing) {
+                this.isLockWarningShowing = true;
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.isLockWarningShowing = false;
+                });
+            }
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "DM", {
                 "showPromptIfLockedInOtherSession": true,

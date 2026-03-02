@@ -864,6 +864,7 @@ export class AuditResultComponent extends AuditProcessCommonController implement
         //If user do not have required skill to pass/fail criteria then allow row change without saving
         if (!this.domain.isAuditReadOnly  && this.hasRequiredSkill) {
             let params: UpdateCriteriaRequestDTO = {
+                "amResultPk":          rowData.amResultPk,
                 "amsn":                rowData.amsn,
                 "critSn":              rowData.critSn,
                 "critCode":            rowData.critCode,

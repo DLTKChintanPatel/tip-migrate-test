@@ -1090,7 +1090,12 @@ public class CorrectiveActionService extends BaseDAO {
         Correct caRecord = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         CaTypeHistDTO caTypeHistObj = caTypeDAO.getCaTypeHistDTO(caRecord.getCaType(), caRecord.getTypeRev(), businessUnitList);
-        List<CaTaskPlan> caTaskPlansFromDb = caTaskPlanDAO.getCaTaskPlans(request.getBusinessUnit(), request.getCasn(), request.getLetters());
+        
+        // For consolidated task plans, fetch ALL task plans (not just current letter)
+        // This allows proper matching and completion of tasks across all letters
+        boolean isConsolidated = "T".equals(caTypeHistObj.getConsolidateTaskPlan());
+        List<String> lettersToFetch = isConsolidated ? new ArrayList<>() : request.getLetters();
+        List<CaTaskPlan> caTaskPlansFromDb = caTaskPlanDAO.getCaTaskPlans(request.getBusinessUnit(), request.getCasn(), lettersToFetch);
 
         if (!isNull(caTaskPlansFromDb)) {
             for (int j = 0; j < caTaskPlansFromDb.size(); j++) {
@@ -1104,9 +1109,9 @@ public class CorrectiveActionService extends BaseDAO {
                 }
                 if (!found) {
                     try {
-                        caTaskPlanDAO.deleteTaskPlan(caTaskPlansFromDb.get(j));
+                            caTaskPlanDAO.deleteTaskPlan(caTaskPlansFromDb.get(j));
                     } catch (Exception ex) {
-                        Logger.getLogger(CorrectiveActionService.class.getName()).log(Level.SEVERE, null, ex);
+                            Logger.getLogger(CorrectiveActionService.class.getName()).log(Level.SEVERE, null, ex);
                     }
                 }
             }
@@ -1160,6 +1165,25 @@ public class CorrectiveActionService extends BaseDAO {
             responseList.add(caTaskPlanDTO);
             response.setCaTaskPlans(responseList);
         }
+
+        // For consolidated CAs, always update revisedBy/revisedDate for all letters on any save
+        if (isConsolidated) {
+            Date dateToday = dateUtils.getCurrentUTCDate();
+            List<CalineCaCo> allLetters = calineCaCoDAO.getCalineCaCoForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
+            if (!isNull(allLetters)) {
+                for (CalineCaCo letter : allLetters) {
+                    letter.setRevisedBy(request.getLoginId());
+                    letter.setRevisedDate(dateToday);
+                    letter.setRevision(letter.getRevision() + 1);
+                    try {
+                        correctiveActionDAO.updateCalineCaCo(letter);
+                    } catch (Exception ex) {
+                        Logger.getLogger(CorrectiveActionService.class.getName()).log(Level.SEVERE, null, ex);
+                    }
+                }
+            }
+        }
+
         return response;
     }
 
@@ -1212,6 +1236,53 @@ public class CorrectiveActionService extends BaseDAO {
             } else {
                 caTaskPlanDTO.setVerifiedBy(request.getLoginId());
                 caTaskPlanDTO.setDateVerified(dateToday);
+
+                // Update CalineCaCo REVISED_BY and REVISED_DATE
+                // For consolidated plans, complete corresponding tasks for all letters
+                boolean isConsolidated = "T".equals(caTypeHistObj.getConsolidateTaskPlan());
+                List<CalineCaCo> allLetters = calineCaCoDAO.getCalineCaCoForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
+
+                if (isConsolidated) {
+                    // For consolidated plans: Find and complete corresponding tasks by matching TASK_SEQUENCE and CORRECT_CODE
+                    List<CaTaskPlan> allTasksForCA = caTaskPlanDAO.getCaTaskPlans(caRecord.getBusinessUnit(), caRecord.getCasn(), new ArrayList<>());
+
+                    for (CaTaskPlan otherTask : allTasksForCA) {
+                        // Find tasks with same TASK_SEQUENCE and CORRECT_CODE but different letter
+                        if (!otherTask.getCaLetter().equals(caTaskPlanDTO.getCaLetter())
+                            && otherTask.getTaskSequence().equals(caTaskPlanDTO.getTaskSequence())
+                            && otherTask.getCorrectCode().equals(caTaskPlanDTO.getCorrectCode())) {
+
+                            // Complete this corresponding task
+                            otherTask.setVerifiedBy(request.getLoginId());
+                            otherTask.setDateVerified(dateToday);
+                            otherTask.setLastEscLoginid(null);
+                            otherTask.setNextEscDate(null);
+                            otherTask.setWhoModified(request.getLoginId());
+                            otherTask.setDateModified(dateToday);
+                            otherTask.setRevision(otherTask.getRevision() + 1);
+                            caTaskPlanDAO.saveTaskPlan(otherTask);
+                        }
+                    }
+
+                    // Update REVISED_BY and REVISED_DATE for ALL letters
+                    for (CalineCaCo letter : allLetters) {
+                        letter.setRevisedBy(request.getLoginId());
+                        letter.setRevisedDate(dateToday);
+                        letter.setRevision(letter.getRevision() + 1);
+                        correctiveActionDAO.updateCalineCaCo(letter);
+                    }
+                } else {
+                    // For non-consolidated plans, update only the specific letter
+                    for (CalineCaCo letter : allLetters) {
+                        if (letter.getCaLetter().equals(caTaskPlanDTO.getCaLetter())) {
+                            letter.setRevisedBy(request.getLoginId());
+                            letter.setRevisedDate(dateToday);
+                            letter.setRevision(letter.getRevision() + 1);
+                            correctiveActionDAO.updateCalineCaCo(letter);
+                            break;
+                        }
+                    }
+                }
             }
         }
         //Fill in action due date if null   - 07/12/19 - njp - 37261 - it should not auto populate the due date
@@ -1914,7 +1985,7 @@ public class CorrectiveActionService extends BaseDAO {
                 setDeafultValuesCalineCaCo(calineCaCoUpdate);
             } else {
                 updatesCalineCaCo.setRevision(fetchedCalineCaCo.getRevision());
-                String[] excludedProperties = {"calineCaCoPk", "revisedDate", "dateRcaDefined", "datePcaDefined", "causeDescription", "correctiveActionDescription", "preventiveActionDescription", "isCauseAttachmentRevised", "isCaAttachmentRevised", "isPaAttachmentRevised"};
+                String[] excludedProperties = {"calineCaCoPk", "revisedDate", "revisedBy", "dateRcaDefined", "datePcaDefined", "causeDescription", "correctiveActionDescription", "preventiveActionDescription", "isCauseAttachmentRevised", "isCaAttachmentRevised", "isPaAttachmentRevised", "isCurrentlyBeingModified"};
                 canSave = PropertyHelper.isModified(fetchedCalineCaCo, updatesCalineCaCo, false, excludedProperties)
                         || ("T".equalsIgnoreCase(calineCaCo.getIsCauseTextRevised()))
                         || ("T".equalsIgnoreCase(calineCaCo.getIsCaTextRevised()))
@@ -2436,16 +2507,42 @@ public class CorrectiveActionService extends BaseDAO {
 
         List<CaTaskPlanDTO> taskPlans = new ArrayList<>();
         List<String > letterList = new ArrayList<>();
+        boolean isConsolidated = "T".equals(caTypeHist.getConsolidateTaskPlan());
+
+        // Get all letters for this CA when consolidated
+        List<String> lettersToProcess = new ArrayList<>();
+        if (isConsolidated) {
+            List<CalineCaCo> allLetters = calineCaCoDAO.getCalineCaCoForCa(correct.getBusinessUnit(), correct.getCasn());
+            for (CalineCaCo letter : allLetters) {
+                if ("T".equals(letter.getDetailTaskPlanReq())) {
+                    lettersToProcess.add(letter.getCaLetter());
+                }
+            }
+        } else {
+            lettersToProcess.add(calineCaCo.getCaLetter());
+        }
 
         if (caTypeTaskPlanTemplate != null && caTypeTaskPlanTemplate.size() == 1) {
 
-            if("F".equals(caTypeHist.getConsolidateTaskPlan())){
+            if("T".equals(caTypeHist.getConsolidateTaskPlan())){
+                letterList.addAll(lettersToProcess);
+            } else {
                 letterList.add(calineCaCo.getCaLetter());
             }
 
             List<CaTaskPlan> caTaskPlanFromDb = caTaskPlanDAO.getCaTaskPlans(correct.getBusinessUnit(), correct.getCasn(), letterList);
-            if(!caTaskPlanFromDb.isEmpty()) {
+            // For consolidated task plans, only check if plans exist for the current letter (not all)
+            // For non-consolidated, check if plans exist for this specific letter
+            if(!isConsolidated && !caTaskPlanFromDb.isEmpty()) {
                 return ;
+            }
+            if(isConsolidated) {
+                List<String> currentLetterList = new ArrayList<>();
+                currentLetterList.add(calineCaCo.getCaLetter());
+                List<CaTaskPlan> currentLetterPlans = caTaskPlanDAO.getCaTaskPlans(correct.getBusinessUnit(), correct.getCasn(), currentLetterList);
+                if(!currentLetterPlans.isEmpty()) {
+                    return ;
+                }
             }
 
             List<CaTaskPlanTemplateUpperDTO> caTaskPlanTemplateUpperList = caTaskPlanDAO.getTaskPlanTemplateUpper(caTypeTaskPlanTemplate.get(0).getTemplateName(),
@@ -2457,56 +2554,60 @@ public class CorrectiveActionService extends BaseDAO {
                 lowerTaskPlanList = caTaskPlanDAO.getTaskPlanTemplateLower(caTaskPlanTemplateUpperList.get(0).getTemplateUlsn(), caTaskPlanTemplateUpperList.get(0).getBusinessUnit());
             }
 
-            for(CaTaskPlanTemplateLowerDTO caTaskPlanTemplateLower: lowerTaskPlanList) {
+            // For consolidated plans: create identical full task plans for ALL letters
+            // For non-consolidated: create task plans for the current letter only
+            for (String letterToCreate : lettersToProcess) {
+                for(CaTaskPlanTemplateLowerDTO caTaskPlanTemplateLower: lowerTaskPlanList) {
 
-                MemoRequestDTO memoRequestDTO = new MemoRequestDTO("CA", "A", caTaskPlanTemplateLower.getTaskPlanMtsn(), caTaskPlanTemplateLower.getBusinessUnit());
-                MemoResponseDTO memoResponseDTO = memoService.getMemoText(memoRequestDTO, memoRequestDTO.getBusinessUnit());
+                    MemoRequestDTO memoRequestDTO = new MemoRequestDTO("CA", "A", caTaskPlanTemplateLower.getTaskPlanMtsn(), caTaskPlanTemplateLower.getBusinessUnit());
+                    MemoResponseDTO memoResponseDTO = memoService.getMemoText(memoRequestDTO, memoRequestDTO.getBusinessUnit());
 
-                AttachmentRequestDTO copyFromAttachment = new AttachmentRequestDTO("G", "A", caTaskPlanTemplateLower.getAttachGrpTaskPlan(), caTaskPlanTemplateLower.getBusinessUnit());
-                AttachmentRequestDTO copyToAttachment = new AttachmentRequestDTO("CA", "A", 0L, caTaskPlanTemplateLower.getBusinessUnit());;
-                AttachmentCopyRequestDTO attachmentCopyRequestDTO = new AttachmentCopyRequestDTO(copyFromAttachment, copyToAttachment);
+                    AttachmentRequestDTO copyFromAttachment = new AttachmentRequestDTO("G", "A", caTaskPlanTemplateLower.getAttachGrpTaskPlan(), caTaskPlanTemplateLower.getBusinessUnit());
+                    AttachmentRequestDTO copyToAttachment = new AttachmentRequestDTO("CA", "A", 0L, caTaskPlanTemplateLower.getBusinessUnit());
+                    AttachmentCopyRequestDTO attachmentCopyRequestDTO = new AttachmentCopyRequestDTO(copyFromAttachment, copyToAttachment);
 
-                caTaskPlanTemplateLower.setAttachGrpTaskPlan(attachmentsService.copyAttachments(attachmentCopyRequestDTO));
+                    Long attachGrp = attachmentsService.copyAttachments(attachmentCopyRequestDTO);
 
-                CaTaskPlanDTO caTaskPlan = new CaTaskPlanDTO(
-                        0,                                                         // index
-                        0L,                                                             // caTaskPlanPk
-                        0L,                                                             // tpsn
-                        0L,                                                             // parentTpsn
-                        calineCaCo.getCasn(),                                          // casn
-                        calineCaCo.getCaLetter(),                                      // caLetter
-                        caTypeHist.getBusinessUnit(),                                  // businessUnit
-                        caTaskPlanTemplateLower.getCorrectCode(),                      // correctCode
-                        caTaskPlanTemplateLower.getCorrectLongDesc(),                  // correctLongDesc
-                        0L,                                                             // taskPlanMtsn
-                        caTaskPlanTemplateLower.getAttachGrpTaskPlan(),                // attachGrpTaskPlan
-                        memoResponseDTO.getText() != null && !memoResponseDTO.getText().isEmpty() ? "T" : "F", // isTaskPlanTextRevised
-                        "C",                                                            // correctOrPrevent
-                        null,                                                           // assignTo
-                        (short) 0,                                                      // daysRequired
-                        null,                                                           // dateActionDue
-                        null,                                                           // dateExtended
-                        null,                                                           // extendedBy
-                        null,                                                           // dateVerified
-                        null,                                                           // verifiedBy
-                        null,                                                           // nextEscDate
-                        null,                                                           // lastEscLoginid
-                        1,                                                              // revision
-                        loginId,                                                        // whoModified
-                        null,                                                           // dateModified
-                        1L,                                                             // taskId
-                        0L,                                                             // predecessorId
-                        null,                                                           // caLetterOrd
-                        0L,                                                             // followupMtsn
-                        0L,                                                             // attachGrpFollowup
-                        "F",                                                            // isFollowupTextRevised
-                        1L,                                                             // escsn
-                        caTaskPlanTemplateLower.getTaskSequence(),                      // taskSequence
-                        null,                                                           // followupText
-                        memoResponseDTO.getMemoHtml(),                                 // taskPlanText
-                        ""                                                              // reasonDateExtended
-                );
-                taskPlans.add(caTaskPlan);
+                    CaTaskPlanDTO taskPlan = new CaTaskPlanDTO(
+                            0,                                                         // index
+                            0L,                                                             // caTaskPlanPk
+                            0L,                                                             // tpsn
+                            0L,                                                             // parentTpsn
+                            calineCaCo.getCasn(),                                          // casn
+                            letterToCreate,                                                // caLetter - create for each letter
+                            caTypeHist.getBusinessUnit(),                                  // businessUnit
+                            caTaskPlanTemplateLower.getCorrectCode(),                      // correctCode
+                            caTaskPlanTemplateLower.getCorrectLongDesc(),                  // correctLongDesc
+                            0L,                                                             // taskPlanMtsn
+                            attachGrp,                                                     // attachGrpTaskPlan
+                            memoResponseDTO.getText() != null && !memoResponseDTO.getText().isEmpty() ? "T" : "F", // isTaskPlanTextRevised
+                            "C",                                                            // correctOrPrevent
+                            null,                                                           // assignTo
+                            (short) 0,                                                      // daysRequired
+                            null,                                                           // dateActionDue
+                            null,                                                           // dateExtended
+                            null,                                                           // extendedBy
+                            null,                                                           // dateVerified
+                            null,                                                           // verifiedBy
+                            null,                                                           // nextEscDate
+                            null,                                                           // lastEscLoginid
+                            1,                                                              // revision
+                            loginId,                                                        // whoModified
+                            null,                                                           // dateModified
+                            1L,                                                             // taskId
+                            0L,                                                             // predecessorId
+                            null,                                                           // caLetterOrd
+                            0L,                                                             // followupMtsn
+                            0L,                                                             // attachGrpFollowup
+                            "F",                                                            // isFollowupTextRevised
+                            1L,                                                             // escsn
+                            caTaskPlanTemplateLower.getTaskSequence(),                      // taskSequence
+                            null,                                                           // followupText
+                            memoResponseDTO.getMemoHtml(),                                 // taskPlanText
+                            ""                                                              // reasonDateExtended
+                    );
+                    taskPlans.add(taskPlan);
+                }
             }
 
             CaTaskPlanUpdateDTO caTaskPlanUpdateDTO = new CaTaskPlanUpdateDTO();
@@ -2518,7 +2619,6 @@ public class CorrectiveActionService extends BaseDAO {
             if(!taskPlans.isEmpty()) {
                 caTaskPlanUpdateDTO.setCaTaskPlans(taskPlans);
                 updateCaTaskPlan(caTaskPlanUpdateDTO);
-
             }
         }
     }
@@ -2679,8 +2779,18 @@ public class CorrectiveActionService extends BaseDAO {
         CaProcessResponseDTO response = new CaProcessResponseDTO();
         List<CaAppr> approvalGroups = correctiveActionDAO.getCaApprovals(request.getCasn(), request.getBusinessUnit());
         CaTypeHistDTO caTypeObj = caTypeDAO.getCaTypeHistDTO(correctObj.getCaType(), correctObj.getTypeRev(), businessUnitList);
+
+        // Bug 2577201: Filter approvals to current revision only
+        // Root Cause: getCaApprovals returns approvals for ALL revisions, causing incorrect
+        // reassignment to approvers from previous revisions instead of current revision
+        // Solution: Filter to current revision before determining next approver
+        String currentRevision = correctObj.getCaRev();
+        List<CaAppr> currentRevisionApprovals = approvalGroups.stream()
+            .filter(appr -> currentRevision != null && currentRevision.equals(appr.getRevision()))
+            .collect(Collectors.toList());
+
         //get first record that you are not completing to assign to || get same record if rejecting
-        for (CaAppr apprList : approvalGroups) {
+        for (CaAppr apprList : currentRevisionApprovals) {
             if (apprList.getDatetimeAppr() == null && (!apprList.getPresp().equals(request.getGroupId()) || ("REJ").equals(request.getApprovalStatus()))) {
                 ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(apprList.getPresp(),"CA", correctObj.getBusinessUnit()), true);
                 //added in for incorrect setup
@@ -2910,12 +3020,16 @@ public class CorrectiveActionService extends BaseDAO {
 
     private BaseDTO hasTaskPlans(Correct carecord, CaTypeHistDTO caType) throws Exception {
         BaseDTO response = new BaseDTO();
-//        boolean hasTaskPlan = true;
-        Set letterWithTaskPlan = caTaskPlanDAO.getLetterByTaskPlan(carecord.getBusinessUnit(), carecord.getCasn());
+        List<CaTaskPlan> allTaskPlans = caTaskPlanDAO.getCaTaskPlans(carecord.getBusinessUnit(), carecord.getCasn(), new ArrayList<>());
+        Set<String> letterWithCompletedTaskPlan = new HashSet<>();
+        for (CaTaskPlan tp : allTaskPlans) {
+            if (tp.getDateVerified() != null) {
+                letterWithCompletedTaskPlan.add(tp.getCaLetter());
+            }
+        }
         List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(carecord.getBusinessUnit(), carecord.getCasn());
         for (int i = 0; i < calineCaCo.size(); i++) {
-            if ("F".equals(caType.getDisableTaskPlan()) && "T".equals(calineCaCo.get(i).getDetailTaskPlanReq()) && !letterWithTaskPlan.contains(calineCaCo.get(i).getCaLetter())) {
-//                hasTaskPlan = false;
+            if ("F".equals(caType.getDisableTaskPlan()) && "T".equals(calineCaCo.get(i).getDetailTaskPlanReq()) && !letterWithCompletedTaskPlan.contains(calineCaCo.get(i).getCaLetter())) {
                 response.setMessage("INSERT_TASK_PLAN_WARN");
                 return response;
             }
@@ -3874,8 +3988,24 @@ public class CorrectiveActionService extends BaseDAO {
         List<CaAging> actionList = correctiveActionDAO.getCaActionHistoryList(req.getCasn(), req.getBusinessUnit());
 
         Date now = dateUtils.getCurrentUTCDate();
-        CaAging last = actionList.get(0);
-        long delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
+        CaAging last;
+        long delay;
+        if (actionList.isEmpty()) {
+            Correct ca = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
+            last = new CaAging();
+            last.setCasn(ca.getCasn());
+            last.setAfterStat(ca.getCaStatus());
+            last.setAfterResp(ca.getCaWhoResp());
+            last.setAfterDept(ca.getCaDeptResp());
+            last.setRevision(String.valueOf(ca.getRevision()));
+            last.setActionDate(ca.getProcessDateCls() != null ? ca.getProcessDateCls() : ca.getCaDateCreat());
+            last.setBusinessUnit(ca.getBusinessUnit());
+            delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
+            logger.warn("This CA has no aging records. So, Using fallback data from CA record for void operation.", ca.getCasn());
+        } else {
+            last = actionList.get(0);
+            delay = agingService.calcAgingDelay(last.getActionDate(), now, req.getBusinessUnit());
+        }
 
         Transaction tx = null;
         Session session = sessionFactory.openSession();
