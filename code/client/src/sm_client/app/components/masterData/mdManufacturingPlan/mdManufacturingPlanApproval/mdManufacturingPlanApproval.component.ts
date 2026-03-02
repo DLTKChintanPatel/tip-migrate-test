@@ -87,6 +87,7 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
     currentSelectedIndex: number;
     nextStatus: any;
     ApprPassword = signal<any>(null);
+    validatedApproverLoginId: any = null;
     memoTextModal: string;  // DevExtreme HTML editor with two-way binding
     displayDetail = signal<boolean>(false);
     reassigneeFindFormRef = viewChild(ReassigneeFindFormComponent);
@@ -643,10 +644,10 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
                         this.apprModelClear();
                     } else {
                         if (data.isValid == true) {
-                            this.validatedApproverLoginId = this.ApprUserName;
+                            this.validatedApproverLoginId = this.ApprUserName();
                             // Clear only username and password, NOT validatedApproverLoginId
-                            this.ApprUserName = null;
-                            this.ApprPassword = null;
+                            this.ApprUserName.set(null);
+                            this.ApprPassword.set(null);
                             this.validateApproval(this.nextStatus, this.currentSelectedIndex + 1);
                         } else {
                             this.apprModelClear();
@@ -726,8 +727,8 @@ export class MdManufacturingPlanApprovalComponent extends MdManufacturingPlanCom
     }
 
     apprModelClear() {
-        this.ApprUserName = null;
-        this.ApprPassword = null;
+        this.ApprUserName.set(null);
+        this.ApprPassword.set(null);
         this.validatedApproverLoginId = null;
     }
 

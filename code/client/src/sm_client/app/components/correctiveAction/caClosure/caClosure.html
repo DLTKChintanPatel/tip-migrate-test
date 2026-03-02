@@ -13,16 +13,16 @@
 
         <div class="row">
             <div class="col-sm-4">
-                <button id='caClosureButton1' class="btn btn-default" [disabled]="!allowFirst() || isFromCaUIConfig || hasUnsavedClosureAttachmentChanges" (click)="clickFirst()" attr.title="{{lang().FIRST_LETTER}}">
+                <button id='caClosureButton1' class="btn btn-default" [disabled]="!allowFirst() || isFromCaUIConfig || hasUnsavedClosureAttachmentChanges()" (click)="clickFirst()" attr.title="{{lang().FIRST_LETTER}}">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
-                <button id='caClosureButton2' class="btn btn-default" [disabled]="!allowPrevious() || isFromCaUIConfig || hasUnsavedClosureAttachmentChanges" (click)="clickPrevious()" attr.title="{{lang().PREVIOUS_LETTER}}">
+                <button id='caClosureButton2' class="btn btn-default" [disabled]="!allowPrevious() || isFromCaUIConfig || hasUnsavedClosureAttachmentChanges()" (click)="clickPrevious()" attr.title="{{lang().PREVIOUS_LETTER}}">
                     <span class="glyphicon glyphicon-backward "></span>
                 </button>
-                <button id='caClosureButton3' class="btn btn-default" [disabled]="!allowNext() || isFromCaUIConfig || hasUnsavedClosureAttachmentChanges" (click)="clickNext()" attr.title="{{lang().NEXT_LETTER}}">
+                <button id='caClosureButton3' class="btn btn-default" [disabled]="!allowNext() || isFromCaUIConfig || hasUnsavedClosureAttachmentChanges()" (click)="clickNext()" attr.title="{{lang().NEXT_LETTER}}">
                     <span class="glyphicon glyphicon-forward "></span>
                 </button>
-                <button id='caClosureButton4' class="btn btn-default" [disabled]="!allowLast() || isFromCaUIConfig || hasUnsavedClosureAttachmentChanges" (click)="clickLast()" attr.title="{{lang().LAST_LETTER}}">
+                <button id='caClosureButton4' class="btn btn-default" [disabled]="!allowLast() || isFromCaUIConfig || hasUnsavedClosureAttachmentChanges()" (click)="clickLast()" attr.title="{{lang().LAST_LETTER}}">
                     <span class="glyphicon glyphicon-step-forward "></span>
                 </button>
                 <button id='caClosureButton5' class="btn btn-default" [disabled]="isFromCaUIConfig" (click)="clickCancel()" [disabled]="isCaViewOnly()" attr.title="{{lang().CANCEL}}">

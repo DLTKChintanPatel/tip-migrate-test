@@ -20,7 +20,7 @@ import { InventoryMasterService } from "../inventoryMaster.service";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import DataSource from "devextreme/data/data_source";
 import { QueryBuilderConfig, QueryBuilderQueryType, QueryParamsType, QuerySourceType } from "../../../tipBasicComponents/query-builder/query-builder.types";
-import { frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
+import { frmtDateToDate, dateToFrmtDateYyyyMmDd } from 'src/sm_client/app/utils/dateUtils';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { triStateCheckBoxToggled } from 'src/sm_client/app/utils/dxUtils/dxCheckboxUtils';
@@ -36,6 +36,8 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
+import { DxHtmlEditorComponent } from 'devextreme-angular';
+import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 /**
  * Mass Update Modal Form Data
@@ -194,7 +196,6 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     inventoryMasterMassListGridConfig: TipGridConfig<TCMInventoryRecordDTOExtenedType>;
     autoLoad: boolean;
     queryArg: QueryBuilderConfig;
-    currentDate: Date;
     valsrc: any;
     colsrc: any;
     shelfLifeCalcDateTypeOptions: keyValueType[];
@@ -276,15 +277,13 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
             return;
         }
 
-        this.inventoryMasterListGridHelper = new GridHelper(
-            this.tipSharedService.angularDataService,
-        this.inventoryMasterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, 
-            this.inventoryMasterListGridContainer, 
-            this.inventoryMasterListGenericName, 
-            this.domain.inventoryMasterListGridComponent.getGridInstance());
+        this.inventoryMasterListGridHelper = new GridHelper(this.tipSharedService.angularDataService,
+            this.inventoryMasterListGridContainer,
+            this.inventoryMasterListGenericName,
+            listGridComponent.getGridInstance());
 
         this.inventoryMasterListGridConfig = this.getListGridConfig();
-        this.conditionFormatComponent.setupConditionFormat();
+        conditionFormatComp.setupConditionFormat();
     }
 
     private getDefaultMassUpdateFormData(): MassUpdateFormData {
@@ -470,7 +469,9 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     }
 
     updateDateGridColumns() {
-        let dataGrid = this.domain.inventoryMasterListGridComponent().getGridInstance();
+        const gridComponent = this.inventoryMasterListGridComponent();
+        if (!gridComponent) return;
+        let dataGrid = gridComponent.getGridInstance();
         let columnCount = dataGrid.columnCount();
         let dateFields = [];
 
@@ -569,7 +570,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
             }
         };
         gridConfig.onSelectionChanged = (e) => {
-            this.domain.curretnlySelectedInventoryMasterRows = e.selectedRowsData;
+            this.domain.curretnlySelectedInventoryMasterRows.set(e.selectedRowsData);
         };
 
         gridConfig.stateStoring = this.inventoryMasterListGridHelper.initGridStateStoring();
@@ -624,10 +625,7 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
             }
         });
     }
-                }
-            }
-        })
-    }
+            
     refreshGrid() {
         const gridComponent = this.inventoryMasterListGridComponent();
         if (!gridComponent) return;
@@ -661,7 +659,6 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
     }
 
     formatConditionsUpdated($event: ConditionFormatEvent) {
-<<<
         this.tipSharedService.messageDialogBoxService.show("SHELF_LIFE_RECALCULATION_WARNING", this.enums.MESSAGE_DIALOG_BOX.YESNO).then ( response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.updateExpirationDatesForMassUpdateModal();
@@ -675,21 +672,17 @@ export class InventoryMasterListComponent extends InventoryMasterCommonControlle
         this.updateMassUpdateProperty('dateOfInvManRecShiUpdated', true);
         this.updateMassUpdateProperty('manufactureDateToCalculateShelfExpDate', formData.dateOfInvManRecShi);
 
-        // JMW-0001.16: Calculate new shelf life expiration date for modal display
-        this.updateNewShelfLifeExpirationDate();
-
         this.selectedRowsDataForMassUpdate().forEach(row => {
             row.manufactureDate = formData.dateOfInvManRecShi;
             row.shelfLifeCalcDateType = formData.shelfLifeCalcDateType;
 
             if (row.shelfLife != null && row.shelfLife != undefined) {
-                    let d = new Date(formData.dateOfInvManRecShi);
-                    d.setDate((d.getDate() + row.shelfLife));
-                    row.shelfLifeExpirationDate = dateToFrmtDateYyyyMmDd(d);
+                let d = new Date(formData.dateOfInvManRecShi);
+                d.setDate((d.getDate() + row.shelfLife));
+                row.shelfLifeExpirationDate = dateToFrmtDateYyyyMmDd(d);
+            }
+        });
 
-            } else {
-
-
-        this.domain.inventoryMasterListGridComponent.getGridInstance().refresh();
+        this.inventoryMasterListGridComponent()?.getGridInstance().refresh();
     }
 }

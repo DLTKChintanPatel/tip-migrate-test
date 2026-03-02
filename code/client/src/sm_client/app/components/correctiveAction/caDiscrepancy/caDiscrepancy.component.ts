@@ -2477,7 +2477,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	saveDiscrepancyAttachments(attachmentGrp): void {
 		this.caLineItem().attachmentGrp = attachmentGrp;
 		this.caLineItem().isAttachmentRevised = 'T';
-		let lineIndex = this.getCALineIndex(this.caLineItem.caLetter);
+		let lineIndex = this.getCALineIndex(this.caLineItem().caLetter);
 		if (lineIndex >= 0) {
 			this.caDiscrepancyData.calineD[lineIndex].attachmentGrp = attachmentGrp;
 			this.caDiscrepancyData.calineD[lineIndex].isAttachmentRevised = 'T';
@@ -2974,34 +2974,34 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 			...this.discrepancyAttachSettings,
 			attachmentGrp: this.caLineItem().attachmentGrp
 		};
-		let discrepancyElement = this.lookUpUIElementById.get("descriptionText");
+		let discrepancyElement = this.lookUpUIElementById().get("descriptionText");
 		if (discrepancyElement) {
 			discrepancyElement.attachmentSettings = this.discrepancyAttachSettings;
 		}
 
 		this.eraAttachSettings = {
 			...this.eraAttachSettings,
-			attachmentGrp: this.caLineItem.eraAttachmentGrp
+			attachmentGrp: this.caLineItem().eraAttachmentGrp
 		};
-		let eraElement = this.lookUpUIElementById.get("eraText");
+		let eraElement = this.lookUpUIElementById().get("eraText");
 		if (eraElement) {
 			eraElement.attachmentSettings = this.eraAttachSettings;
 		}
 
 		this.containmentAttachSettings = {
 			...this.containmentAttachSettings,
-			attachmentGrp: this.caLineItem.containAttachmentGrp
+			attachmentGrp: this.caLineItem().containAttachmentGrp
 		};
-		let containmentElement = this.lookUpUIElementById.get("containmentText");
+		let containmentElement = this.lookUpUIElementById().get("containmentText");
 		if (containmentElement) {
 			containmentElement.attachmentSettings = this.containmentAttachSettings;
 		}
 
 		this.riskAssessmentAttachSettings = {
 			...this.riskAssessmentAttachSettings,
-			attachmentGrp: this.caLineItem.riskAttachmentGrp
+			attachmentGrp: this.caLineItem().riskAttachmentGrp
 		};
-		let riskElement = this.lookUpUIElementById.get("riskAssessmentText");
+		let riskElement = this.lookUpUIElementById().get("riskAssessmentText");
 		if (riskElement) {
 			riskElement.attachmentSettings = this.riskAssessmentAttachSettings;
 		}

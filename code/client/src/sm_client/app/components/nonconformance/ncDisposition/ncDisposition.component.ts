@@ -2784,7 +2784,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                     } else {
                         this.warningMessage = this.getVariMessage(data.message);
                         if (!this.warningMessage) {
-                            this.warningMessage = this.vari[0].COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
+                            this.warningMessage = this.lang()?.COULD_NOT_MOVE_TO_NEXT_NC_STATUS;
                         }
                         this.displayErrorMessage(this.warningMessage);
                     }
@@ -6343,7 +6343,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
      * @returns boolean indicating if child NC fields should be shown
      */
     shouldShowChildNcFields(): boolean {
-        return this.isFromNcUIConfig || !isNullOrUndefined(this.ncLineItem?.childNc);
+        return this.isFromNcUIConfig() || !isNullOrUndefined(this.ncLineItem?.childNc);
     }
 
     /**
@@ -6357,7 +6357,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         const childNcFieldIds = ['childNcStatus', 'ncWhoResp', 'childNcsn'];
 
         childNcFieldIds.forEach(fieldId => {
-            const element = this.childView?.find(el => el.id === fieldId);
+            const element = this.childView()?.find(el => el.id === fieldId);
             if (element) {
                 element.isVisible = shouldShow;
             }

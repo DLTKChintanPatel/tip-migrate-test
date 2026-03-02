@@ -207,7 +207,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.requiredToolsGenericName = GRID_CONTAINERS_GENERIC_NAMES.OPERATION_REQUIRED_TOOLS_GENERIC_NAME;
         this.selectedRelationKey ={};
 
-        this.lang = this.angularDataService.returnLanguage();
+        this.lang();
 
         this.subscribeToEventQueueService(this.domain, 'OPERATION_RECORD_CHANGED', () => {
             self1.initializeVariables();

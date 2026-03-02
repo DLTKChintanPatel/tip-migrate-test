@@ -34,7 +34,6 @@ interface TipQaUiState {
     elementValue: any;
     readOnlyState: any;
     attachmentLen: any;
-    isRequired: any;
     isVisible: any;
     drawRedBorder: any;
     elementType: string;  // BUG FIX: Track elementType changes for OnPush change detection
@@ -82,7 +81,7 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
         readOnlyState: null,
         attachmentLen: null,
         elementType: null,  // BUG FIX: Track elementType changes
-        dropdownSelectionLength: 0  // BUG FIX: Track dropdown list length changes
+        dropdownSelectionLength: 0,  // BUG FIX: Track dropdown list length changes
         isRequired: null,  // BUG FIX: Track isRequired changes
         isVisible: null,
         drawRedBorder: null
@@ -231,7 +230,7 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
         return {
             elementValue: this.getElementCurrentValue(),
             readOnlyState: this.element?.isReadOnly,
-            attachmentLen: this.element?.attachmentBarComponent?.coreComponent?.attachments?.length,
+            attachmentLen: this.element?.attachmentBarComponent?.coreComponent()?.attachments?.length,
             isVisible: this.element?.isVisible,
             drawRedBorder: this.element?.drawRedBorder,
             elementType: this.element?.elementType,  // BUG FIX: Capture elementType for comparison

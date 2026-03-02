@@ -1431,8 +1431,8 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
 
             // Set custom record details from operation
             if (operationData.customRecordDetail) {
-                this.enableCustomDataCaptureOriginal = operationData.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
-                this.enableCustomDataCapture = operationData.customRecordDetail.enableCustomDataCapture === 'T' ? true : false;
+                this.enableCustomDataCaptureOriginal.set(operationData.customRecordDetail.enableCustomDataCapture === 'T' ? true : false);
+                this.enableCustomDataCapture.set(operationData.customRecordDetail.enableCustomDataCapture === 'T' ? true : false);
                 this.dateModified = operationData.customRecordDetail.dateModified;
                 this.whoModified = operationData.customRecordDetail.whoModified;
                 this.customRecordRev = operationData.customRecordDetail.revision;

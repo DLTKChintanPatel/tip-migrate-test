@@ -80,6 +80,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	continueWithoutSaving = signal<boolean>(false);
 	caLineItemOrig = signal<CaLineItem>({});
 	updateHeader = signal<boolean>(true);
+	hasUnsavedClosureAttachmentChanges = signal<boolean>(false);
 
 	elementComponentList = viewChildren(TipQaUiComponent);
 	adminUiDrawer = viewChild<TipAdminUiDrawerComponent>(TipAdminUiDrawerComponent);
@@ -844,7 +845,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
 	updateViews() {
 		// TODO: Fix hlog usage - $log.info('updateViews');
-		this.hasUnsavedClosureAttachmentChanges = false;
+		this.hasUnsavedClosureAttachmentChanges.set(false);
 		this.caLineItemOrig.set(jQuery.extend(true, {}, this.caLineItem()));
 
 		// Create new settings object for effectiveness attachments
@@ -947,7 +948,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	saveClosureAttachments(attachmentGrp) {
 		this.caLineItem.set({ ...this.caLineItem(), attachmentGrp: attachmentGrp, isAttachmentRevised: 'T' });
 		// Set flag to disable navigation buttons until save
-		this.hasUnsavedClosureAttachmentChanges = true;
+		this.hasUnsavedClosureAttachmentChanges.set(true);
 		this.dataModified();
 	}
 

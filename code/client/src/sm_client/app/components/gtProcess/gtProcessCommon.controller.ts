@@ -1263,12 +1263,12 @@ export class GtProcessCommonController extends BaseComponentController {
         // This avoids redundant server calls when navigating between GT screens or selecting asset types
         // userData.gtData.gtPwadmin is populated by app.component.ts when GT menu item is clicked or asset type is selected
         const cachedGtPwadmin = this.userData.gtData?.gtPwadmin;
-        const isSameAssetType = this.userData.gtData?.gtype === this.domain.gtData.gtype &&
-                                 this.userData.gtData?.stockRoom === this.domain.gtData.stockroom;
+        const isSameAssetType = this.userData.gtData?.gtype === this.domain.gtData().gtype &&
+                                 this.userData.gtData?.stockRoom === this.domain.gtData().stockroom;
 
         if (cachedGtPwadmin && isSameAssetType) {
             $log.info('updatePwAdminForGt: Using cached gtPwadmin from userData (skipping server call)');
-            this.domain.gtData.gtPwadmin = cachedGtPwadmin;
+            this.domain.gtData().gtPwadmin = cachedGtPwadmin;
             return Promise.resolve();
         }
 

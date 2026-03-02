@@ -897,9 +897,9 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             this.lookUpUIElementById().get("dateContainmentDue").isReadOnly = true;
 		}
 		// setTimeout(() => {
-		// 	$('#causeDescription').attr('contenteditable', !this.lookUpUIElementById["causeDescription"].isReadOnly);
-		// 	$('#correctiveActionDescription').attr('contenteditable', !this.lookUpUIElementById["correctiveActionDescription"].isReadOnly);
-		// 	$('#preventiveActionDescription').attr('contenteditable', !this.lookUpUIElementById["preventiveActionDescription"].isReadOnly);
+		// 	$('#causeDescription').attr('contenteditable', !this.lookUpUIElementById()["causeDescription"].isReadOnly);
+		// 	$('#correctiveActionDescription').attr('contenteditable', !this.lookUpUIElementById()["correctiveActionDescription"].isReadOnly);
+		// 	$('#preventiveActionDescription').attr('contenteditable', !this.lookUpUIElementById()["preventiveActionDescription"].isReadOnly);
 		// });
 	}
 
@@ -2469,10 +2469,10 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             attachGrpCause: attachmentGrp,
             isCauseAttachmentRevised: 'T'
         }));
-        let lineIndex = this.getCALineIndex(this.caData.calineCaCo, this.caLineItem.caLetter);
+        let lineIndex = this.getCALineIndex(this.caData().calineCaCo, this.caLineItem().caLetter);
         if (lineIndex >= 0) {
-            this.caData.calineCaCo[lineIndex].attachGrpCause = attachmentGrp;
-            this.caData.calineCaCo[lineIndex].isCauseAttachmentRevised = 'T';
+            this.caData().calineCaCo[lineIndex].attachGrpCause = attachmentGrp;
+            this.caData().calineCaCo[lineIndex].isCauseAttachmentRevised = 'T';
         }
         this.attachmentRevision++;
         this.causeAttachSettings = {
@@ -2492,10 +2492,10 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             isCaAttachmentRevised: 'T'
         }));
 
-        let lineIndex = this.getCALineIndex(this.caData.calineCaCo, this.caLineItem.caLetter);
+        let lineIndex = this.getCALineIndex(this.caData().calineCaCo, this.caLineItem().caLetter);
         if (lineIndex >= 0) {
-            this.caData.calineCaCo[lineIndex].attachGrpCa = attachmentGrp;
-            this.caData.calineCaCo[lineIndex].isCaAttachmentRevised = 'T';
+            this.caData().calineCaCo[lineIndex].attachGrpCa = attachmentGrp;
+            this.caData().calineCaCo[lineIndex].isCaAttachmentRevised = 'T';
         }
 
         this.attachmentRevision++;
@@ -2516,10 +2516,10 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             isPaAttachmentRevised: 'T'
         }));
 
-        let lineIndex = this.getCALineIndex(this.caData.calineCaCo, this.caLineItem.caLetter);
+        let lineIndex = this.getCALineIndex(this.caData().calineCaCo, this.caLineItem().caLetter);
         if (lineIndex >= 0) {
-            this.caData.calineCaCo[lineIndex].attachGrpPa = attachmentGrp;
-            this.caData.calineCaCo[lineIndex].isPaAttachmentRevised = 'T';
+            this.caData().calineCaCo[lineIndex].attachGrpPa = attachmentGrp;
+            this.caData().calineCaCo[lineIndex].isPaAttachmentRevised = 'T';
         }
         this.attachmentRevision++;
         this.preventiveActionAttachSettings = {
@@ -3058,11 +3058,11 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
     
 	updateAttachmentSettingsInViewArrays(): void {
 		this.attachmentRevision++;
-        this.causeAttachSettings = { ...this.causeAttachSettings, attachmentGrp: this.caLineItem.attachGrpCause, revision: this.attachmentRevision };
-        this.correctiveActionAttachSettings = { ...this.correctiveActionAttachSettings, attachmentGrp: this.caLineItem.attachGrpCa, revision: this.attachmentRevision };
-        this.preventiveActionAttachSettings = { ...this.preventiveActionAttachSettings, attachmentGrp: this.caLineItem.attachGrpPa, revision: this.attachmentRevision };
-		this.containmentAttachSettings = { ...this.containmentAttachSettings, attachmentGrp: this.caLineItem.containAttachmentGrp, revision: this.attachmentRevision };
-		let causeIndex = this.causeDescriptionView.findIndex(el => el.id === 'causeDescription');
+        this.causeAttachSettings = { ...this.causeAttachSettings, attachmentGrp: this.caLineItem().attachGrpCause, revision: this.attachmentRevision };
+        this.correctiveActionAttachSettings = { ...this.correctiveActionAttachSettings, attachmentGrp: this.caLineItem().attachGrpCa, revision: this.attachmentRevision };
+        this.preventiveActionAttachSettings = { ...this.preventiveActionAttachSettings, attachmentGrp: this.caLineItem().attachGrpPa, revision: this.attachmentRevision };
+		this.containmentAttachSettings = { ...this.containmentAttachSettings, attachmentGrp: this.caLineItem().containAttachmentGrp, revision: this.attachmentRevision };
+		let causeIndex = this.causeDescriptionView().findIndex(el => el.id === 'causeDescription');
 		if (causeIndex >= 0) {
 			this.causeDescriptionView[causeIndex] = {
 				...this.causeDescriptionView[causeIndex],
@@ -3070,7 +3070,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			};
 		}
 
-		let correctiveIndex = this.correctiveActionDescView.findIndex(el => el.id === 'correctiveActionDescription');
+		let correctiveIndex = this.correctiveActionDescView().findIndex(el => el.id === 'correctiveActionDescription');
 		if (correctiveIndex >= 0) {
 			this.correctiveActionDescView[correctiveIndex] = {
 				...this.correctiveActionDescView[correctiveIndex],
@@ -3078,7 +3078,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			};
 		}
 
-		let preventiveIndex = this.preventiveActionDescView.findIndex(el => el.id === 'preventiveActionDescription');
+		let preventiveIndex = this.preventiveActionDescView().findIndex(el => el.id === 'preventiveActionDescription');
 		if (preventiveIndex >= 0) {
 			this.preventiveActionDescView[preventiveIndex] = {
 				...this.preventiveActionDescView[preventiveIndex],
@@ -3086,7 +3086,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			};
 		}
 
-		let containmentIndex = this.containmentActionView.findIndex(el => el.id === 'containmentText');
+		let containmentIndex = this.containmentActionView().findIndex(el => el.id === 'containmentText');
 		if (containmentIndex >= 0) {
 			this.containmentActionView[containmentIndex] = {
 				...this.containmentActionView[containmentIndex],
@@ -3105,19 +3105,19 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	}
 
 	updateAttachmentSettingsInUIElements(): void {
-		let causeElement = this.lookUpUIElementById.get('causeDescription');
+		let causeElement = this.lookUpUIElementById().get('causeDescription');
 		if (causeElement) {
 			causeElement.attachmentSettings = this.causeAttachSettings;
 		}
-		let correctiveElement = this.lookUpUIElementById.get('correctiveActionDescription');
+		let correctiveElement = this.lookUpUIElementById().get('correctiveActionDescription');
 		if (correctiveElement) {
 			correctiveElement.attachmentSettings = this.correctiveActionAttachSettings;
 		}
-		let preventiveElement = this.lookUpUIElementById.get('preventiveActionDescription');
+		let preventiveElement = this.lookUpUIElementById().get('preventiveActionDescription');
 		if (preventiveElement) {
 			preventiveElement.attachmentSettings = this.preventiveActionAttachSettings;
 		}
-		let containmentElement = this.lookUpUIElementById.get('containmentText');
+		let containmentElement = this.lookUpUIElementById().get('containmentText');
 		if (containmentElement) {
 			containmentElement.attachmentSettings = this.containmentAttachSettings;
 		}
@@ -3128,7 +3128,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 			if (this.domain.allAttachmentBarComponents && this.domain.allAttachmentBarComponents.length > 0) {
 				this.domain.allAttachmentBarComponents.forEach(attachmentBar => {
 					if (attachmentBar) {
-						attachmentBar.refreshCount++;
+						attachmentBar.refreshCount.update(count => count + 1);
 					}
 				});
 			}

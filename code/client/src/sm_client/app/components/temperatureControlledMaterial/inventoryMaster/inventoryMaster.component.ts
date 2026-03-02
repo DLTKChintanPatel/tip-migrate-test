@@ -548,7 +548,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     }
 
     allowRequalification() {
-        return !this.isMultipleRowsSelected() && this.domain.pwAdmin.allowInventoryRequalification === 'T' && this.domain.currentSelectedIM.requalificationLimit > 0 && this.domain.currentSelectedIM.requalificationPerformed < this.domain.currentSelectedIM.requalificationLimit;
+        return !this.isMultipleRowsSelected() && this.domain.pwAdmin().allowInventoryRequalification === 'T' && this.domain.currentSelectedIM().requalificationLimit > 0 && this.domain.currentSelectedIM().requalificationPerformed < this.domain.currentSelectedIM().requalificationLimit;
     }
     canSave() {
         return !this.domain.isScreenReadOnly() && this.domain.recordEdited;

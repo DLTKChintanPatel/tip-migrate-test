@@ -206,7 +206,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
         this.ensureDomainNcDataLoaded().then(() => {
             this.loadData();
 		if (isObjectNullOrEmpty(this.lang())) {
-                this.ncApprovalsGridConfig = this.getApprovalsGridConfig();
+                this.ncApprovalsGridConfig.set(this.getApprovalsGridConfig());
             } else {
                 this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
                     this.lang.set(this.tipSharedService.angularDataService.returnLanguage());

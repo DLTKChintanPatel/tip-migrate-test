@@ -656,7 +656,7 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
                     showModal('#generalWorkSpecInstructionWarningModal');
                 } else {
                     //After deleting wo specific instruction, non wo specific instructions should be fetched.
-                    const specInstSn = this.domain.workInstructions.specificInstructions?.specInstSn;
+                    const specInstSn = this.domain.workInstructions().specificInstructions?.specInstSn;
                     this.sendNotificationWithValue(specInstSn, null, this.domain.wiSpecInstLockModuleCode);
                     this.getSpecificInstructionList(this.domain.workInstructions().selectedOperationStep);
                 }

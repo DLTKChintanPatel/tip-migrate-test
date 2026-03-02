@@ -503,13 +503,13 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
                         // Re-apply after custom data is loaded to reflect fetched attachment group values
                         this.updateViews();
                         this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-                        this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+                        this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
                         // Manually trigger attachment bar refresh after data is loaded
                         // Use setTimeout(0) to defer to next tick, allowing Angular to complete current cycle
                         setTimeout(() => {
                             this.refreshAllAttachmentBars();
                             // Manually trigger change detection on tip-qa-ui components
-                            this.elementComponentList.forEach(component => {
+                            this.elementComponentList().forEach(component => {
                                 if (component.getElement().elementType.startsWith("attachmentbar")) {
                                     component['cdr'].markForCheck();
                                 }
@@ -521,7 +521,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
                     // updateViews() already called above; refresh attachment bars to ensure OnPush CD fires
                     setTimeout(() => {
                         this.refreshAllAttachmentBars();
-                        this.elementComponentList.forEach(component => {
+                        this.elementComponentList().forEach(component => {
                             if (component.getElement().elementType.startsWith("attachmentbar")) {
                                 component['cdr'].markForCheck();
                             }
@@ -548,7 +548,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
      */
     refreshAllAttachmentBars() {
         // Update attachmentSettings in criticalView elements (visible to users on Calibration tab)
-        this.criticalView.forEach(element => {
+        this.criticalView().forEach(element => {
             if (element.elementType && element.elementType.startsWith("attachmentbar") && element.attachmentSettings) {
                 element.attachmentSettings = { ...element.attachmentSettings };
                 // Sync lookUpUIElementById to the new object reference so saveCustomElementsData()

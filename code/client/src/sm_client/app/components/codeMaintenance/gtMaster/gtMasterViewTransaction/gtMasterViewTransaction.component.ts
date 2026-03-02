@@ -78,21 +78,21 @@ export class GtMasterViewTransactionComponent extends GtMasterCommonController i
     updateViewTransaction () {
         if (this.domain.currentSelectedRecord()) {
             // Load asset transactions for the selected tool number on-demand
-            const toolNum = this.domain.currentSelectedRecord.toolNum;
+            const toolNum = this.domain.currentSelectedRecord().toolNum;
 
             const params: any = {
                 businessUnit: this.userData.businessUnit,
                 queryType: 'GT_ASSET_TRANS',
                 conditions: '{}',  // Empty conditions - filtering done via loadOptions
-                type: this.domain.currentSelectedRecord.gtype,
-                skippable: this.domain.currentSelectedRecord.stockRoom,
+                type: this.domain.currentSelectedRecord().gtype,
+                skippable: this.domain.currentSelectedRecord().stockRoom,
                 // Pass toolNum in loadOptions - backend will add WHERE clause for GT_MASTER.TOOL_NUM
                 loadOptions: { toolNum: toolNum }
             };
 
             this.gtMasterGridViewService.queryGtAssetTrans(params).subscribe(data => {
                 // RACE CONDITION FIX: Check if response is still for the currently selected tool
-                const currentToolNum = this.domain.currentSelectedRecord?.toolNum;
+                const currentToolNum = this.domain.currentSelectedRecord()?.toolNum;
                 if (toolNum !== currentToolNum) {
                     return; // Discard stale response
                 }
@@ -109,23 +109,23 @@ export class GtMasterViewTransactionComponent extends GtMasterCommonController i
                 }, 0);
             }, error => {
                 // RACE CONDITION FIX: Check if error is still for the currently selected tool
-                const currentToolNum = this.domain.currentSelectedRecord?.toolNum;
+                const currentToolNum = this.domain.currentSelectedRecord()?.toolNum;
                 if (toolNum !== currentToolNum) {
                     return; // Discard stale error
                 }
 
                 this.viewTransactionListGridData = [];
                 setTimeout(() => {
-                    if (this.gtMasterViewTransactionGridComponent) {
-                        this.gtMasterViewTransactionGridComponent.getGridInstance().refresh();
+                    if (this.gtMasterViewTransactionGridComponent()) {
+                        this.gtMasterViewTransactionGridComponent().getGridInstance().refresh();
                     }
                 }, 0);
             });
         } else {
             this.viewTransactionListGridData = [];
             setTimeout(() => {
-                if (this.gtMasterViewTransactionGridComponent) {
-                    this.gtMasterViewTransactionGridComponent.getGridInstance().refresh();
+                if (this.gtMasterViewTransactionGridComponent()) {
+                    this.gtMasterViewTransactionGridComponent().getGridInstance().refresh();
                 }
             }, 0);
         }
