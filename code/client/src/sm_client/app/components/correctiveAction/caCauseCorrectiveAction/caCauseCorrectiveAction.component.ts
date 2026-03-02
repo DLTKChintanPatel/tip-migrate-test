@@ -2126,7 +2126,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
             "loginId":      this.userData.loginId,
             "escNotifyWfl": this.caData.caTypes.escNotifyWfl,
             "caTaskPlans":  [],
-            "letters":      this.caData.caTypes.consolidateTaskPlan === 'T' ? null : ( this.caLineItem.caLetter ? [ this.caLineItem.caLetter ] : null )
+            "letters":      ( this.caLineItem.caLetter ? [ this.caLineItem.caLetter ] : null )
         };
 
         return this.caCauseCorrectiveActionService.saveTaskPlans(request)
