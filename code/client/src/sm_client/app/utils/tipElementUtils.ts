@@ -32,11 +32,11 @@ export function trackFocus(barCodeId: string): () => void {
                 if (!isInteractive) {
                     const modalBarcodeEl = openModal.querySelector('input[id^="barCodeInput"]') as HTMLElement | null;
                     if (modalBarcodeEl) {
-                        focusElementById(modalBarcodeEl.id);
+                        focusElementById(modalBarcodeEl.id, 0);
                     }
                 }
             } else if (isElementInViewport(barCodeId)) {
-                focusElementById(barCodeId);
+                focusElementById(barCodeId, 0);
             }
         }
     }, 3000);
