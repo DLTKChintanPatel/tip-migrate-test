@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<Configuration status="ALL" name="TipQA" packages="" monitorInterval="120">
+<!-- Disable Log4j2 shutdown hook to prevent ThreadLocal memory leaks. Let container manage lifecycle. -->
+<Configuration status="ALL" name="TipQA" packages="" monitorInterval="120" shutdownHook="disable">
     <Appenders>
         <Console name="Console" direct="true" target="SYSTEM_OUT">
             <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss} %-5p %c{1}:%L - %m%n" />
@@ -377,7 +378,12 @@
             <AppenderRef ref="Console" />
             <AppenderRef ref="EmailSendingRollingFile" />
         </Logger>
-        
+
+        <Logger name="com.tiptech.tipqaservices.service.RecordLockingService" level="WARN" additivity="false">
+            <AppenderRef ref="Console" />
+            <AppenderRef ref="RollingFile" />
+        </Logger>
+
         <Logger name="com.tiptech.tipqadatamodel.util.TIPTransactionManager" level="ERROR" additivity="false">
             <AppenderRef ref="TransactionManagerFile" />
         </Logger>

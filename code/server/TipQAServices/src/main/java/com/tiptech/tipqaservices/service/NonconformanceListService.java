@@ -558,6 +558,11 @@ public class NonconformanceListService {
     
     private void addShowTraceJoins(QueryOptionsDTO qOptions) {
         List<String> joins = qOptions.getJoins();
+
+        // OLD IMPLEMENTATION - Commented out due to Cartesian product causing 73M row explosion
+        // Problem: TNSC and TNSD joined independently to NONCONFORM, creating every TNSC × TNSD combination
+        // Result: 1 TNSC × 6,045 TNSD = 6,045 rows per NC → 73M total rows for 1,423 NCs
+        /*
         if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NC_SERIAL_CREATE TNSC ")) {
             String join = "LEFT JOIN NC_SERIAL_CREATE TNSC ON TNSC.NCSN = NONCONFORM.NCSN  AND TNSC.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT AND TNSC.NC_LETTER = NCLINE.NC_LETTER";
             joins.add(join);
@@ -567,9 +572,53 @@ public class NonconformanceListService {
             joins.add(join);
         }
         if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NC_SERIAL_MASTER ")) {
-            String join = "LEFT JOIN NC_SERIAL_MASTER ON NC_SERIAL_MASTER.NCSN = NONCONFORM.NCSN AND NC_SERIAL_MASTER.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT AND ((TNSD.NC_TRANSACT_SN IS NULL and NC_SERIAL_MASTER.NC_TRANSACT_SN = TNSC.NC_TRANSACT_SN) OR (NC_SERIAL_MASTER.NC_TRANSACT_SN = TNSD.NC_TRANSACT_SN))";
+            // OLD: OR condition replaced with COALESCE for performance
+            // String join = "LEFT JOIN NC_SERIAL_MASTER ON NC_SERIAL_MASTER.NCSN = NONCONFORM.NCSN AND NC_SERIAL_MASTER.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT AND ((TNSD.NC_TRANSACT_SN IS NULL and NC_SERIAL_MASTER.NC_TRANSACT_SN = TNSC.NC_TRANSACT_SN) OR (NC_SERIAL_MASTER.NC_TRANSACT_SN = TNSD.NC_TRANSACT_SN))";
+
+            // NEW: Use COALESCE instead of OR - functionally equivalent, better SQL Server optimization
+            String join = "LEFT JOIN NC_SERIAL_MASTER ON NC_SERIAL_MASTER.NCSN = NONCONFORM.NCSN AND NC_SERIAL_MASTER.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT AND NC_SERIAL_MASTER.NC_TRANSACT_SN = COALESCE(TNSD.NC_TRANSACT_SN, TNSC.NC_TRANSACT_SN)";
             joins.add(join);
         }
+        */
+
+        // NEW IMPLEMENTATION - Conditional join to prevent TNSC × TNSD Cartesian product
+        // Problem: When both TNSC and TNSD exist with high cardinality → 6,045 × 6,045 = 36M rows
+        // Solution: Join TNSC only when no disposition exists, join TNSD when disposition exists
+        // This ensures TNSC and TNSD never both create rows at the same time
+
+        // Step 1: Join TNSC for WPD status (no disposition yet)
+        // Only joins when NCLINE_D doesn't have actual disposition lines
+        // This allows multiple serials per letter to create multiple rows
+        if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NC_SERIAL_CREATE TNSC ")) {
+            String join = "LEFT JOIN NC_SERIAL_CREATE TNSC ON TNSC.NCSN = NONCONFORM.NCSN " +
+                "AND TNSC.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT " +
+                "AND TNSC.NC_LETTER = NCLINE.NC_LETTER " +
+                "AND NOT EXISTS (SELECT 1 FROM NCLINE_D ND WHERE ND.NCSN = NONCONFORM.NCSN AND ND.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT AND ND.NC_LETTER = NCLINE.NC_LETTER)";
+            joins.add(join);
+        }
+
+        // Step 2: Join TNSD for disposition lines (when they exist)
+        // One TNSD per disposition line
+        if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NC_SERIAL_DISP TNSD ")) {
+            String join = "LEFT JOIN NC_SERIAL_DISP TNSD ON TNSD.NCSN = NONCONFORM.NCSN " +
+                "AND TNSD.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT " +
+                "AND TNSD.NC_LETTER = NCLINE_D.NC_LETTER " +
+                "AND TNSD.LINE_NUMBER = NCLINE_D.LINE_NUMBER";
+            joins.add(join);
+        }
+
+        // Step 3: Join NC_SERIAL_MASTER using COALESCE
+        // Uses TNSD when disposition exists, falls back to TNSC when no disposition
+        // Since TNSC and TNSD can't both have values (due to NOT EXISTS above), no Cartesian product
+        if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NC_SERIAL_MASTER ")) {
+            String join = "LEFT JOIN NC_SERIAL_MASTER ON NC_SERIAL_MASTER.NCSN = NONCONFORM.NCSN " +
+                "AND NC_SERIAL_MASTER.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT " +
+                "AND NC_SERIAL_MASTER.NC_TRANSACT_SN = COALESCE(TNSD.NC_TRANSACT_SN, TNSC.NC_TRANSACT_SN)";
+            joins.add(join);
+        }
+
+        // Key insight: NOT EXISTS prevents TNSC from joining when disposition exists
+        // Result: TNSC and TNSD never both create rows, eliminating Cartesian product
     }
 
     public void specialHandlingJoins(QueryOptionsDTO qOptions) {

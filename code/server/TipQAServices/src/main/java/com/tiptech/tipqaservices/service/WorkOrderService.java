@@ -1638,6 +1638,7 @@ public class WorkOrderService {
         return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
     }
 
+    @Transactional
     public ReportResponseDTO fillWorkOrderTravelerReportMultiple(WorkOrderQueryRequestDTO request, String compiledReportFilePath) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
 
@@ -1700,6 +1701,7 @@ public class WorkOrderService {
         return response;
     }
 
+    @Transactional
     public ReportResponseDTO fillWorkOrderTravelerReport(String compiledReportFilePath, WorkOrderQueryRequestDTO request) throws Exception {
 
         ReportResponseDTO response = new ReportResponseDTO();
@@ -3844,6 +3846,7 @@ public class WorkOrderService {
         }
     }
 
+    @Transactional
     public Map<Long, List<Pair<Long, AttachmentResponseDTO>>> getStepToAttachmentsMap(WorkOrderQueryRequestDTO request) throws SQLException {
         Map<Long, List<Pair<Long, AttachmentResponseDTO>>> stepToAttachmentsMap = new HashMap<>();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -3909,12 +3912,23 @@ public class WorkOrderService {
                 AttachmentResponseDTO item = subStepOrderAndAttachmentPair.getRight();
                 if (item != null && item.getDmsn() != null && item.getDmsn() > 0) {
                     if (request.isPrintRelatedAttachmentsAndLinkedDm()) {
-                        DmDocument doc = dmDocumentDAO.getDmDocument(item.getDmsnBusinessUnit(), item.getDmsn());
-                        if (doc.getDmrsn() > 0) {
-                            DmRepository rep = dmDocumentDAO.getDmRepository(doc.getBusinessUnit(), doc.getDmrsn());
-                            if (rep != null && rep.getDocument() != null) {
-                                item.setAttachment(rep.getDocument());
+                        // Bug 2478765: Use native SQL to eager-load Blob data and prevent corruption
+                        try {
+                            AttachmentResponseDTO dmAttachment = attachmentsDAO.getDMDocumentFileByRev(
+                                item.getDmsn(),
+                                item.getDocRev(),
+                                item.getDmsnBusinessUnit(),
+                                false,
+                                null
+                            );
+                            if (dmAttachment != null && dmAttachment.getAttachment() != null) {
+                                item.setAttachment(dmAttachment.getAttachment());
+                                item.setFilename(dmAttachment.getFilename());
                             }
+                        } catch (SQLException e) {
+                            logger.error("Error retrieving linked DM document for DMSN: " + item.getDmsn() + ", DocRev: " + item.getDocRev(), e);
+                        } catch (Exception e) {
+                            logger.error("Unexpected error retrieving linked DM document for DMSN: " + item.getDmsn(), e);
                         }
                     } else {
                         listIterator.remove();

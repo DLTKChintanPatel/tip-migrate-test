@@ -1,4 +1,3 @@
-// LINT_TAG 6CB3E46F828CC48A579C75CA0971C7C80F19BF1E23A7998A91ED468D5F28DE76
 package com.tiptech.tipqadatamodel.util;
 
 import com.fasterxml.jackson.core.JsonGenerator;
@@ -13,6 +12,7 @@ import org.springframework.stereotype.Component;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.TimeZone;
 
 @Component(value = "UTCDateSerializer")
 public class UTCDateSerializer extends JsonSerializer<Date>{
@@ -28,10 +28,24 @@ public class UTCDateSerializer extends JsonSerializer<Date>{
     @Override
     public void serialize(Date date, JsonGenerator gen, SerializerProvider provider)
             throws IOException {
-        if(timeZoneInfo != null && timeZoneInfo.getTimeZone() != null) {
-            date = dateUtils.convertTimeZone(date, "UTC", timeZoneInfo.getTimeZone());
+        // Get the field name to determine if it's date-only or datetime
+        String fieldName = gen.getOutputContext().getCurrentName();
+        boolean isDateOnlyField = FieldTypeRegistry.isDateOnlyField(fieldName);
+
+        String formattedDate;
+        if (isDateOnlyField) {
+            // For date-only fields: Display as date without timezone conversion
+            SimpleDateFormat sdf = new SimpleDateFormat("MM/dd/yyyy");
+            sdf.setTimeZone(TimeZone.getTimeZone("UTC"));
+            formattedDate = sdf.format(date);
+        } else {
+            // For datetime fields: Convert to user's timezone
+            if(timeZoneInfo != null && timeZoneInfo.getTimeZone() != null) {
+                date = dateUtils.convertTimeZone(date, "UTC", timeZoneInfo.getTimeZone());
+            }
+            formattedDate = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(date);
         }
-        String formattedDate = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss").format(date);
+
         gen.writeString(formattedDate);
     }
 }
