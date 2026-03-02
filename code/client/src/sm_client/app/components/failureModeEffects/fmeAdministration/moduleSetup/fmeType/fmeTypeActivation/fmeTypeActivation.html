@@ -11,15 +11,6 @@
                     <div class="col-sm-2">
                         <input id='fmeTypeActivation1' type="text" maxlength="2" class="form-control" (ngModelChange)="dataModified()" [disabled]="!domain.newRecord" [(ngModel)]="domain.currentSelectedRecord.type" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].FME_TYPE, 'FME_Type')" />
                     </div>
-                </div>
-                <div class="row equal-margin">
-                    <div class="col-sm-2 text-right">
-                        <label [attr.title]="vari[0].DESCRIPTION">{{vari[0].DESCRIPTION}}</label>
-                    </div>
-                    <div class="col-sm-2">
-                        <input id='fmeTypeActivation2' type="text" maxlength="30" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.typeDesc" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description')" />
-                    </div>
                     <div class="col-sm-2 text-right">
                         <label [attr.title]="vari[0].FME_STYLE">{{vari[0].FME_STYLE}}</label>
                     </div>
@@ -33,6 +24,15 @@
                             <option value="FFMEA">{{vari[0].FME_FFMEA}}</option>
                             <option value="LFMEA">{{vari[0].FME_LFMEA}}</option>
                         </select>
+                    </div>
+                </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-2 text-right">
+                        <label [attr.title]="vari[0].DESCRIPTION">{{vari[0].DESCRIPTION}}</label>
+                    </div>
+                    <div class="col-sm-5">
+                        <input id='fmeTypeActivation2' type="text" maxlength="30" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.typeDesc" name="none" autocomplete="off"
+                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
