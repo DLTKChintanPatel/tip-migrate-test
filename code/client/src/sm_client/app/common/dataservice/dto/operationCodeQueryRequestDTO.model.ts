@@ -31,6 +31,7 @@ export interface OperationCodeQueryRequestDTO extends BaseRequestDTO{
       customDataCaptureEnabled?: string;
       segmentType?: string;
       segmentName?: string;
+      defaultSegmentLabel?: string;
       planNumber?: number;
       planRevision?: number;
       commonOperation?: string;
