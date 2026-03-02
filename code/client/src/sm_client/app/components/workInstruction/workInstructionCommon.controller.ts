@@ -432,13 +432,9 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     }
 
     isChangeCommentsDisabled(): boolean {
-
-        let isDisabled: boolean = this.domain.screenIsViewOnly() ||                                                                                                             
-                                    this.domain.workInstructions().selectedWo.planApprovalStatus !== "NEW" ||                                                                                                           this.domain.wiLockState.lockedByOther === true;                                                                                                 
-          if(this.domain.changeCommentsAttachSettings()) {
-              this.domain.changeCommentsAttachSettings().isViewOnly = isDisabled;
-          }
-          return isDisabled;
+        return this.domain.screenIsViewOnly() ||
+               this.domain.workInstructions().selectedWo.planApprovalStatus !== "NEW" ||
+               this.domain.wiLockState.lockedByOther === true;
     }
 
     prevRecord() {
@@ -625,7 +621,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
     const disabled = typeof isDisabled === 'function' ? isDisabled() : isDisabled;
 
       if (dirtyFlagGetter() === true ||
-      this.domain.screenIsViewOnly ||
+      this.domain.screenIsViewOnly() ||
       !workOrder ||
       disabled ||
       (this.domain.wiLockState.pendingSaveCount === 0 && this.hasWorkOrderLock())) {return;}

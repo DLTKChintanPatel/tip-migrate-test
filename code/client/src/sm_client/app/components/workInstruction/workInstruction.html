@@ -91,9 +91,11 @@
                         <div class="row" style="margin-top: 5px;">
                             <div class="col-sm-12">
                                 <div class="pull-right">
-                                    <button id='lockRecordBtn' class="btn btn-primary" *ngIf="domain.wiLockState.lockedByOther || hasWorkOrderLock()" [attr.title]="domain.wiLockState.recordLockStatusMessage">
+                                    @if (domain.wiLockState.lockedByOther || hasWorkOrderLock()) {
+                                    <button id='lockRecordBtn' class="btn btn-primary" [attr.title]="domain.wiLockState.recordLockStatusMessage">
                                         <i class="fa fa-lock fa-lg"></i>
                                     </button>
+                                    }
                                     <button id='unlockRecordBtn' class="btn" [hidden]="domain.wiLockState.lockedByOther || hasWorkOrderLock()" title="{{lang().RECORD_IS_NOT_LOCKED || 'Record is not Locked'}}">
                                         <i class="fa fa-unlock fa-lg"></i>
                                     </button>
@@ -204,10 +206,14 @@
                         [style.opacity]="domain.wiLockState.lockedByOther ? '0.5' : '1'"
                     ></label>
                     <dx-html-editor id='woChangeCommentsContainerId' #changeCommentsContainer
-                        [ngStyle]="{'resize': isChangeCommentsDisabled() ? '' : 'vertical'}"
+                        [style.resize]="isChangeCommentsDisabled() ? '' : 'vertical'"
+                        [height]="70"
+                        [toolbar]="null"
                         [value]="domain.workInstructions().header.changeCommentsText"
                         (valueChange)="updateWorkInstructionsHeader('changeCommentsText', $event)"
-                        [readOnly]="isChangeCommentsDisabled() || domain.wiLockState.lockedByOther">
+                        [readOnly]="isChangeCommentsDisabled() || domain.wiLockState.lockedByOther"
+                        (onContentReady)="onChangeCommentsContentReady($event)"
+                        (onFocusIn)="onChangeCommentsFocusIn($event)">
                     </dx-html-editor>
                     <tip-attachment-bar #changeCommentsAttachment
                         [lang]="lang()"
@@ -224,12 +230,14 @@
         <div class="col-sm-12">
             <ul class="nav nav-tabs" role="tablist">
                 <li id="workInstructionQuery" role="presentation" routerLinkActive="active" style="max-width:18em">
+                    <span [routerLink]="['/app/workinstruction/workinstructionquery']" style="display: none"></span>
                     <a id="sfe_workinstruction_query" attr.title="{{lang().QUERY}}" class="inner_tab wrap-lablel" (click)="handleTabNavigation($event, '/app/workinstruction/workinstructionquery')"
                         aria-controls="tab_disposition" role="tab">
                         {{lang().QUERY}}
                     </a>
                 </li>
                 <li id="workInstructionList" role="presentation" routerLinkActive="active" style="max-width:18em">
+                    <span [routerLink]="['/app/workinstruction/workinstructionlist']" style="display: none"></span>
                     <a id="sfe_workinstruction_list" attr.title="{{lang().LIST}}" class="inner_tab wrap-lablel" (click)="handleTabNavigation($event, '/app/workinstruction/workinstructionlist')"
                         aria-controls="tab_disposition" role="tab">
                         {{lang().LIST}}

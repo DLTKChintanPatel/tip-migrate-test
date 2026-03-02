@@ -1,6 +1,6 @@
 'use strict';
-import { Component, EventEmitter, Input, OnInit, Output, AfterViewInit, input, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { AfterViewInit, ChangeDetectionStrategy, Component, computed, input, signal, viewChild } from '@angular/core';
+import { removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
@@ -14,10 +14,8 @@ import { Enums } from 'src/sm_client/app/components/common/enums-angular';
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { SFEInstructionDataRequestDTO } from 'src/sm_client/app/common/dataservice/dto/sFEInstructionDataRequestDTO.model';
 
-import { CommonModule } from '@angular/common';
 import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 import { DxHtmlEditorModule } from 'devextreme-angular';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @Component({
     selector: 'mass-update-route',
@@ -25,11 +23,9 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
-        CommonModule,
         GridComponent,
         TipAttachmentBarModule,
-        DxHtmlEditorModule,
-        GridModule
+        DxHtmlEditorModule
     ]
   })
 export class MassUpdateRouteController implements AfterViewInit {
@@ -523,32 +519,19 @@ export class MassUpdateRouteController implements AfterViewInit {
             });
     }
 
-    allowSelect() {
+    allowSelect = computed(() => {
         const gridData = this.upperGridData();
         return gridData && gridData.length;
-    }
+    });
 
-    allowUpdate() {
+    allowUpdate = computed(() => {
         const gridData = this.upperGridData();
         return gridData && gridData.filter(row => row.selected == true).length;
-    }
+    });
 
-    getEditorConfig() {
-        let self = this;
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.readOnly = true;
-        editorConfig.bindingOptions = {
-            "value":    'specificInstructionText',
-            "readOnly": true,
-            "disabled": 'false'
-        };
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        return editorConfig;
+    onEditorContentReady(e: any) {
+        const quillInstance = e.component.getQuillInstance();
+        removeFontOnPasteFromHtml(quillInstance);
     }
 
     showFindForm(specificInstruction: any, routeCodeList: any) {
