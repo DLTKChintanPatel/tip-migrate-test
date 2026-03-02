@@ -316,7 +316,7 @@ export class NonconformanceCommonController extends BaseComponentController {
             return;
         }
 
-        if (this.objectIsEmpty(this.domain.caPwAdmin)) {
+        if (this.objectIsEmpty(this.domain.caPwAdmin())) {
             let params: pwAdminRequestDTO = {
                 "loginId":      this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
@@ -328,7 +328,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.domain.caPwAdmin = data.caPwadmin;
+                        this.domain.caPwAdmin.set(data.caPwadmin);
                     }
                 });
         }
@@ -383,7 +383,7 @@ export class NonconformanceCommonController extends BaseComponentController {
 
         // Initialize CA PwAdmin promise IN PARALLEL (not waiting for NC PwAdmin)
         if (!this.caPwAdminLoadPromise) {
-            if (!this.objectIsEmpty(this.domain.caPwAdmin)) {
+            if (!this.objectIsEmpty(this.domain.caPwAdmin())) {
                 this.caPwAdminLoadPromise = Promise.resolve();
             } else {
                 let params: pwAdminRequestDTO = {
@@ -396,7 +396,7 @@ export class NonconformanceCommonController extends BaseComponentController {
                         if (data.message) {
                             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            this.domain.caPwAdmin = data.caPwadmin;
+                            this.domain.caPwAdmin.set(data.caPwadmin);
                         }
                     });
             }

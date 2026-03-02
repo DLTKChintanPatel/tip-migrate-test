@@ -123,11 +123,11 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
     }
 
     ngAfterViewInit(): void {
-        if (isObjectNullOrEmpty(this.lang())) {
+        if (!isObjectNullOrEmpty(this.lang())) {
             this.ncActionHistoryGridConfig.set(this.getActionHistoryGridConfig());
         } else {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.ncActionHistoryGridConfig.set(this.getActionHistoryGridConfig());  // ✨ Signal setter
+                this.ncActionHistoryGridConfig.set(this.getActionHistoryGridConfig());
             });
         }
     }

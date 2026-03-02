@@ -34,7 +34,7 @@
             <div class="row">
                 <div class="col-sm-12" id="approvalsContainer">
                     <dx-html-editor id='ncApprovalsHTMLEditor1' #approvalComments
-                        [(value)]="previousComments"
+                        [value]="previousComments()"
                         [readOnly]="true"
                         [height]="350"
                     ></dx-html-editor>

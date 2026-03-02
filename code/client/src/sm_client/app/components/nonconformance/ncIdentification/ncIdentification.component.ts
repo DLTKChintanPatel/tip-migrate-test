@@ -5532,7 +5532,10 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         gridConfig.onContentReady = (e) => {
             if(this.traceBySerialGridData() && this.traceBySerialGridData().length > 0) {
                 e.component.selectRowsByIndexes([0]);
-                this.traceBySerialGridSelectedData = e.component.getSelectedRowsData()[0].serialNumber;
+                const firstSelected = e.component.getSelectedRowsData()[0];
+                if (firstSelected) {
+                    this.traceBySerialGridSelectedData = firstSelected.serialNumber;
+                }
             }
         };
 
