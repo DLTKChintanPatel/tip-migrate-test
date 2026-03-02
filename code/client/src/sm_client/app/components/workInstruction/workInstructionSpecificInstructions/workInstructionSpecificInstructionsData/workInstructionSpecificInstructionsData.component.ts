@@ -112,6 +112,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     tinymceFirstLoad: boolean;
     isAuditTrailGridContentReady: boolean;
     isAuditTrailScreen: boolean;
+    segmentLabelEditValue: string;
+    private _segmentLabelEditElementId: number;
 
     @ViewChild('specificInstructionAuditListComponent') specificInstructionAuditListComponent: GridComponent;
     @ViewChild('customDataCalcGridComponent') customDataCalcGridComponent: GridComponent;
@@ -2182,6 +2184,46 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     closeAuditModal (): void {
         this.isAuditTrailScreen = false;
         hideModal("#specificInstructionAuditTrailWarningModal");
+    }
+
+    updateSegmentLabel(elementId: number, segmentLabel: string): void {
+        const element = (this.customDataCaptureView as any[]).find((x: any) => x.elementId == elementId);
+        if (element) {
+            element.segmentLabel = segmentLabel;
+            this.domain.workInstructions.recordEdited = true;
+        }
+    }
+
+    showSegmentLabelEditModal(elementId: number, currentLabel: string): void {
+        if (!this.canEditOrDeleteSpecificInstruction()) return;
+        this._segmentLabelEditElementId = elementId;
+        this.segmentLabelEditValue = currentLabel || '';
+        showModal('#segmentLabelEditModal');
+    }
+
+    confirmSegmentLabelEdit(): void {
+        hideModal('#segmentLabelEditModal');
+        this.updateSegmentLabel(this._segmentLabelEditElementId, this.segmentLabelEditValue);
+        this.refreshSegmentLabelInEditor(this._segmentLabelEditElementId, this.segmentLabelEditValue);
+        this.updateSpecificInstructionText();
+    }
+
+    private refreshSegmentLabelInEditor(elementId: number, newLabel: string): void {
+        const editorBody = this.tinyMceEditor?.editor?.getBody();
+        if (!editorBody) return;
+        const specInstElements = editorBody.querySelectorAll('spec-inst-with-ds-element');
+        Array.from(specInstElements).forEach((el: Element) => {
+            const listJson = el.getAttribute('custom-element-list');
+            if (!listJson) return;
+            try {
+                const list = JSON.parse(listJson);
+                const item = list.find((i: any) => i.elementId == elementId);
+                if (item) {
+                    item.segmentLabel = newLabel;
+                    el.setAttribute('custom-element-list', JSON.stringify(list));
+                }
+            } catch (e) {}
+        });
     }
 
 }

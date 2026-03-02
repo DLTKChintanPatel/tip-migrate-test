@@ -106,6 +106,12 @@ public class CustomElementDTO extends BaseDTO{
         this.segmentLabel = segmentLabel;
     }
 
+    public String getEffectiveSegmentLabel() {
+        if (segmentLabel != null && !segmentLabel.trim().isEmpty()) return segmentLabel;
+        if (defaultSegmentLabel != null && !defaultSegmentLabel.trim().isEmpty()) return defaultSegmentLabel;
+        return label;
+    }
+
     public String getElementType() {
         return elementType;
     }
