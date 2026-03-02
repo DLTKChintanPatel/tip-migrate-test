@@ -99,7 +99,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
             this.getRiPwadmin();
         }
         this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", (event) => {
-            this.vari = this.angularDataService.returnLanguage();
+            // Language update handled via lang() linkedSignal in base class
         });
 
         // Performance optimization: Only clear riSetup when FIRST entering RI from outside, not on tab changes

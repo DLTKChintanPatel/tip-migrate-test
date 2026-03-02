@@ -739,8 +739,8 @@ export class RiSpecificCriteria extends RiSpecificCriteriaCommonController imple
     }
 
     getPartRevisionOnExit(critRecord: RiCriteria | RiSpecificCriteriaCopyWizardData): void {
-        if (critRecord.partNumber && !critRecord.partRevision  && this.domain.riSetup.substPartRev) {
-            critRecord.partRevision = this.domain.riSetup.substPartRev;            
+        if (critRecord.partNumber && !critRecord.partRevision  && this.domain.riSetup().substPartRev) {
+            critRecord.partRevision = this.domain.riSetup().substPartRev;            
         }
     }
 

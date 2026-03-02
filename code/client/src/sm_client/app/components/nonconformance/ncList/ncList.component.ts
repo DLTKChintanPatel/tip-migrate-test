@@ -683,36 +683,34 @@ export class NcListComponent extends NonconformanceCommonController implements O
      */
     updateHeaderFromListRow(rowData: NcSQMListDTO): void {
         if (rowData) {
-            // Map fields from NcSQMListDTO to headerInfo
-            // Note: Field names differ between list DTO and full record (e.g., ncPartNumber vs ncPn)
-            this.domain.headerInfo.ncStatus = rowData.ncStatus;
-            this.domain.headerInfo.ncType = rowData.ncType;
-            this.domain.headerInfo.ncTypeRev = rowData.ncTypeRev;
-            this.domain.headerInfo.ncWhoResp = rowData.ncWhoResp;
-            this.domain.headerInfo.ncSupplier = rowData.ncSupplier;
-            this.domain.headerInfo.siteCode = rowData.siteCode;
-            this.domain.headerInfo.businessUnit = rowData.businessUnit;
-            this.domain.headerInfo.ncnumber = rowData.ncNumber;
-            this.domain.headerInfo.ncsn = rowData.ncsn;
-            this.domain.headerInfo.ncQtyNc = rowData.ncQtyNc;
-            this.domain.headerInfo.ncRecNum = rowData.ncRecNum;
-            this.domain.headerInfo.workOrder = rowData.workOrder;
-
-            // Map ncPartNumber (list field) to ncPn (header field)
-            this.domain.headerInfo.ncPn = rowData.ncPartNumber;
-
-            // Fields not available in list DTO - will be empty until full record loads
-            // These are only shown in the detail modal (#NcHeaderDetail), not the main header bar:
-            // - revision, ncRev, whoModified, dateModified, modLinkFrom
-            this.domain.headerInfo.revision = null;
-            this.domain.headerInfo.ncRev = rowData.ncRev || null;
-            this.domain.headerInfo.whoModified = null;
-            this.domain.headerInfo.dateModified = rowData.dateModified || null;
-            this.domain.headerInfo.modLinkFrom = null;
-
-            // Key field identifiers for modal/subscription
-            this.domain.headerInfo.ncSubscriptionNcsn = rowData.ncsn;
-            this.domain.headerInfo.keyDataNcsn = rowData.ncsn;
+            this.domain.headerInfo.update(h => ({
+                ...h,
+                // Map fields from NcSQMListDTO to headerInfo
+                // Note: Field names differ between list DTO and full record (e.g., ncPartNumber vs ncPn)
+                ncStatus: rowData.ncStatus,
+                ncType: rowData.ncType,
+                ncTypeRev: rowData.ncTypeRev,
+                ncWhoResp: rowData.ncWhoResp,
+                ncSupplier: rowData.ncSupplier,
+                siteCode: rowData.siteCode,
+                businessUnit: rowData.businessUnit,
+                ncnumber: rowData.ncNumber,
+                ncsn: rowData.ncsn,
+                ncQtyNc: rowData.ncQtyNc,
+                ncRecNum: rowData.ncRecNum,
+                workOrder: rowData.workOrder,
+                // Map ncPartNumber (list field) to ncPn (header field)
+                ncPn: rowData.ncPartNumber,
+                // Fields not available in list DTO - will be empty until full record loads
+                revision: null,
+                ncRev: rowData.ncRev || null,
+                whoModified: null,
+                dateModified: rowData.dateModified || null,
+                modLinkFrom: null,
+                // Key field identifiers for modal/subscription
+                ncSubscriptionNcsn: rowData.ncsn,
+                keyDataNcsn: rowData.ncsn
+            }));
         }
     }
 

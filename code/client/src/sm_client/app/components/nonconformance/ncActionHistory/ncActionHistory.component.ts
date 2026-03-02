@@ -89,7 +89,7 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
 
     ngOnInit(): void {
         super.onInit();
-        this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
+        this.stateName.set(this.tipSharedService.stateInfoService.getCurrentState());
 
         if (!listNullOrEmpty(this.userData.suppliers)) {
             this.navigate([this.tipSharedService.stateInfoService.getPreviousState()], {});
@@ -134,19 +134,19 @@ export class NcActionHistoryComponent extends NonconformanceCommonController imp
 
     activate() {
         this.ncData = this.domain.getNcData();
-        this.ncRec = this.ncData ? this.ncData.ncRecord : {};
+        this.ncRec.set(this.ncData ? this.ncData.ncRecord : {});
 
         if (this.ncRec) {
-            this.checkRecordLockStatus(this.ncRec.ncsn).then(data => {
+            this.checkRecordLockStatus(this.ncRec().ncsn).then(data => {
                 if (!objectIsEmpty(data)) {
                     if (data.message) {
                         this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else if (data.isLocked && data.lockedBy != this.userData.loginId) {
-                        let warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                        let warningMessage = generateRecordLockInfoMessage(this.lang(), data);
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         if (this.notificationService) {
-                            this.manageSubscription("NC" + this.ncRec.ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
+                            this.manageSubscription("NC" + this.ncRec().ncsn + this.userData.businessUnit, this, this.domain.topicSubscribers(), this.notificationService);
                         }
                     }
                 }

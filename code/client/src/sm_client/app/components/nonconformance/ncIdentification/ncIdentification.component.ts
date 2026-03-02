@@ -287,6 +287,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
     partView = signal<TipQaUiElement[]>([]);
     standardView = signal<TipQaUiElement[]>([]);
     quantityView = signal<TipQaUiElement[]>([]);
+    isDefaultWorkOrderSelected = signal<boolean>(false);
     sortableOptionsCriticalView: TipUiSortableOptions;
     sortableOptionsQuantityView: TipUiSortableOptions;
     sortableOptionsPartView: TipUiSortableOptions;
@@ -749,7 +750,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     this.ncData = currentNcData;
                     this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
                     this.domain.setNcType(this.ncType);
-                    this.domain.ncTypeObject = this.ncType;
+                    this.domain.ncTypeObject.set(this.ncType);
                     this.ncRecord = this.ncData.ncRecord;
                     this.setHoldRelData();
                     super.setHeaderInfo(this.ncRecord);
@@ -3327,7 +3328,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             // Calculate total lot qty and NC qty from all associated work orders
             let totalLotQty = 0;
             let totalNcQty = 0;
-            this.associatedWoListGridData.forEach(wo => {
+            this.associatedWoListGridData().forEach(wo => {
                 if (wo.orderQty && wo.orderQty > 0) {
                     totalLotQty += wo.orderQty;
                 }
@@ -5197,9 +5198,9 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         // Fix: Load existing lot traceability from ncSerialMasterList when grid is empty
         // This occurs when editing saved NC with lot-only traceability due to cached data not including serialMaster
         // or when traceBySerialGridData doesn't contain lot records (serialNumber = null)
-        if (!this.domain.isNcCreateInit && this.isTraceabilityUpdating &&
+        if (!this.domain.isNcCreateInit() && this.isTraceabilityUpdating &&
             !listNullOrEmpty(this.ncSerialMasterList) &&
-            listNullOrEmpty(this.traceByLotGridData)) {
+            listNullOrEmpty(this.traceByLotGridData())) {
             for (let i = 0; i < this.ncSerialMasterList.length; i++) {
                 let masterRecord = this.ncSerialMasterList[i];
                 let element = {
@@ -5207,14 +5208,14 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     "lotCode":      masterRecord.lotCode ? masterRecord.lotCode : null,
                     "dateCode":     masterRecord.dateCode ? masterRecord.dateCode : null,
                     "heatCode":     masterRecord.heatCode ? masterRecord.heatCode : null,
-                    "quantity":     masterRecord.quantity ? masterRecord.quantity : (this.isTraceBySerial ? 1 : null),
+                    "quantity":     masterRecord.quantity ? masterRecord.quantity : (this.isTraceBySerial() ? 1 : null),
                     "transactSn":   masterRecord.ncTransactSn ? masterRecord.ncTransactSn : 0
                 };
-                this.traceByLotGridData.push(element);
+                this.traceByLotGridData.update(arr => [...arr, element]);
             }
         }
 
-        this.traceByLotGridConfig = this.getTraceByLotGridConfig();
+        this.traceByLotGridConfig.set(this.getTraceByLotGridConfig());
         let dataGrid = this.traceByLotGrid()?.getGridInstance();
         if (dataGrid != null) {
             dataGrid.columnOption("serialNumber", "visible", this.isTraceBySerial());
@@ -5565,7 +5566,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.assocWoIndex = e.component.getRowIndexByKey(e.selectedRowsData[0]);
                 this.currentAssocWo = e.selectedRowsData[0];
                 // Check if selected work order is the default one from identification tab
-                this.isDefaultWorkOrderSelected = (this.currentAssocWo.workOrder === this.ncRecord.workOrder);
+                this.isDefaultWorkOrderSelected.set(this.currentAssocWo.workOrder === this.ncRecord.workOrder);
             }
         };
         gridConfig.onRowRemoved = (e) => {
@@ -7013,7 +7014,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     // Ensure default work order is always first
                     this.sortAssociatedWorkOrders();
 
-                    this.assocWoCount = this.associatedWoListGridData().length;
+                    this.assocWoCount.set(this.associatedWoListGridData().length);
                     this.assocWoIndex = 0;
                     this.repaintGrid = true;
                     // lock workorder field
@@ -7129,7 +7130,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (this.isAssocWoDeleting()) {
             // Modify the local data to reflect the change
             this.deleteAssocWO();
-            this.isAssocWoDeleting = false;
+            this.isAssocWoDeleting.set(false);
             // Send the updated workOrderList to server
             this.updateAssociatedWO(null, null);
         } else {
@@ -7163,7 +7164,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             "woPriority":     workOrder.woPriority,
             "workSupervisor": workOrder.workSupervisor,
             "businessUnit":   workOrder.businessUnit,
-            "addedWoQty":     this.ncQtyToAddOrRemove || this.woQtyToAdd, // Use user-entered NC qty, fallback to lot qty for serialized parts
+            "addedWoQty":     this.ncQtyToAddOrRemove() || this.woQtyToAdd, // Use user-entered NC qty, fallback to lot qty for serialized parts
+        };
 
         if (workOrder.adddate) {
             element.adddate = dateToFrmtDateDetailed(workOrder.adddate);
@@ -7181,20 +7183,20 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             element.schCompleteDate = null;
         }
 
-        this.associatedWoListGridData.push(element);
+        this.associatedWoListGridData.update(arr => [...arr, element]);
 
         // Sort to keep default work order (from identification tab) as first row
         this.sortAssociatedWorkOrders();
 
-        this.assocWoCount = this.associatedWoListGridData.length;
-        this.navigateAssocWo(this.assocWoCount);
+        this.assocWoCount.set(this.associatedWoListGridData().length);
+        this.navigateAssocWo(this.assocWoCount());
     }
 
     sortAssociatedWorkOrders(): void {
         // Sort array to ensure default work order (from identification tab) is always first
-        if (this.ncRecord && this.ncRecord.workOrder && this.associatedWoListGridData) {
+        if (this.ncRecord && this.ncRecord.workOrder && this.associatedWoListGridData()) {
             const defaultWo = this.ncRecord.workOrder;
-            this.associatedWoListGridData.sort((a, b) => {
+            this.associatedWoListGridData().sort((a, b) => {
                 // Default WO comes first
                 if (a.workOrder === defaultWo) return -1;
                 if (b.workOrder === defaultWo) return 1;
@@ -7221,7 +7223,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         } else {
             // Fix: For serialized work orders, set qty to remove as the full added qty
             // This ensures the work order is completely removed since serialized WOs can't be partially removed
-            this.ncQtyToAddOrRemove = selectedRows[0].addedWoQty || 0;
+            this.ncQtyToAddOrRemove.set(selectedRows[0].addedWoQty || 0);
             this.assocWoQtyAccept();
         }
     }
@@ -7232,19 +7234,19 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
         if (selectedRows && selectedRows.length > 0) {
             let selectedRow = selectedRows[0];
             let currentQty = selectedRow.addedWoQty || 0;
-            let qtyToRemove = this.ncQtyToAddOrRemove || 0;
+            let qtyToRemove = this.ncQtyToAddOrRemove() || 0;
             let newQty = currentQty - qtyToRemove;
 
             if (newQty <= 0) {
                 // Delete the entire row if qty becomes 0 or negative
                 // Find and remove from the actual data array
-                let indexToRemove = this.associatedWoListGridData.findIndex(wo => wo.workOrder === selectedRow.workOrder);
+                let indexToRemove = this.associatedWoListGridData().findIndex(wo => wo.workOrder === selectedRow.workOrder);
                 if (indexToRemove > -1) {
-                    this.associatedWoListGridData.splice(indexToRemove, 1);
+                    this.associatedWoListGridData.update(arr => arr.filter((_, i) => i !== indexToRemove));
                 }
             } else {
                 // Update the addedWoQty in the actual data array
-                let actualRow = this.associatedWoListGridData.find(wo => wo.workOrder === selectedRow.workOrder);
+                let actualRow = this.associatedWoListGridData().find(wo => wo.workOrder === selectedRow.workOrder);
                 if (actualRow) {
                     actualRow.addedWoQty = newQty;
                 }
@@ -7365,7 +7367,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             }
         }
 
-        this.woQtyToAdd = this.assignGridData.length;
+        this.woQtyToAdd = this.assignGridData().length;
         if ( this.assocWo ) {
             this.assocWo.addedWoQty = this.woQtyToAdd;
             this.appendAssocWO(this.assocWo);
@@ -7456,8 +7458,8 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.checkNcQuantity();
 
                 // Force grid to refresh with new data
-                if (this.associatedWoListGrid) {
-                    const gridInstance = this.associatedWoListGrid.getGridInstance();
+                if (this.associatedWoListGrid()) {
+                    const gridInstance = this.associatedWoListGrid()?.getGridInstance();
                     if (gridInstance) {
                         gridInstance.refresh();
                     }

@@ -586,7 +586,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             this.domain.auditTrailRouteRev = null;
             this.domain.maxRouteRev = null;
         }
-        this.woOpStepRelGridCanEdit = this.gridCanEdit;
+        this.woOpStepRelGridCanEdit.set(this.gridCanEdit());
         this.workOrderStepGridContainer = GRID_CONTAINERS_GENERIC_NAMES.WO_OPERATION_STEP_GRID_CONTAINER;
         this.workOrderStepGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.WO_OPERATION_STEP_GRID_GENERIC_NAME;
         this.domain.canEditCurrentOperationStep = true;
@@ -754,7 +754,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             response = response && this.opStepListValid(data, applyingStepList);
         }
 
-        let len = this.serialNumbersGridData?.length;
+        let len = this.serialNumbersGridData()?.length;
         if (!(data.stepQty > 0 && data.stepQty <= this.domain.workInstructions().selectedWo.orderQty && ((len && Number.isInteger(data.stepQty)) || !len))) {
             // checkWordOrder will be replaced by serialize and non serialize condition
             response = false;
@@ -856,12 +856,13 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         // Enable Apply button since we now have pending work order changes.
         // Do NOT call releaseLockAndMarkClean here — that would drop pendingSaveCount
         // to 0, releasing the WI lock and disabling button9 and Apply button.
-        this.domain.recordEdited = true;
-        this.selectedStepCopy = null;
-        this.opRecordedEdited = false;
-        this.opNewRecord = false;
+        this.domain.recordEdited.set(true);
+        this.selectedStepCopy.set(null);
         this.opRecordedEdited.set(false);
         this.opNewRecord.set(false);
+        this.opRecordedEdited.set(false);
+        this.opNewRecord.set(false);
+        }
     }
 
     updateStepQuantity() {
@@ -917,28 +918,35 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                     }
                 }
             } else {
-                this.selectedStep = this.selectedStepCopy;
-                this.opStepListGridData[this.selectedStepIndex] = this.selectedStepCopy;
-                this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
-                this.domain.workInstructions.selectedOperationStep = this.selectedStep;
-                this.getOperationNotesData(this.selectedStep);
+                this.selectedStep.set(this.selectedStepCopy());
+                this.opStepListGridData.update(list => {
+                    const newList = [...list];
+                    newList[this.selectedStepIndex()] = this.selectedStepCopy();
+                    return newList;
+                });
+                this.domain.workInstructions.update(wi => {
+                    wi.selectedOperationStepIndex = this.selectedStepIndex();
+                    wi.selectedOperationStep = this.selectedStep();
+                    return wi;
+                });
+                this.getOperationNotesData(this.selectedStep());
             }
 
             // Only release the WI lock if there are no staged changes waiting for Apply.
             // If updatedOpSteps has entries, keep the lock so Apply button stays enabled.
-            if (this.updatedOpSteps.length > 0) {
-                this.selectedStepCopy = null;
-                this.opRecordedEdited = false;
-                this.opNewRecord = false;
+            if (this.updatedOpSteps().length > 0) {
+                this.selectedStepCopy.set(null);
+                this.opRecordedEdited.set(false);
+                this.opNewRecord.set(false);
             } else {
                 this.releaseLockAndMarkClean(
                     'Step Order',
                     () => this.domain.wiLockState.isStepOrderDirty,
                     (value) => { this.domain.wiLockState.isStepOrderDirty = value; },
                     () => {
-                        this.selectedStepCopy = null;
-                        this.opRecordedEdited = false;
-                        this.opNewRecord = false;
+                        this.selectedStepCopy.set(null);
+                        this.opRecordedEdited.set(false);
+                        this.opNewRecord.set(false);
                     }
                 );
             }
@@ -1144,15 +1152,15 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             () => this.domain.wiLockState.isStepOrderDirty,
             (value) => { this.domain.wiLockState.isStepOrderDirty = value; },
             () => {
-                this.domain.recordEdited = false;
-                this.opNewRecord = false;
-                this.opRecordedEdited = false;
+                this.domain.recordEdited.set(false);
+                this.opNewRecord.set(false);
+                this.opRecordedEdited.set(false);
             }
         );
-        this.opStepListGridData = [];
-        this.initOpStepListGridData = [];
-        this.domain.workInstructions.header.approvalStatus = "APPROVED";
-        this.deletedStepRelationList = [];
+        this.opStepListGridData.set([]);
+        this.initOpStepListGridData.set([]);
+        this.domain.workInstructions.update(wi => { wi.header.approvalStatus = "APPROVED"; return wi; });
+        this.deletedStepRelationList.set([]);
         this.activate();
     }
 
@@ -1540,7 +1548,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     openFindFormFromGridRow(options: any): void {
         let index = options.rowIndex;
-        if(this.opRecordedEdited && index != this.selectedStepIndex) {
+        if(this.opRecordedEdited() && index != this.selectedStepIndex()) {
             return;
         }
         switch(options.column.name) {
@@ -2515,8 +2523,11 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         if (stepIndex != -1) {
             const selectedStepData = opStepList[stepIndex];
             self.selectedStep.set(selectedStepData);
-            self.domain.workInstructions.selectedOperationStepIndex = stepIndex;
-            self.domain.workInstructions.selectedOperationStep = selectedStepData;
+            self.domain.workInstructions.update(wi => {
+                wi.selectedOperationStepIndex = stepIndex;
+                wi.selectedOperationStep = selectedStepData;
+                return wi;
+            });
             self.domain.canEditCurrentOperationStep = true;
             const stepOrderSettings = self.stepOrderAttachSettings();
             if (stepOrderSettings) {
@@ -2541,6 +2552,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             self.selectedStep.set(null);
             self.domain.workInstructions.update(wi => {
                 wi.selectedOperationStep = null;
+                return wi;
             });
         }
     }

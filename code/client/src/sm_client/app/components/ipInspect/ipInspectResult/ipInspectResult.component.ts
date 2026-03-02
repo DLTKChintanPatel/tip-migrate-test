@@ -2978,7 +2978,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     ncTypeSelectClickOk () {
-        hideModal(this.ncTypeSelectModal.nativeElement)
+        hideModal(this.ncTypeSelectModal().nativeElement)
         if ( this.traceableRecord() ) {
             this.onclickCreateNC();
         } else {
@@ -4169,7 +4169,7 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
             this.currentInspectorRemarks.set(data.memoText);
         }
         this.inspectionData.ipRec.remarksUpdated = true;
-        const attachmentGrp = data.attachmentGrp || this.inspectorRemarksAttachSettings.attachmentGrp;
+        const attachmentGrp = data.attachmentGrp || this.inspectorRemarksAttachSettings().attachmentGrp;
         this.saveinspectorRemarksAttachments(attachmentGrp);
     }
 

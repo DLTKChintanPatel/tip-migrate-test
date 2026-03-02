@@ -4275,10 +4275,10 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		}
 
 		if (isNaN(e.value)) {
-			errorMessage = this.vari[0].INVALID_NUMERIC_FORMAT;
+			errorMessage = this.lang().INVALID_NUMERIC_FORMAT;
 		}
 		else if (e.value < 0) {
-			errorMessage = this.vari[0].DOCUMENT_NUMBER_CANNOT_BE_NEGATIVE;
+			errorMessage = this.lang().DOCUMENT_NUMBER_CANNOT_BE_NEGATIVE;
 		}
 		if (errorMessage) {
 			this.tipSharedService.messageDialogBoxService.show(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

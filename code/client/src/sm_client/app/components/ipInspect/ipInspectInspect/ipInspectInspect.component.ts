@@ -275,10 +275,10 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             // FIX: Close any active cell editor to commit pending changes
             // This ensures the current cell being edited has its value saved to the data model
             // before we collect rows for save
-            if (this.dataGrid && this.dataGrid.dataGrid && this.dataGrid.dataGrid.instance) {
+            if (this.dataGrid() && this.dataGrid().dataGrid && this.dataGrid().dataGrid.instance) {
                 try {
                     // Save any pending edit data from the currently active cell
-                    this.dataGrid.dataGrid.instance.saveEditData();
+                    this.dataGrid().dataGrid.instance.saveEditData();
                     // console.log('[IP Save] Committed pending cell edits before save');
                 } catch (e) {
                     console.warn('[IP Save] Could not commit pending edits:', e);
@@ -301,8 +301,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
 
             // FIX: Also collect rows with non-null measure values (Variable criteria)
             // This catches rows where user entered data but flag wasn't set properly
-            for (var i = 0; i < this.domain.ipInspectInspectionGridData.length; i++) {
-                const row = this.domain.ipInspectInspectionGridData[i];
+            for (var i = 0; i < this.domain.ipInspectInspectionGridData().length; i++) {
+                const row = this.domain.ipInspectInspectionGridData()[i];
                 const key = `${row.pk}_${row.critSN}_${row.numResultSn}`;
 
                 // Check if row has actual data that should be saved
@@ -468,8 +468,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
             // DEBUGGER #10: Grid refresh happening - watch merge            
 
             // Use smart merge to preserve any modified rows
-            const freshData = lodash.cloneDeep(this.inspectionData.specificCriteriaDTOList);
-            const existingData = this.domain.ipInspectInspectionGridData;
+            const freshData = lodash.cloneDeep(this.inspectionData().specificCriteriaDTOList);
+            const existingData = this.domain.ipInspectInspectionGridData();
             this.domain.ipInspectInspectionGridData.set(this.mergePreserveModified(freshData, existingData));
             this.domain.currentGridRecordPk = currentRecordPk;
 
@@ -531,8 +531,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         if ( this.domain.ipSelectRow() && this.domain.ipSelectRow().ipRecordPk && !this.domain.getIsStateFromIpUIConfig() ) {
             this.previousCriteria = {};
             // Capture existing measure values before refresh
-            const existingMeasures = this.domain.ipInspectInspectionGridData ?
-                this.domain.ipInspectInspectionGridData.map(row => ({
+            const existingMeasures = this.domain.ipInspectInspectionGridData() ?
+                this.domain.ipInspectInspectionGridData().map(row => ({
                     critCode: row.critCode,
                     critSN: row.critSN,
                     measure: row.measure,
@@ -545,8 +545,8 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 this.critRequiredTools = structuredClone(this.domain.inspectDetails().critRequiredTools);
 
                 // Log if measure values changed after getData()
-                if (existingMeasures.length > 0 && this.inspectionData.specificCriteriaDTOList) {
-                    const newMeasures = this.inspectionData.specificCriteriaDTOList.map(row => ({
+                if (existingMeasures.length > 0 && this.inspectionData().specificCriteriaDTOList) {
+                    const newMeasures = this.inspectionData().specificCriteriaDTOList.map(row => ({
                         critCode: row.critCode,
                         critSN: row.critSN,
                         measure: row.measure,
@@ -2323,6 +2323,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                 freshRow.failQty = modifiedRow.failQty;
                 freshRow['isCriteriaDataModified'] = true;
             }
+        });
 
         return freshData;
     }

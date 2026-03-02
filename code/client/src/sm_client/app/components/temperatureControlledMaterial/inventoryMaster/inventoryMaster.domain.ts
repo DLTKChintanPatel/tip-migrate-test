@@ -113,19 +113,7 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
     addCol: {[key: string]: QueryBuilderField;};
     allAttachmentBarSettingsComponent: TipAttachmentBarComponent[];
     containerOpened: string;
-    copyRecordWIP: boolean;
-    disableCopyModalGenerateBtn: boolean;
-    numberOfCopies: number;
-    copyRecordGenerateList: CopyInventoryRecordDTO[];
-    containerCreateMethod: string;
-    associatedRecordQty: number;
-    gridListTotal: number;
-    associatedContainerQty: number;
     duplicateAssociatedContainerQty: number;
-    grandTotal: number;
-    dateOfRequalification: Date;
-    requalifiedBy: string;
-    authorizingDocument: string;
     requalificationAttachmentGrp: number;
     mapSource: DataSource;
     isIMTabEdited: boolean;
@@ -133,8 +121,6 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
     isImCreating: boolean;
     supplierRestrictionObj: SupplierRestrictionObj;
     gtLocationList: GtLocationResponseDTO[];
-    requalificationCommentText: string;
-    newLifeLimitExpDate: string;
     requalificationCommentUpdated: boolean;
     copyPRNtoNewRecord: boolean;
     businessUnit: string;
@@ -144,7 +130,6 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
     risn: number;
     moduleSetup: boolean;
     massUpdateFormData: MassUpdateFormData;
-    duplicateAssociatedContainerQty: number;
 
     // Signal properties (used in templates)
     newRecord = signal<boolean>(false);
@@ -197,7 +182,6 @@ export class InventoryMasterDomain extends EventQueueService<InventoryMasterDoma
     massUpdateType: string;
     allowShelfLifeExpEdit: boolean;
     newShelfLifeExpirationDateMass: string;
-    newStorageLifeExpirationDate: string;
     newShelfLifeWipExpirationDateMass: string;
     newRemainingRoomMinutesMass: number;
     newRemainingHandlingLifeMinutes: number;

@@ -2600,7 +2600,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         // navigating to a detail tab would show the previous record's data
         const selectedListRow = this.domain.getSelectedListRow();
         const hasCorrectRecordLoaded = ncData && ncData.ncRecord && ncData.ncRecord.ncsn &&
-            ncData.ncRecord.ncsn === (selectedListRow?.ncsn || this.domain.headerInfo.ncsn);
+            ncData.ncRecord.ncsn === (selectedListRow?.ncsn || this.domain.headerInfo().ncsn);
 
         if (hasCorrectRecordLoaded) {
             // Correct data already exists
@@ -2608,7 +2608,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         }
 
         // Determine which ncsn to load: prioritize selectedListRow, then headerInfo
-        let ncsnToLoad = selectedListRow?.ncsn || this.domain.headerInfo.ncsn;
+        let ncsnToLoad = selectedListRow?.ncsn || this.domain.headerInfo().ncsn;
 
         // Check if we have an ncsn to load
         if (!ncsnToLoad || ncsnToLoad <= 0) {

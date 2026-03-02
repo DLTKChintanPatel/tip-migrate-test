@@ -448,13 +448,14 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                 this.angularDataService.recordNotify({
                     businessUnit: this.userData.businessUnit,
                     loginId: this.userData.loginId,
-                    lockSN: this.specificInstructionRecord.specInstSn,
+                    lockSN: this.specificInstructionRecord().specInstSn,
                     lockValue: null,
                     moduleCode: this.domain.recordLockModuleCode
                 }).subscribe();
                 let rowIndex = this.specificInstructionGridData().findIndex(rec => {
                     return rec.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord().snSpecInstructionsPk;
                 });
+                let gridData = this.specificInstructionGridData().slice();
                 gridData.splice( rowIndex, 1);
                 if (rowIndex == gridData.length) {
                     rowIndex--;
