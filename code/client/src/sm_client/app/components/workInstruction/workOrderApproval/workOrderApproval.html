@@ -24,10 +24,10 @@
         [parentObject]="domain.workInstructions().selectedWo"
         [revision]="domain.workInstructions().header.changeEventNum"
         [planApprovalStatus]="domain.workInstructions().selectedWo.planApprovalStatus"
-        [planApprovalType]="domain.planningApprovalType"
-        [viewOnly]="gridIsViewOnly"
+        [planApprovalType]="domain.planningApprovalType()"
+        [viewOnly]="gridIsViewOnly()"
         [fromMdWorkOrder]="false"
-        [parentVm]="thisContext"
+        [parentVm]="thisContext()"
         >
     </generic-approval>
 </div>  

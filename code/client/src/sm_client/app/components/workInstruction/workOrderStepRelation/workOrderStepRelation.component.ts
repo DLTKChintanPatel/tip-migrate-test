@@ -1,5 +1,3 @@
-import { RouterModule } from '@angular/router';
-'use strict';
 import $log from 'hlog';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 import { OperationFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component";
@@ -16,13 +14,11 @@ import lodash from 'lodash';
 // import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 import { getUserDecisionOnFromHostValue } from '../../masterData/mdManufacturingPlan/mdManufacturingPlanRouting/mdManufacturingPlanRouting.service';
 import { Component, OnDestroy, OnInit, signal, computed, effect, viewChild, ChangeDetectionStrategy } from "@angular/core";
-import { Router, ActivatedRoute, RouterOutlet, RouterLink } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import { Router, ActivatedRoute, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { AngularSplitModule } from 'angular-split';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperation.model";
-import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
@@ -49,13 +45,12 @@ import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
-        CommonModule,
-        RouterModule,        GridComponent,
-        FormsModule,
-        GridModule,
-        AngularSplitModule,
         RouterOutlet,
         RouterLink,
+        RouterLinkActive,
+        FormsModule,
+        GridComponent,
+        AngularSplitModule,
         OperationFindFormComponent,
         WorkCenterFindFormComponent,
         DepartmentFindFormComponent,

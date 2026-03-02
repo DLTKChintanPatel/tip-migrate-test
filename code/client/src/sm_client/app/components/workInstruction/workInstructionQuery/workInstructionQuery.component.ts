@@ -36,7 +36,6 @@ import { triStateCheckBoxToggled } from "src/sm_client/app/utils/dxUtils/dxCheck
 import * as lodash from 'lodash';
 import { map } from "rxjs/operators";
 import { GWarehouse } from "src/sm_client/app/common/dataservice/domain/gWarehouse.model";
-import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DxCheckBoxModule } from 'devextreme-angular';
 import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.component';
@@ -47,7 +46,6 @@ import { TipDateFieldComponent } from 'src/sm_client/app/components/tipBasicComp
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
-        CommonModule,
         FormsModule,
         DxCheckBoxModule,
         WorkOrderFindFormComponent,
@@ -89,7 +87,6 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
     stateParam: any;
     findFormParams = signal<any>(null);
 
-    refreshDataSource = signal<number>(0);
     warningMessage = signal<string>('');
 
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
@@ -995,4 +992,4 @@ export class WorkInstructionQueryComponent extends WorkInstructionCommonControll
 type WoStatusType = {
     key: string,
     display: string;
-}// Missing CommonModule export
+}

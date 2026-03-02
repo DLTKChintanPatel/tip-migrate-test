@@ -41,16 +41,15 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
                         <label>{{lang().SPECIFIC_INSTRUCTIONS}}</label>
-                        <dx-html-editor id='massUpdateWorkOrderHTMLEditor1' #specInstEditorContainer
+                        <dx-html-editor id='massUpdateWorkOrderHTMLEditor1'
                             [value]="specificInstructionText()"
-                            (valueChange)="specificInstructionText.set($event)"
                             [readOnly]="true"
-                            [disabled]="false">
+                            [height]="250"
+                            (onContentReady)="onSpecInstContentReady($event)">
                         </dx-html-editor>
-                        <tip-attachment-bar #specInstAttachments
+                        <tip-attachment-bar
                             [lang]="lang()"
-                            [settings]="attachmentSettings()"
-                            (settingsChange)="attachmentSettings.set($event)">
+                            [settings]="attachmentSettings()">
                         </tip-attachment-bar>
                     </div>
                 </div>
@@ -82,16 +81,15 @@
                 {{lang().STEP_ORDER_NOTES}}
             </div>
             <div class="modal-body">
-                <dx-html-editor id='massUpdateWorkOrderHTMLEditor2' #stepOrderEditorContainer
+                <dx-html-editor id='massUpdateWorkOrderHTMLEditor2'
                     [value]="stepOrderNoteText()"
-                    (valueChange)="stepOrderNoteText.set($event)"
                     [readOnly]="true"
-                    [disabled]="false">
+                    [height]="250"
+                    (onContentReady)="onStepOrderContentReady($event)">
                 </dx-html-editor>
-                <tip-attachment-bar #stepOrderAttachments
+                <tip-attachment-bar
                     [lang]="lang()"
-                    [settings]="stepOrderAttachmentSettings()"
-                    (settingsChange)="stepOrderAttachmentSettings.set($event)">
+                    [settings]="stepOrderAttachmentSettings()">
                 </tip-attachment-bar>
             </div>
             <div class="modal-footer">

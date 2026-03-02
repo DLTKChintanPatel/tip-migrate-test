@@ -2,8 +2,8 @@
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { hideModal, showModal } from '../../../../utils/htmlComponentUtils';
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
-import { Component, EventEmitter, Input, OnInit, Output, AfterViewInit, input, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
-import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
+import { AfterViewInit, ChangeDetectionStrategy, Component, computed, input, signal, viewChild } from '@angular/core';
+import { removeFontOnPasteFromHtml } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridColumn } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import {
@@ -22,18 +22,9 @@ import {
     GetWorkOrderOperationStepsForMassUpdateRequestDTO
 } from "src/sm_client/app/common/dataservice/dto/getWorkOrderOperationStepsForMassUpdateRequestDTO.model";
 import {SFEInstructionDataRequestDTO} from "src/sm_client/app/common/dataservice/dto/sFEInstructionDataRequestDTO.model";
-import {DxHtmlEditorComponent} from "devextreme-angular";
-import baseComponentController from "../../../baseComponent.controller";
-import {Properties} from "devextreme/ui/html_editor";
-import {
-    FindFormTextAttachmentUtils
-} from "src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormTextAttachment/findFormTextAttachment.utils";
 import { ChangeEventMassUpdateDTO } from '../../workInstruction.domain';
 
-import { CommonModule } from '@angular/common';
-import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
 import { DxHtmlEditorModule } from 'devextreme-angular';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @Component({
     selector: 'mass-update-work-order',
@@ -41,11 +32,8 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
-        CommonModule,
         GridComponent,
-        TipAttachmentBarModule,
         DxHtmlEditorModule,
-        GridModule,
         TipAttachmentBarComponent
     ]
   })
@@ -88,8 +76,6 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
     upperGridHelper = signal<GridHelper | null>(null);
 
     // Phase 3: ViewChild to viewChild() signal migration
-    specInstEditorComponent = viewChild<DxHtmlEditorComponent>("specInstEditorContainer");
-    stepOrderEditorComponent = viewChild<DxHtmlEditorComponent>("stepOrderEditorContainer");
     upperGridComponent = viewChild<GridComponent>("upperGrid");
     lowerGridComponent = viewChild<GridComponent>("lowerGrid");
 
@@ -118,8 +104,6 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
                     upperGrid.getGridInstance()));
         }
         this.prepareAttachmentSettings();
-        this.setSpecInstEditorConfig();
-        this.setStepOrderEditorConfig();
     };
 
     getSpecificInstructions(request, initializing) {
@@ -410,10 +394,10 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
         return gridConfig;
     }
 
-    disableStepOrderNotes() {
+    disableStepOrderNotes = computed(() => {
         const currentStep = this.currentStep();
         return !currentStep || Object.keys(currentStep).length == 0;
-    }
+    });
 
     stepOrderNotes() {
         const currentSn = this.currentStepSn();
@@ -788,15 +772,15 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
             });
     }
 
-    allowSelect() {
+    allowSelect = computed(() => {
         const upperGrid = this.upperGridData();
         return upperGrid && upperGrid.length;
-    }
+    });
 
-    allowUpdate() {
+    allowUpdate = computed(() => {
         const upperGrid = this.upperGridData();
         return upperGrid && upperGrid.filter(row => row.selected == true).length;
-    }
+    });
 
     prepareAttachmentSettings() {
         const currentStep = this.currentStep();
@@ -833,28 +817,14 @@ export class MassUpdateWorkOrderController implements AfterViewInit {
         this.refreshDataGrids();
     }
 
-    setSpecInstEditorConfig() {
-        const specInstEditor = this.specInstEditorComponent();
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(specInstEditor, editorConfig);
+    onSpecInstContentReady(e: any) {
+        const quillInstance = e.component.getQuillInstance();
+        removeFontOnPasteFromHtml(quillInstance);
     }
 
-    setStepOrderEditorConfig() {
-        const stepOrderEditor = this.stepOrderEditorComponent();
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(stepOrderEditor, editorConfig);
+    onStepOrderContentReady(e: any) {
+        const quillInstance = e.component.getQuillInstance();
+        removeFontOnPasteFromHtml(quillInstance);
     }
 }
 

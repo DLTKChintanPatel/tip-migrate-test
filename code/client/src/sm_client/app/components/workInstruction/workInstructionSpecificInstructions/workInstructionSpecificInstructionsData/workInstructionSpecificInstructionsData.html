@@ -193,7 +193,8 @@
 </ng-template>
 
 <ng-template #extraElementArguments>
-<div id="cdc-{{element.id}}" class="equal-margin" *ngIf="element.elementType == 'customDataCalculation' && element.updateElement">
+@if (element.elementType == 'customDataCalculation' && element.updateElement) {
+<div id="cdc-{{element.id}}" class="equal-margin">
     <div class="scheduler-border"  [hidden]="false">
         <div class="row margin-btn-rows" [hidden]="false">
             <div class = "col-md-6">
@@ -216,7 +217,9 @@
         </div>
     </div>
 </div>
-<div id="tle-{{element.id}}" class="equal-margin" *ngIf="element.elementType == 'timeLapseEvent' && element.updateElement">
+}
+@if (element.elementType == 'timeLapseEvent' && element.updateElement) {
+<div id="tle-{{element.id}}" class="equal-margin">
     <div class="scheduler-border"  [hidden]="false">
         <div class="row margin-btn-rows" [hidden]="false">
             <div class='col-xs-6 text-left'>
@@ -225,9 +228,9 @@
             </div>
             <div class='col-xs-12 margin-btn-rows'>
                 <tip-grid #timeLapseEventListGridComponent
-                    [gridContainer]= "element.timeLapseEventListGridConainer" 
-                    [gridConfig]= "element.timeLapseEventListGridConfig" 
-                    [results]= "element.attributes" 
+                    [gridContainer]= "element.timeLapseEventListGridConainer"
+                    [gridConfig]= "element.timeLapseEventListGridConfig"
+                    [results]= "element.attributes"
                     [stateGenericName]= "element.timeLapseEventListGenericName"
                     [lang]= "lang()"
                     >
@@ -236,6 +239,7 @@
         </div>
     </div>
 </div>
+}
 </ng-template>
 
 <div class='col-xs-12' [hidden]="true">
