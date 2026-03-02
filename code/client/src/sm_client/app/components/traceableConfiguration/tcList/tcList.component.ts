@@ -542,11 +542,17 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                 let index = this.domain.tcCompletionApprovalGridData().findIndex(row =>
                     row.ulsn == this.domain.snUpperLevelFromModal.ulsn );
                 if (index > -1) {
-                    if (this.domain.tcCompletionApprovalGridData()[index].passFail == "FAIL") {
-                        this.domain.tcCompletionApprovalGridData()[index].passFail = null;
-                    }
-                    this.domain.tcCompletionApprovalGridData()[index].deviceApproved = this.domain.snUpperLevelFromModal.deviceApproved;
-                    this.domain.tcCompletionApprovalGridData()[index].isConfigComplete = this.domain.snUpperLevelFromModal.isConfigComplete;
+                    this.domain.tcCompletionApprovalGridData.update(arr => {
+                        const newArr = [...arr];
+                        const updated = { ...newArr[index] };
+                        if (updated.passFail == "FAIL") {
+                            updated.passFail = null;
+                        }
+                        updated.deviceApproved = this.domain.snUpperLevelFromModal.deviceApproved;
+                        updated.isConfigComplete = this.domain.snUpperLevelFromModal.isConfigComplete;
+                        newArr[index] = updated;
+                        return newArr;
+                    });
                 }
                 this.domain.snUpperLevelFromModal = {};
             }
