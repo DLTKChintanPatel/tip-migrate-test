@@ -64,10 +64,11 @@ public class DelaRAGOrchestrator {
             }
 
             // Step 3: Hybrid search (vector + full-text)
-            // TODO: Implement hybrid search in Phase 1 Week 3
-            // For now, return empty list to allow compilation
+            // Active RAG queries are handled via DelaController → PythonVectorService.
+            // This orchestrator is an architectural reference; wire vectorSearchService
+            // here when migrating queries to use this pipeline directly.
             List<Document> relevantDocuments = new java.util.ArrayList<>();
-            logger.warn("Hybrid search not yet implemented, returning empty results");
+            logger.warn("Hybrid search not wired in this orchestrator — queries routed via PythonVectorService");
 
             // Step 4: Permission filtering
             List<Document> authorizedDocuments = permissionFilterService.filterDocuments(

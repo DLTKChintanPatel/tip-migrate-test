@@ -29,7 +29,6 @@ public class AIProviderFactory {
 
     // Individual provider instances (injected via Spring XML)
     // Using interface type to allow Spring AOP proxies
-    private AIProviderService dgptProvider;
     private AIProviderService openAIProvider;
     private AIProviderService azureOpenAIProvider;
     private AIProviderService bedrockProvider;
@@ -38,10 +37,6 @@ public class AIProviderFactory {
     // Setter methods for XML-based dependency injection
     public void setConfig(DelaConfiguration config) {
         this.config = config;
-    }
-
-    public void setDgptProvider(AIProviderService dgptProvider) {
-        this.dgptProvider = dgptProvider;
     }
 
     public void setOpenAIProvider(AIProviderService openAIProvider) {
@@ -65,13 +60,6 @@ public class AIProviderFactory {
      */
     public void init() {
         providers = new HashMap<>();
-
-        // Only register non-null providers (DGPT disabled for BYOK)
-        if (dgptProvider != null) {
-            providers.put("dgpt", dgptProvider);
-        } else {
-            logger.info("DGPT Provider disabled (not configured for BYOK)");
-        }
 
         if (openAIProvider != null) {
             providers.put("openai", openAIProvider);
@@ -156,7 +144,7 @@ public class AIProviderFactory {
             String errorMsg = String.format(
                 "Unknown embedding provider: '%s'. Available providers: %s. " +
                 "Check G_SETUP.EMBEDDING_API_URL is valid (must contain bedrock, openai.com, or openai.azure.com). " +
-                "NOTE: Anthropic does not support embeddings. DGPT is no longer supported - use BYOK providers.",
+                "NOTE: Anthropic does not support embeddings. Use OpenAI, Azure, or Bedrock for embeddings.",
                 providerName, providers.keySet()
             );
             logger.error(errorMsg);
@@ -308,7 +296,7 @@ public class AIProviderFactory {
      */
     public Map<String, Boolean> getProvidersStatus() {
         Map<String, Boolean> status = new HashMap<>();
-        // DGPT removed - BYOK providers only
+        // BYOK providers only
         status.put("openai", openAIProvider != null && openAIProvider.isAvailable());
         status.put("azure", azureOpenAIProvider != null && azureOpenAIProvider.isAvailable());
         status.put("bedrock", bedrockProvider != null && bedrockProvider.isAvailable());
@@ -322,7 +310,7 @@ public class AIProviderFactory {
      */
     public Map<String, Integer> getProvidersDimensions() {
         Map<String, Integer> dimensions = new HashMap<>();
-        // DGPT removed - BYOK providers only
+        // BYOK providers only
         if (openAIProvider != null) {
             dimensions.put("openai", openAIProvider.getEmbeddingDimension());
         }

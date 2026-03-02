@@ -93,11 +93,6 @@ public class DMSDocumentWriter implements ItemWriter<ProcessedDocument> {
 
     @Override
     public void write(Chunk<? extends ProcessedDocument> items) throws Exception {
-        logger.info("═══════════════════════════════════════════════════════════════");
-        logger.info("DEBUG: WRITER.write() CALLED");
-        logger.info("DEBUG: Writer instance hash: {}", this.hashCode());
-        logger.info("DEBUG: Chunk size: {}", items.size());
-        logger.info("═══════════════════════════════════════════════════════════════");
         logger.info("WRITER: Writing batch of {} documents to vector DB", items.size());
 
         // Track documents in this write batch for rollback detection
@@ -185,7 +180,7 @@ public class DMSDocumentWriter implements ItemWriter<ProcessedDocument> {
                     uniqueDocuments.size(), baseFileCount + uniqueDocuments.size());
 
             } catch (Exception e) {
-                logger.error("  └─ ✗ Write failed for DMSN:{}: {}", doc.getDmsn(), e.getMessage());
+                logger.error("  └─ ✗ Write failed for DMSN:{}: {}", doc.getDmsn(), e.getMessage(), e);
                 errorLogger.log(doc.getDmsn(), doc.getBusinessUnit(), "WRITE_FAILED", e.getMessage());
 
                 checkpointManager.updateProgress(

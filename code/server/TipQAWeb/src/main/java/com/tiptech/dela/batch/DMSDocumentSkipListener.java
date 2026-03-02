@@ -33,9 +33,17 @@ public class DMSDocumentSkipListener implements SkipListener<DmsDocument, Proces
 
     private final DelaSkippedDocumentRepository skippedDocRepository;
     private final ErrorLogger errorLogger;
-    private final CheckpointManager checkpointManager;
+    //private final CheckpointManager checkpointManager;
 
     private Long jobExecutionId;
+
+    /**
+     * Injected so that process-skipped documents can advance lastProcessedDmsn.
+     * Without this, the reader's "DMSN > lastProcessedDmsn" query keeps returning
+     * the same failing documents on every page because the checkpoint never moves past them.
+     */
+    @org.springframework.beans.factory.annotation.Autowired
+    private CheckpointManager checkpointManager;
 
     /**
      * Constructor with dependency injection
@@ -87,7 +95,7 @@ public class DMSDocumentSkipListener implements SkipListener<DmsDocument, Proces
      *
      * Happens when:
      * - Text extraction fails (Apache Tika error)
-     * - Embedding generation fails (DGPT API timeout/error)
+     * - Embedding generation fails (API timeout/error)
      * - Processing timeout exceeded (300 seconds)
      * - Chunking fails
      *
@@ -138,6 +146,32 @@ public class DMSDocumentSkipListener implements SkipListener<DmsDocument, Proces
         } catch (Exception e) {
             logger.error("✗ Failed to record skipped document in database: {}", e.getMessage());
         }
+
+        // Advance the checkpoint past this DMSN so the reader does not re-query it.
+        //
+        // Root cause of the infinite-loop bug:
+        //   DMSDocumentReader.readNormalDocuments() uses "DMSN > lastProcessedDmsn".
+        //   lastProcessedDmsn is only written by DMSDocumentWriter.write(), which is
+        //   never reached for process-skipped items.  The checkpoint therefore stays
+        //   below the failing DMSNs and the reader returns the same 6 documents on
+        //   every page, causing an infinite skip → re-read → skip cycle.
+        //
+        // Fix: call updateProgress() here (status="FAILED", chunks=0) AFTER
+        //   recordSkippedDocument() so that retry_count increment logic runs first
+        //   and the skipped document is already persisted before checkpoint moves.
+        //
+        // CheckpointManager.updateProgress() is now forward-only (high-water mark),
+        //   so writer calls for earlier-DMSN items in the same chunk cannot regress
+        //   the checkpoint backward after this skip listener advances it.
+        try {
+            checkpointManager.updateProgress(
+                doc.getDmsn(), doc.getBusinessUnit(), "FAILED", 0);
+            logger.info("✓ Checkpoint advanced past skipped DMSN:{} (BU:{}) — re-read loop prevented",
+                doc.getDmsn(), doc.getBusinessUnit());
+        } catch (Exception ex) {
+            logger.error("✗ Failed to advance checkpoint for skipped DMSN:{}: {}",
+                doc.getDmsn(), ex.getMessage());
+        }
     }
 
     /**
@@ -152,10 +186,14 @@ public class DMSDocumentSkipListener implements SkipListener<DmsDocument, Proces
      */
     @Override
     public void onSkipInWrite(ProcessedDocument doc, Throwable t) {
-        String errorMessage = t.getMessage();
+        String errorMessage = t.getMessage() != null ? t.getMessage() : t.getClass().getSimpleName();
 
-        logger.warn("Document skipped during WRITE phase: DMSN={}, BU={}, Message={}",
-            doc.getDmsn(), doc.getBusinessUnit(), errorMessage);
+        logger.warn("═══════════════════════════════════════════════════════════════");
+        logger.warn("SKIP LISTENER: Document skipped during WRITE phase");
+        logger.warn("  DMSN: {}", doc.getDmsn());
+        logger.warn("  BusinessUnit: {}", doc.getBusinessUnit());
+        logger.warn("  ErrorMessage: {}", errorMessage);
+        logger.warn("═══════════════════════════════════════════════════════════════");
 
         // Record in skipped documents table
         skippedDocRepository.recordSkippedDocument(
@@ -167,6 +205,27 @@ public class DMSDocumentSkipListener implements SkipListener<DmsDocument, Proces
             errorMessage,
             jobExecutionId
         );
+
+        // CRITICAL: Advance checkpoint past this DMSN to prevent infinite re-read loop.
+        //
+        // Root cause of the 24-hour infinite loop:
+        //   After write retries are exhausted, Spring Batch calls onSkipInWrite and marks
+        //   the item as skipped.  Without advancing the checkpoint here, the reader's
+        //   "DMSN > lastProcessedDmsn" query keeps returning the same failing document on
+        //   every subsequent page — re-embedding it (Bedrock cost) and retrying writes
+        //   indefinitely.
+        //
+        // Mirrors the same fix already in onSkipInProcess so both skip paths advance
+        // the checkpoint, giving the reader a consistent forward-only high-water mark.
+        try {
+            checkpointManager.updateProgress(
+                doc.getDmsn(), doc.getBusinessUnit(), "FAILED", 0);
+            logger.info("✓ Checkpoint advanced past write-skipped DMSN:{} (BU:{}) — re-read loop prevented",
+                doc.getDmsn(), doc.getBusinessUnit());
+        } catch (Exception ex) {
+            logger.error("✗ Failed to advance checkpoint for write-skipped DMSN:{}: {}",
+                doc.getDmsn(), ex.getMessage());
+        }
     }
 
     /**
@@ -195,9 +254,9 @@ public class DMSDocumentSkipListener implements SkipListener<DmsDocument, Proces
                 return "EXTRACTION_FAILED";
             }
 
-            // Check for embedding errors (DGPT API)
-            if (lowerMessage.contains("embedding") || lowerMessage.contains("dgpt") ||
-                lowerMessage.contains("api") || lowerMessage.contains("vector")) {
+            // Check for embedding errors (AI provider API)
+            if (lowerMessage.contains("embedding") || lowerMessage.contains("api") ||
+                lowerMessage.contains("vector")) {
                 return "EMBEDDING_FAILED";
             }
 

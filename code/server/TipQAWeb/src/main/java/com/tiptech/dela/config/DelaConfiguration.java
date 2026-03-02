@@ -285,115 +285,12 @@ public class DelaConfiguration {
         this.securityPermissionCheckEnabled = securityPermissionCheckEnabled;
     }
 
-    // DGPT Configuration Fields (Deltek GPT Shared Service)
-    private String dgptAuthEndpoint;
-    private String dgptCompletionEndpoint;
-    private String dgptEmbeddingsEndpoint;
-    private String dgptCapabilitiesEndpoint;
-    private String dgptSystemBearerToken;
-    private Integer dgptJwtCacheDurationMinutes = 55;
-    private String dgptPreferredCompletionModel = "gpt4o-mini";
-    private String dgptPreferredEmbeddingModel = "text-embedding-3-large";
-    private Integer dgptMaxRetries = 3;
-    private Integer dgptRetryDelayMs = 2000;
-    private Integer dgptRequestTimeoutSeconds = 120;
-
-    // Redis Configuration (for DGPT JWT caching)
+    // Redis Configuration
     private String redisHost = "localhost";
     private Integer redisPort = 6379;
     private String redisPassword;
     private Integer redisDatabase = 0;
     private Integer redisConnectionTimeout = 2000;
-
-    // DGPT Getters and Setters
-
-    public String getDgptAuthEndpoint() {
-        return dgptAuthEndpoint;
-    }
-
-    public void setDgptAuthEndpoint(String dgptAuthEndpoint) {
-        this.dgptAuthEndpoint = dgptAuthEndpoint;
-    }
-
-    public String getDgptCompletionEndpoint() {
-        return dgptCompletionEndpoint;
-    }
-
-    public void setDgptCompletionEndpoint(String dgptCompletionEndpoint) {
-        this.dgptCompletionEndpoint = dgptCompletionEndpoint;
-    }
-
-    public String getDgptEmbeddingsEndpoint() {
-        return dgptEmbeddingsEndpoint;
-    }
-
-    public void setDgptEmbeddingsEndpoint(String dgptEmbeddingsEndpoint) {
-        this.dgptEmbeddingsEndpoint = dgptEmbeddingsEndpoint;
-    }
-
-    public String getDgptCapabilitiesEndpoint() {
-        return dgptCapabilitiesEndpoint;
-    }
-
-    public void setDgptCapabilitiesEndpoint(String dgptCapabilitiesEndpoint) {
-        this.dgptCapabilitiesEndpoint = dgptCapabilitiesEndpoint;
-    }
-
-    public String getDgptSystemBearerToken() {
-        return dgptSystemBearerToken;
-    }
-
-    public void setDgptSystemBearerToken(String dgptSystemBearerToken) {
-        this.dgptSystemBearerToken = dgptSystemBearerToken;
-    }
-
-    public Integer getDgptJwtCacheDurationMinutes() {
-        return dgptJwtCacheDurationMinutes;
-    }
-
-    public void setDgptJwtCacheDurationMinutes(Integer dgptJwtCacheDurationMinutes) {
-        this.dgptJwtCacheDurationMinutes = dgptJwtCacheDurationMinutes;
-    }
-
-    public String getDgptPreferredCompletionModel() {
-        return dgptPreferredCompletionModel;
-    }
-
-    public void setDgptPreferredCompletionModel(String dgptPreferredCompletionModel) {
-        this.dgptPreferredCompletionModel = dgptPreferredCompletionModel;
-    }
-
-    public String getDgptPreferredEmbeddingModel() {
-        return dgptPreferredEmbeddingModel;
-    }
-
-    public void setDgptPreferredEmbeddingModel(String dgptPreferredEmbeddingModel) {
-        this.dgptPreferredEmbeddingModel = dgptPreferredEmbeddingModel;
-    }
-
-    public Integer getDgptMaxRetries() {
-        return dgptMaxRetries;
-    }
-
-    public void setDgptMaxRetries(Integer dgptMaxRetries) {
-        this.dgptMaxRetries = dgptMaxRetries;
-    }
-
-    public Integer getDgptRetryDelayMs() {
-        return dgptRetryDelayMs;
-    }
-
-    public void setDgptRetryDelayMs(Integer dgptRetryDelayMs) {
-        this.dgptRetryDelayMs = dgptRetryDelayMs;
-    }
-
-    public Integer getDgptRequestTimeoutSeconds() {
-        return dgptRequestTimeoutSeconds;
-    }
-
-    public void setDgptRequestTimeoutSeconds(Integer dgptRequestTimeoutSeconds) {
-        this.dgptRequestTimeoutSeconds = dgptRequestTimeoutSeconds;
-    }
 
     // Redis Getters and Setters
 
@@ -504,9 +401,9 @@ public class DelaConfiguration {
     private String sqliteVectorSupportedDimensions = "256,512,1024,1536";
 
     // Document Processing Configuration (additional properties)
-    private Integer dgptIndexingBatchSize = 50;
-    private Integer dgptChunkSize = 1024;
-    private Integer dgptChunkOverlap = 200;
+    private Integer indexingBatchSize = 50;
+    private Integer indexingChunkSize = 1024;
+    private Integer indexingChunkOverlap = 200;
 
     // Vectorlite HNSW Configuration
     private Integer vectorliteHnswMaxElements = 10000000;
@@ -627,14 +524,14 @@ public class DelaConfiguration {
     public void setSqliteVectorSupportedDimensions(String sqliteVectorSupportedDimensions) { this.sqliteVectorSupportedDimensions = sqliteVectorSupportedDimensions; }
 
     // Document Processing (additional)
-    public Integer getDgptIndexingBatchSize() { return dgptIndexingBatchSize; }
-    public void setDgptIndexingBatchSize(Integer dgptIndexingBatchSize) { this.dgptIndexingBatchSize = dgptIndexingBatchSize; }
+    public Integer getIndexingBatchSize() { return indexingBatchSize; }
+    public void setIndexingBatchSize(Integer indexingBatchSize) { this.indexingBatchSize = indexingBatchSize; }
 
-    public Integer getDgptChunkSize() { return dgptChunkSize; }
-    public void setDgptChunkSize(Integer dgptChunkSize) { this.dgptChunkSize = dgptChunkSize; }
+    public Integer getIndexingChunkSize() { return indexingChunkSize; }
+    public void setIndexingChunkSize(Integer indexingChunkSize) { this.indexingChunkSize = indexingChunkSize; }
 
-    public Integer getDgptChunkOverlap() { return dgptChunkOverlap; }
-    public void setDgptChunkOverlap(Integer dgptChunkOverlap) { this.dgptChunkOverlap = dgptChunkOverlap; }
+    public Integer getIndexingChunkOverlap() { return indexingChunkOverlap; }
+    public void setIndexingChunkOverlap(Integer indexingChunkOverlap) { this.indexingChunkOverlap = indexingChunkOverlap; }
 
     // Vectorlite HNSW
     public Integer getVectorliteHnswMaxElements() { return vectorliteHnswMaxElements; }

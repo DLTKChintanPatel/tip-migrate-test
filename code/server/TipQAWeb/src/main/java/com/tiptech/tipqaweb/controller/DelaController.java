@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 import java.io.ByteArrayInputStream;
 import java.io.PrintWriter;
 import java.util.ArrayList;
-import java.util.Base64;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -30,11 +30,6 @@ import java.util.UUID;
 
 // Apache Tika for document text extraction (Office docs)
 import org.apache.tika.Tika;
-import org.apache.tika.exception.TikaException;
-
-// Apache PDFBox for direct PDF text extraction (bypassing Tika)
-import org.apache.pdfbox.pdmodel.PDDocument;
-import org.apache.pdfbox.text.PDFTextStripper;
 
 // Apache POI for Office document parsing with lenient mode
 import org.apache.poi.openxml4j.opc.OPCPackage;
@@ -98,10 +93,7 @@ public class DelaController {
     @Autowired
     private com.tiptech.dela.service.DelaVectorSearchService vectorSearchService;
 
-    // MIGRATION v2.0.0: Using AIProviderFactory for multi-provider support
-    // Old: DGPTService dgptService (direct DGPT dependency - kept commented for reference)
-    // @Autowired
-    // private com.tiptech.dela.service.DGPTService dgptService;
+    // Using AIProviderFactory for multi-provider support (OpenAI/Azure/Bedrock/Anthropic)
 
     @Autowired
     private com.tiptech.dela.provider.AIProviderFactory aiProviderFactory;
@@ -111,6 +103,9 @@ public class DelaController {
 
     @Autowired
     private com.tiptech.dela.parser.ParserRegistry parserRegistry;
+
+    @Autowired
+    private com.tiptech.dela.config.DelaConfiguration delaConfiguration;
 
     // Apache Tika for extracting text from Office documents (Word, Excel, PowerPoint)
     // PDFBox is used directly for PDF files (bypassing Tika parser complexity)
@@ -374,8 +369,8 @@ public class DelaController {
                                     "Please answer based on the context above and cite the document names.";
 
                             // Step 4: Build messages with conversation history
-                            List<com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message> messages = new ArrayList<>();
-                            messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message("system", systemPrompt));
+                            List<com.tiptech.dela.model.ai.AICompletionRequest.Message> messages = new ArrayList<>();
+                            messages.add(new com.tiptech.dela.model.ai.AICompletionRequest.Message("system", systemPrompt));
 
                             // Load conversation history (last 10 messages for context)
                             List<com.tiptech.dela.service.DelaConversationService.ConversationMessage> history =
@@ -385,23 +380,23 @@ public class DelaController {
                             for (com.tiptech.dela.service.DelaConversationService.ConversationMessage msg : history) {
                                 // Skip system messages from history (we already added system prompt)
                                 if (!"system".equals(msg.getRole())) {
-                                    messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message(
+                                    messages.add(new com.tiptech.dela.model.ai.AICompletionRequest.Message(
                                             msg.getRole(), msg.getContent()));
                                 }
                             }
 
                             // Add current user prompt with RAG context
-                            messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message("user", userPrompt));
+                            messages.add(new com.tiptech.dela.model.ai.AICompletionRequest.Message("user", userPrompt));
 
-                            // MIGRATION v2.0.0: Using AIProviderFactory for multi-provider support
-                            // Get completion from configured provider (DGPT/OpenAI/Azure/Bedrock/Anthropic)
+                            // Get completion from configured provider (OpenAI/Azure/Bedrock/Anthropic)
                             com.tiptech.dela.model.ai.AICompletionRequest aiRequest =
                                     new com.tiptech.dela.model.ai.AICompletionRequest();
                             aiRequest.setUserEmail(userInfo.getLoginId());
-                            aiRequest.setMessages(convertToUnifiedMessages(messages));
+                            aiRequest.setMessages(messages);
                             aiRequest.setSessionUuid(conversationId);
                             aiRequest.setCompletionIndex(1);
                             aiRequest.setFeatureTag("dela-rag-chat");
+                            aiRequest.setMaxTokens(delaConfiguration.getBedrockMaxTokens());
 
                             com.tiptech.dela.provider.AIProviderService completionProvider =
                                     aiProviderFactory.getCompletionProvider();
@@ -580,8 +575,8 @@ public class DelaController {
                                     "Please answer based on the context above and cite the document names.";
 
                             // Step 4: Build messages with conversation history
-                            List<com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message> messages = new ArrayList<>();
-                            messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message("system", systemPrompt));
+                            List<com.tiptech.dela.model.ai.AICompletionRequest.Message> messages = new ArrayList<>();
+                            messages.add(new com.tiptech.dela.model.ai.AICompletionRequest.Message("system", systemPrompt));
 
                             // Load conversation history (last 10 messages for context)
                             List<com.tiptech.dela.service.DelaConversationService.ConversationMessage> history =
@@ -591,23 +586,23 @@ public class DelaController {
                             for (com.tiptech.dela.service.DelaConversationService.ConversationMessage msg : history) {
                                 // Skip system messages from history (we already added system prompt)
                                 if (!"system".equals(msg.getRole())) {
-                                    messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message(
+                                    messages.add(new com.tiptech.dela.model.ai.AICompletionRequest.Message(
                                             msg.getRole(), msg.getContent()));
                                 }
                             }
 
                             // Add current user prompt with RAG context
-                            messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message("user", userPrompt));
+                            messages.add(new com.tiptech.dela.model.ai.AICompletionRequest.Message("user", userPrompt));
 
-                            // MIGRATION v2.0.0: Using AIProviderFactory for multi-provider support
-                            // Get completion from configured provider (DGPT/OpenAI/Azure/Bedrock/Anthropic)
+                            // Get completion from configured provider (OpenAI/Azure/Bedrock/Anthropic)
                             com.tiptech.dela.model.ai.AICompletionRequest aiRequest =
                                     new com.tiptech.dela.model.ai.AICompletionRequest();
                             aiRequest.setUserEmail(userInfo.getLoginId());
-                            aiRequest.setMessages(convertToUnifiedMessages(messages));
+                            aiRequest.setMessages(messages);
                             aiRequest.setSessionUuid(conversationId);
                             aiRequest.setCompletionIndex(1);
                             aiRequest.setFeatureTag("dela-rag-chat");
+                            aiRequest.setMaxTokens(delaConfiguration.getBedrockMaxTokens());
 
                             com.tiptech.dela.provider.AIProviderService completionProvider =
                                     aiProviderFactory.getCompletionProvider();
@@ -733,7 +728,8 @@ public class DelaController {
      */
     private ResponseEntity<?> handleTaskGet(Object params, Object id, HttpServletRequest request) {
         try {
-            // TODO: Implement task retrieval
+            // Pending A2A protocol integration: requires a persistent task store
+            // keyed by task ID, populated when tasks/send creates an async task.
             logger.warn("tasks/get called but not yet implemented");
             return ResponseEntity.ok(createErrorResponse(-32601, "Task retrieval not yet implemented", id));
 
@@ -749,7 +745,8 @@ public class DelaController {
      */
     private ResponseEntity<?> handleTaskCancel(Object params, Object id, HttpServletRequest request) {
         try {
-            // TODO: Implement task cancellation
+            // Pending A2A protocol integration: requires signalling the running task
+            // thread/future identified by task ID from the persistent task store.
             logger.warn("tasks/cancel called but not yet implemented");
             return ResponseEntity.ok(createErrorResponse(-32601, "Task cancellation not yet implemented", id));
 
@@ -765,7 +762,8 @@ public class DelaController {
      */
     private ResponseEntity<?> handleTaskResubscribe(Object params, Object id, HttpServletRequest request, HttpServletResponse response) {
         try {
-            // TODO: Implement task resubscription with SSE
+            // Pending A2A protocol integration: requires reopening an SSE stream
+            // for an existing task ID and replaying any missed events from the task store.
             logger.warn("tasks/resubscribe called but not yet implemented");
             return ResponseEntity.ok(createErrorResponse(-32601, "Task resubscription not yet implemented", id));
 
@@ -864,7 +862,7 @@ public class DelaController {
                             .body(Map.of("success", false, "message", "Either embeddingModel or completionModel must be provided"));
                 }
 
-                boolean testResult = false;
+                AIResponseValidator.ValidationResult testResult = null;
                 String errorDetail = "";
 
                 if (isEmbeddingTest) {
@@ -888,19 +886,32 @@ public class DelaController {
 
                 long latencyMs = System.currentTimeMillis() - startTime;
 
-                if (testResult) {
+                if (!errorDetail.isEmpty()) {
+                    // Exception thrown: HTTP error, network failure, or Stage 1 error detected
+                    result.put("success", false);
+                    result.put("message", errorDetail);
+                    result.put("latencyMs", latencyMs);
+                } else if (testResult != null && testResult.getStatus() == AIResponseValidator.ValidationStatus.CONFIRMED_SUCCESS) {
+                    // Stage 2 Tier 1: known provider schema matched — data verified
                     result.put("success", true);
-                    result.put("message", "Connection successful. Endpoint is responding correctly.");
+                    result.put("message", testResult.getMessage());
+                    result.put("latencyMs", latencyMs);
+                } else if (testResult != null && testResult.getStatus() == AIResponseValidator.ValidationStatus.UNVERIFIED_SUCCESS) {
+                    // Stage 2 Tier 2: no error detected but format unrecognized — warn user
+                    result.put("success", true);
+                    result.put("warning", true);
+                    result.put("message", testResult.getMessage());
                     result.put("latencyMs", latencyMs);
                 } else {
+                    // Stage 2 Tier 3: response received but no usable data found
                     result.put("success", false);
-                    result.put("message", "Connection failed. " + (errorDetail.isEmpty() ?
-                            "The endpoint is unreachable or the API key is invalid." : errorDetail));
+                    result.put("message", testResult != null ? testResult.getMessage() :
+                            "Connection failed. The endpoint is unreachable or the API key is invalid.");
                     result.put("latencyMs", latencyMs);
                 }
 
-                logger.info("Connection test completed for user {}: success={}, latency={}ms",
-                        loginId, testResult, latencyMs);
+                logger.info("Connection test completed for user {}: status={}, latency={}ms",
+                        loginId, testResult != null ? testResult.getStatus() : "FAILED", latencyMs);
 
                 return ResponseEntity.ok(result);
 
@@ -921,15 +932,82 @@ public class DelaController {
     }
 
     /**
+     * Converts an HttpClientErrorException into a clean, user-readable message.
+     * Strips the raw "HTTP 4xx:" prefix, parses the JSON body for the real reason,
+     * and returns a sentence the user can act on directly.
+     */
+    private String buildHttpErrorMessage(org.springframework.web.client.HttpClientErrorException e, String providerName) {
+        int status = e.getStatusCode().value();
+        String rawBody = e.getResponseBodyAsString();
+
+        // Try to extract a human-readable message from the JSON response body
+        String extractedMessage = null;
+        try {
+            // Handles both {"Message":"..."} (Bedrock) and {"message":"..."} (OpenAI / generic)
+            com.fasterxml.jackson.databind.ObjectMapper mapper = new com.fasterxml.jackson.databind.ObjectMapper();
+            @SuppressWarnings("unchecked")
+            Map<String, Object> bodyMap = mapper.readValue(rawBody, Map.class);
+            for (String key : new String[]{"Message", "message", "error_description", "error"}) {
+                Object val = bodyMap.get(key);
+                if (val instanceof String && !((String) val).isEmpty()) {
+                    extractedMessage = (String) val;
+                    break;
+                }
+                // OpenAI wraps error: { "error": { "message": "..." } }
+                if (val instanceof Map) {
+                    Object nested = ((Map<?, ?>) val).get("message");
+                    if (nested instanceof String && !((String) nested).isEmpty()) {
+                        extractedMessage = (String) nested;
+                        break;
+                    }
+                }
+            }
+        } catch (Exception ignored) {
+            // Body is not JSON — fall through to status-based message
+        }
+
+        // Build clean message based on HTTP status
+        switch (status) {
+            case 401:
+                return providerName + ": Authentication failed. Your API Key is invalid or not recognized. Please check your credentials.";
+            case 403:
+                if (extractedMessage != null) {
+                    return providerName + ": " + extractedMessage + " Please generate a new token from your provider console.";
+                }
+                return providerName + ": Access denied (403). Your API Key may be expired or lack the required permissions.";
+            case 404:
+                return providerName + ": Endpoint not found (404). Check that the URL and model name are correct.";
+            case 429:
+                return providerName + ": Rate limit exceeded (429). Too many requests — wait a moment and try again.";
+            default:
+                if (extractedMessage != null) {
+                    return providerName + ": " + extractedMessage;
+                }
+                return providerName + ": Request failed with status " + status + ". Check your configuration.";
+        }
+    }
+
+    /**
      * Helper method to test embedding endpoint with actual API call
      * Supports multiple AI providers: OpenAI, Azure OpenAI, Anthropic (via Voyage AI for embeddings)
      */
-    private boolean testEmbeddingEndpointWithActualCall(String endpoint, String apiKey, String embeddingModel) {
+    private AIResponseValidator.ValidationResult testEmbeddingEndpointWithActualCall(String endpoint, String apiKey, String embeddingModel) {
+        // Detect provider type from endpoint URL
+        boolean isAzure     = endpoint.contains("azure.com") || endpoint.contains("/openai/deployments/");
+        boolean isOpenAI    = endpoint.contains("api.openai.com");
+        boolean isAnthropic = endpoint.contains("api.anthropic.com");
+        boolean isBedrock   = endpoint.contains("bedrock-runtime") || endpoint.contains("amazonaws.com");
+
+        // Derive a human-readable provider name from the endpoint URL.
+        // This is passed into the validator so error messages always name the right platform.
+        String providerName;
+        if      (isAzure)     providerName = "Azure OpenAI";
+        else if (isOpenAI)    providerName = "OpenAI";
+        else if (isAnthropic) providerName = "Anthropic";
+        else if (isBedrock)   providerName = "AWS Bedrock";
+        else                  providerName = "the AI provider";
+
         try {
-            // Detect provider type from endpoint URL
-            boolean isAzure = endpoint.contains("azure.com") || endpoint.contains("/openai/deployments/");
-            boolean isOpenAI = endpoint.contains("api.openai.com");
-            boolean isAnthropic = endpoint.contains("api.anthropic.com");
 
             // Validate provider supports embeddings
             if (isAnthropic) {
@@ -946,6 +1024,9 @@ public class DelaController {
             String embeddingUrl;
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_JSON);
+            // Explicitly restrict Accept to application/json — required by AWS Bedrock invoke endpoint
+            // (Spring RestTemplate defaults include */* which Bedrock rejects with 400)
+            headers.setAccept(java.util.Collections.singletonList(MediaType.APPLICATION_JSON));
 
             // Build request based on provider type
             if (isAzure) {
@@ -968,6 +1049,18 @@ public class DelaController {
                 }
                 headers.set("Authorization", "Bearer " + apiKey);
                 logger.info("Testing OpenAI embedding endpoint: {}", embeddingUrl);
+            } else if (isBedrock) {
+                // AWS Bedrock format: {endpoint}/model/{modelId}/invoke
+                // Model ID may need :0 version suffix (e.g. amazon.titan-embed-text-v2 → amazon.titan-embed-text-v2:0)
+                String baseUrl = endpoint.endsWith("/") ? endpoint.substring(0, endpoint.length() - 1) : endpoint;
+                String bedrockModelId = embeddingModel;
+                // Append :0 if no version suffix present and model is not already versioned
+                if (!bedrockModelId.contains(":")) {
+                    bedrockModelId = bedrockModelId + ":0";
+                }
+                embeddingUrl = baseUrl + "/model/" + bedrockModelId + "/invoke";
+                headers.set("Authorization", "Bearer " + apiKey);
+                logger.info("Testing AWS Bedrock embedding endpoint: {}", embeddingUrl);
             } else {
                 // Generic format - try OpenAI style first
                 // Check if endpoint already includes the full path
@@ -982,25 +1075,46 @@ public class DelaController {
                 logger.info("Testing generic embedding endpoint: {}", embeddingUrl);
             }
 
-            // Build request body
+            // Build request body — format differs per provider
             Map<String, Object> requestBody = new HashMap<>();
-            requestBody.put("input", "test");
-            requestBody.put("model", embeddingModel);
+            if (isBedrock) {
+                // Bedrock Titan format: {"inputText": "..."}
+                // Bedrock Cohere format: {"texts": ["..."], "input_type": "search_query"}
+                if (embeddingModel.toLowerCase().contains("cohere")) {
+                    requestBody.put("texts", java.util.Collections.singletonList("test"));
+                    requestBody.put("input_type", "search_query");
+                } else {
+                    // Titan (default for Bedrock)
+                    requestBody.put("inputText", "test");
+                }
+            } else {
+                // OpenAI / Azure / Generic format
+                requestBody.put("input", "test");
+                requestBody.put("model", embeddingModel);
+            }
 
             HttpEntity<Map<String, Object>> request = new HttpEntity<>(requestBody, headers);
 
             // Make API call
             ResponseEntity<Map> response = restTemplate.postForEntity(embeddingUrl, request, Map.class);
 
-            boolean success = response.getStatusCode() == HttpStatus.OK &&
-                    response.getBody() != null;
+            // Stage 1: Universal error detection — catches errors hidden inside HTTP 200 bodies
+            // (e.g. AWS Bedrock Coral errors, expired tokens returned as 200).
+            // providerName is passed so every error message names the correct platform.
+            String detectedError = AIResponseValidator.detectError(response.getBody(), providerName);
+            if (detectedError != null) {
+                logger.error("Embedding test - error detected in response body: {}", detectedError);
+                throw new RuntimeException(detectedError);
+            }
 
-            logger.info("Embedding endpoint test result: {}", success);
-            return success;
+            // Stage 2: Confirm the response actually contains embedding data
+            AIResponseValidator.ValidationResult validationResult = AIResponseValidator.validateEmbedding(response.getBody());
+            logger.info("Embedding endpoint test result: {} - {}", validationResult.getStatus(), validationResult.getMessage());
+            return validationResult;
 
         } catch (org.springframework.web.client.HttpClientErrorException e) {
             logger.error("Embedding endpoint test failed with HTTP error: {} - {}", e.getStatusCode(), e.getResponseBodyAsString());
-            throw new RuntimeException("HTTP " + e.getStatusCode() + ": " + e.getResponseBodyAsString());
+            throw new RuntimeException(buildHttpErrorMessage(e, providerName));
         } catch (Exception e) {
             logger.error("Embedding endpoint test failed: {}", e.getMessage());
             throw new RuntimeException(e.getMessage());
@@ -1011,8 +1125,23 @@ public class DelaController {
      * Helper method to test completion endpoint with actual API call
      * Supports multiple AI providers: OpenAI, Azure OpenAI, Anthropic
      */
-    private boolean testCompletionEndpointWithActualCall(String endpoint, String apiKey, String completionModel,
-                                                         Integer maxTokens) {
+    private AIResponseValidator.ValidationResult testCompletionEndpointWithActualCall(String endpoint, String apiKey, String completionModel,
+                                                                                      Integer maxTokens) {
+        // Detect provider type from endpoint URL
+        boolean isAzure     = endpoint.contains("azure.com") || endpoint.contains("/openai/deployments/");
+        boolean isOpenAI    = endpoint.contains("api.openai.com");
+        boolean isAnthropic = endpoint.contains("api.anthropic.com");
+        boolean isBedrock   = endpoint.contains("bedrock-runtime") || endpoint.contains("amazonaws.com");
+
+        // Derive a human-readable provider name from the endpoint URL.
+        // This is passed into the validator so error messages always name the right platform.
+        String providerName;
+        if      (isAzure)     providerName = "Azure OpenAI";
+        else if (isOpenAI)    providerName = "OpenAI";
+        else if (isAnthropic) providerName = "Anthropic";
+        else if (isBedrock)   providerName = "AWS Bedrock";
+        else                  providerName = "the AI provider";
+
         try {
             // Configure RestTemplate with timeouts
             org.springframework.http.client.SimpleClientHttpRequestFactory requestFactory =
@@ -1021,14 +1150,12 @@ public class DelaController {
             requestFactory.setReadTimeout(30000);    // 30 seconds
             RestTemplate restTemplate = new RestTemplate(requestFactory);
 
-            // Detect provider type from endpoint URL
-            boolean isAzure = endpoint.contains("azure.com") || endpoint.contains("/openai/deployments/");
-            boolean isOpenAI = endpoint.contains("api.openai.com");
-            boolean isAnthropic = endpoint.contains("api.anthropic.com");
-
             String completionUrl;
             HttpHeaders headers = new HttpHeaders();
             headers.setContentType(MediaType.APPLICATION_JSON);
+            // Explicitly restrict Accept to application/json — required by AWS Bedrock invoke endpoint
+            // (Spring RestTemplate defaults include */* which Bedrock rejects with 400)
+            headers.setAccept(java.util.Collections.singletonList(MediaType.APPLICATION_JSON));
             Map<String, Object> requestBody = new HashMap<>();
 
             // Build request based on provider type
@@ -1120,26 +1247,23 @@ public class DelaController {
             // Make API call
             ResponseEntity<Map> response = restTemplate.postForEntity(completionUrl, request, Map.class);
 
-            // Validate response based on provider
-            boolean success;
-            if (isAnthropic) {
-                // Anthropic response has "content" array
-                success = response.getStatusCode() == HttpStatus.OK &&
-                        response.getBody() != null &&
-                        response.getBody().containsKey("content");
-            } else {
-                // OpenAI and Azure response have "choices" array
-                success = response.getStatusCode() == HttpStatus.OK &&
-                        response.getBody() != null &&
-                        response.getBody().containsKey("choices");
+            // Stage 1: Universal error detection — catches errors hidden inside HTTP 200 bodies
+            // (e.g. AWS Bedrock Coral errors, expired tokens returned as 200).
+            // providerName is passed so every error message names the correct platform.
+            String detectedError = AIResponseValidator.detectError(response.getBody(), providerName);
+            if (detectedError != null) {
+                logger.error("Completion test - error detected in response body: {}", detectedError);
+                throw new RuntimeException(detectedError);
             }
 
-            logger.info("Completion endpoint test result: {}", success);
-            return success;
+            // Stage 2: Confirm the response actually contains completion text
+            AIResponseValidator.ValidationResult validationResult = AIResponseValidator.validateCompletion(response.getBody());
+            logger.info("Completion endpoint test result: {} - {}", validationResult.getStatus(), validationResult.getMessage());
+            return validationResult;
 
         } catch (org.springframework.web.client.HttpClientErrorException e) {
             logger.error("Completion endpoint test failed with HTTP error: {} - {}", e.getStatusCode(), e.getResponseBodyAsString());
-            throw new RuntimeException("HTTP " + e.getStatusCode() + ": " + e.getResponseBodyAsString());
+            throw new RuntimeException(buildHttpErrorMessage(e, providerName));
         } catch (Exception e) {
             logger.error("Completion endpoint test failed: {}", e.getMessage());
             throw new RuntimeException(e.getMessage());
@@ -1187,8 +1311,8 @@ public class DelaController {
                 vectorExtensionLoaded = documentIndexingService.isVectorExtensionAvailable();
                 logger.info("Vector extension status: {}", vectorExtensionLoaded);
 
-                // Check if database is initialized
-                // This checks if the dela_documents table exists and is accessible
+                // Check if database is initialized by querying indexing stats.
+                // A non-null result confirms the dela_documents table exists and is accessible.
                 try {
                     Map<String, Object> stats = documentIndexingService.getIndexingStats();
                     databaseInitialized = stats != null;
@@ -1196,14 +1320,6 @@ public class DelaController {
                 } catch (Exception e) {
                     logger.warn("Database not fully initialized", e);
                     databaseInitialized = false;
-                }
-
-                // Initialize database if needed
-                if (!databaseInitialized) {
-                    logger.info("Initializing Dela database...");
-                    // TODO: Add database initialization method to documentIndexingService
-                    // For now, assume it's initialized
-                    databaseInitialized = true;
                 }
 
                 boolean success = databaseInitialized && vectorExtensionLoaded;
@@ -1287,9 +1403,9 @@ public class DelaController {
             }
 
             // Check if services are available
-            if (!documentIndexingService.isDGPTAvailable(userInfo.getLoginId())) {
+            if (!documentIndexingService.isEmbeddingProviderAvailable(userInfo.getLoginId())) {
                 return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
-                        .body(Map.of("error", "DGPT service not available"));
+                        .body(Map.of("error", "Embedding service not available"));
             }
 
             if (!documentIndexingService.isVectorExtensionAvailable()) {
@@ -1324,7 +1440,7 @@ public class DelaController {
             Map<String, Object> stats = documentIndexingService.getIndexingStats();
 
             // Add service status
-            stats.put("dgptAvailable", documentIndexingService.isDGPTAvailable(userInfo.getLoginId()));
+            stats.put("embeddingProviderAvailable", documentIndexingService.isEmbeddingProviderAvailable(userInfo.getLoginId()));
             stats.put("vectorExtensionAvailable", documentIndexingService.isVectorExtensionAvailable());
 
             return ResponseEntity.ok(stats);
@@ -1829,7 +1945,6 @@ public class DelaController {
 
     /**
      * Handle general chat or system help without vector search
-     * Uses DGPT for conversation without document retrieval
      */
     private String handleChatWithoutDocuments(String userMessage, String conversationId, MessageIntent intent) {
         try {
@@ -1850,8 +1965,8 @@ public class DelaController {
                         "Be friendly, helpful, and professional. Maintain context from the conversation.";
             }
 
-            List<com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message> messages = new ArrayList<>();
-            messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message("system", systemPrompt));
+            List<com.tiptech.dela.model.ai.AICompletionRequest.Message> messages = new ArrayList<>();
+            messages.add(new com.tiptech.dela.model.ai.AICompletionRequest.Message("system", systemPrompt));
 
             // Load conversation history (last 10 messages for context)
             List<com.tiptech.dela.service.DelaConversationService.ConversationMessage> history =
@@ -1859,21 +1974,21 @@ public class DelaController {
 
             for (com.tiptech.dela.service.DelaConversationService.ConversationMessage msg : history) {
                 if (!"system".equals(msg.getRole())) {
-                    messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message(
+                    messages.add(new com.tiptech.dela.model.ai.AICompletionRequest.Message(
                             msg.getRole(), msg.getContent()));
                 }
             }
 
-            messages.add(new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message("user", userMessage));
+            messages.add(new com.tiptech.dela.model.ai.AICompletionRequest.Message("user", userMessage));
 
-            // MIGRATION v2.0.0: Using AIProviderFactory for multi-provider support
             com.tiptech.dela.model.ai.AICompletionRequest aiRequest =
                     new com.tiptech.dela.model.ai.AICompletionRequest();
             aiRequest.setUserEmail(userInfo.getLoginId());
-            aiRequest.setMessages(convertToUnifiedMessages(messages));
+            aiRequest.setMessages(messages);
             aiRequest.setSessionUuid(conversationId);
             aiRequest.setCompletionIndex(1);
             aiRequest.setFeatureTag(intent == MessageIntent.SYSTEM_HELP ? "dela-system-help" : "dela-general-chat");
+            aiRequest.setMaxTokens(delaConfiguration.getBedrockMaxTokens());
 
             com.tiptech.dela.provider.AIProviderService completionProvider =
                     aiProviderFactory.getCompletionProvider();
@@ -2013,31 +2128,6 @@ public class DelaController {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(Map.of("error", "Failed to delete conversations: " + e.getMessage()));
         }
-    }
-
-    // ============================================================
-    // MIGRATION v2.0.0: Helper Methods for Multi-Provider Support
-    // ============================================================
-
-    /**
-     * Convert DGPT message format to unified AICompletionRequest.Message format
-     * This allows seamless migration from DGPT to any provider (OpenAI, Azure, Bedrock, Anthropic)
-     */
-    private List<com.tiptech.dela.model.ai.AICompletionRequest.Message> convertToUnifiedMessages(
-            List<com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message> dgptMessages) {
-
-        List<com.tiptech.dela.model.ai.AICompletionRequest.Message> unifiedMessages = new ArrayList<>();
-
-        for (com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message dgptMsg : dgptMessages) {
-            com.tiptech.dela.model.ai.AICompletionRequest.Message unifiedMsg =
-                    new com.tiptech.dela.model.ai.AICompletionRequest.Message(
-                            dgptMsg.getRole(),
-                            dgptMsg.getContent()
-                    );
-            unifiedMessages.add(unifiedMsg);
-        }
-
-        return unifiedMessages;
     }
 
     // ========================================================================
@@ -2341,5 +2431,280 @@ public class DelaController {
             textContent.length(), fileName);
 
         return textContent.toString().trim();
+    }
+
+    // ============================================================
+    // AI RESPONSE VALIDATOR
+    // Generic two-stage validator for all AI provider responses.
+    // Prevents false success when providers return errors inside HTTP 200 bodies.
+    // ============================================================
+
+    /**
+     * Generic two-stage AI response validator covering all four providers:
+     * OpenAI, Azure OpenAI, AWS Bedrock, Anthropic — and future/unknown providers.
+     *
+     * Stage 1 — detectError(): Catches errors hidden in HTTP 200 responses.
+     *   Handles: OpenAI/Azure "error" key, Anthropic "type:error",
+     *            AWS Bedrock Coral "__type" exception, generic proxy "message" errors.
+     *
+     * Stage 2 — validateEmbedding() / validateCompletion(): Confirms the response
+     *   contains actual usable data, not just a non-empty body.
+     *   Tier 1: Known schemas  — OpenAI/Azure and Bedrock/Anthropic formats.
+     *   Tier 2: Generic check  — unknown providers using different field names.
+     *   Tier 3: Unknown format — warns user honestly without false success or false failure.
+     */
+    private static class AIResponseValidator {
+
+        enum ValidationStatus {
+            CONFIRMED_SUCCESS,  // Known schema matched — data verified
+            UNVERIFIED_SUCCESS, // No error detected but format unrecognized — user should verify
+            CONFIRMED_FAILURE   // Error detected or no usable data present
+        }
+
+        static class ValidationResult {
+            private final ValidationStatus status;
+            private final String message;
+
+            ValidationResult(ValidationStatus status, String message) {
+                this.status = status;
+                this.message = message;
+            }
+
+            ValidationStatus getStatus() { return status; }
+            String getMessage() { return message; }
+        }
+
+        /**
+         * Stage 1: Scan response body for error signals regardless of HTTP status.
+         *
+         * @param body         The parsed response body from the provider.
+         * @param providerName The human-readable provider name derived from the endpoint URL
+         *                     (e.g. "OpenAI", "Azure OpenAI", "AWS Bedrock", "Anthropic").
+         *                     Used in all error messages so the user always sees the correct platform name.
+         * @return null when no error is detected, or a user-readable error message if one is found.
+         */
+        static String detectError(Map<String, Object> body, String providerName) {
+            if (body == null) {
+                return "Empty response body received from " + providerName + ".";
+            }
+
+            // OpenAI / Azure / most OpenAI-compatible providers:
+            // { "error": { "message": "...", "type": "...", "code": "..." } }
+            if (body.containsKey("error")) {
+                Object errorObj = body.get("error");
+                if (errorObj instanceof Map) {
+                    Map<?, ?> errorMap = (Map<?, ?>) errorObj;
+                    String message = errorMap.get("message") != null ? String.valueOf(errorMap.get("message")) : null;
+                    String code    = errorMap.get("code")    != null ? String.valueOf(errorMap.get("code"))    : null;
+                    String type    = errorMap.get("type")    != null ? String.valueOf(errorMap.get("type"))    : null;
+                    StringBuilder sb = new StringBuilder(providerName + " error");
+                    if (code != null && !"null".equals(code)) sb.append(" [").append(code).append("]");
+                    if (message != null)     sb.append(": ").append(message);
+                    else if (type != null)   sb.append(": ").append(type);
+                    return sb.toString();
+                }
+                return providerName + " error: " + body.get("error");
+            }
+
+            // Anthropic: { "type": "error", "error": { "type": "...", "message": "..." } }
+            if ("error".equals(body.get("type"))) {
+                Object errorObj = body.get("error");
+                if (errorObj instanceof Map) {
+                    Map<?, ?> errorMap = (Map<?, ?>) errorObj;
+                    String message = errorMap.get("message") != null ? String.valueOf(errorMap.get("message")) : null;
+                    String type    = errorMap.get("type")    != null ? String.valueOf(errorMap.get("type"))    : null;
+                    return providerName + " error"
+                        + (type    != null ? " [" + type + "]" : "")
+                        + (message != null ? ": " + message    : ".");
+                }
+                return providerName + " error.";
+            }
+
+            // AWS Coral protocol — unique to AWS services, cannot appear from any other provider.
+            if (body.containsKey("Output") && body.containsKey("Version")) {
+                Object outputObj = body.get("Output");
+                if (outputObj instanceof Map) {
+                    Map<?, ?> outputMap = (Map<?, ?>) outputObj;
+                    Object exceptionType = outputMap.get("__type");
+                    if (exceptionType != null) {
+                        String typeStr   = String.valueOf(exceptionType);
+                        String shortType = typeStr.contains("#") ? typeStr.substring(typeStr.indexOf("#") + 1) : typeStr;
+                        if (shortType.contains("ExpiredToken")) {
+                            return providerName + ": API Key is expired. Please generate a new token from the AWS console.";
+                        }
+                        if (shortType.contains("UnknownOperation")) {
+                            return providerName + ": Endpoint URL is incorrect. The path '" + shortType + "' is not recognized by AWS. " +
+                                    "Enter only the base URL (e.g. https://bedrock-runtime.us-east-1.amazonaws.com) — the model path is built automatically.";
+                        }
+                        if (shortType.contains("AccessDenied")) {
+                            return providerName + ": Access denied. Check your IAM permissions.";
+                        }
+                        if (shortType.contains("UnrecognizedClient")) {
+                            return providerName + ": Credentials not recognized. The token may be malformed or belong to a different account.";
+                        }
+                        if (shortType.contains("Validation")) {
+                            return providerName + ": Validation error. Check your model ID and region configuration.";
+                        }
+                        return providerName + " error: " + shortType + ". Check your credentials and configuration.";
+                    }
+                }
+                return providerName + ": Unknown error in response.";
+            }
+
+            // Generic proxy / gateway errors: top-level "message" with no recognized success fields.
+            // Catches: { "message": "Unauthorized" }, { "message": "Service unavailable" }, etc.
+            if (body.containsKey("message")
+                    && !body.containsKey("data")
+                    && !body.containsKey("embedding")
+                    && !body.containsKey("choices")
+                    && !body.containsKey("content")
+                    && !body.containsKey("predictions")) {
+                return providerName + " returned an error: " + body.get("message");
+            }
+
+            return null; // No error detected
+        }
+
+        /**
+         * Stage 2: Validate the response contains actual embedding data.
+         * Tier 1 — known schemas: OpenAI/Azure (data[0].embedding), Bedrock (embedding).
+         * Tier 2 — generic check: any numeric array > 50 elements (future/unknown providers).
+         * Tier 3 — unknown format: honest warning, no false result.
+         */
+        static ValidationResult validateEmbedding(Map<String, Object> body) {
+            if (body == null) {
+                return new ValidationResult(ValidationStatus.CONFIRMED_FAILURE, "Empty response body received.");
+            }
+
+            // Tier 1: OpenAI / Azure format: { "data": [{ "embedding": [0.1, 0.2, ...] }] }
+            if (body.containsKey("data")) {
+                Object dataObj = body.get("data");
+                if (dataObj instanceof List) {
+                    List<?> dataList = (List<?>) dataObj;
+                    if (!dataList.isEmpty() && dataList.get(0) instanceof Map) {
+                        Map<?, ?> firstItem = (Map<?, ?>) dataList.get(0);
+                        Object embObj = firstItem.get("embedding");
+                        if (embObj instanceof List && !((List<?>) embObj).isEmpty()) {
+                            int dim = ((List<?>) embObj).size();
+                            return new ValidationResult(ValidationStatus.CONFIRMED_SUCCESS,
+                                "Please click save in the upper right hand corner.");
+                        }
+                    }
+                }
+            }
+
+            // Tier 1: AWS Bedrock Titan format: { "embedding": [0.1, 0.2, ...] }
+            if (body.containsKey("embedding")) {
+                Object embObj = body.get("embedding");
+                if (embObj instanceof List && !((List<?>) embObj).isEmpty()) {
+                    int dim = ((List<?>) embObj).size();
+                    return new ValidationResult(ValidationStatus.CONFIRMED_SUCCESS,
+                        "Please click save in the upper right hand corner");
+                }
+            }
+
+            // Tier 2: Generic semantic check — any numeric array > 50 elements.
+            // Covers future providers using different field names (e.g. Cohere "embeddings": [[...]]).
+            for (Map.Entry<?, ?> entry : body.entrySet()) {
+                Object value = entry.getValue();
+                if (value instanceof List) {
+                    List<?> list = (List<?>) value;
+                    // Direct numeric array: { "someField": [0.1, 0.2, ...] }
+                    if (list.size() > 50 && list.get(0) instanceof Number) {
+                        return new ValidationResult(ValidationStatus.UNVERIFIED_SUCCESS,
+                            "Connection appears successful but response format is unrecognized. " +
+                            "Please verify this endpoint works correctly before saving.");
+                    }
+                    // Nested numeric array: { "someField": [[0.1, 0.2, ...]] }
+                    if (!list.isEmpty() && list.get(0) instanceof List) {
+                        List<?> inner = (List<?>) list.get(0);
+                        if (inner.size() > 50 && inner.get(0) instanceof Number) {
+                            return new ValidationResult(ValidationStatus.UNVERIFIED_SUCCESS,
+                                "Connection appears successful but response format is unrecognized. " +
+                                "Please verify this endpoint works correctly before saving.");
+                        }
+                    }
+                }
+            }
+
+            // Tier 3: Response received but no embedding data found in any recognized format
+            return new ValidationResult(ValidationStatus.CONFIRMED_FAILURE,
+                "Connection responded but no embedding data was found in the response. " +
+                "Check that the correct embedding model name is configured.");
+        }
+
+        /**
+         * Stage 2: Validate the response contains actual completion text.
+         * Tier 1 — known schemas: OpenAI/Azure (choices[0].message.content), Anthropic/Bedrock (content[0].text).
+         * Tier 2 — generic check: any non-trivial string value in the response body.
+         * Tier 3 — unknown format: honest warning, no false result.
+         */
+        static ValidationResult validateCompletion(Map<String, Object> body) {
+            if (body == null) {
+                return new ValidationResult(ValidationStatus.CONFIRMED_FAILURE, "Empty response body received.");
+            }
+
+            // Tier 1: OpenAI / Azure format: { "choices": [{ "message": { "content": "..." } }] }
+            if (body.containsKey("choices")) {
+                Object choicesObj = body.get("choices");
+                if (choicesObj instanceof List) {
+                    List<?> choices = (List<?>) choicesObj;
+                    if (!choices.isEmpty() && choices.get(0) instanceof Map) {
+                        Map<?, ?> firstChoice = (Map<?, ?>) choices.get(0);
+                        Object messageObj = firstChoice.get("message");
+                        if (messageObj instanceof Map) {
+                            Map<?, ?> messageMap = (Map<?, ?>) messageObj;
+                            Object content = messageMap.get("content");
+                            if (content != null && !String.valueOf(content).trim().isEmpty()) {
+                                return new ValidationResult(ValidationStatus.CONFIRMED_SUCCESS,
+                                    "Please click save in the upper right hand corner.");
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Tier 1: Anthropic / Bedrock (Claude) format: { "content": [{ "type": "text", "text": "..." }] }
+            if (body.containsKey("content")) {
+                Object contentObj = body.get("content");
+                if (contentObj instanceof List) {
+                    List<?> contentList = (List<?>) contentObj;
+                    if (!contentList.isEmpty()) {
+                        Object first = contentList.get(0);
+                        if (first instanceof Map) {
+                            Map<?, ?> contentMap = (Map<?, ?>) first;
+                            Object text = contentMap.get("text");
+                            if (text != null && !String.valueOf(text).trim().isEmpty()) {
+                                return new ValidationResult(ValidationStatus.CONFIRMED_SUCCESS,
+                                    "Please click save in the upper right hand corner.");
+                            }
+                        }
+                        // Non-empty content list is a strong success signal even without drilling deeper
+                        return new ValidationResult(ValidationStatus.CONFIRMED_SUCCESS,
+                            "Please click save in the upper right hand corner.");
+                    }
+                }
+            }
+
+            // Tier 2: Generic semantic check — any non-trivial string value (unknown/future providers).
+            // Skips metadata-only fields that are present in every response regardless of success.
+            for (Map.Entry<?, ?> entry : body.entrySet()) {
+                String key = String.valueOf(entry.getKey());
+                if ("id".equals(key) || "model".equals(key) || "object".equals(key) || "created".equals(key)) {
+                    continue;
+                }
+                Object value = entry.getValue();
+                if (value instanceof String && ((String) value).length() > 10) {
+                    return new ValidationResult(ValidationStatus.UNVERIFIED_SUCCESS,
+                        "Connection appears successful but response format is unrecognized. " +
+                        "Please verify this endpoint works correctly before saving.");
+                }
+            }
+
+            // Tier 3: Response received but no completion data found in any recognized format
+            return new ValidationResult(ValidationStatus.CONFIRMED_FAILURE,
+                "Connection responded but no completion data was found in the response. " +
+                "Check that the correct completion model name is configured.");
+        }
     }
 }

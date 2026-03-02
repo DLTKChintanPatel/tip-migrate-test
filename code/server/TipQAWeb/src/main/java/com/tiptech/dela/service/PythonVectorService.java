@@ -6,7 +6,11 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.stereotype.Service;
 
+import jakarta.annotation.PostConstruct;
+import org.springframework.beans.factory.annotation.Value;
+
 import java.io.BufferedReader;
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -15,6 +19,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -39,15 +44,36 @@ public class PythonVectorService {
     private String vectorServiceScript;
     private String databasePath;
 
+    /**
+     * Spring-injected database path from dela.properties (dela.sqlite.path).
+     * Default matches the standard TIP installer path.
+     * Override via environment variable: DELA_SQLITE_PATH=...
+     */
+    @Value("${dela.sqlite.path:C:/Program Files/TIP Technologies, Inc/TIPWEB/dela/dela.db}")
+    private String springConfiguredDatabasePath;
+
     public PythonVectorService() {
+        // Initialization deferred to @PostConstruct so Spring can inject @Value fields first
+    }
+
+    /**
+     * Initialize after Spring has injected all @Value fields.
+     * This ensures dela.sqlite.path from dela.properties is used as the database path.
+     */
+    @PostConstruct
+    public void initialize() {
         // Auto-detect Python executable
         this.pythonExecutable = detectPythonExecutable();
 
         // Resolve vector service script path (try system prop, env, classpath, webapp, cwd)
         this.vectorServiceScript = resolveVectorServiceScript();
 
-        // Set database path (allow override via system property)
-        this.databasePath = System.getProperty("dela.database.path", "C:/TipGit/Tip_Data/dela/dela.db");
+        // Set database path: system property overrides Spring-configured value
+        // Priority: -Ddela.database.path JVM arg > dela.sqlite.path in dela.properties > default
+        String sysPropOverride = System.getProperty("dela.database.path");
+        this.databasePath = (sysPropOverride != null && !sysPropOverride.isBlank())
+            ? sysPropOverride
+            : springConfiguredDatabasePath;
 
         logger.info("Python Vector Service initialized");
         logger.info("Python executable: " + pythonExecutable);
@@ -56,25 +82,72 @@ public class PythonVectorService {
     }
 
     /**
-     * Detect Python executable on the system
+     * Detect Python executable on the system using multiple strategies.
+     *
+     * Priority order:
+     * 1. JVM system property: -Ddela.python.executable=...
+     * 2. Environment variable: DELA_PYTHON_EXECUTABLE=...
+     * 3. Windows Python Launcher (py.exe) - most reliable on Windows
+     * 4. Windows Registry scan (HKCU, then HKLM)
+     * 5. Scan common Windows installation directories
+     * 6. PATH-based detection (python3, python) - cross-platform fallback
      */
     private String detectPythonExecutable() {
-        // Try common Python locations
-        String[] pythonCandidates = {
-            "C:/Users/RameshKumarS/AppData/Local/Programs/Python/Python313/python.exe",
-            "python",
-            "python3",
-            "C:/Python313/python.exe",
-            "C:/Python312/python.exe",
-            "C:/Python311/python.exe"
-        };
+        // 1) JVM system property override (highest priority)
+        String sysProp = System.getProperty("dela.python.executable");
+        if (sysProp != null && !sysProp.isBlank()) {
+            logger.info("Using Python from system property 'dela.python.executable': " + sysProp);
+            return sysProp;
+        }
 
-        for (String candidate : pythonCandidates) {
+        // 2) Environment variable override
+        String envVar = System.getenv("DELA_PYTHON_EXECUTABLE");
+        if (envVar != null && !envVar.isBlank()) {
+            logger.info("Using Python from DELA_PYTHON_EXECUTABLE environment variable: " + envVar);
+            return envVar;
+        }
+
+        boolean isWindows = System.getProperty("os.name", "").toLowerCase().contains("win");
+
+        if (isWindows) {
+            // 3) Windows Python Launcher (py.exe)
+            // Installed to C:\Windows\System32\ by Python for Windows installer.
+            // Works for all installed Python versions without PATH changes.
             try {
-                ProcessBuilder pb = new ProcessBuilder(candidate, "--version");
+                ProcessBuilder pb = new ProcessBuilder("py", "--version");
+                pb.redirectErrorStream(true);
                 Process process = pb.start();
                 if (process.waitFor(5, TimeUnit.SECONDS) && process.exitValue() == 0) {
-                    logger.info("Found Python: " + candidate);
+                    logger.info("Found Python via Windows Launcher (py.exe)");
+                    return "py";
+                }
+            } catch (Exception e) {
+                // py launcher not installed, try next strategy
+            }
+
+            // 4) Windows Registry scan
+            String registryPath = detectPythonFromWindowsRegistry();
+            if (registryPath != null) {
+                logger.info("Found Python via Windows Registry: " + registryPath);
+                return registryPath;
+            }
+
+            // 5) Scan common Windows installation directories
+            String scannedPath = scanWindowsPythonInstallations();
+            if (scannedPath != null) {
+                logger.info("Found Python via installation directory scan: " + scannedPath);
+                return scannedPath;
+            }
+        }
+
+        // 6) PATH-based detection (works on all platforms when Python is in PATH)
+        for (String candidate : new String[]{"python3", "python"}) {
+            try {
+                ProcessBuilder pb = new ProcessBuilder(candidate, "--version");
+                pb.redirectErrorStream(true);
+                Process process = pb.start();
+                if (process.waitFor(5, TimeUnit.SECONDS) && process.exitValue() == 0) {
+                    logger.info("Found Python in PATH: " + candidate);
                     return candidate;
                 }
             } catch (Exception e) {
@@ -82,8 +155,147 @@ public class PythonVectorService {
             }
         }
 
-        logger.warn("Python not auto-detected, using 'python' as default");
+        logger.warn("Python not found. Install Python and add to PATH, or set DELA_PYTHON_EXECUTABLE environment variable.");
         return "python";
+    }
+
+    /**
+     * Scan the Windows Registry for Python installations.
+     * Checks HKCU (user), HKLM (system), and WOW6432Node (32-bit on 64-bit Windows).
+     * Returns the path to python.exe for the highest installed version found.
+     */
+    private String detectPythonFromWindowsRegistry() {
+        String[] registryRoots = {
+            "HKEY_CURRENT_USER\\SOFTWARE\\Python\\PythonCore",
+            "HKEY_LOCAL_MACHINE\\SOFTWARE\\Python\\PythonCore",
+            "HKEY_LOCAL_MACHINE\\SOFTWARE\\WOW6432Node\\Python\\PythonCore"
+        };
+
+        for (String regRoot : registryRoots) {
+            try {
+                ProcessBuilder pb = new ProcessBuilder("reg", "query", regRoot);
+                pb.redirectErrorStream(true);
+                Process proc = pb.start();
+                if (!proc.waitFor(5, TimeUnit.SECONDS)) { proc.destroyForcibly(); continue; }
+
+                String output = new String(proc.getInputStream().readAllBytes());
+                String[] lines = output.split("\\r?\\n");
+
+                // Find the highest installed version number (e.g. "3.13" > "3.12")
+                String bestVersion = null;
+                for (String line : lines) {
+                    String trimmed = line.trim();
+                    if (trimmed.toLowerCase().startsWith(regRoot.toLowerCase())) {
+                        String version = trimmed.substring(trimmed.lastIndexOf('\\') + 1).trim();
+                        if (version.matches("\\d+\\.\\d+")) {
+                            if (bestVersion == null || compareVersionStrings(version, bestVersion) > 0) {
+                                bestVersion = version;
+                            }
+                        }
+                    }
+                }
+
+                if (bestVersion == null) continue;
+
+                // Query the InstallPath default value for the best version
+                String installKey = regRoot + "\\" + bestVersion + "\\InstallPath";
+                ProcessBuilder pb2 = new ProcessBuilder("reg", "query", installKey, "/ve");
+                pb2.redirectErrorStream(true);
+                Process proc2 = pb2.start();
+                if (!proc2.waitFor(5, TimeUnit.SECONDS)) { proc2.destroyForcibly(); continue; }
+
+                String output2 = new String(proc2.getInputStream().readAllBytes());
+                for (String line : output2.split("\\r?\\n")) {
+                    if (line.contains("REG_SZ") || line.contains("REG_EXPAND_SZ")) {
+                        // Line format: "    (Default)    REG_SZ    C:\Python313\"
+                        int typeIdx = line.indexOf("REG_EXPAND_SZ");
+                        if (typeIdx == -1) typeIdx = line.indexOf("REG_SZ");
+                        if (typeIdx == -1) continue;
+                        String afterType = line.substring(typeIdx)
+                            .replaceFirst("REG_EXPAND_SZ|REG_SZ", "").trim();
+                        if (!afterType.isEmpty()) {
+                            String pyExe = afterType.endsWith("\\")
+                                ? afterType + "python.exe"
+                                : afterType + "\\python.exe";
+                            if (new File(pyExe).exists()) {
+                                return pyExe.replace('\\', '/');
+                            }
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                // Registry query failed, try next root
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Scan common Windows Python installation directories.
+     * Checks user-local paths (LOCALAPPDATA) first, then system-wide (PROGRAMFILES).
+     * Returns the path to python.exe for the highest version found.
+     */
+    private String scanWindowsPythonInstallations() {
+        List<File> searchDirs = new ArrayList<>();
+
+        // User-local installations (default target for Python for Windows installer)
+        String localAppData = System.getenv("LOCALAPPDATA");
+        if (localAppData != null) {
+            searchDirs.add(new File(localAppData + "\\Programs\\Python"));
+        }
+
+        // System-wide installations
+        String programFiles = System.getenv("PROGRAMFILES");
+        if (programFiles != null) {
+            searchDirs.add(new File(programFiles + "\\Python"));
+            for (String ver : new String[]{"313", "312", "311", "310", "39", "38"}) {
+                searchDirs.add(new File(programFiles + "\\Python" + ver));
+            }
+        }
+
+        // C:\ root-level installations (older convention)
+        for (String ver : new String[]{"313", "312", "311", "310", "39", "38"}) {
+            searchDirs.add(new File("C:\\Python" + ver));
+        }
+
+        for (File dir : searchDirs) {
+            if (!dir.exists() || !dir.isDirectory()) continue;
+
+            // Direct python.exe in this directory
+            File pyExe = new File(dir, "python.exe");
+            if (pyExe.exists()) {
+                return pyExe.getAbsolutePath().replace('\\', '/');
+            }
+
+            // Subdirectories (e.g., LOCALAPPDATA\Programs\Python\Python313\)
+            File[] subdirs = dir.listFiles(File::isDirectory);
+            if (subdirs != null) {
+                // Sort descending so latest version is tried first (Python313 > Python312)
+                Arrays.sort(subdirs, (a, b) -> b.getName().compareToIgnoreCase(a.getName()));
+                for (File subdir : subdirs) {
+                    pyExe = new File(subdir, "python.exe");
+                    if (pyExe.exists()) {
+                        return pyExe.getAbsolutePath().replace('\\', '/');
+                    }
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Compare version strings like "3.13" vs "3.12".
+     * Returns positive if v1 > v2, negative if v1 < v2, 0 if equal.
+     */
+    private int compareVersionStrings(String v1, String v2) {
+        String[] p1 = v1.split("\\.");
+        String[] p2 = v2.split("\\.");
+        for (int i = 0; i < Math.max(p1.length, p2.length); i++) {
+            int n1 = i < p1.length ? Integer.parseInt(p1[i]) : 0;
+            int n2 = i < p2.length ? Integer.parseInt(p2[i]) : 0;
+            if (n1 != n2) return Integer.compare(n1, n2);
+        }
+        return 0;
     }
 
     /**

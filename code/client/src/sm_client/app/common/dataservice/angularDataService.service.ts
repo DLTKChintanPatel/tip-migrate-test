@@ -3505,9 +3505,8 @@ export class AngularDataService {
             let params: LoggedInUsersRequestDTO = {
                 "loginId": loginId,
                 "businessUnit": businessUnit,
-                "api":          api,
-                "showAllBu":    true,
-                "lastActivity": true
+                "api": api,
+                "showAllBu": true
             };
             let queryJson = JSON.stringify(params);
             const putObservable = this.http.put<LoggedInUsersResponseDTO>(url, queryJson, { observe: 'response' });
@@ -5714,6 +5713,11 @@ export class AngularDataService {
     lockRecord(qryParams: RecordLockingRequestDTO) {
         return this.doPut<RecordLockingResponseDTO>('lockRecord', qryParams, true);
     }
+
+    lockRecordWithValue(qryParams: RecordLockingRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>('lockRecordWithValue', qryParams, true);
+    }
+
     unLockRecord(qryParams: RecordLockingRequestDTO, sync: boolean) {
         if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             return this.doSyncPut<RecordLockingResponseDTO>('unLockRecord', qryParams, false);
@@ -7013,6 +7017,10 @@ export class AngularDataService {
         } else {
             return this.doSyncPut<RecordLockingResponseDTO>('Nonconformances/Unlock', params);
         }
+    }
+
+    recordNotify(request: RecordLockingRequestDTO) {
+        return this.doPut<RecordLockingResponseDTO>('recordNotify', request);
     }
 
     splitNcTraceable(params: NonconformSplitTraceRequestDTO) {
@@ -11395,6 +11403,18 @@ export class AngularDataService {
 
     retrySkippedDocuments() {
         return this.doPost<any>('sm/dela/admin/batch/retry-skipped', {}, true);
+    }
+
+    getDelaEnabledStatus() {
+        return this.doGet<any>('sm/dela/admin/batch/config/enabled');
+    }
+
+    enableDelaScheduler() {
+        return this.doPost<any>('sm/dela/admin/batch/scheduler/enable', {}, true);
+    }
+
+    disableDelaScheduler() {
+        return this.doPost<any>('sm/dela/admin/batch/scheduler/disable', {}, true);
     }
 
     //Global product Parameters

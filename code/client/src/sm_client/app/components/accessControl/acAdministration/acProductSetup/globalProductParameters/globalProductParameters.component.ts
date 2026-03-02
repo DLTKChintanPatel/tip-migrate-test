@@ -59,6 +59,12 @@ export class GlobalProductParametersComponent extends GlobalProductParametersCom
     }
 
     saveData() : void {
+        // If the Dela Setup tab is active it registers a validation callback.
+        // Call it before saving; if it returns false the popup is already shown in the child.
+        if (this.domain.validateDelaSetup && !this.domain.validateDelaSetup()) {
+            return;
+        }
+
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
             const currentIndexingOption = this.domain.currentSelectedRecord?.indexingOption;
 

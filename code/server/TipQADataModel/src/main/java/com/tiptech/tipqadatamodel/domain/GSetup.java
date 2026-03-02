@@ -97,6 +97,7 @@ public class GSetup extends DomainBase {
      private String indexingOption;
      private String indexStartDate;
      private String documentTypes;
+     private Integer delaEnabled;  // DELA enable/disable flag: 1 = enabled, 0 = disabled
     @JsonIgnore
     @Lob
     @Basic(fetch = FetchType.EAGER)
@@ -656,6 +657,14 @@ public class GSetup extends DomainBase {
 
     public void setDocumentTypes(String documentTypes) {
         this.documentTypes = documentTypes;
+    }
+
+    public Integer getDelaEnabled() {
+        return delaEnabled;
+    }
+
+    public void setDelaEnabled(Integer delaEnabled) {
+        this.delaEnabled = delaEnabled;
     }
 }
 

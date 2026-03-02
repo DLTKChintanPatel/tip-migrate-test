@@ -18,7 +18,13 @@
     <div class="dela-subtab-content">
         <!-- Setup Tab (AI Agent Configuration) -->
         <div *ngIf="activeSubTab === 'setup'">
-            <GPP-aiagent></GPP-aiagent>
+            <GPP-aiagent
+                [indexingEnabled]="indexingEnabled"
+                [isRunOnce]="isRunOnce"
+                [screenIsViewOnly]="screenIsViewOnly"
+                (onToggleBatchStatus)="toggleBatchStatus()"
+                (onTriggerRunOnce)="triggerRunOnce()">
+            </GPP-aiagent>
         </div>
 
         <!-- Status Tab -->
@@ -28,8 +34,11 @@
                 <!-- Indexing Status and Monitoring -->
                 <div class="panel panel-default">
                     <div class="panel-heading">
-                        <h4 class="panel-title">
-                            {{vari[0].DELA_INDEXING_STATUS || 'Indexing Status and Monitoring'}}
+                        <h4 class="panel-title" style="display:flex; align-items:center; justify-content:space-between;">
+                            <span>{{vari[0].DELA_INDEXING_STATUS || 'Indexing Status and Monitoring'}}</span>
+                            <span *ngIf="isPolling" class="live-badge">
+                                <span class="live-dot"></span> Live
+                            </span>
                         </h4>
                     </div>
                     <div class="panel-body">
@@ -54,10 +63,14 @@
                                             <div class="progress-bar progress-bar-info"
                                                  role="progressbar"
                                                  [style.width.%]="getProgressPercentage()">
+                                                <span *ngIf="getProgressPercentage() > 8">
+                                                    {{getProgressPercentage() | number:'1.0-0'}}%
+                                                </span>
                                             </div>
                                         </div>
                                         <div class="progress-text">
-                                            {{statusData.indexingProgress.current}} out of {{statusData.indexingProgress.total}} documents indexed
+                                            {{statusData.indexingProgress.current | number}} of
+                                            {{statusData.indexingProgress.total | number}} documents indexed
                                         </div>
                                     </div>
                                 </div>
@@ -88,7 +101,10 @@
                                     <label class="status-label">{{vari[0].DELA_LAST_INDEXED_DOCUMENT || 'Last Indexed Document'}}</label>
                                     <div class="status-value">
                                         <span *ngIf="statusData.lastIndexedDocument.name">
-                                            {{statusData.lastIndexedDocument.name}} : {{statusData.lastIndexedDocument.timestamp}}
+                                            {{statusData.lastIndexedDocument.name}}
+                                            <span *ngIf="statusData.lastIndexedDocument.timestamp">
+                                                : {{statusData.lastIndexedDocument.timestamp}}
+                                            </span>
                                         </span>
                                         <span *ngIf="!statusData.lastIndexedDocument.name">none</span>
                                     </div>
@@ -96,20 +112,6 @@
                             </div>
                         </div>
                     </div>
-                </div>
-
-                <!-- Action Buttons -->
-                <div class="action-buttons-container">
-                    <button class="btn btn-start"
-                            [disabled]="isStartButtonDisabled"
-                            (click)="startBatchJob()">
-                        {{vari[0].DELA_START_BUTTON || 'Start'}}
-                    </button>
-                    <button class="btn btn-stop"
-                            [disabled]="isStopButtonDisabled"
-                            (click)="stopBatchJob()">
-                        {{vari[0].DELA_STOP_BUTTON || 'Stop'}}
-                    </button>
                 </div>
 
             </div>
@@ -171,382 +173,3 @@
     </div>
 </div>
 
-<style>
-    .dela-subtabs {
-        margin-bottom: 0;
-        border-bottom: 2px solid #ddd;
-    }
-
-    .dela-subtabs > li > a {
-        padding: 10px 20px;
-        font-weight: 500;
-    }
-
-    .dela-subtabs > li.active > a {
-        color: #337ab7;
-        border-bottom: 3px solid #337ab7;
-        background-color: #fff;
-    }
-
-    .dela-subtab-content {
-        padding: 15px 0;
-        min-height: 400px;
-    }
-
-    /* Action Buttons */
-    .action-buttons-container {
-        margin-bottom: 20px;
-        display: flex;
-        gap: 10px;
-    }
-
-    .btn {
-        padding: 10px 24px;
-        font-size: 14px;
-        font-weight: 500;
-        border-radius: 4px;
-        border: none;
-        cursor: pointer;
-        transition: all 0.2s ease;
-        min-width: 100px;
-    }
-
-    .btn-start {
-        background-color: #337ab7;
-        color: white;
-    }
-
-    .btn-start:hover:not(:disabled) {
-        background-color: #286090;
-    }
-
-    .btn-start:disabled {
-        background-color: #d9d9d9;
-        color: #999;
-        cursor: not-allowed;
-    }
-
-    .btn-stop {
-        background-color: #337ab7;
-        color: white;
-    }
-
-    .btn-stop:hover:not(:disabled) {
-        background-color: #c9302c;
-    }
-
-    .btn-stop:disabled {
-        background-color: #d9d9d9;
-        color: #999;
-        cursor: not-allowed;
-    }
-
-    /* Status Tab Styles */
-    .panel {
-        border: 1px solid #ddd;
-        border-radius: 4px;
-        margin-bottom: 20px;
-    }
-
-    .panel-heading {
-        background-color: #f5f5f5;
-        padding: 10px 15px;
-        border-bottom: 1px solid #ddd;
-    }
-
-    .panel-title {
-        margin: 0;
-        font-size: 16px;
-        color: #333;
-    }
-
-    .panel-body {
-        padding: 15px;
-    }
-
-    .status-item {
-        margin-bottom: 15px;
-    }
-
-    .status-label {
-        display: block;
-        font-weight: 600;
-        color: #333;
-        margin-bottom: 5px;
-        font-size: 14px;
-    }
-
-    .status-value {
-        font-size: 14px;
-        color: #555;
-    }
-
-    /* Status Indicators */
-    .status-indicator {
-        font-size: 20px;
-        margin-right: 5px;
-        vertical-align: middle;
-    }
-
-    .status-not-started {
-        color: #d9534f; /* Red */
-    }
-
-    .status-indexing {
-        color: #f0ad4e; /* Orange/Yellow */
-    }
-
-    .status-completed {
-        color: #5cb85c; /* Green */
-    }
-
-    .status-error {
-        color: #d9534f; /* Red */
-    }
-
-    /* Progress Bar */
-    .progress-container {
-        width: 100%;
-    }
-
-    .progress {
-        height: 20px;
-        margin-bottom: 5px;
-        overflow: hidden;
-        background-color: #f5f5f5;
-        border-radius: 4px;
-        box-shadow: inset 0 1px 2px rgba(0,0,0,.1);
-    }
-
-    .progress-bar {
-        float: left;
-        width: 0;
-        height: 100%;
-        font-size: 12px;
-        line-height: 20px;
-        color: #fff;
-        text-align: center;
-        background-color: #337ab7;
-        box-shadow: inset 0 -1px 0 rgba(0,0,0,.15);
-        transition: width .6s ease;
-    }
-
-    .progress-bar-info {
-        background-color: #5bc0de; /* Blue color for progress */
-    }
-
-    .progress-text {
-        font-size: 13px;
-        color: #666;
-    }
-
-    /* Error Link */
-    .error-link {
-        color: #d9534f;
-        font-weight: 600;
-        text-decoration: none;
-    }
-
-    .error-link:hover {
-        color: #c9302c;
-        text-decoration: underline;
-    }
-
-    /* Margin between rows */
-    .margin-btn-rows {
-        margin-bottom: 15px;
-    }
-
-    /* Error Modal Styles */
-    .modal-backdrop {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.5);
-        z-index: 1040;
-    }
-
-    .error-modal {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        z-index: 1050;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-    .modal-dialog {
-        width: 600px;
-        max-width: 90%;
-        max-height: 90vh;
-        display: flex;
-        flex-direction: column;
-    }
-
-    .modal-content {
-        background-color: white;
-        border-radius: 6px;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-        display: flex;
-        flex-direction: column;
-        max-height: 90vh;
-    }
-
-    .modal-header {
-        padding: 15px 20px;
-        border-bottom: 1px solid #e5e5e5;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-    }
-
-    .error-icon-title {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-    }
-
-    .error-icon {
-        color: #d9534f;
-        font-size: 24px;
-        line-height: 1;
-    }
-
-    .modal-title {
-        margin: 0;
-        font-size: 18px;
-        font-weight: 600;
-        color: #333;
-    }
-
-    .close-button {
-        background: none;
-        border: none;
-        font-size: 28px;
-        line-height: 1;
-        color: #999;
-        cursor: pointer;
-        padding: 0;
-        width: 30px;
-        height: 30px;
-    }
-
-    .close-button:hover {
-        color: #333;
-    }
-
-    .modal-body {
-        padding: 20px;
-        overflow-y: auto;
-        flex: 1;
-    }
-
-    .error-message {
-        margin: 0 0 15px 0;
-        color: #555;
-        font-size: 14px;
-    }
-
-    .error-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 14px;
-    }
-
-    .error-table thead {
-        background-color: #f5f5f5;
-    }
-
-    .error-table th {
-        padding: 10px;
-        text-align: left;
-        font-weight: 600;
-        color: #333;
-        border-bottom: 2px solid #ddd;
-    }
-
-    .error-table td {
-        padding: 10px;
-        border-bottom: 1px solid #e5e5e5;
-        color: #555;
-    }
-
-    .error-table tbody tr:hover {
-        background-color: #f9f9f9;
-    }
-
-    .modal-footer {
-        padding: 15px 20px;
-        border-top: 1px solid #e5e5e5;
-        display: flex;
-        justify-content: flex-end;
-        gap: 10px;
-    }
-
-    .modal-footer .btn {
-        padding: 8px 20px;
-        font-size: 14px;
-        border-radius: 4px;
-        border: 1px solid transparent;
-        cursor: pointer;
-        transition: all 0.2s;
-    }
-
-    .modal-footer .btn-primary {
-        background-color: #337ab7;
-        color: white;
-        border-color: #2e6da4;
-    }
-
-    .modal-footer .btn-primary:hover {
-        background-color: #286090;
-        border-color: #204d74;
-    }
-
-    .modal-footer .btn-default {
-        background-color: #fff;
-        color: #333;
-        border-color: #ccc;
-    }
-
-    .modal-footer .btn-default:hover {
-        background-color: #e6e6e6;
-        border-color: #adadad;
-    }
-
-    /* Loading Spinner Styles */
-    .loading-container {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        padding: 40px 20px;
-        min-height: 200px;
-    }
-
-    .spinner {
-        border: 4px solid #f3f3f3;
-        border-top: 4px solid #337ab7;
-        border-radius: 50%;
-        width: 40px;
-        height: 40px;
-        animation: spin 1s linear infinite;
-    }
-
-    @keyframes spin {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
-    }
-
-    .loading-message {
-        margin-top: 15px;
-        color: #666;
-        font-size: 14px;
-        font-weight: 500;
-    }
-</style>

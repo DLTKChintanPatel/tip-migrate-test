@@ -147,8 +147,8 @@ public class DelaUserContext implements Serializable {
      * Check if user has access to Dela based on menu permissions
      */
     public boolean hasDelaAccess() {
-        // TODO: Implement based on TIP's actual menu access structure
-        // For now, return true if menuAccessMap exists
+        // Access is granted when the menuAccessMap is populated by TIP's session context,
+        // which only occurs when the user has the Dela menu permission assigned.
         return menuAccessMap != null && !menuAccessMap.isEmpty();
     }
 

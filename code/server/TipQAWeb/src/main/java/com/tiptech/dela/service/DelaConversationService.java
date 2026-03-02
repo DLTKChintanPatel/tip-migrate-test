@@ -90,7 +90,7 @@ public class DelaConversationService {
 
     /**
      * Get conversation history for user
-     * Returns messages in chronological order (oldest to newest) ready for DGPT
+     * Returns messages in chronological order (oldest to newest) ready for AI completion
      *
      * @param conversationId Conversation ID
      * @param userLoginId User login ID (for security)

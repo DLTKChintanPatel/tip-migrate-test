@@ -366,6 +366,11 @@
                 <comment>Document Types: Comma-separated list of document types to index</comment>
             </column>
         </property>
+        <property name="delaEnabled" type="java.lang.Integer">
+            <column name="DELA_ENABLED" precision="1" scale="0">
+                <comment>DELA Enabled: Enable/disable DELA AI Assistant and auto-scheduling (1=enabled, 0=disabled)</comment>
+            </column>
+        </property>
         <property name="dmViewerGridConfig" type="clob">
             <column name="DM_VIEWER_GRID_CONFIG">
                 <comment>Grid configuration will be used for any non-authenticated DM Viewer user</comment>

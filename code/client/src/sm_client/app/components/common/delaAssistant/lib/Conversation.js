@@ -80,7 +80,6 @@ export class Conversation extends HTMLElement {
     item.setAttribute("class", who);
 
     const avatar = document.createElement("deltek-assistant-avatar");
-    avatar.setAttribute("src", new URL("./avatar_dela.svg", import.meta.url));
 
     const messageContainer = document.createElement("div");
     messageContainer.setAttribute("class", "message-container");
@@ -99,7 +98,7 @@ export class Conversation extends HTMLElement {
     } else {
       avatar.setAttribute(
         "src",
-        new URL("./avatar_dela.svg", import.meta.url),
+        new URL("../../../../../images/dela-icon.svg", import.meta.url),
       );
       item.append(avatar);
       item.append(messageContainer);

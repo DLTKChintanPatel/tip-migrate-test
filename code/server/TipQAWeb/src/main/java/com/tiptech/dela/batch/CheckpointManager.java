@@ -110,8 +110,19 @@ public class CheckpointManager {
      */
     public void updateProgress(long dmsn, String businessUnit, String status, int chunksCreated) {
         synchronized (lock) {
-            // Task 2588926: always retain highest DMSN and its paired BU across all writer threads
-            if (dmsn >= checkpoint.lastProcessedDmsn) {
+        	// Task 2588926: always retain highest DMSN and its paired BU across all writer threads
+            // FORWARD-ONLY: only advance lastProcessedDmsn when dmsn is strictly higher.
+            // This prevents two regression scenarios:
+            //   1. The writer iterates chunk items in ASC DMSN order; after a process-skip
+            //      advances the checkpoint to N, a subsequent writer call for DMSN < N must
+            //      not pull the checkpoint backward.
+            //   2. In multi-threaded mode, chunks from different threads complete in arbitrary
+            //      order; the highest committed DMSN must always be preserved.
+            // The SkipListener now calls this method for process-skipped items so that
+            // their DMSN is checkpointed even though they never reach the writer —
+            // breaking the infinite re-read loop (DMSN > lastProcessedDmsn kept returning them).
+            //if (dmsn >= checkpoint.lastProcessedDmsn) { //commenting out due to conflict of ragini's changes
+            if (dmsn > checkpoint.lastProcessedDmsn) {
                 checkpoint.lastProcessedDmsn = dmsn;
                 checkpoint.lastProcessedBusinessUnit = businessUnit;
             }
