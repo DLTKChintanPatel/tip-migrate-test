@@ -389,7 +389,8 @@
                                     type="date" 
                                     min="1900-01-01"
                                     [readOnly]="!canEdit()"
-                                    [(value)]="domain.dateOfRequalification"
+                                    [value]="domain.dateOfRequalification()"
+                                    (valueChange)="domain.dateOfRequalification.set($event)"
                                     width="80%">
                                 </tip-date-field>
                             </div>
@@ -481,7 +482,8 @@
                                 <tip-date-field
                                     inputId="newLifeLimitExpDate"
                                     className="form-control"
-                                    [(value)]="domain.newLifeLimitExpDate"
+                                    [value]="domain.newLifeLimitExpDate()"
+                                    (valueChange)="domain.newLifeLimitExpDate.set($event)"
                                     [readOnly]="!canEdit()" 
                                     width="80%">
                                 </tip-date-field>
@@ -492,7 +494,8 @@
                                 <tip-date-field
                                     inputId="newStorageLife"
                                     className="form-control"
-                                    [(value)]="domain.newStorageLifeExpirationDate"
+                                    [value]="domain.newStorageLifeExpirationDate()"
+                                    (valueChange)="domain.newStorageLifeExpirationDate.set($event)"
                                     [readOnly]="!domain.allowShelfLifeExpEdit || domain.statusUpdateOnly"
                                     width="80%">
                                 </tip-date-field>

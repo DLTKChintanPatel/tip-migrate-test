@@ -98,7 +98,7 @@
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().WORKING_QUANTITY}}">{{lang().WORKING_QUANTITY}}</label>
-                            <input type="text" validate-number min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" id="workingQty" class="form-control" [ngModel]="domain.currentSelectedBatch().quantity " (ngModelChange)="domain.currentSelectedBatch().quantity = $event; batchRecordChanged()" [disabled]="disableBatchWorkingQuantity()" />
+                            <input type="text" validate-number min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" id="workingQty" class="form-control" [ngModel]="domain.currentSelectedBatch().quantity" (ngModelChange)="updateBatchQuantity($event)" [disabled]="disableBatchWorkingQuantity()" />
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().BATCH_NUMBER}}">{{lang().BATCH_NUMBER}}</label>

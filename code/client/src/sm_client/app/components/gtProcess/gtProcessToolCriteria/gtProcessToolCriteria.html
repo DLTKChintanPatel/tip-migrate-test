@@ -68,7 +68,7 @@
                          (focus)="helpModalListener(lang().INSTRUCTIONS, 'Instructions', '038b79e23e9e9b75fdd97ddc3794eebea4223a92e42e2139ff6ed79e9b6d19fd:0')" >
                         
                          <dx-html-editor id='gtProcessToolCriteriaHTMLEditor1' #instructionHtmlEditor
-                            [(value)]="selectedCriteria().instructionText"
+                            [value]="selectedCriteria().instructionText"
                             [readOnly]="true"
                         ></dx-html-editor></div>
                     </div>
@@ -95,7 +95,8 @@
                         (focus)="helpModalListener(lang().RESULT, 'Results', '038b79e23e9e9b75fdd97ddc3794eebea4223a92e42e2139ff6ed79e9b6d19fd:2')" >
                     
                         <dx-html-editor id='gtProcessToolCriteriaHTMLEditor2' #resultHtmlEditor
-                            [(value)]="selectedCriteria().resultText"
+                            [value]="selectedCriteria().resultText"
+                            (valueChange)="updateSelectedCriteriaResultText($event)"
                             [readOnly]="!hasCurrentSkillValidationPassed()"
                         ></dx-html-editor></div>
                     </div>
@@ -177,7 +178,7 @@
                     <div class="row">
                         <div class="col-sm-12 has-feedback">
                             <label>{{lang().COMMON_CRITERIA }}</label>
-                            <input id='gtProcessToolCriteria1' type="text" [(ngModel)]="insertCriteriaObj().commonCriteria" class="form-control" name="none" autocomplete="off"
+                            <input id='gtProcessToolCriteria1' type="text" [ngModel]="insertCriteriaObj().commonCriteria" (ngModelChange)="updateInsertCriteriaCommonCriteria($event)" class="form-control" name="none" autocomplete="off"
                             (focus)="helpModalListener(lang().COMMON_CRITERIA, 'Common_Criteria_Code', '038b79e23e9e9b75fdd97ddc3794eebea4223a92e42e2139ff6ed79e9b6d19fd:4')"/>
                             <span (click)="findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"> </i> </span>
                         </div>
@@ -187,7 +188,7 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <label>{{lang().DESCRIPTION}}</label>
-                            <input id='gtProcessToolCriteria2' type="text" [(ngModel)]="insertCriteriaObj().blankCriteria" class="form-control" name="none" autocomplete="off"
+                            <input id='gtProcessToolCriteria2' type="text" [ngModel]="insertCriteriaObj().blankCriteria" (ngModelChange)="updateInsertCriteriaBlankCriteria($event)" class="form-control" name="none" autocomplete="off"
                             (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '038b79e23e9e9b75fdd97ddc3794eebea4223a92e42e2139ff6ed79e9b6d19fd:5')" />
                         </div>
                     </div>
@@ -197,7 +198,7 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <label>{{lang().DESCRIPTION}}</label>
-                            <input id='gtProcessToolCriteria3' type="text" [(ngModel)]="insertCriteriaObj().blankDescription" class="form-control"  name="none" autocomplete="off"
+                            <input id='gtProcessToolCriteria3' type="text" [ngModel]="insertCriteriaObj().blankDescription" (ngModelChange)="updateInsertCriteriaBlankDescription($event)" class="form-control"  name="none" autocomplete="off"
                             (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '038b79e23e9e9b75fdd97ddc3794eebea4223a92e42e2139ff6ed79e9b6d19fd:6')"/>
                         </div>
                     </div>

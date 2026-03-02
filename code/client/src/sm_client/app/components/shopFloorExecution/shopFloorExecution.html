@@ -790,7 +790,7 @@
                             </div>
                             <div class="col-md-2">
                                 <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().WORKING_QUANTITY}}">{{lang().WORKING_QUANTITY}}</label>
-                                <input type="text" validate-number min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" id="workingQty" class="form-control" name="none" [ngModel]="domain.currentSelectedBatch().quantity " (ngModelChange)="domain.currentSelectedBatch().quantity = $event; batchRecordChanged()" [disabled]="disableBatchWorkingQuantity()" />
+                                <input type="text" validate-number min="1" onkeydown="return event.keyCode !== 190 && event.keyCode !== 110" id="workingQty" class="form-control" name="none" [ngModel]="domain.currentSelectedBatch().quantity" (ngModelChange)="updateBatchQuantity($event)" [disabled]="disableBatchWorkingQuantity()" />
                             </div>
                             <div class="col-md-2">
                                 <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().BATCH_NUMBER}}">{{lang().BATCH_NUMBER}}</label>
@@ -907,7 +907,7 @@
                                             <div class="col-sm-6" style="padding-left: 0px">
                                                 <input id='shopFloorExecution15' type="text" name="none" [ngModel]="customElementData()[element.id+'oven']"
                                                     class="form-control col-md-6"
-                                                    (ngModelChange)="customElementData()[element.id+'oven'] = $event; customeElementDataUpdated()"
+                                                    (ngModelChange)="setCustomElementOvenData(element.id, $event)"
                                                     [disabled]="element.ovenAutoclaveNeeded != 'T'"  name="none" autocomplete="off" (click)="element.ngClickEvent()"/>
                                             </div>
                                             <div class="col-sm-6">
@@ -1045,7 +1045,7 @@
                                                                 max="2999-12-31 11:59 PM"
                                                                 min="1753-01-01 12:00 AM"
                                                                 [value]="customElementData()[element.id]"
-                                                                (valueChange)="customElementData()[element.id] = $event"
+                                                                (valueChange)="setCustomElementDataValue(element.id, $event)"
                                                                 className="col-sm-12"
                                                                 [readOnly]="!element.dateTimeRow?.completionDate || element.isReadOnly"
                                                                 (onFocusIn)="helpModalListener(lang().END_TIME, 'End_Time', '5e5b04a1eaaffc2c855736dbbc6700231bc45581ccf348ad76548cc817bfe751:16')">
@@ -3844,7 +3844,7 @@
                                         </div>
                                         <div class="col-md-3">
                                             <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().WORKING_QUANTITY}}">{{lang().WORKING_QUANTITY}}</label>
-                                            <input type="number" id="workingQty" class="form-control" name="quantity" [ngModel]="domain.currentSelectedBatch().quantity" (ngModelChange)="domain.currentSelectedBatch().quantity = $event; batchRecordChanged()" [disabled]="!domain.allowGroupManagementOperation() || disableBatchWorkingQuantity(domain.selectedGroupManagementWoTabListingRow)" />
+                                            <input type="number" id="workingQty" class="form-control" name="quantity" [ngModel]="domain.currentSelectedBatch().quantity" (ngModelChange)="updateBatchQuantity($event)" [disabled]="!domain.allowGroupManagementOperation() || disableBatchWorkingQuantity(domain.selectedGroupManagementWoTabListingRow)" />
                                         </div>
                                         <div class="col-md-2">
                                             <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().BATCH_NUMBER}}">{{lang().BATCH_NUMBER}}</label>

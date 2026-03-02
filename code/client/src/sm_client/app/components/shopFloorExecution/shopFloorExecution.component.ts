@@ -2458,7 +2458,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     getPieceLevelElementList(): number[] {
         let elementIdList: number[] = [];
         if ( this.pieceLevelDataCaptureView()) {
-            for (let key in this.pieceLevelDataCaptureView) {
+            for (let key in this.pieceLevelDataCaptureView()) {
                 if (this.pieceLevelDataCaptureView()[key] && this.pieceLevelDataCaptureView()[key].elementId) {
                     elementIdList.push(this.pieceLevelDataCaptureView()[key].elementId);
                 }
@@ -2508,7 +2508,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             let savedData = pieceDataForCurrentBatch.filter(row => row.revision === revision);
             this.updatePieceLevelDataRowsBySavedData(savedData, revision);
         }
-        for (let pieceCustomDataIndex = 0; pieceCustomDataIndex < this.pieceLevelDataCaptureView.length; pieceCustomDataIndex++) {
+        for (let pieceCustomDataIndex = 0; pieceCustomDataIndex < this.pieceLevelDataCaptureView().length; pieceCustomDataIndex++) {
             for (let pieceGridIndex = 0; pieceGridIndex < this.pieceLevelElementsGridData().length; pieceGridIndex++) {
                 if (this.pieceLevelDataCaptureView()[pieceCustomDataIndex].dataCaptureLevel == 'P') {
                     this.pieceLevelElementsGridData()[pieceGridIndex][this.pieceLevelDataCaptureView()[pieceCustomDataIndex].elementId] = null;
@@ -2671,7 +2671,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     deactivatePieceLevelData(selectedPieceDataToDeactivated: any[]): void {
         let elementIdList: number[] = [];
         if ( this.pieceLevelDataCaptureView()) {
-            for (let key in this.pieceLevelDataCaptureView) {
+            for (let key in this.pieceLevelDataCaptureView()) {
                 if (this.pieceLevelDataCaptureView()[key] && this.pieceLevelDataCaptureView()[key].elementId) {
                     elementIdList.push(this.pieceLevelDataCaptureView()[key].elementId);
                 }
@@ -7915,7 +7915,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         } else {
             this.domain.isBatchRecordEdited.set(true);
             this.lockBatchRecord(this.domain.currentSelectedBatch().sfeBatchRecordsPk);
-            this.domain.currentSelectedBatch().quantity = this.domain.currentSelectedTimeLapseBatchRecords.length;
+            this.domain.currentSelectedBatch.update(b => ({ ...b, quantity: this.domain.currentSelectedTimeLapseBatchRecords.length }));
             this.domain.batchToSerialNumsMap.set(this.domain.currentSelectedBatch().batchNumber, []);
             let serialNumberList = this.domain.currentSelectedTimeLapseBatchRecords.map(row => row.serialNumber);
             this.formBatchToSerialNumsRelation(serialNumberList);
@@ -12545,7 +12545,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     nonSerializedWorkingQuantityModalClickOK(): void {
-        this.domain.currentSelectedBatch().quantity = this.domain.nonSerializedWorkingQty;
+        this.domain.currentSelectedBatch.update(b => ({ ...b, quantity: this.domain.nonSerializedWorkingQty }));
         this.domain.workingQtyModalDeffer(true);
     }
 
