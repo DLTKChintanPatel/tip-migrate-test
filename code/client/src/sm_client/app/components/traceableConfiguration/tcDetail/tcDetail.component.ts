@@ -6443,7 +6443,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
     }
 
     updateLowerLevelAfterFetchingData(): void {
-        this.domain.tcLowerLevelList().forEach(row => row.id = this.nextId++);
+        this.domain.tcLowerLevelList.update(list => list.map(row => ({ ...row, id: this.nextId++ })));
         this.domain.tcLowerLevelListCopy = lodash.cloneDeep(this.domain.tcLowerLevelList());
         this.domain.currentLowerRecord = this.domain.tcLowerLevelList().find(row => row.llsn == this.domain.currentLowerRecord?.llsn);
         this.populateDataSource();
