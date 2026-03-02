@@ -351,7 +351,7 @@ export class NcListComponent extends NonconformanceCommonController implements O
 		if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
 			this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.ncListGrid());
 			this.loadNcListGrid();
-		} else if (this.domain.lastQuery && this.isLineItemUpdate() && !this.passedQuery() && !this.domain.isShopFloorNc() && this.domain.showLine) {
+		} else if (this.domain.lastQuery && this.isLineItemUpdate() && !this.passedQuery() && !this.domain.isShopFloorNc() && this.domain.showLine()) {
             this.refreshData();
         } else if (this.passedQuery()) {
             this.loadNcListGrid(this.passedQuery());
