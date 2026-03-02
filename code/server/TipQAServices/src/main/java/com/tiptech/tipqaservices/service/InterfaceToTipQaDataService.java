@@ -118,6 +118,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Function;
@@ -881,6 +882,11 @@ public class InterfaceToTipQaDataService {
             logExceptionForAgent(e, agentLogExceptionPrefix + (isErrorFromBOMLower.get()? "Error in BOM Lower: ":""), uniqueIdentifier, interfaceAgentLogDTO);
         } finally {
             executorService.shutdown();
+            try {
+                executorService.awaitTermination(60, TimeUnit.SECONDS);
+            } catch (InterruptedException ie) {
+                Thread.currentThread().interrupt();
+            }
             if(!isWOSubAgent) {
                 agentLog.pushAgentLog(logs, true);
                 agentLog.pushNextAgentLog(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed " + agentRecordType);
@@ -1457,7 +1463,8 @@ public class InterfaceToTipQaDataService {
             for (Map.Entry<String, SnBomLower> entry : snBomLowerObjectMap.entrySet()) {
                 snBomLower = entry.getValue();
                 uniqueIdentifier = "BOM Lower - Lower Id: " + snBomLower.getLlsn();
-                int numberOfLowerToAdd = snBomLowerCountMap.get(entry.getKey());
+                Integer numberOfLowerToAddRaw = snBomLowerCountMap.get(entry.getKey());
+                int numberOfLowerToAdd = numberOfLowerToAddRaw != null ? numberOfLowerToAddRaw : 0;
                 if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
                     if (explodeBomForDeltekMap.containsKey(entry.getKey())
                                 && "T".equalsIgnoreCase(snBomLower.getTraceBySerialNumber())) {
@@ -6897,6 +6904,7 @@ public class InterfaceToTipQaDataService {
             throw e;
         } finally {
             session.close();
+            sessionOra.close();
         }
     }
 
@@ -6997,6 +7005,7 @@ public class InterfaceToTipQaDataService {
         SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
         Session sessionOra = sessionFactoryORA.openSession();
         Session session = sessionFactory.openSession();
+        try {
 
         String hostOrderNumber = interfaceTipQaToOracleDAO.getOriginalHostOrderNumber(sessionOra, stgReceiver.getHostOrderNumber());
 
@@ -7103,6 +7112,10 @@ public class InterfaceToTipQaDataService {
                     throw e;
                 }
             }
+        }
+        } finally {
+            session.close();
+            sessionOra.close();
         }
     }
 
