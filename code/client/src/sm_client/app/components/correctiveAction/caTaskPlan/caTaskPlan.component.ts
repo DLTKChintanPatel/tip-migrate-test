@@ -605,7 +605,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 		let params = {
 			"businessUnit": this.userData.businessUnit,
 			"casn": this.caRecord.casn,
-			"letter": this.caData?.caTypes?.consolidateTaskPlan === 'T' ? null : (this.currentLetter ? [this.currentLetter] : null) //Don't send anything if tasks are consolidated into one letter
+			"letter": (this.currentLetter ? [this.currentLetter] : null)
 		};
 		this.caTaskPlanService.caTaskPlanGridData(params)
 			.subscribe({
@@ -793,7 +793,7 @@ export class CaTaskPlanComponent extends CorrectiveActionCommonController implem
 					"loginId": this.userData.loginId,
 					"escNotifyWfl": this.caData?.caTypes?.escNotifyWfl,
 					"caTaskPlans": this.caTaskPlanGridData,
-					"letters": this.caData?.caTypes?.consolidateTaskPlan === 'T' ? null : (this.currentLetter ? [this.currentLetter] : null)
+					"letters": (this.currentLetter ? [this.currentLetter] : null)
 				};
 				if (cleanup) {
 					super.saveAndCleanup(request, cleanup);
