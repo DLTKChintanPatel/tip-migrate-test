@@ -218,6 +218,9 @@ public class RoutingCodeService {
                    opstep.setOperationHours(BigDecimal.ZERO);
                }
            }
+           // TFS-2093935-JMW-0007.13: Enrich transtat from G_HOST_ROUTE_OPERATION_STEPS (transtat is non-DB on G_ROUTE_OPERATION_STEPS)
+           enrichTranstatFromHostTable(operationSteps, gRouteCode.getBusinessUnit(), req.getRouteCode(),
+                   req.getRoutingSequenceId(), gRouteCode.getRouteNumber(), gRouteCode.getRoutingRevision());
            response.setOperationSteps(operationSteps);  
        }
        return response;
@@ -320,6 +323,8 @@ public class RoutingCodeService {
                 List<GRouteOperationSteps> operationSteps = routeCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getAuditTrailRevision(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
                         routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getRoutingRevision(), routeNew.getAlternate());
                 sortOperationStepsBasedOnStepOrderAndStepOrderSub(operationSteps);
+                enrichTranstatFromHostTable(operationSteps, routeNew.getBusinessUnit(), routeNew.getRouteCode(),
+                        routeNew.getRoutingSequenceId(), routeNew.getRouteNumber(), routeNew.getRoutingRevision());
                 response.setOperationSteps(operationSteps);
             }
 
@@ -388,8 +393,11 @@ public class RoutingCodeService {
            // This ensures transtat is cleared only upon successful outbound record creation
            response.setRouteCode(routeCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getAuditTrailRevision(), routeNew.getRoutingSequenceId(), businessUnitList, "A",
                    routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getRoutingRevision(), routeNew.getAlternate()));
-           response.setOperationSteps(routeCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getAuditTrailRevision(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
-                   routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getRoutingRevision(), routeNew.getAlternate()));
+           List<GRouteOperationSteps> operationSteps = routeCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getAuditTrailRevision(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
+                   routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getRoutingRevision(), routeNew.getAlternate());
+           enrichTranstatFromHostTable(operationSteps, routeNew.getBusinessUnit(), routeNew.getRouteCode(),
+                   routeNew.getRoutingSequenceId(), routeNew.getRouteNumber(), routeNew.getRoutingRevision());
+           response.setOperationSteps(operationSteps);
        }
 
        return response;
@@ -602,6 +610,36 @@ public class RoutingCodeService {
                 routeCode.getPlanRevision(),
                 routeCode.getRoutingRevision(),
                 routeCode.getAlternate());
+    }
+
+    /**
+     * TFS-2093935-JMW-0007.13: Enriches transtat on response operation steps from G_HOST_ROUTE_OPERATION_STEPS.
+     * Used by getRoutingData where no in-memory request steps are available.
+     * Matches on stepOrder + stepOrderSub + operationCode; uses the most recent host record per step.
+     */
+    private void enrichTranstatFromHostTable(List<GRouteOperationSteps> operationSteps,
+                                             String businessUnit, String routeCode,
+                                             long routingSequenceId, long routeNumber,
+                                             String routingRevision) {
+        if (operationSteps == null || operationSteps.isEmpty()) {
+            return;
+        }
+        List<GHostRouteOperationSteps> hostSteps = gHostRouteOperationStepsDAO.findOutboundRecordsByRoute(
+                businessUnit, routeCode, routingSequenceId, routeNumber, routingRevision);
+        if (hostSteps == null || hostSteps.isEmpty()) {
+            return;
+        }
+        for (GRouteOperationSteps responseStep : operationSteps) {
+            for (GHostRouteOperationSteps hostStep : hostSteps) {
+                if (responseStep.getStepOrder() == hostStep.getStepOrder()
+                        && responseStep.getStepOrderSub() == hostStep.getStepOrderSub()
+                        && responseStep.getOperationCode() != null
+                        && responseStep.getOperationCode().equals(hostStep.getOperationCode())) {
+                    responseStep.setTranstat(hostStep.getTranstat());
+                    break;
+                }
+            }
+        }
     }
 
     /**
