@@ -1,5 +1,4 @@
-import { Router, RouterModule } from '@angular/router';
-'use strict';
+import { Router } from '@angular/router';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 import { Component, ElementRef, OnDestroy, OnInit, signal, effect, viewChild, ChangeDetectionStrategy, ChangeDetectorRef } from "@angular/core";
 import { PartNumberFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.component";
@@ -18,8 +17,7 @@ import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { TipAttachmentBarComponent } from '../../tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { RouterOutlet, RouterLink } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
@@ -29,11 +27,10 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
-        CommonModule,
-        RouterModule,
-        FormsModule,
         RouterOutlet,
         RouterLink,
+        RouterLinkActive,
+        FormsModule,
         PartNumberFindFormComponent,
         WorkOrderFindFormComponent,
         RouteCodeFindFormComponent,

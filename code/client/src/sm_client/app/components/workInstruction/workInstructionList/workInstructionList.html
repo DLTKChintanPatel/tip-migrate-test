@@ -17,7 +17,7 @@
             </div>
         </div>
     </div>
-    <div [hidden]="domain.workInstructions().queryType != 'routing'" class="row">
+    <div [hidden]="!showRouteListGrid()" class="row">
         <div class='col-xs-12'>
             <tip-grid
                 #routeListGrid
@@ -30,7 +30,7 @@
             </tip-grid>
         </div>
     </div>
-    <div [hidden]="domain.workInstructions().queryType != 'workOrder'" class="row">
+    <div [hidden]="!showWoListGrid()" class="row">
         <div class='col-xs-12'>
             <tip-grid
                 #woListGrid

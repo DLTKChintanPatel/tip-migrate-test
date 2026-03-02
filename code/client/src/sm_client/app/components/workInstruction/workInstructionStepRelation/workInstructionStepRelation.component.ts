@@ -1,9 +1,7 @@
-import { Router, RouterModule } from '@angular/router';
-'use strict';
+import { Router } from '@angular/router';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 import { Component, OnInit, signal, viewChild, ChangeDetectionStrategy } from "@angular/core";
-import { RouterOutlet, RouterLink } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { AngularSplitModule } from 'angular-split';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
 import { WorkInstructionDomain } from "../workInstruction.domain";
@@ -11,7 +9,6 @@ import { workInstructionService } from "../workInstruction.service";
 import { NotificationService } from "../../../common/notification/notification.service";
 // import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
@@ -21,12 +18,11 @@ import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/object
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
-        CommonModule,
-        RouterModule,        GridComponent,
         RouterOutlet,
         RouterLink,
-        AngularSplitModule,
-        GridModule
+        RouterLinkActive,
+        GridComponent,
+        AngularSplitModule
     ]
 })
 export class WorkInstructionStepRelationComponent extends WorkInstructionCommonController implements OnInit {
@@ -427,4 +423,4 @@ export class WorkInstructionStepRelationComponent extends WorkInstructionCommonC
             }
         });
     }
-}// Missing CommonModule export
+}

@@ -1,5 +1,4 @@
-import { Router, RouterModule } from '@angular/router';
-'use strict';
+import { Router } from '@angular/router';
 import $log from 'hlog';
 import { AfterViewInit, Component, OnDestroy, OnInit, signal, computed, viewChild, ChangeDetectionStrategy, ChangeDetectorRef, NgZone } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
@@ -27,25 +26,15 @@ import { hideModal, showModal } from "src/sm_client/app/utils/htmlComponentUtils
 import lodash, { cloneDeep } from 'lodash';
 import { map } from 'rxjs/operators';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { DxHtmlEditorComponent } from 'devextreme-angular';
-import { getDefaultHtmlEditorConfig, removeFontOnPasteFromHtml, setHtmlConfigToComponent } from '../../utils/dxUtils/dxHtmlUtils';
+import { removeFontOnPasteFromHtml } from '../../utils/dxUtils/dxHtmlUtils';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipZoomMemoFormComponent, ZoomElementDataType } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
-import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterOutlet, RouterLink } from '@angular/router';
-import { TipAttachmentBarModule } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module';
+import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular';
-import { PartNumberFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/partNumberFindForm/partNumberFindForm.module';
-import { RouteCodeFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/routeCodeFindForm/routeCodeFindForm.module';
-import { WorkOrderFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/workOrderFindForm/workOrderFindForm.module';
-import { StepOrderFindFormModule } from 'src/sm_client/app/components/common/findFormAngular/stepOrderFindForm/stepOrderFindForm.module';
-import { TipDownloadFileModule } from 'src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module';
-import { TipZoomMemoFormModule } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 
 @Component({
     selector: 'work-instruction',
@@ -53,24 +42,19 @@ import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
-        CommonModule,
-        RouterModule,
         DxCheckBoxModule,
         GridComponent,
         FormsModule,
         TipDownloadFileComponent,
         RouterOutlet,
         RouterLink,
-        TipAttachmentBarModule,
+        RouterLinkActive,
         DxHtmlEditorModule,
-        GridModule,
-        PartNumberFindFormModule,
         PartNumberFindFormComponent,
-        RouteCodeFindFormModule,
-        WorkOrderFindFormModule,
-        StepOrderFindFormModule,
-        TipDownloadFileModule,
-        TipZoomMemoFormModule,
+        RouteCodeFindFormComponent,
+        WorkOrderFindFormComponent,
+        StepOrderFindFormComponent,
+        TipZoomMemoFormComponent,
         MassUpdateRouteController,
         MassUpdateWorkOrderController,
         TipAttachmentBarComponent
@@ -125,7 +109,6 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     massUpdateRouteComponent = viewChild.required<MassUpdateRouteController>(MassUpdateRouteController);
     massUpdateWorkOrderComponent = viewChild.required<MassUpdateWorkOrderController>(MassUpdateWorkOrderController);
     travelerReportGrid = viewChild.required<GridComponent>('travelerReportGrid');
-    changeCommentsContainerComponent = viewChild.required<DxHtmlEditorComponent>("changeCommentsContainer");
     changeCommentsAttachmentComponent = viewChild.required<TipAttachmentBarComponent>('changeCommentsAttachment');
     changeCommentsZoomMemoForm = viewChild.required<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
 
@@ -255,7 +238,6 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     ngAfterViewInit(): void {
         this.initChangeCommentsAttachBar();
-        this.setChangeCommentsEditorConfig();
     }
 
     ngOnDestroy(): void {
@@ -1260,20 +1242,13 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         this.setupAttachBars(this.domain.changeCommentsAttachSettings());
     }
 
-    setChangeCommentsEditorConfig(): void {
-        let self = this;
-        let editorConfig = getDefaultHtmlEditorConfig();
-        editorConfig.height = 70;
-        editorConfig.toolbar = null;
-        editorConfig.onFocusIn = (e) => {
-            self.updateChangeComments();
-        };
-        editorConfig.onContentReady = (e) => {
-            let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            removeFontOnPasteFromHtml(quillInstane);
-        };
-        setHtmlConfigToComponent(this.changeCommentsContainerComponent(), editorConfig);
+    onChangeCommentsContentReady(e: any): void {
+        const quillInstance = e.component.getQuillInstance();
+        removeFontOnPasteFromHtml(quillInstance);
+    }
+
+    onChangeCommentsFocusIn(e: any): void {
+        this.updateChangeComments();
     }
 
     saveChangeComments(): void {

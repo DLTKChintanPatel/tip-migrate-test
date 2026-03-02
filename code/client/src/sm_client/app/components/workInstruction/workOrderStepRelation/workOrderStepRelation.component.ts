@@ -1,5 +1,3 @@
-import { RouterModule } from '@angular/router';
-'use strict';
 import $log from 'hlog';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 import { OperationFindFormComponent } from "src/sm_client/app/components/common/findFormAngular/operationFindForm/operationFindForm.component";
@@ -16,13 +14,11 @@ import lodash from 'lodash';
 // import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 import { getUserDecisionOnFromHostValue } from '../../masterData/mdManufacturingPlan/mdManufacturingPlanRouting/mdManufacturingPlanRouting.service';
 import { Component, OnDestroy, OnInit, signal, computed, effect, viewChild, ChangeDetectionStrategy } from "@angular/core";
-import { Router, ActivatedRoute, RouterOutlet, RouterLink } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import { Router, ActivatedRoute, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { AngularSplitModule } from 'angular-split';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { GOperation } from "src/sm_client/app/common/dataservice/domain/gOperation.model";
-import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
@@ -49,13 +45,12 @@ import { positiveIntegerValidation } from 'src/sm_client/app/utils/numberUtils';
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
-        CommonModule,
-        RouterModule,        GridComponent,
-        FormsModule,
-        GridModule,
-        AngularSplitModule,
         RouterOutlet,
         RouterLink,
+        RouterLinkActive,
+        FormsModule,
+        GridComponent,
+        AngularSplitModule,
         OperationFindFormComponent,
         WorkCenterFindFormComponent,
         DepartmentFindFormComponent,
@@ -186,7 +181,9 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
         // Subscribe to work order selection changes to update the signal
         this.subscribeToEventQueueService(this.domain, 'UPDATE_WORK_ORDER_SELECTION', () => {
-            this.selectedWoSignal.set(this.domain.workInstructions().selectedWo);
+            const wo = this.domain.workInstructions().selectedWo;
+            this.selectedWoSignal.set(wo);
+            this.evaluateScreenIsViewOnly();
         });
 
         this.subscribeToEventQueueService(this.domain, 'RESET_ALL_DIRTY_FLAGS', () => {
@@ -573,6 +570,20 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         return !isNullOrUndefined(selectedOperationStepIndex) && selectedOperationStepIndex >= 0 && selectedOperationStepIndex < gridDataLengh;
     }
 
+    evaluateScreenIsViewOnly(): void {
+        if (this.objectIsEmpty(this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822) || this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822.accessType != 'E') {
+            this.domain.screenIsViewOnly.set(true);
+        } else if (this.domain.workInstructions().selectedWo) {
+            if (this.checkWorkOrderNotOpen(this.domain.workInstructions().selectedWo)) {
+                this.domain.screenIsViewOnly.set(true);
+            } else if (this.domain.moduleSetupCanEdit === true && (this.domain.workInstructions().selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions().selectedWo.planApprovalStatus != "APPROVED")) {
+                this.domain.screenIsViewOnly.set(false);
+            } else {
+                this.domain.screenIsViewOnly.set(true);
+            }
+        }
+    }
+
     activate(isFromNavigation?: boolean) {
         // Initialize the signal with current selectedWo
         if (this.domain.workInstructions() && this.domain.workInstructions().selectedWo) {
@@ -611,17 +622,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         this.isAutoSaving.set(false);
 
         // update screenIsViewOnly based on current selected work orders status
-        if (this.objectIsEmpty(this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822) || this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822.accessType != 'E') {
-            this.domain.screenIsViewOnly.set(true);
-        } else if (this.domain.workInstructions().selectedWo) {
-            if (this.checkWorkOrderNotOpen(this.domain.workInstructions().selectedWo)) {
-                this.domain.screenIsViewOnly.set(true);
-            } else if (this.domain.moduleSetupCanEdit === true && (this.domain.workInstructions().selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions().selectedWo.planApprovalStatus != "APPROVED")) {
-                this.domain.screenIsViewOnly.set(false);
-            } else {
-                this.domain.screenIsViewOnly.set(true);
-            }
-        }
+        this.evaluateScreenIsViewOnly();
 
         this.serialNumbersGridData.set([]);
         this.assignedSerialNumbersGridData.set([]);
@@ -689,10 +690,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             wi.selectedOperationStep = params;
             return wi;
         });
-        const stepOrderSettings = this.stepOrderAttachSettings();
-        if (stepOrderSettings) {
-            stepOrderSettings.attachmentGrp = 0;
-            this.stepOrderAttachSettings.set(stepOrderSettings);
+        if (this.stepOrderAttachSettings()) {
+            this.stepOrderAttachSettings.update(s => ({ ...s, attachmentGrp: 0 }));
         }
         this.getSpecificInstructionList(params);
     }
@@ -1225,7 +1224,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             } else if (self.isAutoSaving() == false) {
                 e.component.selectRowsByIndexes([newRecValue]);
             }
-            let flag = !self.domain.workInstructions().selectedWo ? true : self.domain.workInstructions().selectedWo.planNumber !== 0;
+            const wiForFlag = self.domain.workInstructions();
+            let flag = !wiForFlag || !wiForFlag.selectedWo ? true : wiForFlag.selectedWo.planNumber !== 0;
             e.component.columnOption("alternateGrp", "visible", flag);
             e.component.columnOption("alternateGrp", "showInColumnChooser", flag);
         };
@@ -1593,12 +1593,11 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             return wi;
         });
         datagrid.selectRows([this.gridKey], false);
-        const lookUpParamsValue = this.lookUpParams();
-        lookUpParamsValue.appliesTo = [ 'APPLIES_TO_MFG' ];
-        if (this.domain.alwEditRouteInspStepOnly()) {
-            lookUpParamsValue.launchExternalTypeList = this.domain.allowedOpMethods;
-        }
-        this.lookUpParams.set(lookUpParamsValue);
+        this.lookUpParams.update(p => ({
+            ...p,
+            appliesTo: ['APPLIES_TO_MFG'],
+            ...(this.domain.alwEditRouteInspStepOnly() ? { launchExternalTypeList: this.domain.allowedOpMethods } : {})
+        }));
 
         this.operationFindForm.loadComponent().then(element => {
             element.showFindForm();
@@ -1757,10 +1756,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         if (this.opRecordedEdited() == false) {
             this.selectedStepCopy.set(lodash.cloneDeep(this.selectedStep()));
         }
-        const selectedStepValue = this.selectedStep();
-        selectedStepValue.text = this.operationNotes();
-        selectedStepValue.textEdited = true;
-        this.selectedStep.set(selectedStepValue);
+        this.selectedStep.update(step => ({ ...step, text: this.operationNotes(), textEdited: true }));
         this.domain.recordEdited.set(true);
         this.opRecordedEdited.set(true);
     }
@@ -1769,12 +1765,8 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         if (this.opRecordedEdited() == false) {
             this.selectedStepCopy.set(lodash.cloneDeep(this.selectedStep()));
         }
-        const stepOrderSettings = this.stepOrderAttachSettings();
-        stepOrderSettings.attachmentGrp = grp;
-        this.stepOrderAttachSettings.set(stepOrderSettings);
-        const selectedStepValue = this.selectedStep();
-        selectedStepValue.stepOrderAttachmentGrp = grp;
-        this.selectedStep.set(selectedStepValue);
+        this.stepOrderAttachSettings.update(s => ({ ...s, attachmentGrp: grp }));
+        this.selectedStep.update(step => ({ ...step, stepOrderAttachmentGrp: grp }));
         this.domain.recordEdited.set(true);
         this.opRecordedEdited.set(true);
     }
@@ -2831,9 +2823,12 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     isCopyStepsDisabled = computed(() => {
         const selectedWo = this.selectedWoSignal(); // Use signal for reactivity
         const hasChangeEventParent = selectedWo && !this.isNullOrEmpty(selectedWo.changeEventParentWorkOrder);
-        return this.domain.recordEdited() == true || this.domain.active == false || this.domain.screenIsViewOnly() == true
-            || selectedWo.planNumber == 0 || (selectedWo.planApprovalStatus
-                && selectedWo.planApprovalStatus != 'NEW') || hasChangeEventParent;
+        const recordEdited = this.domain.recordEdited();
+        const active = this.domain.active;
+        const screenIsViewOnly = this.domain.screenIsViewOnly();
+        const planApprovalStatus = selectedWo?.planApprovalStatus;
+        return recordEdited == true || active == false || screenIsViewOnly == true
+            || (planApprovalStatus && planApprovalStatus != 'NEW') || hasChangeEventParent;
     });
 
     updateDmWhereUsedList(): void {

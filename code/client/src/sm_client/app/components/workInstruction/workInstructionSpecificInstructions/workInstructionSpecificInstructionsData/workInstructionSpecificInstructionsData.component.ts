@@ -1,7 +1,6 @@
 'use strict';
 import BaseComponentController from '../../../baseComponent.controller';
 import { Component, OnDestroy, ElementRef, OnInit, signal, viewChild, Renderer2, ChangeDetectionStrategy } from "@angular/core";
-import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -24,9 +23,7 @@ import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid
 import { GRID_CONTAINERS_GENERIC_NAMES } from "src/sm_client/app/components/common/enums-angular";
 import { map } from "rxjs/operators";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
-import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.module";
 import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
-import { GridModule } from "src/sm_client/app/components/tipBasicComponents/grid/grid.module";
 import { getAdditionalDmWhereUsedData } from "src/sm_client/app/utils/tipUtils";
 import { EditorComponent, EditorModule } from '@tinymce/tinymce-angular';
 import { getDefaultTinyMCEEditorConfig } from 'src/sm_client/app/utils/dxUtils/dxHtmlUtils';
@@ -39,7 +36,6 @@ import { FormsModule } from '@angular/forms';
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
-        CommonModule,
         GridComponent,
         FormsModule,
         EditorModule,
@@ -47,8 +43,6 @@ import { FormsModule } from '@angular/forms';
         DataSegmentFindFormComponent,
         AssetFamilyFindFormComponent,
         AssetNumberFindFormComponent,
-        TipAttachmentBarModule,
-        GridModule,
         TipAttachmentBarComponent
     ]
 })
@@ -744,9 +738,9 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     return item;
                 });
                 if (data.specInstOperation) {
-                    this.currentInstOperation = data.specInstOperation;
+                    this.currentInstOperation.set(data.specInstOperation);
                 } else {
-                    this.currentInstOperation = null;
+                    this.currentInstOperation.set(null);
                 }
             }
             return temp;
@@ -823,12 +817,14 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                     }
                 }
 
-                for ( let i = 0; i < this.customDataCaptureView.length ;i++) {
-                    if (this.customDataCaptureView[i].guiElementsPk == timeLapseEvent.guiElementsPk) {
-                        this.customDataCaptureView[i] = timeLapseEvent;
+                const captureView = this.customDataCaptureView();
+                for ( let i = 0; i < captureView.length ;i++) {
+                    if (captureView[i].guiElementsPk == timeLapseEvent.guiElementsPk) {
+                        captureView[i] = timeLapseEvent;
                         break;
                     }
                 }
+                this.customDataCaptureView.set(captureView);
                 this.prepareTimeLapseGridConfig(timeLapseEvent);
             }
         }
@@ -1135,10 +1131,11 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                 showModal( '#generalWorkInstructionDataWarningModal' );
             } else {
-                for ( let i = 0; i < this.customDataCaptureView.length; i++ ) {
-                    if ( this.customDataCaptureView[i].elementType === 'timeLapseEvent' ) {
+                const captureView = this.customDataCaptureView();
+                for ( let i = 0; i < captureView.length; i++ ) {
+                    if ( captureView[i].elementType === 'timeLapseEvent' ) {
                         let operationTimeLapseData = [];
-                        operationTimeLapseData = this.getOperationTimeLapseDataList(this.customDataCaptureView[i]);
+                        operationTimeLapseData = this.getOperationTimeLapseDataList(captureView[i]);
                         if ( operationTimeLapseData && operationTimeLapseData.length > 0 ) {
                             operationTimeLapseDataList = operationTimeLapseDataList.concat(operationTimeLapseData);
                         }
@@ -1595,11 +1592,6 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
             "scrollByContent": true,
             "scrollByThumb": true
         };
-        gridConfig['bindingOptions'] = {
-            "dataSource":            'vm.results',
-            'editing.allowUpdating': 'false'
-        };
-
         gridConfig['filterRow'] = {
             "visible": false
         };
@@ -1710,7 +1702,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
                 "dataField": "retrievalMethod",
                 "caption":   lang.RETRIEVAL_METHOD,
                 "lookup":    {
-                    "dataSource":  this.retrievalMethods,
+                    "dataSource":  this.retrievalMethods(),
                     "valueExpr":   "method",
                     "displayExpr": "method"
                 },
@@ -1757,7 +1749,7 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
 
                 "alignment":    'center',
                 "dataField":    'assetValue',
-                "allowEditing": !this.domain.screenIsViewOnly,
+                "allowEditing": !this.domain.screenIsViewOnly(),
                 "caption":      lang["ASSET_NUMBER_TO_CAPTURE"],
                 "cellTemplate": function(){
                         if (!this.screenIsViewOnly) {
@@ -1802,10 +1794,6 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
         gridConfig.columns = this.getRecordAssetGroupsGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig['bindingOptions'] = {
-            "dataSource":            'vm.results',
-            'editing.allowUpdating': '!vm.checkEditOrDeleteSpecificInstruction(vm)'
-        };
         gridConfig['editing'] =  { "mode": 'cell' };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -1908,8 +1896,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     }
 
     processRecordAssetGroupInfo(newElementToAdd) {
-        this.assetSegmentRecordToAdd = newElementToAdd;
-        this.segmentRecord = JSON.parse(newElementToAdd.attributes);
+        this.assetSegmentRecordToAdd.set(newElementToAdd);
+        this.segmentRecord.set(JSON.parse(newElementToAdd.attributes));
         this.recordAssetGroupsGridConfig.set(this.getRecordAssetGroupsGridConfig(this));
         const segRec = this.segmentRecord();
         this.domain.recordAssetGroupsGridData = segRec?.recordAssetGroupsGrid ? segRec.recordAssetGroupsGrid : [];

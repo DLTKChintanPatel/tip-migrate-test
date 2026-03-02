@@ -57,7 +57,8 @@
                             {{lang().SPECIFIC_INSTRUCTIONS}}
                         </a>
                     </li>
-                    <li id="workInstructionIpSpecificCriteria" role="presentation" routerLinkActive="active" style="max-width:18em" *ngIf="domain.ipSetup.inclIpSpecCritInSfe == 'T'">
+                    @if (domain.ipSetup.inclIpSpecCritInSfe == 'T') {
+                    <li id="workInstructionIpSpecificCriteria" role="presentation" routerLinkActive="active" style="max-width:18em">
                         <span [routerLink]="['/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificcriteria']" style="display: none"></span>
                         <a id="sfe_workinstruction_ipspecificcriteria" attr.title="{{lang().IP_SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" [routerLink]="['/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificcriteria/workinstructionstepspeccritlist']" [queryParams]="{accessType: domain.accessType()}"
                             aria-controls="tab_disposition"
@@ -65,6 +66,7 @@
                             {{lang().IP_SPECIFIC_CRITERIA}}
                         </a>
                     </li>
+                    }
                 </ul>
                 <router-outlet></router-outlet>
             </div>
