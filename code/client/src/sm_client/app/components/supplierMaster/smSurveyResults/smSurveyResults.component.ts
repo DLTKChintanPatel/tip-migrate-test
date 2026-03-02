@@ -130,7 +130,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
 
         this.activate();
         if (this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' && !this.domain.currentSiteCode) {
-            this.showMessageBox('Please enter site code before continuing', this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.showMessageBox(this.vari[0]['PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING'], this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.loadSurveyResults();
         }
@@ -138,7 +138,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
         var self = this;
         this.subscribeToEventQueueService(this.domain, "SITE_CODE_CHANGED", () => {
             if (self.userData.businessUnitObj.activateSupplierBySiteCode === 'T' && !self.domain.currentSiteCode) {
-                self.showMessageBox('Please enter site code before continuing', self.enums.MESSAGE_DIALOG_BOX.OK);
+                self.showMessageBox(self.vari[0]['PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING'], self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 self.loadSurveyResults();
             }
@@ -156,7 +156,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
                 }
             }
             if (self.userData.businessUnitObj.activateSupplierBySiteCode === 'T' && !self.domain.currentSiteCode) {
-                self.showMessageBox('Please enter site code before continuing', self.enums.MESSAGE_DIALOG_BOX.OK);
+                self.showMessageBox(self.vari[0]['PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING'], self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 self.loadSurveyResults();
             }
