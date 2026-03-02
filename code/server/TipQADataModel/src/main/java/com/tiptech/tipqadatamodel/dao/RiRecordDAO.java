@@ -889,7 +889,8 @@ public class RiRecordDAO extends BaseDAO{
         if (loadOptions.containsKey("filter")) {
             String filterOptions = loadOptions.get("filter");
             Map<String, Map<String,String>> result = ReceiverNumberFindFromColumns.toMap();
-            filterString = paginationUtilDAO.getFilterString(filterOptions, result);
+            ParameterizedFilter filterCriteria = paginationUtilDAO.getFilterStringWithParameters(filterOptions, result);
+            filterString = filterCriteria.getFilterString();
         }
 
         StringBuilder sql = new StringBuilder(2048);

@@ -335,7 +335,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         });
 
         this.subscribeToEventQueueService(this.domain, 'UPDATE_IDENTIFICATION_FIELDS', () => {
-            this.updateIndentificationTabFields();
+            this.updateIdentificationTabFields();
         });
 
         this.subscribeToEventQueueService(this.domain, 'LOAD_CRITERIA_BEFORE_INITIATE', () => {
@@ -1127,7 +1127,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                         if (this.tipSharedService.stateInfoService.getCurrentState() == "app.receivinginspection.receivinginspectioncriteria") {
                             this.domain.dispatchEvent('RELOAD_PREVIEW_CRITERIA_TAB');
                         } else if(!this.domain.isInitiationStarted) {
-                            this.tipShardService.uiRouter.stateService.go('app.receivinginspection.receivinginspectioncriteria');
+                            this.navigate(['/app/receivinginspection/receivinginspectioncriteria'], {});
                         }
                     } else {
                         this.warningMessage = this.lang().NO_CRIT_FOUND;
@@ -2270,7 +2270,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
         });
     }
 
-    updateIdentificationTabFieldsAndHideModal(): void {
+    updateIdentificationTabFields(): void {
         const keys: string[] = ["partRevision", "manufacturer", "factoryCode", "location",
             "supplier", "siteCode", "iitype", "reinspect", "programCode", "wdsProject", "faiIncomplete", "partGroup"];
         keys.forEach(key => {
@@ -2282,7 +2282,7 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     updateIdentificationTabFieldsAndHideModal(): void{
-        this.updateIndentificationTabFields();
+        this.updateIdentificationTabFields();
         this.hideRiInitiationModal();
     }
 }

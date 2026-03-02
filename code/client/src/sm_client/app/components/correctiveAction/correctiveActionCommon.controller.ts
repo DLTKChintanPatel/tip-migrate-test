@@ -456,7 +456,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.domain.setIsCaCreating(false);
                             this.domain.setIsCaUpdating(false);
-                            this.uiRouter.stateService.go('app.correctiveaction.calist');
+                            this.navigate(['/app/correctiveaction/calist'], {});
                         });
                     }
                 } );

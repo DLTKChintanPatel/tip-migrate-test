@@ -61,7 +61,6 @@ interface TcmInventoryRequalificationType extends TcmInventoryRequalification {
 @Component({
     selector: 'inventory-master',
     templateUrl: './inventoryMaster.html',
-    styleUrls: ['./inventoryMasterList/revised-modal.css'],
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
@@ -128,7 +127,7 @@ export class InventoryMasterComponent extends InventoryMasterCommonController im
     }
     
     constructor(public inventoryMasterService: InventoryMasterService, public domain: InventoryMasterDomain,
-        public tipSharedService: TipSharedService, public inventoryMasterListService: InventoryMasterListService, router: Router) {
+        public tipSharedService: TipSharedService, router: Router) {
         super('inventorymaster', inventoryMasterService, domain, tipSharedService, router);
 
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
