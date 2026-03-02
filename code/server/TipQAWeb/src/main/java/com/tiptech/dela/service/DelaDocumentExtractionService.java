@@ -29,9 +29,6 @@ public class DelaDocumentExtractionService {
 
     private static final Logger logger = LogManager.getLogger(DelaDocumentExtractionService.class);
 
-    // TIP DAO will be injected here when integrating
-    // private AttachmentsDAO attachmentsDAO;
-
     private int chunkSize = 800;
     private int chunkOverlap = 200;
     private boolean ocrEnabled = true;
@@ -47,10 +44,8 @@ public class DelaDocumentExtractionService {
         logger.info("Extracting document from BLOB: {}", dmsn);
 
         try {
-            // TODO: Integrate with TIP's AttachmentsDAO
-            // byte[] documentBytes = attachmentsDAO.getAttachmentBytes(dmsn);
-
-            // For now, return placeholder
+            // BLOB extraction is superseded by the DMSDocumentReader batch pipeline.
+            // This method is retained as a reference for any future direct extraction needs.
             logger.warn("BLOB extraction not yet implemented - requires TIP integration");
             return createPlaceholderDocuments(dmsn, metadata);
 
@@ -73,11 +68,9 @@ public class DelaDocumentExtractionService {
         logger.info("Extracting document from file system: {}", filePath);
 
         try {
-            // TODO: Implement file system extraction
-            // - Read file from path
-            // - Use Spring AI document readers (PDF, Tika)
-            // - Handle OCR for scanned docs
-
+            // File system extraction is handled by ScannedPDFParser and the
+            // DMSDocumentReader batch pipeline. This method is retained as a
+            // reference for any future direct extraction use cases.
             logger.warn("File system extraction not yet implemented");
             return createPlaceholderDocuments(dmsn, metadata);
 
@@ -134,12 +127,9 @@ public class DelaDocumentExtractionService {
         }
 
         try {
-            // TODO: Implement Tesseract OCR integration
-            // - Convert PDF pages to images
-            // - Run Tesseract OCR
-            // - Return extracted text
-
-            logger.warn("OCR not yet implemented - requires Tesseract integration");
+            // OCR for scanned PDFs is fully implemented in ScannedPDFParser via Tess4J.
+            // This method is retained as a reference for any future direct OCR use cases.
+            logger.warn("OCR not yet implemented in this class - use ScannedPDFParser for Tess4J-based OCR");
             return "";
 
         } catch (Exception e) {

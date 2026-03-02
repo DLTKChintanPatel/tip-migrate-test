@@ -40,6 +40,7 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
     historyVisible: boolean;
     latestGsetupSn?: number;
     originalIndexingOptionFromDB?: string; // Track original value from DB before defaults
+    validateDelaSetup: (() => boolean) | null = null;
 
     constructor() {
         super();

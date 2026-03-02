@@ -60,4 +60,22 @@ export class GlobalProductParametersService {
             map((response: any) => response.body)
         );
     }
+
+    getDelaEnabledStatus(): Observable<any> {
+        return this.angularDataService.getDelaEnabledStatus().pipe(
+            map((response: any) => response.body)
+        );
+    }
+
+    enableDelaScheduler(): Observable<any> {
+        return this.angularDataService.enableDelaScheduler().pipe(
+            map((response: any) => response.body)
+        );
+    }
+
+    disableDelaScheduler(): Observable<any> {
+        return this.angularDataService.disableDelaScheduler().pipe(
+            map((response: any) => response.body)
+        );
+    }
 }

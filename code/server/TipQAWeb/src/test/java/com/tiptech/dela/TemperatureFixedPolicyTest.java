@@ -2,12 +2,10 @@ package com.tiptech.dela;
 
 import com.tiptech.dela.config.DelaConfiguration;
 import com.tiptech.dela.model.ai.AICompletionRequest;
-import com.tiptech.dela.model.dgpt.DGPTCompletionRequest;
 import com.tiptech.dela.provider.impl.AnthropicProvider;
 import com.tiptech.dela.provider.impl.AzureOpenAIProvider;
 import com.tiptech.dela.provider.impl.BedrockProvider;
 import com.tiptech.dela.provider.impl.OpenAIProvider;
-import com.tiptech.dela.service.DGPTService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -17,8 +15,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
-import org.springframework.data.redis.core.RedisTemplate;
-import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
@@ -40,15 +36,14 @@ import static org.mockito.Mockito.*;
  *
  * Rationale:
  * - Maximum accuracy for document parsing/QA
- * - Consistency across all providers (OpenAI, Azure OpenAI, Anthropic, Bedrock, DGPT)
+ * - Consistency across all providers (OpenAI, Azure OpenAI, Anthropic, Bedrock)
  * - Reduced hallucinations
  * - Predictable, deterministic responses
  *
  * This test suite ensures that:
  * 1. AICompletionRequest defaults to temperature=0.0
  * 2. All provider implementations use temperature=0.0
- * 3. DGPT service uses temperature=0.0
- * 4. Configuration values reflect the fixed policy
+ * 3. Configuration values reflect the fixed policy
  *
  * @author TIP Development Team
  * @version 1.0.0
@@ -61,19 +56,12 @@ public class TemperatureFixedPolicyTest {
 
     private static final Double EXPECTED_TEMPERATURE = 0.0;
     private static final String TEST_USER_EMAIL = "test@deltek.com";
-    private static final String TEST_JWT = "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.test.token";
 
     @Mock
     private DelaConfiguration config;
 
     @Mock
     private RestTemplate restTemplate;
-
-    @Mock
-    private RedisTemplate<String, String> redisTemplate;
-
-    @Mock
-    private ValueOperations<String, String> valueOperations;
 
     @BeforeEach
     void setUp() {
@@ -93,16 +81,6 @@ public class TemperatureFixedPolicyTest {
         when(config.getBedrockBearerToken()).thenReturn("test-token");
         when(config.getBedrockRegion()).thenReturn("us-east-1");
         when(config.getBedrockModelCompletion()).thenReturn("anthropic.claude-3-5-sonnet-20240620-v1:0");
-
-        when(config.getDgptCompletionEndpoint()).thenReturn("https://dda.tst.engdeltek.com/dgpt/v1/completion");
-        when(config.getDgptRequestTimeoutSeconds()).thenReturn(120);
-        when(config.getDgptPreferredCompletionModel()).thenReturn("gpt4o-mini");
-        when(config.getDgptAuthEndpoint()).thenReturn("https://dda.tst.engdeltek.com/auth/v1/user_token/tip");
-        when(config.getDgptSystemBearerToken()).thenReturn("test-bearer");
-        when(config.getDgptJwtCacheDurationMinutes()).thenReturn(55);
-
-        when(redisTemplate.opsForValue()).thenReturn(valueOperations);
-        when(valueOperations.get(anyString())).thenReturn(TEST_JWT);
     }
 
     // ============================================
@@ -329,59 +307,6 @@ public class TemperatureFixedPolicyTest {
     }
 
     // ============================================
-    // Test 7: DGPT Service Temperature
-    // ============================================
-
-    @Test
-    @DisplayName("DGPT Service should hardcode temperature=0.0 in completion payload")
-    void testDGPTService_UsesFixedTemperature() throws Exception {
-        // Arrange
-        DGPTService service = new DGPTService();
-        service.setConfig(config);
-        service.setRestTemplate(restTemplate);
-        service.setRedisTemplate(redisTemplate);
-
-        List<com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message> messages = Arrays.asList(
-            new com.tiptech.dela.model.dgpt.DGPTCompletionRequest.Message("user", "Test message")
-        );
-
-        ArgumentCaptor<HttpEntity> httpEntityCaptor = ArgumentCaptor.forClass(HttpEntity.class);
-
-        // Mock successful response
-        Map<String, Object> mockResponse = createMockDGPTResponse();
-        when(restTemplate.exchange(
-            anyString(),
-            eq(HttpMethod.POST),
-            httpEntityCaptor.capture(),
-            any(Class.class)
-        )).thenReturn(new ResponseEntity<>(mockResponse, HttpStatus.OK));
-
-        // Act
-        try {
-            service.getCompletion(
-                TEST_USER_EMAIL,
-                messages,
-                UUID.randomUUID().toString(),
-                0,
-                "test-feature"
-            );
-        } catch (Exception e) {
-            // Response parsing may fail, but we only care about the request
-        }
-
-        // Assert
-        HttpEntity capturedEntity = httpEntityCaptor.getValue();
-        DGPTCompletionRequest requestBody = (DGPTCompletionRequest) capturedEntity.getBody();
-
-        assertNotNull(requestBody, "Request body should not be null");
-        assertNotNull(requestBody.getGptCompletionPayload(),
-            "Completion payload should not be null");
-        assertEquals(EXPECTED_TEMPERATURE,
-            requestBody.getGptCompletionPayload().getTemperature(),
-            "DGPT service must hardcode temperature=0.0");
-    }
-
-    // ============================================
     // Helper Methods
     // ============================================
 
@@ -451,10 +376,4 @@ public class TemperatureFixedPolicyTest {
         return response;
     }
 
-    private Map<String, Object> createMockDGPTResponse() {
-        Map<String, Object> response = new HashMap<>();
-        Map<String, Object> completion = createMockOpenAIResponse();
-        response.put("completion", completion);
-        return response;
-    }
 }

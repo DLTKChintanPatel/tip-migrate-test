@@ -195,6 +195,8 @@ export default class AppComponent extends BaseComponentController implements OnI
     selectedFavorite: favoriteItemType;
     moduleAccessMap: Map<string, boolean>;
     selectedBuOnChildGrid: string;
+    delaEnabled: boolean = true;  // DELA icon enable/disable flag (default to true for backwards compatibility)
+    private delaStatusChangeListener: any;  // Event listener reference for cleanup
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
     tipSfeClockComponent = new LazyLoadedChildHelper<TipSfeClockComponent>();
@@ -305,6 +307,25 @@ export default class AppComponent extends BaseComponentController implements OnI
         this.vari[0].SERIAL_NUMBERS = "LOADING...";
         this.firstUpdatePwAdminForGt = false;
         this.getFavoriteTreeView();
+        this.loadDelaEnabledStatus();
+
+        // Listen for DELA status changes from admin panel
+        this.delaStatusChangeListener = (event: any) => {
+            // Update flag immediately
+            this.delaEnabled = event.detail?.enabled === true;
+
+            // Force Angular to detect changes
+            if (this.changeDetector) {
+                this.changeDetector.detectChanges();
+            }
+
+            // Reload from backend to confirm (async)
+            setTimeout(() => {
+                $log.info('[App] Reloading DELA status from backend...');
+                this.loadDelaEnabledStatus();
+            }, 100);
+        };
+        window.addEventListener('dela-status-changed', this.delaStatusChangeListener);
 
         this.buHomeScreenAttachSettings = {
             "isViewOnly":          true,
@@ -416,6 +437,10 @@ export default class AppComponent extends BaseComponentController implements OnI
         super.onDestroy();
         if (this.routerEventsSubscription) {
             this.routerEventsSubscription.unsubscribe();
+        }
+        // Clean up DELA status change listener
+        if (this.delaStatusChangeListener) {
+            window.removeEventListener('dela-status-changed', this.delaStatusChangeListener);
         }
     }
 
@@ -1173,8 +1198,15 @@ export default class AppComponent extends BaseComponentController implements OnI
     /**
      * Toggle Dela AI Assistant
      * This method programmatically opens/closes the Dela chatbot
+     * Only works if DELA is enabled (delaEnabled = true)
      */
     toggleDelaAssistant() {
+        // Check if DELA is enabled before allowing toggle
+        if (!this.delaEnabled) {
+            $log.warn('[App] Dela Assistant is disabled - cannot toggle');
+            return;
+        }
+
         try {
             // Find the dela-assistant component
             const delaElement = document.querySelector('dela-assistant');
@@ -1185,7 +1217,6 @@ export default class AppComponent extends BaseComponentController implements OnI
 
                 if (delaWebComponent && typeof delaWebComponent.toggleExpand === 'function') {
                     delaWebComponent.toggleExpand();
-                    $log.info('[App] Dela Assistant toggled from header icon');
                 } else {
                     $log.warn('[App] Dela web component not ready yet');
                 }
@@ -1195,6 +1226,37 @@ export default class AppComponent extends BaseComponentController implements OnI
         } catch (error) {
             $log.error('[App] Error toggling Dela assistant:', error);
         }
+    }
+
+    /**
+     * Load DELA enabled status from backend
+     * Called on app initialization to determine if DELA icon should be active or greyed out
+     */
+    loadDelaEnabledStatus() {
+        this.angularDataService.getDelaEnabledStatus().subscribe({
+            next: (httpResponse: any) => {
+                // Extract body from HTTP response (same as GlobalProductParametersService does)
+                const response = httpResponse?.body || httpResponse;
+
+                if (response && response.enabled !== undefined && response.enabled !== null) {
+                    this.delaEnabled = response.enabled === true || response.enabled === 1 || response.enabled === '1';
+                    $log.info('[App] ✅ DELA enabled status loaded successfully:', this.delaEnabled);
+
+                    // Force UI update
+                    if (this.changeDetector) {
+                        this.changeDetector.detectChanges();
+                    }
+                } else {
+                    // Default to enabled if response is malformed
+                    this.delaEnabled = true;
+                }
+            },
+            error: (error: any) => {
+                // Default to enabled on error (fail-safe: don't break existing functionality)
+                this.delaEnabled = true;
+                $log.error('[App] ❌ Error loading DELA enabled status:', error);
+            }
+        });
     }
 
     updateDocumentTitleDefault() {

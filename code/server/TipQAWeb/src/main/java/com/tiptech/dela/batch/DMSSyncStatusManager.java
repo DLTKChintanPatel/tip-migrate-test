@@ -10,6 +10,7 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Component;
 
 import javax.sql.DataSource;
+import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.Date;
@@ -45,10 +46,60 @@ public class DMSSyncStatusManager {
     @Value("${dms.sync.enabled:true}")
     private boolean syncEnabled;
 
+    /** True when the TIP main datasource is Oracle; false for SQL Server (default). */
+    private boolean isOracle = false;
+    private boolean dbTypeDetected = false;
+
     public void init() {
         if (jdbcTemplate == null) {
             jdbcTemplate = new JdbcTemplate(dataSource);
         }
+        if (!dbTypeDetected) {
+            try (Connection conn = dataSource.getConnection()) {
+                String dbProduct = conn.getMetaData().getDatabaseProductName();
+                this.isOracle = dbProduct != null && dbProduct.toLowerCase().contains("oracle");
+                logger.info("Database product detected: {} (isOracle={})", dbProduct, isOracle);
+            } catch (Exception e) {
+                logger.warn("Could not detect database type, defaulting to SQL Server syntax: {}", e.getMessage());
+                this.isOracle = false;
+            }
+            dbTypeDetected = true;
+        }
+    }
+
+    /**
+     * Returns the SQL expression for the current timestamp, appropriate for the detected database.
+     * SQL Server: GETDATE()  |  Oracle: SYSTIMESTAMP
+     */
+    private String now() {
+        return isOracle ? "SYSTIMESTAMP" : "GETDATE()";
+    }
+
+    /**
+     * Returns the SQL expression for elapsed seconds since START_TIME, appropriate for the detected database.
+     * SQL Server: DATEDIFF(SECOND, START_TIME, GETDATE())
+     * Oracle:     ROUND((SYSTIMESTAMP - START_TIME) * 86400, 0)
+     */
+    private String elapsedSeconds() {
+        return isOracle
+            ? "ROUND((SYSTIMESTAMP - START_TIME) * 86400, 0)"
+            : "DATEDIFF(SECOND, START_TIME, GETDATE())";
+    }
+
+    /**
+     * Returns the opening SELECT clause with a row limit of 1, appropriate for the detected database.
+     * SQL Server: SELECT TOP 1  |  Oracle: SELECT (limit appended at end via fetchFirst1())
+     */
+    private String selectTop1() {
+        return isOracle ? "SELECT" : "SELECT TOP 1";
+    }
+
+    /**
+     * Returns the trailing row-limit clause for a single-row query, appropriate for the detected database.
+     * SQL Server: ""  |  Oracle: FETCH FIRST 1 ROWS ONLY
+     */
+    private String fetchFirst1() {
+        return isOracle ? "\nFETCH FIRST 1 ROWS ONLY" : "";
     }
 
     /**
@@ -70,12 +121,10 @@ public class DMSSyncStatusManager {
 
         // Check 2: Database status
         try {
-            String sql = """
-                SELECT TOP 1 SYNC_STATUS
-                FROM DMS_SYNC_STATUS
-                WHERE JOB_NAME = ?
-                ORDER BY ID DESC
-            """;
+            String sql = selectTop1() + " SYNC_STATUS\n" +
+                "FROM DMS_SYNC_STATUS\n" +
+                "WHERE JOB_NAME = ?\n" +
+                "ORDER BY ID DESC" + fetchFirst1();
 
             List<String> statuses = jdbcTemplate.query(sql,
                 (rs, rowNum) -> rs.getString("SYNC_STATUS"),
@@ -121,12 +170,10 @@ public class DMSSyncStatusManager {
         init();
 
         try {
-            String sql = """
-                SELECT TOP 1 SYNC_STATUS
-                FROM DMS_SYNC_STATUS
-                WHERE JOB_NAME = ?
-                ORDER BY ID DESC
-            """;
+            String sql = selectTop1() + " SYNC_STATUS\n" +
+                "FROM DMS_SYNC_STATUS\n" +
+                "WHERE JOB_NAME = ?\n" +
+                "ORDER BY ID DESC" + fetchFirst1();
 
             List<String> statuses = jdbcTemplate.query(sql,
                 (rs, rowNum) -> rs.getString("SYNC_STATUS"),
@@ -155,16 +202,14 @@ public class DMSSyncStatusManager {
         }
 
         try {
-            String sql = """
-                SELECT TOP 1
-                    SYNC_STATUS,
-                    END_TIME,
-                    TOTAL_DOCUMENTS_PROCESSED,
-                    SUCCESSFUL_DOCUMENTS
-                FROM DMS_SYNC_STATUS
-                WHERE JOB_NAME = ?
-                ORDER BY ID DESC
-            """;
+            String sql = selectTop1() + "\n" +
+                "    SYNC_STATUS,\n" +
+                "    END_TIME,\n" +
+                "    TOTAL_DOCUMENTS_PROCESSED,\n" +
+                "    SUCCESSFUL_DOCUMENTS\n" +
+                "FROM DMS_SYNC_STATUS\n" +
+                "WHERE JOB_NAME = ?\n" +
+                "ORDER BY ID DESC" + fetchFirst1();
 
             List<String> reasons = jdbcTemplate.query(sql, (rs, rowNum) -> {
                 String status = rs.getString("SYNC_STATUS");
@@ -205,13 +250,11 @@ public class DMSSyncStatusManager {
                 return;
             }
 
-            String sql = """
-                INSERT INTO DMS_SYNC_STATUS (
-                    JOB_NAME, JOB_EXECUTION_ID, SYNC_STATUS, START_TIME,
-                    CHECKPOINT_FILE, ERROR_LOG_FILE, CREATED_BY
-                ) VALUES (?, ?, 'IN_PROGRESS', GETDATE(), 'sync_checkpoint.json',
-                         'sync_errors.log', 'SYSTEM')
-            """;
+            String sql = "INSERT INTO DMS_SYNC_STATUS (\n" +
+                "    JOB_NAME, JOB_EXECUTION_ID, SYNC_STATUS, START_TIME,\n" +
+                "    CHECKPOINT_FILE, ERROR_LOG_FILE, CREATED_BY\n" +
+                ") VALUES (?, ?, 'IN_PROGRESS', " + now() + ", 'sync_checkpoint.json',\n" +
+                "         'sync_errors.log', 'SYSTEM')";
 
             jdbcTemplate.update(sql, JOB_NAME, jobExecutionId);
             logger.info("✓ Sync status recorded: IN_PROGRESS (Job Execution ID: {})", jobExecutionId);
@@ -230,21 +273,19 @@ public class DMSSyncStatusManager {
         init();
 
         try {
-            String sql = """
-                UPDATE DMS_SYNC_STATUS
-                SET SYNC_STATUS = ?,
-                    END_TIME = GETDATE(),
-                    DURATION_SECONDS = DATEDIFF(SECOND, START_TIME, GETDATE()),
-                    TOTAL_DOCUMENTS_PROCESSED = ?,
-                    SUCCESSFUL_DOCUMENTS = ?,
-                    FAILED_DOCUMENTS = ?,
-                    TOTAL_CHUNKS_CREATED = ?,
-                    LAST_PROCESSED_DMSN = ?,
-                    LAST_PROCESSED_BUSINESS_UNIT = ?,
-                    UPDATED_DATE = GETDATE(),
-                    UPDATED_BY = 'SYSTEM'
-                WHERE JOB_EXECUTION_ID = ?
-            """;
+            String sql = "UPDATE DMS_SYNC_STATUS\n" +
+                "SET SYNC_STATUS = ?,\n" +
+                "    END_TIME = " + now() + ",\n" +
+                "    DURATION_SECONDS = " + elapsedSeconds() + ",\n" +
+                "    TOTAL_DOCUMENTS_PROCESSED = ?,\n" +
+                "    SUCCESSFUL_DOCUMENTS = ?,\n" +
+                "    FAILED_DOCUMENTS = ?,\n" +
+                "    TOTAL_CHUNKS_CREATED = ?,\n" +
+                "    LAST_PROCESSED_DMSN = ?,\n" +
+                "    LAST_PROCESSED_BUSINESS_UNIT = ?,\n" +
+                "    UPDATED_DATE = " + now() + ",\n" +
+                "    UPDATED_BY = 'SYSTEM'\n" +
+                "WHERE JOB_EXECUTION_ID = ?";
 
             int updated = jdbcTemplate.update(sql,
                 finalStatus, totalProcessed, successful, failed,
@@ -269,18 +310,16 @@ public class DMSSyncStatusManager {
                 logger.error("⚠ UPDATE affected 0 rows for Job Execution ID: {} - attempting INSERT as fallback", jobExecutionId);
 
                 try {
-                    String insertSql = """
-                        INSERT INTO DMS_SYNC_STATUS (
-                            JOB_NAME, JOB_EXECUTION_ID, SYNC_STATUS,
-                            START_TIME, END_TIME, DURATION_SECONDS,
-                            TOTAL_DOCUMENTS_PROCESSED, SUCCESSFUL_DOCUMENTS, FAILED_DOCUMENTS,
-                            TOTAL_CHUNKS_CREATED, LAST_PROCESSED_DMSN, LAST_PROCESSED_BUSINESS_UNIT,
-                            CHECKPOINT_FILE, ERROR_LOG_FILE, CREATED_BY, CREATED_DATE
-                        ) VALUES (?, ?, ?, GETDATE(), GETDATE(), 0,
-                                 ?, ?, ?, ?, ?, ?,
-                                 'dela_sync_checkpoint.json', 'dela_sync_errors.log',
-                                 'SYSTEM', GETDATE())
-                    """;
+                    String insertSql = "INSERT INTO DMS_SYNC_STATUS (\n" +
+                        "    JOB_NAME, JOB_EXECUTION_ID, SYNC_STATUS,\n" +
+                        "    START_TIME, END_TIME, DURATION_SECONDS,\n" +
+                        "    TOTAL_DOCUMENTS_PROCESSED, SUCCESSFUL_DOCUMENTS, FAILED_DOCUMENTS,\n" +
+                        "    TOTAL_CHUNKS_CREATED, LAST_PROCESSED_DMSN, LAST_PROCESSED_BUSINESS_UNIT,\n" +
+                        "    CHECKPOINT_FILE, ERROR_LOG_FILE, CREATED_BY, CREATED_DATE\n" +
+                        ") VALUES (?, ?, ?, " + now() + ", " + now() + ", 0,\n" +
+                        "         ?, ?, ?, ?, ?, ?,\n" +
+                        "         'dela_sync_checkpoint.json', 'dela_sync_errors.log',\n" +
+                        "         'SYSTEM', " + now() + ")";
 
                     jdbcTemplate.update(insertSql,
                         JOB_NAME, jobExecutionId, finalStatus,
@@ -317,16 +356,14 @@ public class DMSSyncStatusManager {
         init();
 
         try {
-            String sql = """
-                UPDATE DMS_SYNC_STATUS
-                SET SYNC_STATUS = 'FAILED',
-                    END_TIME = GETDATE(),
-                    DURATION_SECONDS = DATEDIFF(SECOND, START_TIME, GETDATE()),
-                    ERROR_MESSAGE = ?,
-                    UPDATED_DATE = GETDATE(),
-                    UPDATED_BY = 'SYSTEM'
-                WHERE JOB_EXECUTION_ID = ?
-            """;
+            String sql = "UPDATE DMS_SYNC_STATUS\n" +
+                "SET SYNC_STATUS = 'FAILED',\n" +
+                "    END_TIME = " + now() + ",\n" +
+                "    DURATION_SECONDS = " + elapsedSeconds() + ",\n" +
+                "    ERROR_MESSAGE = ?,\n" +
+                "    UPDATED_DATE = " + now() + ",\n" +
+                "    UPDATED_BY = 'SYSTEM'\n" +
+                "WHERE JOB_EXECUTION_ID = ?";
 
             jdbcTemplate.update(sql, errorMessage, jobExecutionId);
             logger.info("✓ Sync status updated: FAILED (Job Execution ID: {})", jobExecutionId);
@@ -351,22 +388,20 @@ public class DMSSyncStatusManager {
         init();
 
         try {
-            String sql = """
-                UPDATE DMS_SYNC_STATUS
-                SET SYNC_STATUS = 'STOPPED',
-                    END_TIME = GETDATE(),
-                    DURATION_SECONDS = DATEDIFF(SECOND, START_TIME, GETDATE()),
-                    TOTAL_DOCUMENTS_PROCESSED = ?,
-                    SUCCESSFUL_DOCUMENTS = ?,
-                    FAILED_DOCUMENTS = ?,
-                    TOTAL_CHUNKS_CREATED = ?,
-                    LAST_PROCESSED_DMSN = ?,
-                    LAST_PROCESSED_BUSINESS_UNIT = ?,
-                    ERROR_MESSAGE = 'Job stopped by user request',
-                    UPDATED_DATE = GETDATE(),
-                    UPDATED_BY = 'SYSTEM'
-                WHERE JOB_EXECUTION_ID = ?
-            """;
+            String sql = "UPDATE DMS_SYNC_STATUS\n" +
+                "SET SYNC_STATUS = 'STOPPED',\n" +
+                "    END_TIME = " + now() + ",\n" +
+                "    DURATION_SECONDS = " + elapsedSeconds() + ",\n" +
+                "    TOTAL_DOCUMENTS_PROCESSED = ?,\n" +
+                "    SUCCESSFUL_DOCUMENTS = ?,\n" +
+                "    FAILED_DOCUMENTS = ?,\n" +
+                "    TOTAL_CHUNKS_CREATED = ?,\n" +
+                "    LAST_PROCESSED_DMSN = ?,\n" +
+                "    LAST_PROCESSED_BUSINESS_UNIT = ?,\n" +
+                "    ERROR_MESSAGE = 'Job stopped by user request',\n" +
+                "    UPDATED_DATE = " + now() + ",\n" +
+                "    UPDATED_BY = 'SYSTEM'\n" +
+                "WHERE JOB_EXECUTION_ID = ?";
 
             int updated = jdbcTemplate.update(sql,
                 totalProcessed, successful, failed, totalChunks,
@@ -393,12 +428,10 @@ public class DMSSyncStatusManager {
         init();
 
         try {
-            String sql = """
-                SELECT TOP 1 *
-                FROM DMS_SYNC_STATUS
-                WHERE JOB_NAME = ?
-                ORDER BY ID DESC
-            """;
+            String sql = selectTop1() + " *\n" +
+                "FROM DMS_SYNC_STATUS\n" +
+                "WHERE JOB_NAME = ?\n" +
+                "ORDER BY ID DESC" + fetchFirst1();
 
             List<SyncStatus> statuses = jdbcTemplate.query(sql, new SyncStatusRowMapper(), JOB_NAME);
             return statuses.isEmpty() ? null : statuses.get(0);

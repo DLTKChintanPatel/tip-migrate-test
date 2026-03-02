@@ -146,16 +146,30 @@ public class DelaSQLiteRepository {
     }
 
     /**
-     * Initialize the repository with SQLite DataSource
-     * Includes retry logic to handle transient database lock errors during startup
+     * Set Python Vector Service (injected by Spring via dela-context.xml).
+     * Must NOT be instantiated with {@code new} — Spring must manage this bean so
+     * that {@code @PostConstruct} runs and all {@code @Value} fields are populated.
+     */
+    public void setPythonVectorService(com.tiptech.dela.service.PythonVectorService pythonVectorService) {
+        this.pythonVectorService = pythonVectorService;
+    }
+
+    /**
+     * Store the DataSource and build the JdbcTemplate.
+     * Schema initialization is deferred to {@link #init()} so that all Spring
+     * properties (pythonVectorService, shardManager, delaConfiguration) are
+     * guaranteed to be injected before the first database operation is attempted.
      */
     public void setDataSource(DataSource dataSource) {
         this.jdbcTemplate = new JdbcTemplate(dataSource);
+    }
 
-        // Initialize Python Vector Service
-        this.pythonVectorService = new com.tiptech.dela.service.PythonVectorService();
-        System.out.println("Python Vector Service initialized: " + pythonVectorService.isAvailable());
-
+    /**
+     * Spring init-method — called by the container after ALL properties have been set.
+     * Runs the SQLite schema initialization with retry logic for SQLITE_BUSY errors.
+     * Declared as init-method="init" in dela-context.xml on the delaSQLiteRepository bean.
+     */
+    public void init() {
         // Retry initialization up to 3 times with 2 second delay
         int maxAttempts = 3;
         int attempt = 1;

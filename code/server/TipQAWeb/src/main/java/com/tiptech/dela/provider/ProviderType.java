@@ -3,9 +3,8 @@ package com.tiptech.dela.provider;
 /**
  * Enum representing provider deployment models
  *
- * MANAGED: Deltek-managed services (like DGPT)
+ * MANAGED: Deltek-managed services
  *          - Costs hidden from customer
- *          - JWT authentication required
  *          - Usage tracking via Deltek
  *
  * BYOK: User-managed services (Bring Your Own Key)
@@ -18,7 +17,7 @@ package com.tiptech.dela.provider;
  */
 public enum ProviderType {
     /**
-     * Deltek-managed service (e.g., DGPT)
+     * Deltek-managed service
      */
     MANAGED,
 

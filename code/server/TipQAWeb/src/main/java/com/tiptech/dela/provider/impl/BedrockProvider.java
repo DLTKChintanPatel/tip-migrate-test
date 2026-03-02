@@ -233,19 +233,16 @@ public class BedrockProvider implements AIProviderService {
             aiResponse.setDimension(embedding.size());
             aiResponse.setModel(embeddingModel);
 
-            // Extract token count if available
-            /*int tokenCount = responseJson.path("inputTextTokenCount").asInt(0);
-            aiResponse.setTotalTokens(tokenCount); */
-
-            logger.info("BedrockProvider: Successfully generated embedding ({}d, {} tokens)",
-                embedding.size());//, tokenCount);
+            logger.info("BedrockProvider: Successfully generated embedding ({}d)", embedding.size());
 
             return aiResponse;
 
         } catch (HttpClientErrorException | HttpServerErrorException e) {
+            // Re-throw the original Spring exception type so @Retryable can intercept it.
+            // Wrapping in RuntimeException here would hide the type and break the retry mechanism.
             logger.error("BedrockProvider: HTTP error getting embeddings: {} - {}",
                 e.getStatusCode(), e.getResponseBodyAsString());
-            throw new RuntimeException("Bedrock embedding API error: " + e.getMessage(), e);
+            throw e;
         } catch (Exception e) {
             logger.error("BedrockProvider: Error getting embeddings: {}", e.getMessage(), e);
             throw new RuntimeException("Bedrock embedding failed: " + e.getMessage(), e);

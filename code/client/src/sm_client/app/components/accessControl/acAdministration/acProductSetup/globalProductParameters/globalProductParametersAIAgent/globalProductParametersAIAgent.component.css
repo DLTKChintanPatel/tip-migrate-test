@@ -1,0 +1,617 @@
+#aiAgent {
+    padding: 20px 0;
+    position: relative;
+}
+
+.config-section {
+    margin-bottom: 45px;
+}
+
+/* ── Validation Error Popup ─────────────────────────────────────────────── */
+.validation-error-popup {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 430px;
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-left: 4px solid #c0392b;
+    border-radius: 4px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+    z-index: 1050;
+    font-size: 13px;
+    transition: top 0.25s ease, bottom 0.25s ease;
+}
+
+/* Docked state — pinned to the bottom of the viewport */
+.validation-error-popup.vep-docked {
+    position: fixed;
+    top: auto;
+    bottom: 20px;
+    right: 20px;
+}
+
+.validation-error-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px 8px 12px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.error-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vep-error-icon {
+    color: #c0392b;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.error-title-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.error-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.error-action-btn {
+    background: none;
+    border: none;
+    padding: 4px 6px;
+    cursor: pointer;
+    color: #666;
+    font-size: 13px;
+    border-radius: 3px;
+    line-height: 1;
+    transition: background 0.15s, color 0.15s;
+}
+
+.error-action-btn:hover {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.error-close-btn:hover {
+    background: #fdecea;
+    color: #c0392b;
+}
+
+.error-move-arrow {
+    font-size: 14px;
+    line-height: 1;
+    font-style: normal;
+}
+
+.validation-error-body {
+    padding: 10px 12px 10px 16px;
+}
+
+.validation-error-body p {
+    margin: 0 0 6px 0;
+    color: #333;
+    line-height: 1.5;
+}
+
+.validation-error-body p:last-child {
+    margin-bottom: 0;
+}
+
+.section-header {
+    margin-bottom: 15px;
+}
+
+/* Merged from HTML <style> + TS styles[] — HTML values win for conflicts */
+.section-title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #337ab7;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Merged: circular badge from TS styles[] + font-size/cursor from HTML <style> */
+.info-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    border: 1.5px solid #003399;
+    background-color: transparent;
+    color: #003399;
+    font-size: 14px;
+    font-style: italic;
+    font-weight: bold;
+    line-height: 1;
+    cursor: help;
+    flex-shrink: 0;
+    user-select: none;
+}
+
+.info-tooltip-wrapper {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+.info-tooltip-wrapper .tooltip-text {
+    visibility: hidden;
+    opacity: 0;
+    background-color: #2d3748;
+    color: #fff;
+    font-size: 12px;
+    font-weight: normal;
+    line-height: 1.5;
+    text-align: left;
+    padding: 8px 12px;
+    border-radius: 6px;
+    width: 230px;
+    position: absolute;
+    left: calc(100% + 8px);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1000;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+
+.info-tooltip-wrapper:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
+
+.section-body {
+    padding: 0;
+}
+
+.field-row {
+    margin-bottom: 20px;
+}
+
+.field-row .col-sm-6 {
+    padding-right: 20px;
+}
+
+.field-row .col-sm-6:last-child {
+    padding-right: 15px;
+}
+
+.field-label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #333;
+}
+
+.field-text {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 13px;
+    font-weight: normal;
+    color: #333;
+}
+
+.required-asterisk {
+    color: red;
+}
+
+.required-label::after {
+    content: ' *';
+    color: red;
+}
+
+.label-suffix {
+    font-weight: normal;
+    color: #666;
+}
+
+.form-control {
+    width: 100%;
+    max-width: 400px;
+    height: 34px;
+    padding: 6px 12px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #fff;
+}
+
+.form-control:focus {
+    border-color: #66afe9;
+    outline: 0;
+    box-shadow: inset 0 1px 1px rgba(0,0,0,.075), 0 0 8px rgba(102,175,233,.6);
+}
+
+.key-test-wrapper {
+    display: flex;
+    gap: 50px;
+    align-items: flex-start;
+    max-width: 700px;
+}
+
+.api-key-group {
+    flex: 1;
+    max-width: 400px;
+}
+
+.input-group {
+    display: flex;
+    width: 100%;
+    max-width: none;
+}
+
+.input-group .form-control {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    max-width: none;
+}
+
+.input-group-btn {
+    display: flex;
+}
+
+.eye-btn {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    border-left: 0;
+    padding: 6px 12px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+}
+
+.eye-btn:hover {
+    background-color: #e6e6e6;
+}
+
+/* Simulates fa-eye-slash: draws a diagonal line through the eye icon */
+.eye-slash-override {
+    position: relative;
+    display: inline-block;
+}
+.eye-slash-override::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: -2px;
+    right: -2px;
+    height: 2px;
+    background: currentColor;
+    transform: translateY(-50%) rotate(-45deg);
+    border-radius: 1px;
+}
+
+.test-connection-btn {
+    white-space: nowrap;
+    padding: 6px 16px;
+    height: 34px;
+    font-size: 14px;
+}
+
+.btn {
+    display: inline-block;
+    font-weight: normal;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    transition: all 0.2s;
+    opacity: 1;
+}
+
+.btn-primary {
+    color: #fff;
+    background-color: #337ab7 !important;
+    border-color: #337ab7 !important;
+    opacity: 1 !important;
+    box-shadow: none;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background-color: #286090 !important;
+    border-color: #286090 !important;
+}
+
+.btn-primary:disabled {
+    opacity: 0.5 !important;
+    cursor: not-allowed;
+}
+
+.btn-default {
+    color: #333;
+    background-color: #fff;
+    border-color: #ccc;
+}
+
+.indexing-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+}
+
+.radio-inline {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.radio-inline input[type="radio"] {
+    margin-right: 5px;
+    margin-top: 0;
+}
+
+.date-picker-inline {
+    vertical-align: middle;
+}
+
+.document-type-selector {
+    position: relative;
+}
+
+.selected-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    padding: 6px 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    min-height: 34px;
+    max-width: 600px;
+    background-color: #fff;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    background-color: #337ab7;
+    color: white;
+    border-radius: 3px;
+    font-size: 13px;
+}
+
+.tag-close {
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 16px;
+    line-height: 1;
+}
+
+.tag-close:hover {
+    color: #ffcccc;
+}
+
+.tag-dropdown {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 150px;
+    height: auto;
+    padding: 2px 6px;
+    font-size: 13px;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.tag-dropdown:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+.is-invalid {
+    border-color: #d9534f;
+}
+
+/* Batch Control Buttons */
+.batch-control-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.batch-control-buttons .btn {
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 100px;
+}
+
+.batch-control-buttons .btn-default {
+    background-color: #fff;
+    color: #333;
+    border: 1px solid #ccc;
+}
+
+.batch-control-buttons .btn-default:hover:not(:disabled) {
+    background-color: #e6e6e6;
+    border-color: #adadad;
+}
+
+.batch-control-buttons .btn-default:disabled {
+    background-color: #d9d9d9;
+    color: #999;
+    cursor: not-allowed;
+    border-color: #ccc;
+}
+
+/* ── Connection Success Dialog ──────────────────────────────────────────── */
+.conn-success-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1060;
+}
+
+.conn-success-dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 340px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22);
+    z-index: 1061;
+    padding: 28px 28px 32px;
+}
+
+.conn-success-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: none;
+    border: none;
+    font-size: 16px;
+    color: #999;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 3px;
+    line-height: 1;
+}
+
+.conn-success-close:hover {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.conn-success-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+}
+
+.conn-success-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #27ae60;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.conn-success-check {
+    color: #fff;
+    font-size: 36px;
+    line-height: 1;
+    font-weight: bold;
+}
+
+.conn-success-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: #000000;
+    line-height: 1.3;
+}
+
+.conn-success-message {
+    margin: 0;
+    font-size: 14px;
+    color: #444;
+    line-height: 1.5;
+}
+
+/* ── Connection Failure Dialog ──────────────────────────────────────────── */
+.conn-failure-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1060;
+}
+
+.conn-failure-dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 340px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22);
+    z-index: 1061;
+    padding: 28px 28px 32px;
+}
+
+.conn-failure-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: none;
+    border: none;
+    font-size: 16px;
+    color: #999;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 3px;
+    line-height: 1;
+}
+
+.conn-failure-close:hover {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.conn-failure-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+}
+
+.conn-failure-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #c0392b;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.conn-failure-x {
+    color: #fff;
+    font-size: 36px;
+    line-height: 1;
+    font-weight: bold;
+}
+
+.conn-failure-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: #c0392b;
+    line-height: 1.3;
+}
+
+.conn-failure-message {
+    margin: 0;
+    font-size: 14px;
+    color: #444;
+    line-height: 1.5;
+}

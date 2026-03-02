@@ -3,6 +3,7 @@ package com.tiptech.dela.batch;
 import com.tiptech.dela.batch.DmsDocument;
 import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.domain.GSetup;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.batch.item.database.AbstractPagingItemReader;
@@ -17,6 +18,7 @@ import org.springframework.batch.core.annotation.BeforeStep;
 import org.springframework.stereotype.Component;
 
 import javax.sql.DataSource;
+import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.text.ParseException;
@@ -87,10 +89,14 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
     // Store (DMSN, BUSINESS_UNIT) pairs as String arrays: [dmsn, businessUnit]
     private List<String[]> retryDmsnBuPairs;
 
+    //new changes
     // Task 2588926: Reader-owned cursor — tracks the highest DMSN fetched so far.
     // Independent of checkpointManager (which is updated by async writer threads).
     // Prevents re-reading documents already dispatched to writer threads.
     private volatile long lastReadDmsn = 0;
+    
+    /** True when the TIP main datasource is Oracle; false for SQL Server (default). */
+    private boolean isOracle = false;
 
     public DMSDocumentReader() {
         setName("dmsDocumentReader");
@@ -105,6 +111,16 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
 
         this.jdbcTemplate = new JdbcTemplate(dataSource);
 
+        // Detect database type so we can generate appropriate SQL (SQL Server vs Oracle)
+        try (Connection conn = dataSource.getConnection()) {
+            String dbProduct = conn.getMetaData().getDatabaseProductName();
+            this.isOracle = dbProduct != null && dbProduct.toLowerCase().contains("oracle");
+            logger.info("Database product detected: {} (isOracle={})", dbProduct, isOracle);
+        } catch (Exception e) {
+            logger.warn("Could not detect database type, defaulting to SQL Server syntax: {}", e.getMessage());
+            this.isOracle = false;
+        }
+
         // CRITICAL FIX: Add query timeout to prevent indefinite hangs
         // Timeout set to 60 seconds - if query takes longer, it will abort
         this.jdbcTemplate.setQueryTimeout(60);
@@ -114,11 +130,13 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
         super.afterPropertiesSet();
 
         long resumeDmsn = checkpointManager.getLastProcessedDmsn();
+        //new changes
         this.lastReadDmsn = resumeDmsn;  // Task 2588926: init reader cursor from checkpoint for resume/restart
 
         // Load indexing configuration from G_SETUP
         loadIndexingConfiguration();
 
+        //new changes
         // Set totalDocuments in checkpoint for accurate status API reporting
         // Only in normal mode — retry mode has a fixed list, not a full scan
         if (!"RETRY".equalsIgnoreCase(jobMode)) {
@@ -191,7 +209,7 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
             logger.info("Loading indexing configuration from G_SETUP...");
 
             // Query G_SETUP for configuration (MENU_HEADING = 'WEB')
-            GSetup gSetup = gSetupDAO.getGSetup("WEB");
+            GSetup gSetup = gSetupDAO.getGSetup(TipUtils.TIPWEB_IDENTIFIER);
 
             if (gSetup == null) {
                 logger.warn("G_SETUP record not found - defaulting to Option 1 (Index All Documents)");
@@ -293,7 +311,6 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
         }
 
         List<DmsDocument> documents;
-        loadIndexingConfiguration();
 
         if (retryMode && retryDmsnBuPairs != null && !retryDmsnBuPairs.isEmpty()) {
             // RETRY MODE: Fetch only specific (DMSN, BUSINESS_UNIT) pairs from retry list
@@ -322,33 +339,64 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
      * - "newOnly": WHERE DM_STATUS = 'REL' AND DATE_RELEASED >= indexStartDate
      */
     private List<DmsDocument> readNormalDocuments() {
-        long lastProcessedDmsn = this.lastReadDmsn;  // Task 2588926: use reader cursor, not checkpoint
+        long lastProcessedDmsn = checkpointManager.getLastProcessedDmsn();
 
         logger.info("READER (NORMAL): Fetching page {} (lastReadDmsn at DMSN {})",
             getPage(), lastProcessedDmsn);
 
-        // Build SQL query with indexing option filters
+        // Build SQL query with indexing option filters.
+        // SQL Server uses SELECT TOP (?), Oracle uses FETCH FIRST ? ROWS ONLY (12c+).
+        // Parameter order differs: SQL Server=[pageSize, lastDmsn, ...filters],
+        //                          Oracle=[lastDmsn, ...filters, pageSize]
         StringBuilder sqlBuilder = new StringBuilder();
-        sqlBuilder.append("""
-            SELECT DISTINCT TOP (?)
-                d.DMSN, d.BUSINESS_UNIT, d.DOC_REV, d.FILENAME,
-                d.DOC_PATH, d.DOC_TITLE, d.DM_STATUS, d.DEPT_NUMBER,
-                d.DM_CATEGORY, d.DM_TYPE_CODE, d.DOC_AUTHOR, d.OWNER,
-                d.DATE_MODIFIED, d.DATE_RELEASED,
-                r.DOCUMENT_STORED_AS
-            FROM DM_DOCUMENT d
-            LEFT JOIN DM_RELEASED r ON d.DMSN = r.DMSN
-                AND d.BUSINESS_UNIT = r.BUSINESS_UNIT
-                AND d.DMRSN = r.DMRSN
-            WHERE d.DM_STATUS = 'REL'
-                AND d.FILENAME IS NOT NULL
-                AND d.DMSN > ?
-        """);
-
-        // Prepare query parameters
         List<Object> params = new ArrayList<>();
-        params.add(getPageSize());
-        params.add(lastProcessedDmsn);
+
+        if (isOracle) {
+            // Oracle 12c+ row-limiting clause (FETCH FIRST ... ROWS ONLY)
+            sqlBuilder.append("""
+                SELECT
+                    d.DMSN, d.BUSINESS_UNIT, d.DOC_REV, d.FILENAME,
+                    d.DOC_PATH, d.DOC_TITLE, d.DM_STATUS, d.DEPT_NUMBER,
+                    d.DM_CATEGORY, d.DM_TYPE_CODE, d.DOC_AUTHOR, d.OWNER,
+                    d.DATE_MODIFIED, d.DATE_RELEASED,
+                    r.DOCUMENT_STORED_AS
+                FROM DM_DOCUMENT d
+                LEFT JOIN (
+                    SELECT DMSN, BUSINESS_UNIT, DMRSN, MAX(DOCUMENT_STORED_AS) AS DOCUMENT_STORED_AS
+                    FROM DM_RELEASED
+                    GROUP BY DMSN, BUSINESS_UNIT, DMRSN
+                ) r ON d.DMSN = r.DMSN
+                    AND d.BUSINESS_UNIT = r.BUSINESS_UNIT
+                    AND d.DMRSN = r.DMRSN
+                WHERE d.DM_STATUS = 'REL'
+                    AND d.FILENAME IS NOT NULL
+                    AND d.DMSN > ?
+            """);
+            params.add(lastProcessedDmsn);
+        } else {
+            // SQL Server / default: SELECT TOP (n)
+            sqlBuilder.append("""
+                SELECT TOP (?)
+                    d.DMSN, d.BUSINESS_UNIT, d.DOC_REV, d.FILENAME,
+                    d.DOC_PATH, d.DOC_TITLE, d.DM_STATUS, d.DEPT_NUMBER,
+                    d.DM_CATEGORY, d.DM_TYPE_CODE, d.DOC_AUTHOR, d.OWNER,
+                    d.DATE_MODIFIED, d.DATE_RELEASED,
+                    r.DOCUMENT_STORED_AS
+                FROM DM_DOCUMENT d
+                LEFT JOIN (
+                    SELECT DMSN, BUSINESS_UNIT, DMRSN, MAX(DOCUMENT_STORED_AS) AS DOCUMENT_STORED_AS
+                    FROM DM_RELEASED
+                    GROUP BY DMSN, BUSINESS_UNIT, DMRSN
+                ) r ON d.DMSN = r.DMSN
+                    AND d.BUSINESS_UNIT = r.BUSINESS_UNIT
+                    AND d.DMRSN = r.DMRSN
+                WHERE d.DM_STATUS = 'REL'
+                    AND d.FILENAME IS NOT NULL
+                    AND d.DMSN > ?
+            """);
+            params.add(getPageSize());
+            params.add(lastProcessedDmsn);
+        }
 
         // Apply indexing option filters
         if ("fromDate".equalsIgnoreCase(indexingOption) && indexStartDate != null) {
@@ -369,6 +417,12 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
         }
 
         sqlBuilder.append("    ORDER BY d.DMSN ASC\n");
+
+        // Oracle: append FETCH FIRST clause AFTER ORDER BY, and add pageSize param last
+        if (isOracle) {
+            sqlBuilder.append("FETCH FIRST ? ROWS ONLY\n");
+            params.add(getPageSize());
+        }
 
         String sql = sqlBuilder.toString();
 

@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit, Input, Output, EventEmitter} from '@angular/core';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {GlobalProductParametersCommonController} from "../globalProductParametersCommon.controller";
 import {GlobalProductParametersDomain} from "../globalProductParameters.domain";
@@ -14,6 +14,7 @@ import {TipAttributeDirectivesModule} from '../../../../../../common/tipAttribut
 @Component({
     selector: 'GPP-aiagent',
     templateUrl: './globalProductParametersAIAgent.html',
+    styleUrls: ['./globalProductParametersAIAgent.component.css'],
     standalone: true,
     imports: [
         CommonModule,
@@ -24,6 +25,15 @@ import {TipAttributeDirectivesModule} from '../../../../../../common/tipAttribut
 export class GlobalProductParametersAIAgentComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy {
     domain: GlobalProductParametersDomain;
 
+    // Batch job control inputs (from parent DelaStatus component)
+    @Input() indexingEnabled: boolean = false;
+    @Input() isRunOnce: boolean = false;
+    @Input() screenIsViewOnly: boolean = false;
+
+    // Batch job control outputs (to parent DelaStatus component)
+    @Output() onToggleBatchStatus = new EventEmitter<void>();
+    @Output() onTriggerRunOnce = new EventEmitter<void>();
+
     // API Key visibility toggles
     showEmbeddingApiKey: boolean = false;
     showCompletionApiKey: boolean = false;
@@ -31,6 +41,25 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
     // Test connection progress flags
     testEmbeddingConnectionInProgress: boolean = false;
     testCompletionConnectionInProgress: boolean = false;
+
+    // Per-section error arrays — used only for inline red-border control
+    embeddingValidationErrors: string[] = [];
+    embeddingValidated: boolean = false;
+    completionValidationErrors: string[] = [];
+    completionValidated: boolean = false;
+
+    // Single combined popup shown for all sections
+    combinedValidationErrors: string[] = [];
+    showValidationErrors: boolean = false;
+    validationErrorsDocked: boolean = false;  // false = top-right (absolute), true = bottom (fixed)
+
+    // Custom success dialog (replaces generic messageDialogBoxService for connection success)
+    showConnectionSuccess: boolean = false;
+    connectionSuccessMessage: string = '';
+
+    // Custom failure dialog (replaces generic messageDialogBoxService for connection failure)
+    showConnectionFailure: boolean = false;
+    connectionFailureMessage: string = '';
 
     constructor(
         globalProductParametersDomain: GlobalProductParametersDomain,
@@ -44,6 +73,10 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
 
     ngOnInit(): void {
         super.onInit();
+
+        // Register this component's validation so the parent saveData() can call it before saving
+        this.domain.validateDelaSetup = () => this.validateAllDelaFields();
+
         if (!this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.gsetupSn) {
             this.getGSetup();
         } else {
@@ -102,14 +135,35 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
     // Helper method to initialize default values
     private initializeDefaults(): void {
         if (!this.domain.currentSelectedRecord.indexingOption) {
-            this.domain.currentSelectedRecord.indexingOption = 'all';
+            this.domain.currentSelectedRecord.indexingOption = 'newOnly';  // spec JMW-0008.042: default is newOnly
         }
         // Don't initialize documentTypes - let it remain null/undefined
         // The backend expects a String (JSON), not an array
     }
 
     ngOnDestroy(): void {
+        // Unregister so other tabs aren't blocked by Dela validation
+        this.domain.validateDelaSetup = null;
         super.onDestroy();
+    }
+
+    // Called by the parent saveData() via domain.validateDelaSetup before persisting.
+    // Returns true if validation passes (or Dela is not yet configured), false if errors exist.
+    validateAllDelaFields(): boolean {
+        const record = this.domain.currentSelectedRecord;
+
+        // Skip Dela validation entirely when no fields have been configured yet
+        const hasAnyDelaData = record.embeddingApiUrl || record.embeddingApiKey ||
+                               record.aiAgentEmbeddingModel || record.completionApiUrl ||
+                               record.completionApiKey || record.aiAgentCompletionModel;
+
+        if (!hasAnyDelaData) {
+            return true;
+        }
+
+        const embeddingValid = this.validateEmbeddingFields();
+        const completionValid = this.validateCompletionFields();
+        return embeddingValid && completionValid;
     }
 
     onFieldChange(): void {
@@ -130,6 +184,14 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
         }
         // For "fromDate", keep user-selected date (no change needed)
 
+        // Re-run validation if already triggered, keeping error popup in sync with current values
+        if (this.embeddingValidated) {
+            this.validateEmbeddingFields();
+        }
+        if (this.completionValidated) {
+            this.validateCompletionFields();
+        }
+
         this.domain.recordIsEdited();
     }
 
@@ -141,18 +203,175 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
         this.showCompletionApiKey = !this.showCompletionApiKey;
     }
 
-    // Embedding connection validation and test
+    // ─── Inline field-validity helpers ────────────────────────────────────────
+
+    isEmbeddingUrlInvalid(): boolean {
+        const url = this.domain.currentSelectedRecord?.embeddingApiUrl;
+        return !url || !url.trim() || !/^https?:\/\/.+/.test(url.trim());
+    }
+
+    isEmbeddingKeyInvalid(): boolean {
+        const key = this.domain.currentSelectedRecord?.embeddingApiKey;
+        return !key || !key.trim();
+    }
+
+    isEmbeddingModelInvalid(): boolean {
+        const model = this.domain.currentSelectedRecord?.aiAgentEmbeddingModel;
+        return !model || !model.trim();
+    }
+
+    isCompletionUrlInvalid(): boolean {
+        const url = this.domain.currentSelectedRecord?.completionApiUrl;
+        return !url || !url.trim() || !/^https?:\/\/.+/.test(url.trim());
+    }
+
+    isCompletionKeyInvalid(): boolean {
+        const key = this.domain.currentSelectedRecord?.completionApiKey;
+        return !key || !key.trim();
+    }
+
+    isCompletionModelInvalid(): boolean {
+        const model = this.domain.currentSelectedRecord?.aiAgentCompletionModel;
+        return !model || !model.trim();
+    }
+
+    isRateLimitInvalid(): boolean {
+        const rateLimit = this.domain.currentSelectedRecord?.aiAgentEmbeddingRateLimit;
+        return rateLimit == null || (rateLimit as any) === '' || rateLimit <= 0 || rateLimit > 1000;
+    }
+
+    isMaxTokensInvalid(): boolean {
+        const maxTokens = this.domain.currentSelectedRecord?.aiAgentMaxTokens;
+        return maxTokens == null || (maxTokens as any) === '' || maxTokens <= 0 || maxTokens > 99999;
+    }
+
+    isDocumentTypesInvalid(): boolean {
+        return this.getSelectedDocumentTypes().length === 0;
+    }
+
+    // ─── Validation popup logic ────────────────────────────────────────────────
+
+    validateEmbeddingFields(): boolean {
+        const errors: string[] = [];
+        const urlInvalid = this.isEmbeddingUrlInvalid();
+        const keyInvalid = this.isEmbeddingKeyInvalid();
+
+        if (urlInvalid) {
+            errors.push('Your Embedding API URL is incorrect. Please try again.');
+        }
+        if (keyInvalid) {
+            errors.push('Your Embedding API Key is incorrect. Please try again.');
+        }
+        if (urlInvalid && keyInvalid) {
+            errors.push('Both Embedding API URL and Key need to be correctly entered to test connection.');
+        }
+        if (this.isEmbeddingModelInvalid()) {
+            errors.push('Please enter an embedding model.');
+        }
+
+        // JMW-0009.11: Rate Limit must be > 0 and ≤ 1000
+        const rateLimit = this.domain.currentSelectedRecord?.aiAgentEmbeddingRateLimit;
+        if (rateLimit == null || rateLimit === '' as any || rateLimit <= 0 || rateLimit > 1000) {
+            errors.push('Rate Limit must be a value greater than 0 and no more than 1000.');
+        }
+
+        this.embeddingValidationErrors = errors;
+        this.embeddingValidated = true;
+        this.updateCombinedErrors();
+        return errors.length === 0;
+    }
+
+    validateCompletionFields(): boolean {
+        const errors: string[] = [];
+        const urlInvalid = this.isCompletionUrlInvalid();
+        const keyInvalid = this.isCompletionKeyInvalid();
+
+        if (urlInvalid) {
+            errors.push('Your Completion API URL is incorrect. Please try again.');
+        }
+        if (keyInvalid) {
+            errors.push('Your Completion API Key is incorrect. Please try again.');
+        }
+        if (urlInvalid && keyInvalid) {
+            errors.push('Both Completion API URL and Key need to be correctly entered to test connection.');
+        }
+        if (this.isCompletionModelInvalid()) {
+            errors.push('Please enter a completion model.');
+        }
+
+        // JMW-0009.21: Max Tokens must be > 0 and ≤ 99999
+        const maxTokens = this.domain.currentSelectedRecord?.aiAgentMaxTokens;
+        if (maxTokens == null || maxTokens === '' as any || maxTokens <= 0 || maxTokens > 99999) {
+            errors.push('Max Tokens per Response must be a value greater than 0 and no more than 99,999.');
+        }
+
+        // JMW-0009.19: At least one Document Type must be selected
+        if (this.getSelectedDocumentTypes().length === 0) {
+            errors.push('Please select at least one Document Type.');
+        }
+
+        this.completionValidationErrors = errors;
+        this.completionValidated = true;
+        this.updateCombinedErrors();
+        return errors.length === 0;
+    }
+
+    // ─── Single combined popup actions ────────────────────────────────────────
+
+    private updateCombinedErrors(): void {
+        this.combinedValidationErrors = [
+            ...this.embeddingValidationErrors,
+            ...this.completionValidationErrors
+        ];
+        this.showValidationErrors = this.combinedValidationErrors.length > 0;
+    }
+
+    closeValidationErrors(): void {
+        this.showValidationErrors = false;
+        this.validationErrorsDocked = false;
+        // Reset validated flags so red borders clear and popup won't reappear on field change
+        this.embeddingValidated = false;
+        this.completionValidated = false;
+        this.embeddingValidationErrors = [];
+        this.completionValidationErrors = [];
+        this.combinedValidationErrors = [];
+    }
+
+    copyValidationErrors(): void {
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(this.combinedValidationErrors.join('\n')).catch(() => {});
+        }
+    }
+
+    toggleValidationErrorsDock(): void {
+        this.validationErrorsDocked = !this.validationErrorsDocked;
+    }
+
+    closeConnectionSuccess(): void {
+        this.showConnectionSuccess = false;
+        this.connectionSuccessMessage = '';
+    }
+
+    closeConnectionFailure(): void {
+        this.showConnectionFailure = false;
+        this.connectionFailureMessage = '';
+    }
+
+    // ─── Embedding connection test ─────────────────────────────────────────────
+
     canTestEmbeddingConnection(): boolean {
         const record = this.domain.currentSelectedRecord;
-        return !!(record.embeddingApiUrl &&
-                  record.embeddingApiKey &&
-                  record.aiAgentEmbeddingModel) &&
-               !this.domain.viewOnly &&
-               !this.testEmbeddingConnectionInProgress;
+        const urlFilled = !!record?.embeddingApiUrl?.trim();
+        const keyFilled = !!record?.embeddingApiKey?.trim();
+        return !this.domain.viewOnly && !this.testEmbeddingConnectionInProgress && urlFilled && keyFilled;
     }
 
     testEmbeddingConnection(): void {
         if (!this.canTestEmbeddingConnection()) {
+            return;
+        }
+
+        if (!this.validateEmbeddingFields()) {
             return;
         }
 
@@ -169,40 +388,37 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
         this.globalProductParametersService.testAIAgentConnection(config).subscribe({
             next: (response: any) => {
                 if (response.success) {
-                    this.tipSharedService.messageDialogBoxService.show(
-                        response.message || this.vari[0].AI_AGENT_EMBEDDING_CONNECTION_SUCCESS || 'Embedding connection successful',
-                        MESSAGE_DIALOG_BOX.OK
-                    );
+                    this.connectionSuccessMessage = response.message || this.vari[0].AI_AGENT_EMBEDDING_CONNECTION_SUCCESS || 'Embedding connection successful';
+                    this.showConnectionSuccess = true;
                 } else {
-                    this.tipSharedService.messageDialogBoxService.show(
-                        response.message || this.vari[0].AI_AGENT_EMBEDDING_CONNECTION_FAILED || 'Embedding connection failed',
-                        MESSAGE_DIALOG_BOX.OK
-                    );
+                    this.connectionFailureMessage = response.message || this.vari[0].AI_AGENT_EMBEDDING_CONNECTION_FAILED || 'Embedding connection failed';
+                    this.showConnectionFailure = true;
                 }
                 this.testEmbeddingConnectionInProgress = false;
             },
             error: (error) => {
-                this.tipSharedService.messageDialogBoxService.show(
-                    this.vari[0].AI_AGENT_EMBEDDING_CONNECTION_FAILED || 'Embedding Connection Failed',
-                    MESSAGE_DIALOG_BOX.OK
-                );
+                this.connectionFailureMessage = this.vari[0].AI_AGENT_EMBEDDING_CONNECTION_FAILED || 'Embedding Connection Failed';
+                this.showConnectionFailure = true;
                 this.testEmbeddingConnectionInProgress = false;
             }
         });
     }
 
-    // Completion connection validation and test
+    // ─── Completion connection test ────────────────────────────────────────────
+
     canTestCompletionConnection(): boolean {
         const record = this.domain.currentSelectedRecord;
-        return !!(record.completionApiUrl &&
-                  record.completionApiKey &&
-                  record.aiAgentCompletionModel) &&
-               !this.domain.viewOnly &&
-               !this.testCompletionConnectionInProgress;
+        const urlFilled = !!record?.completionApiUrl?.trim();
+        const keyFilled = !!record?.completionApiKey?.trim();
+        return !this.domain.viewOnly && !this.testCompletionConnectionInProgress && urlFilled && keyFilled;
     }
 
     testCompletionConnection(): void {
         if (!this.canTestCompletionConnection()) {
+            return;
+        }
+
+        if (!this.validateCompletionFields()) {
             return;
         }
 
@@ -219,23 +435,17 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
         this.globalProductParametersService.testAIAgentConnection(config).subscribe({
             next: (response: any) => {
                 if (response.success) {
-                    this.tipSharedService.messageDialogBoxService.show(
-                        response.message || this.vari[0].AI_AGENT_COMPLETION_CONNECTION_SUCCESS || 'Completion connection successful',
-                        MESSAGE_DIALOG_BOX.OK
-                    );
+                    this.connectionSuccessMessage = response.message || this.vari[0].AI_AGENT_COMPLETION_CONNECTION_SUCCESS || 'Completion connection successful';
+                    this.showConnectionSuccess = true;
                 } else {
-                    this.tipSharedService.messageDialogBoxService.show(
-                        response.message || this.vari[0].AI_AGENT_COMPLETION_CONNECTION_FAILED || 'Completion connection failed',
-                        MESSAGE_DIALOG_BOX.OK
-                    );
+                    this.connectionFailureMessage = response.message || this.vari[0].AI_AGENT_COMPLETION_CONNECTION_FAILED || 'Completion connection failed';
+                    this.showConnectionFailure = true;
                 }
                 this.testCompletionConnectionInProgress = false;
             },
             error: (error) => {
-                this.tipSharedService.messageDialogBoxService.show(
-                    this.vari[0].AI_AGENT_COMPLETION_CONNECTION_FAILED || 'Completion Connection Failed',
-                    MESSAGE_DIALOG_BOX.OK
-                );
+                this.connectionFailureMessage = this.vari[0].AI_AGENT_COMPLETION_CONNECTION_FAILED || 'Completion Connection Failed';
+                this.showConnectionFailure = true;
                 this.testCompletionConnectionInProgress = false;
             }
         });

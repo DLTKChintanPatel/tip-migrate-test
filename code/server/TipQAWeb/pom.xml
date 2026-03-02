@@ -246,15 +246,15 @@
             <version>2.0.13</version>
         </dependency>
 
-        <!-- DGPT Integration Dependencies -->
-        <!-- SQLite with vector extension for DGPT embeddings storage -->
+        <!-- DELA Integration Dependencies -->
+        <!-- SQLite with vector extension for embeddings storage -->
         <dependency>
             <groupId>org.xerial</groupId>
             <artifactId>sqlite-jdbc</artifactId>
             <version>3.45.0.0</version>
         </dependency>
 
-        <!-- Redis for JWT token caching -->
+        <!-- Redis for token caching -->
         <dependency>
             <groupId>org.springframework.data</groupId>
             <artifactId>spring-data-redis</artifactId>
@@ -266,21 +266,21 @@
             <version>6.3.2.RELEASE</version>
         </dependency>
 
-        <!-- Spring Retry for DGPT API error handling -->
+        <!-- Spring Retry for AI provider API error handling -->
         <dependency>
             <groupId>org.springframework.retry</groupId>
             <artifactId>spring-retry</artifactId>
             <version>2.0.5</version>
         </dependency>
 
-        <!-- Micrometer for DGPT metrics -->
+        <!-- Micrometer for metrics -->
         <dependency>
             <groupId>io.micrometer</groupId>
             <artifactId>micrometer-core</artifactId>
             <version>1.12.5</version>
         </dependency>
 
-        <!-- HTTP Client for DGPT REST API calls -->
+        <!-- HTTP Client for AI provider REST API calls -->
         <dependency>
             <groupId>org.apache.httpcomponents.client5</groupId>
             <artifactId>httpclient5</artifactId>
@@ -420,7 +420,7 @@
             <version>2.0.1</version>
         </dependency>
 
-        <!-- Apache POI for Word/Excel parsing (DGPT indexing) -->
+        <!-- Apache POI for Word/Excel parsing (document indexing) -->
         <dependency>
             <groupId>org.apache.poi</groupId>
             <artifactId>poi-ooxml</artifactId>

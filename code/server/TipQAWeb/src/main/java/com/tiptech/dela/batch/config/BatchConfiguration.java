@@ -22,6 +22,7 @@ import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.transaction.PlatformTransactionManager;
 
 import javax.sql.DataSource;
+import java.sql.Connection;
 
 /**
  * Spring Batch Infrastructure Configuration
@@ -58,7 +59,7 @@ public class BatchConfiguration {
         JobRepositoryFactoryBean factory = new JobRepositoryFactoryBean();
         factory.setDataSource(dataSource);
         factory.setTransactionManager(transactionManager);
-        factory.setDatabaseType("SQLSERVER"); // Change to "ORACLE" if using Oracle
+        factory.setDatabaseType(detectSpringBatchDatabaseType());
         factory.setTablePrefix("BATCH_"); // Default prefix
         factory.setIsolationLevelForCreate("ISOLATION_DEFAULT");
 
@@ -171,5 +172,50 @@ public class BatchConfiguration {
         JobRegistryBeanPostProcessor postProcessor = new JobRegistryBeanPostProcessor();
         postProcessor.setJobRegistry(jobRegistry);
         return postProcessor;
+    }
+
+    /**
+     * Detects the Spring Batch database type string from the configured TIP datasource.
+     *
+     * Spring Batch's JobRepositoryFactoryBean requires an explicit database type
+     * so it can generate the correct DDL and SQL for its metadata tables (BATCH_*).
+     *
+     * Supported return values: "SQLSERVER", "ORACLE", "DB2", "MYSQL", "POSTGRES", "H2"
+     * Defaults to "SQLSERVER" if detection fails (existing behaviour).
+     */
+    private String detectSpringBatchDatabaseType() {
+        try (Connection conn = dataSource.getConnection()) {
+            String product = conn.getMetaData().getDatabaseProductName();
+            if (product == null) {
+                logger.warn("DatabaseProductName is null, defaulting Spring Batch type to SQLSERVER");
+                return "SQLSERVER";
+            }
+            String productLower = product.toLowerCase();
+            if (productLower.contains("oracle")) {
+                logger.info("Spring Batch database type detected: ORACLE (from '{}')", product);
+                return "ORACLE";
+            } else if (productLower.contains("microsoft sql server") || productLower.contains("sql server")) {
+                logger.info("Spring Batch database type detected: SQLSERVER (from '{}')", product);
+                return "SQLSERVER";
+            } else if (productLower.contains("mysql") || productLower.contains("mariadb")) {
+                logger.info("Spring Batch database type detected: MYSQL (from '{}')", product);
+                return "MYSQL";
+            } else if (productLower.contains("postgresql") || productLower.contains("postgres")) {
+                logger.info("Spring Batch database type detected: POSTGRES (from '{}')", product);
+                return "POSTGRES";
+            } else if (productLower.contains("db2")) {
+                logger.info("Spring Batch database type detected: DB2 (from '{}')", product);
+                return "DB2";
+            } else if (productLower.contains("h2")) {
+                logger.info("Spring Batch database type detected: H2 (from '{}')", product);
+                return "H2";
+            } else {
+                logger.warn("Unrecognised database product '{}', defaulting Spring Batch type to SQLSERVER", product);
+                return "SQLSERVER";
+            }
+        } catch (Exception e) {
+            logger.warn("Could not detect database type for Spring Batch, defaulting to SQLSERVER: {}", e.getMessage());
+            return "SQLSERVER";
+        }
     }
 }

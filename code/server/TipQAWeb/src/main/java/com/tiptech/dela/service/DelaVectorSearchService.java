@@ -16,7 +16,7 @@ import java.util.Map;
  * MIGRATION v2.0.0: Uses AIProviderFactory for multi-provider embedding support
  *
  * Key Features:
- * - Query embedding generation via configured provider (DGPT/OpenAI/Azure/Bedrock/Anthropic)
+ * - Query embedding generation via configured provider (OpenAI/Azure/Bedrock/Anthropic)
  * - HNSW vector similarity search
  * - Business unit filtering for security
  * - Similarity threshold filtering
@@ -28,10 +28,6 @@ import java.util.Map;
 public class DelaVectorSearchService {
 
     private static final Logger logger = LogManager.getLogger(DelaVectorSearchService.class);
-
-    // MIGRATION v2.0.0: Using AIProviderFactory for multi-provider support
-    // Old: DGPTService dgptService (direct DGPT dependency - kept commented for reference)
-    // private DGPTService dgptService;
 
     private com.tiptech.dela.provider.AIProviderFactory aiProviderFactory;
     private DelaSQLiteRepository sqliteRepository;
@@ -45,11 +41,6 @@ public class DelaVectorSearchService {
     public void setAiProviderFactory(com.tiptech.dela.provider.AIProviderFactory aiProviderFactory) {
         this.aiProviderFactory = aiProviderFactory;
     }
-
-    // Keep old setter commented for Spring XML migration reference
-    // public void setDgptService(DGPTService dgptService) {
-    //     this.dgptService = dgptService;
-    // }
 
     public void setSqliteRepository(DelaSQLiteRepository sqliteRepository) {
         this.sqliteRepository = sqliteRepository;
@@ -66,7 +57,7 @@ public class DelaVectorSearchService {
     /**
      * Search for relevant document chunks using vector similarity
      *
-     * @param userEmail User email for DGPT authentication
+     * @param userEmail User email for authentication
      * @param query User's search query
      * @param topK Number of results to return (default: 5)
      * @param businessUnit Filter by business unit (null for no filter)
@@ -293,7 +284,7 @@ public class DelaVectorSearchService {
      * 4. Merges results, keeping highest similarity scores
      * 5. Returns deduplicated, sorted results
      *
-     * @param userEmail User email for DGPT authentication
+     * @param userEmail User email for authentication
      * @param query User's search query
      * @param topK Number of results to return
      * @param businessUnit Filter by business unit

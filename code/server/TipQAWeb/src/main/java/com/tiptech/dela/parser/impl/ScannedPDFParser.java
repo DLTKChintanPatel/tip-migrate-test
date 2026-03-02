@@ -75,13 +75,15 @@ public class ScannedPDFParser implements DocumentParser {
             PDFTextStripper stripper = new PDFTextStripper();
             String extractedText = stripper.getText(document);
 
-            // If PDF has sufficient text, it's not scanned - let regular PDF parser handle it
+            // If PDF has sufficient text, it's not scanned - use the already-extracted text directly
             if (extractedText != null && extractedText.trim().length() > MIN_TEXT_LENGTH) {
-                logger.debug("{} has text layer ({} chars), not a scanned PDF",
+                logger.debug("{} has text layer ({} chars), using extracted text directly",
                     fileName, extractedText.length());
-                // Return null to signal that this parser doesn't handle this PDF
-                // ParserRegistry will try the next parser
-                throw new ParseException("PDF has text layer, use regular PDF parser");
+                doc.setRawText(extractedText);
+                doc.addMetadata("ocr_applied", "false");
+                doc.addMetadata("extraction_method", "text_layer");
+                doc.addMetadata("page_count", String.valueOf(document.getNumberOfPages()));
+                return doc;
             }
 
             logger.info("{} appears to be scanned (only {} chars), applying OCR",
@@ -97,6 +99,8 @@ public class ScannedPDFParser implements DocumentParser {
             logger.info("Successfully OCR'd {} - extracted {} chars from {} pages",
                 fileName, ocrText.length(), document.getNumberOfPages());
 
+        } catch (ParseException e) {
+            throw e;  // re-throw as-is, don't double-wrap
         } catch (IOException e) {
             throw new ParseException("Failed to load PDF: " + fileName, e);
         } catch (Exception e) {

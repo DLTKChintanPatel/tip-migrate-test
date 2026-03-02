@@ -415,6 +415,14 @@ export class Assistant extends HTMLElement {
         };
       });
 
+      // Set user avatar BEFORE loading history so history messages use correct initials
+      const tipUser = window.tipUserContext;
+      if (tipUser) {
+        const first = tipUser.firstName ? tipUser.firstName[0] : '';
+        const last = tipUser.lastName ? tipUser.lastName[0] : '';
+        this.conversation.setAvatar((first + last).toUpperCase() || '?');
+      }
+
       // TIP Integration: Load most recent conversation or create new one
       await this.#loadMostRecentConversation();
 
@@ -431,8 +439,6 @@ export class Assistant extends HTMLElement {
     //if (!tokens.access_token) {
     //  return this.onerror(tokens.error);
     // }
-
-    //this.conversation.setAvatar(this.#auth.identity.given_name[0] + this.#auth.identity.family_name[0]);
 
     //const protocol = `jwt.bearer.authorization.ti.replicon.com.${tokens.access_token}`;
 
@@ -573,7 +579,7 @@ export class Assistant extends HTMLElement {
           });
 
           if (msg.role === 'user') {
-            this.conversation.startMessage(timestamp, {}, "you");
+            this.conversation.startMessage(timestamp, {}, "human");
             this.conversation.appendMessage(timestamp, msg.content);
             this.conversation.finishMessage(timestamp);
           } else if (msg.role === 'assistant') {
@@ -630,7 +636,7 @@ export class Assistant extends HTMLElement {
 
           if (msg.role === 'user') {
             // User message
-            this.conversation.startMessage(timestamp, {}, "you");
+            this.conversation.startMessage(timestamp, {}, "human");
             this.conversation.appendMessage(timestamp, msg.content);
             this.conversation.finishMessage(timestamp);
 

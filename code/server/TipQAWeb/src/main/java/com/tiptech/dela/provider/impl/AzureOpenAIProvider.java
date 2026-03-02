@@ -243,8 +243,10 @@ public class AzureOpenAIProvider implements AIProviderService {
 
     @Override
     public AIBatchEmbeddingResponse getBatchEmbeddings(AIBatchEmbeddingRequest request) {
-        // Fallback implementation: Call single embedding API multiple times
-        // TODO: Implement native Azure batch API for better performance
+        // Sequential fallback: calls /embeddings once per text.
+        // Future optimization: Azure OpenAI supports up to 2048 inputs per request via the
+        // same /embeddings endpoint using an array for "input". Consolidating into a
+        // single call would reduce latency by up to 50x for large batches.
         logger.info("AzureOpenAIProvider: Batch embeddings via sequential fallback for {} texts", request.getTexts().size());
 
         List<List<Double>> embeddings = new ArrayList<>();

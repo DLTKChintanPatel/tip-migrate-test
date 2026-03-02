@@ -9,12 +9,11 @@ import com.tiptech.dela.model.ai.AIEmbeddingResponse;
 
 /**
  * Common interface for all AI provider implementations
- * Supports multiple providers: DGPT, OpenAI, Azure OpenAI, AWS Bedrock, Anthropic
+ * Supports multiple providers: OpenAI, Azure OpenAI, AWS Bedrock, Anthropic
  *
  * Design Pattern: Strategy Pattern
  * - Each provider implements this interface independently
  * - AIProviderFactory selects the appropriate provider at runtime
- * - Enables zero-breaking-changes deployment (DGPTService remains unchanged)
  *
  * @author Ramesh Kumar S
  * @version 2.1.0 - Added batch embedding support for 10-50x performance improvement
@@ -48,7 +47,6 @@ public interface AIProviderService {
      * - Example: 50 chunks = 1 API call instead of 50 calls
      *
      * Provider Batch Limits:
-     * - DGPT: 100 texts per request
      * - OpenAI: 2048 texts per request
      * - Azure: 2048 texts per request
      * - AWS Bedrock: 25 texts per request
@@ -69,14 +67,14 @@ public interface AIProviderService {
     /**
      * Get the name of this provider
      *
-     * @return Provider name (e.g., "DGPT", "OpenAI", "Azure", "Bedrock", "Anthropic")
+     * @return Provider name (e.g."OpenAI", "Azure", "Bedrock", "Anthropic")
      */
     String getProviderName();
 
     /**
      * Get the deployment type of this provider
      *
-     * @return Deployment type: MANAGED (Deltek-managed like DGPT) or BYOK (User-managed)
+     * @return Deployment type: MANAGED (Deltek-managed) or BYOK (User-managed)
      */
     ProviderType getProviderType();
 

@@ -161,7 +161,7 @@ public class AnthropicProvider implements AIProviderService {
         logger.error("AnthropicProvider: Embeddings not supported (Anthropic has no embeddings API)");
         throw new UnsupportedOperationException(
             "Anthropic does not provide an embeddings API. " +
-            "Use DGPT, OpenAI, or Azure for embeddings."
+            "Use OpenAI, Azure, or Bedrock for embeddings."
         );
     }
 
@@ -197,7 +197,7 @@ public class AnthropicProvider implements AIProviderService {
     @Override
     public AIBatchEmbeddingResponse getBatchEmbeddings(AIBatchEmbeddingRequest request) {
         // Anthropic does not provide embeddings API
-        throw new UnsupportedOperationException("Anthropic does not support embeddings. Use DGPT, OpenAI, or Bedrock for embeddings.");
+        throw new UnsupportedOperationException("Anthropic does not support embeddings. Use OpenAI, Azure, or Bedrock for embeddings.");
     }
 
     @Override

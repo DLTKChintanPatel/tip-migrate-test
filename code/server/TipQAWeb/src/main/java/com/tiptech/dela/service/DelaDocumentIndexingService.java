@@ -24,7 +24,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  * Handles automatic document indexing with configurable embedding provider:
  * - Document chunking (configurable size and overlap)
  * - Batch processing with rate limiting
- * - Embedding generation via configured provider (DGPT/OpenAI/Azure/Bedrock/Anthropic)
+ * - Embedding generation via configured provider (OpenAI/Azure/Bedrock/Anthropic)
  * - Storage in Vectorlite HNSW index
  *
  * Phase 3A Week 2: Document Indexing Implementation
@@ -36,23 +36,21 @@ public class DelaDocumentIndexingService {
 
     private static final Logger logger = LogManager.getLogger(DelaDocumentIndexingService.class);
 
-    // MIGRATION v2.0.0: Using AIProviderFactory for multi-provider support
-    // Old: DGPTService dgptService (direct DGPT dependency - kept commented for reference)
-    // private DGPTService dgptService;
+    // Using AIProviderFactory for multi-provider support
 
     private com.tiptech.dela.provider.AIProviderFactory aiProviderFactory;
     private DelaSQLiteRepository sqliteRepository;
 
-    @Value("${dela.dgpt.chunk.size:1024}")
+    @Value("${dela.indexing.chunk.size:1024}")
     private int chunkSize;
 
-    @Value("${dela.dgpt.chunk.overlap:256}")
+    @Value("${dela.indexing.chunk.overlap:256}")
     private int chunkOverlap;
 
-    @Value("${dela.dgpt.indexing.batch.size:100}")
+    @Value("${dela.indexing.batch.size:100}")
     private int batchSize;
 
-    // Rate limiting: 50 requests/sec to DGPT
+    // Rate limiting: 50 requests/sec to embedding provider
     private static final int MAX_REQUESTS_PER_SECOND = 50;
     private static final long DELAY_BETWEEN_REQUESTS_MS = 1000 / MAX_REQUESTS_PER_SECOND;
 
@@ -86,7 +84,7 @@ public class DelaDocumentIndexingService {
     /**
      * Index a single document with embeddings
      *
-     * @param userEmail User email for DGPT authentication
+     * @param userEmail User email for authentication
      * @param dmsn Document Management Serial Number
      * @param documentContent Full text content of the document
      * @param metadata Document metadata (businessUnit, fileName, etc.)
@@ -245,7 +243,7 @@ public class DelaDocumentIndexingService {
     /**
      * Index multiple documents in batch with progress tracking
      *
-     * @param userEmail User email for DGPT authentication
+     * @param userEmail User email for authentication
      * @param documents List of documents to index (Map with dmsn, content, metadata)
      * @return Batch indexing result with statistics
      */
@@ -449,15 +447,11 @@ public class DelaDocumentIndexingService {
     /**
      * Check if AI embedding provider is available
      *
-     * MIGRATION v2.0.0: Now checks configured embedding provider, not just DGPT
-     *
      * @param userEmail User email for authentication
      * @return true if embedding provider is available
      */
-    public boolean isDGPTAvailable(String userEmail) {
+    public boolean isEmbeddingProviderAvailable(String userEmail) {
         try {
-            // MIGRATION v2.0.0: Check if embedding provider is available
-            // OLD: return dgptService.getCapabilities(userEmail) != null;
             com.tiptech.dela.provider.AIProviderService embeddingProvider =
                 aiProviderFactory.getEmbeddingProvider();
 
@@ -489,11 +483,6 @@ public class DelaDocumentIndexingService {
     public void setAiProviderFactory(com.tiptech.dela.provider.AIProviderFactory aiProviderFactory) {
         this.aiProviderFactory = aiProviderFactory;
     }
-
-    // OLD: Keep commented for Spring XML migration reference
-    // public void setDgptService(DGPTService dgptService) {
-    //     this.dgptService = dgptService;
-    // }
 
     public void setSqliteRepository(DelaSQLiteRepository sqliteRepository) {
         this.sqliteRepository = sqliteRepository;
