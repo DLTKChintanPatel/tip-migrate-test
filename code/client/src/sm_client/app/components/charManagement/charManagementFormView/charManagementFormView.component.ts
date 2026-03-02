@@ -993,13 +993,40 @@ export class CharManagementFormView extends CharManagementCommonController imple
         }
     }
 
+    // Returns a new canvas with the source image rotated by angleDegrees (positive = CW).
+    // Used to pre-rotate vertical-text selections before passing to Tesseract.
+    createRotatedCanvas(sourceCanvas: HTMLCanvasElement, angleDegrees: number): HTMLCanvasElement {
+        const rad = (angleDegrees * Math.PI) / 180;
+        const isNinetyDeg = Math.abs(angleDegrees % 180) === 90;
+        const rotated = document.createElement('canvas');
+        rotated.width  = isNinetyDeg ? sourceCanvas.height : sourceCanvas.width;
+        rotated.height = isNinetyDeg ? sourceCanvas.width  : sourceCanvas.height;
+        const ctx = rotated.getContext('2d');
+        ctx.translate(rotated.width / 2, rotated.height / 2);
+        ctx.rotate(rad);
+        ctx.drawImage(sourceCanvas, -sourceCanvas.width / 2, -sourceCanvas.height / 2);
+        return rotated;
+    }
+
     detect() {
         let self = this;
         let bufferCanvas = document.getElementById('cropped') as HTMLCanvasElement;
         if (this.manualMode) {
             this.showLoadPanel();
         }
-        this.domain.tesseractWorker.recognize(bufferCanvas.toDataURL())
+
+        // If the selection is taller than wide the text is vertical (270° rotation).
+        // Rotate the full buffer canvas 90° CW so each character appears horizontal for OCR.
+        // Using the full buffer canvas (not a cropped region) avoids clipping edge characters
+        // that cropInBufferCanvas draws with a +1 pixel overflow beyond selW/selH.
+        const selH = Math.round(this.detectionParams?.height || 0);
+        const selW = Math.round(this.detectionParams?.width  || 0);
+        let canvasForOcr = bufferCanvas;
+        if (selH > selW) {
+            canvasForOcr = this.createRotatedCanvas(bufferCanvas, 90);
+        }
+
+        this.domain.tesseractWorker.recognize(canvasForOcr.toDataURL())
             .then(({ "data": { text } }) => {
                 if (text && self.detectingHighestSegments) {
                     self.updateHighestSeg(self, text);
@@ -2156,20 +2183,25 @@ export class CharManagementFormView extends CharManagementCommonController imple
         bubble.critRecordList = JSON.stringify(critRecordList);
     }
 
-    // If every row in the list is a single non-whitespace character and the
-    // combined string contains at least one digit, merge all rows into one.
-    // This corrects vertical-text OCR output where each character lands on its
-    // own line (e.g. ["5", ".", "0", "0"] → ["5.00"]).
+    // When vertical text (270° rotation) is OCR'd, each character lands on its own
+    // line in the correct reading order (top-to-bottom on the page).
+    // If every row is at most 2 non-whitespace characters (allowing for OCR misreads
+    // of single GDT symbols), merge all rows into one consolidated value.
+    // e.g. ["N","a","m","e"] → ["Name"]  or  ["5",".","0","0","0"] → ["5.000"]
     consolidateVerticalTextRows(textRows: string[]): string[] {
         if (textRows.length <= 1) {
             return textRows;
         }
-        const allSingleChar = textRows.every(row => row.replace(/\s/g, '').length <= 1);
-        if (!allSingleChar) {
+        // Allow up to 2 chars per row to handle OCR misreads of single GDT symbols (e.g. Ø → "0/")
+        const allShortRows = textRows.every(row => row.replace(/\s/g, '').length <= 2);
+        if (!allShortRows) {
             return textRows;
         }
+        // Join in OCR order — 270° text reads top-to-bottom so OCR order is already correct
         const combined = textRows.map(row => row.trim()).join('');
-        if (!/\d/.test(combined)) {
+        // Consolidate only if the combined text contains letters, digits, or engineering/GDT symbols
+        const isRecognisedText = /[a-zA-Z]/.test(combined) || /\d/.test(combined) || /[ØøÔ⌀⊕±°'"#]/.test(combined);
+        if (!isRecognisedText) {
             return textRows;
         }
         return [combined];
@@ -2177,25 +2209,33 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     // Applies the same single-char consolidation to already-stored dimension rows
     // so that bubbles saved before the fix are corrected when the viewer opens.
-    consolidateVerticalCharDimRows() {
+    // saveChanges=true  → persist correction to updatedBubbleList (for editable 'N' state bubbles)
+    // saveChanges=false → fix display only, do not mark bubble as dirty (for accepted/read-only bubbles)
+    consolidateVerticalCharDimRows(saveChanges: boolean = true) {
         if (!this.charDimensionsList || this.charDimensionsList.length <= 1) {
             return;
         }
-        const allSingleChar = this.charDimensionsList.every(
-            row => (row.rowText || '').replace(/\s/g, '').length <= 1
+        // Allow up to 2 chars per row to handle OCR misreads of single GDT symbols (e.g. Ø → "0/")
+        const allShortRows = this.charDimensionsList.every(
+            row => (row.rowText || '').replace(/\s/g, '').length <= 2
         );
-        if (!allSingleChar) {
+        if (!allShortRows) {
             return;
         }
+        // Join in OCR order — 270° text reads top-to-bottom so OCR order is already correct
         const combined = this.charDimensionsList.map(row => (row.rowText || '').trim()).join('');
-        if (!/\d/.test(combined)) {
+        // Consolidate only if the combined text contains letters, digits, or engineering/GDT symbols
+        const isRecognisedText = /[a-zA-Z]/.test(combined) || /\d/.test(combined) || /[ØøÔ⌀⊕±°'"#]/.test(combined);
+        if (!isRecognisedText) {
             return;
         }
         this.initCharDimProperties(combined, this.currentBubbleRecord, this.currentBubbleId);
         this.charDimensionsList = JSON.parse(this.currentBubbleRecord.charDimProperties);
         this.critRecordList = JSON.parse(this.currentBubbleRecord.critRecordList);
-        this.charDimEdited = false;
-        this.bubbleUpdated(this.currentBubbleId, 0, false);
+        if (saveChanges) {
+            this.charDimEdited = false;
+            this.bubbleUpdated(this.currentBubbleId, 0, false);
+        }
     }
 
     updateCharDimProperties(self?, charDimensionList?, bubbleRecord?) {
@@ -3827,9 +3867,10 @@ export class CharManagementFormView extends CharManagementCommonController imple
         if (!isObjectNullOrEmpty(this.currentBubbleRecord)) {
             this.charDimensionsList = JSON.parse(this.currentBubbleRecord.charDimProperties);
             this.critRecordList = JSON.parse(this.currentBubbleRecord.critRecordList);
-            if (this.currentBubbleRecord.bubbleState === 'N' && !this.isScreenReadOnly) {
-                this.consolidateVerticalCharDimRows();
-            }
+            // Always attempt to consolidate vertical-text OCR rows for display.
+            // Only persist the correction (mark bubble dirty) when the bubble is still editable.
+            const canSave = this.currentBubbleRecord.bubbleState === 'N' && !this.isScreenReadOnly;
+            this.consolidateVerticalCharDimRows(canSave);
             this.currentBubbleRow = (this.charDimensionsList && this.charDimensionsList.length > 0) ?
                 this.charDimensionsList[0] : {};
             this.currentBubbleRowIndex = 0;
