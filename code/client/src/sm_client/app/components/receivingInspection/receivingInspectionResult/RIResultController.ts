@@ -289,11 +289,11 @@ export class RIResultController extends ReceivingInspectionCommonController impl
                 (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isLotControlled == 'T') ||
                 (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length > 0))) {
             if (!this.tipSharedService.stateInfoService.getCurrentState().includes('.traceableresult')) {
-                this.uiRouter.stateService.go('app.receivinginspection.traceableresult');
+                this.navigate(['/app/receivinginspection/traceableresult'], {});
             }
         } else {
             if (!this.tipSharedService.stateInfoService.getCurrentState().includes('.nontraceableresult')) {
-                this.uiRouter.stateService.go('app.receivinginspection.nontraceableresult');
+                this.navigate(['/app/receivinginspection/nontraceableresult'], {});
             }
         }
         this.updateGrid();

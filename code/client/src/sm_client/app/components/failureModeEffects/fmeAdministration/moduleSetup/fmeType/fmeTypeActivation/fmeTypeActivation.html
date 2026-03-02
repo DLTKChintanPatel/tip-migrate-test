@@ -11,42 +11,42 @@
                     <div class="col-sm-2">
                         <input id='fmeTypeActivation1' type="text" maxlength="2" class="form-control" (ngModelChange)="dataModified()" [disabled]="!domain.newRecord" [(ngModel)]="domain.currentSelectedRecord.type" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().FME_TYPE, 'FME_Type')" />
                     </div>
+                    <div class="col-sm-2 text-right">
+                        <label [attr.title]="lang().FME_STYLE">{{vari[0].FME_STYLE}}</label>
+                    </div>
+                    <div class="col-sm-5">
+                        <select id='fmeTypeActivationFmeStyle' [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.fmeStyle" name="none" autocomplete="off">
+                            <option value="DFMEA">{{lang().FME_DFMEA}}</option>
+                            <option value="PFMEA">{{lang().FME_PFMEA}}</option>
+                            <option value="SFMEA">{{lang().FME_SFMEA}}</option>
+                            <option value="SWFMEA">{{lang().FME_SWFMEA}}</option>
+                            <option value="SEFMEA">{{lang().FME_SEFMEA}}</option>
+                            <option value="FFMEA">{{lang().FME_FFMEA}}</option>
+                            <option value="LFMEA">{{lang().FME_LFMEA}}</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2 text-right">
+                        <label [attr.title]="lang().FME_STYLE">{{lang().FME_STYLE}}</label>
+                    </div>
+                    <div class="col-sm-5">
+                        <select id='fmeTypeActivationFmeStyle' [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.fmeStyle" name="none" autocomplete="off">
+                            <option value="DFMEA">{{lang().FME_DFMEA}}</option>
+                            <option value="PFMEA">{{lang().FME_PFMEA}}</option>
+                            <option value="SFMEA">{{lang().FME_SFMEA}}</option>
+                            <option value="SWFMEA">{{lang().FME_SWFMEA}}</option>
+                            <option value="SEFMEA">{{lang().FME_SEFMEA}}</option>
+                            <option value="FFMEA">{{lang().FME_FFMEA}}</option>
+                            <option value="LFMEA">{{lang().FME_LFMEA}}</option>
+                        </select>
+                    </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label [attr.title]="lang().DESCRIPTION">{{lang().DESCRIPTION}}</label>
+                        <label [attr.title]="lang().DESCRIPTION">{{vari[0].DESCRIPTION}}</label>
                     </div>
-                    <div class="col-sm-2">
+                    <div class="col-sm-5">
                         <input id='fmeTypeActivation2' type="text" maxlength="30" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.typeDesc" name="none" autocomplete="off"
                         (focus)="helpModalListener(lang().DESCRIPTION, 'Description')" />
-                    </div>
-                    <div class="col-sm-2 text-right">
-                        <label [attr.title]="lang().FME_STYLE">{{lang().FME_STYLE}}</label>
-                    </div>
-                    <div class="col-sm-5">
-                        <select id='fmeTypeActivationFmeStyle' [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.fmeStyle" name="none" autocomplete="off">
-                            <option value="DFMEA">{{lang().FME_DFMEA}}</option>
-                            <option value="PFMEA">{{lang().FME_PFMEA}}</option>
-                            <option value="SFMEA">{{lang().FME_SFMEA}}</option>
-                            <option value="SWFMEA">{{lang().FME_SWFMEA}}</option>
-                            <option value="SEFMEA">{{lang().FME_SEFMEA}}</option>
-                            <option value="FFMEA">{{lang().FME_FFMEA}}</option>
-                            <option value="LFMEA">{{lang().FME_LFMEA}}</option>
-                        </select>
-                    </div>
-                    <div class="col-sm-2 text-right">
-                        <label [attr.title]="lang().FME_STYLE">{{lang().FME_STYLE}}</label>
-                    </div>
-                    <div class="col-sm-5">
-                        <select id='fmeTypeActivationFmeStyle' [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.fmeStyle" name="none" autocomplete="off">
-                            <option value="DFMEA">{{lang().FME_DFMEA}}</option>
-                            <option value="PFMEA">{{lang().FME_PFMEA}}</option>
-                            <option value="SFMEA">{{lang().FME_SFMEA}}</option>
-                            <option value="SWFMEA">{{lang().FME_SWFMEA}}</option>
-                            <option value="SEFMEA">{{lang().FME_SEFMEA}}</option>
-                            <option value="FFMEA">{{lang().FME_FFMEA}}</option>
-                            <option value="LFMEA">{{lang().FME_LFMEA}}</option>
-                        </select>
                     </div>
                 </div>
                 <div class="row equal-margin">

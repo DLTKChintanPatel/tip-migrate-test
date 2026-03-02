@@ -2597,7 +2597,7 @@ public class ManufacturingPlanService {
                     populateOpStepToGroupIdMapFromWo(workOrder, opStepToGroupIdMap);
 
                     // Increment route revision and work order revision to avoid duplicate key conflicts
-                    workOrder.setRouteRev(workOrder.getRouteRev() + 1);
+                    workOrder.setAuditTrailRevision(workOrder.getAuditTrailRevision() + 1);
                     workOrder.setWorkOrderRevision(workOrder.getWorkOrderRevision() + 1);
 
                     workOrder.setTemplateRouteCodeUsed(priorPlanRouteCode.getRouteCode());

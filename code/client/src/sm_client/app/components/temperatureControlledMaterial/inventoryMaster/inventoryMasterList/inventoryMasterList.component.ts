@@ -116,7 +116,6 @@ interface MassUpdateFormData {
 @Component({
     selector: 'inventory-master-list',
     templateUrl: './inventoryMasterList.html',
-    styleUrls: ['./revised-modal.css'],
     standalone: true,
     changeDetection:ChangeDetectionStrategy.OnPush,
     imports: [
