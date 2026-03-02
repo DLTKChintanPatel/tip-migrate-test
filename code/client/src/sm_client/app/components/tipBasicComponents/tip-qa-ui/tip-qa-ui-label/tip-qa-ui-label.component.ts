@@ -120,6 +120,13 @@ export class TipQaUiLabelComponent implements OnInit, OnChanges {
     startSegmentLabelEdit(): void {
         const el = this.element as any;
         if (el.segmentLabelEditEnabled && !this.editable) {
+            if (el.onSegmentLabelStartEdit) {
+                const currentLabel = el.segmentLabel || el.defaultSegmentLabel ||
+                    (this.lang && this.lang[this.displayLabelId]) ||
+                    this.element.label;
+                el.onSegmentLabelStartEdit(currentLabel);
+                return;
+            }
             if (!el.segmentLabel) {
                 el.segmentLabel = el.defaultSegmentLabel ||
                     (this.lang && this.lang[this.displayLabelId]) ||

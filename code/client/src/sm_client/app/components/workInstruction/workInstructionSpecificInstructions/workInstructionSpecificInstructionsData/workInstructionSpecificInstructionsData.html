@@ -251,6 +251,28 @@
     </tip-grid>
 </div>
 
+<!-- Segment Label Edit Modal -->
+<div class="modal" id="segmentLabelEditModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4>{{vari[0].SEGMENT_LABEL}}</h4>
+            </div>
+            <div class="modal-body">
+                <div class="col-sm-12">
+                    <input type="text" class="form-control" [(ngModel)]="segmentLabelEditValue" maxlength="40" />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="text-center">
+                    <button type="button" class="btn btn-sm btn-primary" (click)="confirmSegmentLabelEdit()">{{vari[0].OK}}</button>
+                    <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Data segment find form -->
 <tip-data-segment-find-form [lang]='vari[0]' (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
 <tip-asset-number-find-form [lang]='vari[0]' (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
