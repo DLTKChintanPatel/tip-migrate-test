@@ -1,13 +1,11 @@
 'use strict';
 import BaseComponentController from '../../../baseComponent.controller';
 import { Component, OnDestroy, OnInit, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { WorkInstructionSpecificInstructionsListService } from "./workInstructionSpecificInstructionsList.service"
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { WorkInstructionDomain } from "../../workInstruction.domain";
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -21,9 +19,7 @@ import { NotificationService } from '../../../../common/notification/notificatio
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
-        CommonModule,
-        GridComponent,
-        GridModule
+        GridComponent
     ]
 })
 export class WorkInstructionSpecificInstructionsListComponent extends BaseComponentController {

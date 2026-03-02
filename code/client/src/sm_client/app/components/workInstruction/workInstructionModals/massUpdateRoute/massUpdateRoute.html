@@ -41,7 +41,13 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
                         <label>{{lang().SPECIFIC_INSTRUCTIONS}}</label>
-                        <div id="specificInstructionMassUpdateRouteCodeContainer" dx-html-editor="getEditorConfig()"></div>
+                        <dx-html-editor
+                            id="specificInstructionMassUpdateRouteCodeContainer"
+                            [value]="specificInstructionText()"
+                            [readOnly]="true"
+                            [height]="250"
+                            (onContentReady)="onEditorContentReady($event)">
+                        </dx-html-editor>
                         <tip-attachment-bar
                             [lang]="lang()"
                             [settings]="attachmentSettings()">

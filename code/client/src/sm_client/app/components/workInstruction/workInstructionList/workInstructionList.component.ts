@@ -2,7 +2,7 @@
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 import { showModal } from "src/sm_client/app/utils/htmlComponentUtils";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
-import { AfterViewInit, Component, OnDestroy, OnInit, signal, viewChild, ChangeDetectionStrategy } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, computed, signal, viewChild } from "@angular/core";
 import { Router } from '@angular/router';
 import DataSource from "devextreme/data/data_source";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -19,15 +19,12 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
 import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 import * as lodash from 'lodash';
 
-import { CommonModule } from '@angular/common';
-
 @Component({
     selector: 'work-instruction-list',
     templateUrl: './workInstructionList.html',
     standalone: true,
     changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
-        CommonModule,
         GridComponent
     ]
 })
@@ -55,6 +52,10 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
 
     // Warning message signal for OnPush change detection
     warningMessage = signal<string>('');
+
+    // Computed visibility signals derived from workInstructions queryType
+    showRouteListGrid = computed(() => this.domain.workInstructions().queryType === 'routing');
+    showWoListGrid    = computed(() => this.domain.workInstructions().queryType === 'workOrder');
 
     // ViewChild signals
     woListGridComponent = viewChild<GridComponent>("woListGrid");
