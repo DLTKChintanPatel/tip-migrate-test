@@ -77,6 +77,11 @@ export class SpecInstWithDataSegmentsComponent extends BaseComponentController i
                 (this.customElementList as any[]).forEach(element => {
                     element.segmentLabelEditEnabled = notViewOnly;
                     if (notViewOnly) {
+                        element.onSegmentLabelStartEdit = (currentLabel: string) => {
+                            if (this.parentScope && this.parentScope.showSegmentLabelEditModal) {
+                                this.parentScope.showSegmentLabelEditModal(element.elementId, currentLabel);
+                            }
+                        };
                         element.onSegmentLabelEdit = (newLabel: string) => {
                             element.segmentLabel = newLabel;
                             if (this.parentScope && this.parentScope.updateSegmentLabel) {

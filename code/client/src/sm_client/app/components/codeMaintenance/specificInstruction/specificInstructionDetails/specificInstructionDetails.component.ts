@@ -131,6 +131,9 @@ export class SpecificInstructionDetailsComponent extends SpecificInstructionComm
     tinymceFirstLoad: boolean;
     isAuditTrailGridContentReady: boolean;
     isAuditTrailScreen: boolean;
+    segmentLabelEditValue: string;
+    private _segmentLabelEditElementId: number;
+
     @ViewChild('visibleAttachement') visibleAttachement: TipAttachmentBarComponent;
     @ViewChild('specificInstructionAttachment') specificInstructionAttachment: TipAttachmentBarComponent;
     @ViewChild('specificInstructionAuditListComponent') specificInstructionAuditListComponent: GridComponent;
@@ -1119,6 +1122,7 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
         const element = this.customDataCaptureView.find(x => x.elementId == elementId);
         if (element) {
             element.segmentLabel = segmentLabel;
+            this.dataModified();
         }
     }
 
@@ -2552,6 +2556,38 @@ constructor(specificInstructionDetailsService: SpecificInstructionDetailsService
             if (this.specificInstructionRecord?.specInstSn > 0) {
                 this.checkAndSubscribeToLock(this.specificInstructionRecord.specInstSn);
             }
+        });
+    }
+
+    showSegmentLabelEditModal(elementId: number, currentLabel: string): void {
+        if (this.domain?.screenIsViewOnly) return;
+        this._segmentLabelEditElementId = elementId;
+        this.segmentLabelEditValue = currentLabel || '';
+        showModal('#segmentLabelEditModal');
+    }
+
+    confirmSegmentLabelEdit(): void {
+        hideModal('#segmentLabelEditModal');
+        this.updateSegmentLabel(this._segmentLabelEditElementId, this.segmentLabelEditValue);
+        this.refreshSegmentLabelInEditor(this._segmentLabelEditElementId, this.segmentLabelEditValue);
+        this.updateSpecificInstructionText();
+    }
+
+    private refreshSegmentLabelInEditor(elementId: number, newLabel: string): void {
+        const editorBody = this.tinyMceEditor?.editor?.getBody();
+        if (!editorBody) return;
+        const specInstElements = editorBody.querySelectorAll('spec-inst-with-ds-element');
+        Array.from(specInstElements).forEach((el: Element) => {
+            const listJson = el.getAttribute('custom-element-list');
+            if (!listJson) return;
+            try {
+                const list = JSON.parse(listJson);
+                const item = list.find((i: any) => i.elementId == elementId);
+                if (item) {
+                    item.segmentLabel = newLabel;
+                    el.setAttribute('custom-element-list', JSON.stringify(list));
+                }
+            } catch (e) {}
         });
     }
 
