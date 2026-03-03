@@ -166,6 +166,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
 
         this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA', () => {
             this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
+            this.initAttachmentBars();
             this.loadGtMasterIdentificationData();
             this.updateViews();
         });
@@ -262,12 +263,12 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
 
     activate() {
         super.activate();
-        this.initAttachmentBars();
         if (this.domain.currentSelectedRecord() && this.domain.recordEdited() == false) {
             this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
         } else if (this.domain.newRecord() == true && (!this.domain.gtMaster || !this.domain.gtMaster.isInitilized)) {
             this.domain.gtMaster = {};
         }
+        this.initAttachmentBars();
 
         this.getGtType().then(() => {
             this.initUISortingOptions();
@@ -386,7 +387,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
             "allowProprietary":    false,
             "canShowProprietary":  false,
             "businessUnit":        "",
-            "attachmentGrp":       0,
+            "attachmentGrp":       this.domain.gtMaster?.toolLimitationAttachGrp || 0,
             "viewingDoc":          false
         };
         this.setupAttachBars( this.commentAttachSettings );
@@ -616,7 +617,7 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                         uiLayoutUtils.disableValidationIcons(this.sfeMaterialView());
                     }
                 }
-                this.loadCustomElementsData();
+                // Call updateViews() immediately so the initial render has correct data regardless of which branch is taken
                 this.updateViews();
 
                 // Create new attachmentSettings objects so wrapper detects changes
@@ -635,6 +636,41 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
                 this.sfeMaterialView.set([...this.sfeMaterialView()]);
 
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+                this.domain.toolLimitationAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "toolLimitationComments");
+                const customDataSub = this.loadCustomElementsData();
+                if (customDataSub) {
+                    customDataSub.add(() => {
+                        // Re-apply after custom data is loaded to reflect fetched attachment group values
+                        this.updateViews();
+                        this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+                        this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+                        this.domain.toolLimitationAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "toolLimitationComments");
+                        // Manually trigger attachment bar refresh after data is loaded
+                        // Use setTimeout(0) to defer to next tick, allowing Angular to complete current cycle
+                        setTimeout(() => {
+                            this.refreshAllAttachmentBars();
+                            // Force immediate synchronous CD on tip-qa-ui components to propagate
+                            // the new attachmentSettings reference to TipAttachmentBarComponent
+                            this.elementComponentList.forEach(component => {
+                                if (component.getElement().elementType.startsWith("attachmentbar")) {
+                                    component['cdr'].detectChanges();
+                                }
+                            });
+                        }, 0);
+                    });
+                } else {
+                    // No custom data to load (new record or no custom elements)
+                    // updateViews() already called above; refresh attachment bars to ensure OnPush CD fires
+                    setTimeout(() => {
+                        this.refreshAllAttachmentBars();
+                        this.elementComponentList.forEach(component => {
+                            if (component.getElement().elementType.startsWith("attachmentbar")) {
+                                component['cdr'].detectChanges();
+                            }
+                        });
+                    }, 0);
+                }
                 this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
                 this.domain.toolLimitationAttachment =  uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "toolLimitationComments");
 
@@ -651,6 +687,28 @@ export class GtMasterToolStatusComponent extends GtMasterCommonController implem
         this.commentView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         this.sfeMaterialView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
+    }
+
+    /**
+     * Manually refresh all attachment bars after custom data is loaded.
+     * This forces attachment bars to reload with the updated attachmentGrp values by creating
+     * new attachmentSettings object references on the view elements.
+     * This triggers Angular's input binding change detection.
+     */
+    refreshAllAttachmentBars() {
+        [this.criticalView, this.calibrationDueView, this.commentView, this.sfeMaterialView].forEach(view => {
+            if (view) {
+                view.forEach(element => {
+                    if (element.elementType && element.elementType.startsWith("attachmentbar") && element.attachmentSettings) {
+                        element.attachmentSettings = { ...element.attachmentSettings };
+                        const lookupEl = this.lookUpUIElementById ? this.lookUpUIElementById.get(element.elementId) : null;
+                        if (lookupEl) {
+                            lookupEl.attachmentSettings = element.attachmentSettings;
+                        }
+                    }
+                });
+            }
+        });
     }
 
     setAccess() {
