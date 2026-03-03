@@ -11,7 +11,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.http.*;
 import org.springframework.retry.annotation.Backoff;
 import org.springframework.retry.annotation.Retryable;
-import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.RestTemplate;
 
@@ -59,7 +58,7 @@ public class OpenAIProvider implements AIProviderService {
 
     @Override
     @Retryable(
-        retryFor = {HttpServerErrorException.class, HttpClientErrorException.class},
+        retryFor = {HttpServerErrorException.class},
         maxAttempts = 3,
         backoff = @Backoff(delay = 2000, multiplier = 2.0, maxDelay = 10000)
     )
@@ -84,7 +83,7 @@ public class OpenAIProvider implements AIProviderService {
             // Add parameters
             // Temperature is fixed at 0.0 (from AICompletionRequest default)
             requestBody.put("temperature", request.getTemperature());
-            requestBody.put("max_tokens", request.getMaxTokens());
+            requestBody.put("max_tokens", safeMaxTokens(config.getOpenaiModelCompletion(), request.getMaxTokens()));
             if (request.getTopP() != null && request.getTopP() > 0) {
                 requestBody.put("top_p", request.getTopP());
             }
@@ -140,7 +139,7 @@ public class OpenAIProvider implements AIProviderService {
 
     @Override
     @Retryable(
-        retryFor = {HttpServerErrorException.class, HttpClientErrorException.class},
+        retryFor = {HttpServerErrorException.class},
         maxAttempts = 3,
         backoff = @Backoff(delay = 2000, multiplier = 2.0, maxDelay = 10000)
     )
@@ -317,5 +316,32 @@ public class OpenAIProvider implements AIProviderService {
     @Override
     public int getMaxBatchSize() {
         return 2048;  // OpenAI supports up to 2048 texts per batch
+    }
+
+    /**
+     * Returns the lesser of the requested max_tokens and the model's known output limit.
+     * Prevents HTTP 400 errors caused by exceeding per-model token caps.
+     * Uses prefix/contains matching so dated variants (e.g. gpt-4-turbo-2024-04-09) are covered.
+     */
+    private static int safeMaxTokens(String modelName, int requested) {
+        if (modelName == null) return Math.min(requested, 4096);
+        String m = modelName.toLowerCase().trim();
+        int modelLimit;
+        if (m.startsWith("o1") || m.startsWith("o3")) {
+            modelLimit = 100000;
+        } else if (m.contains("gpt-4o")) {
+            modelLimit = 16384;
+        } else if (m.contains("gpt-4")) {
+            modelLimit = 4096;
+        } else if (m.contains("gpt-3.5")) {
+            modelLimit = 4096;
+        } else {
+            modelLimit = 4096; // conservative default for unknown OpenAI models
+        }
+        if (requested > modelLimit) {
+            logger.warn("OpenAIProvider: Requested max_tokens={} exceeds model '{}' limit={}. Clamping to {}.",
+                requested, modelName, modelLimit, modelLimit);
+        }
+        return Math.min(requested, modelLimit);
     }
 }

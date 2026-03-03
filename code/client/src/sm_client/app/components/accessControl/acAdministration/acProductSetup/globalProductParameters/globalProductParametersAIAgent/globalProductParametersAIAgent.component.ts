@@ -242,7 +242,7 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
 
     isMaxTokensInvalid(): boolean {
         const maxTokens = this.domain.currentSelectedRecord?.aiAgentMaxTokens;
-        return maxTokens == null || (maxTokens as any) === '' || maxTokens <= 0 || maxTokens > 99999;
+        return maxTokens == null || (maxTokens as any) === '' || maxTokens <= 0 || maxTokens > 100000;
     }
 
     isDocumentTypesInvalid(): boolean {
@@ -299,10 +299,10 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
             errors.push('Please enter a completion model.');
         }
 
-        // JMW-0009.21: Max Tokens must be > 0 and ≤ 99999
+        // JMW-0009.21: Max Tokens must be > 0 and ≤ 100000
         const maxTokens = this.domain.currentSelectedRecord?.aiAgentMaxTokens;
-        if (maxTokens == null || maxTokens === '' as any || maxTokens <= 0 || maxTokens > 99999) {
-            errors.push('Max Tokens per Response must be a value greater than 0 and no more than 99,999.');
+        if (maxTokens == null || maxTokens === '' as any || maxTokens <= 0 || maxTokens > 100000) {
+            errors.push('Max Tokens per Response must be a value greater than 0 and no more than 100,000.');
         }
 
         // JMW-0009.19: At least one Document Type must be selected

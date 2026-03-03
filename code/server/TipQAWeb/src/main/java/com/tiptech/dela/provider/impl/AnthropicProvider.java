@@ -11,7 +11,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.http.*;
 import org.springframework.retry.annotation.Backoff;
 import org.springframework.retry.annotation.Retryable;
-import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.RestTemplate;
 
@@ -60,7 +59,7 @@ public class AnthropicProvider implements AIProviderService {
 
     @Override
     @Retryable(
-        retryFor = {HttpServerErrorException.class, HttpClientErrorException.class},
+        retryFor = {HttpServerErrorException.class},
         maxAttempts = 3,
         backoff = @Backoff(delay = 2000, multiplier = 2.0, maxDelay = 10000)
     )
@@ -93,7 +92,7 @@ public class AnthropicProvider implements AIProviderService {
             requestBody.put("messages", claudeMessages);
 
             // Add Claude-specific parameters (VALIDATED from Postman)
-            requestBody.put("max_tokens", request.getMaxTokens());
+            requestBody.put("max_tokens", safeMaxTokens(config.getAnthropicModelCompletion(), request.getMaxTokens()));
             // Temperature is fixed at 0.0 (from AICompletionRequest default)
             requestBody.put("temperature", request.getTemperature());
             if (request.getTopP() != null && request.getTopP() > 0) {
@@ -203,5 +202,30 @@ public class AnthropicProvider implements AIProviderService {
     @Override
     public int getMaxBatchSize() {
         return 0;  // Not supported
+    }
+
+    /**
+     * Returns the lesser of the requested max_tokens and the model's known output limit.
+     * Prevents HTTP 400 errors caused by exceeding per-model token caps.
+     * Uses contains matching so dated variants (e.g. claude-3-5-sonnet-20241022) are covered.
+     */
+    private static int safeMaxTokens(String modelName, int requested) {
+        if (modelName == null) return Math.min(requested, 4096);
+        String m = modelName.toLowerCase().trim();
+        int modelLimit;
+        if (m.contains("claude-3-7")) {
+            modelLimit = 64000;
+        } else if (m.contains("claude-3-5")) {
+            modelLimit = 8192;
+        } else if (m.contains("claude-3")) {
+            modelLimit = 4096;
+        } else {
+            modelLimit = 4096; // conservative default for unknown Anthropic models
+        }
+        if (requested > modelLimit) {
+            logger.warn("AnthropicProvider: Requested max_tokens={} exceeds model '{}' limit={}. Clamping to {}.",
+                requested, modelName, modelLimit, modelLimit);
+        }
+        return Math.min(requested, modelLimit);
     }
 }

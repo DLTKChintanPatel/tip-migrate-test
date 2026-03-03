@@ -974,11 +974,11 @@ public class DelaController {
                 if (extractedMessage != null) {
                     return providerName + ": " + extractedMessage + " Please generate a new token from your provider console.";
                 }
-                return providerName + ": Access denied (403). Your API Key may be expired or lack the required permissions.";
+                return providerName + ": Access denied. Your API Key may be expired or lack the required permissions.";
             case 404:
-                return providerName + ": Endpoint not found (404). Check that the URL and model name are correct.";
+                return providerName + ": Endpoint not found. Check that the URL and model name are correct.";
             case 429:
-                return providerName + ": Rate limit exceeded (429). Too many requests — wait a moment and try again.";
+                return providerName + ": Rate limit exceeded. Too many requests — wait a moment and try again.";
             default:
                 if (extractedMessage != null) {
                     return providerName + ": " + extractedMessage;

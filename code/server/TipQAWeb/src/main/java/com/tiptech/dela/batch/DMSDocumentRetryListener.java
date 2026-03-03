@@ -13,7 +13,7 @@ import org.springframework.stereotype.Component;
  * CRITICAL: This catches retry attempts that the WriteListener might miss.
  * Logs every retry attempt with full context.
  *
- * @author Claude Code
+ * @author Ramesh Kumar
  * @version 1.0.0
  */
 @Component
