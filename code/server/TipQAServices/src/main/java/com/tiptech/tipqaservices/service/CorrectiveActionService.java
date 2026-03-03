@@ -3011,15 +3011,13 @@ public class CorrectiveActionService extends BaseDAO {
     private BaseDTO hasTaskPlans(Correct carecord, CaTypeHistDTO caType) throws Exception {
         BaseDTO response = new BaseDTO();
         List<CaTaskPlan> allTaskPlans = caTaskPlanDAO.getCaTaskPlans(carecord.getBusinessUnit(), carecord.getCasn(), new ArrayList<>());
-        Set<String> letterWithCompletedTaskPlan = new HashSet<>();
+        Set<String> letterWithTaskPlan = new HashSet<>();
         for (CaTaskPlan tp : allTaskPlans) {
-            if (tp.getDateVerified() != null) {
-                letterWithCompletedTaskPlan.add(tp.getCaLetter());
-            }
+            letterWithTaskPlan.add(tp.getCaLetter());
         }
         List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(carecord.getBusinessUnit(), carecord.getCasn());
         for (int i = 0; i < calineCaCo.size(); i++) {
-            if ("F".equals(caType.getDisableTaskPlan()) && "T".equals(calineCaCo.get(i).getDetailTaskPlanReq()) && !letterWithCompletedTaskPlan.contains(calineCaCo.get(i).getCaLetter())) {
+            if ("F".equals(caType.getDisableTaskPlan()) && "T".equals(calineCaCo.get(i).getDetailTaskPlanReq()) && !letterWithTaskPlan.contains(calineCaCo.get(i).getCaLetter())) {
                 response.setMessage("INSERT_TASK_PLAN_WARN");
                 return response;
             }
