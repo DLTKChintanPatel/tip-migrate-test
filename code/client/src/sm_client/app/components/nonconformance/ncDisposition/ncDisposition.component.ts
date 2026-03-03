@@ -521,6 +521,10 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
         if (!isObjectNullOrEmpty(this.lang())) {
             this.serialAssignGridConfig.set(this.getSerialAssignGridConfig());
+        } else {
+            this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
+                this.serialAssignGridConfig.set(this.getSerialAssignGridConfig());
+            });
         }
 	}
 	
