@@ -30,6 +30,7 @@ export class NcSubscriptionComponent {
     @ViewChild(TipProcessSubscriptionComponent) processSubscriptionComponent: TipProcessSubscriptionComponent;
     constructor(private angularDataService: AngularDataService) {
         this.ncSubscriptionGridContainer = 'ncSubscriptionGridContainer';
+        this.ncSubscriptionGridGenericName = 'ncSubscriptionGridGenericName';
         this.ncProcessSubscriptionDataSource = new NcSubscriptionDataSource(this.angularDataService);
     }
     

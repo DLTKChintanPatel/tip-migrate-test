@@ -3159,6 +3159,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
 
     loadPurchasingDetailGrid() {
         this.purchasingDetailGridConfig = this.getPuchasingDetailGridConfig();
+        setTimeout(() => {
+            this.purchasingDetailGrid().getGridInstance().refresh();
+        }, 100);
     }
 
     getPuchasingDetailGridConfig(): TipGridConfig<PurchasingDetailReceipt> {

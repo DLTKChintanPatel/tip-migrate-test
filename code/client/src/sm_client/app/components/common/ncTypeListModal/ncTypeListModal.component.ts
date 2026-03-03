@@ -67,11 +67,17 @@ export class NcTypeListModal implements AfterViewInit {
                 if(response) {
                     this.firstLoad = true;
                     showModal('#NcTypeList');
+                    setTimeout(() => {
+                        this.ncTypeListGrid.getGridInstance().refresh();
+                    }, 100);
                 }
             });
         } else {
             this.firstLoad = true;
             showModal('#NcTypeList');
+            setTimeout(() => {
+                this.ncTypeListGrid.getGridInstance().refresh();
+            }, 100);
         }
     }
 

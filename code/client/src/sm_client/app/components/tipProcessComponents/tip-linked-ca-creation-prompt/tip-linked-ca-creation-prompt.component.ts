@@ -251,6 +251,9 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 					this.createCaWithCaType(this.caTypeListGridData[0]);
 				} else {
 					showModal(this.caTypeModal.nativeElement);
+					setTimeout(() => {
+						this.caTypeListGrid.getGridInstance().refresh();
+					}, 100);
 				}
 			}
 		});

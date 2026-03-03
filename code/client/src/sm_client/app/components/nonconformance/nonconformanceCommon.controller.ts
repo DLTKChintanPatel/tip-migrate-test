@@ -568,8 +568,8 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     getNcDescription(currentLetter: string): string {
         if (currentLetter != '') {
-            if (!listNullOrEmpty(this.ncData.ncline)) {
-                let ncLineTemp = this.ncData.ncline.find(line => line.ncLetter === currentLetter);
+            if (!listNullOrEmpty(this.domain.getNcData().ncline)) {
+                let ncLineTemp = this.domain.getNcData().ncline.find(line => line.ncLetter === currentLetter);
                 if (ncLineTemp) {
                     return ncLineTemp.description;
                 }
@@ -580,8 +580,8 @@ export class NonconformanceCommonController extends BaseComponentController {
 
     getNcDescriptionAttachmentGrp(currentLetter: string): number {
         if (currentLetter != '') {
-            if (!listNullOrEmpty(this.ncData.ncline)) {
-                let ncLineTemp = this.ncData.ncline.find(line => line.ncLetter === currentLetter);
+            if (!listNullOrEmpty(this.domain.getNcData().ncline)) {
+                let ncLineTemp = this.domain.getNcData().ncline.find(line => line.ncLetter === currentLetter);
                 if (ncLineTemp) {
                     return ncLineTemp.attachmentGrp;
                 }
@@ -1616,12 +1616,13 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     getNcTypeTaskPlanTemplates(): Promise<NcTypeTaskPlanTemplate[]> {
+        const currentNcData = this.domain.getNcData();
         let request: NCTypeTaskPLanTemplateRequestDTO = {
-            "ncType":           this.ncData.ncType,
+            "ncType":           currentNcData.ncType,
             "dispositionCodes": [],
             "businessUnit":     this.userData.businessUnit
         };
-        lodash.forEach(this.ncData.ncPreDispCodes, (dispCodes) => {
+        lodash.forEach(currentNcData.ncPreDispCodes, (dispCodes) => {
             request.dispositionCodes.push(dispCodes.disCode);
         });
         return firstValueFrom(this.nonconformanceService.getNcTypeTaskPlanTemplates(request))
@@ -2438,8 +2439,8 @@ export class NonconformanceCommonController extends BaseComponentController {
             "isInvestTextRevised":  this.ncLineItem.isInvestTextRevised,
             "investigationMtsn":    this.ncLineItem.investigationMtsn,
             "ncInvestigation":      this.ncLineItem.ncInvestigation,
-            "nclines":              this.ncData.nclines,
-            "nclinesD":             this.ncData.nclinesD,
+            "nclines":              this.domain.getNcData().nclines,
+            "nclinesD":             this.domain.getNcData().nclinesD,
             "previousState":        this.tipSharedService.stateInfoService.getCurrentState(),
         }
     }
