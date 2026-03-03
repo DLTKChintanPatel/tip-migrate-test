@@ -5717,7 +5717,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         let params = {
             "currentLetter":    this.ncLineItem.ncLetter,
             "fromState":        this.tipSharedService.stateInfoService.getCurrentState(),
-            "recordIsViewOnly": !(this.domain.userHasEditAccess() && this.screenPerm && this.domain.relatedNcTypeAllowsEdit()) || this.domain.lockedByOther(),
+            "recordIsViewOnly": !(this.domain.userHasEditAccess() && this.screenPerm() && this.domain.relatedNcTypeAllowsEdit()) || this.domain.lockedByOther(),
             "lineNumber":       1,
             "currentNumber":    this.currentLetterScope.currentNumber,
             "currentDisp":      this.ncLineItem.disposition

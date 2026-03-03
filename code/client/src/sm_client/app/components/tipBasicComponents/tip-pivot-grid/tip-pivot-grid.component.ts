@@ -54,7 +54,7 @@ export class TipPivotGridComponent implements OnInit, AfterViewInit {
   }
 
   public getPivotInstance() {
-    return this.pivotGrid.instance;
+    return this.pivotGrid?.instance;
   }
 
   static defaultPivotGridConfig(): TipPivotGridConfig {

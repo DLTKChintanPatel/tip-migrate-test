@@ -884,7 +884,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
         continueWithoutAssignTo: boolean = false, skipDateActionDueValidation: boolean = false) {
 		let dateActionDueRequiredButEmptyForTasks = "";
 			
-        for (let i = 0; i < this.ncTaskPlanGridData.length; i++) {
+        for (let i = 0; i < this.ncTaskPlanGridData().length; i++) {
             if(this.oldRow && !this.areSimilarTaskPlan(this.oldRow, this.ncTaskPlanGridData()[i])) {
                 continue;
             }
@@ -973,7 +973,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     dateExtendedValidation () {
         let isDateExtendedUpdated = false;
         let index = -1;
-        for (let i = 0;i < this.ncTaskPlanGridData.length;i++) {
+        for (let i = 0;i < this.ncTaskPlanGridData().length;i++) {
             if (isNullOrUndefined(this.ncTaskPlanGridData()[i].ncTaskPlanPk)) {
                 if (this.ncTaskPlanGridData()[i].dateExtended && !!this.ncTaskPlanGridData()[i].isDateExtendedUpdated) {
                     isDateExtendedUpdated = true;
@@ -1220,10 +1220,11 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     resetRevisionFlag(): void {
-        for (var i = 0; this.ncTaskPlanGridData && i < this.ncTaskPlanGridData.length; i++) {
+        for (var i = 0; i < this.ncTaskPlanGridData().length; i++) {
             this.ncTaskPlanGridData()[i].isTaskPlanTextRevised = 'F';
             this.ncTaskPlanGridData()[i].isResultTextRevised = 'F';
         }
+        this.ncTaskPlanGridData.set([...this.ncTaskPlanGridData()]);
     }
 
     saveTaskPlanAttachments(attachmentGrp: TipAttachmentBarSaveAttachmentGrpEvent): void {
@@ -1320,7 +1321,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
         // Determine insertion position - same pattern as deleteTasks()
         let selectedRow = this.getSelectedRow();
-        let insertionIndex = this.ncTaskPlanGridData.length; // Default: append at end
+        let insertionIndex = this.ncTaskPlanGridData().length; // Default: append at end
         
         if (selectedRow) {
             let selectedIndex = this.ncTaskPlanGridData().indexOf(selectedRow);
@@ -1503,7 +1504,7 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     findLastSequenceNumber(): number {
         let sequences = [];
-        for (var i = 0; i < this.ncTaskPlanGridData.length; i++) {
+        for (var i = 0; i < this.ncTaskPlanGridData().length; i++) {
             sequences.push(this.ncTaskPlanGridData()[i].taskSequence);
         }
         if (sequences.length > 0) {
@@ -1514,9 +1515,10 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
     }
 
     resequenceAllTasks(): void {
-        for (let i = 0; i < this.ncTaskPlanGridData.length; i++) {
+        for (let i = 0; i < this.ncTaskPlanGridData().length; i++) {
             this.ncTaskPlanGridData()[i].taskSequence = i + 1;
         }
+        this.ncTaskPlanGridData.set([...this.ncTaskPlanGridData()]);
         this.isRowUpdated.set(true);
     }
 
@@ -2061,14 +2063,14 @@ export class NcTaskPlanComponent extends NonconformanceCommonController implemen
 
     refreshMapsource() {
         this.mapSource = new DataSource({
-            "store":    this.ncTaskPlanGridData? this.ncTaskPlanGridData().slice() : [],
+            "store":    this.ncTaskPlanGridData().slice(),
             "paginate": false
         });
     }
 
     convertDateToStringBeforeSave() {
 		/**Convert date object to string before saving */
-		for (var i = 0; i < this.ncTaskPlanGridData.length; i++) {
+		for (var i = 0; i < this.ncTaskPlanGridData().length; i++) {
 			/**Check if object is date type
 				 * If we modify date in grid, it change string into yyyy/mm/dd format instead of mm/dd/yyyy
 				 * So we need to convert date yyyy/mm/dd strig into date object then convert that date object into mm/dd/yyyy string.

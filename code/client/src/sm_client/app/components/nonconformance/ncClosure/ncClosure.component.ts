@@ -812,14 +812,16 @@ export class NcClosureComponent extends NonconformanceCommonController implement
     }
 
     updatePhysicalQtyForLineLetterDetails(ncLineClsList: NclineCls[]): void {
-        ncLineClsList.forEach( element => {
-            for( let i = 0; i < this.domain.getNcData().viewLetterList.length; i++ ) {
-                if(element.ncLetter == this.domain.getNcData().viewLetterList[i].ncLetter && element.lineNumber == this.domain.getNcData().viewLetterList[i].lineNumber) {
-                    this.domain.getNcData().viewLetterList[i].physicalQty = element.physicalQty;
+        const ncData = this.domain.getNcData();
+        const updatedLetterList = ncData.viewLetterList ? [...ncData.viewLetterList] : [];
+        ncLineClsList.forEach(element => {
+            for (let i = 0; i < updatedLetterList.length; i++) {
+                if (element.ncLetter == updatedLetterList[i].ncLetter && element.lineNumber == updatedLetterList[i].lineNumber) {
+                    updatedLetterList[i] = { ...updatedLetterList[i], physicalQty: element.physicalQty };
                 }
             }
-        })
-        this.domain.ncData.set({ ...this.domain.getNcData() });
+        });
+        this.domain.ncData.set({ ...ncData, viewLetterList: updatedLetterList });
     }
 
     saveData(cleanup: boolean = false, shouldCheckAutoDisplay?: boolean): Promise<void> {
