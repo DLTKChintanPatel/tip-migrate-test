@@ -2648,6 +2648,11 @@ export class IpInspectResultComponent extends IpInspectCommonController implemen
     }
 
     continueNcCreate() {
+        // Reset state from any previous NC creation cycle before starting a new one.
+        this.processMode = null;
+        this.ncNumber = null;
+        this.ncsn = null;
+        this.ncStatus = null;
         this.getAvailableNcCriteria();
         if ( this.failedCriteria.length > 0 ) {
             if ( this.traceableRecord && this.serialList.length === 1 ) {
