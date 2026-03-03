@@ -159,13 +159,13 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
         this.apqRecord.set(this.domain.getApqRecord());
         this.apqPwadmin.set(this.domain.apqPwadmin());
         this.currentRevision.set(this.apqRecord() ? this.apqRecord().apqRev : "");
-        this.apqData().descriptionText = "";
+        this.apqData.update(d => d ? {...d, descriptionText: ""} : null);
         this.addApprovalGrp.set(false);
         this.apqApprovalsGridData.set([]);
         this.apqType.set(this.apqData() ? this.apqData().apqType : null);
-        this.isStatusViewOnly.set(!this.domain.userHasEditAccess ? !this.domain.userHasEditAccess : false);
+        this.isStatusViewOnly.set(!this.domain.userHasEditAccess() ? !this.domain.userHasEditAccess() : false);
 
-        if (this.apqRecord) {
+        if (this.apqRecord()) {
             this.initializeAttachmentBars();
             this.loadApqApprovalsGrid();
             this.commentsAttachSettings.attachmentGrp = this.apqRecord().attachGrpAppr;
@@ -266,7 +266,7 @@ export class ApqApprovalsComponent extends AdvProductQualityCommonController imp
                 if (data.message) {
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.apqData().descriptionText = data.text;
+                    this.apqData.update(d => d ? {...d, descriptionText: data.text} : null);
                 }
             });
         }

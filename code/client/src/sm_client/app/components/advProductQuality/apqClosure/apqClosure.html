@@ -13,23 +13,23 @@
         @if (isFromUIConfig && userData.isWebAdmin) {
             <tip-admin-ui-drawer
                 connectWith="#APQClosureParentId .tipitem"
-                [elementsArray]="adminDrawerView"
+                [elementsArray]="adminDrawerView()"
                 [isVisible]="true"
                 [lang]="lang()"
                 [sortableOptions]="sortableOptionsAdminDrawer">
             </tip-admin-ui-drawer>
         }
         <div>
-            @if (isFromUIConfig || (generalView && generalView.length > 0)) {
+            @if (isFromUIConfig || (generalView() && generalView().length > 0)) {
                 <tip-ui-sortable
                     connectWith="#APQClosureParentId .tipitem"
                     className="row tipitem margin-betn-divs"
-                    [(list)]="generalView"
+                    [list]="generalView()"
                     [options]="sortableOptionsGeneralView">
-                    @for (element of generalView; track element) {
+                    @for (element of generalView(); track element.id) {
                         <div class="tip-ui-sortable-item {{element.width}}"
                             [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible && element.width == null}" >
-                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                            <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                         </div>
                     }
                     <div style="clear: both;"></div>

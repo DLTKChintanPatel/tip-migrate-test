@@ -192,7 +192,7 @@ export class AdvProductQualityComponent extends AdvProductQualityCommonControlle
     }
 
     ngOnDestroy(): void {
-        super.onInit();
+        super.onDestroy();
     }
 
     ngAfterViewInit(): void {
