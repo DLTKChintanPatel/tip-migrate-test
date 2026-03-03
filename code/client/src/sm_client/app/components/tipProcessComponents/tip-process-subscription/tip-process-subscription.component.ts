@@ -117,8 +117,12 @@ export class TipProcessSubscriptionComponent implements OnInit {
         if (this.processSubscriptionGrid) {
             this.setGridHelper();
             this.processSubscriptionGridConfig = this.getSubscriptionGridConfig();
+            this.loadSubscriptionList();
+        } else {
+            this.subscriptionIdentifierLoaded.then(() => {
+                this.loadSubscriptionList();
+            });
         }
-        this.loadSubscriptionList();
     }
 
     loadSubscriptionList() {
