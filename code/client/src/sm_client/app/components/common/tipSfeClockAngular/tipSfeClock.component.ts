@@ -1572,7 +1572,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                 this.angularDataService.getClockedInForWOStep(params).subscribe({
                     next: (data) => {
                         // TODO: Fix hlog usage - $log.info("getClockedInForWOStep result: ", data);
-                        if (data.message || data.messageType === 'ERROR') {
+                        if (data.message) {
                             let errorMessage = data.message || 'An error occurred while fetching clock data. Please try again.';
                             this.messageDialogBoxService.show(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             let val = {

@@ -722,18 +722,20 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         if (!tempTimeLapseBatchData) {
             tempTimeLapseBatchData = this.domain.timeLapseOperationBatchData.timeLapseOperationDataList[0];
         }
-        this.customDataCaptureInstView()[this.domain.timeLapseElementIndex].dateTimeRow = tempTimeLapseBatchData.dateTimeRow;
+        const timeLapseElement = this.customDataCaptureInstView()[this.domain.timeLapseElementIndex];
+        if (!timeLapseElement) return;
+        timeLapseElement.dateTimeRow = tempTimeLapseBatchData.dateTimeRow;
         if (tempTimeLapseBatchData.completionDate) {
-            this.customDataCaptureInstView()[this.domain.timeLapseElementIndex].dateTimeRow.completionDate = frmtDateToDate(tempTimeLapseBatchData.completionDate);
+            timeLapseElement.dateTimeRow.completionDate = frmtDateToDate(tempTimeLapseBatchData.completionDate);
         }
         if (this.domain.currentSelectedTimeLapseBatchRecord) {
-            this.customDataCaptureInstView()[this.domain.timeLapseElementIndex].dateTimeRow.opCollectionBatchNumber = this.domain.currentSelectedTimeLapseBatchRecord.batchNumber;
-            this.customDataCaptureInstView()[this.domain.timeLapseElementIndex].dateTimeRow.completionDate = frmtDateToDate(this.domain.currentSelectedTimeLapseBatchRecord.startDateTime);
+            timeLapseElement.dateTimeRow.opCollectionBatchNumber = this.domain.currentSelectedTimeLapseBatchRecord.batchNumber;
+            timeLapseElement.dateTimeRow.completionDate = frmtDateToDate(this.domain.currentSelectedTimeLapseBatchRecord.startDateTime);
             this.domain.currentSelectedBatch.update(b => ({ ...b, quantity: this.domain.currentSelectedTimeLapseBatchRecord.quantity }));
             this.domain.currentSelectedTimeLapseBatchRecord = null;
         }
         this.setTimeLapseAttributeValuesToGridRows(tempTimeLapseBatchData.gridRows, this.domain.timeLapseOperationBatchData.attribute);
-        this.timeLapseInfoGridDataCollection[this.customDataCaptureInstView()[this.domain.timeLapseElementIndex].elementId] = [];
+        this.timeLapseInfoGridDataCollection[timeLapseElement.elementId] = [];
 
         //if same operation code and same time lapse segment combination being used in multiple instructions, then there will be multiple
         //opTimeLapseData record which needs to be filtered out
@@ -742,15 +744,15 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
                 && record.subStepOrder == this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub
                 && (lodash.isEmpty(record.batchNumber) || record.batchNumber == this.domain.currentSelectedBatch().batchNumber));
             if (!objectIsEmpty(timeLapseGridRow)) {
-                this.timeLapseInfoGridDataCollection[this.customDataCaptureInstView()[this.domain.timeLapseElementIndex].elementId].push(timeLapseGridRow);
+                this.timeLapseInfoGridDataCollection[timeLapseElement.elementId].push(timeLapseGridRow);
             }
         }
         //After rendering time lapse element, need to populate fields with already saved data value
         if (this.domain.customElementsInstDataFromDb && this.domain.currentSelectedBatch()
             && this.domain.currentSelectedBatch().batchNumber && this.customElementInstData) {
-            let timeLapseDataSavedValue = this.domain.customElementsInstDataFromDb.find(item => item.elementId == this.customDataCaptureInstView()[this.domain.timeLapseElementIndex].elementId && item.batchNumber == this.domain.currentSelectedBatch().batchNumber);
+            let timeLapseDataSavedValue = this.domain.customElementsInstDataFromDb.find(item => item.elementId == timeLapseElement.elementId && item.batchNumber == this.domain.currentSelectedBatch().batchNumber);
             if (timeLapseDataSavedValue) {
-                this.populateTimeLapseSegmentFieldsWithSavedValue(timeLapseDataSavedValue, this.customDataCaptureInstView()[this.domain.timeLapseElementIndex], this.customElementInstData);
+                this.populateTimeLapseSegmentFieldsWithSavedValue(timeLapseDataSavedValue, timeLapseElement, this.customElementInstData);
             }
         }
     }

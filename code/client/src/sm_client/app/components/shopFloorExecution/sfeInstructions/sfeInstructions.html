@@ -94,7 +94,7 @@
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().STEP_QUANTITY}}" >{{lang().STEP_QUANTITY}}</label>
-                            <input type="text" id="woQty" class="form-control" [(ngModel)]="domain.currentOperationInfo.woOperationStepRecord.stepQty" readonly (focus)="helpModalListener(lang().STEP_QUANTITY, 'Work_Order_Qty', '29670ff7c3e280b8ca69cf14bde0c4ec0a6c5fc179353777f6c6ac1123cc595b:0')"/>
+                            <input type="text" id="woQty" class="form-control" [ngModel]="domain.currentOperationInfo.woOperationStepRecord?.stepQty" readonly (focus)="helpModalListener(lang().STEP_QUANTITY, 'Work_Order_Qty', '29670ff7c3e280b8ca69cf14bde0c4ec0a6c5fc179353777f6c6ac1123cc595b:0')"/>
                         </div>
                         <div class="col-md-2">
                             <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().WORKING_QUANTITY}}">{{lang().WORKING_QUANTITY}}</label>
