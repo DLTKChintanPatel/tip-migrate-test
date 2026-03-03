@@ -434,7 +434,7 @@
                           <div id="collapseFour" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingFour">
                             <div *ngIf="openItemsArray && openItemsArray.length > 0">
                                 <li *ngFor="let openItem of openItemsArray" class="side_Menu">
-                                    <a (click)="updateDocumentTitle(openItem);navigateTo(openItem.url, openItem.accessType)" data-dismiss="modal" class="nav-link nav-toggle">
+                                    <a (click)="updateDocumentTitle(openItem);navigateToMenuItem(openItem)" data-dismiss="modal" class="nav-link nav-toggle">
                                         <span class="left-menu-icon">
                                             <img src="{{openItem.imageUri}}">
                                         </span>
