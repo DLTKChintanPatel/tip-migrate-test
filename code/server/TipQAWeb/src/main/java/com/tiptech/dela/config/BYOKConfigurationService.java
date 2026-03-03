@@ -167,7 +167,6 @@ public class BYOKConfigurationService {
 
             auditLogger.info("BYOK Config: Loaded G_SETUP - SN={}, EnableAI={}, CompletionURL={}, EmbeddingURL={}",
                 latestGSetup.getGsetupSn(),
-                latestGSetup.getEnableAIAgent(),
                 maskApiUrl(latestGSetup.getCompletionApiUrl()),
                 maskApiUrl(latestGSetup.getEmbeddingApiUrl()));
 
@@ -229,17 +228,6 @@ public class BYOKConfigurationService {
 
         return String.format("Cache Stats - Hits: %d, Misses: %d, DB Reads: %d, Cache Age: %dms, TTL: %dms",
             cacheHits.get(), cacheMisses.get(), dbReads.get(), cacheAge, CACHE_TTL_MS);
-    }
-
-    /**
-     * Check if BYOK configuration is enabled in G_SETUP
-     */
-    public boolean isBYOKEnabled() {
-        GSetup gSetup = getLatestGSetup();
-        if (gSetup == null) {
-            return false;
-        }
-        return "T".equalsIgnoreCase(gSetup.getEnableAIAgent());
     }
 
     /**

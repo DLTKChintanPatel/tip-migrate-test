@@ -52,7 +52,7 @@ public class DelaRAGOrchestrator {
         long startTime = System.currentTimeMillis();
 
         try {
-            logger.info("Processing Dela query for user: {}", userInfo.getLoginId());
+            logger.debug("Processing Dela query for user: {}", userInfo.getLoginId());
 
             // Step 1: Create user context from TIP session
             DelaUserContext userContext = createUserContext();
@@ -107,7 +107,7 @@ public class DelaRAGOrchestrator {
                     authorizedDocuments.size(), processingTime, query.getSessionId());
             }
 
-            logger.info("Query processed successfully in {} ms", processingTime);
+            logger.debug("Query processed successfully in {} ms", processingTime);
             return response;
 
         } catch (Exception e) {
@@ -130,13 +130,11 @@ public class DelaRAGOrchestrator {
             String userPrompt = buildUserPrompt(question, documentContext);
 
             // Use Spring AI ChatClient fluent API
-            String response = chatClient.prompt()
+            return chatClient.prompt()
                 .system(systemPrompt)
                 .user(userPrompt)
                 .call()
                 .content();
-
-            return response;
 
         } catch (Exception e) {
             logger.error("AI response generation failed", e);
@@ -239,7 +237,7 @@ public class DelaRAGOrchestrator {
 
     public void setChatClient(ChatClient chatClient) {
         this.chatClient = chatClient;
-        logger.info("ChatClient configured");
+        logger.debug("ChatClient configured");
     }
 
     public void setVectorSearchService(DelaVectorSearchService vectorSearchService) {
@@ -264,6 +262,6 @@ public class DelaRAGOrchestrator {
 
     public void setAuditEnabled(boolean auditEnabled) {
         this.auditEnabled = auditEnabled;
-        logger.info("Query audit logging {}", auditEnabled ? "ENABLED" : "DISABLED");
+        logger.debug("Query audit logging {}", auditEnabled ? "ENABLED" : "DISABLED");
     }
 }

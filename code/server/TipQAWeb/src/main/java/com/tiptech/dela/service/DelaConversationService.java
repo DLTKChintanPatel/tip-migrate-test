@@ -179,11 +179,11 @@ public class DelaConversationService {
      * Delete conversation (soft delete)
      *
      * @param conversationId Conversation ID
-     * @param userLoginId User login IDN
+     * @param userLoginId User login ID
      */
     public void deleteConversation(String conversationId, String userLoginId) {
         repository.deleteConversation(conversationId, userLoginId);
-        logger.info("Deleted conversation {} for user {}", conversationId, userLoginId);
+        logger.debug("Deleted conversation {} for user {}", conversationId, userLoginId);
     }
 
     /**
@@ -194,7 +194,7 @@ public class DelaConversationService {
      */
     public int deleteAllConversations(String userLoginId) {
         int count = repository.deleteAllConversations(userLoginId);
-        logger.info("Deleted {} conversations for user {}", count, userLoginId);
+        logger.debug("Deleted {} conversations for user {}", count, userLoginId);
         return count;
     }
 

@@ -78,7 +78,6 @@ public class GSetup extends DomainBase {
      private String allowFreeFormDataset;
      private String suppressSsoApproval;
      private String nonProdMegaColor;
-     private String enableAIAgent;
      private String aiAgentEndpoint;
      private String aiAgentApiKey;
      private String aiAgentEmbeddingDeployment;
@@ -506,13 +505,6 @@ public class GSetup extends DomainBase {
     public void setDmViewerGridConfigString(String dmViewerGridConfigString) throws Exception {
         this.dmViewerGridConfigString = dmViewerGridConfigString;
         this.dmViewerGridConfig = stringToClob(dmViewerGridConfigString);
-    }
-    public String getEnableAIAgent() {
-        return enableAIAgent;
-    }
-
-    public void setEnableAIAgent(String enableAIAgent) {
-        this.enableAIAgent = enableAIAgent;
     }
 
     public String getAiAgentEndpoint() {

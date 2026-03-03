@@ -81,7 +81,6 @@ public class GSetupDTO extends BaseDTO {
     private String suppressSsoApproval;
 
     // AI Agent Configuration Fields
-    private String enableAIAgent;
     private String aiAgentEndpoint;
     private String aiAgentApiKey;
     private String aiAgentEmbeddingDeployment;
@@ -590,14 +589,6 @@ public class GSetupDTO extends BaseDTO {
     }
 
     // AI Agent Configuration Getters and Setters
-    public String getEnableAIAgent() {
-        return enableAIAgent;
-    }
-
-    public void setEnableAIAgent(String enableAIAgent) {
-        this.enableAIAgent = enableAIAgent;
-    }
-
     public String getAiAgentEndpoint() {
         return aiAgentEndpoint;
     }

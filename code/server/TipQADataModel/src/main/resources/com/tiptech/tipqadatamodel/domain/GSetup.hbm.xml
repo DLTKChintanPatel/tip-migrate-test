@@ -271,11 +271,6 @@
                 <comment>Color to render mega menu background for non-production instances</comment>
             </column>
         </property>
-        <property name="enableAIAgent" type="string">
-            <column length="1" name="ENABLE_AI_AGENT">
-                <comment>Enable AI Agent: Enable or disable the AI Agent functionality</comment>
-            </column>
-        </property>
         <property name="aiAgentEndpoint" type="string">
             <column length="500" name="AI_AGENT_ENDPOINT">
                 <comment>AI Agent Endpoint: Base URL for the AI service API</comment>

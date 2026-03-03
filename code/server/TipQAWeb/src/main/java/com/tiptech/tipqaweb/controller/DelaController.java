@@ -22,16 +22,12 @@ import org.springframework.web.bind.annotation.RestController;
 import java.io.ByteArrayInputStream;
 import java.io.PrintWriter;
 import java.util.ArrayList;
-
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-// Apache Tika for document text extraction (Office docs)
 import org.apache.tika.Tika;
-
-// Apache POI for Office document parsing with lenient mode
 import org.apache.poi.openxml4j.opc.OPCPackage;
 import org.apache.poi.openxml4j.exceptions.InvalidFormatException;
 import org.apache.poi.xwpf.usermodel.XWPFDocument;
@@ -53,7 +49,6 @@ import org.apache.poi.ss.usermodel.Row;
 import org.apache.poi.ss.usermodel.Cell;
 import org.apache.poi.ss.usermodel.DateUtil;
 
-// ZIP handling for corrupted DOCX fallback
 import java.util.zip.ZipInputStream;
 import java.util.zip.ZipEntry;
 import java.io.ByteArrayOutputStream;
@@ -107,10 +102,6 @@ public class DelaController {
     @Autowired
     private com.tiptech.dela.config.DelaConfiguration delaConfiguration;
 
-    // Apache Tika for extracting text from Office documents (Word, Excel, PowerPoint)
-    // PDFBox is used directly for PDF files (bypassing Tika parser complexity)
-    // NOTE: Tika is configured with lenient parsing in TikaConfiguration
-    // Task 2577XXX: Autowired Tika bean for proper POI configuration
     @Autowired
     private Tika tika;
 
@@ -126,7 +117,7 @@ public class DelaController {
     @RequestMapping(value = "/sm/dela/.well-known/agent.json", method = RequestMethod.GET, produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<?> getAgentCard(HttpServletRequest request) {
         try {
-            logger.info("Agent Card requested by user: {}", userInfo.getLoginId());
+            logger.debug("Agent Card requested by user: {}", userInfo.getLoginId());
 
             // Build the service endpoint URL dynamically based on the request
             String scheme = request.getScheme();
@@ -209,12 +200,7 @@ public class DelaController {
             Object params = requestBody.get("params");
             Object id = requestBody.get("id");
 
-            // Performance tracking log - start
-            logger.info("=============================================================================");
-            logger.info("PERF [{}] START - Method: {}, User: {}, Session: {}",
-                    requestId, method, userInfo.getLoginId(), request.getSession().getId());
-            logger.info("PERF [{}] Request params: {}", requestId, params);
-            logger.info("=============================================================================");
+            logger.debug("PERF [{}] START - Method: {}, User: {}", requestId, method, userInfo.getLoginId());
 
             // Route to appropriate handler based on method
             ResponseEntity<?> result;
@@ -275,9 +261,7 @@ public class DelaController {
      */
     private void logPerformance(String requestId, String method, long startTime) {
         long duration = System.currentTimeMillis() - startTime;
-        logger.info("=============================================================================");
-        logger.info("PERF [{}] END - Method: {}, Duration: {}ms", requestId, method, duration);
-        logger.info("=============================================================================");
+        logger.debug("PERF [{}] END - Method: {}, Duration: {}ms", requestId, method, duration);
     }
 
     /**
@@ -290,11 +274,9 @@ public class DelaController {
             String conversationIdFromClient = extractConversationId(params);
             String conversationId = conversationService.getOrCreateConversation(
                     userInfo.getLoginId(), conversationIdFromClient);
-            logger.info("Using conversation: {} for user: {}", conversationId, userInfo.getLoginId());
+            logger.debug("Using conversation: {} for user: {}", conversationId, userInfo.getLoginId());
 
-            // Extract user message
             String userMessage = extractUserMessage(params);
-            logger.info("User message: {}", userMessage);
 
             // Save user message to conversation history
             if (userMessage != null && !userMessage.trim().isEmpty()) {
@@ -306,36 +288,10 @@ public class DelaController {
                 conversationService.generateConversationTitle(conversationId, userInfo.getLoginId(), userMessage);
             }
 
-            // DISABLED: File upload processing removed per Product Management directive (Feb 2026)
-            // Dela must be trained exclusively via DMS batch indexing
-            // List<Map<String, Object>> processedDocs = processDocumentAttachments(params);
-            List<Map<String, Object>> processedDocs = new ArrayList<>();  // Empty list - no file processing
-
-            // Build response message
+            List<Map<String, Object>> processedDocs = new ArrayList<>();
             StringBuilder responseText = new StringBuilder();
-
-            // Classify user intent to determine how to handle the message
-            MessageIntent intent = classifyMessageIntent(userMessage, !processedDocs.isEmpty());
-            logger.info("User message intent classified as: {}", intent);
-
-            // DISABLED: No longer showing file upload indexing status (Feb 2026)
-            // File upload feature has been removed per Product Management directive
-            /*
-            // If documents were uploaded, show indexing status first (brief summary)
-            if (!processedDocs.isEmpty()) {
-                long successCount = processedDocs.stream()
-                        .filter(doc -> Boolean.TRUE.equals(doc.get("indexed")))
-                        .count();
-
-                if (successCount > 0) {
-                    responseText.append(String.format("✅ Indexed %d document(s) successfully.\n\n", successCount));
-                } else {
-                    responseText.append("❌ Document indexing failed. ");
-                }
-            }
-            */
-
-            // Now handle the user's message based on intent
+            MessageIntent intent = classifyMessageIntent(userMessage, false);
+            logger.debug("User message intent classified as: {}", intent);
             if (userMessage != null && !userMessage.trim().isEmpty()) {
 
                 if (intent == MessageIntent.GENERAL_CHAT || intent == MessageIntent.SYSTEM_HELP) {
@@ -368,27 +324,21 @@ public class DelaController {
                                     "User Question: " + userMessage + "\n\n" +
                                     "Please answer based on the context above and cite the document names.";
 
-                            // Step 4: Build messages with conversation history
                             List<com.tiptech.dela.model.ai.AICompletionRequest.Message> messages = new ArrayList<>();
                             messages.add(new com.tiptech.dela.model.ai.AICompletionRequest.Message("system", systemPrompt));
 
-                            // Load conversation history (last 10 messages for context)
                             List<com.tiptech.dela.service.DelaConversationService.ConversationMessage> history =
                                     conversationService.getConversationHistory(conversationId, userInfo.getLoginId(), 10);
 
-                            // Add historical messages (already in chronological order)
                             for (com.tiptech.dela.service.DelaConversationService.ConversationMessage msg : history) {
-                                // Skip system messages from history (we already added system prompt)
                                 if (!"system".equals(msg.getRole())) {
                                     messages.add(new com.tiptech.dela.model.ai.AICompletionRequest.Message(
                                             msg.getRole(), msg.getContent()));
                                 }
                             }
 
-                            // Add current user prompt with RAG context
                             messages.add(new com.tiptech.dela.model.ai.AICompletionRequest.Message("user", userPrompt));
 
-                            // Get completion from configured provider (OpenAI/Azure/Bedrock/Anthropic)
                             com.tiptech.dela.model.ai.AICompletionRequest aiRequest =
                                     new com.tiptech.dela.model.ai.AICompletionRequest();
                             aiRequest.setUserEmail(userInfo.getLoginId());
@@ -403,17 +353,13 @@ public class DelaController {
                             com.tiptech.dela.model.ai.AICompletionResponse completionResponse =
                                     completionProvider.getCompletion(aiRequest);
 
-                            // Step 5: Extract answer from completion
                             if (completionResponse != null && completionResponse.getContent() != null) {
 
-                                String aiAnswer = completionResponse.getContent();
+                                responseText.append(completionResponse.getContent());
 
-                                responseText.append(aiAnswer);
-
-                                // Add source documents footer (deduplicated)
                                 String sources = searchResults.stream()
                                     .map(result -> result.getDocumentTitle())
-                                    .distinct()  // Remove duplicate document names from different chunks
+                                    .distinct()
                                     .limit(3)
                                     .collect(java.util.stream.Collectors.joining(", "));
                                 responseText.append("\n\n---\n**Sources:** ").append(sources);
@@ -422,22 +368,18 @@ public class DelaController {
                             }
 
                         } else {
-                            // No relevant documents found
                             responseText.append("I couldn't find any documents in my knowledge base related to your question.\n\n");
                             responseText.append("**Your question:** ").append(userMessage).append("\n\n");
-                            // CHANGED: Direct users to DMS indexing instead of upload (Feb 2026)
                             responseText.append("Please ensure relevant documents are indexed via DMS batch processing. Contact your administrator for document indexing.");
                         }
 
                     } catch (Exception e) {
                         logger.error("Error in RAG pipeline", e);
                         responseText.append("I encountered an error while searching my knowledge base: ").append(e.getMessage()).append("\n\n");
-                        // CHANGED: Updated error message (Feb 2026)
                         responseText.append("Please try again. Contact your administrator if documents need to be indexed.");
                     }
-                } // end DOCUMENT_SEARCH intent
+                }
             } else {
-                // No user message provided (only document upload)
                 if (processedDocs.isEmpty()) {
                     responseText.append("Hello! I'm Dela, your AI assistant integrated with TIP. " +
                             "I can answer questions about your uploaded documents. " +
@@ -449,19 +391,17 @@ public class DelaController {
             String assistantResponse = responseText.toString();
             conversationService.saveAssistantMessage(conversationId, userInfo.getLoginId(), assistantResponse, null);
 
-            // Create content object (must be an object with type and text fields)
             Map<String, Object> content = new HashMap<>();
             content.put("type", "text");
             content.put("text", assistantResponse);
 
-            // Create the message result according to A2A protocol
             Map<String, Object> result = new HashMap<>();
             result.put("role", "assistant");
             result.put("content", content);
-            result.put("conversationId", conversationId);  // Include conversation ID in response
+            result.put("conversationId", conversationId);
 
-            logger.info("Returning response for message/send to user: {} (conversation: {}, processed {} documents)",
-                    userInfo.getLoginId(), conversationId, processedDocs.size());
+            logger.debug("Returning response for message/send to user: {} (conversation: {})",
+                    userInfo.getLoginId(), conversationId);
 
             return ResponseEntity.ok(createSuccessResponse(result, id));
 
@@ -479,13 +419,12 @@ public class DelaController {
     private void handleMessageStream(Object params, Object id, HttpServletRequest request, HttpServletResponse response) {
         String conversationId = null;
         try {
-            logger.info("message/stream called for user: {}, implementing SSE streaming", userInfo.getLoginId());
+            logger.debug("message/stream called for user: {}", userInfo.getLoginId());
 
-            // Extract conversation ID (or create new conversation)
             String conversationIdFromClient = extractConversationId(params);
             conversationId = conversationService.getOrCreateConversation(
                     userInfo.getLoginId(), conversationIdFromClient);
-            logger.info("Using conversation: {} for user: {}", conversationId, userInfo.getLoginId());
+            logger.debug("Using conversation: {} for user: {}", conversationId, userInfo.getLoginId());
 
             // Set SSE headers
             response.setContentType("text/event-stream");
@@ -495,12 +434,9 @@ public class DelaController {
             response.setHeader("X-Accel-Buffering", "no"); // Disable nginx buffering if applicable
             response.setStatus(HttpServletResponse.SC_OK);
 
-            // Get the writer
             PrintWriter writer = response.getWriter();
 
-            // Extract user message
             String userMessage = extractUserMessage(params);
-            logger.info("User message (stream): {}", userMessage);
 
             // Save user message to conversation history
             if (userMessage != null && !userMessage.trim().isEmpty()) {
@@ -512,36 +448,10 @@ public class DelaController {
                 conversationService.generateConversationTitle(conversationId, userInfo.getLoginId(), userMessage);
             }
 
-            // DISABLED: File upload processing removed per Product Management directive (Feb 2026)
-            // Dela must be trained exclusively via DMS batch indexing
-            // List<Map<String, Object>> processedDocs = processDocumentAttachments(params);
-            List<Map<String, Object>> processedDocs = new ArrayList<>();  // Empty list - no file processing
-
-            // Build response message
+            List<Map<String, Object>> processedDocs = new ArrayList<>();
             StringBuilder responseText = new StringBuilder();
-
-            // Classify user intent to determine how to handle the message
-            MessageIntent intent = classifyMessageIntent(userMessage, !processedDocs.isEmpty());
-            logger.info("User message intent classified as: {}", intent);
-
-            // DISABLED: No longer showing file upload indexing status (Feb 2026)
-            // File upload feature has been removed per Product Management directive
-            /*
-            // If documents were uploaded, show indexing status first (brief summary)
-            if (!processedDocs.isEmpty()) {
-                long successCount = processedDocs.stream()
-                        .filter(doc -> Boolean.TRUE.equals(doc.get("indexed")))
-                        .count();
-
-                if (successCount > 0) {
-                    responseText.append(String.format("✅ Indexed %d document(s) successfully.\n\n", successCount));
-                } else {
-                    responseText.append("❌ Document indexing failed. ");
-                }
-            }
-            */
-
-            // Now handle the user's message based on intent
+            MessageIntent intent = classifyMessageIntent(userMessage, false);
+            logger.debug("User message intent classified as: {}", intent);
             if (userMessage != null && !userMessage.trim().isEmpty()) {
 
                 if (intent == MessageIntent.GENERAL_CHAT || intent == MessageIntent.SYSTEM_HELP) {
@@ -574,27 +484,21 @@ public class DelaController {
                                     "User Question: " + userMessage + "\n\n" +
                                     "Please answer based on the context above and cite the document names.";
 
-                            // Step 4: Build messages with conversation history
                             List<com.tiptech.dela.model.ai.AICompletionRequest.Message> messages = new ArrayList<>();
                             messages.add(new com.tiptech.dela.model.ai.AICompletionRequest.Message("system", systemPrompt));
 
-                            // Load conversation history (last 10 messages for context)
                             List<com.tiptech.dela.service.DelaConversationService.ConversationMessage> history =
                                     conversationService.getConversationHistory(conversationId, userInfo.getLoginId(), 10);
 
-                            // Add historical messages (already in chronological order)
                             for (com.tiptech.dela.service.DelaConversationService.ConversationMessage msg : history) {
-                                // Skip system messages from history (we already added system prompt)
                                 if (!"system".equals(msg.getRole())) {
                                     messages.add(new com.tiptech.dela.model.ai.AICompletionRequest.Message(
                                             msg.getRole(), msg.getContent()));
                                 }
                             }
 
-                            // Add current user prompt with RAG context
                             messages.add(new com.tiptech.dela.model.ai.AICompletionRequest.Message("user", userPrompt));
 
-                            // Get completion from configured provider (OpenAI/Azure/Bedrock/Anthropic)
                             com.tiptech.dela.model.ai.AICompletionRequest aiRequest =
                                     new com.tiptech.dela.model.ai.AICompletionRequest();
                             aiRequest.setUserEmail(userInfo.getLoginId());
@@ -609,17 +513,13 @@ public class DelaController {
                             com.tiptech.dela.model.ai.AICompletionResponse completionResponse =
                                     completionProvider.getCompletion(aiRequest);
 
-                            // Step 5: Extract answer from completion
                             if (completionResponse != null && completionResponse.getContent() != null) {
 
-                                String aiAnswer = completionResponse.getContent();
+                                responseText.append(completionResponse.getContent());
 
-                                responseText.append(aiAnswer);
-
-                                // Add source documents footer (deduplicated)
                                 String sources = searchResults.stream()
                                     .map(result -> result.getDocumentTitle())
-                                    .distinct()  // Remove duplicate document names from different chunks
+                                    .distinct()
                                     .limit(3)
                                     .collect(java.util.stream.Collectors.joining(", "));
                                 responseText.append("\n\n---\n**Sources:** ").append(sources);
