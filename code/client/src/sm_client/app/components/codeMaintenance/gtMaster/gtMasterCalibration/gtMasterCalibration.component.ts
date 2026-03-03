@@ -470,10 +470,11 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
                         // Use setTimeout(0) to defer to next tick, allowing Angular to complete current cycle
                         setTimeout(() => {
                             this.refreshAllAttachmentBars();
-                            // Manually trigger change detection on tip-qa-ui components
+                            // Force immediate synchronous CD on tip-qa-ui components to propagate
+                            // the new attachmentSettings reference to TipAttachmentBarComponent
                             this.elementComponentList.forEach(component => {
                                 if (component.getElement().elementType.startsWith("attachmentbar")) {
-                                    component['cdr'].markForCheck();
+                                    component['cdr'].detectChanges();
                                 }
                             });
                         }, 0);
@@ -485,7 +486,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
                         this.refreshAllAttachmentBars();
                         this.elementComponentList.forEach(component => {
                             if (component.getElement().elementType.startsWith("attachmentbar")) {
-                                component['cdr'].markForCheck();
+                                component['cdr'].detectChanges();
                             }
                         });
                     }, 0);
