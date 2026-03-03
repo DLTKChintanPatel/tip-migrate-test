@@ -5,8 +5,8 @@
             <tip-grid
                 [gridContainer]="apqActionHistoryGridContainer"
                 [stateGenericName]="apqActionHistoryGenericName"
-                [results]="apqActionHistoryData"
-                [gridConfig]="apqActionHistoryGridConfig"
+                [results]="apqActionHistoryData()"
+                [gridConfig]="apqActionHistoryGridConfig()"
                 [gridHelper]="apqActionHistoryGridHelper"
                 [lang]="lang()"
                 [templates]="[
@@ -36,7 +36,7 @@
         <div class="row">
             <div class="col-sm-12" style="padding-bottom: 25px">
                 <dx-html-editor id='apqActionHistoryHTMLEditor1'
-                    [value]="currentActionHistoryComments"
+                    [value]="currentActionHistoryComments()"
                     [readOnly]="true"
                 ></dx-html-editor>
                 <tip-attachment-bar

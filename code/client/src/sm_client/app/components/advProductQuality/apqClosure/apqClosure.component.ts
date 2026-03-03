@@ -230,6 +230,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
         this.apqRecord().closureComment = null;
         this.getMemoTextByMtsn(this.apqRecord().closureMtsn).then(data => {
             this.apqRecord().closureComment = data.text;
+            this.refreshDataSource.update(val => !val);
         });
     }
 
@@ -259,8 +260,8 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
                 this.receiving.set(true);
             },
             "update": () => {
-                if (this.receiving) {
-                    this[viewName].map((i)=> {
+                if (this.receiving()) {
+                    this[viewName]().map((i)=> {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                         }
@@ -270,7 +271,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
                 this.updating.set(true);
             },
             "stop": () => {
-                if (this.updating) {
+                if (this.updating()) {
                     this.updateApqType();
                 }
                 this.updating.set(false);
@@ -352,7 +353,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
 
     mergeUiLayout(viewName: string, uiLayoutObj, allSavedElements: Map<string|number, TipQaUiElement>, allDefaultElements: Map<string|number, TipQaUiElement>) {
         if (uiLayoutObj[viewName]) {
-            this[viewName] = uiLayoutUtils.mergeUiLayout(uiLayoutObj[viewName], this[viewName], allSavedElements, allDefaultElements);
+            this[viewName].set(uiLayoutUtils.mergeUiLayout(uiLayoutObj[viewName], this[viewName](), allSavedElements, allDefaultElements));
         }
     }
 

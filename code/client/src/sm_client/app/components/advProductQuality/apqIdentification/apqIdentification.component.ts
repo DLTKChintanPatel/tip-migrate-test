@@ -653,7 +653,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
                 });
         } else {
             this.getApqRecordForIdentification();
-            if (this.domain.isApqCreating) {
+            if (this.domain.isApqCreating()) {
                 this.setDefaultValues();
             }
             this.initializeUILayout();
@@ -661,7 +661,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
     }
 
     setDefaultValues() {
-        if (this.domain.isApqCreating) {
+        if (this.domain.isApqCreating()) {
             firstValueFrom(this.tipSharedService.angularDataService.getCurrentDBTime())
                 .then(data => {
                     if (data.currentDate) {

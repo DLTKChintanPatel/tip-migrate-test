@@ -532,10 +532,12 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         this.apqRecord().riskAssessmentComment = null;
         this.getMemoTextByMtsn(this.apqRecord().processingMtsn).then(data => {
             this.apqRecord().processingComment = data.text;
+            this.refreshDataSource.update(val => !val);
         });
 
         this.getMemoTextByMtsn(this.apqRecord().riskMtsn).then(data => {
             this.apqRecord().riskAssessmentComment = data.text;
+            this.refreshDataSource.update(val => !val);
         });
     }
 

@@ -13,52 +13,52 @@
         @if (isFromUIConfig && userData.isWebAdmin) {
             <tip-admin-ui-drawer
                 connectWith="#APQIdentificationParentId .tipitem"
-                [elementsArray]="adminDrawerView"
+                [elementsArray]="adminDrawerView()"
                 [isVisible]="true"
                 [lang]="lang()"
                 [sortableOptions]="sortableOptionsAdminDrawer"></tip-admin-ui-drawer>
         }
         <div>
-            @if (isFromUIConfig || (criticalView && criticalView.length > 0)) {
+            @if (isFromUIConfig || (criticalView() && criticalView().length > 0)) {
                 <tip-ui-sortable
                     connectWith="#APQIdentificationParentId .tipitem"
                     className="row tipitem margin-betn-divs"
-                    [(list)]="criticalView"
+                    [list]="criticalView()"
                     [options]="sortableOptionsCriticalView">
-                    @for (element of criticalView; track trackByElementId($index, element)) {
+                    @for (element of criticalView(); track element.id) {
                         <div class="tip-ui-sortable-item"
                             [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                            <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                         </div>
                     }
                     <div style="clear: both;"></div>
                 </tip-ui-sortable>
             }
-            @if (isFromUIConfig || (partView && partView.length > 0)) {
+            @if (isFromUIConfig || (partView() && partView().length > 0)) {
                 <tip-ui-sortable
                     connectWith="#APQIdentificationParentId .tipitem"
                     className="row tipitem margin-betn-divs"
-                    [(list)]="partView"
+                    [list]="partView()"
                     [options]="sortableOptionsPartView">
-                    @for (element of partView; track trackByElementId($index, element)) {
+                    @for (element of partView(); track element.id) {
                         <div class="tip-ui-sortable-item"
                             [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                            <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                         </div>
                     }
                     <div style="clear: both;"></div>
                 </tip-ui-sortable>
             }
-            @if (isFromUIConfig || (standardView && standardView.length > 0)) {
+            @if (isFromUIConfig || (standardView() && standardView().length > 0)) {
                 <tip-ui-sortable
                     connectWith="#APQIdentificationParentId .tipitem"
                     className="row tipitem margin-betn-divs"
-                    [(list)]="standardView"
+                    [list]="standardView()"
                     [options]="sortableOptionsStandardView">
-                    @for (element of standardView; track trackByElementId($index, element)) {
+                    @for (element of standardView(); track element.id) {
                         <div class="tip-ui-sortable-item"
                             [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                            <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                         </div>
                     }
                     <div style="clear: both;"></div>
