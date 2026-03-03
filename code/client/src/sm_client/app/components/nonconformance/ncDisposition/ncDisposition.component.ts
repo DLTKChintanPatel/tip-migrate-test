@@ -5089,7 +5089,6 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                                         this.contWithoutSave();
                                         return true; // Allow navigation after cleanup
                                     }
-                                    }
                                     return false; // Block navigation if user cancels
                                 });
                         }
