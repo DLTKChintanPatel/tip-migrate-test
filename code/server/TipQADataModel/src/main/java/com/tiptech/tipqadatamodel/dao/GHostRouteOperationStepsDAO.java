@@ -9,6 +9,8 @@ import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
+
 /**
  * DAO for GHostRouteOperationSteps - outbound routing operation step records
  * TFS-2093935-JMW-0007.13
@@ -86,6 +88,42 @@ public class GHostRouteOperationStepsDAO extends BaseDAO {
             query.setMaxResults(1);
 
             return query.uniqueResult();
+        } finally {
+            session.close();
+        }
+    }
+
+    /**
+     * TFS-2093935-JMW-0007.13: Fetch all outbound records for a route (for transtat enrichment on getRoutingData)
+     * Returns only the most-recent pending record per step (transtat IN 'A','U','D','E','C')
+     */
+    public List<GHostRouteOperationSteps> findOutboundRecordsByRoute(
+            String businessUnit,
+            String routeCode,
+            long routingSequenceId,
+            long routeNumber,
+            String routingRevision) {
+
+        Session session = sessionFactory.openSession();
+        try {
+            String hql = "FROM GHostRouteOperationSteps WHERE " +
+                        "businessUnit = :businessUnit AND " +
+                        "routeCode = :routeCode AND " +
+                        "routingSequenceId = :routingSequenceId AND " +
+                        "routeNumber = :routeNumber AND " +
+                        "routingRevision = :routingRevision AND " +
+                        "transtat IN ('A', 'D', 'U', 'E', 'C') " +
+                        "ORDER BY gHostRouteOperationStepsPk DESC";
+
+            Query<GHostRouteOperationSteps> query =
+                session.createQuery(hql, GHostRouteOperationSteps.class);
+            query.setParameter("businessUnit", businessUnit);
+            query.setParameter("routeCode", routeCode);
+            query.setParameter("routingSequenceId", routingSequenceId);
+            query.setParameter("routeNumber", routeNumber);
+            query.setParameter("routingRevision", routingRevision);
+
+            return query.getResultList();
         } finally {
             session.close();
         }

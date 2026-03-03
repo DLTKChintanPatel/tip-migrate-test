@@ -990,11 +990,34 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         this.navigate([routePath], {});
     }
 
+    /**
+     * Loads and sets the current NC record in the domain.
+     *
+     * Performance Optimization (TFS-2528864): Smart caching to prevent duplicate API calls
+     * - Checks if the requested record is already loaded in domain.ncData
+     * - If the same NCSN is already loaded, skips API call entirely
+     * - Prevents duplicate calls when user double-clicks (list loads + parent loads)
+     *
+     * @param record - The NC record to load (can be from list or navigation)
+     */
     setRecord(record): void {
         if (record) {
             this.domain.setSelectedListRow(record);
             this.domain.relatedNcTypeAllowsEdit = this.getNcTypeAllowEdit();
 
+            // Performance optimization: Check if record is already loaded
+            const currentNcData = this.domain.getNcData();
+            const isAlreadyLoaded = currentNcData &&
+                                   currentNcData.ncRecord &&
+                                   currentNcData.ncRecord.ncsn === record.ncsn &&
+                                   currentNcData.ncRecord.businessUnit === record.businessUnit;
+
+            if (isAlreadyLoaded) {
+                // Record already loaded - skip API call
+                return;
+            }
+
+            // Record not loaded or different record - make API call
             let request: NonconformanceGetRequestDTO = {
                 "loginId":        this.userData.loginId,
                 "businessUnit":   this.userData.businessUnit,
@@ -1006,7 +1029,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 "isNcViewOnly":   record.isNcViewOnly
             };
 
-        this.nonconformanceService.getNcRecord(request)
+            this.nonconformanceService.getNcRecord(request)
                 .subscribe(data => {
                     if (!data.message || data.messageType === 'INFO') {
                         this.domain.setNcData(data);
@@ -1793,8 +1816,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
         params.splitToSingle = this.splitToSingle;
         params.splitList = selected;
         params.copyNcTaskPlan = this.domain.copyNcTaskPlan;
-        // Bug Fix: Use ncData.ncStatus (current NC) instead of selectedListRow.ncStatus
-        if (this.domain.ncData.ncStatus === 'WD') {
+        // Bug Fix: Use nclinesD existence (same as ncLetterSplit) instead of ncStatus === 'WD'
+        // ncStatus 'WD' is too narrow - NC may have disposition lines in other statuses
+        if (!listNullOrEmpty(this.domain.getNcData().nclinesD)) {
             params.splitFromDisposition = true;
         } else {
             params.splitFromDisposition = false;

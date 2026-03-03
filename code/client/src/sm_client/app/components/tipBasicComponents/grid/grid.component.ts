@@ -60,6 +60,10 @@ export class GridComponent implements OnInit, OnChanges {
 	onHeaderSelectionChangedFunc?: Function;
 	performTaskAfterQueryFunc?: Function;
 	selectionOnGoing: boolean = false;
+	// TFS-2528864: Flag to prevent duplicate loadSelectedListRow API calls during programmatic selection
+	// When selectGridPageRows calls grid.selectRows(), it triggers selectionChanged event which calls
+	// handleGridRowSelection, causing updateHeaderRowSelection to be called twice
+	isProgrammaticSelectionInProgress: boolean = false;
 	isListGrid: boolean;
 	readonly messageDialogBoxService = inject(MessageDialogBoxService);
 
@@ -396,7 +400,7 @@ export class GridComponent implements OnInit, OnChanges {
 				this.currentGridState.isGridRowDeletionPerformed = false;
 				setTimeout(() => {
 					this.handleRowDeletion(this.currentGridState.deletedRowMetaData);
-				}, 1000);
+				}, 500);
 			}
 		}
 
@@ -431,34 +435,27 @@ export class GridComponent implements OnInit, OnChanges {
 					if (this.performTaskAfterQueryFunc) {
 						this.performTaskAfterQueryFunc();
 					}
-				}, 1000);
+				}, 500);
 			}
 		} else if (this.currentGridState.listQueryInitiated) {
 			if (this.currentGridState.currentPageIndex === 0) {
 				this.currentGridState.listQueryInitiated = false;
-
 				setTimeout(() => {
 					const pageData = this.currentGridState.pageData.get(0);
-					console.log('GRID COMPONENT DEBUG: First row selection - pageData:', pageData);
-					console.log('GRID COMPONENT DEBUG: First row selection - rowKeyProperty:', this.currentGridState.rowKeyProperty);
 					if (pageData && pageData.length > 0 && pageData[0]) {
 						const firstRowKey = pageData[0][this.currentGridState.rowKeyProperty];
-						console.log('GRID COMPONENT DEBUG: First row selection - firstRowKey:', firstRowKey);
 						const row: TipPaginatedGridRowMetaData = {
 							rowKey: firstRowKey,
 							rowIndex: 0,
 							pageIndex: 0,
 							rowData: pageData[0]
 						}
-						console.log('GRID COMPONENT DEBUG: First row selection - attempting to select row:', row);
 						this.selectGridPageRows([row], false, false, true);
-					} else {
-						console.log('GRID COMPONENT DEBUG: First row selection - no data available for selection');
 					}
 					if (this.performTaskAfterQueryFunc) {
 						this.performTaskAfterQueryFunc();
 					}
-				}, 1000);
+				}, 500);
 			} else {
 				e.component.pageIndex(0);
 			}
@@ -583,6 +580,13 @@ export class GridComponent implements OnInit, OnChanges {
 
 		this.currentGridState.allSelectedRows = allSelectedRows;
 
+		// TFS-2528864: Skip updateHeaderRowSelection if we're in the middle of programmatic selection
+		// selectGridPageRows already handles the header update when shouldUpdateHeader=true, so we
+		// don't want to call it again here and cause duplicate loadSelectedListRow API calls
+		if (this.isProgrammaticSelectionInProgress) {
+			return;
+		}
+
 		if(shouldUpdateHeader && this.currentGridState.allSelectedRows && this.currentGridState.allSelectedRows.length > 0) {
 			const lastSelectedRow = this.currentGridState.allSelectedRows[this.currentGridState.allSelectedRows.length - 1];
 		    this.updateHeaderRowSelection(lastSelectedRow, false);
@@ -624,18 +628,25 @@ export class GridComponent implements OnInit, OnChanges {
 			if (!isSubset(selectedRowKeys, selctions)) {
 				setTimeout(() => {
 					this.selectRowsAndConfirm(selectedRowKeys, keepPreviousSelections);
-				}, 1000);
+				}, 500);
 			} else {
 				grid.repaint();
 				setTimeout(() => {
 					this.selectionOnGoing = false;
-				}, 1000);
+				}, 500);
 			}
 		});
 	}
 
+
+
 	selectGridPageRows(selectedRows: TipPaginatedGridRowMetaData[], keepPreviousSelections?: boolean, navigateToRecord?: boolean,
 			shouldUpdateHeader?: boolean): void {
+		// TFS-2528864: Set flag to prevent duplicate updateHeaderRowSelection call
+		// grid.selectRows() triggers selectionChanged event synchronously, which would call handleGridRowSelection
+		// and cause updateHeaderRowSelection to be invoked twice (once here, once in event handler)
+		this.isProgrammaticSelectionInProgress = true;
+
 		const selectedRowKeys = selectedRows.map(row => row.rowKey);
 		const grid = this.getGridInstance();
 
@@ -672,6 +683,9 @@ export class GridComponent implements OnInit, OnChanges {
 
 		this.currentGridState.allSelectedRows = allSelectedRows;
 		grid.option('pager.infoText', this.getGridFooterInfoText(lodash.size(this.currentGridState.allSelectedRows)));
+
+		// TFS-2528864: Clear flag after programmatic selection is complete
+		this.isProgrammaticSelectionInProgress = false;
 	}
 
 	updateGridCurrentStateMetaData(dataGrid: dxDataGrid) {
@@ -797,6 +811,15 @@ export class GridComponent implements OnInit, OnChanges {
 	setupCustomStoreForQuery(key: string, params: QueryBuilderQueryType, queryFunc: TipPaginationQueryFunction): CustomStore {
 		if (this.gridHelper && (!this.currentGridState || (this.currentGridState.listQueryInitiated && !this.currentGridState.shouldUpdateSelectionOnNextLoad))) {
 			sessionStorage.removeItem(this.gridHelper.genericConfigName);
+
+			// TFS-2528864: After clearing sessionStorage, force DevExtreme to reload state to prevent column misalignment
+			// When sessionStorage is cleared AFTER grid initialization, DevExtreme's in-memory state becomes out of sync
+			// Calling state(null) forces the grid to reinitialize with cleared state and recalculate column widths
+			// Only executes when sessionStorage was actually cleared (when listQueryInitiated = true)
+			const grid = this.getGridInstance();
+			if (grid && this.currentGridState?.listQueryInitiated) {
+				grid.state(null);
+			}
 		}
 
 		let useParamsFilter = true;
