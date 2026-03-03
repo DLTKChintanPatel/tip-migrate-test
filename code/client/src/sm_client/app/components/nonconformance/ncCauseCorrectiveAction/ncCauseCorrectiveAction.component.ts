@@ -1412,7 +1412,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
         this.domain.ncType.set(this.ncTypeSetupDomain.ncType);
         this.domain.ncTypeObject.set(this.ncTypeSetupDomain.ncType);
-        this.ncType = this.domain.ncData().ncTypeObject ? this.domain.ncData().ncTypeObject : this.domain.ncType();
+        const ncDataObj = this.domain.ncData();
+        this.ncType = ncDataObj.ncTypeObject ? ncDataObj.ncTypeObject : this.domain.ncType();
         this.updateRecordsToElementsRelation();
         let NCDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.NCDrawerView(), true);
         let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
@@ -1621,6 +1622,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 } else {
                     this.ncRecord = data.ncRecord;
                     this.ncData.ncRecord = data.ncRecord;
+                    this.domain.ncData.update(d => ({ ...d, ncRecord: data.ncRecord }));
                     this.updateWithNcRecord(this.ncRecord);
                     super.navigateToPage('ncapprovals', {}, true);
                 }

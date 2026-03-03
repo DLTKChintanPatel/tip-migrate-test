@@ -16,6 +16,7 @@ import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponen
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { uiLayoutUtils } from 'src/sm_client/app/utils/uiLayoutUtils';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 @Component({
@@ -26,7 +27,8 @@ import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/comm
         CommonModule,
         GridComponent,
         FormsModule,
-        TipUiSortableComponent
+        TipUiSortableComponent,
+        TipQaUiSignalComponent
     ],
     changeDetection: ChangeDetectionStrategy.OnPush
 })

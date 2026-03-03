@@ -69,7 +69,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
     tcCompletionApprovalModal = viewChild<ElementRef>('tcCompletionApprovalModal');
     shelfLifeUpdateModal = viewChild<ElementRef>('shelfLifeUpdateModal');
-    processReportModal = viewChild<ElementRef>('processReport');
+    processReportModal = viewChild<ElementRef>('processReportModalEl');
     partNumberFindFormComponent = viewChild<PartNumberFindFormComponent>(PartNumberFindFormComponent);
     tcListGridDataSource: TipGridDataSource<SnUpperLevelDTO>;
     tcListGridHelper = signal<GridHelper | null>(null);
@@ -235,6 +235,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     }
 
     loadMapSource() {
+        if (!this.tcListGridDataSource) return;
         if (! this.domain.tcList()) {
             this.domain.tcList.set([]);
         }
