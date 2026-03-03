@@ -42,6 +42,14 @@
         <!-- Exclude @Configuration classes - using XML config -->
         <context:exclude-filter type="annotation"
             expression="org.springframework.context.annotation.Configuration"/>
+        <!--
+            DelaAutoSchedulerService is intentionally excluded from the root context.
+            It needs JobLauncher/BatchConfiguration beans which are only available in the
+            servlet context (TipQA-servlet.xml scans com.tiptech with no excludes).
+            Registering it in both contexts caused double-execution of the scheduler.
+        -->
+        <context:exclude-filter type="assignable"
+            expression="com.tiptech.dela.service.DelaAutoSchedulerService"/>
     </context:component-scan>
 
     <!-- ============================================ -->
@@ -84,7 +92,8 @@
     -->
 
     <bean id="delaSQLiteRepository" class="com.tiptech.dela.repository.DelaSQLiteRepository"
-          lazy-init="true">
+          lazy-init="true"
+          init-method="init">
         <!-- IMPORTANT: delaConfiguration must be set BEFORE dataSource -->
         <!-- This initializes dimension mapping from dela.sqlite.vector.supported.dimensions -->
         <property name="delaConfiguration" ref="delaConfiguration"/>
@@ -92,6 +101,13 @@
         <!-- NEW: Inject shard manager for multi-table sharding -->
         <!-- Component-scanned delaShardManager bean will be auto-wired -->
         <property name="shardManager" ref="delaShardManager"/>
+        <!--
+            CRITICAL: Inject the Spring-managed PythonVectorService bean.
+            Must NOT be instantiated with 'new' in DelaSQLiteRepository — Spring must
+            manage this singleton so @PostConstruct initialize() runs and all @Value
+            fields (pythonExecutable, vectorServiceScript, databasePath) are populated.
+        -->
+        <property name="pythonVectorService" ref="pythonVectorService"/>
     </bean>
 
     <!-- Task 2568750: Skipped Documents Repository for Retry Mechanism -->
@@ -241,20 +257,6 @@
         </constructor-arg>
     </bean>
 
-    <!-- ============================================ -->
-    <!-- DGPT Integration Beans                       -->
-    <!-- ============================================ -->
-
-    <!-- RestTemplate for DGPT HTTP calls -->
-    <bean id="dgptRestTemplate" class="org.springframework.web.client.RestTemplate">
-        <property name="requestFactory">
-            <bean class="org.springframework.http.client.SimpleClientHttpRequestFactory">
-                <property name="connectTimeout" value="#{delaConfiguration.dgptRequestTimeoutSeconds * 1000}"/>
-                <property name="readTimeout" value="#{delaConfiguration.dgptRequestTimeoutSeconds * 1000}"/>
-            </bean>
-        </property>
-    </bean>
-
     <!-- Redis Connection Factory -->
     <bean id="redisConnectionFactory"
           class="org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory"
@@ -292,14 +294,6 @@
         </property>
     </bean>
 
-    <!-- DGPT Service -->
-    <bean id="dgptService" class="com.tiptech.dela.service.DGPTService"
-          lazy-init="true">
-        <property name="config" ref="delaConfiguration"/>
-        <property name="restTemplate" ref="dgptRestTemplate"/>
-        <property name="redisTemplate" ref="redisTemplate"/>
-    </bean>
-
     <!-- ============================================ -->
     <!-- Multi-Provider AI Integration (v2.0.0)       -->
     <!-- ============================================ -->
@@ -316,16 +310,6 @@
 
     <!-- Shared ObjectMapper for BYOK providers -->
     <bean id="byokObjectMapper" class="com.fasterxml.jackson.databind.ObjectMapper"/>
-
-    <!-- DGPT Provider (wraps existing DGPTService) -->
-    <!-- DGPT Provider COMPLETELY REMOVED for BYOK - Use OpenAI, Azure, Bedrock, or Anthropic instead -->
-    <!--
-    <bean id="dgptProvider" class="com.tiptech.dela.provider.impl.DGPTProvider"
-          lazy-init="false">
-        <property name="config" ref="delaConfiguration"/>
-        <property name="dgptService" ref="dgptService"/>
-    </bean>
-    -->
 
     <!-- OpenAI Provider (BYOK) -->
     <bean id="openAIProvider" class="com.tiptech.dela.provider.impl.OpenAIProvider"
@@ -367,8 +351,6 @@
           lazy-init="false"
           depends-on="byokConfigurationService">
         <property name="config" ref="delaConfiguration"/>
-        <!-- DGPT Provider REMOVED - Use BYOK providers only -->
-        <!-- <property name="dgptProvider" ref="dgptProvider"/> -->
         <property name="openAIProvider" ref="openAIProvider"/>
         <property name="azureOpenAIProvider" ref="azureOpenAIProvider"/>
         <property name="bedrockProvider" ref="bedrockProvider"/>
@@ -422,9 +404,9 @@
           lazy-init="true">
         <property name="aiProviderFactory" ref="aiProviderFactory"/>
         <property name="sqliteRepository" ref="delaSQLiteRepository"/>
-        <property name="chunkSize" value="${dela.dgpt.chunk.size:1024}"/>
-        <property name="chunkOverlap" value="${dela.dgpt.chunk.overlap:256}"/>
-        <property name="batchSize" value="${dela.dgpt.indexing.batch.size:100}"/>
+        <property name="chunkSize" value="${dela.indexing.chunk.size:1024}"/>
+        <property name="chunkOverlap" value="${dela.indexing.chunk.overlap:256}"/>
+        <property name="batchSize" value="${dela.indexing.batch.size:100}"/>
     </bean>
 
     <!-- Conversation History Service -->

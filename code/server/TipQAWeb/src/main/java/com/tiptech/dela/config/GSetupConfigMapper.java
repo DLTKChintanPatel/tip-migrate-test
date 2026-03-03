@@ -22,7 +22,7 @@ import java.util.Base64;
  * │ AI_AGENT_COMPLETION_MODEL       │ anthropicModelCompletion         │
  * │ AI_AGENT_EMBEDDING_MODEL        │ bedrockModelCompletion           │
  * │ AI_AGENT_MAX_TOKENS             │ anthropicMaxTokens               │
- * │ ENABLE_AI_AGENT                 │ anthropicEnabled / bedrockEnabled│
+ * │ DELA_ENABLED                    │ flag for enable/disable Dela     │
  * └─────────────────────────────────┴──────────────────────────────────┘
  *
  * Provider Detection Logic:
@@ -57,7 +57,6 @@ public class GSetupConfigMapper {
         logger.info("🔍 DEBUG: G_SETUP Field Values from Database:");
         logger.info("  - GSETUP_SN: {}", gSetup.getGsetupSn());
         logger.info("  - MENU_HEADING: {}", gSetup.getMenuHeading());
-        logger.info("  - ENABLE_AI_AGENT: {}", gSetup.getEnableAIAgent());
         logger.info("  - COMPLETION_API_URL: '{}'", gSetup.getCompletionApiUrl());
         logger.info("  - COMPLETION_API_KEY: {}", maskKey(gSetup.getCompletionApiKey()));
         logger.info("  - EMBEDDING_API_URL: '{}'", gSetup.getEmbeddingApiUrl());  // ← CRITICAL
@@ -66,14 +65,6 @@ public class GSetupConfigMapper {
         logger.info("  - AI_AGENT_EMBEDDING_MODEL: {}", gSetup.getAiAgentEmbeddingModel());
         logger.info("  - AI_AGENT_EMBEDDING_DEPLOYMENT: {}", gSetup.getAiAgentEmbeddingDeployment());
         // ======================================================================
-
-        // Check if AI Agent is enabled
-        /*boolean aiEnabled = "T".equalsIgnoreCase(gSetup.getEnableAIAgent());
-        if (!aiEnabled) {
-            logger.warn("GSetupConfigMapper: AI Agent disabled in G_SETUP (ENABLE_AI_AGENT != 'T')");
-            disableAllProviders(config);
-            return;
-        }*/
 
         // Extract URLs
         String completionApiUrl = gSetup.getCompletionApiUrl();

@@ -32,9 +32,9 @@ public class DelaVectorSearchService {
     private com.tiptech.dela.provider.AIProviderFactory aiProviderFactory;
     private DelaSQLiteRepository sqliteRepository;
 
-    // Configuration (Phase 1: Improved for better recall with questions)
-    private int topK = 10;  // Increased from 5 for better coverage
-    private double similarityThreshold = 0.35;  // Lowered from 0.5 for better recall (can be tuned based on data)
+    // Search configuration
+    private int topK = 10;
+    private double similarityThreshold = 0.35;
 
     // Setters for Spring injection
 
@@ -65,9 +65,8 @@ public class DelaVectorSearchService {
      */
     public List<SearchResult> searchDocuments(String userEmail, String query, int topK, String businessUnit) {
         try {
-            logger.info("Vector search: query='{}', topK={}, businessUnit={}", query, topK, businessUnit);
+            logger.debug("Vector search: query='{}', topK={}, businessUnit={}", query, topK, businessUnit);
 
-            // MIGRATION v2.0.0: Generate query embedding via configured provider
             long startTime = System.currentTimeMillis();
             com.tiptech.dela.model.ai.AIEmbeddingRequest embeddingRequest =
                 new com.tiptech.dela.model.ai.AIEmbeddingRequest(userEmail, query, "rag-search");
@@ -80,7 +79,6 @@ public class DelaVectorSearchService {
             List<Double> queryEmbedding = embeddingResponse.getEmbedding();
             long embeddingTime = System.currentTimeMillis() - startTime;
 
-            // MULTI-DIMENSION SUPPORT (v2.0.0): Validate embedding dimension
             if (queryEmbedding == null) {
                 logger.error("Failed to generate query embedding - embedding is null");
                 return new ArrayList<>();
@@ -119,10 +117,9 @@ public class DelaVectorSearchService {
             );
             long searchTime = System.currentTimeMillis() - startTime;
 
-            logger.info("Vector search completed in {}ms, found {} results (threshold={})",
+            logger.debug("Vector search completed in {}ms, found {} results (threshold={})",
                 searchTime, rawResults.size(), similarityThreshold);
 
-            // DEBUG: Log top 3 results with similarity scores for troubleshooting
             if (!rawResults.isEmpty()) {
                 logger.debug("Top {} results (showing similarity scores):", Math.min(3, rawResults.size()));
                 for (int i = 0; i < Math.min(3, rawResults.size()); i++) {
@@ -160,9 +157,6 @@ public class DelaVectorSearchService {
                 searchResults.add(result);
             }
 
-            // PERFORMANCE FIX: Limit results to requested topK
-            // We may have fetched more results (searchTopK) for BU filtering,
-            // but should only return the requested number (topK)
             if (searchResults.size() > topK) {
                 logger.debug("Limiting results from {} to requested topK={}", searchResults.size(), topK);
                 searchResults = searchResults.subList(0, topK);
@@ -192,8 +186,6 @@ public class DelaVectorSearchService {
     public List<SearchResult> searchDocuments(String userEmail, String query, String businessUnit) {
         return searchDocuments(userEmail, query, this.topK, businessUnit);
     }
-
-    // ===== PHASE 2: ENHANCED SEARCH WITH QUERY PREPROCESSING =====
 
     /**
      * Preprocess query: normalize whitespace and punctuation
@@ -268,7 +260,7 @@ public class DelaVectorSearchService {
         rewritten = rewritten.trim();
 
         if (!rewritten.equals(query.trim())) {
-            logger.info("Query rewriting: '{}' → '{}'", query, rewritten);
+            logger.debug("Query rewriting: '{}' → '{}'", query, rewritten);
         }
 
         return rewritten;
@@ -298,7 +290,7 @@ public class DelaVectorSearchService {
     ) {
         try {
             long startTime = System.currentTimeMillis();
-            logger.info("Enhanced vector search: query='{}', topK={}", query, topK);
+            logger.debug("Enhanced vector search: query='{}', topK={}", query, topK);
 
             // Step 1: Preprocess query
             String preprocessed = preprocessQuery(query);
@@ -352,15 +344,14 @@ public class DelaVectorSearchService {
             }
 
             long totalTime = System.currentTimeMillis() - startTime;
-            logger.info("Enhanced search completed in {}ms: {} unique results (from {} + {})",
+            logger.debug("Enhanced search completed in {}ms: {} unique results (from {} + {})",
                 totalTime, finalResults.size(), results1.size(), results2.size());
 
-            // Log top results
             if (!finalResults.isEmpty()) {
-                logger.info("Top enhanced search results:");
+                logger.debug("Top enhanced search results:");
                 for (int i = 0; i < Math.min(3, finalResults.size()); i++) {
                     SearchResult r = finalResults.get(i);
-                    logger.info("  {}. {} (score: {:.3f})",
+                    logger.debug("  {}. {} (score: {:.3f})",
                         i + 1, r.getDocumentTitle(), r.getSimilarityScore());
                 }
             }
