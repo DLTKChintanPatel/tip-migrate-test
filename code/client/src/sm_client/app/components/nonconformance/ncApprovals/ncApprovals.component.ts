@@ -870,6 +870,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
             } else {
                 hideModal('#findAssigneeModel');
                 this.ncData.ncRecord = data.ncRecord;
+                this.domain.ncData.update(d => ({ ...d, ncRecord: data.ncRecord }));
                 this.updateWithNcRecord(this.ncData.ncRecord);
                 super.unlockNc(this.ncRecord.ncsn);
                 super.navigateToPage('ncapprovals', {}, true);
@@ -941,6 +942,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                         }
                     } else {
                         this.ncData.ncRecord = data.ncRecord;
+                        this.domain.ncData.update(d => ({ ...d, ncRecord: data.ncRecord }));
                         super.setHeaderInfo(this.ncData.ncRecord);
                         super.unlockNc(this.ncRecord.ncsn);
                         super.navigateToPage('ncapprovals', { 'canAutoProcess': true }, true);
@@ -1031,6 +1033,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                     } else {
                         this.apprModelClear();
                         this.ncData.ncRecord = data.ncRecord;
+                        this.domain.ncData.update(d => ({ ...d, ncRecord: data.ncRecord }));
                         super.unlockNc(this.ncRecord.ncsn);
                         super.setHeaderInfo(this.ncData.ncRecord);
                         super.navigateToPage('ncapprovals', { 'canAutoProcess': true }, true);
@@ -1217,6 +1220,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
                     } else {
                         this.apprModelClear();
                         this.ncData.ncRecord = data.ncRecord;
+                        this.domain.ncData.update(d => ({ ...d, ncRecord: data.ncRecord }));
                         super.unlockNc(this.ncRecord.ncsn);
                         super.setHeaderInfo(this.ncData.ncRecord);
                         super.navigateToPage('ncapprovals', {}, true);
@@ -1580,6 +1584,7 @@ export class NcApprovalsComponent extends NonconformanceCommonController impleme
 				} else {
 					this.apprModelClear();
 					this.ncData.ncRecord = data.ncRecord;
+					this.domain.ncData.update(d => ({ ...d, ncRecord: data.ncRecord }));
 					super.unlockNc(this.ncRecord.ncsn);
 					super.setHeaderInfo(this.ncData.ncRecord);
 					super.navigateToPage('ncapprovals', {}, true);

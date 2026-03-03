@@ -82,7 +82,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
     retrievalMethods: {
         Method: string
     }[];
-    customeDatawarningMessage:  string;
+    customeDatawarningMessage = signal<string>('');
     customElementInstSaveData: SfeSnCustomElementDataDTO[];
     dataSegmentSupOverrideGridHelper: GridHelper;
 
@@ -1038,8 +1038,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         for (var i = 0; i < dataToSave.length - 1; i++) {
             if ( dataToSave[i].numberValue && (dataToSave[i].numberValue > dataToSave[i].numMaxValue) || (dataToSave[i].numberValue < dataToSave[i].numMinValue)) {
                 let range = dataToSave[i].numMinValue + " to " + dataToSave[i].numMaxValue;
-                this.customeDatawarningMessage = this.lang().RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO.replace('%1%', dataToSave[i].numberValue);
-                this.customeDatawarningMessage = this.customeDatawarningMessage.replace('%2%', range);
+                this.customeDatawarningMessage.set(this.lang().RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO.replace('%1%', dataToSave[i].numberValue).replace('%2%', range));
                 showModal("#customeInstDataWarningMessYesNo");
                 failed = true;
                 return;
@@ -1914,8 +1913,7 @@ export class SfeInstructionsComponent extends ShopFloorExecutionCommonController
         for (var i = 0; i < dataToSave.length - 1; i++) {
             if ( dataToSave[i].numberValue && (dataToSave[i].numberValue > dataToSave[i].numMaxValue) || (dataToSave[i].numberValue < dataToSave[i].numMinValue)) {
                 let range = dataToSave[i].numMinValue + " to " + dataToSave[i].numMaxValue;
-                this.customeDatawarningMessage = this.lang().RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO.replace('%1%', dataToSave[i].numberValue);
-                this.customeDatawarningMessage = this.customeDatawarningMessage.replace('%2%', range);
+                this.customeDatawarningMessage.set(this.lang().RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO.replace('%1%', dataToSave[i].numberValue).replace('%2%', range));
                 showModal("#customeInstDataWarningMessYesNo");
                 failed = true;
                 return;

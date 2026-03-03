@@ -3710,7 +3710,8 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
     saveConfiguration(): void {
         this.domain.setNcType(this.ncTypeSetupDomain.ncType);
         this.domain.ncTypeObject.set(this.ncTypeSetupDomain.ncType);
-        this.ncType = this.domain.ncData().ncTypeObject ? this.domain.ncData().ncTypeObject : this.domain.getNcType();
+        const ncDataObj = this.domain.ncData();
+        this.ncType = ncDataObj.ncTypeObject ? ncDataObj.ncTypeObject : this.domain.getNcType();
         this.updateRecordsToElementsRelation();
         let ncType = this.ncType.typeCode;
         let typeRev = this.ncType.typeRev;
