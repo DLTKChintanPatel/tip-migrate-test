@@ -64,7 +64,7 @@ public class BedrockProvider implements AIProviderService {
 
     @Override
     @Retryable(
-        retryFor = {HttpServerErrorException.class, HttpClientErrorException.class},
+        retryFor = {HttpServerErrorException.class},
         maxAttempts = 3,
         backoff = @Backoff(delay = 2000, multiplier = 2.0, maxDelay = 10000)
     )
@@ -96,7 +96,7 @@ public class BedrockProvider implements AIProviderService {
             requestBody.put("messages", claudeMessages);
 
             // Add Claude-specific parameters
-            requestBody.put("max_tokens", request.getMaxTokens());
+            requestBody.put("max_tokens", safeMaxTokens(config.getBedrockModelCompletion(), request.getMaxTokens()));
             // Temperature is fixed at 0.0 (from AICompletionRequest default)
             requestBody.put("temperature", request.getTemperature());
             if (request.getTopP() != null && request.getTopP() > 0) {
@@ -165,7 +165,7 @@ public class BedrockProvider implements AIProviderService {
 
     @Override
     @Retryable(
-        retryFor = {HttpServerErrorException.class, HttpClientErrorException.class},
+        retryFor = {HttpServerErrorException.class},
         maxAttempts = 3,
         backoff = @Backoff(delay = 1000, multiplier = 2.0, maxDelay = 5000)
     )
@@ -446,5 +446,34 @@ public class BedrockProvider implements AIProviderService {
     @Override
     public int getMaxBatchSize() {
         return 25;  // Bedrock supports up to 25 texts per batch
+    }
+
+    /**
+     * Returns the lesser of the requested max_tokens and the model's known output limit.
+     * Bedrock model IDs include a provider prefix (e.g. "anthropic.claude-3-5-sonnet-20240620-v1:0"),
+     * so matching is done on the full ID which contains the model family name.
+     */
+    private static int safeMaxTokens(String modelId, int requested) {
+        if (modelId == null) return Math.min(requested, 4096);
+        String m = modelId.toLowerCase().trim();
+        int modelLimit;
+        if (m.contains("claude-3-7")) {
+            modelLimit = 64000;
+        } else if (m.contains("claude-3-5")) {
+            modelLimit = 8192;
+        } else if (m.contains("claude-3")) {
+            modelLimit = 4096;
+        } else if (m.contains("claude")) {
+            modelLimit = 4096; // older Claude versions
+        } else if (m.contains("titan")) {
+            modelLimit = 8192;
+        } else {
+            modelLimit = 4096; // conservative default for unknown Bedrock models
+        }
+        if (requested > modelLimit) {
+            logger.warn("BedrockProvider: Requested max_tokens={} exceeds model '{}' limit={}. Clamping to {}.",
+                requested, modelId, modelLimit, modelLimit);
+        }
+        return Math.min(requested, modelLimit);
     }
 }

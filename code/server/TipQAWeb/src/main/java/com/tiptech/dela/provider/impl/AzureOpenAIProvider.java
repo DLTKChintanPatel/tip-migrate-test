@@ -11,7 +11,6 @@ import org.slf4j.LoggerFactory;
 import org.springframework.http.*;
 import org.springframework.retry.annotation.Backoff;
 import org.springframework.retry.annotation.Retryable;
-import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.RestTemplate;
 
@@ -57,7 +56,7 @@ public class AzureOpenAIProvider implements AIProviderService {
 
     @Override
     @Retryable(
-        retryFor = {HttpServerErrorException.class, HttpClientErrorException.class},
+        retryFor = {HttpServerErrorException.class},
         maxAttempts = 3,
         backoff = @Backoff(delay = 2000, multiplier = 2.0, maxDelay = 10000)
     )
@@ -81,7 +80,7 @@ public class AzureOpenAIProvider implements AIProviderService {
             // Add parameters
             // Temperature is fixed at 0.0 (from AICompletionRequest default)
             requestBody.put("temperature", request.getTemperature());
-            requestBody.put("max_tokens", request.getMaxTokens());
+            requestBody.put("max_tokens", safeMaxTokens(config.getAzureDeploymentCompletion(), request.getMaxTokens()));
             if (request.getTopP() != null && request.getTopP() > 0) {
                 requestBody.put("top_p", request.getTopP());
             }
@@ -142,7 +141,7 @@ public class AzureOpenAIProvider implements AIProviderService {
 
     @Override
     @Retryable(
-        retryFor = {HttpServerErrorException.class, HttpClientErrorException.class},
+        retryFor = {HttpServerErrorException.class},
         maxAttempts = 3,
         backoff = @Backoff(delay = 2000, multiplier = 2.0, maxDelay = 10000)
     )
@@ -267,5 +266,33 @@ public class AzureOpenAIProvider implements AIProviderService {
     @Override
     public int getMaxBatchSize() {
         return 2048;  // Azure OpenAI supports up to 2048 texts per batch
+    }
+
+    /**
+     * Returns the lesser of the requested max_tokens and the model's known output limit.
+     * Azure uses deployment names (not model names), so pattern matching is best-effort.
+     * If the deployment name contains a recognisable model hint it is used; otherwise
+     * a conservative 4096 default is applied.
+     */
+    private static int safeMaxTokens(String deploymentName, int requested) {
+        if (deploymentName == null) return Math.min(requested, 4096);
+        String m = deploymentName.toLowerCase().trim();
+        int modelLimit;
+        if (m.contains("o1") || m.contains("o3")) {
+            modelLimit = 100000;
+        } else if (m.contains("gpt-4o")) {
+            modelLimit = 16384;
+        } else if (m.contains("gpt-4")) {
+            modelLimit = 4096;
+        } else if (m.contains("gpt-35") || m.contains("gpt-3.5")) {
+            modelLimit = 4096;
+        } else {
+            modelLimit = 4096; // conservative default — Azure deployment names can be arbitrary
+        }
+        if (requested > modelLimit) {
+            logger.warn("AzureOpenAIProvider: Requested max_tokens={} exceeds deployment '{}' limit={}. Clamping to {}.",
+                requested, deploymentName, modelLimit, modelLimit);
+        }
+        return Math.min(requested, modelLimit);
     }
 }

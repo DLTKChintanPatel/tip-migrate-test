@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
  * CRITICAL: Detects silent rollbacks where writer succeeds but transaction fails to commit.
  * This addresses the bug where documents are "written" according to Spring Batch but lost due to rollback.
  *
- * @author Claude Code
+ * @author Ramesh Kumar
  * @version 1.0.0
  */
 @Component
