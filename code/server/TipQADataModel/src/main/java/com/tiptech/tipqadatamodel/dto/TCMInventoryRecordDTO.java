@@ -120,9 +120,6 @@ public class TCMInventoryRecordDTO extends BaseDTO {
     @JsonSerialize(using=UTCDateSerializer.class)
     @JsonDeserialize(using=UTCDateDeserializer.class)
     private Date dateOfReceiver;
-    
-    // Enhanced Requalification Modal Fields (Bug TFS-2331817)
-    private Long mechanicalLifeMinutes;
     private Long stagingLifeMinutes;
     private Long accumulatedTime;
 
@@ -789,15 +786,6 @@ public class TCMInventoryRecordDTO extends BaseDTO {
 
     public void setDateOfReceiver(Date dateRec) {
         this.dateOfReceiver = dateRec;
-    }
-
-    // Enhanced Requalification Modal Getters and Setters (Bug TFS-2331817)
-    public Long getMechanicalLifeMinutes() {
-        return mechanicalLifeMinutes;
-    }
-
-    public void setMechanicalLifeMinutes(Long mechanicalLifeMinutes) {
-        this.mechanicalLifeMinutes = mechanicalLifeMinutes;
     }
 
     public Long getStagingLifeMinutes() {

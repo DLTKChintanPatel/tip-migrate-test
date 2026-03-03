@@ -739,6 +739,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
             if (this.stateParams.data) {
                 // do nothing, dashboard query is handled in ngAfterViewInit
             } else if (!objectIsEmpty(this.domain.current.lastQuery)) {
+                this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad = this.domain.gridStateInfo.selectedHeaderRowIndex != null;
                 // Execute the last query
                 this.setupCustomStoreForQuery(this.domain.current.lastQuery);
             } else if (this.domain.sfeClockState?.transactType === "I") {

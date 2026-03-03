@@ -91,161 +91,6 @@
         <router-outlet></router-outlet>
     </div>
 
-    <!--Requalification Modal-->
-    <div class="modal" id="requalification" tabindex="-1" role="dialog" data-backdrop="static">
-        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:70%">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <div class="pull-left">
-                        <strong>Requalification</strong>
-                    </div>
-                    <div class="pull-right">
-                        <button id='inventoryMasterButton15' type="button" class="btn-sm bg-primary" (click)="cancelRequalification()" data-dismiss="modal">{{vari[0].CANCEL}}
-                        </button>
-                        <button id='inventoryMasterButton16' type="button" [disabled]="!canRequalifyFromHeader()" (click)="openEnhancedRequalificationModal()" class="btn-sm bg-primary">
-                            {{vari[0].OK}}
-                        </button>
-                    </div>
-                </div>
-                <div class="modal-body">
-                    <div class="row" style="padding-top:15px">
-                        <div class="form-group name2 col-md-12">
-                            <label class="formText">{{vari[0].ITEM_NUMBER}}</label>
-                            <input id='inventoryMaster3' type="text" [disabled]="true"
-                                   [(ngModel)]="domain.currentSelectedIM.inventoryItemNumber" width = "400px" maxlength="60" class="form-control"
-                                   style="width:80%" name="none" autocomplete="off">
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-6 has-feedback">
-                            <label class="formText">{{vari[0].REQUALIFIED_BY}}</label>
-                            <span class="required">*</span>
-                            <input id="requalifiedByInput" type="text" [(ngModel)]="domain.requalifiedBy"  [disabled]="!canEdit()"
-                                    class="form-control"
-                                    name="requalifiedByInput" autocomplete="off">
-                            <span
-                                (click)="openLoginIdFindForm()"
-                                style="pointer-events: auto;cursor:pointer;left: calc(100% - 48px);"
-                                class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                        </div>
-                        <div class="form-group name2 col-md-6">
-                            <label class="formText">{{vari[0].DATE_OF_REQUALIFICATION}}</label>
-                            <span class="required">*</span>
-                            <tip-date-field
-                                   className="form-control"
-                                   type="date"
-                                   min="1900-01-01"
-                                   [readOnly]="!canEdit()"
-                                   [(value)]="domain.dateOfRequalification">
-                            </tip-date-field>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-6">
-                            <label class="formText">{{vari[0].AUTHORIZING_DOCUMENT}}</label>
-                            <input id='inventoryMaster4' type="text" capitalize="true" class="form-control"  [disabled]="!canEdit()"
-                                    [(ngModel)]="domain.authorizingDocument" style="width:80%" name="none" autocomplete="off">
-                        </div>
-                        <div class="col-md-3">
-                            <label class="formText">{{vari[0].NEW_SHELF_LIFE_EXPIRATION_DATE}}</label>
-                            <span class="required">*</span>
-                            <tip-date-field
-                                inputId="newShelfLife"
-                                className="form-control"
-                                [(value)]="domain.newShelfLifeExpirationDate"
-                                [readOnly]="!canEdit()"
-                                width="80%">
-                            </tip-date-field>
-                        </div>
-                        <div class="col-md-3">
-                            <label class="formText">{{vari[0].CURRENT_SHELF_LIFE_EXPIRATION_DATE}}</label>
-                            <tip-date-field
-                                inputId="inventoryMaster5"
-                                className="form-control"
-                                [readOnly]="true"
-                                [value]="domain.currentSelectedIM.shelfLifeExpirationDate"
-                                width="80%">
-                            </tip-date-field>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-3">
-                            <label class="formText">{{vari[0].NEW_REMAINING_MECHANICAL_LIFE_MINUTES}}</label>
-                            <span class="required">*</span>
-                            <input id="newRoomMinutes" type="text" validate-number class="form-control" [disabled]="!canEdit()"
-                                    [(ngModel)]="domain.newRemainingRoomMinutes"
-                                    style="width:80%">
-                        </div>
-                        <div class="col-md-3">
-                            <label class="formText">{{vari[0].CURRENT_REMAINING_MECHANICAL_LIFE_MINUTES}}</label>
-                            <input id='inventoryMaster6' type="text" validate-number [value]="domain.currentSelectedIM.remainingRoomMinutes"
-                                    [disabled]="true" class="form-control" style="width:80%">
-                        </div>
-                        <div class="col-md-3">
-                            <label class="formText">{{vari[0].NEW_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
-                            <span class="required">*</span>
-                            <tip-date-field
-                                type="datetime"
-                                inputId="newShelfLifeWip"
-                                className="form-control"
-                                [(value)]="domain.newShelfLifeWipExpirationDate"
-                                [readOnly]="!canEdit()"
-                                width="80%">
-                            </tip-date-field>
-                        </div>
-                        <div class="col-md-3">
-                            <label class="formText">{{vari[0].CURRENT_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
-                            <input id='inventoryMaster7' max="9999-12-31" [disabled]="true"
-                                type="text" [value]="dateToFrmtDateDetailed(domain.currentSelectedIM.shelfLifeWipExpirationDate)" class="form-control"
-                                   style="width:80%">
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-offset-6 col-md-3">
-                            <label >{{vari[0].NEW_LIFE_LIMIT_EXP_DATE}}</label>
-                            <span class="required">*</span>
-                            <tip-date-field
-                                inputId="newLifeLimitExpDate"
-                                className="form-control"
-                                [(value)]="domain.newLifeLimitExpDate"
-                                [readOnly]="!canEdit()"
-                                width="80%">
-                            </tip-date-field>
-                        </div>
-                        <div class="col-md-3">
-                            <label >{{vari[0].CURRENT_LIFE_LIMIT_EXP_DATE}}</label>
-                            <tip-date-field
-                                inputId="currLifeLimitExpDate"
-                                className="form-control"
-                                [(value)]="domain.currentSelectedIM.lifeLimitExpDate"
-                                [readOnly]="true"
-                                width="80%">
-                            </tip-date-field>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <fieldset>
-                            <div class="row mt50">
-                                <div class="col-md-12">
-                                    <label class="wrap-lablel" attr.title="{{vari[0].COMMENTS}}" >{{vari[0].REQUALIFICATION_COMMENTS}}</label>
-                                    <!-- <div id="inventoryMasterMemoContainer" dx-html-editor="getEditorConfigInvMasMemo()"></div> -->
-                                    <dx-html-editor id='inventoryMasterHTMLEditor1' #inventoryMasterMemoContainer
-                                        [(value)]="requalificationCommentText"
-                                        [readOnly]="domain.pwAdmin.limitChangeInventoryStatusOnly != 'F'">
-                                    </dx-html-editor>
-                                    <tip-attachment-bar #requalificationAttach
-                                        [vari]="vari"
-                                        [(settings)]="requalificationAttachSettings"
-                                        (saveAttachmentGrp)="saveRequalificationAttachments($event)">
-                                    </tip-attachment-bar>
-                                </div>
-                            </div>
-                        </fieldset>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
     <!--Change Status Modal-->
     <div class="modal" id="changeStatus" tabindex="-1" role="dialog" data-backdrop="static">
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
@@ -310,29 +155,6 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- YES-NO-CANCLE model -->
-<div class="modal2" id="warningMessYesNoCancel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
-    style="margin-top: 40px;">
-    <div class="modal-dialog" role="document">
-        <div class="modal-content">
-            <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessageYesNoCancel}}
-            </div>
-            <div class="modal-footer">
-                <button id='inventoryMasterButton19' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].YES }}" (click)="saveRequalification(true, true)">
-                    <div class="fixed-length" style="width: 30px;">{{ vari[0].YES }}</div>
-                </button>
-                <button id='inventoryMasterButton20' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].NO }}" (click)="saveRequalification(false, false)">
-                    <div class="fixed-length" style="width: 30px;">{{ vari[0].NO }}</div>
-                </button>
-                <button id='inventoryMasterButton21' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">
-                    <div class="fixed-length" style="width: 30px;">{{ vari[0].CANCEL }}</div>
-                </button>
             </div>
         </div>
     </div>
@@ -429,7 +251,7 @@
                             </div>
                             <div class="col-md-3">
                                 <button id='inventoryMasterButton22' type="button" class="btn btn-primary" style="margin-top: -20px;"
-                                    [disabled]="domain.disableCopyModalGenerateBtn"
+                                    [disabled]="domain.disableCopyModalGenerateBtn" 
                                     (click)="generateContainerForCopyInventories()"
                                     attr.title="{{vari[0].GENERATE }}">
                                     <div>{{ vari[0].GENERATE }}</div>
@@ -440,10 +262,10 @@
                 </div>
                 <div>
                     <div class='col-md-12'>
-                        <tip-grid
-                            [gridContainer]="copyRecordGeneratorGridContainer"
+                        <tip-grid 
+                            [gridContainer]="copyRecordGeneratorGridContainer" 
                             [gridConfig]="copyRecordGeneratorGridConfig"
-                            [results]="domain.copyRecordGenerateList"
+                            [results]="domain.copyRecordGenerateList" 
                             [templates]="[
                                 {templateName: 'copyRecordGeneratorGridViewTemplate', template: copyRecordGeneratorGridViewTemplate},
                                 {templateName: 'copyRecordGeneratorGridEditTemplate', template: copyRecordGeneratorGridEditTemplate}
@@ -511,6 +333,365 @@
     </div>
 </div>
 
+<!-- Moved from List for mass update -->
+<!-- Mass Update modal -->
+<div class="modal" id="massUpdateRequalificationModal" tabindex="-1" role="dialog" data-backdrop="static"
+     aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="pull-left">
+                    <h4 class="modal-title">{{vari[0].REQUALIFICATION_UPDATE}}</h4>
+                </div>
+                <div class="pull-right">
+                    <button id='refreshNewFields' class="btn btn-default" attr.title="{{vari[0].REFRESH}}" style="margin-right: 10px;" (click)="confirmNewValuesRecalculation()">
+                        <i class="fa fa-refresh"></i>
+                    </button>
+                    <button id='inventoryMasterListButton3' type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" data-dismiss="modal" (click)="resetMassUpdateData()">
+                        <div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL }}</div>
+                    </button>
+                    <button id='inventoryMasterListButton4' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}"
+                        (click)="massUpdateClickOk()">
+                        <div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-6">
+                                <div class = "row">
+                                    <div class = "col-md-6">
+                                        <label>{{vari[0].REQUALIFICATION}}</label>
+                                        <input id='inventoryMasterList1' type="radio" name="massUpdateType" [(ngModel)]="domain.massUpdateType" [disabled]="isMassUpdateRadioDisabled()" value="requalification"/>
+                                    </div>
+                                    <div class = "col-md-6">
+                                        <label>{{vari[0].UPDATE}}</label>
+                                        <input id='inventoryMasterList2' type="radio" name="massUpdateType" [(ngModel)]="domain.massUpdateType" [disabled]="isMassUpdateRadioDisabled()" value="update"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <!--Requalification field-->
+                            <div class="col-md-6">
+                                <label class="formText">{{vari[0].DATE_OF_REQUALIFICATION}}</label>
+                                <span class="required">*</span>
+                                <tip-date-field  
+                                    className="form-control" 
+                                    type="date" 
+                                    min="1900-01-01"
+                                    [readOnly]="!canEdit()"
+                                    [(value)]="domain.dateOfRequalification"
+                                    width="80%">
+                                </tip-date-field>
+                            </div>
+                            <!--Mass & Requalification field-->
+                            <div class = "col-md-6">
+                                <label class="formText">{{vari[0].NEW_SHELF_LIFE_EXPIRATION_DATE}}</label>
+                                <tip-date-field
+                                    inputId="newShelfLife"
+                                    className="form-control"
+                                    [(value)]="domain.newShelfLifeExpirationDateMass"
+                                    [readOnly]="!domain.allowShelfLifeExpEdit || domain.statusUpdateOnly || !canEdit()"
+                                    width="80%">
+                                </tip-date-field>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-6">
+                                <label class="formText">{{vari[0].INVENTORY_STATUS}}</label>
+                                <select id='inventoryMasterListDropdown1' class="form-control" [(ngModel)]="domain.newInvnStatus">
+                                    <option *ngFor="let option of domain.inventoryStatusListForChangeStatus" [value]="option">{{option}}</option>
+                                </select>
+                            </div>
+                            <!--Mass & Requalification field-->
+                            <div class = "col-md-6">
+                                <label class="formText">{{vari[0].NEW_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
+                                <tip-date-field
+                                    [(value)]="domain.newShelfLifeWipExpirationDateMass"
+                                    type="datetime"
+                                    [cssClassMap]="{'form-control': true}"
+                                    [readOnly]="!canEdit()"
+                                    width="80%">
+                                </tip-date-field>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <fieldset class="scheduler-border">
+                            <div class="row margin-btn-rows">
+                                <!--Mass & Requalification field-->
+                                <div class="col-md-5">
+                                    <label class="formText">{{vari[0].NEW_REMAINING_MECHANICAL_LIFE_MINUTES}}</label>
+                                    <input id="newRoomMinutes" type="number" class="form-control" [disabled]="isLifeMinutesFieldsDisabled() || !canEdit()"
+                                        [(ngModel)]="domain.newRemainingRoomMinutesMass" (keypress)="onKeyPress($event)" style="width:80%">
+                                </div>
+                                <!--New field-->
+                                <div class="col-md-5">
+                                    <label class="formText">{{vari[0].NEW_MECHANICAL_LIFE_MINUTES}}</label>
+                                    <input id="newMechanicalLifeMinutes" type="number" class="form-control" [(ngModel)]="domain.newMechanicalLifeMinutes" [disabled]="!canEdit()"
+                                        (keypress)="onKeyPress($event)" style="width:80%">
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <fieldset class="scheduler-border" style="width:80%">
+                                    <div class ="row margin-btn-rows">
+                                        <div class = "col-md-6">
+                                            <label class="formText">{{vari[0].REMAINING_MECHANICAL_LIFE_MINUTES_UPDATE}}</label>
+                                            <input id='inventoryMasterList3' type="number" [(ngModel)]="domain.remainingRoomMinutesUpdate" (keypress)="onKeyPress($event)"
+                                                    [disabled]="isLifeMinutesFieldsDisabled()" class="form-control" style="width:80%">
+                                        </div>
+                                        <div class ="col-md-6" style="padding-left:1.8em">
+                                            <label>{{vari[0].INCREASE}}</label>
+                                            <label class="switch">
+                                                <input id="increaseRemRoomMins" type="checkbox" [disabled]="isLifeMinutesFieldsDisabled()"
+                                                    (click)="triggerRoomMinIncDec()" [checked]="domain.increaseRemRoomMins" />
+                                                <span class="slider round"></span>
+                                            </label> <br>
+                                            <label>{{vari[0].DECREASE}}</label>
+                                            <label class="switch">
+                                                <input id="decreaseRemRoomMins" type="checkbox" [disabled]="isLifeMinutesFieldsDisabled()"
+                                                    (click)="triggerRoomMinIncDec()" [checked]="domain.decreaseRemRoomMins"/>
+                                                <span class="slider round"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6">
+                        <div class="row margin-btn-rows">
+                            <!--Requalification field-->
+                             <div class="col-md-6">
+                                <label >{{vari[0].NEW_LIFE_LIMIT_EXP_DATE}}</label>
+                                <tip-date-field
+                                    inputId="newLifeLimitExpDate"
+                                    className="form-control"
+                                    [(value)]="domain.newLifeLimitExpDate"
+                                    [readOnly]="!canEdit()" 
+                                    width="80%">
+                                </tip-date-field>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="formText">{{vari[0].NEW_STORAGE_LIFE_EXPIRATION_DATE}}</label>
+                                <tip-date-field
+                                    inputId="newStorageLife"
+                                    className="form-control"
+                                    [(value)]="domain.newStorageLifeExpirationDate"
+                                    [readOnly]="!domain.allowShelfLifeExpEdit || domain.statusUpdateOnly"
+                                    width="80%">
+                                </tip-date-field>
+                            </div>
+                        </div>
+                        <div class="row margin-btn-rows">
+                            <fieldset class="scheduler-border">
+                                <div class="col-md-6 m-bt-10-px">
+                                    <div class="col-xs-12 col-sm-6 col-md-6 no-wrap-no-padding" 
+                                        *ngFor="let option of domain.shelfLifeCalcDateTypeOptions">
+                                        <input id='inventoryMasterList4'
+											type="radio"
+											name="shelfLifeCalcDateType"
+											[(ngModel)]="domain.shelfLifeCalcDateType"
+											[value]="option.displayKey || option"
+											(ngModelChange)="handleMassUpdateShelfLifeCalcDateTypeChange()" />
+										{{option.displayValue || option}}
+                                    </div>
+                                </div>
+                                <div class="col-md-6 form-inline m-bt-10-px">
+                                    <label class="formText">{{vari[0].DATE_OF_INV_MANUFACTURE_SHIPPED}}</label>
+                                    <br>
+                                    <tip-date-field
+                                        [(value)]="domain.dateOfInvManRecShi"
+                                        type="datetime"
+                                        showMessageInModal="true"
+                                        [cssClassMap]="{'form-control': true}">
+                                    </tip-date-field>
+                                    <button id='inventoryMasterListButton2' class="btn btn-default" attr.title="{{vari[0].REFRESH}}"
+                                            [disabled]="domain.dateOfInvManRecShi == null" (click)="confirmShelfLifeExpirationRecalculation()">
+                                        <i class="fa fa-refresh"></i>
+                                    </button>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <fieldset class="scheduler-border">
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-5">
+                                    <label class="formText">{{vari[0].NEW_REMAINING_HANDLING_LIFE_MINUTES}}</label>
+                                    <input id="newRemainingHandlingLifeMinutes" type="number" class="form-control" [disabled]="isLifeMinutesFieldsDisabled()"
+                                            [(ngModel)]="domain.newRemainingHandlingLifeMinutes" (keypress)="onKeyPress($event)" style="width:80%">
+                                </div>
+                                <!--New field-->
+                                <div class="col-md-5">
+                                    <label class="formText">{{vari[0].NEW_HANDLING_LIFE_MINUTES}}</label>
+                                    <input id="newHandlingLifeMinutes" type="number" class="form-control" [(ngModel)]="domain.newHandlingLifeMinutes" [disabled]="!canEdit()"
+                                            (keypress)="onKeyPress($event)" style="width:80%">
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <fieldset class="scheduler-border" style="width:80%">
+                                    <div class ="row margin-btn-rows">
+                                        <div class="col-md-6">
+                                            <label class="formText">{{vari[0].REMAINING_HANDLING_LIFE_MINUTES_UPDATE}}</label>
+                                            <input id='inventoryMasterList11' type="number" [(ngModel)]="domain.remainingHandlingLifeMinutesUpdate" (keypress)="onKeyPress($event)"
+                                                    [disabled]="isLifeMinutesFieldsDisabled()" class="form-control" style="width:80%">
+                                        </div>
+                                        <div class ="col-md-6" style="padding-left:1.8em">
+                                            <label>{{vari[0].INCREASE}}</label>
+                                            <label class="switch">
+                                                <input id="increaseRemHandlingLifeMins" type="checkbox" [disabled]="isLifeMinutesFieldsDisabled()"
+                                                    (click)="triggerHandlingLifeMinIncDec()" [checked]="domain.increaseRemHandlingLifeMins" />
+                                                <span class="slider round"></span>
+                                            </label> <br>
+                                            <label>{{vari[0].DECREASE}}</label>
+                                            <label class="switch">
+                                                <input id="decreaseRemHandlingLifeMins" type="checkbox" [disabled]="isLifeMinutesFieldsDisabled()"
+                                                    (click)="triggerHandlingLifeMinIncDec()" [checked]="domain.decreaseRemHandlingLifeMins"/>
+                                                <span class="slider round"></span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-6">
+                        <div class="row margin-btn-rows" *ngIf="shouldShowContainerQuantity()">
+                            <fieldset class="scheduler-border">
+                                <div class="row margin-btn-rows">
+                                     <div class="col-md-9">
+                                        <div class="row margin-btn-rows">
+                                            <div class="col-md-6">
+                                                <label class="formText">{{vari[0].NEW_REMAINING_CONTAINER_QUANTITY}}</label>
+                                                <input id="inventoryMasterList7" type="text" class="form-control"
+                                                    validate-number min="0" makeValidFloatingPointData [integerLen]="10" [floatLen]="4"
+                                                    [(ngModel)]="domain.newRemainingContainerQty" [disabled]="domain.remainingContainerQtyUpdate || domain.statusUpdateOnly">
+                                            </div>  
+                                            <div class="col-md-6">
+                                                <label>{{vari[0].PRE_RELEASE_NUMBER}}</label>
+                                                <input id='inventoryMasterList5' type="text" [(ngModel)]="domain.preReleaseNumberUpdate" [disabled]="domain.clearPreReleaseNumber == 'T'"
+                                                    capitalize="true" class="form-control" maxlength="50">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="mt-30-px">
+                                            <input id='inventoryMasterList6' type="checkbox" [(ngModel)]="domain.clearPreReleaseNumber" (ngModelChange)="domain.preReleaseNumberUpdate = ''"
+                                                    tipTrueFalseValue trueValue="T" falseValue="F"
+                                                    (focus)="helpModalListener(vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:5')">
+                                            {{vari[0].CLEAR_EXISTING}}
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="row margin-btn-rows">
+                                    <fieldset class="scheduler-border" style="width:80%">
+                                        <div class ="row margin-btn-rows">
+                                            <div class="col-md-6">
+                                                <label class="formText">{{vari[0].REMAINING_CONTAINER_QTY_UPDATE}}</label>
+                                                <input id='inventoryMasterList8' type="text" class="form-control" style="width:80%"
+                                                validate-number makeValidFloatingPointData [integerLen]="10" [floatLen]="4"
+                                                    [(ngModel)]="domain.remainingContainerQtyUpdate" [disabled]="domain.newRemainingContainerQty || domain.statusUpdateOnly">
+                                            </div>
+                                            <div class ="col-md-6">
+                                                <label>{{vari[0].INCREASE}}</label>
+                                                <label class="switch">
+                                                    <input id="inventoryMasterList9" type="checkbox" [disabled]="domain.newRemainingContainerQty || domain.statusUpdateOnly"
+                                                        (click)="triggerContainerQtyIncDec()" [checked]="domain.increaseRemContainerQty"/>
+                                                    <span class="slider round"></span>
+                                                </label> <br>
+                                                <label>{{vari[0].DECREASE}}</label>
+                                                <label class="switch">
+                                                    <input id="inventoryMasterList10" type="checkbox" [disabled]="domain.newRemainingContainerQty || domain.statusUpdateOnly"
+                                                        (click)="triggerContainerQtyIncDec()" [checked]="domain.decreaseRemContainerQty"/>
+                                                    <span class="slider round"></span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                </div>
+                                <div class="margin-btn-rows width-percentage-80">
+                                    <label class="wrap-lablel" attr.title="{{vari[0].REASON_FOR_ADJUSTMENT}}" >{{vari[0].REASON_FOR_ADJUSTMENT}}</label>
+                                    <textarea id="massUpdateReasonForAdjustmentTextId"
+                                        [ngClass]="{'required-field': isReasonForAdjustmentRequired()}"
+                                        [(ngModel)]="domain.massReasonForAdjustmentOfContainerQty"
+                                        rows="5" maxlength="200"
+                                        class="form-control textarea-smaller">
+                                    </textarea>
+                                </div>
+                            </fieldset>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <fieldset class="scheduler-border">
+                            <div class="row margin-btn-rows">
+                                <!--New field-->
+                                <div class="col-md-5">
+                                    <label class="formText">{{vari[0].NEW_ACCUMULATED_TIME}}</label>
+                                    <input id="newAccumulatedTime" type="number" class="form-control" [(ngModel)]="domain.newAccumulatedTime" [disabled]="true"
+                                            (keypress)="onKeyPress($event)" style="width:80%">
+                                </div>
+                                <!--New field-->
+                                <div class="col-md-5">
+                                    <label class="formText">{{vari[0].NEW_STAGING_LIFE_MINUTES}}</label>
+                                    <input id="newStagingLifeMinutes" type="number" class="form-control" [(ngModel)]="domain.newStagingLifeMinutes" [disabled]="true"
+                                            (keypress)="onKeyPress($event)" style="width:80%">
+                                </div>
+                            </div>
+                        </fieldset>
+                        <div class="margin-btn-rows width-percentage-80">
+                            <label for="">{{ vari[0].COMMENTS }}</label>
+                            <div id="massCommentsContainer">
+                                <dx-html-editor id='inventoryMasterListHTMLEditor1' #massCommentsEditor
+                                    [(value)]="domain.massCommentsText"
+                                    [ngStyle]="{'resize': 'vertical'}"
+                                    [height]="175">
+                                </dx-html-editor>
+                            </div>
+                            <tip-attachment-bar #inventoryMassUpdateAttachement
+                                [(settings)]="domain.attachmentSettings"
+                                (saveAttachmentGrp)="attachmentSaveEvent($event)"
+                                [vari]="vari">
+                            </tip-attachment-bar>
+                        </div>
+                    </div>
+                </div>
+                <div class = "row margin-btn-rows">
+                    <div class = "col-md-12">
+                        <div class="divider py-1 bg-dark"><hr></div>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class = "col-md-12">
+                        <div *ngIf = "domain.showWarningMsgForRequalification">
+                            <div class="text-danger">{{vari[0].WARNING_MSG_FOR_REQUALIFICATION}}</div>
+                        </div>
+                        <div>
+                            <tip-grid
+                                [gridContainer]="domain.inventoryMasterMassListGridContainer"
+                                [gridConfig]="domain.inventoryMasterMassListGridConfig"
+                                [results]="domain.selectedRowsDataForMassUpdate"
+                                [stateGenericName]="domain.inventoryMasterMassListGenericName"
+                                [gridHelper]="domain.inventoryMasterMassListGridHelper"
+                                [lang]="vari[0]">
+                            </tip-grid>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
 <ng-template #copyRecordGeneratorGridViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
@@ -525,416 +706,6 @@
         </dx-text-box>
     </div>
 </ng-template>
-
-<!-- Enhanced TCM Requalification Modal for Header Button (Bug TFS-2331817) -->
-<div class="modal revised-modal" id="inventoryMassUpdateModal" tabindex="-1" role="dialog" data-backdrop="static"
-     aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 30px; width:95%; max-width:1400px;">
-        <div class="modal-content">
-            <!-- Modal Header -->
-            <div class="modal-header" style="padding: 6px 12px; border-bottom: 1px solid #ddd; background-color: #f8f9fa;">
-                <div class="row">
-                    <div class="col-md-6">
-                        <h4 style="margin: 0; color: #333; font-weight: normal; font-size: 16px;">{{vari[0].MASS_REQ_UPDATE}}</h4>
-                    </div>
-                    <div class="col-md-6 text-right">
-                        <button type="button" class="btn btn-sm btn-default" style="margin-right: 5px;"
-                                (click)="refreshValues()" title="Refresh values" [disabled]="isModalReadOnly">
-                            <i class="fa fa-refresh" style="font-size: 12px;"></i>
-                        </button>
-                        <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">Cancel</button>
-                        <button type="button" class="btn btn-sm btn-primary" [disabled]="!canEdit()"
-                            (click)="handleEnhancedModalOk()">Ok</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="modal-body" style="padding: 8px;">
-                <!-- W1 SECTION (Top Left) -->
-                <div class="row" style="margin: 0; margin-bottom: 8px;">
-                    <div class="col-md-6" style="padding-left: 5px; padding-right: 5px;">
-                        <div style="border: 1px solid #ddd; background-color: #fafafa; padding: 8px; min-height: 420px; display: flex; flex-direction: column;">
-                            <!-- Row 1: Requalification/Update -->
-                            <div class="row" style="margin-bottom: 8px;">
-                                <div class="col-md-6">
-                                    <label style="font-size: 10px; margin-right: 10px;">
-                                        <input type="radio" name="modalType" value="requalification"
-                                               [(ngModel)]="modalMode"
-                                               [checked]="modalMode === 'requalification'"
-                                               [disabled]="launchedFromHeader || !allowRequalification()"
-                                               style="margin-right: 4px;">{{vari[0].REQUALIFICATION}}
-                                    </label>
-                                    <label style="font-size: 10px;">
-                                        <input type="radio" name="modalType" value="update"
-                                               [(ngModel)]="modalMode"
-                                               [checked]="modalMode === 'update'"
-                                               [disabled]="launchedFromHeader"
-                                               style="margin-right: 4px;">{{vari[0].UPDATE}}
-                                    </label>
-                                </div>
-                                <div class="col-md-6">
-                                    <!-- Empty for spacing -->
-                                </div>
-                            </div>
-
-                            <!-- Row 2: Date of Requalification and New Shelf Life Expiration Date -->
-                            <div class="row" style="margin-bottom: 8px;">
-                                <div class="col-md-6">
-                                    <label class="formText">{{vari[0].DATE_OF_REQUALIFICATION}} <span style="color: red;">*</span></label>
-                                    <div class="input-group">
-                                        <input type="date" class="form-control"
-                                               style="font-size: 10px; height: 20px; color: blue !important;"
-                                               [(ngModel)]="domain.dateOfRequalification"
-                                               [readonly]="isModalReadOnly">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <label class="formText">{{vari[0].NEW_SHELF_LIFE_EXPIRATION_DATE}}</label>
-                                    <div class="input-group">
-                                        <input type="date" class="form-control"
-                                               style="font-size: 10px; height: 20px; color: blue !important;"
-                                               [(ngModel)]="domain.newShelfLifeExpirationDate"
-                                               [readonly]="isModalReadOnly">
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Row 3: Inventory Status and New Shelf Life WIP Expiration Date -->
-                            <div class="row" style="margin-bottom: 8px;">
-                                <div class="col-md-6">
-                                    <label class="formText">{{vari[0].INVENTORY_STATUS}}</label>
-                                    <select class="form-control" style="font-size: 10px; height: 20px;" [(ngModel)]="domain.inventoryStatus">
-                                        <option *ngFor="let option of domain.inventoryStatusListForChangeStatus" [value]="option">{{option}}</option>
-                                    </select>
-                                </div>
-                                <div class="col-md-6">
-                                    <label class="formText">{{vari[0].NEW_SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
-                                    <tip-date-field
-                                        [(value)]="domain.newShelfLifeWipExpirationDate"
-                                        type="datetime"
-                                        showMessageInModal="true"
-                                        [cssClassMap]="{'form-control': true}">
-                                    </tip-date-field>
-                                </div>
-                            </div>
-
-                            <!-- Row 4: New Storage Life Expiration Date and New Life Limit Expiration Date -->
-                            <div class="row" style="margin-bottom: 8px;">
-                                <div class="col-md-6">
-                                    <label class="formText">{{vari[0].NEW_STORAGE_LIFE_EXPIRATION_DATE}}</label>
-                                    <div class="input-group">
-                                        <input type="date" class="form-control"
-                                               style="font-size: 10px; height: 20px; color: blue !important;"
-                                               [(ngModel)]="domain.newStorageLifeExpirationDate"
-                                               [readonly]="isModalReadOnly">
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <label class="formText">{{vari[0].NEW_LIFE_LIMIT_EXPIRATION_DATE}}</label>
-                                    <div class="input-group">
-                                        <input type="date" class="form-control"
-                                               style="font-size: 10px; height: 20px; color: blue !important;"
-                                               [(ngModel)]="newLifeLimitExpDate"
-                                               (ngModelChange)="onNewLifeLimitExpDateChange()"
-                                               [readonly]="isModalReadOnly">
-                                    </div>
-                                </div>
-                            </div>
-
-
-                            <!-- Date Selection Radio Buttons with Date Field -->
-                            <div class="row" style="margin-bottom: 8px;">
-                                <fieldset class="scheduler-border" style="padding: 8px;">
-                                    <div class="col-md-6">
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <label style="font-size: 10px; margin-bottom: 2px;">
-                                                    <input type="radio" name="dateType" style="margin-right: 4px;">{{vari[0].DATE_OF_INVENTORY}}
-                                                </label><br>
-                                                <label style="font-size: 10px;">
-                                                    <input type="radio" name="dateType" style="margin-right: 4px;">{{vari[0].DATE_OF_RECEIPT}}
-                                                </label>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <label style="font-size: 10px; margin-bottom: 2px;">
-                                                    <input type="radio" name="dateType" style="margin-right: 4px;">{{vari[0].DATE_OF_MANUFACTURE}}
-                                                </label><br>
-                                                <label style="font-size: 10px;">
-                                                    <input type="radio" name="dateType" style="margin-right: 4px;">{{vari[0].DATE_SHIPPED}}
-                                                </label>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label class="formText">{{vari[0].DATE_OF_INV_MANUFACTURE_SHIPPED}}</label>
-                                        <div class="input-group" style="width: 80%;">
-                                            <tip-date-field
-                                                [(value)]="currentDateOfReceiptCompletion"
-                                                type="datetime"
-                                                showMessageInModal="true"
-                                                [cssClassMap]="{'form-control': true}">
-                                            </tip-date-field>
-                                            <div class="input-group-btn">
-                                                <button class="btn btn-default" style="height: 20px; padding: 1px 4px; font-size: 10px;"
-                                                        (click)="refreshDateOfInvManRecShi()" attr.title="{{vari[0].REFRESH}}" [disabled]="isModalReadOnly">
-                                                    <i class="fa fa-refresh"></i>
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </fieldset>
-                            </div>
-
-                            <!-- Container Quantity Section (JMW-0001.05: Hidden when modalMode is 'requalification') -->
-                            <div class="row" style="margin-bottom: 4px;" *ngIf="modalMode !== 'requalification'">
-                                <fieldset class="scheduler-border" style="padding: 8px; width: 100%;">
-                                    <div class="col-md-6">
-                                        <label class="formText">{{vari[0].NEW_REMAINING_CONTAINER_QUANTITY}}</label>
-                                        <input type="text" class="form-control" style="font-size: 10px; height: 20px; color: blue !important;">
-                                    </div>
-                                    <div class="col-md-6">
-                                        <div class="row">
-                                            <div class="col-md-8">
-                                                <label class="formText">{{vari[0].PRE_RELEASE_NUMBER}}</label>
-                                                <input type="text" class="form-control" style="font-size: 10px; height: 20px; color: blue !important;">
-                                            </div>
-                                            <div class="col-md-4" style="padding-left: 5px;">
-                                                <label style="font-size: 10px; margin-top: 15px;">
-                                                    <input type="checkbox" style="margin-right: 4px;">{{vari[0].CLEAR_EXISTING}}
-                                                </label>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="col-md-12" style="margin-top: 8px;">
-                                        <label class="formText">{{vari[0].REMAINING_CONTAINER_QTY_UPDATE}}</label>
-                                        <div style="display: flex; align-items: center; gap: 10px;">
-                                            <input type="text" class="form-control" style="font-size: 10px; height: 20px; width: 50%; color: #333 !important;">
-                                            <div style="display: flex; flex-direction: column; gap: 3px;">
-                                                <div style="display: flex; align-items: center; gap: 5px;">
-                                                    <span style="font-size: 10px; width: 60px;">{{vari[0].INCREASE}}</span>
-                                                    <label class="switch" style="position: relative; display: inline-block; width: 34px; height: 20px;" (click)="selectContainerAction('increase')">
-                                                        <input type="radio" name="containerQtyAction" value="increase" style="opacity: 0; width: 0; height: 0;" [(ngModel)]="containerQtyActionType" [value]="'increase'">
-                                                        <span class="slider" [ngClass]="{'checked': containerQtyActionType === 'increase'}" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; border-radius: 18px; transition: .4s;">
-                                                            <span style="position: absolute; content: ''; height: 14px; width: 14px; left: 2px; bottom: 2px; background-color: white; border-radius: 50%; transition: .4s; transform: translateX(0);" [style.transform]="containerQtyActionType === 'increase' ? 'translateX(16px)' : 'translateX(0)'"></span>
-                                                        </span>
-                                                    </label>
-                                                </div>
-                                                <div style="display: flex; align-items: center; gap: 5px;">
-                                                    <span style="font-size: 10px; width: 60px;">{{vari[0].DECREASE}}</span>
-                                                    <label class="switch" style="position: relative; display: inline-block; width: 34px; height: 20px;" (click)="selectContainerAction('decrease')">
-                                                        <input type="radio" name="containerQtyAction" value="decrease" style="opacity: 0; width: 0; height: 0;" [(ngModel)]="containerQtyActionType" [value]="'decrease'">
-                                                        <span class="slider" [ngClass]="{'checked': containerQtyActionType === 'decrease'}" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; border-radius: 18px; transition: .4s;">
-                                                            <span style="position: absolute; content: ''; height: 14px; width: 14px; left: 2px; bottom: 2px; background-color: white; border-radius: 50%; transition: .4s; transform: translateX(0);" [style.transform]="containerQtyActionType === 'decrease' ? 'translateX(16px)' : 'translateX(0)'"></span>
-                                                        </span>
-                                                    </label>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </fieldset>
-                            </div>
-
-                            <!-- Reason for Adjustment -->
-                            <div class="row" style="margin-top: 8px; flex: 1;"  *ngIf="modalMode !== 'requalification'">
-                                <div class="col-md-12">
-                                    <label class="formText">{{vari[0].REASON_FOR_ADJUSTMENT}}</label>
-                                    <textarea class="form-control" rows="6"
-                                            style="font-size: 10px; resize: vertical; height: 140px;"
-                                            [(ngModel)]="massReasonForAdjustmentOfContainerQty" 
-                                            [readonly]="isModalReadOnly"></textarea>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- W2 SECTION (Top Right) -->
-                    <div class="col-md-6" style="padding-left: 5px; padding-right: 5px;">
-                        <div style="border: 1px solid #ddd; background-color: #fafafa; padding: 8px; min-height: 420px; display: flex; flex-direction: column;">
-                            <!-- Enhanced Fields Section -->
-                            <fieldset class="scheduler-border" style="padding: 8px; margin-bottom: 8px;">
-                                <div class="row" style="margin-bottom: 8px;">
-                                    <div class="col-md-6">
-                                        <label class="formText">{{vari[0].NEW_REMAINING_MECHANICAL_LIFE_MINUTES}}</label>
-                                        <input type="number" class="form-control"
-                                               style="font-size: 10px; height: 20px; color: blue !important;"
-                                               [(ngModel)]="newRemainingMechanicalLifeMinutes"
-                                               (ngModelChange)="onFieldValueChange('newRemainingMechanicalLifeMinutes')"
-                                               [readonly]="isModalReadOnly">
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label class="formText">{{vari[0].NEW_MECHANICAL_LIFE_MINUTES}}</label>
-                                        <input type="number" class="form-control"
-                                               style="font-size: 10px; height: 20px; color: blue !important;"
-                                               [(ngModel)]="mechanicalLifeUpdateValue"
-                                               (ngModelChange)="onFieldValueChange('mechanicalLifeUpdateValue')"
-                                               [readonly]="isModalReadOnly">
-                                    </div>
-                                </div>
-
-                                <div class="row" style="margin-bottom: 8px;">
-                                    <div class="col-md-12">
-                                        <label class="formText">{{vari[0].REMAINING_MECHANICAL_LIFE_MINUTES_UPDATE}}</label>
-                                        <div style="display: flex; align-items: center; gap: 10px;">
-                                            <input type="number" class="form-control" style="font-size: 10px; height: 20px; width: 50%; color: #333 !important;"
-                                                   [(ngModel)]="mechanicalLifeUpdateAmount"
-                                                   (ngModelChange)="onMechanicalLifeUpdateChange()"
-                                                   [readonly]="isModalReadOnly">
-                                            <div style="display: flex; flex-direction: column; gap: 3px;">
-                                                <div style="display: flex; align-items: center; gap: 5px;">
-                                                    <span style="font-size: 10px; width: 60px;">{{vari[0].INCREASE}}</span>
-                                                    <label class="switch" style="position: relative; display: inline-block; width: 34px; height: 20px;" (click)="selectMechanicalAction('increase')">
-                                                        <input type="radio" name="mechanicalLifeAction" value="increase" style="opacity: 0; width: 0; height: 0;" [(ngModel)]="mechanicalLifeActionType" [value]="'increase'">
-                                                        <span class="slider" [ngClass]="{'checked': mechanicalLifeActionType === 'increase'}" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; border-radius: 18px; transition: .4s;">
-                                                            <span style="position: absolute; content: ''; height: 14px; width: 14px; left: 2px; bottom: 2px; background-color: white; border-radius: 50%; transition: .4s; transform: translateX(0);" [style.transform]="mechanicalLifeActionType === 'increase' ? 'translateX(16px)' : 'translateX(0)'"></span>
-                                                        </span>
-                                                    </label>
-                                                </div>
-                                                <div style="display: flex; align-items: center; gap: 5px;">
-                                                    <span style="font-size: 10px; width: 60px;">{{vari[0].DECREASE}}</span>
-                                                    <label class="switch" style="position: relative; display: inline-block; width: 34px; height: 20px;" (click)="selectMechanicalAction('decrease')">
-                                                        <input type="radio" name="mechanicalLifeAction" value="decrease" style="opacity: 0; width: 0; height: 0;" [(ngModel)]="mechanicalLifeActionType" [value]="'decrease'">
-                                                        <span class="slider" [ngClass]="{'checked': mechanicalLifeActionType === 'decrease'}" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; border-radius: 18px; transition: .4s;">
-                                                            <span style="position: absolute; content: ''; height: 14px; width: 14px; left: 2px; bottom: 2px; background-color: white; border-radius: 50%; transition: .4s; transform: translateX(0);" [style.transform]="mechanicalLifeActionType === 'decrease' ? 'translateX(16px)' : 'translateX(0)'"></span>
-                                                        </span>
-                                                    </label>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </fieldset>
-
-                            <fieldset class="scheduler-border" style="padding: 8px; margin-bottom: 8px;">
-                                <div class="row" style="margin-bottom: 8px;">
-                                    <div class="col-md-6">
-                                        <label class="formText">{{vari[0].NEW_REMAINING_HANDLING_LIFE_MINUTES}}</label>
-                                        <input type="number" class="form-control"
-                                               style="font-size: 10px; height: 20px; color: blue !important;"
-                                               [(ngModel)]="newRemainingHandlingLifeMinutes"
-                                               (ngModelChange)="onFieldValueChange('newRemainingHandlingLifeMinutes')"
-                                               [readonly]="isModalReadOnly">
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label class="formText">{{vari[0].NEW_HANDLING_LIFE_MINUTES}}</label>
-                                        <input type="number" class="form-control"
-                                               style="font-size: 10px; height: 20px; color: blue !important;"
-                                               [(ngModel)]="handlingLifeUpdateValue"
-                                               (ngModelChange)="onFieldValueChange('handlingLifeUpdateValue')"
-                                               [readonly]="isModalReadOnly">
-                                    </div>
-                                </div>
-
-                                <div class="row" style="margin-bottom: 8px;">
-                                    <div class="col-md-12">
-                                        <label class="formText">{{vari[0].REMAINING_HANDLING_LIFE_MINUTES_UPDATE}}</label>
-                                        <div style="display: flex; align-items: center; gap: 10px;">
-                                            <input type="text" class="form-control" style="font-size: 10px; height: 20px; width: 50%; color: #333 !important;">
-                                            <div style="display: flex; flex-direction: column; gap: 3px;">
-                                                <div style="display: flex; align-items: center; gap: 5px;">
-                                                    <span style="font-size: 10px; width: 60px;">{{vari[0].INCREASE}}</span>
-                                                    <label class="switch" style="position: relative; display: inline-block; width: 34px; height: 20px;" (click)="selectHandlingAction('increase')">
-                                                        <input type="radio" name="handlingLifeAction" value="increase" style="opacity: 0; width: 0; height: 0;" [(ngModel)]="handlingLifeActionType" [value]="'increase'">
-                                                        <span class="slider" [ngClass]="{'checked': handlingLifeActionType === 'increase'}" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; border-radius: 18px; transition: .4s;">
-                                                            <span style="position: absolute; content: ''; height: 14px; width: 14px; left: 2px; bottom: 2px; background-color: white; border-radius: 50%; transition: .4s; transform: translateX(0);" [style.transform]="handlingLifeActionType === 'increase' ? 'translateX(16px)' : 'translateX(0)'"></span>
-                                                        </span>
-                                                    </label>
-                                                </div>
-                                                <div style="display: flex; align-items: center; gap: 5px;">
-                                                    <span style="font-size: 10px; width: 60px;">{{vari[0].DECREASE}}</span>
-                                                    <label class="switch" style="position: relative; display: inline-block; width: 34px; height: 20px;" (click)="selectHandlingAction('decrease')">
-                                                        <input type="radio" name="handlingLifeAction" value="decrease" style="opacity: 0; width: 0; height: 0;" [(ngModel)]="handlingLifeActionType" [value]="'decrease'">
-                                                        <span class="slider" [ngClass]="{'checked': handlingLifeActionType === 'decrease'}" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; border-radius: 18px; transition: .4s;">
-                                                            <span style="position: absolute; content: ''; height: 14px; width: 14px; left: 2px; bottom: 2px; background-color: white; border-radius: 50%; transition: .4s; transform: translateX(0);" [style.transform]="handlingLifeActionType === 'decrease' ? 'translateX(16px)' : 'translateX(0)'"></span>
-                                                        </span>
-                                                    </label>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </fieldset>
-
-                            <div class="row" style="margin-bottom: 8px;">
-                                <div class="col-md-6">
-                                    <label class="formText">{{vari[0].NEW_ACCUMULATED_TIME}}</label>
-                                    <input type="number" class="form-control"
-                                           style="font-size: 10px; height: 20px; background-color: #f0f0f0; color: blue !important;"
-                                           [(ngModel)]="newAccumulatedTime"
-                                           readonly>
-                                </div>
-                                <div class="col-md-6">
-                                    <label class="formText">{{vari[0].NEW_STAGING_LIFE_MINUTES}}</label>
-                                    <input type="number" class="form-control"
-                                           style="font-size: 10px; height: 20px; background-color: #f0f0f0; color: blue !important;"
-                                           [(ngModel)]="newStagingLifeMinutes"
-                                           readonly>
-                                </div>
-                            </div>
-
-                            <!-- Comments Section in W2 -->
-                            <div class="row" style="margin-top: 8px; flex: 1;">
-                                <div class="col-md-12">
-                                    <label class="formText">{{vari[0].COMMENTS}}</label>
-                                    <textarea class="form-control" rows="8" style="font-size: 10px; resize: vertical; height: 180px; margin-bottom: 5px;" [(ngModel)]="domain.requalificationCommentText" [readonly]="isModalReadOnly"></textarea>
-                                    <!-- Proper Attachment Bar -->
-                                    <tip-attachment-bar #requalificationCommentsAttachment
-                                        [vari]="vari"
-                                        [(settings)]="requalificationCommentsAttachmentSettings"
-                                        (saveAttachmentGrp)="saveRequalificationCommentsAttachment($event)">
-                                    </tip-attachment-bar>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-                </div>
-
-                <!-- W3 SECTION (Bottom) - Grid -->
-                <div class="row" style="margin: 0;">
-                    <div class="col-md-12" style="padding-left: 5px; padding-right: 5px;">
-                        <div class="panel panel-default" style="border: 1px solid #ddd;">
-                            <div class="panel-body" style="padding: 8px;">
-                                <div *ngIf="showWarningMsgForRequalification" style="margin-bottom: 8px;">
-                                    <div class="alert alert-warning" style="padding: 6px; margin-bottom: 0; font-size: 11px;">
-                                        {{vari[0].WARNING_MSG_FOR_REQUALIFICATION}}
-                                    </div>
-                                </div>
-                                <div style="height: 300px; overflow: auto;">
-                                    <tip-grid
-                                        [gridContainer]="inventoryMasterListGridContainer"
-                                        [gridConfig]="inventoryMasterListGridConfig"
-                                        [results]="domain.curretnlySelectedInventoryMasterRows"
-                                        [stateGenericName]="inventoryMasterListGenericName"
-                                        [gridHelper]="inventoryMasterListGridHelper"
-                                        [lang]="vari[0]">
-                                    </tip-grid>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Modal Footer - Hidden as per requirement -->
-            <!-- Cancel and Update buttons removed from bottom as requested -->
-            <div class="modal-footer" style="padding: 8px 15px; border-top: 1px solid #ddd; background-color: #f8f9fa; display: none;">
-                <button id='inventoryMassUpdateCancelBtn' type="button" class="btn btn-default"
-                        data-dismiss="modal"
-                        attr.title="{{vari[0].CANCEL}}"
-                        (click)="closeEnhancedModal()">
-                    <div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL }}</div>
-                </button>
-                <button id='inventoryMassUpdateBtn' type="button" class="btn btn-primary"
-                        attr.title="{{vari[0].UPDATE}}"
-                        (click)="saveEnhancedRequalification()"
-                        [disabled]="isModalReadOnly">
-                    <div class="fixed-length" style="width: 55px;">{{ vari[0].UPDATE }}</div>
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
 
 <tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
 <tip-download-file [vari]="vari[0]"></tip-download-file>

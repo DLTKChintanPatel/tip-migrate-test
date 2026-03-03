@@ -5069,7 +5069,16 @@ public class CommonCodeMaintService {
         }
         long memoHistMtsn = memoService.saveMemoHist("GT", req.getBusinessUnit(), req.getInstText());
         gtCalCriteriaSpecificDAO.saveOrUpdate(newgtCalCriteria, req.isIsNew(), req.getRequiredToolsList(), memoHistMtsn);
-        gtCalCriteria = gtCalCriteriaSpecificDAO.getSpecificCalibrationByCritSn(businessUnits, newgtCalCriteria.getCritSn());
+
+        // Bug Fix 2581788: Return history record instead of current record to ensure INST_MTSN points to GT_MEMO_HIST
+        // This matches the client's useHistory="T" parameter that queries GT_MEMO_HIST for instruction text
+        GtCalCriteriahst gtCalCriteriaHst = gtCalCriteriaSpecificDAO.getSpecCalibrationHistHighestRevision(businessUnits, newgtCalCriteria.getCritSn());
+
+        // Convert history record to GtCalCriteria for response
+        gtCalCriteria = new GtCalCriteria();
+        String[] excludedPropertiesForResponse = {"gtCalCriteriahstPk"};
+        BeanUtils.copyProperties(gtCalCriteriaHst, gtCalCriteria, excludedPropertiesForResponse);
+
         response.setGtCalCriteria(gtCalCriteria);
         return response;
     }

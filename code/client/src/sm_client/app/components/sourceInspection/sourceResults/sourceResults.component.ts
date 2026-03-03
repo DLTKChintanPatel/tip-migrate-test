@@ -2371,7 +2371,68 @@ export class SourceResultsComponent extends SourceInspectionCommonController imp
                 return 0;
             });
         }
+
+        // FIX: Preserve unsaved measurements before overwriting siCriteriaDTO
+        // Store a map of unsaved measurements/attributes keyed by unique row identifier
+        const unsavedChanges = new Map<string, any>();
+        if (this.siCriteriaDTO && this.siCriteriaDTO.length > 0) {
+            this.siCriteriaDTO.forEach(row => {
+                // Create unique key for each row using criteria identifiers
+                const rowKey = `${row.critCode}_${row.critSN}_${row.critType}_${row.numResultSn}`;
+
+                // Store unsaved measurements/attributes that exist in memory but might not be saved
+                if (lodash.isNumber(row.measure) || row.attribute ||
+                    lodash.isNumber(row.measurePassQty) || lodash.isNumber(row.measureFailQty)) {
+                    unsavedChanges.set(rowKey, {
+                        measure: row.measure,
+                        attribute: row.attribute,
+                        measurePassQty: row.measurePassQty,
+                        measureFailQty: row.measureFailQty,
+                        passQty: row.passQty,
+                        failQty: row.failQty,
+                        operationStatus: row.operationStatus,
+                        defectCode: row.defectCode
+                    });
+                }
+            });
+        }
+
         this.siCriteriaDTO = data.siCriteriaDTO;
+
+        // FIX: Restore unsaved measurements after loading from domain
+        if (this.siCriteriaDTO && unsavedChanges.size > 0) {
+            this.siCriteriaDTO.forEach(row => {
+                const rowKey = `${row.critCode}_${row.critSN}_${row.critType}_${row.numResultSn}`;
+                const savedChanges = unsavedChanges.get(rowKey);
+
+                if (savedChanges) {
+                    // Only restore if the domain data doesn't have the measurement
+                    // (i.e., it was never saved to the database)
+                    if (!lodash.isNumber(row.measure) && lodash.isNumber(savedChanges.measure)) {
+                        row.measure = savedChanges.measure;
+                        row.measurePassQty = savedChanges.measurePassQty;
+                        row.measureFailQty = savedChanges.measureFailQty;
+                    }
+                    if (!row.attribute && savedChanges.attribute) {
+                        row.attribute = savedChanges.attribute;
+                        row.measurePassQty = savedChanges.measurePassQty;
+                        row.measureFailQty = savedChanges.measureFailQty;
+                    }
+                    // Restore pass/fail quantities if they were updated
+                    if (savedChanges.passQty !== undefined && row.passQty !== savedChanges.passQty) {
+                        row.passQty = savedChanges.passQty;
+                        row.failQty = savedChanges.failQty;
+                    }
+                    // Restore operation status and defect code if they were set
+                    if (savedChanges.operationStatus && !row.operationStatus) {
+                        row.operationStatus = savedChanges.operationStatus;
+                    }
+                    if (savedChanges.defectCode && !row.defectCode) {
+                        row.defectCode = savedChanges.defectCode;
+                    }
+                }
+            });
+        }
 
         //If the inspection was created update the state data.
         //  this.entryStateParameters.risn = data.risn;

@@ -398,7 +398,12 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (!isPivotGridQuery && !params.exportingData) {
-               this.loadGTAssetTransData(params);
+               // PERFORMANCE FIX: Commented out queryAssetTrans preload call
+               // Issue: This call loads first 20 random transactions from entire database (not filtered by displayed tool numbers)
+               // Impact: Adds 5-10 seconds to grid load time for data that is rarely used and mostly irrelevant
+               // Usage: Data only used in "View Asset Transaction" tab, which filters by selected tool (usually results in 0-2 matches from the 20 random records)
+               // Recommendation: Implement on-demand loading when user navigates to View Asset Transaction tab for specific tool
+               // this.loadGTAssetTransData(params);
                gtMasterListGridData = this.formateDateProperty(gtMasterListGridData);
                this.populateGtMasterDescList();
             }
@@ -578,16 +583,20 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     }
 
     buildAdditionalGridColumns(): TipGridColumn[] {
-        let allSelectedRowsKey = this.domain.gridStateInfo.allSelectedRows.map( r => r.rowKey);
+        // TFS-2528864: Commented out allSelectedRowsKey logic - causes unwanted row auto-selection
+        // When user manually selects a row, after 5 seconds this setTimeout re-selects all previously
+        // selected rows (including the first row), causing multiple rows to be selected unexpectedly.
+        // NC module doesn't have this logic and works correctly without it.
+        // let allSelectedRowsKey = this.domain.gridStateInfo.allSelectedRows.map( r => r.rowKey);
         const columns = this.gtMasterGridViewService.getListGridColumns(this.vari[0]);
         let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], this.getGridInstance(),
             this.domain.getListGridCurrentPageResults(), columns, []);
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
-        if (!listNullOrEmpty(additionalColumns)) {
-            setTimeout(()=> {
-                this.getGridInstance().selectRows(allSelectedRowsKey, true);
-            }, 5000);
-        }
+        // if (!listNullOrEmpty(additionalColumns)) {
+        //     setTimeout(()=> {
+        //         this.getGridInstance().selectRows(allSelectedRowsKey, true);
+        //     }, 5000);
+        // }
         return additionalColumns;
     }
 
