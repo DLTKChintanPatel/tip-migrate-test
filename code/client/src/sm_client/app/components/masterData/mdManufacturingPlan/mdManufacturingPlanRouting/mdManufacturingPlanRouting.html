@@ -37,7 +37,6 @@
             </button>
             <button id='lockRecordBtn'
                 class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}"
-                [hidden]="true"
                 [disabled] = "isNullOrEmpty(domain.routingData)">
                     <i class="fa fa-unlock fa-lg"></i>
             </button> 
@@ -50,7 +49,7 @@
                 <button id='mdManufacturingPlanRoutingButton8' class="btn" attr.title="{{vari[0].CANCEL}}" [hidden]="true" [disabled]="!canSaveOrCancel()" (mousedown)="cancelRouting()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
-                <button id='mdManufacturingPlanRoutingButton9' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" [disabled]="!canAudit()" (click)="openAuditHistory()" [hidden]="true">
+                <button id='mdManufacturingPlanRoutingButton9' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" [disabled]="!canAudit()" (click)="openAuditHistory()">
                     <i class="fa fa-history noMargin"></i>
                 </button>
             </div>

@@ -164,13 +164,13 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
     }
 
     // TFS-2434522 / TFS-2506384: Changed parameter name from mrpRouteRev to routingRevision to match GRouteOperationSteps entity
-    public List<GRouteOperationSteps> getGRouteOperationStepsRecord(String routeCode, long routeNumber, long routeRev, String businessUnit,
+    public List<GRouteOperationSteps> getGRouteOperationStepsRecord(String routeCode, long routeNumber, long auditTrailRevision, String businessUnit,
                     String hostOrganization, Long planNumber, Long planRevision, String routingRevision, String alternate, long routingSequenceId){
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         conditions.add(new QueryCondition(ConditionType.EQ, "routeCode", routeCode));
         conditions.add(new QueryCondition(ConditionType.EQ, "routeNumber", routeNumber));
-        conditions.add(new QueryCondition(ConditionType.EQ, "routeRev", routeRev));
+        conditions.add(new QueryCondition(ConditionType.EQ, "auditTrailRevision", auditTrailRevision));  // TFS-2434522: Renamed from "routeRev" to match GRouteOperationSteps entity property
 
 //        if(!isNullorEmpty(hostOrganization)){
 //            cr.add(Restrictions.eq("hostOrganization", hostOrganization));
