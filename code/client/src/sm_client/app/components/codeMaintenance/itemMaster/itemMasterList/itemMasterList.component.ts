@@ -1,6 +1,6 @@
 'use strict';
 
-import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, viewChild, effect, signal} from "@angular/core";
+import {AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, OnInit, viewChild, effect, signal} from "@angular/core";
 import { Router } from '@angular/router';
 import {CodeMaintenanceGridInfo} from "../../genericCodeMaintenance/genericCodeMaintenance.types";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
@@ -61,6 +61,7 @@ import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirecti
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
     selector: 'item-master-list',
     templateUrl: './itemMasterList.html',
     standalone: true,

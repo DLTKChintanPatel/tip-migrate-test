@@ -1,7 +1,7 @@
 // LINT_TAG 45F0FB1D563AFBC2C811B54FE8CAC201837BB5D89702D631E415217B5E5EC476
 'use strict';
 import $log from 'hlog';
-import { AfterViewInit, Component, OnDestroy, OnInit, viewChild, effect, Input } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, effect, Input } from '@angular/core';
 import lodash from "lodash";
 import { CorrectiveActionCommonController } from '../correctiveActionCommon.controller';
 import { CorrectiveActionDomain } from '../correctiveAction.domain';
@@ -46,6 +46,7 @@ export interface CaProcessQueryParams extends QueryRequestDTO {
     previewQuery?: boolean;
 }
 @Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
     selector: 'ca-list',
     templateUrl: './caList.html',
     standalone: true,

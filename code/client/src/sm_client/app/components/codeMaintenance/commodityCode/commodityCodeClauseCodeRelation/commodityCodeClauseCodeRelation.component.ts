@@ -1,4 +1,4 @@
-import { Component, computed, effect, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -28,6 +28,7 @@ import { Router } from '@angular/router';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
     selector: 'commodity-code-form-view',
     templateUrl: './commodityCodeClauseCodeRelation.html',
     standalone: true,
