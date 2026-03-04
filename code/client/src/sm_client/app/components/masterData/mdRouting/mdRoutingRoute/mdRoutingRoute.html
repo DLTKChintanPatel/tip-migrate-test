@@ -26,9 +26,10 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="wrap-lablel" attr.title="{{vari[0].HOST_ORGANIZATION}}">{{vari[0].HOST_ORGANIZATION}}</label>
+                                <!-- Host Organization is not required for Generic interface (TIPQA) MRP Type -->
                                 <select id='hostOrganizationDropdown'
                                     class="form-control"
-                                    [ngClass]="{'required-field': routeCode.hostManaged === 'T'}"
+                                    [ngClass]="{'required-field': routeCode.hostManaged === 'T' && routeCode.hostMrpType !== 'TIPQA'}"
                                     [disabled]="routeCode.hostManaged !== 'T' || domain.screenIsViewOnly || domain.isRouteReadOnly"
                                     (ngModelChange)="onHostOrganizationChange()"
                                     [(ngModel)]="routeCode.hostOrganization"

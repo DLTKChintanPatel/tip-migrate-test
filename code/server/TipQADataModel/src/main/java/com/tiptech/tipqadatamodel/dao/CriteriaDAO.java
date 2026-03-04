@@ -261,18 +261,19 @@ public class CriteriaDAO extends BaseDAO{
     public List<AmCommCrit> getCriteriaByAuditTypeForAudit(String auditTypeCode, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT AM_COMM_CRIT.* \n");
-        sql.append("FROM AM_COMM_CRIT \n");
+        sql.append("SELECT c.AM_COMM_CRIT_PK, c.CRIT_SN, c.CRIT_CODE, c.CRIT_DESC, c.CRIT_REV, c.CRIT_DATE, \n");
+        sql.append("       a.CRIT_CODE_ORDER, \n");
+        sql.append("       c.WHO_MODIFIED, c.SKILL_LEVEL, c.INST_MTSN, c.MIN_SCORE, c.MAX_SCORE, c.WEIGHT, \n");
+        sql.append("       c.PASS_FAIL_REQUIRED, c.R_STATUS, c.ATTACHMENT_GRP, c.BUSINESS_UNIT, c.ATTACHMENT_GRP_TEMPLATE \n");
+        sql.append("FROM AM_COMM_CRIT c \n");
+        sql.append("INNER JOIN AM_AUDIT_TO_CRIT a \n");
+        sql.append("    ON c.CRIT_CODE = a.CRIT_CODE \n");
+        sql.append("    AND c.BUSINESS_UNIT = a.ORIG_BUSINESS_UNIT \n");
         sql.append("WHERE \n");
-        sql.append("    CRIT_CODE IN ( \n");
-        sql.append("        SELECT CRIT_CODE \n");
-        sql.append("        FROM AM_AUDIT_TO_CRIT \n");
-        sql.append("        WHERE \n");
-        sql.append("            BUSINESS_UNIT IN :buList \n");
-        sql.append("            AND AUDIT_TYPE_CODE = :auditTypeCode \n");
-        sql.append("            GROUP BY CRIT_CODE ) \n");
-        sql.append("    AND BUSINESS_UNIT IN :buList \n");
-        sql.append("    AND R_STATUS = :rStatus \n");
+        sql.append("    a.BUSINESS_UNIT IN :buList \n");
+        sql.append("    AND a.AUDIT_TYPE_CODE = :auditTypeCode \n");
+        sql.append("    AND a.R_STATUS = :rStatus \n");
+        sql.append("    AND c.R_STATUS = :rStatus \n");
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("buList", businessUnitList);
         query.setParameter("auditTypeCode", auditTypeCode);
@@ -358,6 +359,10 @@ public class CriteriaDAO extends BaseDAO{
                                                                String ignorePartRev, String substPartRev, String criteriaCert) {
 
         List<RiCriteria> response = new ArrayList<>();
+
+        // Detect database type for database-specific SQL handling
+        boolean isOracle = ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE);
+
         if (businessUnits == null) {
             throw new IllegalArgumentException("Business units cannot be null or empty");
         }
@@ -380,17 +385,35 @@ public class CriteriaDAO extends BaseDAO{
             }
 
             if (isNullorEmpty(partRevision)) {
-                sql.append(" AND (RI_CRITERIA.PART_REVISION IS NULL OR RI_CRITERIA.PART_REVISION = ''");
+                // Oracle treats empty strings as NULL, so only check IS NULL for Oracle
+                // Oracle treats empty strings as NULL, so only check IS NULL for Oracle
+                if (isOracle) {
+                    sql.append(" AND (((RI_CRITERIA.PART_REVISION IS NULL");
+                } else {
+                    sql.append(" AND (((RI_CRITERIA.PART_REVISION IS NULL OR RI_CRITERIA.PART_REVISION = ''");
+                }
             } else {
-                sql.append(" AND (RI_CRITERIA.PART_REVISION = :partRevision");
+                sql.append(" AND (((RI_CRITERIA.PART_REVISION = :partRevision");
                 if ("T".equals(ignorePartRev)) {
-                    sql.append(" OR RI_CRITERIA.PART_REVISION IS NULL OR RI_CRITERIA.PART_REVISION = ''");
+                    // Oracle treats empty strings as NULL, so only check IS NULL for Oracle
+                    if (isOracle) {
+                        sql.append(" OR RI_CRITERIA.PART_REVISION IS NULL");
+                    } else {
+                        sql.append(" OR RI_CRITERIA.PART_REVISION IS NULL OR RI_CRITERIA.PART_REVISION = ''");
+                    }
                 }
             }
             if (!isNullorEmpty(substPartRev)) {
                 sql.append(" OR RI_CRITERIA.PART_REVISION = :substPartRev");
             }
-            sql.append(")\n");
+            // Oracle treats empty strings as NULL, comparisons with '' don't work
+            if (isOracle) {
+                sql.append(") AND RI_CRITERIA.PART_NUMBER IS NOT NULL) ");
+                sql.append("OR RI_CRITERIA.PART_NUMBER IS NULL) \n");
+            } else {
+                sql.append(") AND (RI_CRITERIA.PART_NUMBER IS NOT NULL AND RI_CRITERIA.PART_NUMBER <> '')) ");
+                sql.append("OR (RI_CRITERIA.PART_NUMBER IS NULL OR RI_CRITERIA.PART_NUMBER = '')) \n");
+            }
 
             if (!isNullorEmpty(supplier)) {
                 sql.append(" AND ((RI_CRITERIA.SUPPLIER = :supplier) ");

@@ -80,6 +80,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	caLineItemOrig: CaLineItem;
 	caData: CaData;
 	updateHeader : boolean = true;
+	hasUnsavedClosureAttachmentChanges: boolean = false;
 
 	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
 	@ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
@@ -780,12 +781,39 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 
 	updateViews() {
 		// TODO: Fix hlog usage - $log.info('updateViews');
+		this.hasUnsavedClosureAttachmentChanges = false;
 		this.caLineItemOrig = jQuery.extend(true, {}, this.caLineItem);
-		this.effectivenessAttachSettings.attachmentGrp = this.caRecord ? this.caRecord.effectAttachmentGrp : 0;
+
+		// Create new settings object for effectiveness attachments
+		let newEffectivenessAttachmentGrp = this.caRecord ? this.caRecord.effectAttachmentGrp : 0;
+		this.effectivenessAttachSettings = {
+			...this.effectivenessAttachSettings,
+			attachmentGrp: newEffectivenessAttachmentGrp
+		};
+
+		// Update the reference in the UI element configuration
+		let effectivenessElement = this.lookUpUIElementById.get("effectivenessText");
+		if (effectivenessElement) {
+			effectivenessElement.attachmentSettings = this.effectivenessAttachSettings;
+		}
+
 		if (this.caRecord && this.caLineItem) {
 			this.loadCustomElementsData(this.caLineItem.caLetter);
 		}
-		this.closureAttachSettings.attachmentGrp = this.caRecord ? this.caLineItem.attachmentGrp : 0;
+
+		// CRITICAL: Create new settings object to trigger Angular change detection
+		// Simply changing attachmentGrp property won't trigger the attachment component to reload
+		let newAttachmentGrp = this.caRecord ? this.caLineItem.attachmentGrp : 0;
+		this.closureAttachSettings = {
+			...this.closureAttachSettings,
+			attachmentGrp: newAttachmentGrp
+		};
+		
+		let closureCommentElement = this.lookUpUIElementById.get("closureComment");
+		if (closureCommentElement) {
+			closureCommentElement.attachmentSettings = this.closureAttachSettings;
+		}
+
 		if (this.caRecord && this.caLineItem) {
 			this.resetMemoTextFlags();
 			setTimeout(() => {
@@ -857,6 +885,8 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 	saveClosureAttachments(attachmentGrp) {
 		this.caLineItem.attachmentGrp = attachmentGrp;
 		this.caLineItem.isAttachmentRevised = 'T';
+		// Set flag to disable navigation buttons until save
+		this.hasUnsavedClosureAttachmentChanges = true;
 		this.dataModified();
 	}
 

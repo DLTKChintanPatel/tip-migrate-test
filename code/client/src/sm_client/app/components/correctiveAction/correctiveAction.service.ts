@@ -159,6 +159,7 @@ export class CorrectiveActionService {
             {
                 "alignment": 'center',
                 "dataField": 'type',
+                "cssClass":  "uppercase",
                 "caption":   lang.CA_TYPE
             },
             {
