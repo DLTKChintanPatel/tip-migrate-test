@@ -1338,6 +1338,11 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
         showModal(this.sfeSnCreateConfigModal().nativeElement);
     }
 
+    override valueChanged() {
+        super.valueChanged();
+        this.refreshDataSource.set(this.refreshDataSource() + 1);
+    }
+
     assignViewDataSourcesTc(tccTopView, tccMiddleView, tccBottomView) {
         this.assignUILayoutDataSources(tccTopView);
         this.assignUILayoutDataSources(tccMiddleView);
@@ -1601,6 +1606,7 @@ export class NonTraceableResult extends RIResultController implements OnInit, On
     selectOperationFind ( selectedRow: OperationFindFormEvent ) {
         if ( selectedRow ) {
             this.tccData.operationCode = selectedRow[0].operationCode;
+            this.refreshDataSource.set(this.refreshDataSource() + 1);
         }
     }
 

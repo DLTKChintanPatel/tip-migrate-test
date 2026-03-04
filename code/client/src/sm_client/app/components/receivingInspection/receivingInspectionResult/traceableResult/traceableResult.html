@@ -558,7 +558,7 @@
                     <div class="tipitem margin-betn-divs">
                         @for (element of tccTopView(); track element.id) {
                             <div [ngClass]="{'form-group col-xs-12 col-sm-6': element.isVisible}" >
-                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                                <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                             </div>
                         }
                         <div style="clear: both;"></div>
@@ -569,7 +569,7 @@
                     <div class="tipitem margin-betn-divs">
                         @for (element of tccMiddleView(); track element.id) {
                             <div [ngClass]="{'form-group col-xs-12 col-sm-6': element.isVisible}" >
-                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                                <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                             </div>
                         }
                         <div style="clear: both;"></div>
@@ -579,7 +579,7 @@
                     <div class="tipitem margin-betn-divs">
                         @for (element of tccBottomView(); track element.id) {
                             <div [ngClass]="{'form-group col-xs-12': element.isVisible}" >
-                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                                <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                             </div>
                         }
                         <div style="clear: both;"></div>
