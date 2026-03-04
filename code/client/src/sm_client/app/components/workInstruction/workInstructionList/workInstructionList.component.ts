@@ -323,7 +323,7 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
             if (e.selectedRowsData.length > 0) {
                 self.domain.workInstructions.update(wi => {
                     wi.selectedWo = e.selectedRowsData[0];
-                    return wi;
+                    return { ...wi };
                 });
                 // Update the signal for reactivity in parent component
                 self.domain.dispatchEvent('UPDATE_WORK_ORDER_SELECTION');
@@ -332,14 +332,14 @@ export class WorkInstructionListComponent extends WorkInstructionCommonControlle
                     //wipe out step index in domain due to refreshed operation Step
                     wi.selectedOperationStepIndex = null;
                     wi.selectedOperationStep = null;
-                    return wi;
+                    return { ...wi };
                 });
                 self.getWoStepRelation(self.domain.workInstructions().selectedWo);
                 self.getWorkOrderSpecificInstructionList(self.domain.workInstructions().selectedWo);
                 self.setHeader();
                 this.domain.workInstructions.update(wi => {
                     wi.disallowApprove = !this.allowApprovalTab();
-                    return wi;
+                    return { ...wi };
                 });
             } else {
                 self.clearGridSelection();

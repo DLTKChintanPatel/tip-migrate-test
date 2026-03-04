@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectorRef, Component, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -78,6 +78,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
     dateCompleted: string;
     whoCompleted: string;
     gaApprovalsGridData: GPlanAppr[] = [];
+    private loadGridRequestId: number = 0;
     gaRowData: GPlanAppr = {};
     selectedRowData: GPlanAppr = {};
     shouldValidateOperationSteps: boolean;
@@ -104,7 +105,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
     @ViewChild("approvalEditor") approvalEditor : DxHtmlEditorComponent;
     @ViewChild("approvalCommentsEditor") approvalCommentsEditor : DxHtmlEditorComponent;
 
-    constructor(private gaApprovalsService: GenericApprovalService, tipSharedService: TipSharedService, router: Router) {
+    constructor(private gaApprovalsService: GenericApprovalService, tipSharedService: TipSharedService, router: Router, private cdr: ChangeDetectorRef) {
         super("gaApprovals", tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService, router);
     }
 
@@ -290,9 +291,13 @@ export class GenericApprovalComponent extends BaseComponentController implements
             "specInstSn":   this.specInstSn,
             "businessUnit": this.businessUnit
         };
+        const requestId = ++this.loadGridRequestId;
        this.gaApprovalsService.getGAApprovalsData( param )
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
+                if (requestId !== this.loadGridRequestId) {
+                    return;
+                }
                 if ( data.message ) {
                     this.showWarningMessage(data.message);
                 } else {
@@ -305,6 +310,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                     if (dataGrid) {
                         dataGrid.deselectAll();
                     }
+                    this.cdr.markForCheck();
                 }
             } );
     }
@@ -372,7 +378,9 @@ export class GenericApprovalComponent extends BaseComponentController implements
     }
 
     readyForApproval(): void {
-        if (this.shouldValidateOperationSteps && !this.validateOperationStepsList(this.parentVm.domain.workInstructions.opListGridData)) {
+        const opListGridData = this.parentVm.domain.workInstructions().opListGridData;
+
+        if (this.shouldValidateOperationSteps && !this.validateOperationStepsList(opListGridData ?? [])) {
             return;
         }
         if (!this.planApprovalType) {
@@ -415,7 +423,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             } else {
                 // Send notification after successful approval for Work Instructions
                 if (this.screenName === "workInstruction" && this.parentVm) {
-                    this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions.selectedWo?.workOrder, this.parentVm.domain.wiLockModuleCode);
+                    this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions().selectedWo?.workOrder, this.parentVm.domain.wiLockModuleCode);
                 }
                 this.reload(data);
             }
@@ -510,7 +518,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                         } else {
                             // Send notification after successful cancel approval for Work Instructions
                             if (this.screenName === "workInstruction" && this.parentVm) {
-                                this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions.selectedWo?.workOrder, this.parentVm.domain.wiLockModuleCode);
+                                this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions().selectedWo?.workOrder, this.parentVm.domain.wiLockModuleCode);
                             }
                             this.reload(data1.workOrder);
                         }
@@ -594,7 +602,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             } else {
                 // Send notification after successful add requirement for Work Instructions
                 if (this.screenName === "workInstruction" && this.parentVm) {
-                    this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions.selectedWo?.workOrder, this.parentVm.domain.wiLockModuleCode);
+                    this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions().selectedWo?.workOrder, this.parentVm.domain.wiLockModuleCode);
                 }
                 this.loadGAApprovalsGrid();
             }
@@ -829,7 +837,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                     }
                     // Send notification after successful mark approval for Work Instructions
                     if (this.screenName === "workInstruction" && this.parentVm) {
-                        this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions.selectedWo?.workOrder, this.parentVm.domain.wiLockModuleCode);
+                        this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions().selectedWo?.workOrder, this.parentVm.domain.wiLockModuleCode);
                     }
                     this.loadGAApprovalsGrid();
                 }
@@ -969,7 +977,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                             this.notifyParentToUpdateData(refreshData);
                             // Send notification after successful save comments for Work Instructions
                             if (this.screenName === "workInstruction" && this.parentVm) {
-                                this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions.selectedWo?.workOrder, this.parentVm.domain.wiLockModuleCode);
+                                this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions().selectedWo?.workOrder, this.parentVm.domain.wiLockModuleCode);
                             }
                             this.unlockGenericRecord();
                             this.updateDmWhereUsedList();
