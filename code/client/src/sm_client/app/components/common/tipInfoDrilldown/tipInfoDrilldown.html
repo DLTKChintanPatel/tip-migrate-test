@@ -13,6 +13,7 @@
                     </div>
                 </div>
                 <table class="table table-borderless">
+                    <div hidden>{{refreshDataSource()}}</div>
                     <tr *ngFor="let item of infoDrilldownData">
                         <th scope="row" style="vertical-align: top">{{getLangTrans(item.key)}}</th>
                         <td [innerHTML]="item.value"> </td>
