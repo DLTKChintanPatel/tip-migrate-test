@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, viewChild, signal, effect, ChangeDetectorRef } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, signal, effect, ChangeDetectorRef } from "@angular/core";
 import { Router, RouterModule } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -62,6 +62,7 @@ type ProcessReportOption = {
 }
 
 @Component({
+	changeDetection: ChangeDetectionStrategy.OnPush,
 	selector: 'corrective-action',
 	templateUrl: './correctiveAction.html',
     standalone: true,

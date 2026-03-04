@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, effect, viewChild } from "@angular/core";
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, effect, viewChild } from "@angular/core";
 import { RouterModule } from '@angular/router';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -13,6 +13,7 @@ import { LoginIdService } from "./loginId.service";
 import { LoginIdCommonController } from "./loginIdCommon.controller";
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
     selector: 'login-id',
     templateUrl: './loginId.html',
     standalone: true,
