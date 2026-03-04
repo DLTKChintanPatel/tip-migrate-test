@@ -84,13 +84,13 @@
             </div>
             <div class="col-md-4">
                 <div class="col-xs-12 col-md-12" style="padding-top:10px">
-                    @if (criticalView && criticalView.length > 0) {
+                    @if (criticalView() && criticalView().length > 0) {
                         <tip-ui-sortable
                             connectWith="#RIInspectResultTraceable .tipitem"
                             className="row tipitem margin-betn-divs"
-                            [list]="criticalView"
+                            [list]="criticalView()"
                             [options]="sortableOptionsCriticalView">
-                            @for (element of criticalView; track element.id) {
+                            @for (element of criticalView(); track element.id) {
                                 <div class="tip-ui-sortable-item"
                                     [ngClass]="{'form-group col-xs-12': element.isVisible}" >
                                     <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
@@ -129,7 +129,7 @@
         @if (isFromRiUIConfig && userData.isWebAdmin) {
             <tip-admin-ui-drawer
                 connectWith="#RIInspectResultTraceable .tipitem"
-                [elementsArray]="RIDrawerView"
+                [elementsArray]="RIDrawerView()"
                 [isVisible]="true"
                 [lang]="lang()"
                 [sortableOptions]="sortableOptionsRIDrawer">
@@ -558,7 +558,7 @@
                     <div class="tipitem margin-betn-divs">
                         @for (element of tccTopView(); track element.id) {
                             <div [ngClass]="{'form-group col-xs-12 col-sm-6': element.isVisible}" >
-                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                                <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                             </div>
                         }
                         <div style="clear: both;"></div>
@@ -569,7 +569,7 @@
                     <div class="tipitem margin-betn-divs">
                         @for (element of tccMiddleView(); track element.id) {
                             <div [ngClass]="{'form-group col-xs-12 col-sm-6': element.isVisible}" >
-                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                                <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                             </div>
                         }
                         <div style="clear: both;"></div>
@@ -579,7 +579,7 @@
                     <div class="tipitem margin-betn-divs">
                         @for (element of tccBottomView(); track element.id) {
                             <div [ngClass]="{'form-group col-xs-12': element.isVisible}" >
-                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
+                                <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
                             </div>
                         }
                         <div style="clear: both;"></div>

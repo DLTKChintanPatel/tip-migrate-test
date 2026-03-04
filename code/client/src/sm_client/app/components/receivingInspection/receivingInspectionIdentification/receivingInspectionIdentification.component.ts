@@ -2291,6 +2291,7 @@ export class ReceivingInspectionIdentification extends ReceivingInspectionCommon
             this.lockRiRecord(this.domain.modifiedRiIdentRec.riRecord.risn);
         }
         super.valueChanged();
+        this.refreshDataSource.set(this.refreshDataSource() + 1);
     }
 
     manufacturerChanged () {

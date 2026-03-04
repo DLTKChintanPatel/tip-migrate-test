@@ -1234,6 +1234,11 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
         showModal(this.sfeSnCreateConfigModal().nativeElement);
     }
 
+    override valueChanged() {
+        super.valueChanged();
+        this.refreshDataSource.set(this.refreshDataSource() + 1);
+    }
+
     assignViewDataSourcesTc(tccTopView: TipQaUiElement[], tccMiddleView: TipQaUiElement[], tccBottomView: TipQaUiElement[]): void {
         this.assignUILayoutDataSources(tccTopView);
         this.assignUILayoutDataSources(tccMiddleView);
@@ -1588,6 +1593,7 @@ export class TraceableResult extends RIResultController implements OnInit, OnDes
     selectOperationFind(selectedRow: OperationFindFormEvent) {
         if (selectedRow) {
             this.tccData.operationCode = selectedRow[0].operationCode;
+            this.refreshDataSource.set(this.refreshDataSource() + 1);
         }
     }
 

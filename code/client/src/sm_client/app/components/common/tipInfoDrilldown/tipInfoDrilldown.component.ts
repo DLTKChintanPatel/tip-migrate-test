@@ -1,5 +1,5 @@
 'use strict';
-import { AfterViewInit, Component, ElementRef, Input, ViewChild, input } from "@angular/core";
+import { AfterViewInit, Component, ElementRef, Input, ViewChild, input, signal } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -29,6 +29,7 @@ export class TipInfoDrilldownComponent implements AfterViewInit {
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     userData: any;
+    refreshDataSource = signal<number>(0);
     infoDrilldownData: (KeyValueDTO)[] = [];
     formCaption: string;
     warningMessage: string;
@@ -83,6 +84,7 @@ export class TipInfoDrilldownComponent implements AfterViewInit {
         // TODO: Fix hlog usage - $log.info("showInfoDrilldown");
         this.clearData();
         this.formCaption = caption;
+        this.refreshDataSource.set(this.refreshDataSource() + 1);
 
         this.angularDataService.getInfoDrilldownData(params).subscribe(data => {
             if (data.message) {
@@ -90,6 +92,7 @@ export class TipInfoDrilldownComponent implements AfterViewInit {
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.infoDrilldownData = data.items;
+                this.refreshDataSource.set(this.refreshDataSource() + 1);
                 this.showInfoDrilldownModal();
             }
         });
