@@ -174,7 +174,7 @@
             @if (isFromRiUIConfig && userData.isWebAdmin) {
                 <tip-admin-ui-drawer
                     connectWith="#RINonTraceableResultParentId .tipitem"
-                    [elementsArray]="RIDrawerView"
+                    [elementsArray]="RIDrawerView()"
                     [isVisible]="true"
                     [lang]="lang()"
                     [sortableOptions]="sortableOptionsRIDrawer">
