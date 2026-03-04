@@ -453,7 +453,7 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         // DEBUGGER #9: activate() called - grid refresh logic
         super.activate();
          //TODO: find syntax and usecase
-        ($(this.ipInspectionImageDiv) as any).draggable({ "handle": 'img' });
+        ($(this.ipInspectionImageDiv()?.nativeElement) as any).draggable({ "handle": 'img' });
 
         this.restrictCriteriaOpForNotWaitingInsp.set(this.domain.inspectDetails().ipRec.inspStatus != 'W' && this.domain.inspectDetails().ipPwadmin.insertCriteria == 'F');
 
