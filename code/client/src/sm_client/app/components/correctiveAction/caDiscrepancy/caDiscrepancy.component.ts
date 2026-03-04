@@ -1997,6 +1997,10 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	allowPrevious() {
+		// Disable navigation if there are unsaved changes
+		if (this.domain.getIsCaUpdating()) {
+			return false;
+		}
 		if (this.currentLetterScope.currentNumber > 0) {
 			return true;
 		}
@@ -2018,6 +2022,10 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	allowNext() {
+		// Disable navigation if there are unsaved changes
+		if (this.domain.getIsCaUpdating()) {
+			return false;
+		}
 		if (this.currentLetterScope.currentNumber < this.getNumberFromLetter(this.currentLetterScope.letterHighest)) {
 			return true;
 		}
@@ -2041,6 +2049,10 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	allowFirst() {
+		// Disable navigation if there are unsaved changes
+		if (this.domain.getIsCaUpdating()) {
+			return false;
+		}
 		if (this.currentLetterScope.currentNumber > 0) {
 			return true;
 		}
@@ -2062,6 +2074,10 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	allowLast() {
+		// Disable navigation if there are unsaved changes
+		if (this.domain.getIsCaUpdating()) {
+			return false;
+		}
 		if (this.currentLetterScope.currentNumber < this.getNumberFromLetter(this.currentLetterScope.letterHighest)) {
 			return true;
 		}
@@ -2292,6 +2308,16 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	saveDiscrepancyAttachments(attachmentGrp): void {
 		this.caLineItem.attachmentGrp = attachmentGrp;
 		this.caLineItem.isAttachmentRevised = 'T';
+		let lineIndex = this.getCALineIndex(this.caLineItem.caLetter);
+		if (lineIndex >= 0) {
+			this.caDiscrepancyData.calineD[lineIndex].attachmentGrp = attachmentGrp;
+			this.caDiscrepancyData.calineD[lineIndex].isAttachmentRevised = 'T';
+		}
+		this.discrepancyAttachSettings = {
+			...this.discrepancyAttachSettings,
+			attachmentGrp: attachmentGrp
+		};
+
 		this.dataModified();
 	}
 
@@ -2761,10 +2787,41 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 	}
 
 	getAllAttachments() {
-		this.discrepancyAttachSettings.attachmentGrp = this.caLineItem.attachmentGrp;
-		this.eraAttachSettings.attachmentGrp = 	 this.caLineItem.eraAttachmentGrp;
-		this.containmentAttachSettings.attachmentGrp = this.caLineItem.containAttachmentGrp;
-		this.riskAssessmentAttachSettings.attachmentGrp = this.caLineItem.riskAttachmentGrp;
+		this.discrepancyAttachSettings = {
+			...this.discrepancyAttachSettings,
+			attachmentGrp: this.caLineItem.attachmentGrp
+		};
+		let discrepancyElement = this.lookUpUIElementById.get("descriptionText");
+		if (discrepancyElement) {
+			discrepancyElement.attachmentSettings = this.discrepancyAttachSettings;
+		}
+
+		this.eraAttachSettings = {
+			...this.eraAttachSettings,
+			attachmentGrp: this.caLineItem.eraAttachmentGrp
+		};
+		let eraElement = this.lookUpUIElementById.get("eraText");
+		if (eraElement) {
+			eraElement.attachmentSettings = this.eraAttachSettings;
+		}
+
+		this.containmentAttachSettings = {
+			...this.containmentAttachSettings,
+			attachmentGrp: this.caLineItem.containAttachmentGrp
+		};
+		let containmentElement = this.lookUpUIElementById.get("containmentText");
+		if (containmentElement) {
+			containmentElement.attachmentSettings = this.containmentAttachSettings;
+		}
+
+		this.riskAssessmentAttachSettings = {
+			...this.riskAssessmentAttachSettings,
+			attachmentGrp: this.caLineItem.riskAttachmentGrp
+		};
+		let riskElement = this.lookUpUIElementById.get("riskAssessmentText");
+		if (riskElement) {
+			riskElement.attachmentSettings = this.riskAssessmentAttachSettings;
+		}
 	}
 
     updateDmWhereUsedList(): void {

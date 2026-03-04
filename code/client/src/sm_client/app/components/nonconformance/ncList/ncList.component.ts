@@ -190,7 +190,10 @@ export class NcListComponent extends NonconformanceCommonController implements O
     ngOnInit(): void {
         super.onInit();
         this.currentScope = this;
-        this.pwAdminLoaded = objectIsEmpty(this.domain.getPwAdmin()) ? this.getPwAdmin() : Promise.resolve(true);
+        // TFS-2528864: Use the promise from base class's onInit() instead of making a duplicate API call
+        // super.onInit() already called getPwAdmin(), which stored the promise in pwAdminLoadPromise
+        // Reusing that promise eliminates duplicate nc/pwAdmin and ca/pwAdmin API calls
+        this.pwAdminLoaded = this.pwAdminLoadPromise || Promise.resolve(true);
 		const fromState = lodash.get(this.tipSharedService, 'stateInfoService.stateInfo.previousState');
 		this.domain.previousState = fromState;
 
@@ -429,16 +432,13 @@ export class NcListComponent extends NonconformanceCommonController implements O
 
         const superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            e.component.beginUpdate();
-
+            // Removed beginUpdate/endUpdate to allow headers to sync naturally with columnAutoWidth
             superOnContentReady(e);
 
             if(!this.isGridContentReadyExecuted) {
                 this.ncListGridContentReadyHandler(e);
             }
             this.isGridContentReadyExecuted = true;
-            this.focusElementById("barCodeInput", 0);
-            e.component.endUpdate();
         };
 
 		const superOnSelectionChanged = gridConfig.onSelectionChanged;
@@ -556,8 +556,23 @@ export class NcListComponent extends NonconformanceCommonController implements O
         }
     }
 
+    /**
+     * Handles row selection in the NC list grid.
+     *
+     * Performance Optimization: Lazy loads full NC record only when user explicitly navigates to detail tabs.
+     * - When navigateToPage=false (arrow keys, single click): Updates header from list row data, no API call
+     * - When navigateToPage=true (double-click, Enter key): Loads full record with API call
+     *
+     * Benefits:
+     * - Eliminates unnecessary API calls during keyboard navigation
+     * - Reduces server load when users browse through multiple records
+     * - Header displays immediately from cached list data
+     * - Full record loads on-demand when user needs detail tabs
+     *
+     * @param rowData - The selected row data from the grid
+     * @param navigateToPage - If true, loads full record immediately (user intent to view details)
+     */
     listGridSelect(rowData: NcSQMListDTO, navigateToPage: boolean): void {
-
 		this.domain.currentNcRecordIndex = this.domain.gridStateInfo.selectedHeaderRowIndex;
 		this.ncRowData = { ...rowData };
 		this.domain.setSelectedListRow({ ...rowData });
@@ -566,7 +581,68 @@ export class NcListComponent extends NonconformanceCommonController implements O
 		this.domain.ncTypeObject = null;
 
 		this.changeSelectedRow();
-		this.loadSelectedListRow({ ...rowData }, navigateToPage);
+
+		// Performance optimization: Only load full record when user explicitly wants to view details
+		if (navigateToPage) {
+			// User double-clicked or pressed Enter - load full record for detail tabs
+			// Note: Parent component's setRecord() has smart caching to prevent duplicate API calls
+			this.loadSelectedListRow({ ...rowData }, navigateToPage);
+		} else {
+			// User navigating with arrow keys - update header from list data without API call
+			// Full record will be loaded on-demand when user manually navigates to a detail tab
+			this.updateHeaderFromListRow(rowData);
+			// Still check lock status for multi-user scenarios
+			this.lockStatusCheck(rowData.ncsn);
+		}
+    }
+
+    /**
+     * Updates the NC header information directly from list row data without making an API call.
+     * Used for performance optimization when user navigates with arrow keys (stays on List tab).
+     *
+     * This method populates all header fields that are available in the list DTO:
+     * - NC Number, Status, Type, Assigned To, Quantity
+     * - Part Number, Work Order, Receiver Number
+     * - Business Unit, Site Code, Supplier
+     *
+     * Fields NOT available in list DTO (will remain empty until full record loads):
+     * - revision, whoModified, modLinkFrom, modLinkSn (only shown in detail modal)
+     *
+     * @param rowData - The selected row data from the NC list grid (NcSQMListDTO)
+     */
+    updateHeaderFromListRow(rowData: NcSQMListDTO): void {
+        if (rowData) {
+            // Map fields from NcSQMListDTO to headerInfo
+            // Note: Field names differ between list DTO and full record (e.g., ncPartNumber vs ncPn)
+            this.domain.headerInfo.ncStatus = rowData.ncStatus;
+            this.domain.headerInfo.ncType = rowData.ncType;
+            this.domain.headerInfo.ncTypeRev = rowData.ncTypeRev;
+            this.domain.headerInfo.ncWhoResp = rowData.ncWhoResp;
+            this.domain.headerInfo.ncSupplier = rowData.ncSupplier;
+            this.domain.headerInfo.siteCode = rowData.siteCode;
+            this.domain.headerInfo.businessUnit = rowData.businessUnit;
+            this.domain.headerInfo.ncnumber = rowData.ncNumber;
+            this.domain.headerInfo.ncsn = rowData.ncsn;
+            this.domain.headerInfo.ncQtyNc = rowData.ncQtyNc;
+            this.domain.headerInfo.ncRecNum = rowData.ncRecNum;
+            this.domain.headerInfo.workOrder = rowData.workOrder;
+
+            // Map ncPartNumber (list field) to ncPn (header field)
+            this.domain.headerInfo.ncPn = rowData.ncPartNumber;
+
+            // Fields not available in list DTO - will be empty until full record loads
+            // These are only shown in the detail modal (#NcHeaderDetail), not the main header bar:
+            // - revision, ncRev, whoModified, dateModified, modLinkFrom
+            this.domain.headerInfo.revision = null;
+            this.domain.headerInfo.ncRev = rowData.ncRev || null;
+            this.domain.headerInfo.whoModified = null;
+            this.domain.headerInfo.dateModified = rowData.dateModified || null;
+            this.domain.headerInfo.modLinkFrom = null;
+
+            // Key field identifiers for modal/subscription
+            this.domain.headerInfo.ncSubscriptionNcsn = rowData.ncsn;
+            this.domain.headerInfo.keyDataNcsn = rowData.ncsn;
+        }
     }
 
     loadNCTypeObject(ncType: string, ncTypeRev: number, navigateToPage?: boolean, rowData?: NcSQMListDTO): void {

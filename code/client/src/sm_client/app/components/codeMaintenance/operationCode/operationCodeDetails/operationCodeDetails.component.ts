@@ -95,7 +95,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     approvalGrpField: any;
     templateField: any;
     shouldIncludeActionItem: boolean;
-   
+
     assetNumberFindFormComponent = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
     gridKey: {assetName: any, assetRecordType: any, saveItem : true};
     approvalOnly: boolean;
@@ -136,8 +136,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     parentScope: OperationCodeDetailsComponent;
     moduleType: string;
 
-    constructor(operationCodeDetailsService : OperationCodeDetailsService, angularDataService : AngularDataService, 
-        operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService, 
+    constructor(operationCodeDetailsService : OperationCodeDetailsService, angularDataService : AngularDataService,
+        operationcodedomain : OperationCodeDomain, messageDialogBoxService : MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService : TipSharedService, mdManufacturingPlanDomain : MdManufacturingPlanDomain, public notificationService: NotificationService, protected router: Router, private activatedRoute: ActivatedRoute ) {
         super("operationCodeDetails", angularDataService, navigationService, operationcodedomain, tipSharedService, router);   
    
@@ -172,9 +172,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.requiredToolsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.OPERATION_REQUIRED_TOOLS_GRID_CONTAINER;
         this.requiredToolsGenericName = GRID_CONTAINERS_GENERIC_NAMES.OPERATION_REQUIRED_TOOLS_GENERIC_NAME;
         this.selectedRelationKey ={};
-        
+
         this.vari = this.angularDataService.returnLanguage();
-        
+
         this.subscribeToEventQueueService(this.domain, 'OPERATION_RECORD_CHANGED', () => {
             self1.initializeVariables();
             if (self1.domain?.currentSelectedOperationRecord?.goperationPk) {
@@ -235,14 +235,14 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             this.createNewOperationCode();
         }
         this.moduleType = "OPERATION_CODE";
-       
+
     }
 
     ngAfterViewInit(): void {
       //  this.gridHelperAuditTrail = new GridHelper(this.angularDataService, this.operationCodeAuditTrailListGridContainer, this.operationCodeAuditTrailListGenericName, this.operationCodeAuditTrailListGrid.getGridInstance());
         this.gridHelperRequiredTools = new GridHelper(this.angularDataService, this.requiredToolsGridContainer, this.requiredToolsGenericName, this.operationCodeRequiredToolsGrid.getGridInstance());
         this.requiredToolsGridConfig = this.requiredToolsListGridConfig(this);
-       
+
         if (this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.goperationPk > 0) {
             this.lockStatusCheck(this.domain.currentSelectedOperationRecord.goperationPk, this.notificationService, this.domain);
         }
@@ -283,7 +283,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.operationRecord = this.domain.currentSelectedOperationRecord ? this.domain.currentSelectedOperationRecord : {};
         this.requiredToolChanged(false);
         this.isCreatingNewRelation = false;
-        
+
         this.dateModified = this.operationRecord.dateModified ? this.angularDataService.dateToFrmtDateDetailedWithoutAmPm( this.operationRecord.dateModified ) : null;
         this.originalOperationRecord = lodash.cloneDeep( this.operationRecord );
         this.screenIsViewOnly = !this.domain.isRecordEditableBasedOnOpMethod();
@@ -373,7 +373,9 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         let params = {
             "operationCode": record.operationCode,
             "revision":      record.revision,
-            "businessUnit":  record.businessUnit
+            "businessUnit":  record.businessUnit,
+            "planNumber":    record.planNumber || 0,
+            "planRevision":  record.planRevision || 0
         };
         this.operationCodeDetailsService.getOpRequiredToolsGridList(params).subscribe(res => {
             if (res.message) {
@@ -478,7 +480,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.operationMethodChanged();
         this.screenIsViewOnly = false;
         this.isNew = true;
-       
+
         this.updateIsApprovalStatus();
         this.initializeDmTemplate();
         this.requiredToolChanged(false);
@@ -491,7 +493,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     requiredToolsListGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.requiredToolsGridContainer); //Load default config from Grid Component
         gridConfig.columns = this.operationCodeDetailsService.getrequiredToolsGridColumns( this.vari[0] );
-        
+
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
@@ -503,8 +505,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                 //     e.component.selectRowsByIndexes([0]);
                 // }else{
                 //     e.component.selectRowsByIndexes([this.reToolsEditRowIndex]);
-                // } 
-            
+                // }
+
                 if (this.requiredToolsList.length > 0) {
                     let keys = e.component.getSelectedRowKeys();
                     if (keys.length == 0 && (!this.requiredToolselectedIndex || this.requiredToolselectedIndex < 0)) {
@@ -533,7 +535,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                 this.requiredToolselectedIndex = this.requiredToolsList.indexOf(selectedRecord);
                 e.component.selectRowsByIndexes([this.requiredToolselectedIndex]);
             }
-            
+
         };
 
         gridConfig.onCellClick = (e) => {
@@ -545,7 +547,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 				this.requiredToolselectedOriginalData = lodash.cloneDeep(this.customEditField);
 			}
 		};
-       
+
         gridConfig.height = 300;
         return gridConfig;
     }
@@ -594,7 +596,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
        this.toolNumberBtnDisable.delete = false;
        this.toolNumberBtnDisable.save = true;
        this.toolNumberBtnDisable.cancel = true;
-      
+
     }
 
     cancelEdit() {
@@ -609,7 +611,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.toolNumberBtnDisable.delete = false;
         this.toolNumberBtnDisable.save = true;
         this.toolNumberBtnDisable.cancel = true;
-       
+
     }
 
     requiredToolChanged (triggerDataModified = true) {
@@ -637,11 +639,11 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         }
     }
 
-    openSearchOnTypeFindForm(showOrHide, index?) { 
+    openSearchOnTypeFindForm(showOrHide, index?) {
         if (showOrHide == "hideOkay") {
             if (!this.requiredToolsEdit || this.requiredToolsList[index] == this.requiredToolselectedIndex) {
             if (this.searchOnAssetType == "assetNumber" ) {
-                this.assetNumberFindFormComponent.loadComponent().then(element => {element.showFindForm(false);});   
+                this.assetNumberFindFormComponent.loadComponent().then(element => {element.showFindForm(false);});
             } else {
                 this.assetFamilyFindFormComponent.loadComponent().then(element => {element.showFindForm(false);});
             }
@@ -657,7 +659,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                 hideModal("#assetTypeModal");
             }
         }
-       
+
     }
 
     handleAssetType() {
@@ -702,11 +704,11 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                 return;
             }
             this.customEditField.assetName = selectedRows[0].toolFamily;
-            this.customEditField.assetType = 'F'; 
+            this.customEditField.assetType = 'F';
             this.toolNumberBtnDisable.add = true;
             this.toolNumberBtnDisable.delete = true;
             this.toolNumberBtnDisable.save = false;
-            this.toolNumberBtnDisable.cancel = false;   
+            this.toolNumberBtnDisable.cancel = false;
         }
     }
 
@@ -812,7 +814,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         }
         this.operationMethodList = this.getOperationMethodForCurrentRecord();
         this.initializeDmTemplate();
-        
+
         this.updateIsApprovalStatus();
         this.requiredToolChanged(false);
     }
@@ -824,7 +826,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                     this.saveOperationRecord();
                 }
             });
-        } else {            
+        } else {
             this.messageDialogBoxService.show(this.getVariMessage('ENTER_OPERATION_CODE'), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
@@ -875,7 +877,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
                 this.operationMethodList = this.getOperationMethodForCurrentRecord();
             }
         });
-        
+
     }
 
     getWarnMessage(responseMsg) {
@@ -916,7 +918,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 
                this.tipOperationUpdateForm.openOperationUpdateForm(formParams);
               //  openOperationUpdateForm(this, formParams);
-            
+
         }
     }
 
@@ -930,7 +932,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
 
     warningModalClickOk () {
         if ( this.warningMessage == this.vari[0].DUPLICATE_OPERATION_CODE ) {
-            this.doFocus("operationCodeField"); 
+            this.doFocus("operationCodeField");
         } else if ( this.warningMessage == this.vari[0].INVALID_APPROVAL_GROUP ) {
             this.doFocus(this.focusKey);
         }
@@ -941,7 +943,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         showModal("#routeCodeQuery");
         this.routeCodeFindFormComponent.showFindForm();
        // openRouteCodeFindForm( this );
-        
+
     }
 
     routeCodeFindFormGridClickOK ( routeCodeSelectedRow ) {
@@ -994,7 +996,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         } else {
             this.isPlanApproved = false;
         }
-    
+
     }
 
     commonOpCheckboxupdate(value) {
@@ -1045,7 +1047,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
         this.personApprovalFindFormComponent.loadComponent().then(element => {
 			element.showPersonApprovalFindForm(false);
 		});
-       // openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true); 
+       // openPersonApprovalGroupModal(this, "APPROVAL_FIND_FORM", true);
     }
 
     approvalGroupClickOk(data) {
@@ -1111,7 +1113,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
     }
 
     getSfeWitnessDropdown() {
-        return  [ 
+        return  [
             {
                 "id":   'N',
                 "name": this.vari[0].NMP_NO_MESSAGE
@@ -1124,6 +1126,7 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             }
         ]
     }
+
 
     disableAllowProcessActionItemField() {
         return ![ 'I', 'S', 'N' ].includes(this.operationRecord.launchExternalType);
@@ -1140,8 +1143,8 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             } else if (this.operationRecord.opControlManufacturing === 'F' && this.operationRecord.launchExternalType == "N") {
                 this.messageDialogBoxService.show(this.getVariMessage('OPERATION_CODE_WITH_OPERATION_METHOD_SET_TO_MANUFACT_MUST_HAVE_DEFAULT_OPERATION_TYPE_MANU'), MESSAGE_DIALOG_BOX.OK);
                 resolve(false);
-            } else if ((this.operationRecord.launchExternalType == "I" || this.operationRecord.launchExternalType == "S") 
-                && !isNullOrEmptyString(this.originalOperationRecord.inspectApprovalGrp) 
+            } else if ((this.operationRecord.launchExternalType == "I" || this.operationRecord.launchExternalType == "S")
+                && !isNullOrEmptyString(this.originalOperationRecord.inspectApprovalGrp)
                 && isNullOrEmptyString(this.operationRecord.inspectApprovalGrp)) {
                 return this.messageDialogBoxService.show(this.getVariMessage('THE_DELETION_OF_APPROVAL_GROUP_SHALL_REMOVE_WO_CALLBOARD_RECORDS'), MESSAGE_DIALOG_BOX.YESNO).then(confirm => {
                     if (confirm == MESSAGE_DIALOG_BOX.YES) {
@@ -1154,6 +1157,6 @@ export class OperationCodeDetailsComponent extends OperationCodeCommonController
             resolve(true);
         });
     }
-    
+
 }
 

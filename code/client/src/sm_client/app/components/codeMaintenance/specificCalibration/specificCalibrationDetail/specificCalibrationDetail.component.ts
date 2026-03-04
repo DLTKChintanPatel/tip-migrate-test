@@ -670,7 +670,8 @@ export class SpecificCalibrationDetailComponent extends SpecificCalibrationCommo
                 "moduleType":   "GT",
                 "rStatus":      "A",
                 "mtsn":         this.critRecord.instMtsn,
-                "businessUnit": this.critRecord.businessUnit
+                "businessUnit": this.critRecord.businessUnit,
+                "useHistory":   "T"
             };
 
             if ( memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0 ) {

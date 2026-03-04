@@ -266,6 +266,16 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
         }
       }
 
+      if (this.allAuditTrails && moduleName === 'TCM') {
+        for (let auditTrail of this.allAuditTrails) {
+          if (auditTrail.tableName === 'TcmInventoryRequalification') {
+            auditTrail.columnNames = auditTrail.columnNames.filter(
+              column => column.dataField !== 'newRemainingRoomMinutes'
+            );
+            break;
+          }
+        }
+      }
       if (this.allAuditTrails && moduleName === 'RI' && this.allAuditTrails.length > 0) {
         this.allAuditTrails[0].tableName = 'RI Identification Audit Trail';
         // Rename the second audit trail section
@@ -468,6 +478,10 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
             column.cellTemplate = (container, options) => {
                 viewMoreViewLessFeature(container, options, "reasonDateExtended", 20);
             };
+        } else if (nameObj.dataField === 'mechanicalLifeUpdateValue' || nameObj.dataField === 'handlingLifeUpdateValue' || nameObj.dataField === 'containerQtyUpdateValue') {
+            column.dataType = 'number';
+        } else if (nameObj.dataField === 'mechanicalLifeUpdateType' || nameObj.dataField === 'handlingLifeUpdateType' || nameObj.dataField === 'containerQtyUpdateType') {
+            column.dataType = 'string';
         } else if (nameObj.dataField.toLowerCase().includes('date')) {
             column.dataType = 'datetime';
             column.format = "MM/dd/yyyy hh:mm:ss a";

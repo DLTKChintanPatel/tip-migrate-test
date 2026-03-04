@@ -820,16 +820,13 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             }
         }
 
-        this.releaseLockAndMarkClean(
-            'Step Order',
-            () => this.domain.wiLockState.isStepOrderDirty,
-            (value) => { this.domain.wiLockState.isStepOrderDirty = value; },
-            () => {
-                this.selectedStepCopy = null;
-                this.opRecordedEdited = false;
-                this.opNewRecord = false;
-            }
-        );
+        // Enable Apply button since we now have pending work order changes.
+        // Do NOT call releaseLockAndMarkClean here — that would drop pendingSaveCount
+        // to 0, releasing the WI lock and disabling button9 and Apply button.
+        this.domain.recordEdited = true;
+        this.selectedStepCopy = null;
+        this.opRecordedEdited = false;
+        this.opNewRecord = false;
     }
 
     updateStepQuantity() {
@@ -873,16 +870,24 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 this.getOperationNotesData(this.selectedStep);
             }
 
-            this.releaseLockAndMarkClean(
-                'Step Order',
-                () => this.domain.wiLockState.isStepOrderDirty,
-                (value) => { this.domain.wiLockState.isStepOrderDirty = value; },
-                () => {
-                    this.selectedStepCopy = null;
-                    this.opRecordedEdited = false;
-                    this.opNewRecord = false;
-                }
-            );
+            // Only release the WI lock if there are no staged changes waiting for Apply.
+            // If updatedOpSteps has entries, keep the lock so Apply button stays enabled.
+            if (this.updatedOpSteps.length > 0) {
+                this.selectedStepCopy = null;
+                this.opRecordedEdited = false;
+                this.opNewRecord = false;
+            } else {
+                this.releaseLockAndMarkClean(
+                    'Step Order',
+                    () => this.domain.wiLockState.isStepOrderDirty,
+                    (value) => { this.domain.wiLockState.isStepOrderDirty = value; },
+                    () => {
+                        this.selectedStepCopy = null;
+                        this.opRecordedEdited = false;
+                        this.opNewRecord = false;
+                    }
+                );
+            }
         });
     }
 
@@ -1066,7 +1071,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                 this.domain.recordEdited = false;
                 this.opNewRecord = false;
                 this.opRecordedEdited = false;
-                console.log('PR- cancelStepRelation() - Cleanup complete: recordEdited=false, opNewRecord=false, opRecordedEdited=false');
             }
         );
         this.opStepListGridData = [];

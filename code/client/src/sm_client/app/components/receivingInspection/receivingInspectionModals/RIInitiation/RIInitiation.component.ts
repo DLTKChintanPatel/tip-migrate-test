@@ -276,13 +276,16 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 this.domain.suffixFocusId = 'Initiation';
                 this.valueChanged();
                 this.handleValidationErrors(data.message, false, true);
-            } else if (this.domain.isInitiationCompleting) {
+            } else{
+                this. domain.dispatchEvent("UPDATE_IDENTIFICATION_FIELDS");
+                 if (this.domain.isInitiationCompleting) {
                 this.performNextStep = this.saveInitializationData;
                 this.saveInitializationData();
-            } else {
+                } else {
                 this.valueChanged();
                 this.handleSnSaveAndCriteriaLoad(serialList);
-            }
+                }
+            }   
         });
     }
 
@@ -292,25 +295,14 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         if (hasTransactData) {
             // Save serials with full error handling, then proceed if successful
             this.saveSerialNumbersWithErrorHandling(serialList).then(() => {
-                return this.checkAndShowSkipLotModal();
-            }).then((result) => {
-                if (result.action === 'none' || result.action === 'continue') {
-                    return this.loadCriteriaBeforeInitiation();
-                }
+                this.checkSkipLotAndLoadCriteria();
             }).catch(() => {
                 // If save failed or warnings rejected, stay in modal
                 console.log("❌ [Initiation] Serial save failed/rejected, staying in modal");
-                // Don't call loadCriteriaBeforeInitiation() - user stays in modal
             });
         } else {
             // No serials to save, check skip lot then proceed directly
-            this.checkAndShowSkipLotModal().then((result) => {
-                if (result.action === 'none' || result.action === 'continue') {
-                    return this.loadCriteriaBeforeInitiation();
-                }
-            }).catch(() => {
-                console.log("[Initiation] Criteria loading failed, staying in modal");
-            });
+            this.checkSkipLotAndLoadCriteria();
         }
     }
 
@@ -1234,13 +1226,36 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "partGroup":            this.domain.modifiedRiIdentRec.riRecord.partGroup,
             }
         } else {
-            // Field validation parameters for Initialization Modal (only include minimal validations)
-            return {
-                "supplier":             riRecord.supplier,
-                "siteCode":             riRecord.siteCode,
-                "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber,
-                "partGroup":            this.domain.modifiedRiIdentRec.riRecord.partGroup
-                // Removed all other field validations from the initialization modal
+            // Field validation parameters for Inspection Parameters Modal
+            // For Source Inspection (SI), these fields are NOT in the initiation modal and should only be
+            // validated during Identification save. For Receiving Inspection (RI), these fields ARE in the
+            // initiation modal and should be validated here (Ticket 2530509).
+            const isSI = this.isSourceInspRecord();
+            console.log('🔍 [DEBUG] inspectParamsForValidation - isSourceInspRecord:', isSI);
+            console.log('🔍 [DEBUG] inspOrigin:', this.domain.currentSelectedRI?.inspOrigin);
+
+            if (isSI) {
+                // Source Inspection: Only validate minimal fields (fields not in SI initiation modal)
+                console.log('✅ [DEBUG] Returning minimal fields for SI');
+                return {
+                    "supplier":             riRecord.supplier,
+                    "siteCode":             riRecord.siteCode,
+                    "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber
+                }
+            } else {
+                // Receiving Inspection: Validate all inspection parameter fields (they ARE in RI initiation modal)
+                console.log('✅ [DEBUG] Returning all fields for RI');
+                return {
+                    "supplier":             riRecord.supplier,
+                    "siteCode":             riRecord.siteCode,
+                    "manufacturer":         this.domain.initiationData?.manufacturer,
+                    "location":             this.domain.initiationData?.location,
+                    "factoryCode":          this.domain.initiationData?.factoryCode,
+                    "programCode":          this.domain.initiationData?.programCode,
+                    "wdsProject":           this.domain.initiationData?.wdsProject,
+                    "partRevision":         this.domain.initiationData?.partRevision,
+                    "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber
+                }
             }
         }
     }
