@@ -12477,3 +12477,5 @@ IP_INSP_QTY_EXCEEDS_WO_QTY=Inspection quantity ()exceeds the work order quantity
 DEFAULT_SEGMENT_LABEL=Default Segment Label
 PLEASE_SELECT_A_SEGMENT_TYPE_BEFORE_CONTINUING=Please select a Segment Type before continuing
 SEGMENT_LABEL=Segment Label
+PLEASE_ENTER_DEFAULT_SEGMENT_LABEL_BEFORE_CONTINUING=Please enter a Default Segment Label before continuing
+PLEASE_ENTER_SEGMENT_LABEL_BEFORE_CONTINUING=Please enter a Segment Label before continuing
