@@ -2583,7 +2583,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         this.setReadOnlyFlagForSupplierRestrictedUser().then(() => {
             // Get current URL path directly instead of converting state
             const currentUrl = this.router.url;
-            this.navigate([currentUrl], {});
+            this.navigateWithReload(currentUrl, {});
         });
     }
 

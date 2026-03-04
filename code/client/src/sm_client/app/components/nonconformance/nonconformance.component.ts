@@ -2331,7 +2331,10 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                             this.keyDataOriginalData = lodash.cloneDeep(data.keyData);
                             this.keyDataCurrentData = lodash.cloneDeep(data.keyData);
                             this.keyDataGridData = data.keyData;
-                            showModal('#modifyKeyDataModal')
+                            showModal('#modifyKeyDataModal');
+                            setTimeout(() => {
+                                this.modifyKeyDataGrid()?.getGridInstance()?.refresh();
+                            }, 100);
                         }
                     });
                 } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
@@ -3369,6 +3372,9 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                     this.domain.getPwAdmin(),
                     this.domain.supplierRestrictionObj.supplierRestricted
                 );
+                this.refreshDataSource.update(v => v + 1);
+                element.processSubscriptionComponent.subscriptionIdentifierLoaded
+                    .then(() => setTimeout(() => this.refreshDataSource.update(v => v + 1), 0));
             });
     }
 

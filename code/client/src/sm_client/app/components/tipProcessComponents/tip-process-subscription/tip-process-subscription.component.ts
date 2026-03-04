@@ -136,7 +136,9 @@ export class TipProcessSubscriptionComponent implements OnInit {
                 });
                 this.currentGridResults = this.mapSource.store()._array;
                 if(this.processSubscriptionGrid) {
-                    this.processSubscriptionGrid.getGridInstance().refresh();
+                    setTimeout(() => {
+                        this.processSubscriptionGrid.getGridInstance().refresh();
+                    }, 100);
                 }
             })
             .catch(message => this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK));
