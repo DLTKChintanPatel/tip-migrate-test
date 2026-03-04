@@ -78,7 +78,7 @@
     <ng-content></ng-content>
     
     <ng-container *ngIf="templates">
-        <ng-container *ngFor="let template of templates">
+        <ng-container *ngFor="let template of templates; trackBy: trackByIndex">
             <div *dxTemplate="let options of template.templateName">
                 <ng-template
                     [ngTemplateOutlet]="template.template"

@@ -141,4 +141,6 @@ export class TipConditionFormatListComponent {
     deleteCancel() {
         hideModal("#deleteConditionModal");
     }
+
+    trackByIndex = (i: number) => i;
 }

@@ -19,7 +19,7 @@
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
                 <datalist id="alternatePartNumberMRUList">
-                    <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                    <option *ngFor="let partNumberMRUData of partNumberMRUValues; trackBy: trackByIndex" value="{{partNumberMRUData}}"></option>
                 </datalist>
             </div>
         </div>
@@ -38,7 +38,7 @@
             <div class="col-sm-8">
                 <input id='alternatePartFindForm2' type="text" class="form-control input-sm " list="alternateSupplierMRUList" [(ngModel)]="findFormData.supplier" capitalize="true" name="none" autocomplete="off"/>
                 <datalist id="alternateSupplierMRUList">
-                    <option  *ngFor="let supplierMRUData of supplierMRUValues" value="{{supplierMRUData}}"></option>
+                    <option  *ngFor="let supplierMRUData of supplierMRUValues; trackBy: trackByIndex" value="{{supplierMRUData}}"></option>
                 </datalist>
             </div>
         </div>
@@ -49,7 +49,7 @@
             <div class="col-sm-8">
                 <input id='alternatePartFindForm3' type="text" class="form-control input-sm " list="supplierPartNumberMRUList" [(ngModel)]="findFormData.supplierPartNumber" capitalize="true" name="none" autocomplete="off"/>
                 <datalist id="supplierPartNumberMRUList">
-                    <option  *ngFor="let supplierPartNumberMRUData of supplierPartNumberMRUValues" value="{{supplierPartNumberMRUData}}"></option>
+                    <option  *ngFor="let supplierPartNumberMRUData of supplierPartNumberMRUValues; trackBy: trackByIndex" value="{{supplierPartNumberMRUData}}"></option>
                 </datalist>
             </div>
         </div>
@@ -61,7 +61,7 @@
                 <input id='alternatePartFindForm4' type="text" maxlength = "20"  class="form-control input-sm " list="supplierPartRevisionMRUList"
                        [(ngModel)]="findFormData.supplierPartRevision" capitalize="true" name="none" autocomplete="off"/>
                 <datalist id="supplierPartRevisionMRUList">
-                    <option  *ngFor="let supplierPartRevisionMRUData of supplierPartRevisionMRUValues" value="{{supplierPartRevisionMRUData}}"></option>
+                    <option  *ngFor="let supplierPartRevisionMRUData of supplierPartRevisionMRUValues; trackBy: trackByIndex" value="{{supplierPartRevisionMRUData}}"></option>
                 </datalist>
             </div>
         </div>
@@ -76,7 +76,7 @@
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
                 <datalist id="manufacturerMRUList">
-                    <option  *ngFor="let manufacturerMRUData of manufacturerMRUValues" value="{{manufacturerMRUData}}"></option>
+                    <option  *ngFor="let manufacturerMRUData of manufacturerMRUValues; trackBy: trackByIndex" value="{{manufacturerMRUData}}"></option>
                 </datalist>
             </div>
         </div>
@@ -88,7 +88,7 @@
                 <input id='alternatePartFindForm6' type="text" class="form-control input-sm " list="manufacturerPartNumberMRUList"
                        [(ngModel)]="findFormData.manufacturerPartNumber" capitalize="true" name="none" autocomplete="off"/>
                 <datalist id="manufacturerPartNumberMRUList">
-                    <option  *ngFor="let manufacturerPartNumberMRUData of manufacturerPartNumberMRUValues" value="{{manufacturerPartNumberMRUData}}"></option>
+                    <option  *ngFor="let manufacturerPartNumberMRUData of manufacturerPartNumberMRUValues; trackBy: trackByIndex" value="{{manufacturerPartNumberMRUData}}"></option>
                 </datalist>
             </div>
         </div>
@@ -100,7 +100,7 @@
                 <input id='alternatePartFindForm7' type="text" class="form-control input-sm " list="manufacturerPartRevisionMRUList"
                        [(ngModel)]="findFormData.manufacturerPartRevision" capitalize="true" name="none" autocomplete="off"/>
                 <datalist id="manufacturerPartRevisionMRUList">
-                    <option  *ngFor="let manufacturerPartRevisionMRUData of manufacturerPartRevisionMRUValues" value="{{manufacturerPartRevisionMRUData}}"></option>
+                    <option  *ngFor="let manufacturerPartRevisionMRUData of manufacturerPartRevisionMRUValues; trackBy: trackByIndex" value="{{manufacturerPartRevisionMRUData}}"></option>
                 </datalist>
             </div>
         </div>
