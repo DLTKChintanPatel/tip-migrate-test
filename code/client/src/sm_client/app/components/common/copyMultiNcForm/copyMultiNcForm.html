@@ -495,7 +495,7 @@
             <div class="modal-footer">
                 <div>
                     <div class="center">
-                        <button id='copyMultiNcFormButton28' class="btn btn-sm btn-primary" type="button" name="okEndSessionButton"  attr.title="{{lang.OK_END}}" (click)="endSession()" [disabled]="newNcList.length == 0 || changed">{{lang.OK_END }}</button>
+                        <button id='copyMultiNcFormButton28' class="btn btn-sm btn-primary" type="button" name="okEndSessionButton"  attr.title="{{lang.OK_END}}" (click)="endSession()" [disabled]="newNcList.length == 0 || changed || sessionInProgress">{{lang.OK_END }}</button>
                         <button id='copyMultiNcFormClearButton' class="btn btn-sm btn-primary" type="button" name="ClearFromViewButton"  attr.title="{{lang.CLEAR}}" (click)="cancelChanges()" [disabled]="!canSaveOrCancel()">{{lang.CLEAR }}</button>
                         <button id='copyMultiNcFormButton29' class="btn btn-sm btn-primary" type="button" name="cancelButton"  attr.title="{{lang.CANCEL}}" (mousedown)="cancelSessionWarn()">{{lang.CANCEL }}</button>
                     </div>

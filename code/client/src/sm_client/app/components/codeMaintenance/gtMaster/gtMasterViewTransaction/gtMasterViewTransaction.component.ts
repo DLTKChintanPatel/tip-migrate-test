@@ -9,6 +9,7 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 import { GtMasterService } from "../gtMaster.service";
 import { GtMasterDomain } from "../gtMaster.domain";
 import { GtMasterViewTransactionService } from "./gtMasterViewTransaction.service";
+import { GtMasterGridViewService } from "../gtMasterGridview/gtMasterGridview.service";
 import { GtTypeDomain } from '../../gtType/gtType.domain';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
 import { GtTransRecordDTO } from 'src/sm_client/app/common/dataservice/dto/gtTransRecordDTO.model';
@@ -38,8 +39,10 @@ export class GtMasterViewTransactionComponent extends GtMasterCommonController i
     
     @ViewChild(GridComponent) gtMasterViewTransactionGridComponent: GridComponent;
 
-    constructor(private gtMasterViewTransactionService: GtMasterViewTransactionService, public gtMasterService: GtMasterService, 
-        public domain: GtMasterDomain, 
+    constructor(private gtMasterViewTransactionService: GtMasterViewTransactionService,
+        private gtMasterGridViewService: GtMasterGridViewService,
+        public gtMasterService: GtMasterService,
+        public domain: GtMasterDomain,
         public notificationService: NotificationService,
         public tipSharedService: TipSharedService,
         public gtTypeDomain: GtTypeDomain,
@@ -73,13 +76,58 @@ export class GtMasterViewTransactionComponent extends GtMasterCommonController i
 
     updateViewTransaction () {
         if (this.domain.currentSelectedRecord) {
-            this.viewTransactionListGridData = this.domain.viewTransactionListGridData.filter(item => item.toolNum == this.domain.currentSelectedRecord.toolNum);
+            // Load asset transactions for the selected tool number on-demand
+            const toolNum = this.domain.currentSelectedRecord.toolNum;
+
+            const params: any = {
+                businessUnit: this.userData.businessUnit,
+                queryType: 'GT_ASSET_TRANS',
+                conditions: '{}',  // Empty conditions - filtering done via loadOptions
+                type: this.domain.currentSelectedRecord.gtype,
+                skippable: this.domain.currentSelectedRecord.stockRoom,
+                // Pass toolNum in loadOptions - backend will add WHERE clause for GT_MASTER.TOOL_NUM
+                loadOptions: { toolNum: toolNum }
+            };
+
+            this.gtMasterGridViewService.queryGtAssetTrans(params).subscribe(data => {
+                // RACE CONDITION FIX: Check if response is still for the currently selected tool
+                const currentToolNum = this.domain.currentSelectedRecord?.toolNum;
+                if (toolNum !== currentToolNum) {
+                    return; // Discard stale response
+                }
+
+                if (data && data.records) {
+                    this.viewTransactionListGridData = data.records;
+                } else {
+                    this.viewTransactionListGridData = [];
+                }
+                setTimeout(() => {
+                    if (this.gtMasterViewTransactionGridComponent) {
+                        this.gtMasterViewTransactionGridComponent.getGridInstance().refresh();
+                    }
+                }, 0);
+            }, error => {
+                // RACE CONDITION FIX: Check if error is still for the currently selected tool
+                const currentToolNum = this.domain.currentSelectedRecord?.toolNum;
+                if (toolNum !== currentToolNum) {
+                    return; // Discard stale error
+                }
+
+                this.viewTransactionListGridData = [];
+                setTimeout(() => {
+                    if (this.gtMasterViewTransactionGridComponent) {
+                        this.gtMasterViewTransactionGridComponent.getGridInstance().refresh();
+                    }
+                }, 0);
+            });
         } else {
             this.viewTransactionListGridData = [];
+            setTimeout(() => {
+                if (this.gtMasterViewTransactionGridComponent) {
+                    this.gtMasterViewTransactionGridComponent.getGridInstance().refresh();
+                }
+            }, 0);
         }
-        setTimeout(() => {
-            this.gtMasterViewTransactionGridComponent.getGridInstance().refresh();
-        }, 0);
     }
 
     getListGridConfigs() {
@@ -95,11 +143,12 @@ export class GtMasterViewTransactionComponent extends GtMasterCommonController i
             // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady( e );
             let keys = e.component.getSelectedRowKeys();
-            if (this.viewTransactionListGridData.length > 0) {
+            // Check if viewTransactionListGridData exists and has items
+            if (this.viewTransactionListGridData && this.viewTransactionListGridData.length > 0) {
                 if (keys.length == 0 && this.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes([0]);
                     this.currentRecordIndex = 0;
-                    this.currentSelectedRecord = (this.viewTransactionListGridData && this.viewTransactionListGridData.length > 0) ? this.viewTransactionListGridData[0] : {};
+                    this.currentSelectedRecord = this.viewTransactionListGridData[0];
                 } else {
                     e.component.selectRowsByIndexes([this.viewTransactionListGridData.indexOf(this.currentSelectedRecord)]);
                     this.currentRecordIndex = this.viewTransactionListGridData.indexOf(this.currentSelectedRecord);

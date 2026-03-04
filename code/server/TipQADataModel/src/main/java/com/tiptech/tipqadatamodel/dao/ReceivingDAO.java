@@ -4294,7 +4294,10 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("fr.part_type,  \n");
         sql.append("fr.fai_type,  \n");
         sql.append("fr.reason,  \n");
-        sql.append("fr.FAI_COMPLETE, \n");
+        // Bug 2534482: Section 19 must reflect the per-criteria FAI Completed Checkbox (RI_RESULT.FAI_COMPLETE)
+        // from the Criteria Tab, NOT the header-level RI_FIRST_ARTICLE.FAI_COMPLETE.
+        // Derived: 'T' if ALL criteria for this RISN have FAI_COMPLETE='T', else 'F'.
+        sql.append("(CASE WHEN (SELECT COUNT(*) FROM RI_RESULT rr WHERE rr.RISN = fr.RISN AND rr.BUSINESS_UNIT = fr.ORIGINATING_BUSINESS_UNIT AND COALESCE(rr.FAI_COMPLETE, 'F') != 'T') = 0 THEN 'T' ELSE 'F' END) AS FAI_COMPLETE, \n");
         sql.append("fr.completed_by,  \n");   // 15
         sql.append("usr1.firstname,  \n");
         sql.append("usr1.lastname,  \n");
@@ -4433,8 +4436,9 @@ public class ReceivingDAO extends BaseDAO {
                 }
                 dto.setReason((String) item[13]);
                 String complete = (String) item[14];
-                // FAI_COMPLETE = "T" means no nonconformances, should mark "No" checkbox
-                // FAI_COMPLETE != "T" means has nonconformances, should mark "Yes" checkbox
+                // Bug 2534482: item[14] is now derived from RI_RESULT.FAI_COMPLETE (per-criteria Criteria Tab checkboxes).
+                // 'T' = ALL criteria marked FAI Complete → Section 19 = No (no documented nonconformance)
+                // 'F' = ANY criteria NOT marked FAI Complete → Section 19 = Yes (documented nonconformance exists)
                 if ("T".equals(complete)) {
                     dto.setCompleteFAI(" ");          // Don't mark "Yes" (no nonconformances)
                     dto.setIncompleteFAI("X");        // Mark "No" (FAI complete, no issues)
