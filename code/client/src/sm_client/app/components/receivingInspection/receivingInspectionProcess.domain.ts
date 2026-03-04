@@ -81,6 +81,10 @@ export class ReceivingInspectionProcessDomain extends ReceivingInspectionDomain 
         this.recordIsEditedSignal.set(value);
         this.recordIsEdited = value;
     }
+    override setFlagChange(value): void {
+        super.setFlagChange(value);
+        this.recordIsEditedSignal.set(this.recordIsEdited);
+    }
     setIsIdentificationTabEdited(value: boolean): void {
         this.isIdentificationTabEditedSignal.set(value);
         this.isIdentificationTabEdited = value;

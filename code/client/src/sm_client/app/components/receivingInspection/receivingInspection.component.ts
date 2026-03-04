@@ -446,15 +446,15 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
     }
 
     allowNext() {
-        return !this.domain.recordIsEdited ;
+        return !this.domain.recordIsEditedSignal();
     }
 
     canSave() {
-        return !this.domain.isScreenReadOnly && this.domain.recordIsEdited && !this.domain.readOnlyRiRecord;
+        return !this.domain.isScreenReadOnly && this.domain.recordIsEditedSignal() && !this.domain.readOnlyRiRecord;
     }
 
     canCancel() {
-        return !this.domain.isScreenReadOnly && this.domain.recordIsEdited && !this.domain.readOnlyRiRecord;
+        return !this.domain.isScreenReadOnly && this.domain.recordIsEditedSignal() && !this.domain.readOnlyRiRecord;
     }
 
     showPreviewCriteria() {
