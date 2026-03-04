@@ -470,7 +470,7 @@ export class TraceableElementTransactionsQuery extends BaseComponentController i
     routeCodeFindFormGridClickOK(selectedListRow: RouteCodeFindFormEvent) {
         if (selectedListRow) {
             this.domain.queryData.routingTempUsed = selectedListRow[0].routeCode;
-            this.domain.queryData.routingTempRev = selectedListRow[0].routeRev;
+            this.domain.queryData.routingTempRev = selectedListRow[0].auditTrailRevision;  // TFS-2434522: Renamed from routeRev to match GRouteCode entity
         }
     }
 
