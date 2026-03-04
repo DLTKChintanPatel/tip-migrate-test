@@ -67,6 +67,7 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
     useForFaiProcessing : any;
     segmentType: any;
     segmentName: string;
+    defaultSegmentLabel: string;
     allowProcessPreReleaseTcm: any;
     allowGroupOpCompletion: any;
     reqSfeWitness: string;
@@ -189,6 +190,7 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
         this.useForFaiProcessing = null;
         this.segmentType = {};
         this.segmentName = "";
+        this.defaultSegmentLabel = "";
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = false;
         this.allowProcessPreReleaseTcm = null;
@@ -213,6 +215,7 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
             "customDataCaptureEnabled":  this.customDataCaptureEnabled == true ? 'T' : (this.customDataCaptureEnabled == false ? 'F' : this.customDataCaptureEnabled),
             "segmentType":               this.segmentType ? this.segmentType.id : "",
             "segmentName":               this.segmentName,
+            "defaultSegmentLabel":       this.defaultSegmentLabel,
             "appliesToNc":               this.appliesToNc == true ? 'T' : (this.appliesToNc == false ? 'F' : this.appliesToNc),
             "appliesToTc":               this.appliesToTc == true ? 'T' : (this.appliesToTc == false ? 'F' : this.appliesToTc),
             "appliesToMfg":              this.appliesToMfg == true ? 'T' : (this.appliesToMfg == false ? 'F' : this.appliesToMfg),
