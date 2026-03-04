@@ -21,6 +21,8 @@ import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.JRParameter;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -397,11 +399,17 @@ public class TraceableConfigurationReportService {
             parameters.put("showGraphicHeader", "F");
         }
 
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,  new JREmptyDataSource());
-        ReportResponseDTO response = new ReportResponseDTO();
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,  new JREmptyDataSource());
+            ReportResponseDTO response = new ReportResponseDTO();
 
-        reportService.exportToPdf(jasperPrint, response, getReportHeader(request)+".pdf");
-        return response;
+            reportService.exportToPdf(jasperPrint, response, getReportHeader(request)+".pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     public ReportResponseDTO fillHistoryReport(ConfigHistReportRequestDTO request) throws Exception {

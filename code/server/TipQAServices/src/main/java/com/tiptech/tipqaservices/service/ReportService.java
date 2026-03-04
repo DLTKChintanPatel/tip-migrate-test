@@ -83,6 +83,8 @@ import net.sf.jasperreports.export.SimpleExporterInput;
 import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
 import net.sf.jasperreports.export.SimplePdfExporterConfiguration;
 import net.sf.jasperreports.export.SimpleXlsReportConfiguration;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.JRParameter;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Triple;
@@ -185,8 +187,9 @@ public class ReportService {
     public boolean exportToPdf(JasperPrint jasperPrint, ReportResponseDTO response, String outPutFileName) throws JRException{
         boolean success = false;
         long start = System.currentTimeMillis();
-        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+        ByteArrayOutputStream outputStream = new ByteArrayOutputStream(512 * 1024);
         JasperExportManager.exportReportToPdfStream(jasperPrint, outputStream);
+        jasperPrint = null;
         byte[] report = outputStream.toByteArray();
         response.setAttachment(report);
         response.setFilename(outPutFileName);
@@ -200,9 +203,10 @@ public class ReportService {
     public boolean exportToPdf(List<JasperPrint> jasperPrintList, ReportResponseDTO response, String outPutFileName) throws JRException{
         boolean success = false;
         long start = System.currentTimeMillis();
-        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+        ByteArrayOutputStream outputStream = new ByteArrayOutputStream(1024 * 1024);
         JRPdfExporter exporter = new JRPdfExporter();
         exporter.setExporterInput(SimpleExporterInput.getInstance(jasperPrintList));
+        jasperPrintList = null;
         exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outputStream));
         SimplePdfExporterConfiguration configuration = new SimplePdfExporterConfiguration();
         configuration.setCreatingBatchModeBookmarks(true);
@@ -221,7 +225,7 @@ public class ReportService {
     public boolean exportToExcel(JasperPrint jasperPrint, ReportResponseDTO response, String outPutFileName) throws JRException{
         boolean success = false;
         long start = System.currentTimeMillis();
-        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+        ByteArrayOutputStream outputStream = new ByteArrayOutputStream(512 * 1024);
         JRXlsExporter exporter = new JRXlsExporter();
         String oldName = jasperPrint.getName();
         jasperPrint.setName("Report");
@@ -234,6 +238,8 @@ public class ReportService {
         configuration.setCollapseRowSpan(false);
         exporter.setConfiguration(configuration);
         exporter.exportReport();
+        jasperPrint.setName(oldName);
+        jasperPrint = null;
         byte[] report = outputStream.toByteArray();
         response.setAttachment(report);
         if(outPutFileName.endsWith(".pdf")) {
@@ -241,8 +247,11 @@ public class ReportService {
         }
         response.setFilename(outPutFileName);
         logger.info("Excel creation time : "+ (System.currentTimeMillis() - start));
-        jasperPrint.setName(oldName);
         return success;
+    }
+
+    public JRFileVirtualizer createVirtualizer() {
+        return new JRFileVirtualizer(2, System.getProperty("java.io.tmpdir"));
     }
 
     public List<UiElemRecDTO> getCustomDataFieldsForSect(List<UiElemRecDTO> custRec, LayoutObjectDTO layoutObject, String viewName) {
@@ -516,11 +525,17 @@ public class ReportService {
         JRBeanCollectionDataSource dataSource =
                 new JRBeanCollectionDataSource(dataList);
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(
-                compiledReportFilePath, parameters, dataSource);
-        System.out.println("Report filling time : "
-                + (System.currentTimeMillis() - start));
-        exportToPdf(jasperPrint, response, fileName);
+        JRFileVirtualizer virtualizer = createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(
+                    compiledReportFilePath, parameters, dataSource);
+            System.out.println("Report filling time : "
+                    + (System.currentTimeMillis() - start));
+            exportToPdf(jasperPrint, response, fileName);
+        } finally {
+            virtualizer.cleanup();
+        }
         response.setFilename(fileName);
         return response;
     }
@@ -1074,9 +1089,14 @@ public class ReportService {
         /* Using compiled version(.jasper) of Jasper report to generate PDF */
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "ganttChart" + File.separator + "ganttChart.jasper";
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-
-        exportToPdf(jasperPrint, response, "Gantt.pdf");
+        JRFileVirtualizer virtualizer = createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+            exportToPdf(jasperPrint, response, "Gantt.pdf");
+        } finally {
+            virtualizer.cleanup();
+        }
         return response;
     }
 

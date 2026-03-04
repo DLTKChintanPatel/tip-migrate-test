@@ -151,6 +151,8 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.JRParameter;
 import org.apache.commons.lang3.SerializationUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.math3.util.Pair;
@@ -2065,23 +2067,28 @@ public class TCMInventoryMasterService {
     }
     public ReportResponseDTO generateMultipleInventoryLabelInSingleReport(String compiledReportFilePath, List<TcmLabelDTO> request){
         List<JasperPrint> reportListToPrint = new ArrayList<>();
-        for(TcmLabelDTO inventoryItem : request){
-            try {
-                JasperPrint jasperPrint = this.fillTcmLabel(compiledReportFilePath, inventoryItem);
-                if(jasperPrint != null){
-                    reportListToPrint.add(jasperPrint);
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            for(TcmLabelDTO inventoryItem : request){
+                try {
+                    JasperPrint jasperPrint = this.fillTcmLabel(compiledReportFilePath, inventoryItem, virtualizer);
+                    if(jasperPrint != null){
+                        reportListToPrint.add(jasperPrint);
+                    }
+                } catch (Exception ex){
+                    logger.error(ex);
                 }
+            }
+            ReportResponseDTO response = new ReportResponseDTO();
+            try {
+                reportService.exportToPdf(reportListToPrint, response, "Inventory_Items" + ".pdf");
             } catch (Exception ex){
                 logger.error(ex);
             }
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-        ReportResponseDTO response = new ReportResponseDTO();
-        try {
-            reportService.exportToPdf(reportListToPrint, response, "Inventory_Items" + ".pdf");
-        } catch (Exception ex){
-            logger.error(ex);
-        }
-        return response;
     }
 
     public void fillItemMasterRelatedValues(MaterialLabel label, TcmLabelDTO request, List<String> businessUnitList) {
@@ -2176,7 +2183,7 @@ public class TCMInventoryMasterService {
         label.setDateReceiverCompleted(dateReceiverCompleted);
     }
 
-    public JasperPrint fillTcmLabel(String compiledReportFilePath, TcmLabelDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException, ParseException {
+    public JasperPrint fillTcmLabel(String compiledReportFilePath, TcmLabelDTO request, JRFileVirtualizer virtualizer) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException, ParseException {
         List<MaterialLabel> labelContents = new ArrayList<>();
         request.setShelfLifeCalcDateTypeDisplayValue(EnumTypes.SHELF_LIFE_CALC_DATE_TYPE.getDisplayValue(request.getShelfLifeCalcDateType()));
         MaterialLabel label = new MaterialLabel();
@@ -2268,6 +2275,7 @@ public class TCMInventoryMasterService {
 
         Map<String, Object> parameters = new HashMap<>();
         parameters.put("labelData", ncLabelDataSource);
+        parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
 
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncLabelDataSource);
@@ -2774,12 +2782,17 @@ public class TCMInventoryMasterService {
     }
 
     public ReportResponseDTO generateMaterialSingleLabel(String compiledReportFilePath, MaterialInfoRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
-        Pair<String, JasperPrint> resultPair = fillMaterialLabel(compiledReportFilePath, request.getTransactionId(), request);
-        ReportResponseDTO response = new ReportResponseDTO();
-        String split[] = resultPair.getKey().split("/");
-        String fileName = reportService.removeSpecialCharacters(split[0] + "_" + split[1]);
-        reportService.exportToPdf(resultPair.getValue(), response,  fileName + ".pdf");
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            Pair<String, JasperPrint> resultPair = fillMaterialLabel(compiledReportFilePath, request.getTransactionId(), request, virtualizer);
+            ReportResponseDTO response = new ReportResponseDTO();
+            String split[] = resultPair.getKey().split("/");
+            String fileName = reportService.removeSpecialCharacters(split[0] + "_" + split[1]);
+            reportService.exportToPdf(resultPair.getValue(), response,  fileName + ".pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     public MaterialExpirSupOverrideResponseListDTO getMaterialExpirSupOverrideList(MaterialExpirSupOverrideRequestDTO request) throws SQLException {
@@ -2808,7 +2821,7 @@ public class TCMInventoryMasterService {
     }
 
     public Pair<String, JasperPrint> fillMaterialLabel(String compiledReportFilePath, String transactionId,
-                                                   MaterialInfoRequestDTO request) throws JRException {
+                                                   MaterialInfoRequestDTO request, JRFileVirtualizer virtualizer) throws JRException {
         List<MaterialLabel> labelContents = new ArrayList<>();
 
         MaterialLabel label = new MaterialLabel();
@@ -2947,6 +2960,7 @@ public class TCMInventoryMasterService {
         JRBeanCollectionDataSource materialLabelDataSource = new JRBeanCollectionDataSource(labelContents);
         Map parameters = new HashMap();
         parameters.put("labelData", materialLabelDataSource);
+        parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, materialLabelDataSource);
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
@@ -2964,39 +2978,43 @@ public class TCMInventoryMasterService {
         List<String> transactionIdList = request.getTransactionIdList();
         long start = System.currentTimeMillis();
         Pair<String, JasperPrint> resultPair;
-
-        if (request.getTransactionIdList() != null && !request.getTransactionIdList().isEmpty()) {
-            for(String transactionId : transactionIdList) {
-                resultPair = fillMaterialLabel(compiledReportFilePath, transactionId, request);
-                jasperList.add(resultPair);
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            if (request.getTransactionIdList() != null && !request.getTransactionIdList().isEmpty()) {
+                for(String transactionId : transactionIdList) {
+                    resultPair = fillMaterialLabel(compiledReportFilePath, transactionId, request, virtualizer);
+                    jasperList.add(resultPair);
+                }
             }
-        }
 
-        if (request.getTransactionOutSnList() != null && !request.getTransactionOutSnList().isEmpty()) {
-            TcmBondingMaterialLabelInformationRequestDTO bondingMaterialLabelDTO = new TcmBondingMaterialLabelInformationRequestDTO();
-            bondingMaterialLabelDTO.setBusinessUnit(request.getBusinessUnit());
-            for (String transactionSerial : request.getTransactionOutSnList()) {
-                bondingMaterialLabelDTO.setTransactionSn(transactionSerial);
-                resultPair = temperatureControlledMaterialService.fillBondingMaterialLabel(compiledReportFilePathForOutTransaction, bondingMaterialLabelDTO);
-                jasperList.add(resultPair);
+            if (request.getTransactionOutSnList() != null && !request.getTransactionOutSnList().isEmpty()) {
+                TcmBondingMaterialLabelInformationRequestDTO bondingMaterialLabelDTO = new TcmBondingMaterialLabelInformationRequestDTO();
+                bondingMaterialLabelDTO.setBusinessUnit(request.getBusinessUnit());
+                for (String transactionSerial : request.getTransactionOutSnList()) {
+                    bondingMaterialLabelDTO.setTransactionSn(transactionSerial);
+                    resultPair = temperatureControlledMaterialService.fillBondingMaterialLabel(compiledReportFilePathForOutTransaction, bondingMaterialLabelDTO, virtualizer);
+                    jasperList.add(resultPair);
 
+                }
             }
-        }
 
-        jasperList.sort(new Comparator<Pair<String, JasperPrint>>() {
-            @Override
-            public int compare(Pair<String, JasperPrint> pair1, Pair<String, JasperPrint> pair2) {
-                return pair1.getKey().compareTo(pair2.getKey()) <= 0 ? -1 : 1;
+            jasperList.sort(new Comparator<Pair<String, JasperPrint>>() {
+                @Override
+                public int compare(Pair<String, JasperPrint> pair1, Pair<String, JasperPrint> pair2) {
+                    return pair1.getKey().compareTo(pair2.getKey()) <= 0 ? -1 : 1;
+                }
+            });
+
+            for (Pair<String, JasperPrint> jasperInventoryPair : jasperList) {
+                reportList.add(jasperInventoryPair.getValue());
             }
-        });
 
-        for (Pair<String, JasperPrint> jasperInventoryPair : jasperList) {
-            reportList.add(jasperInventoryPair.getValue());
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            String fileName = "Transactions";
+            reportService.exportToPdf(reportList, response,  fileName + ".pdf");
+        } finally {
+            virtualizer.cleanup();
         }
-
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        String fileName = "Transactions";
-        reportService.exportToPdf(reportList, response,  fileName + ".pdf");
         return response;
     }
 

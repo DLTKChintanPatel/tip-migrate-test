@@ -145,6 +145,8 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.JRParameter;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.SystemUtils;
@@ -2178,14 +2180,19 @@ public class ReceivingInspectionCodeMaintenanceService {
         parameters.put("toolNumberList", new JRBeanCollectionDataSource(toolNumberList));
 
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, scheduleDataSource);
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        String fileName = receiverNu + "_" + risn;
-        fileName = reportService.removeSpecialCharacters(fileName);
-        reportService.exportToPdf(jasperPrint, response, fileName + ".pdf");
-
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, scheduleDataSource);
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            String fileName = receiverNu + "_" + risn;
+            fileName = reportService.removeSpecialCharacters(fileName);
+            reportService.exportToPdf(jasperPrint, response, fileName + ".pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     private List<MemoTextForReportDTO> getMemoHtmlForRiInstruction(long mtsn, String businessUnit, String critCode, long critRev, Long critSn, String critType, String reqCriteriaApproval) {
@@ -2518,12 +2525,16 @@ public class ReceivingInspectionCodeMaintenanceService {
         /* Using compiled version(.jasper) of Jasper report to generate PDF */
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "riProcessReport" + File.separator + "riProcessReportForAllRi.jasper";
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-
-        ReportResponseDTO response = new ReportResponseDTO();
-         reportService.exportToPdf(jasperPrint, response, "RI Process Report For All RI.pdf");
-
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, "RI Process Report For All RI.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     private String getSqlQueryForAllRiProcessReportFromUI(List<Long> risn, List<String> businessUnitList) {

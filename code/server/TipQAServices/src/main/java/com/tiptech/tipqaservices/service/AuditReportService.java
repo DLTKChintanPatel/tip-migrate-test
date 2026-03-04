@@ -30,6 +30,8 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.JRParameter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -111,13 +113,18 @@ public class AuditReportService {
         parameters.put("dateRange", dateRange);
         
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "AM to CA Relation.pdf");
-        
-        return response;
-   
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, "AM to CA Relation.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
+
     }
     
     private List<AmToCaRelationDTO> fillAmToCaRelationData(AmToCaRelReportDTO request) throws Exception {
@@ -189,15 +196,20 @@ public class AuditReportService {
         parameters.put("completionDetailedData", completionDetailedData);
         
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "Audit Completion.pdf");
-        
-        return response;
-   
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, "Audit Completion.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
+
     }
-    
+
     private List<AuditCompletionDetailGroupsDTO>  fillCompletionDetailData(AuditCompletionReportDTO request) throws Exception {
         List<AuditCompletionDetailGroupsDTO>  response = new ArrayList<>();
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
@@ -295,15 +307,20 @@ public class AuditReportService {
         parameters.put("completionDetailedData", completionDetailedData);
         
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "Audit Completion.pdf");
-        
-        return response;
-   
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, "Audit Completion.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
+
     }
-    
+
     private List<AuditCompletionSummaryGroupsDTO>  fillCompletionSummaryData(AuditCompletionReportDTO request, String groupByType){
         List<AuditCompletionSummaryGroupsDTO>  response = new ArrayList<>();
         //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
@@ -405,13 +422,18 @@ public class AuditReportService {
         }
                 
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, scheduleDataSource);
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "Audit_Schedule.pdf");
-        
-        return response;
-   
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, scheduleDataSource);
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, "Audit_Schedule.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
+
     }
     
     private List<auditScheduleDataDTO> fillAuditScheduleData(AuditScheduleReportRequestDTO req) throws Exception {
@@ -493,13 +515,18 @@ public class AuditReportService {
         }
                 
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, scheduleDataSource);
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "Audit_Schedule_Calendar.pdf");
-        
-        return response;
-   
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, scheduleDataSource);
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, "Audit_Schedule_Calendar.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
+
     }
     
     private List<auditScheduleCalendarDataDTO> fillAuditScheduleCalendarData(AuditScheduleCalendarReportRequestDTO req) throws Exception{

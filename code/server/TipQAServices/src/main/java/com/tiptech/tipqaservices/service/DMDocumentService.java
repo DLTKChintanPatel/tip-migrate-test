@@ -184,6 +184,8 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.JRParameter;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.ImmutablePair;
@@ -3878,15 +3880,21 @@ public class DMDocumentService {
         dmPageHeaderData.setApprovalList(approvalListForReportHeader);
         dmPageHeaderDataList.add(dmPageHeaderData);
         JRBeanCollectionDataSource dmReportHeaderDataSource = new JRBeanCollectionDataSource(dmPageHeaderDataList);
-        long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
-                dmReportHeaderDataSource);
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "Header_Page.pdf");
-        response.setFilename("Header_Page.pdf");
-        return response;
-   
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            long start = System.currentTimeMillis();
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
+                    dmReportHeaderDataSource);
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, "Header_Page.pdf");
+            response.setFilename("Header_Page.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
+
     }
 
     public DMTypeRespListResponseDTO getDMTypesToCreate(DmTypeListRequestDTO req) {

@@ -219,6 +219,8 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.JRParameter;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.tuple.ImmutableTriple;
@@ -4349,18 +4351,24 @@ public class TraceableConfigurationListService {
         }
         JRBeanCollectionDataSource itemsJRBean = new JRBeanCollectionDataSource(lowerLevelList);
         parameters.put("ItemDataSource",itemsJRBean);
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-        String pdfName = request.getUpperLevelRecord().getUlPartNumber();
-        if (!isNullorEmpty(request.getUpperLevelRecord().getUlSerialNumber())) {
-            pdfName += "_" + request.getUpperLevelRecord().getUlSerialNumber();
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+            String pdfName = request.getUpperLevelRecord().getUlPartNumber();
+            if (!isNullorEmpty(request.getUpperLevelRecord().getUlSerialNumber())) {
+                pdfName += "_" + request.getUpperLevelRecord().getUlSerialNumber();
+            }
+            if (!isNullorEmpty(request.getUpperLevelRecord().getUlLotCode())) {
+                pdfName += "_" + request.getUpperLevelRecord().getUlLotCode();
+            }
+            pdfName += ".pdf";
+            pdfName = reportService.removeSpecialCharacters(pdfName);
+            reportService.exportToPdf(jasperPrint, reportResponse, pdfName);
+            return reportResponse;
+        } finally {
+            virtualizer.cleanup();
         }
-        if (!isNullorEmpty(request.getUpperLevelRecord().getUlLotCode())) {
-            pdfName += "_" + request.getUpperLevelRecord().getUlLotCode();
-        }
-        pdfName += ".pdf";
-        pdfName = reportService.removeSpecialCharacters(pdfName);
-        reportService.exportToPdf(jasperPrint, reportResponse, pdfName);
-        return reportResponse;
     }
 
     public TraceableIndenturedTreeView findSpecificRecordByKeyIdFromTreeList(Long keyId, List<TraceableIndenturedTreeView> treeList) {

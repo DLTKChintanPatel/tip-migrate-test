@@ -54,6 +54,8 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.JRParameter;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -391,12 +393,16 @@ public class SupplierPerformanceReportService {
             parameters.put("caLateAction", BigDecimal.ZERO);
         }
 
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
         try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
             long start = System.currentTimeMillis();
             jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
             logger.info("Report filling time : "+ (System.currentTimeMillis() - start));
         } catch (JRException e) {
             e.printStackTrace();
+        } finally {
+            virtualizer.cleanup();
         }
         return jasperPrint;
     }

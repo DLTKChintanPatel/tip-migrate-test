@@ -76,8 +76,10 @@ import com.tiptech.tipqaservices.dto.SnPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.SpcPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmPwAdminResponseDTO;
 import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.JRParameter;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -603,12 +605,18 @@ public class AccessService {
         parameters.put("sqlQuery", sqlQuery);
 
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        String fileName = "MENU_ITEM_ACCESS_" + request.getSecurityGroup() + "_" + request.getModuleType() + ".pdf";
-        reportService.exportToPdf(jasperPrint, response, fileName);
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            String fileName = "MENU_ITEM_ACCESS_" + request.getSecurityGroup() + "_" + request.getModuleType() + ".pdf";
+            reportService.exportToPdf(jasperPrint, response, fileName);
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     private String replaceParametersInMenuItemAccessQuery(String query, String securityGroup,

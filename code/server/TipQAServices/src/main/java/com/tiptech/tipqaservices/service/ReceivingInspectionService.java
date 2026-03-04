@@ -309,6 +309,8 @@ import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.JRParameter;
 import org.apache.commons.lang3.tuple.Triple;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
@@ -10510,7 +10512,7 @@ public class ReceivingInspectionService {
         return list;
     }
 
-    private JasperPrint fillAs9102Report(String compiledReportFilePath, boolean printAttach, as9102DTO rec, AttachmentManager attachMgr, List<String> buList, String orgiginationBusinessUnit) throws Exception {
+    private JasperPrint fillAs9102Report(String compiledReportFilePath, boolean printAttach, as9102DTO rec, AttachmentManager attachMgr, List<String> buList, String orgiginationBusinessUnit, JRFileVirtualizer virtualizer) throws Exception {
 
         long risn = Long.parseLong(rec.getSn());
         RiRecord riRecord = receivingDAO.getRiRecord( orgiginationBusinessUnit != null ? orgiginationBusinessUnit : rec.getBusinessUnit(), risn, null);
@@ -10695,6 +10697,7 @@ public class ReceivingInspectionService {
         JRBeanCollectionDataSource form3Source = new JRBeanCollectionDataSource(form3List);
         parameters.put("form3Source", form3Source);
 
+        parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
         return JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
     }
 
@@ -10713,14 +10716,19 @@ public class ReceivingInspectionService {
         String zipName = "as9102RevCreport_" + getCurrentLocalDateTimeStamp();
         List<Triple<String, ReportResponseDTO, AttachmentManager>> reports = new ArrayList<>();
 
-        for (as9102DTO rec : recList) {
-            rec.setOrganizationName(gSetup.getOrganizationName());
-            String orgiginationBusinessUnit = rec.getOriginatingBusinessUnit();
-            AttachmentManager attachMgr = new AttachmentManager();
-            JasperPrint jasperPrint = this.fillAs9102Report(compiledReportFilePath, req.isPrintAttach(), rec, attachMgr, buList, orgiginationBusinessUnit);
-            ReportResponseDTO responsePdf = new ReportResponseDTO();
-            reportService.exportToPdf(jasperPrint, responsePdf, rec.getName() + "_" + "As9102Report.pdf");
-            reports.add(Triple.of(rec.getName(), responsePdf, attachMgr));
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            for (as9102DTO rec : recList) {
+                rec.setOrganizationName(gSetup.getOrganizationName());
+                String orgiginationBusinessUnit = rec.getOriginatingBusinessUnit();
+                AttachmentManager attachMgr = new AttachmentManager();
+                JasperPrint jasperPrint = this.fillAs9102Report(compiledReportFilePath, req.isPrintAttach(), rec, attachMgr, buList, orgiginationBusinessUnit, virtualizer);
+                ReportResponseDTO responsePdf = new ReportResponseDTO();
+                reportService.exportToPdf(jasperPrint, responsePdf, rec.getName() + "_" + "As9102Report.pdf");
+                reports.add(Triple.of(rec.getName(), responsePdf, attachMgr));
+            }
+        } finally {
+            virtualizer.cleanup();
         }
 
         return reportService.triplesToReportResponse(tempName, zipName, reports);
@@ -10788,11 +10796,17 @@ public class ReceivingInspectionService {
             parameters.put("showGraphicHeader", true);
         }
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, lotCertificationLetterReportDataSource);
-        System.out.println("RI Lot Certi Letter Report filling time : " + (System.currentTimeMillis() - start));
-        reportService.exportToPdf(jasperPrint, response, "RI Lot Certification Letter Report.pdf");
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, lotCertificationLetterReportDataSource);
+            System.out.println("RI Lot Certi Letter Report filling time : " + (System.currentTimeMillis() - start));
+            reportService.exportToPdf(jasperPrint, response, "RI Lot Certification Letter Report.pdf");
 
-        return response;
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     private void fillIdentificationSectionOfLotCertiLetterReport(RiLotCertificationLetterReportResponseDTO riLotCertificationLetter,

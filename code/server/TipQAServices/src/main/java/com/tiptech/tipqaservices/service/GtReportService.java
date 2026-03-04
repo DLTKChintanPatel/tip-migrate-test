@@ -104,6 +104,8 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.JRParameter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -289,16 +291,22 @@ public class GtReportService {
         }
 
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
 
-        if(req.isIsReportTypePDF()) {
-            reportService.exportToPdf(jasperPrint, response, "Calibration Schedule.pdf");
-        } else {
-            reportService.exportToExcel(jasperPrint, response, "Calibration Schedule.xls");
+            if(req.isIsReportTypePDF()) {
+                reportService.exportToPdf(jasperPrint, response, "Calibration Schedule.pdf");
+            } else {
+                reportService.exportToExcel(jasperPrint, response, "Calibration Schedule.xls");
+            }
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-        return response;
     }
     
     public ReportResponseDTO fillAssetHistory(String compiledReportFilePath, GtAssetHistoryDTO req) throws JRException { 
@@ -368,16 +376,22 @@ public class GtReportService {
         }
 
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
 
-        if (req.isIsReportTypePDF()) {
-            reportService.exportToPdf(jasperPrint, response, "Asset History.pdf");
-        } else {
-            reportService.exportToExcel(jasperPrint, response, "Asset History.pdf");
+            if (req.isIsReportTypePDF()) {
+                reportService.exportToPdf(jasperPrint, response, "Asset History.pdf");
+            } else {
+                reportService.exportToExcel(jasperPrint, response, "Asset History.pdf");
+            }
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-        return response;
     }
     
     public ReportResponseDTO generateCertificationLetter(GtCertificationLetterDTO req) throws JRException, IOException, SQLException {
@@ -503,16 +517,22 @@ public class GtReportService {
             parameters.put("standToolData", standToolDataSource);
         }
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
 
-        if(req.isIsReportTypePDF()) {
-            reportService.exportToPdf(jasperPrint, response, "Certificate Of Calibration.pdf");
-        } else {
-            reportService.exportToExcel(jasperPrint, response, "Certificate Of Calibration.pdf");
+            if(req.isIsReportTypePDF()) {
+                reportService.exportToPdf(jasperPrint, response, "Certificate Of Calibration.pdf");
+            } else {
+                reportService.exportToExcel(jasperPrint, response, "Certificate Of Calibration.pdf");
+            }
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-        return response;
     }
     
     public ReportResponseDTO gtPmSchedule(GtPmScheduleDTO req) throws JRException {
@@ -576,17 +596,23 @@ public class GtReportService {
         }
 
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
 
-        if(req.isIsReportTypePDF()) {
-            reportService.exportToPdf(jasperPrint, response, "Preventive Maintenance Schedule.pdf");
-        } else {
-            reportService.exportToExcel(jasperPrint, response, "Preventive Maintenance Schedule.xls");
+            if(req.isIsReportTypePDF()) {
+                reportService.exportToPdf(jasperPrint, response, "Preventive Maintenance Schedule.pdf");
+            } else {
+                reportService.exportToExcel(jasperPrint, response, "Preventive Maintenance Schedule.xls");
+            }
+
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-
-        return response;
     }
     
     public ReportResponseDTO generateGtLabel(GtCalResultRequestDTO request) throws JRException {
@@ -614,12 +640,17 @@ public class GtReportService {
         Map<String, Object> parameters = new HashMap<>();
 
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, gtLabelDataSource);
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, gtCalRecord.getToolNum() + "_" + "GT_Label.pdf");
-
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, gtLabelDataSource);
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, gtCalRecord.getToolNum() + "_" + "GT_Label.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
     
     public ReportResponseDTO downloadTransactionOutPdf(GtTransactionOutCvsDTO request) throws Throwable {
@@ -647,28 +678,33 @@ public class GtReportService {
     
     public ReportResponseDTO fillTransactionOutPdf(String compiledReportFilePath, GtTransactionOutCvsDTO request, String fileName) throws JRException {
         List<JasperPrint> printList = new ArrayList<>();
-        for(GtTransactionOutCvsListDTO csv : request.getCvsList()) {
-            Map<String, Object> parameters = new HashMap<>();
-            parameters.put("toolNum", csv.getToolNum());
-            if ("v7".equals(request.getLabelType())) {
-                parameters.put("locationCode", csv.getLocationCode());
-            } else {
-                parameters.put("partNumber", csv.getPartNumber());
-            }
-            parameters.put("calDueDate", csv.getCalDueDate());
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            for(GtTransactionOutCvsListDTO csv : request.getCvsList()) {
+                Map<String, Object> parameters = new HashMap<>();
+                parameters.put("toolNum", csv.getToolNum());
+                if ("v7".equals(request.getLabelType())) {
+                    parameters.put("locationCode", csv.getLocationCode());
+                } else {
+                    parameters.put("partNumber", csv.getPartNumber());
+                }
+                parameters.put("calDueDate", csv.getCalDueDate());
+                parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
 
-            long start = System.currentTimeMillis();
-            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-            printList.add(jasperPrint);
+                long start = System.currentTimeMillis();
+                JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+                System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+                printList.add(jasperPrint);
+            }
+            ReportResponseDTO response = new ReportResponseDTO();
+            if(isNullorEmpty(fileName)) {
+                fileName = request.getToolNum() + ".pdf";
+            }
+            reportService.exportToPdf(printList, response, fileName);
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-        ReportResponseDTO response = new ReportResponseDTO();
-        if(isNullorEmpty(fileName)) {
-            fileName = request.getToolNum() + ".pdf";
-        }
-        reportService.exportToPdf(printList, response, fileName);
-        
-        return response;
     }
     
     public ReportResponseDTO generateInactiveToolsReport(GtInactiveToolsRequestDTO req) throws JRException, IOException {
@@ -696,17 +732,23 @@ public class GtReportService {
         }   
         
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
 
-        if(req.isIsReportTypePDF()) {
-            reportService.exportToPdf(jasperPrint, response, "Inactive_Tools.pdf");
-        } else {
-            reportService.exportToExcel(jasperPrint, response, "Inactive_Tools.pdf");
+            if(req.isIsReportTypePDF()) {
+                reportService.exportToPdf(jasperPrint, response, "Inactive_Tools.pdf");
+            } else {
+                reportService.exportToExcel(jasperPrint, response, "Inactive_Tools.pdf");
+            }
+
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-
-        return response;
     }
     
     public ReportResponseDTO generateGtOverdueAssetsReport(GtOverdueAssetsReportRequestDTO request) throws JRException, SQLException {
@@ -733,15 +775,21 @@ public class GtReportService {
         parameters.put("reportHeader", "Overdue Assets");
         parameters.put("groupByName", "Employee");
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, gtOverdueAssetSource);
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        if(request.isIsReportTypePdf()) {
-            reportService.exportToPdf(jasperPrint, response, "Overdue_Assets.pdf");
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, gtOverdueAssetSource);
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            if(request.isIsReportTypePdf()) {
+                reportService.exportToPdf(jasperPrint, response, "Overdue_Assets.pdf");
+            }
+            else {
+                reportService.exportToExcel(jasperPrint, response, "Overdue_Assets.pdf");
+            }
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-        else {
-            reportService.exportToExcel(jasperPrint, response, "Overdue_Assets.pdf");
-        }
-        return response;
     }
     
     public ReportResponseDTO fillJasperforSupplierTransaction(GtOverdueAssetsReportRequestDTO request, String compiledReportFilePath) throws JRException, SQLException{
@@ -755,15 +803,21 @@ public class GtReportService {
         parameters.put("reportHeader", "Overdue Assets");
         parameters.put("groupByName", "Supplier");
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, gtOverdueAssetSource);
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        if(request.isIsReportTypePdf()) {
-            reportService.exportToPdf(jasperPrint, response, "Overdue_Assets.pdf");
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, gtOverdueAssetSource);
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            if(request.isIsReportTypePdf()) {
+                reportService.exportToPdf(jasperPrint, response, "Overdue_Assets.pdf");
+            }
+            else {
+                reportService.exportToExcel(jasperPrint, response, "Overdue_Assets.pdf");
+            }
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-        else {
-            reportService.exportToExcel(jasperPrint, response, "Overdue_Assets.pdf");
-        }
-        return response;
     }
     public ReportResponseDTO generateCalibrationHistory(GtCalibrationHistoryRequestDTO req) throws JRException {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -813,18 +867,23 @@ public class GtReportService {
         }
         
         long start = System.currentTimeMillis();
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,  new JREmptyDataSource());
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
 
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,  new JREmptyDataSource());
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
+            if(request.isIsReportTypePDF()) {
+                reportService.exportToPdf(jasperPrint, response, "Calibration History.pdf");
+            } else {
+                reportService.exportToExcel(jasperPrint, response, "Calibration History.pdf");
+            }
 
-        if(request.isIsReportTypePDF()) {
-            reportService.exportToPdf(jasperPrint, response, "Calibration History.pdf");
-        } else {
-            reportService.exportToExcel(jasperPrint, response, "Calibration History.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-
-        return response;
     }
     
     public ReportResponseDTO gtReprintReceipts(GtReprintReceiptsRequestDTO req) throws JRException {
@@ -859,17 +918,23 @@ public class GtReportService {
                     request.getGtype(), "O", request.getBusinessUnit()).toString());
         }
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
 
-        if(request.isIsReportTypePDF()) {
-            reportService.exportToPdf(jasperPrint, response, "Reprint_Receipt_By_Transfer.pdf");
-        } else {
-            reportService.exportToExcel(jasperPrint, response, "Reprint_Receipt_By_Transfer.pdf");
+            if(request.isIsReportTypePDF()) {
+                reportService.exportToPdf(jasperPrint, response, "Reprint_Receipt_By_Transfer.pdf");
+            } else {
+                reportService.exportToExcel(jasperPrint, response, "Reprint_Receipt_By_Transfer.pdf");
+            }
+
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-
-        return response;
     }
 
     public ReportResponseDTO fillReprintReceiptsByTransfer(String compiledReportFilePath, GtReprintReceiptsRequestDTO request) throws JRException {
@@ -890,17 +955,23 @@ public class GtReportService {
                     request.getGtype(), "O", request.getBusinessUnit()).toString());
         }
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
 
-        if(request.isIsReportTypePDF()) {
-            reportService.exportToPdf(jasperPrint, response, "Reprint_Receipt_By_Transfer.pdf");
-        } else {
-            reportService.exportToExcel(jasperPrint, response, "Reprint_Receipt_By_Transfer.pdf");
+            if(request.isIsReportTypePDF()) {
+                reportService.exportToPdf(jasperPrint, response, "Reprint_Receipt_By_Transfer.pdf");
+            } else {
+                reportService.exportToExcel(jasperPrint, response, "Reprint_Receipt_By_Transfer.pdf");
+            }
+
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-
-        return response;
     }
 
     public ReportResponseDTO generateGtMasterReport(GtMasterReportRequestDTO request) throws JRException, FileNotFoundException, IOException, Throwable {
@@ -1032,12 +1103,18 @@ public class GtReportService {
         parameters.put("propertyRecordData", new JRBeanCollectionDataSource(propertyRecordList));
         
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-        System.out.println("GT Master Report filling time : " + (System.currentTimeMillis() - start));
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+            System.out.println("GT Master Report filling time : " + (System.currentTimeMillis() - start));
 
-        reportService.exportToPdf(jasperPrint, response, "GT_MASTER_" + request.getToolNum()+ ".pdf");
+            reportService.exportToPdf(jasperPrint, response, "GT_MASTER_" + request.getToolNum()+ ".pdf");
 
-        return response;
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
     
     public ReportResponseDTO generateGtProcessReport(GtProcessReportRequestDTO request) throws  Throwable {
@@ -1163,11 +1240,17 @@ public class GtReportService {
         
         JRBeanCollectionDataSource gtProcessReportDataSource = new JRBeanCollectionDataSource(gtProcessReportData);
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, gtProcessReportDataSource);
-        System.out.println("GT Process Report filling time : " + (System.currentTimeMillis() - start));
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, gtProcessReportDataSource);
+            System.out.println("GT Process Report filling time : " + (System.currentTimeMillis() - start));
 
-        reportService.exportToPdf(jasperPrint, response, "GT_PROCESS_" + (isNull(request.getGtsn()) ? request.getToolNum() : request.getGtsn())+ ".pdf");
-        return response;
+            reportService.exportToPdf(jasperPrint, response, "GT_PROCESS_" + (isNull(request.getGtsn()) ? request.getToolNum() : request.getGtsn())+ ".pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
     
     private String getAttachmentFileNames(String businessUnit, Long attachmentGr) throws Exception {
@@ -1436,12 +1519,18 @@ public class GtReportService {
         /* Using compiled version(.jasper) of Jasper report to generate PDF */
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "gtProcessReport" + File.separator + "GtProcessListReport.jasper";
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
 
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "GT Process Listing Report For All GT.pdf"); //TODO
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, "GT Process Listing Report For All GT.pdf"); //TODO
 
-        return response;
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     private List<GtProcessReportToolCriteriaDTO> gtProcessCriteriaResults(List<String> businessUnits, Long gtsn, List <AttachmentRequestDTO> attachmentList) throws Exception{
@@ -1487,17 +1576,23 @@ public class GtReportService {
         parameters.put("groupByName", request.getGroupBy());
         
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
 
-        if(request.isIsReportTypePDF()) {
-            reportService.exportToPdf(jasperPrint, response, "PM_History.pdf");
-        } else {
-            reportService.exportToExcel(jasperPrint, response, "PM_History.pdf");
+            if(request.isIsReportTypePDF()) {
+                reportService.exportToPdf(jasperPrint, response, "PM_History.pdf");
+            } else {
+                reportService.exportToExcel(jasperPrint, response, "PM_History.pdf");
+            }
+
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-
-        return response;
     }
     
     public ReportResponseDTO gennerateGtToolCurrentlyInUseReport(GtToolCurrentlyInUseReportRequestDTO req) throws JRException {
@@ -1548,18 +1643,23 @@ public class GtReportService {
         }
         
         long start = System.currentTimeMillis();
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,  new JREmptyDataSource());
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
 
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,  new JREmptyDataSource());
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
+            if (request.isIsReportTypePDF()) {
+                reportService.exportToPdf(jasperPrint, response, "Assets_Currently_In_Use.pdf");
+            } else {
+                reportService.exportToExcel(jasperPrint, response, "Assets_Currently_In_Use.pdf");
+            }
 
-        if (request.isIsReportTypePDF()) {
-            reportService.exportToPdf(jasperPrint, response, "Assets_Currently_In_Use.pdf");
-        } else {
-            reportService.exportToExcel(jasperPrint, response, "Assets_Currently_In_Use.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-
-        return response;
     }
 
     private List<GtProcessReportToolCriteriaDTO> prepareCriteriaDtoForReport (List<gtToolCriteriaDTO> critList, List<String> businessUnits, List <AttachmentRequestDTO> attachmentList) {
@@ -1661,8 +1761,14 @@ public class GtReportService {
                 Arrays.asList(new GtReorderPointSubReportDTO(reorderPointList))
         );
         parameters.put("reorderPoint", reorderPointListBean);
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-        reportService.exportToPdf(jasperPrint, response, "Reorder_Point.pdf");
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+            reportService.exportToPdf(jasperPrint, response, "Reorder_Point.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 }

@@ -218,6 +218,8 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.JRParameter;
 
 import java.math.RoundingMode;
 import java.text.DateFormat;
@@ -2861,9 +2863,15 @@ public class SupplierMasterService {
             parameters.put("srPnCertListDataSource", srPnCertListDataSource);
             parameters.put("documentsListDataSource", documentsListDataSource);
 
-            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-            if(jasperPrint != null) {
-                reportList.add(jasperPrint);
+            JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+            try {
+                parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+                JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+                if(jasperPrint != null) {
+                    reportList.add(jasperPrint);
+                }
+            } finally {
+                virtualizer.cleanup();
             }
         }
         if (reportList.isEmpty()) {

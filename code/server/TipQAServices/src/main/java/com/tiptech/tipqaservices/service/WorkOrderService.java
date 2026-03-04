@@ -198,6 +198,8 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.JRParameter;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -1649,9 +1651,10 @@ public class WorkOrderService {
             BeanUtils.copyProperties(request, reportRequest, "workOrderList");
 
             for (String workOrder : request.getWorkOrderList()) {
+                JRFileVirtualizer virtualizer = reportService.createVirtualizer();
                 try {
                     reportRequest.setWorkOrder(workOrder);
-                    List<JasperPrint> jasperPrint = this.getPrintableReports(reportRequest, compiledReportFilePath);
+                    List<JasperPrint> jasperPrint = this.getPrintableReports(reportRequest, compiledReportFilePath, virtualizer);
                     ReportResponseDTO responsePdf = new ReportResponseDTO();
 
                     String reportName = workOrder + " Traveler Report.pdf";
@@ -1672,6 +1675,7 @@ public class WorkOrderService {
                         }
                     }
                 } finally {
+                    virtualizer.cleanup();
                     // Clean up ThreadLocal to prevent memory leaks
                     reportService.clearCollectedCustomDataAttachments();
                 }
@@ -1697,8 +1701,9 @@ public class WorkOrderService {
     public ReportResponseDTO fillWorkOrderTravelerReport(String compiledReportFilePath, WorkOrderQueryRequestDTO request) throws Exception {
 
         ReportResponseDTO response = new ReportResponseDTO();
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
         try {
-            List<JasperPrint> reportList = getPrintableReports(request, compiledReportFilePath);
+            List<JasperPrint> reportList = getPrintableReports(request, compiledReportFilePath, virtualizer);
             long start = System.currentTimeMillis();
             System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
             String reportName;
@@ -1721,13 +1726,14 @@ public class WorkOrderService {
                 fillWorkOrderTravelerReportAlongWithAttachments(request, response, stepToAttachmentsMap);
             }
         } finally {
+            virtualizer.cleanup();
             // Clean up ThreadLocal to prevent memory leaks
             reportService.clearCollectedCustomDataAttachments();
         }
         return response;
     }
 
-    public List<JasperPrint> getPrintableReports(WorkOrderQueryRequestDTO request, String compiledReportFilePath) throws Exception {
+    public List<JasperPrint> getPrintableReports(WorkOrderQueryRequestDTO request, String compiledReportFilePath, JRFileVirtualizer virtualizer) throws Exception {
         List<JasperPrint> reportList = new ArrayList();
         boolean isAllStepInclude = true;
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -1798,6 +1804,7 @@ public class WorkOrderService {
                     if(!isNull(workOrderTravelerDetailReportData) && !workOrderTravelerDetailReportData.isEmpty()){
                         JRBeanCollectionDataSource workOrderTravelerReportDataSource
                                 = new JRBeanCollectionDataSource(workOrderTravelerDetailReportData, false);
+                        parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
                         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, workOrderTravelerReportDataSource.cloneDataSource());
                         if (jasperPrint != null) {
                             reportList.add(jasperPrint);
@@ -1809,6 +1816,7 @@ public class WorkOrderService {
                 if(!isNull(workOrderTravelerDetailReportData) && !workOrderTravelerDetailReportData.isEmpty()){
                     JRBeanCollectionDataSource workOrderTravelerReportDataSource
                             = new JRBeanCollectionDataSource(workOrderTravelerDetailReportData, false);
+                    parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
                     JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, workOrderTravelerReportDataSource);
                     if (jasperPrint != null) {
                         reportList.add(jasperPrint);
@@ -1824,7 +1832,7 @@ public class WorkOrderService {
     }
 
 
-    public List<JasperPrint> getWorkInstructionReport(WorkOrderQueryRequestDTO req, String compiledReportFilePath) throws IOException, JRException, SQLException {
+    public List<JasperPrint> getWorkInstructionReport(WorkOrderQueryRequestDTO req, String compiledReportFilePath, JRFileVirtualizer virtualizer) throws IOException, JRException, SQLException {
         List<JasperPrint> reportList = new ArrayList();
         boolean isAllStepInclude = false;
         ObjectMapper objectMapper = new ObjectMapper();
@@ -1936,6 +1944,7 @@ public class WorkOrderService {
         parameters.put("serialNums", serialNums);
         JRBeanCollectionDataSource workOrderTravelerReportDataSource
                 = new JRBeanCollectionDataSource(workOrderInstDetailList, false);
+        parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, workOrderTravelerReportDataSource);
         if (jasperPrint != null) {
             reportList.add(jasperPrint);
@@ -1961,10 +1970,15 @@ public class WorkOrderService {
     public ReportResponseDTO fillWorkInstructionChangeEventReport(String compiledReportFilePath, WorkOrderQueryRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
 
         ReportResponseDTO response = new ReportResponseDTO();
-        List<JasperPrint> reportList = getWorkInstructionReport(request, compiledReportFilePath);
-        long start = System.currentTimeMillis();
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        reportService.exportToPdf(reportList, response, "Work Order Traveler Report.pdf");
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            List<JasperPrint> reportList = getWorkInstructionReport(request, compiledReportFilePath, virtualizer);
+            long start = System.currentTimeMillis();
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            reportService.exportToPdf(reportList, response, "Work Order Traveler Report.pdf");
+        } finally {
+            virtualizer.cleanup();
+        }
         return response;
     }
 
@@ -2351,10 +2365,15 @@ public class WorkOrderService {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "workOrderTravelerReport" + File.separator + "workOrderTravelerReport.jasper";
-        List<JasperPrint> reportList = getPrintableReports(request, compiledReportFilePath);
-        if (reportList.isEmpty()) {
-            logger.info("Can not find any workOrder based on your inputs.");
-            response.setMessage("TRAVELER_REPORT_CANNOT_BE_GENERATED_WITH_GIVEN_DATA");
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            List<JasperPrint> reportList = getPrintableReports(request, compiledReportFilePath, virtualizer);
+            if (reportList.isEmpty()) {
+                logger.info("Can not find any workOrder based on your inputs.");
+                response.setMessage("TRAVELER_REPORT_CANNOT_BE_GENERATED_WITH_GIVEN_DATA");
+            }
+        } finally {
+            virtualizer.cleanup();
         }
         return response;
     }

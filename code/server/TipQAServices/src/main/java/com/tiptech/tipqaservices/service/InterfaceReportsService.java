@@ -27,6 +27,8 @@ import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.JRParameter;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -209,47 +211,53 @@ public class InterfaceReportsService extends InterfaceERPService {
             /* Using compiled version(.jasper) of Jasper report to generate PDF */
             String webAppContextPath = context.getRealPath("");
             String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "riWarningReport" + File.separator + "riWarningReport.jasper";
-            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+            JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+            try {
+                parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+                JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
 
-            /* outputStream to create PDF */
-            //OutputStream outputStream = new FileOutputStream(new File(outputFile));
-            /* Write content to PDF file */
+                /* outputStream to create PDF */
+                //OutputStream outputStream = new FileOutputStream(new File(outputFile));
+                /* Write content to PDF file */
 //            JasperExportManager.exportReportToPdfStream(jasperPrint, outputStream);
 //            outputStream.close();
 
-            AgentInfoDTO agentDetail = (interfaceDao.getAgentDetail(businessUnit.getBusinessUnit(), "RIWARNING", "REPORTS", "REPORTS")).get(0);
-            List<String> loginids = Arrays.asList(agentDetail.getAgentOptions().tRIWarningOptions.emailRecipient.split("\\s*;\\s*"));
-            List<FindFormLoginIdDTO> loginIdList = userDAO.getLoginIdDetailList(loginids);
+                AgentInfoDTO agentDetail = (interfaceDao.getAgentDetail(businessUnit.getBusinessUnit(), "RIWARNING", "REPORTS", "REPORTS")).get(0);
+                List<String> loginids = Arrays.asList(agentDetail.getAgentOptions().tRIWarningOptions.emailRecipient.split("\\s*;\\s*"));
+                List<FindFormLoginIdDTO> loginIdList = userDAO.getLoginIdDetailList(loginids);
 
-            List<String> emailRecipients = new ArrayList<>();
-            String recString = "";
-            for (FindFormLoginIdDTO loginId : loginIdList) {
-                String email = loginId.getEmail();
-                if (email != null && interfaceReportsDAO.isValidEmail(email)) {
-                    emailRecipients.add(email);
-                    recString = recString + email + ";";
+                List<String> emailRecipients = new ArrayList<>();
+                String recString = "";
+                for (FindFormLoginIdDTO loginId : loginIdList) {
+                    String email = loginId.getEmail();
+                    if (email != null && interfaceReportsDAO.isValidEmail(email)) {
+                        emailRecipients.add(email);
+                        recString = recString + email + ";";
+                    }
                 }
-            }
 
-            TEmailOptions emailOptions = interfaceReportsDAO.getEmailOptions(agentDetail.getBusinessUnit());
+                TEmailOptions emailOptions = interfaceReportsDAO.getEmailOptions(agentDetail.getBusinessUnit());
 
-            String emailToAddress = getEmailToStringFromListOfRecipients(emailRecipients);
-            String emailFromAddress = !isNullorEmpty(emailOptions.smtpUserName) ? emailOptions.smtpUserName : InterfaceReportsMailDAO.getDefaultFrom();
-            SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(
-                    emailOptions, dateUtils.getCurrentUTCDate(), InterfaceReportsMailDAO.exportReportToByteArray(jasperPrint), true,
-                    "RI Warning Report.pdf", emailToAddress, emailFromAddress, null, "Supplier Parts Without Planning",
-                    agentDetail.getAgentOptions().tRIWarningOptions.pageContent, false,""
-            );
-            EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService, notificationTemplateService, emailMsgWebDAO);
-            ExecutorService executor = executorService.getInstance();
-            Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
-            response = emailSendingFuture.get().booleanValue();
-            if(response) {
-                //create email record to show in event viewer.
-                GEmailMsgWeb emailMsg = interfaceReportsDAO.createEmailMsgWeb("RI", agentInfo.getBusinessUnit(), "",
-                        "", "", "", recString, "", "", "", dateUtils.getCurrentUTCDate(), agentDetail.getAgentOptions().tRIWarningOptions.pageContent, "Supplier Parts Without Planning");
-                Session hibSession = sessionFactory.getCurrentSession();
-                emailMsgWebDAO.insertEmailMsgWebRecord(hibSession, emailMsg);
+                String emailToAddress = getEmailToStringFromListOfRecipients(emailRecipients);
+                String emailFromAddress = !isNullorEmpty(emailOptions.smtpUserName) ? emailOptions.smtpUserName : InterfaceReportsMailDAO.getDefaultFrom();
+                SendEmailInfoDTO emailInfoDTO = new SendEmailInfoDTO(
+                        emailOptions, dateUtils.getCurrentUTCDate(), InterfaceReportsMailDAO.exportReportToByteArray(jasperPrint), true,
+                        "RI Warning Report.pdf", emailToAddress, emailFromAddress, null, "Supplier Parts Without Planning",
+                        agentDetail.getAgentOptions().tRIWarningOptions.pageContent, false,""
+                );
+                EmailSendingService emailSendingService = new EmailSendingService(emailInfoDTO, notificationService, notificationTemplateService, emailMsgWebDAO);
+                ExecutorService executor = executorService.getInstance();
+                Future<Boolean> emailSendingFuture = executor.submit(emailSendingService);
+                response = emailSendingFuture.get().booleanValue();
+                if(response) {
+                    //create email record to show in event viewer.
+                    GEmailMsgWeb emailMsg = interfaceReportsDAO.createEmailMsgWeb("RI", agentInfo.getBusinessUnit(), "",
+                            "", "", "", recString, "", "", "", dateUtils.getCurrentUTCDate(), agentDetail.getAgentOptions().tRIWarningOptions.pageContent, "Supplier Parts Without Planning");
+                    Session hibSession = sessionFactory.getCurrentSession();
+                    emailMsgWebDAO.insertEmailMsgWebRecord(hibSession, emailMsg);
+                }
+            } finally {
+                virtualizer.cleanup();
             }
         } catch (Exception ex) {
             ex.printStackTrace();

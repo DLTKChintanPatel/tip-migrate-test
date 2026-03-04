@@ -53,6 +53,8 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.JRParameter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -239,12 +241,18 @@ public class RiskManagementReportService extends BaseDAO {
         /* Using compiled version(.jasper) of Jasper report to generate PDF */
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "rskProcessReport" + File.separator + "rskProcessReportForAllRsk.jasper";
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
 
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "RSK_Process_Report_For_All_RSK.pdf");
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, "RSK_Process_Report_For_All_RSK.pdf");
 
-        return response;
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     private ReportResponseDTO fillJasperReportFromUI(String compiledReportFilePath, RskReportRequestDTO request, List<Long> attachmentList) throws Exception {
@@ -362,13 +370,19 @@ public class RiskManagementReportService extends BaseDAO {
 
         rskProcessReportTypeDataSource.add(rskProcessReport);
         JRBeanCollectionDataSource rskProcessReportTypeDataSourceForReport = new JRBeanCollectionDataSource(rskProcessReportTypeDataSource);
-        long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, rskProcessReportTypeDataSourceForReport);
-        System.out.println(rskRecord.getRsknumber()+"_"+"RSK Process Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, rskRecord.getRsknumber()+"_"+"RSK Process Report.pdf");
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            long start = System.currentTimeMillis();
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, rskProcessReportTypeDataSourceForReport);
+            System.out.println(rskRecord.getRsknumber()+"_"+"RSK Process Report filling time : "+ (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, rskRecord.getRsknumber()+"_"+"RSK Process Report.pdf");
 
-        return response;
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     private void fillIdentificationData(List<RskListResultDTO> rskIdentificationData, RskListResultDTO rskData, long rskTypePk, long typeRev,

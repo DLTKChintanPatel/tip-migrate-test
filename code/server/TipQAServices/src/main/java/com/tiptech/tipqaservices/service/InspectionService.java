@@ -263,6 +263,8 @@ import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.JRParameter;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.tuple.Triple;
@@ -6654,12 +6656,17 @@ public class InspectionService {
         parameters.put("reportHeader", "In-Process Inspection");
 
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ipReportDataSource);
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "Receiving Inspection.pdf");
-
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ipReportDataSource);
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, "Receiving Inspection.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
 
     }
 
@@ -7207,7 +7214,7 @@ public class InspectionService {
         return list;
     }
 
-    private JasperPrint fillAs9102Report(String compiledReportFilePath, boolean printAttach, as9102DTO rec, AttachmentManager attachMgr, List<String> buList) throws Exception {
+    private JasperPrint fillAs9102Report(String compiledReportFilePath, boolean printAttach, as9102DTO rec, AttachmentManager attachMgr, List<String> buList, JRFileVirtualizer virtualizer) throws Exception {
 
         long ipsn = Long.parseLong(rec.getSn());
         IpRecord ipRecord = inspectionDAO.getIpRecord(rec.getBusinessUnit(), ipsn);
@@ -7410,6 +7417,7 @@ public class InspectionService {
         JRBeanCollectionDataSource form3Source = new JRBeanCollectionDataSource(form3List);
         parameters.put("form3Source", form3Source);
 
+        parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
         return JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
     }
 
@@ -7532,11 +7540,17 @@ public class InspectionService {
         JRBeanCollectionDataSource chSource = new JRBeanCollectionDataSource(ipRecordsList);
 
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, chSource);
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "IpFirstPassYieldReport.pdf");
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            params.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, chSource);
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, "IpFirstPassYieldReport.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     private List<IpFirstPassYieldReportDTO> getDataForFirstPassYieldReport(List<IpRecord> ipRecordForReport, IpFirstPassYieldReportRequestDTO req) throws ParseException {
@@ -7669,14 +7683,19 @@ public class InspectionService {
 
         List<Triple<String, ReportResponseDTO, AttachmentManager>> reports = new ArrayList<>();
 
-        for (as9102DTO rec : recList) {
-            rec.setOrganizationName(gSetup.getOrganizationName());
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            for (as9102DTO rec : recList) {
+                rec.setOrganizationName(gSetup.getOrganizationName());
 
-            AttachmentManager attachMgr = new AttachmentManager();
-            JasperPrint jasperPrint = this.fillAs9102Report(compiledReportFilePath, req.isPrintAttach(), rec, attachMgr, buList);
-            ReportResponseDTO responsePdf = new ReportResponseDTO();
-            reportService.exportToPdf(jasperPrint, responsePdf, rec.getName() + "_As9102Report.pdf");
-            reports.add(Triple.of(rec.getName(), responsePdf, attachMgr));
+                AttachmentManager attachMgr = new AttachmentManager();
+                JasperPrint jasperPrint = this.fillAs9102Report(compiledReportFilePath, req.isPrintAttach(), rec, attachMgr, buList, virtualizer);
+                ReportResponseDTO responsePdf = new ReportResponseDTO();
+                reportService.exportToPdf(jasperPrint, responsePdf, rec.getName() + "_As9102Report.pdf");
+                reports.add(Triple.of(rec.getName(), responsePdf, attachMgr));
+            }
+        } finally {
+            virtualizer.cleanup();
         }
 
         return reportService.triplesToReportResponse(tempName, zipName, reports);
@@ -7966,9 +7985,15 @@ public class InspectionService {
             parameters.put("companyLogo", image);
             parameters.put("showGraphicHeader", true);
         }
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, lotCertificationLetterReportDataSource);
-        reportService.exportToPdf(jasperPrint, response, "IP Lot Certification Letter Report.pdf");
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, lotCertificationLetterReportDataSource);
+            reportService.exportToPdf(jasperPrint, response, "IP Lot Certification Letter Report.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     private void fillIdentificationAndResultSectionOfLotCertificationLetterReport(IpLotCertificationLetterReportDTO ipLotCertificationLetter,

@@ -28,9 +28,11 @@ import com.tiptech.tipqadatamodel.dto.SerialDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.util.TimeZoneConvertService;
 import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.JRParameter;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -196,10 +198,16 @@ public class IpInspectionReportService {
         String compiledReportFilePath =
                 webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator +
                         "ipInspectionReport" + File.separator + "ipInspectionReportForAllIp.jasper";  // confrim
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
-                new JREmptyDataSource());
-        reportService.exportToPdf(jasperPrint, response, "IP Inspection Report For All IP.pdf");
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
+                    new JREmptyDataSource());
+            reportService.exportToPdf(jasperPrint, response, "IP Inspection Report For All IP.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     private ReportResponseDTO fillJasperReportFromUI(String compiledReportFilepath, IpReportRequestDTO request,
@@ -218,12 +226,19 @@ public class IpInspectionReportService {
         parameters.put("showGraphicHeader", request.isIncludeGraphicImage() ? "T" : "F");
         parameters.put("includeToolNumer", request.isIncludeToolNumberList());
         JRBeanCollectionDataSource ipReportDataSource = new JRBeanCollectionDataSource(ipRecordDataSource);
+        ipRecordDataSource = null;
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilepath, parameters, ipReportDataSource);
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "Ip Inspection " + request.getIpsn() + ".pdf");
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilepath, parameters, ipReportDataSource);
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, "Ip Inspection " + request.getIpsn() + ".pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     private void fillDataSourceAndParametersForIpReport(IpReportRequestDTO request, List<IPInspectRecord> ipRecordDataSource,

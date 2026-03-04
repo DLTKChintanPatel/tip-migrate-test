@@ -72,6 +72,8 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.JRParameter;
 import org.apache.commons.math3.util.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -1252,7 +1254,7 @@ public class TemperatureControlledMaterialService {
         return response;
     }
 
-    public Pair<String, JasperPrint> fillBondingMaterialLabel(String compiledReportFilePath, TcmBondingMaterialLabelInformationRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+    public Pair<String, JasperPrint> fillBondingMaterialLabel(String compiledReportFilePath, TcmBondingMaterialLabelInformationRequestDTO request, JRFileVirtualizer virtualizer) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
         List<BondingMaterialLabel> labelContents = new ArrayList<>();
         TcmBondingMaterialLabelDTO bondingMaterialInfo = this.getBondingMaterialInformation(request);
         BondingMaterialLabel label = new BondingMaterialLabel();
@@ -1429,6 +1431,7 @@ public class TemperatureControlledMaterialService {
         JRBeanCollectionDataSource bondingMaterialLabelDataSource = new JRBeanCollectionDataSource(labelContents);
         Map parameters = new HashMap();
         parameters.put("labelData", bondingMaterialLabelDataSource);
+        parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, bondingMaterialLabelDataSource);
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
@@ -1519,25 +1522,35 @@ public class TemperatureControlledMaterialService {
 
     public ReportResponseDTO generateMultipleBondingMaterialLabelInSingleReport(String compiledReportFilePath, TcmBondingMaterialLabelInformationRequestDTO request) throws JRException, SQLException, IOException, IllegalAccessException {
         List<JasperPrint> reportListToPrint = new ArrayList();
-        for (String transactionSn : request.getTransactionSnList()) {
-            request.setTransactionSn(transactionSn);
-            JasperPrint jasperPrint = fillBondingMaterialLabel(compiledReportFilePath, request).getValue();
-            if(jasperPrint != null) {
-                reportListToPrint.add(jasperPrint);
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            for (String transactionSn : request.getTransactionSnList()) {
+                request.setTransactionSn(transactionSn);
+                JasperPrint jasperPrint = fillBondingMaterialLabel(compiledReportFilePath, request, virtualizer).getValue();
+                if(jasperPrint != null) {
+                    reportListToPrint.add(jasperPrint);
+                }
             }
+            ReportResponseDTO response = new ReportResponseDTO();
+            String fileName = "TransactionOut";
+            reportService.exportToPdf(reportListToPrint, response,  fileName + ".pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-        ReportResponseDTO response = new ReportResponseDTO();
-        String fileName = "TransactionOut";
-        reportService.exportToPdf(reportListToPrint, response,  fileName + ".pdf");
-        return response;
     }
 
     public ReportResponseDTO generateBondingMaterialLabelReport(String compiledReportFilePath, TcmBondingMaterialLabelInformationRequestDTO request) throws JRException, SQLException, IOException, IllegalAccessException {
-        JasperPrint jasperPrint = fillBondingMaterialLabel(compiledReportFilePath, request).getValue();
-        ReportResponseDTO response = new ReportResponseDTO();
-        String fileName = "TransactionOut";
-        reportService.exportToPdf(jasperPrint, response,  fileName + ".pdf");
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            JasperPrint jasperPrint = fillBondingMaterialLabel(compiledReportFilePath, request, virtualizer).getValue();
+            ReportResponseDTO response = new ReportResponseDTO();
+            String fileName = "TransactionOut";
+            reportService.exportToPdf(jasperPrint, response,  fileName + ".pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     public ReportResponseDTO generateViewAllocationsLabel(WOMaterialInfoRequestDTO request) throws Exception {
@@ -1554,20 +1567,25 @@ public class TemperatureControlledMaterialService {
 
     public ReportResponseDTO generateMultipleViewAllocationsLabelInSingleReport(String compiledReportFilePath, WOMaterialInfoRequestDTO request) throws Exception {
         List<JasperPrint> reportListToPrint = new ArrayList();
-        for (String workOrder : request.getParentWorkOrderList()) {
-            request.setParentWorkOrder(workOrder);
-            JasperPrint jasperPrint = fillViewAllocationsLabel(compiledReportFilePath, request);
-            if(jasperPrint != null) {
-                reportListToPrint.add(jasperPrint);
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            for (String workOrder : request.getParentWorkOrderList()) {
+                request.setParentWorkOrder(workOrder);
+                JasperPrint jasperPrint = fillViewAllocationsLabel(compiledReportFilePath, request, virtualizer);
+                if(jasperPrint != null) {
+                    reportListToPrint.add(jasperPrint);
+                }
             }
+            ReportResponseDTO response = new ReportResponseDTO();
+            String fileName = "viewAllocation".equals(request.getScreenName()) ? "ViewAllocations" : "MaterialAllocations";
+            reportService.exportToPdf(reportListToPrint, response,  fileName + ".pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-        ReportResponseDTO response = new ReportResponseDTO();
-        String fileName = "viewAllocation".equals(request.getScreenName()) ? "ViewAllocations" : "MaterialAllocations";
-        reportService.exportToPdf(reportListToPrint, response,  fileName + ".pdf");
-        return response;
     }
 
-    public JasperPrint fillViewAllocationsLabel(String compiledReportFilePath, WOMaterialInfoRequestDTO request) throws Exception {
+    public JasperPrint fillViewAllocationsLabel(String compiledReportFilePath, WOMaterialInfoRequestDTO request, JRFileVirtualizer virtualizer) throws Exception {
 
         ViewAllocationResponseDTO label = new ViewAllocationResponseDTO();
         if(request.getScreenName() != null && (request.getScreenName().equals("materialAllocation") || request.getScreenName().equals("viewAllocation"))) {
@@ -1616,7 +1634,7 @@ public class TemperatureControlledMaterialService {
 
         JRBeanCollectionDataSource childrenWO = new JRBeanCollectionDataSource(label.getChildrenWO());
         parameters.put("children", childrenWO);
-
+        parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
 
 
         long start = System.currentTimeMillis();
@@ -1630,9 +1648,14 @@ public class TemperatureControlledMaterialService {
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "viewAllocationsLabel" + File.separator + "ViewAllocationsLabel.jasper";
 
-        JasperPrint jasperPrint = fillViewAllocationsLabel(compiledReportFilePath, request);
-        String fileName = request.getParentWorkOrder();
-        reportService.exportToPdf(jasperPrint, response,  fileName + ".pdf");
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            JasperPrint jasperPrint = fillViewAllocationsLabel(compiledReportFilePath, request, virtualizer);
+            String fileName = request.getParentWorkOrder();
+            reportService.exportToPdf(jasperPrint, response,  fileName + ".pdf");
+        } finally {
+            virtualizer.cleanup();
+        }
         return response;
     }
 

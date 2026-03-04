@@ -38,6 +38,8 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.JRParameter;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.tuple.Triple;
 import org.apache.logging.log4j.LogManager;
@@ -269,12 +271,17 @@ public class AuditProcessReportService {
         String compiledReportFilePath =
                 webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator +
                         "amProcessReport" + File.separator + "amProcessListReport.jasper";
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
-                new JREmptyDataSource());
-
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "Audit Process Report For All Audits.pdf");
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
+                    new JREmptyDataSource());
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, "Audit Process Report For All Audits.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     private String getCurrentLocalDateTimeStamp() throws SQLException {
@@ -382,12 +389,18 @@ public class AuditProcessReportService {
             parameters.put("partNumberListDataSource", partNumberListDataSource);
         }
         
-        logger.info("Time to fetch data for report : "+ (System.currentTimeMillis() - start));       
+        logger.info("Time to fetch data for report : "+ (System.currentTimeMillis() - start));
         start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-        logger.info("Report filling time : "+ (System.currentTimeMillis() - start));
-        reportService.exportToPdf(jasperPrint, response, amRecord.getAmsn()+"_"+"AM_Process_Report.pdf");
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+            logger.info("Report filling time : "+ (System.currentTimeMillis() - start));
+            reportService.exportToPdf(jasperPrint, response, amRecord.getAmsn()+"_"+"AM_Process_Report.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     public  List<AmMarineLocationPopup> populateMarineLocationData(AmRecord amRecord) {

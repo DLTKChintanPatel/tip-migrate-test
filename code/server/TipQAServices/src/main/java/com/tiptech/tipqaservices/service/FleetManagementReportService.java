@@ -8,6 +8,8 @@ import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.JRParameter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -79,11 +81,17 @@ public class FleetManagementReportService {
         List<MtbfReportingResultDTO> mtbfReportingList = snEventDAO.getRecordsForMtbfReporting(buList, req);
         JRBeanCollectionDataSource mtbfRecord = new JRBeanCollectionDataSource(mtbfReportingList);
 
-        long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, mtbfRecord);
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "MtbfReport.pdf");
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            long start = System.currentTimeMillis();
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, mtbfRecord);
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, "MtbfReport.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 }

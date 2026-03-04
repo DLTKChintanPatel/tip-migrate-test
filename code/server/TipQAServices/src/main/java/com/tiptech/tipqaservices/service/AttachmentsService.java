@@ -23,12 +23,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import jakarta.servlet.ServletContext;
-import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
-import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -372,21 +371,7 @@ public class AttachmentsService {
         String userGuideFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"userGuide"+File.separator+"TIPSQMUserGuide.pdf";
         logger.debug("UserGuide path: "+userGuideFilePath);
         
-        InputStream inputStream = null;
-        byte[] bytes = null;
-        try 
-        {
-            inputStream = new FileInputStream(userGuideFilePath);
-            bytes = readFully(inputStream);
-        } 
-        finally
-        {
-            if (inputStream != null)
-            {
-                inputStream.close();
-            }
-        }
-        response.setAttachment(bytes);
+        response.setAttachment(Files.readAllBytes(Paths.get(userGuideFilePath)));
         response.setFilename("TIPSQM User Guide.pdf");
         
         return response;
@@ -399,39 +384,12 @@ public class AttachmentsService {
         String userGuideFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"userGuide"+File.separator+"TIPSFEUserGuide.pdf";
         logger.debug("UserGuide path: "+userGuideFilePath);
         
-        InputStream inputStream = null;
-        byte[] bytes = null;
-        try 
-        {
-            inputStream = new FileInputStream(userGuideFilePath);
-            bytes = readFully(inputStream);
-        } 
-        finally
-        {
-            if (inputStream != null)
-            {
-                inputStream.close();
-            }
-        }
-        response.setAttachment(bytes);
+        response.setAttachment(Files.readAllBytes(Paths.get(userGuideFilePath)));
         response.setFilename("TIPSFE User Guide.pdf");
         
         return response;
     }
     
-    private static byte[] readFully(InputStream stream) throws IOException
-    {
-        byte[] buffer = new byte[8192];
-        ByteArrayOutputStream baos = new ByteArrayOutputStream();
-
-        int bytesRead;
-        while ((bytesRead = stream.read(buffer)) != -1)
-        {
-            baos.write(buffer, 0, bytesRead);
-        }
-        return baos.toByteArray();
-    }
-
     public long copyDmTemplates(long attachmentGroup, String srcModule, String destModule,
                                 String srcBusinessUnit, String destBusinessUnit) throws SQLException {
         if (attachmentGroup <= 0) {

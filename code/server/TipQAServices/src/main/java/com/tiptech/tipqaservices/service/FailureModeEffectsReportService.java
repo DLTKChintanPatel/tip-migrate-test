@@ -52,6 +52,8 @@ import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.JRParameter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -238,12 +240,18 @@ public class FailureModeEffectsReportService extends BaseDAO {
         /* Using compiled version(.jasper) of Jasper report to generate PDF */
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "fmeProcessReport" + File.separator + "fmeProcessReportForAllFme.jasper";
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
 
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "FME_Process_Report_For_All_FME.pdf");
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, "FME_Process_Report_For_All_FME.pdf");
 
-        return response;
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     private ReportResponseDTO fillJasperReportFromUI(String compiledReportFilePath, FmeReportRequestDTO request, List<Long> attachmentList) throws Exception {
@@ -362,13 +370,19 @@ public class FailureModeEffectsReportService extends BaseDAO {
 
         fmeProcessReportTypeDataSource.add(fmeProcessReport);
         JRBeanCollectionDataSource fmeProcessReportTypeDataSourceForReport = new JRBeanCollectionDataSource(fmeProcessReportTypeDataSource);
-        long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, fmeProcessReportTypeDataSourceForReport);
-        System.out.println(fmeRecord.getFmenumber()+"_"+"FME Process Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, fmeRecord.getFmenumber()+"_"+"FME Process Report.pdf");
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            long start = System.currentTimeMillis();
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, fmeProcessReportTypeDataSourceForReport);
+            System.out.println(fmeRecord.getFmenumber()+"_"+"FME Process Report filling time : "+ (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, fmeRecord.getFmenumber()+"_"+"FME Process Report.pdf");
 
-        return response;
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     private void fillIdentificationData(List<FmeListResultDTO> fmeIdentificationData, FmeListResultDTO fmeData, long fmeTypePk, long typeRev,

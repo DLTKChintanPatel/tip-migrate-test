@@ -13,6 +13,8 @@ import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.JRParameter;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -83,11 +85,17 @@ public class TrainingManagementReportService {
         parameters.put("groupByName", trainingManagementDAO.getGroupByMapForSkillExpirationReport(request.getGroupBy()).get("header"));
         parameters.put("skillExpirationDataSource", skillExpirationDataSource);
 
-        long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        reportService.exportToPdf(jasperPrint, response, "Skills Expiration.pdf");
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            long start = System.currentTimeMillis();
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            reportService.exportToPdf(jasperPrint, response, "Skills Expiration.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     private List<TmSkillsExoirationReportDTO> prepareSkillExpirationDataForJasperReport(List<TmSkillsExpirationReportSubGroupDTO> skillsExpirationReportData) {
@@ -131,11 +139,17 @@ public class TrainingManagementReportService {
         Map parameters = new HashMap();
         parameters.put("reportHeader", "Skill Level by Personnel");
 
-        long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, skillLevelByPersonnelDataSource);
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        reportService.exportToPdf(jasperPrint, response, "Skill Level by Personnel.pdf");
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            long start = System.currentTimeMillis();
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, skillLevelByPersonnelDataSource);
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            reportService.exportToPdf(jasperPrint, response, "Skill Level by Personnel.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
 

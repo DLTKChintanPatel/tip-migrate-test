@@ -74,6 +74,8 @@ import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.JRParameter;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Triple;
@@ -250,7 +252,9 @@ public class ComplaintHandlingReportService {
 
             if (req.getChList().size() == 1) {
                 AttachmentManager attachMgr = new AttachmentManager();
-                JasperPrint jasperPrint = this.fillChProcessReport(compiledReportFilePath, req, req.getChList().get(0), rptTemplate, attachMgr);
+                JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+                try {
+                JasperPrint jasperPrint = this.fillChProcessReport(compiledReportFilePath, req, req.getChList().get(0), rptTemplate, attachMgr, virtualizer);
                 if (req.isPrintAttach() && attachMgr.size() > 0) {
                     ReportResponseDTO responseRelatedAttachments = new ReportResponseDTO();
                     reportService.exportToPdf(jasperPrint, responseRelatedAttachments, "ChProcessReport.pdf");
@@ -310,6 +314,9 @@ public class ComplaintHandlingReportService {
                     reportService.exportToPdf(jasperPrint, responsePdf, "ChProcessReport.pdf");
                     response = responsePdf;
                 }
+                } finally {
+                    virtualizer.cleanup();
+                }
 
             } else {
                 // multiple CH
@@ -324,14 +331,19 @@ public class ComplaintHandlingReportService {
                 List<Triple<Long, ReportResponseDTO, AttachmentManager>> reports = new ArrayList<>();
 
                 if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
-                    for (Long chsn : req.getChList()) {
-                        AttachmentManager attachMgr = new AttachmentManager();
-                        JasperPrint jasperPrint = this.fillChProcessReport(compiledReportFilePath, req, chsn,
-                                rptTemplate, attachMgr);
-                        ReportResponseDTO responsePdf = new ReportResponseDTO();
-                        reportService.exportToPdf(jasperPrint, responsePdf,
-                                chsn.toString() + "_" + "ChProcessReport.pdf");
-                        reports.add(Triple.of(chsn, responsePdf, attachMgr));
+                    JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+                    try {
+                        for (Long chsn : req.getChList()) {
+                            AttachmentManager attachMgr = new AttachmentManager();
+                            JasperPrint jasperPrint = this.fillChProcessReport(compiledReportFilePath, req, chsn,
+                                    rptTemplate, attachMgr, virtualizer);
+                            ReportResponseDTO responsePdf = new ReportResponseDTO();
+                            reportService.exportToPdf(jasperPrint, responsePdf,
+                                    chsn.toString() + "_" + "ChProcessReport.pdf");
+                            reports.add(Triple.of(chsn, responsePdf, attachMgr));
+                        }
+                    } finally {
+                        virtualizer.cleanup();
                     }
                 }
                 for (Triple<Long, ReportResponseDTO, AttachmentManager> triple : reports) {
@@ -516,12 +528,18 @@ public class ComplaintHandlingReportService {
             params.put("companyLogo", null);
         }
 
-        long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, detailSource);
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "ChLetterReport.pdf");
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            params.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            long start = System.currentTimeMillis();
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, detailSource);
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, "ChLetterReport.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     private ReportResponseDTO fillChListingReport(String compiledReportFilePath, ChListingReportRequestDTO req) throws Exception {
@@ -578,12 +596,18 @@ public class ComplaintHandlingReportService {
             params.put("reportSql", "");
         }
 
-        long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, chSource);
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "ChListingReport.pdf");
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            params.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            long start = System.currentTimeMillis();
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, chSource);
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, "ChListingReport.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     private ReportResponseDTO fillChToCaRelationReport(String compiledReportFilePath, ChToRelationReportRequestDTO req) throws Exception {
@@ -620,12 +644,18 @@ public class ComplaintHandlingReportService {
             params.put("reportSql", "");
         }
 
-        long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, chSource);
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "ChToCaRelationReport.pdf");
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            params.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            long start = System.currentTimeMillis();
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, chSource);
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, "ChToCaRelationReport.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     private ReportResponseDTO fillChToNcRelationReport(String compiledReportFilePath, ChToRelationReportRequestDTO req) throws Exception {
@@ -663,12 +693,18 @@ public class ComplaintHandlingReportService {
             params.put("reportSql", "");
         }
 
-        long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, chSource);
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "ChToNcRelationReport.pdf");
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            params.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            long start = System.currentTimeMillis();
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, chSource);
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, "ChToNcRelationReport.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
 
     }
 
@@ -879,7 +915,7 @@ public class ComplaintHandlingReportService {
     }
 
     private JasperPrint fillChProcessReport (String compiledReportFilePath, ChProcessReportRequestDTO req,
-                             Long chsn, ChProcessReportFullDTO rptTemplate, AttachmentManager attachMgr) throws Exception {
+                             Long chsn, ChProcessReportFullDTO rptTemplate, AttachmentManager attachMgr, JRFileVirtualizer virtualizer) throws Exception {
 
         String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
         ChRecordGetRequestDTO aRequest = new ChRecordGetRequestDTO();
@@ -1435,6 +1471,7 @@ public class ComplaintHandlingReportService {
         parameters.put("summary", chRecord.getChSummary());
 
         //
+        parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
                 new JREmptyDataSource());
 
@@ -1483,12 +1520,18 @@ public class ComplaintHandlingReportService {
             params.put("reportSql", "");
         }
 
-        long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, chSource);
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "ChProcessListReport.pdf");
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            params.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            long start = System.currentTimeMillis();
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, chSource);
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, "ChProcessListReport.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     private long processReportList(long key, String type, List<String> tlist, Map<Long,List<String>> keyMap, Map<String,Long> typeMap) {
@@ -1611,15 +1654,21 @@ public class ComplaintHandlingReportService {
         params.put("showSql", request.isShowSql());
         params.put("chParetoGroupDataSource", chParetoGroupDataSource);
 
-        long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params,
-                "report".equals(request.getReportOption())
-                        ? new JREmptyDataSource()
-                        : chParetoGroupDataSource);
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "ChPareto.pdf");
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            params.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            long start = System.currentTimeMillis();
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params,
+                    "report".equals(request.getReportOption())
+                            ? new JREmptyDataSource()
+                            : chParetoGroupDataSource);
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, "ChPareto.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     private Map<String, String> getColumnHeadersForChPareto(String groupBy) {

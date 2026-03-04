@@ -44,6 +44,7 @@ import org.springframework.stereotype.Service;
 import jakarta.servlet.ServletContext;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
@@ -121,9 +122,7 @@ public class ServerLogService {
 
         for (String fileName : fileNames) {
             try {
-                byte[] arr = getLogFileBuffers(fileName);
-                String s = new String(arr, StandardCharsets.UTF_8);
-                finalLogMsg.append(s);
+                appendLogFileToBuilder(fileName, finalLogMsg);
             } catch (Exception ex) {
                 logger.error(ex.getMessage());
             }
@@ -183,20 +182,20 @@ public class ServerLogService {
         return fileNames;
     }
 
-    private byte[] getLogFileBuffers(String fileName) throws Exception {
-
-        byte[] buffer;
-        if(FileUtils.validateFileExists(fileName)) {
-            if (fileName.endsWith(".gz")) {
-                buffer = FileUtils.getGzipBuffer(fileName);
-            } else {
-                buffer = Files.readAllBytes(Paths.get(fileName));
-            }
+    private void appendLogFileToBuilder(String fileName, StringBuilder sb) throws Exception {
+        if (!FileUtils.validateFileExists(fileName)) return;
+        if (fileName.endsWith(".gz")) {
+            byte[] arr = FileUtils.getGzipBuffer(fileName);
+            sb.append(new String(arr, StandardCharsets.UTF_8));
         } else {
-            buffer = new byte[10];
+            try (BufferedReader reader = Files.newBufferedReader(Paths.get(fileName), StandardCharsets.UTF_8)) {
+                char[] buf = new char[8192];
+                int charsRead;
+                while ((charsRead = reader.read(buf)) != -1) {
+                    sb.append(buf, 0, charsRead);
+                }
+            }
         }
-
-        return buffer;
     }
 
     private String getRollingFileName(String moduleName) {

@@ -37,6 +37,8 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.JRParameter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -147,12 +149,18 @@ public class ChangeManagementReportService extends BaseDAO {
         /* Using compiled version(.jasper) of Jasper to generate PDF */
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "cmProcessReport" + File.separator + "cmProcessReportForAllCm.jasper";
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
 
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "CM Process Report For CM LIST.pdf");
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, "CM Process Report For CM LIST.pdf");
 
-        return response;
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     private ReportResponseDTO fillJasperReportFromUI(String compiledReportFilePath, CmReportRequestDTO request, List<Long> attachmentList) throws IOException, JRException, IllegalArgumentException, SQLException, Exception{
@@ -255,13 +263,19 @@ public class ChangeManagementReportService extends BaseDAO {
 
         cmProcessReportTypeDataSource.add(cmProcessReportType);
         JRBeanCollectionDataSource cmProcessReportTypeDataSourceForReport = new JRBeanCollectionDataSource(cmProcessReportTypeDataSource);
-        long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, cmProcessReportTypeDataSourceForReport);
-        System.out.println(cmRecord.getCmnumber()+"_"+"CM Process Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, cmRecord.getCmnumber()+"_"+"CM Process Report.pdf");
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            long start = System.currentTimeMillis();
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, cmProcessReportTypeDataSourceForReport);
+            System.out.println(cmRecord.getCmnumber()+"_"+"CM Process Report filling time : "+ (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, cmRecord.getCmnumber()+"_"+"CM Process Report.pdf");
 
-        return response;
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     private void fillIdentificationData(List<CmListResultDTO> cmIdentificationData, CmListResultDTO cmData, long cmTypePk, long typeRev,

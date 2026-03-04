@@ -117,6 +117,8 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.JRParameter;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.tuple.Triple;
 import org.hibernate.Session;
@@ -256,7 +258,9 @@ public class CorrectiveActionReportService {
                     "reports" + File.separator + "caProcessReport" + File.separator + "caProcessReport.jasper";
             //Map<String, byte[]> attachmentsList = new HashMap<>();
             AttachmentManager attachMgr = new AttachmentManager();
-            JasperPrint jasperPrint = this.fillJasperReport(session, compiledReportFilePath, request, reportType, attachMgr);
+            JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+            try {
+            JasperPrint jasperPrint = this.fillJasperReport(session, compiledReportFilePath, request, reportType, attachMgr, virtualizer);
             if (request.isPrintRelatedAttachments() && attachMgr.size() > 0) {
                 ReportResponseDTO responseRelatedAttachments = new ReportResponseDTO();
                 reportService.exportToPdf(jasperPrint, responseRelatedAttachments, "CA Process Report.pdf");
@@ -309,6 +313,9 @@ public class CorrectiveActionReportService {
                 reportService.exportToPdf(jasperPrint, responsePdf, "CA Process Report.pdf");
                 response = responsePdf;
             }
+            } finally {
+                virtualizer.cleanup();
+            }
 
         } else if (request.getReportOption().equals("allCaInCq") || request.getReportOption().equals("selectedCa")) {
             String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator +
@@ -323,15 +330,20 @@ public class CorrectiveActionReportService {
             File file = new File(actualfolderPath);
             if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
                 List<Triple<Long, ReportResponseDTO, AttachmentManager>> reports = new ArrayList<>();
+                JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+                try {
                 for (Long casn : request.getCasnList()) {
                     request.setCasn(casn);
 //                    Map<String, byte[]> attachmentsList = new HashMap<>();
                     AttachmentManager attachMgr = new AttachmentManager();
-                    JasperPrint jasperPrint = this.fillJasperReport(session, compiledReportFilePath, request, reportType, attachMgr);
+                    JasperPrint jasperPrint = this.fillJasperReport(session, compiledReportFilePath, request, reportType, attachMgr, virtualizer);
                     ReportResponseDTO responsePdf = new ReportResponseDTO();
                     reportService.exportToPdf(jasperPrint, responsePdf,
                             request.getCaNumber() + "_" + "CA Process Report.pdf");
                     reports.add(Triple.of(casn, responsePdf, attachMgr));
+                }
+                } finally {
+                    virtualizer.cleanup();
                 }
 
                 for (Triple<Long, ReportResponseDTO, AttachmentManager> triple : reports) {
@@ -422,12 +434,18 @@ public class CorrectiveActionReportService {
         String compiledReportFilePath =
          webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator +
          "caProcessReport" + File.separator + "caProcessListReport.jasper";
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
-                new JREmptyDataSource());
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
+                    new JREmptyDataSource());
 
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "CA Process Report For All CA.pdf");
-        return response;
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, "CA Process Report For All CA.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     private void mergeCustDatatoCustRec(List<UiElemRecDTO> custRec, List<CaCustomData> custData) {
@@ -448,7 +466,7 @@ public class CorrectiveActionReportService {
 
     private JasperPrint fillJasperReport(Session session, String compiledReportFilePath, CaReportRequestDTO request,
                                          CaProcessReportFullDTO reportType,
-                                         AttachmentManager attachMgr) throws Exception {
+                                         AttachmentManager attachMgr, JRFileVirtualizer virtualizer) throws Exception {
         String buTimeZoneId = timeZoneConvertService.getBusinessUnitTimeZoneID();
         // still need to check bu list for CA type that could be in MBU
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getCaBusinessUnit());
@@ -769,6 +787,7 @@ public class CorrectiveActionReportService {
         parameters.put("footerLines", footerLinesDataSource);
         parameters.put("summary", caRecord.getCaSummary());
 
+        parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         return jasperPrint;
     }
@@ -1586,12 +1605,18 @@ public class CorrectiveActionReportService {
 
         long start = System.currentTimeMillis();
 
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
-                caParetoGroupDataSource);
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "CA Pareto.pdf");
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
+                    caParetoGroupDataSource);
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, "CA Pareto.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     public ReportResponseDTO fillParetoCaCount(String compiledReportFilePath,
@@ -1630,18 +1655,24 @@ public class CorrectiveActionReportService {
 
         long start = System.currentTimeMillis();
 
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
-                new JREmptyDataSource());
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
+                    new JREmptyDataSource());
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
 
-        if ("PDF".equals(request.getExportType())) {
-            reportService.exportToPdf(jasperPrint, response, "CA Pareto.pdf");
-        } else if ("EXCEL".equals(request.getExportType())) {
-            reportService.exportToExcel(jasperPrint, response, "CA Pareto.xls");
+            if ("PDF".equals(request.getExportType())) {
+                reportService.exportToPdf(jasperPrint, response, "CA Pareto.pdf");
+            } else if ("EXCEL".equals(request.getExportType())) {
+                reportService.exportToExcel(jasperPrint, response, "CA Pareto.xls");
+            }
+
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-
-        return response;
     }
 
     private void fillCaPareto(List<CaParetoDTO> caParetoGroupDataSource, CaParetoRequestDTO req,
@@ -1843,18 +1874,24 @@ public class CorrectiveActionReportService {
 
         long start = System.currentTimeMillis();
 
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
-                new JREmptyDataSource());
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
+                    new JREmptyDataSource());
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
 
-        if ("PDF".equals(request.getExportType())) {
-            reportService.exportToPdf(jasperPrint, response, "CA Late Letter.pdf");
-        } else if ("EXCEL".equals(request.getExportType())) {
-            reportService.exportToExcel(jasperPrint, response, "CA Late Letter.xls");
+            if ("PDF".equals(request.getExportType())) {
+                reportService.exportToPdf(jasperPrint, response, "CA Late Letter.pdf");
+            } else if ("EXCEL".equals(request.getExportType())) {
+                reportService.exportToExcel(jasperPrint, response, "CA Late Letter.xls");
+            }
+
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-
-        return response;
     }
 
     private List<Correct> filterCaRecordsListByReportType(String reportType,
@@ -1934,17 +1971,23 @@ public class CorrectiveActionReportService {
 
         long start = System.currentTimeMillis();
 
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
-                new JREmptyDataSource());
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        if ("PDF".equals(request.getExportType())) {
-            reportService.exportToPdf(jasperPrint, response, "CA Aging.pdf");
-        } else {
-            reportService.exportToExcel(jasperPrint, response, "CA Aging.pdf");
-        }
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
+                    new JREmptyDataSource());
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            if ("PDF".equals(request.getExportType())) {
+                reportService.exportToPdf(jasperPrint, response, "CA Aging.pdf");
+            } else {
+                reportService.exportToExcel(jasperPrint, response, "CA Aging.pdf");
+            }
 
-        return response;
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     private Map<String, String> getCaAgingGroupBy(String groupBy) {
@@ -2034,17 +2077,23 @@ public class CorrectiveActionReportService {
         }
         long start = System.currentTimeMillis();
 
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
-                new JREmptyDataSource());
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        if ("PDF".equals(request.getExportType())) {
-            reportService.exportToPdf(jasperPrint, response, "CA Listing.pdf");
-        } else if ("EXCEL".equals(request.getExportType())) {
-            reportService.exportToExcel(jasperPrint, response, "CA Listing.pdf");
-        }
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
+                    new JREmptyDataSource());
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            if ("PDF".equals(request.getExportType())) {
+                reportService.exportToPdf(jasperPrint, response, "CA Listing.pdf");
+            } else if ("EXCEL".equals(request.getExportType())) {
+                reportService.exportToExcel(jasperPrint, response, "CA Listing.pdf");
+            }
 
-        return response;
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     public CaProcessReportSetupResponse getCaProcessReportSetup(CaProcessReportSetupRequest req) {
@@ -2090,16 +2139,22 @@ public class CorrectiveActionReportService {
             parameters.put("sqlString", sqlString);
         }
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
-                caToChRelationDataSource);
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        if (request.getIsReportTypePDF()) {
-            reportService.exportToPdf(jasperPrint, response, "CA to CH Relation.pdf");
-        } else {
-            reportService.exportToExcel(jasperPrint, response, "CA to CH Relation.pdf");
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
+                    caToChRelationDataSource);
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            if (request.getIsReportTypePDF()) {
+                reportService.exportToPdf(jasperPrint, response, "CA to CH Relation.pdf");
+            } else {
+                reportService.exportToExcel(jasperPrint, response, "CA to CH Relation.pdf");
+            }
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-        return response;
     }
 
     public ReportResponseDTO generateCaToNcRelationReport(CAToNCRelationRequestDTO request) throws JRException {
@@ -2130,16 +2185,22 @@ public class CorrectiveActionReportService {
         }
 
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
-                caDailyNctivityDataSource);
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        if (request.isIsReportTypePDF()) {
-            reportService.exportToPdf(jasperPrint, response, "CA to NC Relation.pdf");
-        } else {
-            reportService.exportToExcel(jasperPrint, response, "CA to NC Relation.xls");
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
+                    caDailyNctivityDataSource);
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            if (request.isIsReportTypePDF()) {
+                reportService.exportToPdf(jasperPrint, response, "CA to NC Relation.pdf");
+            } else {
+                reportService.exportToExcel(jasperPrint, response, "CA to NC Relation.xls");
+            }
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-        return response;
     }
 
     public ReportResponseDTO generateCaHistoryReport(CaHistoryReportRequestDTO request) throws JRException {
@@ -2176,15 +2237,21 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         }
 
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, caHistoryDataSource);
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        if (request.isIsReportTypePDF()) {
-            reportService.exportToPdf(jasperPrint, response, "CA History.pdf");
-        } else {
-            reportService.exportToExcel(jasperPrint, response, "CA History.xls");
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, caHistoryDataSource);
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            if (request.isIsReportTypePDF()) {
+                reportService.exportToPdf(jasperPrint, response, "CA History.pdf");
+            } else {
+                reportService.exportToExcel(jasperPrint, response, "CA History.xls");
+            }
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-        return response;
     }
 
     public ReportResponseDTO fillCaToAmRelationReport(String compiledReportFilePath,
@@ -2201,19 +2268,25 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
             parameters.put("sqlString", sqlString);
         }
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
-                ncDailyActivityDataSource);
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
+                    ncDailyActivityDataSource);
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
 
-        if (request.isIsReportTypePDF()) {
-            reportService.exportToPdf(jasperPrint, response, "CA to AM Relation.pdf");
-        } else {
-            reportService.exportToExcel(jasperPrint, response, "CA to AM Relation.pdf");
-        }
+            if (request.isIsReportTypePDF()) {
+                reportService.exportToPdf(jasperPrint, response, "CA to AM Relation.pdf");
+            } else {
+                reportService.exportToExcel(jasperPrint, response, "CA to AM Relation.pdf");
+            }
 //        reportService.exportToExcel(jasperPrint, response, "NC to CH Relation.pdf");  //For Excel
 
-        return response;
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     public ReportResponseDTO generateCaToAmRelationReport(
@@ -2262,16 +2335,22 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         }
 
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
-                new JREmptyDataSource());
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        if (request.isIsReportTypePDF()) {
-            reportService.exportToPdf(jasperPrint, response, "CA_Response_Pending.pdf");
-        } else {
-            reportService.exportToExcel(jasperPrint, response, "CA_Response_Pending.xls");
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
+                    new JREmptyDataSource());
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            if (request.isIsReportTypePDF()) {
+                reportService.exportToPdf(jasperPrint, response, "CA_Response_Pending.pdf");
+            } else {
+                reportService.exportToExcel(jasperPrint, response, "CA_Response_Pending.xls");
+            }
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-        return response;
     }
 
     private List<String> getCaTypeStringListByBU(String businessUnit) {
@@ -2349,16 +2428,22 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         }
 
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
-                caActionPendingReportDataSource);
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        if (request.isIsReportTypePDF()) {
-            reportService.exportToPdf(jasperPrint, response, "CA Action Pending.pdf");
-        } else {
-            reportService.exportToExcel(jasperPrint, response, "CA Action Pending.xls");
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
+                    caActionPendingReportDataSource);
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            if (request.isIsReportTypePDF()) {
+                reportService.exportToPdf(jasperPrint, response, "CA Action Pending.pdf");
+            } else {
+                reportService.exportToExcel(jasperPrint, response, "CA Action Pending.xls");
+            }
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-        return response;
     }
 
     private String getCurrentLocalDateTimeStamp() throws SQLException {

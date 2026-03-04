@@ -20,6 +20,8 @@ import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.JasperReport;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import net.sf.jasperreports.engine.util.JRLoader;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.JRParameter;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jsoup.Jsoup;
@@ -230,8 +232,13 @@ public class DynamicReportService {
             List<Map<String, Object>> mainData = new ArrayList<>();
             mainData.add(new HashMap<>()); // Empty data for main report
             JRBeanCollectionDataSource mainDataSource = new JRBeanCollectionDataSource(mainData);
-            
-            return JasperFillManager.fillReport(mainReport, parameters, mainDataSource);
+            JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+            try {
+                parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+                return JasperFillManager.fillReport(mainReport, parameters, mainDataSource);
+            } finally {
+                virtualizer.cleanup();
+            }
         } catch (Exception e) {
             logger.error(String.format("Error creating dynamic table report: %s", e.getMessage()), e);
             return null;

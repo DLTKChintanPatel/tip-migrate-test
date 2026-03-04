@@ -164,6 +164,8 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.JRParameter;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.time.DateUtils;
@@ -8268,18 +8270,23 @@ public class ShopFloorService {
         } else if(req.getSerialNumbers() != null && req.getSerialNumbers().size() > 1 && "M".equals(req.getPdfType())){
             try {
                 List<JasperPrint> jasperPrintList = new ArrayList<>();
-                for(String sn : req.getSerialNumbers()){
-                    jasperPrintList.add(generateProductIdentReportJasperPrint(req, sn));
+                JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+                try {
+                    for(String sn : req.getSerialNumbers()){
+                        jasperPrintList.add(generateProductIdentReportJasperPrint(req, sn, virtualizer));
+                    }
+                    String fileName;
+                    if("C".equals(req.getBarcodeLabelOption())) {
+                        fileName = "productInfo";
+                    } else {
+                        fileName = "productInfoMatrix";
+                    }
+                    fileName = fileName + "_" + req.getWorkOrder() + ".pdf";
+                    fileName = reportService.removeSpecialCharacters(fileName);
+                    reportService.exportToPdf(jasperPrintList, response, fileName);
+                } finally {
+                    virtualizer.cleanup();
                 }
-                String fileName;
-                if("C".equals(req.getBarcodeLabelOption())) {
-                    fileName = "productInfo";
-                } else {
-                    fileName = "productInfoMatrix";
-                }
-                fileName = fileName + "_" + req.getWorkOrder() + ".pdf";
-                fileName = reportService.removeSpecialCharacters(fileName);
-                reportService.exportToPdf(jasperPrintList, response, fileName);
             } catch (Exception e) {
                 throw e;
             }
@@ -8335,12 +8342,17 @@ public class ShopFloorService {
             filename = fileName + "_" + serialNumber;
         }
         filename = reportService.removeSpecialCharacters(fileName);
-        JasperPrint jasperPrint = generateProductIdentReportJasperPrint(req, serialNumber);
-        reportService.exportToPdf(jasperPrint, response, filename + ".pdf");
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            JasperPrint jasperPrint = generateProductIdentReportJasperPrint(req, serialNumber, virtualizer);
+            reportService.exportToPdf(jasperPrint, response, filename + ".pdf");
+        } finally {
+            virtualizer.cleanup();
+        }
 
         return response;
     }
-    public JasperPrint generateProductIdentReportJasperPrint(SfeProductIdentRequestDTO req, String serialNumber) throws JRException {
+    public JasperPrint generateProductIdentReportJasperPrint(SfeProductIdentRequestDTO req, String serialNumber, JRFileVirtualizer virtualizer) throws JRException {
         String webAppContextPath = context.getRealPath("");
         String fileName;
         if("C".equals(req.getBarcodeLabelOption())) {
@@ -8369,6 +8381,7 @@ public class ShopFloorService {
         }
 
         long start = System.currentTimeMillis();
+        parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, prodIdentDataSource);
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         return jasperPrint;
@@ -9619,10 +9632,16 @@ public class ShopFloorService {
         parameters.put("fromGroupManagement", !isNullorEmpty(request.getGroupNumber()));
         parameters.put("datePrinted", new SimpleDateFormat("MM/dd/yyyy hh:mm:ss a").format(dateUtils.getCurrentBuTimeZoneDate(request.getBusinessUnit())));
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, sfeBatchDataLabelDataSource);
-        System.out.println("Shop Floor Batch Data Level filling time : " + (System.currentTimeMillis() - start));
-        reportService.exportToPdf(jasperPrint, response, "Shop Floor Batch Data Level.pdf");
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, sfeBatchDataLabelDataSource);
+            System.out.println("Shop Floor Batch Data Level filling time : " + (System.currentTimeMillis() - start));
+            reportService.exportToPdf(jasperPrint, response, "Shop Floor Batch Data Level.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     public List<SFEInstructionDTO> getInstructionsForBatchDataLevel(SfeBatchDataLabelRequestDTO request) throws SQLException {

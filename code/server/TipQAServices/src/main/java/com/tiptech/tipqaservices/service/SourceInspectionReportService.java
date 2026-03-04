@@ -37,6 +37,8 @@ import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.JRParameter;
 import org.apache.commons.codec.binary.Base64;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -127,11 +129,17 @@ public class SourceInspectionReportService {
         parameters.put("inspectionResultDataSource", inspectionResultDataSource);
         
                
-        long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        reportService.exportToPdf(jasperPrint, response, riRecord.getRisn()+"_"+"SI_Proces_Report.pdf");
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            long start = System.currentTimeMillis();
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            reportService.exportToPdf(jasperPrint, response, riRecord.getRisn()+"_"+"SI_Proces_Report.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
    
     private void fillIdentificationData(List<LabelValuePairDTO> headerContents, RiRecord riRecord, Map<String, String> languageMap) throws IllegalArgumentException, IllegalAccessException {

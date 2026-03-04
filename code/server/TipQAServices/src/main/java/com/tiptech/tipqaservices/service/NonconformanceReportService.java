@@ -156,6 +156,8 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import net.sf.jasperreports.engine.fill.JRFileVirtualizer;
+import net.sf.jasperreports.engine.JRParameter;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.tuple.Triple;
 import org.apache.logging.log4j.LogManager;
@@ -438,12 +440,18 @@ public class NonconformanceReportService {
         /* Using compiled version(.jasper) of Jasper report to generate PDF */
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "ncProcessReport" + File.separator + "ncProcessReportForAllNc.jasper";
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
 
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "NC_Process_Report_For_All_NC.pdf");
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, "NC_Process_Report_For_All_NC.pdf");
 
-        return response;
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     private boolean is5WhySelectedInAnyTab(NcType ncType) {
@@ -772,11 +780,17 @@ public class NonconformanceReportService {
 
         JRBeanCollectionDataSource ncProcessReportTypeDataSourceForReport = new JRBeanCollectionDataSource(ncProcessReportTypeDataSource);
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncProcessReportTypeDataSourceForReport);
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, ncRecord.getNcnumber()+"_"+"NC_Process_Report.pdf");
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncProcessReportTypeDataSourceForReport);
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, ncRecord.getNcnumber()+"_"+"NC_Process_Report.pdf");
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     public GVendor getGVendor(String supplier, String businessUnit) {
@@ -907,10 +921,16 @@ public class NonconformanceReportService {
         parameters.put("ncTaskPlanDataSource", ncTaskPlanDataSource);
                
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        reportService.exportToPdf(jasperPrint, response, ncRecord.getNcnumber() + "_NC Process Report.pdf");
-        
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            reportService.exportToPdf(jasperPrint, response, ncRecord.getNcnumber() + "_NC Process Report.pdf");
+        } finally {
+            virtualizer.cleanup();
+        }
+
         return response;
     }
 
@@ -2301,18 +2321,23 @@ public class NonconformanceReportService {
         }
         
         long start = System.currentTimeMillis();
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,  new JREmptyDataSource());
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
 
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,  new JREmptyDataSource());
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        
-        if(request.isIsReportTypePDF()){
-            reportService.exportToPdf(jasperPrint, response, "NC Aging.pdf");
-        }else{
-            reportService.exportToExcel(jasperPrint, response, "NC Aging.pdf");
+            if(request.isIsReportTypePDF()){
+                reportService.exportToPdf(jasperPrint, response, "NC Aging.pdf");
+            }else{
+                reportService.exportToExcel(jasperPrint, response, "NC Aging.pdf");
+            }
+
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-        
-        return response;
     }
     
         private Map<String,String> getNcAgingGroupBy(String groupBy){
@@ -2383,12 +2408,18 @@ public class NonconformanceReportService {
         parameters.put("dateRange", fromDateString + " TO " + toDateString);
                
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncDailyActivityDataSource);
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "NC Daily Log.pdf");
-        
-        return response;
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncDailyActivityDataSource);
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, "NC Daily Log.pdf");
+
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
     
     public ReportResponseDTO fillNcToChRelationReport(String compiledReportFilePath, NCToCHRelationRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
@@ -2403,15 +2434,21 @@ public class NonconformanceReportService {
             parameters.put("sqlString", sqlString);
         }
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncDailyActivityDataSource);
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        if(request.isIsReportTypePDF()){
-            reportService.exportToPdf(jasperPrint, response, "NC to CH Relation.pdf");
-        }else{
-            reportService.exportToExcel(jasperPrint, response, "NC to CH Relation.pdf");
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncDailyActivityDataSource);
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            if(request.isIsReportTypePDF()){
+                reportService.exportToPdf(jasperPrint, response, "NC to CH Relation.pdf");
+            }else{
+                reportService.exportToExcel(jasperPrint, response, "NC to CH Relation.pdf");
+            }
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-        return response;
     }
     public ReportResponseDTO fillWorkOrderSpecificRouterReport(String compiledReportFilePath, WorkOrderSpecificRouterRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
         
@@ -2433,15 +2470,21 @@ public class NonconformanceReportService {
             parameters.put("sqlString", sqlString);
         }
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncDailyActivityDataSource);
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        if(request.isIsReportTypePDF()){
-            reportService.exportToPdf(jasperPrint, response, "Work_Order_Specific_Router.pdf");
-        }else{
-            reportService.exportToExcel(jasperPrint, response, "Work_Order_Specific_Router.pdf");
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncDailyActivityDataSource);
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            if(request.isIsReportTypePDF()){
+                reportService.exportToPdf(jasperPrint, response, "Work_Order_Specific_Router.pdf");
+            }else{
+                reportService.exportToExcel(jasperPrint, response, "Work_Order_Specific_Router.pdf");
+            }
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-        return response;
     }
 
     private void fillNcDailyActivity(ArrayList<NcActivityLog> ncActivityLogData, NCDailyActivityLogRequestDTO request) {//NOPMD
@@ -2648,7 +2691,7 @@ public class NonconformanceReportService {
         return ncParetoDTOList;
     }
 
-    public JasperPrint createNcParetoCountJasperReport(String compiledReportFilePath, List<NcParetoDTO> ncParetoData, String dateRange, Map<String, String> groupMap, NcParetoRequestDTO request, Long highestCount, Long countInterval) throws JRException {
+    public JasperPrint createNcParetoCountJasperReport(String compiledReportFilePath, List<NcParetoDTO> ncParetoData, String dateRange, Map<String, String> groupMap, NcParetoRequestDTO request, Long highestCount, Long countInterval, JRFileVirtualizer virtualizer) throws JRException {
         JRBeanCollectionDataSource ncParetoGroupDataSource = new JRBeanCollectionDataSource(ncParetoData);
         Map parameters = new HashMap();
         parameters.put("reportHeader", "NC Pareto");
@@ -2671,10 +2714,11 @@ public class NonconformanceReportService {
             parameters.put("highestCount", highestCount.toString());
             parameters.put("countInterval", countInterval.toString());
         }
+        parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncParetoGroupDataSource);
         return jasperPrint;
     }
-    
+
     public ReportResponseDTO fillParetoCount(String compiledReportFilePath, NcParetoRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
         if(!isNull(userInfo.getRestrictCustomer())) {
             request.setCustomerNumber(userInfo.getRestrictCustomer());
@@ -2697,22 +2741,27 @@ public class NonconformanceReportService {
 
         ReportResponseDTO response = new ReportResponseDTO();
 
-        if("C".equals(request.getReportStyle())) {
-            List<List<NcParetoDTO>> partitionedLists = this.partitionNcParetoList(ncParetoData);
-            List<JasperPrint> printList = new ArrayList<>();
-            Long highestCount = (partitionedLists.get(0).get(0).getHeaderValue1() / 20 + 1) * 20;
-            highestCount += highestCount / 10;
-            Long countInterval = (highestCount / 10);
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            if("C".equals(request.getReportStyle())) {
+                List<List<NcParetoDTO>> partitionedLists = this.partitionNcParetoList(ncParetoData);
+                List<JasperPrint> printList = new ArrayList<>();
+                Long highestCount = (partitionedLists.get(0).get(0).getHeaderValue1() / 20 + 1) * 20;
+                highestCount += highestCount / 10;
+                Long countInterval = (highestCount / 10);
 
-            for (List<NcParetoDTO> shortNcParetoDTO : partitionedLists) {
-                shortNcParetoDTO = new ArrayList<>(addSpacePaddingToPartNumber(shortNcParetoDTO));
-                JasperPrint jasperPrint = createNcParetoCountJasperReport(compiledReportFilePath, shortNcParetoDTO, dateRange, groupMap, request, highestCount, countInterval);
-                printList.add(jasperPrint);
+                for (List<NcParetoDTO> shortNcParetoDTO : partitionedLists) {
+                    shortNcParetoDTO = new ArrayList<>(addSpacePaddingToPartNumber(shortNcParetoDTO));
+                    JasperPrint jasperPrint = createNcParetoCountJasperReport(compiledReportFilePath, shortNcParetoDTO, dateRange, groupMap, request, highestCount, countInterval, virtualizer);
+                    printList.add(jasperPrint);
+                }
+                reportService.exportToPdf(printList, response, "NC Pareto.pdf");
+            } else {
+                JasperPrint jasperPrint = createNcParetoCountJasperReport(compiledReportFilePath, ncParetoData, dateRange, groupMap, request, 0L, 0L, virtualizer);
+                reportService.exportToPdf(jasperPrint, response, "NC Pareto.pdf");
             }
-            reportService.exportToPdf(printList, response, "NC Pareto.pdf");
-        } else {
-            JasperPrint jasperPrint = createNcParetoCountJasperReport(compiledReportFilePath, ncParetoData, dateRange, groupMap, request, 0L, 0L);
-            reportService.exportToPdf(jasperPrint, response, "NC Pareto.pdf");
+        } finally {
+            virtualizer.cleanup();
         }
 
         long start = System.currentTimeMillis();
@@ -2721,7 +2770,7 @@ public class NonconformanceReportService {
         return response;
     }
 
-    public JasperPrint createNcParetoJasperReport(String compiledReportFilePath, List<NcParetoDTO> ncParetoData, String dateRange, Map<String,String> groupMap, NcParetoRequestDTO request, Long highestCount, Long countInterval) throws JRException {
+    public JasperPrint createNcParetoJasperReport(String compiledReportFilePath, List<NcParetoDTO> ncParetoData, String dateRange, Map<String,String> groupMap, NcParetoRequestDTO request, Long highestCount, Long countInterval, JRFileVirtualizer virtualizer) throws JRException {
         JRBeanCollectionDataSource ncParetoGroupDataSource = new JRBeanCollectionDataSource(ncParetoData);
         Map parameters = new HashMap();
         parameters.put("reportHeader", "NC Pareto");
@@ -2735,10 +2784,11 @@ public class NonconformanceReportService {
             parameters.put("highestCount", highestCount.toString());
             parameters.put("countInterval", countInterval.toString());
         }
+        parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         return jasperPrint;
     }
-    
+
     public ReportResponseDTO fillParetoNcCount(String compiledReportFilePath, NcParetoRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
         if(!isNull(userInfo.getRestrictCustomer())) {
             request.setCustomerNumber(userInfo.getRestrictCustomer());
@@ -2760,22 +2810,27 @@ public class NonconformanceReportService {
 
         ReportResponseDTO response = new ReportResponseDTO();
 
-        if("C".equals(request.getReportStyle())) {
-            List<List<NcParetoDTO>> partitionedLists = this.partitionNcParetoList(ncParetoData);
-            List<JasperPrint> printList = new ArrayList<>();
-            Long highestCount = (partitionedLists.get(0).get(0).getHeaderValue1() / 20 + 1) * 20;
-            highestCount += highestCount / 10;
-            Long countInterval = (highestCount / 10);
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            if("C".equals(request.getReportStyle())) {
+                List<List<NcParetoDTO>> partitionedLists = this.partitionNcParetoList(ncParetoData);
+                List<JasperPrint> printList = new ArrayList<>();
+                Long highestCount = (partitionedLists.get(0).get(0).getHeaderValue1() / 20 + 1) * 20;
+                highestCount += highestCount / 10;
+                Long countInterval = (highestCount / 10);
 
-            for (List<NcParetoDTO> shortNcParetoDTO : partitionedLists) {
-                shortNcParetoDTO = new ArrayList<>(addSpacePaddingToPartNumber(shortNcParetoDTO));
-                JasperPrint jasperPrint = createNcParetoJasperReport(compiledReportFilePath, shortNcParetoDTO, dateRange, groupMap, request, highestCount, countInterval);
-                printList.add(jasperPrint);
-                reportService.exportToPdf(printList, response, "NC_Pareto.pdf");
+                for (List<NcParetoDTO> shortNcParetoDTO : partitionedLists) {
+                    shortNcParetoDTO = new ArrayList<>(addSpacePaddingToPartNumber(shortNcParetoDTO));
+                    JasperPrint jasperPrint = createNcParetoJasperReport(compiledReportFilePath, shortNcParetoDTO, dateRange, groupMap, request, highestCount, countInterval, virtualizer);
+                    printList.add(jasperPrint);
+                    reportService.exportToPdf(printList, response, "NC_Pareto.pdf");
+                }
+            } else {
+                JasperPrint jasperPrint = createNcParetoJasperReport(compiledReportFilePath, ncParetoData, dateRange, groupMap, request, 0L, 0L, virtualizer);
+                reportService.exportToPdf(jasperPrint, response, "NC_Pareto.pdf");
             }
-        } else {
-            JasperPrint jasperPrint = createNcParetoJasperReport(compiledReportFilePath, ncParetoData, dateRange, groupMap, request, 0L, 0L);
-            reportService.exportToPdf(jasperPrint, response, "NC_Pareto.pdf");
+        } finally {
+            virtualizer.cleanup();
         }
 
         long start = System.currentTimeMillis();
@@ -2970,12 +3025,18 @@ public class NonconformanceReportService {
         parameters.put("labelData", ncLabelDataSource);
 
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncLabelDataSource);
-        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, ncRecord.getNcnumber() + "_" + "NC_Label.pdf");
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncLabelDataSource);
+            System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            reportService.exportToPdf(jasperPrint, response, ncRecord.getNcnumber() + "_" + "NC_Label.pdf");
 
-        return response;
+            return response;
+        } finally {
+            virtualizer.cleanup();
+        }
     }
 
     public ReportResponseDTO generateNcToCaRelReport(NcToCaReportRequestDTO request) throws JRException{
@@ -2997,15 +3058,21 @@ public class NonconformanceReportService {
         parameters.put("reportHeader", reportName);
         
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncToCaRelationDataSource);
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        if(request.isIsReportTypePDF()){
-            reportService.exportToPdf(jasperPrint, response, reportName + ".pdf");
-        }else{
-            reportService.exportToExcel(jasperPrint, response, reportName + ".xls");
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncToCaRelationDataSource);
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            if(request.isIsReportTypePDF()){
+                reportService.exportToPdf(jasperPrint, response, reportName + ".pdf");
+            }else{
+                reportService.exportToExcel(jasperPrint, response, reportName + ".xls");
+            }
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-        return response;
         
     }
     
@@ -3084,15 +3151,21 @@ public class NonconformanceReportService {
         }
         
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncListingSource);
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        if(request.isIsReportTypePDF()) {
-            reportService.exportToPdf(jasperPrint, response, "NC_Listing.pdf");
-        } else {
-            reportService.exportToExcel(jasperPrint, response, "NC_Listing.xls");
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncListingSource);
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            if(request.isIsReportTypePDF()) {
+                reportService.exportToPdf(jasperPrint, response, "NC_Listing.pdf");
+            } else {
+                reportService.exportToExcel(jasperPrint, response, "NC_Listing.xls");
+            }
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-        return response;
     }
     
     private Map<String,String> setNcListingGroup(String groupBy){
@@ -3199,15 +3272,21 @@ public class NonconformanceReportService {
         }   
         
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, caHistoryDataSource);
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        if(request.isIsReportTypePDF()) {
-            reportService.exportToPdf(jasperPrint, response, "NC History.pdf");
-        } else {
-            reportService.exportToExcel(jasperPrint, response, "NC History.xls");
+        JRFileVirtualizer virtualizer = reportService.createVirtualizer();
+        try {
+            parameters.put(JRParameter.REPORT_VIRTUALIZER, virtualizer);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, caHistoryDataSource);
+            System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+            ReportResponseDTO response = new ReportResponseDTO();
+            if(request.isIsReportTypePDF()) {
+                reportService.exportToPdf(jasperPrint, response, "NC History.pdf");
+            } else {
+                reportService.exportToExcel(jasperPrint, response, "NC History.xls");
+            }
+            return response;
+        } finally {
+            virtualizer.cleanup();
         }
-        return response;
     }
 
     public NcTypesForReportResponseDTO getNcTypesForReport(BaseRequestDTO request) {
