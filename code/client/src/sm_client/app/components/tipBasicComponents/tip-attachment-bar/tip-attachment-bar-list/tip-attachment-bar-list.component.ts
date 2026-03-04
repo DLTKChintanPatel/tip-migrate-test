@@ -118,4 +118,6 @@ export class TipAttachmentBarListComponent implements OnDestroy {
       this.onOpen.emit(undefined);
     }
   }
+
+  trackByIndex = (i: number) => i;
 }

@@ -250,4 +250,7 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
             key => currentState[key] !== this.previousState![key]
         );
     }
+
+    trackById = (i: number, item: any) => item?.id ?? item;
+    trackByIndex = (i: number) => i;
 }

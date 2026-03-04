@@ -201,8 +201,8 @@
     <div class="{{element.cssClass}}" [ngStyle]="element.cssStyle" 
 		[ngClass]="{'required-field2': element.drawRedBorder || element.isRequired,  'tip-red-background': element.drawRedBackGround}">
         <validation-setup [(element)]="element" [lang]="lang()"></validation-setup>
-        <div *ngFor="let option of element.radioGroupOptions; let i = index"
-			class="{{option.cssClass ? option.cssClass : element.cssOptionsClass}}" 
+        <div *ngFor="let option of element.radioGroupOptions; let i = index; trackBy: trackByIndex"
+			class="{{option.cssClass ? option.cssClass : element.cssOptionsClass}}"
 			[ngStyle]="option.cssStyle ? option.cssStyle : element.cssOptionsStyle" >
 			<input id='tip-qa-ui3-{{i}}' 
 				type="radio" name="{{element.id}}" 
@@ -228,7 +228,7 @@
 		(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
 		[disabled]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"  
 		(click)="element.ngClickEvent && element.ngClickEvent($event, element)">
-			<option *ngFor="let temp of getDropDownList()" [value]="checkifFieldIsNullOrUndefined(temp.id) ? temp: temp.id"  [hidden]="temp.isItemDeleted">
+			<option *ngFor="let temp of getDropDownList(); trackBy: trackById" [value]="checkifFieldIsNullOrUndefined(temp.id) ? temp: temp.id"  [hidden]="temp.isItemDeleted">
 				{{checkifFieldIsNullOrUndefined(temp.name) ? temp: temp.name}}
 			</option>
 	</select>
@@ -264,7 +264,7 @@
 <div *ngIf="element.elementType == 'tippopupgroupbox'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	<fieldset class="scheduler-border" class="{{element.cssClassFieldset}}">
 		<legend class="scheduler-border" [hidden]="!element.displayGrouBoxTitle" attr.title="{{lang()[element.displayGrouBoxTitle]}}">{{lang()[element.displayGrouBoxTitle]}}</legend>
-		<div *ngFor="let subElement of element.subElements">
+		<div *ngFor="let subElement of element.subElements; trackBy: trackByIndex">
 			<tip-popup-ui-elements [lang]="lang()" [element]="subElement"
 				(addRecordClicked)="addRecordClicked.emit($event)"
 				(deleteRecordClicked)="deleteRecordClicked.emit($event)"
@@ -288,7 +288,7 @@
 	<fieldset class="scheduler-border">
 		<legend class="scheduler-border" attr.title="{{lang()[element.displayRadioGroupTitle]}}">{{lang()[element.displayRadioGroupTitle]}}</legend>
 		<div style="justify-content: center;">
-			<div class="{{element.cssClass}}" [ngStyle]="element.cssStyle" *ngFor="let option of element.radioGroupOptions; let i = index">
+			<div class="{{element.cssClass}}" [ngStyle]="element.cssStyle" *ngFor="let option of element.radioGroupOptions; let i = index; trackBy: trackByIndex">
 				<input id='tip-qa-ui3-{{i}}' type="radio" name="{{element.id}}" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" [(ngModel)]="element.dataSource[element.bindValue]" 
 				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" [value]="option.displayKey || option" 
 				[disabled]="element.isReadOnly" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
@@ -300,7 +300,7 @@
  
 <div *ngIf="element.elementType == 'tippopupgroup'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	<div class="scheduler-border">
-		<div *ngFor="let subElement of element.subElements">
+		<div *ngFor="let subElement of element.subElements; trackBy: trackByIndex">
 			<tip-popup-ui-elements [lang]="lang()" [element]="subElement"></tip-popup-ui-elements>
 		</div>
 	</div>			
@@ -334,7 +334,7 @@
 			(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)"
 			(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"
 			(click)="element.ngClickEvent && element.ngClickEvent($event, element)">
-			<option *ngFor="let dropdownObj of getDropDownList()" [value]="dropdownObj.id ?? dropdownObj.name" [hidden]="dropdownObj.isItemDeleted">
+			<option *ngFor="let dropdownObj of getDropDownList(); trackBy: trackById" [value]="dropdownObj.id ?? dropdownObj.name" [hidden]="dropdownObj.isItemDeleted">
 				{{dropdownObj.name + (dropdownObj.description ? " - " + dropdownObj.description : '')}}
 			</option>
 		</select>
@@ -352,7 +352,7 @@
 			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
 			[disabled]="element.isReadOnly"
 			(click)="element.ngClickEvent && element.ngClickEvent($event, element)">
-			<option *ngFor="let temp of getDropDownList()" [value]="temp[element.codePropertyName]" [hidden]="temp.isItemDeleted">
+			<option *ngFor="let temp of getDropDownList(); trackBy: trackById" [value]="temp[element.codePropertyName]" [hidden]="temp.isItemDeleted">
 				{{((temp[element.codePropertyName] ? temp[element.codePropertyName] : '') + (temp[element.descriptionPropertyName] ?  ' - ' + temp[element.descriptionPropertyName] : ''))}}
 			</option>
 		</select>
@@ -361,15 +361,15 @@
 
 <div *ngIf="element.elementType == 'tippopuptabgroup'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	<ul class="nav nav-tabs" role="tablist">
-		<li *ngFor="let tabElement of element.subElements; let i = index" id="tabTitle{{i}}" class="nav-item" [attr.title]="lang()[tabElement.tabTitle]" role="presentation" [ngStyle]="element.cssStyle">
+		<li *ngFor="let tabElement of element.subElements; let i = index; trackBy: trackByIndex" id="tabTitle{{i}}" class="nav-item" [attr.title]="lang()[tabElement.tabTitle]" role="presentation" [ngStyle]="element.cssStyle">
 			<a [attr.title]="lang()[tabTitle]" class="nav-link" (click)="tabElement.ngClickEvent && tabElement.ngClickEvent($event)">
 				{{lang()[tabElement.tabTitle]}}
 			</a>
 		</li>
 	</ul>
-	<div *ngFor="let tabElement of element.subElements; let i = index">
+	<div *ngFor="let tabElement of element.subElements; let i = index; trackBy: trackByIndex">
 		<div *ngIf="tabElement.isTabActive">
-			<div *ngFor="let subElement of tabElement.subElements">
+			<div *ngFor="let subElement of tabElement.subElements; trackBy: trackByIndex">
 				<tip-popup-ui-elements [lang]="lang()" [element]="subElement"></tip-popup-ui-elements>
 			</div>
 		</div>

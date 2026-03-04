@@ -113,4 +113,6 @@ export class TipInfoDrilldownComponent implements AfterViewInit {
         }
     }
 
+    trackByIndex = (i: number) => i;
+
 }

@@ -291,6 +291,8 @@ export class AlternatePartFindFormComponent implements OnInit {
     manufacturerFindFormGridClickOK(rows) {
         this.findFormData.manufacturer = rows[0].manufacturer ? rows[0].manufacturer : "";
     }
+
+    trackByIndex = (i: number) => i;
 }
 
 type FindFormDataType = {
