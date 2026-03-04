@@ -556,7 +556,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
             this.domain.workInstructions.update(wi => {
                 wi.workOrderList[wi.selectedWoIndex].planApprovalStatus = status;
                 wi.selectedWo.planApprovalStatus = status;
-                return wi;
+                return { ...wi };
             });
             this.selectedWoSignal.set(lodash.cloneDeep(this.domain.workInstructions().selectedWo));
         }

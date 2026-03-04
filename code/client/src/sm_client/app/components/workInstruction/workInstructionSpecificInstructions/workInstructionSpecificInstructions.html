@@ -180,7 +180,7 @@
     <tip-route-code-find-form [lang]="lang()" [planApprovalStatus]="'APPROVED'" (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
 }
 @if (operationFindForm.componentLoaded) {
-    <tip-operation-find-form [lang]="lang()" [lookupParams]="findFormParams()" (onOkClicked)="operationFindFormGridClickOK($event)"></tip-operation-find-form>
+    <tip-operation-find-form [lang]="lang()" [lookupParams]="findFormParams()" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
 }
 
 
