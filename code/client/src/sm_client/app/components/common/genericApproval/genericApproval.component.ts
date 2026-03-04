@@ -1,4 +1,5 @@
-import { AfterViewInit, Component, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, DestroyRef, inject, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -49,7 +50,8 @@ import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
     ]
 })
 export class GenericApprovalComponent extends BaseComponentController implements OnInit, AfterViewInit, OnDestroy {
-    
+    private destroyRef = inject(DestroyRef);
+
     @Input() planItem: string;
     @Input() planNumber: number;
     @Input() planRevision: number ;
@@ -146,6 +148,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             "businessUnit": this.userData.businessUnit,
         };
          this.gaApprovalsService.getSFEPwAdmin(params)
+            .pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe(data => {
                 this.sfeSetup = data.sfePwAdmin;
             });
@@ -173,7 +176,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                     "planRevision": this.planRevision,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.gaApprovalsService.getMfgPlanByNumberAndRevision(params).subscribe(data => {
+                this.gaApprovalsService.getMfgPlanByNumberAndRevision(params).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else if (data.gManufacturingPlan) {
@@ -291,6 +294,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             "businessUnit": this.businessUnit
         };
        this.gaApprovalsService.getGAApprovalsData( param )
+            .pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
@@ -408,7 +412,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
         };
         this.dateCompleted = null;
         this.whoCompleted = null;
-        this.gaApprovalsService.readyForApproval(params).subscribe(data => {
+        this.gaApprovalsService.readyForApproval(params).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(data => {
             this.unlockGenericRecord();
             if (data.message) {
                 this.showWarningMessage(data.message);
@@ -495,7 +499,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             "gPlanningApprovalType":     this.planningApprovalType,
             "revisionForCancelApproval": this.stateName.includes("workinstruction") ? this.revision : null,
         };
-        this.gaApprovalsService.cancelApproval(params).subscribe(data => {
+        this.gaApprovalsService.cancelApproval(params).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(data => {
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -504,7 +508,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                         "workOrder":    this.itemValue,
                         "businessUnit": this.businessUnit
                     };
-                    this.gaApprovalsService.getWorkOrder(params1).subscribe(data1 => {
+                    this.gaApprovalsService.getWorkOrder(params1).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(data1 => {
                         if (data.message) {
                             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
@@ -587,7 +591,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             "screenName":         this.screenName
         };
        
-        this.gaApprovalsService.createUpdatePlanApprovals(params).subscribe(data => {
+        this.gaApprovalsService.createUpdatePlanApprovals(params).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(data => {
             let message = data.message;
             if (message) {
                 this.showWarningMessage(message);
@@ -707,6 +711,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             "moduleName":         this.moduleName
         };
         this.gaApprovalsService.validateApprovedGrp(params)
+            .pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessageAndUnlock(data.message);
@@ -733,6 +738,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                 "businessUnit": this.userData.businessUnit
             };
             this.gaApprovalsService.getWoApprovalValidationResult(params)
+                .pipe(takeUntilDestroyed(this.destroyRef))
                 .subscribe(data => {
                     if (data.message) {
                         if (data.message === "NO_VALIDATION_REQUIRED") {
@@ -810,6 +816,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             "screenName":         this.screenName
         };
         this.gaApprovalsService.createUpdatePlanApprovals(params)
+            .pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -849,6 +856,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                 "businessUnit": this.userData.businessUnit
             };
             this.gaApprovalsService.getWoApprovalValidationResult(params)
+                .pipe(takeUntilDestroyed(this.destroyRef))
                 .subscribe(data => {
                     if (data.message) {
                         if (data.message === "NO_VALIDATION_REQUIRED") {
@@ -880,6 +888,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             };
             hideModal('#changeApprovalModel');
             this.gaApprovalsService.validateApprovedGrp( params )
+                .pipe(takeUntilDestroyed(this.destroyRef))
                 .subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if (data.message) {
@@ -912,6 +921,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             "businessUnit": this.userData.businessUnit
         };
         this.gaApprovalsService.getMemoText( params )
+            .pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe( res => {
                 if (res.message) {
                     this.showWarningMessage(res.message);
@@ -955,6 +965,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             };
 
             this.gaApprovalsService.updateApprovalComment( params )
+                .pipe(takeUntilDestroyed(this.destroyRef))
                 .subscribe( data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
@@ -1001,6 +1012,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             "approvalList": this.gaApprovalsGridData.filter(row => row.planItem == this.planItem)
         };
         this.gaApprovalsService.sortApprovals( sortApprovalsReqDto )
+            .pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe( (data) => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
