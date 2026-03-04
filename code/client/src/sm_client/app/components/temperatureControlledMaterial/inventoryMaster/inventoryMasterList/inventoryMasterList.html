@@ -25,13 +25,13 @@
     <div style="clear: both;"></div>
     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
         <div class="pull-right">
-            <button id='inventoryMasterListButton1' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="domain.isScreenReadOnly"
+            <button id='inventoryMasterListButton1' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="domain.isScreenReadOnly" 
                 (click)="massUpdateOpen()" >{{vari[0].MASS_UPDATE}}</button>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class='col-xs-12'>
-            <tip-grid
+            <tip-grid    
                 [gridContainer]="inventoryMasterListGridContainer"
                 [gridConfig]="inventoryMasterListGridConfig"
                 [results]="domain.inventoryMasterListGridData"
@@ -42,12 +42,6 @@
         </div>
     </div>
 </div>
-
-<!-- NOTE: Using unified enhanced modal (#inventoryMassUpdateModal) from parent component (inventoryMaster.html)
-     This ensures compliance with JMW-0001.01 requirement for single modal design serving both:
-     - TCM Inventory Master header 'Requalification' function
-     - TCM Inventory Master List 'Mass Update' function
-     Mass Update button triggers parent modal via domain event system. -->
 
 <tip-condition-format [lang]="vari[0]" moduleType="TCM_INVENTORY_MASTER" [isQueryViewOnly]="false" [currentDate]="currentDate"
                         (onContentReady)="formatConditionsUpdated($event)" (onConditionUpdated)="formatConditionsUpdated($event)">

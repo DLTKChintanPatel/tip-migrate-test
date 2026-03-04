@@ -774,34 +774,61 @@ public class ComplaintHandlingController {
     @RequestMapping(value = "/ch/processToNextState", method = RequestMethod.PUT)
     public @ResponseBody
     ChProcessToNextStatusResponseDTO processToNextNcState(@RequestBody ChProcessToNextStatusRequestDTO req) {
+        logger.info("[CH Process] Received processToNextNcState request for CHSN: {}", req != null ? req.getChsn() : "null");
         ChProcessToNextStatusResponseDTO response = null;
+        RecordLockingResponseDTO lockRes = null;
+        boolean lockAcquired = false;
+
         Map<String, MenuItemDTO> menuAccessMap = (Map<String, MenuItemDTO>) httpSession.getAttribute("menuAccessMap");
         String[] menuAccessMapValues = {"CHtsApprovals503", "CHtsCause503", "CHtsClosure503", "CHtsEvaluation503", "CHtsComplaint503", "CHtsProduct503", "CHfrmChProcess502"};
+
         try {
             if(StringHelper.doesUserHaveAccessList(EnumTypes.MENU_ACCESS_TYPE.EDIT_ACCESS, menuAccessMapValues, menuAccessMap)) {
                 if (req != null && req.validate()) {
-                    RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getChsn(), "CH", req.getLoginId(), req.getBusinessUnit(), false);
+                    logger.info("[CH Process] Attempting to acquire lock for CHSN: {}", req.getChsn());
+                    lockRes = recordLockingService.lockRecord(req.getChsn(), "CH", req.getLoginId(), req.getBusinessUnit(), false);
+
                     if (lockRes.isSuccess()) {
+                        lockAcquired = true;
+                        logger.info("[CH Process] Lock acquired successfully for CHSN: {}", req.getChsn());
                         pushNotificationService.publish("CH" + req.getChsn() + req.getBusinessUnit(), lockRes.getLockStatus());
+
+                        logger.info("[CH Process] Calling complaintHandlingService.processToNextState for CHSN: {}", req.getChsn());
+                        response = complaintHandlingService.processToNextState(req);
+                        logger.info("[CH Process] Service call completed for CHSN: {}", req.getChsn());
                     } else {
+                        logger.error("[CH Process] Failed to acquire lock for CHSN: {}", req.getChsn());
                         response = new ChProcessToNextStatusResponseDTO();
                         response.setMessage("UNABLE_TO_GET_LOCK");
                         response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                         return response;
                     }
-
-                    response = complaintHandlingService.processToNextState(req);
-
-                    lockRes = recordLockingService.unLockRecord(req.getChsn(), "CH", req.getLoginId(), req.getBusinessUnit());
                 }
-            }else{
+            } else {
+                logger.error("[CH Process] Unauthorized access attempt for CHSN: {}", req != null ? req.getChsn() : "null");
                 throw new IllegalStateException("Unauthorized Access");
             }
+        } catch (IllegalArgumentException e) {
+            logger.error("[CH Process] Invalid argument for CHSN: {}", req != null ? req.getChsn() : "null", e);
+            response = new ChProcessToNextStatusResponseDTO();
+            response.setMessage("INVALID_PROCESS_REQUEST: " + e.getMessage());
         } catch (Exception e) {
             response = new ChProcessToNextStatusResponseDTO();
-            logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            logger.error("[CH Process] Exception during processToNextState for CHSN: " + (req != null ? req.getChsn() : "null"), e);
+            response.setMessage("UNEXPECTED_ERROR: " + e.getMessage());
+        } finally {
+            // Ensure lock is always released
+            if (lockAcquired && req != null) {
+                try {
+                    logger.info("[CH Process] Releasing lock in finally block for CHSN: {}", req.getChsn());
+                    recordLockingService.unLockRecord(req.getChsn(), "CH", req.getLoginId(), req.getBusinessUnit());
+                    logger.info("[CH Process] Lock released successfully for CHSN: {}", req.getChsn());
+                } catch (Exception unlockEx) {
+                    logger.error("[CH Process] Failed to release lock in finally block for CHSN: {}", req.getChsn(), unlockEx);
+                }
+            }
         }
+
         return response;
     }
 

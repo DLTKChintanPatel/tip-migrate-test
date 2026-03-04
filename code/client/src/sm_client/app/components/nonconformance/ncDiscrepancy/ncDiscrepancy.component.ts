@@ -469,7 +469,10 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if (this.stateName.includes('nctypesetupuiconfig')) {
             this.setLanguageFromUiConfiguration();
         }
-        this.loadData();
+
+        this.ensureDomainNcDataLoaded().then(() => {
+            this.loadData();
+        });
 	}
 
 	setLanguageFromUiConfiguration(): void {
@@ -481,6 +484,8 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     loadData(): void {
+        this.ncRecord = {};
+
         // No need to check where it came from, ncList always loads current record
         let isFromChildNc: boolean = !objectIsEmpty(this.tipSharedService.angularDataService.nonconformSavedData.tempNcData) &&
                 this.domain.getNcData().ncRecord.ncsn == this.tipSharedService.angularDataService.nonconformSavedData.tempNcData.ncsn;
@@ -592,9 +597,13 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
     }
 
     limitByNCQty(): void {
-        let limit = this.ncRecord.ncQtyNc;
-        if (this.ncLineItem.lineQty > limit) {
-            this.ncLineItem.lineQty = limit;
+        // For lot-controlled parts, skip quantity limitation - user must manually deallocate lot codes
+        // Lot codes are tied to NC, not work orders, so deleting a WO doesn't auto-delete lot codes
+        if (this.ncRecord.ncLotControlled !== 'T') {
+            let limit = this.ncRecord.ncQtyNc;
+            if (this.ncLineItem.lineQty > limit) {
+                this.ncLineItem.lineQty = limit;
+            }
         }
         if (isNaN(this.ncLineItem.lineQty) || this.ncLineItem.lineQty < 0) {
             this.ncLineItem.lineQty = null;

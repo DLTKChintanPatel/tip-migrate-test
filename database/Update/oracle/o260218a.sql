@@ -49,19 +49,13 @@ BEGIN
       -- Set default template for existing records where email is enabled
       -- Update FME_TYPE
       BEGIN
-        UPDATE FME_TYPE
-        SET NOTI_TEMPLT_ASSIGNED = 'Default FME Task Plan Template'
-        WHERE SEND_TASK_EMAIL_ASSIGNED = 'T'
-          AND (NOTI_TEMPLT_ASSIGNED IS NULL OR NOTI_TEMPLT_ASSIGNED = '');
+        EXECUTE IMMEDIATE 'UPDATE FME_TYPE SET NOTI_TEMPLT_ASSIGNED = ''Default FME Task Plan Template'' WHERE SEND_TASK_EMAIL_ASSIGNED = ''T'' AND NOTI_TEMPLT_ASSIGNED IS NULL';
         dbms_output.put_line('Updated ' || SQL%ROWCOUNT || ' FME_TYPE records with default template');
       END;
 
       -- Update FME_TYPE_HIST (all revisions)
       BEGIN
-        UPDATE FME_TYPE_HIST
-        SET NOTI_TEMPLT_ASSIGNED = 'Default FME Task Plan Template'
-        WHERE SEND_TASK_EMAIL_ASSIGNED = 'T'
-          AND (NOTI_TEMPLT_ASSIGNED IS NULL OR NOTI_TEMPLT_ASSIGNED = '');
+        EXECUTE IMMEDIATE 'UPDATE FME_TYPE_HIST SET NOTI_TEMPLT_ASSIGNED = ''Default FME Task Plan Template'' WHERE SEND_TASK_EMAIL_ASSIGNED = ''T'' AND NOTI_TEMPLT_ASSIGNED IS NULL';
         dbms_output.put_line('Updated ' || SQL%ROWCOUNT || ' FME_TYPE_HIST records with default template');
       END;
 

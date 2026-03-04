@@ -15,7 +15,7 @@
   DECLARE @res int
   select @filename = 'm251218a'
 
-  execute @res = update_begin_step @p_update_filename = @filename, @p_version = '[VERSION]';
+  execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.20';
   if @res = 1
   Begin
     PRINT 'skipped ' + @filename
@@ -174,5 +174,6 @@
 
       -- ----------------------------------------------------------------------
       PRINT 'Script completed successfully.';
+      EXECUTE update_end_step @p_update_filename = @filename;
   end
  GO 

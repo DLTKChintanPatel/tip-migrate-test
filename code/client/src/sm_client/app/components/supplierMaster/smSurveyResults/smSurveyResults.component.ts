@@ -643,7 +643,8 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
     /**Validate required fields */
     validateRequiredField(): boolean {
         let isValid = true;
-        if (!this.domain.currentSiteCode) {
+        const isSiteCodeRequired = this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' && !this.userData.businessUnitObj.defaultSiteCode;
+        if (isSiteCodeRequired && !this.domain.currentSiteCode) {
             isValid = false;
         }
         this.criticalView.forEach((element) => {
@@ -654,7 +655,7 @@ export class SmSurveyResultsComponent extends SupplierMasterCommonController imp
             isValid = false;
         }
         if (!isValid) {
-            if (!this.domain.currentSiteCode) {
+            if (isSiteCodeRequired && !this.domain.currentSiteCode) {
                 this.warningMessage = this.vari[0]['PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING'];
             } else {
                 this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS'];

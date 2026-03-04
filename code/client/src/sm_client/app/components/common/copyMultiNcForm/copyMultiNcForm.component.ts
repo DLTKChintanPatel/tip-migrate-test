@@ -29,6 +29,8 @@ import { GDefectCodesListDTO } from 'src/sm_client/app/common/dataservice/dto/gD
 import { HttpResponse } from '@angular/common/http';
 import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefectCodes.model';
 import { PurchasingDetailReceipt } from 'src/sm_client/app/common/dataservice/domain/purchasingDetailReceipt.model';
+import { Workbook } from 'exceljs';
+import { saveAs } from 'file-saver';
 import { PurchasingDetailRequestDTO } from 'src/sm_client/app/common/dataservice/dto/purchasingDetailRequestDTO.model';
 import { WorkCenterListRequestDTO } from 'src/sm_client/app/common/dataservice/dto/workCenterListRequestDTO.model';
 // import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
@@ -119,6 +121,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     copyMultiNcListGridConfig: TipGridConfig<any>;
     copyMultiNcListLineGridConfig: TipGridConfig<any>;
     readyToExit: boolean;
+    sessionInProgress: boolean = false;
     purchasingDetailGridContainer: string;
     purchasingDetailGenericName: string;
     purchasingDetailGridConfig: TipGridConfig<any>;
@@ -956,11 +959,8 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 break;
             }
             case 'endSession':
-                //TODO export report to
-                this.readyToExit = true;
-                if (this.cmnfMainGrid) {
-                    this.cmnfMainGrid.exportToExcel(false);
-                }
+                this.exportNcListToExcel();
+                this.allDone();
                 break;
             case 'cancelSession':
                 this.allDone();
@@ -1253,6 +1253,8 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     endSession() {
         // TODO: Fix hlog usage - $log.info("endSession");
+        // Set flag to disable "OK (End Session)" button and prevent duplicate creation
+        this.sessionInProgress = true;
         this.userAcceptedAllWarnings = true;
         let createArr: NonconformanceDTO[] = [];
         // build list
@@ -1312,6 +1314,20 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         this.changed = false;
         this.userAcceptedAllWarnings = false;
         this.readyToExit = false;
+        this.sessionInProgress = false;
+    }
+
+    exportNcListToExcel() {
+        const workbook = new Workbook();
+        const worksheet = workbook.addWorksheet('NC List');
+        const columns: any = this.getCopyMultiNcListGridColumns(this.lang);
+        worksheet.addRow(columns.map((col: any) => col.caption));
+        this.newNcList.forEach(nc => {
+            worksheet.addRow(columns.map((col: any) => nc[col.dataField]));
+        });
+        workbook.xlsx.writeBuffer().then((buffer) => {
+            saveAs(new Blob([buffer], { type: 'application/octet-stream' }), 'ncMultiCreate.xlsx');
+        });
     }
 
     cancelSessionWarn() {
@@ -1703,9 +1719,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         };
         gridConfig.onExported = (e) => {
             // TODO: Fix hlog usage - $log.info('exported', e);
-            if (this.readyToExit) {
-                this.allDone();
-            }
+            // Export completes in background - modal already closed
         };
         return gridConfig;
     }

@@ -132,7 +132,8 @@ export class RISerialNumber extends ReceivingInspectionCommonController implemen
                 this.saveTransactListLocally();
                 this.updateRiRecordLocally(this.RISerialData, true);
             } else {
-                this.saveEvent.emit(lodash.cloneDeep(this.RISerialData));
+                const dataToEmit = lodash.cloneDeep(this.RISerialData);
+                this.saveEvent.emit(dataToEmit);
                 hideModal(this.riSerialNumber.nativeElement);
             }
         }
