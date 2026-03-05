@@ -182,7 +182,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                     gridApi.stopEditing();
                 }
                 setTimeout(() => {
-                    this.saveTaskPlans().then(() => {
+                    this.saveTaskPlans({}, true).then(() => {
                         this.isModified = false;
                     });
                 }, 100);
@@ -1287,10 +1287,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             this.onRowDragEnd(event);
         };
 
-        // Row click handler to display metadata in console
-        this.fmeTaskPlanGridConfig.onRowClick = (event: any) => {
-            console.log('Row Data:', event.data);
-        };
 
 
         // Initial auto-sizing when data is first loaded
@@ -2492,6 +2488,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         if(!this.dateExtendedValidation()) {
             return Promise.resolve(false);
         }
+
         const fmeType = this.domain.getFmeType();
         if (fmeType && fmeType.fmeStyle === 'PFMEA') {
             // Find first task plan with missing operation
@@ -2529,6 +2526,18 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         }
 
         this.isSaving = true;
+
+        // Capture changed task plans BEFORE saving (for email notification)
+        let tasksToEmail: FmeTaskPlanDTO[] = [];
+        if (isSaveButtonClicked) {
+            tasksToEmail = this.fmeTaskPlanGridData.filter(item1 => {
+                const sameTaskCodes = this.fmeTaskPlanListBeforeSendingEmail.find(item2 => item1.fmeTaskPlanPk === item2.fmeTaskPlanPk);
+                const hasAssignee = !isNullOrEmpty(item1.assignTo);
+                const assigneeChanged = !sameTaskCodes || (sameTaskCodes && item1.assignTo !== sameTaskCodes.assignTo);
+                return hasAssignee && assigneeChanged;
+            });
+        }
+
         let request: FmeTaskPlanSaveRequestDTO = {
             "fmesn":              this.fmeRecord.fmesn,
             "loginId":            this.userData.loginId,
@@ -2541,7 +2550,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             "taskPlanReopening":  options?.taskPlanReopening || 'F'
         };
 
-
         request.fmeTaskPlans.forEach(taskPlan => {
       this.formatTaskPlanDatesToString(taskPlan);
 
@@ -2549,8 +2557,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
       taskPlan.rpn = this.calculateGroupRPN(taskPlan);
       taskPlan.reEvalRpn = this.calculateGroupReEvalRPN(taskPlan);
      });
-
-
         return firstValueFrom(this.fmeTaskPlanService.saveFmeTaskPlans(request)).then(data => {
             this.isSaving = false;
             if (data.message) {
@@ -2634,10 +2640,13 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 if (!this.isReopening) {
                     this.unlockFme(this.fmeRecord.fmesn);
 
-                // Only send emails when user explicitly clicks Save button
-                if (isSaveButtonClicked) {
-                    this.sendFmeTaskPlanAssigneeEmail();
+                // Send task assignment emails if button was clicked and tasks changed
+                if (isSaveButtonClicked && !isNullOrEmpty(tasksToEmail)) {
+                    this.sendTaskAssignmentEmails(tasksToEmail);
                 }
+
+                // Update baseline for next comparison
+                this.fmeTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.fmeTaskPlanGridData);
 
                 }
                 this.evaluateCompleteReopenButtonState();
@@ -2696,6 +2705,44 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             } else {
                 this.failureModeList = data.failureModeList ? data.failureModeList : [];
             }
+        });
+    }
+
+    sendTaskAssignmentEmails(tasksToEmail: FmeTaskPlanDTO[]): void {
+        // Map to updated records from server response (ensures email has latest data)
+        // For new tasks (without PK), match by taskSequence and assignTo
+        const updatedTasksToEmail = tasksToEmail
+            .map(task => {
+                // Try to match by PK first (for existing tasks)
+                if (task.fmeTaskPlanPk) {
+                    return this.fmeTaskPlanGridData.find(t => t.fmeTaskPlanPk === task.fmeTaskPlanPk);
+                }
+                // For new tasks (no PK), match by taskSequence and assignTo
+                return this.fmeTaskPlanGridData.find(t =>
+                    t.taskSequence === task.taskSequence &&
+                    t.assignTo === task.assignTo &&
+                    t.item === task.item
+                );
+            })
+            .filter(t => t);  // Remove any nulls
+
+        if (isNullOrEmpty(updatedTasksToEmail)) {
+            return;
+        }
+
+        // Format dates to string format before sending email (MM/DD/YYYY HH:MM:SS)
+        const formattedTasksForEmail = lodash.cloneDeep(updatedTasksToEmail);
+        formattedTasksForEmail.forEach(taskPlan => {
+            this.formatTaskPlanDatesToString(taskPlan);
+        });
+
+        this.assignToChangedTaskPlanList.fmeTaskPlans = formattedTasksForEmail;
+
+        this.fmeTaskPlanService.sendTaskPlanAssignEmails(this.assignToChangedTaskPlanList).subscribe((data) => {
+            if (data.message) {
+                this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        }, (error) => {
         });
     }
 
@@ -3018,7 +3065,9 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
                 const gridRecordsWithCA = this.fmeTaskPlanGridData.filter(tp => tp.canumber);
                 // this.updateGridHeight();
+
                 this.fmeTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.fmeTaskPlanGridData);
+
                 this.evaluateCompleteReopenButtonState();
 
                 // Update export filename to match current FME record
@@ -3377,29 +3426,6 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 break;
         }
         return true;
-    }
-
-    sendFmeTaskPlanAssigneeEmail(): void {
-        const changedTaskPlans = this.fmeTaskPlanGridData.filter(item1 => {
-            const sameTaskCodes = this.fmeTaskPlanListBeforeSendingEmail.find(item2 => item1.fmeTaskPlanPk === item2.fmeTaskPlanPk);
-            return !isNullOrEmpty(item1.assignTo) && (!sameTaskCodes || (sameTaskCodes && item1.assignTo !== sameTaskCodes.assignTo));
-        });
-
-        this.fmeTaskPlanListBeforeSendingEmail = lodash.cloneDeep(this.fmeTaskPlanGridData);
-
-        if(!isNullOrEmpty(changedTaskPlans)) {
-            // Send complete task plan objects so the email template has all the data
-            this.assignToChangedTaskPlanList.fmeTaskPlans = changedTaskPlans;
-
-            this.fmeTaskPlanService.sendTaskPlanAssignEmails(this.assignToChangedTaskPlanList).subscribe((data) => {
-                if (data.message) {
-                    this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                }
-                console.log('✅ Email API call completed');
-            }, (error) => {
-                console.error('❌ Email API call failed:', error);
-            });
-        }
     }
     override unlockFme(lockSn: number, cleanup?: boolean) {
         if (this.isReopening) {

@@ -1260,11 +1260,6 @@ public class AuditService {
 //        return auditDAO.getProcessByCriteria(critCode, amsn, businessUnits);
 //    }
 
-    private AmResult getAmResultRecord(UpdateCriteriaRequestDTO request){
-        AmResult amResult = auditDAO.getCriteriaByCritSn (request.getAmsn(), request.getCritSn(), request.getCritCode(), request.getCritType(), request.getBusinessUnit(), request.getBlankCritDesc(), request.getCritCodeOrder());
-        return amResult;
-    }
-
     @Transactional
     public AuditSaveResponseDTO updateBlankResult(UpdateBlankResultRequestDTO req) throws Exception {
         AuditSaveResponseDTO response = new AuditSaveResponseDTO();
@@ -1332,7 +1327,7 @@ public class AuditService {
         AuditSaveResponseDTO response = new AuditSaveResponseDTO();
         long resultMtsn = 0;
 
-        AmResult amResult = this.getAmResultRecord(request);
+        AmResult amResult = auditDAO.getAmResultByPk(request.getAmResultPk());
         AmResult originalAmResult = new AmResult(amResult);
         if(request.getResultMemoText() != null){
             resultMtsn =  memoService.saveMemo("AM", request.getBusinessUnit(), request.getResultMemoText(), request.getResultMtsn());
@@ -1351,9 +1346,7 @@ public class AuditService {
         amResult.setWhoModified(userInfo.getLoginId());
         Date currentDBDate = dateUtils.getCurrentUTCDate();
         amResult.setRevisionDate(currentDBDate);
-        if(!isNullorEmpty(request.getCaNumber())){
-            amResult.setCaNumber(request.getCaNumber());
-        }
+        amResult.setCaNumber(request.getCaNumber());
         String[] excludedProperties = {"amResultPk", "whoModified", "revisionDate", "revision", "isTextRevised", "revision"};
         boolean canSave = (PropertyHelper.isModified(originalAmResult, amResult, false, excludedProperties) ||
                     ("T".equalsIgnoreCase(amResult.getIsTextRevised())));

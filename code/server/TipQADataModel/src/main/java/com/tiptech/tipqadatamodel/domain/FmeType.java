@@ -44,6 +44,7 @@ public class FmeType extends DomainBase {
     private Long escOverdueWcl;
     private String notifiTempltWarnUser;
     private String notifiTempltEscalation;
+    private String notiTempltAssigned;
     private String reqTaskActionDueDate;
     private String sendTaskEmailAssigned;
     private String sendTaskEmailPrior;
@@ -551,6 +552,14 @@ public class FmeType extends DomainBase {
 
     public void setNotifiTempltEscalation(String notifiTempltEscalation) {
         this.notifiTempltEscalation = notifiTempltEscalation;
+    }
+
+    public String getNotiTempltAssigned() {
+        return notiTempltAssigned;
+    }
+
+    public void setNotiTempltAssigned(String notiTempltAssigned) {
+        this.notiTempltAssigned = notiTempltAssigned;
     }
 
     public String getReqTaskActionDueDate() {
