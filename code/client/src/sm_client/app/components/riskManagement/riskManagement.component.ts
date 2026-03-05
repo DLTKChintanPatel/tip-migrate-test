@@ -657,7 +657,8 @@ export class RiskManagementComponent extends RiskManagementCommonController impl
     canReassign(): boolean {
         return (
             this.domain.rskPwadmin && this.domain.rskPwadmin.alwReassign == 'T' &&
-            this.domain.selectedRskListRow && this.domain.selectedRskListRow.rsksn > 0
+            this.domain.selectedRskListRow && this.domain.selectedRskListRow.rsksn > 0 &&
+            !this.isCurrentRecordLockedByOther()
         );
     }
 
