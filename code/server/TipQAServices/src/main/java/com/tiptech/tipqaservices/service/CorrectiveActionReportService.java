@@ -226,7 +226,6 @@ public class CorrectiveActionReportService {
     @Transactional
     public ReportResponseDTO generateCorrectiveActionReport(CaReportRequestDTO request) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        try {
         Session session = sessionFactory.getCurrentSession();
 
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getCaBusinessUnit());
@@ -394,9 +393,6 @@ public class CorrectiveActionReportService {
             }
         } else if (request.getReportOption().equals("listOfAllCa")) {
             response = generateCorrtiveActionListingResultReport(session, request.getCasnList(), businessUnitList, request.isHeaderImage());
-        }
-        } finally {
-            reportService.clearCollectedCustomDataAttachments();
         }
         return response;
     }
@@ -1529,20 +1525,16 @@ public class CorrectiveActionReportService {
     public ReportResponseDTO generateParetoReport(
             CaParetoRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        try {
-            String webAppContextPath = context.getRealPath("");
-            //if(request.getParetoOption().equals("N")){
-            String compiledReportFilePath =
-             webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "caPareto" + File.separator + "caPareto.jasper";
-            response = this.fillParetoCaCount(compiledReportFilePath, request);
-            //} else {
-            //    String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File
-            //    .separator+"reports"+File.separator+"caPareto" + File.separator + "caParetoCount.jasper";
-            //    response = this.fillParetoCount(compiledReportFilePath, request);
-            //}
-        } finally {
-            reportService.clearCollectedCustomDataAttachments();
-        }
+        String webAppContextPath = context.getRealPath("");
+        //if(request.getParetoOption().equals("N")){
+        String compiledReportFilePath =
+            webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "caPareto" + File.separator + "caPareto.jasper";
+        response = this.fillParetoCaCount(compiledReportFilePath, request);
+        //} else {
+        //    String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File
+        //    .separator+"reports"+File.separator+"caPareto" + File.separator + "caParetoCount.jasper";
+        //    response = this.fillParetoCount(compiledReportFilePath, request);
+        //}
         return response;
     }
 
@@ -1794,18 +1786,14 @@ public class CorrectiveActionReportService {
 
     public ReportResponseDTO generateLateLetterReport(CaLateLetterRequestDTO request) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        try {
-            String webAppContextPath = context.getRealPath("");
-            String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "caLateLetter" + File.separator;
-            if (!request.isIncludeImage() || userInfo.getReportHeaderImage() == null) {
-                compiledReportFilePath += "caLateLetter.jasper";
-            } else {
-                compiledReportFilePath += "caLateLetterWithImage.jasper";
-            }
-            response = this.fillLateLetter(compiledReportFilePath, request);
-        } finally {
-            reportService.clearCollectedCustomDataAttachments();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "caLateLetter" + File.separator;
+        if (!request.isIncludeImage() || userInfo.getReportHeaderImage() == null) {
+            compiledReportFilePath += "caLateLetter.jasper";
+        } else {
+            compiledReportFilePath += "caLateLetterWithImage.jasper";
         }
+        response = this.fillLateLetter(compiledReportFilePath, request);
         return response;
     }
 
@@ -1897,20 +1885,16 @@ public class CorrectiveActionReportService {
     public ReportResponseDTO generateAgingReport(
             CaAgingReportRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        try {
-            String webAppContextPath = context.getRealPath("");
-            String compiledReportFilePath;
-            if ("beforeStat".equals(request.getGroupBy())) {
-                compiledReportFilePath =
-                        webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "caAging" + File.separator + "caAgingNoGroupHeader.jasper";
-            } else {
-                compiledReportFilePath =
-     webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "caAging" + File.separator + "caAging.jasper";
-            }
-            response = this.fillAging(compiledReportFilePath, request);
-        } finally {
-            reportService.clearCollectedCustomDataAttachments();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath;
+        if ("beforeStat".equals(request.getGroupBy())) {
+            compiledReportFilePath =
+                    webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "caAging" + File.separator + "caAgingNoGroupHeader.jasper";
+        } else {
+            compiledReportFilePath =
+    webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "caAging" + File.separator + "caAging.jasper";
         }
+        response = this.fillAging(compiledReportFilePath, request);
         return response;
     }
 
@@ -2012,15 +1996,11 @@ public class CorrectiveActionReportService {
     public ReportResponseDTO generateListingReport(
             CaListingReportRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        try {
-            String webAppContextPath = context.getRealPath("");
-            String compiledReportFilePath;
-            compiledReportFilePath =
-             webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "caListing" + File.separator + "caListing.jasper";
-            response = this.fillListing(compiledReportFilePath, request);
-        } finally {
-            reportService.clearCollectedCustomDataAttachments();
-        }
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath;
+        compiledReportFilePath =
+            webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "caListing" + File.separator + "caListing.jasper";
+        response = this.fillListing(compiledReportFilePath, request);
         return response;
     }
 
@@ -2089,15 +2069,11 @@ public class CorrectiveActionReportService {
     public ReportResponseDTO generateCaToChRelationReport(
             CAToCHRelationRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        try {
-            String webAppContextPath = context.getRealPath("");
-            String compiledReportFilePath =
-                    webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator +
-             "caToChRelation" + File.separator + "caToChRelation.jasper";
-            response = this.fillCaToChRelationReport(compiledReportFilePath, request);
-        } finally {
-            reportService.clearCollectedCustomDataAttachments();
-        }
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath =
+                webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator +
+            "caToChRelation" + File.separator + "caToChRelation.jasper";
+        response = this.fillCaToChRelationReport(compiledReportFilePath, request);
         return response;
     }
 
@@ -2129,15 +2105,11 @@ public class CorrectiveActionReportService {
 
     public ReportResponseDTO generateCaToNcRelationReport(CAToNCRelationRequestDTO request) throws JRException {
         ReportResponseDTO response = new ReportResponseDTO();
-        try {
-            String webAppContextPath = context.getRealPath("");
-            String compiledReportFilePath =
-             webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator +
-             "caToNcRelation" + File.separator + "caToNcRelation.jasper";
-            response = this.fillCaToNcRelationReport(compiledReportFilePath, request);
-        } finally {
-            reportService.clearCollectedCustomDataAttachments();
-        }
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath =
+            webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator +
+            "caToNcRelation" + File.separator + "caToNcRelation.jasper";
+        response = this.fillCaToNcRelationReport(compiledReportFilePath, request);
         return response;
     }
 
@@ -2173,14 +2145,10 @@ public class CorrectiveActionReportService {
 
     public ReportResponseDTO generateCaHistoryReport(CaHistoryReportRequestDTO request) throws JRException {
         ReportResponseDTO response = new ReportResponseDTO();
-        try {
-            String webAppContextPath = context.getRealPath("");
-            String compiledReportFilePath =
-    webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "caHistory" + File.separator + "caHistory.jasper";
-            response = this.fillCaHistoryReport(compiledReportFilePath, request);
-        } finally {
-            reportService.clearCollectedCustomDataAttachments();
-        }
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath =
+webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "caHistory" + File.separator + "caHistory.jasper";
+        response = this.fillCaHistoryReport(compiledReportFilePath, request);
         return response;
     }
 
@@ -2252,28 +2220,20 @@ public class CorrectiveActionReportService {
     public ReportResponseDTO generateCaToAmRelationReport(
             CAToAMRelationRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        try {
-            String webAppContextPath = context.getRealPath("");
-            String compiledReportFilePath =
-             webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "caToAm" + File.separator + "caToAm.jasper";
-            response = this.fillCaToAmRelationReport(compiledReportFilePath, request);
-        } finally {
-            reportService.clearCollectedCustomDataAttachments();
-        }
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath =
+            webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "caToAm" + File.separator + "caToAm.jasper";
+        response = this.fillCaToAmRelationReport(compiledReportFilePath, request);
         return response;
     }
 
     public ReportResponseDTO generateCaResponsePendingReport(CAResponsePendingRequestDTO request) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        try {
-            String webAppContextPath = context.getRealPath("");
-            String compiledReportFilePath =
-             webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator +
-            "caResponsePending" + File.separator + "caResponsePending.jasper";
-            response = this.fillCaResponsePendingReport(compiledReportFilePath, request);
-        } finally {
-            reportService.clearCollectedCustomDataAttachments();
-        }
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath =
+            webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator +
+        "caResponsePending" + File.separator + "caResponsePending.jasper";
+        response = this.fillCaResponsePendingReport(compiledReportFilePath, request);
         return response;
     }
 
@@ -2355,15 +2315,11 @@ public class CorrectiveActionReportService {
     public ReportResponseDTO generateCaActionPendingReport(
             CaReportsActionPendingRequestDTO request) throws JRException, IllegalArgumentException, SQLException {
         ReportResponseDTO response = new ReportResponseDTO();
-        try {
-            String webAppContextPath = context.getRealPath("");
-            String compiledReportFilePath =
-    webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator +
-             "caActionPending" + File.separator + "caActionPending.jasper";
-            response = this.fillCaActionPendingReport(compiledReportFilePath, request);
-        } finally {
-            reportService.clearCollectedCustomDataAttachments();
-        }
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath =
+webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator +
+            "caActionPending" + File.separator + "caActionPending.jasper";
+        response = this.fillCaActionPendingReport(compiledReportFilePath, request);
         return response;
     }
 

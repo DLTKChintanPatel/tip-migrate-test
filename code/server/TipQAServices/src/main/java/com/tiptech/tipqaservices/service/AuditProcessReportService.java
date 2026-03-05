@@ -114,63 +114,15 @@ public class AuditProcessReportService {
     
    public ReportResponseDTO generateAuditProcessReport(AmReportRequestDTO request) throws IllegalArgumentException, IllegalAccessException, Exception{
         ReportResponseDTO response = new ReportResponseDTO();
-        try {
-            String webAppContextPath = context.getRealPath("");
-
-            if (((request.getReportOption().equals(
-                   "allAmInCq") && request.getAmsnList().size() == 1) || (request.getReportOption().equals(
-                   "selectedAm") && request.getAmsnList().size() == 1) || (request.getReportOption().equals("selectedHeaderAm") && request.getAmsnList().size() == 1))) {
-                String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"amProcessReport"+ File.separator + "amProcessReport.jasper";
-                AttachmentManager attachMgr = new AttachmentManager();
-                response = this.fillJasperReport(compiledReportFilePath, request, attachMgr);
-                if (request.isPrintRelatedAttachments() && attachMgr.size() > 0) {
-                    String reportTempFolder = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "AmProcReport";
-                    File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
-                    String strDate = getCurrentLocalDateTimeStamp();
-                    String zipFileName = "AmProcessReport";
-                    String folderName = zipFileName + "_" + strDate;
-                    String actualfolderPath = reportTempFolder + File.separator + folderName;
-                    File file = new File(actualfolderPath);
-                    if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
-                        //for (Map.Entry attach : attachmentsList.entrySet()) {
-                        for (int i = 0; i < attachMgr.size(); i++) {
-                            try {
-                                OutputStream attachOutStream = new FileOutputStream(actualfolderPath + File.separator + attachMgr.getNewName(i));
-                                AttachmentResponseDTO attach = attachMgr.getAttachment(i);
-                                if (attach != null && attach.getAttachment() != null) {
-                                    attachOutStream.write(attach.getAttachment());
-                                }
-                                attachOutStream.close();
-                            } catch (FileNotFoundException fnfe) {
-                                fnfe.printStackTrace(); //File does not exist
-                            }
-                        }
-                        OutputStream pdfOutStream = new FileOutputStream(
-                                actualfolderPath + File.separator + response.getFilename());
-                        if (response.getAttachment() != null) {
-                            pdfOutStream.write(response.getAttachment());
-                        }
-                        pdfOutStream.close();
-
-                        ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath + ".zip"));
-                        reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
-                        reportZip.close();
-                        File zipFile = new File(actualfolderPath + ".zip");
-                        byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
-                        response.setAttachment(zipByteArr);
-                        response.setFilename(zipFileName + ".zip");
-                        if (file.exists()) {
-                            FileUtils.forceDelete(file);
-                        }
-                        if (zipFile.exists()) {
-                            FileUtils.forceDelete(zipFile);
-                        }
-                    }
-                }
-            } else if (request.getReportOption().equals("allAmInCq") || request.getReportOption().equals("selectedAm") ) {
-                String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"amProcessReport"+ File.separator + "amProcessReport.jasper";
-                String reportTempFolder = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator +
-                        "AmProcReport";
+        String webAppContextPath = context.getRealPath("");
+        if (((request.getReportOption().equals(
+                "allAmInCq") && request.getAmsnList().size() == 1) || (request.getReportOption().equals(
+                "selectedAm") && request.getAmsnList().size() == 1) || (request.getReportOption().equals("selectedHeaderAm") && request.getAmsnList().size() == 1))) {
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"amProcessReport"+ File.separator + "amProcessReport.jasper";
+            AttachmentManager attachMgr = new AttachmentManager();
+            response = this.fillJasperReport(compiledReportFilePath, request, attachMgr);
+            if (request.isPrintRelatedAttachments() && attachMgr.size() > 0) {
+                String reportTempFolder = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "AmProcReport";
                 File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
                 String strDate = getCurrentLocalDateTimeStamp();
                 String zipFileName = "AmProcessReport";
@@ -178,76 +130,119 @@ public class AuditProcessReportService {
                 String actualfolderPath = reportTempFolder + File.separator + folderName;
                 File file = new File(actualfolderPath);
                 if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
-                    List<Triple<Long, ReportResponseDTO, AttachmentManager>> reports = new ArrayList<>();
-                    for (Long amsn : request.getAmsnList()) {
-                        request.setAmsn(amsn);
-                        AttachmentManager attachMgr = new AttachmentManager();
-                        ReportResponseDTO attachment = this.fillJasperReport(compiledReportFilePath, request, attachMgr);
-                        reports.add(Triple.of(amsn, attachment, attachMgr));
+                    //for (Map.Entry attach : attachmentsList.entrySet()) {
+                    for (int i = 0; i < attachMgr.size(); i++) {
+                        try {
+                            OutputStream attachOutStream = new FileOutputStream(actualfolderPath + File.separator + attachMgr.getNewName(i));
+                            AttachmentResponseDTO attach = attachMgr.getAttachment(i);
+                            if (attach != null && attach.getAttachment() != null) {
+                                attachOutStream.write(attach.getAttachment());
+                            }
+                            attachOutStream.close();
+                        } catch (FileNotFoundException fnfe) {
+                            fnfe.printStackTrace(); //File does not exist
+                        }
                     }
+                    OutputStream pdfOutStream = new FileOutputStream(
+                            actualfolderPath + File.separator + response.getFilename());
+                    if (response.getAttachment() != null) {
+                        pdfOutStream.write(response.getAttachment());
+                    }
+                    pdfOutStream.close();
 
-                    for (Triple<Long, ReportResponseDTO, AttachmentManager> triple : reports) {
-                        ReportResponseDTO responsePdf = triple.getMiddle();
-                        AttachmentManager attachMgr = triple.getRight();
-                        String insideFolderName = responsePdf.getFilename().replace(".pdf", "");
-                        File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
-                        if (insideFolder.mkdir()) {
-                            OutputStream pdfOutStream = new FileOutputStream(
-                                    actualfolderPath + File.separator + insideFolderName + File.separator + responsePdf.getFilename());
-                            if (responsePdf.getAttachment() != null) {
-                                pdfOutStream.write(responsePdf.getAttachment());
-                            }
-                            pdfOutStream.close();
-                            if (request.isPrintRelatedAttachments() && attachMgr.size() > 0) {
-                                for (int i = 0; i < attachMgr.size(); i++) {
-                                    OutputStream attachOutStream = null;
-                                    try {
-                                        attachOutStream = new FileOutputStream(
-                                                actualfolderPath + File.separator + insideFolderName + File.separator + attachMgr.getNewName(
-                                                        i));
-                                        AttachmentResponseDTO attach = attachMgr.getAttachment(i);
-                                        if (attach != null && attach.getAttachment() != null) {
-                                            attachOutStream.write(attach.getAttachment());
-                                        }
-                                        attachOutStream.close();
-                                    } catch (FileNotFoundException fnfe) {
-                                        fnfe.printStackTrace(); //File does not exist
-                                        if (attachOutStream != null) {
-                                            attachOutStream.close();
-                                        }
-                                        attachOutStream = null;
-                                    }
-                                }
-                            }
-                        } else {
-                            //TODO
-                            throw new IOException("No write permission");
-                        }
+                    ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath + ".zip"));
+                    reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
+                    reportZip.close();
+                    File zipFile = new File(actualfolderPath + ".zip");
+                    byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
+                    response.setAttachment(zipByteArr);
+                    response.setFilename(zipFileName + ".zip");
+                    if (file.exists()) {
+                        FileUtils.forceDelete(file);
                     }
-                    if (!reports.isEmpty()) {
-                        ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath + ".zip"));
-                        reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
-                        reportZip.close();
-                        File zipFile = new File(actualfolderPath + ".zip");
-                        byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
-                        response.setAttachment(zipByteArr);
-                        response.setFilename(zipFileName + ".zip");
-                        if (file.exists()) {
-                            FileUtils.forceDelete(file);
-                        }
-                        if (zipFile.exists()) {
-                            FileUtils.forceDelete(zipFile);
-                        }
-                    } else {
-                        response.setFilename("No selection found.pdf");
+                    if (zipFile.exists()) {
+                        FileUtils.forceDelete(zipFile);
                     }
                 }
-            } else if (request.getReportOption().equals("listOfAllAm")) {
-                List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getAmBusinessUnit());
-                response = generateAuditListingResultReport(request.getAmsnList(), businessUnitList, request.isHeaderImage());
             }
-        } finally {
-            reportService.clearCollectedCustomDataAttachments();
+        } else if (request.getReportOption().equals("allAmInCq") || request.getReportOption().equals("selectedAm") ) {
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"amProcessReport"+ File.separator + "amProcessReport.jasper";
+            String reportTempFolder = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator +
+                    "AmProcReport";
+            File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
+            String strDate = getCurrentLocalDateTimeStamp();
+            String zipFileName = "AmProcessReport";
+            String folderName = zipFileName + "_" + strDate;
+            String actualfolderPath = reportTempFolder + File.separator + folderName;
+            File file = new File(actualfolderPath);
+            if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
+                List<Triple<Long, ReportResponseDTO, AttachmentManager>> reports = new ArrayList<>();
+                for (Long amsn : request.getAmsnList()) {
+                    request.setAmsn(amsn);
+                    AttachmentManager attachMgr = new AttachmentManager();
+                    ReportResponseDTO attachment = this.fillJasperReport(compiledReportFilePath, request, attachMgr);
+                    reports.add(Triple.of(amsn, attachment, attachMgr));
+                }
+
+                for (Triple<Long, ReportResponseDTO, AttachmentManager> triple : reports) {
+                    ReportResponseDTO responsePdf = triple.getMiddle();
+                    AttachmentManager attachMgr = triple.getRight();
+                    String insideFolderName = responsePdf.getFilename().replace(".pdf", "");
+                    File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
+                    if (insideFolder.mkdir()) {
+                        OutputStream pdfOutStream = new FileOutputStream(
+                                actualfolderPath + File.separator + insideFolderName + File.separator + responsePdf.getFilename());
+                        if (responsePdf.getAttachment() != null) {
+                            pdfOutStream.write(responsePdf.getAttachment());
+                        }
+                        pdfOutStream.close();
+                        if (request.isPrintRelatedAttachments() && attachMgr.size() > 0) {
+                            for (int i = 0; i < attachMgr.size(); i++) {
+                                OutputStream attachOutStream = null;
+                                try {
+                                    attachOutStream = new FileOutputStream(
+                                            actualfolderPath + File.separator + insideFolderName + File.separator + attachMgr.getNewName(
+                                                    i));
+                                    AttachmentResponseDTO attach = attachMgr.getAttachment(i);
+                                    if (attach != null && attach.getAttachment() != null) {
+                                        attachOutStream.write(attach.getAttachment());
+                                    }
+                                    attachOutStream.close();
+                                } catch (FileNotFoundException fnfe) {
+                                    fnfe.printStackTrace(); //File does not exist
+                                    if (attachOutStream != null) {
+                                        attachOutStream.close();
+                                    }
+                                    attachOutStream = null;
+                                }
+                            }
+                        }
+                    } else {
+                        //TODO
+                        throw new IOException("No write permission");
+                    }
+                }
+                if (!reports.isEmpty()) {
+                    ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath + ".zip"));
+                    reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
+                    reportZip.close();
+                    File zipFile = new File(actualfolderPath + ".zip");
+                    byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
+                    response.setAttachment(zipByteArr);
+                    response.setFilename(zipFileName + ".zip");
+                    if (file.exists()) {
+                        FileUtils.forceDelete(file);
+                    }
+                    if (zipFile.exists()) {
+                        FileUtils.forceDelete(zipFile);
+                    }
+                } else {
+                    response.setFilename("No selection found.pdf");
+                }
+            }
+        } else if (request.getReportOption().equals("listOfAllAm")) {
+            List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getAmBusinessUnit());
+            response = generateAuditListingResultReport(request.getAmsnList(), businessUnitList, request.isHeaderImage());
         }
         return response;
    }

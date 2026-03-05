@@ -164,84 +164,63 @@ public class ComplaintHandlingReportService {
 
     public ReportResponseDTO getLetterReport(ChLetterReportRequestDTO req) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        try {
-            String webAppContextPath = context.getRealPath("");
-            String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "chLetter" + File.separator + "chLetter.jasper";
-            response = fillChLetterReport(compiledReportFilePath, req);
-        } finally {
-            reportService.clearCollectedCustomDataAttachments();
-        }
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "chLetter" + File.separator + "chLetter.jasper";
+        response = fillChLetterReport(compiledReportFilePath, req);
         return response;
     }
 
     public ReportResponseDTO getListingReport(ChListingReportRequestDTO req) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        try {
-            String webAppContextPath = context.getRealPath("");
-            String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "chListing" + File.separator;
-            switch (req.getGroupBy()) {
-                case "chType":
-                    compiledReportFilePath = compiledReportFilePath + "chListingType.jasper";
-                    break;
-                case "customer":
-                    compiledReportFilePath = compiledReportFilePath + "chListingCustomer.jasper";
-                    break;
-                default:
-                    compiledReportFilePath = compiledReportFilePath + "chListing.jasper";
-                    break;
-            }
-            response = fillChListingReport(compiledReportFilePath, req);
-        } finally {
-            reportService.clearCollectedCustomDataAttachments();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "chListing" + File.separator;
+        switch (req.getGroupBy()) {
+            case "chType":
+                compiledReportFilePath = compiledReportFilePath + "chListingType.jasper";
+                break;
+            case "customer":
+                compiledReportFilePath = compiledReportFilePath + "chListingCustomer.jasper";
+                break;
+            default:
+                compiledReportFilePath = compiledReportFilePath + "chListing.jasper";
+                break;
         }
+        response = fillChListingReport(compiledReportFilePath, req);
         return response;
     }
 //
     public ReportResponseDTO getParetoReport(ChListingReportRequestDTO req) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        try {
-            String compiledReportFilePath = "";
-            String webAppContextPath = context.getRealPath("");
-            if ("report".equals(req.getReportOption())) {
-                compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"chPareto" + File.separator + "chPareto.jasper";
-            } else {
-                compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"chPareto" + File.separator + "chParetoChart.jasper";
-            }
-            response = fillChParetoReport(compiledReportFilePath, req);
-        } finally {
-            reportService.clearCollectedCustomDataAttachments();
+        String compiledReportFilePath = "";
+        String webAppContextPath = context.getRealPath("");
+        if ("report".equals(req.getReportOption())) {
+            compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"chPareto" + File.separator + "chPareto.jasper";
+        } else {
+            compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"chPareto" + File.separator + "chParetoChart.jasper";
         }
+        response = fillChParetoReport(compiledReportFilePath, req);
         return response;
     }
 
     public ReportResponseDTO getCaRelationReport(ChToRelationReportRequestDTO req) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        try {
-            String webAppContextPath = context.getRealPath("");
-            String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "chToCaRelation" + File.separator + "chToCaRelation.jasper";
-            response = fillChToCaRelationReport(compiledReportFilePath, req);
-        } finally {
-            reportService.clearCollectedCustomDataAttachments();
-        }
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "chToCaRelation" + File.separator + "chToCaRelation.jasper";
+        response = fillChToCaRelationReport(compiledReportFilePath, req);
         return response;
     }
 
     public ReportResponseDTO getNcRelationReport(ChToRelationReportRequestDTO req) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        try {
-            String webAppContextPath = context.getRealPath("");
-            String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "chToNcRelation" + File.separator + "chToNcRelation.jasper";
-            response = fillChToNcRelationReport(compiledReportFilePath, req);
-        } finally {
-            reportService.clearCollectedCustomDataAttachments();
-        }
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "chToNcRelation" + File.separator + "chToNcRelation.jasper";
+        response = fillChToNcRelationReport(compiledReportFilePath, req);
         return response;
     }
 
     public ReportResponseDTO getProcessReport(ChProcessReportRequestDTO req) throws Exception {
 
         ReportResponseDTO response = new ReportResponseDTO();
-        try {
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "chProcess" + File.separator;
         if ("listOfAllCh".equals(req.getReportOption())) {
@@ -407,9 +386,6 @@ public class ComplaintHandlingReportService {
                     FileUtils.forceDelete(zipFile);
                 }
             }
-        }
-        } finally {
-            reportService.clearCollectedCustomDataAttachments();
         }
         return response;
     }
