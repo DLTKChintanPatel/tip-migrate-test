@@ -166,7 +166,12 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                     if (data.lockedBy != this.userData.loginId) {
                         this.domain.setScreenViewOnly(true);
                         let warningMessage = generateRecordLockInfoMessage(this.lang(), data);
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        if (!this.isLockWarningShowing) {
+                            this.isLockWarningShowing = true;
+                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                this.isLockWarningShowing = false;
+                            });
+                        }
                     }
                 } else {
                     this.subscribeRecordLockUpdate(dmData.dmRecord);
