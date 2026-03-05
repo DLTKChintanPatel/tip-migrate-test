@@ -147,7 +147,7 @@ export class DmProcessCommonController extends BaseComponentController {
                     this.domain.recordLockStatusMessage = '';
                     this.updateLockStatus(0, false);
                     if(previouslock) {
-                        this.refreshSelectedRecord();
+                        this.refreshSelectedRecord(false);
                     }
                 }
                 return data;
@@ -697,7 +697,7 @@ export class DmProcessCommonController extends BaseComponentController {
     }
 
     //update selected row after unlock from another user.
-    refreshSelectedRecord(): void {
+    refreshSelectedRecord(shouldLock: boolean = true): void {
 
         let self = this;
         this.domain.isRecordRefreshing = true;
@@ -707,7 +707,7 @@ export class DmProcessCommonController extends BaseComponentController {
             "rowBu":        this.domain.dmData.dmRecord.businessUnit,
             "businessUnit": self.userData.businessUnit,
             "loginId":      self.userData.loginId,
-            "lockRecord":   self.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? true : false
+            "lockRecord":   shouldLock && self.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" ? true : false
         };
         this.dmProcessService.getDmRecord(request)
             .subscribe(data => {
@@ -1092,6 +1092,7 @@ export class DmProcessCommonController extends BaseComponentController {
                 this.isLockWarningShowing = true;
                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.isLockWarningShowing = false;
+                    this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn);
                 });
             }
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
