@@ -128,7 +128,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
                 wi.workOrderList[wi.selectedWoIndex].planApprovalStatus =  status;
                 wi.selectedWo.planApprovalStatus =  status;
             }
-            return wi;
+            return { ...wi };
         });
     }
 
@@ -464,8 +464,8 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
             index = (index > this.domain.woListGridData().length - 1) ? this.domain.woListGridData().length - 1 : index;
             this.domain.workInstructions.update(wi => {
                 wi.selectedWoIndex = index;
-                wi.selectedWo = this.domain.woListGridData()[wi.selectedWoIndex];
-                return wi;
+                wi.selectedWo = this.domain.woListGridData()[index];
+                return { ...wi };
             });
             isRecordChanged = true;
         } else if (this.domain.workInstructions().queryType == 'routing' && this.domain.routeListGridData() && this.domain.routeListGridData().length > 1) {
@@ -473,7 +473,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
             this.domain.workInstructions.update(wi => {
                 wi.selectedRoutingIndex = index;
                 wi.selectedRouting = this.domain.routeListGridData()[wi.selectedRoutingIndex];
-                return wi;
+                return { ...wi };
             });
             isRecordChanged = true;
         }
@@ -481,7 +481,7 @@ export class WorkInstructionCommonController extends  BaseComponentController  {
             this.setHeader();
             this.domain.workInstructions.update(wi => {
                 wi.disallowApprove = !this.allowApprovalTab();
-                return wi;
+                return { ...wi };
             });
             this.performSINavigationLockSequence();
             if (this.domain.workInstructions().queryType == 'workOrder' && this.domain.workInstructions().selectedWo?.workOrder) {

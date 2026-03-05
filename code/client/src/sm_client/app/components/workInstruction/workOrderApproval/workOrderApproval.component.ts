@@ -58,12 +58,13 @@ export class WorkOrderApprovalComponent extends WorkInstructionCommonController 
     refreshWorkOrder(updatedWorkOrder, updatedWorkOrderList) {
         if (updatedWorkOrder) {
             this.domain.workInstructions.update(wi => {
-                lodash.merge(wi.selectedWo, updatedWorkOrder);
-                wi.selectedWo.woplanningApprovalType = updatedWorkOrder.planningApprovalType;
-                this.domain.auditTrailRouteRev = wi.selectedWo.auditTrailRevision;
-                this.domain.maxRouteRev = wi.selectedWo.auditTrailRevision;
-                wi.workOrderList[wi.selectedWoIndex] = wi.selectedWo;
-                return wi;
+                const newSelectedWo = lodash.merge({}, wi.selectedWo, updatedWorkOrder);
+                newSelectedWo.woplanningApprovalType = updatedWorkOrder.planningApprovalType;
+                this.domain.auditTrailRouteRev = newSelectedWo.auditTrailRevision;
+                this.domain.maxRouteRev = newSelectedWo.auditTrailRevision;
+                const newWorkOrderList = [...wi.workOrderList];
+                newWorkOrderList[wi.selectedWoIndex] = newSelectedWo;
+                return { ...wi, selectedWo: newSelectedWo, workOrderList: newWorkOrderList };
             });
             this.setHeader();
             this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
