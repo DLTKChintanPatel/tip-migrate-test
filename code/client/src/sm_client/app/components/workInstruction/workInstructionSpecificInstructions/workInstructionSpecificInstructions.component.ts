@@ -744,7 +744,9 @@ export class WorkInstructionSpecificInstructionsComponent extends WorkInstructio
         this.updatedOpSteps.set([]);
         const wi = this.domain.workInstructions();
         this.domain.workInstructions.update(w => {
-            w.selectedOperationStep.changeEventNum = w.selectedWo.changeEventNum;
+            if (w.selectedOperationStep) {
+                w.selectedOperationStep.changeEventNum = w.selectedWo.changeEventNum;
+            }
             return w;
         });
         const steps = this.updatedOpSteps();
