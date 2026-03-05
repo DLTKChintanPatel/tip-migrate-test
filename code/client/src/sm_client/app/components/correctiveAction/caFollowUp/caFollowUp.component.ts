@@ -454,6 +454,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
                 // this.showHideFieldsBasedOnCaType();
                 // this.drawAsterisks();
                 this.enableDisableFields();
+                this.applyDataSegmentEditLogic();
                 if (this.isViewOnlyUIConfig()) {
                     uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
                     uiLayoutUtils.disableValidationIcons(this.followUpView);
@@ -827,6 +828,44 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
             this.lookUpUIElementById.get("caReinDiscr").isReadOnly = true;
         }
     }
+
+	/**
+	 * Applies the "Edit without Reversing" logic to data segments based on:
+	 * - CA status
+	 * - Element's canEditWithoutReversing toggle
+	 * - Module-level permissions
+	 *
+	 * Note: Follow-up tab logic applies per CA Letter (Line)
+	 */
+	applyDataSegmentEditLogic(): void {
+		if (this.isFromCaUIConfig) {
+			return;
+		}
+		if (this.domain.getIsCaCreating() && (!this.caRecord?.casn || this.caRecord.casn === 0)) {
+			return;
+		}
+		if (!this.canEditWithoutReverse && !this.canEditThisStatus) {
+			return;
+		}
+		const allowedStatuses = ['WFL'];
+		const allViews = [
+			this.followUpView,
+			this.reinspectionResultView,
+			this.effectivityView,
+			this.d6PermanentCorrectiveView,
+			this.adminDrawerView,
+			this.popupView
+		];
+		allViews.forEach(view => {
+			if (view) {
+				view.forEach(element => {
+					if (element.isCustomElement) {
+						element.isReadOnly = this.isSegmentReadOnly(element, allowedStatuses);
+					}
+				});
+			}
+		});
+	}
 
 	/**This function will update the properties in UI layout based on setup*/
 	setElementState(element: TipQaUiElementId, readOnlyValue?: string, validateValue?: string, forceRequired?: string, editWoRevValue?: string) {

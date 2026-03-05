@@ -581,6 +581,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
                     }
 				}
 				this.enableDisableFields();
+				this.applyDataSegmentEditLogic();
 				if (this.isViewOnlyUIConfig()) {
 					uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
 					uiLayoutUtils.disableValidationIcons(this.generalView);
@@ -739,6 +740,50 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		// 	$('#correctiveActionDescription').attr('contenteditable', !this.lookUpUIElementById["correctiveActionDescription"].isReadOnly);
 		// 	$('#preventiveActionDescription').attr('contenteditable', !this.lookUpUIElementById["preventiveActionDescription"].isReadOnly);
 		// });
+	}
+
+	/**
+	 * Applies the "Edit without Reversing" logic to data segments based on:
+	 * - CA status
+	 * - Element's canEditWithoutReversing toggle
+	 * - Module-level permissions
+	 *
+	 * Note: Cause/Corrective Action tab logic applies per CA Letter (Line)
+	 */
+	applyDataSegmentEditLogic(): void {
+		if (this.isFromCaUIConfig) {
+			return;
+		}
+		if (this.domain.getIsCaCreating() && (!this.caRecord?.casn || this.caRecord.casn === 0)) {
+			return;
+		}
+		if (!this.canEditWithoutReverse && !this.canEditThisStatus) {
+			return;
+		}
+		const allowedStatuses = ['WCA'];
+		const allViews = [
+			this.generalView,
+			this.subTierSupplierView,
+			this.causeDescriptionView,
+			this.correctiveActionDescView,
+			this.preventiveActionDescView,
+			this.rootCauseView,
+			this.humanFactorView,
+			this.firstPassYieldView,
+			this.permanentView,
+			this.containmentActionView,
+			this.adminDrawerView,
+			this.popupView
+		];
+		allViews.forEach(view => {
+			if (view) {
+				view.forEach(element => {
+					if (element.isCustomElement) {
+						element.isReadOnly = this.isSegmentReadOnly(element, allowedStatuses);
+					}
+				});
+			}
+		});
 	}
 
 	/** Disable and enable field based on CA type */

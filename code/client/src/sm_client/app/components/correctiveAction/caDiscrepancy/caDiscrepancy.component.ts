@@ -545,6 +545,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
                     }
 				}
 				this.enableDisableFields();
+				this.applyDataSegmentEditLogic();
 				if (this.isViewOnlyUIConfig()) {
 					uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
 					uiLayoutUtils.disableValidationIcons(this.generalView);
@@ -1341,6 +1342,44 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				this.lookUpUIElementById.get("dateContainmentDue").isReadOnly = true;
 			}
 		}
+	}
+
+	/**
+	 * Applies the "Edit without Reversing" logic to data segments based on:
+	 * - CA status
+	 * - Element's canEditWithoutReversing toggle
+	 * - Module-level permissions
+	 *
+	 * Note: Discrepancy tab logic applies per CA Letter (Line)
+	 */
+	applyDataSegmentEditLogic(): void {
+		if (this.isFromCaUIConfig) {
+			return;
+		}
+		if (this.domain.getIsCaCreating() && (!this.caRecord?.casn || this.caRecord.casn === 0)) {
+			return;
+		}
+		if (!this.canEditWithoutReverse && !this.canEditThisStatus) {
+			return;
+		}
+		const allowedStatuses = ['NEW', 'NA'];
+		const allViews = [
+			this.generalView,
+			this.responseActionView,
+			this.containmentActionView,
+			this.riskAssessmentView,
+			this.adminDrawerView,
+			this.popupView
+		];
+		allViews.forEach(view => {
+			if (view) {
+				view.forEach(element => {
+					if (element.isCustomElement) {
+						element.isReadOnly = this.isSegmentReadOnly(element, allowedStatuses);
+					}
+				});
+			}
+		});
 	}
 
 	/**Prepare for CA Type setup. This function will be called only if user is coming from NC Type setup */

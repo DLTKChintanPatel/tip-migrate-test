@@ -836,6 +836,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
             elementToView.isRequiredIconVisible = true;
             elementToView.forceRequired = elementToView.isRequired;
             elementToView.typeCodeSetup = true;
+            elementToView.isEditWithoutReversingIconVisible = true;
             elementToView.typeCodeChangeEvent = () => {
                 this.domain.updateCaType();
             };
@@ -1040,6 +1041,75 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         let currentLoginId = this.userData.loginId;
         return !(record && setup && currentLoginId && record.caStatus == 'WCL'
                 && setup.restrictCls == 'T' && !this.isSameLoginIdOrValidApprGrpMember(currentLoginId, record.caWhoResp, this.enums.MODULE_NAME.CA));
+    }
+
+    /**
+     * Checks if a data segment can be edited based on toggle and permissions
+     *
+     * For data segments, toggle + permission control editability for ALL statuses:
+     * - Toggle OFF → Always READ-ONLY (regardless of status or permission)
+     * - Toggle ON + Status = VD → Always READ-ONLY
+     * - Toggle ON + Status = CLS → Check alwEditWoRevCls permission
+     * - Toggle ON + Any other status → Check alwEditWoRev permission
+     *
+     * @param element The UI element (data segment) to check
+     * @param allowedStatuses Array of statuses where edit is normally allowed (not used for data segments)
+     * @returns true if segment can be edited
+     * Implements requirements TFS-2456350-AJG-0006.01, 0006.02, 0006.03, 0007.01-0010.06
+     */
+    canEditSegmentWithoutReversing(element: TipQaUiElement, allowedStatuses: string[]): boolean {
+        const currentStatus = this.caRecord?.caStatus;
+
+        if (!currentStatus || !element) {
+            return false;
+        }
+
+        // VD status cannot be edited even with toggle
+        if (currentStatus === 'VD') {
+            return false;
+        }
+
+        // Check if segment has edit without reversing enabled
+        // For data segments, toggle must ALWAYS be ON (even for normal editable statuses)
+        if (!element.canEditWithoutReversing) {
+            return false;
+        }
+
+        const caPwAdmin = this.domain.getCaPwadmin();
+
+        // Check for closed status - requires permission 2
+        if (currentStatus === 'CLS') {
+            return caPwAdmin?.alwEditWoRevCls === 'T';
+        }
+
+        // For ALL other statuses (including normal editable statuses like NEW, NA, WCA, WFL, WCL)
+        // requires permission 1
+        return caPwAdmin?.alwEditWoRev === 'T';
+    }
+
+    /**
+     * Determines if a segment should be read-only based on comprehensive edit checks
+     * @param element The UI element
+     * @param allowedStatuses Array of statuses where edit is normally allowed
+     * @returns true if element should be read-only
+     * Implements requirements TFS-2456350-AJG-0006.01, 0006.02, 0006.03
+     */
+    isSegmentReadOnly(element: TipQaUiElement, allowedStatuses: string[]): boolean {
+        // Basic permission checks
+        if (!this.domain.userHasEditAccess ||
+            !this.domain.relatedCaTypeAllowsEdit) {
+            return true;
+        }
+
+        // Check if can edit without reversing
+        // For data segments, toggle + permission control editability for ALL statuses
+        if (this.canEditSegmentWithoutReversing(element, allowedStatuses)) {
+            return false; // Editable
+        }
+
+        // If canEditSegmentWithoutReversing returned false, segment is read-only
+        // (either toggle is OFF, or toggle is ON but permission is OFF)
+        return true;
     }
 
     isRelatedCATypeAllowsToProcess () {

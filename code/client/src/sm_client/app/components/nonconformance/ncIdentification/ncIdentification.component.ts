@@ -1346,6 +1346,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                     }
                     this.setAccess();
                     this.enableDisableFields();
+                    this.applyDataSegmentEditLogic();
                     this.disableNcQtyFld();
                     this.updateSupplierAndSiteCodeField(true, this.ncRecord);
 
@@ -2655,6 +2656,7 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
                 this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
                 this.setAccess();
                 this.enableDisableFields();
+                this.applyDataSegmentEditLogic();
                 if (!this.isFromNcUIConfig) {
                     if (this.userData.restrictCustomer) {
                         this.lookUpUIElementById.get('customerNumber').showSearch = false;
@@ -2949,6 +2951,57 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
             this.doLockedLotQty();
         }
         this.lookUpUIElementById.get('ncLotQty').isLocked = this.ncType.lockNcLotQty == 'T';
+    }
+
+    /**
+     * Applies the "Edit without Reversing" logic to data segments based on:
+     * - NC status
+     * - Element's canEditWithoutReversing toggle
+     * - Module-level permissions
+     *
+     * IMPORTANT: This provides GRANULAR per-element control only when the global
+     * permission (alwEditWoRev/alwEditWoRevCls) allows editing. If the global
+     * permission is off, the screen is already locked by setScreenViewOnly() and
+     * we should not override that security measure.
+     */
+    applyDataSegmentEditLogic(): void {
+        // Skip if in UI Config mode - all fields should be editable for configuration
+        if (this.isFromNcUIConfig) {
+            return;
+        }
+
+        if (this.domain.isNcCreating && (!this.ncRecord?.ncsn || this.ncRecord.ncsn === 0)) {
+            return;
+        }
+
+        if (!this.canEditWithoutReverse && !this.canEditThisStatus) {
+            // Let the global lock remain in place for ALL elements
+            return;
+        }
+
+        // Identification tab allowed statuses: NEW, SPR, WPD
+        const allowedStatuses = ['NEW', 'SPR', 'WPD'];
+
+        // Apply granular edit logic to data segments only when global permission allows
+        const allViews = [
+            this.criticalView,
+            this.quantityView,
+            this.standardView,
+            this.partView,
+            this.NCDrawerView,
+            this.popupView
+        ];
+
+        allViews.forEach(view => {
+            if (view) {
+                view.forEach(element => {
+                    // Only apply to custom elements (data segments)
+                    if (element.isCustomElement) {
+                        element.isReadOnly = this.isSegmentReadOnly(element, allowedStatuses);
+                    }
+                });
+            }
+        });
     }
 
     checkEditableAccess(editAccess: string, statusList: string[]): string {

@@ -407,6 +407,85 @@ export class NonconformanceCommonController extends BaseComponentController {
             && !this.isShopFloorNcViewOnly();
     }
 
+    /**
+     * Checks if a data segment can be edited based on toggle and permissions
+     *
+     * For data segments, toggle + permission control editability for ALL statuses:
+     * - Toggle OFF → Always READ-ONLY (regardless of status or permission)
+     * - Toggle ON + Status = VD → Always READ-ONLY
+     * - Toggle ON + Status = CLS → Check alwEditWoRevCls permission
+     * - Toggle ON + Any other status → Check alwEditWoRev permission
+     *
+     *
+     * @param element The UI element (data segment) to check
+     * @param allowedStatuses Array of statuses where edit is normally allowed (not used for data segments)
+     * @returns true if segment can be edited
+     */
+    canEditSegmentWithoutReversing(element: TipQaUiElement, allowedStatuses: string[]): boolean {
+        const currentStatus = this.ncRecord?.ncStatus;
+
+        if (!currentStatus || !element) {
+            return false;
+        }
+
+        if (!element.canEditWithoutReversing) {
+            return false;
+        }
+
+        // From this point, toggle is ON. Now check status-based rules.
+
+        // VD (Void) status: NEVER editable, even with toggle and permission
+        if (currentStatus === 'VD') {
+            return false;
+        }
+
+        // From this point: toggle is ON, status is NOT VD
+        // For data segments, permission must ALWAYS be checked (even for normal editable statuses)
+        // This ensures toggle + permission control editability for ALL statuses
+
+        const ncPwAdmin = this.domain.getPwAdmin();
+
+        // CLS (Closed) status: Requires specific permission for closed status
+        // TFS-2456350-AJG-0002.04: CLS + Toggle ON + Permission ON → Editable
+        // TFS-2456350-AJG-0002.06: CLS + Toggle ON + Permission OFF → Read-only
+        if (currentStatus === 'CLS') {
+            return ncPwAdmin?.alwEditWoRevCls === 'T';
+        }
+
+        // For ALL other statuses (including normal editable statuses like NEW, SPR, WPD, and others like WCA, WD, WCL)
+        // requires permission 1
+        // TFS-2456350-AJG-0002.01 & 0002.02
+        return ncPwAdmin?.alwEditWoRev === 'T';
+    }
+
+    /**
+     * Determines if a segment should be read-only based on comprehensive edit checks
+     * @param element The UI element
+     * @param allowedStatuses Array of statuses where edit is normally allowed
+     * @returns true if element should be read-only
+     */
+    isSegmentReadOnly(element: TipQaUiElement, allowedStatuses: string[]): boolean {
+        // Basic permission checks
+        if (!this.domain.userHasEditAccess ||
+            this.domain.readOnlyForSupplierRestrictedUser ||
+            !this.domain.relatedNcTypeAllowsEdit) {
+            return true;
+        }
+
+        // Check if can edit without reversing
+        const canEdit = this.canEditSegmentWithoutReversing(element, allowedStatuses);
+
+        if (canEdit) {
+            return false;
+        }
+
+        // If canEditSegmentWithoutReversing returned false, element should be read-only
+        // This means either:
+        // 1. Toggle is OFF, OR
+        // 2. Status requires permission but permission is not granted
+        return true;
+    }
+
     getNcTypeAllowEdit(): boolean {
         return (!this.domain.getNcData() || !this.domain.getNcData().ncRecord
                     || this.userData.allowDenyMap.NCTypesEdit.includes(this.domain.getNcData().ncRecord.ncType));
@@ -1126,6 +1205,10 @@ export class NonconformanceCommonController extends BaseComponentController {
                 elementToView.isRequired = false;
                 elementToView.maxlength = 50;
             }
+        }
+        // Enable "Edit without Reversing" icon for data segments in UI Config mode (all tabs)
+        if (this.isFromNcUIConfig) {
+            elementToView.isEditWithoutReversingIconVisible = true;
         }
         elementToView.mruCapable = element.mruCapable === "T" ? true : false;
         elementToView.isReadOnly = isFieldsReadOnly;
