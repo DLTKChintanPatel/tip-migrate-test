@@ -1556,6 +1556,8 @@ export class TipPopupComponent implements OnInit, AfterViewInit {
             }
         }
     }
+
+    trackByIndex = (i: number) => i;
 }
 
 export type TipPopupUiElement = {

@@ -1,5 +1,5 @@
 ﻿import { Router, RouterModule } from '@angular/router';
-import { Component, OnInit, OnDestroy, AfterViewInit, viewChild, effect } from "@angular/core";
+import { ChangeDetectionStrategy, Component, OnInit, OnDestroy, AfterViewInit, viewChild, effect } from "@angular/core";
 import { DxHtmlEditorModule, DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -50,6 +50,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
     selector: 'dmProcess',
     templateUrl: './dmProcess.html',
     standalone: true,

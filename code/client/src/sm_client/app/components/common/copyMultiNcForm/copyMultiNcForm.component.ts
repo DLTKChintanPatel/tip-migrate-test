@@ -1,6 +1,7 @@
 'use strict';
 
-import { Component, OnInit, AfterViewInit, ViewChild, ElementRef, Input, Output, EventEmitter, input } from "@angular/core";
+import { Component, DestroyRef, inject, OnInit, AfterViewInit, ViewChild, ElementRef, Input, Output, EventEmitter, input } from "@angular/core";
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -103,6 +104,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ]
 })
 export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
+    private destroyRef = inject(DestroyRef);
     lang = input<any>();
     @Input() parentScope: any;
     @Output() onCancelClicked = new EventEmitter<any[]>();
@@ -486,7 +488,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             params.useRelation = this.typeCode.useDisToTypRel;
             params.typeCode = this.newNc.ncType;
             this.angularDataService.nonconformanceDispositionCodes(params)
-                .pipe(map(response => response.body)).subscribe(data => {
+                .pipe(map(response => response.body), takeUntilDestroyed(this.destroyRef)).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info("nonconformanceDispositionCodes", data);
                     if (data[0].message) {
                         this.warningMessage = this.getVariMessage(data[0].message);
@@ -506,7 +508,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             params.useRelation = this.typeCode.useCcToTypeRel;
             params.typeCode = this.newNc.ncType;
             this.angularDataService.getCauseCodesForNcType(params)
-                .pipe(map(response => response.body)).subscribe(data => {
+                .pipe(map(response => response.body), takeUntilDestroyed(this.destroyRef)).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info("getCauseCodesForNcType ", data);
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
@@ -566,7 +568,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             this.defRes = this.angularDataService.getDefectCodeBasedOnType(params);
             this.useDefToTypRel = this.typeCode.useDefToTypRel;
         }
-        this.defRes.pipe(map(response => response.body)).subscribe(data => {
+        this.defRes.pipe(map(response => response.body), takeUntilDestroyed(this.destroyRef)).subscribe(data => {
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 showModal(this.copyMultiNcWarningMess.nativeElement);
@@ -609,7 +611,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 "supplier":     this.newNc.ncSupplier
             };
             let tempSiteCode = this.newNc.siteCode;
-            this.angularDataService.getSupplierName(params).pipe(map(result => result.body)).subscribe(data => {
+            this.angularDataService.getSupplierName(params).pipe(map(result => result.body), takeUntilDestroyed(this.destroyRef)).subscribe(data => {
                 this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
                 this.newNc.siteCode = tempSiteCode;
                 if (this.siteCodeList && tempSiteCode && this.siteCodeList.indexOf(this.newNc.siteCode) < 0) {
@@ -877,7 +879,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             this.angularDataService.addMRUEntry("supplierMRU", request.ncSupplier);
         }
 
-        this.angularDataService.nonconformanceCreate(request).pipe(map(response => response.body)).subscribe(data => {
+        this.angularDataService.nonconformanceCreate(request).pipe(map(response => response.body), takeUntilDestroyed(this.destroyRef)).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("nonconformanceCreate", data);
             if (data.message) {
                 this.handleValidationErrors(data.message);
@@ -1041,7 +1043,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 "isNcViewOnly": true,
                 "shouldFetchWorkCenterDescription": true
             };
-            this.angularDataService.getNonConformance(params).pipe(map(response => response.body)).subscribe(data => {
+            this.angularDataService.getNonConformance(params).pipe(map(response => response.body), takeUntilDestroyed(this.destroyRef)).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info("getNonConformance", data);
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
@@ -1269,7 +1271,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         };
 
         this.angularDataService.ncMultiCreate(params)
-            .pipe(map(response => response.body)).subscribe(data => {
+            .pipe(map(response => response.body), takeUntilDestroyed(this.destroyRef)).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("ncMultiCreate results: ", data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
@@ -1970,7 +1972,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 "businessUnit": this.userData.businessUnit
             };
             this.angularDataService.findWorkCenterList(params)
-                .pipe(map(response => response.body)).subscribe(data => {
+                .pipe(map(response => response.body), takeUntilDestroyed(this.destroyRef)).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = data.message;
                         // angular.element('#warningMess').modal('show');
@@ -1994,7 +1996,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 "businessUnit": this.userData.businessUnit
             };
             this.angularDataService.findWorkCenterList(params)
-                .pipe(map(response => response.body)).subscribe(data => {
+                .pipe(map(response => response.body), takeUntilDestroyed(this.destroyRef)).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = data.message;
                         this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage),
@@ -2021,7 +2023,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 "poLine": ncRecord.ncLn
             };
             this.angularDataService.getPurchasingDetailForByReceiver(params)
-                .pipe(map(response => response.body)).subscribe(data => {
+                .pipe(map(response => response.body), takeUntilDestroyed(this.destroyRef)).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
                         showModal(this.copyMultiNcWarningMess.nativeElement);

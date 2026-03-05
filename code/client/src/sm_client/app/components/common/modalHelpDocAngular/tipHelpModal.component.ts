@@ -1,4 +1,4 @@
-import { OnInit, OnDestroy, Component, computed } from '@angular/core';
+import { OnInit, OnDestroy, ChangeDetectionStrategy, Component, computed } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -6,6 +6,7 @@ import { environment } from 'src/environments/environment';
 import { TipHelpModalService } from './tipHelpModal.service';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'tip-help-modal',
   templateUrl: './tipHelpModal.html',
     standalone: true,

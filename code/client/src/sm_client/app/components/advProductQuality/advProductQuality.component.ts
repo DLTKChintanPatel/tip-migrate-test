@@ -1,5 +1,5 @@
 import { Router, RouterModule } from '@angular/router';
-import { AfterViewInit, Component, OnDestroy, OnInit, viewChild, signal, effect, ChangeDetectorRef } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, viewChild, signal, effect, ChangeDetectorRef } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: Replacing UI-Router with NavigationService
@@ -50,6 +50,7 @@ type ProcessReportOption = {
     businessUnit?: string;
 }
 @Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
     selector: 'adv-product-quality',
     templateUrl: './advProductQuality.html',
     standalone: true,

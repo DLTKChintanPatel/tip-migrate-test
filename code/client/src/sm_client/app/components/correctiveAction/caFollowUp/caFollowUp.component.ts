@@ -1,7 +1,7 @@
 import $log from 'hlog';
 import lodash from "lodash";
 import { Ca6mPopUpComponent } from './../ca6mPopUp/ca6mPopUp.component';
-import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, effect, signal, viewChild, viewChildren} from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, effect, signal, viewChild, viewChildren} from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -43,6 +43,7 @@ import { TipValidationTypeInfoComponent } from "src/sm_client/app/components/tip
 import { TipQaUiSignalComponent } from '../../tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 
 @Component({
+	changeDetection: ChangeDetectionStrategy.OnPush,
 	selector: 'ca-follow-up',
 	templateUrl: './caFollowUp.html',
     standalone: true,

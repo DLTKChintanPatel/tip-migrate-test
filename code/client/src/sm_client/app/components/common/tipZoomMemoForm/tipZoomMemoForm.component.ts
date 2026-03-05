@@ -1,6 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
-import { OnInit, AfterViewInit, Component, ElementRef, Output, ViewChild, EventEmitter, input, WritableSignal } from "@angular/core";
+import { OnInit, AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, Output, ViewChild, EventEmitter, input, WritableSignal } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -12,6 +12,7 @@ import { makeModalResizableAndDraggable, showModal, hideModal, removeNegativeTab
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'tip-zoom-memo-form',
   templateUrl: './tipZoomMemoForm.html',
     standalone: true,

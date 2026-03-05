@@ -204,7 +204,7 @@
                     [(list)]="dashboardLayout"
                     [options]="dashboardLayOutSortableOptions"
                     *ngIf="!userData.isSupplier &&  lang()">
-                    <ng-container *ngFor="let item of dashboardLayout; index as chartOrder;">
+                    <ng-container *ngFor="let item of dashboardLayout; index as chartOrder; trackBy: trackByIndex">
                         <div class="col-md-6 dashboard-chart-{{chartOrder+1}} tip-ui-sortable-item" style="margin-top:20px;">
                             <a (click)="getDataForDashboardChart(item);" class="refresh-chart-control">
                                 <icon class="fa fa-refresh"></icon>
@@ -258,7 +258,7 @@
                 <tip-ui-sortable
                     *ngIf="userData.isSupplier">
                     <div class="col-md-12">
-                        <ng-container *ngFor=" let item of allSupplierCharts">
+                        <ng-container *ngFor="let item of allSupplierCharts; trackBy: trackByIndex">
                             <div class="col-md-6 tip-ui-sortable-item" *ngIf="lang() && showQualityChart && qualityChartOptionsMap.get(item.chartId)">
                                 <div class="widget widget-chart white-bg padding-0 red-border-top">
                                     <dx-chart
@@ -344,7 +344,7 @@
                 <div class="wrap">
                     <table class="head">
                         <tr>
-                            <ng-container *ngFor="let header of drilldownTable.headerFieldNames; index as i">
+                            <ng-container *ngFor="let header of drilldownTable.headerFieldNames; index as i; trackBy: trackByIndex">
                                 <th (click)="sortDrillDownTable(i);">
                                     {{ lang()?.[header] || header }}&nbsp;&nbsp;
                                     <i class="make-invisible"
@@ -359,9 +359,9 @@
                     </table>
                     <div class="inner_table">
                         <table>
-                            <ng-container *ngFor="let record of drilldownTable.tableRecords">
+                            <ng-container *ngFor="let record of drilldownTable.tableRecords; trackBy: trackByIndex">
                                 <tr (click)="drilldownToModule(record, drilldownTable)">
-                                    <ng-container *ngFor="let value of record.values()">
+                                    <ng-container *ngFor="let value of record.values(); trackBy: trackByIndex">
                                         <td>
                                             {{ value }}
                                         </td>
@@ -442,7 +442,7 @@
             </div>
             <div class="modal-body">
                 <select id='dashboardDropdown1' class="form-control chart-type-select" [(ngModel)]="newChartId">
-                    <option *ngFor="let chart of allChartsAvailable" value="{{chart.chartId}}">{{chart.chartName}}</option>
+                    <option *ngFor="let chart of allChartsAvailable; trackBy: trackByIndex" value="{{chart.chartId}}">{{chart.chartName}}</option>
                 </select>
                 <!-- <form class="form-horizontal offset-top">
             <div class="form-group">
@@ -507,7 +507,7 @@
                 <div class="wrap">
                     <table class="head">
                         <tr>
-                            <ng-container *ngFor="let header of drilldownTable.headerFieldNames">
+                            <ng-container *ngFor="let header of drilldownTable.headerFieldNames; trackBy: trackByIndex">
                                 <th (click)="sortDrillDownTable($index);">
                                     {{ lang()?.[header] || header }}&nbsp;&nbsp;
                                     <i class="make-invisible"
@@ -522,9 +522,9 @@
                     </table>
                     <div class="inner_table">
                         <table>
-                            <ng-container *ngFor="let record of drilldownTable.tableRecords">
+                            <ng-container *ngFor="let record of drilldownTable.tableRecords; trackBy: trackByIndex">
                                 <tr (click)="drilldownToModule(record, drilldownTable)">
-                                    <ng-container *ngFor="let value of record.values()">
+                                    <ng-container *ngFor="let value of record.values(); trackBy: trackByIndex">
                                         <td >
                                             {{ value }}
                                         </td>
