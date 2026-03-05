@@ -209,7 +209,9 @@ export class TmPersonnelMasterListComponent extends TmPersonnelMasterCommonContr
     }
 
     listGridSelect(rowData: TmPersonnelDTO, navigateToPage: boolean): void {
-        this.setRecord(rowData)
+        const keyName = this.domain.getKeyName();
+        const freshRecord = this.domain.currentGridResults?.find(r => r[keyName] == rowData[keyName]);
+        this.setRecord(freshRecord || rowData);
         navigateToPage ||= this.shouldNavigateToFormViewTab;
         this.shouldNavigateToFormViewTab = false;
         GridHelper.scrollToSelectedListRowStandard(this.dataGrid.getGridInstance(), rowData[this.domain.getKeyName()]);

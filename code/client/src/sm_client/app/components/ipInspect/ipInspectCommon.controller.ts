@@ -3312,11 +3312,11 @@ export class IpInspectCommonController extends BaseComponentController {
                     };
                     if (this.tipSharedService.stateInfoService.stateInfo.currentState.includes("shopfloorexecution")) {
                         setTimeout(() => {
-                            this.navigate(['/app/shopfloorexecution/sfenonconformance/sfencidentification'], { "ncType": selectedNcType, "stateToReturn": this.tipSharedService.stateInfoService.stateInfo.currentState, "fromModule": "IP", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+                            this.navigate(['/app/shopfloorexecution/sfenonconformance/sfencidentification'], { "ncType": selectedNcType, "stateToReturn": this.tipSharedService.stateInfoService.stateInfo.currentState, "fromModule": "IP", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  }, false);
                         }, 0);
                     } else {
                         setTimeout(() => {
-                            this.navigate(['/app/nonconformance/ncidentification'], { "ncType": selectedNcType, "stateToReturn": this.tipSharedService.stateInfoService.stateInfo.currentState, "fromModule": "IP", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+                            this.navigate(['/app/nonconformance/ncidentification'], { "ncType": selectedNcType, "stateToReturn": this.tipSharedService.stateInfoService.stateInfo.currentState, "fromModule": "IP", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  }, false);
                         }, 0);
                     }
                 });
