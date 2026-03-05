@@ -92,36 +92,32 @@ public class ChangeManagementReportService extends BaseDAO {
     public ReportResponseDTO generateCmReportFromUI(CmReportRequestDTO request) throws Throwable {
         List<ReportRequestToWriteDTO> reportToWriteList = new ArrayList<>();
         ReportResponseDTO response = new ReportResponseDTO();
-        try {
-            if ("listOfAllCm".equals(request.getReportOption())) {
-                response = fillJasperReportForAllCm(request.getCmsnList(), request.getBusinessUnit(), request.isHeaderImage());
-                reportToWriteList.add(new ReportRequestToWriteDTO(response, null));
-            } else {
-                String webAppContextPath = context.getRealPath("");
-                String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"cmProcessReport" + File.separator + "cmProcessReport.jasper";
-                List<Long> cmsnList = request.getCmsnList();
-                for(Long cmsn : cmsnList) {
-                    List <Long> attachmentList = new ArrayList<>();
-                    CmReportRequestDTO req = new CmReportRequestDTO();
-                    PropertyHelper.copyProperties(request, req);
-                    req.setCmsn(cmsn);
-                    ReportResponseDTO responsePdf =  this.fillJasperReportFromUI(compiledReportFilePath, req, attachmentList);
-                    List<AttachmentRequestDTO> attachmentRequestDTOList = new ArrayList<>();
-                    for (Long attachmentGroup : attachmentList) {
-                        AttachmentRequestDTO attachmentRequest = new AttachmentRequestDTO();
-                        attachmentRequest.setAttachmentGrp(attachmentGroup);
-                        attachmentRequest.setBusinessUnit(request.getBusinessUnit());
-                        attachmentRequest.setrStatus("A");
-                        attachmentRequest.setModuleType("CM");
-                        attachmentRequestDTOList.add(attachmentRequest);
-                    }
-                    reportToWriteList.add(new ReportRequestToWriteDTO(responsePdf, request.isPrintRelatedAttachments() && attachmentRequestDTOList.size() > 0 ? attachmentRequestDTOList : null));
+        if ("listOfAllCm".equals(request.getReportOption())) {
+            response = fillJasperReportForAllCm(request.getCmsnList(), request.getBusinessUnit(), request.isHeaderImage());
+            reportToWriteList.add(new ReportRequestToWriteDTO(response, null));
+        } else {
+            String webAppContextPath = context.getRealPath("");
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"cmProcessReport" + File.separator + "cmProcessReport.jasper";
+            List<Long> cmsnList = request.getCmsnList();
+            for(Long cmsn : cmsnList) {
+                List <Long> attachmentList = new ArrayList<>();
+                CmReportRequestDTO req = new CmReportRequestDTO();
+                PropertyHelper.copyProperties(request, req);
+                req.setCmsn(cmsn);
+                ReportResponseDTO responsePdf =  this.fillJasperReportFromUI(compiledReportFilePath, req, attachmentList);
+                List<AttachmentRequestDTO> attachmentRequestDTOList = new ArrayList<>();
+                for (Long attachmentGroup : attachmentList) {
+                    AttachmentRequestDTO attachmentRequest = new AttachmentRequestDTO();
+                    attachmentRequest.setAttachmentGrp(attachmentGroup);
+                    attachmentRequest.setBusinessUnit(request.getBusinessUnit());
+                    attachmentRequest.setrStatus("A");
+                    attachmentRequest.setModuleType("CM");
+                    attachmentRequestDTOList.add(attachmentRequest);
                 }
+                reportToWriteList.add(new ReportRequestToWriteDTO(responsePdf, request.isPrintRelatedAttachments() && attachmentRequestDTOList.size() > 0 ? attachmentRequestDTOList : null));
             }
-            response = reportService.generateZipReport(reportToWriteList, "CmProcessReport", request.getBusinessUnit(), request.isPrintRelatedAttachments());
-        } finally {
-            reportService.clearCollectedCustomDataAttachments();
         }
+        response = reportService.generateZipReport(reportToWriteList, "CmProcessReport", request.getBusinessUnit(), request.isPrintRelatedAttachments());
         return response;
     }
 
