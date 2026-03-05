@@ -109,11 +109,17 @@ export class NcTypeSetupValidation extends NcTypeSetupCommonController implement
             "name": "Create"
         }, {
             "id":   'D',
-            "name": "Dispostion"
+            "name": "Disposition"
         }, {
             "id":   'B',
             "name": "Both"
         } ];
+    }
+
+    toggleLock(field: 'lockDispPnFld' | 'lockDispSnFld') {
+        const newValue = this.domain.ncType[field] === 'T' ? 'F' : 'T';
+        this.domain.ncType[field] = newValue;
+        this.domain.setEditedNcType(field, newValue);
     }
 
     cleanup ( eventType, transitionInfo ) {
