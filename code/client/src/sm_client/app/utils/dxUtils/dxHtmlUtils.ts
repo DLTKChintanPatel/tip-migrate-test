@@ -503,6 +503,8 @@ export function setHtmlConfigToComponent(component: DxHtmlEditorComponent, edito
                     quillInstance.history.delay = 1000;
                     quillInstance.history.maxStack = 50;
                 }
+
+                setupEmptyTableCleanup(quillInstance);
             }
         }
     });
@@ -543,20 +545,30 @@ export function removeFontOnPasteFromHtml(quillInstane: any){
         return delta;
     });
 
-    // Bug #2599197: When a user deletes all content inside a table that was pasted
-    // from MS Office, the empty table shell stays in the editor and prints as a
-    // visible grid on NC reports. After every user edit, scan for tables whose
-    // cells are all empty and remove them automatically.
-    quillInstane.on('text-change', (delta: any, oldDelta: any, source: string) => {
+    setupEmptyTableCleanup(quillInstane);
+}
+
+/*
+Bug #2599197: Shared empty-table cleanup for ALL DevExtreme HTML editors.
+When a user deletes all content inside a table pasted from MS Office, the empty
+table shell stays in the editor and prints as a visible grid on NC reports.
+After every user edit, this removes any table whose cells are entirely empty.
+Called from setHtmlConfigToComponent (covers all manual editors) and
+htmlEditorOnContentReady in tip-qa-ui (covers all dynamic fields).
+*/
+export function setupEmptyTableCleanup(quillInstance: any) {
+    if (!quillInstance || quillInstance._tipEmptyTableCleanupInstalled) return;
+    quillInstance._tipEmptyTableCleanupInstalled = true;
+
+    quillInstance.on('text-change', (delta: any, oldDelta: any, source: string) => {
         if (source !== 'user') return;
         setTimeout(() => {
             try {
-                const root = quillInstane.root;
+                const root = quillInstance.root;
                 if (!root) return;
                 const tables = root.querySelectorAll('table');
                 let removed = false;
                 tables.forEach((table: HTMLElement) => {
-                    // textContent strips HTML tags; replace non-breaking spaces and whitespace
                     const text = (table.textContent || '').replace(/[\s\u00A0\u200B]+/g, '');
                     if (!text) {
                         table.parentNode?.removeChild(table);
@@ -564,10 +576,9 @@ export function removeFontOnPasteFromHtml(quillInstane: any){
                     }
                 });
                 if (removed) {
-                    // Sync Quill's internal delta with the updated DOM.
-                    // Use 'api' source so component text-change listeners (which check
-                    // source === 'user') do not fire an unnecessary save.
-                    quillInstane.update('api');
+                    // Use 'api' source so component text-change listeners
+                    // (which check source === 'user') do not fire an extra save.
+                    quillInstance.update('api');
                 }
             } catch (error) {
                 $log.error('Bug #2599197: Error removing empty table:', error);
