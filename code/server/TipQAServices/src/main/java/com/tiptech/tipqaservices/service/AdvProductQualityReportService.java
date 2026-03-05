@@ -185,6 +185,7 @@ public class AdvProductQualityReportService extends BaseDAO {
     public ReportResponseDTO generateApqReportFromUI(ApqReportRequestDTO request) throws Throwable {
         List<ReportRequestToWriteDTO> reportToWriteList = new ArrayList<>();
         ReportResponseDTO response = new ReportResponseDTO();
+        
         if ("listOfAllApq".equals(request.getReportOption())) {
             response = fillJasperReportForAllApq(request.getApqsnList(), request.getBusinessUnit());
             reportToWriteList.add(new ReportRequestToWriteDTO(response, null));

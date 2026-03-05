@@ -2268,6 +2268,7 @@ public class NonconformanceReportService {
 
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncAging" + File.separator + "ncAging.jasper";
         response = this.fillAging(compiledReportFilePath, request);
+
         return response;
     }
     
@@ -2592,6 +2593,7 @@ public class NonconformanceReportService {
             }
             response = this.fillParetoCount(compiledReportFilePath, request);
         }
+        
         return response;
     }
 

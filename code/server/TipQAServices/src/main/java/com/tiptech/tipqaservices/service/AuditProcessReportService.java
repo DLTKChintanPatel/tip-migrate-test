@@ -115,6 +115,7 @@ public class AuditProcessReportService {
    public ReportResponseDTO generateAuditProcessReport(AmReportRequestDTO request) throws IllegalArgumentException, IllegalAccessException, Exception{
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
+
         if (((request.getReportOption().equals(
                 "allAmInCq") && request.getAmsnList().size() == 1) || (request.getReportOption().equals(
                 "selectedAm") && request.getAmsnList().size() == 1) || (request.getReportOption().equals("selectedHeaderAm") && request.getAmsnList().size() == 1))) {
@@ -244,6 +245,7 @@ public class AuditProcessReportService {
             List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getAmBusinessUnit());
             response = generateAuditListingResultReport(request.getAmsnList(), businessUnitList, request.isHeaderImage());
         }
+        
         return response;
    }
 
