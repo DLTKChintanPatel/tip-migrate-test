@@ -10,6 +10,7 @@ import { ShopFloorExecutionService } from "./shopFloorExecution.service";
 import { TipSharedService } from '../../sharedTools/tipSharedService.service';
 import { GRID_CONTAINERS_GENERIC_NAMES, INFO_DRILLDOWN_TYPE, ITEM_MASTER_HOLD, MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-angular";
 import { hideModal, openTabFunction, showModal } from '../../utils/htmlComponentUtils';
+import { trackFocus } from '../../utils/tipElementUtils';
 import { TipQaUiElement, TipQaUiElementId } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import lodash from 'lodash';
@@ -612,6 +613,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     specInstComponent = viewChild<SpecInstComponent>('specInstDispalyForGroup');
     tipSfeMultiOpClockComponent = viewChild<TipSfeMultiOpClockComponent>(TipSfeMultiOpClockComponent);
 
+    private stopFocusTracking: (() => void) | null = null;
+
     constructor(shopfloorexecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, tipSharedService: TipSharedService, private tcDetailService: TcDetailService, notificationService: NotificationService, router: Router) {
         super("shopFloorExecution", shopfloorexecutiondomain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService, router);
         this.domain = shopfloorexecutiondomain;
@@ -836,6 +839,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     ngOnInit(): void {
+        this.stopFocusTracking = trackFocus('barCodeInput');
         super.onInit();
         this.domain.parentScope = this;
         this.domain.firstPaneVisible = false;
@@ -1033,6 +1037,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
     }
 
     ngOnDestroy(): void {
+        this.stopFocusTracking?.();
         super.onDestroy()
     }
 
