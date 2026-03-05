@@ -1528,7 +1528,7 @@ public class CorrectiveActionReportService {
         String webAppContextPath = context.getRealPath("");
         //if(request.getParetoOption().equals("N")){
         String compiledReportFilePath =
-         webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "caPareto" + File.separator + "caPareto.jasper";
+            webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "caPareto" + File.separator + "caPareto.jasper";
         response = this.fillParetoCaCount(compiledReportFilePath, request);
         //} else {
         //    String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File
@@ -1891,7 +1891,7 @@ public class CorrectiveActionReportService {
                     webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "caAging" + File.separator + "caAgingNoGroupHeader.jasper";
         } else {
             compiledReportFilePath =
- webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "caAging" + File.separator + "caAging.jasper";
+    webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "caAging" + File.separator + "caAging.jasper";
         }
         response = this.fillAging(compiledReportFilePath, request);
         return response;
@@ -1998,7 +1998,7 @@ public class CorrectiveActionReportService {
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath;
         compiledReportFilePath =
-         webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "caListing" + File.separator + "caListing.jasper";
+            webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "caListing" + File.separator + "caListing.jasper";
         response = this.fillListing(compiledReportFilePath, request);
         return response;
     }
@@ -2071,7 +2071,7 @@ public class CorrectiveActionReportService {
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath =
                 webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator +
-         "caToChRelation" + File.separator + "caToChRelation.jasper";
+            "caToChRelation" + File.separator + "caToChRelation.jasper";
         response = this.fillCaToChRelationReport(compiledReportFilePath, request);
         return response;
     }
@@ -2106,8 +2106,8 @@ public class CorrectiveActionReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath =
-         webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator +
-         "caToNcRelation" + File.separator + "caToNcRelation.jasper";
+            webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator +
+            "caToNcRelation" + File.separator + "caToNcRelation.jasper";
         response = this.fillCaToNcRelationReport(compiledReportFilePath, request);
         return response;
     }
@@ -2221,7 +2221,7 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath =
-         webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "caToAm" + File.separator + "caToAm.jasper";
+            webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "caToAm" + File.separator + "caToAm.jasper";
         response = this.fillCaToAmRelationReport(compiledReportFilePath, request);
         return response;
     }
@@ -2230,7 +2230,7 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath =
-         webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator +
+            webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator +
         "caResponsePending" + File.separator + "caResponsePending.jasper";
         response = this.fillCaResponsePendingReport(compiledReportFilePath, request);
         return response;
@@ -2317,7 +2317,7 @@ webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + Fi
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath =
 webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator +
-         "caActionPending" + File.separator + "caActionPending.jasper";
+            "caActionPending" + File.separator + "caActionPending.jasper";
         response = this.fillCaActionPendingReport(compiledReportFilePath, request);
         return response;
     }
