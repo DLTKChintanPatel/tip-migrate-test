@@ -104,19 +104,17 @@ public class TessdataExtractor {
      * Determine tessdata directory path.
      *
      * Priority:
-     * 1. C:/TipGit/Tip_Data/dela/tessdata/ (if exists)
+     * 1. C:/Program Files/TIP Technologies, Inc/TIPWEB/dela/tessdata/ (production install, if parent exists)
      * 2. ${user.home}/.tipqa/dela/tessdata/ (fallback)
      */
     private static Path getTessdataDirectory() {
-        // Option 1: Check if TipQA data directory exists
-        Path tipDataDir = Paths.get("C:/TipGit/Tip_Data/dela/tessdata");
-        Path parentDir = tipDataDir.getParent();
-
-        if (parentDir != null && Files.exists(parentDir)) {
-            return tipDataDir;
+        // Option 1: Production install path
+        Path prodDir = Paths.get("C:/Program Files/TIP Technologies, Inc/TIPWEB/dela/tessdata");
+        if (prodDir.getParent() != null && Files.exists(prodDir.getParent())) {
+            return prodDir;
         }
 
-        // Option 2: Use user home directory
+        // Option 2: User home directory fallback
         String userHome = System.getProperty("user.home");
         return Paths.get(userHome, ".tipqa", "dela", "tessdata");
     }

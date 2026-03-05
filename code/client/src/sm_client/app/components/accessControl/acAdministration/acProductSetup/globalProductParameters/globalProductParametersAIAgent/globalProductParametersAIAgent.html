@@ -39,6 +39,8 @@
             <h4 class="conn-success-title">Successful Connection</h4>
             <p class="conn-success-message">{{connectionSuccessMessage}}</p>
         </div>
+        <!-- Auto-close countdown bar: animates 100%→0% over 5s; restarts on each *ngIf creation -->
+        <div class="conn-countdown-bar conn-success-bar"></div>
     </div>
     <div class="conn-success-backdrop" *ngIf="showConnectionSuccess" (click)="closeConnectionSuccess()"></div>
 
@@ -54,6 +56,8 @@
             <h4 class="conn-failure-title">Connection Failed</h4>
             <p class="conn-failure-message">{{connectionFailureMessage}}</p>
         </div>
+        <!-- Auto-close countdown bar: animates 100%→0% over 5s; restarts on each *ngIf creation -->
+        <div class="conn-countdown-bar conn-failure-bar"></div>
     </div>
     <div class="conn-failure-backdrop" *ngIf="showConnectionFailure" (click)="closeConnectionFailure()"></div>
 
@@ -104,6 +108,7 @@
                                         [class.is-invalid]="embeddingValidated && isEmbeddingKeyInvalid()"
                                         [disabled]="domain.viewOnly"
                                         (ngModelChange)="onFieldChange()"
+                                        (paste)="onApiKeyPaste($event, 'embeddingApiKey')"
                                         [(ngModel)]="domain.currentSelectedRecord.embeddingApiKey"
                                         placeholder="****************"
                                         required
@@ -212,6 +217,7 @@
                                         [class.is-invalid]="completionValidated && isCompletionKeyInvalid()"
                                         [disabled]="domain.viewOnly"
                                         (ngModelChange)="onFieldChange()"
+                                        (paste)="onApiKeyPaste($event, 'completionApiKey')"
                                         [(ngModel)]="domain.currentSelectedRecord.completionApiKey"
                                         placeholder="****************"
                                         required
@@ -368,12 +374,16 @@
                     <div class="row field-row">
                         <div class="col-sm-12">
                             <div class="batch-control-buttons">
-                                <button class="btn btn-default"
-                                        (click)="onToggleBatchStatus.emit()"
-                                        attr.title="{{indexingEnabled ? vari[0].DISABLE : vari[0].ENABLE}}"
-                                        [disabled]="screenIsViewOnly || isRunOnce">
-                                    {{indexingEnabled ? (vari[0].DISABLE || 'Disable') : (vari[0].ENABLE || 'Enable')}}
-                                </button>
+                                <span class="info-tooltip-wrapper">
+                                    <button class="btn btn-default"
+                                            (click)="onToggleBatchStatus.emit()"
+                                            attr.title="{{indexingEnabled ? vari[0].DISABLE : vari[0].ENABLE}}"
+                                            [disabled]="screenIsViewOnly || isRunOnce">
+                                        {{indexingEnabled ? (vari[0].DISABLE || 'Disable') : (vari[0].ENABLE || 'Enable')}}
+                                    </button>
+                                    <span class="tooltip-text" *ngIf="!indexingEnabled">When enabled, indexing runs automatically every 12 hours.</span>
+                                    <span class="tooltip-text" *ngIf="indexingEnabled">When disabled, automatic indexing stops. Dela will no longer process new documents.</span>
+                                </span>
                                 <button class="btn btn-default"
                                         [disabled]="screenIsViewOnly || !indexingEnabled"
                                         attr.title="{{vari[0].RUN_ONCE || 'Run Once'}}"
