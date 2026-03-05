@@ -278,11 +278,14 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         this.subscribeToEventQueueService(this.domain, 'UPDATE_WORK_ORDER_SELECTION', () => {
             self.selectedWoSignal.set(self.domain.workInstructions().selectedWo);
             self.isChangeCommentsEdited.set(false);
-            // Immediately sync header with selectedWo to prevent mismatch
+            // Clear stale text immediately, then reload via WorkInstructionController so the
+            // OVERRIDE loadChangeComments (with cdr.markForCheck()) runs and properly
+            // updates the dx-html-editor on first selection.
             self.domain.workInstructions.update(wi => {
-                wi.header.changeCommentsText = lodash.cloneDeep(wi.selectedWo.changeCommentsText || '');
+                wi.header.changeCommentsText = '';
                 return wi;
             });
+            self.populateChangeComments();
         });
 
         this.subscribeToEventQueueService(this.domain, 'RESET_ALL_DIRTY_FLAGS', () => {
@@ -1159,6 +1162,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     }
 
     populateHeaderForWorkOrderType() {
+        console.log('[WI ChangeComments] populateHeaderForWorkOrderType called. selectedWo.changeCommentsText:', this.domain.workInstructions().selectedWo?.changeCommentsText?.substring(0, 100), 'changeCommentsMtsn:', this.domain.workInstructions().selectedWo?.changeCommentsMtsn);
         this.domain.workInstructions.update(wi => {
             wi.header.workOrder = lodash.cloneDeep(wi.selectedWo.workOrder);
             wi.header.partNumber = lodash.cloneDeep(wi.selectedWo.partNumber);
@@ -1180,12 +1184,14 @@ export class WorkInstructionController extends WorkInstructionCommonController i
 
     loadChangeComments(): void {
         let mtsn = this.domain.workInstructions().header.changeCommentsMtsn;
+        console.log('[WI ChangeComments] loadChangeComments called. header.changeCommentsMtsn:', mtsn);
         if(!mtsn) {
             this.domain.workInstructions.update(wi => {
                 wi.header.changeCommentsText = "";
                 wi.selectedWo.changeCommentsText = "";
                 return wi;
             });
+            console.log('[WI ChangeComments] No mtsn - cleared changeCommentsText');
             this.cdr.markForCheck();
             return;
         }
@@ -1197,18 +1203,21 @@ export class WorkInstructionController extends WorkInstructionCommonController i
         };
         this.angularDataService.getMemoText(changeCommentsMemoReqDto).pipe(map((response: any) => response.body))
             .subscribe((data: any) => {
+                console.log('[WI ChangeComments] getMemoText response received. data.text:', data?.text ? data.text.substring(0, 100) : '(empty)');
                 if(data.text) {
                     this.domain.workInstructions.update(wi => {
                         wi.header.changeCommentsText = lodash.cloneDeep(data.text);
                         wi.selectedWo.changeCommentsText = lodash.cloneDeep(data.text);
                         return wi;
                     });
+                    console.log('[WI ChangeComments] header.changeCommentsText set to fetched text. Signal updated.');
                 } else {
                     this.domain.workInstructions.update(wi => {
                         wi.header.changeCommentsText = "";
                         wi.selectedWo.changeCommentsText = "";
                         return wi;
                     });
+                    console.log('[WI ChangeComments] No text in response - cleared changeCommentsText');
                 }
                 this.cdr.markForCheck();
             });
@@ -1252,6 +1261,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
     }
 
     saveChangeComments(): void {
+        console.log('[WI ChangeComments] saveChangeComments called. header.changeCommentsText:', this.domain.workInstructions().header?.changeCommentsText?.substring(0, 100));
         this.copyWorOrder(this.domain.workInstructions().header, this.domain.workInstructions().selectedWo)
         let params: any = {
             "businessUnit": this.userData.businessUnit,
@@ -1263,6 +1273,7 @@ export class WorkInstructionController extends WorkInstructionCommonController i
                     this.warningMessage = data.message;
                     showModal( '#generalWorkInstructionWarningModal' );
                 } else {
+                    console.log('[WI ChangeComments] saveChangeComments success. data.workOrder.changeCommentsMtsn:', data?.workOrder?.changeCommentsMtsn, 'changeCommentsText:', data?.workOrder?.changeCommentsText?.substring(0, 100));
                     this.releaseLockAndMarkClean(
                         'Change Comments',
                         () => this.isChangeCommentsEdited(),
