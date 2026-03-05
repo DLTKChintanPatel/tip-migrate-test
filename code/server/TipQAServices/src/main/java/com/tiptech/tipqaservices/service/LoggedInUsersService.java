@@ -34,9 +34,12 @@ public class LoggedInUsersService {
     @Autowired
     private AcIdsDAO acIdsDAO;
 
+    @Autowired
+    private UserInfo userInfo;
+
     public LoggedInUsersResponseDTO getLoggedInUsersList(LoggedInUsersRequestDTO request) throws Throwable {
         LoggedInUsersResponseDTO response = new LoggedInUsersResponseDTO();
-        List<LoggedInUsersList> loggedInUsers = loggedInUsersDAO.getLoggedInUsers(request.isShowAllBu(), request.getBusinessUnit());
+        List<LoggedInUsersList> loggedInUsers = loggedInUsersDAO.getLoggedInUsers(request.isShowAllBu(), request.getBusinessUnit(), userInfo.getLoginId(),request.isLastActivity());
         response.setLoggedInUsersList(loggedInUsers);
 
         List<String> loginIds = loggedInUsers.stream().map(x -> x.getLoginId()).collect(Collectors.toList());

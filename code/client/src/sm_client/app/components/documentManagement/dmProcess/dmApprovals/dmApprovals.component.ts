@@ -86,6 +86,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
     apprRejectCommentConfirmed: boolean;
     reqApprRejectReason: boolean;
     reqApprRejectComment: boolean;
+    private windowFocusHandler: () => void;
     @ViewChild('dmApprovalsGrid') dataGrid: GridComponent;
     @ViewChild("dmApprovalsAttachment") dmApprovalsAttachmentComponent: TipAttachmentBarComponent;
     @ViewChild("approvalCommentsModalAttachment") approvalCommentsModalAttachmentComponent: TipAttachmentBarComponent;
@@ -122,12 +123,22 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
             this.domain.setScreenViewOnly(true)
         });
 
+        this.windowFocusHandler = () => {
+            if (this.domain.dmData?.dmRecord?.dmsn) {
+                this.refreshApprovalsFromServer();
+            }
+        };
+        window.addEventListener('focus', this.windowFocusHandler);
+
 		config({
 			forceIsoDateParsing: false,
 		})
 	}
 	ngOnDestroy(): void {
 		super.onDestroy();
+		if (this.windowFocusHandler) {
+			window.removeEventListener('focus', this.windowFocusHandler);
+		}
 		config({
 			forceIsoDateParsing: true,
 		})
@@ -159,6 +170,7 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                     this.subscribeRecordLockUpdate(this.domain.dmData.dmRecord);
                 }
             }
+            this.refreshApprovalsFromServer();
         });
         if (this.userData.restrictSupplier) {
             this.getDefaultContacts(this.domain.dmData);
@@ -512,7 +524,10 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
 					});
                 } else if (data.message === "PROCESS_TO_NEXT_STATE") {
                     this.domain.dmData.approvals = data.dmApprGroup;
-                    //reset domain copy
+                    if (data.dmDocument) {
+                        this.domain.dmData.dmRecord = lodash.cloneDeep(data.dmDocument);
+                    }
+                    this.loadDMApprovalsGrid();
                     this.domain.makeDmCopy();
                     this.unlockDocument();
                     this.domain.dispatchEvent("PROCESS_DM")
@@ -921,6 +936,23 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
             } );
     }
 
+    refreshApprovalsFromServer(): void {
+        let params = {
+            dmsn: this.domain.dmData.dmRecord.dmsn,
+            businessUnit: this.userData.businessUnit
+        };
+        this.dmApprovalsService.getDMApprovalsData(params).subscribe(data => {
+            if (data && data.approvalsResponseDTO) {
+                this.domain.dmData.approvals = data.approvalsResponseDTO;
+                if (data.dmDocument) {
+                    this.domain.dmData.dmRecord = lodash.cloneDeep(data.dmDocument);
+                }
+                this.domain.makeDmCopy();
+                this.setApprovalData();
+            }
+        });
+    }
+
     loadDMApprovalsGrid (): void {
         let param = {
             "dmsn":         this.domain.dmData.dmRecord.dmsn,
@@ -933,6 +965,9 @@ export class DmApprovals extends DmProcessCommonController implements OnInit, On
                     this.navigate(['error'], { "data": data.message });
                 } else {
                     this.domain.dmData.approvals = data.approvalsResponseDTO;
+                    if (data.dmDocument) {
+                        this.domain.dmData.dmRecord = lodash.cloneDeep(data.dmDocument);
+                    }
                     this.getCurruntRevision( this.domain.dmData.approvals);
                     this.changeSelection( this.domain.dmData.approvals );
                 }

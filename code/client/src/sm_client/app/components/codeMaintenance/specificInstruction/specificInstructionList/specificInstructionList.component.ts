@@ -404,6 +404,8 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                 if (this.domain.goToFormViewWithSingleInst && this.specificInstructionGridData.length == 1) {
                     document.getElementById("tab_2_spec").click();
                 }
+            } else {
+                this.clearLockStateAndUnsubscribe();
             }
         } else {
             this.specificInstructionGridData = lodash.cloneDeep(this.domain.specificInstructionGridData);
@@ -433,6 +435,13 @@ export class SpecificInstructionListComponent extends SpecificInstructionCommonC
                 this.warningMessage = this.getVariMessage(data.message);
                 showModal("#specificInstructionWarningModal");
             } else {
+                this.angularDataService.recordNotify({
+                    businessUnit: this.userData.businessUnit,
+                    loginId: this.userData.loginId,
+                    lockSN: this.specificInstructionRecord.specInstSn,
+                    lockValue: null,
+                    moduleCode: this.domain.recordLockModuleCode
+                }).subscribe();
                 let rowIndex = this.specificInstructionGridData.findIndex(rec => {
                     return rec.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk;
                 });

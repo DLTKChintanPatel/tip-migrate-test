@@ -642,13 +642,12 @@ public class CreateDatabaseActionListeners implements ActionListener {
                 Process proc;
 
                 String serverName = getServerNameFromConnectionSettings(databaseType, connectionSettings);
-                String sqlCommand = "sqlplus " + dbaUsername + "/" + dbaPassword + "@" + serverName;
+                List<String> commandArgs = new ArrayList<>();
+                commandArgs.add("sqlplus");
+                commandArgs.add(dbaUsername + "/" + dbaPassword + "@" + serverName);
 
-                if (Settings.os.contains("win")) {
-                    processBuilder.command("cmd.exe", "/c", sqlCommand);
-                } else {
-                    processBuilder.command("bash", "-c", sqlCommand);
-                }
+                
+                processBuilder.command(commandArgs);
 
                 proc = processBuilder.start();
                 BufferedReader stdInput = new BufferedReader(new InputStreamReader(proc.getInputStream()));

@@ -3578,6 +3578,10 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	openLinkedDocumentFindForm (rowIndex: number): void {
         let row = this.getFilteredCaLinkedDocumentData()[rowIndex];
+		if (!row.modLinkFrom) {
+			this.tipSharedService.messageDialogBoxService.show(this.vari[0].CA_LINKED_DOC_MODULE_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
+			return;
+		}
         if ((row.modLinkFrom != this.caRecord.modLinkFrom || row.modLinkSn != this.caRecord.modLinkSn) &&
            (this.caPwadmin && this.caPwadmin.allowEditCaAssocDocs === 'T' &&
             (this.caRecord.caStatus == 'NEW' || (this.canEditWithoutReverse && this.caType.editAssocDocsWoReverse))) &&
@@ -4201,6 +4205,22 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
     }
 
 	onLinkedDocumentNumberChanged(e: ValueChangedEvent, options: ColumnEditCellTemplateData): void {
+		let errorMessage: string = null;
+		const value = e.value;
+		if (value == null || value === '') {
+			return;
+		}
+
+		if (isNaN(e.value)) {
+			errorMessage = this.vari[0].INVALID_NUMERIC_FORMAT;
+		}
+		else if (e.value < 0) {
+			errorMessage = this.vari[0].DOCUMENT_NUMBER_CANNOT_BE_NEGATIVE;
+		}
+		if (errorMessage) {
+			this.tipSharedService.messageDialogBoxService.show(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+			return;
+		}
 		let sequenceNumber: number = parseInt(e.value);
         let rowIndex: number = options.rowIndex;
         this.setLinkedDocumentSequenceNumber(sequenceNumber, rowIndex);
@@ -4213,6 +4233,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 		if (index > -1) {
             this.caLinkedDocumentGrid.results[index].modLinkSn = sequence;
+            this.caLinkedDocumentGrid.results[index].modLinkNum = sequence ? sequence.toString() : null;
 			this.updateLinkedDocumentModificationDetails(this.caLinkedDocumentGrid.results[index]);
         }
 	}
@@ -4805,7 +4826,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         if (this.canSaveCaLinkedDocument()) {
             if (this.validateMaster()) {
 				const allRowsValid = this.caLinkedDocumentGridData.every((data) => data.modLinkSn != null);
-				if (!(allRowsValid && this.caRecord.casn)) {
+				if (!allRowsValid) {
 					this.tipSharedService.messageDialogBoxService.show(this.vari[0].ENTER_VALID_DOCUMENT_NUMBER, this.enums.MESSAGE_DIALOG_BOX.OK);
 					return;
 				}

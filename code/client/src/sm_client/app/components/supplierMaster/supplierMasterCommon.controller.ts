@@ -114,7 +114,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
         this.domain.setSmRecord(newSup);
         this.domain.setCurrentSupplier(newSup);
         this.domain.setSupplierSelected(true);
-        this.domain.setCurrentSiteCode(newSup.siteCode ? newSup.siteCode : (this.userData.businessUnitObj.activateSupplierBySiteCode !== 'T' ? this.userData.businessUnitObj.defaultSiteCode : ""));
+        this.domain.setCurrentSiteCode(newSup.siteCode || this.userData.businessUnitObj.defaultSiteCode || "");
         this.domain.setCurrentSupplierNumber(newSup.supplier);
         this.domain.setSupplierBusinessUnit(newSup.businessUnit);
         this.domain.setSupplierReadOnly((newSup.businessUnit == this.userData.businessUnit && newSup.rStatus == 'A') ? false : true);
