@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -45,6 +45,7 @@ import { ValueChangedEvent } from "devextreme/ui/number_box";
 import { ColumnEditCellTemplateData } from "devextreme/ui/data_grid";
 
 @Component({
+	changeDetection: ChangeDetectionStrategy.OnPush,
 	selector: 'ca-task-plan',
 	templateUrl: './caTaskPlan.html',
     standalone: true,

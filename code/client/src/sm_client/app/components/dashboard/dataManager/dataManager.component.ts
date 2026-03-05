@@ -1572,6 +1572,8 @@ export class DataManagerComponent extends BaseComponentController implements OnI
         return element.width === null ? 'col-xs-12 col-sm-6 col-md-4' : element.width;
     }
 
+    trackById = (i: number, item: any) => item?.id ?? item;
+    trackByIndex = (i: number) => i;
 }
 
 type ColumnType = {

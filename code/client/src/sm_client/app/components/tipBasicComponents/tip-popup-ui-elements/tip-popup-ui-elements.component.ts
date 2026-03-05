@@ -378,4 +378,7 @@ export class TipPopupUiElements implements AfterViewInit {
             this.element.gridPopup.saveDataDisable = false;
         }
     }
+
+    trackById = (i: number, item: any) => item?.id ?? item;
+    trackByIndex = (i: number) => i;
 }

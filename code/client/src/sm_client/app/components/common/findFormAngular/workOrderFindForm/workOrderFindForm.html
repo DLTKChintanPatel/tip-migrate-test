@@ -13,14 +13,14 @@
                     <label>{{lang()?.WORK_ORDER}}</label>
                     <input id='workOrderFindForm1' type="text" class="form-control" [(ngModel)]="findFormData.workOrder" list="woList"  name="none" capitalize="true" autocomplete="off"/>
                     <datalist id="woList">
-                        <option *ngFor="let woData of workOrderMRUValues" value="{{woData}}">
+                        <option *ngFor="let woData of workOrderMRUValues; trackBy: trackByIndex" value="{{woData}}">
                     </datalist>
                 </div>
                 <div class="col-sm-4">
                     <label>{{lang()?.PART_NUMBER}}</label>
                     <input id='workOrderFindForm2' type="text" class="form-control" [disabled]="forcedPartNumber != '' || findFormData.disablePartNumber" [(ngModel)]="findFormData.partNumber" list="workOrderPnList"  name="none" autocomplete="off"/>
                     <datalist id="workOrderPnList">
-                        <option *ngFor="let pnData of partNumberMRUValues" value="{{pnData}}"></option>
+                        <option *ngFor="let pnData of partNumberMRUValues; trackBy: trackByIndex" value="{{pnData}}"></option>
                     </datalist>
                 </div>
                 <div class="col-sm-4">
@@ -56,7 +56,7 @@
                 <div class="col-sm-4">
                     <label>{{lang()?.WORK_ORDER_TYPE}}</label>
                     <select id='workOrderFindFormDropdown1' class="form-control" [(ngModel)]="findFormData.workOrderType">
-                        <option *ngFor="let temp of typeList">{{temp.id}}</option>
+                        <option *ngFor="let temp of typeList; trackBy: trackById">{{temp.id}}</option>
                     </select>
                 </div>
                 <div class="col-sm-4">
@@ -148,7 +148,7 @@
                 <div class="col-sm-4">
                     <label>{{lang()?.ROUTING_TYPE}}</label>
                     <select id='workOrderFindFormDropdown2' [(ngModel)]="findFormData.routeType" class="form-control">
-                        <option *ngFor="let temp of routeTypes">{{temp.id}}</option>
+                        <option *ngFor="let temp of routeTypes; trackBy: trackById">{{temp.id}}</option>
                     </select>
                 </div>
             </div>

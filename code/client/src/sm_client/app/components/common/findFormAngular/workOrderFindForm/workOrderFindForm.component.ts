@@ -550,6 +550,8 @@ export class WorkOrderFindFormComponent implements AfterViewInit {
         return (!this.findFormGridComponent?.getGridInstance() || this.findFormGridComponent?.getGridInstance().getSelectedRowKeys().length == 0);
     }
 
+    trackById = (i: number, item: any) => item?.id ?? item;
+    trackByIndex = (i: number) => i;
 }
 
 // Used for getWorkOrderTypeList()

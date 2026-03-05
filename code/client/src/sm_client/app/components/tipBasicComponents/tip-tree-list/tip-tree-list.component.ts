@@ -177,6 +177,7 @@ export class TipTreeListComponent implements OnInit, OnChanges {
     return false;
 }
 
+  trackByIndex = (i: number) => i;
 }
 
 // https://supportcenter.devexpress.com/ticket/details/t921393/treelist-reorder-columns-using-drag-and-drop-does-scroll-the-grid-horizontally

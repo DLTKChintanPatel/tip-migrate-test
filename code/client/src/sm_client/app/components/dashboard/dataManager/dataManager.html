@@ -90,20 +90,20 @@
                     <div class="form-group col-md-3" [hidden]="isFreeFormDataset">
                         <label for="dataSource" class="label-block"> {{ lang().DATA_SOURCE }} </label>
                         <select id='dataManagerDropdown1' class="form-control" name="dataSource" [(ngModel)]="addDataSet.dataSource" (ngModelChange)="onChangeOfDataSource()" class="required-field" >
-                            <option *ngFor="let option of dataSourcesData" value="{{option.qType}}">{{option.displayName}}</option>
+                            <option *ngFor="let option of dataSourcesData; trackBy: trackByIndex" value="{{option.qType}}">{{option.displayName}}</option>
                         </select>
                     </div>
                     <div class="form-group col-md-3">
                         <label for="updateFrequency" class="label-block"> {{ lang().UPDATE_FREQUENCY }} </label>
                         <select id='dataManagerDropdown2' class="form-control" name="updateFrequency" [(ngModel)]="addDataSet.updateFrequency" class="required-field" >
-                            <option *ngFor="let option of frequencyOptions" value="{{option.value}}">{{option.displayLabel}}</option>
+                            <option *ngFor="let option of frequencyOptions; trackBy: trackByIndex" value="{{option.value}}">{{option.displayLabel}}</option>
                         </select>
                     </div>
                     <div class="form-group custom-frequency-area col-md-3" *ngIf="addDataSet.updateFrequency === 'custom'">
                         <label for="customFrequency" class="label-custom-frequency"> {{ lang().EVERY }} </label>
                         <input id='dataManager7' type="text" class="form-control number-field inline-form-control" [(ngModel)]="addDataSet.customFrequencyNumber" value="2" name="none" autocomplete="off"/>
                         <select id='dataManagerDropdown3' class="form-control inline-form-control frequency-selection-select-box" name="frequencyIntervals" [(ngModel)]="addDataSet.customFrequencyType">
-                            <option *ngFor="let option of frequencyIntervals" value="{{option.value}}">{{option.displayLabel}}</option>
+                            <option *ngFor="let option of frequencyIntervals; trackBy: trackByIndex" value="{{option.value}}">{{option.displayLabel}}</option>
                         </select>
                     </div>
                 </form>
@@ -126,7 +126,7 @@
                                     <span class="glyphicon glyphicon-plus"></span>
                                 </button>
                             </div>
-                            <div  *ngFor="let element of queryView">
+                            <div  *ngFor="let element of queryView; trackBy: trackById">
                                 <div [ngClass]="getClassForTipQaUi(element)">
                                     <tip-qa-ui [lang]="lang()" 
                                     [element]="element" 
@@ -184,7 +184,7 @@
                                             [(ngModel)]="addDataSet.cronBusinessUnit" class="required-field"
                                            >
 
-                                            <option *ngFor="let option of avaliableBusinessUnitList" value="{{option.value}}">{{option.value}}</option>
+                                            <option *ngFor="let option of avaliableBusinessUnitList; trackBy: trackByIndex" value="{{option.value}}">{{option.value}}</option>
 
                                             </select>
                                         </div>
@@ -209,7 +209,7 @@
                                                         <select id='dataManagerDropdown5' class="form-control" class="form-control inline-form-control frequency-selection-select-box"
                                                         [(ngModel)]="addDataSet.fromClause" class="required-field"
                                                         >
-                                                        <option *ngFor="let option of dataSourceForFreeForm" value="{{option.value}}">{{option.value}}</option>
+                                                        <option *ngFor="let option of dataSourceForFreeForm; trackBy: trackByIndex" value="{{option.value}}">{{option.value}}</option>
 
                                                     </select>
                                                     </div>
@@ -338,7 +338,7 @@
                             <div class="col-md-5">
                                 <label for="columnsToSelect" class="label-block"> {{ lang().COLUMNS_AVAILABLE}} </label>
                                 <select id='dataManagerDropdown6' class="select-multiple-control" multiple [(ngModel)]="addDataSet.columnsToSelect">
-                                    <option *ngFor="let option of addDataSet.remainingColumns" [value]="option.id">{{getVariMessage(option.displayKey)}}</option>
+                                    <option *ngFor="let option of addDataSet.remainingColumns; trackBy: trackById" [value]="option.id">{{getVariMessage(option.displayKey)}}</option>
 
                                 </select>
                             </div>
@@ -355,7 +355,7 @@
                             <div class="col-md-5">
                                 <label for="columnsSelected" class="label-block"> {{ lang().DRILLDOWN_COLUMNS}} </label>
                                 <select id='dataManagerDropdown7' class="select-multiple-control" multiple [(ngModel)]="addDataSet.columnsSelected">
-                                    <option *ngFor="let option of addDataSet.selectedColumns" [disabled]="option.isDisabled" [value]="option.id">{{getVariMessage(option.displayKey)}}</option>
+                                    <option *ngFor="let option of addDataSet.selectedColumns; trackBy: trackById" [disabled]="option.isDisabled" [value]="option.id">{{getVariMessage(option.displayKey)}}</option>
 
                                 </select>
                                 <br>
@@ -363,14 +363,14 @@
                                     <div class="col-md-6">
                                         <label for="aggregateFunction" class="label-block"> {{ lang().AGGREGATE_FUNCTION}} </label>
                                         <select id='dataManagerDropdown8' class="form-control required-field" [disabled]="aggregateFunctionDisabled" (ngModelChange)="onChangeOfAggregateFunction()" [(ngModel)]="addDataSet.aggregateFunction">
-                                            <option *ngFor="let option of aggregateFunctions" value="{{option.value}}">{{option.displayLabel}}</option>
+                                            <option *ngFor="let option of aggregateFunctions; trackBy: trackByIndex" value="{{option.value}}">{{option.displayLabel}}</option>
 
                                         </select>
                                     </div>
                                     <div class="col-md-6">
                                         <label for="aggregate" class="label-block"> {{ lang().AGGREGATE_COLUMN}} </label>
                                         <select id='dataManagerDropdown9' class="form-control" [ngClass]="{'required-field': addDataSet.aggregateFunction && addDataSet.aggregateFunction != 'count'}" [disabled]="!aggregateColumnEnabled" [(ngModel)]="addDataSet.aggregateColumn">
-                                            <option *ngFor="let option of addDataSet.aggregateColumns" value="{{option.id}}">{{option.name}}</option>
+                                            <option *ngFor="let option of addDataSet.aggregateColumns; trackBy: trackById" value="{{option.id}}">{{option.name}}</option>
 
                                         </select>
                                     </div>
