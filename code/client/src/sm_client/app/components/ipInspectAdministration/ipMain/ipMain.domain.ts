@@ -120,4 +120,4 @@ export interface IpInspectDetailsType extends Omit<IPInspectionResponseDTO, omit
 
 }
 
-export type SerialListType =  SerialDTO[] | { serialNum?: string, quantity?: number}[]
+export type SerialListType =  SerialDTO[] | { serialNum?: SerialDTO, quantity?: number}[]

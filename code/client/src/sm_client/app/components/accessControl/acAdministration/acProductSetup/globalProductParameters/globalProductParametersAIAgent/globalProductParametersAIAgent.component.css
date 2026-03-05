@@ -473,6 +473,7 @@
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22);
     z-index: 1061;
     padding: 28px 28px 32px;
+    overflow: hidden; /* clips countdown bar to rounded corners */
 }
 
 .conn-success-close {
@@ -545,6 +546,7 @@
 
 .conn-failure-dialog {
     position: fixed;
+    overflow: hidden; /* clips countdown bar to rounded corners */
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
@@ -614,4 +616,29 @@
     font-size: 14px;
     color: #444;
     line-height: 1.5;
+}
+
+/* ── Auto-close countdown bar (Risk 4) ─────────────────────────────────── */
+/* *ngIf re-creates the element on each popup open, so the animation
+   restarts automatically from 100% → 0% every time.                       */
+@keyframes conn-countdown {
+    from { width: 100%; }
+    to   { width: 0%; }
+}
+
+.conn-countdown-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    width: 100%;
+    animation: conn-countdown 5s linear forwards;
+}
+
+.conn-success-bar {
+    background: #27ae60;
+}
+
+.conn-failure-bar {
+    background: #e74c3c;
 }

@@ -71,6 +71,7 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
     // Indexing configuration from G_SETUP
     private String indexingOption;  // "fromDate", "newOnly", or null (default: all documents)
     private Date indexStartDate;    // For "fromDate" option
+    private List<String> allowedExtensions = null; // null = no type filter (index all types)
 
     @Value("${dms.sync.page.size:10}")
     private int pageSize;
@@ -141,10 +142,28 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
         // Only in normal mode — retry mode has a fixed list, not a full scan
         if (!"RETRY".equalsIgnoreCase(jobMode)) {
             try {
-                String countSql = "SELECT COUNT(*) FROM DM_DOCUMENT WHERE DM_STATUS = 'REL' AND FILENAME IS NOT NULL";
-                Long total = jdbcTemplate.queryForObject(countSql, Long.class);
+                // Build the count SQL with the same filters that readNormalDocuments() will apply,
+                // so the progress denominator matches what the reader will actually process.
+                StringBuilder countSqlBuilder = new StringBuilder(
+                    "SELECT COUNT(*) FROM DM_DOCUMENT d WHERE d.DM_STATUS = 'REL' AND d.FILENAME IS NOT NULL");
+                List<Object> countParams = new ArrayList<>();
+
+                // Document type filter (populated by loadIndexingConfiguration above)
+                if (allowedExtensions != null && !allowedExtensions.isEmpty()) {
+                    countSqlBuilder.append(" AND (");
+                    for (int i = 0; i < allowedExtensions.size(); i++) {
+                        if (i > 0) countSqlBuilder.append(" OR ");
+                        countSqlBuilder.append("LOWER(d.FILENAME) LIKE ?");
+                        countParams.add(allowedExtensions.get(i));
+                    }
+                    countSqlBuilder.append(")");
+                }
+
+                Long total = jdbcTemplate.queryForObject(
+                    countSqlBuilder.toString(), Long.class, countParams.toArray());
                 if (total != null) {
                     checkpointManager.setTotalDocuments(total);
+                    logger.info("Total eligible documents (with type filter): {}", total);
                 }
             } catch (Exception e) {
                 logger.warn("Could not query total document count: {}", e.getMessage());
@@ -203,6 +222,8 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
      * - Option 1 (default/121): Index all historical & future documents
      * - Option 2 ("fromDate"): Index from specific date
      * - Option 3 ("newOnly"): Index only new/updated documents
+     *
+     * Also loads DOCUMENT_TYPES to filter which file extensions are indexed.
      */
     private void loadIndexingConfiguration() {
         try {
@@ -215,6 +236,7 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
                 logger.warn("G_SETUP record not found - defaulting to Option 1 (Index All Documents)");
                 this.indexingOption = null;
                 this.indexStartDate = null;
+                this.allowedExtensions = null;
                 return;
             }
 
@@ -226,6 +248,7 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
             logger.info("  GSETUP_SN: {}", gSetup.getGsetupSn());
             logger.info("  INDEXING_OPTION: {}", indexingOptionValue);
             logger.info("  INDEX_START_DATE: {}", indexStartDateStr);
+            logger.info("  DOCUMENT_TYPES: {}", gSetup.getDocumentTypes());
 
             // CRITICAL FIX: Check INDEXING_OPTION column FIRST (not INDEX_START_DATE)
             // Priority: INDEXING_OPTION determines behavior, INDEX_START_DATE is only used for "fromDate" option
@@ -284,12 +307,88 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
                 this.indexStartDate = null;
             }
 
+            // Load document types filter (which file extensions to index)
+            this.allowedExtensions = parseDocumentTypesToExtensions(gSetup.getDocumentTypes());
+            if (this.allowedExtensions != null) {
+                logger.info("  Document type filter ACTIVE: {} extensions → {}",
+                    this.allowedExtensions.size(), this.allowedExtensions);
+            } else {
+                logger.info("  Document type filter: NONE (all file types will be indexed)");
+            }
+
         } catch (Exception e) {
             logger.error("Error loading indexing configuration from G_SETUP: {}", e.getMessage(), e);
             logger.warn("Falling back to Option 1 (Index All Documents)");
             this.indexingOption = null;
             this.indexStartDate = null;
+            this.allowedExtensions = null;
         }
+    }
+
+    /**
+     * Parse the DOCUMENT_TYPES JSON array stored in G_SETUP and map each logical
+     * type name to the corresponding lowercase file-extension LIKE patterns.
+     *
+     * The DB value is a JSON array such as: ["pdf","word","images"]
+     * Each type maps to one or more LIKE patterns, e.g. "word" → ["%.doc","%.docx"].
+     * The patterns are used as-is with LOWER(d.FILENAME) LIKE ?, so they must be
+     * lowercase and start with "%" to match any prefix.
+     *
+     * @param documentTypesJson raw JSON string from G_SETUP.DOCUMENT_TYPES
+     * @return list of LIKE patterns, or null if no filter should be applied
+     */
+    private List<String> parseDocumentTypesToExtensions(String documentTypesJson) {
+        if (documentTypesJson == null || documentTypesJson.trim().isEmpty()) {
+            return null; // no filter — index all file types
+        }
+
+        // Strip JSON array syntax: [ ] " ' and whitespace, then split on comma
+        // Input example:  ["pdf","word","images"]
+        // After strip:     pdf,word,images
+        String cleaned = documentTypesJson.trim().replaceAll("[\\[\\]\"'\\s]", "");
+        if (cleaned.isEmpty() || cleaned.equals("null")) {
+            return null;
+        }
+
+        List<String> extensions = new ArrayList<>();
+        for (String rawType : cleaned.split(",")) {
+            String type = rawType.trim().toLowerCase();
+            if (type.isEmpty()) continue;
+            switch (type) {
+                case "pdf":
+                    extensions.add("%.pdf");
+                    break;
+                case "word":
+                    extensions.add("%.doc");
+                    extensions.add("%.docx");
+                    break;
+                case "excel":
+                    extensions.add("%.xls");
+                    extensions.add("%.xlsx");
+                    break;
+                case "powerpoint":
+                    extensions.add("%.ppt");
+                    extensions.add("%.pptx");
+                    break;
+                case "images":
+                    extensions.add("%.jpg");
+                    extensions.add("%.jpeg");
+                    extensions.add("%.png");
+                    extensions.add("%.gif");
+                    extensions.add("%.bmp");
+                    extensions.add("%.tif");
+                    extensions.add("%.tiff");
+                    break;
+                case "text":
+                    extensions.add("%.txt");
+                    extensions.add("%.csv");
+                    break;
+                default:
+                    logger.warn("Unknown document type '{}' in DOCUMENT_TYPES — skipping", type);
+            }
+        }
+
+        return extensions.isEmpty() ? null : extensions;
     }
 
     @Override
@@ -414,6 +513,28 @@ public class DMSDocumentReader extends AbstractPagingItemReader<DmsDocument> {
         } else {
             // Option 1 (default): Index all released documents (no date filter)
             logger.info("  - Applying 'all' filter: All released documents (DM_STATUS = 'REL')");
+        }
+
+        // Apply document type filter if configured in G_SETUP.DOCUMENT_TYPES.
+        //
+        // Parameter ordering is safe for BOTH dialects:
+        //   SQL Server: params = [pageSize(TOP), lastDmsn, (date?), (extensions...) ] — pageSize already added above
+        //   Oracle:     params = [lastDmsn, (date?), (extensions...), pageSize(FETCH)] — pageSize added below
+        //
+        // LOWER(d.FILENAME) handles mixed-case extensions (.PDF, .Pdf, .pdf → all match %.pdf).
+        // Pattern prefix '%' matches any path/filename prefix before the extension.
+        if (allowedExtensions != null && !allowedExtensions.isEmpty()) {
+            StringBuilder typeFilter = new StringBuilder("    AND (");
+            for (int i = 0; i < allowedExtensions.size(); i++) {
+                if (i > 0) typeFilter.append(" OR ");
+                typeFilter.append("LOWER(d.FILENAME) LIKE ?");
+                params.add(allowedExtensions.get(i));  // e.g. "%.pdf", "%.doc", "%.docx"
+            }
+            typeFilter.append(")\n");
+            sqlBuilder.append(typeFilter);
+            logger.info("  - Applying document type filter: {} extensions", allowedExtensions.size());
+        } else {
+            logger.info("  - No document type filter (all file types)");
         }
 
         sqlBuilder.append("    ORDER BY d.DMSN ASC\n");

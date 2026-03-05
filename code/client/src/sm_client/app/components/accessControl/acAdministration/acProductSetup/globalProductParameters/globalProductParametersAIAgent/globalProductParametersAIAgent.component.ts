@@ -61,6 +61,9 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
     showConnectionFailure: boolean = false;
     connectionFailureMessage: string = '';
 
+    // Auto-close timer — shared by both connection dialogs (only one can be open at a time)
+    private autoCloseTimer: any = null;
+
     constructor(
         globalProductParametersDomain: GlobalProductParametersDomain,
         tipSharedService: TipSharedService,
@@ -78,6 +81,10 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
         this.domain.validateDelaSetup = () => this.validateAllDelaFields();
 
         if (!this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.gsetupSn) {
+            // Pre-set 'newOnly' synchronously before async getGSetup() call.
+            // Without this, the radio group has indexingOption=undefined during the HTTP round-trip
+            // and the browser defaults to the first radio button ('all') visually.
+            this.initializeDefaults();
             this.getGSetup();
         } else {
             // Store the original indexing option from DB before applying defaults
@@ -142,6 +149,7 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
     }
 
     ngOnDestroy(): void {
+        clearTimeout(this.autoCloseTimer); // Risk 1: prevent timer firing on destroyed component
         // Unregister so other tabs aren't blocked by Dela validation
         this.domain.validateDelaSetup = null;
         super.onDestroy();
@@ -201,6 +209,17 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
 
     toggleCompletionApiKeyVisibility(): void {
         this.showCompletionApiKey = !this.showCompletionApiKey;
+    }
+
+    // Fix: right-click paste on password inputs fires 'change' (not 'input'), so Angular's
+    // ngModel does not update until blur. Read the DOM value after the browser applies
+    // the paste, sync it to the model manually, then trigger validation.
+    onApiKeyPaste(event: ClipboardEvent, field: 'embeddingApiKey' | 'completionApiKey'): void {
+        setTimeout(() => {
+            const input = event.target as HTMLInputElement;
+            this.domain.currentSelectedRecord[field] = input.value;
+            this.onFieldChange();
+        }, 0);
     }
 
     // ─── Inline field-validity helpers ────────────────────────────────────────
@@ -348,13 +367,25 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
     }
 
     closeConnectionSuccess(): void {
+        clearTimeout(this.autoCloseTimer); // Risk 3: cancel timer if user closes manually
         this.showConnectionSuccess = false;
         this.connectionSuccessMessage = '';
     }
 
     closeConnectionFailure(): void {
+        clearTimeout(this.autoCloseTimer); // Risk 3: cancel timer if user closes manually
         this.showConnectionFailure = false;
         this.connectionFailureMessage = '';
+    }
+
+    // Schedules auto-close for whichever connection dialog is currently open.
+    // Risk 3: clearTimeout before setting ensures rapid re-triggers cancel the previous timer.
+    private scheduleAutoClose(): void {
+        clearTimeout(this.autoCloseTimer);
+        this.autoCloseTimer = setTimeout(() => {
+            this.closeConnectionSuccess();
+            this.closeConnectionFailure();
+        }, 5000);
     }
 
     // ─── Embedding connection test ─────────────────────────────────────────────
@@ -390,15 +421,18 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
                 if (response.success) {
                     this.connectionSuccessMessage = response.message || this.vari[0].AI_AGENT_EMBEDDING_CONNECTION_SUCCESS || 'Embedding connection successful';
                     this.showConnectionSuccess = true;
+                    this.scheduleAutoClose();
                 } else {
                     this.connectionFailureMessage = response.message || this.vari[0].AI_AGENT_EMBEDDING_CONNECTION_FAILED || 'Embedding connection failed';
                     this.showConnectionFailure = true;
+                    this.scheduleAutoClose();
                 }
                 this.testEmbeddingConnectionInProgress = false;
             },
             error: (error) => {
                 this.connectionFailureMessage = this.vari[0].AI_AGENT_EMBEDDING_CONNECTION_FAILED || 'Embedding Connection Failed';
                 this.showConnectionFailure = true;
+                this.scheduleAutoClose();
                 this.testEmbeddingConnectionInProgress = false;
             }
         });
@@ -437,15 +471,18 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
                 if (response.success) {
                     this.connectionSuccessMessage = response.message || this.vari[0].AI_AGENT_COMPLETION_CONNECTION_SUCCESS || 'Completion connection successful';
                     this.showConnectionSuccess = true;
+                    this.scheduleAutoClose();
                 } else {
                     this.connectionFailureMessage = response.message || this.vari[0].AI_AGENT_COMPLETION_CONNECTION_FAILED || 'Completion connection failed';
                     this.showConnectionFailure = true;
+                    this.scheduleAutoClose();
                 }
                 this.testCompletionConnectionInProgress = false;
             },
             error: (error) => {
                 this.connectionFailureMessage = this.vari[0].AI_AGENT_COMPLETION_CONNECTION_FAILED || 'Completion Connection Failed';
                 this.showConnectionFailure = true;
+                this.scheduleAutoClose();
                 this.testCompletionConnectionInProgress = false;
             }
         });

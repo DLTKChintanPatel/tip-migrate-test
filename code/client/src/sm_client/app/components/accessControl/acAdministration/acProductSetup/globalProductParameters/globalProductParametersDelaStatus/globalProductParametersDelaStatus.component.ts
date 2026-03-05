@@ -263,12 +263,15 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
     }
 
     private formatTimestamp(date: Date): string {
+        const month = (date.getMonth() + 1).toString().padStart(2, '0');
+        const day   = date.getDate().toString().padStart(2, '0');
+        const year  = date.getFullYear();
         const hours = date.getHours();
         const minutes = date.getMinutes();
         const ampm = hours >= 12 ? 'pm' : 'am';
         const displayHours = hours % 12 || 12;
         const displayMinutes = minutes < 10 ? '0' + minutes : minutes;
-        return `${displayHours}:${displayMinutes}${ampm}`;
+        return `${day}/${month}/${year} : ${displayHours}:${displayMinutes}${ampm}`;
     }
 
     /**
@@ -387,7 +390,7 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
             const displayHours = hours % 12 || 12;
             const displayMinutes = minutes < 10 ? '0' + minutes : minutes;
 
-            return `${month}/${day}/${year} : ${displayHours}:${displayMinutes}${ampm}`;
+            return `${day}/${month}/${year} : ${displayHours}:${displayMinutes}${ampm}`;
         } catch (e) {
             return String(skipDate); // Return as-is if parsing fails
         }

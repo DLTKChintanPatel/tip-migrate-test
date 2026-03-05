@@ -1,6 +1,7 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqaservices.service.UserInfo;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -104,6 +105,9 @@ public class DelaController {
 
     @Autowired
     private Tika tika;
+
+    @Autowired
+    private com.tiptech.tipqaservices.service.AttachmentsService attachmentsService;
 
     /**
      * Serves the Agent Card at /.well-known/agent.json
@@ -288,6 +292,13 @@ public class DelaController {
                 conversationService.generateConversationTitle(conversationId, userInfo.getLoginId(), userMessage);
             }
 
+            // Absolute backend base URL so source download links resolve to the backend server
+            // regardless of what origin the browser is on (dev vs production).
+            String delaBaseUrl = request.getScheme() + "://" + request.getServerName()
+                    + (request.getServerPort() != 80 && request.getServerPort() != 443
+                        ? ":" + request.getServerPort() : "")
+                    + request.getContextPath();
+
             List<Map<String, Object>> processedDocs = new ArrayList<>();
             StringBuilder responseText = new StringBuilder();
             MessageIntent intent = classifyMessageIntent(userMessage, false);
@@ -358,11 +369,23 @@ public class DelaController {
                                 responseText.append(completionResponse.getContent());
 
                                 String sources = searchResults.stream()
-                                    .map(result -> result.getDocumentTitle())
-                                    .distinct()
+                                    .filter(r -> r.getDmsn() != null && !r.getDmsn().isEmpty())
+                                    .collect(java.util.stream.Collectors.toMap(
+                                        r -> r.getDmsn(),
+                                        r -> r,
+                                        (existing, replacement) -> existing,
+                                        java.util.LinkedHashMap::new
+                                    ))
+                                    .values().stream()
                                     .limit(3)
-                                    .collect(java.util.stream.Collectors.joining(", "));
-                                responseText.append("\n\n---\n**Sources:** ").append(sources);
+                                    .map(r -> {
+                                        String bu = (r.getBusinessUnit() != null && !r.getBusinessUnit().isEmpty())
+                                            ? r.getBusinessUnit() : userInfo.getBusinessUnit();
+                                        return "[" + r.getDocumentTitle() + "](" + delaBaseUrl + "/sm/dela/document/download?dmsn="
+                                            + r.getDmsn() + "&businessUnit=" + bu + ")";
+                                    })
+                                    .collect(java.util.stream.Collectors.joining("  \n"));
+                                responseText.append("\n\n---\n**Sources:**  \n").append(sources);
                             } else {
                                 responseText.append("I found relevant documents but couldn't generate a response. Please try again.");
                             }
@@ -448,6 +471,13 @@ public class DelaController {
                 conversationService.generateConversationTitle(conversationId, userInfo.getLoginId(), userMessage);
             }
 
+            // Absolute backend base URL so source download links resolve to the backend server
+            // regardless of what origin the browser is on (dev vs production).
+            String delaBaseUrl = request.getScheme() + "://" + request.getServerName()
+                    + (request.getServerPort() != 80 && request.getServerPort() != 443
+                        ? ":" + request.getServerPort() : "")
+                    + request.getContextPath();
+
             List<Map<String, Object>> processedDocs = new ArrayList<>();
             StringBuilder responseText = new StringBuilder();
             MessageIntent intent = classifyMessageIntent(userMessage, false);
@@ -518,11 +548,23 @@ public class DelaController {
                                 responseText.append(completionResponse.getContent());
 
                                 String sources = searchResults.stream()
-                                    .map(result -> result.getDocumentTitle())
-                                    .distinct()
+                                    .filter(r -> r.getDmsn() != null && !r.getDmsn().isEmpty())
+                                    .collect(java.util.stream.Collectors.toMap(
+                                        r -> r.getDmsn(),
+                                        r -> r,
+                                        (existing, replacement) -> existing,
+                                        java.util.LinkedHashMap::new
+                                    ))
+                                    .values().stream()
                                     .limit(3)
-                                    .collect(java.util.stream.Collectors.joining(", "));
-                                responseText.append("\n\n---\n**Sources:** ").append(sources);
+                                    .map(r -> {
+                                        String bu = (r.getBusinessUnit() != null && !r.getBusinessUnit().isEmpty())
+                                            ? r.getBusinessUnit() : userInfo.getBusinessUnit();
+                                        return "[" + r.getDocumentTitle() + "](" + delaBaseUrl + "/sm/dela/document/download?dmsn="
+                                            + r.getDmsn() + "&businessUnit=" + bu + ")";
+                                    })
+                                    .collect(java.util.stream.Collectors.joining("  \n"));
+                                responseText.append("\n\n---\n**Sources:**  \n").append(sources);
                             } else {
                                 responseText.append("I found relevant documents but couldn't generate a response. Please try again.");
                             }
@@ -2027,6 +2069,81 @@ public class DelaController {
             logger.error("Error deleting all conversations", e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(Map.of("error", "Failed to delete conversations: " + e.getMessage()));
+        }
+    }
+
+    // ========================================================================
+    // Document Download Endpoint
+    // Allows Dela AI source file links to trigger a direct file download
+    // ========================================================================
+
+    /**
+     * Download a DMS document referenced in a Dela AI response.
+     *
+     * Dela embeds markdown links of the form:
+     *   [title](/TipQAWeb/sm/dela/document/download?dmsn=X&businessUnit=Y)
+     *
+     * When the user clicks such a link the browser issues a GET to this endpoint.
+     * We resolve the file name and document revision from the Dela SQLite index,
+     * then delegate to the existing AttachmentsService.getDMDocumentFile() —
+     * the same service used by AttachmentController.downloadDMDocument().
+     *
+     * @param dmsn         Document Management Serial Number (from query param)
+     * @param businessUnit Business unit code (from query param)
+     * @param request      HTTP servlet request (for logging)
+     * @return File bytes with Content-Disposition: attachment, or error response
+     */
+    @RequestMapping(value = "/sm/dela/document/download", method = RequestMethod.GET)
+    public ResponseEntity<byte[]> downloadDelaDocument(
+            @org.springframework.web.bind.annotation.RequestParam("dmsn") String dmsn,
+            @org.springframework.web.bind.annotation.RequestParam("businessUnit") String businessUnit,
+            HttpServletRequest request) {
+        try {
+            logger.info("Dela document download requested: dmsn={}, businessUnit={}, user={}", dmsn, businessUnit, userInfo.getLoginId());
+
+            // Look up document metadata stored in the Dela SQLite index
+            Map<String, Object> metadata = sqliteRepository.getDocumentMetadata(dmsn, businessUnit);
+            if (metadata == null) {
+                logger.warn("Document not found in Dela index: dmsn={}", dmsn);
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+            }
+
+            String fileName = (String) metadata.get("fileName");
+            String docRev   = (String) metadata.get("revisionNumber");
+
+            if (fileName == null || fileName.isEmpty()) {
+                logger.warn("No fileName found for dmsn={}", dmsn);
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
+            }
+            if (docRev == null || docRev.isEmpty()) {
+                docRev = "A"; // fallback – most DM documents have at least one revision
+            }
+
+            // Fetch the file bytes via the existing TIP attachments service
+            AttachmentResponseDTO attachment =
+                    attachmentsService.getDMDocumentFile(Long.parseLong(dmsn), docRev, fileName, businessUnit, true, "");
+
+            byte[] contents = attachment.getAttachment();
+            if (contents == null || contents.length == 0) {
+                logger.warn("Empty file returned for dmsn={}", dmsn);
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(null);
+            }
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+            headers.setContentDispositionFormData("attachment", fileName);
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+
+            logger.info("Serving document download: dmsn={}, file={}, size={} bytes, user={}", dmsn, fileName, contents.length, userInfo.getLoginId());
+            return new ResponseEntity<>(contents, headers, HttpStatus.OK);
+
+        } catch (NumberFormatException e) {
+            logger.error("Invalid dmsn value '{}': {}", dmsn, e.getMessage());
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
+        } catch (Exception e) {
+            logger.error("Error downloading Dela document dmsn={}: {}", dmsn, e.getMessage(), e);
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
         }
     }
 

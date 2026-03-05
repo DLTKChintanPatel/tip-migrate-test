@@ -110,7 +110,7 @@ public class DmsBatchController {
     private javax.sql.DataSource tipDataSource;
 
     /** SQLite database path from dela.properties — same path used by DelaSQLiteRepository. */
-    @org.springframework.beans.factory.annotation.Value("${dela.sqlite.path:C:/TipGit/Tip_Data/dela/dela.db}")
+    @org.springframework.beans.factory.annotation.Value("${dela.sqlite.path:C:/Program Files/TIP Technologies, Inc/TIPWEB/dela/dela.db}")
     private String sqliteDatabasePath;
 
     /** Lazily-created JdbcTemplate for the TIP main datasource (Oracle or SQL Server). */
