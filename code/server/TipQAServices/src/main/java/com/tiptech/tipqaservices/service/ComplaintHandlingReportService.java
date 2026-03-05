@@ -163,10 +163,9 @@ public class ComplaintHandlingReportService {
     private CommonCodeMaintService commonCodeMaintService;
 
     public ReportResponseDTO getLetterReport(ChLetterReportRequestDTO req) throws Exception {
-        ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "chLetter" + File.separator + "chLetter.jasper";
-        response = fillChLetterReport(compiledReportFilePath, req);
+        ReportResponseDTO response = fillChLetterReport(compiledReportFilePath, req);
         return response;
     }
 
@@ -221,6 +220,7 @@ public class ComplaintHandlingReportService {
     public ReportResponseDTO getProcessReport(ChProcessReportRequestDTO req) throws Exception {
 
         ReportResponseDTO response = new ReportResponseDTO();
+        
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "chProcess" + File.separator;
         if ("listOfAllCh".equals(req.getReportOption())) {

@@ -92,6 +92,7 @@ public class ChangeManagementReportService extends BaseDAO {
     public ReportResponseDTO generateCmReportFromUI(CmReportRequestDTO request) throws Throwable {
         List<ReportRequestToWriteDTO> reportToWriteList = new ArrayList<>();
         ReportResponseDTO response = new ReportResponseDTO();
+        
         if ("listOfAllCm".equals(request.getReportOption())) {
             response = fillJasperReportForAllCm(request.getCmsnList(), request.getBusinessUnit(), request.isHeaderImage());
             reportToWriteList.add(new ReportRequestToWriteDTO(response, null));

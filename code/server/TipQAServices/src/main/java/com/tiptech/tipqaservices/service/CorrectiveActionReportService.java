@@ -1535,6 +1535,7 @@ public class CorrectiveActionReportService {
         //    .separator+"reports"+File.separator+"caPareto" + File.separator + "caParetoCount.jasper";
         //    response = this.fillParetoCount(compiledReportFilePath, request);
         //}
+
         return response;
     }
 
@@ -1785,7 +1786,6 @@ public class CorrectiveActionReportService {
     }
 
     public ReportResponseDTO generateLateLetterReport(CaLateLetterRequestDTO request) throws Exception {
-        ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "caLateLetter" + File.separator;
         if (!request.isIncludeImage() || userInfo.getReportHeaderImage() == null) {
@@ -1793,8 +1793,7 @@ public class CorrectiveActionReportService {
         } else {
             compiledReportFilePath += "caLateLetterWithImage.jasper";
         }
-        response = this.fillLateLetter(compiledReportFilePath, request);
-        return response;
+        return this.fillLateLetter(compiledReportFilePath, request);
     }
 
     public ReportResponseDTO fillLateLetter(String compiledReportFilePath, CaLateLetterRequestDTO request) throws Exception {
