@@ -703,9 +703,12 @@ export class ShopFloorExecutionDomain extends PaginatedGridDomain<ShopFloorWorkO
     }
 
     getPreventionMessageForLessSerialOnAWorkOrder(numberOfAssignedSerials: number = lodash.size(this.workOrderSerialNumbers),
-            workOrderQty: number = lodash.get(this, "selectedWorkOrderData.orderQty", 0)): string {
-        let message = this.preventionMessageForLessSerialInWoThenRequired.replace("%1%", numberOfAssignedSerials.toString());
-        message = message.replace("%2%", workOrderQty.toString());
+            workOrderQty: number = lodash.get(this, "selectedWorkOrderData.orderQty")
+                ?? lodash.get(this, "currentOperationInfo.woOperationStepRecord.stepQty")
+                ?? this.orderQty
+                ?? 0): string {
+        let message = this.preventionMessageForLessSerialInWoThenRequired.replace("%1%", (numberOfAssignedSerials ?? 0).toString());
+        message = message.replace("%2%", (workOrderQty ?? 0).toString());
         return message;
     }
 
