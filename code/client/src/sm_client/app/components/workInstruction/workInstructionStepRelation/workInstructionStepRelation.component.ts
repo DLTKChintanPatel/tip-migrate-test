@@ -1,4 +1,7 @@
-import { Router } from '@angular/router';
+import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
+import { CommonModule } from '@angular/common';
+'use strict';
+import { Router, RouterModule } from '@angular/router';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
 import { Component, OnInit, signal, viewChild, ChangeDetectionStrategy } from "@angular/core";
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
@@ -21,7 +24,11 @@ import { isNullOrUndefined, objectIsEmpty } from 'src/sm_client/app/utils/object
         RouterOutlet,
         RouterLink,
         RouterLinkActive,
+        CommonModule,
+        RouterModule,        
         GridComponent,
+        GridComponent,
+        GridModule,
         AngularSplitModule
     ]
 })

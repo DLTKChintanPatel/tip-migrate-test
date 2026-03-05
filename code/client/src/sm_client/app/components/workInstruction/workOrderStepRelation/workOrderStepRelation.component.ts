@@ -644,6 +644,12 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     }
 
     addStepRelation() {
+        this.acquireLockAndMarkDirty(
+            'Step Order - Add',
+            () => this.domain.wiLockState.isStepOrderDirty,
+            (value) => { this.domain.wiLockState.isStepOrderDirty = value; },
+            () => this.domain.screenIsViewOnly()
+        );
         this.domain.recordEdited.set(true);
         this.opRecordedEdited.set(true);
         this.opNewRecord.set(true);
@@ -702,7 +708,12 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     RowValidation(data, applyingStepList) {
         if (this.checkIfNewRecord()) {
             this.checkIfNewRecord.set(false);
-            return;
+            // When auto-saving due to a grid selection event, don't stage the incomplete new row.
+            // When the user explicitly clicks Save, allow the save to proceed.
+            if (this.isAutoSaving()) {
+                return;
+            }
+            return true;
         }
         let response = true;
         if (data.stepOrder) {
@@ -855,6 +866,7 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
             if (recordAdded == false) {
                 currentUpdatedSteps.push(lodash.cloneDeep(selectedStep));
             }
+        }
         // Enable Apply button since we now have pending work order changes.
         // Do NOT call releaseLockAndMarkClean here — that would drop pendingSaveCount
         // to 0, releasing the WI lock and disabling button9 and Apply button.
@@ -862,9 +874,6 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         this.selectedStepCopy.set(null);
         this.opRecordedEdited.set(false);
         this.opNewRecord.set(false);
-        this.opRecordedEdited.set(false);
-        this.opNewRecord.set(false);
-        }
     }
 
     updateStepQuantity() {
@@ -1487,7 +1496,13 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
                     e.editorOptions.onValueChanged = function (args) {
                         $log.info('onValueChanged', args);
                         if (self.opRecordedEdited() == false) {
-                            self.selectedStepCopy.set(lodash.cloneDeep(self.selectedStep()));
+                            self.acquireLockAndMarkDirty(
+                                'Step Order',
+                                () => self.domain.wiLockState.isStepOrderDirty,
+                                (value) => { self.domain.wiLockState.isStepOrderDirty = value; },
+                                () => self.domain.screenIsViewOnly(),
+                                () => { self.selectedStepCopy.set(lodash.cloneDeep(self.selectedStep())); }
+                            );
                         }
                         if (e.dataField == "altOperation") {
                             e.row.data.altOperation = args.value;
@@ -1614,7 +1629,13 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
         // this.findFormLoaded.operationFindForm = false;
         if (rows && rows.length > 0 && rows[0] && rows[0].operationCode) {
             if (!this.opRecordedEdited()) {
-                this.selectedStepCopy.set(lodash.cloneDeep(this.selectedStep()));
+                this.acquireLockAndMarkDirty(
+                    'Step Order - Operation Selection',
+                    () => this.domain.wiLockState.isStepOrderDirty,
+                    (value) => { this.domain.wiLockState.isStepOrderDirty = value; },
+                    () => this.domain.screenIsViewOnly(),
+                    () => { this.selectedStepCopy.set(lodash.cloneDeep(this.selectedStep())); }
+                );
             }
             this.gridKey.operationCode = rows[0].operationCode;
             this.gridKey.operationDesc = rows[0].operationDesc;
@@ -1752,7 +1773,13 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
 
     onNotesFocus(): void {
         if (!this.opRecordedEdited()) {
-            this.selectedStepCopy.set(lodash.cloneDeep(this.selectedStep()));
+            this.acquireLockAndMarkDirty(
+                'Step Order - Notes Focus',
+                () => this.domain.wiLockState.isStepOrderDirty,
+                (value) => { this.domain.wiLockState.isStepOrderDirty = value; },
+                () => this.domain.screenIsViewOnly(),
+                () => { this.selectedStepCopy.set(lodash.cloneDeep(this.selectedStep())); }
+            );
             this.domain.recordEdited.set(true);
             this.opRecordedEdited.set(true);
         }
@@ -1802,7 +1829,13 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     workCenterFindFormGridClickOK(data: WorkCenterFindFormEvent): void {
         if (data && data.length > 0 && data[0].workCenter) {
             if (!this.opRecordedEdited()) {
-                this.selectedStepCopy.set(lodash.cloneDeep(this.selectedStep()));
+                this.acquireLockAndMarkDirty(
+                    'Step Order - Work Center',
+                    () => this.domain.wiLockState.isStepOrderDirty,
+                    (value) => { this.domain.wiLockState.isStepOrderDirty = value; },
+                    () => this.domain.screenIsViewOnly(),
+                    () => { this.selectedStepCopy.set(lodash.cloneDeep(this.selectedStep())); }
+                );
             }
             this.gridKey.workCenter = data[0].workCenter;
             this.opRecordedEdited.set(true);
@@ -1836,7 +1869,13 @@ export class WorkOrderStepRelationComponent extends WorkInstructionCommonControl
     departmentFindFormGridClickOK(rows) {
         if (rows != null && rows.length > 0) {
             if (!this.opRecordedEdited()) {
-                this.selectedStepCopy.set(lodash.cloneDeep(this.selectedStep()));
+                this.acquireLockAndMarkDirty(
+                    'Step Order - Department',
+                    () => this.domain.wiLockState.isStepOrderDirty,
+                    (value) => { this.domain.wiLockState.isStepOrderDirty = value; },
+                    () => this.domain.screenIsViewOnly(),
+                    () => { this.selectedStepCopy.set(lodash.cloneDeep(this.selectedStep())); }
+                );
             }
             this.gridKey.deptCode = rows[0].deptCode;
             this.opRecordedEdited.set(true);
