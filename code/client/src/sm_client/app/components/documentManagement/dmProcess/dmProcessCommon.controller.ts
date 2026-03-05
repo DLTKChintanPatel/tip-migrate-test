@@ -1110,7 +1110,7 @@ export class DmProcessCommonController extends BaseComponentController {
                 this.isLockWarningShowing = true;
                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.isLockWarningShowing = false;
-                    this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn);
+                    this.checkRecordLockStatus(this.domain.dmData().dmRecord.dmsn);
                 });
             }
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
