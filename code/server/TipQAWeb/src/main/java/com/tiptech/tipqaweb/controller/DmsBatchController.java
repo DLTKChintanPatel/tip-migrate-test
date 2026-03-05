@@ -257,32 +257,96 @@ public class DmsBatchController {
             String indexingOption = gSetup.getIndexingOption();
             String indexStartDateStr = gSetup.getIndexStartDate();
 
+            // Build dynamic SQL — same filters as DMSDocumentReader
+            StringBuilder sql = new StringBuilder(
+                "SELECT COUNT(*) FROM DM_DOCUMENT WHERE DM_STATUS = 'REL' AND FILENAME IS NOT NULL");
+            List<Object> params = new ArrayList<>();
+
+            // Date-scope filter
             if (("fromDate".equalsIgnoreCase(indexingOption) || "newOnly".equalsIgnoreCase(indexingOption))
                     && indexStartDateStr != null && !indexStartDateStr.trim().isEmpty()) {
-
-                // Parse date in DD/MM/YYYY format (same as DMSDocumentReader)
                 java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy");
                 sdf.setLenient(false);
                 java.util.Date startDate = sdf.parse(indexStartDateStr.trim());
-
-                Long count = tipJdbcTemplate().queryForObject(
-                    "SELECT COUNT(*) FROM DM_DOCUMENT " +
-                    "WHERE DM_STATUS = 'REL' AND FILENAME IS NOT NULL AND DATE_RELEASED >= ?",
-                    Long.class,
-                    new java.sql.Timestamp(startDate.getTime())
-                );
-                long result = count != null ? count : 0L;
-                logger.debug("Scope-filtered total ({}, date={}): {}", indexingOption, indexStartDateStr, result);
-                return result;
+                sql.append(" AND DATE_RELEASED >= ?");
+                params.add(new java.sql.Timestamp(startDate.getTime()));
             }
 
-            // "all" or null: full REL count is scope-correct
-            return getTotalRelDocumentCount();
+            // Document-type filter (mirrors DMSDocumentReader.parseDocumentTypesToExtensions)
+            List<String> allowedExtensions = parseDocumentTypesToExtensions(gSetup.getDocumentTypes());
+            if (allowedExtensions != null && !allowedExtensions.isEmpty()) {
+                sql.append(" AND (");
+                for (int i = 0; i < allowedExtensions.size(); i++) {
+                    if (i > 0) sql.append(" OR ");
+                    sql.append("LOWER(FILENAME) LIKE ?");
+                    params.add(allowedExtensions.get(i));
+                }
+                sql.append(")");
+            }
+
+            Long count = tipJdbcTemplate().queryForObject(sql.toString(), Long.class, params.toArray());
+            long result = count != null ? count : 0L;
+            logger.debug("Scope-filtered total (option={}, docTypes={}): {}",
+                indexingOption, gSetup.getDocumentTypes(), result);
+            return result;
 
         } catch (Exception e) {
             logger.warn("Could not compute scope-filtered total, falling back to full REL count: {}", e.getMessage());
             return getTotalRelDocumentCount();
         }
+    }
+
+    /**
+     * Parse G_SETUP.DOCUMENT_TYPES JSON into LIKE patterns for SQL filtering.
+     * Mirrors DMSDocumentReader.parseDocumentTypesToExtensions() exactly.
+     * Returns null when no filter should be applied (all file types).
+     */
+    private List<String> parseDocumentTypesToExtensions(String documentTypesJson) {
+        if (documentTypesJson == null || documentTypesJson.trim().isEmpty()) {
+            return null;
+        }
+        String cleaned = documentTypesJson.trim().replaceAll("[\\[\\]\"'\\s]", "");
+        if (cleaned.isEmpty() || cleaned.equals("null")) {
+            return null;
+        }
+        List<String> extensions = new ArrayList<>();
+        for (String rawType : cleaned.split(",")) {
+            String type = rawType.trim().toLowerCase();
+            if (type.isEmpty()) continue;
+            switch (type) {
+                case "pdf":
+                    extensions.add("%.pdf");
+                    break;
+                case "word":
+                    extensions.add("%.doc");
+                    extensions.add("%.docx");
+                    break;
+                case "excel":
+                    extensions.add("%.xls");
+                    extensions.add("%.xlsx");
+                    break;
+                case "powerpoint":
+                    extensions.add("%.ppt");
+                    extensions.add("%.pptx");
+                    break;
+                case "images":
+                    extensions.add("%.jpg");
+                    extensions.add("%.jpeg");
+                    extensions.add("%.png");
+                    extensions.add("%.gif");
+                    extensions.add("%.bmp");
+                    extensions.add("%.tif");
+                    extensions.add("%.tiff");
+                    break;
+                case "text":
+                    extensions.add("%.txt");
+                    extensions.add("%.csv");
+                    break;
+                default:
+                    logger.warn("Unknown document type '{}' in DOCUMENT_TYPES — skipping", type);
+            }
+        }
+        return extensions.isEmpty() ? null : extensions;
     }
 
     /**

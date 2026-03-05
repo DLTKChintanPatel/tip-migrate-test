@@ -561,11 +561,11 @@ public class DelaSQLiteRepository {
     }
 
     /**
-     * Get document metadata by DMSN
+     * Get document metadata by DMSN and business unit
      */
-    public Map<String, Object> getDocumentMetadata(String dmsn) {
+    public Map<String, Object> getDocumentMetadata(String dmsn, String businessUnit) {
         try {
-            String sql = "SELECT * FROM dela_documents WHERE dmsn = ?";
+            String sql = "SELECT * FROM dela_documents WHERE dmsn = ? AND business_unit = ?";
 
             return jdbcTemplate.queryForObject(sql,
                 new RowMapper<Map<String, Object>>() {
@@ -584,11 +584,11 @@ public class DelaSQLiteRepository {
                         return metadata;
                     }
                 },
-                dmsn
+                dmsn, businessUnit
             );
 
         } catch (Exception e) {
-            logger.debug("Document metadata not found for DMSN: {}", dmsn);
+            logger.debug("Document metadata not found for DMSN: {}, BU: {}", dmsn, businessUnit);
             return null;
         }
     }
@@ -829,20 +829,6 @@ public class DelaSQLiteRepository {
                             } else {
                                 throw new RuntimeException("Failed to create table " + tableName + " via Python - check Python service logs");
                             }
-
-                            // ===================================================================
-                            // OLD JDBC APPROACH (COMMENTED OUT - CAUSES JVM CRASH)
-                            // ===================================================================
-                            // Statement createTableStmt = connection.createStatement();
-                            // createTableStmt.execute(
-                            //     "CREATE VIRTUAL TABLE " + tableName + " USING vectorlite(" +
-                            //     "  embedding float32[" + dimension + "] cosine, " +
-                            //     "  hnsw(max_elements=100000, M=32, ef_construction=200)" +
-                            //     ")"
-                            // );
-                            // createTableStmt.close();
-                            // ===================================================================
-
                         } else {
                             System.out.println("    ✓ Table " + tableName + " already exists, skipping creation");
                         }
@@ -1145,100 +1131,6 @@ public class DelaSQLiteRepository {
 
             throw new RuntimeException("Failed to insert embedding: " + e.getMessage(), e);
         }
-
-        /* OLD CRASHING JDBC CODE - COMMENTED OUT FOR FUTURE REFERENCE
-        // This code caused JVM crash on Windows with vectorlite v0.2.0
-        // Keeping for documentation purposes only - DO NOT UNCOMMENT
-
-        try {
-            // Convert List<Double> to byte array (float32 format)
-            byte[] embeddingBytes = doublesToBytes(embedding);
-
-            // Also prepare JSON array string as fallback
-            StringBuilder jsonArray = new StringBuilder("[");
-            for (int i = 0; i < embedding.size(); i++) {
-                if (i > 0) jsonArray.append(",");
-                jsonArray.append(embedding.get(i).floatValue());
-            }
-            jsonArray.append("]");
-            String embeddingJson = jsonArray.toString();
-
-            // Insert into vector table
-            return jdbcTemplate.execute((Connection connection) -> {
-                // Load extension on this connection
-                System.out.println("INSERT: Loading vectorlite extension on connection...");
-                System.out.println("INSERT: Extension path: " + extensionPath);
-
-                if (extensionPath == null || extensionPath.isEmpty()) {
-                    throw new RuntimeException("Extension path is null or empty! Extension not loaded during initialization.");
-                }
-
-                try (PreparedStatement loadStmt = connection.prepareStatement("SELECT load_extension(?)")) {
-                    loadStmt.setString(1, extensionPath);
-                    ResultSet rs = loadStmt.executeQuery();
-                    rs.close();
-                    System.out.println("INSERT: ✓ Extension loaded successfully");
-                } catch (SQLException e) {
-                    System.out.println("INSERT: ✗ Failed to load extension: " + e.getMessage());
-                    throw e;
-                }
-
-                // Verify extension is loaded
-                try (PreparedStatement verifyStmt = connection.prepareStatement("SELECT vectorlite_info()")) {
-                    ResultSet rs = verifyStmt.executeQuery();
-                    if (rs.next()) {
-                        System.out.println("INSERT: ✓ Vectorlite verified: " + rs.getString(1));
-                    }
-                    rs.close();
-                } catch (SQLException e) {
-                    System.out.println("INSERT: ✗ Vectorlite verification failed: " + e.getMessage());
-                    throw new RuntimeException("Vectorlite extension not available after loading", e);
-                }
-
-                // Vectorlite HNSW tables require explicit rowid during insertion
-                // Get next rowid from sequence table and increment atomically
-                long nextRowid;
-                try (Statement stmt = connection.createStatement()) {
-                    // Get current value and increment in a single transaction
-                    ResultSet rs = stmt.executeQuery("SELECT next_rowid FROM dela_embedding_sequence WHERE id = 1");
-                    if (rs.next()) {
-                        nextRowid = rs.getLong(1);
-                        System.out.println("INSERT: Next available rowid: " + nextRowid);
-                    } else {
-                        throw new SQLException("Failed to get next rowid from sequence table");
-                    }
-                    rs.close();
-
-                    // Increment the sequence for next use
-                    stmt.executeUpdate("UPDATE dela_embedding_sequence SET next_rowid = next_rowid + 1 WHERE id = 1");
-                }
-
-                // Insert with explicit rowid
-                // Try direct BLOB insertion to bypass vector_from_json() crash on Windows
-                // Use raw float32 bytes instead of JSON conversion
-                String sql = "INSERT INTO dela_embeddings(rowid, embedding) VALUES (?, ?)";
-                System.out.println("INSERT: Executing: " + sql);
-                System.out.println("INSERT: Embedding dimensions: " + embedding.size());
-                System.out.println("INSERT: Embedding bytes length: " + embeddingBytes.length);
-                System.out.println("INSERT: First few values: " + embedding.subList(0, Math.min(5, embedding.size())));
-
-                try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-                    stmt.setLong(1, nextRowid);
-                    // Use setBytes() with raw float32 BLOB data
-                    stmt.setBytes(2, embeddingBytes);
-                    stmt.executeUpdate();
-                    System.out.println("INSERT: ✓ Embedding inserted successfully with rowid: " + nextRowid);
-                    return nextRowid;
-                }
-            });
-
-        } catch (Exception e) {
-            System.out.println("Failed to insert embedding: " + e.getMessage());
-            e.printStackTrace(System.out);
-            throw new RuntimeException("Failed to insert embedding", e);
-        }
-        */
-        // END OF OLD CRASHING CODE
     }
 
     /**
@@ -1287,82 +1179,6 @@ public class DelaSQLiteRepository {
             e.printStackTrace(System.out);
             return List.of();
         }
-
-        /* OLD CRASHING JDBC CODE - COMMENTED OUT
-        if (!vectorExtensionLoaded) {
-            System.out.println("Vector extension not loaded, returning empty results");
-            return List.of();
-        }
-
-        try {
-            // Convert query embedding to JSON format for Vectorlite
-            String queryJson = "[" + String.join(",",
-                queryEmbedding.stream().map(String::valueOf).toArray(String[]::new)) + "]";
-
-            return jdbcTemplate.execute((Connection connection) -> {
-                // Load extension on this connection
-                try (PreparedStatement loadStmt = connection.prepareStatement("SELECT load_extension(?)")) {
-                    loadStmt.setString(1, extensionPath);
-                    loadStmt.execute();
-                }
-
-                // Vectorlite HNSW search query
-                // Uses vectorlite_search() function which leverages HNSW index for O(log n) performance
-                String sql =
-                    "SELECT " +
-                    "  c.chunk_id, " +
-                    "  c.dmsn, " +
-                    "  c.chunk_index, " +
-                    "  c.chunk_text, " +
-                    "  d.document_title, " +
-                    "  d.file_name, " +
-                    "  d.business_unit, " +
-                    "  d.dept_number, " +
-                    "  search.distance as similarity " +
-                    "FROM vectorlite_search(" +
-                    "  'dela_embeddings', " +        // Table name
-                    "  'embedding', " +               // Column name
-                    "  vector_from_json(?), " +       // Query vector
-                    "  ?, " +                         // K (limit)
-                    "  'cosine' " +                   // Distance metric
-                    ") search " +
-                    "INNER JOIN dela_document_chunks c ON c.embedding_rowid = search.rowid " +
-                    "INNER JOIN dela_documents d ON d.dmsn = c.dmsn " +
-                    "WHERE search.distance >= ? " +  // Similarity threshold
-                    "ORDER BY search.distance DESC";
-
-                List<Map<String, Object>> results = new ArrayList<>();
-                try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-                    stmt.setString(1, queryJson);
-                    stmt.setInt(2, limit);
-                    stmt.setDouble(3, similarityThreshold);
-
-                    try (ResultSet rs = stmt.executeQuery()) {
-                        while (rs.next()) {
-                            Map<String, Object> result = new HashMap<>();
-                            result.put("chunkId", rs.getString("chunk_id"));
-                            result.put("dmsn", rs.getString("dmsn"));
-                            result.put("chunkIndex", rs.getInt("chunk_index"));
-                            result.put("chunkText", rs.getString("chunk_text"));
-                            result.put("documentTitle", rs.getString("document_title"));
-                            result.put("fileName", rs.getString("file_name"));
-                            result.put("businessUnit", rs.getString("business_unit"));
-                            result.put("deptNumber", rs.getString("dept_number"));
-                            result.put("similarity", rs.getDouble("similarity"));
-                            results.add(result);
-                        }
-                    }
-                }
-                return results;
-            });
-
-        } catch (Exception e) {
-            System.out.println("Vector search failed: " + e.getMessage());
-            e.printStackTrace(System.out);
-            return List.of();
-        }
-        */
-        // END OF OLD CRASHING SEARCH CODE
     }
 
     /**

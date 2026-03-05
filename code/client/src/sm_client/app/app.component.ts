@@ -196,6 +196,7 @@ export default class AppComponent extends BaseComponentController implements OnI
     moduleAccessMap: Map<string, boolean>;
     selectedBuOnChildGrid: string;
     delaEnabled: boolean = true;  // DELA icon enable/disable flag (default to true for backwards compatibility)
+    private delaAssistantOpen: boolean = false;  // Tracks whether the Dela chatbox is currently open
     private delaStatusChangeListener: any;  // Event listener reference for cleanup
 
     @ViewChild(TipTreeListComponent) treeListComponent: TipTreeListComponent;
@@ -311,8 +312,27 @@ export default class AppComponent extends BaseComponentController implements OnI
 
         // Listen for DELA status changes from admin panel
         this.delaStatusChangeListener = (event: any) => {
+            const enabled = event.detail?.enabled === true;
+
             // Update flag immediately
-            this.delaEnabled = event.detail?.enabled === true;
+            this.delaEnabled = enabled;
+
+            // If disabling and chatbox is open, close it
+            if (!enabled && this.delaAssistantOpen) {
+                try {
+                    const delaElement = document.querySelector('dela-assistant');
+                    if (delaElement) {
+                        const delaWebComponent = delaElement.querySelector('deltek-assistant') as any;
+                        if (delaWebComponent && typeof delaWebComponent.toggleExpand === 'function') {
+                            delaWebComponent.toggleExpand();
+                            this.delaAssistantOpen = false;
+                            $log.info('[App] Dela chatbox closed because Dela was disabled');
+                        }
+                    }
+                } catch (error) {
+                    $log.error('[App] Error closing Dela chatbox on disable:', error);
+                }
+            }
 
             // Force Angular to detect changes
             if (this.changeDetector) {
@@ -1217,6 +1237,7 @@ export default class AppComponent extends BaseComponentController implements OnI
 
                 if (delaWebComponent && typeof delaWebComponent.toggleExpand === 'function') {
                     delaWebComponent.toggleExpand();
+                    this.delaAssistantOpen = !this.delaAssistantOpen;
                 } else {
                     $log.warn('[App] Dela web component not ready yet');
                 }
