@@ -2,7 +2,7 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-7 col-sm-6">
-            <h4>{{ vari[0].SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION}}<span *ngIf="domain.currentSelectedRecord">&nbsp;&mdash; {{domain.currentSelectedRecord.planCode}}</span></h4>
+            <h4>{{ lang().SAMPLE_METHOD_TO_SAMPLE_SIZE_RELATION}}<span *ngIf="domain.currentSelectedRecord">&nbsp;&mdash; {{domain.currentSelectedRecord.planCode}}</span></h4>
         </div>
         <div class="col-md-5 col-sm-6">
             <div class="pull-right">
@@ -18,18 +18,18 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_samplemethod_query" [attr.title]="vari[0].QUERY" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/samplemethodtosamplesize/samplemethodtosamplesizequery']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].QUERY}}
+                <a id="nav_tab_samplemethod_query" [attr.title]="lang().QUERY" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/samplemethodtosamplesize/samplemethodtosamplesizequery']" aria-controls="tab_disposition" role="tab">
+                    {{lang().QUERY}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_samplemethod_list" [attr.title]="vari[0].LIST" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/samplemethodtosamplesize/samplemethodtosamplesizelist']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].LIST}}
+                <a id="nav_tab_samplemethod_list" [attr.title]="lang().LIST" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/samplemethodtosamplesize/samplemethodtosamplesizelist']" aria-controls="tab_disposition" role="tab">
+                    {{lang().LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_samplemethod_form" [attr.title]="vari[0].AQL_RELATION" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/samplemethodtosamplesize/samplemethodtosamplesizeformview']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].AQL_RELATION}}
+                <a id="nav_tab_samplemethod_form" [attr.title]="lang().AQL_RELATION" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/samplemethodtosamplesize/samplemethodtosamplesizeformview']" aria-controls="tab_disposition" role="tab">
+                    {{lang().AQL_RELATION}}
                 </a>
             </li>
         </ul>

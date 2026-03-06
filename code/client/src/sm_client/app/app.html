@@ -26,7 +26,7 @@
             <!-- BEGIN LOGO -->
             <div class="page-logo">
                 <a *ngIf="!userData.dmViewerOnly" class="sidebar-toggler header-icon" (click)="sideBarToggle()">
-                    <span class="glyphicon glyphicon-menu-hamburger" title="{{vari?.[0]?.MAIN_MENU}}" ></span>
+                    <span class="glyphicon glyphicon-menu-hamburger" title="{{lang()?.MAIN_MENU}}" ></span>
                 </a>
                 <span >
                     <img  src="images/workflow.png" title="Workflow"/>
@@ -49,20 +49,20 @@
                  </ul>
                 </div>
                 <a [routerLink]="['/app/documentviewer/documentviewerquery']" class="header-icon">
-                    <span class="glyphicon glyphicon glyphicon-open-file" title="{{vari?.[0]?.DOCUMENT_VIEWER}}" ></span>
+                    <span class="glyphicon glyphicon glyphicon-open-file" title="{{lang()?.DOCUMENT_VIEWER}}" ></span>
                 </a>
                 <a   data-toggle="modal" (click)="showBusinessUnitInfo()" class="header-icon">
-                    <span class="glyphicon glyphicon-info-sign" title="{{vari?.[0]?.BUSINESS_UNIT_INFO}}" style="color: white;" ></span>
+                    <span class="glyphicon glyphicon-info-sign" title="{{lang()?.BUSINESS_UNIT_INFO}}" style="color: white;" ></span>
                 </a>
                 <a (click)="updateDocumentTitleDefault()" *ngIf="!userData.dmViewerOnly" class="header-icon" >
-                    <span class="glyphicon glyphicon-dashboard" title="{{vari?.[0]?.DASHBOARD}}"> </span>
+                    <span class="glyphicon glyphicon-dashboard" title="{{lang()?.DASHBOARD}}"> </span>
                 </a>
                 <!-- <a uiSref="app.transfer({'workFlow': tabWorkFlow})" target="_blank"> -->
                 <a (click)="launchNewTab()" class="header-icon">
-                    <span class="fa fa-external-link" title="{{vari?.[0]?.OPEN_APPLICATION_IN_TAB}}"></span>
+                    <span class="fa fa-external-link" title="{{lang()?.OPEN_APPLICATION_IN_TAB}}"></span>
                 </a>
                 <a   (click)="openClockOnOffModal()" *ngIf="userData?.businessUnitObj?.gBusinessUnitExt?.sendLaborChargingDataExt == 'T'" class="header-icon">
-                    <span class="glyphicon glyphicon-time" title="{{vari?.[0]?.CLOCK_ON_OFF}}"></span>
+                    <span class="glyphicon glyphicon-time" title="{{lang()?.CLOCK_ON_OFF}}"></span>
                 </a>
             </div>
             <!-- END LOGO -->
@@ -87,7 +87,16 @@
                     <!-- BEGIN NOTIFICATION DROPDOWN -->
                     <!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
                     <li class="dropdown dropdown-extended dropdown-notification" id="header_notification_bar">
-                        <div class="header-user-info"><a (click)="initiateChangeBU()" style="color: white; text-decoration: underline;">{{userData.businessUnit}}</a> 
+                        <div class="header-user-info">
+                            <!-- Dela AI Assistant Header Icon -->
+                            <a (click)="delaEnabled ? toggleDelaAssistant() : null"
+                               [title]="delaEnabled ? 'Ask Dela AI Assistant' : 'Dela is disabled by administrator'"
+                               [style.opacity]="delaEnabled ? '1' : '0.3'"
+                               [style.cursor]="delaEnabled ? 'pointer' : 'not-allowed'"
+                               style="margin-right: 12px !important; display: inline-flex !important; align-items: center !important; border: none !important; background: transparent !important; padding: 0 !important; box-shadow: none !important; outline: none !important; width: auto !important; transition: opacity 0.2s ease !important;">
+                                <img src="images/dela-icon.svg" alt="Dela" style="width: 24px !important; height: 24px !important; vertical-align: middle !important; border: none !important; outline: none !important; background: transparent !important; display: block !important;">
+                            </a>
+                            <a (click)="initiateChangeBU()" style="color: white; text-decoration: underline;">{{userData.businessUnit}}</a> 
                             <span *ngIf="(userData.firstName != null && userData.firstName != '') || (userData.lastName != null && userData.lastName != '')">
                                 | {{userData.firstName}} {{userData.lastName}}</span> 
                             <span *ngIf="userData.restrictSupplier">| {{userData.vendorName}} - {{userData.restrictSupplier}}</span>
@@ -107,27 +116,27 @@
                         <ul class="dropdown-menu dropdown-menu-default multi-level">
 
                             <li>
-                                <a   (click)="openAboutModal()">{{vari?.[0]?.ABOUT}}</a>
+                                <a   (click)="openAboutModal()">{{lang()?.ABOUT}}</a>
                             </li>
                             <li>
-                                <a   (click)="openResourceCenter()">{{vari?.[0]?.LEARNING_HUB}}</a>
-                            </li>
-
-                            <li>
-                                <a   (click)="changeLANG()"> {{vari?.[0]?.CHANGE_LANGUAGE}} </a>
+                                <a   (click)="openResourceCenter()">{{lang()?.LEARNING_HUB}}</a>
                             </li>
 
                             <li>
-                                <a   data-toggle="modal" (click)="cleanData()">{{vari?.[0]?.CHANGE_PASSWORD}}</a>
+                                <a   (click)="changeLANG()"> {{lang()?.CHANGE_LANGUAGE}} </a>
+                            </li>
+
+                            <li>
+                                <a   data-toggle="modal" (click)="cleanData()">{{lang()?.CHANGE_PASSWORD}}</a>
                             </li>
                             <li>
-                                <a   (click)="enableLanguage()">{{vari?.[0]?.ENABLE_LANGUAGE}} </a>
+                                <a   (click)="enableLanguage()">{{lang()?.ENABLE_LANGUAGE}} </a>
                             </li>
                             <li>
-                                <a   data-toggle="modal" (click)="userPreference()">{{vari?.[0]?.USER_PREFERENCE}}</a>
+                                <a   data-toggle="modal" (click)="userPreference()">{{lang()?.USER_PREFERENCE}}</a>
                             </li>
                             <li>
-                                <a   (click)="logout()">{{vari?.[0]?.LOGOUT}}</a>
+                                <a   (click)="logout()">{{lang()?.LOGOUT}}</a>
                             </li>
                         </ul>
                     </li>
@@ -135,10 +144,10 @@
             </div>
             <!-- END TOP NAVIGATION MENU -->
         </div>
-        <div class="top-menu" id="loginButton" style="margin-top: 5px" [hidden]="!vari?.[0]?.LOGIN_AS_NEW_USER" *ngIf="!userData">
-            <button id='appButton1' class="btn btn-primary btn-md" type="button" name="button" (click)="loginButtonClick()">{{vari?.[0]?.LOGIN_AS_NEW_USER}}</button>
+        <div class="top-menu" id="loginButton" style="margin-top: 5px" [hidden]="!lang()?.LOGIN_AS_NEW_USER" *ngIf="!userData">
+            <button id='appButton1' class="btn btn-primary btn-md" type="button" name="button" (click)="loginButtonClick()">{{lang()?.LOGIN_AS_NEW_USER}}</button>
         </div>
-        <div class="top-menu" id="loginButton" style="margin-top: 5px" [hidden]="vari?.[0]?.LOGIN_AS_NEW_USER" *ngIf="!userData">
+        <div class="top-menu" id="loginButton" style="margin-top: 5px" [hidden]="lang()?.LOGIN_AS_NEW_USER" *ngIf="!userData">
             <button id='appButton2' class="btn btn-primary btn-md" type="button" name="button" (click)="loginButtonClick()">Login As New User</button>
         </div>
         <!-- END HEADER INNER -->
@@ -196,7 +205,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/favorites.png" title="Master Data">
                             </span>
-                            <span class="title">{{vari?.[0]?.MASTER_DATA}}</span>
+                            <span class="title">{{lang()?.MASTER_DATA}}</span>
                         </a>
                     </li>
 
@@ -212,7 +221,7 @@
                                                     <span class="left-menu-icon">
                                                             <img src="images/icons/modules.png" title="Modules">
                                                         </span>
-                                                        <span class="title">{{vari?.[0]?.MODULES}}&nbsp;</span>
+                                                        <span class="title">{{lang()?.MODULES}}&nbsp;</span>
 
                                               </a>
                                             </h4>
@@ -229,7 +238,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/access_control.png" title="Access Control">
                             </span>
-                            <span class="title">{{vari?.[0]?.ACCESS_CONTROL}}</span>
+                            <span class="title">{{lang()?.ACCESS_CONTROL}}</span>
                         </a>
                     </li>
 
@@ -239,7 +248,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/adv_product_quality.png" title="Adv. Product Quality">
                             </span>
-                            <span class="title">{{vari?.[0]?.ADV_PRODUCT_QUALITY}}</span>
+                            <span class="title">{{lang()?.ADV_PRODUCT_QUALITY}}</span>
                         </a>
                     </li>
 
@@ -248,7 +257,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/audit_management.png" title="Audit Management">
                             </span>
-                            <span class="title">{{vari?.[0]?.AM}}</span>
+                            <span class="title">{{lang()?.AM}}</span>
                         </a>
                     </li>
                     <li class="nav-item side_Menu" *ngIf="(moduleAccessMap?.get('CM') && showModuleToUser('CM'))">
@@ -256,7 +265,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/change_management.png" title="Change Management">
                             </span>
-                            <span class="title">{{vari?.[0]?.CHANGE_MANAGEMENT}}</span>
+                            <span class="title">{{lang()?.CHANGE_MANAGEMENT}}</span>
                         </a>
                     </li>
                     <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('CH') && showModuleToUser('CH')">
@@ -264,7 +273,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/complaint_handling.png" title="Complaint Handling">
                             </span>
-                            <span class="title">{{vari?.[0]?.COMPLAINT_HANDLING}}</span>
+                            <span class="title">{{lang()?.COMPLAINT_HANDLING}}</span>
                         </a>
                     </li>
                     <li class="start nav-item side_Menu" *ngIf="moduleAccessMap?.get('CA') && showModuleToUser('CA')">
@@ -274,7 +283,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/corrective_action.png" title="Corrective Action">
                             </span>
-                            <span class="title">{{vari?.[0]?.CA}}</span>
+                            <span class="title">{{lang()?.CA}}</span>
                         </a>
                     </li>
                     <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('DM') && showModuleToUser('DM')">
@@ -282,7 +291,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/document_management.png" title="Document Management">
                             </span>
-                            <span class="title">{{vari?.[0]?.DOCUMENT_MANAGEMENT}}</span>
+                            <span class="title">{{lang()?.DOCUMENT_MANAGEMENT}}</span>
                         </a>
                     </li>
                     <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('FME') && showModuleToUser('FME')">
@@ -290,7 +299,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/failure_mode_effects.png" title="Failure Mode & Effects">
                             </span>
-                            <span class="title">{{vari?.[0]?.FAILURE_MODE_EFFECTS}}</span>
+                            <span class="title">{{lang()?.FAILURE_MODE_EFFECTS}}</span>
                         </a>
                     </li>
                     <li class="nav-item side_Menu" *ngIf="userData.moduleId != enums.MODULE_NAME.SFE && 
@@ -299,7 +308,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/gage_tool.png" title="Gage Tool">
                             </span>
-                            <span class="title">{{vari?.[0]?.GAGE_AND_TOOL_MANAGEMENT}}</span>
+                            <span class="title">{{lang()?.GAGE_AND_TOOL_MANAGEMENT}}</span>
                         </a>
                     </li>
                     <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('IP') && showModuleToUser('IP')">
@@ -307,7 +316,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/ip_inspection.png" title="In-Process Inspection">
                             </span>
-                            <span class="title">{{vari?.[0]?.IN_PROCESS_INSPECTION}}</span>
+                            <span class="title">{{lang()?.IN_PROCESS_INSPECTION}}</span>
                         </a>
                     </li>
                     <li class="start nav-item side_Menu" *ngIf="moduleAccessMap?.get('NC') && showModuleToUser('NC')" id="ncMenu">
@@ -317,7 +326,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/nonconformance.png" title="Nonconformance">
                             </span>
-                            <span class="title">{{vari?.[0]?.NC}}</span>
+                            <span class="title">{{lang()?.NC}}</span>
                         </a>
                     </li>
                     <li class="nav-item side_Menu" *ngIf="userData.restrictSupplier && moduleAccessMap?.get('RI') && showModuleToUser('RI')">
@@ -327,23 +336,23 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/receiving_inspection.png" title="Source Inspection">
                             </span>
-                            <span class="title">{{vari?.[0]?.SI}}</span>
+                            <span class="title">{{lang()?.SI}}</span>
                         </a>
                     </li>
                     <li class="nav-item side_Menu" *ngIf="!userData.restrictSupplier && moduleAccessMap?.get('RI') && showModuleToUser('RI')">
                         <a (click)="megaMenu('RI', 'images/icons/receiving_inspection.png','riMenuLink')" id="riMenuLink">
                             <span class="left-menu-icon">
-                                <img src="images/icons/receiving_inspection.png" title="{{vari?.[0]?.RECEIVING_INSPECTION}}">
+                                <img src="images/icons/receiving_inspection.png" title="{{lang()?.RECEIVING_INSPECTION}}">
                             </span>
-                            <span class="title">{{vari?.[0]?.RECEIVING_INSPECTION}}</span>
+                            <span class="title">{{lang()?.RECEIVING_INSPECTION}}</span>
                         </a>
                     </li>
                     <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('RSK') && showModuleToUser('RSK')">
                         <a (click)="megaMenu('RSK', 'images/icons/Risk_Management.png','rskMenuLink')" id="rskMenuLink">
                             <span class="left-menu-icon">
-                                <img src="images/icons/Risk_Management.png" title="{{vari?.[0]?.RISK_MANAGEMENT}}">
+                                <img src="images/icons/Risk_Management.png" title="{{lang()?.RISK_MANAGEMENT}}">
                             </span>
-                            <span class="title">{{vari?.[0]?.RISK_MANAGEMENT}}</span>
+                            <span class="title">{{lang()?.RISK_MANAGEMENT}}</span>
                         </a>
                     </li>
                     <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('SN') && showModuleToUser('SN')">
@@ -351,7 +360,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/serialized_inspection.png" title="Serialized Inspection">
                             </span>
-                            <span class="title">{{vari?.[0]?.SERIALIZED_TEST_AND_INSPECTION}}</span>
+                            <span class="title">{{lang()?.SERIALIZED_TEST_AND_INSPECTION}}</span>
                         </a>
                     </li>
                     <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('SPC') && showModuleToUser('SPC')">
@@ -359,7 +368,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/statistical_process_control.png" title="Statistical Process Control">
                             </span>
-                            <span class="title">{{vari?.[0]?.STATISTICAL_PROCESS_CONTROL}}</span>
+                            <span class="title">{{lang()?.STATISTICAL_PROCESS_CONTROL}}</span>
                         </a>
                     </li>
 
@@ -368,7 +377,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/supplier_management.png" title="Supplier Management">
                             </span>
-                            <span class="title">{{vari?.[0]?.SUPPLIER_MANAGEMENT}}</span>
+                            <span class="title">{{lang()?.SUPPLIER_MANAGEMENT}}</span>
                         </a>
                     </li>
                     <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('TCM') && showModuleToUser('TCM')">
@@ -376,7 +385,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/temperature_controlled_material.png" title="Temperature Controlled Material">
                             </span>
-                            <span class="title">{{vari?.[0]?.TEMPERATURE_CONTROLLED_MATERIAL}}</span>
+                            <span class="title">{{lang()?.TEMPERATURE_CONTROLLED_MATERIAL}}</span>
                         </a>
                     </li>
                     <li class="nav-item side_Menu" *ngIf="moduleAccessMap?.get('TM') && showModuleToUser('TM')">
@@ -384,7 +393,7 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/training_management.png" title="Training Management">
                             </span>
-                            <span class="title">{{vari?.[0]?.TRAINING_MANAGEMENT}}</span>
+                            <span class="title">{{lang()?.TRAINING_MANAGEMENT}}</span>
                         </a>
                     </li>
 
@@ -399,7 +408,7 @@
                                     <span class="left-menu-icon">
                                             <img src="images/icons/favorites.png" title="Favorites">
                                         </span>
-                                        <span class="title arrow">{{vari?.[0]?.FAVORITES}}</span>
+                                        <span class="title arrow">{{lang()?.FAVORITES}}</span>
 
                               </a>
                             </h4>
@@ -410,7 +419,7 @@
                           <div id="collapseThree" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingThree">
                             <div class="">
                                 <li class="nav-item side_Menu">
-                                    <a (click)="manageFavorites()" class="nav-link nav-toggle title"> &lt; {{vari?.[0]?.MANAGE_FAVORITES}} &gt; </a>
+                                    <a (click)="manageFavorites()" class="nav-link nav-toggle title"> &lt; {{lang()?.MANAGE_FAVORITES}} &gt; </a>
                                 </li>
                                 <ng-container *ngFor="let fm of selectedFavoriteMenu">
                                     <li class="nav-item side_Menu" *ngIf="fm.isAMIAccess">
@@ -427,14 +436,14 @@
 
                                     <li class="nav-item side_Menu">
                                             <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseFour" aria-expanded="false" aria-controls="collapseFour" id="mruMenuLink" (click)="linkMenuClicked('mruMenuLink')">
-                                                <span class="title">{{vari?.[0]?.MOST_RECENTLY_USED}}</span>
+                                                <span class="title">{{lang()?.MOST_RECENTLY_USED}}</span>
                                             </a>
                                         </li>
                                 </div>
                           <div id="collapseFour" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingFour">
                             <div *ngIf="openItemsArray && openItemsArray.length > 0">
                                 <li *ngFor="let openItem of openItemsArray" class="side_Menu">
-                                    <a (click)="updateDocumentTitle(openItem);navigateTo(openItem.url, openItem.accessType)" data-dismiss="modal" class="nav-link nav-toggle">
+                                    <a (click)="updateDocumentTitle(openItem);navigateToMenuItem(openItem)" data-dismiss="modal" class="nav-link nav-toggle">
                                         <span class="left-menu-icon">
                                             <img src="{{openItem.imageUri}}">
                                         </span>
@@ -456,11 +465,11 @@
                             <span class="left-menu-icon">
                                 <img src="images/icons/shop_floor_execution.png" title="Shop Floor Execution">
                             </span>
-                            <span class="title">{{vari?.[0]?.SHOP_FLOOR_EXECUTION}}</span>
+                            <span class="title">{{lang()?.SHOP_FLOOR_EXECUTION}}</span>
                         </a>
                     </li>
                     <!-- <li class="heading" *ngIf="openItemsArray.length > 0">
-                        <h3>{{vari?.[0]?.MOST_RECENTLY_USED}}</h3>
+                        <h3>{{lang()?.MOST_RECENTLY_USED}}</h3>
                     </li>
                     <li ng-repeat="openItem in openItemsArray">
                         <a (click)="navigateTo(openItem.url, openItem.accessType)" data-dismiss="modal" class="nav-link nav-toggle">
@@ -525,7 +534,7 @@
 <!-- Select Favorites Modal -->
 <div class="modal" id="selectFavoriteModal" tabindex="-1" role="dialog">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
-        <div class="modal-content" *ngIf="vari && vari[0]">
+        <div class="modal-content" *ngIf="lang()">
             <div class="modal-header">
                 <h5 class="modal-title">Favorites</h5>
             </div>
@@ -547,7 +556,7 @@
             </div>
             <div class="modal-footer">
                 <button id='appButton3' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="updateSelectedFavoriteMenu()"> Save</button>
-                <button id='appButton4' type="button" class="btn btn-sm btn-default" data-dismiss="modal" (click)="cancelSelectedFavoriteMenu()">{{ vari && vari.length > 0 ? vari?.[0]?.CANCEL : ''}}</button>
+                <button id='appButton4' type="button" class="btn btn-sm btn-default" data-dismiss="modal" (click)="cancelSelectedFavoriteMenu()">{{ lang()?.CANCEL }}</button>
             </div>
         </div>
     </div>
@@ -562,7 +571,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='appButton5' type="button" class="btn btn-primary" data-dismiss="modal" (click)="handleNumberValidation()" attr.title="{{vari?.[0]?.OK}}" ><div class="fixed-length" style="width: 30px;">{{vari?.[0]?.OK}}</div></button>
+                <button id='appButton5' type="button" class="btn btn-primary" data-dismiss="modal" (click)="handleNumberValidation()" attr.title="{{lang()?.OK}}" ><div class="fixed-length" style="width: 30px;">{{lang()?.OK}}</div></button>
             </div>
         </div>
     </div>
@@ -576,7 +585,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='appButton6' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari && vari.length > 0 ?  vari?.[0]?.OK : ''}}" ><div class="fixed-length" style="width: 30px;">{{ vari && vari.length > 0 ?  vari?.[0]?.OK : ''}}</div></button>
+                <button id='appButton6' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang()?.OK || ''}}" ><div class="fixed-length" style="width: 30px;">{{ lang()?.OK || ''}}</div></button>
             </div>
         </div>
     </div>
@@ -597,12 +606,12 @@
                         </div>
                         <div class="col-md-2" *ngIf="isGtMenu">
                             <div class="pull-right">
-                                <button id='appButton9' class="btn btn-primary" (click)="selectAssetTypeStockRoom()">{{vari?.[0]?.SELECT_TOOL_TYPE}}</button>
+                                <button id='appButton9' class="btn btn-primary" (click)="selectAssetTypeStockRoom()">{{lang()?.SELECT_TOOL_TYPE}}</button>
                             </div>
                         </div>
                         <div class="col-sm-2" *ngIf="isGtMenu">
                             <div class="pull-right">
-                                <label attr.title="{{vari?.[0]?.TOOL_TYPE}}">{{vari?.[0]?.TOOL_TYPE}}</label>
+                                <label attr.title="{{lang()?.TOOL_TYPE}}">{{lang()?.TOOL_TYPE}}</label>
                             </div>
                         </div>
                         <div class="col-sm-1" *ngIf="isGtMenu">
@@ -612,7 +621,7 @@
                         </div>
                         <div class="col-sm-2" *ngIf="isGtMenu">
                             <div class="pull-right">
-                                <label attr.title="{{vari?.[0]?.STOCK_ROOM}}">{{vari?.[0]?.STOCK_ROOM}}</label>
+                                <label attr.title="{{lang()?.STOCK_ROOM}}">{{lang()?.STOCK_ROOM}}</label>
                             </div>
                         </div>
                         <div class="col-sm-1" *ngIf="isGtMenu">
@@ -620,8 +629,8 @@
                                 <input id='app5' type="text" class="form-control" style="width: 60px;" [(ngModel)]="userData.gtData.stockRoom" readonly>
                             </div>
                         </div>
-                            <!-- <label>{{vari?.[0]?.SELECTED_TOOL_TYPE}}</label>
-                            <select id='appDropdown2' [(ngModel)]="selectedStockRoom" class="form-control" ng-options="option as (vari?.[0]?.GT_TYPE + ' - '+ option.gtype + '; ' +vari?.[0]?.STOCK_ROOM + ' - '+ option.stockRoom) for option in gtStockRoomList track by option.gtsnGroup" ng-change="loadMenuItemAccessByStockRoom()"></select> -->
+                            <!-- <label>{{lang()?.SELECTED_TOOL_TYPE}}</label>
+                            <select id='appDropdown2' [(ngModel)]="selectedStockRoom" class="form-control" ng-options="option as (lang()?.GT_TYPE + ' - '+ option.gtype + '; ' +lang()?.STOCK_ROOM + ' - '+ option.stockRoom) for option in gtStockRoomList track by option.gtsnGroup" ng-change="loadMenuItemAccessByStockRoom()"></select> -->
                     </div>
                     <div class="row" *ngIf="megaMenuItem && megaMenuItem.megaMenu">
                         <div class="col-md-3" style="min-height: 450px;" *ngFor="let menu of megaMenuItem.megaMenu.menuItem">
@@ -651,10 +660,10 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vari?.[0]?.NO_ACCESS_TO_DM}}
+                {{lang()?.NO_ACCESS_TO_DM}}
             </div>
             <div class="modal-footer">
-                <button id='appButton10' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari?.[0]?.OK }}"><div class="fixed-length" style="width: 30px;">{{vari?.[0]?.OK }}</div></button>
+                <button id='appButton10' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang()?.OK }}"><div class="fixed-length" style="width: 30px;">{{lang()?.OK }}</div></button>
             </div>
         </div>
     </div>
@@ -667,7 +676,7 @@
         <div class="modal-content" *ngIf="userData">
             <div class="modal-header">
                 <span>
-                    <label class="wrap-lablel" style="width:80px;" attr.title="{{vari?.[0]?.BUSINESS_UNIT_INFO}}">{{vari?.[0]?.BUSINESS_UNIT_INFO}}</label>
+                    <label class="wrap-lablel" style="width:80px;" attr.title="{{lang()?.BUSINESS_UNIT_INFO}}">{{lang()?.BUSINESS_UNIT_INFO}}</label>
                     <img *ngIf="userData?.businessUnitObj?.reportHeaderImage != null || domain.currentBuRecord?.businessUnitObj" class="img-responsive center-block" [src]="getImageHeader()" id="bu-header-image" style="max-height:100px;"/>
                 </span>
             </div>
@@ -679,14 +688,14 @@
                         [disabled]="false"
                     ></dx-html-editor>
                     <tip-attachment-bar #buHomeScreenAttach
-                        [vari]="vari"
+                        [lang]="lang()"
                         [(settings)]="buHomeScreenAttachSettings"
                     ></tip-attachment-bar>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='appButton11' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari?.[0]?.OK}}">
-                    <div class="fixed-length" style="width: 30px;">{{ vari?.[0]?.OK }}</div>
+                <button id='appButton11' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang()?.OK}}">
+                    <div class="fixed-length" style="width: 30px;">{{ lang()?.OK }}</div>
                 </button>
             </div>
         </div>
@@ -694,19 +703,19 @@
 </div>
 
  <!-- Session timeout Counter Modal -->
-<div #timeoutWarning *ngIf="userData && vari && vari[0]" class="modal" id="timeoutWarning" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" data-backdrop="static">
+<div #timeoutWarning *ngIf="userData && lang()" class="modal" id="timeoutWarning" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" data-backdrop="static">
     <div class="modal-dialog" style="margin-top: 165px;width:700px;height:500px;" role="document">
         <div class="modal-content">
             <div class="modal-body" style="font-size:16px;">
-                {{vari[0]?.YOUR_SESSION_WILL_TIMEOUT_IN}} {{sessionTimoutCounter}} {{vari[0]?.SECONDS}}
+                {{lang()?.YOUR_SESSION_WILL_TIMEOUT_IN}} {{sessionTimoutCounter}} {{lang()?.SECONDS}}
                 <br/>
             </div>
             <div class="modal-footer">
                 <button id='appButton12' type="button" class="btn btn-primary" data-dismiss="modal" (click)="extendSession()">
-                    <div class="fixed-length">{{vari[0]?.EXTEND_MY_SESSION}}</div>
+                    <div class="fixed-length">{{lang()?.EXTEND_MY_SESSION}}</div>
                 </button>
                 <button id='appButton13' type="button" class="btn btn-primary" data-dismiss="modal" (click)="logout()">
-                    <div class="fixed-length">{{vari[0]?.LOGOUT_NOW}}</div>
+                    <div class="fixed-length">{{lang()?.LOGOUT_NOW}}</div>
                 </button>
             </div>
         </div>
@@ -714,74 +723,70 @@
 </div>
 
 <!--Download File-->
-<tip-download-file [vari]="vari?.[0]"></tip-download-file>
+<tip-download-file [lang]="lang()"></tip-download-file>
 
 <!--Sfe multiple operation clock-->
-<tip-sfe-multi-op-clock *ngIf="tipSfeMultiOpClockComponent.componentLoaded" [parentScope]="this" [vari]="vari">  </tip-sfe-multi-op-clock>
+<tip-sfe-multi-op-clock *ngIf="tipSfeMultiOpClockComponent.componentLoaded" [parentScope]="this" [lang]="lang()">  </tip-sfe-multi-op-clock>
 
 <!--Clock On/Off-->
-<tip-sfe-clock *ngIf="tipSfeClockComponent.componentLoaded" [lang]="vari"></tip-sfe-clock>
+<tip-sfe-clock *ngIf="tipSfeClockComponent.componentLoaded" [lang]="lang()"></tip-sfe-clock>
 
 <!-- Asset Type Stock Room selection -->
-<asset-type-stock-room-select *ngIf="assetTypeStockRoomSelect.componentLoaded"  [lang]="vari?.[0]" (onOkClicked)="assetTypeStockRoomSelectGridClickOK($event, $event)"></asset-type-stock-room-select>
+<asset-type-stock-room-select *ngIf="assetTypeStockRoomSelect.componentLoaded"  [lang]="lang()" (onOkClicked)="assetTypeStockRoomSelectGridClickOK($event, $event)"></asset-type-stock-room-select>
 
 <!--Operation find form-->
-<tip-operation-find-form *ngIf="operationFindForm.componentLoaded" [lang]="vari?.[0]" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+<tip-operation-find-form *ngIf="operationFindForm.componentLoaded" [lang]="lang()" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
 
 
  <!-- TO DO ANGULAR -->
 <!--Change language Modal-->
-<change-language *ngIf="userData && vari && vari[0]" [scope]="context"></change-language>
+<change-language *ngIf="userData && lang()" [scope]="context"></change-language>
 <!--Enable language Modal-->
-<enable-language *ngIf="userData && vari && vari[0]" [scope]="context"></enable-language>
+<enable-language *ngIf="userData && lang()" [scope]="context"></enable-language>
 <!--Change BU, New default BU Success, BU change faile Modal -->
-<business-unit *ngIf="userData && vari && vari[0]"[scope]="context"></business-unit>
+<business-unit *ngIf="userData && lang()"[scope]="context"></business-unit>
 <!-- Change password, Password Change Success, pw change failed Modal -->
-<password-mgmt *ngIf="userData && vari && vari[0]" [scope]="context"></password-mgmt>
+<password-mgmt *ngIf="userData && lang()" [scope]="context"></password-mgmt>
 <!-- Session timeout / logout message and redirect to home.html -->
-<!-- <session-timeout-and-logout *ngIf="userData && vari && vari[0]" [scope]="context"></session-timeout-and-logout> -->
+<!-- <session-timeout-and-logout *ngIf="userData && lang()" [scope]="context"></session-timeout-and-logout> -->
 <!--About Modal-->
-<about *ngIf="userData && vari && vari[0]" [scope]="context"></about>
+<about *ngIf="userData && lang()" [scope]="context"></about>
 <!--User Preference Modal-->
-<user-preference *ngIf="userData && vari && vari[0]" [scope]="context"></user-preference>
+<user-preference *ngIf="userData && lang()" [scope]="context"></user-preference>
 <!-- New session with different login id is detected / relogin message and redirect to home.html -->
-<new-user-detect-and-logout *ngIf="userData && vari && vari[0]" [scope]="context"></new-user-detect-and-logout>
+<new-user-detect-and-logout *ngIf="userData && lang()" [scope]="context"></new-user-detect-and-logout>
 <!-- General warning modal -->
-<warning-message *ngIf="userData && vari && vari[0]" [scope]="context"></warning-message>
+<warning-message *ngIf="userData && lang()" [scope]="context"></warning-message>
 <!-- License verification message modal -->
-<license-verification *ngIf="userData && vari && vari[0]" [scope]="context"></license-verification>
+<license-verification *ngIf="userData && lang()" [scope]="context"></license-verification>
 <!-- Clock warning modal -->
-<clock-on-off-handler *ngIf="userData && vari && vari[0]" [scope]="context"></clock-on-off-handler>
+<clock-on-off-handler *ngIf="userData && lang()" [scope]="context"></clock-on-off-handler>
 <!-- Enabled Modules modal -->
-<enabled-modules *ngIf="userData && vari && vari[0]" [scope]="context"></enabled-modules>
+<enabled-modules *ngIf="userData && lang()" [scope]="context"></enabled-modules>
 
-<!--commenting it out because popTheMotdPopUp is now migrated to angular.
-uncomment it when can use migrated popTheMotdPopUp. -->
-<!-- MOTD -->
-<!-- <themotdpopup lang='vari[0]' pagescope='vm' *ngIf="motdPopUpLoaded"></themotdpopup> -->
-
-<!--Modal Help-->
-<!-- <tiphelpform lang="vari[0]" pagescope="vm"></tiphelpform> -->
-<div #timeoutWarning *ngIf="userData && vari && vari[0]" class="modal" id="timeoutWarning" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" data-backdrop="static">
+<div #timeoutWarning *ngIf="userData && lang()" class="modal" id="timeoutWarning" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" data-backdrop="static">
     <div class="modal-dialog" style="margin-top: 165px;width:700px;height:500px;" role="document">
         <div class="modal-content">
             <div class="modal-body" style="font-size:16px;">
-                {{vari?.[0]?.YOUR_SESSION_WILL_TIMEOUT_IN}} {{sessionTimoutCounter}} {{vari?.[0]?.SECONDS}}
+                {{lang()?.YOUR_SESSION_WILL_TIMEOUT_IN}} {{sessionTimoutCounter}} {{lang()?.SECONDS}}
                 <br/>
             </div>
             <div class="modal-footer">
                 <button id='appButton14' type="button" class="btn btn-primary" data-dismiss="modal" (click)="extendSession()">
-                    <div class="fixed-length">{{vari?.[0]?.EXTEND_MY_SESSION}}</div>
+                    <div class="fixed-length">{{lang()?.EXTEND_MY_SESSION}}</div>
                 </button>
                 <button id='appButton15' type="button" class="btn btn-primary" data-dismiss="modal" (click)="logout()">
-                    <div class="fixed-length">{{vari?.[0]?.LOGOUT_NOW}}</div>
+                    <div class="fixed-length">{{lang()?.LOGOUT_NOW}}</div>
                 </button>
             </div>
         </div>
     </div>
 </div>
 
-<motd-popup *ngIf="motdPopUpComponent.componentLoaded"></motd-popup>
+<motd-popup *ngIf="motdPopUpComponent.componentLoaded" [lang]="lang()"></motd-popup>
+
+<!-- Dela AI Assistant Integration -->
+<dela-assistant *ngIf="userData"></dela-assistant>
 <script>
  $('.panel-collapse').on('show.bs.collapse', function () {
     $(this).siblings('.panel-heading').addClass('active');

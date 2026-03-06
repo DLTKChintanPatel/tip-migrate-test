@@ -76,7 +76,7 @@ export class DataSegmentExportListComponent extends DataSegmentExportCommonContr
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.dataSegmentExportGridListContainer);
-        gridConfig.columns = this.dataSegmentExportListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.dataSegmentExportListService.getListGridColumns(this.lang());
         gridConfig.scrolling = {
             "mode": 'standard',
             "showScrollbar": 'always',

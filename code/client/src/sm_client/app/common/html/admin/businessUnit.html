@@ -5,8 +5,8 @@
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 165px;">
         <div class="modal-content">
             <div class="modal-header text-center">
-                <h5 class="modal-title " attr.title="{{scope?.vari?.[0]?.SELECT_DATA_TO_CHANGE_THE_BUSINESS_UNIT}}">
-                    <div class="fixed-length" style="width: 270px;">{{scope?.vari?.[0]?.SELECT_DATA_TO_CHANGE_THE_BUSINESS_UNIT}}</div>
+                <h5 class="modal-title " attr.title="{{scope?.lang()?.SELECT_DATA_TO_CHANGE_THE_BUSINESS_UNIT}}">
+                    <div class="fixed-length" style="width: 270px;">{{scope?.lang()?.SELECT_DATA_TO_CHANGE_THE_BUSINESS_UNIT}}</div>
                 </h5>
             </div>
             <div class="modal-body">
@@ -18,25 +18,25 @@
                                     <!--Injecting Grid Directive-->
                                     <div class="col-sm-2">
                                         <div style="text-align:left;display:inline-block;margin-left:2%">
-                                            <button id="defaultBUBtn" class="btn btn-md btn-default" type="button"  (click)="scope.setDefaultBU()" attr.title="{{scope?.vari?.[0]?.SET_DEFAULT}}">
-                                                <div class="fixed-length" style="width: 80px;">{{scope?.vari?.[0]?.SET_DEFAULT}}</div>
+                                            <button id="defaultBUBtn" class="btn btn-md btn-default" type="button"  (click)="scope.setDefaultBU()" attr.title="{{scope?.lang()?.SET_DEFAULT}}">
+                                                <div class="fixed-length" style="width: 80px;">{{scope?.lang()?.SET_DEFAULT}}</div>
                                             </button>
                                         </div>
                                     </div>
                                     <div class="col-sm-6">
                                         <div style="text-align:justify;display:inline-block;margin-left:2%">
-                                            <h5 attr.title="{{scope?.vari?.[0]?.BU_TAB_CLOSE_GENERAL_HINT}}">
-                                                <div>{{scope?.vari?.[0]?.BU_TAB_CLOSE_GENERAL_HINT}}</div>
+                                            <h5 attr.title="{{scope?.lang()?.BU_TAB_CLOSE_GENERAL_HINT}}">
+                                                <div>{{scope?.lang()?.BU_TAB_CLOSE_GENERAL_HINT}}</div>
                                             </h5>
                                         </div>
                                     </div>
                                     <div class="col-sm-4">
                                         <div style="display:inline-block;margin-left:30%;">
-                                            <button id='businessUnitButton1' class="btn btn-md btn-default" type="button" data-dismiss="modal" (click)="scope.cancelBUModal()" attr.title="{{scope?.vari?.[0]?.CANCEL}}">
-                                                <div class="fixed-length" style="width: 55px;">{{scope?.vari?.[0]?.CANCEL}}</div>
+                                            <button id='businessUnitButton1' class="btn btn-md btn-default" type="button" data-dismiss="modal" (click)="scope.cancelBUModal()" attr.title="{{scope?.lang()?.CANCEL}}">
+                                                <div class="fixed-length" style="width: 55px;">{{scope?.lang()?.CANCEL}}</div>
                                             </button>
-                                            <button id="submitBU" class="btn btn-md btn-default" type="button"  (click)="scope.newBUSubmit()" attr.title="{{scope?.vari?.[0]?.SUBMIT}}">
-                                                <div class="fixed-length" style="width: 50px;">{{scope?.vari?.[0]?.SUBMIT}}</div>
+                                            <button id="submitBU" class="btn btn-md btn-default" type="button"  (click)="scope.newBUSubmit()" attr.title="{{scope?.lang()?.SUBMIT}}">
+                                                <div class="fixed-length" style="width: 50px;">{{scope?.lang()?.SUBMIT}}</div>
                                             </button>
                                         </div>
                                     </div>
@@ -52,7 +52,7 @@
                             #selectBuGrid
                             [gridContainer]="selectBuGridContainer"
                             [gridConfig]="selectBuGridConfig"
-                            [lang]="scope.vari[0]"
+                            [lang]="scope.lang()"
                             [templates]="[
                             {
                                 templateName: 'buDetailTemplate',
@@ -72,12 +72,12 @@
     <div class="modal-dialog" style="margin-top: 165px;" role="document">
         <div class="modal-content">
             <div class="modal-body" style="font-size:16px;">
-                {{scope?.vari?.[0]?.DEFAULT_BU_CHANGED}} {{ scope.angularDataService.getUser().getUserData().defaultBU }}
+                {{scope?.lang()?.DEFAULT_BU_CHANGED}} {{ scope.angularDataService.getUser().getUserData().defaultBU }}
                 <br/>
             </div>
             <div class="modal-footer">
-                <button id='businessUnitButton2' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{scope?.vari?.[0]?.OK}}">
-                    <div class="fixed-length" style="width:30px;">{{scope?.vari?.[0]?.OK}}</div>
+                <button id='businessUnitButton2' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{scope?.lang()?.OK}}">
+                    <div class="fixed-length" style="width:30px;">{{scope?.lang()?.OK}}</div>
                 </button>
             </div>
         </div>
@@ -88,11 +88,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{scope?.vari?.[0]?.CHANGING_BU_FAILED}}
+                {{scope?.lang()?.CHANGING_BU_FAILED}}
             </div>
             <div class="modal-footer">
-                <button id='businessUnitButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{scope?.vari?.[0]?.OK }}">
-                    <div class="fixed-length" style="width: 30px;">{{scope?.vari?.[0]?.OK }}</div>
+                <button id='businessUnitButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{scope?.lang()?.OK }}">
+                    <div class="fixed-length" style="width: 30px;">{{scope?.lang()?.OK }}</div>
                 </button>
             </div>
         </div>
@@ -105,7 +105,7 @@
             #detailGrid
             [gridContainer]="detailBuGridContainer"
             [gridConfig]="detailBuGridConfig"
-            [lang]="scope.vari[0]"
+            [lang]="scope.lang()"
             [results]="options.data.childBU">
         </tip-grid>
     </div>

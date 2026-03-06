@@ -28,7 +28,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class Environment extends BaseComponentController implements OnInit, OnDestroy{
     environmentService: EnvironmentService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: EnvironmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -44,7 +43,6 @@ export class Environment extends BaseComponentController implements OnInit, OnDe
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.environmentService = environmentService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -64,8 +62,8 @@ export class Environment extends BaseComponentController implements OnInit, OnDe
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].ENVIRONMENT_HEADER);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().ENVIRONMENT_HEADER);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -95,7 +93,7 @@ export class Environment extends BaseComponentController implements OnInit, OnDe
             if (data?.message) {
                 let message = data?.message;
                 this.warningMessage = this.getVariMessage(message);
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].ENVIRONMENT_HEADER);
+                this.warningMessage = this.warningMessage.replace("%1%", this.lang().ENVIRONMENT_HEADER);
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.headerButtonRowComponent.removeFromGrid();

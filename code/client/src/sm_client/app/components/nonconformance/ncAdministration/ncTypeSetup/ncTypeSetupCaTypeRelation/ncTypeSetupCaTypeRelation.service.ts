@@ -28,7 +28,7 @@ export class NcTypeSetupCaTypeRelationService implements RelationTabServiceInter
     }
 
     getGridColumns(self) {
-        let lang = self.vari[0];
+        let lang = self.lang();
         let columns: Array<TipGridColumn> = [
             {
 				"id":	'ncTypeSetupCaTypeRelationGrid1',

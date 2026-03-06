@@ -5,7 +5,7 @@
             <div class="col-sm-12">
                 <div class="pull-right">
                     <button id='smSurveyResultsButton1' [hidden]="!userData.isWebAdmin || supplierCategoryDomain.isSrSetupReadOnly" class="btn btn-sm btn-primary" type="button" name="button"
-                        (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}
+                        (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}
                     </button>
                 </div>
             </div>
@@ -14,7 +14,7 @@
             connectWith="#SMSurveyResultsParentId .tipitem"
             [elementsArray]="adminDrawerView"
             [isVisible]="true"
-            [lang]="vari[0]"
+            [lang]="lang()"
             *ngIf="isFromSupplierCategoryUIConfig && userData.isWebAdmin"
             [sortableOptions]="sortableOptionsSMDrawer">
         </tip-admin-ui-drawer>
@@ -29,14 +29,14 @@
                     <div *ngFor="let element of criticalView"
                         class="tip-ui-sortable-item"
                         [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                        <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                     </div>
                     <div style="clear: both;"></div>
                 </tip-ui-sortable>
             </div>
             <div class="col-md-4">
                     <fieldset class="scheduler-border tip-ui-sortable-item">
-                        <legend class="scheduler-border" attr.title="{{vari[0].AUDIT_MODULE_RESULTS}}">{{vari[0].AUDIT_MODULE_RESULTS}}</legend> 
+                        <legend class="scheduler-border" attr.title="{{lang().AUDIT_MODULE_RESULTS}}">{{lang().AUDIT_MODULE_RESULTS}}</legend> 
                         <tip-ui-sortable
                             connectWith="#SMSurveyResultsParentId .tipitem" 
                             [(list)]="auditResultsView"
@@ -46,7 +46,7 @@
                             <div *ngFor="let element of auditResultsView"
                                 class="tip-ui-sortable-item"
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                             </div>
                             <div style="clear: both;"></div>
                         </tip-ui-sortable>
@@ -63,13 +63,13 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='smSurveyResultsButton2' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+                <button id='smSurveyResultsButton2' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
             </div>
         </div>
     </div>
 </div>
-<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
-<tip-survey-approval-find-form [lang]="vari[0]" *ngIf="surveyApprovalFindForm.componentLoaded" (onOkClicked)="surveyApprovalFindFormGridClickOK($event)"></tip-survey-approval-find-form>
-<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
-<tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="vari[0]"></tip-info-drill-down>
-<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
+<tip-survey-approval-find-form [lang]="lang()" *ngIf="surveyApprovalFindForm.componentLoaded" (onOkClicked)="surveyApprovalFindFormGridClickOK($event)"></tip-survey-approval-find-form>
+<tip-data-segment-find-form [lang]="lang()" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-info-drill-down *ngIf="infoDrillDown.componentLoaded" [lang]="lang()"></tip-info-drill-down>
+<tip-login-id-find-form [lang]="lang()" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

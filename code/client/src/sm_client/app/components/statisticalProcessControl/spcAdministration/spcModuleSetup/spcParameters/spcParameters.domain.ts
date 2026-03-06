@@ -35,6 +35,7 @@ export class SpcParametersDomain extends EventQueueService<ImSetupDomainEventTyp
     latestSpcSetupSn?: number;
 
     allAttachmentBarComponents: TipAttachmentBarComponent[];
+    attachmentSettings: TipAttachmentSettings;
 
     constructor() {
         super();

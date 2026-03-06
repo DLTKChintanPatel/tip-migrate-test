@@ -25,7 +25,6 @@ export class TempEmptyCodeMaintenanceFormView extends BaseComponentController im
     uiRouter: UIRouter;
     newTempEmptyCodeMaintenanceRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;

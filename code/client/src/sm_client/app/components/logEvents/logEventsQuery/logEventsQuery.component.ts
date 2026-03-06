@@ -39,7 +39,6 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
 
     logEventsQueryService: LogEventsQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: LogEventsDomain;
     navigationService: NavigationService;
     eventTypeList = [ '' ];
@@ -70,7 +69,6 @@ export class LogEventsQuery extends LogEventsCommonController implements OnInit,
         this.domain = logEventsDomain;
         this.angularDataService = tipSharedService.angularDataService;
         // Removed UI-Router reference - replaced with NavigationService
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

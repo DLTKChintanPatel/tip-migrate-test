@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -32,7 +32,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class SerialAssignFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Input() partNumValue: string;
     @Input() woValue: string;
     @Output() onOkClicked= new EventEmitter<SerialAssignFindFormEventType>();
@@ -82,48 +82,48 @@ export class SerialAssignFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'serialnum',
-                "caption":   this.lang.INTERNAL_SERIAL_NUMBER,
+                "caption":   this.lang()?.INTERNAL_SERIAL_NUMBER,
             },
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   this.lang.PART_NUMBER,
+                "caption":   this.lang()?.PART_NUMBER,
             },
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
-                "caption":   this.lang.WORK_ORDER,
+                "caption":   this.lang()?.WORK_ORDER,
             },
             {
                 "alignment": 'center',
                 "dataField": 'operator',
-                "caption":   this.lang.OPERATOR,
+                "caption":   this.lang()?.OPERATOR,
             },
             {
                 "alignment": 'center',
                 "dataField": 'opdatetime',
                 "dataType":  'date',
-                "caption":   this.lang.DATE_OF_OPERATION,
+                "caption":   this.lang()?.DATE_OF_OPERATION,
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastOperation',
-                "caption":   this.lang.LAST_OPERATION,
+                "caption":   this.lang()?.LAST_OPERATION,
             },
             {
                 "alignment": 'center',
                 "dataField": 'custSerialNumber',
-                "caption":   this.lang.CUSTOMER_SERIAL_NUMBER,
+                "caption":   this.lang()?.CUSTOMER_SERIAL_NUMBER,
             },
             {
                 "alignment": 'center',
                 "dataField": 'assetNumber',
-                "caption":   this.lang.ASSET_NUMBER,
+                "caption":   this.lang()?.ASSET_NUMBER,
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption":   this.lang()?.BUSINESS_UNIT,
             }
     ];
 
@@ -155,7 +155,7 @@ export class SerialAssignFindFormComponent implements OnInit {
 
         this.angularDataService.findSerialAssignList( params ).subscribe( data =>{
             if ( data.message ) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.serialAssignList;

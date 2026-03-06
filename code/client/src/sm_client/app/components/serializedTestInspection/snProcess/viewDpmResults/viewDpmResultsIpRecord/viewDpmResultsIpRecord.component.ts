@@ -16,6 +16,7 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
 import { IpRecordsByDpmSnRequestDTO } from "src/sm_client/app/common/dataservice/dto/ipRecordsByDpmSnRequestDTO.model";
 import { IpRecord } from "src/sm_client/app/common/dataservice/domain/ipRecord.model";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
+import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'view-dpm-results-ip-record',
@@ -34,7 +35,6 @@ export class ViewDpmResultsIpRecord extends BaseComponentController implements O
     domain: ViewDpmResultsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     viewDpmResultsIpRecordGridContainer: string;
     viewDpmResultsIpRecordGenericName: string;
     viewDpmResultsIpRecord: IpRecord[];
@@ -50,7 +50,6 @@ export class ViewDpmResultsIpRecord extends BaseComponentController implements O
         this.domain = viewDpmResultsDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
         this.viewDpmResultsIpRecordGridContainer = this.enums.GRID_CONTAINERS_GENERIC_NAMES.VIEW_DPM_RESULTS_IP_RECORD_LIST_GRID_CONTAINER;
         this.viewDpmResultsIpRecordGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.VIEW_DPM_RESULTS_IP_RECORD_LIST_GENERIC_NAME;
         this.viewDpmResultsIpRecord = [];
@@ -81,13 +80,12 @@ export class ViewDpmResultsIpRecord extends BaseComponentController implements O
     ngAfterViewInit(): void {
         this.gridHelper = new GridHelper(this.angularDataService, this.viewDpmResultsIpRecordGridContainer, this.viewDpmResultsIpRecordGenericName, this.dataGrid.getGridInstance());
         let self = this;
-        if ( this.vari ) {
-            this.viewDpmResultsIpRecordGridConfig = this.listGetGridConfig();
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=> {
-                self.vari = self.angularDataService.returnLanguage();
                 self.viewDpmResultsIpRecordGridConfig = self.listGetGridConfig();
             } );
+        } else {
+            this.viewDpmResultsIpRecordGridConfig = this.listGetGridConfig();
         }
     }
 
@@ -114,7 +112,7 @@ export class ViewDpmResultsIpRecord extends BaseComponentController implements O
 
     listGetGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.viewDpmResultsIpRecordGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.viewDpmResultsIpRecordService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.viewDpmResultsIpRecordService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.selection = { "mode": 'single' };

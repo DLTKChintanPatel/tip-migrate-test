@@ -1,6 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, signal} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -58,9 +58,9 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
     sortableOptionsCriticalView: TipUiSortableOptions;
     sortableOptionsContractView: TipUiSortableOptions;
     sortableOptionsInventoryView: TipUiSortableOptions;
-    criticalView: TipQaUiElement[];
-    contractView: TipQaUiElement[];
-    inventoryView: TipQaUiElement[];
+    criticalView = signal<TipQaUiElement[]>([]);
+    contractView = signal<TipQaUiElement[]>([]);
+    inventoryView = signal<TipQaUiElement[]>([]);
     receiving: boolean;
     isStatusViewOnly: boolean;
     dataLoading: boolean;
@@ -117,7 +117,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         } );
 
         this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA', () => {
-            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
             this.updateViews();
         });
 
@@ -134,13 +134,9 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         } );
 
         this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
-            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
             this.navigateWithReload(this.stateName, {});
         } );
-
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
 
         this.subscribeToEventQueueService(this.gtTypeDomain, 'UI_CONFIG_LANGUAGE_CHANGED', () => {
             this.setLanguageFromUiConfiguration();
@@ -166,15 +162,15 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
     setLanguageFromUiConfiguration() {
         const lang = lodash.get(this, "gtTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
     activate() {
         super.activate();
-        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
-            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
-        } else if (this.domain.newRecord == true && (!this.domain.gtMaster || !this.domain.gtMaster.isInitilized)) {
+        if (this.domain.currentSelectedRecord() && this.domain.recordEdited() == false) {
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
+        } else if (this.domain.newRecord() == true && (!this.domain.gtMaster || !this.domain.gtMaster.isInitilized)) {
             this.domain.gtMaster = {};
         }
 
@@ -189,8 +185,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         this.sortableOptionsGTDrawer = {
             "stop":        () => {
                 this.updateGtType();
-            },
-        };
+            }};
         this.sortableOptionsCriticalView = {
             "stop":        () => {
                 this.updateGtType();
@@ -200,7 +195,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
             },
             "update": () => {
                 if (this.receiving) {
-                    this.criticalView.map((i) => {
+                    this.criticalView().map((i) => {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                             this.updateGtType();
@@ -220,7 +215,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
             },
             "update": () => {
                 if (this.receiving) {
-                    this.contractView.map((i) => {
+                    this.contractView().map((i) => {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                             this.updateGtType();
@@ -240,7 +235,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
             },
             "update": () => {
                 if (this.receiving) {
-                    this.inventoryView.map((i) => {
+                    this.inventoryView().map((i) => {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                             this.updateGtType();
@@ -254,17 +249,13 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
 
         if (!this.userData.isWebAdmin  || !this.isFromGtMasterUIConfig || !this.gtTypeDomain || this.gtTypeDomain.screenIsViewOnly) {
             this.sortableOptionsGTDrawer = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsCriticalView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsContractView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsInventoryView = {
-                "disabled": true,
-            };
+                "disabled": true};
         }
     }
 
@@ -278,13 +269,13 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         // TODO: Fix hlog usage - $log.info('updateViews');
         this.formatDate();
         this.domain.gtMasterOrig = lodash.cloneDeep(this.domain.gtMaster);
-        this.assignViewDataSources(this.criticalView, this.contractView, this.inventoryView, this.GTDrawerView);
+        this.assignViewDataSources(this.criticalView(), this.contractView(), this.inventoryView(), this.GTDrawerView);
     }
 
     cancelData() {
         this.domain.gtMaster = lodash.cloneDeep(this.domain.gtMasterOrig);
         this.domain.isGtMasterUpdating = false;
-        this.domain.newRecord = false;
+        this.domain.newRecord.set(false);
         this.updateViews();
         // super.navigateToPage('chlist');
     }
@@ -292,7 +283,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
     /**Set screen in view only mode */
     setScreenViewOnly() {
         this.setIsStatusViewOnly(true);
-        let combinedArrayOfAllSection = [ this.criticalView, this.contractView, this.inventoryView, this.GTDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView(), this.contractView(), this.inventoryView(), this.GTDrawerView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
         if (this.domain.gtMaster.message) {
             this.showWarningMessageWithFocus(this.domain.gtMaster.message);
@@ -335,11 +326,11 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
             this.validData = false;
             if (this.focusId == "") {
                 if (element.elementType == 'number') {
-                    this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+                    this.warningMessage = this.lang().ENTER_VALID_QUANTITY;
                 } else {
-                    this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+                    this.warningMessage = this.lang().ENTER_VALID_VARIABLE;
                 }
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID] || element.label);
+                this.warningMessage = this.warningMessage.replace("%1%", this.lang()[element.displayLabelID] || element.label);
                 this.focusId = element.id + "";
             }
         } else {
@@ -350,15 +341,15 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
     validateRequiredFields() {
         this.validData = true;
         this.focusId = "";
-        this.criticalView.forEach((element) => {
+        this.criticalView().forEach((element) => {
             this.isElementValid(element);
         });
 
-        this.inventoryView.forEach((element) => {
+        this.inventoryView().forEach((element) => {
             this.isElementValid(element);
         });
 
-        this.contractView.forEach((element) => {
+        this.contractView().forEach((element) => {
             this.isElementValid(element);
         });
 
@@ -368,7 +359,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         }
 
         if (!this.domain.gtMaster.toolNum) {
-            this.showWarningMessageWithFocus(this.vari[0].TOOL_NUM_REQUIRED);
+            this.showWarningMessageWithFocus(this.lang().TOOL_NUM_REQUIRED);
             return false;
         }
 
@@ -394,15 +385,15 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
                     if (uiLayoutObj) {
                         // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.contractView, uiLayoutObj.inventoryView, uiLayoutObj.adminDrawerView ]);
-                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.contractView, this.inventoryView, this.GTDrawerView ]);
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView(), this.contractView(), this.inventoryView(), this.GTDrawerView ]);
                         if (uiLayoutObj.criticalView) {
-                            this.criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+                            this.criticalView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.contractView) {
-                            this.contractView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.contractView, this.contractView, allSavedElements, allDefaultElements);
+                            this.contractView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.contractView, this.contractView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.inventoryView) {
-                            this.inventoryView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.inventoryView, this.inventoryView, allSavedElements, allDefaultElements);
+                            this.inventoryView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.inventoryView, this.inventoryView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.adminDrawerView) {
                             this.GTDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.GTDrawerView, allSavedElements, allDefaultElements);
@@ -414,8 +405,8 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
                         // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
-                this.assignViewDataSources(this.criticalView, this.contractView, this.inventoryView, this.GTDrawerView);
-                let combinedArrayOfAllSection = [ this.criticalView, this.contractView, this.inventoryView, this.GTDrawerView ];
+                this.assignViewDataSources(this.criticalView(), this.contractView(), this.inventoryView(), this.GTDrawerView);
+                let combinedArrayOfAllSection = [ this.criticalView(), this.contractView(), this.inventoryView(), this.GTDrawerView ];
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.setAccess();
 
@@ -445,9 +436,9 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
                 if (this.isFromGtMasterUIConfig) {
                     this.uiConfigSetup(); //Only for GtType maintenance
                     if (!this.isWebAdminAndFromUiConfig() || !this.gtTypeDomain || this.gtTypeDomain.screenIsViewOnly) {
-                        uiLayoutUtils.disableValidationIcons(this.criticalView);
-                        uiLayoutUtils.disableValidationIcons(this.inventoryView);
-                        uiLayoutUtils.disableValidationIcons(this.contractView);
+                        uiLayoutUtils.disableValidationIcons(this.criticalView());
+                        uiLayoutUtils.disableValidationIcons(this.inventoryView());
+                        uiLayoutUtils.disableValidationIcons(this.contractView());
                         uiLayoutUtils.disableValidationIcons(this.GTDrawerView);
                     }
                 }
@@ -461,9 +452,9 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
 
     getAllAttachmentBarSettings () {
         let attachmentSettingsArray = [];
-        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.contractView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-        this.inventoryView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.criticalView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.contractView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.inventoryView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
     }
 
@@ -507,15 +498,9 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
                 let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
                 this.lookUpUIElementById.delete(element);
                 elmentToMove.isVisible = true;
-                this.criticalView = this.criticalView.filter(function (el) {
-                    return el.id != element;
-                });
-                this.contractView = this.contractView.filter(function (el) {
-                    return el.id != element;
-                });
-                this.inventoryView = this.inventoryView.filter(function (el) {
-                    return el.id != element;
-                });
+                this.criticalView.update(arr => arr.filter((el) => el.id != element));
+                this.contractView.update(arr => arr.filter((el) => el.id != element));
+                this.inventoryView.update(arr => arr.filter((el) => el.id != element));
                 this.GTDrawerView.push(elmentToMove);
                 this.lookUpUIElementById.set(elmentToMove.id, elmentToMove);
             }
@@ -562,13 +547,13 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.criticalView, this.contractView, this.inventoryView, this.GTDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView(), this.contractView(), this.inventoryView(), this.GTDrawerView ];
         uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the gtType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.criticalView, this.contractView, this.inventoryView, this.GTDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView(), this.contractView(), this.inventoryView(), this.GTDrawerView ];
         uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateGtType.bind(this));
     }
 
@@ -593,6 +578,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
             } else {
                 this.domain.gtMaster.extendedCost = null;
             }
+            this.domain.refreshDataSource.update(val => val + 1);
             this.domain.recordIsEdited();
         }
     }
@@ -602,7 +588,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
 
         ];
 
-        this.criticalView = [
+        this.criticalView.set([
             {
                 "id":                      "unitOfMeasure",
                 "elementType":             "mixedcaseinput",
@@ -802,9 +788,9 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
                 "isValidationIconVisible": true,
                 "helpdoc_key":             "FEDERAL_SUPPLY_CLASSIFICATION"
             }
-        ];
+        ]);
 
-        this.contractView = [
+        this.contractView.set([
             {
                 "id":                      "owningContract",
                 "elementType":             "searchableinput",
@@ -910,9 +896,9 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "DATE_OF_AUTHORIZING_DOCUMENT"
             }
-        ];
+        ]);
 
-        this.inventoryView = [
+        this.inventoryView.set([
             {
                 "id":                      "invDate",
                 "elementType":             "datetime",
@@ -998,11 +984,11 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "ACCOUNT_DURING_LAST_INV"
             }
-        ];
+        ]);
         if (this.isFromGtMasterUIConfig && this.gtTypeDomain) {
-            [ ...this.criticalView,
-                ...this.contractView,
-                ...this.inventoryView
+            [ ...this.criticalView(),
+                ...this.contractView(),
+                ...this.inventoryView()
     ]
                 .forEach(element => {
                     if (element) {
@@ -1036,6 +1022,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         this.domain.gtMaster.invDate = frmtDateToDate(this.domain.gtMaster.invDate);
         this.domain.gtMaster.invRefDocDate = frmtDateToDate(this.domain.gtMaster.invRefDocDate);
         this.domain.gtMaster.invPostDate = frmtDateToDate(this.domain.gtMaster.invPostDate);
+        this.domain.refreshDataSource.update(val => val + 1);
     }
 
     populateCodes() {
@@ -1052,9 +1039,9 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
     saveConfiguration() {
         this.updateRecordsToElementsRelation();
         let gtType = this.gtTypeDomain.gtType.gtype;
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
-        let contractView = uiLayoutUtils.getViewWithoutDataSources(this.contractView, true);
-        let inventoryView = uiLayoutUtils.getViewWithoutDataSources(this.inventoryView, true);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView(), true);
+        let contractView = uiLayoutUtils.getViewWithoutDataSources(this.contractView(), true);
+        let inventoryView = uiLayoutUtils.getViewWithoutDataSources(this.inventoryView(), true);
         let GTDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.GTDrawerView, true);
 
         let uiLayout = { "criticalView": criticalView, "contractView": contractView, "inventoryView": inventoryView, "adminDrawerView": GTDrawerView };
@@ -1071,7 +1058,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
         // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                let warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -1100,7 +1087,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
             switch (eventType) {
                 case "stateChange":
                     if (transitionInfo) {
-                        if ((this.domain.recordEdited && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum &&
+                        if ((this.domain.recordEdited() && this.domain.currentSelectedRecord() && this.domain.currentSelectedRecord().toolNum &&
                                 (transitionInfo.goingToState != "/app/gtmaster/gtmasterpropertyrecord") &&
                                 (transitionInfo.goingToState != "/app/gtmaster/gtmastercalibration") &&
                                 (transitionInfo.goingToState != "/app/gtmaster/gtmasteridentification")) ||
@@ -1146,6 +1133,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
     contractFindFormGridClickOK(selectedRows: ContractFindFormEvent) {
         if (lodash.size(selectedRows)) {
             this.domain.gtMaster.owningContract = selectedRows[0].contract;
+            this.domain.refreshDataSource.update(val => val + 1);
             this.dataModified();
         }
     }
@@ -1159,6 +1147,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
     customerFindFormGridClickOK(selectedRows: CustomerFindFormEvent) {
         if (lodash.size(selectedRows)) {
             this.domain.gtMaster.owningOrganization = selectedRows[0].customer;
+            this.domain.refreshDataSource.update(val => val + 1);
             this.dataModified();
         }
     }
@@ -1172,6 +1161,7 @@ export class GtMasterPropertyRecordComponent extends GtMasterCommonController im
     departmentFindFormGridClickOK(selectedRows: DepartmentFindFormEvent) {
         if (selectedRows != null && selectedRows[0] != null) {
             this.domain.gtMaster.owningDepartment = selectedRows[0].deptNumber;
+            this.domain.refreshDataSource.update(val => val + 1);
             this.dataModified();
         }
     }

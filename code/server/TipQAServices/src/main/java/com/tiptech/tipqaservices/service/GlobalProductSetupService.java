@@ -225,6 +225,27 @@ public class GlobalProductSetupService {
         String[] propertiesToIgnore = {"dbType", "dbUpdateRev", "companyId", "companyName", "location"};
         //Copy updated field from DTO
         PropertyHelper.copyProperties(request, newSetup, propertiesToIgnore);
+
+        // CRITICAL FIX: DELA DMS Indexing Options Configuration
+        // Task: Auto-set INDEX_START_DATE based on INDEXING_OPTION
+        // Format: DD/MM/YYYY (string) → parsed by DMSDocumentReader → converted to Timestamp for SQL
+        // DEFENSIVE: Only applies if INDEXING_OPTION field is set (DELA feature)
+        if (newSetup.getIndexingOption() != null && !newSetup.getIndexingOption().isEmpty()) {
+            if ("newOnly".equals(newSetup.getIndexingOption())) {
+                // "Index Only New Documents" → Set INDEX_START_DATE to current date
+                java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd/MM/yyyy");
+                newSetup.setIndexStartDate(sdf.format(now));
+                org.apache.logging.log4j.LogManager.getLogger(this.getClass())
+                    .info("[DELA] Auto-set INDEX_START_DATE for 'newOnly': {}", newSetup.getIndexStartDate());
+            } else if ("all".equals(newSetup.getIndexingOption())) {
+                // "Index All" → Clear INDEX_START_DATE (not needed)
+                newSetup.setIndexStartDate(null);
+                org.apache.logging.log4j.LogManager.getLogger(this.getClass())
+                    .info("[DELA] Cleared INDEX_START_DATE for 'all' option");
+            }
+            // For "fromDate" → Keep user-selected INDEX_START_DATE from request (no override)
+        }
+
         if(request.isIsCommentsUpdating()) {
             //businessUnit is not used for gSetup, so we use a hard coded business unit of '???'
             long mtsn = memosDAO.updateMemo(session, "AC", request.getCommentsText(), "???", request.getCommentsMtsn()!= null ? request.getCommentsMtsn() : 0L);

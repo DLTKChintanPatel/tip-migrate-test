@@ -3,85 +3,85 @@
     <div id="" class="white-bk">
         <div class = "row">
             <div class = "col-md-3">
-                <div style="display: inline-block;" attr.title="{{vari[0].TRACEABLE_CONFIGURATION_INDENTURED_VIEW}}">{{vari[0].TRACEABLE_CONFIGURATION_INDENTURED_VIEW}}</div>
+                <div style="display: inline-block;" attr.title="{{lang().TRACEABLE_CONFIGURATION_INDENTURED_VIEW}}">{{lang().TRACEABLE_CONFIGURATION_INDENTURED_VIEW}}</div>
             </div>
             <div class = "col-md-6">
                 <dx-check-box id="generateIP" [(ngModel)]="printEvaluateFields.ip" [disabled] = "disablePrintButton()"></dx-check-box>
-                <label attr.title="{{vari[0].INPROCESS_INSPECTION}}" >IP</label>
+                <label attr.title="{{lang().INPROCESS_INSPECTION}}" >IP</label>
                 <dx-check-box id="generateNC" [(ngModel)]="printEvaluateFields.nc" [disabled] = "disablePrintButton()"></dx-check-box>
-                <label attr.title="{{vari[0].NC}}">NC</label>
+                <label attr.title="{{lang().NC}}">NC</label>
                 <dx-check-box id="generateRI" [(ngModel)]="printEvaluateFields.ri" [disabled] = "disablePrintButton()"></dx-check-box>
-                <label attr.title="{{vari[0].RECEIVING_INSPECTION}}">RI</label>
+                <label attr.title="{{lang().RECEIVING_INSPECTION}}">RI</label>
             </div>
         </div>
         <ul class="nav nav-tabs" role="tablist">
             <li id="indentureConfig" role="presentation" routerLinkActive="active" style="max-width:14em">
-                <a attr.title="{{vari[0].CONFIGURATION}}" class="inner_tab wrap-lablel" (click)="openPage()" [routerLink]="[tcManageIndentureTabUrlMap.get('tcManageIndConfig')]" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].CONFIGURATION}}
+                <a attr.title="{{lang().CONFIGURATION}}" class="inner_tab wrap-lablel" (click)="openPage()" [routerLink]="[tcManageIndentureTabUrlMap.get('tcManageIndConfig')]" aria-controls="tab_disposition" role="tab">
+                    {{lang().CONFIGURATION}}
                 </a>
             </li>
             <li id="indentureRouting" role="presentation" routerLinkActive="active" style="max-width:7em">
-                <a attr.title="{{vari[0].ROUTING}}" class="inner_tab wrap-lablel" [hidden]="!domain.manageIndenturedSelectedRow?.workOrder" (click)="openPage()" [routerLink]="[tcManageIndentureTabUrlMap.get('tcManageIndRouting')]" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].ROUTING}}
+                <a attr.title="{{lang().ROUTING}}" class="inner_tab wrap-lablel" [hidden]="!domain.manageIndenturedSelectedRow?.workOrder" (click)="openPage()" [routerLink]="[tcManageIndentureTabUrlMap.get('tcManageIndRouting')]" aria-controls="tab_disposition" role="tab">
+                    {{lang().ROUTING}}
                 </a>
             </li>
             <li id="indentureIp" role="presentation" routerLinkActive="active" style="max-width:16em">
-                <a attr.title="{{vari[0].IP_INSPECTIONS}}" class="inner_tab wrap-lablel" (click)="openPage()" [routerLink]="[tcManageIndentureTabUrlMap.get('tcManageIndIp')]" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].IP_INSPECTIONS}}
+                <a attr.title="{{lang().IP_INSPECTIONS}}" class="inner_tab wrap-lablel" (click)="openPage()" [routerLink]="[tcManageIndentureTabUrlMap.get('tcManageIndIp')]" aria-controls="tab_disposition" role="tab">
+                    {{lang().IP_INSPECTIONS}}
                 </a>
             </li>
             <li id="indentureNc" role="presentation" routerLinkActive="active" style="max-width:12em">
-                <a attr.title="{{vari[0].NONCONFORMANCE}}" class="inner_tab wrap-lablel" (click)="openPage()" [routerLink]="[tcManageIndentureTabUrlMap.get('tcManageIndNc')]" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].NONCONFORMANCE}}
+                <a attr.title="{{lang().NONCONFORMANCE}}" class="inner_tab wrap-lablel" (click)="openPage()" [routerLink]="[tcManageIndentureTabUrlMap.get('tcManageIndNc')]" aria-controls="tab_disposition" role="tab">
+                    {{lang().NONCONFORMANCE}}
                 </a>
             </li>
             <li id="indentureRi" role="presentation" routerLinkActive="active" style="max-width:12em">
-                <a attr.title="{{vari[0].RECEIVING_INSPECTIONS}}" class="inner_tab wrap-lablel" (click)="openPage()" [routerLink]="[tcManageIndentureTabUrlMap.get('tcManageIndRi')]" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].RECEIVING_INSPECTIONS}}
+                <a attr.title="{{lang().RECEIVING_INSPECTIONS}}" class="inner_tab wrap-lablel" (click)="openPage()" [routerLink]="[tcManageIndentureTabUrlMap.get('tcManageIndRi')]" aria-controls="tab_disposition" role="tab">
+                    {{lang().RECEIVING_INSPECTIONS}}
                 </a>
             </li>
             <li id="indentureTi" role="presentation" routerLinkActive="active" style="max-width:12em">
-                <a attr.title="{{vari[0].TEST_INSPECTION}}" class="inner_tab wrap-lablel" (click)="openPage()" [routerLink]="[tcManageIndentureTabUrlMap.get('tcManageIndTi')]" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].TEST_INSPECTION}}
+                <a attr.title="{{lang().TEST_INSPECTION}}" class="inner_tab wrap-lablel" (click)="openPage()" [routerLink]="[tcManageIndentureTabUrlMap.get('tcManageIndTi')]" aria-controls="tab_disposition" role="tab">
+                    {{lang().TEST_INSPECTION}}
                 </a>
             </li>
             <li id="indentureEh" role="presentation" routerLinkActive="active" style="max-width:12em">
-                <a attr.title="{{vari[0].EVENT_HISTORY}}" class="inner_tab wrap-lablel" (click)="openPage()" [routerLink]="['/app/traceableconfiguration/tcmanageindenture/tcmanageindentureeventhistory']" [hidden]="isFromShopFloor || getMenuAccessMatch('SNfrmSnLogEvents5') == 'N'" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].EVENT_HISTORY}}
+                <a attr.title="{{lang().EVENT_HISTORY}}" class="inner_tab wrap-lablel" (click)="openPage()" [routerLink]="['/app/traceableconfiguration/tcmanageindenture/tcmanageindentureeventhistory']" [hidden]="isFromShopFloor || getMenuAccessMatch('SNfrmSnLogEvents5') == 'N'" aria-controls="tab_disposition" role="tab">
+                    {{lang().EVENT_HISTORY}}
                 </a>
             </li>
         </ul>
-        <button id='tcManageIndentureButton1' class="btn btn-md btn-sm btn-default; pull-right" [disabled] = "disablePrintButton()" (click) = "printTraceableConfigReport()">{{vari[0].PRINT}}</button>
-        <button id='tcManageIndentureButton2' class="btn btn-md btn-sm btn-default; pull-right" (click)="clickOk()" >{{vari[0].OK}}</button>
+        <button id='tcManageIndentureButton1' class="btn btn-md btn-sm btn-default; pull-right" [disabled] = "disablePrintButton()" (click) = "printTraceableConfigReport()">{{lang().PRINT}}</button>
+        <button id='tcManageIndentureButton2' class="btn btn-md btn-sm btn-default; pull-right" (click)="clickOk()" >{{lang().OK}}</button>
         <div class="row margin-btn-rows">
             <div class="{{chartWidth}}">
                 <div class="white-bk">
                     <div>
                         <button id='tcManageIndentureButton3' class="btn btn-md btn-sm btn-default" (click)="toggleCharts()"> <span class="fa fa-arrows-h"></span> </button>
-                        <input type="radio" id="showTreeView" name="switchView" [(ngModel)]="showChartView" (ngModelChange)='traceableItemsOnlyChanged()' value="true" checked>
-                        <label for="showTreeView">{{vari[0].SHOW_TREE_VIEW}}</label>
-                        <input type="radio" id="showNodeView" name="switchView" [(ngModel)]="showChartView" (ngModelChange)='traceableItemsOnlyChanged()' value="false">
-                        <label for="showNodeView">{{vari[0].SHOW_NODE_VIEW}}</label>
-                        <input id='tcManageIndenture1' type="checkbox" [(ngModel)]="traceableItemsOnly" (ngModelChange)="traceableItemsOnlyChanged()" [disabled]="domain.externalDomain == null && domain.accessType != 'E'"/><label>{{vari[0].TRACEABLE_ITEMS_ONLY}}</label>
-                        <input id='tcManageIndenture2' type="checkbox" [(ngModel)]="domain.showEventIntervalSegments" (ngModelChange)="showEventIntervalSegmentsChanged()"/><label>{{vari[0].SHOW_EVENT_INTERVAL_SEGMENTS}}</label>
+                        <input type="radio" id="showTreeView" name="switchView" [ngModel]="showChartView()" (ngModelChange)="showChartView.set($event); traceableItemsOnlyChanged()" value="true" checked>
+                        <label for="showTreeView">{{lang().SHOW_TREE_VIEW}}</label>
+                        <input type="radio" id="showNodeView" name="switchView" [ngModel]="showChartView()" (ngModelChange)="showChartView.set($event); traceableItemsOnlyChanged()" value="false">
+                        <label for="showNodeView">{{lang().SHOW_NODE_VIEW}}</label>
+                        <input id='tcManageIndenture1' type="checkbox" [ngModel]="traceableItemsOnly()" (ngModelChange)="traceableItemsOnly.set($event); traceableItemsOnlyChanged()" [disabled]="domain.externalDomain == null && domain.accessType != 'E'"/><label>{{lang().TRACEABLE_ITEMS_ONLY}}</label>
+                        <input id='tcManageIndenture2' type="checkbox" [ngModel]="domain.showEventIntervalSegments()" (ngModelChange)="domain.showEventIntervalSegments.set($event); showEventIntervalSegmentsChanged()"/><label>{{lang().SHOW_EVENT_INTERVAL_SEGMENTS}}</label>
                     </div>
 
-                    <div id="showChart" [hidden]="showChartView == 'false'">
+                    <div id="showChart" [hidden]="showChartView() == 'false'">
                         <tip-tree-list
                             [treeListContainer]="tcManageIndentureContainer"
                             [treeListConfig]="treeListOptions"
                             [results]="tcIndenturedGridList"
                             [stateGenericName]="tcManageIndentureGenericName"
                             [treeHelper]="tcManageIndentureGridHelper"
-                            [lang]="vari[0]">
+                            [lang]="lang()">
                         </tip-tree-list>
                     </div>
-                    <div id="showNode" [hidden]="showChartView == 'true'">
+                    <div id="showNode" [hidden]="showChartView() == 'true'">
                         <div>
-                            <input type="radio" id="showNcTrue" name="showNc" [(ngModel)]="showNc" value="hide" (ngModelChange)='ncNodeView(showNc)'>
-                            <label for="showNcTrue">{{vari[0].EXCLUDE_NONCONFORMANCE}}</label>
-                            <input type="radio" id="showNcFalse" name="showNc" [(ngModel)]="showNc" value="show" (ngModelChange)='ncNodeView(showNc)'>
-                            <label for="showNcFalse">{{vari[0].INCLUDE_NONCONFORMANCE}}</label>
+                            <input type="radio" id="showNcTrue" name="showNc" [ngModel]="showNc()" (ngModelChange)="showNc.set($event); ncNodeView($event)" value="hide">
+                            <label for="showNcTrue">{{lang().EXCLUDE_NONCONFORMANCE}}</label>
+                            <input type="radio" id="showNcFalse" name="showNc" [ngModel]="showNc()" (ngModelChange)="showNc.set($event); ncNodeView($event)" value="show">
+                            <label for="showNcFalse">{{lang().INCLUDE_NONCONFORMANCE}}</label>
                         </div>
                         <tip-node-view
                             (nodeClicked)="setCurrentSelectedFromChartView($event)"
@@ -90,7 +90,7 @@
                     </div>
                 </div>
             </div>
-            <div class="{{pageWidth}}" [hidden]="pageWidth == 'hide'">
+            <div class="{{pageWidth()}}" [hidden]="pageWidth() == 'hide'">
                 <router-outlet></router-outlet>
             </div>
         </div>
@@ -102,44 +102,48 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="col-md-6">{{vari[0].TRAVELER_REPORT_OPTIONS_FOR_GENEALOGY}}</h5>
+                <h5 class="col-md-6">{{lang().TRAVELER_REPORT_OPTIONS_FOR_GENEALOGY}}</h5>
                 <div class="pull-right">
-                    <button id='tcManageIndentureButton4' type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                    <button id='tcManageIndentureButton5' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="printTraceableConfigReport(true)">{{vari[0].OK}}</button>
+                    <button id='tcManageIndentureButton4' type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{lang().CANCEL}}</button>
+                    <button id='tcManageIndentureButton5' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="printTraceableConfigReport(true)">{{lang().OK}}</button>
                 </div>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-md-12">
                         <label style="margin-right: 8px;" class="switch">
-                            <input id="includeBatchData" type="checkbox" [(ngModel)]="includeBatchData" (ngModelChange)="updateLocalStorage()" attr.title="{{vari[0].INCLUDE_COMPLETED_BATCH_DATA}}" />
+                            <input id="includeBatchData" type="checkbox" [ngModel]="includeBatchData()" (ngModelChange)="includeBatchData.set($event); updateLocalStorage()" attr.title="{{lang().INCLUDE_COMPLETED_BATCH_DATA}}" />
                             <span class="slider round"></span>
                         </label>
-                        <label attr.title="{{vari[0].INCLUDE_COMPLETED_BATCH_DATA}}">{{vari[0].INCLUDE_COMPLETED_BATCH_DATA}}</label>
+                        <label attr.title="{{lang().INCLUDE_COMPLETED_BATCH_DATA}}">{{lang().INCLUDE_COMPLETED_BATCH_DATA}}</label>
                         <br/>
                         <label style="margin-right: 8px;" class="switch">
-                            <input id="includeInstructions" type="checkbox" [(ngModel)]="includeInstructions" (ngModelChange)="updateLocalStorage()" attr.title="{{vari[0].INCLUDE_INSTRUCTIONS}}" />
+                            <input id="includeInstructions" type="checkbox" [ngModel]="includeInstructions()" (ngModelChange)="includeInstructions.set($event); updateLocalStorage()" attr.title="{{lang().INCLUDE_INSTRUCTIONS}}" />
                             <span class="slider round"></span>
                         </label>
-                        <label attr.title="{{vari[0].INCLUDE_INSTRUCTIONS}}">{{vari[0].INCLUDE_INSTRUCTIONS}}</label>
+                        <label attr.title="{{lang().INCLUDE_INSTRUCTIONS}}">{{lang().INCLUDE_INSTRUCTIONS}}</label>
                         <br/>
-                        <label style="margin-right: 8px;" class="switch" *ngIf="userData?.businessUnitObj?.activateTimeCharging == 'T'">
-                            <input id="includeTimeCharges" type="checkbox" [(ngModel)]="includeTimeCharges" (ngModelChange)="updateLocalStorage()" attr.title="{{vari[0].INCLUDE_TIME_CHARGES}}" />
-                            <span class="slider round"></span>
-                        </label>
-                        <label attr.title="{{vari[0].INCLUDE_TIME_CHARGES}}" *ngIf="userData?.businessUnitObj?.activateTimeCharging == 'T'">{{vari[0].INCLUDE_TIME_CHARGES}}</label>
-                        <br/>
-                        <label style="margin-right: 8px;" class="switch">
-                            <input id="printRelatedAttachments" type="checkbox" [(ngModel)]="printRelatedAttachments" attr.title="{{vari[0].PRINT_RELATED_ATTACHMENTS}}"/>
-                            <span class="slider round"></span>
-                        </label>
-                        <label attr.title="{{vari[0].PRINT_RELATED_ATTACHMENTS}}">{{vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
+                        @if (userData?.businessUnitObj?.activateTimeCharging == 'T') {
+                            <label style="margin-right: 8px;" class="switch">
+                                <input id="includeTimeCharges" type="checkbox" [ngModel]="includeTimeCharges()" (ngModelChange)="includeTimeCharges.set($event); updateLocalStorage()" attr.title="{{lang().INCLUDE_TIME_CHARGES}}" />
+                                <span class="slider round"></span>
+                            </label>
+                        }
+                        @if (userData?.businessUnitObj?.activateTimeCharging == 'T') {
+                            <label attr.title="{{lang().INCLUDE_TIME_CHARGES}}">{{lang().INCLUDE_TIME_CHARGES}}</label>
+                        }
                         <br/>
                         <label style="margin-right: 8px;" class="switch">
-                            <input id="printRelatedAttachmentsAndLinkedDm" type="checkbox" [(ngModel)]="printRelatedAttachmentsAndLinkedDm" attr.title="{{vari[0].PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM}}"/>
+                            <input id="printRelatedAttachments" type="checkbox" [ngModel]="printRelatedAttachments()" (ngModelChange)="printRelatedAttachments.set($event)" attr.title="{{lang().PRINT_RELATED_ATTACHMENTS}}"/>
                             <span class="slider round"></span>
                         </label>
-                        <label attr.title="{{vari[0].PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM}}">{{vari[0].PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM}}</label>
+                        <label attr.title="{{lang().PRINT_RELATED_ATTACHMENTS}}">{{lang().PRINT_RELATED_ATTACHMENTS}}</label>
+                        <br/>
+                        <label style="margin-right: 8px;" class="switch">
+                            <input id="printRelatedAttachmentsAndLinkedDm" type="checkbox" [ngModel]="printRelatedAttachmentsAndLinkedDm()" (ngModelChange)="printRelatedAttachmentsAndLinkedDm.set($event)" attr.title="{{lang().PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM}}"/>
+                            <span class="slider round"></span>
+                        </label>
+                        <label attr.title="{{lang().PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM}}">{{lang().PRINT_RELATED_ATTACHMENTS_AND_LINKED_DM}}</label>
                     </div>
                 </div>
             </div>
@@ -149,8 +153,8 @@
 
 <tip-condition-format
     moduleType="FM"
-    [lang]="vari[0]"
+    [lang]="lang()"
     (onContentReady)="formatConditionsUpdated($event)"
     (onConditionUpdated)="formatConditionsUpdated($event)">
 </tip-condition-format>
-<tip-download-file [vari]="vari"></tip-download-file>
+<tip-download-file [lang]="lang()"></tip-download-file>

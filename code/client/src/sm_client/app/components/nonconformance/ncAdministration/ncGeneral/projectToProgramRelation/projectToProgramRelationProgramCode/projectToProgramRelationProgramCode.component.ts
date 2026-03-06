@@ -47,7 +47,6 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
     domain: ProjectToProgramRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     relationDataEdited: boolean = false;
     relationNewRecord: boolean = false;
     programGridkey: ProjectProgramRelDTO = null;
@@ -121,7 +120,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.projectToProgramRelGridContainer);
-        gridConfig.columns = this.projectToProgramRelationProgramCodeService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.projectToProgramRelationProgramCodeService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -242,7 +241,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
     }
 
     deleteProgramCodeRelation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
@@ -293,7 +292,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
             this.projectToProgramRelationProgramCodeService.saveProjectToProgramCode(params).subscribe(data => {
                 if (data.message) {
                     if (data.message == "ENTER_VALID_PROGRAM_CODE") {
-                        this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_Program_CODE, MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(this.lang().ENTER_VALID_Program_CODE, MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gprojectProgramRelPk != 0) {
                             this.loadProjectToProgramData();
                             this.clearFlags();
@@ -355,7 +354,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
                 }
                 params.project = lodash.get(this.domain, 'currentSelectedRecord.project');
             } else {
-                this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_PROGRAM_CODE, MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.lang().ENTER_VALID_PROGRAM_CODE, MESSAGE_DIALOG_BOX.OK);
                 exists = true;
             }
         }
@@ -483,7 +482,7 @@ export class ProjectToProgramRelationProgramCode extends ProjectToProgramRelatio
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

@@ -47,7 +47,6 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
     navigationService: NavigationService;
     newCommodityToCommonCritRecord: RiCommodityToCommonDTO;
     record: GCommCode;
-    vari: any[];
     readOnly: boolean;
     commonCriteriaFindFormComponent = new LazyLoadedChildHelper<CommonCriteriaFindFormComponent>();
     mapSource: DataSource<RiCommodityToCommonDTO, RiCommodityToCommonDTO>;
@@ -150,7 +149,7 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
     getCommodityToCommonCritGridConfig() {
         const self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.riCommodityToCommonCritListGridContainer);
-        gridConfig['columns'] = this.riCommodityToCommonCritService.getListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.riCommodityToCommonCritService.getListGridColumns(this.lang());
         gridConfig['paging'] = {
             "pageSize": 10
         };
@@ -274,7 +273,7 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
     }
 
     openDeleteConfirmationModal() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -357,7 +356,7 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
 
     isValidToSave() {
         if (isNullOrEmptyString(this.currentSelectedRecord.critCode)) {
-            let warningMessage = this.vari[0].ENTER_VALID_COMMON_CRITERIA;
+            let warningMessage = this.lang().ENTER_VALID_COMMON_CRITERIA;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
@@ -367,7 +366,7 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
         }).indexOf(this.currentSelectedRecord.critCode) != this.riCommodityToCommonCritListGridData.map(item => {
             return item.critCode;
         }).lastIndexOf(this.currentSelectedRecord.critCode)) {
-            let warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+            let warningMessage = this.lang().DUPLICATE_CRITERIA_EXISTS;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
@@ -382,7 +381,7 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
 
         let exist = relationList.some(item => this.riCommodityToCommonCritListGridData.some(item2 => item2.critCode == item.critCode));
         if (exist) {
-            let warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+            let warningMessage = this.lang().DUPLICATE_CRITERIA_EXISTS;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
@@ -397,7 +396,7 @@ export class RiCommodityToCommonCrit extends BaseComponentController implements 
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

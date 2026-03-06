@@ -33,7 +33,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class AmPassFailCodeQuery extends BaseComponentController implements OnInit, OnDestroy {
     amPassFailCodeQueryService: AmPassFailCodeQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: AmPassFailCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -48,7 +47,6 @@ export class AmPassFailCodeQuery extends BaseComponentController implements OnIn
         this.domain = amPassFailCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -71,7 +69,7 @@ export class AmPassFailCodeQuery extends BaseComponentController implements OnIn
         this.amPassFailCodeQueryService.getAmPassFailCodes(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("getAmPassFailCodes results: ", data);
             if (data?.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                  this.domain.originalGridData = data?.amPfCodes;
@@ -83,7 +81,7 @@ export class AmPassFailCodeQuery extends BaseComponentController implements OnIn
                     this.domain.currentRecordIndex = -1;
                 }
                 if (data?.maxExceeded) {
-                    let warningMessage = this.vari[0].RESULT_EXCEEDED_MAX_RECORD_COUNT;
+                    let warningMessage = this.lang().RESULT_EXCEEDED_MAX_RECORD_COUNT;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 }
                 this.navigate(['/app/ampassfailcode/ampassfailcodelist']);

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridColumn} from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -27,7 +27,7 @@ import { GtConsumables } from "src/sm_client/app/common/dataservice/domain/gtCon
 })
 
 export class ConsumableItemFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<GtConsumables[]>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -65,27 +65,27 @@ export class ConsumableItemFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'itemNumber',
-                "caption":   this.lang.CONSUMABLE_ITEM
+                "caption":   this.lang()?.CONSUMABLE_ITEM
             },
             {
                 "alignment": 'center',
                 "dataField": 'itemDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption":   this.lang()?.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'category',
-                "caption":   this.lang.CATEGORY_CODE
+                "caption":   this.lang()?.CATEGORY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'manufacturer',
-                "caption":   this.lang.MANUFACTURER
+                "caption":   this.lang()?.MANUFACTURER
             },
             {
                 "alignment": 'center',
                 "dataField": 'cost',
-                "caption":   this.lang.COST
+                "caption":   this.lang()?.COST
             }
         ];
 
@@ -102,7 +102,7 @@ export class ConsumableItemFindFormComponent implements OnInit {
 
         this.angularDataService.getConsumableItemList(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.consumableItemList;

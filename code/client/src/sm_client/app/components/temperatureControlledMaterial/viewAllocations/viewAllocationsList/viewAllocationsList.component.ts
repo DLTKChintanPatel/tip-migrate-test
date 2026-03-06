@@ -39,6 +39,7 @@ import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComp
 import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicComponents/tip-date-field/tip-date-field.module';
 import { FormsModule } from '@angular/forms';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
 	selector: 'view-allocations-list',
@@ -145,15 +146,14 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
         
         this.viewAllocationsMassUpdateGridHelper = new GridHelper(this.angularDataService, 
                 this.viewAllocationsMassUpdateGridContainer, this.viewAllocationsMassUpdateGridGenericName, this.viewAllocationsMassUpdateGrid.getGridInstance());
-        if ( this.vari ) {
-            this.viewAllocationsGridConfig = this.getListGridConfig();
-            this.matAllocOvrrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this);
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
                 this.viewAllocationsGridConfig = this.getListGridConfig();
                 this.matAllocOvrrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this);
             } );
+        } else {
+            this.viewAllocationsGridConfig = this.getListGridConfig();
+            this.matAllocOvrrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this);
         }
         this.conditionFormatComponent.setupConditionFormat();
         this.setCommentsEditorConfig();
@@ -248,7 +248,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
 
     getListGridConfig () : TipGridConfig<ViewAllocationQueryResponseDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-        gridConfig.columns = this.viewAllocationsListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.viewAllocationsListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.selection = {
@@ -292,7 +292,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
 
         gridConfig.stateStoring = this.viewAllocationsListGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.viewAllocationsListGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.vari[0], this.openConditionalFormattingModal.bind(this), (e) => {
+        gridConfig.toolbar.items.unshift(GridHelper.getConditionFormatConfig(this.lang(), this.openConditionalFormattingModal.bind(this), (e) => {
             this.getTcmImSetup(e);
         }));
         return gridConfig;
@@ -404,7 +404,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
             self = this;
         }
         let gridConfig = GridComponent.getGridDefaultConfig(this.materialExpViewOverGridContainer);
-        gridConfig.columns = self.viewAllocationsListService.getMaterialExpirViewOverrideGridColumns(this.vari[0]);
+        gridConfig.columns = self.viewAllocationsListService.getMaterialExpirViewOverrideGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
 
@@ -463,7 +463,7 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
 
     getViewAllocationsMassUpdateListGridConfig(): TipGridConfig<ViewAllocationQueryResponseDTO> {
         let viewAllocationsrMassUpdateListGridConfig = GridComponent.getGridDefaultConfig(this.materialExpViewOverGridContainer);
-        viewAllocationsrMassUpdateListGridConfig.columns = this.viewAllocationsListService.getViewAllocationsrMassUpdateListColumns(this.vari[0]);
+        viewAllocationsrMassUpdateListGridConfig.columns = this.viewAllocationsListService.getViewAllocationsrMassUpdateListColumns(this.lang());
         viewAllocationsrMassUpdateListGridConfig.wordWrapEnabled = true;
         viewAllocationsrMassUpdateListGridConfig['height'] = 400;
         viewAllocationsrMassUpdateListGridConfig.scrolling = {
@@ -624,23 +624,33 @@ export class ViewAllocationsList extends ViewAllocationsCommonController impleme
 
     updateDmWhereUsedList(updatedInfo: ViewAllocationDTO[]): void {
         if (lodash.size(updatedInfo) && lodash.size(this.domain.currentGridResults)) {
-            this.viewAllocMassUpdateAttachementComponent.settings.prevAttachGrp = this.viewAllocMassUpdateAttachementComponent.settings.attachmentGrp;
-            this.viewAllocMassUpdateAttachementComponent.settings.dmWhereUsedDTOList = [];
+            const viewAllocSettings = this.viewAllocMassUpdateAttachementComponent.settings();
+            this.viewAllocMassUpdateAttachmentSettings = {
+                ...viewAllocSettings,
+                prevAttachGrp: viewAllocSettings.attachmentGrp,
+                dmWhereUsedDTOList: []
+            };
             for (let savedRow of updatedInfo) {
                 let prevRow = this.domain.currentGridResults.find(row => row.imMaterialAllocationPk == savedRow.imMaterialAllocationPk);
                 if (prevRow && savedRow.attachmentGrp != prevRow.attachmentGrp) {
-                    this.viewAllocMassUpdateAttachementComponent.settings.dmWhereUsedDTOList.push({
+                    this.viewAllocMassUpdateAttachmentSettings.dmWhereUsedDTOList.push({
                         attachmentGrp: savedRow.attachmentGrp ?? 0,
                         prevAttachGrp: prevRow.attachmentGrp ?? 0,
-                        moduleType:    this.viewAllocMassUpdateAttachementComponent.settings.moduleType,
-                        businessUnit:  this.viewAllocMassUpdateAttachementComponent.settings.businessUnit,
+                        moduleType:    this.viewAllocMassUpdateAttachmentSettings.moduleType,
+                        businessUnit:  this.viewAllocMassUpdateAttachmentSettings.businessUnit,
                         seqSuppNum:    prevRow.inventoryItemNumber,
                         partAssetNum:  prevRow.partNumber,
                         attachBarName: "Change Comments"
                     });
                 }
             }
-            TipAttachmentBarComponent.updateDmWhereUsedList([this.viewAllocMassUpdateAttachementComponent]);
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.viewAllocMassUpdateAttachmentSettings],
+                this.viewAllocMassUpdateAttachementComponent.attachmentService,
+                this.viewAllocMassUpdateAttachementComponent.lang()
+            );
         }
     }
 }

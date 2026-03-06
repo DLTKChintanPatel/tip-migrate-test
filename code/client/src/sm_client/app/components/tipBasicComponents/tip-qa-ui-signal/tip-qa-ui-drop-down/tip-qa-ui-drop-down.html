@@ -1,0 +1,50 @@
+<!-- --ignore-html-conversion -->
+@if (!multiple()) {
+    <select id="{{element().id}}" [ngModel]="element().dataSource?.[element().bindValue]" class="form-control"
+        [ngClass]="{'required-field': element().drawRedBorder || element().isRequired}"
+        (ngModelChange)="onModelChange($event)"
+        [disabled]="element().isReadOnly" (keyup)="onEnterKey($event)"
+        (focus)="onFocusEvent()">
+        @if (dropDownHasGroups()) {
+            @for (group of groupedSelectionOptions(); track group.name) {
+                <optgroup [attr.label]="group.name">
+                    @for (temp of group.values; track temp.id) {
+                        <option [value]="temp.id">
+                            {{temp.name}}
+                        </option>
+                    }
+                </optgroup>
+            }
+        } @else {
+            @for (temp of dropDownSelectionOptions(); track temp.id) {
+                <option [value]="temp.id" [hidden]="temp.isItemDeleted">
+                    {{temp.name}}
+                </option>
+            }
+        }
+    </select>
+} @else {
+    <select multiple id="{{element().id}}" [ngModel]="element().dataSource?.[element().bindValue]" class="form-control"
+        [ngClass]="{'required-field': element().drawRedBorder || element().isRequired}"
+        (ngModelChange)="onModelChange($event)"
+        [disabled]="element().isReadOnly" (keyup)="onEnterKey($event)"
+        (focus)="onFocusEvent()" >
+        @if (dropDownHasGroups()) {
+            @for (group of groupedSelectionOptions(); track group.name) {
+                <optgroup [attr.label]="group.name">
+                    @for (temp of group.values; track temp.id) {
+                        <option [value]="temp.id">
+                            {{temp.name}}
+                        </option>
+                    }
+                </optgroup>
+            }
+        } @else {
+            @for (temp of dropDownSelectionOptions(); track temp.id) {
+                <option [value]="temp.id">
+                    {{temp.name}}
+                </option>
+            }
+        }
+    </select>
+}

@@ -1,6 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ChangeDetectionStrategy, signal, effect, viewChild, viewChildren} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -11,13 +11,13 @@ import { NotificationService } from "src/sm_client/app/common/notification/notif
 import { GtMasterService } from "../gtMaster.service";
 import { GtMasterDomain } from "../gtMaster.domain";
 import { GtMasterCalibrationService } from "./gtMasterCalibration.service";
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { TipAdminUiDrawerComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component';
 import { dateToFrmtDate, frmtDateToDate } from 'src/sm_client/app/utils/dateUtils';
 import { SupplierNameRequestDTO } from 'src/sm_client/app/common/dataservice/dto/supplierNameRequestDTO.model';
 import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { TipQaDropDownSelectOptions, TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
+import { TipQaDropDownSelectOptions, TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.types';
 import { TipUiSortableComponent, TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { LoadLayoutRequestDTO } from 'src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
@@ -35,12 +35,13 @@ import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tip
     selector: 'gt-master-calibration',
     templateUrl: './gtMasterCalibration.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
         TipUiSortableComponent,
         TipZoomMemoFormComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipAdminUiDrawerComponent,
         ProcedureCodeFindFormComponent,
         AssetFamilyFindFormComponent,
@@ -52,7 +53,7 @@ import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tip
 
 export class GtMasterCalibrationComponent extends GtMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     goingToStateWithoutSaving: string;
-    criticalView: TipQaUiElement[] = [];
+    readonly criticalView = signal<TipQaUiElement[]>([]);
     calibrateCateogory: TipQaDropDownSelectOptions[] = this.getCalibrateCateogoryObjectArray();
     passFailList: TipQaDropDownSelectOptions[] = this.getPassFailListObjectArray();
     freqTypeList: TipQaDropDownSelectOptions[]  = this.getFreqTypeListObjectArray();
@@ -63,38 +64,63 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     receiving: boolean;
     isStatusViewOnly: boolean;
     dataLoading: any;
-    
-    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
-    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    
+    elementComponentList = viewChildren<TipQaUiSignalComponent>(TipQaUiSignalComponent);
+    zoomMemoForm = viewChild.required<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
+
+    procedureCodeFindFormRef = viewChild<ProcedureCodeFindFormComponent>(ProcedureCodeFindFormComponent)
     procedureCodeFindForm = new LazyLoadedChildHelper<ProcedureCodeFindFormComponent>();
-    @ViewChild(ProcedureCodeFindFormComponent) set procedureCodeFindFormInit(e: ProcedureCodeFindFormComponent) {
-        this.procedureCodeFindForm.componentSetter(e);
-    }
 
+    supplierFindFormRef = viewChild<SupplierFindFormComponent>(SupplierFindFormComponent);
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
-    @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(e: SupplierFindFormComponent) {
-        this.supplierFindForm.componentSetter(e);
-    }
 
+    assetFamilyFindFormRef = viewChild<AssetFamilyFindFormComponent>(AssetFamilyFindFormComponent);
     assetFamilyFindFormComponent = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
-    @ViewChild(AssetFamilyFindFormComponent) set assetFamilyFindFormInit(element: AssetFamilyFindFormComponent)
-    {
-        this.assetFamilyFindFormComponent.componentSetter(element);
-    }
 
-    @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
-        if(element) {
-            element.handleAdminUIPaneOpenClose('GTMasterIdentificationParentId', false);
-        }
-    }   
+    adminUiDrawerRef = viewChild<TipAdminUiDrawerComponent>(TipAdminUiDrawerComponent);
 
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormComponentInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element);
-    }
+    dataSegmentFindFormRef = viewChild<DataSegmentFindFormComponent>(DataSegmentFindFormComponent);
+    dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
 
     constructor(private gtMasterCalibrationService: GtMasterCalibrationService, public gtMasterService: GtMasterService, public domain: GtMasterDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, public gtTypeDomain: GtTypeDomain, router: Router) {
         super("gtMasterCalibration", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain, router);
+        this.setupLazyLoadedComponentEffects();
+    }
+
+    private setupLazyLoadedComponentEffects(): void {
+        effect(() => {
+            const component = this.procedureCodeFindFormRef();
+            if (component) {
+                this.procedureCodeFindForm.componentSetter(component);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const component = this.supplierFindFormRef();
+            if (component) {
+                this.supplierFindForm.componentSetter(component);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const component = this.assetFamilyFindFormRef();
+            if (component) {
+                this.assetFamilyFindFormComponent.componentSetter(component);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const component = this.adminUiDrawerRef();
+            if (component) {
+                component.handleAdminUIPaneOpenClose('GTMasterIdentificationParentId', false);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const component = this.dataSegmentFindFormRef();
+            if (component) {
+                this.dataSegmentFindForm.componentSetter(component);
+            }
+        }, { allowSignalWrites: true });
     }
 
     ngOnInit(): void {
@@ -130,14 +156,14 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         });
 
         this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA', () => {
-            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
             this.formatFrequencyType();
             this.domain.gtMaster.siteCodeList = [];
             this.loadGtMasterIdentificationData();
         });
 
         this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
-            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
             this.formatFrequencyType();
             this.domain.gtMaster.siteCodeList = [];
             this.loadGtMasterIdentificationData();
@@ -210,20 +236,20 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     setLanguageFromUiConfiguration() {
         const lang = lodash.get(this, "gtTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
     activate() {
         super.activate();
-        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
-            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord);
+        if (this.domain.currentSelectedRecord() && this.domain.recordEdited() == false) {
+            this.domain.gtMaster = lodash.cloneDeep(this.domain.currentSelectedRecord());
             this.formatFrequencyType();
             this.domain.gtMaster.siteCodeList = [];
-        } else if (this.domain.newRecord == true && (!this.domain.gtMaster || !this.domain.gtMaster.isInitilized)) {
+        } else if (this.domain.newRecord() == true && (!this.domain.gtMaster || !this.domain.gtMaster.isInitilized)) {
             this.domain.gtMaster = {};
             this.domain.gtMaster.siteCodeList = [];
-        } else if (this.domain.currentSelectedRecord && (this.domain.recordEdited == true || this.domain.newRecord == true)) {
+        } else if (this.domain.currentSelectedRecord() && (this.domain.recordEdited() == true || this.domain.newRecord() == true)) {
             //Do nothing
         }
 
@@ -261,8 +287,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         this.sortableOptionsGTDrawer = {
             "stop":        () => {
                 this.updateGtType();
-            },
-        };
+            }};
         this.sortableOptionsCriticalView = {
             "stop":        () => {
                 this.updateGtType();
@@ -272,7 +297,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
             },
             "update": () => {
                 if (this.receiving) {
-                    this.criticalView.map((i) => {
+                    this.criticalView().map((i) => {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                             this.updateGtType();
@@ -286,11 +311,9 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
 
         if (!this.userData.isWebAdmin  || !this.isFromGtMasterUIConfig || !this.gtTypeDomain || this.gtTypeDomain.screenIsViewOnly) {
             this.sortableOptionsGTDrawer = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsCriticalView = {
-                "disabled": true,
-            };
+                "disabled": true};
         }
     }
 
@@ -305,14 +328,14 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         this.formatDate();
         this.populateCodes();
         this.domain.gtMasterOrig = lodash.cloneDeep(this.domain.gtMaster);
-        this.assignViewDataSources(this.criticalView, this.GTDrawerView);
+        this.assignViewDataSources(this.criticalView(), this.GTDrawerView);
     }
 
     cancelData() {
         this.domain.gtMaster = lodash.cloneDeep(this.domain.gtMasterOrig);
         this.formatFrequencyType();
         this.domain.isGtMasterUpdating = false;
-        this.domain.newRecord = false;
+        this.domain.newRecord.set(false);
         this.domain.gtMaster.siteCodeList = [];
         this.updateSiteCode();
         this.updateViews();
@@ -321,7 +344,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     /**Set screen in view only mode */
     setScreenViewOnly() {
         this.setIsStatusViewOnly(true);
-        let combinedArrayOfAllSection = [ this.criticalView, this.GTDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView(), this.GTDrawerView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
         if (this.domain.gtMaster.message) {
             this.warningMessage = this.domain.gtMaster.message;
@@ -365,11 +388,11 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
             this.validData = false;
             if (this.focusId == "") {
                 if (element.elementType == 'number') {
-                    this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+                    this.warningMessage = this.lang().ENTER_VALID_QUANTITY;
                 } else {
-                    this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+                    this.warningMessage = this.lang().ENTER_VALID_VARIABLE;
                 }
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID] || element.label);
+                this.warningMessage = this.warningMessage.replace("%1%", this.lang()[element.displayLabelID] || element.label);
                 this.focusId = element.id + "";
             }
         } else {
@@ -381,7 +404,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         this.validData = true;
         this.focusId = "";
 
-        this.criticalView.forEach((element) => {
+        this.criticalView().forEach((element) => {
             this.isElementValid(element);
         });
 
@@ -391,7 +414,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         }
 
         if (!this.domain.gtMaster.toolNum) {
-            this.warningMessage = this.vari[0].TOOL_NUM_REQUIRED;
+            this.warningMessage = this.lang().TOOL_NUM_REQUIRED;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
@@ -419,9 +442,9 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
                     if (uiLayoutObj) {
                         // TODO: Fix hlog usage - $log.info("Loading custom layout from server");
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.adminDrawerView ]);
-                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.GTDrawerView ]);
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView(), this.GTDrawerView ]);
                         if (uiLayoutObj.criticalView) {
-                            this.criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+                            this.criticalView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.adminDrawerView) {
                             this.GTDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.GTDrawerView, allSavedElements, allDefaultElements);
@@ -433,8 +456,8 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
                         // TODO: Fix hlog usage - $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
-                this.assignViewDataSources(this.criticalView, this.GTDrawerView);
-                let combinedArrayOfAllSection = [ this.criticalView, this.GTDrawerView ];
+                this.assignViewDataSources(this.criticalView(), this.GTDrawerView);
+                let combinedArrayOfAllSection = [ this.criticalView(), this.GTDrawerView ];
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.setAccess();
                 if (this.domain.gtMaster && this.domain.gtMaster.toolNum) {
@@ -464,29 +487,86 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
                 if (this.isFromGtMasterUIConfig) {
                     this.uiConfigSetup(); //Only for GtType maintenance
                     if (!this.isWebAdminAndFromUiConfig() || !this.gtTypeDomain || this.gtTypeDomain.screenIsViewOnly) {
-                        uiLayoutUtils.disableValidationIcons(this.criticalView);
+                        uiLayoutUtils.disableValidationIcons(this.criticalView());
                         uiLayoutUtils.disableValidationIcons(this.GTDrawerView);
                     }
                 }
-                this.loadCustomElementsData();
+                // Call updateViews() immediately so the initial render has correct data regardless of which branch is taken
                 this.updateViews();
                 this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
-                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
+                // Trigger change detection after data is loaded (signals handle this automatically)                
+                this.domain.refreshDataSource.update(val => val + 1);
+                const customDataSub = this.loadCustomElementsData();
+                if (customDataSub) {
+                    customDataSub.add(() => {
+                        // Re-apply after custom data is loaded to reflect fetched attachment group values
+                        this.updateViews();
+                        this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
+                        this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
+                        // Manually trigger attachment bar refresh after data is loaded
+                        // Use setTimeout(0) to defer to next tick, allowing Angular to complete current cycle
+                        setTimeout(() => {
+                            this.refreshAllAttachmentBars();
+                            // Manually trigger change detection on tip-qa-ui components
+                            this.elementComponentList().forEach(component => {
+                                if (component.getElement().elementType.startsWith("attachmentbar")) {
+                                    component['cdr'].markForCheck();
+                                }
+                            });
+                        }, 0);
+                    });
+                } else {
+                    // No custom data to load (new record or no custom elements)
+                    // updateViews() already called above; refresh attachment bars to ensure OnPush CD fires
+                    setTimeout(() => {
+                        this.refreshAllAttachmentBars();
+                        this.elementComponentList().forEach(component => {
+                            if (component.getElement().elementType.startsWith("attachmentbar")) {
+                                component['cdr'].markForCheck();
+                            }
+                        });
+                    }, 0);
+                }
             });
         });
     }
 
     getAllAttachmentBarSettings () {
         let attachmentSettingsArray = [];
-        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.criticalView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
+    }
+
+    /**
+     * Manually refresh all attachment bars after custom data is loaded.
+     * This forces attachment bars to reload with the updated attachmentGrp values by creating
+     * new attachmentSettings object references on the criticalView elements.
+     * This triggers Angular's input binding change detection.
+     * Note: GTDrawerView elements are not refreshed as they are only visible on the Asset Type
+     * UI Configuration tab, not on the Calibration tab where users view records.
+     */
+    refreshAllAttachmentBars() {
+        // Update attachmentSettings in criticalView elements (visible to users on Calibration tab)
+        this.criticalView().forEach(element => {
+            if (element.elementType && element.elementType.startsWith("attachmentbar") && element.attachmentSettings) {
+                element.attachmentSettings = { ...element.attachmentSettings };
+                // Sync lookUpUIElementById to the new object reference so saveCustomElementsData()
+                // reads the correct attachmentGrp when saving (fixes new-record scenario where
+                // the old reference had null attachmentGrp after clearCustomDataElementValues())
+                const lookupEl = this.lookUpUIElementById ? this.lookUpUIElementById.get(element.elementId) : null;
+                if (lookupEl) {
+                    lookupEl.attachmentSettings = element.attachmentSettings;
+                }
+            }
+        });
     }
 
     setAccess() {
         if (this.isFromGtMasterUIConfig) {
             this.setScreenViewOnly();
         } else {
-            if (this.tabViewOnly || this.domain.isGtMasterRecReadOnly) {
+            if (this.tabViewOnly || this.domain.isGtMasterRecReadOnly()) {
                 this.setScreenViewOnly();
             }
         }
@@ -522,9 +602,9 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
                 let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
                 this.lookUpUIElementById.delete(element);
                 elmentToMove.isVisible = true;
-                this.criticalView = this.criticalView.filter((el) => {
+                this.criticalView.update(view => view.filter((el) => {
                     return el.id != element;
-                });
+                }));
                 this.GTDrawerView.push(elmentToMove);
                 this.lookUpUIElementById.set(elmentToMove.id, elmentToMove);
             }
@@ -549,21 +629,21 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     updateGtType() {
         if (this.gtTypeDomain && this.gtTypeDomain.screenIsViewOnly == false) {
             this.updateCustomElementValidations();
-            this.gtTypeDomain.gtType.toolFamilyValidate = this.lookUpUIElementById.get('toolFamily').validationType;   
-            this.gtTypeDomain.gtType.procedureValidate = this.lookUpUIElementById.get('commRefNum').validationType;    
+            this.gtTypeDomain.gtType.toolFamilyValidate = this.lookUpUIElementById.get('toolFamily').validationType;
+            this.gtTypeDomain.gtType.procedureValidate = this.lookUpUIElementById.get('commRefNum').validationType;
             this.gtTypeDomain.setRecordEdited();
         }
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.criticalView, this.GTDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView(), this.GTDrawerView ];
         uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the gtType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.criticalView, this.GTDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView(), this.GTDrawerView ];
         uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateGtType.bind(this));
     }
 
@@ -580,7 +660,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     }
 
     defaultUiFields() {
-        this.criticalView = [
+        this.criticalView.set([
             {
                 "id":                      "commRefNum",
                 "elementType":             "searchableinput",
@@ -885,9 +965,9 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "USE_AUTOMATIC_FREQ_ADJ"
             }
-    ];
+    ]);
         if (this.isFromGtMasterUIConfig && this.gtTypeDomain) {
-            [ ...this.criticalView
+            [ ...this.criticalView()
     ]
                 .forEach(element => {
                     if (element) {
@@ -922,9 +1002,11 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
 
     /** Convert all string date into javascript object to display in UI*/
     formatDate() {
-        this.domain.gtMaster.lastCalDate = dateToFrmtDate(this.domain.gtMaster.lastCalDate);
-        this.domain.gtMaster.calDueDate = dateToFrmtDate(this.domain.gtMaster.calDueDate);
-        this.domain.gtMaster.freqChangeDate = dateToFrmtDate(this.domain.gtMaster.freqChangeDate);
+        const gt = this.domain.gtMaster;
+        gt.lastCalDate = dateToFrmtDate(gt.lastCalDate);
+        gt.calDueDate = dateToFrmtDate(gt.calDueDate);
+        gt.freqChangeDate = dateToFrmtDate(gt.freqChangeDate);
+        this.domain.refreshDataSource.update(val => val + 1);
     }
 
     populateCodes() {
@@ -941,10 +1023,10 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     saveConfiguration() {
         //First save CH Type then use new revision of CH type to go with UI layout
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
-        
+
         this.updateRecordsToElementsRelation();
         let gtType = this.gtTypeDomain.gtType.gtype;
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView(), true);
         let GTDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.GTDrawerView, true);
 
         let uiLayout = { "criticalView": criticalView, "adminDrawerView": GTDrawerView };
@@ -961,7 +1043,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
         // TODO: Fix hlog usage - $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                this.warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -992,14 +1074,14 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
             switch (eventType) {
                 case "stateChange":
                     if (transitionInfo) {
-                        if ((this.domain.recordEdited && this.domain.gtMaster && this.domain.gtMaster.toolNum &&
+                        if ((this.domain.recordEdited() && this.domain.gtMaster && this.domain.gtMaster.toolNum &&
                                 (goingToState != "/app/gtmaster/gtmasterpropertyrecord") &&
                                 (goingToState != "/app/gtmaster/gtmastercalibration") &&
                                 (goingToState != "/app/gtmaster/gtmasteridentification")) ||
                                 (this.gtTypeDomain && !this.gtTypeDomain.saveDataDisable)) {
                             this.goingToStateWithoutSaving = goingToState;
                             doLogout = false;
-                            this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                            this.warningMessage = this.lang().SAVE_DATA_WARNING;
                             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             doLogout = false;
                             break;
@@ -1041,6 +1123,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
 
     procedureCodeFindFormGridClickOK(selectedRow: ProcedureCodeFindFormEvent) {
         this.domain.gtMaster.commRefNum = selectedRow[0].commRefNum;
+        this.domain.refreshDataSource.update(val => val + 1);
         this.dataModified();
     }
 
@@ -1054,6 +1137,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
 
     assetFamilyFindFormGridClickOK(selectedRow: AssetFamilyFindFormEvent) {
         this.domain.gtMaster.toolFamily = selectedRow[0].toolFamily;
+        this.domain.refreshDataSource.update(val => val + 1);
         this.dataModified();
     }
 
@@ -1073,6 +1157,7 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     supplierFindFormGridClickOK(selectedRow: SupplierFindFormEvent) {
         if (selectedRow != null) {
             this.domain.gtMaster.vnumber = selectedRow[0].supplierNumber;
+            this.domain.refreshDataSource.update(val => val + 1);
             this.supplierUpdated();
         }
     }
@@ -1095,7 +1180,8 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
             "supplier":     this.domain.gtMaster.vnumber
         };
         return firstValueFrom(this.gtMasterCalibrationService.getSupplierName(params)).then(data => {
-            this.domain.gtMaster.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+            const siteCodeList = data.siteCodeList ? data.siteCodeList : [];
+            this.domain.gtMaster.siteCodeList = siteCodeList;
             if (this.domain.gtMaster.siteCodeList && this.domain.gtMaster.siteCode && this.domain.gtMaster.siteCodeList.indexOf(this.domain.gtMaster.siteCode) < 0) {
                 this.domain.gtMaster.siteCode = "";
             }
@@ -1103,6 +1189,6 @@ export class GtMasterCalibrationComponent extends GtMasterCommonController imple
     }
 
     supplierDrillDownOpen() {
-        this.viewInfoDrilldown(this.domain.gtMaster.vnumber, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.domain.gtMaster.siteCode);
+        this.viewInfoDrilldown(this.domain.gtMaster.vnumber, this.lang().SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.domain.gtMaster.siteCode);
     }
 }// Missing CommonModule export

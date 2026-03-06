@@ -42,10 +42,6 @@ export class NcTypeSetupValidation extends NcTypeSetupCommonController implement
         this.manageScreenAccess();
         this.prepareDropDownData();
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
-
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.manageScreenAccess();
         });
@@ -73,16 +69,16 @@ export class NcTypeSetupValidation extends NcTypeSetupCommonController implement
     prepareDropDownData() {
         this.validationTypes = [ {
             "id":   'O',
-            "name": this.vari[0].O_TO_TURN_VALIDATIONS_OFF
+            "name": this.lang().O_TO_TURN_VALIDATIONS_OFF
         }, {
             "id":   'L',
-            "name": this.vari[0].L_TO_TURN_LOOKUPS_ON
+            "name": this.lang().L_TO_TURN_LOOKUPS_ON
         }, {
             "id":   'V',
-            "name": this.vari[0].V_TO_TURN_VALIDATIONS_ON
+            "name": this.lang().V_TO_TURN_VALIDATIONS_ON
         }, {
             "id":   'N',
-            "name": this.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES
+            "name": this.lang().N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES
         }, {
             "id":   'D',
             "name": "D to (D)isable use of the field"
@@ -96,13 +92,13 @@ export class NcTypeSetupValidation extends NcTypeSetupCommonController implement
         } ];
         this.nmpOptions = [ {
             "id":   'N',
-            "name": this.vari[0].NMP_NO_MESSAGE
+            "name": this.lang().NMP_NO_MESSAGE
         }, {
             "id":   'M',
-            "name": this.vari[0].NMP_MESSAGE
+            "name": this.lang().NMP_MESSAGE
         }, {
             "id":   'P',
-            "name": this.vari[0].NMP_PREVENT
+            "name": this.lang().NMP_PREVENT
         } ];
         this.cdbOptions = [ {
             "id":   'C',

@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output } from "@angular/core";
+import { AfterViewInit, Component, EventEmitter, OnInit, Output, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -19,11 +19,10 @@ import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
     ]
 })
 export class TransactionInAndOutWarningComponent implements OnInit, AfterViewInit{
-    @Input() lang: any;
+    lang = input<any>();
     @Output() onOkClicked = new EventEmitter<InventoryRecordForTransactionOutResponse[]>();
     @Output() onCancelClicked = new EventEmitter<void>();
     transactionInAndOutWarningListGridContainer: string;
-    vari: any;
     allowContinue: boolean;
     transactionInAndOutWarningListGridData: InventoryRecordForTransactionOutResponse[];
     transactionInAndOutWarningListGridConfig: TipGridConfig<InventoryRecordForTransactionOutResponse>;
@@ -31,7 +30,6 @@ export class TransactionInAndOutWarningComponent implements OnInit, AfterViewIni
     constructor(private tipSharedService: TipSharedService) {}
     
     ngOnInit(): void {
-        this.vari = this.tipSharedService.angularDataService.returnLanguage();
         this.transactionInAndOutWarningListGridContainer = 'transactionInAndOutWarningListGridContainer';
         this.transactionInAndOutWarningListGridData = [];
         this.allowContinue = false;
@@ -52,7 +50,7 @@ export class TransactionInAndOutWarningComponent implements OnInit, AfterViewIni
 
     getTransactionInAndOutWarningListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.transactionInAndOutWarningListGridContainer);
-        gridConfig.columns = this.getTransactionInAndOutWarningGridColumns(this.vari[0]);
+        gridConfig.columns = this.getTransactionInAndOutWarningGridColumns(this.lang());
         gridConfig.editing = {
             "mode":          "cell",
             "allowUpdating": true
@@ -133,9 +131,9 @@ export class TransactionInAndOutWarningComponent implements OnInit, AfterViewIni
             data.inventoryItemNumber = data.inventoryRecord.inventoryItemNumber;
             data.partNumber = data.inventoryRecord.partNumber;
             data.continue = false;
-            data.message = getVariMessage(this.vari, data.message);
+            data.message = getVariMessage(this.lang(), data.message);
             if (data.takeConfirmation) {
-                data.message += ' ' + getVariMessage(this.vari, 'DO_YOU_WISH_TO_CONTINUE');
+                data.message += ' ' + getVariMessage(this.lang(), 'DO_YOU_WISH_TO_CONTINUE');
             }
             return data;
         });

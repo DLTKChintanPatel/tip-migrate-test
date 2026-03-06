@@ -36,7 +36,6 @@ export class TitleOccupationList extends TitleOccupationCommonController impleme
     angularDataService: AngularDataService;
     navigationService: NavigationService;
     titleOccupationRowData: any;
-    vari: any[];
     titleOccupationGridHelper: GridHelper;
     titleOccupationGridDataSource: TipGridDataSource<any>;
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -50,7 +49,6 @@ export class TitleOccupationList extends TitleOccupationCommonController impleme
         this.domain = titleOccupationDomain;
         this.titleOccupationListGenericName = GRID_CONTAINERS_GENERIC_NAMES.TITLE_OCCUPATION_LIST_GENERIC_NAME;
         this.titleOccupationListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.TITLE_OCCUPATION_LIST_GRID_CONTAINER;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -97,7 +95,7 @@ export class TitleOccupationList extends TitleOccupationCommonController impleme
 
     getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.titleOccupationListGridContainer);
-        gridConfig.columns = this.titleOccupationListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.titleOccupationListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
 

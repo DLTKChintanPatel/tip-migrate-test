@@ -78,8 +78,7 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
         this.gridContainerGenericName = GRID_CONTAINERS_GENERIC_NAMES.CATEGORY_DM_TYPE_TYPE_LIST_GRID_GENERIC_NAME;
         this.clearEditFlags();
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
+        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", () => {
             this.gridConfig = this.getGridConfig();
             this.setEditingAccess();
         });
@@ -158,7 +157,7 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
     }
 
     getGridConfig(): TipGridConfig<DmTypeToCategoryRelRequestDTO> {
-        let gridColumns = this.relationService.getGridColumns(this.vari[0]);
+        let gridColumns = this.relationService.getGridColumns(this.lang());
         let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<DmTypeToCategoryRelRequestDTO,
             DmTypeDomain, DmTypeCategoryRelationService>(this, gridColumns, this.domain);
 
@@ -263,11 +262,11 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
     showSavedFailedWarning(message: string): void {
         let warningMessage;
         if ( message == "DUPLICATE_DMCATEGORY_CODE" ) {
-            warningMessage = this.vari[0].DUPLICATE_DMCATEGORY_CODE;
+            warningMessage = this.lang().DUPLICATE_DMCATEGORY_CODE;
         } else if ( message == "INVALID_DISPOSITION" ) {
-            warningMessage = this.vari[0].PLEASE_ENTER_VALID_DISPOSITION;
+            warningMessage = this.lang().PLEASE_ENTER_VALID_DISPOSITION;
         } else if ( message == "INVALID_TASK_PLAN_TEMPLATE" ) {
-            warningMessage = this.vari[0].INVALID_TASK_PLAN_TEMPLATE;
+            warningMessage = this.lang().INVALID_TASK_PLAN_TEMPLATE;
         } else {
             warningMessage = message;
         }
@@ -275,7 +274,7 @@ export class DmTypeCategoryRelation extends DmTypeCommonController implements On
     }
 
     openDeleteRelationConfirmation(): void {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }
