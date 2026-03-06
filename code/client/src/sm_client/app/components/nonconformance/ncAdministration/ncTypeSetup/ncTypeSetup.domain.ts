@@ -515,7 +515,9 @@ export class NcTypeSetupDomain extends EventQueueService<NcTypeDomainEventTypes,
             "forceSalesOrderNum": "F",
             "forceSalesOrderLineNum": "F",
             "forceEndItemSn": "F",
-            "requireCommentOnDateExtended": "F"
+            "requireCommentOnDateExtended": "F",
+            "reqApprRejectReason":          "N",
+            "reqApprRejectComment":         "N"
         };
         this.originalNcType = {};
     }

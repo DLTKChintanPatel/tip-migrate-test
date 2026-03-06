@@ -80,6 +80,8 @@ public class NcTypeExtHist {
         this.lockNcEndItemSn = "F";
         this.forceDefectLoc = "F";
         this.validateResponsibleUser = "O";
+        this.reqApprRejectReason = "N";
+        this.reqApprRejectComment = "N";
 
     }
 
