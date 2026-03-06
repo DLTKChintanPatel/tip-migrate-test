@@ -3217,6 +3217,32 @@ export class AngularDataService {
         });
     }
 
+    doPost<T>(api: string, queryData?: any, hideLoadPanel: any = null, customHeader: HttpHeaders = null) {
+        return defer(() => {
+            const url = this.getBaseApiUrl() + api;
+            let ms = new Date().getTime();
+            let queryJson = this.preProcessPutRequest(queryData, hideLoadPanel);
+
+            if (!customHeader) customHeader = new HttpHeaders();
+            const postObservable = this.http.post<T>(url, queryJson, { observe: 'response', headers: customHeader });
+            return this.processPutResponse(postObservable, hideLoadPanel, false, true, () => {
+
+            })
+        });
+    }
+
+    doGet<T>(api: string, hideLoadPanel: any = null, customHeader: HttpHeaders = null) {
+        return defer(() => {
+            const url = this.getBaseApiUrl() + api;
+
+            if (!customHeader) customHeader = new HttpHeaders();
+            const getObservable = this.http.get<T>(url, { observe: 'response', headers: customHeader });
+            return this.processPutResponse(getObservable, hideLoadPanel, false, true, () => {
+
+            })
+        });
+    }
+
     startApiTimer(): void {
         this.lastApiCallTimeInMs = this.lastApiCallTimeInMs ? this.lastApiCallTimeInMs : new Date().getTime();
     }
@@ -11359,6 +11385,42 @@ export class AngularDataService {
 
     testD365RestConnection(params: D365RestConnectionRequestDTO) {
         return this.doPut<BaseDTO>('interface/testD365RestConnection', params);
+    }
+
+    testDelaConnection(params: any) {
+        return this.doPost<any>('sm/dela/config/test-connection', params);
+    }
+
+    startDelaBatchJob() {
+        return this.doPost<any>('sm/dela/admin/batch/start', {}, true);
+    }
+
+    getBatchJobStatus() {
+        return this.doGet<any>('sm/dela/admin/batch/status');
+    }
+
+    stopDelaBatchJob() {
+        return this.doPost<any>('sm/dela/admin/batch/stop', {}, true);
+    }
+
+    getSkippedDocuments() {
+        return this.doGet<any>('sm/dela/admin/batch/skipped-documents');
+    }
+
+    retrySkippedDocuments() {
+        return this.doPost<any>('sm/dela/admin/batch/retry-skipped', {}, true);
+    }
+
+    getDelaEnabledStatus() {
+        return this.doGet<any>('sm/dela/admin/batch/config/enabled');
+    }
+
+    enableDelaScheduler() {
+        return this.doPost<any>('sm/dela/admin/batch/scheduler/enable', {}, true);
+    }
+
+    disableDelaScheduler() {
+        return this.doPost<any>('sm/dela/admin/batch/scheduler/disable', {}, true);
     }
 
     //Global product Parameters

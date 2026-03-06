@@ -1,0 +1,445 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:task="http://www.springframework.org/schema/task"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context.xsd
+           http://www.springframework.org/schema/task
+           http://www.springframework.org/schema/task/spring-task.xsd">
+
+    <!-- Enable Spring Retry for @Retryable annotations -->
+    <bean class="org.springframework.retry.annotation.RetryConfiguration"/>
+
+    <!--
+    ============================================================================
+    Dela AI Assistant - Spring Configuration
+    ============================================================================
+
+    This configuration file is INACTIVE by default and will NOT affect TIP.
+    To activate, uncomment the import in customContext.xml:
+    <import resource="dela-context.xml"/>
+
+    Traditional Spring (non-Boot) configuration for Dela AI integration.
+    ============================================================================
+    -->
+
+    <!-- ============================================ -->
+    <!-- Property Configuration                       -->
+    <!-- ============================================ -->
+    <context:property-placeholder
+        location="classpath:dela.properties"
+        ignore-unresolvable="true"
+        ignore-resource-not-found="true"/>
+
+    <!-- ============================================ -->
+    <!-- Component Scanning (Dela packages only)      -->
+    <!-- ============================================ -->
+    <context:component-scan base-package="com.tiptech.dela">
+        <!-- Exclude @Configuration classes - using XML config -->
+        <context:exclude-filter type="annotation"
+            expression="org.springframework.context.annotation.Configuration"/>
+        <!--
+            DelaAutoSchedulerService is intentionally excluded from the root context.
+            It needs JobLauncher/BatchConfiguration beans which are only available in the
+            servlet context (TipQA-servlet.xml scans com.tiptech with no excludes).
+            Registering it in both contexts caused double-execution of the scheduler.
+        -->
+        <context:exclude-filter type="assignable"
+            expression="com.tiptech.dela.service.DelaAutoSchedulerService"/>
+    </context:component-scan>
+
+    <!-- ============================================ -->
+    <!-- Async Task Execution                         -->
+    <!-- ============================================ -->
+    <task:annotation-driven executor="delaAsyncExecutor"/>
+
+    <bean id="delaAsyncExecutor"
+          class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor">
+        <property name="corePoolSize" value="5"/>
+        <property name="maxPoolSize" value="10"/>
+        <property name="queueCapacity" value="100"/>
+        <property name="threadNamePrefix" value="dela-async-"/>
+        <property name="rejectedExecutionHandler">
+            <bean class="java.util.concurrent.ThreadPoolExecutor$CallerRunsPolicy"/>
+        </property>
+    </bean>
+
+    <!-- ============================================ -->
+    <!-- SQLite Database Configuration                -->
+    <!-- ============================================ -->
+
+    <!-- Custom SQLite DataSource with extension loading enabled on every connection -->
+    <bean id="delaSqliteDataSource" class="com.tiptech.dela.config.DelaSQLiteDataSource"
+          lazy-init="true">
+        <property name="url" value="jdbc:sqlite:${dela.sqlite.path}"/>
+    </bean>
+
+    <bean id="delaSqliteJdbcTemplate" class="org.springframework.jdbc.core.JdbcTemplate"
+          lazy-init="true">
+        <constructor-arg ref="delaSqliteDataSource"/>
+    </bean>
+
+    <!-- ============================================ -->
+    <!-- Multi-Table Sharding Support (v3.0.0)       -->
+    <!-- ============================================ -->
+    <!--
+    Shard Manager - Managed by component scanning (@Service annotation)
+    No explicit bean definition needed - Spring will auto-detect and autowire it
+    -->
+
+    <bean id="delaSQLiteRepository" class="com.tiptech.dela.repository.DelaSQLiteRepository"
+          lazy-init="true"
+          init-method="init">
+        <!-- IMPORTANT: delaConfiguration must be set BEFORE dataSource -->
+        <!-- This initializes dimension mapping from dela.sqlite.vector.supported.dimensions -->
+        <property name="delaConfiguration" ref="delaConfiguration"/>
+        <property name="dataSource" ref="delaSqliteDataSource"/>
+        <!-- NEW: Inject shard manager for multi-table sharding -->
+        <!-- Component-scanned delaShardManager bean will be auto-wired -->
+        <property name="shardManager" ref="delaShardManager"/>
+        <!--
+            CRITICAL: Inject the Spring-managed PythonVectorService bean.
+            Must NOT be instantiated with 'new' in DelaSQLiteRepository — Spring must
+            manage this singleton so @PostConstruct initialize() runs and all @Value
+            fields (pythonExecutable, vectorServiceScript, databasePath) are populated.
+        -->
+        <property name="pythonVectorService" ref="pythonVectorService"/>
+    </bean>
+
+    <!-- Task 2568750: Skipped Documents Repository for Retry Mechanism -->
+    <bean id="delaSkippedDocumentRepository" class="com.tiptech.dela.repository.DelaSkippedDocumentRepository"
+          lazy-init="false">
+        <property name="dataSource" ref="delaSqliteDataSource"/>
+
+    </bean>
+
+    <!-- ============================================ -->
+    <!-- Spring AI Configuration                      -->
+    <!-- NOTE: These beans require Spring AI         -->
+    <!-- dependencies to be added to POM.xml          -->
+    <!-- ============================================ -->
+
+    <!--
+    UNCOMMENT WHEN SPRING AI DEPENDENCIES ARE ADDED TO POM.XML
+
+    <! - - Embedding Model (Local - ONNX Runtime) - - >
+    <bean id="delaEmbeddingModel"
+          class="org.springframework.ai.transformers.TransformersEmbeddingModel">
+        <constructor-arg index="0" value="${dela.embedding.model.path}"/>
+        <constructor-arg index="1" value="${dela.embedding.tokenizer.path}"/>
+    </bean>
+
+    <! - - Vector Store (SimpleVectorStore - File-based) - - >
+    <bean id="delaVectorStore"
+          class="org.springframework.ai.vectorstore.SimpleVectorStore">
+        <constructor-arg ref="delaEmbeddingModel"/>
+    </bean>
+
+    <! - - OpenAI API - - >
+    <bean id="openAiApi"
+          class="org.springframework.ai.openai.api.OpenAiApi"
+          lazy-init="true">
+        <constructor-arg value="${dela.openai.api.key}"/>
+    </bean>
+
+    <! - - OpenAI Chat Model - - >
+    <bean id="openAiChatModel"
+          class="org.springframework.ai.openai.OpenAiChatModel"
+          lazy-init="true">
+        <constructor-arg ref="openAiApi"/>
+        <constructor-arg>
+            <bean class="org.springframework.ai.openai.OpenAiChatOptions"
+                  factory-method="builder">
+                <property name="model" value="${dela.openai.model}"/>
+                <property name="temperature" value="${dela.openai.temperature}"/>
+                <property name="maxTokens" value="${dela.openai.max.tokens}"/>
+            </bean>
+        </constructor-arg>
+    </bean>
+
+    -->
+
+    <!-- ============================================ -->
+    <!-- Dela Configuration Classes                   -->
+    <!-- ============================================ -->
+
+    <bean id="delaConfiguration" class="com.tiptech.dela.config.DelaConfiguration">
+        <property name="llmProvider" value="${dela.llm.provider}"/>
+        <property name="openaiApiKey" value="${dela.openai.api.key}"/>
+        <property name="openaiModel" value="${dela.openai.model}"/>
+        <property name="vectorStorePath" value="${dela.vector.store.path}"/>
+        <property name="sqlitePath" value="${dela.sqlite.path}"/>
+        <property name="ragTopKResults" value="${dela.rag.top.k.results}"/>
+        <property name="ragSimilarityThreshold" value="${dela.rag.similarity.threshold}"/>
+        <property name="securityAuditEnabled" value="${dela.security.audit.enabled}"/>
+        <property name="securityPermissionCheckEnabled" value="${dela.security.permission.check.enabled}"/>
+        <!-- Multi-Provider Configuration (v2.0.0) -->
+        <!-- IMPORTANT: Providers are auto-detected from G_SETUP table by BYOKConfigurationService -->
+        <!-- These properties exist only for backward compatibility - DO NOT SET DEFAULTS -->
+        <!-- If G_SETUP is not configured, AIProviderFactory will provide clear error messages -->
+        <property name="aiProviderCompletion" value="${dela.ai.completion.provider:}"/>
+        <property name="aiProviderEmbedding" value="${dela.ai.embedding.provider:}"/>
+        <!-- Redis Configuration -->
+        <property name="redisHost" value="${dela.redis.host}"/>
+        <property name="redisPort" value="${dela.redis.port}"/>
+        <property name="redisPassword" value="${dela.redis.password}"/>
+        <property name="redisDatabase" value="${dela.redis.database}"/>
+        <property name="redisConnectionTimeout" value="${dela.redis.connection.timeout}"/>
+    </bean>
+
+    <!-- ============================================ -->
+    <!-- BYOK Configuration Service (Dynamic Config)  -->
+    <!-- ============================================ -->
+    <!--
+    BYOKConfigurationService: Provides dynamic BYOK configuration from G_SETUP table
+    - Reads latest G_SETUP record on startup
+    - Caches config in memory (TTL: 5 minutes)
+    - Auto-refreshes on cache expiry
+    - Manual refresh via refreshConfig() REST endpoint
+    - Falls back to dela.properties if G_SETUP unavailable
+    -->
+    <bean id="byokConfigurationService"
+          class="com.tiptech.dela.config.BYOKConfigurationService"
+          init-method="init"
+          lazy-init="false">
+        <property name="gSetupDAO" ref="GSetupDAO"/>
+        <property name="delaConfiguration" ref="delaConfiguration"/>
+    </bean>
+
+    <!-- ============================================ -->
+    <!-- Document Parser Configuration                -->
+    <!-- ============================================ -->
+
+    <!-- OCR Configuration -->
+    <bean id="ocrConfiguration" class="com.tiptech.dela.parser.ocr.OCRConfiguration">
+        <property name="enabled" value="${dela.ocr.enabled:true}"/>
+        <property name="tesseractDataPath" value="${dela.ocr.tessdata.path:/usr/share/tesseract-ocr/4.00/tessdata}"/>
+        <property name="language" value="${dela.ocr.language:eng}"/>
+        <property name="minConfidence" value="${dela.ocr.min.confidence:60}"/>
+        <property name="maxFileSizeMB" value="${dela.ocr.max.file.size.mb:20}"/>
+    </bean>
+
+    <!-- OCR Engine (Tesseract) -->
+    <bean id="ocrEngine" class="com.tiptech.dela.parser.ocr.OCREngine" lazy-init="true">
+        <constructor-arg ref="ocrConfiguration"/>
+    </bean>
+
+    <!-- Parser Registry with all parsers -->
+    <bean id="parserRegistry" class="com.tiptech.dela.parser.ParserRegistry">
+        <constructor-arg>
+            <list>
+                <!-- Email Parser (Priority: 100) -->
+                <bean class="com.tiptech.dela.parser.impl.EmailParser"/>
+
+                <!-- MSG Parser (Priority: 100) -->
+                <bean class="com.tiptech.dela.parser.impl.MsgParser"/>
+
+                <!-- Excel Structured Parser (Priority: 90) -->
+                <bean class="com.tiptech.dela.parser.impl.ExcelStructuredParser"/>
+
+                <!-- Image OCR Parser (Priority: 50) - for JPG, PNG, etc. -->
+                <bean class="com.tiptech.dela.parser.impl.ImageOCRParser">
+                    <constructor-arg ref="ocrEngine"/>
+                </bean>
+
+                <!-- Scanned PDF Parser (Priority: 40) -->
+                <bean class="com.tiptech.dela.parser.impl.ScannedPDFParser">
+                    <constructor-arg ref="ocrEngine"/>
+                </bean>
+
+                <!-- Tika Fallback Parser (Priority: 10) - handles all other formats -->
+                <bean class="com.tiptech.dela.parser.impl.TikaFallbackParser"/>
+            </list>
+        </constructor-arg>
+    </bean>
+
+    <!-- Redis Connection Factory -->
+    <bean id="redisConnectionFactory"
+          class="org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory"
+          lazy-init="true">
+        <constructor-arg>
+            <bean class="org.springframework.data.redis.connection.RedisStandaloneConfiguration">
+                <property name="hostName" value="${dela.redis.host}"/>
+                <property name="port" value="${dela.redis.port}"/>
+                <property name="password">
+                    <bean class="org.springframework.data.redis.connection.RedisPassword"
+                          factory-method="of">
+                        <constructor-arg value="${dela.redis.password}"/>
+                    </bean>
+                </property>
+                <property name="database" value="${dela.redis.database}"/>
+            </bean>
+        </constructor-arg>
+    </bean>
+
+    <!-- Redis Template for JWT caching -->
+    <bean id="redisTemplate" class="org.springframework.data.redis.core.RedisTemplate"
+          lazy-init="true">
+        <property name="connectionFactory" ref="redisConnectionFactory"/>
+        <property name="keySerializer">
+            <bean class="org.springframework.data.redis.serializer.StringRedisSerializer"/>
+        </property>
+        <property name="valueSerializer">
+            <bean class="org.springframework.data.redis.serializer.StringRedisSerializer"/>
+        </property>
+        <property name="hashKeySerializer">
+            <bean class="org.springframework.data.redis.serializer.StringRedisSerializer"/>
+        </property>
+        <property name="hashValueSerializer">
+            <bean class="org.springframework.data.redis.serializer.StringRedisSerializer"/>
+        </property>
+    </bean>
+
+    <!-- ============================================ -->
+    <!-- Multi-Provider AI Integration (v2.0.0)       -->
+    <!-- ============================================ -->
+
+    <!-- Shared RestTemplate for BYOK providers -->
+    <bean id="byokRestTemplate" class="org.springframework.web.client.RestTemplate">
+        <property name="requestFactory">
+            <bean class="org.springframework.http.client.SimpleClientHttpRequestFactory">
+                <property name="connectTimeout" value="30000"/>
+                <property name="readTimeout" value="120000"/>
+            </bean>
+        </property>
+    </bean>
+
+    <!-- Shared ObjectMapper for BYOK providers -->
+    <bean id="byokObjectMapper" class="com.fasterxml.jackson.databind.ObjectMapper"/>
+
+    <!-- OpenAI Provider (BYOK) -->
+    <bean id="openAIProvider" class="com.tiptech.dela.provider.impl.OpenAIProvider"
+          lazy-init="false">
+        <property name="config" ref="delaConfiguration"/>
+        <property name="restTemplate" ref="byokRestTemplate"/>
+        <property name="objectMapper" ref="byokObjectMapper"/>
+    </bean>
+
+    <!-- Azure OpenAI Provider (BYOK) -->
+    <bean id="azureOpenAIProvider" class="com.tiptech.dela.provider.impl.AzureOpenAIProvider"
+          lazy-init="false">
+        <property name="config" ref="delaConfiguration"/>
+        <property name="restTemplate" ref="byokRestTemplate"/>
+        <property name="objectMapper" ref="byokObjectMapper"/>
+    </bean>
+
+    <!-- Amazon Bedrock Provider (BYOK) -->
+    <bean id="bedrockProvider" class="com.tiptech.dela.provider.impl.BedrockProvider"
+          lazy-init="false">
+        <property name="config" ref="delaConfiguration"/>
+        <property name="restTemplate" ref="byokRestTemplate"/>
+        <property name="objectMapper" ref="byokObjectMapper"/>
+    </bean>
+
+    <!-- Anthropic Provider (BYOK) -->
+    <bean id="anthropicProvider" class="com.tiptech.dela.provider.impl.AnthropicProvider"
+          lazy-init="false">
+        <property name="config" ref="delaConfiguration"/>
+        <property name="restTemplate" ref="byokRestTemplate"/>
+        <property name="objectMapper" ref="byokObjectMapper"/>
+    </bean>
+
+    <!-- AI Provider Factory -->
+    <!-- CRITICAL: depends-on="byokConfigurationService" ensures BYOK config loads FIRST -->
+    <!-- This fixes race condition where factory initializes before G_SETUP config is loaded -->
+    <bean id="aiProviderFactory" class="com.tiptech.dela.provider.AIProviderFactory"
+          init-method="init"
+          lazy-init="false"
+          depends-on="byokConfigurationService">
+        <property name="config" ref="delaConfiguration"/>
+        <property name="openAIProvider" ref="openAIProvider"/>
+        <property name="azureOpenAIProvider" ref="azureOpenAIProvider"/>
+        <property name="bedrockProvider" ref="bedrockProvider"/>
+        <property name="anthropicProvider" ref="anthropicProvider"/>
+    </bean>
+
+    <!-- ============================================ -->
+    <!-- Dela Service Layer                           -->
+    <!-- ============================================ -->
+
+    <!-- Citation Generator Service -->
+    <bean id="delaCitationGeneratorService"
+          class="com.tiptech.dela.service.DelaCitationGeneratorService"
+          lazy-init="true">
+        <property name="tipDocumentViewerUrlPattern"
+                  value="/TipQAWeb/dm/document/view?dmsn={dmsn}"/>
+    </bean>
+
+    <!-- Permission Filter Service -->
+    <bean id="delaPermissionFilterService"
+          class="com.tiptech.dela.service.DelaPermissionFilterService"
+          lazy-init="true">
+        <property name="permissionCheckEnabled" value="${dela.security.permission.check.enabled}"/>
+        <property name="auditEnabled" value="${dela.security.audit.enabled}"/>
+    </bean>
+
+    <!-- Vector Search Service -->
+    <bean id="delaVectorSearchService"
+          class="com.tiptech.dela.service.DelaVectorSearchService"
+          lazy-init="true">
+        <property name="aiProviderFactory" ref="aiProviderFactory"/>
+        <property name="sqliteRepository" ref="delaSQLiteRepository"/>
+        <property name="topK" value="${dela.rag.top.k.results}"/>
+        <property name="similarityThreshold" value="${dela.rag.similarity.threshold}"/>
+    </bean>
+
+    <!-- Document Extraction Service -->
+    <bean id="delaDocumentExtractionService"
+          class="com.tiptech.dela.service.DelaDocumentExtractionService"
+          lazy-init="true">
+        <property name="chunkSize" value="${dela.document.chunk.size}"/>
+        <property name="chunkOverlap" value="${dela.document.chunk.overlap}"/>
+        <property name="ocrEnabled" value="${dela.ocr.enabled}"/>
+        <!-- TIP AttachmentsDAO will be injected here when integrating -->
+        <!-- <property name="attachmentsDAO" ref="attachmentsDAO"/> -->
+    </bean>
+
+    <!-- Document Indexing Service -->
+    <bean id="delaDocumentIndexingService"
+          class="com.tiptech.dela.service.DelaDocumentIndexingService"
+          lazy-init="true">
+        <property name="aiProviderFactory" ref="aiProviderFactory"/>
+        <property name="sqliteRepository" ref="delaSQLiteRepository"/>
+        <property name="chunkSize" value="${dela.indexing.chunk.size:1024}"/>
+        <property name="chunkOverlap" value="${dela.indexing.chunk.overlap:256}"/>
+        <property name="batchSize" value="${dela.indexing.batch.size:100}"/>
+    </bean>
+
+    <!-- Conversation History Service -->
+    <bean id="delaConversationService"
+          class="com.tiptech.dela.service.DelaConversationService"
+          lazy-init="true">
+        <constructor-arg ref="delaSQLiteRepository"/>
+    </bean>
+
+    <!-- RAG Orchestrator (Main Service) -->
+    <bean id="delaRAGOrchestrator"
+          class="com.tiptech.dela.service.DelaRAGOrchestrator"
+          lazy-init="true">
+        <!-- <property name="chatClient" ref="delaChatClient"/> -->
+        <property name="vectorSearchService" ref="delaVectorSearchService"/>
+        <property name="permissionFilterService" ref="delaPermissionFilterService"/>
+        <property name="citationGenerator" ref="delaCitationGeneratorService"/>
+        <property name="sqliteRepository" ref="delaSQLiteRepository"/>
+        <!-- TIP UserInfo will be injected here -->
+        <!-- <property name="userInfo" ref="userInfo"/> -->
+        <property name="auditEnabled" value="${dela.security.audit.enabled}"/>
+    </bean>
+
+    <!-- ============================================ -->
+    <!-- DelaController Bean (if not auto-detected)   -->
+    <!-- ============================================ -->
+    <!--
+    The DelaController is already created and should be auto-detected
+    via @RestController annotation. If needed, can be explicitly defined:
+
+    <bean id="delaController" class="com.tiptech.tipqaweb.controller.DelaController">
+        <property name="delaRAGOrchestrator" ref="delaRAGOrchestrator"/>
+    </bean>
+    -->
+
+</beans>

@@ -271,6 +271,101 @@
                 <comment>Color to render mega menu background for non-production instances</comment>
             </column>
         </property>
+        <property name="aiAgentEndpoint" type="string">
+            <column length="500" name="AI_AGENT_ENDPOINT">
+                <comment>AI Agent Endpoint: Base URL for the AI service API</comment>
+            </column>
+        </property>
+        <property name="aiAgentApiKey" type="string">
+            <column length="500" name="AI_AGENT_API_KEY">
+                <comment>AI Agent API Key: Authentication key for the AI service</comment>
+            </column>
+        </property>
+        <property name="aiAgentEmbeddingDeployment" type="string">
+            <column length="200" name="AI_AGENT_EMBEDDING_DEPLOYMENT">
+                <comment>AI Agent Embedding Deployment: Embedding deployment name</comment>
+            </column>
+        </property>
+        <property name="aiAgentEmbeddingModel" type="string">
+            <column length="200" name="AI_AGENT_EMBEDDING_MODEL">
+                <comment>AI Agent Embedding Model: Embedding model identifier</comment>
+            </column>
+        </property>
+        <property name="aiAgentEmbeddingRequestDelay" type="java.lang.Integer">
+            <column name="AI_AGENT_EMBEDDING_REQUEST_DELAY" precision="10" scale="0">
+                <comment>AI Agent Embedding Request Delay: Delay between embedding requests in milliseconds</comment>
+            </column>
+        </property>
+        <property name="aiAgentCompletionDeployment" type="string">
+            <column length="200" name="AI_AGENT_COMPLETION_DEPLOYMENT">
+                <comment>AI Agent Completion Deployment: Completion deployment name</comment>
+            </column>
+        </property>
+        <property name="aiAgentCompletionModel" type="string">
+            <column length="200" name="AI_AGENT_COMPLETION_MODEL">
+                <comment>AI Agent Completion Model: Completion model identifier</comment>
+            </column>
+        </property>
+        <property name="aiAgentConnectionStatus" type="string">
+            <column length="50" name="AI_AGENT_CONNECTION_STATUS">
+                <comment>AI Agent Connection Status: Current connection status (Active/Degraded/Unavailable)</comment>
+            </column>
+        </property>
+        <property name="embeddingApiUrl" type="string">
+            <column length="500" name="EMBEDDING_API_URL">
+                <comment>Embedding API URL: URL for the embedding service</comment>
+            </column>
+        </property>
+        <property name="embeddingApiKey" type="string">
+            <column length="500" name="EMBEDDING_API_KEY">
+                <comment>Embedding API Key: Authentication key for the embedding service</comment>
+            </column>
+        </property>
+        <property name="completionApiUrl" type="string">
+            <column length="500" name="COMPLETION_API_URL">
+                <comment>Completion API URL: URL for the completion service</comment>
+            </column>
+        </property>
+        <property name="completionApiKey" type="string">
+            <column length="500" name="COMPLETION_API_KEY">
+                <comment>Completion API Key: Authentication key for the completion service</comment>
+            </column>
+        </property>
+        <property name="aiAgentTemperature" type="java.lang.Double">
+            <column name="AI_AGENT_TEMPERATURE">
+                <comment>AI Agent Temperature: Sampling temperature for completion model (0-2)</comment>
+            </column>
+        </property>
+        <property name="aiAgentMaxTokens" type="java.lang.Integer">
+            <column name="AI_AGENT_MAX_TOKENS" precision="10" scale="0">
+                <comment>AI Agent Max Tokens: Maximum tokens per completion response</comment>
+            </column>
+        </property>
+        <property name="aiAgentEmbeddingRateLimit" type="java.lang.Integer">
+            <column name="AI_AGENT_EMBEDDING_RATE_LIMIT" precision="10" scale="0">
+                <comment>AI Agent Embedding Rate Limit: Rate limit for embedding requests per minute</comment>
+            </column>
+        </property>
+        <property name="indexingOption" type="string">
+            <column length="20" name="INDEXING_OPTION">
+                <comment>Indexing Option: Document indexing strategy (all/date/new)</comment>
+            </column>
+        </property>
+        <property name="indexStartDate" type="string">
+            <column length="50" name="INDEX_START_DATE">
+                <comment>Index Start Date: Start date for date-based indexing</comment>
+            </column>
+        </property>
+        <property name="documentTypes" type="string">
+            <column length="500" name="DOCUMENT_TYPES">
+                <comment>Document Types: Comma-separated list of document types to index</comment>
+            </column>
+        </property>
+        <property name="delaEnabled" type="java.lang.Integer">
+            <column name="DELA_ENABLED" precision="1" scale="0">
+                <comment>DELA Enabled: Enable/disable DELA AI Assistant and auto-scheduling (1=enabled, 0=disabled)</comment>
+            </column>
+        </property>
         <property name="dmViewerGridConfig" type="clob">
             <column name="DM_VIEWER_GRID_CONFIG">
                 <comment>Grid configuration will be used for any non-authenticated DM Viewer user</comment>
