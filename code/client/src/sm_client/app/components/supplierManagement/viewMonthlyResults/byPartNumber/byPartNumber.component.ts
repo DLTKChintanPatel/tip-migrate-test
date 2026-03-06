@@ -14,6 +14,7 @@ import { TipGridConfig } from "src/sm_client/app/components/tipBasicComponents/g
 import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { SupplierRating } from "src/sm_client/app/common/dataservice/domain/supplierRating.model";
+import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'by-part-number',
@@ -29,7 +30,6 @@ export class ByPartNumber extends ViewMonthlyResultsCommonController implements 
     angularDataService: AngularDataService;
     domain: ViewMonthlyResultsDomain;
     navigationService: NavigationService;
-    vari: any[];
     viewMonthlyResultsService: ViewMonthlyResultsService
 
     gridContainer: string;
@@ -50,26 +50,19 @@ export class ByPartNumber extends ViewMonthlyResultsCommonController implements 
         this.angularDataService = angularDataService;
         this.domain = viewMonthlyResultsDomain;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         this.gridContainer = "byPartNumberGridView";
         this.viewMonthByPartGenericName = this.enums.GRID_CONTAINERS_GENERIC_NAMES.SUPPLIER_VIEWMONTH_BYPART_GENERIC_NAME;
         this.displayPartNumber = '';
-        let self = this;
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            self.vari = self.angularDataService.returnLanguage();
-        });          
+                  
     }
     ngAfterViewInit(): void {
         this.gridHelper = new GridHelper(this.angularDataService, this.gridContainer, this.viewMonthByPartGenericName, this.dataGrid.getGridInstance());
-        let self = this;
-        if (this.vari) {
-            this.gridConfig = this.listGridConfig(this.vari);
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-                self.vari = self.angularDataService.returnLanguage();
-                self.gridConfig = self.listGridConfig(self.vari);
+                this.gridConfig = this.listGridConfig();
             });
+        } else {
+            this.gridConfig = this.listGridConfig();
         }
     }
 
@@ -82,10 +75,10 @@ export class ByPartNumber extends ViewMonthlyResultsCommonController implements 
         super.onDestroy();
     }
 
-    listGridConfig(vari) {
+    listGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
 
-        gridConfig['columns'] = this.byPartNumberService.getSupplierAndPartGridColumns(vari[0]);
+        gridConfig['columns'] = this.byPartNumberService.getSupplierAndPartGridColumns(this.lang());
         gridConfig['height'] = 500;
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;

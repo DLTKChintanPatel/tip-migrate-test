@@ -56,7 +56,6 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
         this.gtTypeHistoryList = [];
         this.firstload = true;
 		this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.angularDataService.returnLanguage();
 			this.gtTypeHistoryListGridConfig = this.getHistoryGridConfig();
         });
 		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
@@ -118,7 +117,7 @@ export class GtTypeHistory extends GtTypeCommonController implements OnInit, OnD
 
     getHistoryGridConfig(): TipGridConfig<GtTypeHist> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gtTypeHistoryListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.gtTypeHistoryService.getGTTypeHistoryListGridColumns(this.vari[0]);
+        gridConfig.columns = this.gtTypeHistoryService.getGTTypeHistoryListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;

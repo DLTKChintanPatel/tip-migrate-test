@@ -2,7 +2,7 @@ import { MDCategoryCodeQueryRequestDTO } from 'src/sm_client/app/common/dataserv
 import { MDCategoryCodeQueryService } from './mdCategoryCodeQuery.service';
 import {MESSAGE_DIALOG_BOX} from '../../../../components/common/enums-angular';
 import { MDCategoryCodeCommonController } from '../mdCategoryCodeCommon.controller';
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -26,25 +26,24 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
         FormsModule,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MDCategoryCodeQuery extends MDCategoryCodeCommonController implements OnInit, OnDestroy {
     mdCategoryCodeQueryService: MDCategoryCodeQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: MDCategoryCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
 
     constructor(mdCategoryCodeQueryService: MDCategoryCodeQueryService, angularDataService: AngularDataService, mdCategoryCodeDomain: MDCategoryCodeDomain, messageDialogBoxService: MessageDialogBoxService, navigationService : NavigationService, tipSharedService: TipSharedService, protected router: Router) {
         super("mdCategoryCodeQuery",mdCategoryCodeQueryService, angularDataService,messageDialogBoxService, navigationService, mdCategoryCodeDomain, tipSharedService, router);
-        
+
         this.mdCategoryCodeQueryService = mdCategoryCodeQueryService;
         this.angularDataService = angularDataService;
         this.domain = mdCategoryCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
         this.setAccess();
     }
 
@@ -68,17 +67,17 @@ export class MDCategoryCodeQuery extends MDCategoryCodeCommonController implemen
             "RStatus":      this.domain.active ? "A" : "I",
             "queryLbu":     this.domain.queryData.usingChildren
         };
-		this.convertBooleanQueryDataToString(params, this.domain.booleanFields);
+        this.convertBooleanQueryDataToString(params, this.domain.booleanFields);
         this.mdCategoryCodeQueryService.getGCategoryList(params)
             .subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
-					this.domain.originalGridData = data.gCategoryList ? data.gCategoryList : [];
-					this.domain.firstLoad = true;
-					this.domain.currentSelectedRecord = null;
-					this.navigate(['/app/codemaintenance/mdcategorycode/mdcategorycodelist']);
+                    this.domain.originalGridData = data.gCategoryList ? data.gCategoryList : [];
+                    this.domain.firstLoad = true;
+                    this.domain.currentSelectedRecord = null;
+                    this.navigate(['/app/codemaintenance/mdcategorycode/mdcategorycodelist']);
                 }
             });
     }
@@ -110,6 +109,28 @@ export class MDCategoryCodeQuery extends MDCategoryCodeCommonController implemen
                 this.domain.queryData.appliesToSfe = true;
                 break;
         }
+    }
+
+    // Event handlers for template bindings
+    onCategoryChange(value: string): void {
+        this.domain.queryData.category = value;
+    }
+
+    onCategoryDescChange(value: string): void {
+        this.domain.queryData.categoryDesc = value;
+    }
+
+    onActiveChange(event: any): void {
+        this.domain.active = event.value;
+    }
+
+    onUsingChildrenChange(event: any): void {
+        this.domain.queryData.usingChildren = event.value;
+    }
+
+    onAppliesToChange(field: string, event: any): void {
+        triStateCheckBoxToggled(event);
+        this.domain.queryData[field] = event.value;
     }
 
     checkBoxToggled(event: any): void {

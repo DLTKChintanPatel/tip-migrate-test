@@ -3,45 +3,59 @@
     <div class="row">
         <div class="col-sm-6">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" [attr.title]="vari[0].GENERAL">{{vari[0].GENERAL}}</legend>
+                <legend class="scheduler-border" [attr.title]="lang().GENERAL">{{lang().GENERAL}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label [attr.title]="vari[0].FME_TYPE">{{vari[0].FME_TYPE}}</label>
+                        <label [attr.title]="lang().FME_TYPE">{{lang().FME_TYPE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input id='fmeTypeActivation1' type="text" maxlength="2" class="form-control" (ngModelChange)="dataModified()" [disabled]="!domain.newRecord" [(ngModel)]="domain.currentSelectedRecord.type" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].FME_TYPE, 'FME_Type')" />
+                        <input id='fmeTypeActivation1' type="text" maxlength="2" class="form-control" (ngModelChange)="dataModified()" [disabled]="!domain.newRecord" [(ngModel)]="domain.currentSelectedRecord.type" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().FME_TYPE, 'FME_Type')" />
                     </div>
                     <div class="col-sm-2 text-right">
-                        <label [attr.title]="vari[0].FME_STYLE">{{vari[0].FME_STYLE}}</label>
+                        <label [attr.title]="lang().FME_STYLE">{{lang().FME_STYLE}}</label>
                     </div>
                     <div class="col-sm-5">
                         <select id='fmeTypeActivationFmeStyle' [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.fmeStyle" name="none" autocomplete="off">
-                            <option value="DFMEA">{{vari[0].FME_DFMEA}}</option>
-                            <option value="PFMEA">{{vari[0].FME_PFMEA}}</option>
-                            <option value="SFMEA">{{vari[0].FME_SFMEA}}</option>
-                            <option value="SWFMEA">{{vari[0].FME_SWFMEA}}</option>
-                            <option value="SEFMEA">{{vari[0].FME_SEFMEA}}</option>
-                            <option value="FFMEA">{{vari[0].FME_FFMEA}}</option>
-                            <option value="LFMEA">{{vari[0].FME_LFMEA}}</option>
+                            <option value="DFMEA">{{lang().FME_DFMEA}}</option>
+                            <option value="PFMEA">{{lang().FME_PFMEA}}</option>
+                            <option value="SFMEA">{{lang().FME_SFMEA}}</option>
+                            <option value="SWFMEA">{{lang().FME_SWFMEA}}</option>
+                            <option value="SEFMEA">{{lang().FME_SEFMEA}}</option>
+                            <option value="FFMEA">{{lang().FME_FFMEA}}</option>
+                            <option value="LFMEA">{{lang().FME_LFMEA}}</option>
+                        </select>
+                    </div>
+                    <div class="col-sm-2 text-right">
+                        <label [attr.title]="lang().FME_STYLE">{{lang().FME_STYLE}}</label>
+                    </div>
+                    <div class="col-sm-5">
+                        <select id='fmeTypeActivationFmeStyle' [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.fmeStyle" name="none" autocomplete="off">
+                            <option value="DFMEA">{{lang().FME_DFMEA}}</option>
+                            <option value="PFMEA">{{lang().FME_PFMEA}}</option>
+                            <option value="SFMEA">{{lang().FME_SFMEA}}</option>
+                            <option value="SWFMEA">{{lang().FME_SWFMEA}}</option>
+                            <option value="SEFMEA">{{lang().FME_SEFMEA}}</option>
+                            <option value="FFMEA">{{lang().FME_FFMEA}}</option>
+                            <option value="LFMEA">{{lang().FME_LFMEA}}</option>
                         </select>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label [attr.title]="vari[0].DESCRIPTION">{{vari[0].DESCRIPTION}}</label>
+                        <label [attr.title]="lang().DESCRIPTION">{{lang().DESCRIPTION}}</label>
                     </div>
                     <div class="col-sm-5">
                         <input id='fmeTypeActivation2' type="text" maxlength="30" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.typeDesc" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description')" />
+                        (focus)="helpModalListener(lang().DESCRIPTION, 'Description')" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label [attr.title]="vari[0].DISPLAY_ORDER">{{vari[0].DISPLAY_ORDER}}</label>
+                        <label [attr.title]="lang().DISPLAY_ORDER">{{lang().DISPLAY_ORDER}}</label>
                     </div>
                     <div class="col-sm-5">
                         <input id='fmeTypeActivation3' type="text" validate-number maxlength="10" min="0" max="9999999999" [disabled]="domain.isScreenReadOnly" class="form-control" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.typeOrder"
-                        (focus)="helpModalListener(vari[0].DISPLAY_ORDER, 'Display_Order_Global')" />
+                        (focus)="helpModalListener(lang().DISPLAY_ORDER, 'Display_Order_Global')" />
                     </div>
                 </div>
             </fieldset>
@@ -51,45 +65,45 @@
     <div class="row">
         <div class="col-sm-6">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" [attr.title]="vari[0].AUTOMATICALLY_REASSIGN_TO_AUTHOR_WHEN_STATUS_EQUALS">{{vari[0].AUTOMATICALLY_REASSIGN_TO_AUTHOR_WHEN_STATUS_EQUALS}}</legend>
+                <legend class="scheduler-border" [attr.title]="lang().AUTOMATICALLY_REASSIGN_TO_AUTHOR_WHEN_STATUS_EQUALS">{{lang().AUTOMATICALLY_REASSIGN_TO_AUTHOR_WHEN_STATUS_EQUALS}}</legend>
                 <div class="row">
-                    <div class="col-sm-4" [attr.title]="vari[0].ADD_AUTHOR_AS_APPROVAL_ROW">
-                        <label [attr.title]="vari[0].WAITING_APPROVAL">{{vari[0].WAITING_APPROVAL}}</label>
-                        <dx-check-box id='fmeTypeActivationCheckbox1' [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.autoAssignAuthorWa" (focus)="helpModalListener(vari[0].WAITING_APPROVAL, 'Waiting_Approval')" ></dx-check-box>
+                    <div class="col-sm-4" [attr.title]="lang().ADD_AUTHOR_AS_APPROVAL_ROW">
+                        <label [attr.title]="lang().WAITING_APPROVAL">{{lang().WAITING_APPROVAL}}</label>
+                        <dx-check-box id='fmeTypeActivationCheckbox1' [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.autoAssignAuthorWa" (focus)="helpModalListener(lang().WAITING_APPROVAL, 'Waiting_Approval')" ></dx-check-box>
                     </div>
                     <div class="col-sm-4">
-                        <label [attr.title]="vari[0].WAITING_CLOSE">{{vari[0].WAITING_CLOSE}}</label>
-                        <dx-check-box id='fmeTypeActivationCheckbox2' [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.autoAssignAuthorWcl" (focus)="helpModalListener(vari[0].WAITING_CLOSE, 'Waiting_Close')" ></dx-check-box>
+                        <label [attr.title]="lang().WAITING_CLOSE">{{lang().WAITING_CLOSE}}</label>
+                        <dx-check-box id='fmeTypeActivationCheckbox2' [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.autoAssignAuthorWcl" (focus)="helpModalListener(lang().WAITING_CLOSE, 'Waiting_Close')" ></dx-check-box>
                     </div>
                 </div>
             </fieldset>
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" [attr.title]="vari[0].TASK_PLANNING">{{vari[0].TASK_PLANNING}}</legend>
+                <legend class="scheduler-border" [attr.title]="lang().TASK_PLANNING">{{lang().TASK_PLANNING}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <label [attr.title]="vari[0].RESTRICT_TASK_COMPLETION_TO_THE_ASSIGNED_TO_LOGIN_ID_OR_APPROVAL_GROUP">{{vari[0].RESTRICT_TASK_COMPLETION_TO_THE_ASSIGNED_TO_LOGIN_ID_OR_APPROVAL_GROUP}}</label>
-                        <dx-check-box id='fmeTypeActivationCheckbox3' [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.restrictTaskCompletion" (focus)="helpModalListener(vari[0].RESTRICT_TASK_COMPLETION_TO_THE_ASSIGNED_TO_LOGIN_ID_OR_APPROVAL_GROUP, 'Restrict_Task_Comlpetion_To')" ></dx-check-box>
+                        <label [attr.title]="lang().RESTRICT_TASK_COMPLETION_TO_THE_ASSIGNED_TO_LOGIN_ID_OR_APPROVAL_GROUP">{{lang().RESTRICT_TASK_COMPLETION_TO_THE_ASSIGNED_TO_LOGIN_ID_OR_APPROVAL_GROUP}}</label>
+                        <dx-check-box id='fmeTypeActivationCheckbox3' [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.restrictTaskCompletion" (focus)="helpModalListener(lang().RESTRICT_TASK_COMPLETION_TO_THE_ASSIGNED_TO_LOGIN_ID_OR_APPROVAL_GROUP, 'Restrict_Task_Comlpetion_To')" ></dx-check-box>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <label [attr.title]="vari[0].ALLOW_EDITING_OF_DETAIL_TASK_PLANNING_DATE_COMPLETED">{{vari[0].ALLOW_EDITING_OF_DETAIL_TASK_PLANNING_DATE_COMPLETED}}</label>
-                        <dx-check-box id='fmeTypeActivationCheckbox4' [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.editTaskPlanDateComplete" (focus)="helpModalListener(vari[0].ALLOW_EDITING_OF_DETAIL_TASK_PLANNING_DATE_COMPLETED, 'Allow_Editing_Of_Detail_Task_Planning')" ></dx-check-box>
+                        <label [attr.title]="lang().ALLOW_EDITING_OF_DETAIL_TASK_PLANNING_DATE_COMPLETED">{{lang().ALLOW_EDITING_OF_DETAIL_TASK_PLANNING_DATE_COMPLETED}}</label>
+                        <dx-check-box id='fmeTypeActivationCheckbox4' [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.editTaskPlanDateComplete" (focus)="helpModalListener(lang().ALLOW_EDITING_OF_DETAIL_TASK_PLANNING_DATE_COMPLETED, 'Allow_Editing_Of_Detail_Task_Planning')" ></dx-check-box>
                     </div>
                 </div>
                 <div>
-                    <label>{{vari[0].REQUIRE_COMMENT_ON_DATE_EXTENDED}}</label>
+                    <label>{{lang().REQUIRE_COMMENT_ON_DATE_EXTENDED}}</label>
                     <input type="checkbox" id="requireCommentOnDateExtended" class="ng-pristine ng-untouched ng-valid ng-empty" [disabled]="domain.isScreenReadOnly" tipTrueFalseValue trueValue="T" falseValue="F"
                     [(ngModel)]="domain.currentSelectedRecord.requireCommentOnDateExtended" (ngModelChange)="dataModified()"
                     />
                 </div>
             </fieldset>
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" [attr.title]="vari[0].DOCUMENT_REVIEW">{{vari[0].DOCUMENT_REVIEW}}</legend>
+                <legend class="scheduler-border" [attr.title]="lang().DOCUMENT_REVIEW">{{lang().DOCUMENT_REVIEW}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <label [attr.title]="vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION">{{vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION}}</label>
-                        <dx-check-box id='fmeTypeActivationCheckbox5' [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.activateParallelEmails" (focus)="helpModalListener(vari[0].ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION, 'Activate_Parallel_Email_Approval_Not')"></dx-check-box>
+                        <label [attr.title]="lang().ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION">{{lang().ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION}}</label>
+                        <dx-check-box id='fmeTypeActivationCheckbox5' [disabled]="domain.isScreenReadOnly" (ngModelChange)="dataModified()" [(ngModel)]="domain.currentSelectedRecord.activateParallelEmails" (focus)="helpModalListener(lang().ACTIVATE_PARALLEL_EMAIL_APPROVAL_NOTIFICATION, 'Activate_Parallel_Email_Approval_Not')"></dx-check-box>
                     </div>
                 </div>
             </fieldset>
@@ -98,25 +112,25 @@
     <div class="row">
         <div class="col-sm-6">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" [attr.title]="vari[0].RISK_PRIORITY_NUMBER">{{vari[0].RISK_PRIORITY_NUMBER}}</legend>
+                <legend class="scheduler-border" [attr.title]="lang().RISK_PRIORITY_NUMBER">{{lang().RISK_PRIORITY_NUMBER}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-3">
-                        <label [attr.title]="vari[0].LEVEL">{{vari[0].LEVEL}}</label>
+                        <label [attr.title]="lang().LEVEL">{{lang().LEVEL}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <label [attr.title]="vari[0].THRESHOLD">{{vari[0].THRESHOLD}}</label>
+                        <label [attr.title]="lang().THRESHOLD">{{lang().THRESHOLD}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <label [attr.title]="vari[0].VALUE_COLOR">{{vari[0].VALUE_COLOR}}</label>
+                        <label [attr.title]="lang().VALUE_COLOR">{{lang().VALUE_COLOR}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <label [attr.title]="vari[0].CA_REQUIRED">{{vari[0].CA_REQUIRED}}</label>
+                        <label [attr.title]="lang().CA_REQUIRED">{{lang().CA_REQUIRED}}</label>
                     </div>
                 </div>
                 <hr>
                 <div class="row equal-margin">
                     <div class="col-sm-3">
-                        <label [attr.title]="vari[0].LOW">{{vari[0].LOW}}</label>
+                        <label [attr.title]="lang().LOW">{{lang().LOW}}</label>
                     </div>
                     <div class="col-sm-3">
                     </div>
@@ -130,7 +144,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-3">
-                        <label [attr.title]="vari[0].MEDIUM">{{vari[0].MEDIUM}}</label>
+                        <label [attr.title]="lang().MEDIUM">{{lang().MEDIUM}}</label>
                     </div>
                     <div class="col-sm-3">
                         <input id='fmeTypeActivation6' type="text" class="form-control" validate-number min="0" max="9999999999" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityMedThres">
@@ -145,7 +159,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-3">
-                        <label [attr.title]="vari[0].HIGH">{{vari[0].HIGH}}</label>
+                        <label [attr.title]="lang().HIGH">{{lang().HIGH}}</label>
                     </div>
                     <div class="col-sm-3">
                         <input id='fmeTypeActivation9' type="text" class="form-control" validate-number min="0" max="9999999999" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityHighThres">
@@ -160,7 +174,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-3">
-                        <label [attr.title]="vari[0].EXTREME">{{vari[0].EXTREME}}</label>
+                        <label [attr.title]="lang().EXTREME">{{lang().EXTREME}}</label>
                     </div>
                     <div class="col-sm-3">
                         <input id='fmeTypeActivation12' type="text" class="form-control" validate-number min="0" max="9999999999" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.riskPriorityExtrThres">
@@ -175,7 +189,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-9 text-right">
-                        <label [attr.title]="vari[0].PREVENT_TASK_PLAN_ROW_COMPLETION_WHEN_THE_REEVALUATION_RPN_VALUE_IS_GREATER_THAN_SPECIFIED">{{vari[0].PREVENT_TASK_PLAN_ROW_COMPLETION_WHEN_THE_REEVALUATION_RPN_VALUE_IS_GREATER_THAN_SPECIFIED}}</label>
+                        <label [attr.title]="lang().PREVENT_TASK_PLAN_ROW_COMPLETION_WHEN_THE_REEVALUATION_RPN_VALUE_IS_GREATER_THAN_SPECIFIED">{{lang().PREVENT_TASK_PLAN_ROW_COMPLETION_WHEN_THE_REEVALUATION_RPN_VALUE_IS_GREATER_THAN_SPECIFIED}}</label>
                     </div>
                     <div class="col-sm-3">
                         <select id='fmeTypeActivationDropdown1' class="form-control" [(ngModel)]="domain.currentSelectedRecord.limitTaskPlanComplete" (ngModelChange)="dataModified()" [disabled]="domain.isScreenReadOnly">
@@ -185,7 +199,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-9 text-right">
-                        <label [attr.title]="vari[0].SPECIFIED_RPN">{{vari[0].SPECIFIED_RPN}}</label>
+                        <label [attr.title]="lang().SPECIFIED_RPN">{{lang().SPECIFIED_RPN}}</label>
                     </div>
                     <div class="col-sm-3">
                         <input id='fmeTypeActivation15' type="text" class="form-control" validate-number min="0" max="9999999999" (ngModelChange)="dataModified()" (blur)="validateSpecifiedRpn" [disabled]="domain.isScreenReadOnly"  [(ngModel)]="domain.currentSelectedRecord.specifiedRpn">

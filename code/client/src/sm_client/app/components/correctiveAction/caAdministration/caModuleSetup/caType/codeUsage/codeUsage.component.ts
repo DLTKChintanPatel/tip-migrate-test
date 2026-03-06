@@ -53,7 +53,6 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 	userData: UserData;
 	fieldShowingStandardText: string;
 	currentRowIndex: number;
-	vari: any[];
 	standardTextModalValue: string | undefined;
 	standardTextAttachSettings: TipAttachmentSettings;
 	disStdTextElement: any;
@@ -225,7 +224,7 @@ export class CaTypeCodeUsage extends CaTypeCommonController implements OnInit, O
 
 	getStandardTextGridConfig() {
 		let gridConfig = GridComponent.getGridDefaultConfig(this.standardTextGridContainer);
-		gridConfig.columns = this.getStandardTextGridColumns(this.vari[0]);
+		gridConfig.columns = this.getStandardTextGridColumns(this.lang());
 		let superOnContentReady = gridConfig.onContentReady;
 		gridConfig.onContentReady = (e) => {
 			// TODO: Fix hlog usage - $log.info('onContentReady');

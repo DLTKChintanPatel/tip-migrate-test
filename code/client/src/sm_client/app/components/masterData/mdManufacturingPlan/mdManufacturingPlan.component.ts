@@ -1,7 +1,7 @@
-'use strict';
+﻿'use strict';
 
 import { RouterModule } from '@angular/router';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -32,6 +32,7 @@ import { NotificationService } from 'src/sm_client/app/common/notification/notif
 	selector: 'md-manufacturing-plan',
     templateUrl: './mdManufacturingPlan.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         RouterModule,
@@ -46,24 +47,24 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     angularDataService: AngularDataService;
     mdManufacturingPlanService: MdManufacturingPlanService;
     routingAccessType: string;
-    hideRoutingTab: boolean;
+    hideRoutingTab = signal<boolean>(false);
     planAccessType:  any;
     tipSharedService: TipSharedService;
-    printPlanHeader: boolean;
-    printSumPlanApprovals: boolean;
-    defaultSelectAll: boolean;
-    printPlanApprovals: boolean;
-    printSumRoutingList: boolean;
-    printRoutingDetail: boolean;
-    printOpCodeDetail: boolean;
-    printSpecificInsDetail: boolean;
-    isWasReport: boolean;
+    printPlanHeader = signal<boolean>(true);
+    printSumPlanApprovals = signal<boolean>(true);
+    defaultSelectAll = signal<boolean>(false);
+    printPlanApprovals = signal<boolean>(true);
+    printSumRoutingList = signal<boolean>(true);
+    printRoutingDetail = signal<boolean>(true);
+    printOpCodeDetail = signal<boolean>(true);
+    printSpecificInsDetail = signal<boolean>(true);
+    isWasReport = signal<boolean>(false);
     routingData: RoutingStepRelationResponseDTO;
     messageDialogBoxService: any;
     mfgPlanGridHelper: GridHelper;
-    @ViewChild('mfgPlanReportGrid') mfgPlanReportGrid: GridComponent;
-    @ViewChild(WorkOrderFindFormComponent) workOrderFindFormComponent : WorkOrderFindFormComponent;
-    @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
+    mfgPlanReportGrid = viewChild.required<GridComponent>('mfgPlanReportGrid');
+    workOrderFindFormComponent = viewChild.required<WorkOrderFindFormComponent>(WorkOrderFindFormComponent);
+    findFormComponent = viewChild.required<FindFormComponent>(FindFormComponent);
     API_BASE_URL: any;
 
     constructor(mdManufacturingPlanService : MdManufacturingPlanService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router, private activatedRoute: ActivatedRoute) {
@@ -73,12 +74,11 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdManufacturingPlanService = mdManufacturingPlanService;
-        this.vari = this.angularDataService.returnLanguage();
         // Fix Bug #2319898: Check SFE Routing permission for Manufacturing Plans (SFE module)
         // Manufacturing Plans are in SFE module, so routing tab should check SFE routing access (SFEfrmGRouting827)
         this.routingAccessType = this.userData.menuAccessMap.SFEfrmGRouting827 ? this.userData.menuAccessMap.SFEfrmGRouting827.accessType : "N";
         this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
-        this.hideRoutingTab = this.routingAccessType == "N";
+        this.hideRoutingTab.set(this.routingAccessType == "N");
         this.domain.allAttachmentBarComponents = [];
         this.tipSharedService = tipSharedService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
@@ -86,21 +86,21 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
        // console.log("tipSharedService stateInfo", this.tipSharedService.stateInfoService.getPreviousState().name);
     }
 
+    /**
+     * Generic update function for report flag signals
+     * Called from template when checkboxes change
+     */
+    updateReportFlag(flagName: string, value: boolean): void {
+        this[flagName].set(value);
+    }
+
     ngOnInit(): void {
         super.onInit();
         if (this.tipSharedService.stateInfoService.getPreviousState() != "/app/masterdata/mdmanufacturingplan") {
             this.domain.clear();
             this.domain.clearFlags();
-            console.log("Inside the stateInfoService condition Here is the recordEdited", this.domain.recordEdited);
+            console.log("Inside the stateInfoService condition Here is the recordEdited", this.domain.recordEdited());
         }
-
-        this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
-
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
 
         if (this.objectIsEmpty(this.domain.sfeSetup)) {
             this.getSfeSetup();
@@ -122,7 +122,8 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     }
 
     ngAfterViewInit(): void {
-        this.mfgPlanGridHelper = new GridHelper(this.angularDataService, this.domain.mfgPlanReportOpStepGridContainer, this.domain.mfgPlanReportOpStepGridGenericName, this.mfgPlanReportGrid.getGridInstance());
+        const gridComponent = this.mfgPlanReportGrid();
+        this.mfgPlanGridHelper = new GridHelper(this.angularDataService, this.domain.mfgPlanReportOpStepGridContainer, this.domain.mfgPlanReportOpStepGridGenericName, gridComponent.getGridInstance());
     }
 
     loadPlanningTypeList() {
@@ -186,7 +187,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
             let currentRecordIndex = this.domain.manufacturingPlanListGridDataResult.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
             if (currentRecordIndex > 0) {
                 currentRecordIndex--;
-                this.domain.currentRecordIndex = currentRecordIndex;
+                this.domain.currentRecordIndex.set(currentRecordIndex);
                 this.setRecord();
             }
         }
@@ -197,7 +198,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
             let currentRecordIndex = this.domain.manufacturingPlanListGridDataResult.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
             if (currentRecordIndex < this.domain.manufacturingPlanListGridDataResult.length - 1) {
                 currentRecordIndex++;
-                this.domain.currentRecordIndex = currentRecordIndex;
+                this.domain.currentRecordIndex.set(currentRecordIndex);
                 this.setRecord();
             }
         }
@@ -206,7 +207,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     firstRecord() {
         if (this.domain.manufacturingPlanListGridDataResult && this.domain.manufacturingPlanListGridDataResult.length > 1) {
             let currentRecordIndex = 0;
-            this.domain.currentRecordIndex = currentRecordIndex;
+            this.domain.currentRecordIndex.set(currentRecordIndex);
             this.setRecord();
         }
     }
@@ -214,7 +215,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     lastRecord() {
         if (this.domain.manufacturingPlanListGridDataResult && this.domain.manufacturingPlanListGridDataResult.length > 1) {
             let currentRecordIndex = this.domain.manufacturingPlanListGridDataResult.length - 1;
-            this.domain.currentRecordIndex = currentRecordIndex;
+            this.domain.currentRecordIndex.set(currentRecordIndex);
             this.setRecord();
         }
     }
@@ -224,19 +225,19 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
             this.unsubscribeRecord(this.domain.currentSelectedRecord.planNumber, this.notificationService, this.domain);
         }
         this.domain.currentSelectedRecordOriginalData = this.domain.manufacturingPlanListGridDataResult.length > 0 ?
-            this.domain.manufacturingPlanListGridDataResult[this.domain.currentRecordIndex] : {};
+            this.domain.manufacturingPlanListGridDataResult[this.domain.currentRecordIndex()] : {};
         this.domain.currentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecordOriginalData);
         this.getManufacturingPlanRouteCodeData();
         // this.domain.latest = (this.domain.currentSelectedRecord.planRevision == this.domain.currentSelectedRecord.latestPlanRevision) ? true : false;
         this.getLatestManufacturingPlan(false, true);
-        this.domain.isScreenReadOnly = this.checkScreenReadOnly();
+        this.domain.isScreenReadOnly.set(this.checkScreenReadOnly());
     }
 
     allowPrev() {
         let currentRecordIndex;
         if (this.domain.manufacturingPlanListGridDataResult && this.domain.manufacturingPlanListGridDataResult.length && this.domain.currentSelectedRecord) {
             currentRecordIndex = this.domain.manufacturingPlanListGridDataResult.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
-            return !this.domain.recordEdited && this.domain.manufacturingPlanListGridDataResult.length && currentRecordIndex != -1 && currentRecordIndex;
+            return !this.domain.recordEdited() && this.domain.manufacturingPlanListGridDataResult.length && currentRecordIndex != -1 && currentRecordIndex;
         } else {
             return false;
         }
@@ -246,7 +247,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         let currentRecordIndex;
         if (this.domain.manufacturingPlanListGridDataResult && this.domain.manufacturingPlanListGridDataResult.length && this.domain.currentSelectedRecord) {
             currentRecordIndex = this.domain.manufacturingPlanListGridDataResult.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
-            return !this.domain.recordEdited && this.domain.manufacturingPlanListGridDataResult.length && currentRecordIndex != -1 && currentRecordIndex != this.domain.manufacturingPlanListGridDataResult.length - 1;
+            return !this.domain.recordEdited() && this.domain.manufacturingPlanListGridDataResult.length && currentRecordIndex != -1 && currentRecordIndex != this.domain.manufacturingPlanListGridDataResult.length - 1;
         } else {
             return false;
         }
@@ -255,8 +256,8 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     addNewRecord() {
         this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanformview']).then(success => {
             if (success) {
-                this.domain.recordEdited = true;
-                this.domain.newRecord = true;
+                this.domain.recordEdited.set(true);
+                this.domain.newRecord.set(true);
                 this.domain.summeryChanges = [];
                 this.getNewManufacturingPlanRecord();
                 this.domain.dispatchEvent("MANUFACTURING_PLAN_RECORD_CHANGED");
@@ -290,7 +291,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
         } else {
             // TFS-2506384: For DELTEK, validate Part Revision matches Routing Revision when saving existing records (after initial save)
             if (this.doesBuHaveDeltekInterfaceProfile() &&
-                !this.domain.newRecord &&
+                !this.domain.newRecord() &&
                 this.domain.currentSelectedRecord.routingRevision &&
                 this.domain.currentSelectedRecord.partRevision !== this.domain.currentSelectedRecord.routingRevision) {
 
@@ -341,7 +342,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
                 if (data.message) {
                     this.messageDialogBoxService.show(data.message);
                 } else if (data.isValid === true) {
-                    let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+                    let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
                     this.messageDialogBoxService.show(self.getVariMessage(warningMessage), self.enums.MESSAGE_DIALOG_BOX.YESNO)
                         .then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -349,7 +350,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
                             }
                         });
                 } else {
-                    let warningMessage = this.vari[0].USER_NOT_ALLOWED_TO_DELETE_MFG_PLAN;
+                    let warningMessage = this.lang().USER_NOT_ALLOWED_TO_DELETE_MFG_PLAN;
                     this.messageDialogBoxService
                         .show(self.getVariMessage(warningMessage).replace("%1%", data.missingApprovalGroupList.join()),
                             self.enums.MESSAGE_DIALOG_BOX.OK);
@@ -403,7 +404,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
             }
         }
 
-        this.domain.currentRecordIndex = index;
+        this.domain.currentRecordIndex.set(index);
         this.setRecord();
     }
 
@@ -433,7 +434,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     }
 
     disableMfgRoutingNumber() {
-        return this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != 'NEW' || !this.isMfgPlanFormView();
+        return this.domain.isScreenReadOnly() || this.domain.currentSelectedRecord.planApprovalStatus != 'NEW' || !this.isMfgPlanFormView();
     }
 
     isMfgPlanFormView() {
@@ -575,7 +576,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
                 }
             });
         } else {
-            this.showWarningMessage(this.vari[0].SELECT_VALID_WORK_ORDERS, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.showWarningMessage(this.lang().SELECT_VALID_WORK_ORDERS, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -589,11 +590,11 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
             "disableRouteNumber":  true,
             "routeNumber":         this.domain.currentSelectedRecord.routeNumber,
         };
-       this.workOrderFindFormComponent.showFindForm(true, true, null, null, null, null, findForm);
+       this.workOrderFindFormComponent().showFindForm(true, true, null, null, null, null, findForm);
     }
 
     isRecordChanged() {
-        return this.domain.recordEdited && !this.router.url.includes('/mdmanufacturingplanroutingopstep');
+        return this.domain.recordEdited() && !this.router.url.includes('/mdmanufacturingplanroutingopstep');
     }
 
     openAuditHistory() {
@@ -602,8 +603,8 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
 
     // Added not to change tabs but to warn user on create new who are trying to go to a differnt tab that they need to save first
     tabChange() {
-        if (this.domain.newRecord == true) {
-            let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+        if (this.domain.newRecord() == true) {
+            let warningMessage = this.lang().SAVE_DATA_WARNING;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
@@ -663,14 +664,14 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
             'planNumber':             this.domain.currentSelectedRecord.planNumber,
             'planRevision':           this.domain.currentSelectedRecord.planRevision,
             'businessUnit':           this.userData.businessUnit,
-            'isWasReport':            this.isWasReport,
-            'printSpecificInsDetail': this.printSpecificInsDetail,
-            'printOpCodeDetail':      this.printOpCodeDetail,
-            'printRoutingDetail':     this.printRoutingDetail,
-            'printSumRoutingList':    this.printSumRoutingList,
-            'printPlanApprovals':     this.printPlanApprovals,
-            "printPlanHeader":        this.printPlanHeader,
-            "printSumPlanApprovals":  this.printSumPlanApprovals,
+            'isWasReport':            this.isWasReport(),
+            'printSpecificInsDetail': this.printSpecificInsDetail(),
+            'printOpCodeDetail':      this.printOpCodeDetail(),
+            'printRoutingDetail':     this.printRoutingDetail(),
+            'printSumRoutingList':    this.printSumRoutingList(),
+            'printPlanApprovals':     this.printPlanApprovals(),
+            "printPlanHeader":        this.printPlanHeader(),
+            "printSumPlanApprovals":  this.printSumPlanApprovals(),
             'selectedRouteOpSteps':   selectedRouteOpSteps ? selectedRouteOpSteps : null,
             'includeAttachments':     this.domain.includeAttachments,
             'includeGraphicImage':    this.domain.includeGraphicImage
@@ -698,27 +699,28 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     }
 
     resetReportPrintFlags() {
-        this.isWasReport = false;
-        this.printSpecificInsDetail = true;
-        this.printOpCodeDetail = true;
-        this.printRoutingDetail = true;
-        this.printSumRoutingList = true;
-        this.printPlanApprovals = true;
-        this.domain.mfgPlanReportOpStepGridCanEdit = true;
-        this.defaultSelectAll = true;
+        this.isWasReport.set(false);
+        this.printSpecificInsDetail.set(true);
+        this.printOpCodeDetail.set(true);
+        this.printRoutingDetail.set(true);
+        this.printSumRoutingList.set(true);
+        this.printPlanApprovals.set(true);
+        this.domain.mfgPlanReportOpStepGridCanEdit.set(true);
+        this.defaultSelectAll.set(true);
         this.domain.selectedRouteOpSteps = this.domain.mfgPlanReportOpStepGridData;
-        this.printPlanHeader = true;
-        this.printSumPlanApprovals = true;
+        this.printPlanHeader.set(true);
+        this.printSumPlanApprovals.set(true);
     }
 
     refreshDataGridAndSelectAll() {
         let self = this;
-        let dataGrid = this.mfgPlanReportGrid.getGridInstance();
+        const gridComponent = this.mfgPlanReportGrid();
+        let dataGrid = gridComponent.getGridInstance();
         if (dataGrid && self.domain.mfgPlanReportOpStepGridData) {
             dataGrid.selectAll();
             self.domain.selectedRouteOpSteps = self.domain.mfgPlanReportOpStepGridData;
         }
-       
+
     }
 
     printMfgPlanReport() {
@@ -738,27 +740,27 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
-                "caption":   this.vari[0].STEP_ORDER
+                "caption":   this.lang().STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
-                "caption":   this.vari[0].SUB_STEP_ORDER
+                "caption":   this.lang().SUB_STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderDesc',
-                "caption":   this.vari[0].STEP_ORDER_DESC
+                "caption":   this.lang().STEP_ORDER_DESC
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
-                "caption":   this.vari[0].OPERATION_CODE
+                "caption":   this.lang().OPERATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'altOperation',
-                "caption":   this.vari[0].OPERATION_METHOD
+                "caption":   this.lang().OPERATION_METHOD
             }
         ];
         mfgPlanReportGridConfig['height'] = 400;
@@ -781,7 +783,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     }
 
     isWasButtonToggled() {
-        if (this.isWasReport) {
+        if (this.isWasReport()) {
             this.refreshDataGridAndSelectAll();
         }
     }
@@ -868,11 +870,11 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
 
     disableMfgPlanHeaderSelectedFields() {
         // Disable MRP Revision
-        // Disable Alternate   
-        return this.domain.isScreenReadOnly 
+        // Disable Alternate
+        return this.domain.isScreenReadOnly()
         || !this.isMfgPlanFormView()
-        || (this.domain.sfeSetup.alwEditMfgPlanHeader == 'F' && !this.domain.newRecord) 
-        || (this.domain.sfeSetup.alwEditMfgPlanHeader == 'T' 
+        || (this.domain.sfeSetup.alwEditMfgPlanHeader == 'F' && !this.domain.newRecord())
+        || (this.domain.sfeSetup.alwEditMfgPlanHeader == 'T'
          && this.domain.currentSelectedRecord.planApprovalStatus != 'NEW');
     }
 
@@ -881,7 +883,7 @@ export class MdManufacturingPlanComponent extends MdManufacturingPlanCommonContr
     disableRoutingRevisionField() {
         // For DELTEK interface: Read-only by default unless user has alwEditMfgPlanHeader permission
         if (this.doesBuHaveDeltekInterfaceProfile()) {
-            return this.domain.isScreenReadOnly
+            return this.domain.isScreenReadOnly()
                 || !this.isMfgPlanFormView()
                 || this.domain.sfeSetup.alwEditMfgPlanHeader != 'T'
                 || (this.domain.sfeSetup.alwEditMfgPlanHeader == 'T'

@@ -1,4 +1,3 @@
-<!-- --ignore-html-conversion -->
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist" style="padding-top:10px;">
         <li id="generalUiConfig" role="presentation" routerLinkActive="active">
@@ -6,7 +5,7 @@
                 class="inner_tab wrap-lablel" 
                 [routerLink]="['/app/rsktype/rsktypeuiconfig/rskidentification']"
                 aria-controls="" role="tab">
-                {{vari[0].IDENTIFICATION}}
+                {{lang().IDENTIFICATION}}
             </a>
         </li>
         <li id="autoAssign" role="presentation" routerLinkActive="active">
@@ -14,7 +13,7 @@
                 class="inner_tab wrap-lablel" 
                 [routerLink]="['/app/rsktype/rsktypeuiconfig/rskprocessing']"
                 aria-controls="" role="tab">
-                {{vari[0].PROCESSING}}
+                {{lang().PROCESSING}}
             </a>
         </li>
 
@@ -23,10 +22,10 @@
                 class="inner_tab wrap-lablel" 
                 [routerLink]="['/app/rsktype/rsktypeuiconfig/rskclosure']"
                 aria-controls="" role="tab">
-                {{vari[0].CLOSURE}}
+                {{lang().CLOSURE}}
             </a>
         </li>
-        <tip-language-options [localizationService]="domain.localizationService" [lang]="vari[0]" [isVisible]="true" className="pull-right form-inline"></tip-language-options>
+        <tip-language-options [localizationService]="domain.localizationService" [lang]="lang()" [isVisible]="true" className="pull-right form-inline"></tip-language-options>
     </ul>
 </div>
 <router-outlet></router-outlet>

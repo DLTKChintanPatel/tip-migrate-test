@@ -1,5 +1,5 @@
 'use strict';
-import { AfterViewInit, Component, OnDestroy, OnInit,  ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { ApqListService } from './apqList.svc';
 import { AdvProductQualityService } from '../advProductQuality.svc';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -11,12 +11,12 @@ import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBa
 import DataSource from 'devextreme/data/data_source';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { GridHelper } from 'src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util';
-import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isNullOrUndefined, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryRequestDTO.model';
 import { ApqListResultDTO } from 'src/sm_client/app/common/dataservice/dto/apqListResultDTO.model';
 import { QueryBuilderConfig, QueryBuilderField, QueryParamsType } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.types';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
-import * as lodash from 'lodash';
+import lodash from 'lodash';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { QueryBuilderComponent } from 'src/sm_client/app/components/tipBasicComponents/query-builder/query-builder.component';
@@ -26,48 +26,55 @@ export interface ApqProcessQueryParams extends QueryRequestDTO{
 }
 @Component({
     templateUrl: './apqList.html',
+    // changeDetection: ChangeDetectionStrategy.OnPush,
     standalone: true,
     imports: [QueryBuilderComponent, GridComponent],
     selector: 'apq-list',
-    
+
 })
 export class ApqListComponent extends AdvProductQualityCommonController implements OnInit, OnDestroy, AfterViewInit{
     passedQuery: any;
     apqListGridContainer: string;
     apqListGenericName: string;
-    firstLoad: boolean;
-    apqListGridData: ApqListResultDTO[];
+
+    // ✨ SIGNALS: Main data and config
+    firstLoad = signal<boolean>(true);
+    apqListGridData = signal<ApqListResultDTO[]>([]);
+    apqListGridConfig = signal<TipGridConfig<ApqListResultDTO>>(null);
+    autoload = signal<boolean>(false);
+
+    // Regular properties
     apqMapSource: DataSource;
     filter: any;
     sortOptions: any;
-    autoload: boolean;
     addCol: {[key: string]: QueryBuilderField;}
     queryArg: QueryBuilderConfig;
     qfQuery: ApqProcessQueryParams;
-    apqListGridConfig: TipGridConfig<ApqListResultDTO>;
     apqListGridHelper: GridHelper;
     lastRowCLickedId: number;
     clickTimer: any;
     pageSize: number;
-    @ViewChild(GridComponent) apqListGrid: GridComponent;
+
+    // ✨ NEW: viewChild() signal
+    apqListGrid = viewChild.required<GridComponent>(GridComponent);
     constructor ( private apqListService: ApqListService, public angularDataService: AngularDataService, public navigationService: NavigationService,
         public domain: AdvProductQualityDomain, public tipSharedService: TipSharedService,
         public notificationService: NotificationService,
         public advProductQualityService: AdvProductQualityService, public router: Router) {
         super( 'apqList', angularDataService, navigationService, domain, tipSharedService, notificationService, advProductQualityService, router);
-
+      
         this.apqListService = apqListService;
         this.apqListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.ADV_PRODUCT_QUALITY_LIST_GRID_CONTAINER;
         this.apqListGenericName = GRID_CONTAINERS_GENERIC_NAMES.ADV_PRODUCT_QUALITY_LIST_GRID_GENERIC_NAME;
-        this.firstLoad = true;
-        this.apqListGridData = [];
+        this.firstLoad.set(true);
+        this.apqListGridData.set([]);
         this.apqMapSource = null;
         this.filter = null;
         this.sortOptions = null;
         this.domain.setProcessEnabled( false );
         this.pageSize = 6;
 
-        this.autoload = ((this.domain.currentGridResults && this.domain.currentGridResults.length > 0) || this.passedQuery) ? false : true;
+        this.autoload.set(((this.domain.currentGridResults() && this.domain.currentGridResults().length > 0) || this.passedQuery) ? false : true);
 
         // TODO: Fix hlog usage - $log.info("autoload: ", this.autoload);
 
@@ -75,7 +82,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             "showTaskPlanningDetail": {
                 "display": true,
                 "label":   'SHOW_TASK_PLANNING_DETAIL',
-                "val":     this.domain.showTaskPlanningDetail
+                "val":     this.domain.showTaskPlanningDetail  // Signal - call as val() to read
             }
         };
 
@@ -83,7 +90,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             "queryType":    'APQ',
             "accessName":   '',
             "useDefault":   true,
-            "autoLoad":     this.autoload,
+            "autoLoad":     this.autoload(),
             "addCol":       this.addCol
         };
 
@@ -104,32 +111,32 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             this.handleBusinessUnitChanged();
         });
 
-        if(this.domain.isRecordRefreshing) {
+        if(this.domain.isRecordRefreshing()) {
             this.refreshData();
         }
-        
+
         if (this.tipSharedService.navigationService.getCurrentParams().data) {
             this.passedQuery = this.tipSharedService.navigationService.getCurrentParams().data.params;
             // TODO: Fix hlog usage - $log.info("passedQuery: ", this.passedQuery);
-            this.domain.showTaskPlanningDetail = this.passedQuery.taskPlanQuery ? true : false;
+            this.domain.showTaskPlanningDetail.set(this.passedQuery.taskPlanQuery ? true : false);
 
         }
 
         if (this.passedQuery) {
             this.loadApqList(this.passedQuery);
             this.passedQuery = null;
-        } else if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 0 && this.isCurrentBusinessUnit()) {
+        } else if ( this.domain.currentGridResults() && this.domain.currentGridResults().length > 0 && this.isCurrentBusinessUnit()) {
             this.qfQuery = this.domain.qfQuery;
-            this.apqListGridData = this.domain.originalApqGridData;
+            this.apqListGridData.set(this.domain.originalApqGridData());
             this.apqMapSource = new DataSource( {
-                "store":    this.apqListGridData,
+                "store":    this.apqListGridData(),
                 "paginate": false,
                 "pageSize": this.pageSize
             } );
             setTimeout(() => {
                 this.buildAdditionalGridColumns();
             }, 0);
-            this.domain.currentGridResults = lodash.cloneDeep(this.domain.originalApqGridData);
+            this.domain.currentGridResults.set(lodash.cloneDeep(this.domain.originalApqGridData()));
         } else {
             this.refreshData();
         }
@@ -145,53 +152,52 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
 
     handleBusinessUnitChanged(): void {
         // Clear local APQ list data when business unit changes
-        this.apqListGridData = [];
+        this.apqListGridData.set([]);
         this.apqMapSource = null;
         this.filter = null;
         this.sortOptions = null;
-        this.firstLoad = true;
+        this.firstLoad.set(true);
         this.qfQuery = null;
-        
+
         // Also clear the grid's data source if it exists
         if (this.apqListGrid) {
-            const gridInstance = this.apqListGrid.getGridInstance();
+            const gridInstance = this.apqListGrid().getGridInstance();
             if (gridInstance) {
                 gridInstance.option('dataSource', []);
                 gridInstance.clearSelection();
                 gridInstance.refresh();
             }
         }
-        
+
         // The main component already clears domain data, so we just need to clear local data
         // and let the component reinitialize with fresh data for the new business unit
     }
 
     private isCurrentBusinessUnit(): boolean {
         // Check if any existing data belongs to the current business unit
-        if (!this.domain.originalApqGridData || this.domain.originalApqGridData.length === 0) {
+        if (!this.domain.originalApqGridData() || this.domain.originalApqGridData().length === 0) {
             return true; // No data to validate
         }
-        
+
         const currentBU = this.userData.businessUnit;
         // Check if all records in the grid are from the current business unit
-        return this.domain.originalApqGridData.every(record => record.businessUnit === currentBU);
+        return this.domain.originalApqGridData().every(record => record.businessUnit === currentBU);
     }
 
     ngAfterViewInit(): void {
-        this.apqListGridHelper = new GridHelper(this.angularDataService, this.apqListGridContainer, this.apqListGenericName, this.apqListGrid.getGridInstance());
-        if ( this.vari ) {
-            this.apqListGridConfig = this.getListGridConfig(this.vari);
-        } else {
+        this.apqListGridHelper = new GridHelper(this.angularDataService, this.apqListGridContainer, this.apqListGenericName, this.apqListGrid().getGridInstance());
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
-                this.apqListGridConfig = this.getListGridConfig(this.vari);
+                this.apqListGridConfig.set(this.getListGridConfig());
             } );
+        } else {
+            this.apqListGridConfig.set(this.getListGridConfig());
         }
     }
 
-    getListGridConfig ( vari ) {
+    getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.apqListGridContainer, true);
-        gridConfig.columns = this.apqListService.getListGridColumns( vari[0] );
+        gridConfig.columns = this.apqListService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.selection = {
             "mode": 'multiple'
@@ -206,22 +212,22 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             superOnContentReady( e );
             // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             let dataGrid = e.component;
-            if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0 && this.firstLoad) {
-                this.firstLoad = false;
+            if (this.domain.currentGridResults() && this.domain.currentGridResults().length > 0 && this.firstLoad()) {
+                this.firstLoad.set(false);
                 dataGrid.option("paging.pageIndex", 0);
-                let lastSelectedRow = this.domain.selectedApqListRow;
+                let lastSelectedRow = this.domain.selectedApqListRow();
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && lastSelectedRow == null) {
                     e.component.selectRowsByIndexes([0]);
                     if (e.component.getSelectedRowsData()[0]) {
-                        this.setCurrentRecord(this.domain.currentGridResults[0]);
+                        this.setCurrentRecord(this.domain.currentGridResults()[0]);
                     }
                 } else if (lastSelectedRow) {
                     this.setCurrentRecord(lastSelectedRow);
                 }
             }
 
-            if (this.apqListGridData && this.apqListGridData.length > 0) {
+            if (this.apqListGridData() && this.apqListGridData().length > 0) {
                 let newFilter = dataGrid.getCombinedFilter();
                 let newSortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
                 if (JSON.stringify(newFilter) !== JSON.stringify(this.filter) || JSON.stringify(newSortOptions) !== JSON.stringify(this.sortOptions)) {
@@ -230,14 +236,14 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
                     if (this.apqMapSource) {
                         this.apqMapSource.filter(this.filter ? this.filter : null);
                         this.apqMapSource.sort(this.sortOptions ? this.sortOptions : null);
-                        this.domain.currentGridResults = this.apqMapSource.store() ? (this.apqMapSource.store() as any)._array.slice() : [];
+                        this.domain.currentGridResults.set(this.apqMapSource.store() ? (this.apqMapSource.store() as any)._array.slice() : []);
                         if (newFilter || newSortOptions) {
                             this.apqMapSource.load()
                                 .then((items) => {
                                     // TODO: Fix hlog usage - $log.info('My filtered datasource', items);
-                                    this.domain.currentGridResults = items;
-                                    if (this.domain.selectedApqListRow) {
-                                        this.domain.currentApqRecordIndex = this.domain.currentGridResults.indexOf(this.domain.selectedApqListRow);
+                                    this.domain.currentGridResults.set(items);
+                                    if (this.domain.selectedApqListRow()) {
+                                        this.domain.currentApqRecordIndex.set(this.domain.currentGridResults().indexOf(this.domain.selectedApqListRow()));
                                         this.changeSelectedRow(false);
                                     }
                                 });
@@ -250,7 +256,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         };
 
         gridConfig.onSelectionChanged = ( e ) => {
-            this.domain.allSelectedApqListRows = e.selectedRowsData;
+            this.domain.allSelectedApqListRows.set(e.selectedRowsData);
         };
 
         gridConfig.onRowClick = ( e ) => {
@@ -286,7 +292,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             "location": "after",
             "widget":   "dxButton",
             "options":  {
-                "hint":    this.vari[0].REFRESH,
+                "hint":    this.lang().REFRESH,
                 "icon":    "refresh",
                 "onClick": () => {
                     this.refreshData();
@@ -302,22 +308,22 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
             if ( data.message ) {
                 this.showWarningMessage(data.message);
             } else if ( data ) {
-                this.domain.currentApqRecordIndex = this.domain.currentGridResults.findIndex(item => item.apqsn == source.apqsn && item.businessUnit == source.businessUnit);
-                this.domain.selectedApqListRow = this.domain.currentGridResults[this.domain.currentApqRecordIndex];
+                this.domain.currentApqRecordIndex.set(this.domain.currentGridResults().findIndex(item => item.apqsn == source.apqsn && item.businessUnit == source.businessUnit));
+                this.domain.selectedApqListRow.set(this.domain.currentGridResults()[this.domain.currentApqRecordIndex()]);
                 this.setApqDataInScreen(data);
-                if(!this.domain.isRecordRefreshing) {
+                if(!this.domain.isRecordRefreshing()) {
                     this.navigateToIdentification();
                 }
-                this.domain.isRecordRefreshing = false;
+                this.domain.isRecordRefreshing.set(false);
             }
         } );
     }
 
     loadApqList (params: ApqProcessQueryParams) {
-        this.domain.currentApqRecordIndex = 0;
+        this.domain.currentApqRecordIndex.set(0);
         this.domain.query = params;
-        params.showTaskPlanningDetail = this.queryArg.addCol["showTaskPlanningDetail"].val;
-        this.domain.showTaskPlanningDetail = params.showTaskPlanningDetail;
+        params.showTaskPlanningDetail = this.queryArg.addCol["showTaskPlanningDetail"].val();
+        this.domain.showTaskPlanningDetail.set(params.showTaskPlanningDetail);
         this.domain.query.supplierSiteCodeMap = this.userData.supplierSiteCodeMap;
         this.tipSharedService.angularDataService.queryApqList( params )
             .subscribe( data => {
@@ -326,21 +332,21 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
                     this.showWarningMessage(data.body.message);
                 } else {
                     // TODO: Fix hlog usage - $log.info( "loadApqList.messageType: " + data.body.messageType );
-                    this.apqListGridData = data.body.apqResultDTOList ? data.body.apqResultDTOList : [];
+                    this.apqListGridData.set(data.body.apqResultDTOList ? data.body.apqResultDTOList : []);
                     this.buildAdditionalGridColumns();
-                    this.firstLoad = true;
-                    this.domain.originalApqGridData = this.apqListGridData;
+                    this.firstLoad.set(true);
+                    this.domain.originalApqGridData.set(this.apqListGridData());
                     this.apqMapSource = new DataSource( {
-                        "store":    this.apqListGridData,
+                        "store":    this.apqListGridData(),
                         "paginate": false,
                         "pageSize": this.pageSize
                     } );
-                    this.domain.currentGridResults = lodash.cloneDeep(this.apqListGridData);
-                    this.domain.currentApqRecordIndex = 0;
-                    this.domain.selectedApqListRow = this.apqListGridData[0];
-                    this.domain.setHeaderInfo(this.domain.selectedApqListRow);
-                    if (this.apqListGridData && this.apqListGridData.length == 1 && params.previewQuery != true) {
-                        this.getDataAndGo(this.domain.selectedApqListRow);
+                    this.domain.currentGridResults.set(lodash.cloneDeep(this.apqListGridData()));
+                    this.domain.currentApqRecordIndex.set(0);
+                    this.domain.selectedApqListRow.set(this.apqListGridData()[0]);
+                    this.domain.setHeaderInfo(this.domain.selectedApqListRow());
+                    if (this.apqListGridData() && this.apqListGridData().length == 1 && params.previewQuery != true) {
+                        this.getDataAndGo(this.domain.selectedApqListRow());
                     }
                 }
             } );
@@ -355,29 +361,29 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
     }
 
     changeSelectedRow (preserve) {
-        let dataGrid = this.apqListGrid.getGridInstance();
+        let dataGrid = this.apqListGrid().getGridInstance();
         if (dataGrid) {
-            if (this.domain.allSelectedApqListRows && this.domain.allSelectedApqListRows.length > 1) {
-                dataGrid.selectRows( this.domain.allSelectedApqListRows, preserve );
+            if (this.domain.allSelectedApqListRows() && this.domain.allSelectedApqListRows().length > 1) {
+                dataGrid.selectRows( this.domain.allSelectedApqListRows(), preserve );
             } else {
-                dataGrid.selectRows( [this.domain.selectedApqListRow], preserve );
+                dataGrid.selectRows( [this.domain.selectedApqListRow()], preserve );
             }
-            this.scrollToSelectedListRow(dataGrid, this.domain.currentApqRecordIndex);
+            this.scrollToSelectedListRow(dataGrid, this.domain.currentApqRecordIndex());
         }
     }
 
     buildAdditionalGridColumns() {
-        let dataGrid = this.apqListGrid.getGridInstance();
+        let dataGrid = this.apqListGrid().getGridInstance();
         let addon = [];
-        if (this.apqListGridData && this.apqListGridData[0] && this.apqListGridData[0].additionalFields) {
-            addon = this.apqListGridData[0].additionalFields;
+        if (this.apqListGridData() && this.apqListGridData()[0] && this.apqListGridData()[0].additionalFields) {
+            addon = this.apqListGridData()[0].additionalFields;
         }
 
-        let columns = this.apqListService.getListGridColumns(this.vari[0]);
+        let columns = this.apqListService.getListGridColumns(this.lang());
         let state = dataGrid.state();
 
         dataGrid.beginUpdate();
-        if (this.domain.showTaskPlanningDetail) {
+        if (this.domain.showTaskPlanningDetail()) {
             this.addOrRemoveTaskPlanColumns(columns);
             columns = dataGrid.option("columns") as TipGridColumn[];
         }
@@ -420,12 +426,12 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
     }
 
     addOrRemoveTaskPlanColumns(columns) {
-        let dataGrid = this.apqListGrid.getGridInstance();
+        let dataGrid = this.apqListGrid().getGridInstance();
         if (isNullOrUndefined(columns) || columns.length == 0) {
-            columns = this.apqListService.getListGridColumns(this.vari[0]);
+            columns = this.apqListService.getListGridColumns(this.lang());
         }
-        if (this.domain.showTaskPlanningDetail) {
-            columns = columns.concat(this.apqListService.getTaskPlanColumns(this.vari[0]));
+        if (this.domain.showTaskPlanningDetail()) {
+            columns = columns.concat(this.apqListService.getTaskPlanColumns(this.lang()));
         }
 
         let state = dataGrid.state();
@@ -443,7 +449,7 @@ export class ApqListComponent extends AdvProductQualityCommonController implemen
         }
         this.loadApqList(queryParams.params);
     }
-    
+
     getDefaultContacts( apqRecord) {
         if ( apqRecord && apqRecord.apqSupplier ) {
             let params = {

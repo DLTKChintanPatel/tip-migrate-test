@@ -265,7 +265,7 @@ public class AdvProductQualityService extends BaseDAO {
 
         List<ApqListResultDTO> apqRecords = advProductQualityDAO.getApqList(null ,userInfo.getSuppliers(),
                 userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, apqTypesToView, qOptions,
-                maxplus, 0, null, request.getShowTaskPlanningDetail(), request.getSupplierSiteCodeMap(), userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode());
+                maxplus, 0, null, Boolean.TRUE.equals(request.getShowTaskPlanningDetail()), request.getSupplierSiteCodeMap(), userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode());
         if (!apqRecords.isEmpty() && max > 0 && apqRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");

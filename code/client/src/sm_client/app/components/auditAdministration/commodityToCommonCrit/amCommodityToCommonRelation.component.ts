@@ -36,11 +36,6 @@ export class CommodityToCommonRelation extends AmCommodityToCommoncritCommonCont
 
         this.amCommodityToCommonRelationService = amCommodityToCommonRelationService;
         this.domain = domain;
-        this.vari = tipSharedService.angularDataService.returnLanguage();
-
-        if (!this.vari){
-            this.initLanguage();
-        }
     }
     ngOnInit(): void {
         super.onInit();

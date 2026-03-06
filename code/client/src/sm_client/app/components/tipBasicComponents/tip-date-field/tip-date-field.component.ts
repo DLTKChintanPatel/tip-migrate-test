@@ -1,166 +1,156 @@
-import { Component, EventEmitter, Inject, Input, OnChanges, OnDestroy, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, computed, input, output, signal, ChangeDetectionStrategy } from '@angular/core';
 import { ValueChangedEvent } from 'devextreme/ui/date_box';
 import moment from 'moment';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import {MESSAGE_DIALOG_BOX} from 'src/sm_client/app/components/common/enums-angular';
-import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { CommonModule } from '@angular/common';
 import { DxDateBoxModule } from 'devextreme-angular/ui/date-box';
+import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 type AllowedTypes = 'date' | 'datetime'
 
 @Component({
   selector: 'tip-date-field',
   templateUrl: './tip-date-field.component.html',
-  styleUrls: ['./tip-date-field.component.scss'],
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     CommonModule,
     DxDateBoxModule
   ]
 })
-export class TipDateFieldComponent implements OnInit, OnDestroy, OnChanges {
+export class TipDateFieldComponent {
   /**
    * The id of the dx date box
    */
-  @Input() elementId?: string;
+  elementId = input<string>();
   /**
    * The id of the input html element
    */
-  @Input() inputId?: string;
+  inputId = input<string>();
   /**
    * 'date' to show date without time, 'datetime' to show with time.
    * Default is 'date'
    */
-  @Input() type?: AllowedTypes = 'date';
+  type = input<AllowedTypes>('date');
   /**
    * In format: yyyy-MM-dd | yyyy-MM-dd hh:mm a. E.g 2021-06-30, 2021-06-30 02:50 PM
    * Default is '1753-01-01'
    */
-  @Input() min?: string = "1753-01-01";
+  min = input<string>("1753-01-01");
   /**
    * In format: yyyy-MM-dd | yyyy-MM-dd hh:mm a. E.g 2021-06-30, 2021-06-30 02:50 PM
    * Default is '9999-12-31'
    */
-  @Input() max?: string = "9999-12-31";
+  max = input<string>("9999-12-31");
   /**
    * The message that will be shown when the date is out of the min-max range. The following static method can be used to generate this type of message: getDefaultDateOutOfRangeMessage and this is called by default
    */
-  @Input() dateOutOfRangeMessage?: string;
+  dateOutOfRangeMessage = input<string>();
   /**
    * Whether the date out of range warning should be shown in modal.
    * If false, then a red popover warning will be shown just below the date box.
    * By default true.
    */
-  @Input() showMessageInModal?: boolean = true;
+  showMessageInModal = input<boolean>(true);
   /**
    * The css class for the dx date box element
    */
-  @Input() className?: any;
+  className = input<any>();
   /**
    * Alternate of ngClass
    */
-  @Input() cssClassMap?: any;
+  cssClassMap = input<any>();
 
-  @Input() cssStyle?: string;
+  cssStyle = input<string>();
   /**
    * If true, then the date box will be read-only
    */
-  @Input() readOnly?: boolean;
+  readOnly = input<boolean>();
   /**
    * The title that will be shown when hover
    */
-  @Input() elementTitle?: string;
+  elementTitle = input<string>();
   /**
    * The value of the date field. Two way binding supported.
    */
-  @Input() value?: any;
+  value = input<any>();
   /**
    * If showSeconds is true, then the datetime field will show seconds
    */
-  @Input() showSeconds?: boolean;
+  showSeconds = input<boolean>();
   /**
    * dx-date-box's width
    */
-  @Input() width?: string;
-  @Output() valueChange = new EventEmitter<any>();
-  @Output() onValueChanged = new EventEmitter<any>();
-  @Output() onFocusOut = new EventEmitter<any>();
-  @Output() onFocusIn = new EventEmitter<any>();
+  width = input<string>();
 
-  maskFormat: string = TipDateFieldComponent.getDefaultDisplayFormat("date", this.showSeconds);
-  placeholder: string = TipDateFieldComponent.getDefaultPlaceHolder("date", this.showSeconds);
-  showingWarning: boolean = false;
-  vari: any;
-  enums: any;
-  toDeregister: any;
-  constructor(private angularDataService: AngularDataService,
-    private messageDialogBoxService: MessageDialogBoxService,
-    private tipSharedService: TipSharedService) {
-    this.vari = this.angularDataService.returnLanguage();
-  }
+  // Signal-based outputs for all events
+  readonly valueChange = output<any>();
+  readonly onValueChanged = output<any>();
+  readonly onFocusOut = output<any>();
+  readonly onFocusIn = output<any>();
 
-  ngOnInit(): void {
-    if (this.vari) {
-      this.setMinMaxForDateBoxConfiguration();
+  readonly lang = computed(() => this.tipSharedService.angularDataService?.languageObject()?.[0]);
+
+  // Compute the effective date out of range message: custom override or default computed message
+  readonly effectiveDateOutOfRangeMessage = computed<string>(() => {
+    const langValue = this.lang();
+    if (!langValue) {
+      return "";
     }
-    this.toDeregister = this.tipSharedService.appDomain.on('LANGUAGE_READY').subscribe(() => {
-      this.vari = this.angularDataService.returnLanguage();
-      this.setMinMaxForDateBoxConfiguration();
-    });
-  }
+    // Use custom message if provided via input, otherwise compute default
+    return this.dateOutOfRangeMessage() ||
+      TipDateFieldComponent.getDefaultDateOutOfRangeMessage(
+        this.min(),
+        this.max(),
+        langValue,
+        TipDateFieldComponent.getDefaultDateFormatForMessage(this.type(), this.showSeconds())
+      );
+  });
 
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes['type']) {
-      this.maskFormat = TipDateFieldComponent.getDefaultDisplayFormat(changes['type'].currentValue, this.showSeconds);
-      this.placeholder = TipDateFieldComponent.getDefaultPlaceHolder(changes['type'].currentValue, this.showSeconds);
-    }
-  }
+  // Computed signals for format and placeholder based on type and showSeconds inputs
+  readonly maskFormat = computed(() =>
+    TipDateFieldComponent.getDefaultDisplayFormat(this.type(), this.showSeconds())
+  );
 
-  ngOnDestroy(): void {
-    if (this.toDeregister) {
-      this.toDeregister.unsubscribe();
-    }
-  }
+  readonly placeholder = computed(() =>
+    TipDateFieldComponent.getDefaultPlaceHolder(this.type(), this.showSeconds())
+  );
 
-  getOutOfRangeMessageOfComponent(component) {
-    return component.option('dateOutOfRangeMessage');
-  }
+  readonly showingWarning = signal<boolean>(false);
 
-  isNullOrEmpty(field) {
-    return field == undefined || field == null || field === "";
+  constructor(readonly tipSharedService: TipSharedService) {
   }
 
   showWarning(message, focusElement) {
-    if (!this.showingWarning) {
-      this.showingWarning = true;
-      this.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK).then(() => {
-        let validDate = this.isNullOrEmpty(this.min) ? (this.isNullOrEmpty(this.max) ? new Date() : new Date(this.max + 'T00:00:00')) : new Date(this.min + 'T00:00:00');
-        this.value = validDate;
+    if (!this.showingWarning()) {
+      this.showingWarning.set(true);
+      this.tipSharedService.messageDialogBoxService.show(message, MESSAGE_DIALOG_BOX.OK).then(() => {
+        const min = this.min();
+        const max = this.max();
+        let validDate: Date;
+        if (isNullOrEmpty(min)) {
+          validDate = isNullOrEmpty(max) ? new Date() : new Date(max + 'T00:00:00');
+        } else {
+          validDate = new Date(min + 'T00:00:00');
+        }
         this.valueChange.emit(validDate);
         focusElement.focus();
-        this.showingWarning = false;
+        this.showingWarning.set(false);
       });
-    }
-  }
-
-  setMinMaxForDateBoxConfiguration() {
-    if (!this.dateOutOfRangeMessage) {
-      this.dateOutOfRangeMessage = TipDateFieldComponent.getDefaultDateOutOfRangeMessage(this.min, this.max, this.vari[0], TipDateFieldComponent.getDefaultDateFormatForMessage(this.type, this.showSeconds));
     }
   }
 
   validate(e: ValueChangedEvent) {
     if (e.event) {
-      if (!e.component.option('isValid')) {
-        const message = this.getOutOfRangeMessageOfComponent(e.component);
-        if (this.showMessageInModal && message) {
+      if (e.component.option('isValid')) {
+        this.onValueChanged.emit(e);
+      } else {
+        const message = this.effectiveDateOutOfRangeMessage();
+        if (this.showMessageInModal() && message) {
           this.showWarning(message, e.component);
         } else {
           e.component.focus();
         }
-      } else {
-        this.onValueChanged.emit(this.value)
       }
     }
   }

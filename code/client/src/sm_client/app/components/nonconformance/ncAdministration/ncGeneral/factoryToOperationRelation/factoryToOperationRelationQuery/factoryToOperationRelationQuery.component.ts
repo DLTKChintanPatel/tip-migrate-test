@@ -34,7 +34,6 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 export class FactoryToOperationRelationQuery extends BaseComponentController implements OnInit, OnDestroy {
     factoryToOperationRelationQueryService: FactoryToOperationRelationQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: FactoryToOperationRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -51,7 +50,6 @@ export class FactoryToOperationRelationQuery extends BaseComponentController imp
         this.domain = factoryToOperationRelationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

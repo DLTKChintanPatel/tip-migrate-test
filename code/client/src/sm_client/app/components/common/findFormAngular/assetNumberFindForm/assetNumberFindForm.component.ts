@@ -1,6 +1,6 @@
 import $log from 'hlog';
 import lodash from 'lodash';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input, signal } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
@@ -54,7 +54,8 @@ import { isNullOrUndefined } from 'src/sm_client/app/utils/objectUtils';
     ]
 })
 export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
-	@Input() lang: any;
+	lang = input<any>();
+    refreshDataSource = signal<number>(0);
     @Output() onOkClicked= new EventEmitter<AssetNumberFindFormResponseType>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -152,7 +153,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
         };
         this.angularDataService.getAssetStatusList(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.statusCodeList = data.statusList ? data.statusList : [];
@@ -164,10 +165,13 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
                         });
                     }
                 }
+                // OnPush: Grid may not be initialized when async callback fires
                 let dataGrid = this.assetStatusDataGrid.getGridInstance();
-                dataGrid.refresh();
-                dataGrid.repaint();
-                dataGrid.selectAll();
+                if (dataGrid) {
+                    dataGrid.refresh();
+                    dataGrid.repaint();
+                    dataGrid.selectAll();
+                }
             }
         });
     }
@@ -178,165 +182,165 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
                 "alignment": 'left',
                 "dataField": 'toolNum',
                 "minWidth":  150,
-                "caption":   this.lang.ASSET_NUMBER
+                "caption":   this.lang()?.ASSET_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolNumDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption":   this.lang()?.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'stockRoom',
-                "caption":   this.lang.STOCK_ROOM
+                "caption":   this.lang()?.STOCK_ROOM
             },
             {
                 "alignment": 'center',
                 "dataField": 'gtype',
-                "caption":   this.lang.ASSET_TYPE
+                "caption":   this.lang()?.ASSET_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'category',
-                "caption":   this.lang.CATEGORY_CODE
+                "caption":   this.lang()?.CATEGORY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'locationCode',
-                "caption":   this.lang.LOCATION_CODE
+                "caption":   this.lang()?.LOCATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'location',
-                "caption":   this.lang.STOCK_ROOM_LOCATION
+                "caption":   this.lang()?.STOCK_ROOM_LOCATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastCalDate',
                 "dataType":  'date',
-                "caption":   this.lang.DATE_LAST_CALIBRATION
+                "caption":   this.lang()?.DATE_LAST_CALIBRATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'calDueDate',
                 "dataType":  'date',
-                "caption":   this.lang.DATE_NEXT_CALIBRATION_DUE
+                "caption":   this.lang()?.DATE_NEXT_CALIBRATION_DUE
             }, {
                 "alignment": 'center',
                 "dataField": 'totalNumUses',
-                "caption":   this.lang.TOTAL_NUMBER_USES
+                "caption":   this.lang()?.TOTAL_NUMBER_USES
             }, {
                 "alignment": 'center',
                 "dataField": 'calUses',
-                "caption":   this.lang.CALIBRATION_USES
+                "caption":   this.lang()?.CALIBRATION_USES
             }, {
                 "alignment": 'center',
                 "dataField": 'calIntOrExt',
-                "caption":   this.lang.INTERNAL_OR_EXTERNAL
+                "caption":   this.lang()?.INTERNAL_OR_EXTERNAL
             }, {
                 "alignment": 'center',
                 "dataField": 'calStandard',
-                "caption":   this.lang.STANDARD_TOOL_NUMBER
+                "caption":   this.lang()?.STANDARD_TOOL_NUMBER
             }, {
                 "alignment": 'center',
                 "dataField": 'manufacturerSn',
-                "caption":   this.lang.MANUFACTURER_SERIAL_NUMBER
+                "caption":   this.lang()?.MANUFACTURER_SERIAL_NUMBER
             }, {
                 "alignment": 'center',
                 "dataField": 'gtStatusCode',
-                "caption":   this.lang.STATUS_CODE
+                "caption":   this.lang()?.STATUS_CODE
             }, {
                 "alignment": 'center',
                 "dataField": 'statusCodeLogin',
-                "caption":   this.lang.STATUS_REVISED_BY
+                "caption":   this.lang()?.STATUS_REVISED_BY
             }, {
                 "alignment": 'center',
                 "dataField": 'lastCalBy',
-                "caption":   this.lang.LAST_CALIBRATION_BY
+                "caption":   this.lang()?.LAST_CALIBRATION_BY
             }, {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   this.lang.PART_NUMBER
+                "caption":   this.lang()?.PART_NUMBER
             }, {
                 "alignment": 'center',
                 "dataField": 'partRevision',
-                "caption":   this.lang.PART_REVISION
+                "caption":   this.lang()?.PART_REVISION
             }, {
                 "alignment": 'center',
                 "dataField": 'fixedAssetNumber',
-                "caption":   this.lang.FIXED_ASSET_NUMBER
+                "caption":   this.lang()?.FIXED_ASSET_NUMBER
             }, {
                 "alignment": 'center',
                 "dataField": 'poNumber',
-                "caption":   this.lang.PO_NUMBER
+                "caption":   this.lang()?.PO_NUMBER
             }, {
                 "alignment": 'center',
                 "dataField": 'lineNumber',
-                "caption":   this.lang.PO_LINE_NUMBER
+                "caption":   this.lang()?.PO_LINE_NUMBER
             }, {
                 "alignment": 'center',
                 "dataField": 'calStatus',
-                "caption":   this.lang.CALIBRATION_STATUS
+                "caption":   this.lang()?.CALIBRATION_STATUS
             },
             {
                 "alignment": 'center',
                 "dataField": 'useAsTstStation',
-                "caption":   this.lang.USE_AS_A_TEST_STATION
+                "caption":   this.lang()?.USE_AS_A_TEST_STATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'vnumber',
-                "caption":   this.lang.CALIBRATION_SUPPLIER
+                "caption":   this.lang()?.CALIBRATION_SUPPLIER
             },
             {
                 "alignment": 'center',
                 "dataField": 'owningOrganization',
-                "caption":   this.lang.CUSTOMER
+                "caption":   this.lang()?.CUSTOMER
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolFamily',
-                "caption":   this.lang.ASSET_FAMILY
+                "caption":   this.lang()?.ASSET_FAMILY
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillLevel',
-                "caption":   this.lang.SKILL_LEVEL
+                "caption":   this.lang()?.SKILL_LEVEL
             },
             {
                 "alignment": 'center',
                 "dataField": 'owningDepartment',
-                "caption":   this.lang.OWNING_DEPARTMENT
+                "caption":   this.lang()?.OWNING_DEPARTMENT
             },
             {
                 "alignment": 'center',
                 "dataField": 'owningContract',
-                "caption":   this.lang.OWNING_CONTACT
+                "caption":   this.lang()?.OWNING_CONTACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'custodian',
-                "caption":   this.lang.CUSTODIAN
+                "caption":   this.lang()?.CUSTODIAN
             },
             {
                 "alignment": 'center',
                 "dataField": 'locationCode',
-                "caption":   this.lang.LOCATION_CODE
+                "caption":   this.lang()?.LOCATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'locationCmnts',
-                "caption":   this.lang.LOCATION_COMMENTS
+                "caption":   this.lang()?.LOCATION_COMMENTS
             },
             {
                 "alignment": 'center',
                 "dataField": 'modelNum',
-                "caption":   this.lang.MODEL_NUMBER
+                "caption":   this.lang()?.MODEL_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'rangeNum',
-                "caption":   this.lang.RANGE
+                "caption":   this.lang()?.RANGE
             }
         ];
 
@@ -366,12 +370,12 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
             {
                 "alignment": 'center',
                 "dataField": 'gtStatusCode',
-                "caption":   this.lang.STATUS_CODE
+                "caption":   this.lang()?.STATUS_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'statusDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption":   this.lang()?.DESCRIPTION
             }
     ];
         return columns;
@@ -380,7 +384,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
     queryFindFormData() {
         if (this.clearObject?.stockRoomList) {
             if (this.clearObject.stockRoomList.findIndex(item => item.gtype == this.findFormData.gtype && item.stockRoom == this.findFormData.stockRoom) == -1) {
-                this.messageDialogBoxService.show(this.lang.CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION, new Enums().MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.messageDialogBoxService.show(this.lang()?.CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION, new Enums().MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.findFormData.gtype = this.clearObject?.gtype;
                     this.findFormData.stockRoom = this.clearObject?.stockRoom;
                     $('#findFormGtype').focus();
@@ -395,6 +399,10 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
             ...this.findFormData
         };
         let dataGrid = this.assetStatusDataGrid.getGridInstance();
+        if (!dataGrid) {
+            this.messageDialogBoxService.show('Grid not initialized', new Enums().MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
         let selectedRows = dataGrid.getSelectedRowsData();
         params.statusList = selectedRows.map(row => row.gtStatusCode);
         if (params.statusList.length == 0) {
@@ -422,6 +430,7 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
                         item.parentIdExpr = 0;
                     }
                 }
+                this.refreshDataSource.set(this.refreshDataSource() + 1);
                 this.findFormComponent.navigateToListTab();
             }
         });
@@ -635,160 +644,160 @@ export class AssetNumberFindFormComponent implements OnInit, AfterViewInit {
                 "alignment": 'left',
                 "dataField": 'toolNum',
                 "minWidth":  150,
-                "caption":   this.lang.ASSET_NUMBER
+                "caption":   this.lang()?.ASSET_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolNumDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption":   this.lang()?.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'stockRoom',
-                "caption":   this.lang.STOCK_ROOM
+                "caption":   this.lang()?.STOCK_ROOM
             },
             {
                 "alignment": 'center',
                 "dataField": 'gtype',
-                "caption":   this.lang.ASSET_TYPE
+                "caption":   this.lang()?.ASSET_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'category',
-                "caption":   this.lang.CATEGORY_CODE
+                "caption":   this.lang()?.CATEGORY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'location',
-                "caption":   this.lang.STOCK_ROOM_LOCATION
+                "caption":   this.lang()?.STOCK_ROOM_LOCATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastCalDate',
                 "dataType":  'date',
-                "caption":   this.lang.DATE_LAST_CALIBRATION
+                "caption":   this.lang()?.DATE_LAST_CALIBRATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'calDueDate',
                 "dataType":  'date',
-                "caption":   this.lang.DATE_NEXT_CALIBRATION_DUE
+                "caption":   this.lang()?.DATE_NEXT_CALIBRATION_DUE
             }, {
                 "alignment": 'center',
                 "dataField": 'totalNumUses',
-                "caption":   this.lang.TOTAL_NUMBER_USES
+                "caption":   this.lang()?.TOTAL_NUMBER_USES
             }, {
                 "alignment": 'center',
                 "dataField": 'calUses',
-                "caption":   this.lang.CALIBRATION_USES
+                "caption":   this.lang()?.CALIBRATION_USES
             }, {
                 "alignment": 'center',
                 "dataField": 'calIntOrExt',
-                "caption":   this.lang.INTERNAL_OR_EXTERNAL
+                "caption":   this.lang()?.INTERNAL_OR_EXTERNAL
             }, {
                 "alignment": 'center',
                 "dataField": 'calStandard',
-                "caption":   this.lang.STANDARD_TOOL_NUMBER
+                "caption":   this.lang()?.STANDARD_TOOL_NUMBER
             }, {
                 "alignment": 'center',
                 "dataField": 'manufacturerSn',
-                "caption":   this.lang.MANUFACTURER_SERIAL_NUMBER
+                "caption":   this.lang()?.MANUFACTURER_SERIAL_NUMBER
             }, {
                 "alignment": 'center',
                 "dataField": 'gtStatusCode',
-                "caption":   this.lang.STATUS_CODE
+                "caption":   this.lang()?.STATUS_CODE
             }, {
                 "alignment": 'center',
                 "dataField": 'statusCodeLogin',
-                "caption":   this.lang.STATUS_REVISED_BY
+                "caption":   this.lang()?.STATUS_REVISED_BY
             }, {
                 "alignment": 'center',
                 "dataField": 'lastCalBy',
-                "caption":   this.lang.LAST_CALIBRATION_BY
+                "caption":   this.lang()?.LAST_CALIBRATION_BY
             }, {
                 "alignment": 'center',
                 "dataField": 'partNumber',
-                "caption":   this.lang.PART_NUMBER
+                "caption":   this.lang()?.PART_NUMBER
             }, {
                 "alignment": 'center',
                 "dataField": 'partRevision',
-                "caption":   this.lang.PART_REVISION
+                "caption":   this.lang()?.PART_REVISION
             }, {
                 "alignment": 'center',
                 "dataField": 'fixedAssetNumber',
-                "caption":   this.lang.FIXED_ASSET_NUMBER
+                "caption":   this.lang()?.FIXED_ASSET_NUMBER
             }, {
                 "alignment": 'center',
                 "dataField": 'poNumber',
-                "caption":   this.lang.PO_NUMBER
+                "caption":   this.lang()?.PO_NUMBER
             }, {
                 "alignment": 'center',
                 "dataField": 'lineNumber',
-                "caption":   this.lang.PO_LINE_NUMBER
+                "caption":   this.lang()?.PO_LINE_NUMBER
             }, {
                 "alignment": 'center',
                 "dataField": 'calStatus',
-                "caption":   this.lang.CALIBRATION_STATUS
+                "caption":   this.lang()?.CALIBRATION_STATUS
             },
             {
                 "alignment": 'center',
                 "dataField": 'useAsTstStation',
-                "caption":   this.lang.USE_AS_A_TEST_STATION
+                "caption":   this.lang()?.USE_AS_A_TEST_STATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'vnumber',
-                "caption":   this.lang.CALIBRATION_SUPPLIER
+                "caption":   this.lang()?.CALIBRATION_SUPPLIER
             },
             {
                 "alignment": 'center',
                 "dataField": 'owningOrganization',
-                "caption":   this.lang.CUSTOMER
+                "caption":   this.lang()?.CUSTOMER
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolFamily',
-                "caption":   this.lang.ASSET_FAMILY
+                "caption":   this.lang()?.ASSET_FAMILY
             },
             {
                 "alignment": 'center',
                 "dataField": 'skillLevel',
-                "caption":   this.lang.SKILL_LEVEL
+                "caption":   this.lang()?.SKILL_LEVEL
             },
             {
                 "alignment": 'center',
                 "dataField": 'owningDepartment',
-                "caption":   this.lang.OWNING_DEPARTMENT
+                "caption":   this.lang()?.OWNING_DEPARTMENT
             },
             {
                 "alignment": 'center',
                 "dataField": 'owningContract',
-                "caption":   this.lang.OWNING_CONTACT
+                "caption":   this.lang()?.OWNING_CONTACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'custodian',
-                "caption":   this.lang.CUSTODIAN
+                "caption":   this.lang()?.CUSTODIAN
             },
             {
                 "alignment": 'center',
                 "dataField": 'locationCode',
-                "caption":   this.lang.LOCATION_CODE
+                "caption":   this.lang()?.LOCATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'locationCmnts',
-                "caption":   this.lang.LOCATION_COMMENTS
+                "caption":   this.lang()?.LOCATION_COMMENTS
             },
             {
                 "alignment": 'center',
                 "dataField": 'modelNum',
-                "caption":   this.lang.MODEL_NUMBER
+                "caption":   this.lang()?.MODEL_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'rangeNum',
-                "caption":   this.lang.RANGE
+                "caption":   this.lang()?.RANGE
             }
         ];
         return columns;

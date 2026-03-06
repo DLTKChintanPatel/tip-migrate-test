@@ -1,5 +1,5 @@
 'use strict';
-import { ElementRef, Injectable } from '@angular/core';
+import { ElementRef, Injectable, signal } from '@angular/core';
 import { EventQueueService } from '../../appEvent/event.queue.service';
 import { SnPwadmin } from 'src/sm_client/app/common/dataservice/domain/snPwadmin.model';
 import { SnUpperLevelDTO } from 'src/sm_client/app/common/dataservice/dto/snUpperLevelDTO.model';
@@ -40,19 +40,38 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     manageIndenturedListsData: TraceableIndenturedListsResponseDTO;
     isConfigUpdating: boolean;
     manageIndenturedMemoText: MemoResponseDTO;
-    fullView: boolean;
-    showTraceCodes: boolean;
+
+    // UI state - converted to signals (only if used in templates)
+    fullView: boolean = true;  // Regular property - not used in templates
+    showTraceCodes = signal<boolean>(true);
+    showEventIntervalSegments = signal<boolean>(false);  // Signal - used in tcManageIndenture template
+    isShopFloorTc = signal<boolean>(false);
+    lockedByOther = signal<any>(null);
+
     partNumberList: any[];
+
+    // DTOs - kept as properties
     snPwadmin: SnPwadmin;
-    partList: any[];
-    tcLowerLevelListGridDataSource: TipGridDataSource<TcLowerLevel>;
     snUpperLevel: SnUpperLevelDTO;
-    lockedSn: number;
-    currentGridResults: SnUpperLevelDTO[];
-    currentRowIndex: number;
     tcSelectedRow: SnUpperLevelDTO = {
         "deviceApproved": ""
     };
+    snSetup: SnSetupDTO = {
+        "snsetupSn": 0
+    };
+
+    // Arrays used in templates - converted to signals
+    partList = signal<any[]>([]);
+    reportTypeList = signal<any[]>([]);
+    gtLocationList: any = null;  // Regular property - not used in templates (commented out)
+    tcList = signal<SnUpperLevelDTO[]>([]);
+    tcCompletionApprovalGridData = signal<any[]>([]);
+    tcLowerLevelList = signal<TcLowerLevel[]>([]);
+
+    tcLowerLevelListGridDataSource: TipGridDataSource<TcLowerLevel>;
+    lockedSn: number;
+    currentGridResults: SnUpperLevelDTO[];
+    currentRowIndex: number;
     navigatingFromTcCompletionApprovalModal: boolean;
     snUpperLevelFromModal: any;
     allSelectedListRows: any[];
@@ -60,22 +79,13 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     listRefreshForDetail: boolean;
     allAttachmentBarComponent: TipAttachmentBarComponent;
     allAttachmentBarSettings: TipAttachmentSettings[];
-    showEventIntervalSegments: boolean;
     businessUnit: string;
     userData: any;
-    isShopFloorTc: boolean;
-    reportTypeList: any[];
-    snSetup: SnSetupDTO = {
-        "snsetupSn": 0
-    };
     externalDomain: any;
     sfeClockState: any;
     test: any;
-    gtLocationList: any;
     currentRecordIndex: number;
-    tcList: SnUpperLevelDTO[] = [];
     accessType: string;
-    tcCompletionApprovalGridData: any[];
     traceableConfigList: any[];
     lastQuery: any;
     listGridSettings: any;
@@ -90,7 +100,6 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     stateToReturn: string;
     finishedDeviceApproval: boolean;
     lowerLevelCustomElementIds: number[];
-    lockedByOther: any;
     manageIndenturedList: TraceableIndenturedViewResponseDTO;
     attemptedUpperLevels: any;
     upperLevelsToApprove: any;
@@ -100,7 +109,6 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     currentLowerRecord: TcLowerLevel;
     currentLowerIndex: number;
     lowerGridResults: TcLowerLevel[];
-    tcLowerLevelList: TcLowerLevel[];
     tcLowerLevelListCopy: TcLowerLevel[];
     allAttachmentBarComponents: TipAttachmentBarComponent[];
 
@@ -131,10 +139,10 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     clear () {
         this.memoMap = new Map();
         this.fullView = true;
-        this.showTraceCodes = true;
+        this.showTraceCodes.set(true);
         this.partNumberList = [];
         this.snPwadmin = null;
-        this.partList = [];
+        this.partList.set([]);
         this.snUpperLevel = {};
         this.lockedSn = 0;
         this.currentGridResults = [];
@@ -146,15 +154,15 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
         this.tcListLoadedFromSFE = false;
         this.listRefreshForDetail = false;
         this.allAttachmentBarSettings = [];
-        this.showEventIntervalSegments = false;
+        this.showEventIntervalSegments.set(false);
         this.manageIndenturedSelectedRow = {};
         this.allAttachmentBarComponents = [];
         this.prevComboFilterAppliedOnLowerLevelGrid = false;
-        this.tcCompletionApprovalGridData = [];
+        this.tcCompletionApprovalGridData.set([]);
     }
 
     getOriginalTcListGridResults(){
-        return this.tcList;
+        return this.tcList();
     }
 
     getCurrentTcListGridResults(){
@@ -182,7 +190,7 @@ export class TraceableConfigurationDomain extends EventQueueService<TraceableCon
     }
 
     getLowerLevelOriginalGridData(){
-        return this.tcLowerLevelList;
+        return this.tcLowerLevelList();
     }
 
     getLowerLevelCurrentGridResults(){

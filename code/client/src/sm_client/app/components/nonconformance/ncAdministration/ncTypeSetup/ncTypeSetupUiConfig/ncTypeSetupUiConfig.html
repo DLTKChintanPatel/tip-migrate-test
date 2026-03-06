@@ -2,48 +2,48 @@
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist" style="padding-top:10px;">
         <li id="identificationTab" role="presentation" routerLinkActive="active" >
-            <a id="tab_0" attr.title="{{vari[0].IDENTIFICATION}}"
+            <a id="tab_0" attr.title="{{lang().IDENTIFICATION}}"
                 class="inner_tab wrap-lablel"
                 [routerLink]="['/app/nctypesetup/nctypesetupuiconfig/identification']"
                 aria-controls="" role="tab">
-                {{vari[0].IDENTIFICATION}}
+                {{lang().IDENTIFICATION}}
             </a>
         </li>
         <li id="discrepancyTab" role="presentation" routerLinkActive="active" style="max-width:12em">
-            <a id="tab_0" attr.title="{{vari[0].DISCREPANCY}}"
+            <a id="tab_0" attr.title="{{lang().DISCREPANCY}}"
                 class="inner_tab wrap-lablel"
                 [routerLink]="['/app/nctypesetup/nctypesetupuiconfig/discrepancy']"
                 aria-controls="tab_disposition" role="tab">
-                {{vari[0].DISCREPANCY}}
+                {{lang().DISCREPANCY}}
             </a>
         </li>
         <li id="causeCorrectiveActionTab" role="presentation" routerLinkActive="active" style="max-width:12em">
-            <a id="tab_0" attr.title="{{vari[0].CAUSE_CORRECTIVE_ACTION}}"
+            <a id="tab_0" attr.title="{{lang().CAUSE_CORRECTIVE_ACTION}}"
                 class="inner_tab wrap-lablel"
                 [routerLink]="['/app/nctypesetup/nctypesetupuiconfig/causecorrectiveaction']"
                 aria-controls="tab_disposition" role="tab">
-                {{vari[0].CAUSE_CORRECTIVE_ACTION}}
+                {{lang().CAUSE_CORRECTIVE_ACTION}}
             </a>
         </li>
         <li id="dispositionTab" role="presentation" routerLinkActive="active" style="max-width:12em">
-            <a id="tab_0" attr.title="{{vari[0].DISPOSITION}}"
+            <a id="tab_0" attr.title="{{lang().DISPOSITION}}"
                 class="inner_tab wrap-lablel"
                 [routerLink]="['/app/nctypesetup/nctypesetupuiconfig/disposition']"
                 aria-controls="tab_disposition" role="tab">
-                {{vari[0].DISPOSITION}}
+                {{lang().DISPOSITION}}
             </a>
         </li>
         <li id="closureTab" role="presentation" routerLinkActive="active" >
-            <a id="tab_0" attr.title="{{vari[0].CLOSURE}}"
+            <a id="tab_0" attr.title="{{lang().CLOSURE}}"
                 class="inner_tab wrap-lablel"
                 [routerLink]="['/app/nctypesetup/nctypesetupuiconfig/closure']"
                 aria-controls="" role="tab">
-                {{vari[0].CLOSURE}}
+                {{lang().CLOSURE}}
             </a>
         </li>
         <tip-language-options
             [localizationService]="domain.localizationService"
-            [lang]="vari[0]"
+            [lang]="lang()"
             [isVisible]="true"
             [className]="languageOptionClassName">
         </tip-language-options>

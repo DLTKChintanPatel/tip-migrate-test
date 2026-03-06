@@ -2,7 +2,7 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vari[0].TM_PARAMETERS}} </h4>
+            <h4>{{ lang().TM_PARAMETERS}} </h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
@@ -20,33 +20,33 @@
         <div class="col-md-12 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-1 col-sm-3">
-                    <label style="float:right" >{{ vari[0].REVISION}}</label>
+                    <label style="float:right" >{{ lang().REVISION}}</label>
                 </div>
                 <div class="col-md-3 col-sm-3" style="display: flex;">
-                    <input id='tmSetup1' type="text" [(ngModel)]="domain.currentSelectedRecord.tmsetupSn" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISION, 'Revision', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:0')">
+                    <input id='tmSetup1' type="text" [(ngModel)]="domain.currentSelectedRecord.tmsetupSn" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().REVISION, 'Revision', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:0')">
                     <span *ngIf="domain.currentSelectedRecord.tmsetupSn == domain.latestTmSetupSn" class="form-control-feedback" title="Export" (click)="openDownloadModuleTypeSettingsModal()" style="pointer-events: auto; cursor: pointer; right: 4%; top: 10%;">
                         <i class="glyphicon glyphicon-download-alt noMargin"></i>
                     </span>
                 </div>
                 <div class="col-md-1 col-sm-3">
-                    <label style="float:right" >{{ vari[0].DATE_REVISED}}</label>
+                    <label style="float:right" >{{ lang().DATE_REVISED}}</label>
                 </div>
                 <div class="col-md-3 col-sm-3">
-                    <input id='tmSetup2' type="text" [(ngModel)]="domain.currentSelectedRecord.revisionDateString" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:1')">
+                    <input id='tmSetup2' type="text" [(ngModel)]="domain.currentSelectedRecord.revisionDateString" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:1')">
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-1 col-sm-3">
-                    <label style="float:right" >{{ vari[0].REVISED_BY}}</label>
+                    <label style="float:right" >{{ lang().REVISED_BY}}</label>
                 </div>
                 <div class="col-md-3 col-sm-3">
-                    <input id='tmSetup3' type="text"  [(ngModel)]="domain.currentSelectedRecord.revisedBy" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:2')">
+                    <input id='tmSetup3' type="text"  [(ngModel)]="domain.currentSelectedRecord.revisedBy" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:2')">
                 </div>
                 <div class="col-md-1 col-sm-3">
-                    <label style="float:right" >{{ vari[0].BUSINESS_UNIT}}</label>
+                    <label style="float:right" >{{ lang().BUSINESS_UNIT}}</label>
                 </div>
                 <div class="col-md-3 col-sm-3">
-                    <input id='tmSetup4' type="text"  [(ngModel)]="domain.currentSelectedRecord.businessUnit" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:3')">
+                    <input id='tmSetup4' type="text"  [(ngModel)]="domain.currentSelectedRecord.businessUnit" class="form-control" readonly name="none" autocomplete="off" (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', 'bf7acb8cacf1f19890b8266fcfd8fa74a2e05dec5fcac09967767ac67d542c13:3')">
                 </div>
             </div>
         </div>
@@ -56,27 +56,27 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
         <li role="presentation" routerLinkActive="active">
-                <a id="tab_0" title="{{vari[0].REVISION_HISTORY}}" class="inner_tab wrap-lablel" routerLink="/app/trainingmanagement/tmsetup/tmsetuplist" aria-controls="tab_disposition"
+                <a id="tab_0" title="{{lang().REVISION_HISTORY}}" class="inner_tab wrap-lablel" routerLink="/app/trainingmanagement/tmsetup/tmsetuplist" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].REVISION_HISTORY}}
+                    {{lang().REVISION_HISTORY}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_1" title="{{vari[0].VALIDATION}}" class="inner_tab wrap-lablel" routerLink="/app/trainingmanagement/tmsetup/tmsetupvalidation" aria-controls="tab_disposition"
+                <a id="tab_1" title="{{lang().VALIDATION}}" class="inner_tab wrap-lablel" routerLink="/app/trainingmanagement/tmsetup/tmsetupvalidation" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].VALIDATION}}
+                    {{lang().VALIDATION}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active"  *ngIf="domain.module != 'AC'">
-                <a id="tab_2" title="{{vari[0].ESCALATION}}" class="inner_tab wrap-lablel" routerLink="/app/trainingmanagement/tmsetup/tmsetupescalation" aria-controls="tab_disposition"
+                <a id="tab_2" title="{{lang().ESCALATION}}" class="inner_tab wrap-lablel" routerLink="/app/trainingmanagement/tmsetup/tmsetupescalation" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].ESCALATION}}
+                    {{lang().ESCALATION}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_3" title="{{vari[0].COMMENTS}}" class="inner_tab wrap-lablel" routerLink="/app/trainingmanagement/tmsetup/tmsetupcomments" aria-controls="tab_disposition"
+                <a id="tab_3" title="{{lang().COMMENTS}}" class="inner_tab wrap-lablel" routerLink="/app/trainingmanagement/tmsetup/tmsetupcomments" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].COMMENTS}}
+                    {{lang().COMMENTS}}
                 </a>
             </li>
         </ul>
@@ -84,4 +84,4 @@
     </div>
 </div>
 
-<download-module-type-settings [lang]="vari[0]"></download-module-type-settings>
+<download-module-type-settings [lang]="lang()"></download-module-type-settings>

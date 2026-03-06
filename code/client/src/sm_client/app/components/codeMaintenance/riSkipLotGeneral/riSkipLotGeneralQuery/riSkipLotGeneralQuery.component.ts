@@ -32,7 +32,6 @@ import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/
 export class RiSkipLotGeneralQuery extends BaseComponentController {
     riSkipLotGeneralQueryService: RiSkipLotGeneralQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: RiSkipLotGeneralDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -47,8 +46,6 @@ export class RiSkipLotGeneralQuery extends BaseComponentController {
         this.domain = riSkipLotGeneralDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         // Phase 3.1: Initialize queryData object to prevent undefined errors
         if (!this.domain.queryData) {
             this.domain.queryData = {};
@@ -86,7 +83,7 @@ export class RiSkipLotGeneralQuery extends BaseComponentController {
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'riSkipLotGeneralList: ', data );
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.currentRecordIndex = 0;

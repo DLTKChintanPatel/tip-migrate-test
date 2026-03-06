@@ -4,7 +4,7 @@ import $log from 'hlog';
 import moment from 'moment';
 import { Router } from '@angular/router';
 import lodash from 'lodash';
-import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import {AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, OnInit, signal, viewChild, effect} from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -34,7 +34,7 @@ import { GFindingCodes } from 'src/sm_client/app/common/dataservice/domain/gFind
 import { QIFUploadDTO } from 'src/sm_client/app/common/dataservice/dto/qIFUploadDTO.model';
 import { TipCritRecMeasurementPopUpComponent } from 'src/sm_client/app/components/common/critRecMeasurementsPopUp/critRecMeasurementsPopUp.component';
 import { ReceivingInspectionCommonController } from '../receivingInspectionCommonController';
-import { ReceivingInspectionDomain } from '../receivingInspection.domain';
+import { ReceivingInspectionProcessDomain } from '../receivingInspectionProcess.domain';
 import { ReceivingInspectionCriteriaService } from './receivingInspectionCriteria.service';
 import { ReceivingInspectionService } from '../receivingInspection.service';
 import { GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/components/common/enums-angular';
@@ -71,6 +71,7 @@ let inputElem = null;
     selector: 'receiving-inspection-criteria',
     templateUrl: './receivingInspectionCriteria.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         TipAttachmentBarComponent,
@@ -83,7 +84,8 @@ let inputElem = null;
         TipInfoDrilldownComponent,
         TipSkillValidationComponent,
         AssetNumberFindFormComponent,
-        TipCritRecMeasurementPopUpComponent
+        TipCritRecMeasurementPopUpComponent,
+        CritAssetUsageEntryComponent
     ]
 })
 export class ReceivingInspectionCriteria extends ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -91,6 +93,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     instructionAttachSettings: TipAttachmentSettings;
     faiAttachSettings: TipAttachmentSettings;
     instructionEditAttachSettings: TipAttachmentSettings;
+    resultsCommentsAttachSettings: TipAttachmentSettings;
     receivingInspectionCriteriaGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     receivingInspectionCriteriaGridGenericName: GRID_CONTAINERS_GENERIC_NAMES;
     riToolUsageGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -159,66 +162,98 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     currentModifiedRICriteriaPKList: number[];
     lastEditedRow: RICriteriaRecordDTO;
     handlingSelection: any;
-
-    @ViewChild(TipInfoDrilldownComponent) set InfoDrilDownFindFormInit(e: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(e);
-    }
+    infoDrillDownSignal = viewChild(TipInfoDrilldownComponent);
     memoTextFindForm = new LazyLoadedChildHelper<MemoTextFindFormComponent>();
-    @ViewChild(MemoTextFindFormComponent) set MemoTextFindFormInit(e: MemoTextFindFormComponent) {
-        this.memoTextFindForm.componentSetter(e);
-    }
-
+    memoTextFindFormSignal = viewChild(MemoTextFindFormComponent);
     skillLevelOverrideModal = new LazyLoadedChildHelper<TipSkillLevelOverrideComponent>();
-    @ViewChild(TipSkillLevelOverrideComponent) set SkillOverrideModalInit(e: TipSkillLevelOverrideComponent) {
-        this.skillLevelOverrideModal.componentSetter(e);
-    }
-
+    skillLevelOverrideModalSignal = viewChild(TipSkillLevelOverrideComponent);
     commonCriteriaFindForm = new LazyLoadedChildHelper<CommonCriteriaFindFormComponent>();
-    @ViewChild(CommonCriteriaFindFormComponent) set CommonCriteriaFindFormInit(e: CommonCriteriaFindFormComponent) {
-        this.commonCriteriaFindForm.componentSetter(e);
-    }
-
+    commonCriteriaFindFormSignal = viewChild(CommonCriteriaFindFormComponent);
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
-    @ViewChild(AssetNumberFindFormComponent) set AssetNumberFindFormInit(e: AssetNumberFindFormComponent) {
-        this.assetNumberFindForm.componentSetter(e);
-    }
-
+    assetNumberFindFormSignal = viewChild(AssetNumberFindFormComponent);
     skillValidationFindForm = new LazyLoadedChildHelper<TipSkillValidationComponent>();
-    @ViewChild(TipSkillValidationComponent) set SkillValidationFindFormInit(e: TipSkillValidationComponent) {
-        this.skillValidationFindForm.componentSetter(e);
-    }
-
+    skillValidationFindFormSignal = viewChild(TipSkillValidationComponent);
     critRecMeasurementPopUp = new LazyLoadedChildHelper<TipCritRecMeasurementPopUpComponent>();
-    @ViewChild(TipCritRecMeasurementPopUpComponent) set CritRecMeasurementPopUpInit(e: TipCritRecMeasurementPopUpComponent) {
-        this.critRecMeasurementPopUp.componentSetter(e);
-    }
-
+    critRecMeasurementPopUpSignal = viewChild(TipCritRecMeasurementPopUpComponent);
     critAssetUsageEntry = new LazyLoadedChildHelper<CritAssetUsageEntryComponent>();
-    @ViewChild(CritAssetUsageEntryComponent) set CritAssetUsageEntryInit(e: CritAssetUsageEntryComponent) {
-        this.critAssetUsageEntry.componentSetter(e);
-    }
-
-    @ViewChild("InstructionsCommentsTextEditor") instructionsCommentsTextEditor: DxHtmlEditorComponent;
-    @ViewChild("ResultsCommentsTextEditor") resultsCommentsTextEditor: DxHtmlEditorComponent;
-    @ViewChild("InstructionsCommentsAttachment") instructionsCommentsAttachment: TipAttachmentBarComponent;
-    @ViewChild("ResultsCommentsAttachment") resultsCommentsAttachment: TipAttachmentBarComponent;
-    @ViewChild("FaiCommentsAttachment") faiCommentsAttachment: TipAttachmentBarComponent;
-    @ViewChild("InstructionEditAttachment") instructionEditAttachment: TipAttachmentBarComponent;
-    @ViewChild("receivingInspectionCriteriaGrid") dataGrid: GridComponent;
-    @ViewChild("customDataCalcGrid") customDataGrid: GridComponent;
-    @ViewChild("riFaiDetailGrid") faiDetailDataGrid: GridComponent;
-
-    @ViewChild('riInspectManageRows', { static: false }) riInspectManageRows: ElementRef;
-    @ViewChild('riInsertCriteria', { static: false }) riInsertCriteria: ElementRef;
-    @ViewChild('riFaiDetail', { static: false }) riFaiDetail: ElementRef;
-    @ViewChild('riMachineModal', { static: false }) riMachineModal: ElementRef;
-    @ViewChild('riCustomModal', { static: false }) riCustomModal: ElementRef;
-    @ViewChild('receivingInspectionCriteriaImageDiv', { static: false }) receivingInspectionCriteriaImageDiv: ElementRef;
+    critAssetUsageEntrySignal = viewChild(CritAssetUsageEntryComponent);
+    instructionsCommentsTextEditor = viewChild.required<DxHtmlEditorComponent>("InstructionsCommentsTextEditor");
+    resultsCommentsTextEditor = viewChild.required<DxHtmlEditorComponent>("ResultsCommentsTextEditor");
+    instructionsCommentsAttachment = viewChild.required<TipAttachmentBarComponent>("InstructionsCommentsAttachment");
+    resultsCommentsAttachment = viewChild.required<TipAttachmentBarComponent>("ResultsCommentsAttachment");
+    faiCommentsAttachment = viewChild.required<TipAttachmentBarComponent>("FaiCommentsAttachment");
+    instructionEditAttachment = viewChild.required<TipAttachmentBarComponent>("InstructionEditAttachment");
+    dataGrid = viewChild.required<GridComponent>("receivingInspectionCriteriaGrid");
+    customDataGrid = viewChild.required<GridComponent>("customDataCalcGrid");
+    faiDetailDataGrid = viewChild.required<GridComponent>("riFaiDetailGrid");
+    riInspectManageRows = viewChild.required<ElementRef>('riInspectManageRows');
+    riInsertCriteria = viewChild.required<ElementRef>('riInsertCriteria');
+    riFaiDetail = viewChild.required<ElementRef>('riFaiDetail');
+    riMachineModal = viewChild.required<ElementRef>('riMachineModal');
+    riCustomModal = viewChild.required<ElementRef>('riCustomModal');
+    receivingInspectionCriteriaImageDiv = viewChild.required<ElementRef>('receivingInspectionCriteriaImageDiv');
 
     constructor ( public receivingInspectionCriteriaService: ReceivingInspectionCriteriaService, public receivingInspectionService: ReceivingInspectionService,
-                  public domain: ReceivingInspectionDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, snaitizer: DomSanitizer, router: Router ) {
+                  public domain: ReceivingInspectionProcessDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, snaitizer: DomSanitizer, router: Router ) {
         super( 'receivingInspectionCriteria', receivingInspectionService, domain, notificationService, tipSharedService, true, router);
         this.sanitizer = snaitizer;
+
+        // Setup effect() blocks for LazyLoadedChildHelper components
+        effect(() => {
+            const element = this.infoDrillDownSignal();
+            if (element) {
+                this.infoDrillDown.componentSetter(element);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const element = this.memoTextFindFormSignal();
+            if (element) {
+                this.memoTextFindForm.componentSetter(element);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const element = this.skillLevelOverrideModalSignal();
+            if (element) {
+                this.skillLevelOverrideModal.componentSetter(element);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const element = this.commonCriteriaFindFormSignal();
+            if (element) {
+                this.commonCriteriaFindForm.componentSetter(element);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const element = this.assetNumberFindFormSignal();
+            if (element) {
+                this.assetNumberFindForm.componentSetter(element);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const element = this.skillValidationFindFormSignal();
+            if (element) {
+                this.skillValidationFindForm.componentSetter(element);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const element = this.critRecMeasurementPopUpSignal();
+            if (element) {
+                this.critRecMeasurementPopUp.componentSetter(element);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const element = this.critAssetUsageEntrySignal();
+            if (element) {
+                this.critAssetUsageEntry.componentSetter(element);
+            }
+        }, { allowSignalWrites: true });
     }
 
     ngOnInit(): void {
@@ -276,18 +311,18 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
         this.faiPartTypes = [ {
             "id":   'D',
-            "name": this.vari[0].DETAIL
+            "name": this.lang().DETAIL
         }, {
             "id":   'A',
-            "name": this.vari[0].ASSEMBLY
+            "name": this.lang().ASSEMBLY
         } ];
 
         this.faiFaiTypes = [ {
             "id":   'P',
-            "name": this.vari[0].PARTIAL
+            "name": this.lang().PARTIAL
         }, {
             "id":   'F',
-            "name": this.vari[0].FULL
+            "name": this.lang().FULL
         } ];
 
         this.subscribeToEventQueueService(this.domain, "RELOAD_CRITERIA_TAB", (event) => {
@@ -334,7 +369,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     }
                 }
             }
-            console.log('🔧 [DEBUG] Criteria rows collected for save', {
+            console.log('ðŸ”§ [DEBUG] Criteria rows collected for save', {
                 rowsCount: rows.length,
                 rowPks: rows.map(r => r.riResultPk),
                 timestamp: new Date().toISOString()
@@ -366,7 +401,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.currentModifiedRICriteriaPKList = [];
             if(this.domain.isInitiationCanceled) {
                 this.domain.RICriteriaListData = [];
-                this.dataGrid.getGridInstance().refresh();
+                this.dataGrid().getGridInstance().refresh();
             }
             this.changeSelectedRow();
             this.loadInspectionData();
@@ -411,7 +446,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.getAttachmentSettingsLocal();
         this.getEditorConfigForIns();
         this.getEditorConfigForResult();
-        this.receivingInspectionCriteriaGridHelper = new GridHelper(this.angularDataService,this.receivingInspectionCriteriaGridContainer, this.receivingInspectionCriteriaGridGenericName, this.dataGrid.getGridInstance());
+        this.receivingInspectionCriteriaGridHelper = new GridHelper(this.angularDataService,this.receivingInspectionCriteriaGridContainer, this.receivingInspectionCriteriaGridGenericName, this.dataGrid().getGridInstance());
         this.riCriteriaGridDataSource = new TipGridDataSource(
             this.domain.getOriginalRiCriteriaGridDataList.bind(this.domain),
             this.domain.getCurrentRiCriteriaGridDataList.bind(this.domain),
@@ -426,11 +461,11 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     expandRiInspectGrid() {
-        this.dataGrid?.getGridInstance().option('height', 750);
+        this.dataGrid()?.getGridInstance().option('height', 750);
     }
 
     shrinkRiInspectGrid() {
-        this.dataGrid?.getGridInstance().option('height', 500);
+        this.dataGrid()?.getGridInstance().option('height', 500);
     }
 
     loadFindings() {
@@ -486,7 +521,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             "disabled": false,
             "height":   this.instructionEditorHeight
         };
-        setHtmlConfigToComponent(this.instructionsCommentsTextEditor, editorConfig);
+        setHtmlConfigToComponent(this.instructionsCommentsTextEditor(), editorConfig);
     }
 
     getEditorConfigForResult() {
@@ -512,7 +547,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         editorConfig.onInitialized = (e) => {
             this.resultEditor = e.component;
         };
-        setHtmlConfigToComponent(this.resultsCommentsTextEditor, editorConfig);
+        setHtmlConfigToComponent(this.resultsCommentsTextEditor(), editorConfig);
     }
 
     getResultRemarksEditingState() {
@@ -641,7 +676,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     setScreenViewOnly() {
-        let gridInstance = this.dataGrid?.getGridInstance();
+        let gridInstance = this.dataGrid()?.getGridInstance();
         if (gridInstance) {
             gridInstance.option("editing.allowUpdating", false);
         }
@@ -726,7 +761,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             }
 
             this.loadInspectionData();
-            this.dataGrid.getGridInstance().refresh();
+            this.dataGrid().getGridInstance().refresh();
 
             return []; // success
         } catch (error) {
@@ -805,7 +840,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             if (this.domain.selectedCriteria.measurementType == 'V' && (this.domain.selectedCriteria.serialNum === 'undefined' || this.domain.selectedCriteria.serialNum == null)) {
                 if (this.domain.selectedCriteria.measure) {
                     canContinue = false;
-                    let message = this.vari[0].ENTER_SERIAL_FOR_VARIABLE_CRITERIA;
+                    let message = this.lang().ENTER_SERIAL_FOR_VARIABLE_CRITERIA;
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
@@ -834,7 +869,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
     getGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig<RICriteriaRecordDTO>(this.receivingInspectionCriteriaGridContainer);
-        gridConfig.columns = this.receivingInspectionCriteriaService.getReceivingInspectionCriteriaColumns( this.vari[0], this.domain.riSetup, this.domain.currentSelectedRI, this.domain.RICriteriaListData, this.inspectionData, this.canEditCriteriaGridAndResults, this);
+        gridConfig.columns = this.receivingInspectionCriteriaService.getReceivingInspectionCriteriaColumns( this.lang(), this.domain.riSetup, this.domain.currentSelectedRI, this.domain.RICriteriaListData, this.inspectionData, this.canEditCriteriaGridAndResults, this);
         gridConfig.columnAutoWidth = true;
         gridConfig.scrolling = {
             "mode":            "standard",
@@ -864,7 +899,6 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
             e.component.beginUpdate();
             superOnContentReady(e);
 
@@ -1149,7 +1183,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 	}
 
     changeSelectedRow(){
-        this.dataGrid?.getGridInstance().selectRows([this.domain.selectedCriteria], false );
+        this.dataGrid()?.getGridInstance().selectRows([this.domain.selectedCriteria], false );
     }
 
     countResultRows(riResultPk: number) {
@@ -1168,7 +1202,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         }
         $log.info("handleSelection: ", data);
         let selectedRowsData = data;
-        let selectedRowKeys = this.dataGrid.getGridInstance().getSelectedRowKeys();
+        let selectedRowKeys = this.dataGrid().getGridInstance().getSelectedRowKeys();
         // handleSelection is being called inside timeout of 100ms and it appears that the grid selection can be changed within 100ms again
         // as a result when this function starts execution, it gets the latest selection and not the one for which it was called
         // E.g selection changed from 0 to 1 at 15 ms and handle selection is called,
@@ -1229,7 +1263,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                                     this.loadInspectionData();
                                 } else {
                                     this.changeSelectedRow();
-                                    this.dataGrid.getGridInstance().refresh();
+                                    this.dataGrid().getGridInstance().refresh();
                                 }
                             }, 100);
                         });
@@ -1291,14 +1325,14 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                     && !isValueInList(critType, skipValidationForCritType) && !isValueInList(this.domain.RICriteriaListData[i].critType, skipValidationForCritType)) {
                     result = false;
                     this.domain.RICriteriaListData[i].serialNum = "";
-                    let message = this.vari[0].DUPLICATE_SN_PIECE_COMBO;
+                    let message = this.lang().DUPLICATE_SN_PIECE_COMBO;
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     break;
                 }
                 if (this.domain.selectedCriteriaIndex != i && this.domain.RICriteriaListData[i].critCode == critCode
                     && (areNonEmptyEqualStrings(this.domain.RICriteriaListData[i].serialNum, serialNumber) || areNonEmptyEqualStrings(this.domain.RICriteriaListData[i].piece, piece))) {
                     result = false;
-                    let message = this.vari[0].INVALID_SN_PIECE_COMBO;
+                    let message = this.lang().INVALID_SN_PIECE_COMBO;
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     break;
                 }
@@ -1314,11 +1348,13 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.getInstructionMemoText(this.domain.selectedCriteria.instMtsn, this.domain.selectedCriteria.critCode, this.domain.selectedCriteria.critRev, this.domain.selectedCriteria.critType, this.domain.selectedCriteria.critSn, this.domain.selectedCriteria.originatingBusinessUnit).then(data => {
                 this.actualInstructionsEditMemo = data;
                 this.instructionsEditMemo = data;
+                this.refreshDataSource.set(this.refreshDataSource() + 1);
             }).catch(err => {
                 this.showWarningMessages(err);
             });
         }
-        showModal(this.riInsertCriteria.nativeElement);
+        this.refreshDataSource.set(this.refreshDataSource() + 1);
+        showModal(this.riInsertCriteria().nativeElement);
     }
 
     insertCriteriaType(common: boolean) {
@@ -1431,7 +1467,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 };
                 this.domain.selectedCriteria = this.domain.RICriteriaListData[this.domain.selectedCriteriaIndex] ?? {};
                 this.changeSelectedRow();
-                this.dataGrid.getGridInstance().refresh();
+                this.dataGrid().getGridInstance().refresh();
                 this.loadInspectionData();
             }
         });
@@ -1475,20 +1511,20 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
     manageRows () {
         if (this.domain.selectedCriteria.critIs100PctRequired == "T") {
-            let message = this.vari[0].MANAGE_ROWS_FAILED_CRITERIA_1916.replace( "%1%", this.domain.selectedCriteria.critCode );
+            let message = this.lang().MANAGE_ROWS_FAILED_CRITERIA_1916.replace( "%1%", this.domain.selectedCriteria.critCode );
             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.addRemainingMeasureRows();
                 }
             });
         } else {
-            showModal(this.riInspectManageRows.nativeElement);
+            showModal(this.riInspectManageRows().nativeElement);
         }
     }
 
     addMeasurement() {
         //Find current row
-        let row = this.dataGrid.getGridInstance().getSelectedRowsData();
+        let row = this.dataGrid().getGridInstance().getSelectedRowsData();
         let insertCopyRow = row[0];
         let rowIndex = this.domain.RICriteriaListData.indexOf(insertCopyRow);
         let  newRow: any = lodash.merge( {}, this.domain.RICriteriaListData[rowIndex] ); //SHALLOW COPY the row.
@@ -1509,7 +1545,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             } else {
                 this.domain.RICriteriaListData.splice(rowIndex + 1, 0, lodash.cloneDeep(data.riCriteriaRecords[0]));
                 this.domain.originalCriteriaGridData.splice(rowIndex + 1, 0, lodash.cloneDeep(data.riCriteriaRecords[0]));
-                this.dataGrid.getGridInstance().refresh();
+                this.dataGrid().getGridInstance().refresh();
                 this.recalculateRowOrder();
             }
         });
@@ -1517,7 +1553,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
     addRemainingMeasureRows() {
         //Find current row
-        let row = this.dataGrid.getGridInstance().getSelectedRowsData();
+        let row = this.dataGrid().getGridInstance().getSelectedRowsData();
 
         let insertCopyRow = row[0];
         let rowIndex = this.domain.RICriteriaListData.indexOf(insertCopyRow);
@@ -1557,7 +1593,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     deleteMeasurement() {
         //Calculate the minium number of rows for this currently selected criteria. if serialized skip preload type 1.
         //Find current row
-        let rows = this.dataGrid.getGridInstance().getSelectedRowsData();
+        let rows = this.dataGrid().getGridInstance().getSelectedRowsData();
         let selectedRow = rows[0];
         let rowIndex = this.domain.RICriteriaListData.indexOf(selectedRow);
         let numRows = this.getMeasurementQtyRows(selectedRow).numRows;
@@ -1645,7 +1681,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
         let userData = super.getUser().getUserData();
         var timeStamp = userData.firstName + ' ' + userData.lastName + ' ' + currentTime + "\n\n";
-        this.resultsCommentsTextEditor.instance.insertText(0, timeStamp,  {});
+        this.resultsCommentsTextEditor().instance.insertText(0, timeStamp,  {});
         this.changedMemotext();
     }
 
@@ -1653,7 +1689,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     faiDetailOpen() {
         this.riFaiDetailGridConfig = this.getFaiGridConfig();
         this.getFaiTextArea(this.domain.riFirstArticle);
-        showModal(this.riFaiDetail.nativeElement);
+        showModal(this.riFaiDetail().nativeElement);
     }
 
     getFaiTextArea(fai: RiFirstArticle) {
@@ -1668,7 +1704,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
     getFaiGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig<RiFirstArticleTransact>(this.riFaiDetailGridContainer);
-        gridConfig.columns = this.receivingInspectionCriteriaService.getRiFaiColumns(this.vari[0]);
+        gridConfig.columns = this.receivingInspectionCriteriaService.getRiFaiColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.paging = {
             "pageSize": 5
@@ -1734,7 +1770,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
     tryAutoExpandInstructions () {
         if (this.domain.riSetup.autoExpCritInstr == 'T') {
-            let instance : any = this.instructionsCommentsTextEditor.instance;
+            let instance : any = this.instructionsCommentsTextEditor().instance;
             let quill:any = instance.getQuillInstance();
             if (quill.getLines().length > 13) {
                 this.expandInstructions();
@@ -1912,12 +1948,12 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 }
 
                 if (this.riInspectInspectWarningData.length > 0 && this.domain.riSetup.frcDefectCodeFailCrit == "M") {
-                    let message = this.vari[0].ENTER_DEFECT_ON_FAILED_CRITERIA.replace("%1%", this.riInspectInspectWarningData);
+                    let message = this.lang().ENTER_DEFECT_ON_FAILED_CRITERIA.replace("%1%", this.riInspectInspectWarningData);
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                         return res == this.enums.MESSAGE_DIALOG_BOX.YES ? resolve(true) : resolve(false);
                     });
                 } else if (this.riInspectInspectWarningData.length > 0 && this.domain.riSetup.frcDefectCodeFailCrit == "P") {
-                    let message = this.vari[0].DEFECT_CODE_HAS_NOT_BEEN_ENTERED_ON_THE_FAILED_CRITERIA.replace("%1%", this.riInspectInspectWarningData);
+                    let message = this.lang().DEFECT_CODE_HAS_NOT_BEEN_ENTERED_ON_THE_FAILED_CRITERIA.replace("%1%", this.riInspectInspectWarningData);
                     this.showWarningMessages(message);
                     reject(false);
                 } else {
@@ -1941,12 +1977,12 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             }
 
             if (this.domain.riSetup.reqResultText == "M" && this.riInspectInspectWarningData.length > 0) {
-                let message = this.vari[0].RESULT_TEXT_NOT_ENTERED_ON_CRITERIA.replace("%1%", this.riInspectInspectWarningData);
+                let message = this.lang().RESULT_TEXT_NOT_ENTERED_ON_CRITERIA.replace("%1%", this.riInspectInspectWarningData);
                 this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                     return res == this.enums.MESSAGE_DIALOG_BOX.YES ? resolve(true) : resolve(false);
                 });
             } else if (this.domain.riSetup.reqResultText == "P" && this.riInspectInspectWarningData.length > 0) {
-                let message = this.vari[0].ENTER_RESULT_TEXT_FOR_CRITERIA.replace("%1%", this.riInspectInspectWarningData);
+                let message = this.lang().ENTER_RESULT_TEXT_FOR_CRITERIA.replace("%1%", this.riInspectInspectWarningData);
                 this.showWarningMessages(message);
                 reject(false);
             } else {
@@ -1968,12 +2004,12 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 }
 
                 if (this.riInspectInspectWarningData.length > 0 && this.domain.riSetup.reqPassFail == "M") {
-                    let message = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace("%1%", this.riInspectInspectWarningData);
+                    let message = this.lang().PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE_CONTINUE.replace("%1%", this.riInspectInspectWarningData);
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                         return res == this.enums.MESSAGE_DIALOG_BOX.YES ? resolve(true) : reject(false);
                     });
                 } else if (this.riInspectInspectWarningData.length > 0 && this.domain.riSetup.reqPassFail == "P") {
-                    let message = this.vari[0].PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace("%1%", this.riInspectInspectWarningData);
+                    let message = this.lang().PASS_FAIL_QTY_LESS_THEN_SAMPLE_SIZE.replace("%1%", this.riInspectInspectWarningData);
                     this.showWarningMessages(message);
                     reject(false);
                 } else {
@@ -1995,7 +2031,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 }
             }
             if (this.riInspectInspectWarningData.length > 0) {
-                let message = this.vari[0].PASS_FAIL_QTY_GREATER_THAN_LOT_QTY.replace("%1%", this.riInspectInspectWarningData);
+                let message = this.lang().PASS_FAIL_QTY_GREATER_THAN_LOT_QTY.replace("%1%", this.riInspectInspectWarningData);
                 this.showWarningMessages(message);
                 reject(false);
             } else {
@@ -2247,7 +2283,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
     getCustomDataCalcGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig<any>(this.customDataCalcGridContainer);
-        gridConfig.columns = this.receivingInspectionCriteriaService.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {}, this.retrievalMethods);
+        gridConfig.columns = this.receivingInspectionCriteriaService.getCustomDataCalcGridColumns(this.lang(), this.retrievalMethods);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig['bindingOptions'] = {
@@ -2289,13 +2325,13 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     showWarnForToleranceOutOfRange() {
-        let rows = this.dataGrid.getGridInstance().getSelectedRowsData();
+        let rows = this.dataGrid().getGridInstance().getSelectedRowsData();
 
         for (let index = 0; index < this.customDataCalcGridData.length ; index++) {
             let row = this.customDataCalcGridData[index];
             if (row.measure && row.toleranceMin && row.toleranceMax) {
                 if (Number(row.measure) < Number(row.toleranceMin) || Number(row.measure) > Number(row.toleranceMax)) {
-                    let warningMessage = this.vari[0].ONE_OR_MORE_CUSTOM_DATA_CALCULATIONS_ARE_NOT_WITHIN_TOLERANCE;
+                    let warningMessage = this.lang().ONE_OR_MORE_CUSTOM_DATA_CALCULATIONS_ARE_NOT_WITHIN_TOLERANCE;
                     warningMessage = warningMessage.replace("%1%", rows[0].critCode);
                     return this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                         .then(res => res == this.enums.MESSAGE_DIALOG_BOX.OK).then(()=>{
@@ -2310,7 +2346,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     saveCustomDataChanges() {
         this.showWarnForToleranceOutOfRange().then(continueSaving => {
             if (continueSaving) {
-                this.customDataGrid?.getGridInstance().saveEditData().then(() => {
+                this.customDataGrid()?.getGridInstance().saveEditData().then(() => {
                     this.saveCustomDataToDb();
                 });
             }
@@ -2318,7 +2354,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     saveCustomDataToDb() {
-        let rows = this.dataGrid.getGridInstance().getSelectedRowsData();
+        let rows = this.dataGrid().getGridInstance().getSelectedRowsData();
         let customDataCalc: any = {};
         customDataCalc.customGrid = this.customDataCalcGridData;
         let gridString = JSON.stringify(customDataCalc);
@@ -2369,7 +2405,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         this.editCustomDataRow = false;
         this.customDataCalcGridData = [];
         this.currentCustomGrid = lodash.cloneDeep(this.customDataCalcGridData);
-        let rows = this.dataGrid.getGridInstance().getSelectedRowsData();
+        let rows = this.dataGrid().getGridInstance().getSelectedRowsData();
         this.critCodeDesc = rows[0].critDesc;
         let params: GetCustomDataCalcRunTimeDataRequestDTO = {
             riNumResultPk: rows[0].riNumResultPk,
@@ -2406,7 +2442,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 this.customDataCalcGridData = gridData;
                 this.numOfCustomRows = this.customDataCalcGridData.length;
                 this.currentCustomGrid = lodash.cloneDeep(this.customDataCalcGridData);
-                showModal(this.riCustomModal.nativeElement);
+                showModal(this.riCustomModal().nativeElement);
             }
         });
     }
@@ -2444,7 +2480,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             };
             this.receivingInspectionCriteriaService.uploadRiCriteriaResults(params).subscribe( data => {
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     warningMessage = warningMessage.replace("%1%", file.name);
                     this.showWarningMessages(warningMessage);
                 } else {
@@ -2568,7 +2604,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 this.customDataCalcGridData[item].measure = eval(currentFormula);
             }
         }
-        this.customDataGrid.getGridInstance().refresh();
+        this.customDataGrid().getGridInstance().refresh();
     }
 
     measurementsValidation (rows) {
@@ -2582,7 +2618,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 }
             }
             if ( this.riInspectInspectWarningData.length > 0 ) {
-                let message = this.vari[0].MEASUREMENT_REQUIRED.replace( "%1%", this.riInspectInspectWarningData );
+                let message = this.lang().MEASUREMENT_REQUIRED.replace( "%1%", this.riInspectInspectWarningData );
                 reject( message );
             } else {
                 resolve( true );
@@ -2616,7 +2652,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             });
             this.riInspectInspectWarningData = warningmess;
             if (this.riInspectInspectWarningData.length > 0) {
-                this.riInspectInspectWarningData = this.vari[0].SERIAL_NUMBER_RECORDED_ON_CRITERIA_WITH_DIFFERENT_PIECE_NUMBER.replace("%1%", this.riInspectInspectWarningData);
+                this.riInspectInspectWarningData = this.lang().SERIAL_NUMBER_RECORDED_ON_CRITERIA_WITH_DIFFERENT_PIECE_NUMBER.replace("%1%", this.riInspectInspectWarningData);
                 this.tipSharedService.messageDialogBoxService.show(this.riInspectInspectWarningData, this.enums.MESSAGE_DIALOG_BOX.OK);
                 reject(this.riInspectInspectWarningData);
             } else {
@@ -2682,7 +2718,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     async saveMultiRow ( rowData: RICriteriaRecordDTO[], skipLoadInspection?: boolean): Promise<boolean> {
-        console.log('🔧 [DEBUG] saveMultiRow called', {
+        console.log('ðŸ”§ [DEBUG] saveMultiRow called', {
             rowDataLength: rowData?.length || 0,
             firstRowPk: rowData?.[0]?.riResultPk || null,
             lastEditedRowPk: this.lastEditedRow?.riResultPk || null,
@@ -2694,7 +2730,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         // CRITICAL FIX: Allow saving if we have any rows to save, regardless of lastEditedRow
         // This fixes the issue where modified criteria aren't saved during doSkipLot
         if (!rowData?.length) {
-            console.log('🔧 [DEBUG] saveMultiRow returning early - no rows provided');
+            console.log('ðŸ”§ [DEBUG] saveMultiRow returning early - no rows provided');
             return true;
         }
 
@@ -2705,7 +2741,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         );
 
         if (!hasModifiedRows && !this.isInAutoAcceptMode) {
-            console.log('🔧 [DEBUG] saveMultiRow returning early - no modified rows detected');
+            console.log('ðŸ”§ [DEBUG] saveMultiRow returning early - no modified rows detected');
             return true;
         }
 
@@ -2717,7 +2753,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             }
         }
         if (findPopulatedWithoutAction) {
-            let message = this.vari[0].PLEASE_ENTER_ACTION;
+            let message = this.lang().PLEASE_ENTER_ACTION;
             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
@@ -2726,7 +2762,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         // This happens during auto-completion when inspectionData hasn't been loaded yet
         const riRecord = this.inspectionData?.riRecord || this.domain.riIdentRec?.riRecord;
 
-        console.log('🔧 [DEBUG] saveMultiRow riRecord resolution', {
+        console.log('ðŸ”§ [DEBUG] saveMultiRow riRecord resolution', {
             hasInspectionData: !!this.inspectionData?.riRecord,
             hasDomainData: !!this.domain.riIdentRec?.riRecord,
             usingInspectionData: !!this.inspectionData?.riRecord,
@@ -2736,7 +2772,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         });
 
         if (!riRecord || !riRecord.risn) {
-            console.log('🔧 [ERROR] saveMultiRow cannot proceed - no riRecord data available', {
+            console.log('ðŸ”§ [ERROR] saveMultiRow cannot proceed - no riRecord data available', {
                 hasInspectionData: !!this.inspectionData?.riRecord,
                 hasDomainData: !!this.domain.riIdentRec?.riRecord,
                 timestamp: new Date().toISOString()
@@ -2787,12 +2823,12 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             }
             $log.info('this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO);
         }
-        console.log('🔧 [DEBUG] About to call riSaveRiCriteriaList', {
+        console.log('ðŸ”§ [DEBUG] About to call riSaveRiCriteriaList', {
             criteriaRecordsCount: saveInspectionRowRequestDTO.riCriteriaRecords?.length || 0,
             timestamp: new Date().toISOString()
         });
         const result = await firstValueFrom(this.receivingInspectionCriteriaService.riSaveRiCriteriaList(saveInspectionRowRequestDTO));
-        console.log('🔧 [DEBUG] riSaveRiCriteriaList response received', {
+        console.log('ðŸ”§ [DEBUG] riSaveRiCriteriaList response received', {
             hasMessage: !!result.message,
             message: result.message,
             timestamp: new Date().toISOString()
@@ -2833,20 +2869,20 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         }
         let milStd1916Message = "";
         if (result.criterionFailedCritList && result.criterionFailedCritList.length > 0) {
-            milStd1916Message = (this.vari[0].K_OR_F_FAILURE_1916.replace("%1%", result.criterionFailedCritList.toString()).concat("\n"));
+            milStd1916Message = (this.lang().K_OR_F_FAILURE_1916.replace("%1%", result.criterionFailedCritList.toString()).concat("\n"));
         }
         if (result.failedCritList && result.failedCritList.length > 0) {
             if (milStd1916Message.length > 0) {
-                milStd1916Message = milStd1916Message.concat(this.vari[0].FAILED_CRITERIA_1916.replace("%1%", result.failedCritList.toString()).concat("\n"));
+                milStd1916Message = milStd1916Message.concat(this.lang().FAILED_CRITERIA_1916.replace("%1%", result.failedCritList.toString()).concat("\n"));
             } else {
-                milStd1916Message = (this.vari[0].FAILED_CRITERIA_1916.replace("%1%", result.failedCritList.toString()).concat("\n"));
+                milStd1916Message = (this.lang().FAILED_CRITERIA_1916.replace("%1%", result.failedCritList.toString()).concat("\n"));
             }
         }
         if (result.passedCritList && result.passedCritList.length > 0) {
             if (milStd1916Message.length > 0) {
-                milStd1916Message = milStd1916Message.concat(this.vari[0].FAILED_CRITERIA_UNDONE_1916.replace("%1%", result.passedCritList.toString()).concat("\n"));
+                milStd1916Message = milStd1916Message.concat(this.lang().FAILED_CRITERIA_UNDONE_1916.replace("%1%", result.passedCritList.toString()).concat("\n"));
             } else {
-                milStd1916Message = (this.vari[0].FAILED_CRITERIA_UNDONE_1916.replace("%1%", result.passedCritList.toString()).concat("\n"));
+                milStd1916Message = (this.lang().FAILED_CRITERIA_UNDONE_1916.replace("%1%", result.passedCritList.toString()).concat("\n"));
             }
         }
         if (milStd1916Message.length > 0) {
@@ -2922,7 +2958,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         let dkey = key;
 
         this.domain.focusId = key;
-        let createWarningMessage = this.vari[0][ekey];
+        let createWarningMessage = this.lang()[ekey];
         createWarningMessage = createWarningMessage.replace("%1%", this.getVariMessage(dkey));
         this.confirmMessage = createWarningMessage;
         const response = await this.showMessageBox(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO);
@@ -2937,9 +2973,9 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
     disableMachineButton(whereFrom: string) {
         if (whereFrom == 'inspCriteria') {
-            let dataGrid = this.dataGrid?.getGridInstance();
+            let dataGrid = this.dataGrid()?.getGridInstance();
             if (dataGrid && this.disableCustomButton()) {
-                let row = this.dataGrid.getGridInstance().getSelectedRowsData();
+                let row = this.dataGrid().getGridInstance().getSelectedRowsData();
 
                 if (row && row.length > 0 && this.domain.currentSelectedRI) {
                     return !(row[0].machineCapable == 'T' && this.domain.currentSelectedRI.inspStatus == 'S');
@@ -2950,9 +2986,9 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 return true;
             }
         } else if (whereFrom == 'customDataCalc') {
-            let dataGrid = this.customDataGrid?.getGridInstance();
+            let dataGrid = this.customDataGrid()?.getGridInstance();
             if (dataGrid) {
-                let rows = this.customDataGrid.getGridInstance().getSelectedRowsData();
+                let rows = this.customDataGrid().getGridInstance().getSelectedRowsData();
 
                 if (rows && rows.length > 0) {
                     return (rows[0].retrievalMethod == 'Formula' || rows[0].retrievalMethod == 'Entry');
@@ -2967,7 +3003,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
     disableCustomButton() {
         if(this.dataGrid) {
-            let dataGrid = this.dataGrid.getGridInstance();
+            let dataGrid = this.dataGrid().getGridInstance();
             if (dataGrid) {
                 let row = dataGrid.getSelectedRowsData();
                 if (row && row.length > 0) {
@@ -2982,12 +3018,12 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     machine(whereFrom: string) {
-        showModal(this.riMachineModal.nativeElement);
+        showModal(this.riMachineModal().nativeElement);
         this.isInPollingMode = false;
         this.isInAutoAcceptMode = false;
         this.customDataMachineFunctioning = false;
         this.machineVariableActual = null;
-        let inspRows = this.dataGrid.getGridInstance().getSelectedRowsData();
+        let inspRows = this.dataGrid().getGridInstance().getSelectedRowsData();
 
         this.machineVariableActual = null;
         if (whereFrom == 'inspCriteria') {
@@ -2995,7 +3031,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             this.currentCritCodeDeviceId = inspRows ? inspRows[0].machineDataDeviceId : "";
         } else if (whereFrom == 'customDataCalc') {
             this.customDataMachineFunctioning = true;
-            let rows = this.customDataGrid.getGridInstance().getSelectedRowsData();
+            let rows = this.customDataGrid().getGridInstance().getSelectedRowsData();
 
             if (rows) {
                 switch (rows[0].retrievalMethod) {
@@ -3022,9 +3058,9 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     initiateMachineFunction() {
-        if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
-            let url = this.vari[0].GET_REQUEST_URL_PREFIX;
-            let rows = this.dataGrid.getGridInstance().getSelectedRowsData();
+        if (this.lang().GET_REQUEST_URL_PREFIX && this.lang().GET_REQUEST_URL_PREFIX != null) {
+            let url = this.lang().GET_REQUEST_URL_PREFIX;
+            let rows = this.dataGrid().getGridInstance().getSelectedRowsData();
 
             if (rows && rows.length > 0) {
                 let params = {
@@ -3035,7 +3071,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 };
                 let index;
                 if (this.customDataMachineFunctioning) {
-                    let rows = this.customDataGrid.getGridInstance().getSelectedRowsData();
+                    let rows = this.customDataGrid().getGridInstance().getSelectedRowsData();
 
                     index = this.customDataCalcGridData.findIndex(row => row.identifier == rows[0].identifier);
                     this.customDataCalcIndex = index;
@@ -3128,7 +3164,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     machineDataPromptClickOk() {
         if (this.customDataMachineFunctioning) {
             this.customDataCalcGridData[this.customDataCalcIndex].measure = this.machineVariableActual;
-            this.customDataGrid?.getGridInstance().saveEditData().then(() => {
+            this.customDataGrid()?.getGridInstance().saveEditData().then(() => {
                 this.evaluateFormula();
             });
             this.isInPollingMode = false;
@@ -3154,7 +3190,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
         };
         this.domain.validationMap.set(key, mapEntry);
         if (e.validation) {
-            this.dataGrid.getGridInstance().selectRows([this.validationData], false);
+            this.dataGrid().getGridInstance().selectRows([this.validationData], false);
             this.validationData.hasBeenOverridden = this.validationData.skillLevel ? (e.whoApproved ? true : false) : false;   //Set to true only if criteria require skill level
             if (this.validationData.hasBeenOverridden) {
                 for (let i = 0; i < this.domain.RICriteriaListData.length; i++) {
@@ -3172,11 +3208,11 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
 
     customModalClickOk() {
         if (this.editCustomDataRow) {
-            let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            let warningMessage = this.lang().SAVE_DATA_WARNING;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         } else {
-            let rows = this.dataGrid.getGridInstance().getSelectedRowsData();
+            let rows = this.dataGrid().getGridInstance().getSelectedRowsData();
             let finalRow: any = {};
             var i = 0;
             for (;i < this.customDataCalcGridData.length ; i++) {
@@ -3190,12 +3226,12 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 this.dataModified();
                 this.calculatePassFailQty(rows[0]);
             }
-            hideModal(this.riCustomModal.nativeElement);
+            hideModal(this.riCustomModal().nativeElement);
         }
     }
 
     goBackCustom() {
-        let dataGrid = this.customDataGrid?.getGridInstance();
+        let dataGrid = this.customDataGrid()?.getGridInstance();
         if (dataGrid) {
             let rows = dataGrid.getVisibleRows();
             let keys = dataGrid.getSelectedRowKeys();
@@ -3210,7 +3246,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     goForwardCustom() {
-        let dataGrid = this.customDataGrid?.getGridInstance();
+        let dataGrid = this.customDataGrid()?.getGridInstance();
         if (dataGrid) {
             let rows = dataGrid.getVisibleRows();
             let keys = dataGrid.getSelectedRowKeys();
@@ -3225,7 +3261,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     goFirstCustom() {
-        let dataGrid = this.customDataGrid?.getGridInstance();
+        let dataGrid = this.customDataGrid()?.getGridInstance();
         if (dataGrid) {
             let rows = dataGrid.getVisibleRows();
             let rowIndex = 0;
@@ -3234,7 +3270,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     goLastCustom() {
-        let dataGrid = this.customDataGrid?.getGridInstance();
+        let dataGrid = this.customDataGrid()?.getGridInstance();
         if (dataGrid) {
             let rows = dataGrid.getVisibleRows();
             let rowIndex = rows.length - 1;
@@ -3243,7 +3279,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     disableForwardCustom() {
-        let dataGrid = this.customDataGrid?.getGridInstance();
+        let dataGrid = this.customDataGrid()?.getGridInstance();
         if (dataGrid) {
             let rows = dataGrid.getVisibleRows();
             let keys = dataGrid.getSelectedRowKeys();
@@ -3258,7 +3294,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     }
 
     disableBackCustom() {
-        let dataGrid = this.customDataGrid?.getGridInstance();
+        let dataGrid = this.customDataGrid()?.getGridInstance();
         if (dataGrid) {
             let rows = dataGrid.getVisibleRows();
             let keys = dataGrid.getSelectedRowKeys();
@@ -3299,6 +3335,7 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
                 "attachmentGrp": this.resultAttachSettings.attachmentGrp
             };
             element.showFindForm(false, true, copyToAttachmentDTO);
+            this.refreshDataSource.set(this.refreshDataSource() + 1);
         });
     }
 
@@ -3318,24 +3355,33 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
     openAssetUsageEntryModal() {
         this.critAssetUsageEntry.loadComponent().then((element)=>{
             element.openAssetUsageEntry("RI");
+            this.refreshDataSource.set(this.refreshDataSource() + 1);
         });
     }
 
     updateDmWhereUsedList(): void {
-        this.instructionEditAttachment.settings.prevAttachGrp = this.instructionEditAttachment.settings.attachmentGrp;
-        this.instructionEditAttachment.settings.attachmentGrp = this.insertCriteriaObj.attachmentGrp;
-        this.instructionEditAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.domain.currentSelectedRI.partNumber,
-            null, "Inserted Criteria Instructions", this.domain.currentSelectedRI.risn);
-        this.resultsCommentsAttachment.settings.prevAttachGrp = this.resultsCommentsAttachment.settings.attachmentGrp;
-        this.resultsCommentsAttachment.settings.dmWhereUsedDTOList = [];
+        const instructionSettings = this.instructionEditAttachment().settings();
+        const resultsSettings = this.resultsCommentsAttachment().settings();
+        this.instructionAttachSettings = {
+            ...instructionSettings,
+            prevAttachGrp: instructionSettings.attachmentGrp,
+            attachmentGrp: this.insertCriteriaObj.attachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.domain.currentSelectedRI.partNumber,
+                null, "Inserted Criteria Instructions", this.domain.currentSelectedRI.risn)
+        };
+        this.resultsCommentsAttachSettings = {
+            ...resultsSettings,
+            prevAttachGrp: resultsSettings.attachmentGrp,
+            dmWhereUsedDTOList: []
+        };
         for (let savedRow of this.domain.RICriteriaListData) {
             let prevRow = this.domain.originalCriteriaGridData?.find(row => row.riResultPk == savedRow.riResultPk);
             if (!prevRow || savedRow.resultAttachmentGrp != prevRow.resultAttachmentGrp) {
-                this.resultsCommentsAttachment.settings.dmWhereUsedDTOList.push({
+                this.resultsCommentsAttachSettings.dmWhereUsedDTOList.push({
                     prevAttachGrp:  prevRow ? prevRow.resultAttachmentGrp : 0,
                     attachmentGrp:  savedRow.resultAttachmentGrp,
-                    moduleType:     this.resultsCommentsAttachment.settings.moduleType,
-                    businessUnit:   this.resultsCommentsAttachment.settings.businessUnit,
+                    moduleType:     this.resultsCommentsAttachSettings.moduleType,
+                    businessUnit:   this.resultsCommentsAttachSettings.businessUnit,
                     partAssetNum:   this.domain.currentSelectedRI.partNumber,
                     critTaskSerial: savedRow.critCode,
                     seqSuppNum:     this.domain.currentSelectedRI.risn?.toString(),
@@ -3344,15 +3390,21 @@ export class ReceivingInspectionCriteria extends ReceivingInspectionCommonContro
             }
             // Add dto for Skill Override attchments
             if (!prevRow || savedRow.overrideAttachmentGrp != prevRow.overrideAttachmentGrp) {
-                this.resultsCommentsAttachment.settings.dmWhereUsedDTOList.push({
+                this.resultsCommentsAttachSettings.dmWhereUsedDTOList.push({
                     prevAttachGrp: 0,
                     attachmentGrp: savedRow.overrideAttachmentGrp,
-                    moduleType:    this.resultsCommentsAttachment.settings.moduleType,
-                    businessUnit:  this.resultsCommentsAttachment.settings.businessUnit,
+                    moduleType:    this.resultsCommentsAttachSettings.moduleType,
+                    businessUnit:  this.resultsCommentsAttachSettings.businessUnit,
                 });
             }
         }
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.resultsCommentsAttachment, this.instructionEditAttachment]);
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.resultsCommentsAttachSettings, this.instructionAttachSettings],
+            this.resultsCommentsAttachment().attachmentService,
+            this.resultsCommentsAttachment().lang()
+        );
     }
 }
 

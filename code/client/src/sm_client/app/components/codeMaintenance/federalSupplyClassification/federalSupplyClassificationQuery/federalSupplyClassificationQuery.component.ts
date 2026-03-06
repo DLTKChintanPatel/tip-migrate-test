@@ -30,7 +30,6 @@ import { CapitalizeDirective } from 'src/sm_client/app/common/tipAttributeDirect
 export class FederalSupplyClassificationQuery extends BaseComponentController {
     federalSupplyClassificationQueryService: FederalSupplyClassificationQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: FederalSupplyClassificationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -42,7 +41,6 @@ export class FederalSupplyClassificationQuery extends BaseComponentController {
         this.angularDataService = angularDataService;
         this.domain = federalSupplyClassificationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     queryData() {

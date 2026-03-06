@@ -24,7 +24,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class PartGroupToCommonCrit extends BaseComponentController implements OnInit, OnDestroy{
     partGroupToCommonCritService: PartGroupToCommonCritService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: PartGroupToCommonCritDomain;
     navigationService: NavigationService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
@@ -38,7 +37,6 @@ export class PartGroupToCommonCrit extends BaseComponentController implements On
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.partGroupToCommonCritService = partGroupToCommonCritService;
-        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {

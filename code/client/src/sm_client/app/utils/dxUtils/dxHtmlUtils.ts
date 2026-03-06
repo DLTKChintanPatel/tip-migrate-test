@@ -60,6 +60,11 @@ export function getDefaultHtmlEditorConfig() {
 }
 
 export function setHtmlConfigToComponent(component: DxHtmlEditorComponent, editorConfig: Properties) {
+    // Guard against null instance - component may not be fully initialized yet
+    if (!component || !component.instance) {
+        return;
+    }
+
     // Apply options using the original method
     for(let key in editorConfig) {
         if(key !== 'onInitialized') {
@@ -257,9 +262,9 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
             });
         },
         init_instance_callback: (editor) => {
-            self.tinyMceLoaded = true;
+            self.tinyMceLoaded.set(true);
 
-            self.tinyMceEditor.editor.off('blur');
+            self.tinyMceEditor()?.editor?.off('blur');
         },
         content_style: `
             body {

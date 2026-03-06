@@ -272,7 +272,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
 
     getListUpperGridConfig(): TipGridConfig<ExtdMaterialAllocationWorkOrderDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.upperGridContainer);
-        gridConfig.columns = this.materialAllocationService.getUpperGridColumns(this.vari[0]);
+        gridConfig.columns = this.materialAllocationService.getUpperGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
 
@@ -336,7 +336,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
 
     getListLowerGridConfig(): TipGridConfig<ExtdMaterialAllocationDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.lowerGridContainer);
-        gridConfig.columns = this.materialAllocationService.getLowerGridColumns(this.vari[0]);
+        gridConfig.columns = this.materialAllocationService.getLowerGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
 
@@ -1121,7 +1121,7 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
 
     getDuplicateInventoryWarningGridConfig(): TipGridConfig<DuplicateInventoryForSingleUseItemNumberResultDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.duplicateInventoryForMatAllocGridContainer)  //Load default config from Grid Component
-        gridConfig.columns = this.materialAllocationService.getDuplicateInventoryWarningGridConfigColumns(this.vari[0]);
+        gridConfig.columns = this.materialAllocationService.getDuplicateInventoryWarningGridConfigColumns(this.lang());
 
         gridConfig.height = 300;
 
@@ -1203,8 +1203,18 @@ export class MaterialAllocation extends BaseComponentController implements OnIni
     }
 
     updateDmWhereUsedList(): void {
-        this.resultsAttachments.settings.prevAttachGrp = 0;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.resultsAttachments]);
+        const settings = this.resultsAttachments.settings();
+        this.resultsAttachSettings = {
+            ...settings,
+            prevAttachGrp: 0
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.resultsAttachSettings],
+            this.resultsAttachments.attachmentService,
+            this.resultsAttachments.lang()
+        );
     }
 
     shouldSelectFirstRowInLowerGrid(lastSelectedRow: ExtdMaterialAllocationDTO): boolean {

@@ -1,5 +1,5 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance titleLabel="WORK_DAY" [lang]="vari[0]" [domain]="domain">
+<tip-code-maintenance titleLabel="WORK_DAY" [lang]="lang()" [domain]="domain">
     <div headerButtonRow class="pull-right">
         <button id='acWorkDayButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
         <button id='acWorkDayButton2' class="btn" title="Back" [disabled]="!allowPrev()" (click)="prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
@@ -11,7 +11,7 @@
         <button id='acWorkDayButton8' class="btn" title="Cancel" [disabled]="isCancelDisable()" *ngIf="!isStatusInactive() && showSaveCancelButton" (click)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
     </div>
 
-    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    <tip-code-maintenance-tabs tabs [lang]="lang()" [tabInfoList]="domain.getTabInfoList()">
     </tip-code-maintenance-tabs>
 
 </tip-code-maintenance>
@@ -20,14 +20,14 @@
     <div class="modal-dialog" role="document" style="width:50%;">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].ADD_WD_RANGE}}</h5>
+                <h5 class="modal-title text-center">{{lang().ADD_WD_RANGE}}</h5>
             </div>
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <fieldset class="scheduler-border"> 
-                    <legend class="scheduler-border">{{ vari[0].ADD_RANGE_DATES}}</legend>
+                    <legend class="scheduler-border">{{ lang().ADD_RANGE_DATES}}</legend>
                     <div class="row">
                         <div class="col-md-4">
-                            <label for="sdate" [attr.title]="vari[0].DATE_FROM">{{vari[0].DATE_FROM}}</label>
+                            <label for="sdate" [attr.title]="lang().DATE_FROM">{{lang().DATE_FROM}}</label>
                         </div>
                         <div class="col-md-8">
                             <tip-date-field
@@ -37,7 +37,7 @@
                             </tip-date-field>
                         </div>
                         <div class="col-md-4">
-                            <label for="edate" [attr.title]="vari[0].DATE_TO">{{vari[0].DATE_TO}}</label>
+                            <label for="edate" [attr.title]="lang().DATE_TO">{{lang().DATE_TO}}</label>
                         </div>
                         <div class="col-md-8">
                             <tip-date-field
@@ -48,42 +48,42 @@
                         </div>
                     </div>
                     <fieldset class="scheduler-border"> 
-                        <legend class="scheduler-border">{{ vari[0].CHECK_DAYS_AS_WD}}</legend>
+                        <legend class="scheduler-border">{{ lang().CHECK_DAYS_AS_WD}}</legend>
                         <div class="row">
                             <input type="checkbox" id="sun" name="sun" [(ngModel)]="sun">
-                            <label for="sun">{{vari[0].SUNDAY}}</label>
+                            <label for="sun">{{lang().SUNDAY}}</label>
                         </div>
                         <div class="row">
                             <input type="checkbox" id="mon" name="mon" [(ngModel)]="mon">
-                            <label for="mon">{{vari[0].MONDAY}}</label>
+                            <label for="mon">{{lang().MONDAY}}</label>
                         </div>
                         <div class="row">
                             <input type="checkbox" id="tue" name="tue" [(ngModel)]="tue">
-                            <label for="tue">{{vari[0].TUESDAY}}</label>
+                            <label for="tue">{{lang().TUESDAY}}</label>
                         </div>
                         <div class="row">
                             <input type="checkbox" id="wed" name="wed" [(ngModel)]="wed">
-                            <label for="wed">{{vari[0].WEDNESDAY}}</label>
+                            <label for="wed">{{lang().WEDNESDAY}}</label>
                         </div>
                         <div class="row">
                             <input type="checkbox" id="thu" name="thu" [(ngModel)]="thu">
-                            <label for="thu">{{vari[0].THURSDAY}}</label>
+                            <label for="thu">{{lang().THURSDAY}}</label>
                         </div>
                         <div class="row">
                             <input type="checkbox" id="fri" name="fri" [(ngModel)]="fri">
-                            <label for="fri">{{vari[0].FRIDAY}}</label>
+                            <label for="fri">{{lang().FRIDAY}}</label>
                         </div>
                         <div class="row">
                             <input type="checkbox" id="sat" name="sat" [(ngModel)]="sat">
-                            <label for="sat">{{vari[0].SATURDAY}}</label>
+                            <label for="sat">{{lang().SATURDAY}}</label>
                         </div>
                         
                     </fieldset>
                 </fieldset>
             </div>
             <div class="modal-footer">
-                <button id='acWorkDayButton9' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button id='acWorkDayButton10' type="button" class="btn btn-default" (click)="addRangeClickOk()">{{vari[0].OK}}</button>
+                <button id='acWorkDayButton9' type="button" class="btn btn-primary" data-dismiss="modal">{{lang().CANCEL}}</button>
+                <button id='acWorkDayButton10' type="button" class="btn btn-default" (click)="addRangeClickOk()">{{lang().OK}}</button>
             </div>
         </div>
     </div>

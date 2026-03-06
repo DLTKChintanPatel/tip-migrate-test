@@ -3,118 +3,147 @@
     <div id="CAFollowUpParentId" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button id='caFollowUpButton1' 
+                @if (!shouldHidePopUpDetailsButton()) {
+                <button id='caFollowUpButton1'
                     class="btn btn-primary btn-sm has-feedback" type="button"
-                    name="button" 
-                    (click)="showFlwPopUp()" 
-                    [ngClass]="{'required-field': caData?.caTypes?.typeFlwPopup != null && caData?.caTypes?.typeFlwPopup > 0 && caData?.caTypes?.frcCmpltFlwPop == 'T'}" 
-                    [disabled]="shouldDisablePopUpDetailsButton()"
-                    *ngIf="!shouldHidePopUpDetailsButton()">{{vari[0].POP_UP}}</button>
-                <button id='caFollowUpButton2' 
+                    name="button"
+                    (click)="showFlwPopUp()"
+                    [ngClass]="{'required-field': caData()?.caTypes?.typeFlwPopup != null && caData()?.caTypes?.typeFlwPopup > 0 && caData()?.caTypes?.frcCmpltFlwPop == 'T'}"
+                    [disabled]="shouldDisablePopUpDetailsButton()">{{lang().POP_UP}}</button>
+                }
+                @if (!shouldHideStandardTextButton()) {
+                <button id='caFollowUpButton2'
                     class="btn btn-primary btn-sm"
-                    type="button" name="button" 
-                    (click)="showStandardText()" 
-                    [disabled]="shouldDisableStandardTextButton()" 
-                    *ngIf="!shouldHideStandardTextButton()">{{vari[0].STANDARD_TEXT}}</button>
-                <button id='caFollowUpButton3' 
-                    class="btn btn-primary btn-sm" 
-                    type="button" name="button" 
-                    (click)="openTaskPlanning()" 
-                    *ngIf="!shouldHideTaskPlanningButton()" 
-                    [disabled]="!hasTaskPlans">{{vari[0].TASK_PLANNING}}</button>
+                    type="button" name="button"
+                    (click)="showStandardText()"
+                    [disabled]="shouldDisableStandardTextButton()">{{lang().STANDARD_TEXT}}</button>
+                }
+                @if (!shouldHideTaskPlanningButton()) {
+                <button id='caFollowUpButton3'
+                    class="btn btn-primary btn-sm"
+                    type="button" name="button"
+                    (click)="openTaskPlanning()"
+                    [disabled]="!hasTaskPlans()">{{lang().TASK_PLANNING}}</button>
+                }
                 <button id='caFollowUpButton4' 
                     class="btn btn-sm btn-primary" 
                     type="button" name="button" 
                     [hidden]="shouldHideAddDataSegmentButton()"
-                    (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                    (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
             </div>
         </div>
 
-        <tip-admin-ui-drawer 
+        @if (isFromCaUIConfig && userData.isWebAdmin) {
+        <tip-admin-ui-drawer
             connectWith="#CAFollowUpParentId .tipitem"
-            [elementsArray]="adminDrawerView"
+            [elementsArray]="adminDrawerView()"
             [isVisible]="true"
-            [lang]="vari[0]"
-            *ngIf="isFromCaUIConfig && userData.isWebAdmin"
+            [lang]="lang()"
             [sortableOptions]="sortableOptionsAdminDrawer">
         </tip-admin-ui-drawer>
+        }
 
+        @if (followUpView() && (isFromCaUIConfig || ( followUpView().length > 0))) {
         <tip-ui-sortable
-            connectWith="#CAFollowUpParentId .tipitem" 
+            connectWith="#CAFollowUpParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="followUpView"
-            [options]="sortableOptionsFollowUpView"
-            *ngIf="followUpView && (isFromCaUIConfig || ( followUpView.length > 0))">
-            <b><span *ngIf="caType?.typeStyle === 'T'">D7 </span>{{vari[0].FOLLOW_UP}}</b><br/><br/>
-            <div *ngFor="let element of followUpView"
+            [list]="followUpView()"
+            [options]="sortableOptionsFollowUpView">
+            <b>
+            @if (caType?.typeStyle === 'T') {
+            <span>D7 </span>
+            }
+            {{lang().FOLLOW_UP}}</b><br/><br/>
+            @for (element of followUpView(); track element.id) {
+            <div
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
-                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
+            }
         <div style="clear: both;"></div>
         </tip-ui-sortable>
+        }
 
+        @if (reinspectionResultView() && (isFromCaUIConfig || ( reinspectionResultView().length > 0))) {
         <tip-ui-sortable
-            connectWith="#CAFollowUpParentId .tipitem" 
+            connectWith="#CAFollowUpParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="reinspectionResultView"
-            [options]="sortableOptionsReinspectionResultView"
-            *ngIf="reinspectionResultView && (isFromCaUIConfig || ( reinspectionResultView.length > 0))">
-            <b>{{vari[0].REINSPECTION_RESULTS}}</b><br/><br/>
-            <div *ngFor="let element of reinspectionResultView"
+            [list]="reinspectionResultView()"
+            [options]="sortableOptionsReinspectionResultView">
+            <b>{{lang().REINSPECTION_RESULTS}}</b><br/><br/>
+            @for (element of reinspectionResultView(); track element.id) {
+            <div
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
-                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
+            }
         <div style="clear: both;"></div>
         </tip-ui-sortable>
+        }
 
+        @if (effectivityView() && (isFromCaUIConfig || ( effectivityView().length > 0))) {
         <tip-ui-sortable
-            connectWith="#CAFollowUpParentId .tipitem" 
+            connectWith="#CAFollowUpParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="effectivityView"
-            [options]="sortableOptionsEffectivityView"
-            *ngIf="effectivityView && (isFromCaUIConfig || ( effectivityView.length > 0))">
-            <b>{{vari[0].EFFECTIVITY}}</b><br/><br/>
-            <div *ngFor="let element of effectivityView"
+            [list]="effectivityView()"
+            [options]="sortableOptionsEffectivityView">
+            <b>{{lang().EFFECTIVITY}}</b><br/><br/>
+            @for (element of effectivityView(); track element.id) {
+            <div
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
-                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
+            }
         <div style="clear: both;"></div>
         </tip-ui-sortable>
+        }
 
+        @if (caType?.typeStyle === 'T' && caType?.effectiveness === 'T' && d6PermanentCorrectiveView() && (isFromCaUIConfig || ( d6PermanentCorrectiveView().length > 0))) {
         <tip-ui-sortable
-            connectWith="#CAFollowUpParentId .tipitem" 
+            connectWith="#CAFollowUpParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="d6PermanentCorrectiveView"
-            [options]="sortableOptionsD6PermanentCorrectiveView"
-            *ngIf="caType?.typeStyle === 'T' && caType?.effectiveness === 'T' && d6PermanentCorrectiveView && (isFromCaUIConfig || ( d6PermanentCorrectiveView.length > 0))">
-            <b>{{vari[0].CORRECTIVE_ACTION_EFFECTIVITY}}</b><br/><br/>
-            <b><span *ngIf="caType?.typeStyle === 'T'">D6 </span>{{vari[0].CORRECTIVE_ACTION_EFFECTIVITY}}</b><br/><br/>
-            <div *ngFor="let element of d6PermanentCorrectiveView"
+            [list]="d6PermanentCorrectiveView()"
+            [options]="sortableOptionsD6PermanentCorrectiveView">
+            <b>{{lang().CORRECTIVE_ACTION_EFFECTIVITY}}</b><br/><br/>
+            <b>
+            @if (caType?.typeStyle === 'T') {
+            <span>D6 </span>
+            }
+            {{lang().CORRECTIVE_ACTION_EFFECTIVITY}}</b><br/><br/>
+            @for (element of d6PermanentCorrectiveView(); track element.id) {
+            <div
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
-                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
+            }
             <div style="clear: both;"></div>
         </tip-ui-sortable>
+        }
 
+        @if (popupView() && popupView().length > 0) {
         <tip-ui-sortable
-            connectWith="#CAFollowUpParentId .tipitem" 
+            connectWith="#CAFollowUpParentId .tipitem"
             className="row tipitem margin-betn-divs"
-            [(list)]="popupView"
-            [options]="sortableOptionsPopupView"
-            *ngIf="popupView && popupView.length > 0">
-            <div *ngFor="let element of popupView"
+            [list]="popupView()"
+            [options]="sortableOptionsPopupView">
+            @for (element of popupView(); track element.id) {
+            <div
                 class="tip-ui-sortable-item {{element.width}}"
                 [ngClass]="{'form-group': element.isVisible, 'col-xs-12 col-sm-6 col-md-4': element.isVisible && element.width == null}" >
-                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
+            }
             <div style="clear: both;"></div>
         </tip-ui-sortable>
+        }
 
-        <tip-validation-type-info [vari]="vari" *ngIf="isFromCaUIConfig && userData.isWebAdmin"></tip-validation-type-info>
+        @if (isFromCaUIConfig && userData.isWebAdmin) {
+        <tip-validation-type-info [lang]="lang()"></tip-validation-type-info>
+        }
     </div>
 </div>
 
@@ -126,8 +155,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='caFollowUpButton6' type="button" class="btn btn-default"  attr.title="{{vari[0].YES}}" (click)="clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ vari[0].YES}}</div></button>
-                <button id='caFollowUpButton7' type="button" class="btn btn-primary" attr.title="{{vari[0].NO}}" (click)="clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{vari[0].NO}}</div></button>
+                <button id='caFollowUpButton6' type="button" class="btn btn-default"  attr.title="{{lang().YES}}" (click)="clickWarningYes()"><div class="fixed-length" style="width: 55px;">{{ lang().YES}}</div></button>
+                <button id='caFollowUpButton7' type="button" class="btn btn-primary" attr.title="{{lang().NO}}" (click)="clickWarningNo()"><div class="fixed-length" style="width: 30px;" >{{lang().NO}}</div></button>
             </div>
         </div>
     </div>
@@ -138,15 +167,15 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].STANDARD_TEXT}}</h5>
+                <h5 class="modal-title text-center">{{lang().STANDARD_TEXT}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-offset-8 col-sm-4">
                         <div style="float: right">
                             <button id='caFollowUpButton8' type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
-                            <button id='caFollowUpButton9' type="button" class="btn-sm btn-primary" data-dismiss="modal" 
-                                [disabled]="!standardTextGridData?.length" (click)="appendStandardText()">{{vari[0].OK }}</button>
+                            <button id='caFollowUpButton9' type="button" class="btn-sm btn-primary" data-dismiss="modal"
+                                [disabled]="!standardTextGridData()?.length" (click)="appendStandardText()">{{lang().OK }}</button>
                         </div>
                     </div>
                 </div>
@@ -158,8 +187,8 @@
                                 #standardTextListGrid
                                 [gridContainer]="standardTextGridContainer"
                                 [gridConfig]="standardTextGridConfig"
-                                [lang]="vari[0]"
-                                [results]="standardTextGridData"
+                                [lang]="lang()"
+                                [results]="standardTextGridData()"
                             ></tip-grid>
                             </div>
                         </div>
@@ -168,9 +197,9 @@
 
                 <div class="row">
                     <div class="col-sm-12">
-                        <div attr.title="{{vari[0].CONTENT}}">
+                        <div attr.title="{{lang().CONTENT}}">
                             <span>
-                            <label class="wrap-lablel" style="width:95px">{{vari[0].CONTENT}}</label>
+                            <label class="wrap-lablel" style="width:95px">{{lang().CONTENT}}</label>
                             <label (click)="openZoomMemoFormCaFollowUp($event, folStdTextElement)"
                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px"
                                 class="form-control-feedback glyphicon glyphicon-fullscreen"></label>    
@@ -186,7 +215,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <tip-attachment-bar #standardTextAttachment
-                        [vari]="vari"
+                        [lang]="lang()"
                         [(settings)]="standardTextAttachSettings"
                     ></tip-attachment-bar>
                     </div>
@@ -205,7 +234,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='caFollowUpButton13' type="button" (click)="reassignInfoOkClick()" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='caFollowUpButton13' type="button" (click)="reassignInfoOkClick()" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}"><div class="fixed-length" style="width: 30px;">{{lang().OK }}</div></button>
             </div>
         </div>
     </div>
@@ -216,16 +245,16 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].UPDATE_MEMO_TEXT}}</h5>
+                <h5 class="modal-title text-center">{{lang().UPDATE_MEMO_TEXT}}</h5>
             </div>
             <div class="modal-body">
-                <h4>{{vari[0].FOLLOWUP_COMMENTS}}</h4>
-                {{vari[0].REPLACE_DESCRIPTION_TEXT_WITH_NEW_FOLLOWUP_COMMENTS}}
+                <h4>{{lang().FOLLOWUP_COMMENTS}}</h4>
+                {{lang().REPLACE_DESCRIPTION_TEXT_WITH_NEW_FOLLOWUP_COMMENTS}}
             </div>
             <div class="modal-footer">
-                <button id='caFollowUpButton14' type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardText('R')">{{vari[0].REPLACE}}</button>
-                <button id='caFollowUpButton15' type="button" class="btn btn-sm" data-dismiss="modal" attr.title="{{vari[0].APPEND }}" (click)="actuallyAppendStandardText('A')">{{vari[0].APPEND }}</button>
-                <button id='caFollowUpButton16' type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardText('C')">{{vari[0].CANCEL}}</button>
+                <button id='caFollowUpButton14' type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardText('R')">{{lang().REPLACE}}</button>
+                <button id='caFollowUpButton15' type="button" class="btn btn-sm" data-dismiss="modal" attr.title="{{lang().APPEND }}" (click)="actuallyAppendStandardText('A')">{{lang().APPEND }}</button>
+                <button id='caFollowUpButton16' type="button" class="btn btn-sm" data-dismiss="modal" (click)="actuallyAppendStandardText('C')">{{lang().CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -236,7 +265,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].SELECT_LOGINID}}</h5>
+                <h5 class="modal-title text-center">{{lang().SELECT_LOGINID}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -245,19 +274,23 @@
                         [gridContainer]="loginIdContainer"
                         [gridConfig]="loginIdGridConfig"
                         [results]="loginIdGridData"
-                        [lang]="vari[0]">
+                        [lang]="lang()">
                     </tip-grid>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='caFollowUpButton17' type="button" class="btn-sm" (click)="forceLoginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
-                <button id='caFollowUpButton18' type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="forceLoginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='caFollowUpButton17' type="button" class="btn-sm" (click)="forceLoginIdModalClickCancel()">{{lang().CANCEL}}</button>
+                <button id='caFollowUpButton18' type="button" class="btn btn-primary"  attr.title="{{lang().OK }}" (click)="forceLoginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{lang().OK }}</div></button>
             </div>
         </div>
     </div>
 </div>
 
-<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
-<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
-<tip-ca6m-popup [lang]="vari[0]" (onOkClicked)="tipPopupOkClicked()" *ngIf="ca6mPopUpFindForm.componentLoaded"></tip-ca6m-popup>
+<tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
+@if (dataSegmentFindForm.componentLoaded) {
+<tip-data-segment-find-form [lang]="lang()" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+}
+@if (ca6mPopUpFindForm.componentLoaded) {
+<tip-ca6m-popup [lang]="lang()" (onOkClicked)="tipPopupOkClicked()"></tip-ca6m-popup>
+}
