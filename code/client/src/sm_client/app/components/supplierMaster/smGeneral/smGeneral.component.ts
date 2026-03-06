@@ -105,6 +105,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
     supplierFindFormViewChild = viewChild<SupplierFindFormComponent>(SupplierFindFormComponent);
     dataSegmentFindFormViewChild = viewChild<DataSegmentFindFormComponent>(DataSegmentFindFormComponent);
     elementComponentList = viewChildren<TipQaUiComponent>(TipQaUiComponent);
+    refreshDataSource = signal<number>(0);
     
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain, public supplierMasterService: SupplierMasterService, public smGeneralService: SmGeneralService, router: Router) {
         super('smGeneral', domain, tipSharedService, notificationService, supplierMasterService, router);
@@ -188,6 +189,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                     this.navigateWithReload(this.stateName);
                 }
             }
+            this.refreshDataSource.update(v => v + 1);
         });
 
         this.subscribeToEventQueueService(this.domain, "SITE_CODE_CHANGED", () => {
@@ -206,6 +208,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                     this.navigateWithReload(this.stateName);
                 }
             }
+            this.refreshDataSource.update(v => v + 1);
         });
 
         this.subscribeToEventQueueService(this.supplierCategoryDomain, "SR_CATEGORY_UI_CONFIG_LOADED", (event) => {
@@ -215,6 +218,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
             } else {
                 this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
                 this.loadUILayout();
+                this.refreshDataSource.update(v => v + 1);
             }
         });
 
@@ -222,6 +226,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
             this.domain.clear();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.loadUILayout();
+            this.refreshDataSource.update(v => v + 1);
         });
 
         this.subscribeToEventQueueService(this.domain, "SR_RECORD_SAVE", () => {
@@ -1079,6 +1084,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
                 this.loadCustomElementsData(this.smRecord, true);
                 this.updateViews();
                 this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
+                this.refreshDataSource.update(v => v + 1);
             });
         });
     }
@@ -1380,6 +1386,7 @@ export class SmGeneralComponent extends SupplierMasterCommonController implement
         if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
             this.supplierMasterService.getMemo(memoRequestDto).subscribe(data => {
                 this.smRecord.comments = data.text;
+                this.refreshDataSource.update(v => v + 1);
             });
         } else {
             this.smRecord.comments = '';
