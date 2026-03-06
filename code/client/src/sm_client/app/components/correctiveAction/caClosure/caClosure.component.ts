@@ -547,7 +547,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		if (this.isFromCaUIConfig) {
 			return;
 		}
-		if (this.domain.getIsCaCreating() && (!this.caRecord?.casn || this.caRecord.casn === 0)) {
+		if (this.domain.getIsCaCreating() && (!this.caRecord()?.casn || this.caRecord().casn === 0)) {
 			return;
 		}
 		if (!this.canEditWithoutReverse && !this.canEditThisStatus) {
@@ -555,10 +555,10 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 		}
 		const allowedStatuses = ['WCL'];
 		const allViews = [
-			this.generalView,
-			this.d7EffectivenessView,
-			this.teamRecognitionView,
-			this.adminDrawerView
+			this.generalView(),
+			this.d7EffectivenessView(),
+			this.teamRecognitionView(),
+			this.adminDrawerView()
 		];
 		allViews.forEach(view => {
 			if (view) {

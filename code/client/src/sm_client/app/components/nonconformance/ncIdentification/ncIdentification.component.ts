@@ -3064,12 +3064,12 @@ export class NcIdentificationComponent extends NonconformanceCommonController im
 
         // Apply granular edit logic to data segments only when global permission allows
         const allViews = [
-            this.criticalView,
-            this.quantityView,
-            this.standardView,
-            this.partView,
-            this.NCDrawerView,
-            this.popupView
+            this.criticalView(),
+            this.quantityView(),
+            this.standardView(),
+            this.partView(),
+            this.NCDrawerView(),
+            this.popupView()
         ];
 
         allViews.forEach(view => {

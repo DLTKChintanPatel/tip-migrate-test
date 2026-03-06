@@ -926,7 +926,7 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 		if (this.isFromCaUIConfig) {
 			return;
 		}
-		if (this.domain.getIsCaCreating() && (!this.caRecord?.casn || this.caRecord.casn === 0)) {
+		if (this.domain.getIsCaCreating() && (!this.caRecord()?.casn || this.caRecord().casn === 0)) {
 			return;
 		}
 		if (!this.canEditWithoutReverse && !this.canEditThisStatus) {
@@ -934,12 +934,12 @@ export class CaFollowUpComponent extends CorrectiveActionCommonController implem
 		}
 		const allowedStatuses = ['WFL'];
 		const allViews = [
-			this.followUpView,
-			this.reinspectionResultView,
-			this.effectivityView,
-			this.d6PermanentCorrectiveView,
-			this.adminDrawerView,
-			this.popupView
+			this.followUpView(),
+			this.reinspectionResultView(),
+			this.effectivityView(),
+			this.d6PermanentCorrectiveView(),
+			this.adminDrawerView(),
+			this.popupView()
 		];
 		allViews.forEach(view => {
 			if (view) {

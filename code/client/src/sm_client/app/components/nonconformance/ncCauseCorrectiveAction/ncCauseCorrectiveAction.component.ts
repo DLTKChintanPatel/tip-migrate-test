@@ -1367,8 +1367,8 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
         // Apply granular edit logic to data segments only when global permission allows
         const allViews = [
             this.generalView,
-            this.NCDrawerView,
-            this.popupView
+            this.NCDrawerView(),
+            this.popupView()
         ];
 
         allViews.forEach(view => {

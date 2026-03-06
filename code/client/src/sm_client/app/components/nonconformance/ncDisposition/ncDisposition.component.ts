@@ -3717,12 +3717,12 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
         }
         const allowedStatuses = ['WD'];
         const allViews = [
-            this.generalView,
-            this.subAssyView,
-            this.standardView,
-            this.NCDrawerView,
-            this.childView,
-            this.popupView
+            this.generalView(),
+            this.subAssyView(),
+            this.standardView(),
+            this.NCDrawerView(),
+            this.childView(),
+            this.popupView()
         ];
         allViews.forEach(view => {
             if (view) {

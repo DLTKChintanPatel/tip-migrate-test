@@ -3266,12 +3266,12 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
 
         // Apply granular edit logic to data segments only when global permission allows
         const allViews = [
-            this.generalView,
-            this.subAssyView,
-            this.standardView,
-            this.NCDrawerView,
-            this.childView,
-            this.popupView
+            this.generalView(),
+            this.subAssyView(),
+            this.standardView(),
+            this.NCDrawerView(),
+            this.childView(),
+            this.popupView()
         ];
 
         allViews.forEach(view => {
