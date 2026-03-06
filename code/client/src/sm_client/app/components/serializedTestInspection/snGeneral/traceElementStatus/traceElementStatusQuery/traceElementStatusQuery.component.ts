@@ -353,7 +353,7 @@ export class TraceElementStatusQuery extends BaseComponentController implements 
     routeCodeFindFormGridClickOK(selectedListRow: RouteCodeFindFormEvent) {
         if (selectedListRow) {
             this.domain.queryData.routeTempUsed = selectedListRow[0].routeCode;
-            this.domain.queryData.routeTempRev = selectedListRow[0].routeRev;
+            this.domain.queryData.routeTempRev = selectedListRow[0].auditTrailRevision;  // TFS-2434522: Renamed from routeRev to match GRouteCode entity
         }
     }
 

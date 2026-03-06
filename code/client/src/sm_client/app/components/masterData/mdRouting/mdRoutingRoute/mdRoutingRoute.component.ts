@@ -511,7 +511,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
     }
 
     openMassUpdate() {
-        this.massUpdateWorkOrderComponent.openMassUpdateWorkOrder(this, this.oldRouteCode, this.domain.routingData.routeCode?.routeRev, true);
+        this.massUpdateWorkOrderComponent.openMassUpdateWorkOrder(this, this.oldRouteCode, this.domain.routingData.routeCode?.auditTrailRevision, true);  // TFS-2434522: Renamed from routeRev to match GRouteCode entity
     }
 
     cleanup(eventType?: CleanUpEvents, transitionInfo?: StateTransitionInfo) {

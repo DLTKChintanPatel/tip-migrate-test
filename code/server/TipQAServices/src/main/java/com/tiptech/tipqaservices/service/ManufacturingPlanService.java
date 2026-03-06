@@ -4688,7 +4688,7 @@ public class ManufacturingPlanService {
 
     private List<String> getIgnorePropertiesForRoutingList() {
         List<String> ignoreProperties = new ArrayList<>();
-        ignoreProperties.add("routeRev");
+        ignoreProperties.add("auditTrailRevision");  // TFS-2434522: Renamed from "routeRev" to match GRouteOperationSteps entity property
         ignoreProperties.add("opcodeRevision");
         ignoreProperties.add("isWas");
         ignoreProperties.add("deleted");

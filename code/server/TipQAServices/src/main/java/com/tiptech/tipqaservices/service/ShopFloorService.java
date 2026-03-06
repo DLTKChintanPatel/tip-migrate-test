@@ -6323,7 +6323,7 @@ public class ShopFloorService {
                 WoOpStepResultDTO woStep = isRouteStepInWorkOrderStepList(routeStep, woStepList);
                 if (woStep == null) {
                     GWorkOrderOperationSteps operationStepDb = new GWorkOrderOperationSteps();
-                    BeanUtils.copyProperties(routeStep, operationStepDb, "skillLevel", "toolNum", "routeRev", "stepQty");
+                    BeanUtils.copyProperties(routeStep, operationStepDb, "skillLevel", "toolNum", "auditTrailRevision", "stepQty");  // TFS-2434522: Renamed ignore property from "routeRev" to "auditTrailRevision" to match GRouteOperationSteps entity
                     operationStepDb.setWhoModifiedStep(userInfo.getLoginId());
                     operationStepDb.setDateModifiedStep(dateUtils.getCurrentUTCDate());
 
@@ -6353,7 +6353,7 @@ public class ShopFloorService {
 
                 } else if ("W".equals(woStep.getOperationStatus())) {
                     GWorkOrderOperationSteps operationStepDb = workOrderOperationStepsDAO.getWorkOrderOperationStepsByPk(woStep.getGWorkOrderOperStepsPk());
-                    BeanUtils.copyProperties(routeStep, operationStepDb, "businessUnit", "skillLevel", "toolNum", "routeRev", "stepQty");
+                    BeanUtils.copyProperties(routeStep, operationStepDb, "businessUnit", "skillLevel", "toolNum", "auditTrailRevision", "stepQty");  // TFS-2434522: Renamed ignore property from "routeRev" to "auditTrailRevision" to match GRouteOperationSteps entity
                     if(isNullorEmpty(operationStepDb.getOperationStatus())){
                         operationStepDb.setOperationStatus("W"); // Not nullable field
                     }
