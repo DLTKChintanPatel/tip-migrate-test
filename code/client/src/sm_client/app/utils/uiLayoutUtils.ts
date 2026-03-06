@@ -50,6 +50,10 @@ class UiLayoutUtils {
                 for (let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++) {
                     if (temp[i]) {
                         temp[i].typeCodeSetup = true;
+                        // Enable edit without reversing icon ONLY for Data Segment fields (custom elements)
+                        if (temp[i].isCustomElement === true) {
+                            temp[i].isEditWithoutReversingIconVisible = true;
+                        }
                     }
                 }
             }

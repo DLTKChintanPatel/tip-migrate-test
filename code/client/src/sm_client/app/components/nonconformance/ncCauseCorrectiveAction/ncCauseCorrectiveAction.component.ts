@@ -1322,6 +1322,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                     });
                 }
                 this.enableDisableFields();
+                this.applyDataSegmentEditLogic();
                 if (this.isFromNcUIConfig()) {
                     this.uiConfigSetup(); //Only for NcType maintenance
                 } else {
@@ -1331,10 +1332,54 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                     this.loadCustomElementsData(this.ncLineItem.ncLetter);
                 }
                 this.domain.allAttachmentBarComponents.set(uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList()));
-
                 // Trigger change detection for OnPush strategy after async data load
                 this.cdr.markForCheck();
             });
+        });
+    }
+
+    /**
+     * Applies the "Edit without Reversing" logic to data segments based on:
+     * - NC status
+     * - Element's canEditWithoutReversing toggle
+     * - Module-level permissions
+     *
+     * Note: Cause/Corrective Action tab logic applies per NC Letter (Line)
+     */
+    applyDataSegmentEditLogic(): void {
+        // Skip if in UI Config mode - all fields should be editable for configuration
+        if (this.isFromNcUIConfig) {
+            return;
+        }
+
+        if (this.domain.isNcCreating && (!this.ncRecord?.ncsn || this.ncRecord.ncsn === 0)) {
+            return;
+        }
+
+        if (!this.canEditWithoutReverse && !this.canEditThisStatus) {
+            // Let the global lock remain in place for ALL elements
+            return;
+        }
+
+        // Cause/Corrective Action tab allowed status: WCA
+        const allowedStatuses = ['WCA'];
+
+        // Apply granular edit logic to data segments only when global permission allows
+        const allViews = [
+            this.generalView,
+            this.NCDrawerView,
+            this.popupView
+        ];
+
+        allViews.forEach(view => {
+            if (view) {
+                view.forEach(element => {
+                    // Only apply to custom elements (data segments)
+                    if (element.isCustomElement) {
+                        element.isReadOnly = this.isSegmentReadOnly(element, allowedStatuses);
+                    }
+                });
+            }
         });
     }
 
