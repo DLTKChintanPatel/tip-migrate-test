@@ -2,23 +2,23 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
     <div class="row ">
         <div class="col-md-8">
-            <button id='commodityToCommonRelationFormViewButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="( relationDataEdited || readOnly  || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.masterBusinessUnit != domain.currentSelectedRecord.businessUnit))" (click)="openCommonCriteriaFindForm(false)">{{vari[0].INSERT_MULTIPLE}}</button>
+            <button id='commodityToCommonRelationFormViewButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="( relationDataEdited || readOnly  || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.masterBusinessUnit != domain.currentSelectedRecord.businessUnit))" (click)="openCommonCriteriaFindForm(false)">{{lang().INSERT_MULTIPLE}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button id='commodityToCommonRelationFormViewButton2' class="btn" attr.title={{vari[0].NEW}} [disabled]="relationDataEdited || readOnly || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.masterBusinessUnit != domain.currentSelectedRecord.businessUnit)"
+                <button id='commodityToCommonRelationFormViewButton2' class="btn" attr.title={{lang().NEW}} [disabled]="relationDataEdited || readOnly || (userData.businessUnit != domain.currentSelectedRecord.businessUnit && userData.masterBusinessUnit != domain.currentSelectedRecord.businessUnit)"
                     (click)="addCommodityCommonCrit()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='commodityToCommonRelationFormViewButton3' class="btn" attr.title={{vari[0].DELETE}} [disabled]="isDeleteButtonDisable()"
+                <button id='commodityToCommonRelationFormViewButton3' class="btn" attr.title={{lang().DELETE}} [disabled]="isDeleteButtonDisable()"
                     (click)="openDeleteConfirmationModal()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='commodityToCommonRelationFormViewButton4' class="btn" attr.title={{vari[0].SAVE}} [disabled]="!relationDataEdited || readOnly"
+                <button id='commodityToCommonRelationFormViewButton4' class="btn" attr.title={{lang().SAVE}} [disabled]="!relationDataEdited || readOnly"
                     (click)="saveCommodityToCommonCritData()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='commodityToCommonRelationFormViewButton5' class="btn" attr.title={{vari[0].CANCEL}} [disabled]="!relationDataEdited || readOnly"
+                <button id='commodityToCommonRelationFormViewButton5' class="btn" attr.title={{lang().CANCEL}} [disabled]="!relationDataEdited || readOnly"
                     (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
@@ -42,7 +42,7 @@
                     {templateName: 'displayOrderViewTemplate', template:  displayOrderViewTemplate },
                     {templateName: 'displayOrderEditTemplate', template:  displayOrderEditTemplate},
                     ]"
-                   [lang]="vari[0]"
+                   [lang]="lang()"
                    >
 
                    </tip-grid>
@@ -132,6 +132,6 @@
     </div>
 </ng-template>
 
-<tip-operation-find-form [lang]="vari[0]" [lookupParams]="lookUpParams" (onOkClicked)="operationFindFormGridClickOk($event)"></tip-operation-find-form>
-<tip-warehouse-find-form [lang]="vari[0]" (onOkClicked)="warehouseFindFormGridClickOK($event)"></tip-warehouse-find-form>
-<tip-common-criteria-find-form [lang]="vari[0]" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>
+<tip-operation-find-form [lang]="lang()" [lookupParams]="lookUpParams" (onOkClicked)="operationFindFormGridClickOk($event)"></tip-operation-find-form>
+<tip-warehouse-find-form [lang]="lang()" (onOkClicked)="warehouseFindFormGridClickOK($event)"></tip-warehouse-find-form>
+<tip-common-criteria-find-form [lang]="lang()" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)"></tip-common-criteria-find-form>

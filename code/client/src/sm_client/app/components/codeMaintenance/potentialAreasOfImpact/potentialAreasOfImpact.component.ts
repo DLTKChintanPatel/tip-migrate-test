@@ -1,13 +1,10 @@
-'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { Router } from '@angular/router';import {PotentialAreasOfImpactService} from './potentialAreasOfImpact.service';
+import { Router } from '@angular/router';
+import {PotentialAreasOfImpactService} from './potentialAreasOfImpact.service';
 import {PotentialAreasOfImpactDomain} from './potentialAreasOfImpact.domain';
-import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { CODE_MAINTENANCE_TABS, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
@@ -22,29 +19,16 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
         GenericCodeMaintenanceComponent,
         GenericCodeMaintenanceHeaderButtonRowComponent,
         GenericCodeMaintenanceTabsComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
   })
 export class PotentialAreasOfImpact extends BaseComponentController implements OnInit, OnDestroy{
-    potentialAreasOfImpactService: PotentialAreasOfImpactService;
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: PotentialAreasOfImpactDomain;
-    messageDialogBoxService: MessageDialogBoxService;
-    navigationService: NavigationService;
-	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
+	headerButtonRowComponent = viewChild(GenericCodeMaintenanceHeaderButtonRowComponent);
 
-    constructor(potentialAreasOfImpactService: PotentialAreasOfImpactService, angularDataService: AngularDataService,
-        potentialAreasOfImpactDomain: PotentialAreasOfImpactDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("potentialAreasOfImpact", angularDataService, navigationService, potentialAreasOfImpactDomain, tipSharedService, router);
-
-        this.domain = potentialAreasOfImpactDomain;
-        this.angularDataService = angularDataService;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.userData = this.angularDataService.getUser().getUserData();
-        this.potentialAreasOfImpactService = potentialAreasOfImpactService;
-        this.vari = this.angularDataService.returnLanguage();
-        this.navigationService = navigationService;
+    constructor(readonly potentialAreasOfImpactService: PotentialAreasOfImpactService, 
+        readonly angularDataService: AngularDataService, readonly domain: PotentialAreasOfImpactDomain,
+        readonly navigationService : NavigationService, readonly tipSharedService: TipSharedService, readonly router: Router) {
+        super("potentialAreasOfImpact", angularDataService, navigationService, domain, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -57,9 +41,9 @@ export class PotentialAreasOfImpact extends BaseComponentController implements O
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].POTENTIAL_AREAS_OF_IMPACT);
-        this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().POTENTIAL_AREAS_OF_IMPACT);
+        this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
@@ -74,7 +58,7 @@ export class PotentialAreasOfImpact extends BaseComponentController implements O
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params : PotentialAreasOfImpactSaveUpdateRequestDTO = {
             "rskPotAreaOfImpact": {
-                ...this.domain.currentSelectedRecord,
+                ...this.domain.getCurrentSelectedRecord(),
                 "RStatus" : isReactivating ? "A" : "I"
             },
             "businessUnit":         this.userData.businessUnit,
@@ -85,10 +69,13 @@ export class PotentialAreasOfImpact extends BaseComponentController implements O
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
                     this.warningMessage = this.warningMessage.replace("%1%", this.getVariMessage("POTENTIAL_AREAS_OF_IMPACT"));
-                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showMessageBox(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.headerButtonRowComponent.removeFromGrid();
-                    this.headerButtonRowComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    const headerComp = this.headerButtonRowComponent();
+                    if (headerComp) {
+                        headerComp.removeFromGrid();
+                        headerComp.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    }
                 }
             } );
     }

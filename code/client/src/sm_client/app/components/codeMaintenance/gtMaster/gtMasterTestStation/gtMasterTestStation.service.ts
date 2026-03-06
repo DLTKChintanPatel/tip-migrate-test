@@ -36,7 +36,7 @@ export class GtMasterTestStationService {
     }
 
     getListGridColumns(self): TipGridColumn[] {
-        let lang: Map<string, string> = self.vari[0];
+        let lang: Map<string, string> = self.lang();
         let columns: TipGridColumn[] = [
             {
                 alignment: 'center',

@@ -152,7 +152,7 @@ export class RiWarningRecipient extends RiWarningCommonController implements OnI
 
     getGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer); 
-        let gridColumns = this.riWarningRecipientService.getGridColumns(this.vari[0]);
+        let gridColumns = this.riWarningRecipientService.getGridColumns(this.lang());
         gridConfig.columns = gridColumns;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;

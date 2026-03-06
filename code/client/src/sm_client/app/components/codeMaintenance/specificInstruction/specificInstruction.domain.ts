@@ -1,5 +1,5 @@
 // // LINT_TAG 939C8D449A25FE1F566D81905F0D8FC2EFC765DE1ECF06B4D65C9F19DAA7D8BA
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import $log from 'hlog';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { SfePwadmin } from 'src/sm_client/app/common/dataservice/domain/sfePwadmin.model';
@@ -24,55 +24,55 @@ export type PartitionedHtmlStringsAndSpanIds = {
     providedIn: 'root',
 })
 export class SpecificInstructionDomain extends EventQueueService<SpecificInstructionEventTypes, any> implements DomainInterface, RecordLock{
-    specificInstructionGridData: any[];
-    firstLoad: boolean;
-    currentRecordIndex: number;
-    currentSelectedSpecificInstructionRecord: any;
-    currentSpecificInstructionGridResults: any[];
-    saveDataDisable: boolean;
-    isDataModified: boolean;
-    deleteDisable: boolean;
-    createNewDisable: boolean;
-    isCopyHeaderDisable: boolean;
-    reactivateDisable: boolean;
-    auditTrailDisable: boolean;
-    isCreatingNewSpecificInstruction: boolean;
-    specificInstructionQuery: any;
-    snSetupObj: any;
-    selectedStep: any;
-    showCurrentOperationSelected: boolean;
-    reloadOpSteps: boolean;
-    syncOperationStepSelection: boolean;
-    goToFormViewWithSingleInst: boolean;
-    activeRecords: boolean;
-    syncSpecificInstructionSelection: boolean;
-    isListCreatedOutsideOfPlan: boolean;
-    operationStepsLoaded: boolean;
-    allAttachmentBarSettings: TipAttachmentSettings[];
-    alwEditRouteInspStepOnly: boolean;
-    allowedOpMethods: string[];
-    usingChildren: boolean;
-    accessType: string;
-    isNew: boolean;
-    hideField: any;
-    sfeSetup: SfePwadmin ;
-    isSpecficInstructionAddToPlan: boolean;
-    operationStepsGridData: any;
-    userData: any;
-    screenIsViewOnly: boolean;
-    operationCodeToUse: any;
-    createNewRecord: boolean;
-    specificInstructionListRefresh: boolean;
-    recreateDisable: any;
-    recordAssetGroupsGridData: any;
-    originalSpecificInstructionData: any;
-    allAttachmentBarComponents: TipAttachmentBarComponent[];
-    operationStepsGridComponent: GridComponent;
-    lockedSn: number;
-    recordLockStatusMessage: string;
-    lockedByOther: boolean;
+    specificInstructionGridData = signal<any[]>([]);
+    firstLoad = signal<boolean>(true);
+    currentRecordIndex = signal<number>(0);
+    currentSelectedSpecificInstructionRecord = signal<any>({});
+    currentSpecificInstructionGridResults = signal<any[]>([]);
+    saveDataDisable = signal<boolean>(true);
+    isDataModified = signal<boolean>(false);
+    deleteDisable = signal<boolean>(true);
+    createNewDisable = signal<boolean>(true);
+    isCopyHeaderDisable = signal<boolean>(true);
+    reactivateDisable = signal<boolean>(true);
+    auditTrailDisable = signal<boolean>(true);
+    isCreatingNewSpecificInstruction = signal<boolean>(false);
+    specificInstructionQuery = signal<any>({});
+    snSetupObj = signal<any>({});
+    selectedStep = signal<any>({});
+    showCurrentOperationSelected = signal<boolean>(true);
+    reloadOpSteps = signal<boolean>(true);
+    syncOperationStepSelection = signal<boolean>(false);
+    goToFormViewWithSingleInst = signal<boolean>(true);
+    activeRecords = signal<boolean>(true);
+    syncSpecificInstructionSelection = signal<boolean>(false);
+    isListCreatedOutsideOfPlan = signal<boolean>(false);
+    operationStepsLoaded = signal<boolean>(false);
+    allAttachmentBarSettings = signal<TipAttachmentSettings[]>([]);
+    alwEditRouteInspStepOnly = signal<boolean>(false);
+    allowedOpMethods = signal<string[]>([ "I", "S" ]);
+    usingChildren = signal<boolean>(false);
+    accessType = signal<string>('');
+    isNew = signal<boolean>(false);
+    hideField = signal<any>({});
+    sfeSetup = signal<SfePwadmin>(null);
+    isSpecficInstructionAddToPlan = signal<boolean>(false);
+    operationStepsGridData = signal<any>(null);
+    userData = signal<any>(null);
+    screenIsViewOnly = signal<boolean>(false);
+    operationCodeToUse = signal<any>(null);
+    createNewRecord = signal<boolean>(false);
+    specificInstructionListRefresh = signal<boolean>(false);
+    recreateDisable = signal<any>(null);
+    recordAssetGroupsGridData = signal<any>(null);
+    originalSpecificInstructionData = signal<any>(null);
+    allAttachmentBarComponents = signal<TipAttachmentBarComponent[]>([]);
+    operationStepsGridComponent = signal<GridComponent>(null);
+    lockedSn: number = 0;
+    recordLockStatusMessage: string = '';
+    lockedByOther: boolean = false;
     topicSubscribers: any[] = [];
-    readonly: boolean = false;
+    readonly = signal<boolean>(false);
     readonly recordLockModuleCode: string = MODULE_NAME.SN;
     lastCheckedLockSn: number;
 
@@ -83,34 +83,34 @@ export class SpecificInstructionDomain extends EventQueueService<SpecificInstruc
     }
 
     initializeDomain() {
-        this.specificInstructionGridData = [];
-        this.firstLoad = true;
-        this.currentRecordIndex = 0;
-        this.currentSelectedSpecificInstructionRecord = {};
-        this.currentSpecificInstructionGridResults = [];
-        this.saveDataDisable = true;
-        this.isDataModified = false;
-        this.deleteDisable = true;
-        this.createNewDisable = true;
-        this.isCopyHeaderDisable = true;
-        this.reactivateDisable = true;
-        this.auditTrailDisable = true;
-        this.isCreatingNewSpecificInstruction = false;
-        this.snSetupObj = {};
-        this.selectedStep = {};
-        this.showCurrentOperationSelected = true;
-        this.reloadOpSteps = true;
-        this.goToFormViewWithSingleInst = true;
-        this.activeRecords = true;
-        this.syncSpecificInstructionSelection = false;
-        this.syncOperationStepSelection = false;
-        this.operationStepsLoaded = false;
-        this.isListCreatedOutsideOfPlan = false;
-        this.allAttachmentBarSettings = [];
-        this.alwEditRouteInspStepOnly = false;
-        this.allowedOpMethods = [ "I", "S" ];
-        this.usingChildren = false;
-        this.specificInstructionQuery = {};
+        this.specificInstructionGridData.set([]);
+        this.firstLoad.set(true);
+        this.currentRecordIndex.set(0);
+        this.currentSelectedSpecificInstructionRecord.set({});
+        this.currentSpecificInstructionGridResults.set([]);
+        this.saveDataDisable.set(true);
+        this.isDataModified.set(false);
+        this.deleteDisable.set(true);
+        this.createNewDisable.set(true);
+        this.isCopyHeaderDisable.set(true);
+        this.reactivateDisable.set(true);
+        this.auditTrailDisable.set(true);
+        this.isCreatingNewSpecificInstruction.set(false);
+        this.snSetupObj.set({});
+        this.selectedStep.set({});
+        this.showCurrentOperationSelected.set(true);
+        this.reloadOpSteps.set(true);
+        this.goToFormViewWithSingleInst.set(true);
+        this.activeRecords.set(true);
+        this.syncSpecificInstructionSelection.set(false);
+        this.syncOperationStepSelection.set(false);
+        this.operationStepsLoaded.set(false);
+        this.isListCreatedOutsideOfPlan.set(false);
+        this.allAttachmentBarSettings.set([]);
+        this.alwEditRouteInspStepOnly.set(false);
+        this.allowedOpMethods.set([ "I", "S" ]);
+        this.usingChildren.set(false);
+        this.specificInstructionQuery.set({});
         this.lockedSn = 0;
     }
 
@@ -123,10 +123,10 @@ export class SpecificInstructionDomain extends EventQueueService<SpecificInstruc
     }
 
     cancelDataModified(self) {
-        this.isDataModified = false;
-        this.createNewDisable = !self.canCreateSpecificInstruction();
-        this.deleteDisable = !self.canEditSpecInst();
-        this.saveDataDisable = true;
+        this.isDataModified.set(false);
+        this.createNewDisable.set(!self.canCreateSpecificInstruction());
+        this.deleteDisable.set(!self.canEditSpecInst());
+        this.saveDataDisable.set(true);
     }
 
     onBusinessUnitUpdated(userData: any) {
@@ -134,11 +134,11 @@ export class SpecificInstructionDomain extends EventQueueService<SpecificInstruc
     }
 
     setUserData(userData: any) {
-        this.userData = userData;
+        this.userData.set(userData);
     }
 
     shouldClear(userData: any): boolean {
-        return (userData && this.userData && this.userData.businessUnit !== userData.businessUnit)
+        return (userData && this.userData() && this.userData().businessUnit !== userData.businessUnit)
     }
 
     clear(){
@@ -150,10 +150,10 @@ export class SpecificInstructionDomain extends EventQueueService<SpecificInstruc
     }
 
     resetEditFlags(): void {
-        this.isDataModified = false;
-        this.createNewDisable = false;
-        this.deleteDisable = false
-        this.saveDataDisable = true;
+        this.isDataModified.set(false);
+        this.createNewDisable.set(false);
+        this.deleteDisable.set(false);
+        this.saveDataDisable.set(true);
     }
 
     refreshSelectedRecord(): void {

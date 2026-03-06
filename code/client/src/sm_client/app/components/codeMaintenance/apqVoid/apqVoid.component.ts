@@ -1,11 +1,8 @@
-'use strict';
-
 import { Router, RouterModule } from '@angular/router';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
-import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { ApqVoidDomain } from './apqVoid.domain';
 import {ApqVoidService} from './apqVoid.service';
@@ -20,31 +17,34 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
         CommonModule,
         RouterModule,
         FormsModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
-
-  export class ApqVoid extends ApqVoidCommonController implements OnInit, OnDestroy {
+export class ApqVoid extends ApqVoidCommonController implements OnInit, OnDestroy {
     apqVoidService: ApqVoidService;
-    angularDataService: AngularDataService;
-    vari: any[];
     domain: ApqVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    readOnly: boolean;
 
-    constructor(apqVoidService: ApqVoidService, angularDataService: AngularDataService,
-        apqVoidDomain: ApqVoidDomain, messageDialogBoxService: MessageDialogBoxService,
-        navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("apqVoid", apqVoidService, angularDataService, messageDialogBoxService, navigationService, apqVoidDomain, tipSharedService, router);
+    // Signal-based computed properties
+    canNavigatePrev = computed(() => {
+        const gridResults = this.domain.currentGridResults();
+        const currentIndex = this.domain.currentRecordIndex();
+        return gridResults.length > 0 && currentIndex > 0;
+    });
+    canNavigateNext = computed(() => {
+        const gridResults = this.domain.currentGridResults();
+        const currentIndex = this.domain.currentRecordIndex();
+        return gridResults.length > 0 && currentIndex < (gridResults.length - 1);
+    });
+
+    constructor(apqVoidService: ApqVoidService, apqVoidDomain: ApqVoidDomain, tipSharedService: TipSharedService, router: Router) {
+        super("apqVoid", apqVoidDomain, tipSharedService, router);
         this.domain = apqVoidDomain;
-        this.messageDialogBoxService = messageDialogBoxService;
-        this.angularDataService = angularDataService;
-        this.userData = this.angularDataService.getUser().getUserData();
+        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.apqVoidService = apqVoidService;
-        this.vari = this.angularDataService.returnLanguage();
         this.tipSharedService = tipSharedService;
         super.activate();
-
     }
 
     ngOnDestroy(): void {
@@ -54,42 +54,36 @@ import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService
     ngOnInit(): void {
         super.onInit();
         this.domain.onBusinessUnitUpdated(this.userData);
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
-    }
-
-    allowPrev() {
-        return (this.domain.originalGridData && this.domain.originalGridData.length > 0
-            && this.domain.currentRecordIndex > 0) ? true : false;
-    }
-
-    allowNext() {
-        return (this.domain.originalGridData  && this.domain.originalGridData.length > 0
-             && this.domain.currentRecordIndex < (this.domain.currentGridResults.length - 1)) ? true : false;
     }
 
     firstRecord() {
-        this.domain.currentRecordIndex = 0;
-        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
+        const gridResults = this.domain.currentGridResults();
+        this.domain.currentRecordIndex.set(0);
+        this.domain.currentSelectedRecord.set(gridResults[0]);
         this.domain.dispatchEvent('APQ_VOID_CHANGED');
     }
 
     prevRecord() {
-        this.domain.currentRecordIndex--;
-        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
+        const gridResults = this.domain.currentGridResults();
+        const newIndex = this.domain.currentRecordIndex() - 1;
+        this.domain.currentRecordIndex.set(newIndex);
+        this.domain.currentSelectedRecord.set(gridResults[newIndex]);
         this.domain.dispatchEvent('APQ_VOID_CHANGED');
     }
 
     nextRecord() {
-        this.domain.currentRecordIndex++;
-        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
+        const gridResults = this.domain.currentGridResults();
+        const newIndex = this.domain.currentRecordIndex() + 1;
+        this.domain.currentRecordIndex.set(newIndex);
+        this.domain.currentSelectedRecord.set(gridResults[newIndex]);
         this.domain.dispatchEvent('APQ_VOID_CHANGED');
     }
 
     lastRecord() {
-        this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
-        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
+        const gridResults = this.domain.currentGridResults();
+        const newIndex = gridResults.length - 1;
+        this.domain.currentRecordIndex.set(newIndex);
+        this.domain.currentSelectedRecord.set(gridResults[newIndex]);
         this.domain.dispatchEvent('APQ_VOID_CHANGED');
     }
 }

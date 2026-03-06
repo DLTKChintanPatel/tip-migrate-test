@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -26,7 +26,7 @@ import { SpcMachineListRequestDTO } from "src/sm_client/app/common/dataservice/d
 })
 
 export class MachineCodeFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -64,17 +64,17 @@ export class MachineCodeFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'machine',
-                "caption":   this.lang.MACHINE
+                "caption":   this.lang()?.MACHINE
             },
             {
                 "alignment": 'center',
                 "dataField": 'machineDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption":   this.lang()?.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption":   this.lang()?.BUSINESS_UNIT
             }
         ];
 
@@ -94,7 +94,7 @@ export class MachineCodeFindFormComponent implements OnInit {
 
         this.angularDataService.listSpcMachinesFindForm(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.spcMachineList;

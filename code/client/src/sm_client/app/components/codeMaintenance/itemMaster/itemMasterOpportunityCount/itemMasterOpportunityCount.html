@@ -3,22 +3,22 @@
     <div class="row margin-btn-rows">
         <div class="col-md-12">
             <div class="pull-right">
-                <button id='itemMasterOpportunityCountButton1' class="btn btn-default" [attr.title]="vari[0].NEW"
+                <button id='itemMasterOpportunityCountButton1' class="btn btn-default" [attr.title]="lang().NEW"
                         [disabled]="((!itemMasterRecord) || isDataModified || isScreenReadOnly)"
                         (click)="addRow()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='itemMasterOpportunityCountButton2' class="btn btn-default" [attr.title]="vari[0].DELETE"
+                <button id='itemMasterOpportunityCountButton2' class="btn btn-default" [attr.title]="lang().DELETE"
                         [disabled]="((!itemMasterRecord) || isDataModified  || isScreenReadOnly || !disableDeleteButton || opportunityCountList.length == 0)"
                         (click)="deleteData()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='itemMasterOpportunityCountButton3' class="btn btn-default" [attr.title]="vari[0].SAVE"
+                <button id='itemMasterOpportunityCountButton3' class="btn btn-default" [attr.title]="lang().SAVE"
                         [disabled]="!isDataModified || isScreenReadOnly"
                         (click)="saveData()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='itemMasterOpportunityCountButton4' class="btn btn-default" [attr.title]="vari[0].CANCEL"
+                <button id='itemMasterOpportunityCountButton4' class="btn btn-default" [attr.title]="lang().CANCEL"
                         [disabled]="!isDataModified || isScreenReadOnly"
                         (mousedown)="cancelChange()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
@@ -32,7 +32,7 @@
                     [gridContainer]="opportunityCountListGridContainer"
                     [gridConfig]="opportunityCountListGridConfig"
                     [results]="opportunityCountList"
-                    [lang]="vari[0]"
+                    [lang]="lang()"
                     [stateGenericName]="opportunityCountListGenericName"
                     [gridHelper]="gridHelper"
                     [templates]="[
@@ -48,12 +48,12 @@
     </div>
 </div>
 
-<tip-operation-find-form [lang]="vari[0]" *ngIf="operationCodeFindForm.componentLoaded"
+<tip-operation-find-form [lang]="lang()" *ngIf="operationCodeFindForm.componentLoaded"
                          (onOkClicked)="selectOperationFind($event)"
                          [lookupParams]="locationCodeParams"></tip-operation-find-form>
-<tip-process-find-form [lang]="vari[0]" *ngIf="processCodeFindForm.componentLoaded"
+<tip-process-find-form [lang]="lang()" *ngIf="processCodeFindForm.componentLoaded"
                        (onOkClicked)="processCodeFindFormGridClickOK($event)"></tip-process-find-form>
-<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded"
+<tip-login-id-find-form [lang]="lang()" *ngIf="loginIdFindForm.componentLoaded"
                         (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
 
 

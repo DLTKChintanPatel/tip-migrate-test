@@ -36,8 +36,7 @@ import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 interface RskProcessingRecord extends ExtendedRskRecord {
     categoryList?: TipQaDropDownSelectOptions[],
-    processingComment?: string,
-}
+    processingComment?: string}
 
 @Component({
     selector: 'rsk-processing',
@@ -54,8 +53,7 @@ interface RskProcessingRecord extends ExtendedRskRecord {
         TipQaUiComponent,
         TipUiSortableComponent,
         TipValidationTypeInfoComponent
-    ],
-})
+    ]})
 export class RskProcessingComponent extends RiskManagementCommonController implements OnInit, OnDestroy, AfterViewInit {
     rskRecord: RskProcessingRecord;
     standardView: TipQaUiElement[];
@@ -149,7 +147,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "rskTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
@@ -249,11 +247,11 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     }
 
     updateRskType(): void {
-        if (this.isWebAdminAndFromUiConfig() && (this.rskTypeDomain && !this.rskTypeDomain.isScreenReadOnly)) {
+        if (this.isWebAdminAndFromUiConfig() && (this.rskTypeDomain && !this.rskTypeDomain.getIsScreenReadOnly())) {
             this.removeFieldsFromAdminDrawerView();
             this.updateCustomElementsValidations();
-            this.rskTypeDomain.recordEdited = true;
-            this.rskTypeDomain.saveDataDisable = false;
+            this.rskTypeDomain.setRecordEdited(true);
+            this.rskTypeDomain.setSaveDataDisable(false);
             this.domain.getRskType().ownerValidate = this.lookUpUIElementById.get("owner").validationType;
         }
     }
@@ -418,8 +416,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
             "userAcceptedAllWarnings": userAcceptedAllWarnings,
             "businessUnit":            this.userData.businessUnit,
             "conditions":              this.getListQueryConditions(),
-            "processingCommentText":   this.rskRecord.processingComment,
-        };
+            "processingCommentText":   this.rskRecord.processingComment};
         this.formatDatesToString(rskRecordParams.rskRecord);
 
         this.riskManagementService.saveOrUpdateRskRecord(rskRecordParams).subscribe(data => {
@@ -504,8 +501,7 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     getRemoveableFieldsFromAdminDrawer(): any {
         return {
             'dueDate':  'standardView',
-            'category': 'standardView',
-        };
+            'category': 'standardView'};
     }
 
     defaultUiFields(): void {
@@ -702,12 +698,25 @@ export class RskProcessingComponent extends RiskManagementCommonController imple
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.rskRecord.rskPn,
-                null, "Processing Comments", this.rskRecord.rsksn);
-        });
-        this.getAllAttachments();
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+        if (this.domain.allAttachmentBarComponents && this.domain.allAttachmentBarComponents.length > 0) {
+            this.domain.allAttachmentBarComponents.forEach((att, index) => {
+                const currentSettings = att.settings();
+                this.domain.allAttachmentBarSettings[index] = {
+                    ...currentSettings,
+                    prevAttachGrp: currentSettings.attachmentGrp,
+                    attachmentGrp: this.rskRecord.processingAttachGrp,
+                    additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.rskRecord.rskPn,
+                        null, "Processing Comments", this.rskRecord.rsksn)
+                };
+            });
+            this.getAllAttachments();
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                this.domain.allAttachmentBarSettings,
+                this.domain.allAttachmentBarComponents[0].attachmentService,
+                this.domain.allAttachmentBarComponents[0].lang()
+            );
+        }
     }
 }// Missing CommonModule export

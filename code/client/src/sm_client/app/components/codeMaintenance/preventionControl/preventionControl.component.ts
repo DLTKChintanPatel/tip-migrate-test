@@ -1,5 +1,5 @@
-'use strict';
-import { Component, Inject, OnDestroy, OnInit, ViewChild } from '@angular/core';
+
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 
@@ -20,6 +20,7 @@ import { CommonModule } from '@angular/common';
 	selector: 'prevention-control',
     templateUrl: './preventionControl.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GenericCodeMaintenanceComponent,
@@ -30,7 +31,6 @@ import { CommonModule } from '@angular/common';
 export class PreventionControl extends BaseComponentController implements OnInit, OnDestroy{
     preventionControlService: PreventionControlService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: PreventionControlDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -46,7 +46,6 @@ export class PreventionControl extends BaseComponentController implements OnInit
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.preventionControlService = preventionControlService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -60,8 +59,8 @@ export class PreventionControl extends BaseComponentController implements OnInit
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].PREVENTION_CONTROL);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().PREVENTION_CONTROL);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -85,7 +84,7 @@ export class PreventionControl extends BaseComponentController implements OnInit
         this.preventionControlService.saveUpdatePreventionControl(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("delete result: ", data);
             if (data?.message) {
-                const warningMessage = this.getVariMessage(data.message).replace("%1%", this.vari[0].PREVENTION_CONTROL);
+                const warningMessage = this.getVariMessage(data.message).replace("%1%", this.lang().PREVENTION_CONTROL);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.headerButtonRowComponent.removeFromGrid();

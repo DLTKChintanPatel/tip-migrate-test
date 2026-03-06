@@ -68,7 +68,6 @@ export class GtAssetHistory extends BaseComponentController implements OnInit, O
         workOrder?: boolean;
         loginId?: boolean;
     } = {};
-    vari: any[];
     workOrderMRUValues: string[];
     workCenterMRUValues: string[];
     supplierMRUValues: string[];
@@ -189,7 +188,7 @@ export class GtAssetHistory extends BaseComponentController implements OnInit, O
     }
 
     activate() {
-        this.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
+        this.reportType = { 'value': 'PDF', 'text': '{{vm.lang().PDF_FILE}}' };
         this.workOrderMRUValues = this.gtAssetHistoryService.getMRUList("workOrderMRU");
         this.workCenterMRUValues = this.gtAssetHistoryService.getMRUList("workCenterMRU");
         this.supplierMRUValues = this.gtAssetHistoryService.getMRUList("supplierMRU");
@@ -564,8 +563,8 @@ export class GtAssetHistory extends BaseComponentController implements OnInit, O
     
     getDownloadOptions() {
         var options = [
-            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
-            { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
+            { 'value': 'PDF', 'text': this.lang().PDF_FILE },
+            { 'value': 'EXCEL', 'text': this.lang().EXCEL_FILE }
         ];
         return options;
     }

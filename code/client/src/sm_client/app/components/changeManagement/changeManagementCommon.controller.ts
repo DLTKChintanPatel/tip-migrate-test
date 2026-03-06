@@ -992,7 +992,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         this.domain.lockedSnInCurrentSession = 0;
         this.domain.currentRecordLockedByOther = true;
         if (!objectIsEmpty(recordLockStatus)) {
-            this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, recordLockStatus);
+            this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), recordLockStatus);
         }
         this.makeScreenViewOnly();
     }
@@ -1006,7 +1006,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
     setRecordLockedInCurrentSession(sn: number, recordLockStatus: RecordLockStatusDTO): void {
         this.domain.lockedSnInCurrentSession = sn;
         this.domain.currentRecordLockedByOther = false;
-        this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, recordLockStatus);
+        this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), recordLockStatus);
     }
 
     getSubscriptionTokenForCurrentCmRecord(cmsn?: number): string {
@@ -1263,7 +1263,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         notFoundFields.forEach(key => {
             notFoundFieldLabels.push(this.getVariMessage(this.getDisplayLabel(key)));
         });
-        warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
+        warningMessage = prepareSingularMessage(notFoundFieldLabels, this.lang());
         return warningMessage;
     }
 
@@ -1401,7 +1401,7 @@ export class ChangemanagementCommonController extends BaseComponentController {
         }
         this.infoDrillDown.loadComponent()
             .then(element => {
-                element.showInfoDrilldown(this.vari[0].REVISED_BY, {
+                element.showInfoDrilldown(this.lang().REVISED_BY, {
                     drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: this.domain.getCmRecord().whoModified,
                     businessUnit: this.userData.businessUnit

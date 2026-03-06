@@ -71,6 +71,16 @@ export class NavigationService {
         // Form/FormView name mismatches
         ['app.chvoidcomplaint.chvoidcomplaintform', '/app/chvoidcomplaint/chvoidcomplaintformview'],
         ['app.cmvoid.cmvoidform', '/app/cmvoid/cmvoidformview'],
+
+        // Advanced Product Quality module
+        ['app.advproductquality', '/app/advproductquality'],
+        ['app.advproductquality.apqlist', '/app/advproductquality/apqlist'],
+        ['app.advproductquality.apqidentification', '/app/advproductquality/apqidentification'],
+        ['app.advproductquality.apqprocessing', '/app/advproductquality/apqprocessing'],
+        ['app.advproductquality.apqapprovals', '/app/advproductquality/apqapprovals'],
+        ['app.advproductquality.apqclosure', '/app/advproductquality/apqclosure'],
+        ['app.advproductquality.apqtaskplan', '/app/advproductquality/apqtaskplan'],
+        ['app.advproductquality.apqactionhistory', '/app/advproductquality/apqactionhistory'],
     ]);
 
     constructor(private router: Router, private route: ActivatedRoute, private location: Location,

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -39,7 +39,7 @@ export interface MemoTextFindFormResponse {
     ]
 })
 export class MemoTextFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Input() isStandardText: boolean = false;
     @Input() moduleType: string | undefined;
     @Output() onOkClicked= new EventEmitter<MemoTextFindFormResponse>();
@@ -75,8 +75,8 @@ export class MemoTextFindFormComponent implements OnInit {
         this.prepareAttachmentSettings();
         this.prepareEditorConfig();
 
-        if(this.isStandardText) this.modalTitle = this.lang.SELECT_STANDARD_TEXT;
-        else this.modalTitle = this.lang.FIND_AUDIT_OBJECTIVE_COMMENT;
+        if(this.isStandardText) this.modalTitle = this.lang()?.SELECT_STANDARD_TEXT;
+        else this.modalTitle = this.lang()?.FIND_AUDIT_OBJECTIVE_COMMENT;
 
         this.textAction = 'P';
         this.addCheckBoxForTextAction = false;
@@ -106,12 +106,12 @@ export class MemoTextFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'shortDesc',
-                caption:   this.lang.DESCRIPTION,
+                caption:   this.lang()?.DESCRIPTION,
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT,
+                caption:   this.lang()?.BUSINESS_UNIT,
             }
     ];
 
@@ -130,7 +130,7 @@ export class MemoTextFindFormComponent implements OnInit {
             params.moduleType = undefined;
             this.angularDataService.findMemoTextListAM(params).subscribe(data =>{
                 if (data?.message) {
-                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.gridInfo.gridData = data.objectiveComments;
@@ -140,7 +140,7 @@ export class MemoTextFindFormComponent implements OnInit {
         } else if (this.moduleType) {
             this.angularDataService.findStandardText(params).subscribe(data =>{
                 if (data?.message) {
-                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.gridInfo.gridData = data.objectiveComments;
@@ -165,7 +165,7 @@ export class MemoTextFindFormComponent implements OnInit {
         }
         this.angularDataService.getMemoText(params).pipe(map(response => response.body)).subscribe(data =>{
             if (data?.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.memoText = data?.text;

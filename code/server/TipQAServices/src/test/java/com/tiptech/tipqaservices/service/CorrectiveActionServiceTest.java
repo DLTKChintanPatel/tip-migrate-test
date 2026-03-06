@@ -408,7 +408,7 @@ class CorrectiveActionServiceTest {
             lenient().when(correctiveActionDAO.getCalineDList(TEST_CASN, TEST_BUSINESS_UNIT)).thenReturn(Arrays.asList(createCalineDEntity()));
             lenient().when(correctiveActionDAO.getCalineCaCoList(TEST_CASN, TEST_BUSINESS_UNIT)).thenReturn(Arrays.asList(calineCaCo));
             lenient().when(correctiveActionDAO.getCalineCaCoByLetterA(TEST_CASN, TEST_BUSINESS_UNIT, "A")).thenReturn(calineCaCo);
-            lenient().when(caTaskPlanDAO.getLetterByTaskPlan(TEST_BUSINESS_UNIT, TEST_CASN)).thenReturn(new HashSet<>()); // No task plans
+            lenient().when(caTaskPlanDAO.getCaTaskPlans(eq(TEST_BUSINESS_UNIT), eq(TEST_CASN), any())).thenReturn(new ArrayList<>()); // No task plans
             lenient().when(accessControlDao.getAcIdsBumByLoginIdAndBusinessUnit(anyString(), anyString())).thenReturn(createAcIdsBum());
             lenient().when(correctiveActionDAO.updateCaRecord(any(Correct.class))).thenReturn(true);
             lenient().when(correctiveActionDAO.getCaApprovalGroups(anyString(), anyString(), any(Boolean.class), anyList())).thenReturn(Arrays.asList(createCaApprovals()));
@@ -423,7 +423,7 @@ class CorrectiveActionServiceTest {
             assertThat(response.getMessage()).contains("INSERT_TASK_PLAN_WARN");
             
             // Verify task plan validation was called
-            verify(caTaskPlanDAO).getLetterByTaskPlan(TEST_BUSINESS_UNIT, TEST_CASN);
+            verify(caTaskPlanDAO).getCaTaskPlans(eq(TEST_BUSINESS_UNIT), eq(TEST_CASN), any());
         }
 
         @Test

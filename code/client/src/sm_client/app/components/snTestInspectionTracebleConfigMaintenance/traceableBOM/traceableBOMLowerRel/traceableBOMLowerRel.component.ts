@@ -156,7 +156,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
 
     getTraceableBOMLowerRelGridConfig( ) {
         let gridConfig =  GridComponent.getGridDefaultConfig(this.gridContainer);
-        gridConfig.columns = this.traceableBOMLowerRelService.getTraceableBOMLowerRelGridColumns(this.vari[0]);
+        gridConfig.columns = this.traceableBOMLowerRelService.getTraceableBOMLowerRelGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -313,7 +313,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
 
         this.traceableBOMLowerRelService.getPartData(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
             } else {
                 if (data.itemMaster) {
@@ -441,7 +441,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
     }
 
     deleteRecord() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -652,7 +652,7 @@ export class TraceableBOMLowerRelComponent extends TraceableBOMCommonController 
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) || !this.domain.lowerRelSaveDeleteEnabled) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

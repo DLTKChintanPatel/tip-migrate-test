@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, ElementRef, input } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -30,7 +30,7 @@ import { isNullOrEmpty, isNullOrUndefined } from 'src/sm_client/app/utils/object
     ]
 })
 export class NotificationTemplateFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Input() shouldIncludeActionItem: boolean = false;
     @Input() templateDescriptionFromParent: string;
     @Input() moduleType: string;
@@ -304,8 +304,8 @@ export class NotificationTemplateFindFormComponent implements OnInit {
          * if it exists in property file return value  else return key
          **/
         let translatedi18nPropertyValue = keyFori18nTranslation.trim();
-        if (this.lang[translatedi18nPropertyValue]) {
-            translatedi18nPropertyValue = this.lang[translatedi18nPropertyValue];
+        if (this.lang()?.[translatedi18nPropertyValue]) {
+            translatedi18nPropertyValue = this.lang()?.[translatedi18nPropertyValue];
         }
         return translatedi18nPropertyValue;
     }
@@ -867,7 +867,7 @@ export class NotificationTemplateFindFormComponent implements OnInit {
             {
                 "widget":  "dxButton",
                 "options": {
-                    "text":        this.lang.INSERT_FIELD,
+                    "text":        this.lang()?.INSERT_FIELD,
                     "stylingMode": "outlined",
                     "onClick":     () => {
                         ($(this.insertFieldModalFindForm.nativeElement) as any).modal('show');
@@ -893,7 +893,7 @@ export class NotificationTemplateFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'findFormValue',
-                "caption":   this.lang.FIND_FORM_FIELD
+                "caption":   this.lang()?.FIND_FORM_FIELD
             }
         ];
 

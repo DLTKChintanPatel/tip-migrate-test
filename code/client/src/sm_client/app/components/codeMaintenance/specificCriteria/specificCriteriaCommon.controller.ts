@@ -15,7 +15,8 @@ import { hideModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { SpecificCriteriaService } from './specificCriteria.service';
 import { DOMAIN_EVENT_TYPES } from 'src/sm_client/app/components/common/enums-angular';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
- 
+import { signal } from '@angular/core';
+
 export class SpecificCriteriaCommonController extends BaseComponentController {
     domain: SpecificCriteriaDomain;
     messageDialogBoxService: MessageDialogBoxService;
@@ -24,10 +25,10 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
     instructionAttachmentBar: TipAttachmentBarComponent;
     dmTemplateAttachmentBar: TipAttachmentBarComponent;
     visibleAttachmentBar: TipAttachmentBarComponent;
-    displayToleranceWarning: boolean;
+    displayToleranceWarning = signal<boolean>(false);
     validData: boolean;
     lookupObj: { partNumber: string; operationCode: string; processCode: string; };
-    inspectionLevelDisable: boolean;
+    inspectionLevelDisable = signal<boolean>(false);
     readOnly: boolean;
 
     constructor(name: string, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService, specificCriteriaService: any, router: Router) {
@@ -41,7 +42,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
             operationCode: "OPERATION_CODE",
             processCode:   "PROCESS_CODE"
         };
-        this.domain.disableCopyHeader = true;
+        this.domain.disableCopyHeader.set(true);
     }
 
     setAttachmentBarsInCommon(instructionAttachmentBar: TipAttachmentBarComponent, dmTemplateAttachmentBar: TipAttachmentBarComponent, visibleAttachmentBar: TipAttachmentBarComponent) {
@@ -66,52 +67,55 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
             };
             this.specificCriteriaService.getIpCriteriaReqToolList(params).subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.requiredToolsList = data.ipCritRequiredToolsList ? data.ipCritRequiredToolsList : [];
+                    this.domain.requiredToolsList.set(data.ipCritRequiredToolsList ? data.ipCritRequiredToolsList : []);
                 }
             });
         }
     }
 
     saveRecord () {
-        if ( this.domain.record ) {
-            this.domain.record.instText = this.removeHeadAndBodyTagsFromHTML( this.domain.record.instText );
-            this.domain.record.reviewText = this.removeHeadAndBodyTagsFromHTML( this.domain.record.reviewText );
-            if (!this.inspectionLevelDisable && isNullOrEmpty(this.domain.record.inspectionLevel)) {
+        if ( this.domain.record() ) {
+            this.domain.record.update(r => ({
+                ...r,
+                instText: this.removeHeadAndBodyTagsFromHTML(r.instText),
+                reviewText: this.removeHeadAndBodyTagsFromHTML(r.reviewText)
+            }));
+            if (!this.inspectionLevelDisable() && isNullOrEmpty(this.domain.record().inspectionLevel)) {
                 this.showMessageBox("ENTER_VALID_INSPECTION_LEVEL", this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.doFocus('inspectionLevel');
-                }); 
+                });
                 return;
             }
             if ( this.domain.isNewRecord() ) {
-                this.mergeHeaderInfoToDataToBeSaved( this.domain.record, this.domain.record );
-                if ( !this.domain.record.critCode || this.domain.record.critCode.trim() == '' ) {
-                    let warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
+                this.mergeHeaderInfoToDataToBeSaved( this.domain.record(), this.domain.record() );
+                if ( !this.domain.record().critCode || this.domain.record().critCode.trim() == '' ) {
+                    let warningMessage = this.lang().ENTER_CRIT_CODE_BEFORE_CONTINUING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.handleFocus(warningMessage);
                     });
                     return;
                 } else if (this.checkIfNoMethodSpecified()) {
-                    let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
+                    let warningMessage = this.lang().PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.handleFocus(warningMessage);
                     });
                     return;
                 } else if (this.checkIfNoQuantityOrPercentageSpecified()) {
                     let warningMessage = "";
-                    if (this.domain.record.planCode == 'F') {
-                        warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_QUANTITY;
+                    if (this.domain.record().planCode == 'F') {
+                        warningMessage = this.lang().SPECIFY_A_VALID_SAMPLING_QUANTITY;
                     } else {
-                        warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
+                        warningMessage = this.lang().SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
                     }
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                        this.handleFocus(warningMessage, true);
+                        this.handleFocus(warningMessage);
                     });
                     return;
                 } else if ( this.checkIfHeaderValuesEmpty() ) {
-                    let warningMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
+                    let warningMessage = this.lang().NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((response) => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.saveDataToDb();
@@ -123,7 +127,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                 }
             } else {
                 if (this.checkIfNoMethodSpecified()) {
-                    let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
+                    let warningMessage = this.lang().PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.handleFocus(warningMessage);
                     });
@@ -131,10 +135,10 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                 }
                 if (this.checkIfNoQuantityOrPercentageSpecified()) {
                     let warningMessage = "";
-                    if (this.domain.record.planCode == 'F') {
-                        warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_QUANTITY;
+                    if (this.domain.record().planCode == 'F') {
+                        warningMessage = this.lang().SPECIFY_A_VALID_SAMPLING_QUANTITY;
                     } else {
-                        warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
+                        warningMessage = this.lang().SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
                     }
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.handleFocus(warningMessage);
@@ -142,8 +146,8 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                     return;
                 }
             }
-            if (this.domain.record.preloadQtyType == 'S' && (!this.domain.record.numberRowsPerPiece || this.domain.record.numberRowsPerPiece < 1)) {
-                let warningMessage = this.vari[0].PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE;
+            if (this.domain.record().preloadQtyType == 'S' && (!this.domain.record().numberRowsPerPiece || this.domain.record().numberRowsPerPiece < 1)) {
+                let warningMessage = this.lang().PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.handleFocus(warningMessage);
                 });
@@ -174,18 +178,18 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
     }
 
     checkIfNoMethodSpecified () {
-        return !this.domain.record.planCode ? true : false;
+        return !this.domain.record().planCode ? true : false;
     }
 
     checkIfNoQuantityOrPercentageSpecified () {
-        return (this.domain.record.planCode == 'F' || this.domain.record.planCode == '%') && (!this.domain.record.percentQty || this.domain.record.percentQty < 1 || Math.ceil(this.domain.record.percentQty) != this.domain.record.percentQty);
+        return (this.domain.record().planCode == 'F' || this.domain.record().planCode == '%') && (!this.domain.record().percentQty || this.domain.record().percentQty < 1 || Math.ceil(this.domain.record().percentQty) != this.domain.record().percentQty);
     }
 
     checkIfHeaderValuesEmpty () {
-        if ( !this.domain.record || ( isNullOrEmpty( this.domain.record.partNumber ) && isNullOrEmpty( this.domain.record.operationCode )
-            && isNullOrEmpty( this.domain.record.customerNumber ) && isNullOrEmpty( this.domain.record.partRevision ) &&
-            isNullOrEmpty( this.domain.record.processCode ) && isNullOrEmpty( this.domain.record.stepOrder ) &&
-            isNullOrEmpty( this.domain.record.stepOrderSub ) ) ) {
+        if ( !this.domain.record || ( isNullOrEmpty( this.domain.record().partNumber ) && isNullOrEmpty( this.domain.record().operationCode )
+            && isNullOrEmpty( this.domain.record().customerNumber ) && isNullOrEmpty( this.domain.record().partRevision ) &&
+            isNullOrEmpty( this.domain.record().processCode ) && isNullOrEmpty( this.domain.record().stepOrder ) &&
+            isNullOrEmpty( this.domain.record().stepOrderSub ) ) ) {
             return true;
         }
         return false;
@@ -193,8 +197,8 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
 
     checkCustomTolerance(saveToDb: boolean) {
         let record: IpCriteria = {};
-        if (saveToDb == true || (this.domain.record && this.domain.record.toleranceType)) {
-            record = this.domain.record;
+        if (saveToDb == true || (this.domain.record && this.domain.record().toleranceType)) {
+            record = this.domain.record();
         } else {
             record = this.domain.getCurrentSelectedRecord();
         }
@@ -202,7 +206,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
             return;
         }
         if (record.toleranceType == "C") {
-            if (!this.domain.customDataEdited) {
+            if (!this.domain.customDataEdited()) {
                 let params: CustomElementGetRequestDTO = {
                     "moduleFk":   record.ipCriteriaPk,
                     "moduleRev":  record.critRev,
@@ -211,7 +215,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                 if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
                     return this.specificCriteriaService.getAllCustomElements(params).subscribe(data => {
                         if (data.message) {
-                            let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                            let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             if (!data.elements || data.elements.length == 0) {
@@ -237,14 +241,14 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
             if (saveToDb) {
                 this.saveDataToDb();
             }
-            this.displayToleranceWarning = false;
+            this.displayToleranceWarning.set(false);
         } else {
-            this.displayToleranceWarning = true;
+            this.displayToleranceWarning.set(true);
             if (saveToDb && record.isApprovedByModified && record.isApprovedByModified == 'T') {
-                let warningMessage = this.vari[0].NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA_APPROVAL;
+                let warningMessage = this.lang().NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA_APPROVAL;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (saveToDb) {
-                let warningMessage = this.vari[0].NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA;
+                let warningMessage = this.lang().NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                     .then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -263,19 +267,19 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
     }
 
     saveDataToDb () {
-        if (this.domain.charDimPropertiesChanged) {
+        if (this.domain.charDimPropertiesChanged()) {
             this.prepareCharDimPropertiesForDB();
         }
         // TODO: Fix hlog usage - $log.info( "saveDataToDb" );
-        if (this.domain.record.ipCriteriaPk == 0 && this.domain.record.partNumber) {
-            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.record.partNumber);
+        if (this.domain.record().ipCriteriaPk == 0 && this.domain.record().partNumber) {
+            this.angularDataService.addMRUEntry('partNumberMRU', this.domain.record().partNumber);
         }
-        if (this.domain.record.ipCriteriaPk == 0 && this.domain.record.customerNumber) {
-            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.record.customerNumber);
+        if (this.domain.record().ipCriteriaPk == 0 && this.domain.record().customerNumber) {
+            this.angularDataService.addMRUEntry('customerNumberMRU', this.domain.record().customerNumber);
         }
-        let recordCopy: IpCriteria = lodash.cloneDeep(this.domain.record);
-        recordCopy.requiredToolsList = this.domain.requiredToolsList;
-        recordCopy.instText = this.domain.memoText;
+        let recordCopy: IpCriteria = lodash.cloneDeep(this.domain.record());
+        recordCopy.requiredToolsList = this.domain.requiredToolsList();
+        recordCopy.instText = this.domain.memoText();
         this.convertDataForServer(recordCopy);
 		this.saveData(recordCopy, false);
     }
@@ -295,7 +299,7 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                 let messages = ['IP_CRIT_EXIST', 'IP_CRIT_NOT_FOUND'];
                 if (data.message) {
                     if (messages.includes(data.message)) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.handleFocus(warningMessage);
                         });
@@ -306,12 +310,12 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
 					return false;
                 } else if (!isReactivating) {
                     this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);
-                    this.domain.currentSelectedRecord = data.critRecord;
-                    this.domain.copycurrentSelectedRecord = lodash.cloneDeep(this.domain.currentSelectedRecord);
+                    this.domain.currentSelectedRecord.set(data.critRecord);
+                    this.domain.copycurrentSelectedRecord.set(lodash.cloneDeep(this.domain.currentSelectedRecord()));
                     this.updateRecordInGrid(data.critRecord, this.filterBy.bind(this));
                     this.domain.clearFlags();
                     this.changeRecordTo(data.critRecord);
-                    this.domain.customDataEdited = false
+                    this.domain.customDataEdited.set(false);
                 }
 
 				return true;
@@ -323,20 +327,20 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
     }
 
     prepareCharDimPropertiesForDB() {
-        this.domain.charDimPropertiesChanged = false;
+        this.domain.charDimPropertiesChanged.set(false);
         let charDimProperties: { dimXMax?: any; dimXMin?: any; dimYMax?: any; dimYMin?: any; };
-        if (isNullOrEmpty(this.domain.record.charDimensionProperties)) {
+        if (isNullOrEmpty(this.domain.record().charDimensionProperties)) {
             charDimProperties = {};
         } else {
-            charDimProperties = JSON.parse(this.domain.record.charDimensionProperties);
+            charDimProperties = JSON.parse(this.domain.record().charDimensionProperties);
         }
-        if (this.domain.record.toleranceType == "P") {
-            charDimProperties.dimXMax = this.domain.charDimProperties.dimXMax;
-            charDimProperties.dimXMin = this.domain.charDimProperties.dimXMin;
-            charDimProperties.dimYMax = this.domain.charDimProperties.dimYMax;
-            charDimProperties.dimYMin = this.domain.charDimProperties.dimYMin;
+        if (this.domain.record().toleranceType == "P") {
+            charDimProperties.dimXMax = this.domain.charDimProperties().dimXMax;
+            charDimProperties.dimXMin = this.domain.charDimProperties().dimXMin;
+            charDimProperties.dimYMax = this.domain.charDimProperties().dimYMax;
+            charDimProperties.dimYMin = this.domain.charDimProperties().dimYMin;
         }
-        this.domain.record.charDimensionProperties = JSON.stringify(charDimProperties);
+        this.domain.record.update(r => ({...r, charDimensionProperties: JSON.stringify(charDimProperties)}));
     }
 
     handleValidationErrors (message: string, callbackFunc: Function) {
@@ -348,15 +352,15 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
             isJson = false;
         }
         if ( message.indexOf( "exception" ) >= 0 || !isJson ) {
-            let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+            let warningMessage = this.lang()[message] ? this.lang()[message] : message;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.handleFocus(warningMessage);
             });
         } else {
             this.warningMessage = '' ;
-            this.domain.focusId = "";
+            this.domain.focusId.set("");
             this.validData = true;
-            this.domain.savedDataWarningMsgs = [];
+            this.domain.savedDataWarningMsgs.set([]);
             this.domain.userAcceptedWarnings = [];
 
             let str = "";
@@ -370,23 +374,23 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
                     this.validData = false;
                     //
                     ekey = errors[key][1];
-                    str = this.vari[0][ekey];
+                    str = this.lang()[ekey];
                     dkey = this.lookupObj[key];
-                    errorMsg += ( str.replace( "%1%", this.vari[0][dkey] ) + '\n' );
-                    if ( this.domain.focusId == "" ) {
-                        this.domain.focusId = key;
+                    errorMsg += ( str.replace( "%1%", this.lang()[dkey] ) + '\n' );
+                    if ( this.domain.focusId() == "" ) {
+                        this.domain.focusId.set(key);
                     }
                 } else {
                     ekey = errors[key][1];
                     let pair = [ key, ekey ];
-                    this.domain.savedDataWarningMsgs.push( pair );
+                    this.domain.savedDataWarningMsgs.update(msgs => [...msgs, pair]);
                 }
             } );
 
             if ( !this.validData ) {
                 // If there are Errors, user cannot continue.
-                this.domain.savedDataWarningMsgs = [];
-                let warningMessage = this.vari[0][errorMsg] ? this.vari[0][errorMsg] : errorMsg;
+                this.domain.savedDataWarningMsgs.set([]);
+                let warningMessage = this.lang()[errorMsg] ? this.lang()[errorMsg] : errorMsg;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.handleFocus(warningMessage);
                 });
@@ -398,21 +402,25 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
     }
 
     showNextWarningMessage (callbackFunc: Function) {
-        if (this.domain.savedDataWarningMsgs.length ) {
-            let key = this.domain.savedDataWarningMsgs[0][0];
-            let ekey = this.domain.savedDataWarningMsgs[0][1];
+        if (this.domain.savedDataWarningMsgs().length ) {
+            let key = this.domain.savedDataWarningMsgs()[0][0];
+            let ekey = this.domain.savedDataWarningMsgs()[0][1];
             let dkey = this.lookupObj[key];
 
-            this.domain.focusId = key;
-            let warningMessage = this.vari[0][ekey];
-            warningMessage = warningMessage.replace("%1%", this.vari[0][dkey]);
+            this.domain.focusId.set(key);
+            let warningMessage = this.lang()[ekey];
+            warningMessage = warningMessage.replace("%1%", this.lang()[dkey]);
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
                         this.handleFocus(warningMessage);
                     } else {
-                        this.domain.savedDataWarningMsgs.shift();
-                        this.domain.userAcceptedWarnings.push( this.domain.focusId );
+                        this.domain.savedDataWarningMsgs.update(msgs => {
+                            const newMsgs = [...msgs];
+                            newMsgs.shift();
+                            return newMsgs;
+                        });
+                        this.domain.userAcceptedWarnings.push( this.domain.focusId() );
                         this.showNextWarningMessage(callbackFunc);
                     }
                 });
@@ -429,40 +437,40 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
 
     handleFocus(warningMessage: string, yesNo: boolean=false, callbackFunc: Function = null) {
         switch ( warningMessage ) {
-            case this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING:
+            case this.lang().ENTER_CRIT_CODE_BEFORE_CONTINUING:
                 this.doFocus('critCode');
                 break;
-            case this.vari[0].IP_CRIT_EXIST:
+            case this.lang().IP_CRIT_EXIST:
                 this.doFocus('operationCode');
                 break;
             case this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE'):
                 this.doFocus('numberRowsPerPiece');
                 break;
-            case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+            case this.lang().NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
                 this.domain.userAcceptedWarnings = [];
                 break;
-            case this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA:
+            case this.lang().DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA:
                 if (yesNo) {
                     // User clicked YES - save criteria and reinitialize wizard
                     this.createCritFromWizard();
                 }
                 // If user clicked NO, do nothing - the component will handle reinitialization
                 break;
-            case this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA:
-                if (yesNo) {
-                    // User clicked YES - close wizard without saving
-                    hideModal('#copyWizardModal');
-                }
-                // If user clicked NO, do nothing - stay on the wizard
+            case this.lang().ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA:
+                hideModal('#copyWizardModal');
                 break;
             default:
                 if (yesNo) {
-                    let index = this.domain.savedDataWarningMsgs.findIndex( element => {
-                        return element[0] == this.domain.focusId;
+                    let index = this.domain.savedDataWarningMsgs().findIndex( element => {
+                        return element[0] == this.domain.focusId();
                     } );
                     if ( index > -1 ) {
-                        this.domain.savedDataWarningMsgs.splice( index, 1 );
-                        this.domain.userAcceptedWarnings.push( this.domain.focusId );
+                        this.domain.savedDataWarningMsgs.update(msgs => {
+                            const newMsgs = [...msgs];
+                            newMsgs.splice(index, 1);
+                            return newMsgs;
+                        });
+                        this.domain.userAcceptedWarnings.push( this.domain.focusId() );
                     }
                     this.showNextWarningMessage(callbackFunc);
                     break;
@@ -472,29 +480,29 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
 
     createCritFromWizard() {
         let params: SaveMultipleIpSpecCritRequestDTO = {
-            "ipCritList":   this.domain.newSpecCritList,
+            "ipCritList":   this.domain.newSpecCritList(),
             "businessUnit": this.userData.businessUnit
         };
         this.specificCriteriaService.createMultipleIpCriteriaFromCopyWiz(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.handleFocus(warningMessage);
                 });
             } else {
-                this.domain.isCritCreated = true;
+                this.domain.isCritCreated.set(true);
             }
         });
     }
 
     changeRecordTo(record: IpCriteria) {
-        this.domain.record = record ? lodash.cloneDeep(record) : {};
-        this.recordChanged(this.domain.record);
+        this.domain.record.set(record ? lodash.cloneDeep(record) : {});
+        this.recordChanged(this.domain.record());
     }
 
     recordChanged(record: IpCriteria) {
-        this.domain.record = record;
-        this.domain.viewOnly = this.domain.isViewOnly() || (this.objectIsEmpty(record) && !this.domain.isNewRecord());
+        this.domain.record.set(record);
+        this.domain.viewOnly.set(this.domain.isViewOnly() || (this.objectIsEmpty(record) && !this.domain.isNewRecord()));
     }
 
     updateRecordInGrid(record: any, filterBy: Function) {
@@ -521,12 +529,15 @@ export class SpecificCriteriaCommonController extends BaseComponentController {
     }
     
     copyHeaderFromCurrentRecord(prevRecord: IpCriteria) {
-        this.domain.record.operationCode = prevRecord.operationCode;
-        this.domain.record.partNumber = prevRecord.partNumber;
-        this.domain.record.processCode = prevRecord.processCode;
-        this.domain.record.stepOrder = prevRecord.stepOrder;
-        this.domain.record.stepOrderSub = prevRecord.stepOrderSub;
-        this.domain.record.partRevision = prevRecord.partRevision;
-        this.domain.record.customerNumber = prevRecord.customerNumber;
+        this.domain.record.update(r => ({
+            ...r,
+            operationCode: prevRecord.operationCode,
+            partNumber: prevRecord.partNumber,
+            processCode: prevRecord.processCode,
+            stepOrder: prevRecord.stepOrder,
+            stepOrderSub: prevRecord.stepOrderSub,
+            partRevision: prevRecord.partRevision,
+            customerNumber: prevRecord.customerNumber
+        }));
     }
 }

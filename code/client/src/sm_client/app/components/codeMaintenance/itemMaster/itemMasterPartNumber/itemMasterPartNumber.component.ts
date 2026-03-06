@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, OnDestroy, OnInit, viewChild, effect, ChangeDetectionStrategy, signal} from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -81,7 +81,7 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import { showModal } from 'src/sm_client/app/utils/htmlComponentUtils';
 import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterDTO.model';
 import { AppEvent } from 'src/sm_client/app/appEvent/event.class';
-import { TipQaUiComponent } from '../../../tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiSignalComponent } from '../../../tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 
 type keyValueType = {
     displayValue: string,
@@ -98,7 +98,7 @@ type keyValueType = {
         TipZoomMemoFormComponent,
         TipAdminUiDrawerComponent,
         TipUiSortableComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         ProductGroupFindFormComponent,
         ProductSubGroupFindFormComponent,
         RouteCodeFindFormComponent,
@@ -107,7 +107,8 @@ type keyValueType = {
         CommodityFindFormComponent,
         PartCriticalityFindFormComponent,
         DataSegmentFindFormComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ItemMasterPartNumber extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: ItemMasterDomain;
@@ -130,20 +131,20 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     sortableOptionsExtraView: TipUiSortableOptions;
     sortableOptionsTemperatureControlView: TipUiSortableOptions;
     sortableOptionsFleetManagementView: TipUiSortableOptions;
-    durationView: TipQaUiElement[] = [];
-    temperatureControlView: TipQaUiElement[] = [];
-    revisionView: TipQaUiElement[] = [];
-    traceView: TipQaUiElement[] = [];
-    extraView: TipQaUiElement[] = [];
-    softwareTypeView: TipQaUiElement[] = [];
-    riPlanningView: TipQaUiElement[] = [];
-    prvntWoCloseView: TipQaUiElement[] = [];
-    itemTypeView: TipQaUiElement[] = [];
-    exportView: TipQaUiElement[] = [];
-    snControlView: TipQaUiElement[] = [];
-    generalView: TipQaUiElement[] = [];
-    adminDrawerView: TipQaUiElement[] = [];
-    fleetManagementView: TipQaUiElement[] = [];
+    durationView = signal<TipQaUiElement[]>([]);
+    temperatureControlView = signal<TipQaUiElement[]>([]);
+    revisionView = signal<TipQaUiElement[]>([]);
+    traceView = signal<TipQaUiElement[]>([]);
+    extraView = signal<TipQaUiElement[]>([]);
+    softwareTypeView = signal<TipQaUiElement[]>([]);
+    riPlanningView = signal<TipQaUiElement[]>([]);
+    prvntWoCloseView = signal<TipQaUiElement[]>([]);
+    itemTypeView = signal<TipQaUiElement[]>([]);
+    exportView = signal<TipQaUiElement[]>([]);
+    snControlView = signal<TipQaUiElement[]>([]);
+    generalView = signal<TipQaUiElement[]>([]);
+    adminDrawerView = signal<TipQaUiElement[]>([]);
+    fleetManagementView = signal<TipQaUiElement[]>([]);
 
     isFromUIConfiguration: boolean;
     isDataModified: boolean;
@@ -178,63 +179,34 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     acsecuritygroupdomain: AcSecurityGroupDomain; /// this need to update after migrate AC > Security Group
 
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    vari: any[];
-
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(e: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(e);
-    }
+    infoDrillDownRef = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
 
     productGroupFindForm = new LazyLoadedChildHelper<ProductGroupFindFormComponent>();
-
-    @ViewChild(ProductGroupFindFormComponent) set productGroupFindFormInit(e: ProductGroupFindFormComponent) {
-        this.productGroupFindForm.componentSetter(e);
-    }
+    productGroupFindFormRef = viewChild<ProductGroupFindFormComponent>(ProductGroupFindFormComponent);
 
     productSubGroupFindForm = new LazyLoadedChildHelper<ProductSubGroupFindFormComponent>();
-
-    @ViewChild(ProductSubGroupFindFormComponent) set productSubGroupFindFormInit(e: ProductSubGroupFindFormComponent) {
-        this.productSubGroupFindForm.componentSetter(e);
-    }
+    productSubGroupFindFormRef = viewChild<ProductSubGroupFindFormComponent>(ProductSubGroupFindFormComponent);
 
     routeCodeFindForm = new LazyLoadedChildHelper<RouteCodeFindFormComponent>();
-
-    @ViewChild(RouteCodeFindFormComponent) set routeCodeFindFormInit(e: RouteCodeFindFormComponent) {
-        this.routeCodeFindForm.componentSetter(e);
-    }
+    routeCodeFindFormRef = viewChild<RouteCodeFindFormComponent>(RouteCodeFindFormComponent);
 
     partGroupFindForm = new LazyLoadedChildHelper<PartGroupFindFormComponent>();
-
-    @ViewChild(PartGroupFindFormComponent) set partGroupFindFormInit(e: PartGroupFindFormComponent) {
-        this.partGroupFindForm.componentSetter(e);
-    }
+    partGroupFindFormRef = viewChild<PartGroupFindFormComponent>(PartGroupFindFormComponent);
 
     factoryFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>();
-
-    @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(e: FactoryFindFormComponent) {
-        this.factoryFindForm.componentSetter(e);
-    }
+    factoryFindFormRef = viewChild<FactoryFindFormComponent>(FactoryFindFormComponent);
 
     commodityFindForm = new LazyLoadedChildHelper<CommodityFindFormComponent>();
-
-    @ViewChild(CommodityFindFormComponent) set commodityFindFormInit(e: CommodityFindFormComponent) {
-        this.commodityFindForm.componentSetter(e);
-    }
+    commodityFindFormRef = viewChild<CommodityFindFormComponent>(CommodityFindFormComponent);
 
     partCriticalityFindForm = new LazyLoadedChildHelper<PartCriticalityFindFormComponent>();
-
-    @ViewChild(PartCriticalityFindFormComponent) set partCriticalityFindFormInit(e: PartCriticalityFindFormComponent) {
-        this.partCriticalityFindForm.componentSetter(e);
-    }
+    partCriticalityFindFormRef = viewChild<PartCriticalityFindFormComponent>(PartCriticalityFindFormComponent);
 
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
+    dataSegmentFindFormRef = viewChild<DataSegmentFindFormComponent>(DataSegmentFindFormComponent);
 
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(e: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(e);
-    }
-
-    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-
-    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
+    zoomMemoForm = viewChild.required<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
+    adminUiDrawer = viewChild.required<TipAdminUiDrawerComponent>(TipAdminUiDrawerComponent);
 
     constructor(itemMasterPartNumberService: ItemMasterPartNumberService, itemMasterDomain: ItemMasterDomain, tipSharedService: TipSharedService, itemmasteruiconfigdomain: ItemMasterUiConfigDomain, acsecuritygroupdomain: AcSecurityGroupDomain, angularDataService: AngularDataService, router: Router) {
         super("itemMasterPartNumber", itemMasterDomain, tipSharedService, router);
@@ -245,6 +217,61 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.itemmasteruiconfigdomain = itemmasteruiconfigdomain;
         this.acsecuritygroupdomain = acsecuritygroupdomain;
 
+        // Reactively initialize lazy loaded components when they appear in DOM
+        effect(() => {
+            this.initializeLazyLoadedComponents();
+        });
+    }
+
+    /**
+     * Initialize lazy loaded component references.
+     * Called reactively by effect() when components appear in DOM.
+     */
+    private initializeLazyLoadedComponents(): void {
+        const infoDrillDown = this.infoDrillDownRef();
+        if (infoDrillDown) {
+            this.infoDrillDown.componentSetter(infoDrillDown);
+        }
+
+        const productGroupForm = this.productGroupFindFormRef();
+        if (productGroupForm) {
+            this.productGroupFindForm.componentSetter(productGroupForm);
+        }
+
+        const productSubGroupForm = this.productSubGroupFindFormRef();
+        if (productSubGroupForm) {
+            this.productSubGroupFindForm.componentSetter(productSubGroupForm);
+        }
+
+        const routeCodeForm = this.routeCodeFindFormRef();
+        if (routeCodeForm) {
+            this.routeCodeFindForm.componentSetter(routeCodeForm);
+        }
+
+        const partGroupForm = this.partGroupFindFormRef();
+        if (partGroupForm) {
+            this.partGroupFindForm.componentSetter(partGroupForm);
+        }
+
+        const factoryForm = this.factoryFindFormRef();
+        if (factoryForm) {
+            this.factoryFindForm.componentSetter(factoryForm);
+        }
+
+        const commodityForm = this.commodityFindFormRef();
+        if (commodityForm) {
+            this.commodityFindForm.componentSetter(commodityForm);
+        }
+
+        const partCriticalityForm = this.partCriticalityFindFormRef();
+        if (partCriticalityForm) {
+            this.partCriticalityFindForm.componentSetter(partCriticalityForm);
+        }
+
+        const dataSegmentForm = this.dataSegmentFindFormRef();
+        if (dataSegmentForm) {
+            this.dataSegmentFindForm.componentSetter(dataSegmentForm);
+        }
     }
 
     ngOnInit(): void {
@@ -315,7 +342,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
 
             this.updateUiConfigFromUiConfig();
             this.setLanguageFromUiConfiguration();
-            this.adminUiDrawer.handleAdminUIPaneOpenClose("ItemMasterPartNumberParentId", false);
+            this.adminUiDrawer().handleAdminUIPaneOpenClose("ItemMasterPartNumberParentId", false);
         }
         this.initUISortingOptions();
         this.getSnSetUp();
@@ -349,20 +376,19 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     setLanguageFromUiConfiguration() : void {
         const lang = lodash.get(this, "acsecuritygroupdomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [lang];
+            this.lang.set(lang);
         }
     }
 
     getIntervalControlListGridConfig() : TipGridConfig<GItemMasterIntControl>{
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.domain.intervalControlListGridContainer);
-        gridConfig.columns = this.itemMasterPartNumberService.getIntervalControlListGridColumns(this.vari[0]);
+        gridConfig.columns = this.itemMasterPartNumberService.getIntervalControlListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'cell',
-            "allowUpdating": !this.isScreenReadOnly,
-        };
+            "allowUpdating": !this.isScreenReadOnly};
         gridConfig.height = 200;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -370,11 +396,9 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             if (this.domain.intervalControlListGridData.length > 0) {
                 this.gridDataSource.initializeSelectionOnContentReady(e.component, {
                     forceSelection: true,
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
-                })
+                    changeRecordSelection: this.changeSelectedRow.bind(this)})
                 this.gridDataSource.applyFilterAndSortingChanges(e.component, {
-                    changeRecordSelection: this.changeSelectedRow.bind(this),
-                });
+                    changeRecordSelection: this.changeSelectedRow.bind(this)});
             }
             e.component.endUpdate();
             this.gridDataSource.storeState(e.component, this.setIntervalControlGridSetting.bind(this.domain));
@@ -441,14 +465,14 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         this.uiConfig = this.domain.uiConfigObject;
         this.updateRecordsToElementsRelation();
         let uiConfigRev = this.uiConfig.uiConfigRev;
-        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView, true);
-        let revisionView = uiLayoutUtils.getViewWithoutDataSources(this.revisionView, true);
-        let durationView = uiLayoutUtils.getViewWithoutDataSources(this.durationView, true);
-        let traceView = uiLayoutUtils.getViewWithoutDataSources(this.traceView, true);
-        let extraView = uiLayoutUtils.getViewWithoutDataSources(this.extraView, true);
-        let temperatureControlView = uiLayoutUtils.getViewWithoutDataSources(this.temperatureControlView, true);
-        let fleetManagementView = uiLayoutUtils.getViewWithoutDataSources(this.fleetManagementView, true);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let generalView = uiLayoutUtils.getViewWithoutDataSources(this.generalView(), true);
+        let revisionView = uiLayoutUtils.getViewWithoutDataSources(this.revisionView(), true);
+        let durationView = uiLayoutUtils.getViewWithoutDataSources(this.durationView(), true);
+        let traceView = uiLayoutUtils.getViewWithoutDataSources(this.traceView(), true);
+        let extraView = uiLayoutUtils.getViewWithoutDataSources(this.extraView(), true);
+        let temperatureControlView = uiLayoutUtils.getViewWithoutDataSources(this.temperatureControlView(), true);
+        let fleetManagementView = uiLayoutUtils.getViewWithoutDataSources(this.fleetManagementView(), true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView(), true);
 
         let uiLayout = {
             "generalView": generalView,
@@ -458,8 +482,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             "extraView": extraView,
             "temperatureControlView": temperatureControlView,
             "fleetManagementView": fleetManagementView,
-            "adminDrawerView": adminDrawerView,
-        };
+            "adminDrawerView": adminDrawerView};
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
 
         let params: SaveLayoutRequestDTO = {
@@ -472,7 +495,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         };
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                this.warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
                 this.showWarningMessage(this.warningMessage);
             }
         });
@@ -481,7 +504,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     loadDataOnScreen() : void {
         let self = this;
         this.dataLoading = true;
-        this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.currentSelectedRecord);
+        this.itemMasterRecord = this.domain.modifiedItemMasterRecord ? lodash.cloneDeep(this.domain.modifiedItemMasterRecord) : lodash.cloneDeep(this.domain.getCurrentSelectedRecord());
         if (this.domain.recordCreationInProcess) {
             this.createNewRecord();
         }
@@ -504,14 +527,14 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             this.isScreenReadOnly = true;
             if (!this.itemmasteruiconfigdomain || !this.itemmasteruiconfigdomain.securityGroupRecord
                 || this.itemmasteruiconfigdomain.securityGroupRecord.rstatus != "A") {
-                this.disableValidationIcons(this.generalView);
-                this.disableValidationIcons(this.revisionView);
-                this.disableValidationIcons(this.durationView);
-                this.disableValidationIcons(this.traceView);
-                this.disableValidationIcons(this.extraView);
-                this.disableValidationIcons(this.temperatureControlView);
-                this.disableValidationIcons(this.fleetManagementView);
-                this.disableValidationIcons(this.adminDrawerView);
+                this.generalView.update(view => { this.disableValidationIcons(view); return view; });
+                this.revisionView.update(view => { this.disableValidationIcons(view); return view; });
+                this.durationView.update(view => { this.disableValidationIcons(view); return view; });
+                this.traceView.update(view => { this.disableValidationIcons(view); return view; });
+                this.extraView.update(view => { this.disableValidationIcons(view); return view; });
+                this.temperatureControlView.update(view => { this.disableValidationIcons(view); return view; });
+                this.fleetManagementView.update(view => { this.disableValidationIcons(view); return view; });
+                this.adminDrawerView.update(view => { this.disableValidationIcons(view); return view; });
             }
         }
         this.domain.saveDataDisable = !(this.domain.modifiedItemMasterRecord || this.domain.recordCreationInProcess);
@@ -697,7 +720,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             "update": () => {
                 if (this.receiving) {
                     let self = this;
-                    this.adminDrawerView.map(function (i) {
+                    this.adminDrawerView().map(function (i) {
                         if (i.isLocked) {
                             i.isLocked = false;
                             self.updateUiConfig();
@@ -719,20 +742,15 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             !this.itemmasteruiconfigdomain || !this.itemmasteruiconfigdomain.securityGroupRecord
             || this.itemmasteruiconfigdomain.securityGroupRecord.rstatus != "A") {
             this.sortableOptionsAdminDrawer = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsGeneralView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsRevisionView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsDurationView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsTraceView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsExtraView = {
                 "disabled": true
             };
@@ -763,15 +781,21 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
 
     updateViews() : void {
         this.itemMasterRecordOrig = lodash.cloneDeep(this.itemMasterRecord);
-        let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.fleetManagementView, this.adminDrawerView];
+        let combinedArrayOfAllSection = [this.generalView(), this.revisionView(), this.durationView(), this.traceView(), this.extraView(), this.temperatureControlView(), this.fleetManagementView(), this.adminDrawerView()];
         combinedArrayOfAllSection.forEach(view => uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view));
         this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
     }
 
     /**Set screen in view only mode */
     setScreenViewOnly(canEditThisStatus) : void {
-        let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.fleetManagementView, this.adminDrawerView];
-        uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
+        this.generalView.update(view => { uiLayoutUtils.setScreenViewOnly([view]); return view; });
+        this.revisionView.update(view => { uiLayoutUtils.setScreenViewOnly([view]); return view; });
+        this.durationView.update(view => { uiLayoutUtils.setScreenViewOnly([view]); return view; });
+        this.traceView.update(view => { uiLayoutUtils.setScreenViewOnly([view]); return view; });
+        this.extraView.update(view => { uiLayoutUtils.setScreenViewOnly([view]); return view; });
+        this.temperatureControlView.update(view => { uiLayoutUtils.setScreenViewOnly([view]); return view; });
+        this.fleetManagementView.update(view => { uiLayoutUtils.setScreenViewOnly([view]); return view; });
+        this.adminDrawerView.update(view => { uiLayoutUtils.setScreenViewOnly([view]); return view; });
     }
 
     isElementValid(element) : void {
@@ -786,14 +810,14 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             this.validData = false;
             if (this.focusId == "") {
                 if (element.elementType == 'number') {
-                    this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+                    this.warningMessage = this.lang().ENTER_VALID_QUANTITY;
                 } else {
-                    this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+                    this.warningMessage = this.lang().ENTER_VALID_VARIABLE;
                 }
                 if (element.isCustomElement) {
                     this.warningMessage = this.warningMessage.replace("%1%", element.label);
                 } else {
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang()[element.displayLabelID]);
                 }
                 this.focusId = element.id;
             }
@@ -825,42 +849,50 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             //* creating a clone of the grid component so that we do not lose it after merging the layouts below.
             //! clonedeep causes the screen to become slow, and often results in call stack error.
             //* since the actual grid component is not modified below, using clone is enough.
-            let intervalControlElementGrid = lodash.clone(this.fleetManagementView[0].dataGrid);
+            let intervalControlElementGrid = lodash.clone(this.fleetManagementView()[0].dataGrid);
 
             super.loadUILayout(params).then(result => {
                 if (result && lodash.isString(result.layoutObject)) {
                     let uiLayoutObj = JSON.parse(result.layoutObject);
                     if (uiLayoutObj) {
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([uiLayoutObj.generalView, uiLayoutObj.revisionView, uiLayoutObj.durationView, uiLayoutObj.traceView, uiLayoutObj.extraView, uiLayoutObj.temperatureControlView, uiLayoutObj.fleetManagementView, uiLayoutObj.adminDrawerView]);
-                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.fleetManagementView, this.adminDrawerView]);
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([this.generalView(), this.revisionView(), this.durationView(), this.traceView(), this.extraView(), this.temperatureControlView(), this.fleetManagementView(), this.adminDrawerView()]);
                         if (uiLayoutObj.generalView) {
-                            this.generalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements);
+                            this.generalView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.generalView, this.generalView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.revisionView) {
-                            this.revisionView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.revisionView, this.revisionView, allSavedElements, allDefaultElements);
+                            this.revisionView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.revisionView, this.revisionView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.durationView) {
-                            this.durationView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.durationView, this.durationView, allSavedElements, allDefaultElements);
+                            this.durationView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.durationView, this.durationView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.traceView) {
-                            this.traceView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.traceView, this.traceView, allSavedElements, allDefaultElements);
+                            this.traceView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.traceView, this.traceView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.extraView) {
-                            this.extraView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.extraView, this.extraView, allSavedElements, allDefaultElements);
+                            this.extraView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.extraView, this.extraView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.temperatureControlView) {
-                            this.temperatureControlView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.temperatureControlView, this.temperatureControlView, allSavedElements, allDefaultElements);
+                            this.temperatureControlView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.temperatureControlView, this.temperatureControlView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.fleetManagementView) {
-                            this.fleetManagementView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.fleetManagementView, this.fleetManagementView, allSavedElements, allDefaultElements);
+                            this.fleetManagementView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.fleetManagementView, this.fleetManagementView(), allSavedElements, allDefaultElements));
                         }
                         if (uiLayoutObj.adminDrawerView) {
-                            this.adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
+                            this.adminDrawerView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView(), allSavedElements, allDefaultElements));
                         }
                     }
                 }
-                let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.fleetManagementView, this.adminDrawerView];
-                combinedArrayOfAllSection.forEach(view => uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view));
+                // Apply empty data source and default values with proper signal updates
+                this.generalView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+                this.revisionView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+                this.durationView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+                this.traceView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+                this.extraView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+                this.temperatureControlView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+                this.fleetManagementView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+                this.adminDrawerView.update(view => { uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(view); return view; });
+                let combinedArrayOfAllSection = [this.generalView(), this.revisionView(), this.durationView(), this.traceView(), this.extraView(), this.temperatureControlView(), this.fleetManagementView(), this.adminDrawerView()];
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 //* assigning the previously cloned grid component back to the element
                 this.lookUpUIElementById.get("intervalControl").dataGrid = intervalControlElementGrid;
@@ -882,13 +914,13 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
 
     getAllAttachmentBarComponents(): TipAttachmentBarComponent[] {
         let attachmentBarComponentArray: TipAttachmentBarComponent[] = [];
-        this.generalView.forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
-        this.revisionView.forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
-        this.durationView.forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
-        this.traceView.forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
-        this.extraView.forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
-        this.temperatureControlView.forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
-        this.fleetManagementView.forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
+        this.generalView().forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
+        this.revisionView().forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
+        this.durationView().forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
+        this.traceView().forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
+        this.extraView().forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
+        this.temperatureControlView().forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
+        this.fleetManagementView().forEach(element => attachmentBarComponentArray.push(element.attachmentBarComponent));
         return attachmentBarComponentArray.filter(settings => settings);
     }
 
@@ -910,8 +942,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
             let alreadyHidden = false;
-            for (let i = 0; i < this.adminDrawerView.length; i++) {
-                let hiddenElement = this.adminDrawerView[i];
+            for (let i = 0; i < this.adminDrawerView().length; i++) {
+                let hiddenElement = this.adminDrawerView()[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
                     alreadyHidden = true;
@@ -923,28 +955,28 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
                 this.lookUpUIElementById.delete(element);
                 elmentToMove.isVisible = true;
-                this.generalView = this.generalView.filter(function (el) {
+                this.generalView.set(this.generalView().filter(function (el) {
                     return el.id != element;
-                });
-                this.revisionView = this.revisionView.filter(function (el) {
+                }));
+                this.revisionView.set(this.revisionView().filter(function (el) {
                     return el.id != element;
-                });
-                this.durationView = this.durationView.filter(function (el) {
+                }));
+                this.durationView.set(this.durationView().filter(function (el) {
                     return el.id != element;
-                });
-                this.traceView = this.traceView.filter(function (el) {
+                }));
+                this.traceView.set(this.traceView().filter(function (el) {
                     return el.id != element;
-                });
-                this.extraView = this.extraView.filter(function (el) {
+                }));
+                this.extraView.set(this.extraView().filter(function (el) {
                     return el.id != element;
-                });
-                this.temperatureControlView = this.temperatureControlView.filter(function (el) {
+                }));
+                this.temperatureControlView.set(this.temperatureControlView().filter(function (el) {
                     return el.id != element;
-                });
-                this.fleetManagementView = this.fleetManagementView.filter(function (el) {
+                }));
+                this.fleetManagementView.set(this.fleetManagementView().filter(function (el) {
                     return el.id != element;
-                });
-                this.adminDrawerView.push(elmentToMove);
+                }));
+                this.adminDrawerView.update(arr => [...arr, elmentToMove]);
                 this.lookUpUIElementById.set(elmentToMove.id, elmentToMove);
             }
         }
@@ -968,8 +1000,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
             let alreadyHidden = false;
-            for (let i = 0; i < this.adminDrawerView.length; i++) {
-                let hiddenElement = this.adminDrawerView[i];
+            for (let i = 0; i < this.adminDrawerView().length; i++) {
+                let hiddenElement = this.adminDrawerView()[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
                     alreadyHidden = true;
@@ -981,28 +1013,28 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
                 this.lookUpUIElementById.delete(element);
                 elmentToMove.isVisible = true;
-                this.generalView = this.generalView.filter(function (el) {
+                this.generalView.set(this.generalView().filter(function (el) {
                     return el.id != element;
-                });
-                this.revisionView = this.revisionView.filter(function (el) {
+                }));
+                this.revisionView.set(this.revisionView().filter(function (el) {
                     return el.id != element;
-                });
-                this.durationView = this.durationView.filter(function (el) {
+                }));
+                this.durationView.set(this.durationView().filter(function (el) {
                     return el.id != element;
-                });
-                this.traceView = this.traceView.filter(function (el) {
+                }));
+                this.traceView.set(this.traceView().filter(function (el) {
                     return el.id != element;
-                });
-                this.extraView = this.extraView.filter(function (el) {
+                }));
+                this.extraView.set(this.extraView().filter(function (el) {
                     return el.id != element;
-                });
-                this.temperatureControlView = this.temperatureControlView.filter(function (el) {
+                }));
+                this.temperatureControlView.set(this.temperatureControlView().filter(function (el) {
                     return el.id != element;
-                });
-                this.fleetManagementView = this.fleetManagementView.filter(function (el) {
+                }));
+                this.fleetManagementView.set(this.fleetManagementView().filter(function (el) {
                     return el.id != element;
-                });
-                this.adminDrawerView.push(elmentToMove);
+                }));
+                this.adminDrawerView.update(arr => [...arr, elmentToMove]);
                 this.lookUpUIElementById.set(elmentToMove.id, elmentToMove);
             }
         }
@@ -1163,19 +1195,19 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() : void {
-        let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.fleetManagementView, this.adminDrawerView];
+        let combinedArrayOfAllSection = [this.generalView(), this.revisionView(), this.durationView(), this.traceView(), this.extraView(), this.temperatureControlView(), this.fleetManagementView(), this.adminDrawerView()];
         uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the uiConfig in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() : void {
-        let combinedArrayOfAllSection = [this.generalView, this.revisionView, this.durationView, this.traceView, this.extraView, this.temperatureControlView, this.fleetManagementView, this.adminDrawerView];
+        let combinedArrayOfAllSection = [this.generalView(), this.revisionView(), this.durationView(), this.traceView(), this.extraView(), this.temperatureControlView(), this.fleetManagementView(), this.adminDrawerView()];
         uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateUiConfig.bind(this));
     }
 
     defaultUiFields() : void {
-        this.adminDrawerView = [];
-        this.generalView = [{
+        this.adminDrawerView.set([]);
+        this.generalView.set([{
             "id": "partNumber",
             "elementType": "input",
             "displayLabelID": "PART_NUMBER",
@@ -1699,8 +1731,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isValidationIconVisible": false,
                 "helpdoc_key": "AS9102_PART_TYPE"
             }
-    ];
-        this.durationView = [{
+    ]);
+        this.durationView.set([{
             "id": "durationOnlyLabel",
             "elementType": "label",
             "displayLabelID": "SHELF_LIFE_SETUP",
@@ -1829,8 +1861,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isValidationIconVisible": false,
                 "helpdoc_key": "LIFE_LIMIT_DAYS"
             }
-    ];
-        this.temperatureControlView = [
+    ]);
+        this.temperatureControlView.set([
             {
                 "id": "temperatureControlLabel",
                 "elementType": "label",
@@ -2160,8 +2192,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isNullIconVisible": false,
                 "isValidationIconVisible": false
             }
-    ];
-        this.revisionView = [{
+    ]);
+        this.revisionView.set([{
             "id": "revisionLabel",
             "elementType": "label",
             "displayLabelID": "REVISION",
@@ -2238,8 +2270,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isValidationIconVisible": false,
                 "helpdoc_key": "BUSINESS_UNIT"
             }
-    ];
-        this.traceView = [{
+    ]);
+        this.traceView.set([{
             "id": "traceByLabel",
             "elementType": "label",
             "displayLabelID": "TRACE_BY",
@@ -2430,8 +2462,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isValidationIconVisible": false,
                 "helpdoc_key": "INVENTORY_ITEM_NUMBER"
             }
-    ];
-        this.extraView = [{
+    ]);
+        this.extraView.set([{
             "id": "itemType",
             "elementType": "radiogroup",
             "displayLabelID": "ITEM_TYPE",
@@ -2613,8 +2645,8 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "isValidationIconVisible": false,
                 "helpdoc_key": "SOFTWARE_TYPE"
             }
-    ];
-        this.fleetManagementView = [{
+    ]);
+        this.fleetManagementView.set([{
             "id": "intervalControl",
             "elementType": "intervalControl",
             "displayLabelID": "INTERVAL_CONTROL",
@@ -2642,16 +2674,16 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             "isNullIconVisible": false,
             "isValidationIconVisible": false
         }
-    ];
+    ]);
 
         if (this.isFromUIConfig && this.acsecuritygroupdomain) {
-            [...this.generalView,
-                ...this.durationView,
-                ...this.temperatureControlView,
-                ...this.revisionView,
-                ...this.traceView,
-                ...this.extraView,
-                ...this.fleetManagementView
+            [...this.generalView(),
+                ...this.durationView(),
+                ...this.temperatureControlView(),
+                ...this.revisionView(),
+                ...this.traceView(),
+                ...this.extraView(),
+                ...this.fleetManagementView()
             ]
                 .forEach(element => {
                     if (element) {/// this is need to check after migrate of AC > Security Group TWJ-8949
@@ -2670,7 +2702,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             };
             this.itemMasterPartNumberService.validatePartNum(params).subscribe(data => {
                 if (data.isValidPartNumber) {
-                    this.warningMessage = this.vari[0].DUPLICATE_PART_NUMBER_EXIST;
+                    this.warningMessage = this.lang().DUPLICATE_PART_NUMBER_EXIST;
                     this.showWarningMessage(this.warningMessage);
                 }
             });
@@ -2809,16 +2841,16 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
     }
 
     drilldownPartBuyer(): void {
-        this.showInfoDrilldownFrom(this.itemMasterRecord.partBuyer, this.vari[0].BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
+        this.showInfoDrilldownFrom(this.itemMasterRecord.partBuyer, this.lang().BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
     }
 
     drilldownPartPlanner(): void {
-        this.showInfoDrilldownFrom(this.itemMasterRecord.partPlanner, this.vari[0].PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+        this.showInfoDrilldownFrom(this.itemMasterRecord.partPlanner, this.lang().PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
     }
 
     openZoomMemoForm: TipQaUiEvent = (e, element) => {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element);
+        this.zoomMemoForm().openZoomMemoForm(element);
     }
 
     temperatureControlledItemDataChange(): void {
@@ -2838,11 +2870,10 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             let self = this;
             let params: GetCommodityCodesRequestDTO = {
                 "commodityCode": this.itemMasterRecord.commRefNum.toUpperCase(),
-                "businessUnit": this.userData.businessUnit,
-            };
+                "businessUnit": this.userData.businessUnit};
             this.itemMasterPartNumberService.getCommodityCode(params).subscribe(data => {
                 if (data.message) {
-                    this.messageDialogBoxService.show(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showMessageBox(self.getVariMessage(data.message), self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.commodityCodeList && data.commodityCodeList.length > 0) {
                         this.itemMasterRecord.receivingOpportunityCount = data.commodityCodeList[0].opportunityCount;
@@ -2872,11 +2903,11 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
-                    this.messageDialogBoxService.show(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showMessageBox(this.getVariMessage("DUPLICATE_DATA_SEGMENT_IN_TAB"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElementToAdd: TipQaUiElement = {};
                     newElementToAdd = this.prepareElementToDisplay(selectedElements[i], true);
-                    this.adminDrawerView.push(newElementToAdd);
+                    this.adminDrawerView.update(arr => [...arr, newElementToAdd]);
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
@@ -2899,15 +2930,15 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.itemMasterPartNumberService.getAllCustomElements(params)).then(data => {
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showMessageBox(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.elements && data.elements.length > 0) {
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = false;
                     for (let i = 0; i < data.elements.length; i++) {
                         let newElementToAdd: TipQaUiElement = {};
                         newElementToAdd = this.prepareElementToDisplay(data.elements[i]);
-                        if (this.adminDrawerView) {
-                            this.adminDrawerView.push(newElementToAdd);
+                        if (this.adminDrawerView()) {
+                            this.adminDrawerView.update(arr => [...arr, newElementToAdd]);
                         }
                     }
                 }
@@ -3021,7 +3052,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             };
             return firstValueFrom(this.itemMasterPartNumberService.getSavedCustomElementDataForIm(params)).then(data => {
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showMessageBox(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.customElementsData) {
                     this.assignCustomDataToElement(data.customElementsData);
                 }
@@ -3092,12 +3123,11 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 "loginId": this.userData.loginId,
                 "businessUnit": this.userData.businessUnit,
                 "moduleSn": itemMasterRecord.gitemMasterPk,
-                "screenName": this.name,
-            };
+                "screenName": this.name};
             this.itemMasterPartNumberService.saveImCustomElementData(params).subscribe(data => {
                 let message = this.getVariMessage(data.message);
                 if (message) {
-                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
         }
@@ -3182,7 +3212,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             this.itemMasterPartNumberService.updateRecordsToElementsRelation(params).subscribe(data => {
                 let message = this.getVariMessage(data.message);
                 if (message) {
-                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.isCustomElementUpdated = false;
                 }
@@ -3214,7 +3244,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
             };
             this.itemMasterPartNumberService.getIntervalControl(params).subscribe(data => {
                 if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showMessageBox(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.intervalControlListGridData.splice(0, this.domain.intervalControlListGridData.length, ...data.intervalControlList);
                     this.domain.intervalControlDataGrid.getGridInstance().refresh();
@@ -3256,7 +3286,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
         };
         this.itemMasterPartNumberService.saveUpdateIntervalControl(params).subscribe(data => {
             if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showMessageBox(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
     }
@@ -3431,7 +3461,7 @@ export class ItemMasterPartNumber extends ItemMasterCommonController implements 
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isDataModified || this.domain.modifiedItemMasterRecord || (this.isFromUIConfig && (this.itemmasteruiconfigdomain.uiConfigEdited || this.acsecuritygroupdomain.isLanguageEdited())) && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else if (!this.isFromUIConfig) {

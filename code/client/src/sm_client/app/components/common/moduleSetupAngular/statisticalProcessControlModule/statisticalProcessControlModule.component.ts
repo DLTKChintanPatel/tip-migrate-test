@@ -1,5 +1,5 @@
 'use strict';
-import { Component, ElementRef, Input, ViewChild } from "@angular/core";
+import { Component, ElementRef, ViewChild, input } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -23,9 +23,8 @@ import { Enums, MESSAGE_DIALOG_BOX } from "../../enums-angular";
     ]
 })
 export class StatisticalProcessControlModuleComponent {
-    @Input() lang: any;
+    lang = input<any>();
     userData: any;
-    vari: any;
     viewOnlyUser: boolean;
     name: string;
     securityGroup: string;
@@ -37,7 +36,6 @@ export class StatisticalProcessControlModuleComponent {
     constructor(private statisticalProcessControlModuleService: StatisticalProcessControlModuleService, private tipSharedService: TipSharedService) {
         this.name = 'statisticalProcessControlModule';
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
-        this.vari = this.tipSharedService.angularDataService.returnLanguage();
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
         } else {
@@ -83,8 +81,8 @@ export class StatisticalProcessControlModuleComponent {
 
     showWarningMessage(keyFori18nTranslation) {
         let translatedi18nPropertyValue = keyFori18nTranslation.trim();
-        if (this.vari[0][translatedi18nPropertyValue]) {
-            translatedi18nPropertyValue = this.vari[0][translatedi18nPropertyValue];
+        if (this.lang()[translatedi18nPropertyValue]) {
+            translatedi18nPropertyValue = this.lang()[translatedi18nPropertyValue];
         }
         this.tipSharedService.messageDialogBoxService.show(translatedi18nPropertyValue, MESSAGE_DIALOG_BOX.OK);
     }

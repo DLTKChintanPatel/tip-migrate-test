@@ -750,10 +750,12 @@ public class AccessControlService {
                 if(isValid) {
                     PersonnelIdFindFormResponseListDTO personnelList = tmPersonnelDAO.getTmPersonnelRecordList(businessUnitList, null, request.getLoginid(), null,
                             null, null, null, null, null, null, null, null, null);
-                    if(!isNull(personnelList.getPersonnelIdList()) && personnelList.getPersonnelIdList().size() > 0  &&
-                            !isNull(request.getCurrentBusinessUnit()) && !isNullorEmpty(request.getCurrentBusinessUnit().getDeptNum()) &&
-                            !request.getCurrentBusinessUnit().getDeptNum().equals(personnelList.getPersonnelIdList().get(0).getDeptNum()) ) {
-                        this.saveTmPersonnelRelatedData(personnelList, session, request.getCurrentBusinessUnit().getDeptNum());
+                    if(!isNull(personnelList.getPersonnelIdList()) && personnelList.getPersonnelIdList().size() > 0) {
+                        String deptNumToSync = (!isNull(request.getCurrentBusinessUnit())
+                                && !isNullorEmpty(request.getCurrentBusinessUnit().getDeptNum())
+                                && !request.getCurrentBusinessUnit().getDeptNum().equals(personnelList.getPersonnelIdList().get(0).getDeptNum()))
+                                ? request.getCurrentBusinessUnit().getDeptNum() : null;
+                        this.saveTmPersonnelRelatedData(personnelList, session, deptNumToSync, acIdsDTO);
                     }
                     if(!isNull(acIdsDTO)) {
                     PropertyHelper.copyProperties(request.getAcIds(), acIdsToSave, PropertyHelper.getNullPropertyNames(acIdsDTO));
@@ -791,7 +793,7 @@ public class AccessControlService {
                     if(!isNull(request.getIsPersonnelIdRecordModified()) && request.getIsPersonnelIdRecordModified() && !isNull(personnelListWithLoginId) && !isNull(personnelListWithLoginId.getPersonnelIdList()) && personnelListWithLoginId.getPersonnelIdList().size() > 0){
                         acIdsToSave.setPersonnelId(personnelListWithLoginId.getPersonnelIdList().get(0).getPersonnelId());
                         personnelListWithLoginId.getPersonnelIdList().get(0).setLoginId(acIdsToSave.getLoginid());
-                        this.saveTmPersonnelRelatedData(personnelListWithLoginId, session, null);
+                        this.saveTmPersonnelRelatedData(personnelListWithLoginId, session, null, acIdsDTO);
                     }
 
                     if(createNew) {
@@ -898,6 +900,9 @@ public class AccessControlService {
         tmPersonnelDTO.setLastname(acIdsDTO.getLastname());
         tmPersonnelDTO.setBusinessUnit(acIdsDTO.getDfltBusinessUnit());
         tmPersonnelDTO.setFirstInitial(acIdsDTO.getFirstInitial());
+        tmPersonnelDTO.setPhone(acIdsDTO.getPhone());
+        tmPersonnelDTO.setPhoneExtension(acIdsDTO.getPhoneExtension());
+        tmPersonnelDTO.setEmail(acIdsDTO.getEmail());
         tmPersonnelDTO.setValidDl("F");
         tmPersonnelDTO.setDevPlanCreated("F");
 
@@ -1039,9 +1044,18 @@ public class AccessControlService {
         return response;
     }
     
-    private void saveTmPersonnelRelatedData(PersonnelIdFindFormResponseListDTO personnelListWithLoginId, Session session, String deptNum) throws SQLException, Exception{
+    private void saveTmPersonnelRelatedData(PersonnelIdFindFormResponseListDTO personnelListWithLoginId, Session session, String deptNum, AcIdsDTO acIdsDTO) throws SQLException, Exception{
         TmPersonnel tmPersonnel = tmPersonnelDAO.getTmPersonnelRecordByPk(personnelListWithLoginId.getPersonnelIdList().get(0).getTmPersonnelPk());
         tmPersonnel.setLoginid(personnelListWithLoginId.getPersonnelIdList().get(0).getLoginId());
+        if (acIdsDTO != null) {
+            if (!isNullorEmpty(acIdsDTO.getFirstname()))      { tmPersonnel.setFirstname(acIdsDTO.getFirstname()); }
+            if (!isNullorEmpty(acIdsDTO.getLastname()))       { tmPersonnel.setLastname(acIdsDTO.getLastname()); }
+            if (!isNullorEmpty(acIdsDTO.getFirstInitial()))   { tmPersonnel.setFirstInitial(acIdsDTO.getFirstInitial()); }
+            if (!isNullorEmpty(acIdsDTO.getPhone()))          { tmPersonnel.setPhone(acIdsDTO.getPhone()); }
+            if (!isNullorEmpty(acIdsDTO.getPhoneExtension())) { tmPersonnel.setPhoneExtension(acIdsDTO.getPhoneExtension()); }
+            if (!isNullorEmpty(acIdsDTO.getInspStampId()))    { tmPersonnel.setInspStampId(acIdsDTO.getInspStampId()); }
+            if (!isNullorEmpty(acIdsDTO.getEmail()))          { tmPersonnel.setEmail(acIdsDTO.getEmail()); }
+        }
         tmPersonnel.setRevision(tmPersonnel.getRevision() + 1);
         tmPersonnel.setWhoModified(userInfo.getLoginId());
         tmPersonnel.setDateModified(dateUtils.getCurrentUTCDate());

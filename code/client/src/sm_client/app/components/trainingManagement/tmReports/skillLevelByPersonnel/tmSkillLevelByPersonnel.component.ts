@@ -40,7 +40,6 @@ import { LoginIdFindFormModule } from 'src/sm_client/app/components/common/findF
 export class TmSkillLevelByPersonnel extends TmReportsCommonController implements OnInit, OnDestroy {
     tmSkillLevelByPersonnelService: TmSkillLevelByPersonnelService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: TmReportsDomain;
     navigationService: NavigationService;
     screenIsViewOnly: boolean;
@@ -61,7 +60,6 @@ export class TmSkillLevelByPersonnel extends TmReportsCommonController implement
         this.tmSkillLevelByPersonnelService = tmSkillLevelByPersonnelService;
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = tmReportsDomain;
-        this.vari = this.angularDataService.languageObject;
         this.record = {};
     }
 

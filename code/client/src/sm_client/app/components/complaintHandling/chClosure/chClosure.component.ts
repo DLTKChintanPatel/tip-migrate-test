@@ -1,6 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, WritableSignal, effect, signal, viewChild, viewChildren } from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -35,20 +35,21 @@ import { GApprGroupsToLoginRel } from 'src/sm_client/app/common/dataservice/doma
 import { ChLetterListResponseDTO } from 'src/sm_client/app/common/dataservice/dto/chLetterListResponseDTO.model';
 import { StandardTextFindFormOkClickEvent } from 'src/sm_client/app/components/common/findFormAngular/standardTextFindForm/standardTextFindForm.component';
 import { map } from 'rxjs/operators';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 
 @Component({
     selector: 'ch-identification',
     templateUrl: './chClosure.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
         TipUiSortableComponent,
         TipZoomMemoFormComponent,
         GridComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipAdminUiDrawerComponent,
         DataSegmentFindFormComponent
     ]
@@ -56,63 +57,74 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 export class ChClosureComponent extends ComplaintHandlingCommonController implements OnInit, OnDestroy, AfterViewInit {
     chPwAdmin: ChPwadmin;
     stateName: string;
-    userAcceptedAllWarnings: boolean;
-    dataLoading : boolean;
-    isStatusViewOnly: boolean;
+    userAcceptedAllWarnings = signal<boolean>(false);
+    dataLoading = signal<boolean>(false);
+    isStatusViewOnly = signal<boolean>(false);
     navigationService: NavigationService;
     messageDialogBoxService: MessageDialogBoxService;
-    processClick: boolean;
+    processClick = signal<boolean>(false);
     siState: string;
     loginIdContainer: string;
     chLineItem: ChClosure;
-    currentNumber: number;
-    letterHighest: string;
-    isFirstLoad: boolean;
-    isTaskPlanEnable: boolean;
-    isFromChUIConfig: boolean;
-    hasClosureTabEditAccess: boolean;
+    letterHighest: string = "";
+    isFirstLoad = signal<boolean>(false);
+    isTaskPlanEnable = signal<boolean>(false);
+    isFromChUIConfig = signal<boolean>(false);
+    hasClosureTabEditAccess = signal<boolean>(false);
     chLineItemOrig: ChClosure;
-    sortableOptionsCHDrawer: TipUiSortableOptions;
-    sortableOptionsGeneralView : TipUiSortableOptions;
-    generalView: TipQaUiElement[] = [];
-    sortableOptionsStandardView : TipUiSortableOptions;
-    standardView: TipQaUiElement[] = [];
+    sortableOptionsCHDrawer = signal<TipUiSortableOptions>({});
+    sortableOptionsGeneralView = signal<TipUiSortableOptions>({});
+    generalView = signal<TipQaUiElement[]>([]);
+    sortableOptionsStandardView = signal<TipUiSortableOptions>({});
+    standardView = signal<TipQaUiElement[]>([]);
+    refreshDataSource = signal<number>(0);
     clsAttachSettings: TipAttachmentSettings;
     standardClosureAttachSettings: TipAttachmentSettings;
-    creatingCH: boolean;
-    isChNonTraceable: boolean;
-    loginIdGridData: GApprGroupsToLoginRel[];
+    creatingCH = signal<boolean>(false);
+    isChNonTraceable = signal<boolean>(false);
+    loginIdGridData = signal<GApprGroupsToLoginRel[]>([]);
     loginIdGridConfig: TipGridConfig<GApprGroupsToLoginRel>;
-    letterListGridData: ChLetterListResponseDTO[];
+    letterListGridData = signal<ChLetterListResponseDTO[]>([]);
     letterListGridConfig: TipGridConfig<ChLetterListResponseDTO>;
-    assignToTemp: string;
+    assignToTemp = signal<string>("");
     closureTextElement: TipQaUiElement;
     letterListGridContainer: string;
-    validData: boolean;
+    validData = signal<boolean>(true);
     // MIGRATION: StateParams replaced with any type for Angular Router compatibility
     stateParams: any;
 
-    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
-    @ViewChild("loginIdModal") loginIdModal: ElementRef;
-    @ViewChild("letterList") letterList: ElementRef;
-    @ViewChild("loginIdDataGrid") loginIdDataGrid: GridComponent;
-    @ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
-    
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormComponentInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindFormComponent.componentSetter(element);
-    }
+    adminUiDrawer = viewChild(TipAdminUiDrawerComponent);
+    loginIdModal = viewChild<ElementRef>("loginIdModal");
+    letterList = viewChild<ElementRef>("letterList");
+    loginIdDataGrid = viewChild<GridComponent>("loginIdDataGrid");
+    elementComponentList = viewChildren(TipQaUiSignalComponent);
 
-    @ViewChild(TipZoomMemoFormComponent) set zoomMemoFormInit(element: TipZoomMemoFormComponent) {
-        this.zoomMemoFormComponent.componentSetter(element);
-    }
+    dataSegmentFindFormComponentRef = viewChild(DataSegmentFindFormComponent);
 
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownFormInit(element: TipInfoDrilldownComponent) {
-        this.domain.infoDrillDownComponent.componentSetter(element);
-    }
+    zoomMemoFormComponentRef = viewChild(TipZoomMemoFormComponent);
 
-    constructor(public chClosureService: ChClosureService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, public complainthandlingservice: ComplaintHandlingService, router: Router) {
+    infoDrillDownComponentRef = viewChild(TipInfoDrilldownComponent);
+
+    constructor(public chClosureService: ChClosureService, public domain: ComplaintHandlingDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public chTypeDomain: ChTypeDomain, public complainthandlingservice: ComplaintHandlingService, router: Router, private cdr: ChangeDetectorRef) {
         super("chClosure", domain, tipSharedService, notificationService, complainthandlingservice, chTypeDomain, router);
-            
+
+        effect(() => {
+            const dataSegment = this.dataSegmentFindFormComponentRef();
+            if (dataSegment) {
+                this.dataSegmentFindFormComponent.componentSetter(dataSegment);
+            }
+
+            const zoomMemo = this.zoomMemoFormComponentRef();
+            if (zoomMemo) {
+                this.zoomMemoFormComponent.componentSetter(zoomMemo);
+            }
+
+            const infoDrill = this.infoDrillDownComponentRef();
+            if (infoDrill) {
+                this.domain.infoDrillDownComponent.componentSetter(infoDrill);
+            }
+        });
+
             // Removed UI-Router reference - replaced with NavigationService
             this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
     }
@@ -122,18 +134,18 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         this.domain.updateChType = this.updateChType.bind(this);
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
         // this.siState = this.domain.getSiStateData();
-        this.processClick = false;
+        this.processClick.set(false);
         this.siState = this.domain.getSiStateData();
         this.loginIdContainer = 'loginIdContainer';
         this.letterListGridContainer = 'letterListGridContainer';
         this.chLineItem = {};
-        this.currentNumber = 0;
-        this.isFirstLoad = false;
-        this.isTaskPlanEnable = false;
-        this.isFromChUIConfig = false;
+        this.currentNumber.set(0);
+        this.isFirstLoad.set(false);
+        this.isTaskPlanEnable.set(false);
+        this.isFromChUIConfig.set(false);
         this.domain.sName = this.lastDotName(this.tipSharedService.stateInfoService.getCurrentState());
         if ( this.tipSharedService.stateInfoService.getCurrentState().includes('chtypeuiconfig') ) {
-            this.isFromChUIConfig = true;
+            this.isFromChUIConfig.set(true);
             this.domain.clearRecordSpecificDomainData();
             this.domain.setChTypeObject(this.chTypeDomain.currentSelectedRecord);
             this.subscribeToEventQueueService(this.chTypeDomain, "CANCEL_CH_TYPE_CHANGES", () => {
@@ -150,10 +162,10 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             this.setLanguageFromUiConfiguration();
         }
 
-        this.hasClosureTabEditAccess = this.setClosureEditAccess();
+        this.hasClosureTabEditAccess.set(this.setClosureEditAccess());
         this.domain.defaultContacts = [];
         this.chLineItemOrig = {};
-        this.userAcceptedAllWarnings = false;
+        this.userAcceptedAllWarnings.set(false);
         this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
         this.setIsStatusViewOnly( false );
         this.loadData();
@@ -201,18 +213,14 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             "bindValue":  "standardClosureModalValue"
         };
 
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
-
         this.subscribeToEventQueueService(this.domain, "CREATE_LINKED_CA", () => {
             //Called from UI config tab of CH Type Setup
-            this.createCa(this.currentNumber);
+            this.createCa(this.currentNumber());
         });
 
         this.subscribeToEventQueueService(this.domain, "CREATE_LINKED_NC", () => {
             //Called from UI config tab of CH Type Setup
-            this.createNc(this.currentNumber);
+            this.createNc(this.currentNumber());
         });
 
         this.subscribeToEventQueueService(this.chTypeDomain, "UI_CONFIG_LANGUAGE_CHANGED_BROADCAST", () => {
@@ -235,8 +243,11 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     }
 
     ngAfterViewInit(): void {
-        if (this.isFromChUIConfig && this.userData.isWebAdmin) {
-            this.adminUiDrawer.handleAdminUIPaneOpenClose("CHClosureId", false);
+        if (this.isFromChUIConfig() && this.userData.isWebAdmin) {
+            const adminDrawer = this.adminUiDrawer();
+            if (adminDrawer) {
+                adminDrawer.handleAdminUIPaneOpenClose("CHClosureId", false);
+            }
         }
     }
 
@@ -247,13 +258,12 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     setLanguageFromUiConfiguration() {
         const lang = lodash.get(this, "chTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
         }
     }
 
     loadData() {
         // No need to check where it came from, chList always loads current record
-        this.dataLoading = true;
+        this.dataLoading.set(true);
         this.chData = this.domain.getChData();
         this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
         this.chRecord = this.chData.chRecord;
@@ -262,11 +272,11 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         if ( this.userData.restrictSupplier ) {
             this.getDefaultContacts();
         }
-        if ( ( this.chRecord && this.chRecord.chsn ) || this.isFromChUIConfig ) {
+        if ( ( this.chRecord && this.chRecord.chsn ) || this.isFromChUIConfig() ) {
             this.activate();
         }
         setTimeout( () => {
-            this.dataLoading = false;
+            this.dataLoading.set(false);
         }, 250 );
     }
 
@@ -279,27 +289,27 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions () {
-        this.sortableOptionsCHDrawer = {
+        this.sortableOptionsCHDrawer.set({
             "receive":     () => {
                 this.receiving = true;
             },
             "stop": () => {
                 this.chTypeDomain.recordEdited = true;
             },
-        };
-        this.sortableOptionsGeneralView = this.getSortableOptionsProperties(this.generalView, this.updateChType.bind(this));
-        this.sortableOptionsStandardView = this.getSortableOptionsProperties(this.standardView, this.updateChType.bind(this));
+        });
+        this.sortableOptionsGeneralView.set(this.getSortableOptionsProperties(this.generalView(), this.updateChType.bind(this)));
+        this.sortableOptionsStandardView.set(this.getSortableOptionsProperties(this.standardView(), this.updateChType.bind(this)));
 
-        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (this.chTypeDomain && this.chTypeDomain.isScreenReadOnly)) {
-            this.sortableOptionsCHDrawer = {
+        if ( !this.userData.isWebAdmin || !this.isFromChUIConfig() || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E' || (this.chTypeDomain && this.chTypeDomain.isScreenReadOnly)) {
+            this.sortableOptionsCHDrawer.set({
                 "disabled": true
-            };
-            this.sortableOptionsGeneralView = {
+            });
+            this.sortableOptionsGeneralView.set({
                 "disabled": true
-            };
-            this.sortableOptionsStandardView = {
+            });
+            this.sortableOptionsStandardView.set({
                 "disabled": true
-            };
+            });
         }
     }
 
@@ -346,7 +356,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     dataModified () {
         if ( this.chRecord.chsn  ) {
-            this.domain.isChUpdating = true;
+            this.domain.isChUpdating.set(true);
             //Lock the record
             super.lockChRecord(this.chRecord.chsn);
         }
@@ -360,15 +370,15 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent(): void {
-        let combinedArrayOfAllSection = [ this.generalView, this.CHDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView(), this.CHDrawerView() ];
         uiLayoutUtils.assignTypeCodeChangeEvent( combinedArrayOfAllSection, this.updateChType.bind(this) );
     }
 
     drilldownRevisedBy() {
-        if (this.isFromChUIConfig) {
+        if (this.isFromChUIConfig()) {
             return;
         }
-        this.showInfoDrillDown(this.vari[0].REVISED_BY, {
+        this.showInfoDrillDown(this.lang().REVISED_BY, {
             drilldownType:  INFO_DRILLDOWN_TYPE.ASSIGNTO,
             drilldownValue: this.chLineItem.whoModified,
             businessUnit: this.chLineItem.businessUnit
@@ -376,10 +386,10 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     }
 
     defaultUiFields (): void {
-        this.CHDrawerView = [
+        this.CHDrawerView.set([
 
-        ];
-        this.generalView = [
+        ]);
+        this.generalView.set([
             {
                 "id":             "chLetter",
                 "elementType":    "input",
@@ -400,6 +410,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 "isReadOnly":     true,
                 "width":          'col-xs-6 col-sm-3 col-md-3',
                 "dataSource":     this,
+                "dataSourceName": "this",
                 "bindValue":      "letterHighest",
                 "helpdoc_key":    "HIGHEST_LETTER"
             },
@@ -498,9 +509,9 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 "ngChangeEvent":     this.dataModified.bind(this),
                 "helpdoc_key":       "CUSTOMER_NOTIFIED"
             }
-        ];
+        ]);
 
-        this.standardView = [
+        this.standardView.set([
             {
                 "id":                      "clsCommentsText",
                 "elementType":             "attachmentbarWithTextarea",
@@ -518,11 +529,11 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 "zoomMemoEvent":       this.zoomMemoEvent.bind(this),
                 "helpdoc_key":             "CLOSURE_COMMENTS"
             }
-    ];
+        ]);
 
-        if (this.isFromChUIConfig && this.chTypeDomain) {
-            [ ...this.generalView,
-                ...this.standardView
+        if (this.isFromChUIConfig() && this.chTypeDomain && this.chTypeDomain.localizationService) {
+            [ ...this.generalView(),
+                ...this.standardView()
             ]
                 .forEach(element => {
                     if (element) {
@@ -537,16 +548,16 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         // TODO: Fix hlog usage - $log.info("isElementValid --> " + element);
 
         if (element.isRequired && element.isCustomElement && this.customElementData && ((element.elementType == 'checkbox' && this.customElementData[element.bindValue] == 'F')
-         || this.isNullOrEmpty(this.customElementData[element.bindValue]))) { 
+         || this.isNullOrEmpty(this.customElementData[element.bindValue]))) {
             this.lookUpUIElementById.get(element.id).drawRedBorder = true;
-            this.validData = false;
+            this.validData.set(false);
             if (this.focusId == "") {
                 if (element.elementType == 'number') {
-                    this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+                    this.warningMessage = this.lang().ENTER_VALID_QUANTITY;
                 } else {
-                    this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+                    this.warningMessage = this.lang().ENTER_VALID_VARIABLE;
                 }
-                this.warningMessage = this.warningMessage.replace("%1%", element.label ? element.label : this.vari[0][element.displayLabelID]);
+                this.warningMessage = this.warningMessage.replace("%1%", element.label ? element.label : this.lang()[element.displayLabelID]);
                 this.focusId = element.id as string;
             }
         } else {
@@ -555,18 +566,18 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     }
 
     validateCustomFields(): boolean {
-        this.validData = true;
+        this.validData.set(true);
         this.focusId = "";
 
-        this.generalView.forEach( (element) => {
+        this.generalView().forEach( (element) => {
             this.isElementValid(element);
         });
 
-        this.standardView.forEach( (element) => {
+        this.standardView().forEach( (element) => {
             this.isElementValid(element);
         });
 
-        if (!this.validData) {
+        if (!this.validData()) {
             this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
             return false;
         }
@@ -584,18 +595,18 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     /** bindDataToScreen binds the Ch Dispsotion information to the UI: Fields, grids and the Ch Dispsotion Objective attachment bar. */
     bindDataToScreen () {
-        if ( !this.isFromChUIConfig && this.chRecord ) {
+        if ( !this.isFromChUIConfig() && this.chRecord ) {
             this.setHeaderInfo(this.chRecord);
             if ( this.chData.chClosures && this.chData.chClosures.length > 0 ) {
                 this.chLineItem = this.getCHLine( 0 );
-                this.currentNumber = 0;
+                this.currentNumber.set(0);
                 this.letterHighest = this.chData.chClosures[this.chData.chClosures.length - 1].chLetter;
                 this.chLineItemOrig = jQuery.extend( true, {}, this.chLineItem );
                 this.updateViews();
             } else {
                 this.chLineItem = {};
-                this.currentNumber = -1;
-                this.creatingCH = true;
+                this.currentNumber.set(-1);
+                this.creatingCH.set(true);
             }
         }
         // this.formatDate();
@@ -603,7 +614,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     }
 
     enableDisableFields () {
-        this.isChNonTraceable = this.chRecord.chSerials == 'F';
+        this.isChNonTraceable.set(this.chRecord.chSerials == 'F');
         if ( this.chPwAdmin.allowProcWcl == 'T' && this.chRecord.chStatus == 'WCL' ) {
             this.domain.setProcessEnabled( true );
         }
@@ -614,6 +625,8 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         if ( this.chTypeObject.mustEnterClosureComment == "P" || this.chTypeObject.mustEnterClosureComment == "M" ) {
             this.lookUpUIElementById.get("clsCommentsText").isRequired = true;
         }
+        // ✨ Trigger refresh to notify tip-qa-ui components of property changes
+        this.refreshDataSource.update(v => v + 1);
     }
 
     isNullOrEmpty ( field ) {
@@ -624,7 +637,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     }
 
     process () {
-        this.processClick = true;
+        this.processClick.set(true);
         this.saveData().then( () => {
             this.validateChClosureata();
         } );
@@ -635,11 +648,11 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         //     if ( this.lookUpUIElementById.clsCommentsText.isRequired && this.isNullOrEmpty( this.chData.chClosures[i].closeMtsn ) ) {
         //         if ( this.chTypeObject.mustEnterClosureComment == "P" ) {
         //             this.lookUpUIElementById.clsCommentsText.drawRedBorder = true;
-        //             this.warningMessage = this.vari[0].CLS_COMMENTS_REQ + ": " + this.chData.chClosures[i].letterAndLine;
+        //             this.warningMessage = this.lang().CLS_COMMENTS_REQ + ": " + this.chData.chClosures[i].letterAndLine;
         //             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         //             return false;
         //         } else if ( this.chTypeObject.mustEnterClosureComment == "M" && !continueWithEmptyComments ) {
-        //             this.warningMessage = this.vari[0].CLS_COMMENTS_EMPTY_WARN + ": " + this.chData.chClosures[i].letterAndLine + ". ";
+        //             this.warningMessage = this.lang().CLS_COMMENTS_EMPTY_WARN + ": " + this.chData.chClosures[i].letterAndLine + ". ";
         //             angular.element( '#warnOnEmptyComment' ).modal( 'show' );
         //             return false;
         //         }
@@ -681,20 +694,20 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                     this.updateDmWhereUsedList();
                     this.chData.chClosures = data.chClosures;
                     super.chDataWasSaved ();
-                    this.dataLoading = true;
+                    this.dataLoading.set(true);
                     this.saveCustomElementsData(this.chLineItem.chLetter);
-                    this.chLineItem = this.getCHLine( this.currentNumber );
+                    this.chLineItem = this.getCHLine( this.currentNumber() );
                     this.domain.setChData( this.chData );
                     this.chDataCopy = lodash.cloneDeep(this.domain.getChData());
                     this.setHeaderInfo(this.chData.chRecord);
-                    if ( !this.processClick ) {
+                    if ( !this.processClick() ) {
                         this.checkFromState();
                     }
                     this.updateViews().then( () => {
                         return Promise.resolve([]);
                     });
                     setTimeout( () => {
-                        this.dataLoading = false;
+                        this.dataLoading.set(false);
                     }, 250 );
                     return Promise.resolve([]);
                 }
@@ -725,18 +738,21 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             this.chClosureService.getApprovalData( params )
                 .subscribe( data => {
                     if ( data.message ) {
-                        if (self.vari[0][data.message]) {
-                            self.warningMessage = self.vari[0][data.message];
+                        if (self.lang()[data.message]) {
+                            self.warningMessage = self.lang()[data.message];
                         } else {
                             self.warningMessage = data.message;
                         }
                         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.loginIdGridData = data.loginIdList;
-                        if ( this.loginIdGridData && this.loginIdGridData.length > 0 ) {
+                        this.loginIdGridData.set(data.loginIdList);
+                        if ( this.loginIdGridData() && this.loginIdGridData().length > 0 ) {
                             this.loginIdGridConfig = this.getLoginIdGridConfig();
-                            showModal(this.loginIdModal.nativeElement);
+                            const loginModal = this.loginIdModal();
+                            if (loginModal) {
+                                showModal(loginModal.nativeElement);
+                            }
                         } else {
                             this.chRecord.chWhoResp = data.approvalGroup;
                             this.processToNextStatus();
@@ -750,15 +766,18 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     viewLetterList() {
         this.letterListGridConfig = this.getLetterListGridConfig();
-        this.letterListGridData = [];
-        showModal(this.letterList.nativeElement);
+        this.letterListGridData.set([]);
+        const letterListModal = this.letterList();
+        if (letterListModal) {
+            showModal(letterListModal.nativeElement);
+        }
         this.loadLetterList();
     }
 
     /* Letter List */
     getLetterListGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdContainer); //Load default config from Grid Component
-        gridConfig.columns = this.chClosureService.getLetterListGridColumns( this.vari[0] );
+        gridConfig.columns = this.chClosureService.getLetterListGridColumns( this.lang() );
         gridConfig.height = 200;
         gridConfig.scrolling = {
             "mode": "infinite"
@@ -778,25 +797,34 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 this.warningMessage = this.getVariMessage(data.message);
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.letterListGridData = data.chLetterList;
+                this.letterListGridData.set(data.chLetterList);
             }
         });
     }
 
     loginIdModalClickOk () {
-        this.chRecord.chWhoResp = this.assignToTemp;
-        hideModal(this.loginIdModal.nativeElement);
+        this.chRecord.chWhoResp = this.assignToTemp();
+        const loginModal = this.loginIdModal();
+        if (loginModal) {
+            hideModal(loginModal.nativeElement);
+        }
         this.processToNextStatus();
     }
 
     loginIdModalClickCancel () {
-        this.assignToTemp = null;
-        hideModal(this.loginIdModal.nativeElement);
+        this.assignToTemp.set("");
+        const loginModal = this.loginIdModal();
+        if (loginModal) {
+            hideModal(loginModal.nativeElement);
+        }
     }
 
     clickWarningYes () {
-        this.userAcceptedAllWarnings = true;
-        hideModal(this.loginIdModal.nativeElement);
+        this.userAcceptedAllWarnings.set(true);
+        const loginModal = this.loginIdModal();
+        if (loginModal) {
+            hideModal(loginModal.nativeElement);
+        }
         this.processToNextStatus();
     }
 
@@ -806,18 +834,18 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             "chsn":                    this.chRecord.chsn,
             "businessUnit":            this.userData.businessUnit,
             "loginId":                 this.userData.loginId,
-            "userAcceptedAllWarnings": this.userAcceptedAllWarnings,
+            "userAcceptedAllWarnings": this.userAcceptedAllWarnings(),
         };
         this.chClosureService.processToNextChStatus( params )
             .subscribe( data => {
                 if ( data.message && data.message == "LINKED_CA_MUST_BE_CLOSED_PRIOR_TO_CH_CLOSE") {
-                    this.userAcceptedAllWarnings = false;
-                    this.warningMessage = this.vari[0][data.message];
+                    this.userAcceptedAllWarnings.set(false);
+                    this.warningMessage = this.lang()[data.message];
                     this.warningMessage = this.warningMessage.replace("%1%", data.openLinkedItems);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if ( data.message && data.message == "LINKED_NC_MUST_BE_CLOSED_PRIOR_TO_CH_CLOSE") {
-                    this.userAcceptedAllWarnings = false;
-                    this.warningMessage = this.vari[0][data.message];
+                    this.userAcceptedAllWarnings.set(false);
+                    this.warningMessage = this.lang()[data.message];
                     this.warningMessage = this.warningMessage.replace("%1%", data.openLinkedItems);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -836,8 +864,8 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                         this.chClosureService.getChRecord( reqParams )
                             .subscribe( chData => {
                                 if ( chData.message ) {
-                                    if (this.vari[0][chData.message]) {
-                                        this.warningMessage = this.vari[0][chData.message];
+                                    if (this.lang()[chData.message]) {
+                                        this.warningMessage = this.lang()[chData.message];
                                     } else {
                                         this.warningMessage = chData.message;
                                     }
@@ -870,9 +898,9 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     setActiveRecord ( index ) {
         // TODO: Fix hlog usage - $log.info( 'setActiveRecord' );
-        if ( !this.isNullOrEmpty( this.chData.chClosures ) && index != this.currentNumber && index >= 0 && index < this.chData.chClosures.length ) {
+        if ( !this.isNullOrEmpty( this.chData.chClosures ) && index != this.currentNumber() && index >= 0 && index < this.chData.chClosures.length ) {
             // No need to hit the server if nothing changed
-            if (this.domain.isChUpdating) {
+            if (this.domain.isChUpdating()) {
                 this.saveData().then( () => {
                     this.chLineItem = this.getCHLine( index );
                     this.loadCustomElementsData(this.chLineItem.chLetter);
@@ -887,11 +915,11 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     }
 
     clickPrevious () {
-        this.setActiveRecord( this.currentNumber - 1 );
+        this.setActiveRecord( this.currentNumber() - 1 );
     }
 
     clickNext () {
-        this.setActiveRecord( this.currentNumber + 1 );
+        this.setActiveRecord( this.currentNumber() + 1 );
     }
 
     clickFirst () {
@@ -903,17 +931,17 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     }
 
     allowPrev() {
-        return this.currentNumber > 0;
+        return this.currentNumber() > 0;
     }
 
     allowNext() {
-        return this.chData && this.chData.chClosures && this.currentNumber  <  this.chData.chClosures.length - 1;
+        return this.chData && this.chData.chClosures && this.currentNumber()  <  this.chData.chClosures.length - 1;
     }
 
     clickCancel () {
         // TODO: Fix hlog usage - $log.info( 'clickCancel' );
         // let currentIndex = this.getCurrentLineIndex(this.ncLineItem.letterAndLine);
-        this.chLineItem = this.chData.chClosures[this.currentNumber] = jQuery.extend( true, {}, this.chLineItemOrig );
+        this.chLineItem = this.chData.chClosures[this.currentNumber()] = jQuery.extend( true, {}, this.chLineItemOrig );
         this.loadCustomElementsData(this.chLineItem.chLetter);
         this.updateViews();
     }
@@ -921,10 +949,10 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     getCHLine ( index ) {
         this.resetMemoTextFlags();
         let result = {};
-        this.currentNumber = -1;
+        this.currentNumber.set(-1);
         if ( index > -1 ) {
             if ( this.chData.chClosures && this.chData.chClosures.length > index ) {
-                this.currentNumber = index;
+                this.currentNumber.set(index);
                 result = this.chData.chClosures[index];
             }
         }
@@ -939,15 +967,18 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         this.clsAttachSettings.attachmentGrp = this.chLineItem.attachmentGrp;
         return this.loadMemoTextForLetter().then( () => {
             // TODO: Fix hlog usage - $log.info("assignViewDataSources chLineItem: ", this.chLineItem);
-            this.assignViewDataSources( this.generalView, this.standardView, this.CHDrawerView );
+            this.assignViewDataSources( this.generalView(), this.standardView(), this.CHDrawerView() );
             this.updateUiElementDataSource();
             return Promise.resolve([]);
         });
     }
 
     updateUiElementDataSource(): void {
-        let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.CHDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView(), this.standardView(), this.CHDrawerView() ];
         uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
+        // ✨ Trigger refresh to notify all tip-qa-ui components that data has changed
+        // This replaces the ngDoCheck behavior we removed from TipQaUiSignalComponent
+        this.refreshDataSource.update(v => v + 1);
     }
 
     /** Convert all string date into javascript object to display in UI*/
@@ -978,6 +1009,8 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             if ( clMemoText ) {
                 this.chLineItem.clsCommentsText = clMemoText;
                 // TODO: Fix hlog usage - $log.info("loadMemoTextForLetter end chLineItem: ", this.chLineItem);
+                // ✨ Trigger change detection for HTML editor
+                this.cdr.markForCheck();
                 return Promise.resolve([]);
             } else {
                 return firstValueFrom(this.chClosureService.getMemoText( descriptionMemoReqDto ))
@@ -985,12 +1018,16 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                         this.chLineItem.clsCommentsText = data.text;
                         this.domain.setMemoText( descriptionMemoReqDto.mtsn, data.text );
                         // TODO: Fix hlog usage - $log.info("loadMemoTextForLetter end chLineItem: ", this.chLineItem);
+                        // ✨ Trigger change detection for HTML editor
+                        this.cdr.markForCheck();
                         return Promise.resolve([]);
                     } );
             }
         } else {
             this.chLineItem.clsCommentsText = "";
             // TODO: Fix hlog usage - $log.info("loadMemoTextForLetter end chLineItem: ", this.chLineItem);
+            // ✨ Trigger change detection for HTML editor
+            this.cdr.markForCheck();
             return Promise.resolve([]);
         }
     }
@@ -1019,14 +1056,16 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     setScreenViewOnly () {
         this.setIsStatusViewOnly( true );
         this.clsAttachSettings.isViewOnly = true;
-        let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.CHDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView(), this.standardView(), this.CHDrawerView() ];
         uiLayoutUtils.setScreenViewOnly( combinedArrayOfAllSection );
+        // ✨ Trigger refresh to notify tip-qa-ui components of read-only state changes
+        this.refreshDataSource.update(v => v + 1);
     }
 
     setIsStatusViewOnly ( disabled ) {
-        this.isStatusViewOnly = disabled;
+        this.isStatusViewOnly.set(disabled);
         this.domain.setProcessEnabled( !disabled );
-        if (this.isStatusViewOnly) {
+        if (this.isStatusViewOnly()) {
             if (this.chRecord && this.chRecord.chsn > 0) {
                 super.unlockCh(this.chRecord.chsn);
             }
@@ -1034,7 +1073,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
     }
 
     getIsStatusViewOnly () {
-        return this.isStatusViewOnly;
+        return this.isStatusViewOnly();
     }
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
@@ -1058,15 +1097,15 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                     if ( uiLayoutObj ) {
                         // TODO: Fix hlog usage - $log.info( "Loading custom layout from server" );
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap( [ uiLayoutObj.generalView, uiLayoutObj.standardView, uiLayoutObj.CHDrawerView ] );
-                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap( [ this.generalView, this.standardView, this.CHDrawerView ] );
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap( [ this.generalView(), this.standardView(), this.CHDrawerView() ] );
                         if ( uiLayoutObj.generalView ) {
-                            this.generalView = uiLayoutUtils.mergeUiLayout( uiLayoutObj.generalView, this.generalView, allSavedElements, allDefaultElements );
+                            this.generalView.set(uiLayoutUtils.mergeUiLayout( uiLayoutObj.generalView, this.generalView(), allSavedElements, allDefaultElements ));
                         }
                         if ( uiLayoutObj.standardView ) {
-                            this.standardView = uiLayoutUtils.mergeUiLayout( uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements );
+                            this.standardView.set(uiLayoutUtils.mergeUiLayout( uiLayoutObj.standardView, this.standardView(), allSavedElements, allDefaultElements ));
                         }
                         if ( uiLayoutObj.CHDrawerView ) {
-                            this.CHDrawerView = uiLayoutUtils.mergeUiLayout( uiLayoutObj.CHDrawerView, this.CHDrawerView, allSavedElements, allDefaultElements );
+                            this.CHDrawerView.set(uiLayoutUtils.mergeUiLayout( uiLayoutObj.CHDrawerView, this.CHDrawerView(), allSavedElements, allDefaultElements ));
                         }
                     }
                 } else {
@@ -1075,20 +1114,23 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                         // TODO: Fix hlog usage - $log.warn( "Error from server on uiLoad: ", result.message );
                     }
                 }
-                this.assignViewDataSources( this.generalView, this.standardView, this.CHDrawerView );
-                let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.CHDrawerView ];
+                this.assignViewDataSources( this.generalView(), this.standardView(), this.CHDrawerView() );
+                let combinedArrayOfAllSection = [ this.generalView(), this.standardView(), this.CHDrawerView() ];
                 this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
-                if ( this.isNullOrEmpty( this.chData.chClosures ) && !this.isFromChUIConfig ) {
+                // ✨ Re-bind data sources after UI layout is loaded
+                // Note: refreshDataSource is triggered later in drawAsterisks() after localizationService is set
+                uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
+                if ( this.isNullOrEmpty( this.chData.chClosures ) && !this.isFromChUIConfig() ) {
                     this.setScreenViewOnly();
-                    this.isFirstLoad = true;
+                    this.isFirstLoad.set(true);
                 }
                 super.setHeaderInfo( this.chRecord );
-                if ( this.isFromChUIConfig ) {
+                if ( this.isFromChUIConfig() ) {
                     this.setIsStatusViewOnly( true );
                 } else if ( !this.userData.restrictSupplier ) {
                     if ( this.chRecord && this.chRecord.chStatus ) {
-                        if ( !this.domain.userHasEditAccess || this.chRecord.chStatus != 'WCL' || this.chData.recordAlreadyLocked == true
-                                || !this.hasClosureTabEditAccess || !this.domain.relatedChTypeAllowsEdit) {
+                        if ( !this.domain.userHasEditAccess() || this.chRecord.chStatus != 'WCL' || this.chData.recordAlreadyLocked == true
+                                || !this.hasClosureTabEditAccess() || !this.domain.relatedChTypeAllowsEdit()) {
                             this.setScreenViewOnly();
                         }
                     } else {
@@ -1096,8 +1138,8 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                     }
                 } else if ( this.userData.restrictSupplier ) {
                     if ( this.chRecord && this.chRecord.chStatus ) {
-                        if ( !this.domain.userHasEditAccess || this.chRecord.chStatus != 'WCL' || this.chData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.chRecord.chWhoResp, this.enums.MODULE_NAME.CH )
-                                || !this.hasClosureTabEditAccess || !this.domain.relatedChTypeAllowsEdit) {
+                        if ( !this.domain.userHasEditAccess() || this.chRecord.chStatus != 'WCL' || this.chData.recordAlreadyLocked == true || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, this.chRecord.chWhoResp, this.enums.MODULE_NAME.CH )
+                                || !this.hasClosureTabEditAccess() || !this.domain.relatedChTypeAllowsEdit()) {
                             this.setScreenViewOnly();
                         }
                     } else {
@@ -1117,11 +1159,11 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                             if (data.message) {
                                 this.warningMessage = this.getVariMessage(data.message);
                                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            } else if ( data.isLocked && this.domain.lockedByOther) {
+                            } else if ( data.isLocked && this.domain.lockedByOther()) {
                                 this.setScreenViewOnly();
-    
+
                                 if (data.lockedBy != this.userData.loginId) {
-                                    this.warningMessage = generateRecordLockInfoMessage(this.vari, data);
+                                    this.warningMessage = generateRecordLockInfoMessage(this.lang(), data);
                                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 }
                             } else {
@@ -1129,11 +1171,11 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                             }
                         }
                         if (this.stateParams.autoDisplayPopup83) {
-                            this.openPopup83(this.isStatusViewOnly, this.chRecord, (this.chTypeObject.frcCmpltClsPop === 'T') ? true : false, this.chLineItem.chLetter);
+                            this.openPopup83(this.isStatusViewOnly(), this.chRecord, (this.chTypeObject.frcCmpltClsPop === 'T') ? true : false, this.chLineItem.chLetter);
                         }
                     });
                 }
-                if ( this.isFromChUIConfig != true ) {
+                if ( this.isFromChUIConfig() != true ) {
                     this.enableDisableFields();
                     this.loadCustomElementsData(this.chLineItem.chLetter);
                 } else {
@@ -1155,7 +1197,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
             };
             this.angularDataService.getSupplierDefaultContacts( params ).pipe(map(response => response.body)).subscribe( data =>{
                 if ( data.message ) {
-                    this.warningMessage = this.vari[0].VIEW_PERSON_APPR_GRP;
+                    this.warningMessage = this.lang().VIEW_PERSON_APPR_GRP;
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.defaultContacts = [];
@@ -1179,9 +1221,9 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         this.updateRecordsToElementsRelation();
         let chType = this.chTypeObject.chType;
         let typeRev = this.chTypeObject.typeRev;
-        let generalView = uiLayoutUtils.getViewWithoutDataSources( this.generalView, true );
-        let standardView = uiLayoutUtils.getViewWithoutDataSources( this.standardView, true );
-        let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources( this.CHDrawerView, true );
+        let generalView = uiLayoutUtils.getViewWithoutDataSources( this.generalView(), true );
+        let standardView = uiLayoutUtils.getViewWithoutDataSources( this.standardView(), true );
+        let CHDrawerView = uiLayoutUtils.getViewWithoutDataSources( this.CHDrawerView(), true );
 
         let uiLayout = { "generalView": generalView, "standardView": standardView, "CHDrawerView": CHDrawerView };
         let uiLayoutString = JSON.stringify( uiLayout ); //Angular toJson strips out any $$ properties.
@@ -1197,7 +1239,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         // TODO: Fix hlog usage - $log.info( "UI Layout save obj:", params );
         super.saveUILayout( params ).then( result => {
             if ( result.message ) {
-                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                this.warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         } );
@@ -1230,24 +1272,29 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
         }
         this.chLineItem.isTextRevised = 'T';
         this.dataModified();
+        // ✨ Trigger refresh to update UI immediately
+        this.refreshDataSource.update(v => v + 1);
     }
 
     getLoginIdGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.loginIdContainer); //Load default config from Grid Component
-        gridConfig.columns = this.chClosureService.getLoginIdGridColumns( this.vari[0] );
+        gridConfig.columns = this.chClosureService.getLoginIdGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onContentReady', e );
             superOnContentReady(e);
-            let dataGrid = this.loginIdDataGrid.getGridInstance( );
-            let keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0 ) {
-                e.component.selectRowsByIndexes([0] );
-                this.setData( e.component.getSelectedRowsData()[0] );
-            } else {
-                this.setData( e.component.getSelectedRowsData() );
+            const loginIdGrid = this.loginIdDataGrid();
+            if (loginIdGrid) {
+                let dataGrid = loginIdGrid.getGridInstance( );
+                let keys = dataGrid.getSelectedRowKeys();
+                if ( keys.length == 0 ) {
+                    e.component.selectRowsByIndexes([0] );
+                    this.setData( e.component.getSelectedRowsData()[0] );
+                } else {
+                    this.setData( e.component.getSelectedRowsData() );
+                }
             }
         };
         gridConfig.paging = {
@@ -1270,7 +1317,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     setData ( data ) {
         if ( data ) {
-            this.assignToTemp = data.loginid;
+            this.assignToTemp.set(data.loginid);
         }
     }
 
@@ -1282,7 +1329,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                 case "stateChange":
                     super.cleanup();
                     // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
-                    if (this.domain.isChUpdating) {
+                    if (this.domain.isChUpdating()) {
                         this.messageDialogBoxService.show(this.getVariMessage("SAVE_DATA_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
                         return false;
                     }
@@ -1291,7 +1338,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                     } else {
                         this.updateMemosTextForLetter();
                     }
-                    //this.domain.lockedByOther = false;
+                    //this.domain.lockedByOther.set(false);
                     this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     break;
                 case "tip:download":
@@ -1309,7 +1356,7 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
                     if ( this.chRecord && this.chRecord.chsn > 0 ) {
                         this.saveData( true );
                         super.unlockCh( this.chRecord.chsn );
-                        this.domain.lockedByOther = false;
+                        this.domain.lockedByOther.set(false);
                         this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     }
                     break;
@@ -1343,30 +1390,77 @@ export class ChClosureComponent extends ComplaintHandlingCommonController implem
 
     openPopup(popupVal) {
         if (popupVal === 83) {
-            this.openPopup83(this.isStatusViewOnly, this.chRecord, (this.chTypeObject.frcCmpltClsPop === 'T'), this.chLineItem.chLetter);
+            this.openPopup83(this.isStatusViewOnly(), this.chRecord, (this.chTypeObject.frcCmpltClsPop === 'T'), this.chLineItem.chLetter);
         }
     }
 
     updateDmWhereUsedList(): void {
-        let commentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList, "clsCommentsText");
+        let commentAttachment = uiLayoutUtils.getAttachmentBarComponentByElementId(this.elementComponentList(), "clsCommentsText");
         if (commentAttachment) {
-			commentAttachment.settings.prevAttachGrp = commentAttachment.settings.attachmentGrp;
-            commentAttachment.settings.dmWhereUsedDTOList = [];
+            const commentSettings = commentAttachment.settings();
+            this.clsAttachSettings = {
+                ...commentSettings,
+                prevAttachGrp: commentSettings.attachmentGrp,
+                dmWhereUsedDTOList: []
+            };
             for (let savedLine of this.chData.chClosures) {
                 let prevLine = this.chDataCopy.chClosures?.find(row => row.chClosurePk == savedLine.chClosurePk);
                 if (!prevLine || savedLine.attachmentGrp != prevLine.attachmentGrp) {
-                    commentAttachment.settings.dmWhereUsedDTOList.push({
+                    this.clsAttachSettings.dmWhereUsedDTOList.push({
                         prevAttachGrp: prevLine ? prevLine.attachmentGrp : 0,
                         attachmentGrp: savedLine.attachmentGrp ?? 0,
-                        moduleType:    commentAttachment.settings.moduleType,
-                        businessUnit:  commentAttachment.settings.businessUnit,
+                        moduleType:    this.clsAttachSettings.moduleType,
+                        businessUnit:  this.clsAttachSettings.businessUnit,
                         seqSuppNum:    savedLine.chsn?.toString(),
                         attachBarName: "Closure Comments"
                     });
                 }
             };
-            TipAttachmentBarComponent.updateDmWhereUsedList([commentAttachment]);
+
+            // Update element references AFTER settings are updated
+            // This ensures tip-qa-ui receives complete data when input signal triggers
+            this.updateElementAttachmentSettings("clsCommentsText", this.clsAttachSettings);
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.clsAttachSettings],
+                commentAttachment.attachmentService,
+                commentAttachment.lang()
+            );
         }
+    }
+
+    /**
+     * Helper method to update element's attachmentSettings reference in view arrays
+     * Searches through standardView to find the element
+     * This handles custom UI layouts where elements can be moved between views
+     */
+    private updateElementAttachmentSettings(elementId: string, newSettings: TipAttachmentSettings): void {
+        const allViews = [
+            this.standardView
+        ];
+
+        // Search across all view arrays to find the element
+        for (const viewArray of allViews) {
+            if (!viewArray) continue; // Skip null/undefined arrays
+
+            const elementIndex = viewArray().findIndex(e => e && e.id === elementId);
+            if (elementIndex !== -1) {
+                // Found the element - update it with new settings
+                viewArray.update(v => {
+                    const updatedView = [...v];
+                    updatedView[elementIndex] = {
+                        ...updatedView[elementIndex],
+                        attachmentSettings: newSettings
+                    };
+                    return updatedView;
+                });
+                return; // Element updated, exit
+            }
+        }
+
+        // Element not found in any view - log warning for debugging
+        console.warn(`updateElementAttachmentSettings: Element "${elementId}" not found in any view array`);
     }
 
 }

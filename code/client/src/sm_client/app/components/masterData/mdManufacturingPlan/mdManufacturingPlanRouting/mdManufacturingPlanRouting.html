@@ -2,30 +2,32 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-md-1">
-            <label class="sr-cat-header-fontsize wrap-lablel" attr.title="{{vari[0].ROUTING}}">{{vari[0].ROUTING}}</label>
+            <label class="sr-cat-header-fontsize wrap-lablel" attr.title="{{lang().ROUTING}}">{{lang().ROUTING}}</label>
         </div>
         <div class="col-md-9">
-            <button id='mdManufacturingPlanRoutingButton1' class="btn btn-md btn-primary" attr.title="{{vari[0].FIND_ROUTING}}" [disabled]="!canFindRouting()" (click)="findRouting()">
-                {{vari[0].FIND_ROUTING}}
+            <button id='mdManufacturingPlanRoutingButton1' class="btn btn-md btn-primary" attr.title="{{lang().FIND_ROUTING}}" [disabled]="!canFindRouting()" (click)="findRouting()">
+                {{lang().FIND_ROUTING}}
             </button>
-            <button id='mdManufacturingPlanRoutingButton2' class="btn btn-md btn-primary" attr.title="{{vari[0].ADD_TO_PLAN}}" [disabled]="!canAddToPlan()" (click)="addToPlanClick()">
-                {{vari[0].ADD_TO_PLAN}}
+            <button id='mdManufacturingPlanRoutingButton2' class="btn btn-md btn-primary" attr.title="{{lang().ADD_TO_PLAN}}" [disabled]="!canAddToPlan()" (click)="addToPlanClick()">
+                {{lang().ADD_TO_PLAN}}
             </button>
-            <button id='mdManufacturingPlanRoutingButton3' class="btn btn-md btn-primary" attr.title="{{vari[0].COPY_STEPS}}" [disabled]="!canCopyPlan()" (click)="copyPlanClick()">
-                {{vari[0].COPY_STEPS}}
+            <button id='mdManufacturingPlanRoutingButton3' class="btn btn-md btn-primary" attr.title="{{lang().COPY_STEPS}}" [disabled]="!canCopyPlan()" (click)="copyPlanClick()">
+                {{lang().COPY_STEPS}}
             </button>
-            <button id='mdManufacturingPlanRoutingButton4' class="btn btn-md btn-primary" attr.title="{{vari[0].REMOVE_ROUTING}}" [disabled]="!canRemoveRouting()" (click)="removeRoutingClick()">
-                {{vari[0].REMOVE_ROUTING}}
+            <button id='mdManufacturingPlanRoutingButton4' class="btn btn-md btn-primary" attr.title="{{lang().REMOVE_ROUTING}}" [disabled]="!canRemoveRouting()" (click)="removeRoutingClick()">
+                {{lang().REMOVE_ROUTING}}
             </button>
-            <button id='mdManufacturingPlanRoutingButton5' class="btn btn-md btn-primary" attr.title="{{vari[0].SPECIFIC_INSTRUCTIONS}}" (click)="goToMfgSpecificCriteria()" [disabled]="disableSpecificInstructionFunc()">
-                {{vari[0].SPECIFIC_INSTRUCTIONS}}
+            <button id='mdManufacturingPlanRoutingButton5' class="btn btn-md btn-primary" attr.title="{{lang().SPECIFIC_INSTRUCTIONS}}" (click)="goToMfgSpecificCriteria()" [disabled]="disableSpecificInstructionFunc()">
+                {{lang().SPECIFIC_INSTRUCTIONS}}
             </button>
-            <span style="margin-left: 10px; white-space: nowrap;">
-                <input id='hostManagedMfgPlanRoutingHeaderCheckbox' type="checkbox" tipTrueFalseValue
-                disabled
-                [(ngModel)]="domain.routingData.gRouteCode.hostManaged" trueValue="T" falseValue="F">
-                <label attr.title="{{vari[0].HOST_MANAGED}}" style="margin-left: 5px;">{{vari[0].HOST_MANAGED}}</label>
-            </span>
+            @if (domain.routingData?.gRouteCode) {
+                <span style="margin-left: 10px; white-space: nowrap;">
+                    <input id='hostManagedMfgPlanRoutingHeaderCheckbox' type="checkbox" tipTrueFalseValue
+                    disabled
+                    [(ngModel)]="domain.routingData.gRouteCode.hostManaged" trueValue="T" falseValue="F">
+                    <label attr.title="{{lang().HOST_MANAGED}}" style="margin-left: 5px;">{{lang().HOST_MANAGED}}</label>
+                </span>
+            }
         </div>
         <div class="col-md-2">
             <div class="pull-right">
@@ -36,20 +38,21 @@
                     <i class="fa fa-lock fa-lg"></i>
             </button>
             <button id='lockRecordBtn'
-                class="btn" attr.title="{{vari[0].RECORD_IS_NOT_LOCKED}}"
+                class="btn" attr.title="{{lang().RECORD_IS_NOT_LOCKED}}"
+                [hidden]="true"
                 [disabled] = "isNullOrEmpty(domain.routingData)">
                     <i class="fa fa-unlock fa-lg"></i>
             </button> 
-                <button id='mdManufacturingPlanRoutingButton6' class="btn" attr.title="{{vari[0].NEW}}" [hidden]="true" [disabled]="!allowCreate()" (click)="createRouting()" >
+                <button id='mdManufacturingPlanRoutingButton6' class="btn" attr.title="{{lang().NEW}}" [hidden]="true" [disabled]="!allowCreate()" (click)="createRouting()" >
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='mdManufacturingPlanRoutingButton7' class="btn" attr.title="{{vari[0].SAVE}}" [hidden]="true" [disabled]="!canSaveOrCancel()" (click)="requestSave()">
+                <button id='mdManufacturingPlanRoutingButton7' class="btn" attr.title="{{lang().SAVE}}" [hidden]="true" [disabled]="!canSaveOrCancel()" (click)="requestSave()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='mdManufacturingPlanRoutingButton8' class="btn" attr.title="{{vari[0].CANCEL}}" [hidden]="true" [disabled]="!canSaveOrCancel()" (mousedown)="cancelRouting()">
+                <button id='mdManufacturingPlanRoutingButton8' class="btn" attr.title="{{lang().CANCEL}}" [hidden]="true" [disabled]="!canSaveOrCancel()" (mousedown)="cancelRouting()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
-                <button id='mdManufacturingPlanRoutingButton9' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" [disabled]="!canAudit()" (click)="openAuditHistory()">
+                <button id='mdManufacturingPlanRoutingButton9' class="btn" attr.title="{{lang().AUDIT_TRAIL}}" [disabled]="!canAudit()" (click)="openAuditHistory()" [hidden]="true">
                     <i class="fa fa-history noMargin"></i>
                 </button>
             </div>
@@ -61,21 +64,21 @@
         <div class="col-md-12">  
             <ul class="nav nav-tabs" role="tablist">
                 <li id="routing" role="presentation" routerLinkActive="active" style="max-width:18em">
-                    <a id="tab_2" attr.title="{{vari[0].ROUTING}}" class="inner_tab wrap-lablel" routerLink="/app/masterdata/mdmanufacturingplan/mdmanufacturingplanrouting/mdmanufacturingplanroutingroute"
+                    <a id="tab_2" attr.title="{{lang().ROUTING}}" class="inner_tab wrap-lablel" routerLink="/app/masterdata/mdmanufacturingplan/mdmanufacturingplanrouting/mdmanufacturingplanroutingroute"
                         aria-controls="" role="tab">
-                            {{vari[0].ROUTING}}
+                            {{lang().ROUTING}}
                         </a>
                 </li>
                 <li id="stepRelation" role="presentation" routerLinkActive="active" style="max-width:18em">
-                    <a id="tab_3" attr.title="{{vari[0].OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel" routerLink="/app/masterdata/mdmanufacturingplan/mdmanufacturingplanrouting/mdmanufacturingplanroutingopstep"
+                    <a id="tab_3" attr.title="{{lang().OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel" routerLink="/app/masterdata/mdmanufacturingplan/mdmanufacturingplanrouting/mdmanufacturingplanroutingopstep"
                         aria-controls="" role="tab">
-                            {{vari[0].OPERATION_STEP_RELATION}}
+                            {{lang().OPERATION_STEP_RELATION}}
                         </a>
                 </li>
                 <li id="approvals" role="presentation" routerLinkActive="active" style="max-width:18em">
-                    <a id="tab_3" attr.title="{{vari[0].APPROVALS}}" class="inner_tab wrap-lablel" routerLink="/app/masterdata/mdmanufacturingplan/mdmanufacturingplanrouting/mdmanufacturingplanroutingapprovals"
+                    <a id="tab_3" attr.title="{{lang().APPROVALS}}" class="inner_tab wrap-lablel" routerLink="/app/masterdata/mdmanufacturingplan/mdmanufacturingplanrouting/mdmanufacturingplanroutingapprovals"
                         aria-controls="" role="tab">
-                            {{vari[0].APPROVALS}}
+                            {{lang().APPROVALS}}
                         </a>
                 </li>
             </ul>
@@ -93,7 +96,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='mdManufacturingPlanRoutingButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='mdManufacturingPlanRoutingButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -107,8 +110,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='mdManufacturingPlanRoutingButton11' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
-                <button id='mdManufacturingPlanRoutingButton12' type="button" class="btn-sm btn-primary" (click)="modelYes()" data-dismiss="modal">{{vari[0].YES}}</button>
+                <button id='mdManufacturingPlanRoutingButton11' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().NO}}</button>
+                <button id='mdManufacturingPlanRoutingButton12' type="button" class="btn-sm btn-primary" (click)="modelYes()" data-dismiss="modal">{{lang().YES}}</button>
             </div>
         </div>
     </div>
@@ -119,18 +122,18 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].ROUTING_HISTORY}}</h5>
+                <h5 class="modal-title text-center">{{lang().ROUTING_HISTORY}}</h5>
             </div>
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li role="presentation" class="active"  routerLinkActive="active" style="max-width:14em">
-                        <a attr.title="{{vari[0].ROUTE_CODE_HISTORY}}" href="#historyRouteCode" data-toggle="tab" class="inner_tab wrap-lablel" aria-controls="tab_disposition" role="tab">
-                            {{vari[0].ROUTE_CODE_HISTORY}}
+                        <a attr.title="{{lang().ROUTE_CODE_HISTORY}}" href="#historyRouteCode" data-toggle="tab" class="inner_tab wrap-lablel" aria-controls="tab_disposition" role="tab">
+                            {{lang().ROUTE_CODE_HISTORY}}
                         </a>
                     </li>
                     <li role="presentation"  routerLinkActive="active" style="max-width:14em">
-                        <a attr.title="{{vari[0].OPERATION_STEP_RELATION}}" href="#historyOpSteps" data-toggle="tab" class="inner_tab wrap-lablel" aria-controls="tab_disposition" role="tab">
-                            {{vari[0].OPERATION_STEP_RELATION}}
+                        <a attr.title="{{lang().OPERATION_STEP_RELATION}}" href="#historyOpSteps" data-toggle="tab" class="inner_tab wrap-lablel" aria-controls="tab_disposition" role="tab">
+                            {{lang().OPERATION_STEP_RELATION}}
                         </a>
                     </li>
                 </ul>
@@ -140,9 +143,9 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <tip-grid #historyRouteCodeGrid
-                                    [gridContainer]="historyRouteCodeGridContainer"
-                                    [gridConfig]="historyRouteCodeGridConfig"
-                                    [results]="historyRouteCodeGridData"
+                                    [gridContainer]="historyRouteCodeGridContainer()"
+                                    [gridConfig]="historyRouteCodeGridConfig()"
+                                    [results]="historyRouteCodeGridData()"
                                     >
                                 </tip-grid>
                             </div>
@@ -154,9 +157,9 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <tip-grid #historyOpStepGrid
-                                    [gridContainer]="historyOpStepsGridContainer"
-                                    [gridConfig]="historyOpStepsGridConfig"
-                                    [results]="historyOpStepsGridData"
+                                    [gridContainer]="historyOpStepsGridContainer()"
+                                    [gridConfig]="historyOpStepsGridConfig()"
+                                    [results]="historyOpStepsGridData()"
                                     >
                                 </tip-grid>
                             </div>
@@ -165,7 +168,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='mdManufacturingPlanRoutingButton13' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='mdManufacturingPlanRoutingButton13' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -176,42 +179,42 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content" style="min-width: 750px;">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].SELECT_ROUTING_STEPS}}</h5>
+                <h5 class="modal-title text-center">{{lang().SELECT_ROUTING_STEPS}}</h5>
             </div>
             <div class="modal-header">
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="pull-left">
-                            <h5 class="text-center">{{vari[0].STEP_ORDER_AND_SUB_STEP_ORDER_CAN_BE_EDITED}}</h5>
+                            <h5 class="text-center">{{lang().STEP_ORDER_AND_SUB_STEP_ORDER_CAN_BE_EDITED}}</h5>
                         </div>
                         <div class="pull-right">
-                            <button id='mdManufacturingPlanRoutingButton14' class="btn btn-md btn-sm btn-primary" [disabled] = "!enableEditOption" (click)="saveTempCopySteps()">{{vari[0].SAVE}}</button>
-                            <button id='mdManufacturingPlanRoutingButton15' class="btn btn-md btn-sm btn-primary" [disabled] = "!enableEditOption" (click)="cancelTempCopySteps()">{{vari[0].CANCEL}}</button>
+                            <button id='mdManufacturingPlanRoutingButton14' class="btn btn-md btn-sm btn-primary" [disabled] = "!enableEditOption()" (click)="saveTempCopySteps()">{{lang().SAVE}}</button>
+                            <button id='mdManufacturingPlanRoutingButton15' class="btn btn-md btn-sm btn-primary" [disabled] = "!enableEditOption()" (click)="cancelTempCopySteps()">{{lang().CANCEL}}</button>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="modal-body">
                 <tip-grid #selectRouteStepGrid
-                    [gridContainer]="selectRouteStepsGridContainer"
-                    [gridConfig]="selectRouteStepsGridConfig"
-                    [stateGenericName]="selectRouteStepsGridGenericName"
-                    [results]="selectRouteStepsGridData"
+                    [gridContainer]="selectRouteStepsGridContainer()"
+                    [gridConfig]="selectRouteStepsGridConfig()"
+                    [stateGenericName]="selectRouteStepsGridGenericName()"
+                    [results]="selectRouteStepsGridData()"
                     >
                 </tip-grid>
             </div>
             <div class="modal-footer">
-                <button id='mdManufacturingPlanRoutingButton16' type="button" class="btn btn-primary" data-dismiss="modal" [disabled] = "enableEditOption">{{vari[0].CANCEL}}</button>
-                <button id='mdManufacturingPlanRoutingButton17' type="button" class="btn btn-primary" data-dismiss="modal" (click)="continueCopyRoute()" [disabled] = "enableEditOption">{{vari[0].OK}}</button>
+                <button id='mdManufacturingPlanRoutingButton16' type="button" class="btn btn-primary" data-dismiss="modal" [disabled] = "enableEditOption()">{{lang().CANCEL}}</button>
+                <button id='mdManufacturingPlanRoutingButton17' type="button" class="btn btn-primary" data-dismiss="modal" (click)="continueCopyRoute()" [disabled] = "enableEditOption()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
-<tip-route-code-find-form [lang]='vari[0]' (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
+<tip-route-code-find-form [lang]='lang()' (onOkClicked)="routeCodeFindFormGridClickOK($event)"></tip-route-code-find-form>
  
-<sfe-routing-mass-update-work-order [lang]="vari[0]"></sfe-routing-mass-update-work-order>
+<sfe-routing-mass-update-work-order [lang]="lang()"></sfe-routing-mass-update-work-order>
 <!--Operation find form-->
 
 
-<tip-operation-find-form [lang]="vari[0]" style="z-index: 1070;"></tip-operation-find-form>
+<tip-operation-find-form [lang]="lang()" style="z-index: 1070;"></tip-operation-find-form>

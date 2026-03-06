@@ -809,6 +809,9 @@ public class PaginationUtilDAO extends BaseDAO {
             } else {
                 sql.append(" DESC");
             }
+            if (params.getTiebreakerOrderByColumn() != null) {
+                sql.append(", ").append(queryAlias).append(".").append(params.getTiebreakerOrderByColumn()).append(" ASC");
+            }
             return;
         }
         StringBuilder sortQueryString = new StringBuilder();
@@ -831,6 +834,9 @@ public class PaginationUtilDAO extends BaseDAO {
             sql.append(params.getSortClauseModifier().apply(sortQueryString.toString()));
         } else {
             sql.append(sortQueryString);
+        }
+        if (params.getTiebreakerOrderByColumn() != null) {
+            sql.append(", ").append(queryAlias).append(".").append(params.getTiebreakerOrderByColumn()).append(" ASC\n");
         }
     }
 

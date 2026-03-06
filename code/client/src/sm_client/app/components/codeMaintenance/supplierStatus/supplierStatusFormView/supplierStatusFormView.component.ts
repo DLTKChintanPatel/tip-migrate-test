@@ -37,7 +37,6 @@ export class SupplierStatusFormView extends BaseComponentController implements O
     navigationService: NavigationService;
     newSupplierStatusRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -45,9 +44,9 @@ export class SupplierStatusFormView extends BaseComponentController implements O
     mrpList = ["", "A", "D", "U"];
     pnAslStatusList = [
         { "id": null, "name": "" },
-        { "id": 'Y', "name": "Y - " + this.vari[0].YES },
-        { "id": 'N', "name": "N - " + this.vari[0].NO },
-        { "id": 'P', "name": "P - " + this.vari[0].PREFERRED }
+        { "id": 'Y', "name": "Y - " + this.lang().YES },
+        { "id": 'N', "name": "N - " + this.lang().NO },
+        { "id": 'P', "name": "P - " + this.lang().PREFERRED }
     ];
     isBUDeltekIntegrated: any;
 
@@ -76,13 +75,13 @@ export class SupplierStatusFormView extends BaseComponentController implements O
         let warningMessage = "";
 
         if (!this.record.statusCode) {
-            warningMessage = this.vari[0].ENTER_MRP_STATUS;
+            warningMessage = this.lang().ENTER_MRP_STATUS;
         }
         else if (!this.record.supplierStatus) {
-            warningMessage = this.vari[0].ENTER_SUPPLER_STATUS;
+            warningMessage = this.lang().ENTER_SUPPLER_STATUS;
         }
         else if (this.isBUDeltekIntegrated && this.record.appliesToPart && !this.record.pnAslStatus){
-            warningMessage = this.vari[0].ENTER_PN_ASL_STATUS;
+            warningMessage = this.lang().ENTER_PN_ASL_STATUS;
         }
         if (warningMessage != "") {
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
@@ -120,7 +119,7 @@ export class SupplierStatusFormView extends BaseComponentController implements O
             .subscribe( data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SUPPLIER_STATUS);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().SUPPLIER_STATUS);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 } else {
                     let srValidStatusRecord = data.srValidStatus;
@@ -148,7 +147,7 @@ export class SupplierStatusFormView extends BaseComponentController implements O
             .subscribe( data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SUPPLIER_STATUS);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().SUPPLIER_STATUS);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 } else {
                     let srValidStatusRecord = data.srValidStatus;
@@ -176,7 +175,7 @@ export class SupplierStatusFormView extends BaseComponentController implements O
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

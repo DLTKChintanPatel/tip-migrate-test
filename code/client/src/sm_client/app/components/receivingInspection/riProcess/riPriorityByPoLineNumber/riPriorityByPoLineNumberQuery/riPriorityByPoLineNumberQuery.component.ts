@@ -35,7 +35,6 @@ import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/
 export class RiPriorityByPoLineNumberQuery extends BaseComponentController implements OnInit, OnDestroy {
     riPriorityByPoLineNumberQueryService: RiPriorityByPoLineNumberQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: RiPriorityByPoLineNumberDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -54,8 +53,6 @@ export class RiPriorityByPoLineNumberQuery extends BaseComponentController imple
         this.domain = riPriorityByPoLineNumberDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         this.poNumberMRUValues = this.angularDataService.getMRUList('poNumberMRU');
         this.priorityComboList = ['0','1','2','3','4','5','6','7','8','9'];
     }
@@ -91,7 +88,7 @@ export class RiPriorityByPoLineNumberQuery extends BaseComponentController imple
         this.riPriorityByPoLineNumberQueryService.getRiPriorityList( params )
             .subscribe( data => {
                 if ( data?.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let modifiedData = data.riPriorityList.map(row => {

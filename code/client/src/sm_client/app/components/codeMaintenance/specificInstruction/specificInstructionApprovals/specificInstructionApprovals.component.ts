@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, signal, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -16,6 +16,7 @@ import { GenericApprovalComponent } from 'src/sm_client/app/components/common/ge
 	selector: 'specific-instruction-approvals',
     templateUrl: './specificInstructionApprovals.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         GenericApprovalComponent
     ]
@@ -25,8 +26,8 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
     domain: SpecificInstructionDomain;
     angularDataService: AngularDataService;
     navigationService: NavigationService;
-    screenIsViewOnly: boolean;
-    isFromMfgPlan: any;
+    screenIsViewOnly = signal<boolean>(false);
+    isFromMfgPlan = signal<any>(null);
    
     constructor(specificInstructionApprovalsService: SpecificInstructionApprovalsService, angularDataService: AngularDataService, specificInstructionDomain: SpecificInstructionDomain, mdManufacturingPlanDomain: MdManufacturingPlanDomain, tipSharedService: TipSharedService, navigationService: NavigationService, specificInstrucionListService: SpecificInstructionListService, public notificationService: NotificationService, router: Router) {
         super("specificInstructionApprovals", angularDataService,  specificInstructionDomain, navigationService, tipSharedService, mdManufacturingPlanDomain, specificInstrucionListService, notificationService, router);
@@ -35,7 +36,6 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
         this.domain = specificInstructionDomain;
         this.angularDataService = angularDataService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.returnLanguage();
         let self = this;
 
         this.subscribeToEventQueueService(this.domain, 'SPECIFIC_INSTRUCTION_RECORD_CHANGED', () => {
@@ -43,8 +43,8 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
                 this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
             }, 0);
             self.viewOnlyCheck();
-            if (self.domain?.currentSelectedSpecificInstructionRecord?.specInstSn) {
-                self.checkAndSubscribeToLock(self.domain.currentSelectedSpecificInstructionRecord.specInstSn);
+            if (self.domain?.currentSelectedSpecificInstructionRecord()?.specInstSn) {
+                self.checkAndSubscribeToLock(self.domain.currentSelectedSpecificInstructionRecord().specInstSn);
             }
         });
         this.viewOnlyCheck();
@@ -53,7 +53,7 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
         });
 
         this.subscribeToEventQueueService(this.domain, 'CURRENT_OPERATION_SWITCH_TOGGLED', () => {
-            if (self.domain.showCurrentOperationSelected == false) {
+            if (self.domain.showCurrentOperationSelected() == false) {
                 this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionlist'], {});
             }
         });
@@ -69,7 +69,7 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
         });
 
         this.subscribeToEventQueueService(this.domain, "SET_SCREEN_VIEW_ONLY", () => {
-            this.screenIsViewOnly = true;
+            this.screenIsViewOnly.set(true);
             this.viewOnlyCheck();
         });
 
@@ -82,8 +82,8 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
 
     ngOnInit(): void {
         super.onInit();
-        if (this.domain?.currentSelectedSpecificInstructionRecord?.specInstSn > 0) {
-            this.checkAndSubscribeToLock(this.domain.currentSelectedSpecificInstructionRecord.specInstSn);
+        if (this.domain?.currentSelectedSpecificInstructionRecord()?.specInstSn > 0) {
+            this.checkAndSubscribeToLock(this.domain.currentSelectedSpecificInstructionRecord().specInstSn);
         }
     }
 
@@ -96,31 +96,35 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
     }
 
     viewOnlyCheck() {
-        this.domain.accessType = this.userData.menuAccessMap.SFEfrmSnSpecInstruct828.accessType;
-        if (this.domain.currentSelectedSpecificInstructionRecord.RStatus == "I"
-        || this.domain.currentSelectedSpecificInstructionRecord.businessUnit != this.userData.businessUnit
-        || this.domain.accessType == "V" || !this.domain.accessType || !this.canEditSpecInst() || this.screenIsViewOnly || this.viewOnlyCheckForMfgPlan()) {
-            this.screenIsViewOnly = true;
+        this.domain.accessType.set(this.userData.menuAccessMap.SFEfrmSnSpecInstruct828.accessType);
+        if (this.domain.currentSelectedSpecificInstructionRecord().RStatus == "I"
+        || this.domain.currentSelectedSpecificInstructionRecord().businessUnit != this.userData.businessUnit
+        || this.domain.accessType() == "V" || !this.domain.accessType() || !this.canEditSpecInst() || this.screenIsViewOnly() || this.viewOnlyCheckForMfgPlan()) {
+            this.screenIsViewOnly.set(true);
         };
 
     }
 
     setPlanApprovalType(specInst) {
-        if (specInst && this.isFromMfgPlan) {
+        if (specInst && this.isFromMfgPlan()) {
             specInst.planningApprovalType = lodash.get(this, "mdManufacturingPlanDomain.currentSelectedRecord.planningApprovalType", null);
         }
     }
 
     refreshSpecInstData(newSnSpecInst) {
         this.setPlanApprovalType(newSnSpecInst);
-        lodash.merge(this.domain.currentSelectedSpecificInstructionRecord, newSnSpecInst);
-        this.domain.originalSpecificInstructionData = newSnSpecInst;
-        if (this.domain.specificInstructionGridData && newSnSpecInst) {
-            this.domain.specificInstructionGridData.forEach(instruction => {
+        const currentRecord = this.domain.currentSelectedSpecificInstructionRecord();
+        lodash.merge(currentRecord, newSnSpecInst);
+        this.domain.currentSelectedSpecificInstructionRecord.set(currentRecord);
+        this.domain.originalSpecificInstructionData.set(newSnSpecInst);
+        if (this.domain.specificInstructionGridData() && newSnSpecInst) {
+            const gridData = this.domain.specificInstructionGridData();
+            gridData.forEach(instruction => {
                 if (instruction && instruction.specInstSn == newSnSpecInst.specInstSn && instruction.businessUnit == newSnSpecInst.businessUnit) {
                     lodash.merge(instruction, newSnSpecInst);
                 }
             });
+            this.domain.specificInstructionGridData.set(gridData);
         }
         setTimeout(() => {
             this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
@@ -133,18 +137,18 @@ export class SpecificInstructionApprovalsComponent extends SpecificInstructionCo
             case "stateChange":
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
-                if(transitionInfo.goingToState != transitionInfo.leavingState && this.domain?.currentSelectedSpecificInstructionRecord?.specInstSn) {
-                    this.unsubscribeRecord(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.notificationService, this.domain);
+                if(transitionInfo.goingToState != transitionInfo.leavingState && this.domain?.currentSelectedSpecificInstructionRecord()?.specInstSn) {
+                    this.unsubscribeRecord(this.domain.currentSelectedSpecificInstructionRecord().specInstSn, this.notificationService, this.domain);
                 }
                 break;
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup(eventType);
-                if(this.domain?.currentSelectedSpecificInstructionRecord?.specInstSn) {
+                if(this.domain?.currentSelectedSpecificInstructionRecord()?.specInstSn) {
                     if (this.domain.lockedSn > 0) {
-                        this.unlockRecord(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.domain);
+                        this.unlockRecord(this.domain.currentSelectedSpecificInstructionRecord().specInstSn, this.domain);
                     }
-                    this.unsubscribeRecord(this.domain.currentSelectedSpecificInstructionRecord.specInstSn, this.notificationService, this.domain);
+                    this.unsubscribeRecord(this.domain.currentSelectedSpecificInstructionRecord().specInstSn, this.notificationService, this.domain);
                 }
                 break;
         }
