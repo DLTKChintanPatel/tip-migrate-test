@@ -566,7 +566,7 @@ public class AuditTrailService {
                 "totalRunHours",
                 "mfgPercentageCmplt",
                 "stepQty",
-                "routeRev"
+                "auditTrailRevision"  // TFS-2434522 JMW-0001.26: Renamed from routeRev to match WoOpStepResultDTO field name; frontend caption mapping expects auditTrailRevision
         );
         List<AuditTrailColumnDTO> columnDtos = allColumns.stream().map(columnName -> {
                     AuditTrailColumnDTO auditTrailColumn = new AuditTrailColumnDTO();
