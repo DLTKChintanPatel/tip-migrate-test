@@ -328,6 +328,10 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
 
     showRouteOperationCheckBoxOnValueChangedFunction(data: any): void {
         this.domain.current.showRouteOperations = data.value;
+        if (this.sfeQueryBuilderComponet && !data.value) {
+            this.sfeQueryBuilderComponet.showRouteOperations = 'F';
+            this.sfeQueryBuilderComponet.showGroupOp = 'F';
+        }
         if (data.value) {
             this.domain.setQueryType("SFE_WO_ROUTE");
             this.domain.infoWORoute.gridConfig = this.listGetGridConfig("SFE_WO_ROUTE");
@@ -708,7 +712,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
     }
     
     executeFromQueryBuilder(params: QueryBuilderQueryType) {
-        const useShowRouteOperations = params.showRouteOperations || params.showGroupOp == 'T';
+        const useShowRouteOperations = params.showRouteOperations;
         this.domain.current.showRouteOperations = useShowRouteOperations;
         params.showRouteOperations = useShowRouteOperations;
 

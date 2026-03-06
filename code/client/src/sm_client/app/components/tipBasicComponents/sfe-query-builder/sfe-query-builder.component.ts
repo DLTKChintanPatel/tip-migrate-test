@@ -1024,7 +1024,7 @@ export class SfeQueryBuilderComponent extends BaseComponentController implements
 
     runQuery(): void {
         const checkboxElement = document.getElementById('sfe-query-builder2') as HTMLInputElement;
-        if (checkboxElement && checkboxElement.checked && this.showRouteOperations !== 'T') {
+        if (checkboxElement && checkboxElement.checked && !this.showRouteOperations) {
             this.showRouteOperations = 'T';
         }
 
