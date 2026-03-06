@@ -248,6 +248,8 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     adminUiDrawer = viewChild(TipAdminUiDrawerComponent);
 
     addedNewLine: boolean;
+    isSaving: boolean = false;
+    isCustomerPartDialogOpen: boolean = false;
     moduleName: string;
     popup5WhyData: any;
 
@@ -451,8 +453,17 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
 
         this.subscribeToEventQueueService(this.domain, "CH_RECORD_SAVE", () => {
             this.saveCustomElementsData(this.chProductComplaint.product.chLetter);
-            //this.validateChProductComplaintData().then( () => {
-            this.saveData();
+            let chTypeObj = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChTypeObject();
+            if (chTypeObj.useCustomerToPartRel === 'T' && this.chProductComplaint.product.partNumber) {
+                this.isSaving = true;
+                this.validateCustomerPartRelation().then(isValid => {
+                    if (isValid) {
+                        this.saveData();
+                    }
+                });
+            } else {
+                this.saveData();
+            }
         });
 
         this.subscribeToEventQueueService(this.domain, "CREATE_LINKED_CA", () => {
@@ -2132,9 +2143,10 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             let chTypeObj = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChTypeObject();
             if (chTypeObj.useCustomerToPartRel === 'T' && this.chProductComplaint.product.partNumber) {
                 // Perform synchronous-style validation using Promise
+                this.isSaving = true;
                 this.validateCustomerPartRelation().then(isValid => {
                     if (!isValid) {
-                        // Validation failed - user already saw the warning, now block save
+                        // Validation failed - isSaving already reset inside validateCustomerPartRelation().then()
                         reject("chProductComplaint validation failed - customer-part relationship invalid");
                         return;
                     } else {
@@ -2142,6 +2154,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                         this.continueValidationAfterCustomerPartCheck(index, resolve, reject);
                     }
                 }).catch(() => {
+                    this.isSaving = false;
                     reject("chProductComplaint validation failed - customer-part relationship error");
                 });
                 return; // Exit here, validation will continue in callback
@@ -2316,6 +2329,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 this.updateMemosTextForLetter();
                 return firstValueFrom(this.chProductComplaintService.saveChProductComplaint( params ))
                     .then( data => {
+                        this.isSaving = false;
                         $log.info( 'Received: ', data );
                         let message = data.message;
                         if ( message ) {
@@ -2539,6 +2553,9 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                                         let isAutoDisplayPopup83 = this.chTypeObject ? (this.chTypeObject.frcDsplyCompPop == 'T' && self.chRecord.chStatus == 'WPD' && this.chTypeObject.typeCompPopup == 83) : false;
                                         $log.info('[CH Process] Navigating to chproductcomplaint for status:', self.chRecord.chStatus);
                                         super.navigateToPage('chproductcomplaint', { "autoDisplayPopup83": isAutoDisplayPopup83 }, true);
+                                        // Dispatch event so other components can refresh (stay-on-page path only)
+                                        self.domain.dispatchEvent('CH_RECORD_CHANGED');
+                                        $log.info('[CH Process] Dispatched CH_RECORD_CHANGED event');
                                     } else {
                                         $log.info('[CH Process] Calling changeState for status:', self.chRecord.chStatus);
                                         self.changeState();
@@ -2552,10 +2569,6 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                                     // Clear processing flag after successful completion
                                     self.domain.isProcessing = false;
                                     $log.info('[CH Process] Process completed successfully, isProcessing set to false');
-
-                                    // Dispatch event so other components can refresh
-                                    self.domain.dispatchEvent('CH_RECORD_CHANGED');
-                                    $log.info('[CH Process] Dispatched CH_RECORD_CHANGED event');
 
                                     if ( self.userData.restrictSupplier ) {
                                         self.getDefaultContacts();
@@ -3472,6 +3485,12 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
      */
     validateCustomerPartRelation(): Promise<boolean> {
         return new Promise((resolve, reject) => {
+            // Prevent concurrent dialogs
+            if (this.isCustomerPartDialogOpen) {
+                resolve(false);
+                return;
+            }
+
             let chTypeObj = this.chData.chTypeObject ? this.chData.chTypeObject : this.domain.getChTypeObject();
 
             // Check if customer-part relation validation is enabled
@@ -3492,14 +3511,17 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             // Check if customer number is empty
             if (!this.chRecord?.customerNumber || this.chRecord.customerNumber.trim() === '') {
                 // Customer required but not selected
+                this.isCustomerPartDialogOpen = true;
                 this.messageDialogBoxService.show(
                     "Please select a customer before entering a part number.",
                     MESSAGE_DIALOG_BOX.OK
                 ).then(() => {
-                    // After user clicks OK, reset the part number field
-                    this.chProductComplaint.product.partNumber = "";
-                    this.chProductComplaint.product.partDescription = "";
-                    this.lookUpUIElementById.get("dispPn").drawRedBorder = false;
+                    const dispPnElement = this.lookUpUIElementById.get("dispPn");
+                    if (dispPnElement) {
+                        dispPnElement.drawRedBorder = false;
+                    }
+                    this.isCustomerPartDialogOpen = false;
+                    this.isSaving = false;
                     resolve(false);
                 });
                 return;
@@ -3517,20 +3539,17 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                     next: (data: ValidateCustomerPartRelationResponseDTO) => {
                         if (!data.isValid) {
                             // Show warning message and wait for user to click OK
+                            this.isCustomerPartDialogOpen = true;
                             this.messageDialogBoxService.show(
                                 "The Part Number entered does not exist in the Customer Master Part Number Relationship. Please review.",
                                 MESSAGE_DIALOG_BOX.OK
                             ).then(() => {
-                                // After user clicks OK, reset the part number field
-                                this.chProductComplaint.product.partNumber = "";
-                                this.chProductComplaint.product.partDescription = "";
-
-                                // Safely clear red border if element exists
                                 const dispPnElement = this.lookUpUIElementById.get("dispPn");
                                 if (dispPnElement) {
                                     dispPnElement.drawRedBorder = false;
                                 }
-
+                                this.isCustomerPartDialogOpen = false;
+                                this.isSaving = false;
                                 resolve(false);
                             });
                         } else {
