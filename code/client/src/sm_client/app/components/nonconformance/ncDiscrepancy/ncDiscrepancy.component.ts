@@ -3248,15 +3248,15 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
      */
     applyDataSegmentEditLogic(): void {
         // Skip if in UI Config mode - all fields should be editable for configuration
-        if (this.isFromNcUIConfig) {
+        if (this.isFromNcUIConfig()) {
             return;
         }
 
-        if (this.domain.isNcCreating && (!this.ncRecord?.ncsn || this.ncRecord.ncsn === 0)) {
+        if (this.domain.isNcCreating() && (!this.ncRecord?.ncsn || this.ncRecord.ncsn === 0)) {
             return;
         }
         
-        if (!this.canEditWithoutReverse && !this.canEditThisStatus) {
+        if (!this.canEditWithoutReverse() && !this.canEditThisStatus()) {
             // Let the global lock remain in place for ALL elements
             return;
         }

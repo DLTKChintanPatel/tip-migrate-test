@@ -3706,13 +3706,13 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
      * Note: Disposition tab logic applies per NC Letter (Line)
      */
     applyDataSegmentEditLogic(): void {
-        if (this.isFromNcUIConfig) {
+        if (this.isFromNcUIConfig()) {
             return;
         }
-        if (this.domain.isNcCreating && (!this.ncRecord?.ncsn || this.ncRecord.ncsn === 0)) {
+        if (this.domain.isNcCreating() && (!this.ncRecord?.ncsn || this.ncRecord.ncsn === 0)) {
             return;
         }
-        if (!this.canEditWithoutReverse && !this.canEditThisStatus) {
+        if (!this.canEditWithoutReverse() && !this.canEditThisStatus()) {
             return;
         }
         const allowedStatuses = ['WD'];
