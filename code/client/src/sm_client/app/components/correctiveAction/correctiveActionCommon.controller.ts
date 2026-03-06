@@ -1058,7 +1058,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
      * Implements requirements TFS-2456350-AJG-0006.01, 0006.02, 0006.03, 0007.01-0010.06
      */
     canEditSegmentWithoutReversing(element: TipQaUiElement, allowedStatuses: string[]): boolean {
-        const currentStatus = this.caRecord?.caStatus;
+        const currentStatus = this.caRecord()?.caStatus;
 
         if (!currentStatus || !element) {
             return false;

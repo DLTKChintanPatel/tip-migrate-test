@@ -916,7 +916,7 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		if (this.isFromCaUIConfig) {
 			return;
 		}
-		if (this.domain.getIsCaCreating() && (!this.caRecord?.casn || this.caRecord.casn === 0)) {
+		if (this.domain.getIsCaCreating() && (!this.caRecord()?.casn || this.caRecord().casn === 0)) {
 			return;
 		}
 		if (!this.canEditWithoutReverse && !this.canEditThisStatus) {
@@ -924,18 +924,18 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 		}
 		const allowedStatuses = ['WCA'];
 		const allViews = [
-			this.generalView,
-			this.subTierSupplierView,
-			this.causeDescriptionView,
-			this.correctiveActionDescView,
-			this.preventiveActionDescView,
-			this.rootCauseView,
-			this.humanFactorView,
-			this.firstPassYieldView,
-			this.permanentView,
-			this.containmentActionView,
-			this.adminDrawerView,
-			this.popupView
+			this.generalView(),
+			this.subTierSupplierView(),
+			this.causeDescriptionView(),
+			this.correctiveActionDescView(),
+			this.preventiveActionDescView(),
+			this.rootCauseView(),
+			this.humanFactorView(),
+			this.firstPassYieldView(),
+			this.permanentView(),
+			this.containmentActionView(),
+			this.adminDrawerView(),
+			this.popupView()
 		];
 		allViews.forEach(view => {
 			if (view) {

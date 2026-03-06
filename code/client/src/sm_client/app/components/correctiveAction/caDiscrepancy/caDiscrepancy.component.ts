@@ -1481,7 +1481,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		if (this.isFromCaUIConfig) {
 			return;
 		}
-		if (this.domain.getIsCaCreating() && (!this.caRecord?.casn || this.caRecord.casn === 0)) {
+		if (this.domain.getIsCaCreating() && (!this.caRecord()?.casn || this.caRecord().casn === 0)) {
 			return;
 		}
 		if (!this.canEditWithoutReverse && !this.canEditThisStatus) {
@@ -1489,12 +1489,12 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 		}
 		const allowedStatuses = ['NEW', 'NA'];
 		const allViews = [
-			this.generalView,
-			this.responseActionView,
-			this.containmentActionView,
-			this.riskAssessmentView,
-			this.adminDrawerView,
-			this.popupView
+			this.generalView(),
+			this.responseActionView(),
+			this.containmentActionView(),
+			this.riskAssessmentView(),
+			this.adminDrawerView(),
+			this.popupView()
 		];
 		allViews.forEach(view => {
 			if (view) {
