@@ -417,6 +417,9 @@
                             <origin>build_root/TipQAWeb.war</origin>
                         </distributionFile>
                         <distributionFile>
+                            <origin>build_root/dela-tessdata.zip</origin>
+                        </distributionFile>
+                        <distributionFile>
                             <origin>build_root/system.properties.READ_ME.rtf</origin>
                         </distributionFile>
                         <distributionFile>
@@ -550,6 +553,15 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </validVersion>
             </validVersionList>
         </autodetectJava>
+        <runProgram>
+            <explanation>Check if Python 3.8+ is installed (required for Dela feature). Installation continues either way.</explanation>
+            <abortOnError>0</abortOnError>
+            <program>python</program>
+            <programArguments>-c "import sys; sys.exit(0 if sys.version_info >= (3, 8) else 1)"</programArguments>
+            <onErrorActionList>
+                <showWarning text="Dela feature requires Python 3.8+ (install from python.org if needed). Installation continues." title="Python Notice"/>
+            </onErrorActionList>
+        </runProgram>
         <setInstallerVariable>
             <name>previousInstallDetected</name>
             <value>No</value>
@@ -2253,6 +2265,18 @@ saml.keystore.alias.password = ${aliasPassword}
                     <value>${onlyReplaceWarfile}</value>
                 </isFalse>
             </ruleList>
+        </deleteFile>
+        <createDirectory>
+            <path>${installdir}\dela</path>
+        </createDirectory>
+        <unzip>
+            <addToUninstaller>0</addToUninstaller>
+            <destinationDirectory>${installdir}\dela</destinationDirectory>
+            <explanation>Installing Dela OCR tessdata language models</explanation>
+            <zipFile>${installdir}\dela-tessdata.zip</zipFile>
+        </unzip>
+        <deleteFile>
+            <path>${installdir}\dela-tessdata.zip</path>
         </deleteFile>
         <showInfo>
             <text>The system.properties and instruction file has been placed in the ${tomcatDir}\TipQA folder.</text>

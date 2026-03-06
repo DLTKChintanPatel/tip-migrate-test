@@ -87,7 +87,16 @@
                     <!-- BEGIN NOTIFICATION DROPDOWN -->
                     <!-- DOC: Apply "dropdown-dark" class after below "dropdown-extended" to change the dropdown styte -->
                     <li class="dropdown dropdown-extended dropdown-notification" id="header_notification_bar">
-                        <div class="header-user-info"><a (click)="initiateChangeBU()" style="color: white; text-decoration: underline;">{{userData.businessUnit}}</a> 
+                        <div class="header-user-info">
+                            <!-- Dela AI Assistant Header Icon -->
+                            <a (click)="delaEnabled ? toggleDelaAssistant() : null"
+                               [title]="delaEnabled ? 'Ask Dela AI Assistant' : 'Dela is disabled by administrator'"
+                               [style.opacity]="delaEnabled ? '1' : '0.3'"
+                               [style.cursor]="delaEnabled ? 'pointer' : 'not-allowed'"
+                               style="margin-right: 12px !important; display: inline-flex !important; align-items: center !important; border: none !important; background: transparent !important; padding: 0 !important; box-shadow: none !important; outline: none !important; width: auto !important; transition: opacity 0.2s ease !important;">
+                                <img src="images/dela-icon.svg" alt="Dela" style="width: 24px !important; height: 24px !important; vertical-align: middle !important; border: none !important; outline: none !important; background: transparent !important; display: block !important;">
+                            </a>
+                            <a (click)="initiateChangeBU()" style="color: white; text-decoration: underline;">{{userData.businessUnit}}</a> 
                             <span *ngIf="(userData.firstName != null && userData.firstName != '') || (userData.lastName != null && userData.lastName != '')">
                                 | {{userData.firstName}} {{userData.lastName}}</span> 
                             <span *ngIf="userData.restrictSupplier">| {{userData.vendorName}} - {{userData.restrictSupplier}}</span>
@@ -775,6 +784,9 @@
 </div>
 
 <motd-popup *ngIf="motdPopUpComponent.componentLoaded" [lang]="lang()"></motd-popup>
+
+<!-- Dela AI Assistant Integration -->
+<dela-assistant *ngIf="userData"></dela-assistant>
 <script>
  $('.panel-collapse').on('show.bs.collapse', function () {
     $(this).siblings('.panel-heading').addClass('active');
