@@ -24,7 +24,6 @@ export class ActionList extends BaseComponentController implements OnInit, OnDes
     actionListService: ActionListService;
     domain: ActionDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GActionCodes> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -40,8 +39,6 @@ export class ActionList extends BaseComponentController implements OnInit, OnDes
 
         this.domain = actionDomain;
         this.angularDataService = tipSharedService.angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -52,7 +49,7 @@ export class ActionList extends BaseComponentController implements OnInit, OnDes
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GActionCodes, ActionDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.actionListService.getListGridColumns(this.vari[0]), 
+            this.actionListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

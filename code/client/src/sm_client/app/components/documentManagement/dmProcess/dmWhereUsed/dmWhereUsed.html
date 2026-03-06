@@ -4,8 +4,8 @@
         <div class="col-xs-12">
             <tip-grid #dmWhereUsedGrid
                 [gridContainer]="dmWhereUsedGridContainer"
-                [gridConfig]="dmWhereUsedGridConfig"
-                [results]="dmWhereUsedGridData" 
+                [gridConfig]="dmWhereUsedGridConfig()"
+                [results]="dmWhereUsedGridData()"
                 [stateGenericName]="dmWhereUsedGridGenericName"
                 [gridHelper]="dmWhereUsedGridHelper"
                 [templates]="[
@@ -14,7 +14,7 @@
                         template: revisedByViewTemplate
                     }
                 ]"
-                [lang]="vari[0]">
+                [lang]="lang()">
             </tip-grid>
         </div>
     </div>

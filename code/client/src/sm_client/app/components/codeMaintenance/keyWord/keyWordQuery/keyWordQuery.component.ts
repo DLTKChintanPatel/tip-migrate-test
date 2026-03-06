@@ -28,7 +28,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class KeyWordQuery extends BaseComponentController {
     keyWordQueryService: KeyWordQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: KeyWordDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -41,7 +40,6 @@ export class KeyWordQuery extends BaseComponentController {
         this.angularDataService = angularDataService;
         this.domain = keyWordDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     queryData() {

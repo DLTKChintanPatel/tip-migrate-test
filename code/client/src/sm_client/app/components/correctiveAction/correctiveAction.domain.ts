@@ -1,4 +1,4 @@
-import { Injectable } from "@angular/core";
+import { Injectable, signal, computed } from "@angular/core";
 import { Correct } from "../../common/dataservice/domain/correct.model";
 import { BasicDropdownElement } from "../../types/tipBasicTypes";
 import { CorrectiveActionResponseDTO } from "../../common/dataservice/dto/correctiveActionResponseDTO.model";
@@ -89,31 +89,31 @@ export interface ExtendedCaRecord extends Correct {
 })
 export class CorrectiveActionDomain extends PaginatedGridDomain<CAListResultDTO,CADomainEvents> implements DomainInterface{
     userData: UserData;
-    headerInfo: CaProcessHeaderInfo;
-    caPwadmin: CaPwadmin;
-    lockedSn: number;
-    lockedByOther: boolean;
-    recordLockStatusMessage: string;
-    caData: CaData;
-    caDataCopy: CaData;
+    readonly headerInfo = signal<CaProcessHeaderInfo>({});
+    readonly caPwadmin = signal<CaPwadmin>(null);
+    readonly lockedSn = signal<number>(0);
+    readonly lockedByOther = signal<boolean>(false);
+    readonly recordLockStatusMessage = signal<string>('');
+    readonly caData = signal<CaData>({});
+    readonly caDataCopy = signal<CaData>({});
     currentTab: string;
-    processEnabled: boolean;
-    userHasEditAccess: boolean;
+    readonly processEnabled = signal<boolean>(false);
+    readonly userHasEditAccess = signal<boolean>(false);
     subscribedRecords: number[];
     userHasViewAccessCaType: boolean;
 
-    caProcessTypeList: CaTypeRptTypeRel[];
-    caTypeToCaProcessReportList:  CaTypeRptTypeRel[];
+    readonly caProcessTypeList = signal<CaTypeRptTypeRel[]>(null);
+    readonly caTypeToCaProcessReportList = signal<CaTypeRptTypeRel[]>(null);
     allAttachmentBarSettings: any[];
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
     supplierRestrictionObj: any;
-    isStateFromCaUIConfig: boolean;
+    readonly isStateFromCaUIConfig = signal<boolean>(false);
     memoMap: Map<any, any>;
     amIdentificationParams: any;
     allowPreviousModule: boolean;
     reassignEnabled: any;
     caReturnState: string;
-    relatedCaTypeAllowsEdit: any;
+    readonly relatedCaTypeAllowsEdit = signal<any>(false);
 	sName?: string;
 	pwadminLoaded: Promise<any>;
 	isCAFromAM: boolean;
@@ -143,17 +143,15 @@ export class CorrectiveActionDomain extends PaginatedGridDomain<CAListResultDTO,
     qfQuery: QueryBuilderQueryType;
     private readonly KEY_NAME = 'compositeKey';
 
+    // Computed signal for process enabled status
+    readonly canProcess = computed(() =>
+        this.processEnabled() && !this.lockedByOther()
+    );
+
     constructor () {
         super();
         this.userData = {};
-        this.headerInfo = {};
-        this.lockedByOther = false;
-        this.lockedSn = 0;
-        this.caPwadmin = null;
-        this.caProcessTypeList = null;
-        this.caTypeToCaProcessReportList = null;
         this.currentTab = "";
-        this.caData = {};
         this.clear ();
     }
 
@@ -175,16 +173,16 @@ export class CorrectiveActionDomain extends PaginatedGridDomain<CAListResultDTO,
     }
 
     clearDomainData(): void {
-        this.isStateFromCaUIConfig = false;
-        this.caData = {};
-        this.userHasEditAccess = false;
+        this.isStateFromCaUIConfig.set(false);
+        this.caData.set({});
+        this.userHasEditAccess.set(false);
         this.allAttachmentBarSettings = [];
         this.allAttachmentBarComponents = [];
         this.clearMemoText();
         this.showDetailed = false;
         this.popupCodeSetupData = null;
         this.workShiftList = null;
-        this.processEnabled = false;
+        this.processEnabled.set(false);
     }
 
     clearMemoText () {
@@ -213,70 +211,72 @@ export class CorrectiveActionDomain extends PaginatedGridDomain<CAListResultDTO,
 
     // Object that holds current CA being edited/viewed as returned from the DB, plus any associated vars
     //  ie. caRecord, caTypeObject, various CALines, isCaEditing, isCaCreating, etc
-    setCaData ( result ) {
-        this.caData = result;
+    setCaData ( result: CaData ): void {
+        this.caData.set(result);
     }
 
-    getCaData () {
-        return this.caData;
+    getCaData (): CaData {
+        return this.caData();
     }
 
-    setCaDataCopy ( caDataCopy ) {
-        this.caDataCopy = caDataCopy;
+    setCaDataCopy ( caDataCopy: CaData ): void {
+        this.caDataCopy.set(caDataCopy);
     }
 
-    getCaDataCopy () {
-        return this.caDataCopy;
+    getCaDataCopy (): CaData {
+        return this.caDataCopy();
     }
 
-    setCaRecord ( caRecord ) {
-        this.caData.caResults = caRecord;
+    setCaRecord ( caRecord: ExtendedCaRecord ): void {
+        this.caData.update(data => ({ ...data, caResults: caRecord }));
     }
 
-    getCaRecord () {
-        return this.caData.caResults;
+    getCaRecord (): ExtendedCaRecord {
+        return this.caData().caResults;
     }
 
     // users PwAdmin security priv information
-    setCaPwadmin ( caPwadmin ) {
-        this.caPwadmin = caPwadmin;
+    setCaPwadmin ( caPwadmin: CaPwadmin ): void {
+        this.caPwadmin.set(caPwadmin);
     }
 
-    getCaPwadmin () {
-        return this.caPwadmin;
+    getCaPwadmin (): CaPwadmin {
+        return this.caPwadmin();
     }
 
     // accessors to CaType object
-    setCaType ( caType ) {
-        this.caData.caTypes = caType;
+    setCaType ( caType ): void {
+        this.caData.update(data => ({ ...data, caTypes: caType }));
     }
 
     getCaType () {
-        return this.caData.caTypes;
+        return this.caData().caTypes;
     }
 
-    setIsCaCreating ( value ) {
-        this.caData.isCaCreating = value;
+    setIsCaCreating ( value: boolean ): void {
+        this.caData.update(data => ({ ...data, isCaCreating: value }));
     }
 
-    getIsCaCreating () {
-        return ( this.caData.isCaCreating ? this.caData.isCaCreating : false );
+    getIsCaCreating (): boolean {
+        const data = this.caData();
+        return ( data.isCaCreating ? data.isCaCreating : false );
     }
 
-    setIsCaUpdating ( value ) {
-        this.caData.isCaUpdating = value;
+    setIsCaUpdating ( value: boolean ): void {
+        this.caData.update(data => ({ ...data, isCaUpdating: value }));
     }
 
-    getIsCaUpdating () {
-        return ( this.caData.isCaUpdating ? this.caData.isCaUpdating : false );
+    getIsCaUpdating (): boolean {
+        const data = this.caData();
+        return ( data.isCaUpdating ? data.isCaUpdating : false );
     }
 
-    setIsStateFromCaUIConfig ( value ) {
-        this.isStateFromCaUIConfig = value;
+    setIsStateFromCaUIConfig ( value: boolean ): void {
+        this.isStateFromCaUIConfig.set(value);
     }
 
-    getIsStateFromCaUIConfig () {
-        return this.isStateFromCaUIConfig;
+    getIsStateFromCaUIConfig (): boolean {
+        return this.isStateFromCaUIConfig();
     }
 
     getMemoText ( keyString ) {
@@ -291,33 +291,35 @@ export class CorrectiveActionDomain extends PaginatedGridDomain<CAListResultDTO,
         this.memoMap.set( keyString, keyValue );
     }
 
-    setSelectedViewOnlyStatus ( isViewOnly ) {
-        this.caData.isCaViewOnly = isViewOnly;
+    setSelectedViewOnlyStatus ( isViewOnly: boolean ): void {
+        this.caData.update(data => ({ ...data, isCaViewOnly: isViewOnly }));
     }
 
-    getProcessEnabled () {
-        return this.processEnabled && !this.lockedByOther;
+    getProcessEnabled (): boolean {
+        return this.processEnabled() && !this.lockedByOther();
     }
 
-    setProcessEnabled ( processEnabled?: any ) {
-        this.processEnabled = processEnabled;
+    setProcessEnabled ( processEnabled?: any ): void {
+        this.processEnabled.set(processEnabled);
     }
 
-    setHeaderInfo ( rowData: ExtendedCaRecord | CaProcessHeaderInfo | undefined ) {
+    setHeaderInfo ( rowData: ExtendedCaRecord | CaProcessHeaderInfo | undefined ): void {
         if ( rowData ) {
-            this.headerInfo.revision = rowData.revision;
-            this.headerInfo.caRev = rowData.caRev;
-            this.headerInfo.caStatus = rowData.caStatus;
-            this.headerInfo.whoModified = rowData.whoModified;
-            this.headerInfo.dateModified = rowData.dateModified;
-            this.headerInfo.caWhoResp = rowData.caWhoResp;
-            this.headerInfo.caSupplier = rowData.caSupplier;
-            this.headerInfo.siteCode = rowData.siteCode;
-            this.headerInfo.businessUnit = rowData.businessUnit;
-            this.headerInfo.modLinkFrom = rowData.modLinkFrom ? rowData.modLinkFrom + ' ' + this.getPaddedSn( rowData.modLinkSn ) : "";
-            this.headerInfo.canumber = rowData.canumber;
-            this.headerInfo.casn = rowData.casn;
-            this.headerInfo.caSubscriptionCasn = rowData.casn;
+            this.headerInfo.set({
+                revision: rowData.revision,
+                caRev: rowData.caRev,
+                caStatus: rowData.caStatus,
+                whoModified: rowData.whoModified,
+                dateModified: rowData.dateModified,
+                caWhoResp: rowData.caWhoResp,
+                caSupplier: rowData.caSupplier,
+                siteCode: rowData.siteCode,
+                businessUnit: rowData.businessUnit,
+                modLinkFrom: rowData.modLinkFrom ? rowData.modLinkFrom + ' ' + this.getPaddedSn( rowData.modLinkSn ) : "",
+                canumber: rowData.canumber,
+                casn: rowData.casn,
+                caSubscriptionCasn: rowData.casn
+            });
         }
     }
 

@@ -74,10 +74,6 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
         this.popupListforCLS = [];
         this.getPopupListForNc();
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
-
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.manageScreenAccess();
         });
@@ -367,7 +363,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
 
     getPopup75SerialNumGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig();
-        gridConfig.columns = this.ncTypeSetupPopupService.getPopup75SerialNumGridColumns(this.vari[0]);
+        gridConfig.columns = this.ncTypeSetupPopupService.getPopup75SerialNumGridColumns(this.lang());
         gridConfig.height = 250;
         gridConfig.showBorders = true;
         return gridConfig;
@@ -375,7 +371,7 @@ export class NcTypeSetupPopup extends NcTypeSetupCommonController implements OnI
 
     getPopup75PnGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig();
-        gridConfig.columns = this.ncTypeSetupPopupService.getPopup75GridColumns(this.vari[0]);
+        gridConfig.columns = this.ncTypeSetupPopupService.getPopup75GridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 250;

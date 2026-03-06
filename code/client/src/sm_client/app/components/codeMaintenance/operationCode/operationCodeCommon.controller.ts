@@ -47,6 +47,12 @@ export class OperationCodeCommonController extends  BaseComponentController  {
     }
 
     refreshOperationCodeRecord(isOperationChanged: boolean = false) {
+        // ✅ Add defensive null check to prevent undefined access
+        if (!this.domain.currentSelectedOperationRecord || !this.domain.currentSelectedOperationRecord.operationCode) {
+            console.warn('Cannot refresh - no valid operation record selected');
+            return;
+        }
+
         let params = {
             "operationCode":             this.domain.currentSelectedOperationRecord.operationCode,
             "rStatus":                   this.domain.currentSelectedOperationRecord.rstatus,

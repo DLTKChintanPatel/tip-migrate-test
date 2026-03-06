@@ -1,5 +1,4 @@
-'use strict';
-import { OnInit, OnDestroy, Component } from "@angular/core";
+import { OnInit, OnDestroy, Component, ChangeDetectionStrategy } from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -19,12 +18,13 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         FormsModule,
         TipAttributeDirectivesModule
     ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class RskTypeVoidRevisionReassignmentComponent extends RskTypeCommonController implements OnInit, OnDestroy {
-    
-    constructor(public rskTypeVoidRevisionReassignmentService: RskTypeVoidRevisionReassignmentService, 
-        rskTypeDomain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
-        super("rskTypeVoidRevisionReassignment", rskTypeDomain, rskTypeService, tipSharedService, router);
+
+    constructor(readonly rskTypeVoidRevisionReassignmentService: RskTypeVoidRevisionReassignmentService,
+        domain: RskTypeDomain, rskTypeService: RskTypeService, tipSharedService: TipSharedService, router: Router) {
+        super("rskTypeVoidRevisionReassignment", domain, rskTypeService, tipSharedService, router);
     }
 
     ngOnInit(): void {
@@ -36,12 +36,16 @@ export class RskTypeVoidRevisionReassignmentComponent extends RskTypeCommonContr
     }
 
     rvrsCmntPrmptValueModified(): void {
-        this.domain.currentSelectedRecord.forceReverseComment = "F";
+        const currentRecord = this.domain.getCurrentSelectedRecord();
+        const updatedRecord = {...currentRecord, forceReverseComment: "F"};
+        this.domain.setCurrentSelectedRecord(updatedRecord);
         this.dataModified();
     }
 
     reasCmntPrmptValueModified(): void {
-        this.domain.currentSelectedRecord.forceReassignComment = "F";
+        const currentRecord = this.domain.getCurrentSelectedRecord();
+        const updatedRecord = {...currentRecord, forceReassignComment: "F"};
+        this.domain.setCurrentSelectedRecord(updatedRecord);
         this.dataModified();
     }
 }

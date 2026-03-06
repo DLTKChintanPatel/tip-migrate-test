@@ -1,0 +1,26 @@
+<!-- --ignore-html-conversion -->
+@if (!element().labelEditEnabled) {
+<label (mouseover)="element().labelMouseEnterEvent && element().labelMouseEnterEvent($event, element())" (mouseout)="element().labelMouseLeaveEvent && element().labelMouseLeaveEvent($event, element())"
+    class="{{fontClass() ? fontClass(): ''}}">{{labelText()}}
+</label>
+}
+@if (!editable() && element().labelEditEnabled) {
+<label #editableLabelElement (dblclick)="startLabelEdit($event)" class="{{fontClass() ? fontClass(): ''}}">
+    {{element().localizationService?.modifiedLang?.[displayLabelId()] || labelText()}}
+</label>
+}
+
+@if (editable()) {
+    <tip-auto-growable-text-box
+        [textValue]="element().localizationService?.modifiedLang?.[displayLabelId()]"
+        (textValueChange)="textValueChanged($event)"
+        (onFocusOut)="finishLabelEdit()"
+        [maxWidth]="100"
+        widthInUnit="%"
+        [parentSelector]="parentSelector()"
+        [blurOnEnter]="true"
+        className="tipui-editable-label {{fontClass() ? fontClass(): ''}}"
+        siblingSelectorToNegate="{{siblingSelectorToNegate()}}"
+        [extraSpace]="extraSpace()"
+    ></tip-auto-growable-text-box>
+}

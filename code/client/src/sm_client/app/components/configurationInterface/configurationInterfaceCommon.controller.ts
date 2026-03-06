@@ -23,9 +23,7 @@ export class ConfigurationInterfaceCommonController extends BaseComponentControl
         this.domain.saveCloseDisabled = this.name == 'agentLog';
         this.screenIsViewOnly = !this.userData.menuAccessMap.ACtsAcBumInterface487 || this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'E';
 
-        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        })
+        
 
     }
 

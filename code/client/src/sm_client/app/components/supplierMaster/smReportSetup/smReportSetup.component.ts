@@ -1,5 +1,4 @@
-import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ChangeDetectionStrategy, signal, viewChild, viewChildren, effect } from "@angular/core";
 import * as lodash from 'lodash';
 import { NotificationService } from "src/sm_client/app/common/notification/notification.service";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -9,7 +8,7 @@ import { SupplierMasterDomainNew } from "../supplierMasterNew.domain";
 import { SmReportSetupService } from "./smReportSetup.svc";
 import { uiLayoutUtils } from "src/sm_client/app/utils/uiLayoutUtils";
 import { TipQaUiElement } from "../../tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import { TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import { TipUiSortableComponent, TipUiSortableOptions } from "../../tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import { LoadLayoutRequestDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutRequestDTO.model";
 import { SaveLayoutRequestDTO } from "src/sm_client/app/common//dataservice/dto/saveLayoutRequestDTO.model";
 import { CleanUpEvents, StateTransitionInfo } from "../../baseComponent.controller";
@@ -28,6 +27,7 @@ import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedC
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 export interface VendorReportSetupResponseDTOExtended extends VendorReportSetupResponseDTO {
     defaultInternalContact2?: string,
@@ -44,6 +44,7 @@ export interface VendorReportSetupResponseDTOExtended extends VendorReportSetupR
     selector: 'sm-report-setup',
     templateUrl: './smReportSetup.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -79,21 +80,34 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
     stateName: string;
     internalUser: boolean;
     userCanEdit: boolean;
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element);
-    }
 
+    dataSegmentFindFormViewChild = viewChild<DataSegmentFindFormComponent>(DataSegmentFindFormComponent);
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(e: LoginIdFindFormComponent) {
-        this.loginIdFindForm.componentSetter(e);
-    }
-    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
-    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
+    loginIdFindFormViewChild = viewChild<LoginIdFindFormComponent>(LoginIdFindFormComponent);
+    elementComponentList = viewChildren<TipQaUiComponent>(TipQaUiComponent);
+    adminUiDrawer = viewChild.required<TipAdminUiDrawerComponent>(TipAdminUiDrawerComponent);
+
+    // Refresh signal for triggering UI updates after async operations with OnPush
+    refreshDataSource = signal<number>(0);
 
     performClickOk: (warningMess?: string) => void;
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain, public supplierMasterService: SupplierMasterService, public smReportSetupService: SmReportSetupService, router: Router) {
         super('smReportSetup', domain, tipSharedService, notificationService, supplierMasterService, router);
         this.stateName = this.tipSharedService.stateInfoService.getCurrentState();
+
+        effect(() => {
+            const element = this.dataSegmentFindFormViewChild();
+            if (element) {
+                this.dataSegmentFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.loginIdFindFormViewChild();
+            if (element) {
+                this.loginIdFindForm.componentSetter(element);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -117,7 +131,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         if (!this.domain.accessMap.tsReportSetup7) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.warningMessage = this.lang().NOT_AUTHORIZED;
             this.navigate(['/error'], { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsReportSetup7 == "E" && this.domain.accessMap.qic == "E") {
             this.userCanEdit = true;
@@ -131,20 +145,19 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         this.initUISortingOptions();
         this.loadSMReportSetupData();
 
-        if (this.vari) {
-            this.populateCodes();
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-                self.vari = self.angularDataService.returnLanguage();
                 self.populateCodes();
             });
+        } else {
+            this.populateCodes();
         }
 
         if (this.domain.currentSupplierNumber && this.domain.supplierBusinessUnit && this.domain.currentSiteCode) {
             this.getReportSetup();
         } else if (!this.isFromSupplierCategoryUIConfig) {
             if (this.activateBySiteCode && !this.domain.currentSiteCode) {
-                this.warningMessage = this.vari[0].PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING;
+                this.warningMessage = this.lang().PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING;
                 this.performClickOk = this.navToAddressTab;
                 showModal('#warningMess');
             } else {
@@ -204,6 +217,8 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
             } else {
                 this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
                 this.loadUILayout();
+                // Trigger UI update for OnPush
+                this.refreshDataSource.update(v => v + 1);
             }
         });
 
@@ -211,6 +226,8 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
             this.domain.clear();
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.loadUILayout();
+            // Trigger UI update for OnPush
+            this.refreshDataSource.update(v => v + 1);
         });
 
         this.subscribeToEventQueueService(this.supplierCategoryDomain, "UI_CONFIG_LANGUAGE_CHANGED", () => {
@@ -225,7 +242,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
 
     ngAfterViewInit(): void {
         if (this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin) {
-            this.adminUiDrawer.handleAdminUIPaneOpenClose("SMReportSetupParentId", false);
+            this.adminUiDrawer().handleAdminUIPaneOpenClose("SMReportSetupParentId", false);
         }
         
     }
@@ -233,7 +250,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
     setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "supplierCategoryDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
@@ -258,7 +275,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         this.smReportSetupService.getReportSetupRecord(vendorReportSetupRequestDTO)
             .subscribe(data => {
                 if (data.message) {
-                    this.warningMessage = self.vari[0][data.message];
+                    this.warningMessage = self.lang()[data.message];
                     this.showWarningMessage(this.warningMessage);
                 } else {
                     this.smRecord = data;
@@ -267,6 +284,8 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                     this.lookupCodes.alertUseRate = this.smRecord.alertUseRate;
                     this.populateCodes();
                     this.loadUILayout();
+                    // Trigger UI update for OnPush (same pattern as Address tab save)
+                    this.refreshDataSource.update(v => v + 1);
                 }
             });
     }
@@ -350,23 +369,17 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
             || this.isFromSupplierCategoryUIConfig == false
             || (this.supplierCategoryDomain && this.supplierCategoryDomain.isSrSetupReadOnly)) {
             this.sortableOptionsSMDrawer = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsCriticalView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionTargetView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionPrintView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionDestinationView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsRatingAlertView = {
-                "disabled": true,
-            };
+                "disabled": true};
         }
     }
 
@@ -382,32 +395,32 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
 
     populateCodes(): void {
         this.lookupCodes.alertUseRateOptions = [
-            { "id": "O01", "name": this.vari[0].OVERALL_1_MONTH },
-            { "id": "O03", "name": this.vari[0].OVERALL_3_MONTH },
-            { "id": "O06", "name": this.vari[0].OVERALL_6_MONTH },
-            { "id": "O12", "name": this.vari[0].OVERALL_12_MONTH },
-            { "id": "Q01", "name": this.vari[0].QUALITY_1_MONTH },
-            { "id": "Q03", "name": this.vari[0].QUALITY_3_MONTH },
-            { "id": "Q06", "name": this.vari[0].QUALITY_6_MONTH },
-            { "id": "Q12", "name": this.vari[0].QUALITY_12_MONTH },
-            { "id": "D01", "name": this.vari[0].DELIVERY_1_MONTH },
-            { "id": "D03", "name": this.vari[0].DELIVERY_3_MONTH },
-            { "id": "D06", "name": this.vari[0].DELIVERY_6_MONTH },
-            { "id": "D12", "name": this.vari[0].DELIVERY_12_MONTH }
+            { "id": "O01", "name": this.lang().OVERALL_1_MONTH },
+            { "id": "O03", "name": this.lang().OVERALL_3_MONTH },
+            { "id": "O06", "name": this.lang().OVERALL_6_MONTH },
+            { "id": "O12", "name": this.lang().OVERALL_12_MONTH },
+            { "id": "Q01", "name": this.lang().QUALITY_1_MONTH },
+            { "id": "Q03", "name": this.lang().QUALITY_3_MONTH },
+            { "id": "Q06", "name": this.lang().QUALITY_6_MONTH },
+            { "id": "Q12", "name": this.lang().QUALITY_12_MONTH },
+            { "id": "D01", "name": this.lang().DELIVERY_1_MONTH },
+            { "id": "D03", "name": this.lang().DELIVERY_3_MONTH },
+            { "id": "D06", "name": this.lang().DELIVERY_6_MONTH },
+            { "id": "D12", "name": this.lang().DELIVERY_12_MONTH }
         ];
         this.smRecord.alertUseRateOptions = [
-            { "id": "O01", "name": this.vari[0].OVERALL_1_MONTH },
-            { "id": "O03", "name": this.vari[0].OVERALL_3_MONTH },
-            { "id": "O06", "name": this.vari[0].OVERALL_6_MONTH },
-            { "id": "O12", "name": this.vari[0].OVERALL_12_MONTH },
-            { "id": "Q01", "name": this.vari[0].QUALITY_1_MONTH },
-            { "id": "Q03", "name": this.vari[0].QUALITY_3_MONTH },
-            { "id": "Q06", "name": this.vari[0].QUALITY_6_MONTH },
-            { "id": "Q12", "name": this.vari[0].QUALITY_12_MONTH },
-            { "id": "D01", "name": this.vari[0].DELIVERY_1_MONTH },
-            { "id": "D03", "name": this.vari[0].DELIVERY_3_MONTH },
-            { "id": "D06", "name": this.vari[0].DELIVERY_6_MONTH },
-            { "id": "D12", "name": this.vari[0].DELIVERY_12_MONTH }
+            { "id": "O01", "name": this.lang().OVERALL_1_MONTH },
+            { "id": "O03", "name": this.lang().OVERALL_3_MONTH },
+            { "id": "O06", "name": this.lang().OVERALL_6_MONTH },
+            { "id": "O12", "name": this.lang().OVERALL_12_MONTH },
+            { "id": "Q01", "name": this.lang().QUALITY_1_MONTH },
+            { "id": "Q03", "name": this.lang().QUALITY_3_MONTH },
+            { "id": "Q06", "name": this.lang().QUALITY_6_MONTH },
+            { "id": "Q12", "name": this.lang().QUALITY_12_MONTH },
+            { "id": "D01", "name": this.lang().DELIVERY_1_MONTH },
+            { "id": "D03", "name": this.lang().DELIVERY_3_MONTH },
+            { "id": "D06", "name": this.lang().DELIVERY_6_MONTH },
+            { "id": "D12", "name": this.lang().DELIVERY_12_MONTH }
         ];
     }
 
@@ -643,8 +656,8 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         var self = this;
         if (this.validateRequiredField()) {
             ///this.smRecord.alertUseRate = this.lookupCodes.alertUseRate;
-            if (this.smRecord.vqualEmail && !/^[^\s@]+(@[^\s@]+\.[^\s@]{2,}[\s]{1,2}[^\s@]+)*@[^\s@]+\.[^\s@]{2,}$/.test(this.smRecord.vqualEmail)) {
-                self.warningMessage = self.getVariMessage(this.vari[0].PLEASE_ENTER_A_VALID_EMAIL);
+            if (this.smRecord.vqualEmail && !/^[^\s@]+(@[^\s@]+\.[^\s@]{2}[\s]{1,2}[^\s@]+)*@[^\s@]+\.[^\s@]{2}$/.test(this.smRecord.vqualEmail)) {
+                self.warningMessage = self.getVariMessage(this.lang().PLEASE_ENTER_A_VALID_EMAIL);
                 this.showWarningMessage(self.warningMessage);
                 return;
             }
@@ -669,6 +682,8 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                             // this.getSrSetupRecord(this.smRecord).then(data => {
                             //     this.domain.setSrSetup(data);
                             this.loadUILayout();
+                            // Trigger UI update for OnPush after save (same pattern as Address tab)
+                            this.refreshDataSource.update(v => v + 1);
                             // });
                         });
                     }
@@ -757,7 +772,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
         });
 
         if (!isValid) {
-            this.warningMessage = this.vari[0]['ENTER_REQUIRED_FIELDS'];
+            this.warningMessage = this.lang()['ENTER_REQUIRED_FIELDS'];
             this.showWarningMessage(this.warningMessage);
         }
 
@@ -871,7 +886,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                     this.loadCustomElementsData(this.smRecord, false);
                 }
                 this.updateViews();
-                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
             });
         });
     }
@@ -892,6 +907,8 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
             this.supplierCategoryDomain.srCategorySpecificData.supplierCategory = data;
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.saveConfiguration();
+            // Trigger UI update for OnPush after loading SR setup
+            this.refreshDataSource.update(v => v + 1);
         });
     }
 
@@ -1034,7 +1051,7 @@ export class SmReportSetupComponent extends SupplierMasterCommonController imple
                     if (this.domain.dataEdited) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
                         doLogout = false;
-                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        let warningMessage = this.lang().WARN_ON_NAVIGATION;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

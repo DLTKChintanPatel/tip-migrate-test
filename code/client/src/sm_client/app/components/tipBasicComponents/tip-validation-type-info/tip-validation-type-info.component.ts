@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit , input} from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -11,5 +11,5 @@ import { CommonModule } from '@angular/common';
 })
 export class TipValidationTypeInfoComponent {
   @Input() isFromRiUIConfig: boolean;
-  @Input() vari: any;
+  lang = input<any>();
 }

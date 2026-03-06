@@ -1,7 +1,7 @@
 'use strict';
 
 import * as lodash from 'lodash';
-import { OnInit, AfterViewInit, Component, ElementRef, Input, ViewChild, Output, EventEmitter } from '@angular/core';
+import { OnInit, AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, effect, input, output, signal, viewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -35,71 +35,81 @@ import { TipSfeIncompleteOperationComponent } from '../tipSfeIncompleteOperation
         NonconformanceFindFormComponent,
         TipSfeIncompleteOperationComponent,
         TipTwoPaneFormComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TipSfeClockComponent implements OnInit, AfterViewInit {
-	@Input() lang: any;  // vari 
-    @Output() refreshMultiClockState = new EventEmitter();
-    @Output() startOperationIfNotStarted = new EventEmitter();
-	@ViewChild('sfeClockOnModal', { static: false }) sfeClockOnModal: ElementRef;
-	@ViewChild('sfeClockMultiModal', { static: false }) sfeClockMultiModal: ElementRef;
-	@ViewChild('sfeClockWarning', { static: false }) sfeClockWarning: ElementRef;
-	@ViewChild('sfeClockWarningWithGrid', { static: false }) sfeClockWarningWithGrid: ElementRef;
-	@ViewChild('sfeClockYesNoModal', { static: false }) sfeClockYesNoModal: ElementRef;
-	@ViewChild(TipTwoPaneFormComponent) twoPaneForm: TipTwoPaneFormComponent;
-	@ViewChild('sfeClockGrid') sfeClockGrid: GridComponent;
-    
+	lang = input<any>();
+
+    // Signal-based outputs - Angular 20 migration
+    refreshMultiClockState = output();
+    startOperationIfNotStarted = output();
+
+    // Signal-based ViewChild queries - Angular 20 migration
+	sfeClockOnModal = viewChild<ElementRef>('sfeClockOnModal');
+	sfeClockMultiModal = viewChild<ElementRef>('sfeClockMultiModal');
+	sfeClockWarning = viewChild<ElementRef>('sfeClockWarning');
+	sfeClockWarningWithGrid = viewChild<ElementRef>('sfeClockWarningWithGrid');
+	sfeClockYesNoModal = viewChild<ElementRef>('sfeClockYesNoModal');
+	twoPaneForm = viewChild<TipTwoPaneFormComponent>(TipTwoPaneFormComponent);
+	sfeClockGrid = viewChild<GridComponent>('sfeClockGrid');
+
     nonconformanceFindForm = new LazyLoadedChildHelper<NonconformanceFindFormComponent>();
-	@ViewChild(NonconformanceFindFormComponent) set nonconformanceFindFormInit(element: NonconformanceFindFormComponent) {
-        this.nonconformanceFindForm.componentSetter(element);
-    }
+	nonconformanceFindFormViewChild = viewChild<NonconformanceFindFormComponent>(NonconformanceFindFormComponent);
 
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     userData: any;
     formCaption: string;
-    warningMessage: string;
+
+    // Signal properties - converted during Angular 20 migration for OnPush change detection
+    warningMessage = signal<string>('');
+    confirmButtonDisabled = signal<boolean>(false);
+    loginAuthenticated = signal<string>('');
+    password = signal<string>('');
+    ncNumber = signal<any>(null);
+    loginid = signal<string>('');
+    externalApiEnabled = signal<boolean>(false);
+    isForExternalDataSend = signal<boolean>(false);
+    sfeClockGridData = signal<any>(null);
+    laborType = signal<string>('REG');
+    isLoginDisabled = signal<boolean>(false);
+    isPwDisabled = signal<boolean>(false);
+    isNcNumberDisabled = signal<boolean>(true);
+    laborTypeDisable = signal<boolean>(false);
+    timeChargeType = signal<string>('');
+    sfeMultiClockScreenViewOnly = signal<boolean>(false);
+    barCodeInput = signal<string>('');
+    currentWorkOrderChargesOnly = signal<boolean>(false);
+    currentWorkOrderChargesOnlyViewOnly = signal<boolean>(false);
+    hasSelectedWorkOrder = signal<boolean>(false);
+
+    // Template-bound signals - needed for OnPush change detection
+    sfeClockGridConfig = signal<TipGridConfig<any>>(null);
+    chargeTypeList = signal<any[]>([]);
+    incompleteOpCodeGridId = signal<string>('');
+    failedOpCodeGridData = signal<any[]>([]);
+    fromAppHeader = signal<boolean>(false);
+
+    // Regular properties (not used in template)
     enums: Enums;
-    confirmButtonDisabled: boolean;
     failOnWarn: boolean;
     userId: string;
-    loginAuthenticated: string;
-    password: string;
     doExtendChecks: boolean;
     assigned: any[];
     unassigned: any[];
     sfeDomain: any;
     multiFlag: boolean;
     formLoaded: any;
-    ncNumber: any;
-    sfeClockGridConfig: TipGridConfig<any>;
-    loginid: string;
     canClockOffAnyUser: boolean;
-    externalApiEnabled: boolean;
-    isForExternalDataSend: boolean;
-    sfeClockGridData: any;
     sfeClockGridOldData: any = [];
     clockState: any;
     onFlag: boolean;
     ynBranch: string;
     multiClockedInPendingData: any;
     failedOpCodeList: any[];
-    laborType: string;
-    isLoginDisabled: boolean;
-    isPwDisabled: boolean;
-    isNcNumberDisabled: boolean;
-    laborTypeDisable: boolean;
-    timeChargeType: string;
     sfeClockGridContainer: string;
-    sfeMultiClockScreenViewOnly: boolean;
-    barCodeInput: string;
-    chargeTypeList: any;
     resolveFunc: (val: DeferredReturnVal) => void;
-    incompleteOpCodeGridId: string;
-    failedOpCodeGridData: any[]; 
-    fromAppHeader: boolean;
-    currentWorkOrderChargesOnly: boolean;
-    currentWorkOrderChargesOnlyViewOnly: boolean;
     navigationService: NavigationService;
     fromGroupManagement: any;
     multipleStepClockState: any;
@@ -107,14 +117,20 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     operationStepInfo: any;
     operationInfo: any;
     workOrderInfo: any;
-    hasSelectedWorkOrder: boolean;
 
 	constructor(angularDataService: AngularDataService, messageDialogBoxService: MessageDialogBoxService, navigationService: NavigationService) {
         this.angularDataService = angularDataService;
-		this.angularDataService = angularDataService;
 		this.messageDialogBoxService = messageDialogBoxService;
         this.userData = angularDataService.getUser().getUserData();
         this.navigationService = navigationService;
+
+        // Signal-based ViewChild effect for LazyLoadedChildHelper
+        effect(() => {
+            const component = this.nonconformanceFindFormViewChild();
+            if (component) {
+                this.nonconformanceFindForm.componentSetter(component);
+            }
+        });
     }
     
     ngOnInit(): void {
@@ -123,11 +139,11 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             "nonconformance": false
         }
         this.multiClockedInPendingData = [];
-        this.fromAppHeader = false;
+        this.fromAppHeader.set(false);
         this.sfeClockGridContainer = "sfeClockGridContainer";
-        this.incompleteOpCodeGridId = "sfeClockWarningWithGrid";
-        this.hasSelectedWorkOrder = (this.sfeDomain?.selectedWorkOrderData?.workOrder ? true : false);
-        this.sfeMultiClockScreenViewOnly = (this.sfeDomain?.selectedWorkOrderData?.workOrder ? false : true);
+        this.incompleteOpCodeGridId.set("sfeClockWarningWithGrid");
+        this.hasSelectedWorkOrder.set(this.sfeDomain?.selectedWorkOrderData?.workOrder ? true : false);
+        this.sfeMultiClockScreenViewOnly.set(this.sfeDomain?.selectedWorkOrderData?.workOrder ? false : true);
     }
 
 	ngAfterViewInit(): void {
@@ -135,7 +151,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 	}
 
     sfeClockMultiCancel() {
-        hideModal(this.sfeClockMultiModal.nativeElement);
+        hideModal(this.sfeClockMultiModal().nativeElement);
         
         this.handleRefreshMultiClockState();
         let val = {
@@ -147,7 +163,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     }
 
     sfeClockOnModalCancel() {
-        hideModal(this.sfeClockOnModal.nativeElement);
+        hideModal(this.sfeClockOnModal().nativeElement);
         focusElementById("barCodeInput");
         let val = {
             "userId":    this.userId,
@@ -162,19 +178,19 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         if (this.doExtendChecks) {
             this.extendChecks();
         } else {
-            hideModal(this.sfeClockOnModal.nativeElement);
+            hideModal(this.sfeClockOnModal().nativeElement);
             focusElementById("barCodeInput");
             let failedOpCodeList = priorStepOrdersIncomplete(this.sfeDomain.currentOperationInfo.woOperationStepRecord, this.sfeDomain.originalOperationGridData);
             if (this.sfeDomain.currentOperationInfo.operation && this.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && failedOpCodeList != null) {
-                this.warningMessage = this.lang[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
-                this.failedOpCodeGridData = failedOpCodeList;
-                showModal(this.sfeClockWarningWithGrid.nativeElement);
+                this.warningMessage.set(this.lang()?.WARN_COMPLETE_PRIOR_OPERATION_SIMPLE);
+                this.failedOpCodeGridData.set(failedOpCodeList);
+                showModal(this.sfeClockWarningWithGrid().nativeElement);
             } else {
                 this.serverClockOn().subscribe(data => {
                     if (data.message) {
-                        this.warningMessage = getVariMessage(this.lang, data.message);
+                        this.warningMessage.set(getVariMessage(this.lang(), data.message));
                         this.failOnWarn = true;
-                        showModal(this.sfeClockWarning.nativeElement);
+                        showModal(this.sfeClockWarning().nativeElement);
                     } else {
                         if (data.clockedOnOperationStatusChanged && data.clockedOnOperationStatus && ( data.clockedOnOperation == this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode )) {
                             this.updateSelectedOperationStatus(data.clockedOnOperationStatus);
@@ -208,10 +224,10 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         
         this.angularDataService.getGSerialAssignRecords(params).subscribe(data => {
             if (data.message) {
-                this.warningMessage = getVariMessage(this.lang, data.message);
+                this.warningMessage.set(getVariMessage(this.lang(), data.message));
                 this.failOnWarn = true;
-                hideModal(this.sfeClockOnModal.nativeElement);
-                showModal(this.sfeClockWarning.nativeElement);
+                hideModal(this.sfeClockOnModal().nativeElement);
+                showModal(this.sfeClockWarning().nativeElement);
             } else {
                 if (data.serializedWorkOrder == true) {
                     this.assigned = [];
@@ -221,35 +237,35 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                         let minLeft = 0;
                         let minRight = 1;
                         let lrparams = {
-                            "title":        this.lang[0].ALLOCATED_SN_FROM_WO,
-                            "itemOneTitle": this.lang[0].PART_NUMBER,
+                            "title":        this.lang()?.ALLOCATED_SN_FROM_WO,
+                            "itemOneTitle": this.lang()?.PART_NUMBER,
                             "itemOne":      this.sfeDomain.selectedWorkOrderData.partNumber,
-                            "itemTwoTitle": this.lang[0].WORK_ORDER,
+                            "itemTwoTitle": this.lang()?.WORK_ORDER,
                             "itemTwo":      this.sfeDomain.selectedWorkOrderData.workOrder,
-                            "leftTitle":    this.lang[0].UNASSIGNED,
+                            "leftTitle":    this.lang()?.UNASSIGNED,
                             "leftItems":    this.unassigned,
-                            "rightTitle":   this.lang[0].ASSIGNED,
+                            "rightTitle":   this.lang()?.ASSIGNED,
                             "rightItems":   this.assigned,
                             "minLeft":      minLeft,
                             "minRight":     minRight
                         };
-                        this.twoPaneForm.openTwoPaneForm(lrparams);
+                        this.twoPaneForm().openTwoPaneForm(lrparams);
                     } else {
                         this.assigned = this.unassigned;
                         this.clockOnValidateSerialNumbers();
                     }
                 } else {
-                    let failedOpCodeList = priorStepOrdersIncomplete(this.sfeDomain.currentOperationInfo.woOperationStepRecord, this.sfeDomain.originalOperationGridData);
+                    let failedOpCodeList = priorStepOrdersIncomplete(this.sfeDomain.currentOperationInfo.woOperationStepRecord, this.sfeDomain.originalOperationGridData());
                     if (this.sfeDomain.currentOperationInfo.operation && this.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && failedOpCodeList != null) {
-                        this.warningMessage = this.lang[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
+                        this.warningMessage.set(this.lang()?.WARN_COMPLETE_PRIOR_OPERATION_SIMPLE);
                         this.failOnWarn = true;
                         if (this.multiFlag) {
-                            hideModal(this.sfeClockMultiModal.nativeElement);
+                            hideModal(this.sfeClockMultiModal().nativeElement);
                         } else {
-                            hideModal(this.sfeClockOnModal.nativeElement);
+                            hideModal(this.sfeClockOnModal().nativeElement);
                         }
-                        this.failedOpCodeGridData = failedOpCodeList;
-                        showModal(this.sfeClockWarningWithGrid.nativeElement);
+                        this.failedOpCodeGridData.set(failedOpCodeList);
+                        showModal(this.sfeClockWarningWithGrid().nativeElement);
                     } else {
                         this.doExtendChecks = false;
                         if (this.multiFlag) {
@@ -290,35 +306,35 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         this.angularDataService.clockOnValidation(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("clockOnValidation: ", data);
             if (data.message) {
-                this.warningMessage = getVariMessage(this.lang, data.message);
+                this.warningMessage.set(getVariMessage(this.lang(), data.message));
                 this.failOnWarn = true;
                 if (this.multiFlag) {
-                    hideModal(this.sfeClockMultiModal.nativeElement);
+                    hideModal(this.sfeClockMultiModal().nativeElement);
                 } else {
-                    hideModal(this.sfeClockOnModal.nativeElement);
+                    hideModal(this.sfeClockOnModal().nativeElement);
                 }
-                showModal(this.sfeClockWarning.nativeElement);
+                showModal(this.sfeClockWarning().nativeElement);
             } else {
                 this.sfeDomain.currentOperationInfo.operation.serialValidate = data;
                 if (this.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && data.failedOpList.length > 0) {
-                    this.warningMessage = this.lang[0].WARN_PREVENT_PRIOR_SERIALIZED_SIMPLE;
+                    this.warningMessage.set(this.lang()?.WARN_PREVENT_PRIOR_SERIALIZED_SIMPLE);
                     this.failOnWarn = true;
-                    this.failedOpCodeGridData = data.failedOpList;
-                    showModal(this.sfeClockWarningWithGrid.nativeElement);
+                    this.failedOpCodeGridData.set(data.failedOpList);
+                    showModal(this.sfeClockWarningWithGrid().nativeElement);
                 } else {
                     if (this.sfeDomain.currentOperationInfo.operation.warnOfOpenNc == "T" && (data.openNcList.length > 0)) {
-                        this.warningMessage = this.lang[0].WARN_MSG_WHEN_OPEN_NC.replace("%1%", data.openNcList.toString());
+                        this.warningMessage.set(this.lang()?.WARN_MSG_WHEN_OPEN_NC.replace("%1%", data.openNcList.toString()));
                         this.ynBranch = 'WarnClockOn';
-                        showModal(this.sfeClockYesNoModal.nativeElement);
+                        showModal(this.sfeClockYesNoModal().nativeElement);
                     } else if (this.sfeDomain.currentOperationInfo.operation.allowProWOpennc == "F" && (data.openNcList.length > 0)) {
-                        this.warningMessage = this.lang[0].ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace("%1%", data.openNcList.toString());
+                        this.warningMessage.set(this.lang()?.ALLOW_PROCESS_WHEN_OPEN_NC_MSG.replace("%1%", data.openNcList.toString()));
                         if (this.multiFlag) {
-                            hideModal(this.sfeClockMultiModal.nativeElement);
+                            hideModal(this.sfeClockMultiModal().nativeElement);
                         } else {
-                            hideModal(this.sfeClockOnModal.nativeElement);
+                            hideModal(this.sfeClockOnModal().nativeElement);
                         }
                         this.failOnWarn = true;
-                        showModal(this.sfeClockWarning.nativeElement);
+                        showModal(this.sfeClockWarning().nativeElement);
                     } else {
                         this.doExtendChecks = false;
                         this.sfeClockOnModalOK();
@@ -330,41 +346,41 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 
     openMultiClockModal() {
         // TODO: Fix hlog usage - $log.info("openMultiClockModal");
-        this.laborType = "REG";
-        this.isLoginDisabled = false;
-        this.loginid = this.userData.loginId;
-        this.loginAuthenticated = this.loginid;
-        this.isPwDisabled = true;
-        this.isNcNumberDisabled = true;
-        this.laborTypeDisable = false;
-        this.isNcNumberDisabled = true;
+        this.laborType.set("REG");
+        this.isLoginDisabled.set(false);
+        this.loginid.set(this.userData.loginId);
+        this.loginAuthenticated.set(this.loginid());
+        this.isPwDisabled.set(true);
+        this.isNcNumberDisabled.set(true);
+        this.laborTypeDisable.set(false);
+        this.isNcNumberDisabled.set(true);
         this.multiFlag = true;
-        this.ncNumber = "";
+        this.ncNumber.set("");
 
-        if(this.fromAppHeader) {
-            this.currentWorkOrderChargesOnly = false;
-            this.currentWorkOrderChargesOnlyViewOnly = true;
+        if(this.fromAppHeader()) {
+            this.currentWorkOrderChargesOnly.set(false);
+            this.currentWorkOrderChargesOnlyViewOnly.set(true);
             if(!this?.navigationService?.getCurrentState()?.name?.includes('/app/shopfloorexecution')) {
-                this.currentWorkOrderChargesOnlyViewOnly = true;
+                this.currentWorkOrderChargesOnlyViewOnly.set(true);
             } else {
                 if(this.sfeDomain.selectedWorkOrderData && this.sfeDomain.selectedWorkOrderData.workOrder) {
-                    this.currentWorkOrderChargesOnly = true;
-                    this.currentWorkOrderChargesOnlyViewOnly = false;
+                    this.currentWorkOrderChargesOnly.set(true);
+                    this.currentWorkOrderChargesOnlyViewOnly.set(false);
                 }
             }
         }
 
         if (this.sfeDomain.currentOperationInfo && this.sfeDomain.currentOperationInfo.operation && this.sfeDomain.currentOperationInfo.operation.reworkStep == "T") {
-            this.laborType = "REW";
-            this.isNcNumberDisabled = false;
-            this.laborTypeDisable = true;
+            this.laborType.set("REW");
+            this.isNcNumberDisabled.set(false);
+            this.laborTypeDisable.set(true);
         }
-        showModal(this.sfeClockMultiModal.nativeElement);
+        showModal(this.sfeClockMultiModal().nativeElement);
     }
 
     sfeClockMultiOn() {
         // TODO: Fix hlog usage - $log.info("sfeClockMultiOn");
-        if (this.timeChargeType == 'L' && !this.validateLessSerialOnSelectedWorkOrderBeforeClockingOn() && !this.fromGroupManagement) {
+        if (this.timeChargeType() == 'L' && !this.validateLessSerialOnSelectedWorkOrderBeforeClockingOn() && !this.fromGroupManagement) {
             return;
         }
         if (this.checkAuthenticationMulti()) {
@@ -374,13 +390,13 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     }
 
     validateClockMultiOn(newRecord) {
-        const existingRecord = this.sfeClockGridData
-            .find(timeEntry => timeEntry.loginid == this.loginid && (timeEntry.transactType == 'I' || timeEntry.modified)
+        const existingRecord = this.sfeClockGridData()
+            ().find(timeEntry => timeEntry.loginid == this.loginid() && (timeEntry.transactType == 'I' || timeEntry.modified)
                 && newRecord.workOrder == timeEntry.workOrder && newRecord.stepOrder == timeEntry.stepOrder && newRecord.stepOrderSub == timeEntry.stepOrderSub);
         if (existingRecord) {
             if (!this.fromGroupManagement) {
                 this.messageDialogBoxService
-                    .show(getVariMessage(this.lang, "ALREADY_CLOCKED_ON_OR_UNCONFIRMED_CHANGE_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    .show(getVariMessage(this.lang(), "ALREADY_CLOCKED_ON_OR_UNCONFIRMED_CHANGE_WARNING"), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
             return false;
         }
@@ -390,16 +406,16 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     getNewClockRec(currentDateTime, wORelatedData, stepOrderRealtedData) {
         let newRecord = this.newClockRec(currentDateTime, wORelatedData, stepOrderRealtedData);
         newRecord["modified"] = true;
-        newRecord["loginid"] = this.loginid;
+        newRecord["loginid"] = this.loginid();
         newRecord["onFlag"] = true;
         return newRecord;
     }
 
     validateNewClockDataAndAddToGrid(newRecord) {
         if (this.validateClockMultiOn(newRecord)) {
-            this.sfeClockGridData.push(newRecord);
+            this.sfeClockGridData.update(arr => [...arr, newRecord]);
             this.sfeClockGridOldData.push(newRecord);
-            this.confirmButtonDisabled = false;
+            this.confirmButtonDisabled.set(false);
         }
     }
 
@@ -410,14 +426,14 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                 let newRecord = this.getNewClockRec(currentDateTime, groupManagementGridData[i], groupManagementGridData[i]);
                 this.validateNewClockDataAndAddToGrid(newRecord);
             }
-            this.confirmButtonDisabled = !(this.sfeClockGridData.length > 0);
+            this.confirmButtonDisabled.set(!(this.sfeClockGridData().length > 0));
         } else {
             let newRecord = this.getNewClockRec(currentDateTime, 
                 this.sfeDomain?.selectedWorkOrderData ? this.sfeDomain.selectedWorkOrderData : null, 
                 this.sfeDomain?.currentOperationInfo?.woOperationStepRecord ? this.sfeDomain.currentOperationInfo.woOperationStepRecord : null);
-            if (this.isForExternalDataSend) {
-                newRecord.timeChargeType = this.timeChargeType;
-                if (this.timeChargeType == "L") {
+            if (this.isForExternalDataSend()) {
+                newRecord.timeChargeType = this.timeChargeType();
+                if (this.timeChargeType() == "L") {
                     let nullableColumns = [ "stepOrder", "stepOrderSub" ];
                     nullableColumns.forEach(column => newRecord[column] = newRecord[column] == 0 ? null : newRecord[column]);
                 } else {
@@ -436,7 +452,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 
     sfeClockMultiOff() {
         // TODO: Fix hlog usage - $log.info("sfeClockMultiOff");
-        let rows = this.sfeClockGrid?.getGridInstance().getSelectedRowsData();
+        let rows = this.sfeClockGrid()?.getGridInstance().getSelectedRowsData();
         if (rows.length && this.validateClockMultiOff(rows)) {
             rows.forEach(row => {
                 row.transactType = "O";
@@ -445,13 +461,13 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                 row.modified = true;
             });
 
-            let gridInstance = this.sfeClockGrid?.getGridInstance();
+            let gridInstance = this.sfeClockGrid()?.getGridInstance();
             if ( gridInstance ) {
                 gridInstance.clearSelection();
                 gridInstance.repaint();
             }
 
-            this.confirmButtonDisabled = false;
+            this.confirmButtonDisabled.set(false);
         }
     }
 
@@ -468,7 +484,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 
     validateNoneOfTheSelectedRowsHaveUnconfirmedClockIn(rows) {
         if (rows.find(row => row.transactType == "I" && row.modified)) {
-            this.messageDialogBoxService.show(getVariMessage(this.lang, "THE_RECORD_CANNOT_BE_CLOCKED_OFF_UNTIL_CONFIRM"),
+            this.messageDialogBoxService.show(getVariMessage(this.lang(), "THE_RECORD_CANNOT_BE_CLOCKED_OFF_UNTIL_CONFIRM"),
                 this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
@@ -476,12 +492,12 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     }
 
     validateSelectedRowsHaveSameLogin(rows) {
-        let rowsToDeselect = rows.filter(row => row.loginid != this.loginid);
+        let rowsToDeselect = rows.filter(row => row.loginid != this.loginid());
         if (rowsToDeselect.length > 0) {
-            let gridInstance = this.sfeClockGrid?.getGridInstance();
+            let gridInstance = this.sfeClockGrid()?.getGridInstance();
             if ( gridInstance ) {
                 gridInstance.deselectRows(rowsToDeselect);
-                this.messageDialogBoxService.show(getVariMessage(this.lang, "ON_OR_MORE_LOGIN_ID_ARE_DIFFERENT"),
+                this.messageDialogBoxService.show(getVariMessage(this.lang(), "ON_OR_MORE_LOGIN_ID_ARE_DIFFERENT"),
                     this.enums.MESSAGE_DIALOG_BOX.OK);
             }
             return false;
@@ -490,8 +506,8 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     }
 
     checkAuthenticationMulti() {
-        if (!this.loginAuthenticated) {
-            this.messageDialogBoxService.show(getVariMessage(this.lang, "PLEASE_AUTHENTICATE_FIRST"), this.enums.MESSAGE_DIALOG_BOX.OK)
+        if (!this.loginAuthenticated()) {
+            this.messageDialogBoxService.show(getVariMessage(this.lang(), "PLEASE_AUTHENTICATE_FIRST"), this.enums.MESSAGE_DIALOG_BOX.OK)
                 .then(() => $("#pwInput").trigger('focus'));
             return false;
         }
@@ -499,27 +515,27 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     }
 
     getModifiedClockOnDataList() {
-        return this.sfeClockGridData.filter(row => row.modified && row.onFlag);
+        return this.sfeClockGridData().filter(row => row.modified && row.onFlag);
     }
 
     getModifiedClockOnLaborDataList() {
-        return this.sfeClockGridData.filter(row => row.modified && row.onFlag && row.timeChargeType === 'L');
+        return this.sfeClockGridData().filter(row => row.modified && row.onFlag && row.timeChargeType === 'L');
     }
 
     getModifiedClockOnNonLaborDataList() {
-        return this.sfeClockGridData.filter(row => row.modified && row.onFlag && row.timeChargeType != 'L');
+        return this.sfeClockGridData().filter(row => row.modified && row.onFlag && row.timeChargeType != 'L');
     }
 
     getModifiedClockOffDataList() {
-        return this.sfeClockGridData.filter(row => row.modified && !row.onFlag);
+        return this.sfeClockGridData().filter(row => row.modified && !row.onFlag);
     }
 
     getModifiedClockOffLaborDataList() {
-        return this.sfeClockGridData.filter(row => row.modified && !row.onFlag && row.timeChargeType === 'L');
+        return this.sfeClockGridData().filter(row => row.modified && !row.onFlag && row.timeChargeType === 'L');
     }
 
     getModifiedClockOffNonLaborDataList() {
-        return this.sfeClockGridData.filter(row => row.modified && !row.onFlag && row.timeChargeType != 'L');
+        return this.sfeClockGridData().filter(row => row.modified && !row.onFlag && row.timeChargeType != 'L');
     }
 
     sfeMultiClockSaveForExternal() {
@@ -533,13 +549,13 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             "externalClockInDataList":  externalClockInDataList,
             "externalClockOutDataList": externalClockOutDataList,
             "businessUnit":             this.userData.businessUnit,
-            "loginAuthenticated":       this.loginAuthenticated
+            "loginAuthenticated":       this.loginAuthenticated()
         };
         
         return firstValueFrom(this.angularDataService.externalClockInOut(params)).then(data => {
             let reload = true;
             if (data.message) {
-                this.messageDialogBoxService.show(getVariMessage(this.lang, data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(getVariMessage(this.lang(), data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 if (data.message.includes("External Clock API Call Error")) {
                     this.markClockedOffRecords([ externalClockOutDataList ]);
                     reload = true;
@@ -558,7 +574,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "sfeClockList": clockedOffRecords,
-            "loginAuthenticated": this.loginAuthenticated
+            "loginAuthenticated": this.loginAuthenticated()
         };
         let data: SfeClockOnOffResponseDTO = await firstValueFrom(this.angularDataService.saveMultiClockOffRecords(params));
         if (data.message) {
@@ -621,7 +637,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             if (stepListToClockIn.length) {
                 this.sfeClockInFromGroupManagement(stepListToClockIn, stepListToGetClockState);
             } else {
-                hideModal(this.sfeClockMultiModal.nativeElement);
+                hideModal(this.sfeClockMultiModal().nativeElement);
                 this.handleRefreshMultiClockState();
             }
             
@@ -677,9 +693,9 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         return this.angularDataService.getClockStateForMultipleStep(param).subscribe(data => {
             // TODO: Fix hlog usage - $log.info('getClockState: ', data);
             if (data.message) {
-                self.warningMessage = getVariMessage(this.lang, data.message);
+                self.warningMessage.set(getVariMessage(this.lang(), data.message));
                 self.failOnWarn = true;
-                showModal(this.sfeClockWarning.nativeElement);
+                showModal(this.sfeClockWarning().nativeElement);
                 return false;
             } else {
                 self.multipleStepClockState = data.sfeClockStateForMultipleStepList;
@@ -693,7 +709,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             "sfeClock":       sfeClock,
             "gWorkOrderStep": this.getGWorkOrderStepForRequest((this.sfeDomain?.selectedWorkOrderData ? this.sfeDomain.selectedWorkOrderData: null), 
                 (this.sfeDomain?.currentOperationInfo?.woOperationStepRecord ? this.sfeDomain.currentOperationInfo.woOperationStepRecord : null)),
-            "loginAuthenticated": this.loginAuthenticated
+            "loginAuthenticated": this.loginAuthenticated()
         };
 
         return firstValueFrom(this.angularDataService.saveClockOnClockOffData(params)).then(data => {
@@ -727,7 +743,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                 let params = {
                     "sfeClock":           sfeClock,
                     "gWorkOrderStep":     this.getGWorkOrderStepForRequest(selectedRowGroupManagementDataList[i], selectedRowGroupManagementDataList[i]),
-                    "loginAuthenticated": this.loginAuthenticated
+                    "loginAuthenticated": this.loginAuthenticated()
                 };
                 paramsList.push(params);
             }
@@ -749,12 +765,12 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         let responses = await this.sfeClockInForMultipleStep(clockInDataList, selectedRowGroupManagementData);
         let message = null;
         if (responses.message) {
-            this.messageDialogBoxService.show(getVariMessage(this.lang, message), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                hideModal(this.sfeClockMultiModal.nativeElement);
+            this.messageDialogBoxService.show(getVariMessage(this.lang(), message), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                hideModal(this.sfeClockMultiModal().nativeElement);
                 if (this.resolveFunc) {
                     let val = {
                         "userId":    this.userId,
-                        "message":   getVariMessage(this.lang, message),
+                        "message":   getVariMessage(this.lang(), message),
                         "clockedIn": false
                     };
                     this.resolveFunc(val);
@@ -764,7 +780,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         }
         responses.clockOnClockOffDataList.forEach(element => {
             if (element.message) {
-                message = this.concatMessage(message, getVariMessage(this.lang, element.message));
+                message = this.concatMessage(message, getVariMessage(this.lang(), element.message));
             } else {
                 if (element.updatedSfeClockData) {
                     let sfeClock = clockInDataList.find(item => {
@@ -781,8 +797,8 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         if (message) {
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {});
         }
-        hideModal(this.sfeClockMultiModal.nativeElement);
-        this.confirmButtonDisabled = true;
+        hideModal(this.sfeClockMultiModal().nativeElement);
+        this.confirmButtonDisabled.set(true);
         if (this.resolveFunc) {
             const userId = clockInDataList.length > 0 ? clockInDataList[0].loginid : this.userId;
             let val = {
@@ -820,19 +836,19 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                     this.updateSelectedOperationStatus(clockedOnOperationStatus);
                 }
                 if (message) {
-                    this.messageDialogBoxService.show(getVariMessage(this.lang, message), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
-                        hideModal(this.sfeClockMultiModal.nativeElement);
+                    this.messageDialogBoxService.show(getVariMessage(this.lang(), message), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                        hideModal(this.sfeClockMultiModal().nativeElement);
                         if (this.resolveFunc) {
                             let val = {
                                 "userId":    this.userId,
-                                "message":   getVariMessage(this.lang, message),
+                                "message":   getVariMessage(this.lang(), message),
                                 "clockedIn": true
                             }
                             this.resolveFunc(val);
                         }
                     });
                 } else {
-                    hideModal(this.sfeClockMultiModal.nativeElement);
+                    hideModal(this.sfeClockMultiModal().nativeElement);
                     this.handleRefreshMultiClockState();
                     if (this.resolveFunc) {
                         const userId = clockInDataList.length > 0 ? clockInDataList[0].loginid : this.userId;
@@ -857,11 +873,11 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             this.sfeMultiClockSaveAllInternalClockInRecord(clockInDataList);
         } else if (alreadyHaveClockedInRecord) {
             this.ynBranch = 'CheckClockOffMulti';
-            let t = this.lang[0].CLOCK_OFF_WARNING_MSG;
-            this.warningMessage = t.replace("%1%", this.clockState.operationCode);
-            this.warningMessage = this.warningMessage.replace( "%2%", this.clockState.stepOrder);
-            this.warningMessage = this.warningMessage.replace( "%3%", this.clockState.stepOrderSub);
-            showModal(this.sfeClockYesNoModal.nativeElement);
+            let t = this.lang()?.CLOCK_OFF_WARNING_MSG;
+            this.warningMessage.set(t.replace("%1%", this.clockState.operationCode));
+            this.warningMessage.set(this.warningMessage().replace( "%2%", this.clockState.stepOrder));
+            this.warningMessage.set(this.warningMessage().replace( "%3%", this.clockState.stepOrderSub));
+            showModal(this.sfeClockYesNoModal().nativeElement);
         } else if (this.doExtendChecks) {
             this.ynBranch = 'CheckClockOffMulti';
             this.extendChecks();
@@ -870,20 +886,20 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 
     sfeClockMultiOK() {
         // TODO: Fix hlog usage - $log.info("sfeClockMultiOK");
-        hideModal(this.sfeClockOnModal.nativeElement);
+        hideModal(this.sfeClockOnModal().nativeElement);
         focusElementById("barCodeInput");
         let failedOpCodeList = priorStepOrdersIncomplete(lodash.get(this, "sfeDomain.currentOperationInfo.woOperationStepRecord", null), lodash.get(this, "sfeDomain.originalOperationGridData", []));
         if (!this.fromGroupManagement && this.sfeDomain.currentOperationInfo &&
             this.sfeDomain.currentOperationInfo.operation &&
             this.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && failedOpCodeList != null) {
-            this.warningMessage = this.lang[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
-            this.failedOpCodeGridData = failedOpCodeList;
-            showModal(this.sfeClockWarningWithGrid.nativeElement);
+            this.warningMessage.set(this.lang()?.WARN_COMPLETE_PRIOR_OPERATION_SIMPLE);
+            this.failedOpCodeGridData.set(failedOpCodeList);
+            showModal(this.sfeClockWarningWithGrid().nativeElement);
         } else {
             const clockedInRecords = this.getModifiedClockOnDataList().length;
             let clockDataSavePromises = [];
 
-            if (this.isForExternalDataSend) {
+            if (this.isForExternalDataSend()) {
                 //from application header clock button
                 clockDataSavePromises.push(this.sfeMultiClockSaveForInternal());
                 if (this.userData.businessUnitObj?.gBusinessUnitExt.sendLaborChargingDataExt == 'T') {
@@ -897,7 +913,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                 reloads.forEach(reload => reloadClockGrid = reloadClockGrid || reload);
                 if (reloadClockGrid) {
                     this.handleRefreshMultiClockState();
-                    hideModal(this.sfeClockMultiModal.nativeElement);
+                    hideModal(this.sfeClockMultiModal().nativeElement);
                     if (this.resolveFunc) {
                         const userId = clockedInRecords.length > 0 ? clockedInRecords[0].loginid : this.userId;
                         let val = {
@@ -915,8 +931,8 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     sfeClockAuth() {
         // TODO: Fix hlog usage - $log.info("sfeClockAuth");
         let params = {};
-        params["loginId"] = this.loginid;
-        params["password"] = this.password;
+        params["loginId"] = this.loginid();
+        params["password"] = this.password();
         this.angularDataService.loginAuthenticate(params).subscribe( data => {
             // TODO: Fix hlog usage - $log.info("loginAuthenticate result: ", data);
             if (data.message) {
@@ -925,36 +941,36 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                     $("#pwInput").focus();
                 }, 0);
             } else {
-                this.loginAuthenticated = data.loginId;
-                this.password = "";
-                if(this.fromAppHeader) {
+                this.loginAuthenticated.set(data.loginId);
+                this.password.set("");
+                if(this.fromAppHeader()) {
                     let params = {
                         "businessUnit": this.userData.businessUnit,
-                        "loginId": this.loginAuthenticated
+                        "loginId": this.loginAuthenticated()
                     };
                     this.angularDataService.getExtClockedInDataForCurrentLoggedInUser(params).subscribe(result => {
                         let data = result;
                         if (data.message) {
-                            this.messageDialogBoxService.show(getVariMessage(this.lang, data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                            this.messageDialogBoxService.show(getVariMessage(this.lang(), data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            this.sfeClockGridData = data.externalClockData ? data.externalClockData : [];
+                            this.sfeClockGridData.set(data.externalClockData ? data.externalClockData : []);
                             if(data.sfeClockData) {
-                                this.sfeClockGridData = this.sfeClockGridData.concat(data.sfeClockData);
+                                this.sfeClockGridData.set(this.sfeClockGridData().concat(data.sfeClockData));
                             }
-                            this.sfeClockGridOldData = lodash.cloneDeep(this.sfeClockGridData);
+                            this.sfeClockGridOldData = lodash.cloneDeep(this.sfeClockGridData());
                             this.applyFilterToSfeClockData();
-                            let gridInstance = this.sfeClockGrid?.getGridInstance();
+                            let gridInstance = this.sfeClockGrid()?.getGridInstance();
                             gridInstance.refresh();
                         }
                     });
                 } else {
-                    this.loginAuthenticated = data.loginId;
+                    this.loginAuthenticated.set(data.loginId);
                     let params = {
                         "workOrderStepOrderStepOrderSubList": this.getWOstepOrderStepOrderSubList(),
                         "businessUnit":                       this.userData.businessUnit,
                         "operationCode":                      this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode,
                         "allowViewAllWorkOrderTime":          this.sfeDomain.sfePwAdmin.allowViewAllWorkOrderTime,
-                        "loginId":                            this.loginAuthenticated
+                        "loginId":                            this.loginAuthenticated()
                     };
     
                     let self = this;
@@ -965,12 +981,12 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                             self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                             let val = {
                                 "userId":  null,
-                                "message": getVariMessage(this.lang, data.message)
+                                "message": getVariMessage(this.lang(), data.message)
                             };
                         } else {
-                            self.sfeClockGridData = data.sfeClockData ? data.sfeClockData : [];
-                            self.setDefaultTimeChargeTypeForSfeClock(self.sfeClockGridData);
-                            let gridInstance = this.sfeClockGrid?.getGridInstance();
+                            self.sfeClockGridData.set(data.sfeClockData ? data.sfeClockData : []);
+                            self.setDefaultTimeChargeTypeForSfeClock(self.sfeClockGridData());
+                            let gridInstance = this.sfeClockGrid()?.getGridInstance();
                             gridInstance.refresh();
                         }
                     });
@@ -980,42 +996,42 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     }
 
     loginChanged() {
-        this.loginid = this.loginid.toLowerCase();
-        if (this.loginid != this.userData.loginId) {
-            this.loginAuthenticated = "";
-            this.isPwDisabled = false;
+        this.loginid.set(this.loginid().toLowerCase());
+        if (this.loginid() != this.userData.loginId) {
+            this.loginAuthenticated.set("");
+            this.isPwDisabled.set(false);
         } else {
-            this.loginAuthenticated = this.userData.loginId;
-            this.isPwDisabled = true;
+            this.loginAuthenticated.set(this.userData.loginId);
+            this.isPwDisabled.set(true);
         }
     }
 
     openSfeClockOnModal() {
         // TODO: Fix hlog usage - $log.info("openSfeClockOnModal");
-        this.laborType = "REG";
-        this.isNcNumberDisabled = true;
-        this.laborTypeDisable = false;
-        this.externalApiEnabled = lodash.get(this, "userData.businessUnitObj.gBusinessUnitExt.sendLaborChargingDataExt", "F") == "T";
-        this.isNcNumberDisabled = true;
+        this.laborType.set("REG");
+        this.isNcNumberDisabled.set(true);
+        this.laborTypeDisable.set(false);
+        this.externalApiEnabled.set(lodash.get(this, "userData.businessUnitObj.gBusinessUnitExt.sendLaborChargingDataExt", "F") == "T");
+        this.isNcNumberDisabled.set(true);
 
-        if(this.fromAppHeader) {
-            this.currentWorkOrderChargesOnly = false;
+        if(this.fromAppHeader()) {
+            this.currentWorkOrderChargesOnly.set(false);
             if(!this?.navigationService?.getCurrentState()?.name?.includes('/app/shopfloorexecution')) {
-                this.currentWorkOrderChargesOnlyViewOnly = true;
+                this.currentWorkOrderChargesOnlyViewOnly.set(true);
             } else {
                 if(this.sfeDomain.selectedWorkOrderData && this.sfeDomain.selectedWorkOrderData.workOrder) {
-                    this.currentWorkOrderChargesOnly = true;
-                    this.currentWorkOrderChargesOnlyViewOnly = false;
+                    this.currentWorkOrderChargesOnly.set(true);
+                    this.currentWorkOrderChargesOnlyViewOnly.set(false);
                 }
             }
         }
         
         if (this.sfeDomain.currentOperationInfo.operation && this.sfeDomain.currentOperationInfo.operation.reworkStep == "T") {
-            this.laborType = "REW";
-            this.isNcNumberDisabled = false;
-            this.laborTypeDisable = true;
+            this.laborType.set("REW");
+            this.isNcNumberDisabled.set(false);
+            this.laborTypeDisable.set(true);
         }
-        showModal(this.sfeClockOnModal.nativeElement);
+        showModal(this.sfeClockOnModal().nativeElement);
         focusElementById("barCodeInputSfeClockOnModal");
     }
 
@@ -1033,8 +1049,8 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             "workCenter":     stepOrderRealtedData ? stepOrderRealtedData.workCenter : null,
             "clockInOutTime": currentDateTime ? currentDateTime : null,
             "businessUnit":   this.userData.businessUnit,
-            "laborType":      isNullOrEmptyZeroAsNotNull(this.laborType) ? "REG" : this.laborType,
-            "rejectDocument": this.ncNumber,
+            "laborType":      isNullOrEmptyZeroAsNotNull(this.laborType()) ? "REG" : this.laborType(),
+            "rejectDocument": this.ncNumber(),
             "deptNum":        stepOrderRealtedData ? stepOrderRealtedData.deptCode : null,
         };
         return sfeClock;
@@ -1044,7 +1060,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         return {
             "workOrder":       wORelatedData?.workOrder ? wORelatedData.workOrder : null,
             "operationStatus": stepOrderRealtedData?.operationStatus ? stepOrderRealtedData.operationStatus : null,
-            "whoModifiedStep": this.loginid,
+            "whoModifiedStep": this.loginid(),
             "stepOrder":       stepOrderRealtedData?.stepOrder ? stepOrderRealtedData.stepOrder : 0,
             "stepOrderSub":    stepOrderRealtedData?.stepOrderSub ? stepOrderRealtedData.stepOrderSub : 0,
             "businessUnit":    this.userData.businessUnit,
@@ -1098,18 +1114,18 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     }
 
     sfeClockYesNoNo() {
-        hideModal(this.sfeClockYesNoModal.nativeElement);
+        hideModal(this.sfeClockYesNoModal().nativeElement);
         focusElementById("barCodeInput");
         let val = {
             "userId":    this.userId,
-            "message":   this.warningMessage,
+            "message":   this.warningMessage(),
             "clockedIn": false
         };
         if ('WarnClockOn' == this.ynBranch) {
             if (this.multiFlag) {
-                hideModal(this.sfeClockMultiModal.nativeElement);
+                hideModal(this.sfeClockMultiModal().nativeElement);
             } else {
-                hideModal(this.sfeClockOnModal.nativeElement);
+                hideModal(this.sfeClockOnModal().nativeElement);
             }
         }
         this.resolveFunc(val);
@@ -1117,7 +1133,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 
     sfeClockYesNoYes() {
 
-        hideModal(this.sfeClockYesNoModal.nativeElement);
+        hideModal(this.sfeClockYesNoModal().nativeElement);
         focusElementById("barCodeInput");
         switch (this.ynBranch) {
             case 'WarnClockOn':
@@ -1131,9 +1147,9 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             case 'WarnClockOff':
                 this.serverClockOff().subscribe(data => {
                     if (data.message) {
-                        this.warningMessage = getVariMessage(this.lang, data.message);
+                        this.warningMessage.set(getVariMessage(this.lang(), data.message));
                         this.failOnWarn = true;
-                        showModal(this.sfeClockWarning.nativeElement);
+                        showModal(this.sfeClockWarning().nativeElement);
                     } else {
                         let val = {
                             "userId":     this.userId,
@@ -1148,9 +1164,9 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             case 'CheckClockOff':
                 this.serverClockOff().subscribe(data => {
                     if (data.message) {
-                        this.warningMessage = getVariMessage(this.lang, data.message);
+                        this.warningMessage.set(getVariMessage(this.lang(), data.message));
                         this.failOnWarn = true;
-                        showModal(this.sfeClockWarning.nativeElement);
+                        showModal(this.sfeClockWarning().nativeElement);
                     } else {
                         this.handleRefreshMultiClockState();
                         this.openSfeClockOnModal();
@@ -1160,9 +1176,9 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             case 'CheckClockOffMulti':
                 this.serverClockOff().subscribe(data => {
                     if (data.message) {
-                        this.warningMessage = getVariMessage(this.lang, data.message);
+                        this.warningMessage.set(getVariMessage(this.lang(), data.message));
                         this.failOnWarn = true;
-                        showModal(this.sfeClockWarning.nativeElement);
+                        showModal(this.sfeClockWarning().nativeElement);
                     } else {
                         this.clockState = data.updatedSfeClockData;
                         this.removeClockedOffDataFromPendingList(this.clockState);
@@ -1195,7 +1211,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         this.showUpdatedOperationStatusInGrid(this.sfeDomain.sfeOperationQuickGridData, selectedStep);
 
         //update operation grid if on operations tab
-        this.showUpdatedOperationStatusInGrid(this.sfeDomain.originalOperationGridData, selectedStep);
+        this.showUpdatedOperationStatusInGrid(this.sfeDomain.originalOperationGridData(), selectedStep);
     }
 
     showUpdatedOperationStatusInGrid(gridData, selectedStep) {
@@ -1221,7 +1237,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     }
 
     handleRefreshMultiClockState() {
-        this.confirmButtonDisabled = true;
+        this.confirmButtonDisabled.set(true);
         if (this.refreshMultiClockState && !this.fromGroupManagement) {
             this.refreshMultiClockState.emit();
         }
@@ -1244,12 +1260,12 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                         this.sfeClockYesNoYes();
                     } else {
                         // do you want to clock off?
-                        let t = this.lang[0].CLOCK_OFF_WARNING_MSG;
-                        this.warningMessage = t.replace("%1%", this.clockState.operationCode);
-                        this.warningMessage = this.warningMessage.replace( "%2%", this.clockState.stepOrder);
-                        this.warningMessage = this.warningMessage.replace( "%3%", this.clockState.stepOrderSub);
+                        let t = this.lang()?.CLOCK_OFF_WARNING_MSG;
+                        this.warningMessage.set(t.replace("%1%", this.clockState.operationCode));
+                        this.warningMessage.set(this.warningMessage().replace( "%2%", this.clockState.stepOrder));
+                        this.warningMessage.set(this.warningMessage().replace( "%3%", this.clockState.stepOrderSub));
 
-                        showModal(this.sfeClockYesNoModal.nativeElement);
+                        showModal(this.sfeClockYesNoModal().nativeElement);
                     }
                 }
             } else {
@@ -1263,11 +1279,11 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                     this.sfeClockYesNoYes();
                 } else {
                     // do you want to clock off?
-                    let t = this.lang[0].CLOCK_OFF_WARNING_MSG;
-                    this.warningMessage = t.replace("%1%", this.clockState.operationCode);
-                    this.warningMessage = this.warningMessage.replace( "%2%", this.clockState.stepOrder);
-                    this.warningMessage = this.warningMessage.replace( "%3%", this.clockState.stepOrderSub);
-                    showModal(this.sfeClockYesNoModal.nativeElement);
+                    let t = this.lang()?.CLOCK_OFF_WARNING_MSG;
+                    this.warningMessage.set(t.replace("%1%", this.clockState.operationCode));
+                    this.warningMessage.set(this.warningMessage().replace( "%2%", this.clockState.stepOrder));
+                    this.warningMessage.set(this.warningMessage().replace( "%3%", this.clockState.stepOrderSub));
+                    showModal(this.sfeClockYesNoModal().nativeElement);
                 }
             } else {
                 // no need to clock off...
@@ -1299,16 +1315,16 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                                 
                                 this.serverClockOn().subscribe(data => {
                                     if (data.message) {
-                                        this.warningMessage = getVariMessage(this.lang, data.message);
-                                        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                                        this.warningMessage.set(getVariMessage(this.lang(), data.message));
+                                        this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                                             // after OK actions
                                             let val = {
                                                 "userId":    this.userId,
-                                                "message":   this.warningMessage,
+                                                "message":   this.warningMessage(),
                                                 "clockedOn": false
                                             };
                                             this.resolveFunc(val);
-                                            hideModal(this.sfeClockMultiModal.nativeElement);
+                                            hideModal(this.sfeClockMultiModal().nativeElement);
                                         });
                                     } else {
                                         if (data.clockedOnOperationStatusChanged && data.clockedOnOperationStatus && ( data.clockedOnOperation == this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode )) {
@@ -1321,17 +1337,17 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                                             "clockedOn": true
                                         };
                                         this.resolveFunc(val);
-                                        hideModal(this.sfeClockMultiModal.nativeElement);
+                                        hideModal(this.sfeClockMultiModal().nativeElement);
                                         this.handleRefreshMultiClockState();
                                     }
                                 });
                             } else {
                                 //do you want to clock off?
-                                let t = this.lang[0].CLOCK_OFF_WARNING_MSG;
-                                this.warningMessage = t.replace("%1%", this.clockState.operationCode);
-                                this.warningMessage = this.warningMessage.replace( "%2%", this.clockState.stepOrder);
-                                this.warningMessage = this.warningMessage.replace( "%3%", this.clockState.stepOrderSub);
-                                showModal(this.sfeClockYesNoModal.nativeElement);
+                                let t = this.lang()?.CLOCK_OFF_WARNING_MSG;
+                                this.warningMessage.set(t.replace("%1%", this.clockState.operationCode));
+                                this.warningMessage.set(this.warningMessage().replace( "%2%", this.clockState.stepOrder));
+                                this.warningMessage.set(this.warningMessage().replace( "%3%", this.clockState.stepOrderSub));
+                                showModal(this.sfeClockYesNoModal().nativeElement);
                             }
                         }
                     }
@@ -1345,16 +1361,16 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                             
                             this.serverClockOn().subscribe(data => {
                                 if (data.message) {
-                                    this.warningMessage = getVariMessage(this.lang, data.message);
-                                    this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                                    this.warningMessage.set(getVariMessage(this.lang(), data.message));
+                                    this.messageDialogBoxService.show(this.warningMessage(), this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                                         // after OK actions
                                         let val = {
                                             "userId":    this.userId,
-                                            "message":   this.warningMessage,
+                                            "message":   this.warningMessage(),
                                             "clockedOn": false
                                         };
                                         this.resolveFunc(val);
-                                        hideModal(this.sfeClockMultiModal.nativeElement);
+                                        hideModal(this.sfeClockMultiModal().nativeElement);
                                     });
                                 } else {
                                     if (data.clockedOnOperationStatusChanged && data.clockedOnOperationStatus && ( data.clockedOnOperation == this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode )) {
@@ -1367,7 +1383,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                                         "clockedOn": true
                                     };
                                     this.resolveFunc(val);
-                                    hideModal(this.sfeClockMultiModal.nativeElement);
+                                    hideModal(this.sfeClockMultiModal().nativeElement);
                                     this.handleRefreshMultiClockState();
                                 }
                             });
@@ -1379,9 +1395,9 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                     // clock off
                     this.serverClockOff().subscribe(data => {
                         if (data.message) {
-                            this.warningMessage = getVariMessage(this.lang, data.message);
+                            this.warningMessage.set(getVariMessage(this.lang(), data.message));
                             this.failOnWarn = true;
-                            showModal(this.sfeClockWarning.nativeElement);
+                            showModal(this.sfeClockWarning().nativeElement);
                         } else {
                             let val = {
                                 "userId":     this.userId,
@@ -1389,7 +1405,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                                 "clockedOff": true
                             };
                             this.resolveFunc(val);
-                            hideModal(this.sfeClockMultiModal.nativeElement);
+                            hideModal(this.sfeClockMultiModal().nativeElement);
                             this.handleRefreshMultiClockState();
                         }
                     });
@@ -1401,19 +1417,19 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                         "clockedOff": false
                     };
                     this.resolveFunc(val);
-                    hideModal(this.sfeClockMultiModal.nativeElement);
+                    hideModal(this.sfeClockMultiModal().nativeElement);
                 }
             }
         }
     }
 
     sfeClockHideWarning() {
-        hideModal(this.sfeClockWarningWithGrid.nativeElement);
-        hideModal(this.sfeClockWarning.nativeElement);
+        hideModal(this.sfeClockWarningWithGrid().nativeElement);
+        hideModal(this.sfeClockWarning().nativeElement);
         if (this.failOnWarn) {
             let val = {
                 "userId":  this.userId,
-                "message": this.warningMessage
+                "message": this.warningMessage()
             };
             if (this.onFlag) {
                 val["clockedOn"] = false;
@@ -1443,9 +1459,9 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         return firstValueFrom(this.angularDataService.getSfeClockState(params)).then(data => {
             // TODO: Fix hlog usage - $log.info('getClockState: ', data);
             if (data.message) {
-                this.warningMessage = getVariMessage(this.lang, data.message);
+                this.warningMessage.set(getVariMessage(this.lang(), data.message));
                 this.failOnWarn = true;
-                showModal(this.sfeClockWarning.nativeElement);
+                showModal(this.sfeClockWarning().nativeElement);
                 return false;
             } else {
                 this.clockState = data.clock;
@@ -1459,7 +1475,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 
     setSfeDomain(domain) {
         this.sfeDomain = domain;
-        this.sfeMultiClockScreenViewOnly = domain && ('userHasSkill' in domain) && !domain.userHasSkill;
+        this.sfeMultiClockScreenViewOnly.set(domain && ('userHasSkill' in domain) && !domain.userHasSkill);
     }
 
     setUserId(id) {
@@ -1474,7 +1490,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 
     nonconformanceFindFormGridClickOK(rowData) {
         if (rowData && rowData.length > 0 && rowData[0].ncnumber) {
-            this.ncNumber = rowData[0].ncnumber;
+            this.ncNumber.set(rowData[0].ncnumber);
         }
     }
 
@@ -1485,28 +1501,28 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             this.resolveFunc = null;
             promise = new Promise<DeferredReturnVal>(resolve => this.resolveFunc = resolve);
         }
-        this.sfeClockGridConfig = this.listGetGridConfig();
+        this.sfeClockGridConfig.set(this.listGetGridConfig());
         this.updateGridColumns();
-        this.loginid = "";
-        this.password = "";
-        this.confirmButtonDisabled = true;
-        this.loginAuthenticated = "";
+        this.loginid.set("");
+        this.password.set("");
+        this.confirmButtonDisabled.set(true);
+        this.loginAuthenticated.set("");
         this.canClockOffAnyUser = lodash.get(this, 'sfeDomain.sfePwAdmin.allowClockOffOtherUser', 'F') == 'T';
-        this.externalApiEnabled = lodash.get(this, "userData.businessUnitObj.gBusinessUnitExt.sendLaborChargingDataExt", "F") == "T";
-        if (this.isForExternalDataSend) {
+        this.externalApiEnabled.set(lodash.get(this, "userData.businessUnitObj.gBusinessUnitExt.sendLaborChargingDataExt", "F") == "T");
+        if (this.isForExternalDataSend()) {
             this.populateChargeTypeList();
             let params = {
                 "businessUnit": this.userData.businessUnit
             };
             this.angularDataService.getExtClockedInDataForCurrentLoggedInUser(params).subscribe(data => {
                 if (data.message) {
-                    this.messageDialogBoxService.show(getVariMessage(this.lang, data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(getVariMessage(this.lang(), data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.sfeClockGridData = data.externalClockData ? data.externalClockData : [];
+                    this.sfeClockGridData.set(data.externalClockData ? data.externalClockData : []);
                     if(data.sfeClockData) {
-                        this.sfeClockGridData = this.sfeClockGridData.concat(data.sfeClockData);
+                        this.sfeClockGridData.set(this.sfeClockGridData().concat(data.sfeClockData));
                     }
-                    this.sfeClockGridOldData = lodash.cloneDeep(this.sfeClockGridData);
+                    this.sfeClockGridOldData = lodash.cloneDeep(this.sfeClockGridData());
                     this.openMultiClockModal();
                     this.applyFilterToSfeClockData();
                 }
@@ -1519,16 +1535,16 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             };
             this.resolveFunc(val);
         } else if (!this.sfeDomain) {
-            let t = this.lang[0].PROGRAM_ERROR;
-            this.warningMessage = t.replace('%1%', 'Domain not provided for clock operation');
+            let t = this.lang()?.PROGRAM_ERROR;
+            this.warningMessage.set(t.replace('%1%', 'Domain not provided for clock operation'));
             this.failOnWarn = true;
-            showModal(this.sfeClockWarning.nativeElement);
+            showModal(this.sfeClockWarning().nativeElement);
         } else {
             if (!alreadyWarn) {
                 if (this.userData.businessUnitObj?.activateTimeCharging == "T") {
                     this.clockMulti(true, false);
                 } else {
-                    this.messageDialogBoxService.show(this.lang[0].BEGIN_CHARGING_FOR_OPERATION, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    this.messageDialogBoxService.show(this.lang()?.BEGIN_CHARGING_FOR_OPERATION, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                         .then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 this.clockMulti(true, false);
@@ -1553,21 +1569,23 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                     (this.sfeDomain?.currentOperationInfo?.woOperationStepRecord?.operationCode ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode : null),
                 };
                 
-                this.angularDataService.getClockedInForWOStep(params).subscribe( data => {
-                    // TODO: Fix hlog usage - $log.info("getClockedInForWOStep result: ", data);
-                    if ( data.message) {
-                        this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        let val = {
-                            "userId":  null,
-                            "message": getVariMessage(this.lang, data.message)
-                        };
-                        this.resolveFunc(val);
-                    } else {
+                this.angularDataService.getClockedInForWOStep(params).subscribe({
+                    next: (data) => {
+                        // TODO: Fix hlog usage - $log.info("getClockedInForWOStep result: ", data);
+                        if (data.message) {
+                            let errorMessage = data.message || 'An error occurred while fetching clock data. Please try again.';
+                            this.messageDialogBoxService.show(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            let val = {
+                                "userId":  null,
+                                "message": data.message ? getVariMessage(this.lang(), data.message) : errorMessage
+                            };
+                            this.resolveFunc(val);
+                        } else {
                         if (this.fromGroupManagement) {
                             if (this.checkAllStepsAreClockdIn(params, data.sfeClockData)) {
                                 this.setDataToClockGridAndOpenMultiClockModal(data.sfeClockData);
                             } else {
-                                let warningMessage = getVariMessage(this.lang, "CLOCK_ONTO_ALL_STEPS_WITHIN_THIS_GROUP");
+                                let warningMessage = getVariMessage(this.lang(), "CLOCK_ONTO_ALL_STEPS_WITHIN_THIS_GROUP");
                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                                     .then(response => {
                                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1584,6 +1602,19 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                             }
                         } else {
                             this.setDataToClockGridAndOpenMultiClockModal(data.sfeClockData);
+                        }
+                    }
+                    },
+                    error: (error) => {
+                        console.error('=== ERROR in getClockedInForWOStep ===', error);
+                        this.messageDialogBoxService.show(error?.message || 'An error occurred while fetching clock data', this.enums.MESSAGE_DIALOG_BOX.OK);
+                        let val = {
+                            "userId":    null,
+                            "message":   error?.message || 'An error occurred',
+                            "clockedOn": false
+                        };
+                        if (this.resolveFunc) {
+                            this.resolveFunc(val);
                         }
                     }
                 });
@@ -1617,10 +1648,10 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     }
 
     setDataToClockGridAndOpenMultiClockModal(sfeClockData) {
-        this.sfeClockGridData = sfeClockData ? sfeClockData : [];
-        this.setDefaultTimeChargeTypeForSfeClock(this.sfeClockGridData);
+        this.sfeClockGridData.set(sfeClockData ? sfeClockData : []);
+        this.setDefaultTimeChargeTypeForSfeClock(this.sfeClockGridData());
         this.openMultiClockModal();
-        let gridInstance = this.sfeClockGrid?.getGridInstance();
+        let gridInstance = this.sfeClockGrid()?.getGridInstance();
         gridInstance?.refresh();
     }
 
@@ -1629,7 +1660,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             this.multiFlag = true;
         }
         this.onFlag = true;
-        this.externalApiEnabled = lodash.get(this, "userData.businessUnitObj.gBusinessUnitExt.sendLaborChargingDataExt", "F") == "T";
+        this.externalApiEnabled.set(lodash.get(this, "userData.businessUnitObj.gBusinessUnitExt.sendLaborChargingDataExt", "F") == "T");
         this.resolveFunc = null;
         let promise = new Promise<DeferredReturnVal>(resolve => this.resolveFunc = resolve);
         if (this.userData.businessUnitObj?.activateTimeCharging != "T") {
@@ -1640,10 +1671,10 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             };
             this.resolveFunc(val);
         } else if (!this.sfeDomain) {
-            let t = this.lang[0].PROGRAM_ERROR;
-            this.warningMessage = t.replace('%1%', 'Domain not provided for clock operation');
+            let t = this.lang()?.PROGRAM_ERROR;
+            this.warningMessage.set(t.replace('%1%', 'Domain not provided for clock operation'));
             this.failOnWarn = true;
-            showModal(this.sfeClockWarning.nativeElement);
+            showModal(this.sfeClockWarning().nativeElement);
         } else {
             this.doExtendChecks = this.doExtendChecks;
             this.getState(multiFlag);
@@ -1670,7 +1701,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 
     listGetGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.sfeClockGridContainer, true); //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns(this.lang);
+        gridConfig.columns = this.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.selection = {
@@ -1709,8 +1740,8 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 
         gridConfig.onSelectionChanged = (e) => {
             // TODO: Fix hlog usage - $log.info('sfeClock onSelectionChanged', e);
-            if (e.selectedRowsData && e.selectedRowsData.length > 0 && e.selectedRowsData[0].loginid != this.loginid && this.userData.businessUnitObj?.allowMultiTime == 'T') {
-                this.loginid = e.selectedRowsData[0].loginid;
+            if (e.selectedRowsData && e.selectedRowsData.length > 0 && e.selectedRowsData[0].loginid != this.loginid() && this.userData.businessUnitObj?.allowMultiTime == 'T') {
+                this.loginid.set(e.selectedRowsData[0].loginid);
                 this.loginChanged();
             }
             this.selectedStepInSfeClockModalGrid = e.selectedRowsData;
@@ -1725,25 +1756,25 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                 "alignment": 'center',
                 "dataField": 'loginid',
                 "dataType":  'string',
-                "caption":   lang[0].LOGIN_ID
+                "caption":   lang.LOGIN_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'fullName',
                 "dataType":  'string',
-                "caption":   lang[0].NAME
+                "caption":   lang.NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'clockInOutTime',
                 "dataType":  'datetime',
-                "caption":   lang[0].CLOCK_IN_TIME
+                "caption":   lang.CLOCK_IN_TIME
             },
             {
                 "alignment":             'center',
                 "dataField":             'timeChargeType',
                 "dataType":              'string',
-                "caption":               lang[0].CHARGE_TYPE,
+                "caption":               lang.CHARGE_TYPE,
                 "calculateDisplayValue": (rowData) => {
                     if (rowData) {
                         return rowData.timeChargeType ? rowData.timeChargeType : 'L';
@@ -1754,61 +1785,61 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                 "alignment": 'center',
                 "dataField": 'laborType',
                 "dataType":  'string',
-                "caption":   lang[0].LABOR_TYPE
+                "caption":   lang.LABOR_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'rejectDocument',
                 "dataType":  'string',
-                "caption":   lang[0].REJECTION_DOC
+                "caption":   lang.REJECTION_DOC
             },
             {
                 "alignment": 'center',
                 "dataField": 'workOrder',
                 "dataType":  'string',
-                "caption":   lang[0].WORK_ORDER
+                "caption":   lang.WORK_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'workCenter',
                 "dataType":  'string',
-                "caption":   lang[0].WORK_CENTER
+                "caption":   lang.WORK_CENTER
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrder',
                 "dataType":  'number',
-                "caption":   lang[0].STEP_ORDER
+                "caption":   lang.STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderSub',
                 "dataType":  'number',
-                "caption":   lang[0].SUB_STEP_ORDER
+                "caption":   lang.SUB_STEP_ORDER
             },
             {
                 "alignment": 'center',
                 "dataField": 'stepOrderDesc',
                 "dataType":  'string',
-                "caption":   lang[0].STEP_ORDER_DESC
+                "caption":   lang.STEP_ORDER_DESC
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
                 "dataType":  'string',
-                "caption":   lang[0].OPERATION_CODE
+                "caption":   lang.OPERATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'workShift',
                 "dataType":  'string',
-                "caption":   lang[0].WORK_SHIFT
+                "caption":   lang.WORK_SHIFT
             },
             {
                 "alignment": 'center',
                 "dataField": 'revisedBy',
                 "dataType":  'string',
-                "caption":   lang[0].REVISED_BY
+                "caption":   lang.REVISED_BY
             }
 
         ];
@@ -1817,23 +1848,23 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     }
 
     barCodeEntered(isMultiClock) {
-        this.barCodeInput = "ok";
+        this.barCodeInput.set("ok");
         this.barCodeInputChanged();
     }
 
     barCodeInputChanged(keyEvent?: any) {
         if (keyEvent.keyCode == 13 || keyEvent.keyCode == 9) {
-            if (this.barCodeInput.toLowerCase() === 'ok') {
+            if (this.barCodeInput().toLowerCase() === 'ok') {
                 this.sfeClockOnModalOK();
-            } else if (this.barCodeInput.toLowerCase() === 'cancel') {
+            } else if (this.barCodeInput().toLowerCase() === 'cancel') {
                 this.sfeClockOnModalCancel();
             }
         }
     }
 
     populateChargeTypeList() {
-        this.timeChargeType = "M";
-        this.chargeTypeList = [
+        this.timeChargeType.set("M");
+        this.chargeTypeList.set([
             {
                 "value": "U",
                 "label": "Lunch"
@@ -1846,13 +1877,13 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                 "value": "M",
                 "label": "Misc"
             }
-        ];
+        ]);
         if (this.sfeDomain.selectedWorkOrderData && this.sfeDomain.currentOperationInfo && !this.preventNonHostStepLaborCharging()) {
-            this.timeChargeType = "L";
-            this.chargeTypeList.push({
+            this.timeChargeType.set("L");
+            this.chargeTypeList.update(list => [...list, {
                 "value": "L",
                 "label": "Labor"
-            });
+            }]);
         }
     }
 
@@ -1861,11 +1892,11 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             "isClockIn":         true,
             "businessUnit":      this.userData.businessUnit,
             "externalClockData": {
-                "loginid":        this.loginid,
+                "loginid":        this.loginid(),
                 "businessUnit":   this.userData.businessUnit,
                 "transactType":   "I",
-                "laborType":      this.laborType,
-                "timeChargeType": this.timeChargeType,
+                "laborType":      this.laborType(),
+                "timeChargeType": this.timeChargeType(),
                 "workOrder":      this.sfeDomain.selectedWorkOrderData ? this.sfeDomain.selectedWorkOrderData.workOrder : null,
                 "stepOrder":      this.sfeDomain.currentOperationInfo ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.stepOrder : null,
                 "workCenter":     this.sfeDomain.currentOperationInfo ? this.sfeDomain.currentOperationInfo.woOperationStepRecord.workCenter : null,
@@ -1874,27 +1905,27 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             }
         };
         this.angularDataService.externalClockInOut(params).subscribe(data => {
-            hideModal(this.sfeClockMultiModal.nativeElement);
+            hideModal(this.sfeClockMultiModal().nativeElement);
             if (data.message) {
-                this.messageDialogBoxService.show(getVariMessage(this.lang, data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(getVariMessage(this.lang(), data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
     }
 
     clockOffForExternalDataSend() {
-        let rows = this.sfeClockGrid?.getGridInstance().getSelectedRowsData();
+        let rows = this.sfeClockGrid()?.getGridInstance().getSelectedRowsData();
         if (rows && rows.length > 0) {
             let rowsToDeslect = [];
             for (let clockIndex in rows) {
-                if (rows[clockIndex].loginid != this.loginid) {
+                if (rows[clockIndex].loginid != this.loginid()) {
                     rowsToDeslect.push(rows[clockIndex]);
                 }
             }
             if (rowsToDeslect.length > 0) {
-                let gridInstance = this.sfeClockGrid?.getGridInstance();
+                let gridInstance = this.sfeClockGrid()?.getGridInstance();
                 if (gridInstance) {
                     gridInstance.deselectRows(rowsToDeslect);
-                    this.messageDialogBoxService.show(getVariMessage(this.lang, "ON_OR_MORE_LOGIN_ID_ARE_DIFFERENT"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(getVariMessage(this.lang(), "ON_OR_MORE_LOGIN_ID_ARE_DIFFERENT"), this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else {
                 let params = {
@@ -1904,7 +1935,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
                 };
                 this.angularDataService.externalClockInOut(params).subscribe(data => {
                     if (data.message) {
-                        this.messageDialogBoxService.show(getVariMessage(this.lang, data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(getVariMessage(this.lang(), data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                         if (data.message.includes("External Clock API Call Error")) {
                             this.markClockedOffRecords(rows);
                         }
@@ -1917,29 +1948,33 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
     }
 
     markClockedOffRecords(rows) {
-        let gridInstance = this.sfeClockGrid?.getGridInstance();
+        let gridInstance = this.sfeClockGrid()?.getGridInstance();
         if (gridInstance && rows) {
             gridInstance.deselectAll();
             for (let i = 0; i < rows.length; i++ ) {
                 this.removeClockedOffDataFromPendingList(rows[0]);
-                let index = this.sfeClockGridData.indexOf(rows[i]);
+                let index = this.sfeClockGridData().indexOf(rows[i]);
                 if (index > -1) {
-                    this.sfeClockGridData.splice(index, 1);
+                    this.sfeClockGridData.update(arr => {
+                        const newArr = [...arr];
+                        newArr.splice(index, 1);
+                        return newArr;
+                    });
                 }
             }
-            this.sfeClockGridOldData = lodash.cloneDeep(this.sfeClockGridData);
+            this.sfeClockGridOldData = lodash.cloneDeep(this.sfeClockGridData());
             gridInstance.refresh();
         }
     }
 
     applyFilterToSfeClockData() {
-        if(this.fromAppHeader) {
-            if(this.currentWorkOrderChargesOnly) {
-                this.sfeClockGridData = this.sfeClockGridOldData.filter(row =>  this.sfeDomain.selectedWorkOrderData.workOrder === row.workOrder || this.isNonLaborRecord(row));
+        if(this.fromAppHeader()) {
+            if(this.currentWorkOrderChargesOnly()) {
+                this.sfeClockGridData.set(this.sfeClockGridOldData.filter(row =>  this.sfeDomain.selectedWorkOrderData.workOrder === row.workOrder || this.isNonLaborRecord(row)));
             } else {
-                this.sfeClockGridData = lodash.cloneDeep(this.sfeClockGridOldData);
+                this.sfeClockGridData.set(lodash.cloneDeep(this.sfeClockGridOldData));
             }
-            let gridInstance = this.sfeClockGrid?.getGridInstance();
+            let gridInstance = this.sfeClockGrid()?.getGridInstance();
             gridInstance.refresh();
         }
     }
@@ -1957,16 +1992,16 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 
     toggleCurrentWorkOrder() {
         // this.sfeDomain.selectedWorkOrderData.workOrder;
-        this.currentWorkOrderChargesOnly = !this.currentWorkOrderChargesOnly;
+        this.currentWorkOrderChargesOnly.set(!this.currentWorkOrderChargesOnly());
         this.applyFilterToSfeClockData();
     }
 
     updateGridColumns() {
         setTimeout(() => {
-            let dataGrid = this.sfeClockGrid?.getGridInstance();
+            let dataGrid = this.sfeClockGrid()?.getGridInstance();
             if (dataGrid) {
                 let state = dataGrid.state();
-                dataGrid.option("columns", this.getListGridColumns(this.lang) as Column[]);
+                dataGrid.option("columns", this.getListGridColumns(this.lang()) as Column[]);
                 dataGrid.state(state);
                 dataGrid.refresh();
             }
@@ -2009,24 +2044,24 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
             };
             paramsList.push(obj);
         }
-        this.hasSelectedWorkOrder = (this.sfeDomain?.selectedWorkOrderData?.workOrder ? true : false);
-        this.sfeMultiClockScreenViewOnly = (this.sfeDomain?.selectedWorkOrderData?.workOrder ? false : true);
+        this.hasSelectedWorkOrder.set(this.sfeDomain?.selectedWorkOrderData?.workOrder ? true : false);
+        this.sfeMultiClockScreenViewOnly.set(this.sfeDomain?.selectedWorkOrderData?.workOrder ? false : true);
         return paramsList;
     }
 
     couldNotClockOntoNonHostWarningMessage(data) {
-        let warningMessage = this.lang[0].COULD_NOT_CLOCK_ONTO_NON_HOST_STEP + '\n'
-        + this.lang[0].OPERATION + ': ' + data.operationCode + '\n'
-        + this.lang[0].STEP + ': ' + data.stepOrder + '\n'
-        + this.lang[0].SUBSTEP + ': ' + data.stepOrderSub + '\n' + this.lang[0].SKIP_CLOCK_ON;
+        let warningMessage = this.lang()?.COULD_NOT_CLOCK_ONTO_NON_HOST_STEP + '\n'
+        + this.lang()?.OPERATION + ': ' + data.operationCode + '\n'
+        + this.lang()?.STEP + ': ' + data.stepOrder + '\n'
+        + this.lang()?.SUBSTEP + ': ' + data.stepOrderSub + '\n' + this.lang()?.SKIP_CLOCK_ON;
         return warningMessage;
     }
 
     couldNotClockOntoAlreadyClockedInStep(data) {
-        let warningMessage = this.lang[0].COULD_NOT_CLOCK_ONTO_ALREADY_CLOCKED_IN_STEP + '\n'
-        + this.lang[0].OPERATION + ': ' + data.operationCode + '\n'
-        + this.lang[0].STEP + ': ' + data.stepOrder + '\n'
-        + this.lang[0].SUBSTEP + ': ' + data.stepOrderSub + '\n' + this.lang[0].SKIP_CLOCK_ON;
+        let warningMessage = this.lang()?.COULD_NOT_CLOCK_ONTO_ALREADY_CLOCKED_IN_STEP + '\n'
+        + this.lang()?.OPERATION + ': ' + data.operationCode + '\n'
+        + this.lang()?.STEP + ': ' + data.stepOrder + '\n'
+        + this.lang()?.SUBSTEP + ': ' + data.stepOrderSub + '\n' + this.lang()?.SKIP_CLOCK_ON;
         return warningMessage;
     }
 
@@ -2089,22 +2124,22 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
         // TODO: Fix hlog usage - $log.info("runMultiClock");
         this.setSfeDomain(domain);
         this.userData = userData;
-        this.isForExternalDataSend = isForExternalDataSend;
+        this.isForExternalDataSend.set(isForExternalDataSend);
         // if (!isForExternalDataSend) {
-        //     this.timeChargeType = 'L';
+        //     this.timeChargeType.set('L');
         // }
-        if (fromAppHeader) { 
-            this.fromAppHeader = true;
+        if (fromAppHeader) {
+            this.fromAppHeader.set(true);
         } else {
-            this.fromAppHeader = false;
+            this.fromAppHeader.set(false);
         }
         this.fromGroupManagement = clockOnFromGroupManagement;
-        this.sfeMultiClockScreenViewOnly = (this.sfeDomain?.selectedWorkOrderData?.workOrder ? false : true);
+        this.sfeMultiClockScreenViewOnly.set(this.sfeDomain?.selectedWorkOrderData?.workOrder ? false : true);
         return this.clockMulti(isForExternalDataSend, true);
     }
 
     changeLaborType(value: boolean) {
-        this.isNcNumberDisabled = value;
+        this.isNcNumberDisabled.set(value);
     }
 }
 

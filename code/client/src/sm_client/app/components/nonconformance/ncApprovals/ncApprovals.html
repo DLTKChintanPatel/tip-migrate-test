@@ -3,21 +3,21 @@
     <div id="ncApprovalsView" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button id='ncApprovalsButton1' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!domain.userHasEditAccess || isStatusViewOnly || domain.pwAdmin?.alwApprGroupAdd =='F' || !domain.relatedNcTypeAllowsEdit" (click)="addRequirement()">{{vari[0].ADD_REQUIREMENT}}</button>
-                <button id='ncApprovalsButton2' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="domain.pwAdmin?.apprOverride == 'F' || selectedRowData?.markNoNaAppr == 'T' || isApprovalActionDisabled()" (click)="markNotApplicable()">{{vari[0].MARK_NOT_APPLICABLE}}</button>
-                <button id='ncApprovalsButton3' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isApprovalActionDisabled()" (click)="markAsApprove()">{{vari[0].MARK_AS_APPROVED}}</button>
-                <button id='ncApprovalsButton4' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isApprovalActionDisabled()" (click)="markAsReject()">{{vari[0].MARK_AS_REJECT}}</button>
-                <button id='ncApprovalsButton5' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!domain.userHasEditAccess || isStatusViewOnly || !domain.relatedNcTypeAllowsEdit" (click)="addMemoText()">{{vari[0].COMMENTS}}</button>
+                <button id='ncApprovalsButton1' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!domain.userHasEditAccess() || isStatusViewOnly() || domain.pwAdmin()?.alwApprGroupAdd =='F' || !domain.relatedNcTypeAllowsEdit()" (click)="addRequirement()">{{lang().ADD_REQUIREMENT}}</button>
+                <button id='ncApprovalsButton2' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="domain.pwAdmin()?.apprOverride == 'F' || selectedRowData()?.markNoNaAppr == 'T' || isApprovalActionDisabled()" (click)="markNotApplicable()">{{lang().MARK_NOT_APPLICABLE}}</button>
+                <button id='ncApprovalsButton3' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isApprovalActionDisabled()" (click)="markAsApprove()">{{lang().MARK_AS_APPROVED}}</button>
+                <button id='ncApprovalsButton4' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="isApprovalActionDisabled()" (click)="markAsReject()">{{lang().MARK_AS_REJECT}}</button>
+                <button id='ncApprovalsButton5' class="btn btn-sm btn-primary" type="button" name="button" [disabled]="!domain.userHasEditAccess() || isStatusViewOnly() || !domain.relatedNcTypeAllowsEdit()" (click)="addMemoText()">{{lang().COMMENTS}}</button>
             </div>
         </div>
 
         <div>
-            <tip-grid 
+            <tip-grid
                 #ncApprovalsGrid
                 [gridContainer]="ncApprovalsGridContainer"
-                [gridConfig]="ncApprovalsGridConfig"
-                [lang]="vari[0]"
-                [results]="ncApprovalsGridData"
+                [gridConfig]="ncApprovalsGridConfig()"
+                [lang]="lang()"
+                [results]="ncApprovalsGridData()"
                 [templates]="[
                         {
                             templateName: 'approvedbyDrillDown',
@@ -34,7 +34,7 @@
             <div class="row">
                 <div class="col-sm-12" id="approvalsContainer">
                     <dx-html-editor id='ncApprovalsHTMLEditor1' #approvalComments
-                        [(value)]="previousComments"
+                        [value]="previousComments()"
                         [readOnly]="true"
                         [height]="350"
                     ></dx-html-editor>
@@ -43,7 +43,7 @@
             <div class="row">
                 <div class="col-sm-12">
                     <tip-attachment-bar #commentsAttachment
-                        [vari]="vari"
+                        [lang]="lang()"
                         [(settings)]="commentsAttachSettings"
                     ></tip-attachment-bar>
                 </div>
@@ -61,7 +61,8 @@
             <div class="modal-body" style="overflow-y: visible;">
                 <div class="row">
                     <div class="col-sm-12">
-                        <dx-html-editor id='ncApprovalsHTMLEditor2' #instructionComments
+                        <dx-html-editor id='ncApprovalsHTMLEditor2' 
+                            #instructionComments
                             [(value)]="ncData.descriptionText"
                             [readOnly]="false"
                             [height]="250"
@@ -71,7 +72,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <tip-attachment-bar #updateCommentsAttachment
-                            [vari]="vari"
+                            [lang]="lang()"
                             [(settings)]="updateCommentsAttachSettings"
                             (saveAttachmentGrp)="saveCommentAttachments($event)"
                         ></tip-attachment-bar>
@@ -79,8 +80,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ncApprovalsButton6' type="button" class="btn btn-default" (click)="clearComments();unlockRecord();" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div></button>
-                <button id='ncApprovalsButton7' type="button" class="btn btn-primary" (click)="saveComments()" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='ncApprovalsButton6' type="button" class="btn btn-default" (click)="clearComments();unlockRecord();" data-dismiss="modal" attr.title="{{lang().CANCEL}}"><div class="fixed-length" style="width: 60px;">{{lang().CANCEL}}</div></button>
+                <button id='ncApprovalsButton7' type="button" class="btn btn-primary" (click)="saveComments()" data-dismiss="modal" attr.title="{{lang().OK}}"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>
             </div>
         </div>
     </div>
@@ -92,7 +93,7 @@
         <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
             <div class="panel panel-info" >
                 <div class="modal-header" style="background-color:#3f4f62;">
-                    <div class="modal-title text-center" style="color:white;">{{vari[0].CHANGE_APPR}}</div>
+                    <div class="modal-title text-center" style="color:white;">{{lang().CHANGE_APPR}}</div>
                 </div>
                 <div style="padding-top:30px" class="panel-body" >
                     <div style="display:none" class="alert alert-danger col-sm-12"></div>
@@ -102,17 +103,17 @@
                 <form  class="form-horizontal" role="form">
                     <div style="margin-bottom: 25px" class="input-group">
                         <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
-                        <input id='ncApprovals1'  type="text" class="form-control" [(ngModel)]="ApprUserName" name="username" value="" placeholder="username" autocomplete="off">
+                        <input id='ncApprovals1'  type="text" class="form-control" [ngModel]="ApprUserName()" (ngModelChange)="ApprUserName.set($event)" name="username" value="" placeholder="username" autocomplete="off">
                     </div>
                     <div style="margin-bottom: 25px" class="input-group">
                         <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
-                        <input id='ncApprovals2' type="password" class="form-control" [(ngModel)]="ApprPassword" name="password" placeholder="password">
+                        <input id='ncApprovals2' type="password" class="form-control" [ngModel]="ApprPassword()" (ngModelChange)="ApprPassword.set($event)" name="password" placeholder="password">
                     </div>
                     <div style="margin-top:10px" class="form-group">
                         <!-- Button -->
                         <div class="col-sm-12 controls">
-                            <a   class="btn btn-success" (click)="changeAppr()" attr.title="{{vari[0].OK }}">{{vari[0].OK}}</a>
-                            <a   class="btn btn-primary" (click)="apprModelClear();unlockRecord()" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</a>
+                            <a   class="btn btn-success" (click)="changeAppr()" attr.title="{{lang().OK }}">{{lang().OK}}</a>
+                            <a   class="btn btn-primary" (click)="apprModelClear();unlockRecord()" data-dismiss="modal" attr.title="{{lang().CANCEL}}">{{lang().CANCEL}}</a>
                         </div>
                     </div>
                 </form>
@@ -127,7 +128,7 @@
         <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
             <div class="panel panel-info" >
                 <div class="modal-header" style="background-color:#3f4f62;">
-                    <div class="modal-title text-center" style="color:white;">{{vari[0].CHANGE_APPR}}</div>
+                    <div class="modal-title text-center" style="color:white;">{{lang().CHANGE_APPR}}</div>
                 </div>
                 <div style="padding-top:30px" class="panel-body" >
                     <div style="display:none" class="alert alert-danger col-sm-12"></div>
@@ -137,17 +138,17 @@
                 <form  class="form-horizontal" role="form">
                     <div style="margin-bottom: 25px" class="input-group">
                         <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
-                        <input id='ncApprovals3'  type="text" class="form-control" [(ngModel)]="ApprUserName" name="username" value="" placeholder="username" autocomplete="off">
+                        <input id='ncApprovals3'  type="text" class="form-control" [ngModel]="ApprUserName()" (ngModelChange)="ApprUserName.set($event)" name="username" value="" placeholder="username" autocomplete="off">
                     </div>
                     <div style="margin-bottom: 25px" class="input-group">
                         <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
-                        <input id='ncApprovals4' type="password" class="form-control" [(ngModel)]="ApprPassword" name="password" placeholder="password">
+                        <input id='ncApprovals4' type="password" class="form-control" [ngModel]="ApprPassword()" (ngModelChange)="ApprPassword.set($event)" name="password" placeholder="password">
                     </div>
                     <div style="margin-top:10px" class="form-group">
                         <!-- Button -->
                         <div class="col-sm-12 controls">
-                            <a   class="btn btn-success" (click)="changeRej()" attr.title="{{vari[0].OK }}">{{vari[0].OK}}</a>
-                            <a   class="btn btn-primary" (click)="apprModelClear();unlockRecord()" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</a>
+                            <a   class="btn btn-success" (click)="changeRej()" attr.title="{{lang().OK }}">{{lang().OK}}</a>
+                            <a   class="btn btn-primary" (click)="apprModelClear();unlockRecord()" data-dismiss="modal" attr.title="{{lang().CANCEL}}">{{lang().CANCEL}}</a>
                         </div>
                     </div>
                 </form>
@@ -161,12 +162,12 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <div class="modal-title text-center" attr.title="{{vari[0].APPROVAL_REJECTION}}">{{vari[0].APPROVAL_REJECTION}}</div>
+                <div class="modal-title text-center" attr.title="{{lang().APPROVAL_REJECTION}}">{{lang().APPROVAL_REJECTION}}</div>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-12">
-                        <label attr.title="{{vari[0].APPROVAL_REJECTION_REASON}}">{{vari[0].APPROVAL_REJECTION_REASON}}</label><span *ngIf="ncType?.reqApprRejectReason == 'P'" class="required">*</span>
+                        <label attr.title="{{lang().APPROVAL_REJECTION_REASON}}">{{lang().APPROVAL_REJECTION_REASON}}</label><span *ngIf="ncType?.reqApprRejectReason == 'P'" class="required">*</span>
                         <select id="apprRejectReasonField" class="form-control" [(ngModel)]="apprRejectReason"
                         [ngClass]="{'required-field': reqApprRejectReason}">
                         <option *ngFor="let item of apprRejectReasons" [value]="item.apprRejectReason">{{item.apprRejectText}}</option>
@@ -175,7 +176,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <label attr.title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</label><span *ngIf="ncType?.reqApprRejectComment == 'P'" class="required">*</span>
+                        <label attr.title="{{lang().COMMENTS}}">{{lang().COMMENTS}}</label><span *ngIf="ncType?.reqApprRejectComment == 'P'" class="required">*</span>
                         <dx-html-editor id='ncApprovalsHTMLEditor2' #apprRejectComments
                             [(value)]="apprRejectComment"
                             [readOnly]="false"
@@ -185,8 +186,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ncApprovalsButton6' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="apprReject()">{{vari[0].OK}}</button>
-                <button id='ncApprovalsButton7' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].CANCEL }}">{{vari[0].CANCEL}}</button>
+                <button id='ncApprovalsButton6' type="button" class="btn btn-primary" attr.title="{{lang().OK }}" (click)="apprReject()">{{lang().OK}}</button>
+                <button id='ncApprovalsButton7' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().CANCEL }}">{{lang().CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -196,7 +197,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].SELECT_LOGINID}}</h5>
+                <h5 class="modal-title text-center">{{lang().SELECT_LOGINID}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -204,9 +205,9 @@
                         <tip-grid 
                             #loginIdGrid
                             [gridContainer]="loginIdContainer"
-                            [gridConfig]="loginIdGridConfig"
-                            [lang]="vari[0]"
-                            [results]="loginIdGridData"
+                            [gridConfig]="loginIdGridConfig()"
+                            [lang]="lang()"
+                            [results]="loginIdGridData()"
                             [templates]="[
                                 {
                                     templateName: 'approvedbyDrillDown',
@@ -221,9 +222,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='ncApprovalsButton8' type="button" class="btn-sm" (click)="loginIdModalClickCancel()">{{vari[0].CANCEL}}</button>
-                <button id='ncApprovalsButton9' type="button" class="btn btn-primary"  attr.title="{{vari[0].OK }}" (click)="loginIdModalClickOk()">
-                    <div class="fixed-length" style="width: 30px;">{{vari[0].OK }}
+                <button id='ncApprovalsButton8' type="button" class="btn-sm" (click)="loginIdModalClickCancel()">{{lang().CANCEL}}</button>
+                <button id='ncApprovalsButton9' type="button" class="btn btn-primary"  attr.title="{{lang().OK }}" (click)="loginIdModalClickOk()">
+                    <div class="fixed-length" style="width: 30px;">{{lang().OK }}
                     </div>
                 </button>
             </div>
@@ -237,7 +238,7 @@
         <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
             <div class="panel panel-info" >
                 <div class="modal-header" style="background-color:#3f4f62;">
-                    <div class="modal-title text-center" style="color:white;">{{vari[0].CHANGE_APPR}}</div>
+                    <div class="modal-title text-center" style="color:white;">{{lang().CHANGE_APPR}}</div>
                 </div>
                 <div style="padding-top:30px" class="panel-body" >
                     <div style="display:none" class="alert alert-danger col-sm-12"></div>
@@ -247,17 +248,17 @@
                 <form  class="form-horizontal" role="form">
                     <div style="margin-bottom: 25px" class="input-group">
                         <span class="input-group-addon"><i class="glyphicon glyphicon-user"></i></span>
-                        <input id='ncApprovals5'  type="text" class="form-control" [(ngModel)]="ApprUserName" name="username" value="" placeholder="username" autocomplete="off">
+                        <input id='ncApprovals5'  type="text" class="form-control" [ngModel]="ApprUserName()" (ngModelChange)="ApprUserName.set($event)" name="username" value="" placeholder="username" autocomplete="off">
                     </div>
                     <div style="margin-bottom: 25px" class="input-group">
                         <span class="input-group-addon"><i class="glyphicon glyphicon-lock"></i></span>
-                        <input id='ncApprovals6' type="password" class="form-control" [(ngModel)]="ApprPassword" name="password" placeholder="password">
+                        <input id='ncApprovals6' type="password" class="form-control" [ngModel]="ApprPassword()" (ngModelChange)="ApprPassword.set($event)" name="password" placeholder="password">
                     </div>
                     <div style="margin-top:10px" class="form-group">
                         <!-- Button -->
                         <div class="col-sm-12 controls">
-                            <a class="btn btn-success" (click)="changeLogin()" attr.title="{{vari[0].OK }}">{{vari[0].OK}}</a>
-                            <a class="btn btn-primary" (click)="apprModelClear();unlockRecord()" data-dismiss="modal" attr.title="{{vari[0].CANCEL}}">{{vari[0].CANCEL}}</a>
+                            <a class="btn btn-success" (click)="changeLogin()" attr.title="{{lang().OK }}">{{lang().OK}}</a>
+                            <a class="btn btn-primary" (click)="apprModelClear();unlockRecord()" data-dismiss="modal" attr.title="{{lang().CANCEL}}">{{lang().CANCEL}}</a>
                         </div>
                     </div>
                 </form>
@@ -267,21 +268,25 @@
     </div>
 </div>
 
-<tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="NC_APPROVALS_NO_DEFAULT" [parentScope]="thisContext" ></tip-reassignee-find-form>
+@if (reassignFindForm.isComponentLoaded()) {
+    <tip-reassignee-find-form [lang]="lang()" fromModuleScreen="NC_APPROVALS_NO_DEFAULT" [parentScope]="thisContext"></tip-reassignee-find-form>
+}
 
 <ng-template #approvedbyDrillDown let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.approvedby}}
-        <i *ngIf="options.data.approvedby" 
-            class="glyphicon glyphicon-info-sign show-pointert" (click)="drilldownApprovedBy(options.rowIndex)"></i>
+        @if (options.data.approvedby) {
+            <i class="glyphicon glyphicon-info-sign show-pointert" (click)="drilldownApprovedBy(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
 <ng-template #prespDrillDown let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.presp}}
-        <i *ngIf="options.data.presp" 
-            class="glyphicon glyphicon-info-sign show-pointert" (click)="drilldownRespFor(options.rowIndex)"></i>
+        @if (options.data.presp) {
+            <i class="glyphicon glyphicon-info-sign show-pointert" (click)="drilldownRespFor(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 

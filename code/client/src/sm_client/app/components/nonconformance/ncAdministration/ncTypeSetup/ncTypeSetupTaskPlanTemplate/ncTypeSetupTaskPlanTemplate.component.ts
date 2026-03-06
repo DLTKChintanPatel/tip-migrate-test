@@ -97,8 +97,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
         this.setEditingAccess();
         this.warningMessOkAction = () => {};
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.angularDataService.returnLanguage();
+        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", () => {
             this.gridConfig = this.getGridConfig();
         });
 
@@ -160,7 +159,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
     }
 
     getGridConfig() {
-        let gridColumns = this.relationService.getGridColumns(this.vari[0], this.domain);
+        let gridColumns = this.relationService.getGridColumns(this.lang(), this.domain);
         let gridConfig = GenericRelationTabUtils.getDefaultRelationTabGridConfig<TaskPlanTemplateForNcTypeDTO,
             NcTypeSetupDomain, NcTypeSetupTaskPlanTemplateService>(this, gridColumns, this.domain);
 
@@ -279,13 +278,13 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
         let error = false;
         for (let i = 0;i < this.gridData.length;i++) {
             if (!this.gridData[i].disposition) {
-                this.warningMessage = this.vari[0].INVALID_DISPOSITION;
+                this.warningMessage = this.lang().INVALID_DISPOSITION;
                 this.setDelayEditCell(i, 'disposition');
                 showModal(this.warningMessageModal.nativeElement);
                 error = true;
                 break;
             } else if (!this.gridData[i].templateName) {
-                this.warningMessage = this.vari[0].INVALID_TASK_PLAN_TEMPLATE;
+                this.warningMessage = this.lang().INVALID_TASK_PLAN_TEMPLATE;
                 this.setDelayEditCell(i, 'templateName');
                 showModal(this.warningMessageModal.nativeElement);
                 error = true;
@@ -296,7 +295,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
             for (let i = 0;i < this.gridData.length && !error;i++) {
                 for (let j = 0; j!=i && j < this.gridData.length && this.gridData[i].isEdited == "T" && !error;j++) {
                     if ( this.gridData[j].disposition == this.gridData[i].disposition && this.gridData[j].templateName == this.gridData[i].templateName) {
-                        this.warningMessage = this.vari[0].DUPLICATE_RECORD;
+                        this.warningMessage = this.lang().DUPLICATE_RECORD;
                         this.setDelayEditCell(i, 'disposition');
                         showModal(this.warningMessageModal.nativeElement);
                         error = true;
@@ -337,7 +336,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
     }
 
     openDeleteRelationConfirmation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }
@@ -437,7 +436,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
 
     getTaskPlanTemplateUpperGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanTemplateUpperGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.relationService.getTaskPlanGridTemplateUpperColumns( this.vari[0] );
+        gridConfig.columns = this.relationService.getTaskPlanGridTemplateUpperColumns( this.lang() );
         gridConfig.height = 250;
         gridConfig.onRowClick = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
@@ -453,7 +452,7 @@ export class NcTypeSetupTaskPlanTemplate extends NcTypeSetupCommonController imp
 
     getTaskPlanTemplateLowerGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.taskPlanTemplateLowerGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.relationService.getTaskPlanGridTemplateLowerColumns( this.vari[0] );
+        gridConfig.columns = this.relationService.getTaskPlanGridTemplateLowerColumns( this.lang() );
         gridConfig.height = 250;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {

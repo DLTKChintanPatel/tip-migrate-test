@@ -63,9 +63,6 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
         if (!lodash.isEmpty(this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477) && !lodash.isEmpty(this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477.accessType)) {
             this.domain.accessType = this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477.accessType;
         }
-        if ( !this.vari ) {
-            this.initLanguage();
-        }
 
         this.subscribeToEventQueueService(this.domain, 'ASSET_NUMBER_FIND_FORM_GRID_CLICK_OK', (event: any) => {
             if(this.domain.assetNumberFindFormOpenedFrom == "parent") {
@@ -331,13 +328,13 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
             // TODO: Fix hlog usage - $log.info( "saveDataToDb result: ", data );
             if ( !lodash.isEmpty(data.message) ) {
                 if ( data.message == "DUPLICATE_CRITERIA_RECORD" ) {
-                    this.warningMessage = this.vari[0][data.message];
+                    this.warningMessage = this.lang()[data.message];
                     showModal('#specificCalibrationParentWarningModal');
                 } else if ( data.message == "IP_CRIT_NOT_FOUND" ) {
-                    this.warningMessage = this.vari[0][data.message];
+                    this.warningMessage = this.lang()[data.message];
                     showModal('#specificCalibrationParentWarningModal');
                 } else if ( data.message == "USE_COMM_HISTORY" ) {
-                    this.warningYesNoMessage = this.vari[0].USE_COMM_HISTORY;
+                    this.warningYesNoMessage = this.lang().USE_COMM_HISTORY;
                     showModal('#specificCalibrationYesNoParentWarningModal');
                 } else {
                     this.saveFunc = this.saveDataToDb;
@@ -451,7 +448,7 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
                     self.validData = false;
                     //
                     ekey = errors[key][1];
-                    str = self.vari[0][ekey];
+                    str = self.lang()[ekey];
                     dkey = self.lookupObj[key];
                     errorMsg += ( str.replace( "%1%", self.getVariMessage(dkey) ) + '\n' );
                     if ( self.domain.focusId == "" ) {
@@ -484,8 +481,8 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
             let dkey = this.lookupObj[key];
 
             this.domain.focusId = key;
-            let createWarningMessage = this.vari[0][ekey];
-            this.warningYesNoMessage = createWarningMessage.replace( "%1%", this.vari[0][dkey] );
+            let createWarningMessage = this.lang()[ekey];
+            this.warningYesNoMessage = createWarningMessage.replace( "%1%", this.lang()[dkey] );
             showModal('#specificCalibrationYesNoParentWarningModal');
             return false;
         } else {
@@ -547,16 +544,32 @@ export class SpecificCalibrationComponent extends SpecificCalibrationCommonContr
 
     updateDmWhereUsedList(): void {
         let dmAttachmentBarComponents = [this.domain.instructionsAttachmentComponent, this.domain.dmTemplateAttachmentComponent];
-        dmAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-        });
-        this.domain.instructionsAttachmentComponent.settings.attachmentGrp = this.domain.modifiedCritRecord.attachmentGrp;
-        this.domain.instructionsAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
-            this.domain.modifiedCritRecord.critCode, "Criteria Instructions", null);
-        this.domain.dmTemplateAttachmentComponent.settings.attachmentGrp = this.domain.modifiedCritRecord.attachmentGrpTemplate;
-        this.domain.dmTemplateAttachmentComponent.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
-            this.domain.modifiedCritRecord.critCode, "DM Template Toolbar", null);
-        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+
+        const instructionsCurrentSettings = this.domain.instructionsAttachmentComponent.settings();
+        const dmTemplateCurrentSettings = this.domain.dmTemplateAttachmentComponent.settings();
+
+        this.domain.instructionsAttachSettings = {
+            ...instructionsCurrentSettings,
+            prevAttachGrp: instructionsCurrentSettings.attachmentGrp,
+            attachmentGrp: this.domain.modifiedCritRecord.attachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
+                this.domain.modifiedCritRecord.critCode, "Criteria Instructions", null)
+        };
+
+        this.domain.dmTemplateAttachSettings = {
+            ...dmTemplateCurrentSettings,
+            prevAttachGrp: dmTemplateCurrentSettings.attachmentGrp,
+            attachmentGrp: this.domain.modifiedCritRecord.attachmentGrpTemplate,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
+                this.domain.modifiedCritRecord.critCode, "DM Template Toolbar", null)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.domain.instructionsAttachSettings, this.domain.dmTemplateAttachSettings],
+            dmAttachmentBarComponents[0].attachmentService,
+            dmAttachmentBarComponents[0].lang()
+        );
     }
 
     isReactiveDisable(): boolean {

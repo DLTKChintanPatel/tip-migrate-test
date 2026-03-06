@@ -30,7 +30,6 @@ export class ChangePriorityFormView extends BaseComponentController implements O
     navigationService: NavigationService;
     newChangePriorityRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -57,7 +56,7 @@ export class ChangePriorityFormView extends BaseComponentController implements O
 
     validationCheck() {
         if (!this.record.changePriority && this.record.changePriority != "") {
-            let warningMessage = this.vari[0].ENTER_CHANGE_PRIORITY;
+            let warningMessage = this.lang().ENTER_CHANGE_PRIORITY;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return true;
         }
@@ -79,7 +78,7 @@ export class ChangePriorityFormView extends BaseComponentController implements O
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateChangePriority: ', data );
                 if (data.message == "DUPLICATE_RECORD_IN_SAME_BU" || data.message == "DUPLICATE_RECORD_IN_OTHER_BU") {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].CHANGE_PRIORITY);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().CHANGE_PRIORITY);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                         .then(() => {
                             this.doFocus("Change_Priority");
@@ -116,7 +115,7 @@ export class ChangePriorityFormView extends BaseComponentController implements O
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

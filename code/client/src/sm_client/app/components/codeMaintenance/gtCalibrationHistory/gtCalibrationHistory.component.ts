@@ -56,7 +56,6 @@ export class GtCalibrationHistory extends BaseComponentController implements OnI
         assetStatus?: boolean;
         assetCategory?: boolean;
     } = {};
-    vari: any[];
     workCenterMRUValues: string[];
     record: QueryValues = {};
     screenIsViewOnly: boolean;
@@ -144,7 +143,7 @@ export class GtCalibrationHistory extends BaseComponentController implements OnI
     }
 
     activate() {
-        this.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
+        this.reportType = { 'value': 'PDF', 'text': '{{vm.lang().PDF_FILE}}' };
         if (this.userData.gtData) {
             this.record.gtype = this.userData.gtData.gtype;
             this.record.stockRoom = this.userData.gtData.stockRoom;
@@ -342,8 +341,8 @@ export class GtCalibrationHistory extends BaseComponentController implements OnI
 
     getDownloadOptions() {
         var options = [
-            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
-            { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
+            { 'value': 'PDF', 'text': this.lang().PDF_FILE },
+            { 'value': 'EXCEL', 'text': this.lang().EXCEL_FILE }
         ];
         return options;
     }

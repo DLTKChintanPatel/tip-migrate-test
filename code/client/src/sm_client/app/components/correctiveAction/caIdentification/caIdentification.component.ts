@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, OnDestroy, OnInit, viewChild, viewChildren, signal, computed, effect } from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -86,6 +86,7 @@ import { prepareSingularMessage } from "src/sm_client/app/utils/tipUtils";
 import { getCustomerName, populateCustomerName } from "src/sm_client/app/utils/customerUtils";
 import { TipValidationTypeInfoComponent } from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
 import { DxTextBoxModule } from "devextreme-angular";
+import { TipQaUiSignalComponent } from "../../tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component";
 
 export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
 	ncLetters?: any[];
@@ -97,10 +98,11 @@ export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
 	selector: 'ca-identification',
 	templateUrl: './caIdentification.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipAdminUiDrawerComponent,
         TipUiSortableComponent,
         GridComponent,
@@ -133,11 +135,10 @@ export interface ExtendedCaLinkedDocuments extends CaLinkedDocuments {
     ]
 })
 export class CaIdentificationComponent extends CorrectiveActionCommonController implements OnInit, OnDestroy, AfterViewInit {
-
-	criticalView: TipQaUiElement[] = [];
-	partView: TipQaUiElement[] = [];
-	standardView: TipQaUiElement[] = [];
-	quantityView: TipQaUiElement[] = [];
+	criticalView = signal<TipQaUiElement[]>([]);
+	partView = signal<TipQaUiElement[]>([]);
+	standardView = signal<TipQaUiElement[]>([]);
+	quantityView = signal<TipQaUiElement[]>([]);
 	sortableOptionsCriticalView: TipUiSortableOptions;
 	sortableOptionsQuantityView: TipUiSortableOptions;
 	sortableOptionsPartView: TipUiSortableOptions;
@@ -146,49 +147,41 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	associatedNcLetterListGridContainer: string = "associatedNcLetterListGridContainer";
 	associatedNcLetterListConfigGenericName: string = 'ncletterlist';
 	associatedPartNumbersListConfigGenericName: string = "associatedPartList";
-	caTypeListGridContainer: string = "caTypeListGridContainer";
-	caTypeListConfigGenericName: string = 'catypelist';
 	associatedPartNumbersListContainer: string = GRID_CONTAINERS_GENERIC_NAMES.ASSOCIATED_PART_NUMBERS_LIST_GRID_CONTAINER;
 	associatedPartNumbersListGenericName: string = GRID_CONTAINERS_GENERIC_NAMES.ASSOCIATED_PART_NUMBERS_LIST_GRID_GENERIC_NAME;
 	caLinkedDocumentGridContainer = GRID_CONTAINERS_GENERIC_NAMES.CA_LINKED_DOCUMENT_GRID_CONTAINER;
 	caLinkedDocumentGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CA_LINKED_DOCUMENT_GRID_GENERIC_NAME;
-	associatedPartNumbersList: CaAssociatedPartsDTO[] = [];
-	associatedPartNumbersListBeforeInsert: CaAssociatedPartsDTO[] = [];
-	associatedPartNumbersListResult: CaAssociatedPartsDTO[];
+	associatedPartNumbersList = signal<CaAssociatedPartsDTO[]>([]);
+	associatedPartNumbersListBeforeInsert = signal<CaAssociatedPartsDTO[]>([]);
+	associatedPartNumbersListResult = signal<CaAssociatedPartsDTO[]>(null);
 	associatedPartNumbersGridConfig: TipGridConfig<CaAssociatedPartsDTO>;
-	associatedNcLetterListGridData: NonconformanceDTO[] = [];
+	associatedNcLetterListGridData = signal<NonconformanceDTO[]>([]);
 	caLinkedDocumentGridConfig: TipGridConfig<ExtendedCaLinkedDocuments>;
 	caLinkedDocumentGridHelper: GridHelper;
-	caTypeListGridHelper: GridHelper;
 	associatedPartNumbersGridHelper: GridHelper;
 	associatedNcLetterListGridHelper: GridHelper;
 	associatedNcLetterListGridConfig: TipGridConfig<CaType>;
-	caTypeListGridConfig: TipGridConfig<CaType>;
-	caTypeListGridData: CaType[] = [];
-	caLinkedDocumentGridData: ExtendedCaLinkedDocuments[] = [];
-	caLinkedDocumentGridDataOrig: ExtendedCaLinkedDocuments[];
-	caLinkedDocumentLocallySavedGridData: ExtendedCaLinkedDocuments[];
-	caLinkedDocumentGridDataDeleteData: CaLinkedDocuments[] = [];
+	caLinkedDocumentGridData = signal<ExtendedCaLinkedDocuments[]>([]);
+	caLinkedDocumentGridDataOrig = signal<ExtendedCaLinkedDocuments[]>(null);
+	caLinkedDocumentLocallySavedGridData = signal<ExtendedCaLinkedDocuments[]>(null);
+	caLinkedDocumentGridDataDeleteData = signal<CaLinkedDocuments[]>([]);
 	casn: number;ExtendedCaLinkedDocuments
 	stateParams: any;
 	goToApprovals: boolean;
 	supportedModules: { modLinkFrom: string; }[];
-	caData: CaData;
-	caRecord: ExtendedCaRecord;
 	conditionalModules: string[];
-	continueWithoutSaving: boolean = false;
-	isPoValid: boolean = true;
-	isOwnerValid: boolean = true;
-	canEditThisStatus: boolean = false;
-	savedDataWarningMsgs: string[] = [];
-	userAcceptedAllWarnings: boolean = false;
-	userAcceptedClientWarnings: boolean = false;
-	canEditWithoutReverse: boolean = false;
-	caLinkedDocumentModified: boolean = false;
-	caLinkedDocToBeSaved: boolean = false;
+	continueWithoutSaving = signal<boolean>(false);
+	isPoValid = signal<boolean>(true);
+	isOwnerValid = signal<boolean>(true);
+	canEditThisStatus = signal<boolean>(false);
+	savedDataWarningMsgs = signal<string[]>([]);
+	userAcceptedAllWarnings = signal<boolean>(false);
+	userAcceptedClientWarnings = signal<boolean>(false);
+	canEditWithoutReverse = signal<boolean>(false);
+	caLinkedDocumentModified = signal<boolean>(false);
+	caLinkedDocToBeSaved = signal<boolean>(false);
 	defaultContacts: SupplierContactDTO[] = [];
 	lookUp: {};
-	caPwadmin: CaPwadmin;
 	loadCustomDataFromOtherModule: boolean;
 	caRecordOrig: ExtendedCaRecord;
 	loginIdFormType: string;
@@ -198,7 +191,6 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	associatedPNRowIndex: number;
 	selectedRelationIndex: number;
 	dateExtendedComments: string;
-	validData: boolean;
 	ncData: NonconformanceDTO;
 	chData: any;
 	findFormRowIndex: number;
@@ -212,99 +204,55 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
     originalReleaseNumber: number;
 	loadedPartNumber: string;
 
-	@ViewChildren(TipQaUiComponent) elementComponentList!: QueryList<TipQaUiComponent>;
-    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+	elementComponentList = viewChildren(TipQaUiSignalComponent);
 	poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
-
-    @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
-        this.poNumberFindForm.componentSetter(element);
-    }
+    poNumberFindFormComponent = viewChild(PoNumberFindFormComponent);
 	alternateFindForm = new LazyLoadedChildHelper<AlternatePartFindFormComponent>();
-    @ViewChild(AlternatePartFindFormComponent) set alternateFindFormInit(element: AlternatePartFindFormComponent) {
-        this.alternateFindForm.componentSetter(element);
-    }
+    alternateFindFormComponent = viewChild(AlternatePartFindFormComponent);
 	supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
-    @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
-        this.supplierFindForm.componentSetter(element);
-    }
+    supplierFindFormComponent = viewChild(SupplierFindFormComponent);
 	locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
-    @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
-        this.locationFindForm.componentSetter(element);
-    }
+    locationFindFormComponent = viewChild(LocationFindFormComponent);
 	loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
-    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
-        this.loginIdFindForm.componentSetter(element);
-    }
+    loginIdFindFormComponent = viewChild(LoginIdFindFormComponent);
 	workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
-    @ViewChild(WorkCenterFindFormComponent) set workCenterFindFormInit(element: WorkCenterFindFormComponent) {
-        this.workCenterFindForm.componentSetter(element);
-    }
+    workCenterFindFormComponent = viewChild(WorkCenterFindFormComponent);
 	workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
-    @ViewChild(WorkOrderFindFormComponent) set workOrderFindFormInit(element: WorkOrderFindFormComponent) {
-        this.workOrderFindForm.componentSetter(element);
-    }
+    workOrderFindFormComponent = viewChild(WorkOrderFindFormComponent);
 	partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    @ViewChild("partNumberFindFormIdent") set partNumberFindFormInit(element: PartNumberFindFormComponent) {
-        this.partNumberFindForm.componentSetter(element);
-    }
+    partNumberFindFormComponent = viewChild<PartNumberFindFormComponent>('partNumberFindFormIdent');
 	productGroupFindForm = new LazyLoadedChildHelper<ProductGroupFindFormComponent>();
-    @ViewChild(ProductGroupFindFormComponent) set productGroupFindFormInit(element: ProductGroupFindFormComponent) {
-        this.productGroupFindForm.componentSetter(element);
-    }
+    productGroupFindFormComponent = viewChild(ProductGroupFindFormComponent);
 	productSubGroupFindForm = new LazyLoadedChildHelper<ProductSubGroupFindFormComponent>();
-    @ViewChild(ProductSubGroupFindFormComponent) set productSubGroupFindFormInit(element: ProductSubGroupFindFormComponent) {
-        this.productSubGroupFindForm.componentSetter(element);
-    }
+    productSubGroupFindFormComponent = viewChild(ProductSubGroupFindFormComponent);
 	contractFindForm = new LazyLoadedChildHelper<ContractFindFormComponent>();
-    @ViewChild(ContractFindFormComponent) set contractFindFormInit(element: ContractFindFormComponent) {
-        this.contractFindForm.componentSetter(element);
-    }
+    contractFindFormComponent = viewChild(ContractFindFormComponent);
 	factoryFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>();
-    @ViewChild(FactoryFindFormComponent) set factoryFindFormInit(element: FactoryFindFormComponent) {
-        this.factoryFindForm.componentSetter(element);
-    }
+    factoryFindFormComponent = viewChild(FactoryFindFormComponent);
 	programFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();
-    @ViewChild(ProgramFindFormComponent) set programFindFormInit(element: ProgramFindFormComponent) {
-        this.programFindForm.componentSetter(element);
-    }
+    programFindFormComponent = viewChild(ProgramFindFormComponent);
 	projectFindFormComponent = new LazyLoadedChildHelper<ProjectFindFormComponent>();
-    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
-        this.projectFindFormComponent.componentSetter(element);
-    }
+    projectFindFormView = viewChild(ProjectFindFormComponent);
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
-    @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
-        this.customerFindForm.componentSetter(element);
-    }
+    customerFindFormComponent = viewChild(CustomerFindFormComponent);
 	correctiveActionFindForm = new LazyLoadedChildHelper<CorrectiveActionFindFormComponent>();
-	@ViewChild(CorrectiveActionFindFormComponent) set correctiveActionFindFormInit(element: CorrectiveActionFindFormComponent) {
-        this.correctiveActionFindForm.componentSetter(element);
-    }
+	correctiveActionFindFormComponent = viewChild(CorrectiveActionFindFormComponent);
 	nonconformanceFindForm = new LazyLoadedChildHelper<NonconformanceFindFormComponent>();
-	@ViewChild(NonconformanceFindFormComponent) set nonconformanceFindFormInit(element: NonconformanceFindFormComponent) {
-        this.nonconformanceFindForm.componentSetter(element);
-    }
+	nonconformanceFindFormComponent = viewChild(NonconformanceFindFormComponent);
 	complaintFindForm = new LazyLoadedChildHelper<ComplaintFindFormComponent>();
-	@ViewChild(ComplaintFindFormComponent) set 	complaintFindFormInit(element: ComplaintFindFormComponent) {
-        this.complaintFindForm.componentSetter(element);
-    }
+	complaintFindFormComponent = viewChild(ComplaintFindFormComponent);
 	auditFindForm = new LazyLoadedChildHelper<AuditFindFormComponent>();
-	@ViewChild(AuditFindFormComponent) set 	auditFindFormInit(element: AuditFindFormComponent) {
-        this.auditFindForm.componentSetter(element);
-    }
+	auditFindFormComponent = viewChild(AuditFindFormComponent);
 	changeManagementFindForm = new LazyLoadedChildHelper<ChangeManagementFindFormComponent>();
-	@ViewChild(ChangeManagementFindFormComponent) set 	changeManagementFindFormInit(element: ChangeManagementFindFormComponent) {
-        this.changeManagementFindForm.componentSetter(element);
-    }
-	@ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element)
-    }
-    @ViewChild('caLinkedDocumentGrid') caLinkedDocumentGrid: GridComponent;
-	@ViewChild('associatedPartListGrid') associatedPartListGrid: GridComponent;
-	@ViewChild('caTypeUpdateListGrid') caTypeUpdateListGrid: GridComponent;
-	@ViewChild('associatedNcLetterListGrid') associatedNcLetterListGrid: GridComponent;
-	@ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
+	changeManagementFindFormComponent = viewChild(ChangeManagementFindFormComponent);
+	dataSegmentFindFormComponent = viewChild(DataSegmentFindFormComponent);
+    caLinkedDocumentGrid = viewChild<GridComponent>('caLinkedDocumentGrid');
+	associatedPartListGrid = viewChild<GridComponent>('associatedPartListGrid');
+	caTypeUpdateListGrid = viewChild<GridComponent>('caTypeUpdateListGrid');
+	associatedNcLetterListGrid = viewChild<GridComponent>('associatedNcLetterListGrid');
+	adminUiDrawer = viewChild(TipAdminUiDrawerComponent);
 
-	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caIdentificationService: CaIdentificationService, public nonconformancedomain: NonconformanceDomain, public complainthandlingdomain: ComplaintHandlingDomain, public changeManagementDomain: ChangeManagementDomain, router: Router, public route: ActivatedRoute) {
+	constructor(public domain: CorrectiveActionDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, public caTypeDomain: CaTypeDomain, public correctiveActionService: CorrectiveActionService, private caIdentificationService: CaIdentificationService, public nonconformancedomain: NonconformanceDomain, public complainthandlingdomain: ComplaintHandlingDomain, public changeManagementDomain: ChangeManagementDomain, router: Router, public route: ActivatedRoute, private cdr: ChangeDetectorRef) {
         super('caIdentification', domain, tipSharedService, notificationService, correctiveActionService, router);
 
 		this.isFromCaUIConfig = false;
@@ -313,16 +261,71 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		this.nonconformancedomain = nonconformancedomain;
 		this.changeManagementDomain = changeManagementDomain;
 		this.domain.updateCaType = this.updateCaType.bind(this);
+
+		// Setup effects for viewChild signals with lazy-loaded components
+		effect(() => { const c = this.poNumberFindFormComponent(); if (c) this.poNumberFindForm.componentSetter(c); });
+		effect(() => { const c = this.alternateFindFormComponent(); if (c) this.alternateFindForm.componentSetter(c); });
+		effect(() => { const c = this.supplierFindFormComponent(); if (c) this.supplierFindForm.componentSetter(c); });
+		effect(() => { const c = this.locationFindFormComponent(); if (c) this.locationFindForm.componentSetter(c); });
+		effect(() => { const c = this.loginIdFindFormComponent(); if (c) this.loginIdFindForm.componentSetter(c); });
+		effect(() => { const c = this.workCenterFindFormComponent(); if (c) this.workCenterFindForm.componentSetter(c); });
+		effect(() => { const c = this.workOrderFindFormComponent(); if (c) this.workOrderFindForm.componentSetter(c); });
+		effect(() => { const c = this.partNumberFindFormComponent(); if (c) this.partNumberFindForm.componentSetter(c); });
+		effect(() => { const c = this.productGroupFindFormComponent(); if (c) this.productGroupFindForm.componentSetter(c); });
+		effect(() => { const c = this.productSubGroupFindFormComponent(); if (c) this.productSubGroupFindForm.componentSetter(c); });
+		effect(() => { const c = this.contractFindFormComponent(); if (c) this.contractFindForm.componentSetter(c); });
+		effect(() => { const c = this.factoryFindFormComponent(); if (c) this.factoryFindForm.componentSetter(c); });
+		effect(() => { const c = this.programFindFormComponent(); if (c) this.programFindForm.componentSetter(c); });
+		effect(() => { const c = this.projectFindFormView(); if (c) this.projectFindFormComponent.componentSetter(c); });
+		effect(() => { const c = this.customerFindFormComponent(); if (c) this.customerFindForm.componentSetter(c); });
+		effect(() => { const c = this.correctiveActionFindFormComponent(); if (c) this.correctiveActionFindForm.componentSetter(c); });
+		effect(() => { const c = this.nonconformanceFindFormComponent(); if (c) this.nonconformanceFindForm.componentSetter(c); });
+		effect(() => { const c = this.complaintFindFormComponent(); if (c) this.complaintFindForm.componentSetter(c); });
+		effect(() => { const c = this.auditFindFormComponent(); if (c) this.auditFindForm.componentSetter(c); });
+		effect(() => { const c = this.changeManagementFindFormComponent(); if (c) this.changeManagementFindForm.componentSetter(c); });
+		effect(() => { const c = this.dataSegmentFindFormComponent(); if (c) this.dataSegmentFindForm.componentSetter(c); });
+
+
+		 // ✨ Effect: Update dataSource for non-custom elements when caRecord changes - SIGNAL FRIENDLY
+        effect(() => {
+            const record = this.caRecord();
+            //this.customElementData();
+            // ✨ Immutable signal updates - but preserve custom element dataSource
+            // Custom elements use customElementData signal, not apqRecord
+            this.criticalView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
+
+            this.quantityView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
+
+            this.partView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
+
+            this.standardView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
+
+            this.adminDrawerView.update(elements =>
+                elements.map(el => el.isCustomElement ? el : {...el, dataSource: record})
+            );
+        }, { allowSignalWrites: true });
 	}
 
 	ngOnInit(): void {
 		super.onInit();
 
+		// Initialize base class properties specific to this component
+		this.caTypeListGridContainer = "caTypeListGridContainer";
+		this.caTypeListConfigGenericName = 'catypelist';
+
 		this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
 		this.domain.sName = this.router.url;
 		this.domain.caReturnState = this.domain.caReturnState ? this.domain.caReturnState : this.stateParams.caReturnState;
 		this.domain.stateToReturnFromParent = this.domain.stateToReturnFromParent ? this.domain.stateToReturnFromParent : this.stateParams.stateToReturnFromParent;
-		this.currentDateExtended = this.domain.caData?.caResults?.caExtension;
+		this.currentDateExtended = this.domain.caData()?.caResults?.caExtension;
 		//if redirected from a ca-link
 		let url = new URL(window.location.href);
 		if (url && url.searchParams && url.searchParams.get("casn")) {
@@ -381,7 +384,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		}
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_CHANGED", () => {
-			this.continueWithoutSaving = true;
+			this.continueWithoutSaving.set(true);
 			this.navigate(['/app/correctiveaction/caidentification'], {});
 		});
 
@@ -394,12 +397,12 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		});
 
 		this.subscribeToEventQueueService(this.domain, "CA_RECORD_CREATE", () => {
-			this.caRecord = {};
+			this.caRecord.set({});
 			this.loadedPartNumber = "";
 			this.domain.setIsCaCreating(true);
-			this.caData = this.domain.getCaData();
-			this.caPwadmin = this.domain.getCaPwadmin() ? this.domain.getCaPwadmin() : this.caData.caPwadmin;
-			this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
+			this.caData.set(this.domain.getCaData());
+			this.caPwadmin = this.domain.getCaPwadmin() ? this.domain.getCaPwadmin() : this.caData().caPwadmin;
+			this.caType = this.caData().caTypes ? this.caData().caTypes : this.domain.getCaType();
 			this.initUISortingOptions();
 			this.loadCAIdentificationData();
 		});
@@ -417,7 +420,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         }
 
 		this.subscribeToEventQueueService(this.domain, 'RECORD_REFRESHED', () => {
-            this.continueWithoutSaving = true;
+            this.continueWithoutSaving.set(true);
 			this.navigateWithReload('/app/correctiveaction/caidentification', {});
         });
 
@@ -428,16 +431,16 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	ngAfterViewInit(): void {
-		this.caTypeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeUpdateListGrid.getGridInstance());
-		this.associatedPartNumbersGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.associatedPartNumbersListContainer, this.associatedPartNumbersListConfigGenericName, this.associatedPartListGrid.getGridInstance());
+		this.caTypeListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.caTypeListGridContainer, this.caTypeListConfigGenericName, this.caTypeUpdateListGrid().getGridInstance());
+		this.associatedPartNumbersGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.associatedPartNumbersListContainer, this.associatedPartNumbersListConfigGenericName, this.associatedPartListGrid().getGridInstance());
 		if (!this.tipSharedService.stateInfoService.getCurrentState().includes('catypeuiconfig')) {
-			this.caLinkedDocumentGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.caLinkedDocumentGridContainer, this.caLinkedDocumentGridGenericName, this.caLinkedDocumentGrid.getGridInstance());
+			this.caLinkedDocumentGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.caLinkedDocumentGridContainer, this.caLinkedDocumentGridGenericName, this.caLinkedDocumentGrid().getGridInstance());
 		}
-		this.associatedNcLetterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.associatedNcLetterListGridContainer, this.associatedNcLetterListConfigGenericName, this.associatedNcLetterListGrid.getGridInstance());
+		this.associatedNcLetterListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.associatedNcLetterListGridContainer, this.associatedNcLetterListConfigGenericName, this.associatedNcLetterListGrid().getGridInstance());
 		this.activate();
 		if (this.isFromCaUIConfig && this.userData.isWebAdmin) {
 			let displayAdminPane = false;
-			this.adminUiDrawer.handleAdminUIPaneOpenClose("CAIdentificationParentId", displayAdminPane);
+			this.adminUiDrawer().handleAdminUIPaneOpenClose("CAIdentificationParentId", displayAdminPane);
 		}
 	}
 
@@ -446,20 +449,18 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		this.userData = this.angularDataService.getUser().getUserData();
 		this.loadDataBasedOnPreviousState();
 		this.lookUp = {};
-		this.caRecord = {};
+		this.caRecord.set({});
 		this.loadedPartNumber = "";
 		if (this.casn) {
 			let params = {
 				"casn": this.casn,
 				"businessUnit": this.userData.businessUnit,
 				"loginId": this.userData.loginId,
-				"isCaViewOnly": true,
-
-			};
+				"isCaViewOnly": true};
 			this.caIdentificationService.getCaData(params)
 				.subscribe(data => {
 					if (data.message && data.message == 'ACCESS_TO_THIS_RECORD_IS_NOT_ALLOWED_AT_THIS_TIME') {
-						this.warningMessage = this.vari[0][data.message];
+						this.warningMessage = this.lang()[data.message];
 						this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 						this.navigate(['/app/correctiveaction/calist'], {});
 					} else if (data.message && data.messageType === 'ERROR') {
@@ -469,16 +470,16 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 							// this.domain.setDomainData( data );
 							super.updateDomainData(data);
 							this.caData = data;
-							this.caRecord = this.caData.caResults ? this.caData.caResults : this.caRecord;
-							this.loadedPartNumber = this.caRecord.caPn;
+							this.caRecord.set(this.caData().caResults ? this.caData().caResults : this.caRecord());
+							this.loadedPartNumber = this.caRecord().caPn;
 							// super.setHeaderInfo( this.caRecord, this.parentScope );
 
-							this.domain.setCaRecord(this.caRecord);
+							this.domain.setCaRecord(this.caRecord());
 							if (this.goToApprovals) {
 								this.navigate(['/app/correctiveaction/caapprovals'], {});
 							} else {
-								this.caPwadmin = this.domain.getCaPwadmin() ? this.domain.getCaPwadmin() : this.caData.caPwadmin;
-								this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
+								this.caPwadmin = this.domain.getCaPwadmin() ? this.domain.getCaPwadmin() : this.caData().caPwadmin;
+								this.caType = this.caData().caTypes ? this.caData().caTypes : this.domain.getCaType();
 								this.initUISortingOptions();
 								this.loadCAIdentificationData();
 							}
@@ -486,20 +487,20 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					}
 				});
 		} else {
-			this.caData = this.domain.getCaData();
-			this.caRecord = this.caData.caResults ? this.caData.caResults : this.caRecord;
-			this.loadedPartNumber = this.caRecord.caPn;
-			this.caPwadmin = this.domain.getCaPwadmin() ? this.domain.getCaPwadmin() : this.caData.caPwadmin;
-			this.caType = this.caData.caTypes ? this.caData.caTypes : this.domain.getCaType();
+			this.caData.set(this.domain.getCaData());
+			this.caRecord.set(this.caData().caResults ? this.caData().caResults : this.caRecord());
+			this.loadedPartNumber = this.caRecord().caPn;
+			this.caPwadmin = this.domain.getCaPwadmin() ? this.domain.getCaPwadmin() : this.caData().caPwadmin;
+			this.caType = this.caData().caTypes ? this.caData().caTypes : this.domain.getCaType();
 
 			if (this.stateParams.isCreateFromOtherMod) {
 				this.assignDatafromOtherModToCa();
 			}
 
-			this.domain.setHeaderInfo(this.caRecord);
+			this.domain.setHeaderInfo(this.caRecord());
 
-			if (this.caData && this.caData.caResults && this.caData.caResults.canumber.includes("NEW")) {
-				this.caData.message = null;
+			if (this.caData && this.caData().caResults && this.caData().caResults.canumber.includes("NEW")) {
+				this.caData().message = null;
 			}
 			this.initUISortingOptions();
 			this.loadCAIdentificationData();
@@ -507,12 +508,15 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	assignDatafromOtherModToCa(): void {
-		this.caRecord = lodash.cloneDeep(this.stateParams.caDataInfo.caRecordParams.correct);
-		this.loadedPartNumber = this.caRecord.caPn;
-		this.caRecord.modLinkNum = this.stateParams.caDataInfo.caRecordParams.modLinkNum;
-		this.caRecord.modLinkSn = this.stateParams.caDataInfo.caRecordParams.moduleSn;
-		this.caData.caResults = this.caRecord;
-		this.caRecord.canumber = this.caRecord ? this.caRecord.caType + '-NEW' : 'CA-NEW';
+		this.caRecord.set(lodash.cloneDeep(this.stateParams.caDataInfo.caRecordParams.correct));
+		this.loadedPartNumber = this.caRecord().caPn;
+		this.caRecord.update(current => ({
+			...current,
+			modLinkNum: this.stateParams.caDataInfo.caRecordParams.modLinkNum,
+			modLinkSn: this.stateParams.caDataInfo.caRecordParams.moduleSn,
+			canumber: current ? current.caType + '-NEW' : 'CA-NEW'
+		}));
+		this.caData().caResults = this.caRecord();
 		this.loadCustomDataFromOtherModule = true;
 		this.saveCustomDataFromOtherModule = true;
 	}
@@ -534,7 +538,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	openCaTypeChangeModal(confirm?: boolean): void {
 		if (confirm) {
-			this.caTypeListGridConfig = this.getCaTypeListGrid(this.caTypeListGridContainer, this.caTypeUpdateListGrid, this.caTypeListGridHelper);
+			this.caTypeListGridConfig = this.getCaTypeListGrid(this.caTypeListGridContainer, this.caTypeUpdateListGrid(), this.caTypeListGridHelper);
 			this.caTypeListGridConfig.onRowClick = (e) => {
 				if (gridDoubleClick(e)) {
 					this.changeDocumentType();
@@ -547,12 +551,12 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					if (data.message) {
 						this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
 					} else {
-						this.caTypeListGridData = data.caTypes;
+						this.caTypeListGridData.set(data.caTypes);
 						showModal('#CaChangeSelect');
 					}
 				});
 		} else {
-			let warningMessage = this.vari[0].CA_TYPE_CHANGE_WARNING;
+			let warningMessage = this.lang().CA_TYPE_CHANGE_WARNING;
 			this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
 				.then(response => {
 					if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -564,18 +568,21 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	changeDocumentType(confirm?: boolean): void {
 		hideModal('#CaChangeSelect');
-		let dataGrid = this.caTypeUpdateListGrid.getGridInstance();
+		let dataGrid = this.caTypeUpdateListGrid().getGridInstance();
 		let selectedRows = dataGrid.getSelectedRowsData();
 		if (selectedRows.length > 0) {
 			let caType = selectedRows[0];
 			this.domain.setCaType(caType);
-			this.caRecord.canumber = this.caRecord.canumber.replace(this.caRecord.caType, caType.type);
-			this.caRecord.caType = caType.type;
-			this.caRecord.typeRev = caType.typeRev;
-			this.caRecord.caRev = "B";
-			this.caRecord.caWhoResp = this.userData.loginId;
+			this.caRecord.update(current => ({
+				...current,
+				canumber: current.canumber.replace(current.caType, caType.type),
+				caType: caType.type,
+				typeRev: caType.typeRev,
+				caRev: "B",
+				caWhoResp: this.userData.loginId
+			}));
 			this.caType = this.domain.getCaType();
-			let dataGrid = this.caTypeUpdateListGrid.getGridInstance();
+			let dataGrid = this.caTypeUpdateListGrid().getGridInstance();
 			this.dataModified();
 			this.loadUILayoutIdentification();
 		}
@@ -592,32 +599,27 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				self.updateCaType();
 			},
 			"update": () => {
-				uiLayoutUtils.checkValidationType(this.adminDrawerView, this.receiving, this.updateCaType.bind(this));
+				uiLayoutUtils.checkValidationType(this.adminDrawerView(), this.receiving, this.updateCaType.bind(this));
 			}
 
 		};
-		this.sortableOptionsCriticalView = this.getSortableOptionsProperties(this.criticalView, this.updateCaType.bind(this));
-		this.sortableOptionsQuantityView = this.getSortableOptionsProperties(this.quantityView, this.updateCaType.bind(this));
-		this.sortableOptionsStandardView = this.getSortableOptionsProperties(this.standardView, this.updateCaType.bind(this));
-		this.sortableOptionsPartView = this.getSortableOptionsProperties(this.partView, this.updateCaType.bind(this));
+		this.sortableOptionsCriticalView = this.getSortableOptionsProperties(this.criticalView(), this.updateCaType.bind(this));
+		this.sortableOptionsQuantityView = this.getSortableOptionsProperties(this.quantityView(), this.updateCaType.bind(this));
+		this.sortableOptionsStandardView = this.getSortableOptionsProperties(this.standardView(), this.updateCaType.bind(this));
+		this.sortableOptionsPartView = this.getSortableOptionsProperties(this.partView(), this.updateCaType.bind(this));
 		this.sortableOptionsPopupView = this.getSortableOptionsProperties(this.popupView, this.updateCaType.bind(this));
 
 		if (!this.userData.isWebAdmin || !this.isFromCaUIConfig || this.userData.menuAccessMap.CAfrmCaType416.accessType != "E") {
 			this.sortableOptionsAdminDrawer = {
-				"disabled": true,
-			};
+				"disabled": true};
 			this.sortableOptionsCriticalView = {
-				"disabled": true,
-			};
+				"disabled": true};
 			this.sortableOptionsQuantityView = {
-				"disabled": true,
-			};
+				"disabled": true};
 			this.sortableOptionsStandardView = {
-				"disabled": true,
-			};
+				"disabled": true};
 			this.sortableOptionsPartView = {
-				"disabled": true,
-			};
+				"disabled": true};
 			this.sortableOptionsPopupView = {
 				"disabled": true
 			};
@@ -631,7 +633,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	setLanguageFromUiConfiguration() {
 		const lang = lodash.get(this, "caTypeDomain.localizationService.modifiedLang", null);
 		if (lang) {
-			this.vari = [lang];
+			this.lang.set(lang);
 		}
 	}
 
@@ -654,22 +656,22 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	/** bindDataToScreen binds the CA information to the UI: Fields, grids and the CA Objective attachment bar. */
 	bindDataToScreen() {
-		this.caRecord = this.caData.caResults ? this.caData.caResults : this.caRecord;
-		this.loadedPartNumber = this.caRecord.caPn;
+		this.caRecord.set(this.caData().caResults ? this.caData().caResults : this.caRecord());
+		this.loadedPartNumber = this.caRecord().caPn;
 		let customerNamePromise: Promise<string> = Promise.resolve("");
 		this.populateCodes();
 		if (this.domain.getIsCaCreating()) {
-			this.caRecord.caDateCreat = dateToFrmtDate(new Date());
-			if (this.userData.restrictCustomer || !isNullOrEmptyString(this.caRecord.customerNumber)) {
+			this.caRecord.update(current => ({ ...current, caDateCreat: dateToFrmtDate(new Date()) }));
+			if (this.userData.restrictCustomer || !isNullOrEmptyString(this.caRecord().customerNumber)) {
 				if(!isNullOrUndefined(this.userData.restrictCustomer)) {
-					this.caRecord.customerNumber = this.userData.restrictCustomer;
+					this.caRecord.update(current => ({ ...current, customerNumber: this.userData.restrictCustomer }));
 				}
-				customerNamePromise = getCustomerName(this.caRecord.customerNumber, this.userData.businessUnit, this.angularDataService);
+				customerNamePromise = getCustomerName(this.caRecord().customerNumber, this.userData.businessUnit, this.angularDataService);
 			}
 		}
 		customerNamePromise.then(customerName => {
-			if(isNullOrEmptyString(this.caRecord.customerName)) {
-				this.caRecord.customerName = customerName;
+			if(isNullOrEmptyString(this.caRecord().customerName)) {
+				this.caRecord.update(current => ({ ...current, customerName: customerName }));
 			}
 			this.loadUILayoutAndGetDefaultContacts();
 		})
@@ -681,7 +683,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	loadUILayoutAndGetDefaultContacts(): void {
 		this.loadUILayoutIdentification();
 		if (this.userData.restrictSupplier) {
-			this.caRecord.businessUnit = this.userData.businessUnit;
+			this.caRecord.update(current => ({ ...current, businessUnit: this.userData.businessUnit }));
 			this.getDefaultContacts();
 		}
 	}
@@ -691,8 +693,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		this.defaultUiFields();
 		let loadCustomElementPromise = this.loadCustomElements(this.getIsStatusViewOnly() || this.isFromCaUIConfig);
 		Promise.all([loadCustomElementPromise]).then(() => {
-			let caType = (this.caRecord && this.caRecord.caType) ? this.caRecord.caType : (this.domain.getCaType() ? this.domain.getCaType().type : null);
-			let caTypeRev = (this.caRecord && this.caRecord.typeRev) ? this.caRecord.typeRev : (this.domain.getCaType() ? this.domain.getCaType().typeRev : null);
+			let caType = (this.caRecord() && this.caRecord().caType) ? this.caRecord().caType : (this.domain.getCaType() ? this.domain.getCaType().type : null);
+			let caTypeRev = (this.caRecord() && this.caRecord().typeRev) ? this.caRecord().typeRev : (this.domain.getCaType() ? this.domain.getCaType().typeRev : null);
 			let caTypeBusinessUnit = this.domain.getCaType() ? this.domain.getCaType().businessUnit : null;
 			let params = {
 				"loginId": this.userData.loginId,
@@ -707,21 +709,21 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					if (uiLayoutObj) {
 						$log.info("Loading custom layout from server");
 						let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.partView, uiLayoutObj.adminDrawerView, uiLayoutObj.popupView]);
-						let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView, this.popupView]);
+						let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([this.criticalView(), this.quantityView(), this.standardView(), this.partView(), this.adminDrawerView(), this.popupView]);
 						if (uiLayoutObj.criticalView) {
-							this.criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+							this.criticalView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView(), allSavedElements, allDefaultElements));
 						}
 						if (uiLayoutObj.quantityView) {
-							this.quantityView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.quantityView, this.quantityView, allSavedElements, allDefaultElements);
+							this.quantityView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.quantityView, this.quantityView(), allSavedElements, allDefaultElements));
 						}
 						if (uiLayoutObj.standardView) {
-							this.standardView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements);
+							this.standardView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.standardView, this.standardView(), allSavedElements, allDefaultElements));
 						}
 						if (uiLayoutObj.partView) {
-							this.partView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.partView, this.partView, allSavedElements, allDefaultElements);
+							this.partView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.partView, this.partView(), allSavedElements, allDefaultElements));
 						}
 						if (uiLayoutObj.adminDrawerView) {
-							this.adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
+							this.adminDrawerView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView(), allSavedElements, allDefaultElements));
 						}
 						if (uiLayoutObj.popupView) {
 							this.popupView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.popupView, this.popupView, allSavedElements, allDefaultElements);
@@ -736,28 +738,28 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 				this.applyMenuItemAccess();
 				this.assignViewDataSources();
-				let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView, this.popupView];
-				this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection);
+				let combinedArrayOfAllSection = [this.criticalView(), this.quantityView(), this.standardView(), this.partView(), this.adminDrawerView(), this.popupView];
+				this.lookUpUIElementById.set(uiLayoutUtils.createAndLoadLookUpMap(combinedArrayOfAllSection));
 				this.disableIconsForViewOnlyUsers(combinedArrayOfAllSection);
 				if (this.isFromCaUIConfig) {
 					// this.setScreenViewOnly();
 					this.setIsStatusViewOnly(true);
 					this.uiConfigSetup(); //Only for CaType maintenance
-				} else if (this.caRecord) {
-					if (this.caRecord.caStatus && !this.caRecord.caStatus.match(/^(NEW|NA)$/)) {
+				} else if (this.caRecord()) {
+					if (this.caRecord().caStatus && !this.caRecord().caStatus.match(/^(NEW|NA)$/)) {
 						this.setScreenViewOnly();
 					}
 					// rjw: following NC pattern as we will be layering in other things like edit without reversing soon
-					let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && (this.domain.getIsCaCreating() || !this.caData.recordAlreadyLocked) && this.domain.relatedCaTypeAllowsEdit);
-					let canEditWithoutReverse = this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin()?.alwEditWoRev == 'T') ||
-						(this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T'));
-					this.canEditWithoutReverse = canEditWithoutReverse;
-					this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "NEW" || this.caRecord.caStatus == "NA" || canEditWithoutReverse);
-					this.setIsStatusViewOnly(!this.canEditThisStatus);
-					if (!userCanEdit || !this.canEditThisStatus) {
+					let userCanEdit = (this.domain.userHasEditAccess && this.caRecord() && this.caRecord().caStatus && (this.domain.getIsCaCreating() || !this.caData().recordAlreadyLocked) && this.domain.relatedCaTypeAllowsEdit);
+					let canEditWithoutReverse = this.caRecord().caStatus != 'VD' && ((this.caRecord().caStatus != 'CLS' && this.domain.getCaPwadmin()?.alwEditWoRev == 'T') ||
+						(this.caRecord().caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls == 'T'));
+					this.canEditWithoutReverse.set(canEditWithoutReverse);
+					this.canEditThisStatus.set(userCanEdit && (this.caRecord().caStatus == "NEW" || this.caRecord().caStatus == "NA" || canEditWithoutReverse));
+					this.setIsStatusViewOnly(!this.canEditThisStatus());
+					if (!userCanEdit || !this.canEditThisStatus()) {
 						this.setScreenViewOnly();
 					} else if (this.userData.restrictSupplier) {
-						this.isValidUserForSupplierSite(this.caRecord.caSupplier, this.caRecord.siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode, this.caRecord.caWhoResp,
+						this.isValidUserForSupplierSite(this.caRecord().caSupplier, this.caRecord().siteCode, this.userData.businessUnitObj.activateSupplierBySiteCode, this.caRecord().caWhoResp,
 							this.userData.businessUnit, this.enums.MODULE_NAME.CA, this.userData.loginId).then(data => {
 								if (!data) {
 									this.setScreenViewOnly();
@@ -765,34 +767,34 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 							});
 					}
 
-					if (!this.canEditThisRecord(this.caRecord)) {
+					if (!this.canEditThisRecord(this.caRecord())) {
 						this.setScreenViewOnly();
 					}
 				}
 				this.enableDisableFields();
 				this.applyDataSegmentEditLogic();
 				if (!this.isFromCaUIConfig) {
-					this.lookUpUIElementById.get('owner').isReadOnly = this.isFieldReadOnly('editOwnerWoReverse');
+					this.lookUpUIElementById().get('owner').isReadOnly = this.isFieldReadOnly('editOwnerWoReverse');
 				}
 				if (this.isViewOnlyUIConfig()) {
 					this.disableUiConfigValidationIcons();
 				}
 
-				if (this.caRecord && this.caRecord.casn > 0) {
+				if (this.caRecord() && this.caRecord().casn > 0) {
 					//Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-					this.checkRecordLockStatus(this.caRecord.casn).then(data => {
+					this.checkRecordLockStatus(this.caRecord().casn).then(data => {
 						if (!this.objectIsEmpty(data)) {
 							if (data.message) {
 								this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
 							} else if (data.isLocked && this.domain.lockedByOther) {
 								this.setScreenViewOnly();
 								if (data.lockedBy != this.userData.loginId) {
-									this.warningMessage = generateRecordLockInfoMessage(this.vari, data);
+									this.warningMessage = generateRecordLockInfoMessage(this.lang(), data);
 									this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 								}
 							} else {
 								if (this.notificationService) {
-									this.manageSubscription("CA" + this.caRecord.casn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
+									this.manageSubscription("CA" + this.caRecord().casn + this.userData.businessUnit, this, this.domain.topicSubscribers, this.notificationService);
 								}
 							}
 						}
@@ -810,7 +812,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				if (!this.caRecord) {
 					this.setScreenViewOnly();
 				}
-				this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+				this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
 
 				if (this.stateParams.flowOverItemMasterDataSegments) {
 					this.lookupPartNumber(true);
@@ -821,11 +823,11 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	disableUiConfigValidationIcons() {
-		uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
-		uiLayoutUtils.disableValidationIcons(this.criticalView);
-		uiLayoutUtils.disableValidationIcons(this.quantityView);
-		uiLayoutUtils.disableValidationIcons(this.partView);
-		uiLayoutUtils.disableValidationIcons(this.standardView);
+		uiLayoutUtils.disableValidationIcons(this.adminDrawerView());
+		uiLayoutUtils.disableValidationIcons(this.criticalView());
+		uiLayoutUtils.disableValidationIcons(this.quantityView());
+		uiLayoutUtils.disableValidationIcons(this.partView());
+		uiLayoutUtils.disableValidationIcons(this.standardView());
 		uiLayoutUtils.disableValidationIcons(this.popupView);
 	}
 
@@ -833,8 +835,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		$log.info('updateViews');
 		this.showCaLinkedDocuments();
 		super.formatDatesUX(this.caRecord);
-		this.populateCodes(this.lookUpUIElementById != null && Object.keys(this.lookUpUIElementById).length > 0);
-		if (this.caRecord) {
+		this.populateCodes(this.lookUpUIElementById() != null && Object.keys(this.lookUpUIElementById()).length > 0);
+		if (this.caRecord()) {
 			this.caRecordOrig = lodash.cloneDeep(this.caRecord);
 		}
 		this.loadCustomElementsData();
@@ -844,7 +846,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	enableDisableFields() {
 		if (this.caType) {
 			let lotQtyReadonly = ((this.caType.lockCaLotQty == 'T') ? 'T' : 'F');
-			let caRevsStat = this.caRecord && this.caRecord.caStatus ? this.caRecord.caStatus.match(/^(WA|WCL|CLS)$/) : false;
+			let caRevsStat = this.caRecord() && this.caRecord().caStatus ? this.caRecord().caStatus.match(/^(WA|WCL|CLS)$/) : false;
 			this.setElementState("caBuyer", this.caType.lockBuyerFld, this.caType.buyerValidate, "F");
 			this.setElementState("caContract", this.caType.lockContractFld, this.caType.contractValidate, "F", this.caType.editProjContWoReverse);
 			this.setElementState("caDateCreat", this.caType.lockDateCreated, "O", "F");
@@ -866,7 +868,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.setElementState("customerNumber", !this.userData.restrictCustomer ? this.caType.lockCustomerNumber : "T", this.caType.customerNumberValidate, "F");
 			this.setElementState("customerName", !this.userData.restrictCustomer ? this.caType.lockCustomerName : "T", this.caType.customerNameValidate, "F");
 			this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate == "P" ? "V" : this.caType.dateSubmitToCustValidate, 'F', this.caType.editDateSubCustWoReverse);
-			this.setElementState("fracasIdentifier", "F'", this.domain.caPwadmin?.allowFracasReporting == 'T' ? this.caType.validateFracasIdentifier : "D", "F", this.caType.editFracasWoReverse);
+			this.setElementState("fracasIdentifier", "F'", this.domain.caPwadmin().allowFracasReporting == 'T' ? this.caType.validateFracasIdentifier : "D", "F", this.caType.editFracasWoReverse);
 			this.setElementState("lotNumber", "F", this.caType.lotNumValidate, "F");
 			this.setElementState("mfgPartNumber", "F", this.caType.manPartNumValidate, "F");
 			this.setElementState("mslLevel", "T", this.caType.mslLevelIdentifier, "F");
@@ -919,8 +921,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				this.setElementState("caProject", this.caType.lockProjectFld, this.caType.projectValidate, "F", "F");
 			}
 			//enable disable custom data elements based on isLocked param
-			if (this.lookUpUIElementById) {
-				for (var value of this.lookUpUIElementById.values()) {
+			if (this.lookUpUIElementById()) {
+				for (var value of this.lookUpUIElementById().values()) {
 					if (value && value.isCustomElement) {
 						if (value.isLocked == true) {
 							value.isReadOnly = true;
@@ -944,7 +946,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		if (this.isFromCaUIConfig) {
 			return;
 		}
-		if (this.domain.getIsCaCreating() && (!this.caRecord?.casn || this.caRecord.casn === 0)) {
+		if (this.domain.getIsCaCreating() && (!this.caRecord()?.casn || this.caRecord().casn === 0)) {
 			return;
 		}
 		if (!this.canEditWithoutReverse && !this.canEditThisStatus) {
@@ -975,31 +977,31 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			if (!this.caLinkedDocumentGridConfig) {
 				this.caLinkedDocumentGridConfig = this.getCaLinkedDocumentGridConfig();
 			}
-			this.caLinkedDocumentModified = false;
+			this.caLinkedDocumentModified.set(false);
 			//Dont need to query when no casn.
-			if (this.caRecord.casn) {
+			if (this.caRecord().casn) {
 				let params = {
-					"casn": this.caRecord.casn,
+					"casn": this.caRecord().casn,
 					"businessUnit": this.userData.businessUnit
 				};
 				this.caIdentificationService.getCaLinkedDocumentList(params).subscribe(data => {
 					if (data.message) {
 						let warningMessage = this.getVariMessage(data.message);
 						this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-						this.caLinkedDocumentGrid.getGridInstance().refresh();
+						this.caLinkedDocumentGrid().getGridInstance().refresh();
 					} else {
-						this.caLinkedDocumentGridData = data.linkedDocumentList;
-						this.caLinkedDocumentGridDataOrig = lodash.cloneDeep(data.linkedDocumentList);
-						this.caLinkedDocumentLocallySavedGridData = lodash.cloneDeep(data.linkedDocumentList);
-						this.caLinkedDocumentGridDataDeleteData = [];
+						this.caLinkedDocumentGridData.set(data.linkedDocumentList);
+						this.caLinkedDocumentGridDataOrig.set(lodash.cloneDeep(data.linkedDocumentList));
+						this.caLinkedDocumentLocallySavedGridData.set(lodash.cloneDeep(data.linkedDocumentList));
+						this.caLinkedDocumentGridDataDeleteData.set([]);
 						this.initializeCaLinkedDoc();
 					}
 				});
 			} else {
-				this.caLinkedDocumentGridData = [];
-				this.caLinkedDocumentGridDataOrig = [];
-				this.caLinkedDocumentLocallySavedGridData = [];
-				this.caLinkedDocumentGridDataDeleteData = [];
+				this.caLinkedDocumentGridData.set([]);
+				this.caLinkedDocumentGridDataOrig.set([]);
+				this.caLinkedDocumentLocallySavedGridData.set([]);
+				this.caLinkedDocumentGridDataDeleteData.set([]);
 				this.initializeCaLinkedDoc();
 			}
 		}
@@ -1016,7 +1018,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.initializeCaLinkedDocModForModule("CM");
 		}
 
-		let dataGrid = this.caLinkedDocumentGrid.getGridInstance();
+		let dataGrid = this.caLinkedDocumentGrid().getGridInstance();
 		if (dataGrid) {
 			dataGrid.refresh();
 			dataGrid.repaint();
@@ -1028,8 +1030,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		let modLinkNum = lodash.get(this.stateParams, 'caDataInfo.caRecordParams.modLinkNum');
 		let businessUnit = lodash.get(this.stateParams, 'caDataInfo.caRecordParams.correct.businessUnit');
 		this.insertAssociateDocRec(module, modLinkSn, modLinkNum, businessUnit);
-		this.caLinkedDocumentGridDataOrig = lodash.cloneDeep(this.caLinkedDocumentGridData);
-		this.caLinkedDocumentLocallySavedGridData = lodash.cloneDeep(this.caLinkedDocumentGridData);
+		this.caLinkedDocumentGridDataOrig.set(lodash.cloneDeep(this.caLinkedDocumentGridData()));
+		this.caLinkedDocumentLocallySavedGridData.set(lodash.cloneDeep(this.caLinkedDocumentGridData()));
 	}
 
 	isCaCreatingFromNc(): boolean {
@@ -1062,10 +1064,10 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	isFieldReadOnly(field: string): boolean {
-		if (this.caRecord && this.caType && this.caPwadmin) {
+		if (this.caRecord() && this.caType && this.caPwadmin) {
 			let flag = this.caType[field] ? this.caType[field] : (this.caType.caTypeExt[field] ? this.caType.caTypeExt[field] : 'F');
-			let pwadminFlag = this.caRecord.caStatus == 'CLS' ? this.caPwadmin.alwEditWoRevCls : this.caPwadmin.alwEditWoRev;
-			return (!this.domain.userHasEditAccess) || (this.domain.getIsCaCreating() ? false : !(pwadminFlag == 'T' && flag == 'T')) || !this.domain.relatedCaTypeAllowsEdit || this.caRecord.caStatus == 'VD';
+			let pwadminFlag = this.caRecord().caStatus == 'CLS' ? this.caPwadmin.alwEditWoRevCls : this.caPwadmin.alwEditWoRev;
+			return (!this.domain.userHasEditAccess) || (this.domain.getIsCaCreating() ? false : !(pwadminFlag == 'T' && flag == 'T')) || !this.domain.relatedCaTypeAllowsEdit || this.caRecord().caStatus == 'VD';
 		} else {
 			return true;
 		}
@@ -1077,58 +1079,59 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	/** Disable and enable field based on CA type */
 	setElementState(element: TipQaUiElementId, readOnlyValue: string, validateValue: string, forceRequired: string, editWoRevValue?: string): void {
-		if (!this.lookUpUIElementById.get(element)) {
+		if (!this.lookUpUIElementById().get(element)) {
 			return;
 		}
 
 		if (readOnlyValue == 'T' || this.getIsStatusViewOnly()) {
-			this.lookUpUIElementById.get(element).isReadOnly = true;
+			this.lookUpUIElementById().get(element).isReadOnly = true;
 		} else {
-			this.lookUpUIElementById.get(element).isReadOnly = this.readOnlyBasedOnSupplier(element) ||
-				!((this.canEditThisStatus && this.caRecord.caStatus.match(/^(NEW|NA)$/)) ||
-					(editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse));
+			this.lookUpUIElementById().get(element).isReadOnly = this.readOnlyBasedOnSupplier(element) ||
+				!((this.canEditThisStatus() && this.caRecord().caStatus.match(/^(NEW|NA)$/)) ||
+					(editWoRevValue && editWoRevValue == 'T' && this.canEditWithoutReverse()));
 		}
-		this.lookUpUIElementById.get(element).validationType = validateValue;
-		this.lookUpUIElementById.get(element).isLocked = readOnlyValue == 'T' ? true : false;
-		this.lookUpUIElementById.get(element).forceRequired = forceRequired == 'T' ? true : false;
-		this.lookUpUIElementById.get(element).isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
-		this.lookUpUIElementById.get(element).isVisible = validateValue == 'D' ? false : true;
-		this.lookUpUIElementById.get(element).isViewOnlyUser = this.domain.userHasViewAccessCaType;
+		this.lookUpUIElementById().get(element).validationType = validateValue;
+		this.lookUpUIElementById().get(element).isLocked = readOnlyValue == 'T' ? true : false;
+		this.lookUpUIElementById().get(element).forceRequired = forceRequired == 'T' ? true : false;
+		this.lookUpUIElementById().get(element).isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
+		this.lookUpUIElementById().get(element).isVisible = validateValue == 'D' ? false : true;
+		this.lookUpUIElementById().get(element).isViewOnlyUser = this.domain.userHasViewAccessCaType;
 
 		//If field is disabled then move that field to side drawer instead of hiding it completely
 		if (validateValue == 'D' && !(element == "fracasIdentifier" && this.domain.getCaPwadmin()?.allowFracasReporting != 'T')) {
 			let alreadyHidden = false;
-			for (let i = 0; i < this.adminDrawerView.length; i++) {
-				let hiddenElement = this.adminDrawerView[i];
+			const drawerView = this.adminDrawerView();
+			for (let i = 0; i < drawerView.length; i++) {
+				let hiddenElement = drawerView[i];
 				if (hiddenElement.id === element) {
 					//Field is already in side drawer, then don't do anything
 					alreadyHidden = true;
-					this.lookUpUIElementById.get(element).isVisible = true;
+					this.lookUpUIElementById().get(element).isVisible = true;
 				}
 			}
 			if (!alreadyHidden) {
 				//Field is on screen, then move field to side drawer
-				//let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById.get(element));
-				let elmentToMove = uiLayoutUtils.getClonedElementWithoutComponents(this.lookUpUIElementById.get(element));
-				this.lookUpUIElementById.delete(element)
+				//let elmentToMove = lodash.cloneDeep(this.lookUpUIElementById().get(element));
+				let elmentToMove = uiLayoutUtils.getClonedElementWithoutComponents(this.lookUpUIElementById().get(element));
+				this.lookUpUIElementById().delete(element)
 				elmentToMove.isVisible = true;
-				this.criticalView = this.criticalView.filter((el) => {
+				this.criticalView.set(this.criticalView().filter((el) => {
 					return el.id != element;
-				});
-				this.quantityView = this.quantityView.filter((el) => {
+				}));
+				this.quantityView.set(this.quantityView().filter((el) => {
 					return el.id != element;
-				});
-				this.standardView = this.standardView.filter((el) => {
+				}));
+				this.standardView.set(this.standardView().filter((el) => {
 					return el.id != element;
-				});
-				this.partView = this.partView.filter((el) => {
+				}));
+				this.partView.set(this.partView().filter((el) => {
 					return el.id != element;
-				});
+				}));
 				this.popupView = this.popupView.filter((el) => {
 					return el.id != element;
 				});
-				this.adminDrawerView.push(elmentToMove);
-				this.lookUpUIElementById.set(elmentToMove.id, elmentToMove);
+				this.adminDrawerView.update(view => [...view, elmentToMove]);
+				this.lookUpUIElementById().set(elmentToMove.id, elmentToMove);
 			}
 		}
 	}
@@ -1136,19 +1139,19 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	/**Set screen in view only mode */
 	setScreenViewOnly(): void {
 		this.setIsStatusViewOnly(true);
-		let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView, this.popupView];
+		let combinedArrayOfAllSection = [this.criticalView(), this.quantityView(), this.standardView(), this.partView(), this.adminDrawerView(), this.popupView];
 		uiLayoutUtils.setScreenViewOnly(combinedArrayOfAllSection);
-		if (this.caData.message) {
-			this.tipSharedService.messageDialogBoxService.show(this.caData.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+		if (this.caData().message) {
+			this.tipSharedService.messageDialogBoxService.show(this.caData().message, this.enums.MESSAGE_DIALOG_BOX.OK);
 		}
 	}
 
 	assignViewDataSources(): void {
-		uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
-		uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.standardView);
-		uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.quantityView);
-		uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.partView);
-		uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView);
+		uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView());
+		uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.standardView());
+		uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.quantityView());
+		uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.partView());
+		uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.adminDrawerView());
 		uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.popupView);
 	}
 
@@ -1161,27 +1164,27 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			"ismaster": 'T',
 			"businessUnit": businessUnit
 		};
-		this.caLinkedDocumentGridData.push(caLinkedDocument);
+		this.caLinkedDocumentGridData.update(data => [...data, caLinkedDocument]);
 	}
 
 	applyMenuItemAccess(): void {
-		this.domain.userHasEditAccess = false;
+		this.domain.userHasEditAccess.set(false);
 		if (this.isFromCaUIConfig == false) {
-			if (super.getUserCanViewPage(this, this.userData.menuAccessMap.CAtsDiscrepancy336) || this.caRecord.caStatus != "NEW") {
+			if (super.getUserCanViewPage(this, this.userData.menuAccessMap.CAtsDiscrepancy336) || this.caRecord().caStatus != "NEW") {
 				if (super.getUserHasEditAccess(this, this.userData.menuAccessMap.CAtsDiscrepancy336)) {
 					this.setIsStatusViewOnly(false);
-					this.domain.userHasEditAccess = true;
+					this.domain.userHasEditAccess.set(true);
 				} else {
 					this.setScreenViewOnly();
 				}
 			} else {
 				this.setScreenViewOnly();
-				// this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
+				// this.warningMessage = this.lang().NOT_AUTHORIZED_CA_NEW;
 				// this.router.navigate(['error'], { queryParams: { "data": this.warningMessage } });
 			}
 		} else {
 			this.setIsStatusViewOnly(true);
-			this.domain.userHasEditAccess = !this.caTypeDomain.isScreenReadOnly;
+			this.domain.userHasEditAccess.set(!this.caTypeDomain.isScreenReadOnly);
 		}
 	}
 
@@ -1193,37 +1196,43 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	/**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
 	activateTypeCodeSetup(): void {
-		let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView, this.popupView];
+		let combinedArrayOfAllSection = [this.criticalView(), this.quantityView(), this.standardView(), this.partView(), this.adminDrawerView(), this.popupView];
 		uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
 	}
 
 	/**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
 	assignTypeCodeChangeEvent(): void {
-		let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView, this.popupView];
+		let combinedArrayOfAllSection = [this.criticalView(), this.quantityView(), this.standardView(), this.partView(), this.adminDrawerView(), this.popupView];
 		uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType.bind(this));
 	}
 
 	populateCodes(lookUpArrayIsReady?: boolean) {
-		if (this.caRecord) {
-			this.caRecord.supplierList = [];
-			this.caRecord.siteCodeList = [];
+		if (this.caRecord()) {
 			if (this.userData.suppliers) {
-				for (var i = 0; i < this.userData.suppliers.length; i++) {
-					this.caRecord.supplierList.push(this.userData.suppliers[i]);
-				}
+				const sortedSuppliers = [...this.userData.suppliers].sort();
+				this.caRecord.update(current => ({
+					...current,
+					supplierList: sortedSuppliers,
+					siteCodeList: []
+				}));
 
-				if (lookUpArrayIsReady && (!this.caRecord.caSupplier || this.domain.getIsCaCreating())) {
+				if (lookUpArrayIsReady && (!this.caRecord().caSupplier || this.domain.getIsCaCreating())) {
 					//Auto select the supplier if there is only one to select and then lock the field
-					if (this.caRecord.supplierList.length == 1) {
-						this.caRecord.caSupplier = this.caRecord.supplierList[0];
-						this.lookUpUIElementById.get("caSupplier").isReadOnly = true;
-					} else if (this.caRecord.supplierList.indexOf(this.userData.restrictSupplier) > -1) {
+					if (this.caRecord().supplierList.length == 1) {
+						this.caRecord.update(current => ({ ...current, caSupplier: current.supplierList[0] }));
+						this.lookUpUIElementById().get("caSupplier").isReadOnly = true;
+					} else if (this.caRecord().supplierList.indexOf(this.userData.restrictSupplier) > -1) {
 						//Auto select default supplier if there is multiple available in list when no supplier is present or creating new CA record
-						this.caRecord.caSupplier = this.userData.restrictSupplier;
+						this.caRecord.update(current => ({ ...current, caSupplier: this.userData.restrictSupplier }));
 					}
 				}
+			} else {
+				this.caRecord.update(current => ({
+					...current,
+					supplierList: [],
+					siteCodeList: []
+				}));
 			}
-			this.caRecord.supplierList.sort();
 
 			this.updateFactoryList();
 			this.updateSiteCode(lookUpArrayIsReady);
@@ -1237,67 +1246,67 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	updateCaType(): void {
 		if (this.userData.isWebAdmin && this.caTypeDomain && !this.caTypeDomain.isScreenReadOnly) {
 			this.updateCustomElementsValidations();
-			this.caType.contractValidate = this.lookUpUIElementById.get("caContract").validationType;
-			this.caType.customerNumberValidate = this.lookUpUIElementById.get("customerNumber").validationType;
-			this.caType.factryCdValidate = this.lookUpUIElementById.get("caFactoryCode").validationType;
-			this.caType.locationValidate = this.lookUpUIElementById.get("caLocation").validationType;
-			this.caType.lockBuyerFld = this.lookUpUIElementById.get("caBuyer").isLocked ? "T" : "F";
-			this.caType.lockContractFld = this.lookUpUIElementById.get("caContract").isLocked ? "T" : "F";
-			this.caType.lockCustomerNumber = this.lookUpUIElementById.get("customerNumber").isLocked ? "T" : "F";
-			this.caType.lockLocationFld = this.lookUpUIElementById.get("caLocation").isLocked ? "T" : "F";
-			this.caType.lockPlannerFld = this.lookUpUIElementById.get("planner").isLocked ? "T" : "F";
-			this.caType.lockPnFld = this.lookUpUIElementById.get("caPn").isLocked ? "T" : "F";
-			this.caType.lockPoFld = this.lookUpUIElementById.get("caPo").isLocked ? "T" : "F";
-			this.caType.lockPoLineFld = this.lookUpUIElementById.get("caLn").isLocked ? "T" : "F";
-			this.caType.lockProgramFld = this.lookUpUIElementById.get("caProgramcode").isLocked ? "T" : "F";
-			this.caType.lockProjectFld = this.lookUpUIElementById.get("caProject").isLocked ? "T" : "F";
-			this.caType.lockSiteCode = this.lookUpUIElementById.get("siteCode").isLocked ? "T" : "F";
-			this.caType.lockSupplierFld = this.lookUpUIElementById.get("caSupplier").isLocked ? "T" : "F";
-			this.caType.lockWorkCntrFld = this.lookUpUIElementById.get("workCenter").isLocked ? "T" : "F";
-			this.caType.lockWorkSupervisorFld = this.lookUpUIElementById.get("workSupervisor").isLocked ? "T" : "F";
-			this.caType.lockPriorityFld = this.lookUpUIElementById.get("caPriority").isLocked ? "T" : "F";
-			this.caType.forceCaSummary = this.lookUpUIElementById.get("caSummary").forceRequired ? "T" : "F";
-			this.caType.pnValidate = this.lookUpUIElementById.get("caPn").validationType;
-			this.caType.programValidate = this.lookUpUIElementById.get("caProgramcode").validationType;
-			this.caType.projectValidate = this.lookUpUIElementById.get("caProject").validationType;
-			this.caType.snValidate = this.lookUpUIElementById.get("caSupplier").validationType;
-			this.caType.validateFracasIdentifier = this.lookUpUIElementById.get("fracasIdentifier").validationType;
-			this.caType.wcValidate = this.lookUpUIElementById.get("workCenter").validationType;
-			this.caType.workSupervisorValidate = this.lookUpUIElementById.get("workSupervisor").validationType;
-			this.caType.dateSubmitToCustValidate = this.lookUpUIElementById.get("dateSubmitToCust").validationType;
-			this.caType.forceCaDateIdentified = this.lookUpUIElementById.get("dateIdentified").forceRequired ? "T" : "F";
-			this.caType.forceCaDateReq = this.lookUpUIElementById.get("caDateReq").forceRequired ? "T" : "F";
-			this.caType.forceLotQty = this.lookUpUIElementById.get("caLotQty").forceRequired ? "T" : "F";
-			this.caType.forceInspectQty = this.lookUpUIElementById.get("caQtyInsp").forceRequired ? "T" : "F";
-			this.caType.forceNcQty = this.lookUpUIElementById.get("caQtyNc").forceRequired ? "T" : "F";
-			this.caType.poNumberValidate = this.lookUpUIElementById.get("caPo").validationType;
-			this.caType.ownerValidate = this.lookUpUIElementById.get("owner").validationType;
+			this.caType.contractValidate = this.lookUpUIElementById().get("caContract").validationType;
+			this.caType.customerNumberValidate = this.lookUpUIElementById().get("customerNumber").validationType;
+			this.caType.factryCdValidate = this.lookUpUIElementById().get("caFactoryCode").validationType;
+			this.caType.locationValidate = this.lookUpUIElementById().get("caLocation").validationType;
+			this.caType.lockBuyerFld = this.lookUpUIElementById().get("caBuyer").isLocked ? "T" : "F";
+			this.caType.lockContractFld = this.lookUpUIElementById().get("caContract").isLocked ? "T" : "F";
+			this.caType.lockCustomerNumber = this.lookUpUIElementById().get("customerNumber").isLocked ? "T" : "F";
+			this.caType.lockLocationFld = this.lookUpUIElementById().get("caLocation").isLocked ? "T" : "F";
+			this.caType.lockPlannerFld = this.lookUpUIElementById().get("planner").isLocked ? "T" : "F";
+			this.caType.lockPnFld = this.lookUpUIElementById().get("caPn").isLocked ? "T" : "F";
+			this.caType.lockPoFld = this.lookUpUIElementById().get("caPo").isLocked ? "T" : "F";
+			this.caType.lockPoLineFld = this.lookUpUIElementById().get("caLn").isLocked ? "T" : "F";
+			this.caType.lockProgramFld = this.lookUpUIElementById().get("caProgramcode").isLocked ? "T" : "F";
+			this.caType.lockProjectFld = this.lookUpUIElementById().get("caProject").isLocked ? "T" : "F";
+			this.caType.lockSiteCode = this.lookUpUIElementById().get("siteCode").isLocked ? "T" : "F";
+			this.caType.lockSupplierFld = this.lookUpUIElementById().get("caSupplier").isLocked ? "T" : "F";
+			this.caType.lockWorkCntrFld = this.lookUpUIElementById().get("workCenter").isLocked ? "T" : "F";
+			this.caType.lockWorkSupervisorFld = this.lookUpUIElementById().get("workSupervisor").isLocked ? "T" : "F";
+			this.caType.lockPriorityFld = this.lookUpUIElementById().get("caPriority").isLocked ? "T" : "F";
+			this.caType.forceCaSummary = this.lookUpUIElementById().get("caSummary").forceRequired ? "T" : "F";
+			this.caType.pnValidate = this.lookUpUIElementById().get("caPn").validationType;
+			this.caType.programValidate = this.lookUpUIElementById().get("caProgramcode").validationType;
+			this.caType.projectValidate = this.lookUpUIElementById().get("caProject").validationType;
+			this.caType.snValidate = this.lookUpUIElementById().get("caSupplier").validationType;
+			this.caType.validateFracasIdentifier = this.lookUpUIElementById().get("fracasIdentifier").validationType;
+			this.caType.wcValidate = this.lookUpUIElementById().get("workCenter").validationType;
+			this.caType.workSupervisorValidate = this.lookUpUIElementById().get("workSupervisor").validationType;
+			this.caType.dateSubmitToCustValidate = this.lookUpUIElementById().get("dateSubmitToCust").validationType;
+			this.caType.forceCaDateIdentified = this.lookUpUIElementById().get("dateIdentified").forceRequired ? "T" : "F";
+			this.caType.forceCaDateReq = this.lookUpUIElementById().get("caDateReq").forceRequired ? "T" : "F";
+			this.caType.forceLotQty = this.lookUpUIElementById().get("caLotQty").forceRequired ? "T" : "F";
+			this.caType.forceInspectQty = this.lookUpUIElementById().get("caQtyInsp").forceRequired ? "T" : "F";
+			this.caType.forceNcQty = this.lookUpUIElementById().get("caQtyNc").forceRequired ? "T" : "F";
+			this.caType.poNumberValidate = this.lookUpUIElementById().get("caPo").validationType;
+			this.caType.ownerValidate = this.lookUpUIElementById().get("owner").validationType;
 			this.caTypeDomain.recordEdited = true;
 			this.caTypeDomain.saveDataDisable = false;
 			if (this.caType.poNumberValidate === 'V') {
-				this.lookUpUIElementById.get("caPo").isRequired = true;
-				this.lookUpUIElementById.get("caLn").isRequired = true;
-				this.lookUpUIElementById.get("releaseNum").isRequired = true;
+				this.lookUpUIElementById().get("caPo").isRequired = true;
+				this.lookUpUIElementById().get("caLn").isRequired = true;
+				this.lookUpUIElementById().get("releaseNum").isRequired = true;
 			} else {
-				this.lookUpUIElementById.get("caPo").isRequired = false;
-				this.lookUpUIElementById.get("caLn").isRequired = false;
-				this.lookUpUIElementById.get("releaseNum").isRequired = false;
+				this.lookUpUIElementById().get("caPo").isRequired = false;
+				this.lookUpUIElementById().get("caLn").isRequired = false;
+				this.lookUpUIElementById().get("releaseNum").isRequired = false;
 			}
-			this.caType.customerNameValidate = this.lookUpUIElementById.get("customerName").validationType;
-			this.caType.lockCustomerName = this.lookUpUIElementById.get("customerName").isLocked ? "T" : "F";
+			this.caType.customerNameValidate = this.lookUpUIElementById().get("customerName").validationType;
+			this.caType.lockCustomerName = this.lookUpUIElementById().get("customerName").isLocked ? "T" : "F";
 		}
 	}
 
 	isLinkedDocGridEdited(): boolean {
-		if (this.caLinkedDocumentGridData.length !== this.caLinkedDocumentGridDataOrig.length) {
+		if (this.caLinkedDocumentGridData().length !== this.caLinkedDocumentGridDataOrig().length) {
 			return true;
 		}
 
 		let edited = false;
 
-		for (let i = 0; i < this.caLinkedDocumentGridData.length; i++) {
-			const curData = this.caLinkedDocumentGridData[i];
-			const originalData = this.caLinkedDocumentGridDataOrig.find(orig => orig.caLinkedDocumentsPk === curData.caLinkedDocumentsPk);
+		for (let i = 0; i < this.caLinkedDocumentGridData().length; i++) {
+			const curData = this.caLinkedDocumentGridData()[i];
+			const originalData = this.caLinkedDocumentGridDataOrig().find(orig => orig.caLinkedDocumentsPk === curData.caLinkedDocumentsPk);
 
 			if (originalData && !lodash.isEqual(originalData, curData)) {
 				edited = true;
@@ -1311,26 +1320,29 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	saveData(cleanup?: any) {
 		// if (this.validateRequiredFields()) {
 		this.validateRequiredFields().then(success => {
-			if (success && this.isPoValid) {
+			if (success && this.isPoValid()) {
 				TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
-					this.caRecord.businessUnit = this.caRecord.businessUnit ? this.caRecord.businessUnit : this.userData.businessUnit;
-					this.caRecord.caType = this.caRecord.caType ? this.caRecord.caType : this.caData.caTypes.type;
-					this.caRecord.typeRev = this.caRecord.typeRev ? this.caRecord.typeRev : this.caData.caTypes.typeRev;
+					this.caRecord.update(current => ({
+						...current,
+						businessUnit: this.caRecord().businessUnit ? this.caRecord().businessUnit : this.userData.businessUnit,
+						caType: this.caRecord().caType ? this.caRecord().caType : this.caData().caTypes.type,
+						typeRev: this.caRecord().typeRev ? this.caRecord().typeRev : this.caData().caTypes.typeRev
+					}));
 					let coRecordParams: CaCreateOrUpdateRequestDTO = {};
-					coRecordParams.correct = lodash.clone(this.caRecord);
+					coRecordParams.correct = lodash.clone(this.caRecord());
 
-					var siteCodeList = lodash.clone(this.caRecord.siteCodeList);
-					var locationCodeList = this.caRecord.locationCodeList;
+					var siteCodeList = lodash.clone(this.caRecord().siteCodeList);
+					var locationCodeList = this.caRecord().locationCodeList;
 					super.formatDatesDB(coRecordParams);
 					super.formatDatesDB(coRecordParams.correct);
 
 					coRecordParams.loginId = this.userData.loginId;
 					coRecordParams.isCaCreating = (coRecordParams.correct && coRecordParams.correct.casn) ? false : true;
 					coRecordParams.isCaUpdating = coRecordParams.isCaCreating ? false : true;
-					coRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
+					coRecordParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings();
 					coRecordParams.businessUnit = this.userData.businessUnit;
 					coRecordParams.dateExtendedComments = this.dateExtendedComments ? this.dateExtendedComments : "";
-					coRecordParams.modLinkNum = this.caRecord.modLinkNum;
+					coRecordParams.modLinkNum = this.caRecord().modLinkNum;
 					coRecordParams.initialLinkedDocuments = this.getLinkedDocumentsToBeSaved();
 					coRecordParams.caLinkedDocumentModified = this.isLinkedDocGridEdited();
 
@@ -1364,21 +1376,25 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 									}
 									this.domain.setIsCaCreating(false);
 									this.domain.setIsCaUpdating(false);
-									if (this.caRecord.casn && (this.tipSharedService.stateInfoService.getPreviousState() != "/app/auditprocess/auditresult" && !this.domain.isCAFromAM)) {
-										this.caRecord = this.caData.caResults = lodash.clone(data.caRecord);
-										this.loadedPartNumber = this.caRecord.caPn;
-										this.domain.setHeaderInfo(this.caRecord);
-										this.caRecord.siteCodeList = lodash.clone(siteCodeList);
-										this.caRecord.locationCodeList = locationCodeList;
-										this.caData.caProcessCodes = data.caProcessCodes;
-										this.caData.caDefectLocation = data.caDefectLocation;
-										this.caData.caCode = data.caCode;
-										this.caData.caCauseCodes = data.caCauseCodes;
-										this.caData.riskAssessmentLevels = data.riskAssessmentLevels;
-										this.caData.subtierSuppliers = data.subtierSuppliers;
-										this.caData.caCategories = data.caCategories;
-										this.domain.setCaRecord(this.caRecord);
-										this.domain.caData.caResults = this.caRecord;
+									if (this.caRecord().casn && (this.tipSharedService.stateInfoService.getPreviousState() != "/app/auditprocess/auditresult" && !this.domain.isCAFromAM)) {
+										this.caRecord.set(lodash.clone(data.caRecord));
+										this.caData().caResults = this.caRecord();
+										this.loadedPartNumber = this.caRecord().caPn;
+										this.domain.setHeaderInfo(this.caRecord());
+										this.caRecord.update(current => ({
+											...current,
+											siteCodeList: lodash.clone(siteCodeList),
+											locationCodeList: locationCodeList
+										}));
+										this.caData().caProcessCodes = data.caProcessCodes;
+										this.caData().caDefectLocation = data.caDefectLocation;
+										this.caData().caCode = data.caCode;
+										this.caData().caCauseCodes = data.caCauseCodes;
+										this.caData().riskAssessmentLevels = data.riskAssessmentLevels;
+										this.caData().subtierSuppliers = data.subtierSuppliers;
+										this.caData().caCategories = data.caCategories;
+										this.domain.setCaRecord(this.caRecord());
+										this.domain.caData().caResults = this.caRecord();
 										// this.eraseRedBorders();
 										// this.saveCustomElementsData();
 										// let dataSegmentSaved = this.saveCustomElementsData();
@@ -1392,19 +1408,23 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 										// 	this.updateViews();
 										// });
 									} else {
-										this.caRecord = this.caData.caResults = lodash.clone(data.caRecord);
-										this.loadedPartNumber = this.caRecord.caPn;
-										this.domain.setHeaderInfo(this.caRecord);
-										this.caRecord.siteCodeList = siteCodeList;
-										this.caRecord.locationCodeList = locationCodeList;
-										this.caData.caProcessCodes = data.caProcessCodes;
-										this.caData.caDefectLocation = data.caDefectLocation;
-										this.caData.caCode = data.caCode;
-										this.caData.caCauseCodes = data.caCauseCodes;
-										this.caData.riskAssessmentLevels = data.riskAssessmentLevels;
-										this.caData.subtierSuppliers = data.subtierSuppliers;
-										this.caData.caCategories = data.caCategories;
-										this.caData.gcategories = data.gcategories;
+										this.caRecord.set(lodash.clone(data.caRecord));
+										this.caData().caResults = this.caRecord();
+										this.loadedPartNumber = this.caRecord().caPn;
+										this.domain.setHeaderInfo(this.caRecord());
+										this.caRecord.update(current => ({
+											...current,
+											siteCodeList: siteCodeList,
+											locationCodeList: locationCodeList
+										}));
+										this.caData().caProcessCodes = data.caProcessCodes;
+										this.caData().caDefectLocation = data.caDefectLocation;
+										this.caData().caCode = data.caCode;
+										this.caData().caCauseCodes = data.caCauseCodes;
+										this.caData().riskAssessmentLevels = data.riskAssessmentLevels;
+										this.caData().subtierSuppliers = data.subtierSuppliers;
+										this.caData().caCategories = data.caCategories;
+										this.caData().gcategories = data.gcategories;
 										// this.eraseRedBorders();
 										// this.saveCustomElementsData();
 										// let dataSegmentSaved = this.saveCustomElementsData();
@@ -1415,16 +1435,16 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 											this.updateViews();
 											this.setIsStatusViewOnly(false);
 
-											this.domain.setCaRecord(this.caRecord);
+											this.domain.setCaRecord(this.caRecord());
 
 											// this.caLinkedDocumentGridData = data.caLinkedDocuments;
 										});
 										this.saveCustomDataFromOtherModule = false;
 									}
-
-									if(prevPn != this.caRecord.caPn) {
-										this.applyDmWhereUsedChanges(this.userData.businessUnit, "CA", this.caRecord.casn,
-                                        this.caRecord.casn, this.caRecord.caPn);
+									this.domain.setCaData(this.caData());
+									if(prevPn != this.caRecord().caPn) {
+										this.applyDmWhereUsedChanges(this.userData.businessUnit, "CA", this.caRecord().casn,
+                                        this.caRecord().casn, this.caRecord().caPn);
 									}
 									if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
 										this.unlockCa(this.domain.getCaRecord().casn);
@@ -1443,19 +1463,19 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 										}
 									}
 
-									// if (this.caRecord && this.caRecord.casn) {
-									//     this.unlockCa(this.caRecord.casn);
+									// if (this.caRecord() && this.caRecord().casn) {
+									//     this.unlockCa(this.caRecord().casn);
 									// }
 									// this.drawRedBorders();
 									this.showCaLinkedDocuments();
 
-									this.currentDateExtended = this.caRecord.caExtension;
+									this.currentDateExtended = this.caRecord().caExtension;
 								}
 							});
 					}
 				});
-			} else if (!this.isPoValid && this.caType.poNumberValidate != 'L') {
-				this.warningMessage = this.vari[0].PART_NOT_FOUND;
+			} else if (!this.isPoValid() && this.caType.poNumberValidate != 'L') {
+				this.warningMessage = this.lang().PART_NOT_FOUND;
 				this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 
 			}
@@ -1467,7 +1487,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	getLinkedDocumentsToBeSaved(): ExtendedCaLinkedDocuments[] {
-		return this.caLinkedDocumentGridData.concat(this.caLinkedDocumentGridDataDeleteData).map(linkedDoc => {
+		return this.caLinkedDocumentGridData().concat(this.caLinkedDocumentGridDataDeleteData()).map(linkedDoc => {
 			if(linkedDoc.caLinkedDocumentsPk < 0) {
 				linkedDoc.caLinkedDocumentsPk = 0;
 			}
@@ -1477,25 +1497,25 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
     validateRequiredFields(): Promise<boolean> {
-        this.validData = true;
-        this.focusId = "";
+        this.validData.set(true);
+        this.focusId.set("");
         this.warningMessage = '';
-        this.savedDataWarningMsgs = [];
+        this.savedDataWarningMsgs.set([]);
 
 		return new Promise((resolve) => {
-			this.criticalView.forEach((element) => {
+			this.criticalView().forEach((element) => {
 				this.isElementValid(element);
 			});
 
-			this.quantityView.forEach((element) => {
+			this.quantityView().forEach((element) => {
 				this.isElementValid(element);
 			});
 
-			this.partView.forEach((element) => {
+			this.partView().forEach((element) => {
 				this.isElementValid(element);
 			});
 
-			this.standardView.forEach((element) => {
+			this.standardView().forEach((element) => {
 				this.isElementValid(element);
 			});
 
@@ -1504,87 +1524,87 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			});
 
 			if(!this.validateMaster()) {
-				this.tipSharedService.messageDialogBoxService.show(this.vari[0].MORE_THAN_ONE_UNIQUE_MASTER_WARN, this.enums.MESSAGE_DIALOG_BOX.OK);
+				this.tipSharedService.messageDialogBoxService.show(this.lang().MORE_THAN_ONE_UNIQUE_MASTER_WARN, this.enums.MESSAGE_DIALOG_BOX.OK);
 				resolve(false);
 			}
 
-			if (!this.validData) {
+			if (!this.validData()) {
 				this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 resolve(false);
 			}
 
-			if (Number(this.caRecord.caQtyNc) > Number(this.caRecord.caLotQty)) {
-                this.warningMessage = this.vari[0].QUANTITY_NONCONFORMING_MUST_BE_LESS_THAN_OR_EQUAL_TO_LOT_QUANTITY;
-                this.focusId = 'caQtyNc';
+			if (Number(this.caRecord().caQtyNc) > Number(this.caRecord().caLotQty)) {
+                this.warningMessage = this.lang().QUANTITY_NONCONFORMING_MUST_BE_LESS_THAN_OR_EQUAL_TO_LOT_QUANTITY;
+                this.focusId.set('caQtyNc');
                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
 					this.doFocus();
 				});
                 resolve(false);
             }
 
-            if (Number(this.caRecord.caQtyInsp) > Number(this.caRecord.caLotQty)) {
-                this.warningMessage = this.vari[0].QUANTITY_INSPECTED_MUST_BE_LESS_THAN_OR_EQUAL_TO_LOT_QUANTITY;
-                this.focusId = 'caQtyInsp';
+            if (Number(this.caRecord().caQtyInsp) > Number(this.caRecord().caLotQty)) {
+                this.warningMessage = this.lang().QUANTITY_INSPECTED_MUST_BE_LESS_THAN_OR_EQUAL_TO_LOT_QUANTITY;
+                this.focusId.set('caQtyInsp');
 				this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
 					this.doFocus();
 				});
                 resolve(false);
             }
 
-			if (this.caRecord.caExtension && this.caRecord.caDateReq ) {
-				let caExtensionDate =  new Date(this.caRecord.caExtension).getTime();
-				let caDateReq =  new Date(this.caRecord.caDateReq).getTime();
+			if (this.caRecord().caExtension && this.caRecord().caDateReq ) {
+				let caExtensionDate =  new Date(this.caRecord().caExtension).getTime();
+				let caDateReq =  new Date(this.caRecord().caDateReq).getTime();
 				if (caExtensionDate < caDateReq) {
-					this.warningMessage = this.vari[0].DATE_RESPONSE_DUE_MUST_BE_LESS_THAN_OR_EQUAL_TO_DATE_EXTENDED;
+					this.warningMessage = this.lang().DATE_RESPONSE_DUE_MUST_BE_LESS_THAN_OR_EQUAL_TO_DATE_EXTENDED;
 					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-					this.focusId = "caExtension";
-					this.validData = false;
+					this.focusId.set("caExtension");
+					this.validData.set(false);
 					resolve(false);
 				}
 			}
 
-			if (this.caRecord.caDateCreat && this.caRecord.caDateReq ) {
-				let caCreationDate =  new Date(this.caRecord.caDateCreat).getTime();
-				let caDateReq =  new Date(this.caRecord.caDateReq).getTime();
+			if (this.caRecord().caDateCreat && this.caRecord().caDateReq ) {
+				let caCreationDate =  new Date(this.caRecord().caDateCreat).getTime();
+				let caDateReq =  new Date(this.caRecord().caDateReq).getTime();
 				if (caDateReq < caCreationDate) {
-					this.warningMessage = this.vari[0].DATE_RESPONSE_DUE_MUST_BE_GREATER_THAN_OR_EQUAL_TO_DATE_CREATED;
+					this.warningMessage = this.lang().DATE_RESPONSE_DUE_MUST_BE_GREATER_THAN_OR_EQUAL_TO_DATE_CREATED;
 					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-					this.focusId = "caDateReq";
-					this.validData = false;
+					this.focusId.set("caDateReq");
+					this.validData.set(false);
 					resolve(false);
 				}
 			}
 
 			// 40756 - If supplier validation type set to "N" and supplier is not null then a site code is required.
 			if (this.userData && (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T') && this.caType && ('N' == this.caType.snValidate)) {
-				if (this.caRecord.caSupplier != "" && this.caRecord.caSupplier != undefined && (this.caRecord.siteCode == null || this.caRecord.siteCode == "")) {
-					this.warningMessage = this.vari[0].PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING;
+				if (this.caRecord().caSupplier != "" && this.caRecord().caSupplier != undefined && (this.caRecord().siteCode == null || this.caRecord().siteCode == "")) {
+					this.warningMessage = this.lang().PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING;
 					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-					this.validData = false;
+					this.validData.set(false);
 					resolve(false);
 				}
 			}
 
-			if (this.caRecord.caSummary && this.caRecord.caSummary.length > 255) {
-				this.warningMessage = this.vari[0].CA_SUMMARY_IS_TOO_LONG;
-				this.focusId = 'caSummary';
+			if (this.caRecord().caSummary && this.caRecord().caSummary.length > 255) {
+				this.warningMessage = this.lang().CA_SUMMARY_IS_TOO_LONG;
+				this.focusId.set('caSummary');
 				this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-				this.validData = false;
+				this.validData.set(false);
 				resolve(false);
 			}
 
 			// now create warning message list for "M" (warning message) types that can be skipped by user
-			if (!this.userAcceptedClientWarnings) {
-				if (this.caType.priorityValidate == "O" && this.caType.priorityRatingValidate == "M" && isNullOrEmpty(this.caRecord.caPriority)) {
-					this.savedDataWarningMsgs.push("caPriority");
+			if (!this.userAcceptedClientWarnings()) {
+				if (this.caType.priorityValidate == "O" && this.caType.priorityRatingValidate == "M" && isNullOrEmpty(this.caRecord().caPriority)) {
+					this.savedDataWarningMsgs.update(msgs => [...msgs, "caPriority"]);
 				}
 			}
 
-			if (this.savedDataWarningMsgs.length > 0) {
+			if (this.savedDataWarningMsgs().length > 0) {
 				this.showNextWarningMessage();
 				resolve(false);
 			} else {
-				this.userAcceptedClientWarnings = true;
+				this.userAcceptedClientWarnings.set(true);
 			}
 			resolve(true);
 
@@ -1597,10 +1617,10 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.warningMessage = '';
-            this.focusId = "";
-            this.validData = true;
-            this.savedDataWarningMsgs = [];
-            this.userAcceptedAllWarnings = false;
+            this.focusId.set("");
+            this.validData.set(true);
+            this.savedDataWarningMsgs.set([]);
+            this.userAcceptedAllWarnings.set(false);
 
             let errors = JSON.parse(message);
             let str = "";
@@ -1609,32 +1629,32 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
             Object.keys(errors).forEach(key => {
                 if (errors[key] == 'V' || errors[key] == 'N') {
-                    self.validData = false;
-                    self.lookUpUIElementById.get(key).drawRedBorder = true;
+                    self.validData.set(false);
+                    self.lookUpUIElementById().get(key).drawRedBorder = true;
                     if (key == 'customerDueDate') {
                         errorMsg += this.getVariMessage("CUSTOMER_DUE_DATE_IS_REQUIRED") + '\n';
                     } else if (key == 'dateSubmitToCust') {
                         errorMsg += this.getVariMessage("DATE_SUBMITTED_TO_CUSTOMER_IS_REQUIRED") + '\n';
                     } else {
-                        str = self.vari[0].ENTER_VALID_VARIABLE;
-                        errorMsg += str.replace("%1%", self.vari[0][self.lookUpUIElementById.get(key).displayLabelID]) + '\n';
+                        str = self.lang().ENTER_VALID_VARIABLE;
+                        errorMsg += str.replace("%1%", self.lang()[self.lookUpUIElementById().get(key).displayLabelID]) + '\n';
                     }
-                    if (self.focusId == "") {
-                        self.focusId = key;
+                    if (self.focusId() == "") {
+                        self.focusId.set(key);
                     }
                 } else {
-                    self.savedDataWarningMsgs.push(key);
+                    self.savedDataWarningMsgs.update(msgs => [...msgs, key]);
                 }
             });
 
-            if (!this.validData) {
+            if (!this.validData()) {
                 // If there are Errors, user cannot continue.
-                this.savedDataWarningMsgs = [];
+                this.savedDataWarningMsgs.set([]);
                 this.warningMessage = errorMsg;
 				this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 // If there are Warnings, user must accept them to continue
-				if (!listNullOrEmpty(this.savedDataWarningMsgs)) {
+				if (!listNullOrEmpty(this.savedDataWarningMsgs())) {
                     this.showNextWarningMessage();
                 }
             }
@@ -1653,13 +1673,13 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                         ((element.minimum == null || element.minimum == undefined) && (this.caRecord[element.bindValue] <= 0 || isNullOrEmpty(this.caRecord[element.bindValue]))) ||
                         (typeof element.minimum === 'number' && this.caRecord[element.bindValue] < element.minimum)
                     )))) {
-            this.lookUpUIElementById.get(element.id).drawRedBorder = true;
-            this.validData = false;
-            if (this.focusId == "") {
+            this.lookUpUIElementById().get(element.id).drawRedBorder = true;
+            this.validData.set(false);
+            if (this.focusId() == "") {
                 if (element.elementType == 'number') {
-                    this.warningMessage = this.vari[0].ENTER_VALID_QUANTITY;
+                    this.warningMessage = this.lang().ENTER_VALID_QUANTITY;
                 } else {
-                    this.warningMessage = this.vari[0].ENTER_VALID_VARIABLE;
+                    this.warningMessage = this.lang().ENTER_VALID_VARIABLE;
                 }
                 if (element.isCustomElement) {
                     this.warningMessage = this.warningMessage.replace("%1%", element.label);
@@ -1669,25 +1689,25 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                     } else if (element.id == 'dateSubmitToCust') {
                         this.warningMessage = this.getVariMessage("DATE_SUBMITTED_TO_CUSTOMER_IS_REQUIRED");
                     } else {
-                        this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+                        this.warningMessage = this.warningMessage.replace("%1%", this.lang()[element.displayLabelID]);
                     }
                 }
-                this.focusId = element.id as string;
+                this.focusId.set(element.id as string);
             }
         } else {
-			this.lookUpUIElementById.get(element.id).drawRedBorder = false;
+			this.lookUpUIElementById().get(element.id).drawRedBorder = false;
         }
     }
 
     showNextWarningMessage(): boolean {
-        if (this.savedDataWarningMsgs.length) {
-            let key = this.savedDataWarningMsgs[0];
-            this.focusId = key;
+        if (this.savedDataWarningMsgs().length) {
+            let key = this.savedDataWarningMsgs()[0];
+            this.focusId.set(key);
 			let notFoundFieldLabels: string[] = [];
-            this.savedDataWarningMsgs.forEach(key => {
-                notFoundFieldLabels.push(this.vari[0][this.lookUpUIElementById.get(key).displayLabelID]);
+            this.savedDataWarningMsgs().forEach(key => {
+                notFoundFieldLabels.push(this.lang()[this.lookUpUIElementById().get(key).displayLabelID]);
             });
-            this.warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
+            this.warningMessage = prepareSingularMessage(notFoundFieldLabels, this.lang());
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO, undefined, undefined, true).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.clickWarningYes();
@@ -1697,10 +1717,10 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             });
             return false;
         } else {
-            if (!this.userAcceptedClientWarnings) {
-                this.userAcceptedClientWarnings = true;
+            if (!this.userAcceptedClientWarnings()) {
+                this.userAcceptedClientWarnings.set(true);
             } else {
-                this.userAcceptedAllWarnings = true;
+                this.userAcceptedAllWarnings.set(true);
             }
             this.saveData();
             return true;
@@ -1708,7 +1728,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
     }
 
 	clickWarningYes() {
-        this.savedDataWarningMsgs = [];
+        this.savedDataWarningMsgs.set([]);
         this.showNextWarningMessage();
     }
 
@@ -1719,8 +1739,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	processToWCA() {
         let params : any = {
             "nextState":    'WCA',
-            "currentState": this.caRecord.caStatus,
-            "casn":         this.caRecord.casn,
+            "currentState": this.caRecord().caStatus,
+            "casn":         this.caRecord().casn,
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId
         };
@@ -1730,12 +1750,12 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 if (message.indexOf("exception") >= 0) {
                     this.warningMessage = message;
                 } else {
-                    this.warningMessage = this.vari[0][message];
+                    this.warningMessage = this.lang()[message];
                 }
 				this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.caData.caResults = data.caRecord;
-                this.caData.calineCaCo = data.calineCaCo;
+                this.caData().caResults = data.caRecord;
+                this.caData().calineCaCo = data.calineCaCo;
 				let isautoDisplayPopup82 = this.caType ? (this.caType.frcDsplyCaPop == 'T' && this.caType.typeCaPopup == 82) : false;
 				params.autoDisplayPopup82 = isautoDisplayPopup82;
                 this.navigate(['/app/correctiveaction/causecorrectiveaction'], params);
@@ -1746,7 +1766,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	canEditCaLinkedDocumentGrid () {
 		if (!this.isStatusViewOnly && this.caRecord &&
 			this.caPwadmin && this.caPwadmin.allowEditCaAssocDocs === 'T' &&
-			(isValueInList(this.caRecord.caStatus, ['NEW', 'NA']) || (this.canEditWithoutReverse && this.caType.editAssocDocsWoReverse))) {
+			(isValueInList(this.caRecord().caStatus, ['NEW', 'NA']) || (this.canEditWithoutReverse() && this.caType.editAssocDocsWoReverse))) {
 			return true;
 		} else {
 			return false;
@@ -1756,8 +1776,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	// If the caRecord.modLinkFrom is truthy, then that means this ca record was created from other modules.
 	// As this value is populated only when caRecord is created from other modules.
 	isLinkedDocRowEditDisabled(row: CaLinkedDocuments): boolean {
-		return this.caRecord && this.caRecord.modLinkFrom
-			&& this.caRecord.modLinkFrom === row.modLinkFrom && this.caRecord.modLinkSn === row.modLinkSn;
+		return this.caRecord() && this.caRecord().modLinkFrom
+			&& this.caRecord().modLinkFrom === row.modLinkFrom && this.caRecord().modLinkSn === row.modLinkSn;
 	}
 
 	getCaLinkedDocumentGridConfig(): TipGridConfig<CaLinkedDocuments> {
@@ -1772,8 +1792,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 		gridConfig.editing = {
             "mode": 'cell',
-			"allowUpdating": this.canEditCaLinkedDocumentGrid(),
-        };
+			"allowUpdating": this.canEditCaLinkedDocumentGrid()};
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -1782,7 +1801,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
         gridConfig.onRowUpdated = (e) => {
             e.component.byKey(e.key).then(data => {
-                this.caLinkedDocumentModified = true;
+                this.caLinkedDocumentModified.set(true);
             });
         };
 
@@ -1815,14 +1834,14 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                     }
 
                     if ( e.dataField == 'ismaster' ) {
-						if(this.caRecord.modLinkFrom) {
+						if(this.caRecord().modLinkFrom) {
 							e.editorOptions.disabled = true;
 						} else {
 							e.editorOptions.disabled = false;
 							e.editorOptions.onValueChanged = (args) => {
 								e.setValue(args.value);
 								e.component.selectRows([e.row.data], false);
-								this.caLinkedDocumentModified = true;
+								this.caLinkedDocumentModified.set(true);
 								this.dataModified();
 							};
 						}
@@ -1860,7 +1879,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
     }
 
 	defaultUiFields() {
-        this.adminDrawerView = [
+        this.adminDrawerView.set([
             {
                 "id":                      "caProjectDesc",
                 "elementType":             "input",
@@ -1869,7 +1888,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caProjectDesc",
                 "maxlength":               60,
@@ -1887,7 +1906,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              true,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "customerName",
                 "ngClickEvent":        	   this.openCustomerFindForm.bind(this),
@@ -1900,9 +1919,9 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isValidationIconVisible": true,
                 "helpdoc_key":             "CUSTOMER_NAME"
             }
-    ];
+    ]);
         this.popupView = [];
-        this.criticalView = [
+        this.criticalView.set([
             {
                 "id":                      "caSummary",
                 "elementType":             "textareaForTextSummary",
@@ -1912,7 +1931,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "maxlength":               255,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caSummary",
                 "ngChangeEvent":		   this.dataModified.bind(this),
@@ -1933,7 +1952,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          	   this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caPo",
                 "ngBlurEvent":        	   this.lookUpPO.bind(this),
@@ -1956,7 +1975,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caLn",
                 "ngBlurEvent":         	   this.lookUpPO.bind(this),
@@ -1976,7 +1995,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "releaseNum",
                 "ngBlurEvent":         	   this.lookUpPO.bind(this),
@@ -1998,7 +2017,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "mfgPartNumber",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2019,7 +2038,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caDateCreat",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2038,7 +2057,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caSupPn",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2058,8 +2077,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isVisible":               true,
                 "isRequired":              true,
                 "isReadOnly":              false,
-                "dataSource":              this.caRecord,
-				"dataSourceName":          "caRecord",
+                "dataSource": this.caRecord(),
+				"dataSourceName": "caRecord",
                 "bindValue":               "caSupplier",
                 "dropdownselection":       "supplierList",
                 "ngChangeEvent":           this.onSupplierChange.bind(this),
@@ -2081,7 +2100,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isVisible":               true,
                 "isRequired":              true,
                 "isReadOnly":              false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "siteCode",
                 "dropdownselection":       "siteCodeList",
@@ -2100,7 +2119,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isVisible":               true,
                 "isRequired":              true,
                 "isReadOnly":              false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caLocation",
                 "dropdownselection":       "locationCodeList",
@@ -2121,7 +2140,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "displayLabelID":          "WORK_SUPERVISOR",
                 "isVisible":               true,
                 "isReadOnly":              false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "workSupervisor",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2143,7 +2162,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "workCenter",
                 "ngChangeEvent":           this.changeWorkCenter.bind(this),
@@ -2164,7 +2183,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isVisible":         true,
                 "drawRedBorder":     false,
                 "isReadOnly":        true,
-                "dataSource":        this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":    "caRecord",
                 "bindValue":         "workCenterDesc",
                 "ngChangeEvent":	   this.dataModified.bind(this),
@@ -2177,7 +2196,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "workOrder",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2192,8 +2211,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "WORK_ORDER"
             }
-    ];
-        this.quantityView = [
+    ]);
+        this.quantityView.set([
             {
                 "id":                      "caLotQty",
                 "elementType":             "number",
@@ -2202,7 +2221,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caLotQty",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2221,7 +2240,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caQtyInsp",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2240,7 +2259,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caQtyNc",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2251,8 +2270,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isValidationIconVisible": false,
                 "helpdoc_key":             "QUANTITY_NONCONFORMING"
             }
-        ];
-        this.partView = [ {
+        ]);
+        this.partView.set([ {
             "id":                      "caPn",
             "elementType":             "searchableinput",
             "displayLabelID":          "PART_NUMBER",
@@ -2260,7 +2279,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "isReadOnly":              true,
             "isRequired":              false,
             "drawRedBorder":           false,
-            "dataSource":              this.caRecord,
+            "dataSource": this.caRecord(),
 			"dataSourceName":          "caRecord",
             "bindValue":               "caPn",
             "ngClickEvent":            this.openPartNumberFindForm.bind(this),
@@ -2284,7 +2303,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "isReadOnly":              true,
             "isRequired":              false,
             "drawRedBorder":           false,
-            "dataSource":              this.caRecord,
+            "dataSource": this.caRecord(),
 			"dataSourceName":          "caRecord",
             "bindValue":               "partDescription",
             "isLockIconVisible":       false,
@@ -2302,7 +2321,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "isReadOnly":              true,
             "isRequired":              false,
             "drawRedBorder":           false,
-            "dataSource":              this.caRecord,
+            "dataSource": this.caRecord(),
 			"dataSourceName":          "caRecord",
             "bindValue":               "caPnRev",
             "maxlength":               20,
@@ -2321,7 +2340,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "isReadOnly":              true,
             "isRequired":              false,
             "drawRedBorder":           false,
-            "dataSource":              this.caRecord,
+            "dataSource": this.caRecord(),
 			"dataSourceName":          "caRecord",
             "bindValue":               "caCommodity",
             "maxlength":               81,
@@ -2340,7 +2359,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "isReadOnly":              true,
             "isRequired":              false,
             "drawRedBorder":           false,
-            "dataSource":              this.caRecord,
+            "dataSource": this.caRecord(),
 			"dataSourceName":          "caRecord",
             "bindValue":               "caModelNumber",
             "maxlength":               50,
@@ -2359,7 +2378,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "isReadOnly":              true,
             "isRequired":              false,
             "drawRedBorder":           false,
-            "dataSource":              this.caRecord,
+            "dataSource": this.caRecord(),
 			"dataSourceName":          "caRecord",
             "dropdownselection":       "partCriticalityList",
             "bindValue":               "caPartCriticality",
@@ -2378,7 +2397,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "isReadOnly":              true,
             "isRequired":              false,
             "drawRedBorder":           false,
-            "dataSource":              this.caRecord,
+            "dataSource": this.caRecord(),
 			"dataSourceName":          "caRecord",
             "bindValue":               "mslLevel",
             "isLockIconVisible":       false,
@@ -2395,7 +2414,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              false,
-            "dataSource":              this.caRecord,
+            "dataSource": this.caRecord(),
 			"dataSourceName":          "caRecord",
             "bindValue":               "productGroup",
             "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2415,7 +2434,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              false,
-            "dataSource":              this.caRecord,
+            "dataSource": this.caRecord(),
 			"dataSourceName":          "caRecord",
             "bindValue":               "productSubgroup",
             "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2435,7 +2454,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              false,
-            "dataSource":              this.caRecord,
+            "dataSource": this.caRecord(),
 			"dataSourceName":          "caRecord",
             "bindValue":               "caEndItemSn",
             "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2454,7 +2473,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              false,
-            "dataSource":              this.caRecord,
+            "dataSource": this.caRecord(),
 			"dataSourceName":          "caRecord",
             "bindValue":               "partStdCost",
             "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2472,7 +2491,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "isVisible":               true,
             "drawRedBorder":           false,
             "isReadOnly":              false,
-            "dataSource":              this.caRecord,
+            "dataSource": this.caRecord(),
 			"dataSourceName":          "caRecord",
             "bindValue":               "workOrderCost",
             "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2482,8 +2501,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "isNullIconVisible":       false,
             "isValidationIconVisible": false
         }
-    ];
-        this.standardView = [
+    ]);
+        this.standardView.set([
             {
                 "id":                      "caDateReq",
                 "elementType":             "tipDate",
@@ -2492,7 +2511,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caDateReq",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2510,7 +2529,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caContract",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2531,7 +2550,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caDrawNum",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2551,7 +2570,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "planner",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2573,7 +2592,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caBuyer",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2595,7 +2614,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "dateResponseReceived",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2614,7 +2633,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caInspector",
                 "isDrilldown":             true,
@@ -2636,7 +2655,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caDrawRev",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2656,7 +2675,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caExtension",
                 "ngBlurEvent":         	   this.extensionDateModified.bind(this),
@@ -2675,7 +2694,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "dateIdentified",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2694,7 +2713,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "modLinkFrom",
                 "isLockIconVisible":       false,
@@ -2712,7 +2731,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "modLinkSn",
                 "isLockIconVisible":       false,
@@ -2730,7 +2749,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "whoModified",
                 "isDrilldown":             true,
@@ -2750,7 +2769,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "dateModified",
                 "isLockIconVisible":       false,
@@ -2762,19 +2781,19 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             },
             {
                 "id":                      "caFactoryCode",
-                "elementType":             (this.caData.caTypes && this.caData.caTypes.useCaTypeToFactory == "T") ? "dropdown" : "searchableinput",
+                "elementType":             (this.caData().caTypes && this.caData().caTypes.useCaTypeToFactory == "T") ? "dropdown" : "searchableinput",
                 "displayLabelID":          "FACTORY_CODE",
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caFactoryCode",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
 				"ngBlurEvent":             this.locationFactoryWorkCenterChanged.bind(this),
                 "dropdownselection":       "factoryList",
-                "ngClickEvent":        		(this.caData.caTypes && this.caData.caTypes.useCaTypeToFactory == "T") ? null : this.openFactoryFindForm.bind(this),
+                "ngClickEvent":        		(this.caData().caTypes && this.caData().caTypes.useCaTypeToFactory == "T") ? null : this.openFactoryFindForm.bind(this),
                 "maxlength":               10,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false, // true,
@@ -2791,7 +2810,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caProgramcode",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2812,7 +2831,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caProject",
                 "ngClickEvent":            this.openProjectFindForm.bind(this),
@@ -2834,7 +2853,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "customerCanumber",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2853,7 +2872,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              true,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "customerNumber",
                 "ngClickEvent":        	   this.openCustomerFindForm.bind(this),
@@ -2874,7 +2893,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              true,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "customerDueDate",
                 "max":                     "9999-12-31",
@@ -2895,7 +2914,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "dateSubmitToCust",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2913,7 +2932,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isVisible":               this.caPwadmin?.allowFracasReporting == 'T',
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "fracasIdentifier",
                 "dropdownselection":       "fracasIdentifierList",
@@ -2933,7 +2952,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "lotNumber",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2954,7 +2973,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "salesOrderNumber",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2974,7 +2993,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "salesOrderLineNumber",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -2993,7 +3012,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "caPriority",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -3011,7 +3030,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "displayLabelID":          "OWNER",
                 "isVisible":               true,
                 "isReadOnly":              this.isFieldReadOnly("editOwnerWoReverse"),
-                "dataSource":              this.caRecord,
+                "dataSource": this.caRecord(),
 				"dataSourceName":          "caRecord",
                 "bindValue":               "owner",
                 "ngChangeEvent":      	   this.dataModified.bind(this),
@@ -3026,13 +3045,13 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 "drilldownClickEvent": 	   this.drillDownOwner.bind(this),
                 "helpdoc_key":             "OWNER"
             }
-        ];
+        ]);
 
         if (this.isFromCaUIConfig && this.caTypeDomain) {
-            [ ...this.criticalView,
-                ...this.quantityView,
-                ...this.partView,
-                ...this.standardView
+            [ ...this.criticalView(),
+                ...this.quantityView(),
+                ...this.partView(),
+                ...this.standardView()
             ]
                 .forEach(element => {
                     if (element) {
@@ -3044,18 +3063,18 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
     }
 
 	lookUpPO() {
-		this.isPoValid = true;
-		if (!this.caData.caTypes || !this.caRecord) {
+		this.isPoValid.set(true);
+		if (!this.caData().caTypes || !this.caRecord) {
 			this.updateSupplierAndSiteCodeField();
-			return this.isPoValid;
+			return this.isPoValid();
 		}
 		console.log('ngblur');
 		let params = {
-			// supplierNum: this.caRecord.caSupplier,
+			// supplierNum: this.caRecord().caSupplier,
 			"businessUnit": this.userData.businessUnit,
-			"poNumber": this.caRecord.caPo,
-			"poLine": this.caRecord.caLn,
-			"releaseNum": this.caRecord.releaseNum
+			"poNumber": this.caRecord().caPo,
+			"poLine": this.caRecord().caLn ?? 0,
+			"releaseNum": this.caRecord().releaseNum ?? 0
 		};
 		if (params.poNumber && (params.poLine || params.poLine == 0) && (params.releaseNum || params.releaseNum == 0)) {
 			this.caIdentificationService.validatePO(params)
@@ -3068,23 +3087,26 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 							this.poValidationFailure();
 						} else {
 							if (this.caType.poNumberValidate === 'L') {
-								this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
+								this.warningMessage = this.lang()[message] + " " + this.lang().WOULD_YOU_LIKE_TO_CONTINUE;
 								this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
 									.then(response => {
 										if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 											this.poValidationSuccess(data);
 										} else {
 											this.poValidationFailure();
-											this.isPoValid = true;
+											this.isPoValid.set(true);
 										}
 									});
 							} else if(this.caType.poNumberValidate === "O" || this.caType.poNumberValidate === "D") {
-								this.caRecord.caSupplier = data.supplier;
-								this.caRecord.siteCode = data.siteCode;
+								this.caRecord.update(current => ({
+									...current,
+									caSupplier: data.supplier,
+									siteCode: data.siteCode
+								}));
 								this.updateSiteCode();
 								this.updateSupplierAndSiteCodeField();
 							} else {
-								this.warningMessage = this.vari[0][message];
+								this.warningMessage = this.lang()[message];
 								this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 								this.poValidationFailure();
 							}
@@ -3101,30 +3123,33 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	poValidationFailure(): void {
 		this.updateSupplierAndSiteCodeField();
-		this.isPoValid = false;
+		this.isPoValid.set(false);
 	}
 
 	poValidationSuccess(data: PartNumberResponseDTO): void {
-		this.caRecord.caPn = data.partNumber;
-		this.loadedPartNumber = this.caRecord.caPn;
-		this.caRecord.mfgPartNumber = data.mfgPartNumber;
-		this.caRecord.caCommodity = data.commRefNum;
-		this.caRecord.caPnRev = data.partRevision;
-		this.caRecord.partDescription = data.partDesc;
-		this.caRecord.mslLevel = data.mslLevel;
-		this.caRecord.caBuyer = data.partBuyer;
-		this.caRecord.caModelNumber = data.modelNumber;
-		this.caRecord.caPartCriticality = data.partCriticalityCode;
+		this.caRecord.update(current => ({
+			...current,
+			caPn: data.partNumber,
+			mfgPartNumber: data.mfgPartNumber,
+			caCommodity: data.commRefNum,
+			caPnRev: data.partRevision,
+			partDescription: data.partDesc,
+			mslLevel: data.mslLevel,
+			caBuyer: data.partBuyer,
+			caModelNumber: data.modelNumber,
+			caPartCriticality: data.partCriticalityCode
+		}));
+		this.loadedPartNumber = this.caRecord().caPn;
 		this.updateSupplierAndSiteCodeField(false, data);
 		this.updateSiteCode();
-		this.isPoValid = true;
+		this.isPoValid.set(true);
 	}
 
 	updateReleaseNum(): void {
-		if (this.caRecord && this.caRecord.caPo) {
-			this.caRecord.releaseNum = 0;
-		} else if (this.caRecord) {
-			this.caRecord.releaseNum = null;
+		if (this.caRecord() && this.caRecord().caPo) {
+			this.caRecord.update(current => ({ ...current, releaseNum: 0 }));
+		} else if (this.caRecord()) {
+			this.caRecord.update(current => ({ ...current, releaseNum: null }));
 		}
 		this.dataModified();
 	}
@@ -3136,28 +3161,31 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	dataModified() {
-		this.userAcceptedAllWarnings = false;
-		this.userAcceptedClientWarnings = false;
+		this.userAcceptedAllWarnings.set(false);
+		this.userAcceptedClientWarnings.set(false);
 		this.domain.setIsCaUpdating(true);
-		this.lockCaRecord(this.caRecord.casn);
+		this.lockCaRecord(this.caRecord().casn);
 	}
 
 	poNumberFindFormGridClickOK(selectedRow: PoNumberFindFormEvent): void {
-		if (this.caRecord) {
-			this.caRecord.caPo = selectedRow[0].poNumber;
-			this.caRecord.caLn = selectedRow[0].poLine;
-			this.caRecord.releaseNum = selectedRow[0].releaseNum;
-			this.caRecord.caCommodity = selectedRow[0].commodity;
-			this.caRecord.productGroup = selectedRow[0].partGroup;
-			this.caRecord.caPn = selectedRow[0].partNumber;
-			this.loadedPartNumber = this.caRecord.caPn;
-			this.caRecord.caSupplier = selectedRow[0].supplier;
-			this.caRecord.siteCode = selectedRow[0].siteCode;
-			this.loadPartNumberDetails(this.caRecord.caPn);
+		if (this.caRecord()) {
+			this.caRecord.update(current => ({
+				...current,
+				caPo: selectedRow[0].poNumber,
+				caLn: selectedRow[0].poLine,
+				releaseNum: selectedRow[0].releaseNum,
+				caCommodity: selectedRow[0].commodity,
+				productGroup: selectedRow[0].partGroup,
+				caPn: selectedRow[0].partNumber,
+				caSupplier: selectedRow[0].supplier,
+				siteCode: selectedRow[0].siteCode
+			}));
+			this.loadedPartNumber = this.caRecord().caPn;
+			this.loadPartNumberDetails(this.caRecord().caPn);
 			this.updateSupplierAndSiteCodeField(false, selectedRow[0]);
 			this.updateSiteCode();
 			this.dataModified();
-			// this.focusId = "caPo";
+			// this.focusId.set("caPo");
 			// this.doFocus();
 		}
 	}
@@ -3179,25 +3207,28 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	partInfoFromItemMaster(rec: ItemMasterDTO, flowableCustomElements?: CaCustomData[], updateOnlyCustomElements: boolean = false): void {
 		if (!updateOnlyCustomElements && this.caRecord) {
-			this.caRecord.caBuyer = rec.partBuyer;
-			this.caRecord.planner = rec.partPlanner;
-			this.caRecord.caPn = rec.partNumber;
-			this.caRecord.partDescription = rec.partDesc;
-			this.caRecord.caPnRev = rec.partRevision;
-			this.caRecord.caCommodity = rec.commRefNum;
-			this.caRecord.caModelNumber = rec.modelNumber;
-			this.caRecord.caPartCriticality = rec.partCriticalityCode;
-			// this.caRecord.partFamily = rec.partFamily;
-			this.caRecord.mslLevel = rec.mslLevel;
-			// this.caRecord.unitOfMeasure = rec.unitOfMeasure;
-			this.caRecord.productGroup = rec.prodGroup;
-			this.caRecord.productSubgroup = rec.productSubgroup;
-			this.caRecord.caEndItemSn = rec.endingSerialNumber;
-			this.caRecord.caDrawNum = rec.drawingNumber;
-			this.caRecord.caPnCost = rec.partStdCost;
+			this.caRecord.update(current => ({
+				...current,
+				caBuyer: rec.partBuyer,
+				planner: rec.partPlanner,
+				caPn: rec.partNumber,
+				partDescription: rec.partDesc,
+				caPnRev: rec.partRevision,
+				caCommodity: rec.commRefNum,
+				caModelNumber: rec.modelNumber,
+				caPartCriticality: rec.partCriticalityCode,
+				// partFamily: rec.partFamily,
+				mslLevel: rec.mslLevel,
+				// unitOfMeasure: rec.unitOfMeasure,
+				productGroup: rec.prodGroup,
+				productSubgroup: rec.productSubgroup,
+				caEndItemSn: rec.endingSerialNumber,
+				caDrawNum: rec.drawingNumber,
+				caPnCost: rec.partStdCost
+			}));
 		}
 
-		if(this.caRecord.caPn !== this.loadedPartNumber) {
+		if(this.caRecord().caPn !== this.loadedPartNumber) {
 			if (flowableCustomElements && flowableCustomElements.length > 0) {
 				flowableCustomElements = flowableCustomElements.filter(customElement => this.customDataDivArray.includes(customElement.elementId));
 				this.assignCustomDataToElement(flowableCustomElements, false, null, "G", true);
@@ -3205,29 +3236,29 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				this.clearCustomDataElementValues(this.customElementData);
 			}
 		}
-		this.loadedPartNumber = this.caRecord.caPn;
+		this.loadedPartNumber = this.caRecord().caPn;
 	}
 
 	openSupPartFindForm(): void {
-		this.focusId = 'caSupPn';
+		this.focusId.set('caSupPn');
 		this.alternateFindForm.loadComponent().then(element => {
-			element.showFindForm(false, this.caRecord.caPn);
+			element.showFindForm(false, this.caRecord().caPn);
 		});
 	}
 
 	openMfgPartFindForm(): void {
-		this.focusId = 'mfgPartNumber';
+		this.focusId.set('mfgPartNumber');
 		this.alternateFindForm.loadComponent().then(element => {
-			element.showFindForm(false, this.caRecord.caPn);
+			element.showFindForm(false, this.caRecord().caPn);
 		});
 	}
 
 	alternatePartGridClickOK(selectedRow: AlternatePartFindFormEvent): void {
-		if (this.focusId == 'caSupPn') {
-			this.caRecord.caSupPn = selectedRow[0].supplierPartNumber;
+		if (this.focusId() == 'caSupPn') {
+			this.caRecord.update(current => ({ ...current, caSupPn: selectedRow[0].supplierPartNumber }));
 			this.dataModified();
-		} else if (this.focusId == 'mfgPartNumber') {
-			this.caRecord.mfgPartNumber = selectedRow[0].mfgPartNumber;
+		} else if (this.focusId() == 'mfgPartNumber') {
+			this.caRecord.update(current => ({ ...current, mfgPartNumber: selectedRow[0].mfgPartNumber }));
 			this.dataModified();
 		}
 	}
@@ -3244,17 +3275,19 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	supplierFindFormGridClickOK(supplierRowData: SupplierFindFormEvent): void {
-		if (this.caRecord) {
+		if (this.caRecord()) {
 			//To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
-			this.caRecord.caSupplier = supplierRowData[0].supplierNumber;
-			// this.focusId = "caSupplier";
-			// this.doFocus();
-			if (supplierRowData[0] && supplierRowData[0].siteCode) {
-				this.caRecord.siteCode = supplierRowData[0].siteCode;
-			} else {
-				this.caRecord.siteCode = "";
-			}
+			const siteCode = (supplierRowData[0] && supplierRowData[0].siteCode) ? supplierRowData[0].siteCode : "";
 
+			this.caRecord.update(current => ({
+				...current,
+				caSupplier: supplierRowData[0].supplierNumber,
+				siteCode: siteCode
+			}));
+
+			// Mark for check to ensure UI updates with OnPush change detection
+			this.cdr.markForCheck();
+			this.dataModified();
 			this.onSupplierChange();
 		}
 	}
@@ -3262,18 +3295,18 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	openLocationFindForm(): void {
 		this.locationFindForm.loadComponent().then(element => {
 			let findFormParams = {
-				"moduleType": "CA",
-			};
+				"moduleType": "CA"};
 			element.showFindForm(findFormParams);
 		});
 	}
 
 	locationFindFormGridClickOK(selectedRow: LocationFindFormEvent): void {
-		if (this.caRecord && selectedRow[0]) {
-			this.caRecord.caLocation = selectedRow[0].locateCode;
+		if (this.caRecord() && selectedRow[0]) {
+			this.caRecord.update(current => ({ ...current, caLocation: selectedRow[0].locateCode }));
+			this.cdr.markForCheck();
 			this.dataModified();
 			this.locationFactoryWorkCenterChanged();
-			// this.focusId = "caLocation";
+			// this.focusId.set("caLocation");
 			// this.doFocus();
 		}
 	}
@@ -3287,26 +3320,31 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	loginIdFindFormGridClickOK(rows: LoginIdFindFormEvent): void {
 		if (this.loginIdFormType == "workSuperVisor") {
-			this.caRecord.workSupervisor = rows[0].loginId;
+			this.caRecord.update(current => ({ ...current, workSupervisor: rows[0].loginId }));
 		} else if (this.loginIdFormType == "owner") {
-			this.caRecord.owner = rows[0].loginId;
-			this.isOwnerValid = true;
+			this.caRecord.update(current => ({ ...current, owner: rows[0].loginId }));
+			this.isOwnerValid.set(true);
 		}
+		this.cdr.markForCheck();
 		this.dataModified();
 	}
 
 	openWorkCenterFindForm(): void {
 		this.workCenterFindForm.loadComponent().then(element => {
-			element.showFindForm(false, this.caType.useLocationWorkCenterRel == 'T' ? this.caRecord.caLocation : null);
+			element.showFindForm(false, this.caType.useLocationWorkCenterRel == 'T' ? this.caRecord().caLocation : null);
 		});
 	}
 
 	workCenterFindFormGridClickOK(selectedRow: WorkCenterFindFormEvent): void {
-		if (this.caRecord && selectedRow[0]) {
-			this.caRecord.workCenter = selectedRow[0].workCenter;
-			this.caRecord.workCenterDesc = selectedRow[0].wcDesc;
+		if (this.caRecord() && selectedRow[0]) {
+			this.caRecord.update(current => ({
+				...current,
+				workCenter: selectedRow[0].workCenter,
+				workCenterDesc: selectedRow[0].wcDesc
+			}));
+			this.cdr.markForCheck();
 			this.dataModified();
-			// this.focusId = "workCenter";
+			// this.focusId.set("workCenter");
 			// this.doFocus();
 		}
 	}
@@ -3318,16 +3356,23 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	selectWorkOrderFind(selectedRow: WorkOrderFindFormEvent): void {
-		if (this.caRecord && selectedRow) {
-			this.caRecord.workOrder = selectedRow.workOrder;
-			this.caRecord.caPn = selectedRow.partNumber;
-			this.loadedPartNumber = this.caRecord.caPn;
-			this.caRecord.caProject = selectedRow.project;
-			this.caRecord.caContract = selectedRow.contract;
-			this.caRecord.customerNumber = selectedRow.customerId;
-			// this.caRecord.caQtyNc = selectedRow.orderQty; // DDD: 38097 - Greg does not want qty populated from WO
+		if (this.caRecord() && selectedRow) {
+			this.caRecord.update(current => ({
+				...current,
+				workOrder: selectedRow.workOrder,
+				caPn: selectedRow.partNumber
+			}));
+			this.loadedPartNumber = this.caRecord().caPn;
+			this.caRecord.update(current => ({
+				...current,
+				caProject: selectedRow.project,
+				caContract: selectedRow.contract,
+				customerNumber: selectedRow.customerId
+			}));
+			this.cdr.markForCheck();
+			// this.caRecord().caQtyNc = selectedRow.orderQty; // DDD: 38097 - Greg does not want qty populated from WO
 			this.lookupPartNumber();
-			// this.focusId = "workOrder";
+			// this.focusId.set("workOrder");
 			// this.doFocus();
 		}
 	}
@@ -3344,13 +3389,13 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	partNumberFindFormGridClickOK(selectedRow: PartNumberFindFormEvent): void {
 		if (this.addingAssociatedPN) {
 			let flag = false;
-			this.associatedPartNumbersList.forEach(item => {
+			this.associatedPartNumbersList().forEach(item => {
 				if (this.selectedAssociatedPN.caAssociatedParts.caAssociatedPartsPk != item.caAssociatedParts.caAssociatedPartsPk
 					&& item.caAssociatedParts.partNumber == selectedRow[0].partNumber) {
 					flag = true;
 				}
 			});
-			if (flag || this.caRecord.caPn == selectedRow[0].partNumber) {
+			if (flag || this.caRecord().caPn == selectedRow[0].partNumber) {
 				let warningMessage = this.getVariMessage("PART_NUMBER_ALREADY_ASSOCIATED_WITH_CA")
 				this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 			} else {
@@ -3365,25 +3410,28 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				this.loadPartNumberDetails(selectedRow[0].partNumber);
 			}
 			this.dataModified(); ``
-			// this.focusId = "caPn";
+			// this.focusId.set("caPn");
 			// this.doFocus();
 		}
 	}
 
 	getWorkOrder() {
-		if (this.caRecord.workOrder) {
+		if (this.caRecord().workOrder) {
 			let params = {
-				"workOrder": this.caRecord.workOrder,
+				"workOrder": this.caRecord().workOrder,
 				"businessUnit": this.userData.businessUnit
 			};
 			this.caIdentificationService.getWorkOrder(params).subscribe(data => {
 				if (data.workOrder) {
-					this.caRecord.caPn = data.workOrder.partNumber;
-					this.loadedPartNumber = this.caRecord.caPn;
-					this.caRecord.caProject = data.workOrder.project;
-					this.caRecord.caContract = data.workOrder.contract;
-					this.caRecord.customerNumber = data.workOrder.customerId;
-					// this.caRecord.caQtyNc = data.workOrder.orderQty; // DDD: 38097 - Greg does not want qty populated from WO
+					this.caRecord.update(current => ({ ...current, caPn: data.workOrder.partNumber }));
+					this.loadedPartNumber = this.caRecord().caPn;
+					this.caRecord.update(current => ({
+						...current,
+						caProject: data.workOrder.project,
+						caContract: data.workOrder.contract,
+						customerNumber: data.workOrder.customerId
+					}));
+					// this.caRecord().caQtyNc = data.workOrder.orderQty; // DDD: 38097 - Greg does not want qty populated from WO
 					this.lookupPartNumber();
 				}
 			});
@@ -3391,9 +3439,9 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	lookupPartNumber(updateOnlyCustomElements: boolean = false) {
-		if (this.caRecord && this.caRecord.caPn) {
+		if (this.caRecord() && this.caRecord().caPn) {
 			let params = {
-				"partNumber": this.caRecord.caPn,
+				"partNumber": this.caRecord().caPn,
 				"businessUnit": this.userData.businessUnit,
 				"fetchFlowableCustomElements": true
 			};
@@ -3401,7 +3449,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				if (data.itemMaster) {
 					this.partInfoFromItemMaster(data.itemMaster, data.flowableCustomElements, updateOnlyCustomElements);
 				} else {
-					this.loadedPartNumber = this.caRecord.caPn;
+					this.loadedPartNumber = this.caRecord().caPn;
 				}
 				this.dataModified();
 			});
@@ -3418,10 +3466,11 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	productGroupFindFormGridClickOK(selectedRow: ProductGroupFindFormEvent): void {
-		if (this.caRecord) {
-			this.caRecord.productGroup = selectedRow[0].productGroup;
+		if (this.caRecord()) {
+			this.caRecord.update(current => ({ ...current, productGroup: selectedRow[0].productGroup }));
+			this.cdr.markForCheck();
 			this.dataModified();
-			// this.focusId = "productGroup";
+			// this.focusId.set("productGroup");
 			// this.doFocus();
 		}
 	}
@@ -3433,10 +3482,11 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	productSubGroupFindFormGridClickOK(selectedRow: ProductSubGroupFindFormEvent): void {
-		if (this.caRecord) {
-			this.caRecord.productSubgroup = selectedRow[0].productSubgroup;
+		if (this.caRecord()) {
+			this.caRecord.update(current => ({ ...current, productSubgroup: selectedRow[0].productSubgroup }));
+			this.cdr.markForCheck();
 			this.dataModified();
-			// this.focusId = "productSubgroup";
+			// this.focusId.set("productSubgroup");
 			// this.doFocus();
 		}
 	}
@@ -3448,28 +3498,30 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	contractFindFormGridClickOK(selectedRow: ContractFindFormEvent): void {
-		if (this.caRecord) {
-			this.caRecord.caContract = selectedRow[0].contract;
+		if (this.caRecord()) {
+			this.caRecord.update(current => ({ ...current, caContract: selectedRow[0].contract }));
 			if (selectedRow[0].project) {
-				this.caRecord.caProject = selectedRow[0].project;
+				this.caRecord.update(current => ({ ...current, caProject: selectedRow[0].project }));
 			}
+			this.cdr.markForCheck();
 			this.dataModified();
-			// this.focusId = "caContract";
+			// this.focusId.set("caContract");
 			// this.doFocus();
 		}
 	}
 
 	openFactoryFindForm(): void {
 		this.factoryFindForm.loadComponent().then(element => {
-			element.showFindForm("CA", false, this.caType.useLocationFactoryRel == 'T' ? this.caRecord.caLocation : null);
+			element.showFindForm("CA", false, this.caType.useLocationFactoryRel == 'T' ? this.caRecord().caLocation : null);
 		});
 	}
 
 	factoryFindFormGridClickOK(selectedRow: FactoryFindFormEvent): void {
-		if (this.caRecord) {
-			this.caRecord.caFactoryCode = selectedRow[0].factoryCode;
+		if (this.caRecord()) {
+			this.caRecord.update(current => ({ ...current, caFactoryCode: selectedRow[0].factoryCode }));
+			this.cdr.markForCheck();
 			this.dataModified();
-			// this.focusId = "caFactoryCode";
+			// this.focusId.set("caFactoryCode");
 			// this.doFocus();
 		}
 	}
@@ -3481,16 +3533,17 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			findFormParams.useContractToProgram = "F";
 			findFormParams.contract = "";
 			findFormParams.useProjectToProgram = this.caType.useProjectToProgram;
-			findFormParams.project = this.caRecord.caProject ? this.caRecord.caProject : '';
+			findFormParams.project = this.caRecord().caProject ? this.caRecord().caProject : '';
 			element.showFindForm(findFormParams);
 		});
 	}
 
 	programFindFormGridClickOK(selectedRow: ProgramFindFormEvent): void {
-		if (this.caRecord) {
-			this.caRecord.caProgramcode = selectedRow[0].programCode;
+		if (this.caRecord()) {
+			this.caRecord.update(current => ({ ...current, caProgramcode: selectedRow[0].programCode }));
+			this.cdr.markForCheck();
 			this.dataModified();
-			// this.focusId = "caProgramcode";
+			// this.focusId.set("caProgramcode");
 			// this.doFocus();
 		}
 	}
@@ -3502,9 +3555,9 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	projectFindFormGridClickOK(selectedRow: ProjectFindFormEvent): void {
-		if (this.caRecord) {
+		if (this.caRecord()) {
 			this.populateProjectRelatedFields(selectedRow[0]);
-			// this.focusId = "caProject";
+			// this.focusId.set("caProject");
 			// this.doFocus();
 		}
 	}
@@ -3516,11 +3569,15 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	customerFindFormGridClickOK(selectedRow: CustomerFindFormEvent): void {
-		if (this.caRecord) {
-			this.caRecord.customerNumber = selectedRow[0].customer;
-			this.caRecord.customerName = selectedRow[0].customerName;
+		if (this.caRecord()) {
+			this.caRecord.update(current => ({
+				...current,
+				customerNumber: selectedRow[0].customer,
+				customerName: selectedRow[0].customerName
+			}));
+			this.cdr.markForCheck();
 			this.dataModified();
-			// this.focusId = "customerNumber";
+			// this.focusId.set("customerNumber");
 			// this.doFocus();
 		}
 	}
@@ -3557,16 +3614,16 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         this.addingAssociatedPN = true;
         partNumber = partNumber?.value.toUpperCase();
 
-        let dataGrid = this.associatedPartListGrid.getGridInstance();
+        let dataGrid = this.associatedPartListGrid().getGridInstance();
         let idx = dataGrid.getRowIndexByKey(options.key);
 
-        let itemMaster = this.associatedPartNumbersList.find(item => {
+        let itemMaster = this.associatedPartNumbersList().find(item => {
             if (this.selectedAssociatedPN?.caAssociatedParts?.caAssociatedPartsPk != item.caAssociatedParts.caAssociatedPartsPk && item.caAssociatedParts.partNumber == partNumber) {
                 return item;
             }
         });
 
-        if (itemMaster || this.caRecord.caPn == partNumber) {
+        if (itemMaster || this.caRecord().caPn == partNumber) {
             dataGrid.cellValue(idx, "caAssociatedParts.partNumber", "");
             dataGrid.cellValue(idx, "partDescription", "");
             dataGrid.cellValue(idx, "partRevision", "");
@@ -3583,13 +3640,13 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 		    this.caIdentificationService.getItemMaster( params ).subscribe( data =>{
 			    if ( data.message ) {
-				    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+				    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
 				    this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 			    } else {
 				    if (data.itemMaster) {
 					    dataGrid.cellValue(idx, "partDescription", data.itemMaster.partDesc);
                         dataGrid.cellValue(idx, "partRevision", data.itemMaster.partRevision);
-						this.selectedAssociatedPN = this.associatedPartNumbersListResult[this.associatedPNRowIndex];
+						this.selectedAssociatedPN = this.associatedPartNumbersListResult()[this.associatedPNRowIndex];
 					} else {
 					    this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("INVALID_PART_NUM"), this.enums.MESSAGE_DIALOG_BOX.OK);
 				        dataGrid.cellValue(idx, "caAssociatedParts.partNumber", "");
@@ -3602,12 +3659,15 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
     }
 
 	populateProjectRelatedFields(projectRecord: GProject): void {
-		if (this.caRecord) {
-			this.caRecord.caProject = projectRecord.project;
-			this.caRecord.caPriority = projectRecord.priorityRating;
-			this.caRecord.caProjectDesc = projectRecord.projectDesc;
+		if (this.caRecord()) {
+			this.caRecord.update(current => ({
+				...current,
+				caProject: projectRecord.project,
+				caPriority: projectRecord.priorityRating,
+				caProjectDesc: projectRecord.projectDesc
+			}));
 			if (projectRecord.contract) {
-				this.caRecord.caContract = projectRecord.contract;
+				this.caRecord.update(current => ({ ...current, caContract: projectRecord.contract }));
 			}
 			this.dataModified();
 		}
@@ -3616,12 +3676,12 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	openLinkedDocumentFindForm (rowIndex: number): void {
         let row = this.getFilteredCaLinkedDocumentData()[rowIndex];
 		if (!row.modLinkFrom) {
-			this.tipSharedService.messageDialogBoxService.show(this.vari[0].CA_LINKED_DOC_MODULE_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
+			this.tipSharedService.messageDialogBoxService.show(this.lang().CA_LINKED_DOC_MODULE_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
 			return;
 		}
-        if ((row.modLinkFrom != this.caRecord.modLinkFrom || row.modLinkSn != this.caRecord.modLinkSn) &&
+        if ((row.modLinkFrom != this.caRecord().modLinkFrom || row.modLinkSn != this.caRecord().modLinkSn) &&
            (this.caPwadmin && this.caPwadmin.allowEditCaAssocDocs === 'T' &&
-            (this.caRecord.caStatus == 'NEW' || (this.canEditWithoutReverse && this.caType.editAssocDocsWoReverse))) &&
+            (this.caRecord().caStatus == 'NEW' || (this.canEditWithoutReverse() && this.caType.editAssocDocsWoReverse))) &&
            row.modLinkFrom) {
             this.findFormRowIndex = rowIndex;
             if (row.modLinkFrom == 'CA') {
@@ -3688,7 +3748,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	showAddCommentModalOnDateExtended(): boolean {
-		return (this.caType.promptDateExtendedComment == "T" && !this.domain.getIsCaCreating() && !this.areEqualDateExtensions(this.currentDateExtended, this.caRecord.caExtension));
+		return (this.caType.promptDateExtendedComment == "T" && !this.domain.getIsCaCreating() && !this.areEqualDateExtensions(this.currentDateExtended, this.caRecord().caExtension));
 	}
 
 	areEqualDateExtensions(value1: string, value2: string): boolean {
@@ -3696,9 +3756,9 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	updateModLinkNumForFindForm(modLinkNum, modLinkSn): void {
-		let dataGrid = this.caLinkedDocumentGrid.getGridInstance();
+		let dataGrid = this.caLinkedDocumentGrid().getGridInstance();
 		dataGrid.byKey(dataGrid.getKeyByRowIndex(this.findFormRowIndex)).then(data => {
-			this.caLinkedDocumentModified = true;
+			this.caLinkedDocumentModified.set(true);
 			data.modLinkNum = modLinkNum;
 			data.modLinkSn = modLinkSn;
 		});
@@ -3707,9 +3767,9 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	changeWorkCenter(): void {
 		this.dataModified();
-		if (this.caRecord.workCenter && this.caRecord.workCenter != "" && this.caRecord.workCenter != null) {
+		if (this.caRecord().workCenter && this.caRecord().workCenter != "" && this.caRecord().workCenter != null) {
 			let params: WorkCenterListRequestDTO = {
-				"workCenter": this.caRecord.workCenter,
+				"workCenter": this.caRecord().workCenter,
 				"businessUnit": this.userData.businessUnit
 			};
 			this.caIdentificationService.findWorkCenterList(params).subscribe(data => {
@@ -3717,32 +3777,32 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
 				} else {
 					if (data.workCenterList && data.workCenterList.length > 0) {
-						this.caRecord.workCenterDesc = data.workCenterList[0].wcDesc;
+						this.caRecord.update(current => ({ ...current, workCenterDesc: data.workCenterList[0].wcDesc }));
 					} else {
-						this.caRecord.workCenterDesc = "";
+						this.caRecord.update(current => ({ ...current, workCenterDesc: "" }));
 					}
 				}
 			});
 		} else {
-			this.caRecord.workCenterDesc = "";
+			this.caRecord.update(current => ({ ...current, workCenterDesc: "" }));
 		}
 	}
 
 	supplierDrillDownOpen(): void {
-		if (this.caRecord) {
-			this.showInfoDrilldownFrom(this.caRecord.caSupplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.caRecord.siteCode);
+		if (this.caRecord()) {
+			this.showInfoDrilldownFrom(this.caRecord().caSupplier, this.lang().SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.caRecord().siteCode);
 		}
 	}
 
 	partNumberDrillDownOpen(): void {
-		if (this.caRecord) {
-			this.showInfoDrilldownFrom(this.caRecord.caPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
+		if (this.caRecord()) {
+			this.showInfoDrilldownFrom(this.caRecord().caPn, this.lang().PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
 		}
 	}
 
 	ownerDrillDownOpen(): void {
-		if (this.caRecord) {
-			this.showInfoDrilldownFrom(this.caRecord.owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+		if (this.caRecord()) {
+			this.showInfoDrilldownFrom(this.caRecord().owner, this.lang().OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
 		}
 	}
 
@@ -3759,72 +3819,72 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	drilldownSupervisor(): void {
-		if (this.caRecord) {
-			this.showInfoDrillDown(this.vari[0].WORK_SUPERVISOR, {
+		if (this.caRecord()) {
+			this.showInfoDrillDown(this.lang().WORK_SUPERVISOR, {
 				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caRecord.workSupervisor,
-				businessUnit: this.caRecord.businessUnit
+				drilldownValue: this.caRecord().workSupervisor,
+				businessUnit: this.caRecord().businessUnit
 			});
 		}
 	}
 
 	drilldownBuyer(): void {
-		if (this.caRecord) {
-			this.showInfoDrillDown(this.vari[0].PART_BUYER, {
+		if (this.caRecord()) {
+			this.showInfoDrillDown(this.lang().PART_BUYER, {
 				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.BUYER,
-				drilldownValue: this.caRecord.caBuyer,
-				businessUnit: this.caRecord.businessUnit
+				drilldownValue: this.caRecord().caBuyer,
+				businessUnit: this.caRecord().businessUnit
 			});
 		}
 	}
 
 	drilldownPlanner(): void {
-		if (this.caRecord) {
-			this.showInfoDrillDown(this.vari[0].PART_PLANNER, {
+		if (this.caRecord()) {
+			this.showInfoDrillDown(this.lang().PART_PLANNER, {
 				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.PLANNER,
-				drilldownValue: this.caRecord.planner,
-				businessUnit: this.caRecord.businessUnit
+				drilldownValue: this.caRecord().planner,
+				businessUnit: this.caRecord().businessUnit
 			});
 		}
 	}
 
 	drilldownCaInspector(): void {
-		if (this.caRecord) {
-			this.showInfoDrillDown(this.vari[0].AUTHOR, {
+		if (this.caRecord()) {
+			this.showInfoDrillDown(this.lang().AUTHOR, {
 				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caRecord.caInspector,
-				businessUnit: this.caRecord.businessUnit
+				drilldownValue: this.caRecord().caInspector,
+				businessUnit: this.caRecord().businessUnit
 			});
 		}
 	}
 
 	drilldownWhoModified(): void {
-		if (this.caRecord) {
-			this.showInfoDrillDown(this.vari[0].REVISED_BY, {
+		if (this.caRecord()) {
+			this.showInfoDrillDown(this.lang().REVISED_BY, {
 				drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-				drilldownValue: this.caRecord.whoModified,
-				businessUnit: this.caRecord.businessUnit
+				drilldownValue: this.caRecord().whoModified,
+				businessUnit: this.caRecord().businessUnit
 			});
 		}
 	}
 
 	drillDownOwner(): void {
-		this.showInfoDrilldownFrom(this.caRecord.owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+		this.showInfoDrilldownFrom(this.caRecord().owner, this.lang().OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
 	}
 
 	getAllAttachmentBarSettings() {
 		let attachmentSettingsArray = [];
-		this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-		this.quantityView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-		this.standardView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
-		this.partView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+		this.criticalView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+		this.quantityView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+		this.standardView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+		this.partView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
 		this.popupView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
 		return attachmentSettingsArray.filter(settings => settings);
 	}
 
 	changeSelectedRowAssociatedPartNumbersList(index?: any) {
 		if (index >= 0) {
-			let dataGrid = this.associatedPartListGrid.getGridInstance();
+			let dataGrid = this.associatedPartListGrid().getGridInstance();
 			dataGrid.selectRowsByIndexes([index]);
 		}
 	}
@@ -3835,8 +3895,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		this.associatedPartNumbersListGenericName = GRID_CONTAINERS_GENERIC_NAMES.ASSOCIATED_PART_NUMBERS_LIST_GRID_GENERIC_NAME;
 		this.associatedPartNumbersGridConfig = this.getAssociatedPartNumbersGridConfig();
 		let params = {
-			"casn": this.caRecord.casn,
-			"businessUnit": this.caRecord.businessUnit
+			"casn": this.caRecord().casn,
+			"businessUnit": this.caRecord().businessUnit
 		};
 		if (params.casn && params.businessUnit) {
 			this.caIdentificationService.getCaAssociatedPartNumbersList(params).subscribe(data => {
@@ -3844,8 +3904,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					let warningMessage = this.getVariMessage(data.message);
 					this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 				} else {
-					this.associatedPartNumbersList = data.caAssociatedPartsList ? data.caAssociatedPartsList : [];
-					this.associatedPartNumbersListBeforeInsert = lodash.cloneDeep(this.associatedPartNumbersList);
+					this.associatedPartNumbersList.set(data.caAssociatedPartsList ? data.caAssociatedPartsList : []);
+					this.associatedPartNumbersListBeforeInsert.set(lodash.cloneDeep(this.associatedPartNumbersList()));
 					showModal('#associatedPartNumbersModal');
 				}
 			});
@@ -3854,7 +3914,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	getAssociatedPartNumbersGridConfig(): TipGridConfig<CaAssociatedPartsDTO> {
 		let gridConfig = GridComponent.getGridDefaultConfig(this.associatedPartNumbersListContainer);
-		gridConfig.columns = this.caIdentificationService.getAssociatedPartNumbersColumns(this.vari[0], this);
+		gridConfig.columns = this.caIdentificationService.getAssociatedPartNumbersColumns(this.lang(), this);
 		gridConfig.editing = {
 			"mode": 'cell',
 			"allowUpdating": this.domain.userHasEditAccess && this.domain.relatedCaTypeAllowsEdit
@@ -3862,8 +3922,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		let superOnContentReady = gridConfig.onContentReady;
 		gridConfig.onContentReady = (e) => {
 			superOnContentReady(e);
-			this.associatedPartNumbersListResult = e.component.getVisibleRows().map(row => row.data);
-			if (this.associatedPartNumbersListResult && this.associatedPartNumbersListResult.length > 0) {
+			this.associatedPartNumbersListResult.set(e.component.getVisibleRows().map(row => row.data));
+			if (this.associatedPartNumbersListResult() && this.associatedPartNumbersListResult().length > 0) {
 				let dataGrid = e.component;
 				if (dataGrid) {
 					let keys = dataGrid.getSelectedRowKeys();
@@ -3881,7 +3941,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			if (!this.addingAssociatedPN) {
 				this.selectedAssociatedPN = e.selectedRowsData[0];
 				this.origSelectedAssocPn = lodash.cloneDeep(this.selectedAssociatedPN);
-				this.associatedPNRowIndex = this.associatedPartNumbersListResult.indexOf(e.selectedRowsData[0]);
+				this.associatedPNRowIndex = this.associatedPartNumbersListResult().indexOf(e.selectedRowsData[0]);
 			} else {
 				this.changeSelectedRowAssociatedPartNumbersList(this.associatedPNRowIndex);
 			}
@@ -3890,20 +3950,20 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			if (this.addingAssociatedPN) {
 				return;
 			} else {
-				this.associatedPNRowIndex = this.associatedPartNumbersListResult.indexOf(e.data);
-				this.selectedAssociatedPN = this.associatedPartNumbersListResult[this.associatedPNRowIndex];
+				this.associatedPNRowIndex = this.associatedPartNumbersListResult().indexOf(e.data);
+				this.selectedAssociatedPN = this.associatedPartNumbersListResult()[this.associatedPNRowIndex];
 				this.origSelectedAssocPn = lodash.cloneDeep(this.selectedAssociatedPN);
 				this.changeSelectedRowAssociatedPartNumbersList(this.associatedPNRowIndex);
 			}
-			if (!(this.caRecord && this.caRecord.caStatus == 'NEW' && this.domain.userHasEditAccess  && this.domain.relatedCaTypeAllowsEdit) && (e.data && e.data.businessUnit != this.userData.businessUnit)) {
+			if (!(this.caRecord() && this.caRecord().caStatus == 'NEW' && this.domain.userHasEditAccess  && this.domain.relatedCaTypeAllowsEdit) && (e.data && e.data.businessUnit != this.userData.businessUnit)) {
 				e.component.columnOption("caAssociatedParts.partNumber", "allowEditing", false);
 			} else {
 				e.component.columnOption("caAssociatedParts.partNumber", "allowEditing", true);
 			}
 		};
 		gridConfig.onEditingStart = (e) => {
-			let index = this.associatedPartNumbersListResult.indexOf(e.data);
-			if (!this.caRecord || (this.caRecord.caStatus !== 'NEW' && !((this.caRecord.caStatus == 'WA' || this.caRecord.caStatus == 'WCL' || this.caRecord.caStatus == 'CLS')
+			let index = this.associatedPartNumbersListResult().indexOf(e.data);
+			if (!this.caRecord || (this.caRecord().caStatus !== 'NEW' && !((this.caRecord().caStatus == 'WA' || this.caRecord().caStatus == 'WCL' || this.caRecord().caStatus == 'CLS')
 				&& this.caType && this.caType.editAssocPartsWoReverse == 'T')) || !this.domain.userHasEditAccess || !this.domain.relatedCaTypeAllowsEdit) {
 				e.cancel = true;
 			} else if (this.addingAssociatedPN && this.associatedPNRowIndex != index) {
@@ -3918,41 +3978,41 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	// CA Associated Part Numbers
 	goFirstAssociatedPN() {
 		this.associatedPNRowIndex = 0;
-		this.selectedAssociatedPN = this.associatedPartNumbersListResult[0];
+		this.selectedAssociatedPN = this.associatedPartNumbersListResult()[0];
 		this.changeSelectedRowAssociatedPartNumbersList(this.associatedPNRowIndex);
 	}
 
 	goLastAssociatedPN() {
-		this.associatedPNRowIndex = this.associatedPartNumbersListResult.length - 1;
-		this.selectedAssociatedPN = this.associatedPartNumbersListResult[this.associatedPNRowIndex];
+		this.associatedPNRowIndex = this.associatedPartNumbersListResult().length - 1;
+		this.selectedAssociatedPN = this.associatedPartNumbersListResult()[this.associatedPNRowIndex];
 		this.changeSelectedRowAssociatedPartNumbersList(this.associatedPNRowIndex);
 	}
 
 	goBackAssociatedPN() {
 		this.associatedPNRowIndex--;
-		this.selectedAssociatedPN = this.associatedPartNumbersListResult[this.associatedPNRowIndex];
+		this.selectedAssociatedPN = this.associatedPartNumbersListResult()[this.associatedPNRowIndex];
 		this.changeSelectedRowAssociatedPartNumbersList(this.associatedPNRowIndex);
 	}
 
 	goNextAssociatedPN() {
 		this.associatedPNRowIndex++;
-		this.selectedAssociatedPN = this.associatedPartNumbersListResult[this.associatedPNRowIndex];
+		this.selectedAssociatedPN = this.associatedPartNumbersListResult()[this.associatedPNRowIndex];
 		this.changeSelectedRowAssociatedPartNumbersList(this.associatedPNRowIndex);
 	}
 
 	disablePrevAssociatedPN() {
-		return (this.associatedPartNumbersListResult && (this.associatedPartNumbersListResult.length < 2 || this.associatedPNRowIndex == 0)) || this.addingAssociatedPN;
+		return (this.associatedPartNumbersListResult() && (this.associatedPartNumbersListResult().length < 2 || this.associatedPNRowIndex == 0)) || this.addingAssociatedPN;
 	}
 
 	disableNextAssociatedPN() {
-		return (this.associatedPartNumbersListResult
-			&& (this.associatedPartNumbersListResult.length < 2
-				|| this.associatedPNRowIndex == this.associatedPartNumbersListResult.length - 1))
+		return (this.associatedPartNumbersListResult()
+			&& (this.associatedPartNumbersListResult().length < 2
+				|| this.associatedPNRowIndex == this.associatedPartNumbersListResult().length - 1))
 			|| this.addingAssociatedPN;
 	}
 
 	disableDeleteAssociatedPN() {
-		return (this.associatedPartNumbersListResult && this.associatedPartNumbersListResult.length == 0) || this.addingAssociatedPN || !this.selectedAssociatedPN;
+		return (this.associatedPartNumbersListResult() && this.associatedPartNumbersListResult().length == 0) || this.addingAssociatedPN || !this.selectedAssociatedPN;
 	}
 
 	closeAssociatedPNModal() {
@@ -3971,9 +4031,9 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	cancelAssociatedPN() {
 		this.addingAssociatedPN = false;
-		this.associatedPartNumbersList = lodash.clone(this.associatedPartNumbersListBeforeInsert);
+		this.associatedPartNumbersList.set(lodash.clone(this.associatedPartNumbersListBeforeInsert()));
 		this.associatedPNRowIndex = 0;
-		if (this.associatedPartNumbersListResult.length > 0) {
+		if (this.associatedPartNumbersListResult().length > 0) {
 			this.changeSelectedRowAssociatedPartNumbersList(this.associatedPNRowIndex);
 		}
 	}
@@ -3983,14 +4043,14 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			"partDescription": "",
 			"partRevision": "",
 			"caAssociatedParts": {
-				"casn": this.caRecord.casn,
+				"casn": this.caRecord().casn,
 				"businessUnit": this.userData.businessUnit,
 				"partNumber": ""
 			}
 		};
 		this.addingAssociatedPN = true;
-		this.associatedPartNumbersList.push(this.selectedAssociatedPN);
-		this.associatedPNRowIndex = this.associatedPartNumbersList.length - 1;
+		this.associatedPartNumbersList.update(list => [...list, this.selectedAssociatedPN]);
+		this.associatedPNRowIndex = this.associatedPartNumbersList().length - 1;
 		this.changeSelectedRowAssociatedPartNumbersList(this.associatedPNRowIndex);
 	}
 
@@ -4010,13 +4070,21 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				} else {
 					this.addingAssociatedPN = false;
 					this.selectedAssociatedPN = data.caAssociatedPartsDTO;
-					this.associatedPartNumbersListResult[this.associatedPNRowIndex] = data.caAssociatedPartsDTO;
+					this.associatedPartNumbersListResult.update(list => {
+						const newList = [...list];
+						newList[this.associatedPNRowIndex] = data.caAssociatedPartsDTO;
+						return newList;
+					});
 					this.changeSelectedRowAssociatedPartNumbersList(this.associatedPNRowIndex);
-					let idx = this.associatedPartNumbersList.findIndex(item => item.caAssociatedParts.partNumber == this.selectedAssociatedPN.caAssociatedParts.partNumber);
+					let idx = this.associatedPartNumbersList().findIndex(item => item.caAssociatedParts.partNumber == this.selectedAssociatedPN.caAssociatedParts.partNumber);
 					if (idx != -1) {
-						this.associatedPartNumbersList[idx] = data.caAssociatedPartsDTO;
+						this.associatedPartNumbersList.update(list => {
+							const newList = [...list];
+							newList[idx] = data.caAssociatedPartsDTO;
+							return newList;
+						});
 					}
-					this.associatedPartNumbersListBeforeInsert = lodash.clone(this.associatedPartNumbersList);
+					this.associatedPartNumbersListBeforeInsert.set(lodash.clone(this.associatedPartNumbersList()));
 				}
 			});
 		}, 0);
@@ -4025,50 +4093,57 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	deleteAssociatedPN() {
 		let params = {
 			"caAssociatedPartsDTO": this.selectedAssociatedPN,
-			"businessUnit": this.caRecord.businessUnit
+			"businessUnit": this.caRecord().businessUnit
 		};
 		this.caIdentificationService.deleteCaAssociatedPartNumber(params).subscribe(data => {
 			if (data.message) {
 				let warningMessage = this.getVariMessage(data.message);
 				this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 			} else {
-				let idx = this.associatedPartNumbersList.findIndex(item => item.caAssociatedParts.partNumber == this.selectedAssociatedPN.caAssociatedParts.partNumber);
+				let idx = this.associatedPartNumbersList().findIndex(item => item.caAssociatedParts.partNumber == this.selectedAssociatedPN.caAssociatedParts.partNumber);
 				if (idx != -1) {
-					this.associatedPartNumbersList.splice(idx, 1);
+					this.associatedPartNumbersList.update(list => {
+						const newList = [...list];
+						newList.splice(idx, 1);
+						return newList;
+					});
 				}
-				idx = this.associatedPartNumbersListResult.findIndex(item => item.caAssociatedParts.partNumber == this.selectedAssociatedPN.caAssociatedParts.partNumber);
+				idx = this.associatedPartNumbersListResult().findIndex(item => item.caAssociatedParts.partNumber == this.selectedAssociatedPN.caAssociatedParts.partNumber);
 				if (idx != -1) {
-					this.associatedPartNumbersListResult.splice(idx, 1);
+					this.associatedPartNumbersListResult.update(list => {
+						const newList = [...list];
+						newList.splice(idx, 1);
+						return newList;
+					});
 				}
 
 				this.associatedPNRowIndex = 0;
-				if (this.associatedPartNumbersListResult.length > 0) {
-					this.selectedAssociatedPN = this.associatedPartNumbersListResult[0];
+				if (this.associatedPartNumbersListResult().length > 0) {
+					this.selectedAssociatedPN = this.associatedPartNumbersListResult()[0];
 					this.changeSelectedRowAssociatedPartNumbersList(this.associatedPNRowIndex);
 				}
-				this.associatedPartNumbersListBeforeInsert = lodash.clone(this.associatedPartNumbersList);
+				this.associatedPartNumbersListBeforeInsert.set(lodash.clone(this.associatedPartNumbersList()));
 			}
 		});
 	}
 
 	openZoomMemoFormIdent: TipQaUiEvent = (e, element) => {
 		this.zoomElement = element;
-		this.zoomMemoForm.openZoomMemoForm(element)
+		this.zoomMemoForm().openZoomMemoForm(element)
 	}
 
 	updateFactoryList() {
-		this.caRecord.factoryList = [];
+		this.caRecord.update(current => ({ ...current, factoryList: [] }));
 		this.domain.factoryListCache = this.domain.factoryListCache ? this.domain.factoryListCache : {};
 		if (this.caType) {
 			let params = {
 				"caType": this.caType.type,
 				"caTypeRev": this.caType.typeRev,
 				"loginId": this.userData.loginId,
-				"businessUnit": this.userData.businessUnit,
-			};
+				"businessUnit": this.userData.businessUnit};
 			let key = JSON.stringify(params);
 			if (this.domain.factoryListCache[key]) {
-				this.caRecord.factoryList = this.domain.factoryListCache[key];
+				this.caRecord.update(current => ({ ...current, factoryList: this.domain.factoryListCache[key] }));
 			} else {
 				this.caIdentificationService.getCaFactoryCodes(params)
 					.subscribe(data => {
@@ -4077,11 +4152,11 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 							if (message.indexOf("exception") >= 0) {
 								this.warningMessage = message;
 							} else {
-								this.warningMessage = this.vari[0][message];
+								this.warningMessage = this.lang()[message];
 							}
 							this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 						} else {
-							this.caRecord.factoryList = data.factoryCodes;
+							this.caRecord.update(current => ({ ...current, factoryList: data.factoryCodes }));
 							this.domain.factoryListCache[key] = data.factoryCodes;
 						}
 					});
@@ -4099,46 +4174,43 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				if (data.message) {
 					//
 				} else {
-					this.caRecord.locationCodeList = data.locationCodesStringList;
-					this.domain.locationCodeList = data.locationCodesStringList;
-					this.caRecord.locationCodeList.sort();
+					const sortedLocationCodes = [...data.locationCodesStringList].sort();
+					this.caRecord.update(current => ({ ...current, locationCodeList: sortedLocationCodes }));
+					this.domain.locationCodeList = sortedLocationCodes;
 				}
 			});
 		} else {
-			this.caRecord.locationCodeList = this.domain.locationCodeList;
-			this.caRecord.locationCodeList.sort();
+			const sortedLocationCodes = [...this.domain.locationCodeList].sort();
+			this.caRecord.update(current => ({ ...current, locationCodeList: sortedLocationCodes }));
 		}
 	}
 
 	updateSiteCode(lookUpArrayIsReady: boolean = false): void {
-		if (this.caRecord) {
+		if (this.caRecord()) {
 			if (this.userData.restrictSupplier) {
-				this.caRecord.siteCodeList = [""];
-				let caSupplier = this.caRecord.caSupplier;
-				for (var i in this.userData.supplierSiteCodeMap[caSupplier]) {
-					this.caRecord.siteCodeList.push(this.userData.supplierSiteCodeMap[caSupplier][i]);
-				}
-				this.caRecord.siteCodeList.sort();
+				let caSupplier = this.caRecord().caSupplier;
+				const siteCodeArray = ["", ...Object.values(this.userData.supplierSiteCodeMap[caSupplier] || {})].sort();
+				this.caRecord.update(current => ({ ...current, siteCodeList: siteCodeArray }));
 				if (lookUpArrayIsReady) {
 					//Auto select the supplier if there is only one to select and then lock the field
-					if (this.caRecord.supplierList.length == 1 && this.caRecord.siteCodeList.length == 1) {
-						this.caRecord.siteCode = this.caRecord.siteCodeList[0];
-						this.lookUpUIElementById.get("siteCode").isReadOnly = true;
+					if (this.caRecord().supplierList.length == 1 && this.caRecord().siteCodeList.length == 1) {
+						this.caRecord.update(current => ({ ...current, siteCode: this.caRecord().siteCodeList[0] }));
+						this.lookUpUIElementById().get("siteCode").isReadOnly = true;
 					} else {
 						//Auto select default site code if there is multiple available in list when no Site Code is present or creating new CA record
 						if (this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'
-							&& this.caRecord.siteCodeList.indexOf(this.userData.restrictSupplierSite) > -1
-							&& (!this.caRecord.siteCode || this.domain.getIsCaCreating())) {
-							this.caRecord.siteCode = this.userData.restrictSupplierSite;
+							&& this.caRecord().siteCodeList.indexOf(this.userData.restrictSupplierSite) > -1
+							&& (!this.caRecord().siteCode || this.domain.getIsCaCreating())) {
+							this.caRecord.update(current => ({ ...current, siteCode: this.userData.restrictSupplierSite }));
 						}
 					}
 				}
 				//Clear the sitecode on supplier number change
-				if (this.caRecord.siteCodeList && this.caRecord.siteCode && this.caRecord.siteCodeList.indexOf(this.caRecord.siteCode) < 0) {
-					this.caRecord.siteCode = "";
+				if (this.caRecord().siteCodeList && this.caRecord().siteCode && this.caRecord().siteCodeList.indexOf(this.caRecord().siteCode) < 0) {
+					this.caRecord.update(current => ({ ...current, siteCode: "" }));
 				}
-				if (isNullOrUndefined(this.caRecord.siteCode)) {
-					this.caRecord.siteCode = "";
+				if (isNullOrUndefined(this.caRecord().siteCode)) {
+					this.caRecord.update(current => ({ ...current, siteCode: "" }));
 				}
 			} else {
 				this.validateSupplierAndGetSiteCodes();
@@ -4147,21 +4219,21 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	validateSupplierAndGetSiteCodes(): void {
-		if (this.caRecord && this.caRecord.caSupplier) {
+		if (this.caRecord() && this.caRecord().caSupplier) {
 			let params = {
 				"businessUnit": this.userData.businessUnit,
-				"supplier": this.caRecord.caSupplier
+				"supplier": this.caRecord().caSupplier
 			};
 			this.caIdentificationService.validateSupplier(params).subscribe(data => {
 				if (data.siteCodeList) {
-					this.caRecord.siteCodeList = data.siteCodeList;
-				} else if (this.caRecord.siteCode) {
-					this.caRecord.siteCodeList = [this.caRecord.siteCode];
+					this.caRecord.update(current => ({ ...current, siteCodeList: data.siteCodeList }));
+				} else if (this.caRecord().siteCode) {
+					this.caRecord.update(current => ({ ...current, siteCodeList: [this.caRecord().siteCode] }));
 				} else {
-					this.caRecord.siteCodeList = [];
+					this.caRecord.update(current => ({ ...current, siteCodeList: [] }));
 				}
-				if (this.caRecord.siteCodeList && this.caRecord.siteCode && this.caRecord.siteCodeList.indexOf(this.caRecord.siteCode) < 0) {
-					this.caRecord.siteCode = "";
+				if (this.caRecord().siteCodeList && this.caRecord().siteCode && this.caRecord().siteCodeList.indexOf(this.caRecord().siteCode) < 0) {
+					this.caRecord.update(current => ({ ...current, siteCode: "" }));
 				}
 			});
 		}
@@ -4169,18 +4241,13 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	updatefracasIdentifierList(): void {
 		let self = this;
-		if (this.caType && this.caType.validateFracasIdentifier != 'V') {
-			this.caRecord.fracasIdentifierList = [""];
-		} else {
-			this.caRecord.fracasIdentifierList = [];
-		}
+		const initialList = (this.caType && this.caType.validateFracasIdentifier != 'V') ? [""] : [];
 
-		if (!super.objectIsEmpty(this.caData) && this.caData.gfracasIdentifierList) {
-			this.caData.gfracasIdentifierList.forEach(function (code) {
-				self.caRecord.fracasIdentifierList.push(code.fracasIdentifier);
-			});
-			self.caRecord.fracasIdentifierList.sort();
+		if (!super.objectIsEmpty(this.caData) && this.caData().gfracasIdentifierList) {
+			const fracasIdentifiers = this.caData().gfracasIdentifierList.map(code => code.fracasIdentifier).sort();
+			this.caRecord.update(current => ({ ...current, fracasIdentifierList: [...initialList, ...fracasIdentifiers] }));
 		} else {
+			this.caRecord.update(current => ({ ...current, fracasIdentifierList: initialList }));
 			let params = {
 				"rStatus": "A",
 				"businessUnit": this.userData.businessUnit
@@ -4190,9 +4257,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 					this.warningMessage = data.message;
 					this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 				} else {
-					data.fracasIdentifierStringList.forEach(function (code) {
-						self.caRecord.fracasIdentifierList.push(code);
-					});
+					const fracasIdentifiers = data.fracasIdentifierStringList || [];
+					self.caRecord.update(current => ({ ...current, fracasIdentifierList: [...initialList, ...fracasIdentifiers] }));
 				}
 			});
 		}
@@ -4200,27 +4266,24 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	updatePartCriticalityList(): void {
 		let self = this;
-		this.caRecord.partCriticalityList = [""];
 
-		if (!super.objectIsEmpty(this.caData) && this.caData.gpartCriticalityList) {
-			this.caData.gpartCriticalityList.forEach(function (code) {
-				self.caRecord.partCriticalityList.push(code.partCriticalityCode);
-			});
+		if (!super.objectIsEmpty(this.caData) && this.caData().gpartCriticalityList) {
+			const partCriticalityCodes = ["", ...this.caData().gpartCriticalityList.map(code => code.partCriticalityCode)].sort();
+			this.caRecord.update(current => ({ ...current, partCriticalityList: partCriticalityCodes }));
 		} else {
+			this.caRecord.update(current => ({ ...current, partCriticalityList: [""] }));
 			let params = {
 				"businessUnit": this.userData.businessUnit,
 				"rStatus": "A"
 			};
 			this.caIdentificationService.listPartCriticalities(params).subscribe(data => {
 				if (data.partCriticalityList) {
-					this.caData.gpartCriticalityList = data.partCriticalityList;
-					data.partCriticalityList.forEach(code => {
-						self.caRecord.partCriticalityList.push(code.partCriticalityCode);
-					});
+					this.caData().gpartCriticalityList = data.partCriticalityList;
+					const partCriticalityCodes = ["", ...data.partCriticalityList.map(code => code.partCriticalityCode)].sort();
+					self.caRecord.update(current => ({ ...current, partCriticalityList: partCriticalityCodes }));
 				}
 			});
 		}
-		self.caRecord.partCriticalityList.sort();
 	}
 
 	extendedCommentsOk() {
@@ -4229,14 +4292,14 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
     extendedCommentsOkClick() {
 		hideModal('#addCommentsCaIdent');
-        this.dateExtendedComments = this.vari[0].DATE_EXTENDED_CHANGED + dateToFrmtDate( this.caRecord.caExtension ) + '\r\n' + this.dateExtendedComments;
+        this.dateExtendedComments = this.lang().DATE_EXTENDED_CHANGED + dateToFrmtDate( this.caRecord().caExtension ) + '\r\n' + this.dateExtendedComments;
     }
 
 	columnValueChanged(e, fieldName) {
         e.editorOptions.onValueChanged = (args) => {
             // TODO: Fix hlog usage - $log.info('onValueChanged', args);
             e.row.data[fieldName] = args.value ? args.value.toUpperCase() : null;
-            this.caLinkedDocumentModified = true;
+            this.caLinkedDocumentModified.set(true);
             this.dataModified();
         };
     }
@@ -4249,10 +4312,10 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		}
 
 		if (isNaN(e.value)) {
-			errorMessage = this.vari[0].INVALID_NUMERIC_FORMAT;
+			errorMessage = this.lang().INVALID_NUMERIC_FORMAT;
 		}
 		else if (e.value < 0) {
-			errorMessage = this.vari[0].DOCUMENT_NUMBER_CANNOT_BE_NEGATIVE;
+			errorMessage = this.lang().DOCUMENT_NUMBER_CANNOT_BE_NEGATIVE;
 		}
 		if (errorMessage) {
 			this.tipSharedService.messageDialogBoxService.show(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -4264,24 +4327,24 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	setLinkedDocumentSequenceNumber(sequence: number, rowIndex: number): void {
-		let dataGrid = this.caLinkedDocumentGrid.getGridInstance();
+		let dataGrid = this.caLinkedDocumentGrid().getGridInstance();
         let key = dataGrid.getKeyByRowIndex(rowIndex);
-        let index: number = this.caLinkedDocumentGridData.findIndex(row => row.caLinkedDocumentsPk === key.caLinkedDocumentsPk);
+        let index: number = this.caLinkedDocumentGridData().findIndex(row => row.caLinkedDocumentsPk === key.caLinkedDocumentsPk);
 
 		if (index > -1) {
-            this.caLinkedDocumentGrid.results[index].modLinkSn = sequence;
-            this.caLinkedDocumentGrid.results[index].modLinkNum = sequence ? sequence.toString() : null;
-			this.updateLinkedDocumentModificationDetails(this.caLinkedDocumentGrid.results[index]);
+            this.caLinkedDocumentGrid().results[index].modLinkSn = sequence;
+            this.caLinkedDocumentGrid().results[index].modLinkNum = sequence ? sequence.toString() : null;
+			this.updateLinkedDocumentModificationDetails(this.caLinkedDocumentGrid().results[index]);
         }
 	}
 
 	updateLinkedDocumentModificationDetails(modifiedRow: ExtendedCaLinkedDocuments) {
-		this.caLinkedDocumentModified = true;
+		this.caLinkedDocumentModified.set(true);
 		this.dataModified();
 	}
 
 	isAssociatedPartFindFormEnable() {
-		return (this.caRecord.caStatus == 'NEW' || ((this.caRecord.caStatus == 'WA' || this.caRecord.caStatus == 'WCL' || this.caRecord.caStatus == 'CLS')
+		return (this.caRecord().caStatus == 'NEW' || ((this.caRecord().caStatus == 'WA' || this.caRecord().caStatus == 'WCL' || this.caRecord().caStatus == 'CLS')
 			&& this.caType && this.caType.editAssocPartsWoReverse == 'T')) && this.domain.userHasEditAccess && this.domain.relatedCaTypeAllowsEdit;
 	}
 
@@ -4294,11 +4357,11 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		this.updateRecordsToElementsRelation();
 		let caType = this.caType.type;
 		let typeRev = this.caType.typeRev;
-		let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
-		let quantityView = uiLayoutUtils.getViewWithoutDataSources(this.quantityView, true);
-		let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView, true);
-		let partView = uiLayoutUtils.getViewWithoutDataSources(this.partView, true);
-		let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+		let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView(), true);
+		let quantityView = uiLayoutUtils.getViewWithoutDataSources(this.quantityView(), true);
+		let standardView = uiLayoutUtils.getViewWithoutDataSources(this.standardView(), true);
+		let partView = uiLayoutUtils.getViewWithoutDataSources(this.partView(), true);
+		let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView(), true);
 		let popupView = uiLayoutUtils.getViewWithoutDataSources(this.popupView, true);
 
 		let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": adminDrawerView, "popupView": popupView };
@@ -4315,7 +4378,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 		$log.info("UI Layout save obj:", params);
 		super.saveUILayout(params).then(result => {
 			if (result.message) {
-				this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+				this.warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
 				this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
 			}
 		});
@@ -4485,7 +4548,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
            row.modLinkFrom) {
             if (row.modLinkFrom == 'CA') {
                 let casn = row.modLinkSn;
-				this.navigate(['/app/correctiveaction/caidentification'], { "casn": casn, "caReturnState": this.router.url, "caReturnStateCasn": this.caRecord.casn });
+				this.navigate(['/app/correctiveaction/caidentification'], { "casn": casn, "caReturnState": this.router.url, "caReturnStateCasn": this.caRecord().casn });
             } else if (row.modLinkFrom == 'NC') {
                 let ncsn = row.modLinkSn;
                 this.navigate(['/app/nonconformance/ncidentification'], { "ncsn": ncsn, "stateToReturn": this.router.url });
@@ -4547,7 +4610,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         return this.caIdentificationService.saveNcDiscrepancy( params_C )
             .subscribe( data2 => {
                 if (data2?.message) {
-                    let warningMessage = this.vari[0][data2.message] ? this.vari[0][data2.message] : data2.message;
+                    let warningMessage = this.lang()[data2.message] ? this.lang()[data2.message] : data2.message;
 					this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (this.nonconformancedomain) {
@@ -4583,7 +4646,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             return this.caIdentificationService.saveChProductComplaint( params_C )
                 .subscribe( data2 => {
                     if (data2.message) {
-                        let warningMessage = this.vari[0][data2.message] ? this.vari[0][data2.message] : data2.message;
+                        let warningMessage = this.lang()[data2.message] ? this.lang()[data2.message] : data2.message;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.chData.chProductComplaint = data2.chProductComplaint;
@@ -4658,8 +4721,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             "loginId":            this.userData.loginId,
             "businessUnit":       this.userData.businessUnit,
             "recordBusinessUnit": this.stateParams.caDataInfo.parentRecord.businessUnit,
-            "rskTaskPlans":       this.stateParams.caDataInfo.parentRecord.rskTaskPlanGridData,
-        };
+            "rskTaskPlans":       this.stateParams.caDataInfo.parentRecord.rskTaskPlanGridData};
         return firstValueFrom(this.caIdentificationService.saveRskTaskPlans(request)).then(data => {
             if (data?.message) {
 				this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -4706,11 +4768,10 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	getCaRecordInfoAfterDescrpCreation(): Promise<any> {
         let params = {
-            "casn":         this.caRecord.casn,
+            "casn":         this.caRecord().casn,
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId,
-            "isCaViewOnly": true,
-        };
+            "isCaViewOnly": true};
         return firstValueFrom(this.caIdentificationService.getCaData(params))
             .then(data => {
                 if (data?.message) {
@@ -4721,9 +4782,9 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                         // this.domain.setDomainData( data );
                         super.updateDomainData(data);
                         this.caData = data;
-                        this.caRecord = this.caData.caResults;
-						this.loadedPartNumber = this.caRecord.caPn;
-                        this.domain.setCaRecord(this.caRecord);
+                        this.caRecord.set(this.caData().caResults);
+						this.loadedPartNumber = this.caRecord().caPn;
+                        this.domain.setCaRecord(this.caRecord());
                     }
                 }
             });
@@ -4733,24 +4794,24 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         if (this.isFromCaUIConfig || !this.caRecord) {
             return false;
         } else {
-            return !this.caLinkedDocumentModified &&
+            return !this.caLinkedDocumentModified() &&
                     this.caRecord &&
                     this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowEditCaAssocDocs === "T" &&
-                    (this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'NA' || (this.canEditWithoutReverse && this.caType?.editAssocDocsWoReverse === "T")) &&
+                    (this.caRecord()?.caStatus == 'NEW' || this.caRecord()?.caStatus == 'NA' || (this.canEditWithoutReverse() && this.caType?.editAssocDocsWoReverse === "T")) &&
                     !this.isStatusViewOnly;
         }
     }
 
     canDeleteCaLinkedDocument(): boolean {
         if (!this.isFromCaUIConfig &&
-            !this.caLinkedDocumentModified &&
+            !this.caLinkedDocumentModified() &&
             this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowEditCaAssocDocs === "T" &&
             this.caRecord &&
-            (this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'NA' || (this.canEditWithoutReverse && this.caType?.editAssocDocsWoReverse === "T")) &&
+            (this.caRecord()?.caStatus == 'NEW' || this.caRecord()?.caStatus == 'NA' || (this.canEditWithoutReverse() && this.caType?.editAssocDocsWoReverse === "T")) &&
             !this.isStatusViewOnly) {
             let row = this.getCurrentCaLinkedDocument();
             if (row && !(this.conditionalModules.includes(row.modLinkFrom) && row.ismaster == 'T')) {
-                return row.modLinkFrom != this.caRecord.modLinkFrom || row.modLinkSn != this.caRecord.modLinkSn;
+                return row.modLinkFrom != this.caRecord().modLinkFrom || row.modLinkSn != this.caRecord().modLinkSn;
             } else {
                 return false;
             }
@@ -4762,21 +4823,22 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	deleteCaLinkedDocument () {
         if (this.canDeleteCaLinkedDocument()) {
             this.dataModified();
-			let dataGrid = this.caLinkedDocumentGrid.getGridInstance();
+			let dataGrid = this.caLinkedDocumentGrid().getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
             if (keys.length > 0) {
                 let rowIndex = dataGrid.getRowIndexByKey(keys[0]);
                 let rows = this.getFilteredCaLinkedDocumentData();
                 let row = rows[rowIndex];
                 row.rStatus = "I";
-                this.caLinkedDocumentGridDataDeleteData.push(row);
-                for (let i = 0; i < this.caLinkedDocumentGridData.length; i++) {
-                    if (this.caLinkedDocumentGridData[i].casn == row.casn &&
-                                   this.caLinkedDocumentGridData[i].modLinkFrom == row.modLinkFrom &&
-                                   this.caLinkedDocumentGridData[i].modLinkSn == row.modLinkSn &&
-                                   this.caLinkedDocumentGridData[i].businessUnit == row.businessUnit) {
-                        this.caLinkedDocumentGridData.splice(i, 1);
-						this.caLinkedDocumentLocallySavedGridData = lodash.clone(this.caLinkedDocumentGridData);
+                this.caLinkedDocumentGridDataDeleteData.update(data => [...data, row]);
+                const gridData = this.caLinkedDocumentGridData();
+                for (let i = 0; i < gridData.length; i++) {
+                    if (gridData[i].casn == row.casn &&
+                                   gridData[i].modLinkFrom == row.modLinkFrom &&
+                                   gridData[i].modLinkSn == row.modLinkSn &&
+                                   gridData[i].businessUnit == row.businessUnit) {
+                        this.caLinkedDocumentGridData.update(data => data.filter((_, index) => index !== i));
+						this.caLinkedDocumentLocallySavedGridData.set(lodash.clone(this.caLinkedDocumentGridData()));
                         return;
                     }
                 }
@@ -4785,7 +4847,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
     }
 
 	getCurrentCaLinkedDocument() {
-        let dataGrid = this.caLinkedDocumentGrid.getGridInstance();
+        let dataGrid = this.caLinkedDocumentGrid().getGridInstance();
         if (dataGrid) {
             let keys = dataGrid.getSelectedRowKeys();
             if (keys.length > 0) {
@@ -4801,12 +4863,12 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
     }
 
 	getFilteredCaLinkedDocumentData () {
-        let dataGrid = this.caLinkedDocumentGrid.getGridInstance();
+        let dataGrid = this.caLinkedDocumentGrid().getGridInstance();
         if ( dataGrid ) {
             let filterExpr = dataGrid.getCombinedFilter();
             let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
 
-            let query = Query(this.caLinkedDocumentGridData);
+            let query = Query(this.caLinkedDocumentGridData());
             if (filterExpr) {
                 query = query.filter(filterExpr);
             }
@@ -4820,12 +4882,11 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         if (this.isFromCaUIConfig || !this.caRecord) {
             return false;
         } else {
-            return (
-                this.caRecord && (this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'NA' || (this.canEditWithoutReverse && this.caType?.editAssocDocsWoReverse === "T")) &&
+            return (this.caRecord() && (this.caRecord().caStatus == 'NEW' || this.caRecord().caStatus == 'NA' || (this.canEditWithoutReverse() && this.caType?.editAssocDocsWoReverse === "T")) &&
                 this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowEditCaAssocDocs === "T" &&
-                this.caLinkedDocumentModified &&
+                this.caLinkedDocumentModified() &&
                 !this.isStatusViewOnly &&
-				this.caLinkedDocumentGridData.every((data) => data.modLinkSn && data.modLinkFrom));
+				this.caLinkedDocumentGridData().every((data) => data.modLinkSn && data.modLinkFrom));
         }
     }
 
@@ -4833,24 +4894,24 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         if (this.isFromCaUIConfig || !this.caRecord) {
             return false;
         } else {
-            return this.caLinkedDocumentModified;
+            return this.caLinkedDocumentModified();
         }
     }
 
     createCaLinkedDocument () {
         if (this.canCreateCaLinkedDocument()) {
-            let dataGrid = this.caLinkedDocumentGrid.getGridInstance();
+            let dataGrid = this.caLinkedDocumentGrid().getGridInstance();
             let caLinkedDocument= {
 				"caLinkedDocumentsPk": 	this.getTempLinkedDocPk(),
-                "casn":         		this.caRecord.casn,
+                "casn":         		this.caRecord().casn,
                 "modLinkFrom":  		null,
                 "modLinkSn":    		0,
                 "modLinkNum":   		null,
                 "ismaster":     		'F',
                 "businessUnit": 		this.userData.businessUnit
             };
-            this.caLinkedDocumentGridData.push(caLinkedDocument);
-            this.caLinkedDocumentModified = true;
+            this.caLinkedDocumentGridData.update(data => [...data, caLinkedDocument]);
+            this.caLinkedDocumentModified.set(true);
             this.dataModified();
             dataGrid.refresh();
             setTimeout(() => {
@@ -4862,20 +4923,20 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	saveCaLinkedDocument() {
         if (this.canSaveCaLinkedDocument()) {
             if (this.validateMaster()) {
-				const allRowsValid = this.caLinkedDocumentGridData.every((data) => data.modLinkSn != null);
+				const allRowsValid = this.caLinkedDocumentGridData().every((data) => data.modLinkSn != null);
 				if (!allRowsValid) {
-					this.tipSharedService.messageDialogBoxService.show(this.vari[0].ENTER_VALID_DOCUMENT_NUMBER, this.enums.MESSAGE_DIALOG_BOX.OK);
+					this.tipSharedService.messageDialogBoxService.show(this.lang().ENTER_VALID_DOCUMENT_NUMBER, this.enums.MESSAGE_DIALOG_BOX.OK);
 					return;
 				}
 
-				const dataGrid = this.caLinkedDocumentGrid.getGridInstance();
+				const dataGrid = this.caLinkedDocumentGrid().getGridInstance();
 				if (dataGrid) {
 					dataGrid.refresh();
 					dataGrid.repaint();
 				}
 
-				this.caLinkedDocumentGridData.forEach(linkedDoc => {
-					const storedData = this.caLinkedDocumentLocallySavedGridData.find((savedDoc) => savedDoc.caLinkedDocumentsPk == linkedDoc.caLinkedDocumentsPk);
+				this.caLinkedDocumentGridData().forEach(linkedDoc => {
+					const storedData = this.caLinkedDocumentLocallySavedGridData().find((savedDoc) => savedDoc.caLinkedDocumentsPk == linkedDoc.caLinkedDocumentsPk);
 					if ((!storedData || storedData.modLinkSn !== linkedDoc.modLinkSn || storedData.modLinkNum !== linkedDoc.modLinkNum
 						|| storedData.modLinkFrom !== linkedDoc.modLinkFrom) && linkedDoc.modLinkFrom === 'NC') {
 						this.getNcLettersAndPromptUser(linkedDoc);
@@ -4884,14 +4945,14 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 				this.updateLinkedDocumentGridDataInMemory();
             } else {
-				this.tipSharedService.messageDialogBoxService.show(this.vari[0].MORE_THAN_ONE_UNIQUE_MASTER_WARN, this.enums.MESSAGE_DIALOG_BOX.OK);
+				this.tipSharedService.messageDialogBoxService.show(this.lang().MORE_THAN_ONE_UNIQUE_MASTER_WARN, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         }
     }
 
 	updateLinkedDocumentGridDataInMemory() {
-		this.caLinkedDocumentModified = false;
-		this.caLinkedDocumentLocallySavedGridData = lodash.cloneDeep(this.caLinkedDocumentGridData);
+		this.caLinkedDocumentModified.set(false);
+		this.caLinkedDocumentLocallySavedGridData.set(lodash.cloneDeep(this.caLinkedDocumentGridData()));
 	}
 
 	getNcLettersAndPromptUser(linkedDoc: ExtendedCaLinkedDocuments) {
@@ -4905,7 +4966,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			this.linkedDocPkForLinkNcLetter = linkedDoc.caLinkedDocumentsPk;
 
             if (ncLines && ncLines.length > 1) {
-                this.associatedNcLetterListGridData = ncLines;
+                this.associatedNcLetterListGridData.set(ncLines);
                 this.openAssociatedNcLetterSelectModal(false);
             } else {
                 this.saveLinkedNcLetterInformation(ncLines);
@@ -4914,7 +4975,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
     }
 
 	clickNcLetterResultOkFunction () {
-        let dataGrid = this.associatedNcLetterListGrid.getGridInstance();
+        let dataGrid = this.associatedNcLetterListGrid().getGridInstance();
 		let selectedRows = dataGrid.getSelectedRowsData();
         if ( selectedRows.length > 0 ) {
 			hideModal('#associatedNcLetterSelect');
@@ -4930,7 +4991,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             ncLetters.push(ncLine.ncLetter);
         });
 
-        this.caLinkedDocumentGridData.forEach((caLinkedDocument)=> {
+        this.caLinkedDocumentGridData().forEach((caLinkedDocument)=> {
             if (caLinkedDocument.caLinkedDocumentsPk === this.linkedDocPkForLinkNcLetter) {
                 caLinkedDocument.ncLetters = ncLetters;
             }
@@ -4951,8 +5012,9 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	validateMaster(): boolean {
         let masterCount = 0;
-        for (let i = 0; i < this.caLinkedDocumentGridData.length; i++) {
-            if (this.caLinkedDocumentGridData[i].ismaster == 'T') {
+        const gridData = this.caLinkedDocumentGridData();
+        for (let i = 0; i < gridData.length; i++) {
+            if (gridData[i].ismaster == 'T') {
                 masterCount++;
             }
         }
@@ -4991,7 +5053,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             }
 			showModal('#associatedNcLetterSelect' );
         } else {
-            let warningMessage = this.vari[0].MORE_THAN_ONE_NC_LETTER_EXIST_CHOOSE;
+            let warningMessage = this.lang().MORE_THAN_ONE_NC_LETTER_EXIST_CHOOSE;
 			this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 .then(response => {
                     this.openAssociatedNcLetterSelectModal(true);
@@ -5001,7 +5063,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	geNcLetterListGrid() {
 		let gridConfig = GridComponent.getGridDefaultConfig(this.associatedNcLetterListConfigGenericName);
-		gridConfig.columns = this.getNcLetterListGridColumns(this.vari[0]);
+		gridConfig.columns = this.getNcLetterListGridColumns(this.lang());
 		gridConfig.selection = {
 			"mode": 'multiple'
 		};
@@ -5022,36 +5084,46 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 			{
 				"alignment": 'center',
 				"dataField": 'ncLetter',
-				"caption": 	lang["LETTER"],
-			},
+				"caption": 	lang["LETTER"]},
 			{
 				"alignment": 'center',
 				"dataField": 'defectCode',
-				"caption": lang["DEFECT_CODE"],
-			}
+				"caption": lang["DEFECT_CODE"]}
 		];
 		return columns;
 	}
 
 	cancelCaLinkedDocumentChanges (): void {
         if (this.canCancelCaLinkedDocument()) {
-            if (this.caLinkedDocumentModified) {
-                for (let i = 0; i < this.caLinkedDocumentGridData.length; i++) {
-					const rowPk = this.caLinkedDocumentGridData[i].caLinkedDocumentsPk;
-                    for (let a = 0; a < this.caLinkedDocumentLocallySavedGridData.length; a++) {
-						if (this.caLinkedDocumentLocallySavedGridData[a].caLinkedDocumentsPk === rowPk) {
-							this.caLinkedDocumentGridData[i] = lodash.clone(this.caLinkedDocumentLocallySavedGridData[a]);
+            if (this.caLinkedDocumentModified()) {
+                const gridData = this.caLinkedDocumentGridData();
+                const savedData = this.caLinkedDocumentLocallySavedGridData();
+                const updatedGridData = [];
+
+                for (let i = 0; i < gridData.length; i++) {
+					const rowPk = gridData[i].caLinkedDocumentsPk;
+                    let foundMatch = false;
+                    for (let a = 0; a < savedData.length; a++) {
+						if (savedData[a].caLinkedDocumentsPk === rowPk) {
+							updatedGridData.push(lodash.clone(savedData[a]));
+                            foundMatch = true;
+                            break;
 						}
 					}
 
-					const rowExists = this.caLinkedDocumentLocallySavedGridData.some((localData) => localData.caLinkedDocumentsPk === rowPk);
-					if (!rowExists) {
-						this.caLinkedDocumentGridData.splice(i, 1);
-					}
+					const rowExists = savedData.some((localData) => localData.caLinkedDocumentsPk === rowPk);
+					if (!rowExists && !foundMatch) {
+						// Row doesn't exist in saved data, skip it (effectively removing it)
+					} else if (!foundMatch) {
+                        updatedGridData.push(gridData[i]);
+                    }
                 }
+
+                // Update the signal with the restored data
+                this.caLinkedDocumentGridData.set(updatedGridData);
             }
 
-            this.caLinkedDocumentModified = false;
+            this.caLinkedDocumentModified.set(false);
         }
     }
 
@@ -5070,11 +5142,11 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	getDefaultContacts(): void {
-		if (this.caRecord && this.caRecord.caSupplier) {
+		if (this.caRecord() && this.caRecord().caSupplier) {
 			let params = {
-				"supplier": this.caRecord.caSupplier,
-				"siteCode": isNullOrEmpty(this.caRecord.siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.caRecord.siteCode,
-				"businessUnit": this.caRecord.businessUnit
+				"supplier": this.caRecord().caSupplier,
+				"siteCode": isNullOrEmpty(this.caRecord().siteCode) ? this.userData.businessUnitObj.defaultSiteCode : this.caRecord().siteCode,
+				"businessUnit": this.caRecord().businessUnit
 			};
 
 			this.caIdentificationService.getSupplierDefaultContacts(params).subscribe(data => {
@@ -5093,24 +5165,24 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	}
 
 	changeState() {
-        this.continueWithoutSaving = true;
+        this.continueWithoutSaving.set(true);
         if (this.goingToStateWithoutSaving) {
 			TipAttachmentBarComponent.cancelAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
                 this.navigate([this.goingToStateWithoutSaving]);
                 this.domain.setIsCaCreating( false );
                 this.domain.setIsCaUpdating( false );
-                if (this.caRecord) {
-                    this.caRecord = this.caData.caResults = lodash.clone( this.caRecordOrig );
-					this.loadedPartNumber = this.caRecord.caPn;
+                if (this.caRecord()) {
+                    this.caRecord.set(this.caData().caResults = lodash.clone( this.caRecordOrig )); this.caData().caResults = this.caRecord();
+					this.loadedPartNumber = this.caRecord().caPn;
                 }
             });
         }
     }
 
 	doFocus() {
-        if (this.focusId) { //set focus for validation.
-            super.doFocus(this.focusId);
-            this.focusId = "";
+        if (this.focusId()) { //set focus for validation.
+            super.doFocus(this.focusId());
+            this.focusId.set("");
         }
     }
 
@@ -5141,47 +5213,50 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         };
         this.tipSharedService.angularDataService.findNonconformanceListFindForm(params).subscribe(data =>{
             if (data?.nonconformanceList && data?.nonconformanceList?.length == 1 && data?.nonconformanceList[0]) {
-                this.caRecord.caPn =              data.nonconformanceList[0].ncPn;
-				this.loadedPartNumber = 		  this.caRecord.caPn;
-                this.caRecord.caPnRev =           data.nonconformanceList[0].ncPnRev;
-                this.caRecord.caSupplier =        data.nonconformanceList[0].ncSupplier;
-                this.caRecord.siteCode =          data.nonconformanceList[0].siteCode;
-                this.caRecord.workOrder =         data.nonconformanceList[0].workOrder;
-                this.caRecord.caCommodity =       data.nonconformanceList[0].ncCommodity;
-                this.caRecord.caContract =        data.nonconformanceList[0].ncContract;
-                this.caRecord.caModelNumber =     data.nonconformanceList[0].ncModelNumber;
-                this.caRecord.caProject =         data.nonconformanceList[0].ncProject;
-                this.caRecord.caPo =              data.nonconformanceList[0].ncPo;
-                this.caRecord.caQtyNc =           data.nonconformanceList[0].ncQtyNc;
-                this.caRecord.caLotQty =          data.nonconformanceList[0].ncLotQty;
-                this.caRecord.caQtyInsp =         data.nonconformanceList[0].ncQtyInsp;
-                this.caRecord.caLn =              data.nonconformanceList[0].ncLn;
-                this.caRecord.releaseNum =        data.nonconformanceList[0].releaseNum;
-                this.caRecord.mslLevel =          data.nonconformanceList[0].mslLevel;
-                this.caRecord.caPartCriticality = data.nonconformanceList[0].ncPartCriticality;
-                this.caRecord.caPriority =        data.nonconformanceList[0].ncPriority;
-                this.caRecord.modLinkSn =         data.nonconformanceList[0].ncsn;
-                this.caRecord.caLocation =        data.nonconformanceList[0].ncLocation;
-                this.caRecord.caFactoryCode =     data.nonconformanceList[0].ncFactoryCode;
-                this.caRecord.fracasIdentifier =  data.nonconformanceList[0].fracasIdentifier;
-                this.caRecord.caProgramCode =     data.nonconformanceList[0].ncProgramcode;
-                this.caRecord.caSummary =         data.nonconformanceList[0].ncSummary;
-                this.caRecord.caBuyer =           data.nonconformanceList[0].ncBuyer;
-                this.caRecord.caSupPn =           data.nonconformanceList[0].ncSupPn;
-                this.caRecord.mfgPartNumber =     data.nonconformanceList[0].mfgPartNumber;
-                this.caRecord.caDrawNum =         data.nonconformanceList[0].ncDrawNum;
-                this.caRecord.caDrawRev =         data.nonconformanceList[0].ncDrawRev;
-                this.caRecord.workCenter =        data.nonconformanceList[0].workCenter;
-                this.caRecord.planner =           data.nonconformanceList[0].planner;
-                this.caRecord.lotNumber =         data.nonconformanceList[0].lotNumber;
-                this.caRecord.productGroup =      data.nonconformanceList[0].productGroup;
-                this.caRecord.productSubgroup =   data.nonconformanceList[0].productSubgroup;
-                this.caRecord.customerNumber =    data.nonconformanceList[0].customerNumber;
-                this.caRecord.salesOrderNumber =  data.nonconformanceList[0].salesOrderNumber;
-                this.caRecord.salesOrderLineNumber = data.nonconformanceList[0].salesOrderLineNumber;
-                this.caRecord.workSupervisor =    data.nonconformanceList[0].workSupervisor;
-				getCustomerName(this.caRecord.customerNumber, this.userData.businessUnit, this.angularDataService).then(customerName => {
-                    this.caRecord.customerName = customerName;
+                this.caRecord.update(current => ({
+                	...current,
+                	caPn: data.nonconformanceList[0].ncPn,
+                	caPnRev: data.nonconformanceList[0].ncPnRev,
+                	caSupplier: data.nonconformanceList[0].ncSupplier,
+                	siteCode: data.nonconformanceList[0].siteCode,
+                	workOrder: data.nonconformanceList[0].workOrder,
+                	caCommodity: data.nonconformanceList[0].ncCommodity,
+                	caContract: data.nonconformanceList[0].ncContract,
+                	caModelNumber: data.nonconformanceList[0].ncModelNumber,
+                	caProject: data.nonconformanceList[0].ncProject,
+                	caPo: data.nonconformanceList[0].ncPo,
+                	caQtyNc: data.nonconformanceList[0].ncQtyNc,
+                	caLotQty: data.nonconformanceList[0].ncLotQty,
+                	caQtyInsp: data.nonconformanceList[0].ncQtyInsp,
+                	caLn: data.nonconformanceList[0].ncLn,
+                	releaseNum: data.nonconformanceList[0].releaseNum,
+                	mslLevel: data.nonconformanceList[0].mslLevel,
+                	caPartCriticality: data.nonconformanceList[0].ncPartCriticality,
+                	caPriority: data.nonconformanceList[0].ncPriority,
+                	modLinkSn: data.nonconformanceList[0].ncsn,
+                	caLocation: data.nonconformanceList[0].ncLocation,
+                	caFactoryCode: data.nonconformanceList[0].ncFactoryCode,
+                	fracasIdentifier: data.nonconformanceList[0].fracasIdentifier,
+                	caProgramCode: data.nonconformanceList[0].ncProgramcode,
+                	caSummary: data.nonconformanceList[0].ncSummary,
+                	caBuyer: data.nonconformanceList[0].ncBuyer,
+                	caSupPn: data.nonconformanceList[0].ncSupPn,
+                	mfgPartNumber: data.nonconformanceList[0].mfgPartNumber,
+                	caDrawNum: data.nonconformanceList[0].ncDrawNum,
+                	caDrawRev: data.nonconformanceList[0].ncDrawRev,
+                	workCenter: data.nonconformanceList[0].workCenter,
+                	planner: data.nonconformanceList[0].planner,
+                	lotNumber: data.nonconformanceList[0].lotNumber,
+                	productGroup: data.nonconformanceList[0].productGroup,
+                	productSubgroup: data.nonconformanceList[0].productSubgroup,
+                	customerNumber: data.nonconformanceList[0].customerNumber,
+                	salesOrderNumber: data.nonconformanceList[0].salesOrderNumber,
+                	salesOrderLineNumber: data.nonconformanceList[0].salesOrderLineNumber,
+                	workSupervisor: data.nonconformanceList[0].workSupervisor
+                }));
+				this.loadedPartNumber = this.caRecord().caPn;
+				getCustomerName(this.caRecord().customerNumber, this.userData.businessUnit, this.angularDataService).then(customerName => {
+                    this.caRecord.update(current => ({ ...current, customerName: customerName }));
 					this.lookupPartNumber();
 					this.onSupplierChange();
                 })
@@ -5201,46 +5276,49 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
         this.tipSharedService.angularDataService.findCorrectiveAction(params).subscribe(data =>{
             if (data?.correctiveActionList && data?.correctiveActionList?.length == 1 && data?.correctiveActionList[0]) {
-                this.caRecord.caPn =              data.correctiveActionList[0].caPn;
-				this.loadedPartNumber = 		  this.caRecord.caPn;
-                this.caRecord.caPnRev =           data.correctiveActionList[0].caPnRev;
-                this.caRecord.caSupplier =        data.correctiveActionList[0].caSupplier;
-                this.caRecord.siteCode =          data.correctiveActionList[0].siteCode;
-                this.caRecord.workOrder =         data.correctiveActionList[0].workOrder;
-                this.caRecord.caCommodity =       data.correctiveActionList[0].caCommodity;
-                this.caRecord.caContract =        data.correctiveActionList[0].caContract;
-                this.caRecord.caModelNumber =     data.correctiveActionList[0].caModelNumber;
-                this.caRecord.caProject =         data.correctiveActionList[0].caProject;
-                this.caRecord.caPo =              data.correctiveActionList[0].caPo;
-                this.caRecord.caQtyNc =           data.correctiveActionList[0].caQtyNc;
-                this.caRecord.caLotQty =          data.correctiveActionList[0].caLotQty;
-                this.caRecord.caQtyInsp =         data.correctiveActionList[0].caQtyInsp;
-                this.caRecord.caLn =              data.correctiveActionList[0].caLn;
-                this.caRecord.releaseNum =        data.correctiveActionList[0].releaseNum;
-                this.caRecord.mslLevel =          data.correctiveActionList[0].mslLevel;
-                this.caRecord.caPartCriticality = data.correctiveActionList[0].caPartCriticality;
-                this.caRecord.caPriority =        data.correctiveActionList[0].caPriority;
-                this.caRecord.caLocation =        data.correctiveActionList[0].caLocation;
-                this.caRecord.caFactoryCode =     data.correctiveActionList[0].caFactoryCode;
-                this.caRecord.fracasIdentifier =  data.correctiveActionList[0].fracasIdentifier;
-                this.caRecord.caProgramCode =     data.correctiveActionList[0].caProgramCode;
-                this.caRecord.caSummary =         data.correctiveActionList[0].caSummary;
-                this.caRecord.caBuyer =           data.correctiveActionList[0].caBuyer;
-                this.caRecord.caSupPn =           data.correctiveActionList[0].caSupPn;
-                this.caRecord.mfgPartNumber =     data.correctiveActionList[0].mfgPartNumber;
-                this.caRecord.caDrawNum =         data.correctiveActionList[0].caDrawNum;
-                this.caRecord.caDrawRev =         data.correctiveActionList[0].caDrawRev;
-                this.caRecord.workCenter =        data.correctiveActionList[0].workCenter;
-                this.caRecord.planner =           data.correctiveActionList[0].planner;
-                this.caRecord.lotNumber =         data.correctiveActionList[0].lotNumber;
-                this.caRecord.productGroup =      data.correctiveActionList[0].productGroup;
-                this.caRecord.productSubgroup =   data.correctiveActionList[0].productSubgroup;
-                this.caRecord.customerNumber =    data.correctiveActionList[0].customerNumber;
-                this.caRecord.salesOrderNumber =  data.correctiveActionList[0].salesOrderNumber;
-                this.caRecord.salesOrderLineNumber = data.correctiveActionList[0].salesOrderLineNumber;
-                this.caRecord.workSupervisor =    data.correctiveActionList[0].workSupervisor;
-                getCustomerName(this.caRecord.customerNumber, this.userData.businessUnit, this.angularDataService).then(customerName => {
-                    this.caRecord.customerName = customerName;
+                this.caRecord.update(current => ({
+                	...current,
+                	caPn: data.correctiveActionList[0].caPn,
+                	caPnRev: data.correctiveActionList[0].caPnRev,
+                	caSupplier: data.correctiveActionList[0].caSupplier,
+                	siteCode: data.correctiveActionList[0].siteCode,
+                	workOrder: data.correctiveActionList[0].workOrder,
+                	caCommodity: data.correctiveActionList[0].caCommodity,
+                	caContract: data.correctiveActionList[0].caContract,
+                	caModelNumber: data.correctiveActionList[0].caModelNumber,
+                	caProject: data.correctiveActionList[0].caProject,
+                	caPo: data.correctiveActionList[0].caPo,
+                	caQtyNc: data.correctiveActionList[0].caQtyNc,
+                	caLotQty: data.correctiveActionList[0].caLotQty,
+                	caQtyInsp: data.correctiveActionList[0].caQtyInsp,
+                	caLn: data.correctiveActionList[0].caLn,
+                	releaseNum: data.correctiveActionList[0].releaseNum,
+                	mslLevel: data.correctiveActionList[0].mslLevel,
+                	caPartCriticality: data.correctiveActionList[0].caPartCriticality,
+                	caPriority: data.correctiveActionList[0].caPriority,
+                	caLocation: data.correctiveActionList[0].caLocation,
+                	caFactoryCode: data.correctiveActionList[0].caFactoryCode,
+                	fracasIdentifier: data.correctiveActionList[0].fracasIdentifier,
+                	caProgramCode: data.correctiveActionList[0].caProgramCode,
+                	caSummary: data.correctiveActionList[0].caSummary,
+                	caBuyer: data.correctiveActionList[0].caBuyer,
+                	caSupPn: data.correctiveActionList[0].caSupPn,
+                	mfgPartNumber: data.correctiveActionList[0].mfgPartNumber,
+                	caDrawNum: data.correctiveActionList[0].caDrawNum,
+                	caDrawRev: data.correctiveActionList[0].caDrawRev,
+                	workCenter: data.correctiveActionList[0].workCenter,
+                	planner: data.correctiveActionList[0].planner,
+                	lotNumber: data.correctiveActionList[0].lotNumber,
+                	productGroup: data.correctiveActionList[0].productGroup,
+                	productSubgroup: data.correctiveActionList[0].productSubgroup,
+                	customerNumber: data.correctiveActionList[0].customerNumber,
+                	salesOrderNumber: data.correctiveActionList[0].salesOrderNumber,
+                	salesOrderLineNumber: data.correctiveActionList[0].salesOrderLineNumber,
+                	workSupervisor: data.correctiveActionList[0].workSupervisor
+                }));
+				this.loadedPartNumber = this.caRecord().caPn;
+                getCustomerName(this.caRecord().customerNumber, this.userData.businessUnit, this.angularDataService).then(customerName => {
+                    this.caRecord.update(current => ({ ...current, customerName: customerName }));
 					this.lookupPartNumber();
 					this.onSupplierChange();
                 })
@@ -5259,12 +5337,12 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         };
         this.tipSharedService.angularDataService.findFormGetComplaintList(params).subscribe(data =>{
             if (data?.complaintList && data?.complaintList.length == 1 && data?.complaintList[0]) {
-                this.caRecord.customerNumber = data.complaintList[0].customerNumber;
-				getCustomerName(this.caRecord.customerNumber, this.userData.businessUnit, this.angularDataService).then(customerName => {
-                    this.caRecord.customerName = customerName;
+                this.caRecord.update(current => ({ ...current, customerNumber: data.complaintList[0].customerNumber }));
+				getCustomerName(this.caRecord().customerNumber, this.userData.businessUnit, this.angularDataService).then(customerName => {
+                    this.caRecord.update(current => ({ ...current, customerName: customerName }));
                 })
                 .catch(error => {
-					this.caRecord.customername = "";
+					this.caRecord.update(current => ({ ...current, customername: "" }));
                 });
             }
         });
@@ -5277,13 +5355,16 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
         };
         this.tipSharedService.angularDataService.getAuditListFindForm(params).subscribe(data => {
             if (data?.auditList && data?.auditList.length == 1 && data?.auditList[0]) {
-                this.caRecord.caSupplier = data.auditList[0].supplier,
-                this.caRecord.siteCode = data.auditList[0].siteCode,
-                this.caRecord.caLocation = data.auditList[0].location,
-                this.caRecord.caFactoryCode = data.auditList[0].factoryCode,
-                this.caRecord.fracasIdentifier = data.auditList[0].fracasIdentifier,
-                this.caRecord.caProject = data.auditList[0].project;
-                this.caRecord.caProgramcode = data.auditList[0].programCode;
+                this.caRecord.update(current => ({
+                	...current,
+                	caSupplier: data.auditList[0].supplier,
+                	siteCode: data.auditList[0].siteCode,
+                	caLocation: data.auditList[0].location,
+                	caFactoryCode: data.auditList[0].factoryCode,
+                	fracasIdentifier: data.auditList[0].fracasIdentifier,
+                	caProject: data.auditList[0].project,
+                	caProgramcode: data.auditList[0].programCode
+                }));
                 this.onSupplierChange();
             }
         });
@@ -5315,9 +5396,9 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
     }
 
     locationFactoryWorkCenterChanged(): void {
-        if (this.caType.useLocationFactoryRel == "T" && !isNullOrEmptyString(this.caRecord.caFactoryCode) && !isNullOrEmptyString(this.caRecord.caLocation)) {
+        if (this.caType.useLocationFactoryRel == "T" && !isNullOrEmptyString(this.caRecord().caFactoryCode) && !isNullOrEmptyString(this.caRecord().caLocation)) {
             let params: LocationCodeListRequestDTO = {
-                locateCode:     this.caRecord.caLocation,
+                locateCode:     this.caRecord().caLocation,
                 businessUnit:   this.userData.businessUnit
             }
             this.caIdentificationService.getLocationFactoryRelList(params).subscribe(data => {
@@ -5325,17 +5406,17 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let relations: LocationFactoryRelDTO[] = data.locationFactoryRelList ? data.locationFactoryRelList : [];
-                    let exist: boolean = relations.some(rel => rel.factoryCode == this.caRecord.caFactoryCode);
+                    let exist: boolean = relations.some(rel => rel.factoryCode == this.caRecord().caFactoryCode);
                     if (!exist) {
-                        this.caRecord.caFactoryCode = "";
+                        this.caRecord.update(current => ({ ...current, caFactoryCode: "" }));
                         this.showMessageBox("FACTORY_INVALID_AGAINST_LOCATION", this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 }
             });
         }
-        if (this.caType.useLocationWorkCenterRel == "T" && !isNullOrEmptyString(this.caRecord.workCenter) && !isNullOrEmptyString(this.caRecord.caLocation)) {
+        if (this.caType.useLocationWorkCenterRel == "T" && !isNullOrEmptyString(this.caRecord().workCenter) && !isNullOrEmptyString(this.caRecord().caLocation)) {
             let params: LocationCodeListRequestDTO = {
-                locateCode:     this.caRecord.caLocation,
+                locateCode:     this.caRecord().caLocation,
                 businessUnit:   this.userData.businessUnit
             }
             this.caIdentificationService.getLocationWorkCenterRelList(params).subscribe(data => {
@@ -5343,10 +5424,13 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                     this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let relations: LocationWorkCenterRelDTO[] = data.locationWorkCenterRelList ? data.locationWorkCenterRelList : [];
-                    let exist: boolean = relations.some(rel => rel.workCenter == this.caRecord.workCenter);
+                    let exist: boolean = relations.some(rel => rel.workCenter == this.caRecord().workCenter);
                     if (!exist) {
-                        this.caRecord.workCenter = "";
-						this.caRecord.workCenterDesc = "";
+                        this.caRecord.update(current => ({
+                        	...current,
+                        	workCenter: "",
+                        	workCenterDesc: ""
+                        }));
                         this.showMessageBox("WORK_CENTER_INVAILD_AGAINST_LOCATION", this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 }
@@ -5365,8 +5449,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 				critTaskSerial: null,
 				paramTypeCode:  null,
 				attachBarName: "Discrepancy Description",
-				seqSuppNum :    this.domain.getCaRecord().casn.toString(),
-			  }
+				seqSuppNum :    this.domain.getCaRecord().casn.toString()}
 		}).filter(att => att.attachmentGrp);
 		if (lodash.size(dmWhereUsedDTOList)) {
 			let req: DmWhereUsedRequestDTO = {
@@ -5386,18 +5469,18 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             case "stateChange":
                 if (transitionInfo) {
                     //Need to show warning when user wants to navigate to different screen without creating a CA
-                    if ((!this.isFromCaUIConfig && (this.domain.getIsCaCreating() || this.domain.getIsCaUpdating()) && !this.continueWithoutSaving) ||
-                        (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving)) {
+                    if ((!this.isFromCaUIConfig && (this.domain.getIsCaCreating() || this.domain.getIsCaUpdating()) && !this.continueWithoutSaving()) ||
+                        (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && !this.continueWithoutSaving())) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
-                        this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-						this.tipSharedService.messageDialogBoxService.show(this.vari[0].WARN_ON_NAVIGATION, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        this.warningMessage = this.lang().WARN_ON_NAVIGATION;
+						this.tipSharedService.messageDialogBoxService.show(this.lang().WARN_ON_NAVIGATION, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
 							if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
 								this.changeState();
 							}
 						});
 						return false;
 						break;
-                    } else if (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && this.continueWithoutSaving) {
+                    } else if (this.isFromCaUIConfig && this.caTypeDomain.recordEdited && this.continueWithoutSaving()) {
                         this.caTypeDomain.currentSelectedRecord = lodash.merge(this.caTypeDomain.currentSelectedRecord, this.caTypeDomain.currentSelectedRecordOriginalData);
                         this.caTypeDomain.clearFlags();
                     }
@@ -5405,9 +5488,9 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 super.cleanup();
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 // this.saveData();
-                if ((!transitionInfo.goingToState.includes("/app/correctiveaction") || transitionInfo.goingToState.includes("/app/correctiveaction/calist")) && this.caRecord && this.caRecord.casn > 0) {
-                    this.domain.previousLock = this.domain.lockedByOther;
-					super.unlockCa(this.caRecord.casn);
+                if ((!transitionInfo.goingToState.includes("/app/correctiveaction") || transitionInfo.goingToState.includes("/app/correctiveaction/calist")) && this.caRecord && this.caRecord().casn > 0) {
+                    this.domain.previousLock = this.domain.lockedByOther();
+					super.unlockCa(this.caRecord().casn);
                 }
 
                 if ( !transitionInfo.goingToState.includes( "/app/correctiveaction" ) ) {
@@ -5416,8 +5499,8 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
                 }
 
                 //this.domain.lockedByOther = false;
-                if (this.caRecord) {
-                    this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                if (this.caRecord()) {
+                    this.notificationService.unsubscribe("CA" + this.caRecord().casn + this.userData.businessUnit, this);
                 }
                 break;
             case "tip:download":
@@ -5428,11 +5511,11 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             }
             case "tip:logout":
                 super.cleanup();
-                if (this.caRecord && this.caRecord.casn > 0) {
+                if (this.caRecord() && this.caRecord().casn > 0) {
                     this.saveData(true);
-                    super.unlockCa(this.caRecord.casn);
-                    if (this.caRecord) {
-                        this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                    super.unlockCa(this.caRecord().casn);
+                    if (this.caRecord()) {
+                        this.notificationService.unsubscribe("CA" + this.caRecord().casn + this.userData.businessUnit, this);
                     }
                 }
                 break;
@@ -5443,7 +5526,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 	updateIdentificationUiView() {
         setTimeout(() => {
 			this.assignViewDataSources();
-			let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView, this.popupView];
+			let combinedArrayOfAllSection = [this.criticalView(), this.quantityView(), this.standardView(), this.partView(), this.adminDrawerView(), this.popupView];
             uiLayoutUtils.bindDataSourceToAllUiElements(combinedArrayOfAllSection, this);
 			this.domain.allAttachmentBarSettings = this.getAllAttachmentBarSettings();
 		}, 500);
@@ -5459,35 +5542,35 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 
 	setSupplierAndSiteCodeReadOnly(isFirstCall: boolean = false, isInvalidPoForSupplierRestricted: boolean = false) {
 		this.isSupplierAndSiteCodeReadOnly(isFirstCall, isInvalidPoForSupplierRestricted).then(isFieldReadOnly => {
-			if (this.lookUpUIElementById?.has("caSupplier")) {
-				this.lookUpUIElementById.get("caSupplier").isReadOnly = (isFieldReadOnly || this.caType.lockSupplierFld == 'T');
+			if (this.lookUpUIElementById()?.has("caSupplier")) {
+				this.lookUpUIElementById().get("caSupplier").isReadOnly = (isFieldReadOnly || this.caType.lockSupplierFld == 'T');
 			}
-			if (this.lookUpUIElementById?.has("siteCode")) {
-				this.lookUpUIElementById.get("siteCode").isReadOnly = (isFieldReadOnly || this.caType.lockSiteCode == 'T') ;
+			if (this.lookUpUIElementById()?.has("siteCode")) {
+				this.lookUpUIElementById().get("siteCode").isReadOnly = (isFieldReadOnly || this.caType.lockSiteCode == 'T') ;
 			}
 		});
 
     }
 
 	validatePoValues(): boolean {
-        return (this.caRecord?.caPo && this.caRecord.caLn != null && this.caRecord.releaseNum != null);
+        return (this.caRecord() ?.caPo && this.caRecord().caLn != null && this.caRecord().releaseNum != null);
     }
 
 	isPoValuesUpdated(): boolean {
-        return (this.caRecord?.caPo != this.originalPONumber || this.caRecord.caLn != this.originalPOLineNumber || this.caRecord.releaseNum != this.originalReleaseNumber);
+        return (this.caRecord() ?.caPo != this.originalPONumber || this.caRecord().caLn != this.originalPOLineNumber || this.caRecord().releaseNum != this.originalReleaseNumber);
     }
 
 	lookUpPODetailsBeforeUpdate() {
-        this.originalPONumber = this.caRecord.caPo;
-        this.originalPOLineNumber = this.caRecord.caLn;
-        this.originalReleaseNumber = this.caRecord.releaseNum;
+        this.originalPONumber = this.caRecord().caPo;
+        this.originalPOLineNumber = this.caRecord().caLn;
+        this.originalReleaseNumber = this.caRecord().releaseNum;
     }
 
     isValidSupplierAndPoNumberCombination(isInvalidPoForSupplierRestricted: boolean = false): boolean {
         if(this.domain.supplierRestrictionObj.supplierRestricted) {
             return !isInvalidPoForSupplierRestricted;
         }
-        return !isNullOrEmptyZeroAsNotNull(this.caRecord.caSupplier);
+        return !isNullOrEmptyZeroAsNotNull(this.caRecord().caSupplier);
     }
 
     isSupplierAndSiteCodeReadOnly(needValidationCheck: boolean = false, isInvalidPoForSupplierRestricted: boolean =false): Promise<boolean> {
@@ -5509,9 +5592,9 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
     isValidPo(): Promise<boolean> {
 		let params = {
 			"businessUnit": this.userData.businessUnit,
-			"poNumber":     (this.caRecord.caPo)?.toUpperCase(),
-			"poLine":       this.caRecord.caLn,
-			"releaseNum":   this.caRecord.releaseNum
+			"poNumber":     (this.caRecord().caPo)?.toUpperCase(),
+			"poLine":       this.caRecord().caLn ?? 0,
+			"releaseNum":   this.caRecord().releaseNum ?? 0
 		};
 		let isValidPoNumber = true;
 		return firstValueFrom(this.caIdentificationService.validatePO(params))
@@ -5533,11 +5616,17 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
             caSupplier = data?.supplier;
         }
         if((!isNullOrEmptyZeroAsNotNull(caSupplier) && this.domain.supplierRestrictionObj.supplierRestricted) || !this.domain.supplierRestrictionObj.supplierRestricted) {
-            this.caRecord.caSupplier = caSupplier;
-            this.caRecord.siteCode = !isNullOrEmptyZeroAsNotNull(data?.siteCode) ? data?.siteCode : "";;
+            this.caRecord.update(current => ({
+            	...current,
+            	caSupplier: caSupplier,
+            	siteCode: !isNullOrEmptyZeroAsNotNull(data?.siteCode) ? data?.siteCode : ""
+            }));
         } else {
-            this.caRecord.caSupplier = this.userData.restrictSupplier;
-            this.caRecord.siteCode = this.userData.restrictSupplierSite;
+            this.caRecord.update(current => ({
+            	...current,
+            	caSupplier: this.userData.restrictSupplier,
+            	siteCode: this.userData.restrictSupplierSite
+            }));
             isInvalidPoForSupplierRestricted = true;
         }
 		this.setSupplierAndSiteCodeReadOnly(isFirstCall, isInvalidPoForSupplierRestricted);

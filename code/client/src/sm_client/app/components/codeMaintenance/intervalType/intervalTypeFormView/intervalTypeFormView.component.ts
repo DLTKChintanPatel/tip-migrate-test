@@ -34,7 +34,6 @@ export class IntervalTypeFormView extends BaseComponentController {
     navigationService: NavigationService;
     newIntervalTypeRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -53,7 +52,7 @@ export class IntervalTypeFormView extends BaseComponentController {
 
     validationCheck() {
         if (!this.record.intervalType || !this.record.intervalType.trim()) {
-            this.messageDialogBoxService.show(this.vari[0].ENTER_INT_TYPE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.lang().ENTER_INT_TYPE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 $('#intervalType').focus();
             });
             return false;
@@ -78,8 +77,8 @@ export class IntervalTypeFormView extends BaseComponentController {
 
         this.intervalTypeFormViewService.saveUpdateIntervalType(params).subscribe(data => {
             if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].INTERVAL_TYPE);
+                this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                this.warningMessage = this.warningMessage.replace("%1%", this.lang().INTERVAL_TYPE);
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data) {
                 this.codeMaintenanceFormViewComponent.updateRecordInGrid(data, this.filterBy.bind(this));
@@ -106,7 +105,7 @@ export class IntervalTypeFormView extends BaseComponentController {
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

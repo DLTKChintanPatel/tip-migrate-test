@@ -1,6 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
-import { OnInit, AfterViewInit, Component, ElementRef, Input, Output, ViewChild, EventEmitter } from '@angular/core';
+import { OnInit, AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, Output, ViewChild, EventEmitter, input, WritableSignal } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -12,6 +12,7 @@ import { makeModalResizableAndDraggable, showModal, hideModal, removeNegativeTab
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'tip-zoom-memo-form',
   templateUrl: './tipZoomMemoForm.html',
     standalone: true,
@@ -22,7 +23,7 @@ import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/
     ]
 })
 export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
-    @Input() lang: any;
+    lang = input<any>();
     @Output() onOkClicked= new EventEmitter<any>();
     @ViewChild("zoomMemoHtmlEditor") zoomMemoHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("zoomMemo") zoomMemoComponent: ElementRef;
@@ -50,11 +51,35 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
         this.setEditorConfig()
     }
 
+    // Helper methods to handle signal or plain dataSource
+    private isSignal<T>(value: T | WritableSignal<T>): value is WritableSignal<T> {
+        return value !== null &&
+               value !== undefined &&
+               typeof value === 'function' &&
+               typeof (value as any).set === 'function';
+    }
+
+    private getDataSourceValue<T>(dataSource: T | WritableSignal<T>): T {
+        return this.isSignal(dataSource) ? dataSource() : dataSource;
+    }
+
+    private updateDataSource<T>(dataSource: T | WritableSignal<T>, field: string, value: any): void {
+        if (this.isSignal(dataSource)) {
+            dataSource.update((ds: any) => ({
+                ...ds,
+                [field]: value
+            }));
+        } else {
+            (dataSource as any)[field] = value;
+        }
+    }
+
     setElement ( element, header ) {
         this.zoomElement = element;
         this.setEditorConfig();
         this.header = header;
-        this.zoomMemoTextValue = this.zoomElement.dataSource[this.zoomElement.bindValue];
+        const dataSourceValue = this.getDataSourceValue(this.zoomElement.dataSource);
+        this.zoomMemoTextValue = dataSourceValue[this.zoomElement.bindValue];
         this.zoomElement.isSummaryElement = element?.isSummaryElement;
         // TODO: Fix hlog usage - $log.info( this.zoomElement.dataSource[this.zoomElement.bindValue] );
     }
@@ -69,7 +94,7 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
                 if (source == 'user') {
                     this.zoomElement.textValue = lodash.cloneDeep(this.zoomMemoTextValue);
                     if (typeof this.zoomElement.ngChangeEvent == 'function') {
-                        this.zoomElement.dataSource[this.zoomElement.bindValue] = this.zoomMemoTextValue;
+                        this.updateDataSource(this.zoomElement.dataSource, this.zoomElement.bindValue as string, this.zoomMemoTextValue);
                         this.zoomElement.ngChangeEvent(null, this.zoomElement);
                     }
                 }
@@ -83,8 +108,9 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
     }
 
     zoomMemoFormClickOk () {
-        if (!lodash.isEqual(this.zoomMemoTextValue, this.zoomElement.dataSource[this.zoomElement.bindValue])) {
-            this.zoomElement.dataSource[this.zoomElement.bindValue] = this.zoomMemoTextValue;
+        const dataSourceValue = this.getDataSourceValue(this.zoomElement.dataSource);
+        if (!lodash.isEqual(this.zoomMemoTextValue, dataSourceValue[this.zoomElement.bindValue])) {
+            this.updateDataSource(this.zoomElement.dataSource, this.zoomElement.bindValue as string, this.zoomMemoTextValue);
             this.textChanged = true;
         }
         let zoomMemoFormResponse: ZoomMemoFormResponse = {

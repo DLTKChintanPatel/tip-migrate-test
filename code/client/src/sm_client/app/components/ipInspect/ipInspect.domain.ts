@@ -1,7 +1,6 @@
-'use strict';
 import * as lodash from 'lodash';
 
-import { ElementRef, Injectable, QueryList } from "@angular/core";
+import { ElementRef, Injectable, QueryList, signal } from "@angular/core";
 import { EventQueueService } from "../../appEvent/event.queue.service";
 import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
@@ -51,8 +50,8 @@ import { DomainInterface } from "../../interfaces/domain.interface";
 
 export type IpDomainEvents = "NC_RECORD_CHANGED" | "NC_RECORD_SAVE" | "CANCEL_DATA_ACTION_HISTORY" | "NC_RECORD_PROCESS" | "NC_MODIFY_KEY_DATA_UPDATED"
     | "CUSTOM_DATE_TIME_MODIFIED" | "UPDATE_STEP_NC_STATUS" | "RECORD_CHANGED_CHILD" | "RECORD_CHANGED" | "IP_RECORD_CHANGED" | "IP_RECORD_SAVE"
-    | "IP_RECORD_CANCEL" | "SAVE_CONFIGURATION" | "CUSTOM_DATE_TIME_MODIFIED" | "UI_CONFIG_LANGUAGE_CHANGED" | "UPDATE_LANG"
-    | "OPEN_IP_NC_HIST" | "IP_INSP_CREATED_UPDATE_OP_STATUS" | "UPDATE_STEP_NC_STATUS" | "SFE_SPLITTER_LOAD" | "TRACEABILITY_CLICK" | "PREP_QUERYBUILDER"
+    | "IP_RECORD_CANCEL" | "SAVE_CONFIGURATION" | "UI_CONFIG_LANGUAGE_CHANGED" | "UPDATE_LANG"
+    | "OPEN_IP_NC_HIST" | "IP_INSP_CREATED_UPDATE_OP_STATUS" | "SFE_SPLITTER_LOAD" | "TRACEABILITY_CLICK" | "PREP_QUERYBUILDER"
     | "TAKE_CONFIRMATION_TO_CLOSE_WORK_ORDER" | "REFRESH_CURRENT_DATA" | "INITIATE_IP" | "RECORD_REFRESHED";
 
 export type CreateTcModalRecord = {
@@ -95,27 +94,27 @@ export class IpInspectDomain extends PaginatedGridDomain<IPInspectRecord, IpDoma
     showIpInspectHeader: boolean;
     isStateFromIpUIConfig: boolean;
     ipType: any;
-    inspectDetails: IPInspectionResponseDTOExtended;
+    readonly inspectDetails = signal<IPInspectionResponseDTOExtended>(null);
     origDetails: IPInspectionResponseDTOExtended;
-    ipSelectRow: IPInspectRecord;
+    readonly ipSelectRow = signal<IPInspectRecord>({});
     originalIpSelectRow: IPInspectRecord;
     savedDataWarningMsgs: string[][];
     ipInspectListGridData: IPInspectRecord[];
-    flagChange: boolean;
-    lockedSn: number;
+    readonly flagChange = signal<boolean>(false);
+    readonly lockedSn = signal<number>(0);
     ncPwAdmin: any;
-    ipSetup: IpSetup;
-    isShopFloorIP: boolean;
-    queryCheckBoxData: any;
+    readonly ipSetup = signal<IpSetup>({});
+    readonly isShopFloorIP = signal<boolean>(false);
+    readonly queryCheckBoxData = signal<any>({});
     allSelectedListRows: any[];
-    ncHoldStatusWorkflow: boolean;
+    readonly ncHoldStatusWorkflow = signal<boolean>(false);
     validationMap: Map<string, any>;
     processCodeByOperationStep: any;
-    recordLockStatusMessage:string;
+    readonly recordLockStatusMessage = signal<string>('');
     currentIpInspectInspectionGridData:InspectionSaveCritDTO[];
-    selectedCriteria: InspectionSaveCritDTO;
+    readonly selectedCriteria = signal<InspectionSaveCritDTO>(null);
     selectedRowIndex: number;
-    ipInspectInspectionGridData: InspectionSaveCritDTO[];
+    readonly ipInspectInspectionGridData = signal<InspectionSaveCritDTO[]>([]);
     currentGridRecordPk: number; // TFS-2559328: Track which record the grid data belongs to (persists across component destroy/create)
     displayLabelID: {
         "workOrder":         string,
@@ -144,23 +143,23 @@ export class IpInspectDomain extends PaginatedGridDomain<IPInspectRecord, IpDoma
     isStateFromCaUIConfig: boolean;
     userData: any;
     IPAccess: string;
-    lockedByOther: boolean;
-    ipPwadmin: any;
+    readonly lockedByOther = signal<boolean>(false);
+    readonly ipPwadmin = signal<any>({});
     ipInspectMessage: string;
     ipInspectYesNoMessage: string;
     lookupObj: any;
     ipDto: any;
-    ipTypes: IpType[];
+    ipTypes: IpType[] = [];
     ignoreUrl: boolean;
     part: any;
-    locus: string;
-    woInfo: any;
+    readonly locus = signal<string>('');
+    readonly woInfo = signal<any>({});
     alreadyWarnedForClockOn: boolean;
     isSkipDone: boolean;
     currentIpGridResults: IPInspectRecord[];
     currentIpRecordIndex: number;
     operation: any;
-    step: any;
+    readonly step = signal<any>(null);
     currentOperationInfo: any;
     selectedWorkOrderData: any;
     selectedWorkOrderDatarouteRev: any;
@@ -200,7 +199,7 @@ export class IpInspectDomain extends PaginatedGridDomain<IPInspectRecord, IpDoma
     alternatePartFindForm = new LazyLoadedChildHelper<AlternatePartFindFormComponent>();
     ipTypeFindForm = new LazyLoadedChildHelper<IpTypeFindFormComponent>();
     preventIPInspectionCreation: boolean;
-    preventIPInspectionCompletion: boolean;
+    readonly preventIPInspectionCompletion = signal<boolean>(false);
     clockState: any;
     sfeOperation: ShopFloorOperationInfo;
     qfQuery: QueryBuilderQueryType;
@@ -228,24 +227,24 @@ export class IpInspectDomain extends PaginatedGridDomain<IPInspectRecord, IpDoma
         this.showIpInspectHeader = true;
         this.isStateFromIpUIConfig = false;
         this.ipType = null;
-        this.inspectDetails = { "ipRec": {} };
+        this.inspectDetails.set({ "ipRec": {} });
         this.origDetails = {};
-        this.ipSelectRow = {};
+        this.ipSelectRow.set({});
         this.ipInspectListGridData = [];
         this.currentIpGridResults = [];
-        this.flagChange = false;
-        this.lockedSn = 0;
+        this.flagChange.set(false);
+        this.lockedSn.set(0);
         this.ncPwAdmin = {};
-        this.ipSetup = {};
-        this.isShopFloorIP = false;
-        this.queryCheckBoxData = {};
+        this.ipSetup.set({});
+        this.isShopFloorIP.set(false);
+        this.queryCheckBoxData.set({});
         this.clearQueryCheckBoxData();
         this.allSelectedListRows = [];
-        this.ncHoldStatusWorkflow = false;
+        this.ncHoldStatusWorkflow.set(false);
         this.validationMap = new Map();
         this.processCodeByOperationStep = null;
         this.allAttachmentBars = [];
-        this.woInfo = {};
+        this.woInfo.set({});
         this.displayLabelID = {
             "workOrder":         'WORK_ORDER',
             "ncRecNum":          'RECEIVER_NUMBER',
@@ -269,8 +268,8 @@ export class IpInspectDomain extends PaginatedGridDomain<IPInspectRecord, IpDoma
             "ncSupplier":        'SUPPLIER',
             "siteCode":          'SITE_CODE'
         };
-        this.inspectDetails = { "ipRec": {} };
-        this.ipPwadmin = {};
+        this.inspectDetails.set({ "ipRec": {} });
+        this.ipPwadmin.set({});
         this.clear();
     }
 
@@ -288,9 +287,9 @@ export class IpInspectDomain extends PaginatedGridDomain<IPInspectRecord, IpDoma
 
     clear () {
         this.isStateFromCaUIConfig = false;
-        this.inspectDetails = { "ipRec": {} };
+        this.inspectDetails.set({ "ipRec": {} });
         this.origDetails = {};
-        this.ipSelectRow = {};
+        this.ipSelectRow.set({});
         this.clearMemoText();
         this.clearQueryCheckBoxData();
         this.processCodeByOperationStep = null;
@@ -299,17 +298,19 @@ export class IpInspectDomain extends PaginatedGridDomain<IPInspectRecord, IpDoma
     }
 
     clearQueryCheckBoxData() {
-        this.queryCheckBoxData.waitingInspection = true;
-        this.queryCheckBoxData.startedInspection = false;
-        this.queryCheckBoxData.completedInspection = false;
+        this.queryCheckBoxData.set({
+            waitingInspection: true,
+            startedInspection: false,
+            completedInspection: false
+        });
     }
 
     getFlagChange () {
-        return this.flagChange;
+        return this.flagChange();
     }
 
     setFlagChange ( newVal ) {
-        this.flagChange = newVal ? true : false;
+        this.flagChange.set(newVal ? true : false);
     }
 
     setIsStateFromIpUIConfig ( value ) {
@@ -352,10 +353,10 @@ export class IpInspectDomain extends PaginatedGridDomain<IPInspectRecord, IpDoma
         this.ncPwAdmin = ncPwAdmin;
     }
     getOriginalInspectionGridDataList(){
-            return this.ipInspectInspectionGridData;
+            return this.ipInspectInspectionGridData();
     }
     setOriginalInspectionGridDataList(data: InspectionSaveCritDTO[]){
-        this.ipInspectInspectionGridData = data;
+        this.ipInspectInspectionGridData.set(data);
     }
     getCurrentInspectionGridDataList(){
         return this.currentIpInspectInspectionGridData;
@@ -364,10 +365,10 @@ export class IpInspectDomain extends PaginatedGridDomain<IPInspectRecord, IpDoma
         this.currentIpInspectInspectionGridData = data;
     }
     getSelectedCriteriaRecord(){
-        return this.selectedCriteria;
+        return this.selectedCriteria();
     }
     setSelectedCriteriaRecord(data: InspectionCriteriaDTO){
-        this.selectedCriteria = data;
+        this.selectedCriteria.set(data);
     }
     getSelectedRowIndex(){
         return this.selectedRowIndex;
@@ -385,7 +386,7 @@ export class IpInspectDomain extends PaginatedGridDomain<IPInspectRecord, IpDoma
     }
 
     getSelectedListRow() {
-        return this.ipSelectRow;
+        return this.ipSelectRow();
     }
 
     getCurrentRecordIndex() {
@@ -405,8 +406,8 @@ export class IpInspectDomain extends PaginatedGridDomain<IPInspectRecord, IpDoma
     }
 
     setSelectedListRow(currentSelectedRecord: IPInspectRecord) {
-        this.originalIpSelectRow = lodash.cloneDeep(currentSelectedRecord);
-        this.ipSelectRow = currentSelectedRecord;
+        this.originalIpSelectRow = structuredClone(currentSelectedRecord);
+        this.ipSelectRow.set(currentSelectedRecord);
     }
 
     setCurrentRecordIndex(currentRecordIndex: number) {
