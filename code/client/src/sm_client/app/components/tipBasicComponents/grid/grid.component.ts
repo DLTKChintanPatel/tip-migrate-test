@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild, OnInit, TemplateRef, QueryList, OnChanges, inject } from '@angular/core';
+import { Component, Input, ViewChild, OnInit, TemplateRef, QueryList, OnChanges, inject, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import lodash from 'lodash';
@@ -44,7 +44,7 @@ export class GridComponent implements OnInit, OnChanges {
 	@Input() gridConfig: TipGridConfig<any>;
 	@Input() gridContainer: string;
 	@Input() stateGenericName: string;
-	@Input() lang: any;
+	lang = input<any>();
 	@Input() gridHelper?: GridHelper;
 	@Input() templates?: TipGridDxTemplates[]
 	@ViewChild(DxDataGridComponent) dataGrid: DxDataGridComponent;
@@ -768,7 +768,7 @@ export class GridComponent implements OnInit, OnChanges {
 	}
 
 	getGridInstance() {
-		return this.dataGrid.instance;
+		return this.dataGrid?.instance;
 	}
 
 	closeModal(modal: string) {

@@ -50,7 +50,6 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
     domain: GtEscalationDomain;
     navigationService: NavigationService;
     record: GtMasterResponseDTO;
-    vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(LoginIdFindFormComponent) loginIdFindFormComponent: LoginIdFindFormComponent;
@@ -95,7 +94,7 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
 
     getGtPreventiveMaintenanceGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.preventiveMaintenanceGridContainer);
-        gridConfig.columns = this.gtEscalationFormViewService.getListGridColumns( this.vari[0], this.readOnly );
+        gridConfig.columns = this.gtEscalationFormViewService.getListGridColumns( this.lang(), this.readOnly );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -174,7 +173,7 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.gtPreventiveMaintenanceGridData = data.gtPreventMaintenanceList;
@@ -194,10 +193,10 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
                     .subscribe( data =>{
                         if ( data.message ) {
                             if ( data.message.includes( "INVALID" ) ) {
-                                let warningMessage = this.vari[0].ENTER_VALID_LOGINID;
+                                let warningMessage = this.lang().ENTER_VALID_LOGINID;
                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             } else {
-                                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             }
                             resolve(false);
@@ -229,8 +228,8 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateGtEscalation: ', data);
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].GT_ESCALATION);
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.lang().GT_ESCALATION);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.codeMaintenanceFormViewComponent.updateRecordInGrid(this.record, this.filterBy.bind(this));
@@ -257,7 +256,7 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -317,6 +316,6 @@ export class GtEscalationFormView extends BaseComponentController implements OnI
 	}
 
     drilldownEscalationLoginId (loginId: string) {
-        this.infoDrilldown.viewInfoDrilldown( loginId, this.vari[0].LAST_ESC_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.infoDrilldown.viewInfoDrilldown( loginId, this.lang().LAST_ESC_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
 }

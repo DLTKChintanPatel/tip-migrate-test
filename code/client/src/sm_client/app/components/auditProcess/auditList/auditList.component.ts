@@ -95,10 +95,10 @@ export class AuditListComponent extends AuditProcessCommonController implements 
             "addCol":       this.domain.addCol
         };
 
-        this.domain.isAuditReadOnly = true;
+        this.domain.isAuditReadOnly.set(true);
         if (this.userData.menuAccessMap.AMfrmAMAudit384) {
             if (this.userData.menuAccessMap.AMfrmAMAudit384.accessType == "E") {
-                this.domain.isAuditReadOnly = false;
+                this.domain.isAuditReadOnly.set(false);
             }
         }
 
@@ -133,22 +133,21 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     ngAfterViewInit(): void {
         this.auditListGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridContainer, this.auditListGenericName, this.auditListGridComponent.getGridInstance());
 
-        if (this.vari) {
-            this.setPwAdminAndLoadGridConfig();
-
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
                 this.setPwAdminAndLoadGridConfig();
             });
+        } else {
+            this.setPwAdminAndLoadGridConfig();
+
         }
 
         this.activate();
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer, this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
         this.setupGrid();
 
-        if (this.domain.getListGridCurrentPageResults().length > this.domain.currentAuditRecordIndex) {
-			this.checkRecordLockStatusForRefreshingList(this.domain.getListGridCurrentPageResults()[this.domain.currentAuditRecordIndex].amsn);
+        if (this.domain.getListGridCurrentPageResults().length > this.domain.currentAuditRecordIndex()) {
+			this.checkRecordLockStatusForRefreshingList(this.domain.getListGridCurrentPageResults()[this.domain.currentAuditRecordIndex()].amsn);
 		}
     }
 
@@ -156,9 +155,9 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
 			this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.auditListGridComponent);
 			this.loadAuditList();
-		} else if (this.domain.isRecordRefreshing) {
+		} else if (this.domain.isRecordRefreshing()) {
             this.refreshData();
-            this.domain.isRecordRefreshing = false;
+            this.domain.isRecordRefreshing.set(false);
         } else if (this.domain.lastQuery  && !this.passedQuery) {
             this.refreshData();
         } else if (this.passedQuery) {
@@ -201,13 +200,13 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         $log.info('navigateToAuditIdentification', params);
         this.setHeaderInfo(rowData);
         this.navigateToIdentification(params);
-        this.domain.isFromUIConfiguration = false;
+        this.domain.isFromUIConfiguration.set(false);
     }
 
     listGridConfig() {
        // super.activate();
         let gridConfig = this.auditListGridComponent.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
-        gridConfig.columns = this.auditListService.getAuditListGridColumns(this.vari[0]);
+        gridConfig.columns = this.auditListService.getAuditListGridColumns(this.lang());
         if (!this.domain.getAmPwadmin() || this.domain.getAmPwadmin().alwProcessGridExport == 'F') {
             gridConfig.export = {
                 "enabled":                 false,
@@ -259,8 +258,8 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         gridConfig.onInitNewRow = (e) => $log.info('onInitNewRow', e);
 
         gridConfig.toolbar = this.auditListGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent,  (() => this.openPivotGrid())));
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshData.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.lang(), this.pivotGridComponent,  (() => this.openPivotGrid())));
 
         return gridConfig;
 
@@ -350,8 +349,8 @@ export class AuditListComponent extends AuditProcessCommonController implements 
 
     buildAdditionalGridColumns() {
         let dataGrid = this.auditListGridComponent.getGridInstance();
-        let columns = this.auditListService.getAuditListGridColumns(this.vari[0]);
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.getListGridCurrentPageResults(), columns, []);
+        let columns = this.auditListService.getAuditListGridColumns(this.lang());
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.lang(), dataGrid, this.domain.getListGridCurrentPageResults(), columns, []);
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
         return additionalColumns;
     }
@@ -381,7 +380,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
 
     checkRecordLockStatusForRefreshingList(lockSn: number) {
 
-        let previouslock = lodash.cloneDeep(this.domain.lockedByOther);
+        let previouslock = lodash.cloneDeep(this.domain.lockedByOther());
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId,
@@ -392,7 +391,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
         return firstValueFrom(this.auditProcessService.recordLockStatus(params)).then(data => {
             if (data) {
                 if (!(data.isLocked && data.lockedBy != this.userData.loginId) && !( data.isLocked && data.lockedBy == this.userData.loginId) && previouslock) {
-                    this.domain.isRecordRefreshing = true;
+                    this.domain.isRecordRefreshing.set(true);
                     this.domain.dispatchEvent("RECORD_REFRESHED");
                 }
                 return data;
@@ -434,7 +433,7 @@ export class AuditListComponent extends AuditProcessCommonController implements 
     }
 
      listGridSelect(rowData: AuditListResultDTO, navigateToPage: boolean): void {
-        this.domain.currentAuditRecordIndex = this.domain.gridStateInfo.selectedHeaderRowIndex;
+        this.domain.currentAuditRecordIndex.set(this.domain.gridStateInfo.selectedHeaderRowIndex);
         this.domain.setSelectedListRow({ ...rowData });
         this.changeSelectedRow(false, navigateToPage);
     }

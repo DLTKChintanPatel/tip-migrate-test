@@ -25,7 +25,6 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 export class SourceCodeQuery extends BaseComponentController {
     sourceCodeQueryService: SourceCodeQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: SourceCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -37,7 +36,6 @@ export class SourceCodeQuery extends BaseComponentController {
         this.angularDataService = angularDataService;
         this.domain = sourceCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

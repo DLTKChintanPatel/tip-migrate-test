@@ -35,7 +35,6 @@ export class SupplierTypeFormView extends BaseComponentController implements OnI
     messageDialogBoxService: MessageDialogBoxService;
     newSupplierTypeRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -62,7 +61,7 @@ export class SupplierTypeFormView extends BaseComponentController implements OnI
 
     validationCheck() {
         if (!this.record.vendorType && this.record.vendorType != "") {
-            let warningMessage = this.vari[0].ENTER_SUPPLER_TYPE;
+            let warningMessage = this.lang().ENTER_SUPPLER_TYPE;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return true;
         }
@@ -91,7 +90,7 @@ export class SupplierTypeFormView extends BaseComponentController implements OnI
             .subscribe( data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SUPPLIER_TYPE);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().SUPPLIER_TYPE);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 } else {
                     let srVendorTypeRecord = data.srVendorType;
@@ -114,7 +113,7 @@ export class SupplierTypeFormView extends BaseComponentController implements OnI
             .subscribe( data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SUPPLIER_TYPE);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().SUPPLIER_TYPE);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 } else {
                     let srVendorTypeRecord = data.srVendorType;
@@ -142,7 +141,7 @@ export class SupplierTypeFormView extends BaseComponentController implements OnI
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

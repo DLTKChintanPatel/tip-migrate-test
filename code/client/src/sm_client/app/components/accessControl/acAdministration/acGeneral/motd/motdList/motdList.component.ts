@@ -129,7 +129,7 @@ export class MotdList extends MotdCommonController implements OnInit, OnDestroy,
     getGridConfig() {
         // TODO: Fix hlog usage - $log.info("getGridConfig");
         let gridConfig = GridComponent.getGridDefaultConfig(this.motdListGridContainer);
-        gridConfig.columns = this.motdListService.getMotdListColumns( this.vari[0] );
+        gridConfig.columns = this.motdListService.getMotdListColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {

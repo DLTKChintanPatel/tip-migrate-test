@@ -50,8 +50,8 @@ export class CustomerMaster extends CustomerMasterCommonController {
     }
 
     reactivateSelectedRecord(): void {
-        let warningMessage: string = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].CUSTOMER_MASTER);
+        let warningMessage: string = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().CUSTOMER_MASTER);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {

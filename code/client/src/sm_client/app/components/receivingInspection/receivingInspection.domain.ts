@@ -1,5 +1,5 @@
 'use strict';
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import lodash from 'lodash';
 import { RiTransactDTO } from '../../common/dataservice/dto/riTransactDTO.model';
 import { LazyLoadedChildHelper } from '../../sharedTools/LazyLoadedChildHelper';
@@ -77,9 +77,9 @@ export interface SkipLotModalResultType {
     action: 'cancel' | 'continue' | 'skip' | 'none';
 }
 
-@Injectable({
-    providedIn: 'root'
-})
+// Note: Not using providedIn: 'root' here because ProcessDomain extends this
+// and we want everyone to get the ProcessDomain instance via module provider
+@Injectable()
 export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInspectionRecordDTO, ReceivingInspectionDomainEventTypes > implements DomainInterface{
      private readonly KEY_NAME = 'compositeKey';
     stateToReturn: string;
@@ -139,11 +139,11 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     initiationData : any;
 
     //AssociatedSubTierSupplier Modal
-    riAssociatedSubTierSuppliersGridData : any[];
+    riAssociatedSubTierSuppliersGridData = signal<any[]>([]);
     currentSelectedAssociatedSubTierSuppliers : any[];
 
     //keyData grid
-    keyDataCurrentData: keyDataType[];
+    keyDataCurrentData = signal<keyDataType[]>([]);
     currentKeyDataResults: keyDataType[];
     currentSelectedKeyData: keyDataType;
     currentSelectedKeyDataIndex: number;
@@ -194,10 +194,10 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
 
     constructor() {
         super();
+
         this.isScreenReadOnly = true;
         this.riSetup = {};
         this.riFirstArticle = {};
-        this.riAssociatedSubTierSuppliersGridData = [];
         this.currentSelectedAssociatedSubTierSuppliers = [];
         this.allowViewEditInspections = false;
         this.lockedSn = 0;
@@ -287,7 +287,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         this.initGridStateInfo();
 
         //AssociatedSubTierSupplier Modal
-        this.riAssociatedSubTierSuppliersGridData = [];
+        this.riAssociatedSubTierSuppliersGridData.set([]);
         this.currentSelectedAssociatedSubTierSuppliers = [];
         this.setIdentificationToEditMode = false;
         this.isInitiationStarted = false;
@@ -403,19 +403,19 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     }
 
     getOriginalKeyDataGridResult(){
-        this.keyDataCurrentData
+        return this.keyDataCurrentData();
     }
 
     getCurrentKeyDataGridResult(){
-        this.currentKeyDataResults;
+        return this.currentKeyDataResults;
     }
 
     getCurrentKeyData(){
-        this.currentSelectedKeyData;
+        return this.currentSelectedKeyData;
     }
 
     getCurrentKeyDataIndex(){
-        this.currentSelectedKeyDataIndex;
+        return this.currentSelectedKeyDataIndex;
     }
 
     setCurrentKeyDataGridResult(data): void{

@@ -1,24 +1,23 @@
-<!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active white-bk" id="repor">
     <div class="row ">
-       
+
         <div class="col-md-4">
             <div class="pull-right">
-                <button id='dmAssociatedCustomersButton1' class="btn" attr.title="{{vari[0].NEW}}"
+                <button id='dmAssociatedCustomersButton1' class="btn" attr.title="{{lang().NEW}}"
                     [disabled]="domain.relationDataEdited || relationIsScreenReadOnly" (click)="addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='dmAssociatedCustomersButton2' class="btn" attr.title="{{vari[0].DELETE}}"
+                <button id='dmAssociatedCustomersButton2' class="btn" attr.title="{{lang().DELETE}}"
                     [disabled]="domain.relationDataEdited  || relationIsScreenReadOnly || disableDeleteButton || gridData.length == 0"
                     (click)="openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='dmAssociatedCustomersButton3' class="btn" attr.title="{{vari[0].SAVE}}"
+                <button id='dmAssociatedCustomersButton3' class="btn" attr.title="{{lang().SAVE}}"
                     [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
                     (click)="saveRelationChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='dmAssociatedCustomersButton4' class="btn" attr.title="{{vari[0].CANCEL}}"
+                <button id='dmAssociatedCustomersButton4' class="btn" attr.title="{{lang().CANCEL}}"
                     [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
                     (click)="cancelRelationChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
@@ -28,11 +27,11 @@
     </div>
     <div class="row">
         <div class="col-xs-12">
-            <tip-grid #dmAssociatedCustomerGrid 
-                [gridContainer]="gridContainer" 
+            <tip-grid #dmAssociatedCustomerGrid
+                [gridContainer]="gridContainer"
                 [gridConfig]="gridConfig"
-                [results]="gridData" 
-                [lang]="vari[0]" 
+                [results]="gridData"
+                [lang]="lang()"
                 [templates]="[
                     {templateName: 'customerViewTemplate', template: customerViewTemplate},
                     {templateName: 'customerEditTemplate', template: customerEditTemplate},
@@ -45,8 +44,10 @@
 <ng-template #customerViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
-            (click)="openCustomerFindForm()"></i>
+        @if (showFindFormEllipsis(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+                (click)="openCustomerFindForm()"></i>
+        }
     </div>
 </ng-template>
 
@@ -55,9 +56,13 @@
         <dx-text-box [value]="selectedRelation.customerNumber"
             [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="customerChanged($event)">
         </dx-text-box>
-        <i *ngIf="showFindFormEllipsis(options.data)" class="fa fa-ellipsis-v absolute-icon-middle-right"
-            (click)="openCustomerFindForm()"></i>
+        @if (showFindFormEllipsis(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right"
+                (click)="openCustomerFindForm()"></i>
+        }
     </div>
 </ng-template>
 
-<tip-customer-find-form  [lang]="vari[0]" *ngIf="customerFindForm.componentLoaded" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+@if (customerFindForm.componentLoaded) {
+    <tip-customer-find-form [lang]="lang()" (onOkClicked)="customerFindFormGridClickOK($event)"></tip-customer-find-form>
+}

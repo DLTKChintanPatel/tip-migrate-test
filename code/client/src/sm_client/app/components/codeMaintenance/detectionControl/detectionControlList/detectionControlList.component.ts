@@ -27,7 +27,6 @@ export class DetectionControlList extends BaseComponentController implements OnI
     detectionControlListService: DetectionControlListService;
     domain: DetectionControlDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<FmeDetectionControl> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -44,8 +43,6 @@ export class DetectionControlList extends BaseComponentController implements OnI
 
         this.domain = detectionControlDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -56,7 +53,7 @@ export class DetectionControlList extends BaseComponentController implements OnI
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<FmeDetectionControl, DetectionControlDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.detectionControlListService.getListGridColumns(this.vari[0]), 
+            this.detectionControlListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

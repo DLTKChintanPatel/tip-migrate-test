@@ -37,7 +37,7 @@ export class ChValidation extends ChTypeCommonController implements OnInit, OnDe
         this.prepareDropDownData();
 
         this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
+            this.lang.set(this.tipSharedService.angularDataService.returnLanguage());
         });
 
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
@@ -67,13 +67,13 @@ export class ChValidation extends ChTypeCommonController implements OnInit, OnDe
     prepareDropDownData() {
         this.nmpOptions = [ {
             "id":   'N',
-            "name": this.vari[0].NMP_NO_MESSAGE
+            "name": this.lang().NMP_NO_MESSAGE
         }, {
             "id":   'M',
-            "name": this.vari[0].NMP_MESSAGE
+            "name": this.lang().NMP_MESSAGE
         }, {
             "id":   'P',
-            "name": this.vari[0].NMP_PREVENT
+            "name": this.lang().NMP_PREVENT
         } ];
     }
 }

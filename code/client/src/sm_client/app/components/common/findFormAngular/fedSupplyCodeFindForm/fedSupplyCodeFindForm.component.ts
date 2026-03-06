@@ -1,5 +1,5 @@
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -28,7 +28,7 @@ import { GtFedSupplyCodeResponseDTO } from 'src/sm_client/app/common/dataservice
 })
 
 export class FedSupplyCodeFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<FedSupplyCodeFindFormEvent>();
 
     angularDataService: AngularDataService;
@@ -38,7 +38,6 @@ export class FedSupplyCodeFindFormComponent implements OnInit {
     messageDialogBoxService: MessageDialogBoxService;
     multiSelect: boolean = false;
     userData: any;
-    vari: any;
 
     @ViewChild(FindFormComponent) findFormComponent : FindFormComponent;
     @ViewChild(FindFormGridComponent) findFormGridComponent : FindFormGridComponent;
@@ -49,7 +48,6 @@ export class FedSupplyCodeFindFormComponent implements OnInit {
         this.fedSupplyCodeListGridContainer = 'fedSupplyCodeListGridContainer';
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
 	}
 
     ngOnInit(): void {
@@ -74,17 +72,17 @@ export class FedSupplyCodeFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'fedSupplyCode',
-                "caption":   this.lang.FEDERAL_SUPPLY_CODE
+                "caption":   this.lang()?.FEDERAL_SUPPLY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'fedSupplyCodeDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption":   this.lang()?.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption":   this.lang()?.BUSINESS_UNIT
             }
         ];
 

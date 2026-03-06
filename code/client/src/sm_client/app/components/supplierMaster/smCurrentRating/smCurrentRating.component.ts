@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren, ChangeDetectionStrategy, signal, viewChild, viewChildren } from "@angular/core";
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -30,6 +30,7 @@ import { MESSAGE_DIALOG_BOX } from "src/sm_client/app/components/common/enums-an
     selector: 'sm-current-rating',
     templateUrl: './smCurrentRating.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -62,8 +63,8 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
     @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
         this.dataSegmentFindForm.componentSetter(element);
     }
-    @ViewChild(TipAdminUiDrawerComponent) adminUiDrawer: TipAdminUiDrawerComponent;
-    @ViewChildren(TipQaUiComponent) elementComponentList: QueryList<TipQaUiComponent>;
+    adminUiDrawer = viewChild.required<TipAdminUiDrawerComponent>(TipAdminUiDrawerComponent);
+    elementComponentList = viewChildren<TipQaUiComponent>(TipQaUiComponent);
 
     constructor(public domain: SupplierMasterDomainNew, public tipSharedService: TipSharedService, public notificationService: NotificationService, public supplierCategoryDomain: SupplierCategoryDomain, public supplierMasterService: SupplierMasterService, public smCurrentRatingService: SmCurrentRatingService, router: Router) {
         super('smCurrentRating', domain, tipSharedService, notificationService, supplierMasterService, router);
@@ -142,14 +143,14 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
 
     ngAfterViewInit(): void {
         if ( this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin) {
-            this.adminUiDrawer.handleAdminUIPaneOpenClose("SMGeneralParentId", false);
+            this.adminUiDrawer().handleAdminUIPaneOpenClose("SMGeneralParentId", false);
         }
     }
     
     setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "supplierCategoryDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
@@ -185,7 +186,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
         if (!this.domain.accessMap.tsCurrentRatings7) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
-            this.warningMessage = this.vari[0].NOT_AUTHORIZED;
+            this.warningMessage = this.lang().NOT_AUTHORIZED;
             this.navigate(['/error'], { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsCurrentRatings7 == "E") {
             this.userCanEdit = true;
@@ -234,17 +235,13 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
             || this.isFromSupplierCategoryUIConfig == false
             || (this.supplierCategoryDomain && this.supplierCategoryDomain.isSrSetupReadOnly)) {
             this.sortableOptionsSMDrawer = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsCriticalView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsRatingSummaryView = {
-                "disabled": true,
-            };
+                "disabled": true};
             this.sortableOptionsRatingGoalsView = {
-                "disabled": true,
-            };
+                "disabled": true};
         }
     }
 
@@ -634,7 +631,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                     this.loadCustomElementsData(params1, true);
                 }
                 // this.updateViews();
-                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList);
+                this.domain.allAttachmentBarComponents = uiLayoutUtils.getAllAttachmentBarComponents(this.elementComponentList());
 
             });
         });
@@ -719,7 +716,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                     if (data.message.indexOf("exception") >= 0) {
                         this.warningMessage = data.message;
                     } else {
-                        this.warningMessage = this.vari[0][data.message];
+                        this.warningMessage = this.lang()[data.message];
                     }
                     if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
                         this.performClickOk = this.navToAddressTab;
@@ -825,8 +822,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                     } else {
                         let params1 = {
                             "supplier": this.domain.currentSupplierNumber,
-                            "siteCode": this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() : null,
-                        };
+                            "siteCode": this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() : null};
                         this.saveCustomElementsData(params1, true).then(() => {
                             this.loadCurrentRatings();
                             this.domain.dataEdited = false;
@@ -888,7 +884,7 @@ export class SmCurrentRatingComponent extends SupplierMasterCommonController imp
                     if (this.domain.dataEdited) {
                         this.goingToStateWithoutSaving = transitionInfo.goingToState;
                         doLogout = false;
-                        let warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                        let warningMessage = this.lang().WARN_ON_NAVIGATION;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

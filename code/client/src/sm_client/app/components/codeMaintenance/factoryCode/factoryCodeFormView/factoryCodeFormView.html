@@ -3,11 +3,11 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel">{{vari[0].FACTORY_CODE}}</label>
+                <label class="wrap-lablel">{{lang().FACTORY_CODE}}</label>
                 <span class="red-color" [hidden]="domain.viewOnly || domain.currentSelectedRecord?.RStatus == 'I' || domain.newRecord != true">*</span>
                 <input type="text" maxlength="10" id="factoryCode" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.RStatus == 'I' || domain.newRecord != true"
                 class="form-control" [(ngModel)]="record.factoryCode" (ngModelChange)="domain.recordIsEdited()" capitalize="true" name="factoryCode" autocomplete="off"
-                (focus)="helpModalListener(vari[0].FACTORY_CODE, 'Factory_Code', '7bdf749203ad7bd15b5b12c0370a93ce3a8c9c79ebe070fd7bc8b0163805a8d6:0')" >
+                (focus)="helpModalListener(lang().FACTORY_CODE, 'Factory_Code', '7bdf749203ad7bd15b5b12c0370a93ce3a8c9c79ebe070fd7bc8b0163805a8d6:0')" >
             </div>
         </div>
     </div>
@@ -15,25 +15,25 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" >{{vari[0].DESCRIPTION}}</label>
+                    <label class="wrap-lablel" >{{lang().DESCRIPTION}}</label>
                     <input id='factoryCodeFormView1' type="text" maxlength="40" class="form-control" [(ngModel)]="record.factoryDesc" (ngModelChange)="domain.recordIsEdited()" name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '7bdf749203ad7bd15b5b12c0370a93ce3a8c9c79ebe070fd7bc8b0163805a8d6:1')" >
+                    (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '7bdf749203ad7bd15b5b12c0370a93ce3a8c9c79ebe070fd7bc8b0163805a8d6:1')" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
+                    <label class="wrap-lablel">{{lang().BUSINESS_UNIT}}</label>
                     <input id='factoryCodeFormView2' type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '7bdf749203ad7bd15b5b12c0370a93ce3a8c9c79ebe070fd7bc8b0163805a8d6:2')" >
+                    (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', '7bdf749203ad7bd15b5b12c0370a93ce3a8c9c79ebe070fd7bc8b0163805a8d6:2')" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-xs-12 col-sm-6 col-md-4">
                 <fieldset class="scheduler-border">
-                    <legend class="scheduler-border">{{vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</legend>
+                    <legend class="scheduler-border">{{lang().APPLIES_TO_MODULE_OR_SCREEN}}</legend>
                     <div class="row">
                         <div class="col-xs-12 col-sm-12 col-md-12">
                             <div class="row equal-margin has-feedback">
@@ -98,18 +98,18 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
+                    <label class="wrap-lablel">{{lang().REVISED_BY}}</label>
                     <input id='factoryCodeFormView9' type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none"
-                        autocomplete="off" (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '7bdf749203ad7bd15b5b12c0370a93ce3a8c9c79ebe070fd7bc8b0163805a8d6:9')" >
+                        autocomplete="off" (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', '7bdf749203ad7bd15b5b12c0370a93ce3a8c9c79ebe070fd7bc8b0163805a8d6:9')" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
+                    <label class="wrap-lablel">{{lang().DATE_REVISED}}</label>
                     <input id='factoryCodeFormView10' type="text" class="form-control" value="{{record.dateRevised | date : 'MM/dd/yyyy hh:mm:ss a'}}" readonly name="none"
-                        autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '7bdf749203ad7bd15b5b12c0370a93ce3a8c9c79ebe070fd7bc8b0163805a8d6:10')" >
+                        autocomplete="off" (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '7bdf749203ad7bd15b5b12c0370a93ce3a8c9c79ebe070fd7bc8b0163805a8d6:10')" >
                 </div>
             </div>
         </div>
@@ -123,7 +123,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='factoryCodeFormViewButton1' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="warningMessOkClick()">{{vari[0].OK}}</button>
+                <button id='factoryCodeFormViewButton1' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="warningMessOkClick()">{{lang().OK}}</button>
             </div>
         </div>
     </div>

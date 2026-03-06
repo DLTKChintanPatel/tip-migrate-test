@@ -63,6 +63,7 @@ export class TraceableBOMDomain extends EventQueueService<traceableBOMEventType,
     currentRecordLowerIndex: number;
     businessUnit: string;
     lowerRelAttachmentBarComponent: TipAttachmentBarComponent;
+    lowerRelAttachSettings: TipAttachmentSettings;
 
     constructor() {
         super();

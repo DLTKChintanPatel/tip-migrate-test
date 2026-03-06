@@ -38,7 +38,6 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 export class AssetInventoryQuery extends BaseComponentController implements OnInit, OnDestroy {
     assetinventoryQueryService: AssetInventoryQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: AssetInventoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
