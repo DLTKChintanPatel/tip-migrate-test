@@ -971,7 +971,9 @@ export class IpCommonCriteriaDetail extends IpCommonCriteriaController implement
         const toolNumbersRequired = this.critRecord.toolNumbersRequired === "T" || this.critRecord.toolNumbersRequired === true;
 
         if ( toolNumbersRequired ) {
-            this.critRecord.minimumNumberToolsRequired = 1;
+            if (!this.critRecord.minimumNumberToolsRequired || this.critRecord.minimumNumberToolsRequired < 1) {
+                this.critRecord.minimumNumberToolsRequired = 1;
+            }
             this.isToolNumberDisable.set(false);
             this.toolNumberBtnDisable.add = false;
             // Delete button should only be enabled if there are items in the grid

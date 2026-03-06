@@ -2063,7 +2063,7 @@ export class RiCommonCriteriaDetail extends RiCommonCriteriaCommonController imp
         switch ( eventType ) {
             case "stateChange": {
                 super.cleanup();
-                if (this.isDataModified() || this.requiredToolChanged()) {
+                if ((this.isDataModified() || this.requiredToolChanged()) && this.domain.recordModified()) {
                     this.showOkWarningMessage("SAVE_DATA_WARNING");
                     return false;
                 }
