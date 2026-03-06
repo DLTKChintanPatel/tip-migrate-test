@@ -5,11 +5,11 @@
             <div class="col-sm-12">
                 <div class="col-sm-3">
                     <label class="pull-right">
-                        {{vari[0].SHOW_TODAYS_DATE}}
+                        {{lang().SHOW_TODAYS_DATE}}
                         <input type="checkbox" id="showDate" [disabled]="isFieldReadOnly()"
                                [(ngModel)]="domain.currentSelectedRecord.showTodaysDate"
                                tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()"
-                               (focus)="helpModalListener(vari[0].SHOW_TODAYS_DATE, 'Show_Todays_Date', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:0')">
+                               (focus)="helpModalListener(lang().SHOW_TODAYS_DATE, 'Show_Todays_Date', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:0')">
                     </label>
                 </div>
 
@@ -27,11 +27,11 @@
             <div class="col-sm-12">
                 <div class="col-sm-3">
                     <label class="pull-right">
-                        {{vari[0].SHOW_ATTENTION_LINE}}
+                        {{lang().SHOW_ATTENTION_LINE}}
                         <input type="checkbox" id="showAttenLines" [disabled]="isFieldReadOnly()"
                                [(ngModel)]="domain.currentSelectedRecord.showAttention"
                                tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()"
-                               (focus)="helpModalListener(vari[0].SHOW_ATTENTION_LINE, 'Show_Attention', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:1')">
+                               (focus)="helpModalListener(lang().SHOW_ATTENTION_LINE, 'Show_Attention', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:1')">
                     </label>
                 </div>
 
@@ -47,11 +47,11 @@
             <div class="col-sm-12">
                 <div class="col-sm-3">
                     <label class="pull-right">
-                        {{vari[0].SHOW_SUBJECT_LINE}}
+                        {{lang().SHOW_SUBJECT_LINE}}
                         <input type="checkbox" id="showSubjectLine" [disabled]="isFieldReadOnly()"
                                [(ngModel)]="domain.currentSelectedRecord.showSubjectLine"
                                tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()"
-                               (focus)="helpModalListener(vari[0].SHOW_SUBJECT_LINE, 'Show_Subject_Line', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:2')">
+                               (focus)="helpModalListener(lang().SHOW_SUBJECT_LINE, 'Show_Subject_Line', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:2')">
                     </label>
                 </div>
 
@@ -67,11 +67,11 @@
             <div class="col-sm-12">
                 <div class="col-sm-3">
                     <label class="pull-right">
-                        {{vari[0].SHOW_SALUTATION}}
+                        {{lang().SHOW_SALUTATION}}
                         <input type="checkbox" id="showSalutation" [disabled]="isFieldReadOnly()"
                                [(ngModel)]="domain.currentSelectedRecord.showSalutation"
                                tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()"
-                               (focus)="helpModalListener(vari[0].SHOW_SALUTATION, 'Show_Salutation', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:3')">
+                               (focus)="helpModalListener(lang().SHOW_SALUTATION, 'Show_Salutation', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:3')">
                     </label>
                 </div>
 
@@ -87,11 +87,11 @@
             <div class="col-sm-12">
                 <div class="col-sm-3">
                     <label class="pull-right">
-                        {{vari[0].SHOW_REPORT_TITLE}}
+                        {{lang().SHOW_REPORT_TITLE}}
                         <input type="checkbox" id="showReportTitle" [disabled]="isFieldReadOnly()"
                                [(ngModel)]="domain.currentSelectedRecord.showReportTitle"
                                tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()"
-                               (focus)="helpModalListener(vari[0].SHOW_REPORT_TITLE, 'Show_Report_Title', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:4')">
+                               (focus)="helpModalListener(lang().SHOW_REPORT_TITLE, 'Show_Report_Title', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:4')">
                     </label>
                 </div>
 
@@ -107,11 +107,11 @@
             <div class="col-sm-12">
                 <div class="col-sm-3">
                     <label class="pull-right">
-                        {{vari[0].SHOW_DATE_RANGE_LABEL}}
+                        {{lang().SHOW_DATE_RANGE_LABEL}}
                         <input type="checkbox" id="showDateRangeLbl" [disabled]="isFieldReadOnly()"
                                [(ngModel)]="domain.currentSelectedRecord.showRangeLbl"
                                tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()"
-                               (focus)="helpModalListener(vari[0].SHOW_DATE_RANGE_LABEL, 'Show_Date_Range', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:5')">
+                               (focus)="helpModalListener(lang().SHOW_DATE_RANGE_LABEL, 'Show_Date_Range', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:5')">
                     </label>
                 </div>
 
@@ -129,8 +129,8 @@
                     <input type="checkbox" id="dispSupplierBefore" [disabled]="isFieldReadOnly()"
                            [(ngModel)]="domain.currentSelectedRecord.showSupplierLbl"
                            tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()"
-                           (focus)="helpModalListener(vari[0].DISPLAY_LABEL_SUPPLIER_BEFORE, 'Display_Label_Supplier_Before_Displaying_The_Supplier_Name', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:6')">
-                    {{vari[0].DISPLAY_LABEL_SUPPLIER_BEFORE}}
+                           (focus)="helpModalListener(lang().DISPLAY_LABEL_SUPPLIER_BEFORE, 'Display_Label_Supplier_Before_Displaying_The_Supplier_Name', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:6')">
+                    {{lang().DISPLAY_LABEL_SUPPLIER_BEFORE}}
                 </label>
             </div>
         </div>
@@ -140,8 +140,8 @@
                     <input type="checkbox" id="dispSupplierAddress" [disabled]="isFieldReadOnly()"
                            [(ngModel)]="domain.currentSelectedRecord.showAddressLbl"
                            tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()"
-                           (focus)="helpModalListener(vari[0].DISPLAY_LABEL_SUPP_ADDRESS, 'Display_Label_Supplier_Address_Before_Displaying_The_Supplier_Address', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:7')">
-                    {{vari[0].DISPLAY_LABEL_SUPP_ADDRESS}}
+                           (focus)="helpModalListener(lang().DISPLAY_LABEL_SUPP_ADDRESS, 'Display_Label_Supplier_Address_Before_Displaying_The_Supplier_Address', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:7')">
+                    {{lang().DISPLAY_LABEL_SUPP_ADDRESS}}
                 </label>
             </div>
         </div>
@@ -151,8 +151,8 @@
                     <input type="checkbox" id="showIntroText" [disabled]="isFieldReadOnly()"
                            [(ngModel)]="domain.currentSelectedRecord.showIntroMtsn"
                            tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="valueChanged()"
-                           (focus)="helpModalListener(vari[0].SHOW_INTRODUCTION, 'Show_Intro', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:8')">
-                    {{vari[0].SHOW_INTRODUCTION}}
+                           (focus)="helpModalListener(lang().SHOW_INTRODUCTION, 'Show_Intro', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:8')">
+                    {{lang().SHOW_INTRODUCTION}}
                 </label>
             </div>
         </div>

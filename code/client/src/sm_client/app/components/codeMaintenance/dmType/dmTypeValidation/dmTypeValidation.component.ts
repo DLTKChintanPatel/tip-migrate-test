@@ -41,10 +41,7 @@ export class DmTypeValidation extends DmTypeCommonController implements OnInit, 
             { id: 'P', name: 'P - Prevent' }
         ];
         this.manageScreenAccess();
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
-		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
+        this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
             this.manageScreenAccess();
         });
 		this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {

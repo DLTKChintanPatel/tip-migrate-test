@@ -26,7 +26,6 @@ export class ChangeClassificationList extends BaseComponentController implements
     changeClassificationListService: ChangeClassificationListService;
     domain: ChangeClassificationDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<CmChangeClassification> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -42,8 +41,6 @@ export class ChangeClassificationList extends BaseComponentController implements
 
         this.domain = changeClassificationDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -53,7 +50,7 @@ export class ChangeClassificationList extends BaseComponentController implements
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<TempEmptyModel, ChangeClassificationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.changeClassificationListService.getListGridColumns(this.vari[0]), 
+            this.changeClassificationListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

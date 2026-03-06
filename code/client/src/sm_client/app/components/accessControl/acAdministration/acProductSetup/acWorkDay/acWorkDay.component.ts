@@ -38,7 +38,6 @@ import { Router } from '@angular/router';
 export class AcWorkDay extends BaseComponentController implements OnInit, OnDestroy {
     acWorkDayService: AcWorkDayService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: AcWorkDayDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -65,7 +64,6 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.acWorkDayService = acWorkDayService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -79,8 +77,8 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].AC_WORK_DAY);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().AC_WORK_DAY);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -110,21 +108,21 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
     addRangeClickOk() {
         hideModal('#addRange');
         if (!this.newStart) {
-            let message = this.vari[0].ENTER_START_END;
+            let message = this.lang().ENTER_START_END;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                 $('#sdate').focus();
             });
             return;
         }
         if (!this.newEnd) {
-            let message = this.vari[0].ENTER_START_END;
+            let message = this.lang().ENTER_START_END;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                 $('#edate').focus();
             });
             return;
         }
         if (this.newEnd < this.newStart) {
-            let message = this.vari[0].END_BEFORE_START;
+            let message = this.lang().END_BEFORE_START;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                 $('#edate').focus();
             });
@@ -212,7 +210,7 @@ export class AcWorkDay extends BaseComponentController implements OnInit, OnDest
     }
 
     deleteClicked() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

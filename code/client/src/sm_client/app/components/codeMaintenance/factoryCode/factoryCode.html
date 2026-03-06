@@ -2,7 +2,7 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vari[0].FACTORY_CODE}}</h4>
+            <h4>{{ lang().FACTORY_CODE}}</h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
@@ -14,7 +14,7 @@
                 <button id='factoryCodeButton6' class="btn" title="Delete" [disabled]="domain.recordEdited || domain.currentSelectedRecord == null || domain.viewOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="domain.currentSelectedRecord?.RStatus != 'I'" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button id='factoryCodeButton7' class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.viewOnly || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" *ngIf="domain.currentSelectedRecord?.RStatus != 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button id='factoryCodeButton8' class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.viewOnly || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" *ngIf="domain.currentSelectedRecord?.RStatus != 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
-                <button id='factoryCodeButton9' class="btn btn-primary" title="Reactivate" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.businessUnit != userData.businessUnit" *ngIf="domain.currentSelectedRecord?.RStatus == 'I'" (click)="reactivateSegment()"> {{ vari[0].REACTIVATE }}</button>                  
+                <button id='factoryCodeButton9' class="btn btn-primary" title="Reactivate" [disabled]="domain.viewOnly || domain.currentSelectedRecord?.businessUnit != userData.businessUnit" *ngIf="domain.currentSelectedRecord?.RStatus == 'I'" (click)="reactivateSegment()"> {{ lang().REACTIVATE }}</button>                  
             </div>
         </div>
     </div>
@@ -25,19 +25,19 @@
             <li role="presentation" routerLinkActive="active">
                 <a id="tab_7" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/factorycode/factorycodequery']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].QUERY}}
+                    {{lang().QUERY}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="tab_7" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/factorycode/factorycodelist']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].LIST}}
+                    {{lang().LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="tab_7" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/factorycode/factorycodeformview']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].FORM_VIEW}}
+                    {{lang().FORM_VIEW}}
                 </a>
             </li>
         </ul>
@@ -54,8 +54,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='factoryCodeButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
-                <button id='factoryCodeButton11' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteSegment()">{{vari[0].YES}}</button>
+                <button id='factoryCodeButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().NO}}</button>
+                <button id='factoryCodeButton11' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteSegment()">{{lang().YES}}</button>
             </div>
         </div>
     </div>
@@ -68,7 +68,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='factoryCodeButton12' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='factoryCodeButton12' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().OK}}</button>
             </div>
         </div>
     </div>

@@ -2,47 +2,47 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel">{{vari[0].DEFECT_LOCATION}}</label>
+                <label class="wrap-lablel">{{lang().DEFECT_LOCATION}}</label>
                 <input id='defectLocationFormView1' type="text" maxlength="25" [disabled]="domain.viewOnly || domain?.currentSelectedRecord?.RStatus == 'I' || domain.newRecord != true"
                 class="form-control" [(ngModel)]="record.defectLocation" (ngModelChange)="domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].DEFECT_LOCATION, 'Defect_Location', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:0')" >
+                (focus)="helpModalListener(lang().DEFECT_LOCATION, 'Defect_Location', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:0')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                <label class="wrap-lablel">{{lang().DESCRIPTION}}</label>
                 <input id='defectLocationFormView2' type="text" maxlength="40" [disabled]="domain.viewOnly || domain?.currentSelectedRecord?.RStatus == 'I' || record.businessUnit != userData.businessUnit"
                 class="form-control" [(ngModel)]="record.defectLocDesc" (ngModelChange)="domain.recordIsEdited()" autocomplete="off"  name="none"
-                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:1')" />
+                (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:1')" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel">{{vari[0].BUSINESS_UNIT}}</label>
+                <label class="wrap-lablel">{{lang().BUSINESS_UNIT}}</label>
                 <input id='defectLocationFormView3' type="text" class="form-control" [(ngModel)]="record.businessUnit" readonly name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'BUSINESS_UNIT', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:2')" >
+                (focus)="helpModalListener(lang().BUSINESS_UNIT, 'BUSINESS_UNIT', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:2')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
+                <label class="wrap-lablel">{{lang().REVISED_BY}}</label>
                 <input id='defectLocationFormView4' type="text" class="form-control" [(ngModel)]="record.revisedBy" readonly name="none" autocomplete="off"
-                (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:3')" >
+                (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:3')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
+                <label class="wrap-lablel">{{lang().DATE_REVISED}}</label>
                 <input id='defectLocationFormView5' type="text" class="form-control" value="{{record.dateRevised | date : 'MM/dd/yyyy hh:mm:ss a'}}" readonly name="none"
-                    autocomplete="off" (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:4')" >
+                    autocomplete="off" (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:4')" >
             </div>
         </div>
     </div>
@@ -53,37 +53,37 @@
                     <div class="row">
                         <div class="col-lg-4 col-md-5 col-sm-6">
                             <div style="text-align:center">
-                                <label>{{vari[0].APPLIES_TO_CA}}</label>
+                                <label>{{lang().APPLIES_TO_CA}}</label>
                                 <input id='defectLocationFormView6' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToCa"
-                                (focus)="helpModalListener(vari[0].APPLIES_TO_CA, 'Applies_to', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:5')" />
+                                (focus)="helpModalListener(lang().APPLIES_TO_CA, 'Applies_to', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:5')" />
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-5 col-sm-6">
                             <div style="text-align:center">
-                                <label>{{vari[0].APPLIES_TO_NC_NAME}}</label>
+                                <label>{{lang().APPLIES_TO_NC_NAME}}</label>
                                 <input id='defectLocationFormView7' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToNc"
-                                (focus)="helpModalListener(vari[0].APPLIES_TO_NC_NAME, 'Applies_to', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:6')" />
+                                (focus)="helpModalListener(lang().APPLIES_TO_NC_NAME, 'Applies_to', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:6')" />
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-5 col-sm-6">
                             <div style="text-align:center">
-                                <label>{{vari[0].APPLIES_TO_SFE}}</label>
+                                <label>{{lang().APPLIES_TO_SFE}}</label>
                                 <input id='defectLocationFormView8' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToSfe"
-                                (focus)="helpModalListener(vari[0].APPLIES_TO_SFE, 'Applies_to', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:7')" />
+                                (focus)="helpModalListener(lang().APPLIES_TO_SFE, 'Applies_to', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:7')" />
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-5 col-sm-6">
                             <div style="text-align:center">
-                                <label>{{vari[0].APPLIES_TO_IP}}</label>
+                                <label>{{lang().APPLIES_TO_IP}}</label>
                                 <input id='defectLocationFormView9' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToIp"
-                                (focus)="helpModalListener(vari[0].APPLIES_TO_IP, 'Applies_to', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:8')" />
+                                (focus)="helpModalListener(lang().APPLIES_TO_IP, 'Applies_to', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:8')" />
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-5 col-sm-6">
                             <div style="text-align:center">
-                                <label>{{vari[0].APPLIES_TO_RI}}</label>
+                                <label>{{lang().APPLIES_TO_RI}}</label>
                                 <input id='defectLocationFormView10' type="checkbox" tipTrueFalseValue trueValue="T" falseValue="F" (ngModelChange)="domain.recordIsEdited()" [(ngModel)]="record.appliesToRi"
-                                (focus)="helpModalListener(vari[0].APPLIES_TO_RI, 'Applies_to', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:9')"/>
+                                (focus)="helpModalListener(lang().APPLIES_TO_RI, 'Applies_to', '92d7a88019ac0e7970f53b322ccb734819c8923dc80abb144ca6313994e3729b:9')"/>
                             </div>
                         </div>
                     </div>

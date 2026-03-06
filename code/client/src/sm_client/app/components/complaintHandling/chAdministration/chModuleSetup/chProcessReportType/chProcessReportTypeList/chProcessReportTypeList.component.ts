@@ -36,8 +36,6 @@ export class ChProcessReportTypeList extends ChProcessReportTypeCommonController
     domain: ChProcessReportTypeDomain;
     angularDataService: AngularDataService;
     navigationService: NavigationService;
-    vari: any[]
-
     gridListConfig: TipGridConfig<any>;
     gridListContainer: string;
     gridListGenericName: string;
@@ -55,7 +53,6 @@ export class ChProcessReportTypeList extends ChProcessReportTypeCommonController
         this.domain = chProcessReportTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -123,7 +120,7 @@ export class ChProcessReportTypeList extends ChProcessReportTypeCommonController
 
     getListGridConfigs (self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer)
-        gridConfig.columns = this.chProcessReportTypeListService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.chProcessReportTypeListService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true
         gridConfig.paging = {

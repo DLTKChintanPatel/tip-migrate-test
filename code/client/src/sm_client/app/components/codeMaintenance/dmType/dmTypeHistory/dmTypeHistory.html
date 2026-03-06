@@ -6,7 +6,7 @@
                 [gridContainer]="dmTypeHistoryListGridContainer" 
                 [gridConfig]="dmTypeHistoryListGridConfig" 
                 [results]="dmTypeHistoryList"
-                [lang]= "vari[0]"
+                [lang]= "lang()"
                 [stateGenericName]="dmTypeHistoryListGenericName"
                 [gridHelper]="gridHelper">
             </tip-grid>  
@@ -15,7 +15,7 @@
     <div class="row margin-btn-rows">
         <div class="col-md-12 col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
+                <legend class="scheduler-border" title="{{lang().COMMENTS}}">{{lang().COMMENTS}}</legend>
                     <dx-html-editor id='dmTypeHistoryHTMLEditor1' #commentsTextContainer
                         [(value)]="commentsForType"
                         [readOnly]="true"
@@ -25,7 +25,7 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <tip-attachment-bar #dmTypeHistoryAttachment
-                                [vari]="vari"
+                                [lang]="lang()"
                                 [(settings)]="commentAttachmentSetting">
                             </tip-attachment-bar>
                         </div>

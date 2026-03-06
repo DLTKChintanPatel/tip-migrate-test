@@ -58,7 +58,7 @@ export class TmPersonnelTypeFormView extends TmPersonnelTypeCommonController imp
             if (this.record.personnelType && this.record.personnelType != "") {
                 this.saveData(this.record);
             } else {
-                this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_PERSONNEL_TYPE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.messageDialogBoxService.show(this.lang().ENTER_VALID_PERSONNEL_TYPE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         $('#tmPersonnelType').focus();
                 });
             }
@@ -123,7 +123,7 @@ export class TmPersonnelTypeFormView extends TmPersonnelTypeCommonController imp
                 // TODO: Fix hlog usage - $log.info( 'saveUpdateTmPersonnelType: ', data );
                 if ( data.message ) {
                     let message = this.getVariMessage(data.message);
-                    message = message.replace("%1%", this.vari[0].PERSONNEL_TYPE);
+                    message = message.replace("%1%", this.lang().PERSONNEL_TYPE);
                     this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.currentSelectedRecord = data.personnelType;
@@ -148,7 +148,7 @@ export class TmPersonnelTypeFormView extends TmPersonnelTypeCommonController imp
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

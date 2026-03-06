@@ -164,7 +164,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
                             $( '#custPartNum' ).focus();
                         });
                     } else if (!data.itemMaster) {
-                        let message = this.vari[0].INVALID_PN;
+                        let message = this.lang().INVALID_PN;
                         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                             // after OK actions
                             $( '#custPartNum' ).focus();
@@ -209,7 +209,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
 						}, 10);
                     });
                 } else if (!data.itemMaster) {
-                    let message = this.vari[0].INVALID_PN;
+                    let message = this.lang().INVALID_PN;
                     this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                         // after OK actions
                         setTimeout(() => {
@@ -291,7 +291,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
     }
 
     deletePartNumber(): void {
-        let message = this.vari[0].DELETE_RECORD_CONFIRM;
+        let message = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
@@ -340,7 +340,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         $log.info("custPartSerialClickSave: ", this.dispData);
         //validate
         if (!this.dispData.partNumber) {
-            let message = this.vari[0].PART_NUMBER_REQUIRED;
+            let message = this.lang().PART_NUMBER_REQUIRED;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                 setTimeout(() => {
 					this.doFocus('custPartNum');
@@ -350,14 +350,14 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
         }
         if (this.dispData.autoGenSerialNumber != 'O') {
             if (!(this.dispData.partFamily || this.dispData.startingSerialNumber)) {
-                let warningMessage = this.vari[0].ENTER_START_CUST_SN;
+                let warningMessage = this.lang().ENTER_START_CUST_SN;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                     $( '#startSer' ).focus();
                 });
                 return;
             }
             if (!(this.dispData.partFamily || this.dispData.patternNumber)) {
-                let warningMessage = this.vari[0].ENTER_SN_FORMAT;
+                let warningMessage = this.lang().ENTER_SN_FORMAT;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                     $( '#patFormat' ).focus();
                 });
@@ -374,7 +374,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
                     let promise = this.getPart(params);
                     promise.subscribe( data => {
                         if (data.message) {
-                            let message = this.vari[0].ENTER_VALID_PART_FAMILY;
+                            let message = this.lang().ENTER_VALID_PART_FAMILY;
                             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                                 // after OK actions
                                 $( '#partFam' ).focus();
@@ -393,7 +393,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
                     $log.info("special characters: ", this.userData.businessUnitObj.specialCharacters);
                     let regExp = this.regexFromCommaList( this.userData.businessUnitObj.specialCharacters );
                     if ( regExp.test( this.dispData.patternNumber ) ) {
-                        let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
+                        let warntext = this.lang().INVALID_SPECIAL_CHARS;
                         let message = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
                         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                             $( '#patFormat' ).focus();
@@ -401,7 +401,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
                         return;
                     }
                     if ( regExp.test( this.dispData.startingSerialNumber ) ) {
-                        let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
+                        let warntext = this.lang().INVALID_SPECIAL_CHARS;
                         let message = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
                         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                             $( '#startSer' ).focus();
@@ -409,7 +409,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
                         return;
                     }
                     if ( this.dispData.endingSerialNumber && regExp.test( this.dispData.endingSerialNumber ) ) {
-                        let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
+                        let warntext = this.lang().INVALID_SPECIAL_CHARS;
                         let message = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
                         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                             // after OK actions
@@ -418,7 +418,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
                         return;
                     }
                     if ( this.dispData.lastSerialNumberUsed && regExp.test( this.dispData.lastSerialNumberUsed ) ) {
-                        let warntext = this.vari[0].INVALID_SPECIAL_CHARS;
+                        let warntext = this.lang().INVALID_SPECIAL_CHARS;
                         let message = warntext.replace( "%1%", this.userData.businessUnitObj.specialCharacters );
                         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                             // after OK actions
@@ -546,7 +546,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig<CustomerPartNumberRelDTO>(this.gridListContainer);
-        gridConfig.columns = this.customerMasterPartNumberService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.customerMasterPartNumberService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.keyExpr = 'gcustomerPartsPk';
@@ -719,7 +719,7 @@ export class CustomerMasterPartNumber extends CustomerMasterCommonController imp
                 super.cleanup()
                 $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.dataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

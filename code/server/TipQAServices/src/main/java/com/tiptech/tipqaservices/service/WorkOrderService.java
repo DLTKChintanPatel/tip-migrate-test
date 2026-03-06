@@ -1182,6 +1182,7 @@ public class WorkOrderService {
                 List<WoOpStepResultTextDTO> opSteps = request.getWoOperationStepsList();
                 if(opSteps != null && !opSteps.isEmpty()) {
                     for(WoOpStepResultTextDTO op : opSteps) {
+                        if(op == null) { continue; }
                         if(op.isTextEdited() == true) {
                             long mtsn = memoService.saveMemo("G", userInfo.getBusinessUnit(), op.getText(), op.getStepOrderMtsn());
                             op.setStepOrderMtsn(mtsn);

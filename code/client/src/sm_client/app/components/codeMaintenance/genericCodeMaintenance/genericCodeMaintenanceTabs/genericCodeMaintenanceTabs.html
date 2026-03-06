@@ -2,11 +2,15 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" routerLinkActive="active" *ngFor="let tabInfo of tabInfoList; trackBy: trackTabBy">
-                <a id="tab_7" class="inner_tab wrap-lablel" *ngIf="showTab(tabInfo)" aria-controls="tab_disposition" [routerLink]="tabInfo.url" role="tab">
-                    {{lang[tabInfo.title] || tabInfo.title}} <!--fallback to title key if lang key is not defined-->
-                </a>
-            </li>
+            @for (tabInfo of tabInfoList(); track trackTabBy($index, tabInfo)) {
+                <li role="presentation" routerLinkActive="active">
+                    @if (showTab(tabInfo)) {
+                        <a id="tab_7" class="inner_tab wrap-lablel" aria-controls="tab_disposition" [routerLink]="tabInfo.url" role="tab">
+                            {{lang()[tabInfo.title]}}
+                        </a>
+                    }
+                </li>
+            }
         </ul>
         <router-outlet></router-outlet>
     </div>

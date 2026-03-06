@@ -33,7 +33,6 @@ export class ActionFormView extends BaseComponentController implements OnInit, O
     navigationService: NavigationService;
     newActionRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -59,12 +58,12 @@ export class ActionFormView extends BaseComponentController implements OnInit, O
 
     validationCheck() {
         if (!this.record.actionCode || !this.record.actionCode.trim()) {
-            this.messageDialogBoxService.show(this.vari[0].MISSING_ACTION_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.lang().MISSING_ACTION_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 $('#actionCode').focus();
             });
             return true;
         } else if (!this.record.actionCodeDesc || !this.record.actionCodeDesc.trim()) {
-            this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_DESCRIPTION_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.lang().PLEASE_ENTER_DESCRIPTION_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 $('#actionCodeDesc').focus();
             });
             return true;
@@ -86,8 +85,8 @@ export class ActionFormView extends BaseComponentController implements OnInit, O
 
         this.actionFormViewService.saveOrUpdateActionCode(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                warningMessage = warningMessage.replace("%1%", this.vari[0].ACTION);
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                warningMessage = warningMessage.replace("%1%", this.lang().ACTION);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     $('#actionCode').focus();
                 });
@@ -110,7 +109,7 @@ export class ActionFormView extends BaseComponentController implements OnInit, O
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, AfterViewInit, ViewChild, ElementRef} from '@angular/core';
+import { Component, Input, Output, EventEmitter, AfterViewInit, ViewChild, ElementRef, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import { map } from 'rxjs/operators';
 import { ConditionalFieldItem, ConditionalFormatItem, ConditionFormatColumn, ConditionFormatParamType, ConditionFormatConditionType, ConditionFormatDetailsType, ConditionFormatEvent } from './tip-condition-format.types';
@@ -26,7 +26,7 @@ import { getVariMessage } from 'src/sm_client/app/utils/tipUtils';
         TipConditionFormatListComponent
     ],})
 export class TipConditionFormatComponent implements AfterViewInit {
-    @Input() lang: Map<string, string>;
+    lang = input<Map<string, string>>();
     @Input() isQueryViewOnly: boolean;
     @Input() moduleType: string;
     @Input() currentDate: Date;
@@ -66,7 +66,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
 				for (let item of this.setupParams.fields) {
                     let newColumn: ConditionalFieldItem = {
                         "id":           item.id,
-                        "name":         this.lang[item.displayKey],
+                        "name":         this.lang()?.[item.displayKey],
                         "opGroupName":  item.opGroupName
                     };
                     this.columns.push(newColumn);
@@ -571,7 +571,7 @@ export class TipConditionFormatComponent implements AfterViewInit {
     }
 
     showWarningModal(message: string) {
-        this.warningMessage = this.lang[message] ? this.lang[message] : message;
+        this.warningMessage = this.lang()?.[message] ? this.lang()?.[message] : message;
         showModal("#cfWarningMess");
     }
 }// Missing CommonModule export

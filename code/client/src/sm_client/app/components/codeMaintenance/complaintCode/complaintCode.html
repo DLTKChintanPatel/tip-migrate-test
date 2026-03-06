@@ -2,7 +2,7 @@
 <div class="white-bk">
         <div class="row margin-btn-rows">
             <div class="col-md-4 col-sm-4">
-                <h4>{{vari[0].COMPLAINT_CODE}}</h4>
+                <h4>{{lang().COMPLAINT_CODE}}</h4>
             </div>
             <div class="col-md-8 col-sm-8">
                 <div class="pull-right">
@@ -16,7 +16,7 @@
 
                     <button id='complaintCodeButton7' class="btn" title="Save" [disabled]="domain.saveDataDisable || domain.viewOnly || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" *ngIf="!(domain?.currentSelectedRecord?.RStatus && domain.currentSelectedRecord.RStatus == 'I')" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                     <button id='complaintCodeButton8' class="btn" title="Cancel" [disabled]="domain.saveDataDisable || domain.viewOnly || (domain.newRecord == false && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" *ngIf="!(domain?.currentSelectedRecord?.RStatus && domain.currentSelectedRecord.RStatus == 'I')" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                    <button id='complaintCodeButton9' class="btn btn-primary" title="Reactivate" [disabled]="domain.viewOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="!(domain?.currentSelectedRecord?.RStatus != 'I')" (click)="reactivateSegment()"> {{ vari[0].REACTIVATE }} </button>
+                    <button id='complaintCodeButton9' class="btn btn-primary" title="Reactivate" [disabled]="domain.viewOnly || domain.currentSelectedRecord.businessUnit != userData.businessUnit" *ngIf="!(domain?.currentSelectedRecord?.RStatus != 'I')" (click)="reactivateSegment()"> {{ lang().REACTIVATE }} </button>
                 </div>
             </div>
         </div>
@@ -27,19 +27,19 @@
                 <li role="presentation" routerLinkActive="active">
                     <a id="tab_7" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/complaintcode/complaintcodequery']" aria-controls="tab_disposition"
                        role="tab">
-                        {{vari[0].QUERY}}
+                        {{lang().QUERY}}
                     </a>
                 </li>
                 <li role="presentation" routerLinkActive="active">
                     <a id="tab_7" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/complaintcode/complaintcodelist']" aria-controls="tab_disposition"
                        role="tab">
-                        {{vari[0].LIST}}
+                        {{lang().LIST}}
                     </a>
                 </li>
                 <li role="presentation" routerLinkActive="active">
                     <a id="tab_7" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/complaintcode/complaintcodeformview']" aria-controls="tab_disposition"
                        role="tab">
-                        {{vari[0].COMPLAINT_CODE}}
+                        {{lang().COMPLAINT_CODE}}
                     </a>
                 </li>
             </ul>

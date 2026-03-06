@@ -1,5 +1,5 @@
 import * as lodash from 'lodash';
-import { Component, Input, ViewChild } from '@angular/core';
+import { Component, ViewChild, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
@@ -25,7 +25,7 @@ import { Enums, GRID_CONTAINERS_GENERIC_NAMES } from 'src/sm_client/app/componen
     ]
 })
 export class ApqStatusPresentationModalComponent {
-    @Input() lang: any;
+    lang = input<any>();
 
     enums = new Enums();
     apqStatusPresentationContainer: string;
@@ -80,12 +80,12 @@ export class ApqStatusPresentationModalComponent {
     getPresentationGridColumns(): TipGridColumn[] {
         return [
             {
-                "caption": this.lang.HEADER_TASK,
+                "caption": this.lang()?.HEADER_TASK,
                 "dataField": "taskCode",
                 "alignment": "center"
             },
             {
-                "caption": this.lang.DESCRIPTION,
+                "caption": this.lang()?.DESCRIPTION,
                 "dataField": "taskDesc",
                 "alignment": "center"
             }
@@ -137,7 +137,7 @@ export class ApqStatusPresentationModalComponent {
             this.showGanttChart();
         } else {
             let message = "PLEASE_SELECT_AT_LEAST_ONE_HEADER_BEFORE_CONTINUING";
-            message = this.lang[message] ? this.lang[message] : message;
+            message = this.lang()?.[message] ? this.lang()?.[message] : message;
             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }

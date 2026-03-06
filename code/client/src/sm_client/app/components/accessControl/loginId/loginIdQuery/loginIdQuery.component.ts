@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, effect, signal, viewChild } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -26,6 +26,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     selector: 'login-id-query',
     templateUrl: './loginIdQuery.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         TipDateFieldModule,
@@ -40,44 +41,57 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ],
 })
 export class LoginIdQueryComponent extends LoginIdCommonController implements OnInit, OnDestroy {
-      
-    customerNumberMRUValues: string[];
-    supplierMRUValues: string[];
+
+    customerNumberMRUValues = signal<string[]>([]);
+    supplierMRUValues = signal<string[]>([]);
 
     securityGroupsFindForm = new LazyLoadedChildHelper<SecurityGroupFindFormComponent>();
-    @ViewChild(SecurityGroupFindFormComponent) set securityGroupsFindFormInit(element: SecurityGroupFindFormComponent) {
-    this.securityGroupsFindForm.componentSetter(element);
-    }
+    securityGroupsFindFormViewChild = viewChild(SecurityGroupFindFormComponent);
 
     departmentFindForm = new LazyLoadedChildHelper<DepartmentFindFormComponent>();
-    @ViewChild(DepartmentFindFormComponent) set departmentFindFormInit(element: DepartmentFindFormComponent) {
-    this.departmentFindForm.componentSetter(element);
-    }
+    departmentFindFormViewChild = viewChild(DepartmentFindFormComponent);
 
     countryCodeFindForm = new LazyLoadedChildHelper<CountryCodeFindFormComponent>();
-    @ViewChild(CountryCodeFindFormComponent) set countryCodeFindFormInit(element: CountryCodeFindFormComponent) {
-        this.countryCodeFindForm.componentSetter(element);
-    }
+    countryCodeFindFormViewChild = viewChild(CountryCodeFindFormComponent);
 
     supplierFindForm = new LazyLoadedChildHelper<SupplierFindFormComponent>();
-    @ViewChild(SupplierFindFormComponent) set supplierFindFormInit(element: SupplierFindFormComponent) {
-        this.supplierFindForm.componentSetter(element);
-    }
+    supplierFindFormViewChild = viewChild(SupplierFindFormComponent);
 
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
-    @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
-        this.customerFindForm.componentSetter(element);
-    }
+    customerFindFormViewChild = viewChild(CustomerFindFormComponent);
 
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
-    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
-        this.projectFindForm.componentSetter(element);
-    }
+    projectFindFormViewChild = viewChild(ProjectFindFormComponent);
 
     constructor(public loginIdQueryService: LoginIdQueryService, public domain: LoginIdDomain, tipSharedService: TipSharedService, loginIdService: LoginIdService, router: Router) {
         super("loginIdQuery", loginIdService, domain, tipSharedService, router);
 
         super.activate();
+
+        effect(() => {
+            const component = this.securityGroupsFindFormViewChild();
+            if (component) this.securityGroupsFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.departmentFindFormViewChild();
+            if (component) this.departmentFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.countryCodeFindFormViewChild();
+            if (component) this.countryCodeFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.supplierFindFormViewChild();
+            if (component) this.supplierFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.customerFindFormViewChild();
+            if (component) this.customerFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.projectFindFormViewChild();
+            if (component) this.projectFindForm.componentSetter(component);
+        });
     }
 
     ngOnInit(): void {
@@ -88,8 +102,8 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
         }
         this.setMenuItemAccess("ACfrmLoginIdSetup318");
 
-        this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
-        this.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
+        this.customerNumberMRUValues.set(this.angularDataService.getMRUList("customerNumberMRU"));
+        this.supplierMRUValues.set(this.angularDataService.getMRUList("supplierMRU"));
     }
 
     ngOnDestroy(): void {
@@ -165,7 +179,7 @@ export class LoginIdQueryComponent extends LoginIdCommonController implements On
     dateChanged(dateField: string) {
         if (this.domain.loginIdQuery.lastLoggedInDateFrom && this.domain.loginIdQuery.lastLoggedInDateTo && this.domain.loginIdQuery.lastLoggedInDateFrom > this.domain.loginIdQuery.lastLoggedInDateTo) {
             this.domain.loginIdQuery[dateField] = null;
-            let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE ? this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE : "FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE";
+            let warningMessage = this.lang().FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE ? this.lang().FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE : "FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE";
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }

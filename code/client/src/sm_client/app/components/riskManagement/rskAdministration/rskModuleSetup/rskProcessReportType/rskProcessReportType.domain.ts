@@ -1,10 +1,9 @@
-'use strict';
-
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import {GridComponent} from "src/sm_client/app/components/tipBasicComponents/grid/grid.component";
 import {EventQueueService} from "../../../../../appEvent/event.queue.service";
 import {RskProcessReport} from "src/sm_client/app/common/dataservice/domain/rskProcessReport.model";
 import { DomainInterface } from "../../../../../interfaces/domain.interface";
+import { UserData } from 'src/sm_client/app/common/user/user';
 
 export type RskProcessReportTypeDomainEventTypes =
     'RECORD_CHANGED' ;
@@ -13,77 +12,78 @@ export type RskProcessReportTypeDomainEventTypes =
   providedIn: 'root',
 })
 export class RskProcessReportTypeDomain extends EventQueueService<RskProcessReportTypeDomainEventTypes, any> implements DomainInterface {
-    currentRecordIndex: number;
-    currentGridResults: (RskProcessReport) [];
-    recordEdited: boolean;
-    currentSelectedRecord: RskProcessReport;
-    originalGridData: (RskProcessReport) [];
-    newRecord: boolean;
-    saveDataDisable: boolean;
+    // Signals
+    readonly recordEdited = signal<boolean>(false);
+    readonly currentSelectedRecord = signal<RskProcessReport>(null);
+    readonly originalGridData = signal<RskProcessReport[]>([]);
+    readonly newRecord = signal<boolean>(false);
+    readonly saveDataDisable = signal<boolean>(true);
+    readonly viewOnly = signal<boolean>(false);
+    readonly record = signal<any>(null);
+    readonly currentRecordIndex = signal<number>(-1);
+    readonly currentGridResults = signal<RskProcessReport[]>([]);
+
+    // Non-signal properties
+    dataGrid: GridComponent = null;
     businessUnit: string;
-    dataGrid: GridComponent;
     gridSettings: any;
-    viewOnly: boolean;
-    record: any;
-    isFieldReadOnly: boolean;
 
     constructor () {
         super();
         this.clear();
     }
 
-    onBusinessUnitUpdated(userData: any) {
+    onBusinessUnitUpdated(userData: UserData) {
         this.businessUnit = userData.businessUnit
     }
 
-    shouldClear(userData: any): boolean {
+    shouldClear(userData: UserData): boolean {
         return  (!userData || !this.businessUnit || this.businessUnit !== userData.businessUnit);
     }
 
     createRecord() {
-        this.recordEdited = true;
-        this.newRecord = true;
-        this.saveDataDisable = false;
+        this.setRecordEdited(true);
+        this.setNewRecord(true);
+        this.setSaveDataDisable(false);
     }
 
     recordIsEdited() {
-        this.recordEdited = true;
-        this.saveDataDisable = false;
+        this.setRecordEdited(true);
+        this.setSaveDataDisable(false);
     }
 
     saveCancel() {
-        this.recordEdited = false;
-        this.newRecord = false;
-        this.saveDataDisable = true;
+        this.setRecordEdited(false);
+        this.setNewRecord(false);
+        this.setSaveDataDisable(true);
     }
 
     clear () {
-        this.recordEdited = false;
-        this.newRecord = false;
-        this.saveDataDisable = true;
-        this.originalGridData = [];
-        this.currentGridResults = [];
-        this.currentRecordIndex = -1;
-        this.currentSelectedRecord = null;
-        this.record = null;
-        this.viewOnly = false;
-        this.isFieldReadOnly = false;
+        this.setRecordEdited(false);
+        this.setNewRecord(false);
+        this.setSaveDataDisable(true);
+        this.setOriginalGridData([]);
+        this.setCurrentGridResults([]);
+        this.setCurrentRecordIndex(-1);
+        this.setCurrentSelectedRecord(null);
+        this.setRecord(null);
+        this.setViewOnly(false);
     }
 
     getOriginalGridData() {
-        return this.originalGridData;
+        return this.originalGridData();
     }
 
     getCurrentGridResults() {
-        return this.currentGridResults;
+        return this.currentGridResults();
     }
 
     getCurrentSelectedRecord() {
-        return this.currentSelectedRecord;
+        return this.currentSelectedRecord();
     }
 
     getCurrentRecordIndex() {
-        return this.currentRecordIndex;
+        return this.currentRecordIndex();
     }
 
     getGridSetting() {
@@ -91,19 +91,19 @@ export class RskProcessReportTypeDomain extends EventQueueService<RskProcessRepo
     }
 
     setOriginalGridData(originalGridData: RskProcessReport[]) {
-        this.originalGridData = originalGridData;
+        this.originalGridData.set(originalGridData);
     }
 
     setCurrentGridResults(currentGridResults: RskProcessReport[]) {
-        this.currentGridResults = currentGridResults;
+        this.currentGridResults.set(currentGridResults);
     }
 
     setCurrentSelectedRecord(currentSelectedRecord: RskProcessReport) {
-        this.currentSelectedRecord = currentSelectedRecord;
+        this.currentSelectedRecord.set(currentSelectedRecord);
     }
 
     setCurrentRecordIndex(currentRecordIndex: number) {
-        this.currentRecordIndex = currentRecordIndex;
+        this.currentRecordIndex.set(currentRecordIndex);
     }
 
     setGridSetting(gridSetting) {
@@ -111,8 +111,24 @@ export class RskProcessReportTypeDomain extends EventQueueService<RskProcessRepo
     }
 
     clearFlags() {
-        this.recordEdited = false;
-        this.newRecord = false;
+        this.setRecordEdited(false);
+        this.setNewRecord(false);
+    }
+
+    setRecord(record: any) {
+        this.record.set(record);
+    }
+
+    getRecord() {
+        return this.record();
+    }
+
+    setSaveDataDisable(saveDataDisable: boolean) {
+        this.saveDataDisable.set(saveDataDisable);
+    }
+
+    getSaveDataDisable() {
+        return this.saveDataDisable();
     }
 
     getNewRecord(userData: any) {
@@ -165,26 +181,26 @@ export class RskProcessReportTypeDomain extends EventQueueService<RskProcessRepo
     }
 
     setViewOnly(viewOnly: boolean) {
-        this.viewOnly = viewOnly;
+        this.viewOnly.set(viewOnly);
     }
 
     isViewOnly() {
-        return this.viewOnly;
+        return this.viewOnly();
     }
 
     setRecordEdited(recordEdited: boolean) {
-        this.recordEdited = recordEdited;
+        this.recordEdited.set(recordEdited);
     }
 
     isRecordEdited() {
-        return this.recordEdited;
+        return this.recordEdited();
     }
 
     setNewRecord(newRecord: boolean) {
-        this.newRecord = newRecord;
+        this.newRecord.set(newRecord);
     }
 
     isNewRecord() {
-        return this.newRecord;
+        return this.newRecord();
     }
 }

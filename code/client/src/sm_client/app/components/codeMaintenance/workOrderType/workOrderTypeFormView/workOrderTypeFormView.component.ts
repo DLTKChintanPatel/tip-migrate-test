@@ -2,7 +2,7 @@
 
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
-import {Component, OnDestroy, OnInit} from "@angular/core";
+import {Component, OnDestroy, OnInit, ChangeDetectionStrategy, signal, computed, ChangeDetectorRef} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {WorkOrderTypeDomain} from "../workOrderType.domain";
@@ -14,6 +14,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 import { Router } from '@angular/router';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'work-order-type-form-view',
@@ -24,19 +25,29 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
         FormsModule,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class WorkOrderTypeFormView extends WorkOrderTypeCommonController implements OnInit, OnDestroy {
+    // Signal properties
+    record = signal<any>({});
+
+    // Computed properties
+    readOnly = computed<boolean>(() => {
+        const rec = this.record();
+        return objectIsEmpty(rec) && !this.domain.newRecord;
+    });
+
+    // Non-signal properties
     workOrderTypeFormViewService: WorkOrderTypeFormViewService;
     angularDataService: AngularDataService;
     domain: WorkOrderTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
-    record: any;
 
     constructor(workOrderTypeFormViewService: WorkOrderTypeFormViewService, angularDataService: AngularDataService, navigationService : NavigationService,
-                tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
+                tipSharedService: TipSharedService, workOrderTypeDomain: WorkOrderTypeDomain, messageDialogBoxService: MessageDialogBoxService, router: Router,
+                private readonly cdr: ChangeDetectorRef) {
         super("workOrderTypeFormView", angularDataService, navigationService, workOrderTypeDomain,  messageDialogBoxService, tipSharedService, router)
 
         this.workOrderTypeFormViewService = workOrderTypeFormViewService;
@@ -44,32 +55,31 @@ export class WorkOrderTypeFormView extends WorkOrderTypeCommonController impleme
         this.angularDataService = angularDataService;
         this.navigationService = navigationService;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
-        this.record = {};
     }
 
     ngOnInit() {
         super.onInit();
 
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
-            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.record.set(lodash.cloneDeep(this.domain.currentSelectedRecord));
         }
         if (this.domain.recordEdited) {
-            this.record = {
+            this.record.set({
                 businessUnit: this.userData.businessUnit,
                 autoAssignSerialNumbers: "F",
                 suppressAutoCreateTc: "F",
                 updateUidOnReassign: "F",
-            }
+            });
         }
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED', () => {
-            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.record.set(lodash.cloneDeep(this.domain.currentSelectedRecord));
         })
 
         this.subscribeToEventQueueService(this.domain, 'VALIDATE_SAVE_DATA', () => {
-            if (this.record.workOrderType && this.record.workOrderType != "") {
-                this.domain.dispatchEvent("SAVE_DATA", this.record);
+            const currentRecord = this.record();
+            if (currentRecord.workOrderType && currentRecord.workOrderType != "") {
+                this.domain.dispatchEvent("SAVE_DATA", currentRecord);
             } else {
                 let warningMessage = this.getVariMessage("ENTER_WORK_ORDER_TYPE");
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -77,21 +87,20 @@ export class WorkOrderTypeFormView extends WorkOrderTypeCommonController impleme
         })
 
         this.subscribeToEventQueueService(this.domain, 'CANCEL_DATA', () => {
-            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.record.set(lodash.cloneDeep(this.domain.currentSelectedRecord));
         })
 
         this.subscribeToEventQueueService(this.domain, 'CREATE_DATA', () => {
-            this.record = [];
-            this.record = {
+            this.record.set({
                 businessUnit: this.userData.businessUnit,
                 autoAssignSerialNumbers: "F",
                 suppressAutoCreateTc: "F",
                 updateUidOnReassign: "F",
-            };
+            });
         })
 
         this.subscribeToEventQueueService(this.domain, 'DELETE_DATA', () => {
-            this.record = lodash.cloneDeep(this.domain.currentSelectedRecord);
+            this.record.set(lodash.cloneDeep(this.domain.currentSelectedRecord));
         })
     }
 
@@ -117,5 +126,14 @@ export class WorkOrderTypeFormView extends WorkOrderTypeCommonController impleme
                 break;
         }
         return true;
+    }
+
+    // Helper method for updating record properties
+    onRecordPropertyChange(property: string, value: any): void {
+        this.record.update(r => {
+            r[property] = value;
+            return r;
+        });
+        this.domain.recordIsEdited();
     }
 }

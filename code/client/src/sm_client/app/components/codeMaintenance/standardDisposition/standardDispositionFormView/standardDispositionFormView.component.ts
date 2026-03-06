@@ -37,7 +37,6 @@ export class StandardDispositionFormView extends BaseComponentController impleme
     domain: StandardDispositionDomain;
     navigationService: NavigationService;
     record: GStandardDisp;
-    vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
@@ -187,7 +186,7 @@ export class StandardDispositionFormView extends BaseComponentController impleme
 
     validationCheck() {
         if (!this.record.shortDesc || !this.record.shortDesc.trim()) {
-            this.messageDialogBoxService.show(this.vari[0].ENTER_STANDARD_DISPOSITION_DESCRIPTION, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.lang().ENTER_STANDARD_DISPOSITION_DESCRIPTION, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.doFocus('shortDesc');
             });
             return true;
@@ -211,8 +210,8 @@ export class StandardDispositionFormView extends BaseComponentController impleme
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('saveUpdateStandardDisposition: ', data);
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].STANDARD_DISPOSITION);
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                    warningMessage = warningMessage.replace("%1%", this.lang().STANDARD_DISPOSITION);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.updateDmWhereUsedList();
@@ -234,7 +233,7 @@ export class StandardDispositionFormView extends BaseComponentController impleme
             this.standardDispositionFormViewService.getMemo( params )
                 .subscribe( data => {
                     if ( data.message ) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.setCommentsElement(data?.memoHtml);
@@ -265,7 +264,7 @@ export class StandardDispositionFormView extends BaseComponentController impleme
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -284,14 +283,29 @@ export class StandardDispositionFormView extends BaseComponentController impleme
     }
 
     updateDmWhereUsedList(): void {
-        this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
-        this.commentsAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
-        this.toolbarAttachmentBar.settings.prevAttachGrp = this.toolbarAttachmentBar.settings.attachmentGrp;
-        this.toolbarAttachmentBar.settings.attachmentGrp = this.record.attachmentGrpTemplate;
-        this.commentsAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.record.shortDesc, null, 
-            null, "Standard Disposition Comment", null);
-        this.toolbarAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(this.record.shortDesc, null, 
-            null, "DM Template Toolbar", null);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar, this.toolbarAttachmentBar]);
+        const commentsSettings = this.commentsAttachmentBar.settings();
+        this.commentsAttachSettings = {
+            ...commentsSettings,
+            prevAttachGrp: commentsSettings.attachmentGrp,
+            attachmentGrp: this.record.attachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(this.record.shortDesc, null,
+                null, "Standard Disposition Comment", null)
+        };
+
+        const toolbarSettings = this.toolbarAttachmentBar.settings();
+        this.toolbarAttachSettings = {
+            ...toolbarSettings,
+            prevAttachGrp: toolbarSettings.attachmentGrp,
+            attachmentGrp: this.record.attachmentGrpTemplate,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(this.record.shortDesc, null,
+                null, "DM Template Toolbar", null)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.commentsAttachSettings, this.toolbarAttachSettings],
+            this.commentsAttachmentBar.attachmentService,
+            this.commentsAttachmentBar.lang()
+        );
     }
 }
