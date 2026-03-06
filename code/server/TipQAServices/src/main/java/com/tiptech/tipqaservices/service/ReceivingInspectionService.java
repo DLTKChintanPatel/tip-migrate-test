@@ -243,6 +243,7 @@ import com.tiptech.tipqaservices.dto.RIFirstArticleResponseDTO;
 import com.tiptech.tipqaservices.dto.RIIdentificationRequestDTO;
 import com.tiptech.tipqaservices.dto.RIInspectSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.RIListResponseDTO;
+import com.tiptech.tipqaservices.dto.RiQueryCacheDTO;
 import com.tiptech.tipqaservices.dto.RIPurchaseDetailResponseDTO;
 import com.tiptech.tipqaservices.dto.RISetupRequestDTO;
 import com.tiptech.tipqaservices.dto.RISetupVersionRequestDTO;
@@ -331,6 +332,7 @@ import jakarta.persistence.criteria.CriteriaQuery;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import jakarta.servlet.ServletContext;
+import jakarta.servlet.http.HttpSession;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import java.awt.image.BufferedImage;
@@ -519,6 +521,11 @@ public class ReceivingInspectionService {
 
     @Autowired
     private RiReceiverClauseDAO riReceiverClauseDAO;
+
+    @Autowired
+    private HttpSession httpSession;
+
+    private static final String RI_QUERY_CACHE_KEY = "riQueryCache";
 
     @Autowired
     private CustomElementDAO customElementDAO;
@@ -1279,22 +1286,68 @@ public class ReceivingInspectionService {
 
     public RIListResponseDTO queryRiList(QueryRequestDTO req) throws Throwable {
         RIListResponseDTO response = new RIListResponseDTO();
+
+        // Try to reuse cached query options to skip the query builder on grid filter/sort/page changes.
+        // We use a single fixed session key per user — new queries overwrite the previous entry,
+        // preventing stale keys from accumulating in the session.
+        RiQueryCacheDTO cache = null;
+        if (StringUtils.isNotBlank(req.getQueryResultKey())) {
+            cache = (RiQueryCacheDTO) httpSession.getAttribute(RI_QUERY_CACHE_KEY);
+        }
+
+        if (cache == null) {
+            // Full query builder path — build criteria and cache the stable parameters
+            cache = buildRiQueryCache(req);
+            httpSession.setAttribute(RI_QUERY_CACHE_KEY, cache);
+            response.setQueryResultKey(RI_QUERY_CACHE_KEY);
+        } else {
+            // Cache hit — echo the key back so the client knows it is still valid
+            response.setQueryResultKey(req.getQueryResultKey());
+        }
+
+        Map<Long, List<ReceivingInspectionRecordDTO>> resultMap = receivingDAO.queryRiListPagination(
+                cache.getBuList(),
+                cache.getQOptions(),
+                cache.getDfltKeyRelVal(),
+                cache.getSubstPartRev(),
+                cache.getRestrictCustomer(),
+                cache.getRStatus(),
+                req.getLoadOptions(),
+                req.getExportingData(),
+                cache.getLoginId(),
+                cache.getSkippable(),
+                cache.getShowTrace()
+        );
+
+        List<ReceivingInspectionRecordDTO> resultList = new ArrayList<>();
+        Long totalCount = 0L;
+        if (!resultMap.isEmpty()) {
+            Map.Entry<Long, List<ReceivingInspectionRecordDTO>> entry = resultMap.entrySet().iterator().next();
+            totalCount = entry.getKey();
+            resultList = entry.getValue();
+        }
+
+        response.setRiRecords(resultList);
+        if (req.getRequireTotalCount() != null && req.getRequireTotalCount()) {
+            response.setTotalCount(totalCount);
+        }
+
+        return response;
+    }
+
+    private RiQueryCacheDTO buildRiQueryCache(QueryRequestDTO req) throws Throwable {
         String skippable = req.getSkippable();
 
-
-        RiSetup riSetup = riSetupDAO.getSiConfig(userInfo.getBusinessUnit());//BAD
-
+        RiSetup riSetup = riSetupDAO.getSiConfig(userInfo.getBusinessUnit());
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-
         QueryOptionsDTO qOptions = queryService.processQuery(req.getQueryType(), req.getConditions());
 
-        // handle showTrace
-        if(req.getShowTrace() != null && req.getShowTrace()) {
+        if (req.getShowTrace() != null && req.getShowTrace()) {
             addShowTrace(qOptions);
             addShowTraceJoins(qOptions);
         }
 
-        if(!qOptions.getSpecialRequests().isEmpty()) {
+        if (!qOptions.getSpecialRequests().isEmpty()) {
             specialHandling(qOptions);
         }
 
@@ -1304,76 +1357,54 @@ public class ReceivingInspectionService {
         // handle checkbox options
         StringBuilder insp = new StringBuilder(128);
         StringBuilder inspSrc = new StringBuilder(128);
-        if(Boolean.TRUE.equals(req.getWaitingInspection()) || Boolean.TRUE.equals(req.getStartedInspection()) || Boolean.TRUE.equals(req.getCompletedInspection())) {
+        if (Boolean.TRUE.equals(req.getWaitingInspection()) || Boolean.TRUE.equals(req.getStartedInspection()) || Boolean.TRUE.equals(req.getCompletedInspection())) {
             List<String> inspList = new ArrayList<>();
-            if(Boolean.TRUE.equals(req.getWaitingInspection())) {
-                inspList.add("'W'");
-            }
-            if(Boolean.TRUE.equals(req.getStartedInspection())) {
-                inspList.add("'S'");
-            }
-            if(Boolean.TRUE.equals(req.getCompletedInspection())) {
-                inspList.add("'C'");
-            }
+            if (Boolean.TRUE.equals(req.getWaitingInspection())) inspList.add("'W'");
+            if (Boolean.TRUE.equals(req.getStartedInspection())) inspList.add("'S'");
+            if (Boolean.TRUE.equals(req.getCompletedInspection())) inspList.add("'C'");
 
             insp.append("(RI_RECORD.INSP_ORIGIN = 'R' AND RI_RECORD.INSP_STATUS ");
-            if(inspList.size() > 1) {
+            if (inspList.size() > 1) {
                 insp.append("IN (");
                 boolean first = true;
-                for(String item : inspList) {
-                    if(!first) {
-                        insp.append(", ");
-                    }
+                for (String item : inspList) {
+                    if (!first) insp.append(", ");
                     insp.append(item);
                     first = false;
                 }
                 insp.append(")");
             } else {
-                insp.append("= ");
-                insp.append(inspList.get(0));
+                insp.append("= ").append(inspList.get(0));
             }
             insp.append(")");
         }
-        if(Boolean.TRUE.equals(req.getWaitingSourceInspection()) || Boolean.TRUE.equals(req.getStartedSourceInspection()) || Boolean.TRUE.equals(req.getCompletedSourceInspection()) ) {
+        if (Boolean.TRUE.equals(req.getWaitingSourceInspection()) || Boolean.TRUE.equals(req.getStartedSourceInspection()) || Boolean.TRUE.equals(req.getCompletedSourceInspection())) {
             List<String> inspList = new ArrayList<>();
-            if(Boolean.TRUE.equals(req.getWaitingSourceInspection())) {
-                inspList.add("'W'");
-            }
-            if(Boolean.TRUE.equals(req.getStartedSourceInspection())) {
-                inspList.add("'S'");
-            }
-            if(Boolean.TRUE.equals(req.getCompletedSourceInspection())) {
-                inspList.add("'C'");
-            }
+            if (Boolean.TRUE.equals(req.getWaitingSourceInspection())) inspList.add("'W'");
+            if (Boolean.TRUE.equals(req.getStartedSourceInspection())) inspList.add("'S'");
+            if (Boolean.TRUE.equals(req.getCompletedSourceInspection())) inspList.add("'C'");
 
             inspSrc.append("(RI_RECORD.INSP_ORIGIN = 'S' AND RI_RECORD.INSP_STATUS ");
-            if(inspList.size() > 1) {
+            if (inspList.size() > 1) {
                 inspSrc.append("IN (");
                 boolean first = true;
-                for(String item : inspList) {
-                    if(!first) {
-                        inspSrc.append(", ");
-                    }
+                for (String item : inspList) {
+                    if (!first) inspSrc.append(", ");
                     inspSrc.append(item);
                     first = false;
                 }
                 inspSrc.append(")");
             } else {
-                inspSrc.append("= ");
-                inspSrc.append(inspList.get(0));
+                inspSrc.append("= ").append(inspList.get(0));
             }
             inspSrc.append(")");
         }
-        if(insp.length() > 0 || inspSrc.length() > 0) {
+        if (insp.length() > 0 || inspSrc.length() > 0) {
             StringBuilder sb = new StringBuilder(256);
             sb.append(" AND ");
-            if(insp.length() > 0 && inspSrc.length() > 0) {
-                sb.append("( ");
-                sb.append(insp);
-                sb.append(" OR ");
-                sb.append(inspSrc);
-                sb.append(" )");
-            } else if(insp.length() > 0) {
+            if (insp.length() > 0 && inspSrc.length() > 0) {
+                sb.append("( ").append(insp).append(" OR ").append(inspSrc).append(" )");
+            } else if (insp.length() > 0) {
                 sb.append(insp);
             } else {
                 sb.append(inspSrc);
@@ -1381,47 +1412,26 @@ public class ReceivingInspectionService {
             qOptions.getCriteria().add(sb.toString());
         }
 
-        if(!req.isAllowViewRecordsInpectedByOthers()) {
-            StringBuilder sb =  new StringBuilder(256);
+        if (!req.isAllowViewRecordsInpectedByOthers()) {
+            StringBuilder sb = new StringBuilder(256);
             sb.append(" AND ");
             sb.append("( RI_RECORD.INSP_STATUS = 'W' OR RI_RECORD.INSP_BY = '");
             sb.append(userInfo.getLoginId());
             sb.append("' )");
-
             qOptions.getCriteria().add(sb.toString());
         }
 
-        Map<Long, List<ReceivingInspectionRecordDTO>> resultMap = receivingDAO.queryRiListPagination(
-                buList,
-                qOptions,
-                riSetup.getDfltKeyRelVal(),
-                riSetup.getSubstPartRev(),
-                userInfo.getRestrictCustomer(),
-                req.getrStatus(),
-                req.getLoadOptions(),
-                req.getExportingData(),
-                userInfo.getLoginId(),
-                skippable,
-                req.getShowTrace()
-        );
-
-        List<ReceivingInspectionRecordDTO> resultList = new ArrayList<>();
-        Long totalCount = 0L;
-        if(!resultMap.isEmpty()){
-            Map.Entry<Long, List<ReceivingInspectionRecordDTO>> entry = resultMap.entrySet().iterator().next();
-
-            totalCount = entry.getKey();
-            resultList = entry.getValue();
-        }
-
-        response.setRiRecords(resultList);
-        if(req.getRequireTotalCount() != null && req.getRequireTotalCount()) {
-            response.setTotalCount(totalCount);
-        }
-
-
-
-        return response;
+        RiQueryCacheDTO cache = new RiQueryCacheDTO();
+        cache.setBuList(buList);
+        cache.setQOptions(qOptions);
+        cache.setDfltKeyRelVal(riSetup.getDfltKeyRelVal());
+        cache.setSubstPartRev(riSetup.getSubstPartRev());
+        cache.setRestrictCustomer(userInfo.getRestrictCustomer());
+        cache.setRStatus(req.getrStatus());
+        cache.setLoginId(userInfo.getLoginId());
+        cache.setSkippable(skippable);
+        cache.setShowTrace(req.getShowTrace());
+        return cache;
     }
 
     public RIIdentificationRecordDTO getRiIdentificationRecord(RIIdentificationRequestDTO req) {

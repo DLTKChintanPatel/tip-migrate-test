@@ -834,10 +834,22 @@ export class GridComponent implements OnInit, OnChanges {
                     return Promise.resolve([]);
                 }
 
-                const plainObject: { [key: string]: string } = this.extractValidLoadOptionsAsPlainObject(loadOptions);
-                if (useParamsFilter) {
-                    plainObject.filter = params.loadOptions?.filter;
-                    useParamsFilter = false;
+                    const plainObject: { [key: string]: string } = this.extractValidLoadOptionsAsPlainObject(loadOptions);
+                    if (useParamsFilter) {
+                        plainObject.filter = params.loadOptions?.filter;
+                        useParamsFilter = false;
+                    }
+                    const requestParams = {
+                        ...params,
+                        loadOptions: plainObject ?? params.loadOptions,
+                        exportingData: !!this.isExporting,
+                        requireTotalCount: true
+                    };
+                    return queryFunc(requestParams).then((response => {
+						const shouldUpdateGridState = !requestParams.exportingData && !!requestParams.loadOptions?.take && this.isListGrid;
+						this.doCommonTasksAfterQuery(response, shouldUpdateGridState);
+						return response;
+					}));
                 }
                 if (plainObject) {
                     params.loadOptions = plainObject;

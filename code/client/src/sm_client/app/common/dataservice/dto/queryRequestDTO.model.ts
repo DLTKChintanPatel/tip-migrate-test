@@ -42,4 +42,5 @@ export interface QueryRequestDTO extends RequestDTO {
     allowViewRecordsInpectedByOthers?: boolean;
     subStepOrder?: number;
     customDataFields?: { [key: string]: CustomDataFieldDTO };
+    queryResultKey?: string;
 }

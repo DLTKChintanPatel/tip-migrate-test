@@ -183,6 +183,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
     topicSubscribers: any[] = [];
     isRecordRefreshing: boolean = false;
     lastQuery: QueryBuilderQueryType = {};
+    riQueryResultKey: string | null = null;
     isInitiationStarted: boolean;
     isInitiationCompleting: boolean;
     isInitiationCanceled: boolean;
@@ -228,6 +229,7 @@ export class ReceivingInspectionDomain extends PaginatedGridDomain<ReceivingInsp
         // List Tab
         this.currentSelectedRI = {};
         this.lastQuery = {};
+        this.riQueryResultKey = null;
         this.qfQuery = null;
         this.queryCheckBoxData = {};
         this.clearQueryCheckBoxData();

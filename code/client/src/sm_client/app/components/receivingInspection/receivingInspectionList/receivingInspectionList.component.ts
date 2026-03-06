@@ -216,7 +216,11 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
 
     refreshList() {
         if (!objectIsEmpty(this.domain.lastQuery)) {
-            this.loadRIListGrid(this.domain.lastQuery);
+            if (this.riListGridCustomStore) {
+                this.dataGrid().getGridInstance().refresh();
+            } else {
+                this.loadRIListGrid(this.domain.lastQuery);
+            }
         }
     }
 
@@ -299,22 +303,27 @@ export class ReceivingInspectionList extends ReceivingInspectionCommonController
 
     loadRIListGrid(params?: QueryBuilderQueryType): void {
         if (!listNullOrEmpty(this.dataGrid()?.getGridInstance()?.getCombinedFilter())) {
-            let loadoption = {filter: this.dataGrid().getGridInstance().getCombinedFilter()};
-            params.loadOptions = this.dataGrid().extractValidLoadOptionsAsPlainObject(loadoption);
+            const loadoption = {filter: this.dataGrid().getGridInstance().getCombinedFilter()};
+            params = {...params, loadOptions: this.dataGrid().extractValidLoadOptionsAsPlainObject(loadoption)};
         }
         this.domain.lastQuery = params;
+        this.domain.riQueryResultKey = null;
         this.setupCustomStoreForQuery(params);
     }
 
     setupCustomStoreForQuery(params: QueryBuilderQueryType) {
         this.riListGridCustomStore = this.dataGrid().setupCustomStoreForQuery(this.domain.getKeyName(), params, (params) => this.performRiListQuery(params));
-        console.log('RI CustomStore: Using keyName:', this.domain.getKeyName());
-        console.log(this.riListGridCustomStore);
     }
 
     async performRiListQuery(params: QueryBuilderQueryType, isPivotGridQuery = false): Promise<LoadResultObject> {
         try {
-            const data = await firstValueFrom(this.receivingInspectionListService.queryRIList(params));
+            const requestParams = this.domain.riQueryResultKey
+                ? {...params, queryResultKey: this.domain.riQueryResultKey}
+                : params;
+            const data = await firstValueFrom(this.receivingInspectionListService.queryRIList(requestParams));
+            if (data.queryResultKey) {
+                this.domain.riQueryResultKey = data.queryResultKey;
+            }
             const riRecords = data.riRecords ?? [];
             this.shouldNavigateToIdentification &&= riRecords.length == 1;
             this.domain.setIsPivotGridUpdated(isPivotGridQuery);
