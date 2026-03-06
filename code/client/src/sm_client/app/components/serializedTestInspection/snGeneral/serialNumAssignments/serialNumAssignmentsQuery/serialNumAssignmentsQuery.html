@@ -2,42 +2,42 @@
 <div id="queryScreen" class="white-bk" style="padding:20px">
     <div class="row">   
         <div class="col-md-offset-9 col-md-3 col-sm-12">
-            <button id='serialNumAssignmentsQueryButton1' class="btn btn-md btn-default" (click)="clearScreen()">{{ vari[0].CLEAR }}</button>
-            <button id='serialNumAssignmentsQueryButton2' class="btn btn-md btn-primary" (click)="performQuery()">{{ vari[0].QUERY }}</button>
+            <button id='serialNumAssignmentsQueryButton1' class="btn btn-md btn-default" (click)="clearScreen()">{{ lang().CLEAR }}</button>
+            <button id='serialNumAssignmentsQueryButton2' class="btn btn-md btn-primary" (click)="performQuery()">{{ lang().QUERY }}</button>
         </div>
     </div>
     <div class="row">   
         <div class="col-md-6 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].OPERATOR}}" >{{vari[0].OPERATOR}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().OPERATOR}}" >{{lang().OPERATOR}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <input id='serialNumAssignmentsQuery1' type="text" class="form-control"  [(ngModel)]="domain.queryObject.operator" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].OPERATOR, 'Operator_Local', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:0')"><span (click)="openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input id='serialNumAssignmentsQuery1' type="text" class="form-control"  [(ngModel)]="domain.queryObject.operator" name="none" autocomplete="off" (focus)="helpModalListener(lang().OPERATOR, 'Operator_Local', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:0')"><span (click)="openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].INTERNAL_SERIAL_NUMBER}}" >{{vari[0].INTERNAL_SERIAL_NUMBER}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().INTERNAL_SERIAL_NUMBER}}" >{{lang().INTERNAL_SERIAL_NUMBER}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
-                    <input id='serialNumAssignmentsQuery2' type="text" class="form-control"  [(ngModel)]="domain.queryObject.internalSerialNumber" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].INTERNAL_SERIAL_NUMBER, 'Internal_Serial_Number', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:1')"><span (click)="openSerialAssignFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input id='serialNumAssignmentsQuery2' type="text" class="form-control"  [(ngModel)]="domain.queryObject.internalSerialNumber" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().INTERNAL_SERIAL_NUMBER, 'Internal_Serial_Number', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:1')"><span (click)="openSerialAssignFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].ASSIGN_REVISION}}" >{{vari[0].ASSIGN_REVISION}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().ASSIGN_REVISION}}" >{{lang().ASSIGN_REVISION}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6 has-feedback">
-                    <input id='serialNumAssignmentsQuery3' type="text" class="form-control"  [(ngModel)]="domain.queryObject.assignRevision" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ASSIGN_REVISION, 'Assign_Revision', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:2')">
+                    <input id='serialNumAssignmentsQuery3' type="text" class="form-control"  [(ngModel)]="domain.queryObject.assignRevision" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().ASSIGN_REVISION, 'Assign_Revision', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:2')">
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].PART_NUMBER}}" >{{vari[0].PART_NUMBER}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().PART_NUMBER}}" >{{lang().PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6">
-                    <input id='serialNumAssignmentsQuery4' type="text" class="form-control" list="partNumberMRUList" [(ngModel)]="domain.queryObject.partNumber" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:3')">
+                    <input id='serialNumAssignmentsQuery4' type="text" class="form-control" list="partNumberMRUList" [(ngModel)]="domain.queryObject.partNumber" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:3')">
                     <datalist id="partNumberMRUList">
                         <option *ngFor="let partNumberMRUData of partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                     </datalist>
@@ -46,18 +46,18 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].END_USE_PART_MODEL_NUM}}" >{{vari[0].END_USE_PART_MODEL_NUM}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().END_USE_PART_MODEL_NUM}}" >{{lang().END_USE_PART_MODEL_NUM}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
-                    <input id='serialNumAssignmentsQuery5' type="text" class="form-control"  [(ngModel)]="domain.queryObject.endUsePartModelNumber" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].END_USE_PART_MODEL_NUM, 'End_Use_Part_Model_Number', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:4')"><span (click)="openModelNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input id='serialNumAssignmentsQuery5' type="text" class="form-control"  [(ngModel)]="domain.queryObject.endUsePartModelNumber" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().END_USE_PART_MODEL_NUM, 'End_Use_Part_Model_Number', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:4')"><span (click)="openModelNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].WORK_ORDER}}" >{{vari[0].WORK_ORDER}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().WORK_ORDER}}" >{{lang().WORK_ORDER}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
-                    <input id='serialNumAssignmentsQuery6' type="text" class="form-control" list="workOrderMRUList" [(ngModel)]="domain.queryObject.workOrder" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:5')">
+                    <input id='serialNumAssignmentsQuery6' type="text" class="form-control" list="workOrderMRUList" [(ngModel)]="domain.queryObject.workOrder" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:5')">
                     <datalist id="workOrderMRUList">
                         <option *ngFor="let workOrderMRUData of workOrderMRUValues" value="{{workOrderMRUData}}"></option>
                     </datalist>
@@ -66,22 +66,22 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].CUSTOMER_SERIAL_NUMBER}}" >{{vari[0].CUSTOMER_SERIAL_NUMBER}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().CUSTOMER_SERIAL_NUMBER}}" >{{lang().CUSTOMER_SERIAL_NUMBER}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <input id='serialNumAssignmentsQuery7' type="text" class="form-control"  [(ngModel)]="domain.queryObject.customerSerialNumber" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CUSTOMER_SERIAL_NUMBER, 'Customer_Serial_Number', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:6')">
+                    <input id='serialNumAssignmentsQuery7' type="text" class="form-control"  [(ngModel)]="domain.queryObject.customerSerialNumber" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().CUSTOMER_SERIAL_NUMBER, 'Customer_Serial_Number', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:6')">
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_OF_OPERATION_FROM}}" >{{vari[0].DATE_OF_OPERATION_FROM}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().DATE_OF_OPERATION_FROM}}" >{{lang().DATE_OF_OPERATION_FROM}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 ">
                     <tip-date-field class-name="form-control" [(value)]="domain.queryObject.dateOfOperationFrom"
                         [min]="'1900-01-01'"
                         [max]="'9999-12-31'"
                         [showMessageInModal]="true"
-                        (focus)="helpModalListener(vari[0].DATE_OF_OPERATION_FROM, 'Date_of_Operation', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:7')"
+                        (focus)="helpModalListener(lang().DATE_OF_OPERATION_FROM, 'Date_of_Operation', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:7')"
                         [elementId]="'snAssignmentsQueryDateOfOperationFromElementId'"
                         [inputId]="'snAssignmentsQueryDateOfOperationFromInputId'"
                     ></tip-date-field>
@@ -89,14 +89,14 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].DATE_OF_OPERATION_TO}}" >{{vari[0].DATE_OF_OPERATION_TO}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().DATE_OF_OPERATION_TO}}" >{{lang().DATE_OF_OPERATION_TO}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6">
                     <tip-date-field class-name="form-control" [(value)]="domain.queryObject.dateOfOperationTo"
                         [min]="'1900-01-01'"
                         [max]="'9999-12-31'"
                         [showMessageInModal]="true"
-                        (focus)="helpModalListener(vari[0].DATE_OF_OPERATION_TO, 'Date_of_Operation', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:8')"
+                        (focus)="helpModalListener(lang().DATE_OF_OPERATION_TO, 'Date_of_Operation', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:8')"
                         [elementId]="'snAssignmentsQueryDateOfOperationToElementId'"
                         [inputId]="'snAssignmentsQueryDateOfOperationToInputId'"
                     ></tip-date-field>
@@ -104,25 +104,25 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].ASSET_IDENTIFIER}}" >{{vari[0].ASSET_IDENTIFIER}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().ASSET_IDENTIFIER}}" >{{lang().ASSET_IDENTIFIER}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <input id='serialNumAssignmentsQuery10' type="text" class="form-control"  [(ngModel)]="domain.queryObject.assetIdentifier"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ASSET_IDENTIFIER, 'Identifier', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:9')">
+                    <input id='serialNumAssignmentsQuery10' type="text" class="form-control"  [(ngModel)]="domain.queryObject.assetIdentifier"  name="none" autocomplete="off" (focus)="helpModalListener(lang().ASSET_IDENTIFIER, 'Identifier', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:9')">
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-offset-4 col-md-8 col-sm-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" attr.title="{{vari[0].ITEM_TYPE}}">{{vari[0].ITEM_TYPE}}</legend>
+                        <legend class="scheduler-border" attr.title="{{lang().ITEM_TYPE}}">{{lang().ITEM_TYPE}}</legend>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4">
-                                <input id='serialNumAssignmentsQuery11' type="checkbox" [(ngModel)]="domain.queryObject.itemTypeE" tipTrueFalseValue trueValue="T" falseValue="F"  (focus)="helpModalListener(vari[0].ENGINEERING, 'Item_Type_GB', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:10')"> <label >{{vari[0].ENGINEERING}} </label> 
+                                <input id='serialNumAssignmentsQuery11' type="checkbox" [(ngModel)]="domain.queryObject.itemTypeE" tipTrueFalseValue trueValue="T" falseValue="F"  (focus)="helpModalListener(lang().ENGINEERING, 'Item_Type_GB', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:10')"> <label >{{lang().ENGINEERING}} </label> 
                             </div>
                             <div class="col-md-4">
-                                <input id='serialNumAssignmentsQuery12' type="checkbox" [(ngModel)]="domain.queryObject.itemTypeM" tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].MANUFACTURING, 'Item_Type_GB', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:11')"><label >{{vari[0].MANUFACTURING}} </label> 
+                                <input id='serialNumAssignmentsQuery12' type="checkbox" [(ngModel)]="domain.queryObject.itemTypeM" tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(lang().MANUFACTURING, 'Item_Type_GB', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:11')"><label >{{lang().MANUFACTURING}} </label> 
                             </div>
                             <div class="col-md-4">
-                                <input id='serialNumAssignmentsQuery13' type="checkbox" [(ngModel)]="domain.queryObject.itemTypeP" tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(vari[0].PHANTOM, 'Item_Type_GB', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:12')"><label >{{vari[0].PHANTOM}} </label> 
+                                <input id='serialNumAssignmentsQuery13' type="checkbox" [(ngModel)]="domain.queryObject.itemTypeP" tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(lang().PHANTOM, 'Item_Type_GB', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:12')"><label >{{lang().PHANTOM}} </label> 
                             </div>
                         </div>
                     </fieldset>
@@ -131,37 +131,37 @@
             <div class="row margin-btn-rows" *ngIf="domain.snPwadmin && domain.snPwadmin.allowSecControlData == 'T'">
                 <div class="col-md-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" attr.title="{{vari[0].SECURITY_CONTROLLED_DATA}}">{{vari[0].SECURITY_CONTROLLED_DATA}}</legend>
+                        <legend class="scheduler-border" attr.title="{{lang().SECURITY_CONTROLLED_DATA}}">{{lang().SECURITY_CONTROLLED_DATA}}</legend>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].PROJECT}}" >{{vari[0].PROJECT}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().PROJECT}}" >{{lang().PROJECT}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 has-feedback">
-                                <input id='serialNumAssignmentsQuery14' type="text" class="form-control"  [(ngModel)]="domain.queryObject.project" (blur)="populateContract()" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].PROJECT, 'Project_Number', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:13')"><span (click)="openProjectFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input id='serialNumAssignmentsQuery14' type="text" class="form-control"  [(ngModel)]="domain.queryObject.project" (blur)="populateContract()" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().PROJECT, 'Project_Number', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:13')"><span (click)="openProjectFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].CONTRACT}}" >{{vari[0].CONTRACT}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().CONTRACT}}" >{{lang().CONTRACT}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 has-feedback">
-                                <input id='serialNumAssignmentsQuery15' type="text" class="form-control"  [(ngModel)]="domain.queryObject.contract" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CONTRACT, 'Contract', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:14')"><span (click)="openContractFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input id='serialNumAssignmentsQuery15' type="text" class="form-control"  [(ngModel)]="domain.queryObject.contract" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().CONTRACT, 'Contract', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:14')"><span (click)="openContractFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].CONTRACT_LINE}}" >{{vari[0].CONTRACT_LINE}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().CONTRACT_LINE}}" >{{lang().CONTRACT_LINE}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input id='serialNumAssignmentsQuery16' type="text" validate-number class="form-control"  [(ngModel)]="domain.queryObject.contractLine" (focus)="helpModalListener(vari[0].CONTRACT_LINE, 'Contract_Line_Number', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:15')">
+                                <input id='serialNumAssignmentsQuery16' type="text" validate-number class="form-control"  [(ngModel)]="domain.queryObject.contractLine" (focus)="helpModalListener(lang().CONTRACT_LINE, 'Contract_Line_Number', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:15')">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].CUSTOMER}}" >{{vari[0].CUSTOMER}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().CUSTOMER}}" >{{lang().CUSTOMER}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 has-feedback">
-                                <input id='serialNumAssignmentsQuery17' type="text" class="form-control" list="customerNumberMRUList" [(ngModel)]="domain.queryObject.customer" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].CUSTOMER, 'Customer', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:16')"><span (click)="openCustomerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input id='serialNumAssignmentsQuery17' type="text" class="form-control" list="customerNumberMRUList" [(ngModel)]="domain.queryObject.customer" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().CUSTOMER, 'Customer', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:16')"><span (click)="openCustomerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 <datalist id="customerNumberMRUList">
                                     <option *ngFor="let customerNumberMRUData of customerNumberMRUValues" value="{{customerNumberMRUData}}"></option>
                                 </datalist>
@@ -169,42 +169,42 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].LAST_OPERATION}}" >{{vari[0].LAST_OPERATION}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().LAST_OPERATION}}" >{{lang().LAST_OPERATION}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 has-feedback">
-                                <input id='serialNumAssignmentsQuery18' type="text" class="form-control"  [(ngModel)]="domain.queryObject.lastOperation" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LAST_OPERATION, 'Last_Operation', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:17')"><span (click)="openOperationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input id='serialNumAssignmentsQuery18' type="text" class="form-control"  [(ngModel)]="domain.queryObject.lastOperation" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().LAST_OPERATION, 'Last_Operation', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:17')"><span (click)="openOperationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].STEP_ORDER}}" >{{vari[0].STEP_ORDER}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().STEP_ORDER}}" >{{lang().STEP_ORDER}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input id='serialNumAssignmentsQuery19' type="text" validate-number class="form-control"  [(ngModel)]="domain.queryObject.stepOrder" (focus)="helpModalListener(vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:18')">
+                                <input id='serialNumAssignmentsQuery19' type="text" validate-number class="form-control"  [(ngModel)]="domain.queryObject.stepOrder" (focus)="helpModalListener(lang().STEP_ORDER, 'Step_Order_Sub_Step_Order', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:18')">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].SUB_STEP_ORDER}}" >{{vari[0].SUB_STEP_ORDER}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().SUB_STEP_ORDER}}" >{{lang().SUB_STEP_ORDER}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input id='serialNumAssignmentsQuery20' type="text" validate-number class="form-control"  [(ngModel)]="domain.queryObject.subStepOrder" (focus)="helpModalListener(vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:19')">
+                                <input id='serialNumAssignmentsQuery20' type="text" validate-number class="form-control"  [(ngModel)]="domain.queryObject.subStepOrder" (focus)="helpModalListener(lang().SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:19')">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].ASSET_NUMBER}}" >{{vari[0].ASSET_NUMBER}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().ASSET_NUMBER}}" >{{lang().ASSET_NUMBER}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input id='serialNumAssignmentsQuery21' type="text" class="form-control" validate-number min="0" max="999999999" [(ngModel)]="domain.queryObject.assetNumber"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:20')">
+                                <input id='serialNumAssignmentsQuery21' type="text" class="form-control" validate-number min="0" max="999999999" [(ngModel)]="domain.queryObject.assetNumber"  name="none" autocomplete="off" (focus)="helpModalListener(lang().ASSET_NUMBER, 'Asset_Number', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:20')">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{vari[0].LOCATION_CODE}}" >{{vari[0].LOCATION_CODE}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" attr.title="{{lang().LOCATION_CODE}}" >{{lang().LOCATION_CODE}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 has-feedback">
-                                <input id='serialNumAssignmentsQuery22' type="text" class="form-control"  [(ngModel)]="domain.queryObject.locationCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].LOCATION_CODE, 'Location_Code', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:21')"><span (click)="openLocationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input id='serialNumAssignmentsQuery22' type="text" class="form-control"  [(ngModel)]="domain.queryObject.locationCode" capitalize="true" name="none" autocomplete="off" (focus)="helpModalListener(lang().LOCATION_CODE, 'Location_Code', 'f35b9266be47c827e990485fa80b70a5c286826b0bc781398ba9434642c6affe:21')"><span (click)="openLocationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
 
                             </div>
                         </div>
@@ -217,28 +217,28 @@
 
 
 <tip-login-id-find-form
-    [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)" *ngIf="loginIdFindForm.componentLoaded">
+    [lang]="lang()" (onOkClicked)="loginIdFindFormGridClickOK($event)" *ngIf="loginIdFindForm.componentLoaded">
 </tip-login-id-find-form>
 <tip-operation-find-form [lookupParams]="operationFindFormParams"
-    [lang]="vari[0]" (onOkClicked)="selectOperationFind($event)" *ngIf="operationFindForm.componentLoaded">
+    [lang]="lang()" (onOkClicked)="selectOperationFind($event)" *ngIf="operationFindForm.componentLoaded">
 </tip-operation-find-form>
 <tip-project-find-form
-    [lang]="vari[0]" (onOkClicked)="projectFindFormGridClickOK($event)" *ngIf="projectFindForm.componentLoaded">
+    [lang]="lang()" (onOkClicked)="projectFindFormGridClickOK($event)" *ngIf="projectFindForm.componentLoaded">
 </tip-project-find-form>
 <tip-customer-find-form
-    [lang]="vari[0]" (onOkClicked)="customerFindFormGridClickOK($event)" *ngIf="customerFindForm.componentLoaded">
+    [lang]="lang()" (onOkClicked)="customerFindFormGridClickOK($event)" *ngIf="customerFindForm.componentLoaded">
 </tip-customer-find-form>
 <tip-contract-find-form
-    [lang]="vari[0]" (onOkClicked)="contractFindFormGridClickOK($event)" *ngIf="contractFindForm.componentLoaded">
+    [lang]="lang()" (onOkClicked)="contractFindFormGridClickOK($event)" *ngIf="contractFindForm.componentLoaded">
 </tip-contract-find-form>
 <tip-location-find-form [moduleType]="'SN'"
-    [lang]="vari[0]" (onOkClicked)="locationFindFormGridClickOK($event)" *ngIf="locationFindForm.componentLoaded">
+    [lang]="lang()" (onOkClicked)="locationFindFormGridClickOK($event)" *ngIf="locationFindForm.componentLoaded">
 </tip-location-find-form>
 <tip-model-number-find-form
-    [lang]="vari[0]" (onOkClicked)="modelNumberFindFormGridClickOK($event)" *ngIf="modelNumberFindForm.componentLoaded">
+    [lang]="lang()" (onOkClicked)="modelNumberFindFormGridClickOK($event)" *ngIf="modelNumberFindForm.componentLoaded">
 </tip-model-number-find-form>
 <tip-serial-assign-find-form
-    [lang]="vari[0]" (onOkClicked)="serialAssignFindFormGridClickOK($event)" *ngIf="serialAssignFindForm.componentLoaded">
+    [lang]="lang()" (onOkClicked)="serialAssignFindFormGridClickOK($event)" *ngIf="serialAssignFindForm.componentLoaded">
 </tip-serial-assign-find-form>
 
 
@@ -250,7 +250,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='serialNumAssignmentsQueryButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='serialNumAssignmentsQueryButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK}}"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>
             </div>
         </div>
     </div>

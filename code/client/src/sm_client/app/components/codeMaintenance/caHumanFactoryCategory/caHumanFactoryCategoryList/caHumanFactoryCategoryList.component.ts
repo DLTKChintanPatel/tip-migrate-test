@@ -25,7 +25,6 @@ export class CaHumanFactoryCategoryList extends BaseComponentController implemen
     caHumanFactoryCategoryListService: CaHumanFactoryCategoryListService;
     domain: CaHumanFactoryCategoryDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<CaHumanFactorCategory> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -42,8 +41,6 @@ export class CaHumanFactoryCategoryList extends BaseComponentController implemen
 
         this.domain = caHumanFactoryCategoryDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -54,7 +51,7 @@ export class CaHumanFactoryCategoryList extends BaseComponentController implemen
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<CaHumanFactorCategory, CaHumanFactoryCategoryDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.caHumanFactoryCategoryListService.getListGridColumns(this.vari[0]), 
+            this.caHumanFactoryCategoryListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

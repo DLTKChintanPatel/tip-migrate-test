@@ -1,6 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
-import { OnInit, AfterViewInit, Component, ElementRef, Input, Output, ViewChild, EventEmitter } from '@angular/core';
+import { OnInit, AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, Output, ViewChild, EventEmitter, input, WritableSignal } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -8,10 +8,11 @@ import { AngularDataService } from 'src/sm_client/app/common/dataservice/angular
 import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import { DxHtmlEditorComponent } from 'devextreme-angular';
 import { getDefaultHtmlEditorConfig, setHtmlConfigToComponent, removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
-import { makeModalResizableAndDraggable, showModal, hideModal } from '../../../utils/htmlComponentUtils';
+import { makeModalResizableAndDraggable, showModal, hideModal, removeNegativeTabIndexFromExistingModals } from '../../../utils/htmlComponentUtils';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 
 @Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'tip-zoom-memo-form',
   templateUrl: './tipZoomMemoForm.html',
     standalone: true,
@@ -22,7 +23,7 @@ import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/
     ]
 })
 export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
-    @Input() lang: any;
+    lang = input<any>();
     @Output() onOkClicked= new EventEmitter<any>();
     @ViewChild("zoomMemoHtmlEditor") zoomMemoHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("zoomMemo") zoomMemoComponent: ElementRef;
@@ -33,6 +34,7 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
     zoomElement: ZoomElementDataType;
     zoomMemoTextValue: string;
     textChanged: boolean;
+    private restoreTabIndex: (() => void) | null = null;
 
     constructor(messageDialogBoxService: MessageDialogBoxService, angularDataService: AngularDataService) {
 		this.angularDataService = angularDataService;
@@ -46,61 +48,38 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
 
     ngAfterViewInit(): void {
         makeModalResizableAndDraggable(this.zoomMemoComponent.nativeElement);
-
-        // Bug #2372777: Install global keyboard handler for DevExtreme dialog inputs
-        if (!(window as any).tipKeyboardHandlerInstalled) {
-            window.addEventListener('keydown', function(e: KeyboardEvent) {
-                const input = document.activeElement as HTMLInputElement;
-                if (input?.classList.contains('dx-texteditor-input') &&
-                    (input.closest('.dx-formdialog') ||
-                     input.closest('.dx-htmleditor-add-image-popup') ||
-                     input.closest('.dx-popup-content'))) {
-                    const start = input.selectionStart || 0;
-                    const end = input.selectionEnd || 0;
-                    const val = input.value;
-                    if (e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey) {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        input.value = val.substring(0, start) + e.key + val.substring(end);
-                        input.setSelectionRange(start + 1, start + 1);
-                        input.dispatchEvent(new Event('input', { bubbles: true }));
-                    } else if (e.key === 'Backspace' && start > 0) {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        input.value = val.substring(0, start - 1) + val.substring(end);
-                        input.setSelectionRange(start - 1, start - 1);
-                        input.dispatchEvent(new Event('input', { bubbles: true }));
-                    } else if (e.key === 'Delete') {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        input.value = val.substring(0, start) + val.substring(end + 1);
-                        input.setSelectionRange(start, start);
-                        input.dispatchEvent(new Event('input', { bubbles: true }));
-                    }
-                }
-            }, true);
-
-            document.addEventListener('focus', function(e: FocusEvent) {
-                const target = e.target as HTMLElement;
-                if (target?.role === 'dialog' && target.tabIndex === -1) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    const firstInput = target.querySelector('.dx-texteditor-input') as HTMLInputElement;
-                    if (firstInput) setTimeout(() => firstInput.focus(), 0);
-                }
-            }, true);
-
-            (window as any).tipKeyboardHandlerInstalled = true;
-        }
-
         this.setEditorConfig()
+    }
+
+    // Helper methods to handle signal or plain dataSource
+    private isSignal<T>(value: T | WritableSignal<T>): value is WritableSignal<T> {
+        return value !== null &&
+               value !== undefined &&
+               typeof value === 'function' &&
+               typeof (value as any).set === 'function';
+    }
+
+    private getDataSourceValue<T>(dataSource: T | WritableSignal<T>): T {
+        return this.isSignal(dataSource) ? dataSource() : dataSource;
+    }
+
+    private updateDataSource<T>(dataSource: T | WritableSignal<T>, field: string, value: any): void {
+        if (this.isSignal(dataSource)) {
+            dataSource.update((ds: any) => ({
+                ...ds,
+                [field]: value
+            }));
+        } else {
+            (dataSource as any)[field] = value;
+        }
     }
 
     setElement ( element, header ) {
         this.zoomElement = element;
         this.setEditorConfig();
         this.header = header;
-        this.zoomMemoTextValue = this.zoomElement.dataSource[this.zoomElement.bindValue];
+        const dataSourceValue = this.getDataSourceValue(this.zoomElement.dataSource);
+        this.zoomMemoTextValue = dataSourceValue[this.zoomElement.bindValue];
         this.zoomElement.isSummaryElement = element?.isSummaryElement;
         // TODO: Fix hlog usage - $log.info( this.zoomElement.dataSource[this.zoomElement.bindValue] );
     }
@@ -115,7 +94,7 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
                 if (source == 'user') {
                     this.zoomElement.textValue = lodash.cloneDeep(this.zoomMemoTextValue);
                     if (typeof this.zoomElement.ngChangeEvent == 'function') {
-                        this.zoomElement.dataSource[this.zoomElement.bindValue] = this.zoomMemoTextValue;
+                        this.updateDataSource(this.zoomElement.dataSource, this.zoomElement.bindValue as string, this.zoomMemoTextValue);
                         this.zoomElement.ngChangeEvent(null, this.zoomElement);
                     }
                 }
@@ -129,8 +108,9 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
     }
 
     zoomMemoFormClickOk () {
-        if (!lodash.isEqual(this.zoomMemoTextValue, this.zoomElement.dataSource[this.zoomElement.bindValue])) {
-            this.zoomElement.dataSource[this.zoomElement.bindValue] = this.zoomMemoTextValue;
+        const dataSourceValue = this.getDataSourceValue(this.zoomElement.dataSource);
+        if (!lodash.isEqual(this.zoomMemoTextValue, dataSourceValue[this.zoomElement.bindValue])) {
+            this.updateDataSource(this.zoomElement.dataSource, this.zoomElement.bindValue as string, this.zoomMemoTextValue);
             this.textChanged = true;
         }
         let zoomMemoFormResponse: ZoomMemoFormResponse = {
@@ -142,12 +122,24 @@ export class TipZoomMemoFormComponent implements OnInit, AfterViewInit {
             this.onOkClicked.emit(zoomMemoFormResponse);
         }
         hideModal(this.zoomMemoComponent.nativeElement);
+
+        if (this.restoreTabIndex) {
+            this.restoreTabIndex();
+            this.restoreTabIndex = null;
+        }
     }
 
     openZoomMemoForm(zoomElement: ZoomElementDataType, header?: string) {
         // TODO: Fix hlog usage - $log.info( "openTipZoomMemoForm" );
         this.textChanged = false;
+
         showModal(this.zoomMemoComponent.nativeElement);
+
+        // TFS-2528907: Remove tabindex=-1 from modals to allow nested DevExtreme dialog inputs to receive focus
+        setTimeout(() => {
+            this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
+        }, 100);
+
         this.setElement( zoomElement, header );
     }
 }

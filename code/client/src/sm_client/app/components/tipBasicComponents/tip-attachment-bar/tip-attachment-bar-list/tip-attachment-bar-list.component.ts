@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, TemplateRef, ViewChild } from '@angular/core';
+import { Component, input, output, viewChild, signal, ChangeDetectionStrategy, OnDestroy, TemplateRef } from '@angular/core';
 import { PositionConfig } from 'devextreme/animation/position';
 import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { removeNegativeTabIndexFromExistingModals } from 'src/sm_client/app/utils/htmlComponentUtils';
@@ -16,25 +16,32 @@ type NameValue = {
   selector: 'tip-attachment-bar-list',
   templateUrl: './tip-attachment-bar-list.component.html',
   styleUrls: ['./tip-attachment-bar-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
   imports: [
     CommonModule,
     DxPopoverModule
   ]
 })
-export class TipAttachmentBarListComponent implements OnInit, OnDestroy {
-  @Input() vari: any;
-  @Input() attachments: ExtendedTipAttachment[]
-  @Input() uniqueId: string;
-  @Output() onOpen = new EventEmitter<any>()
-  @Output() downloadAttachment = new EventEmitter<ExtendedTipAttachment>()
+export class TipAttachmentBarListComponent implements OnDestroy {
+  // ✨ Signal inputs (backward compatible)
+  lang = input<any>();
+  attachments = input<ExtendedTipAttachment[]>();
+  uniqueId = input<string>();
 
-  @ViewChild('dmInfo') dmInfo: TemplateRef<any>;
+  // ✨ Signal outputs (backward compatible)
+  onOpen = output<any>();
+  downloadAttachment = output<ExtendedTipAttachment>();
 
-  selectedAttachment: any;
-  listVisible: boolean = false;
+  // ✨ Signal ViewChild
+  dmInfo = viewChild<TemplateRef<any>>('dmInfo');
+
+  // ✨ Internal state as signals
+  selectedAttachment = signal<any>(null);
+  listVisible = signal(false);
+  dmModalData = signal<NameValue[]>([]);
+
   popOverPosition: PositionConfig;
-  dmModalData: NameValue[] = [];
   modalRef: BsModalRef;
   restoreTabIndex: Function;
 
@@ -45,47 +52,47 @@ export class TipAttachmentBarListComponent implements OnInit, OnDestroy {
       collision: 'fit flip'
     }
   }
+
   ngOnDestroy(): void {
     if (this.restoreTabIndex) {
       this.restoreTabIndex();
     }
   }
 
-  ngOnInit(): void {
-  }
-
   downloadFile(attachment: ExtendedTipAttachment) {
-    this.selectedAttachment = attachment;
-    this.listVisible = false;
+    this.selectedAttachment.set(attachment);
+    this.listVisible.set(false);
     this.downloadAttachment.emit(attachment);
   }
 
   showDmInfoInModal(attachment: ExtendedTipAttachment) {
-    this.listVisible = false;
-    this.dmModalData = [
+    this.listVisible.set(false);
+    const currentLang = this.lang();
+    this.dmModalData.set([
       {
-        "name": this.vari[0].DM_NUMBER,
+        "name": currentLang?.DM_NUMBER,
         "value": attachment.dmsn
       },
       {
-        "name": this.vari[0].DM_REVISION,
+        "name": currentLang?.DM_REVISION,
         "value": attachment.docRev
       },
       {
-        "name": this.vari[0].DOCUMENT_REVISION,
+        "name": currentLang?.DOCUMENT_REVISION,
         "value": attachment.documentRevision
       },
       {
-        "name": this.vari[0].TITLE,
+        "name": currentLang?.TITLE,
         "value": attachment.docTitle
       },
       {
-        "name": this.vari[0].IDENTIFIER,
+        "name": currentLang?.IDENTIFIER,
         "value": attachment.documentIdentifier
-      }];
+      }]);
 
     this.restoreTabIndex = removeNegativeTabIndexFromExistingModals();
-    this.modalRef = this.bsModalService.show(this.dmInfo, {
+    const dmInfoTemplate = this.dmInfo();
+    this.modalRef = this.bsModalService.show(dmInfoTemplate, {
       class: "modal-md",
       keyboard: true,
       ignoreBackdropClick: true,
@@ -101,14 +108,16 @@ export class TipAttachmentBarListComponent implements OnInit, OnDestroy {
       });
   }
 
-  isVisibleDmInfoIcon(attachment) {
+  isVisibleDmInfoIcon(attachment: ExtendedTipAttachment) {
     return (attachment.dmsn != undefined && attachment.dmsn != null && attachment.dmsn != 0);
   }
 
   toggleListVisible() {
-    this.listVisible = !this.listVisible;
-    if (this.listVisible) {
-      this.onOpen.emit();
+    this.listVisible.update(visible => !visible);
+    if (this.listVisible()) {
+      this.onOpen.emit(undefined);
     }
   }
+
+  trackByIndex = (i: number) => i;
 }

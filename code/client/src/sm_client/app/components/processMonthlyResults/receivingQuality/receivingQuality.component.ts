@@ -62,7 +62,7 @@ export class ReceivingQuality extends ProcessMonthlyResultsCommonController impl
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig<SupplierRIQuality>(this.gridListContainer);
-        gridConfig.columns = this.receivingQualityService.getReceivingQualityGridColumns(this.vari[0]);
+        gridConfig.columns = this.receivingQualityService.getReceivingQualityGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.stateStoring = this.gridHelper.initGridStateStoring();

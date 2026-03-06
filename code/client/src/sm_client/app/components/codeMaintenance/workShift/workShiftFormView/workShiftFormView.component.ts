@@ -29,7 +29,6 @@ export class WorkShiftFormView extends WorkShiftCommonController implements OnIn
     domain: WorkShiftDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     record: any;
     constructor(workShiftFormViewService : WorkShiftFormViewService, angularDataService: AngularDataService, navigationService: NavigationService,
             tipSharedService: TipSharedService, workShiftDomain: WorkShiftDomain, messageDialogBoxService: MessageDialogBoxService, protected router: Router) {
@@ -38,7 +37,6 @@ export class WorkShiftFormView extends WorkShiftCommonController implements OnIn
         this.domain = workShiftDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.record = {};
 
@@ -101,7 +99,7 @@ export class WorkShiftFormView extends WorkShiftCommonController implements OnIn
 
     validationCheck() {
         if ( !this.record.workShift ) {
-            let warningMessage = this.vari[0].ENTER_WORK_SHIFT;
+            let warningMessage = this.lang().ENTER_WORK_SHIFT;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
         }
@@ -137,9 +135,9 @@ export class WorkShiftFormView extends WorkShiftCommonController implements OnIn
         this.workShiftFormViewService.saveOrUpdateRecord(params).subscribe(data => {
             if (data.message) {
                 let message = data.message;
-                let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                let warningMessage = this.lang()[message] ? this.lang()[message] : message;
                 //DUPLICATE_RECORD_IN_OTHER_BU
-                warningMessage = warningMessage.replace("%1%", this.vari[0].WORK_SHIFT);
+                warningMessage = warningMessage.replace("%1%", this.lang().WORK_SHIFT);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.workShiftRecord) {
                 if (!params.isNew) {
@@ -172,7 +170,7 @@ export class WorkShiftFormView extends WorkShiftCommonController implements OnIn
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

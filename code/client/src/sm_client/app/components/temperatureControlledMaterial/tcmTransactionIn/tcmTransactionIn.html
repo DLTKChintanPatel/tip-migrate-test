@@ -2,15 +2,15 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vari[0].INVENTORY_IN_TRANSACTION}}</h4>
+            <h4>{{ lang().INVENTORY_IN_TRANSACTION}}</h4>
         </div>
         <div class="col-md-8 col-sm-8 text-right">
             <button id='tcmTransactionInButton1' type="button" class="btn btn-primary" [disabled]="!canSplit()"
-                (click)="splitItem()">{{vari[0].SPLIT_ITEM}}</button>
+                (click)="splitItem()">{{lang().SPLIT_ITEM}}</button>
             <button id='tcmTransactionInButton2' type="button" class="btn btn-primary" [disabled]="!canSubmit()"
-                (click)="submitTransactions()">{{vari[0].SUBMIT}}</button>
+                (click)="submitTransactions()">{{lang().SUBMIT}}</button>
             <button id='tcmTransactionInButton3' type="button" class="btn btn-primary" [disabled]="transactionGridData.length == 0"
-                (mousedown)="cancelTransactions()">{{vari[0].CANCEL}}</button>
+                (mousedown)="cancelTransactions()">{{lang().CANCEL}}</button>
         </div>
     </div>
 </div>
@@ -20,22 +20,22 @@
             <div class="row">
                 <div class="col-md-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" attr.title="{{vari[0].TRANSACTION_TYPE}}">
-                            {{vari[0].TRANSACTION_TYPE}}</legend>
+                        <legend class="scheduler-border" attr.title="{{lang().TRANSACTION_TYPE}}">
+                            {{lang().TRANSACTION_TYPE}}</legend>
                         <div class="row">
                             <div class="col-md-12">
                                 <label><input id='tcmTransactionIn1' type="radio" [(ngModel)]="currentRecord.transactionType" value="Inventory"
                                     [disabled]="transactionGridData.length || domain.supplierRestricted"
-                                    (ngModelChange)="valueChanged($event,'transactionType')" (focus)="helpModalListener(vari[0].INVENTORY, 'Transaction_Type_TCM', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:0')"/>
-                                {{vari[0].INVENTORY}}</label>
+                                    (ngModelChange)="valueChanged($event,'transactionType')" (focus)="helpModalListener(lang().INVENTORY, 'Transaction_Type_TCM', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:0')"/>
+                                {{lang().INVENTORY}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label><input id='tcmTransactionIn2' type="radio" [(ngModel)]="currentRecord.transactionType" value="WorkOrder"
                                     [disabled]="transactionGridData.length || domain.supplierRestricted"
-                                    (ngModelChange)="valueChanged($event,'transactionType')" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:1')"/>
-                                {{vari[0].WORK_ORDER}}</label>
+                                    (ngModelChange)="valueChanged($event,'transactionType')" (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:1')"/>
+                                {{lang().WORK_ORDER}}</label>
                             </div>
                         </div>
                     </fieldset>
@@ -44,7 +44,7 @@
         </div>
         <div class="col-md-4">
             <div class="row no-gutters has-feedback">
-                <label class="ng-binding">{{vari[0].INVENTORY_ITEM_NUMBER}}</label>
+                <label class="ng-binding">{{lang().INVENTORY_ITEM_NUMBER}}</label>
                 <div class="input-group">
                     <input type="text" id="tcm-itemnumber" [(ngModel)]="currentRecord.inventoryItemNumber"
                         class="form-control"
@@ -53,7 +53,7 @@
                         (keydown)="keydown($event, 'inventoryItemNumber')"
 						(blur)="loadPn()"
                         [disabled]="currentRecord.transactionType == 'WorkOrder' || screenReadOnly || domain.supplierRestricted" name="tcm-itemnumber" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].INVENTORY_ITEM_NUMBER, 'Inventory_Item_Number', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:2')"/>
+                        (focus)="helpModalListener(lang().INVENTORY_ITEM_NUMBER, 'Inventory_Item_Number', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:2')"/>
                     <span class="input-group-btn">
                         <button id='tcmTransactionInButton4' type="button" (click)="openInventoryItemNumberFindForm()"
                             class="btn btn-default" style="line-height: inherit" [disabled]="currentRecord.transactionType == 'WorkOrder' || screenReadOnly">
@@ -75,13 +75,13 @@
             </div>
         </div>
         <div class="col-md-4">
-            <label class="ng-binding">{{vari[0].INVENTORY_IN_STATUS}}</label><span>
+            <label class="ng-binding">{{lang().INVENTORY_IN_STATUS}}</label><span>
                 <font color="red">*</font>
             </span>
             <select id='tcmTransactionInDropdown1' class="form-control required-field"
                 [(ngModel)]="currentRecord.inventoryStatus"
                 [disabled]="screenReadOnly"
-                (focus)="helpModalListener(vari[0].INVENTORY_STATUS, 'Inventory_Status', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:3')">
+                (focus)="helpModalListener(lang().INVENTORY_STATUS, 'Inventory_Status', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:3')">
                 <option *ngFor="let x of inventoryStatusList" value="{{x}}">{{x}}</option>
             </select>
         </div>
@@ -89,12 +89,12 @@
     <div class="row margin-btn-rows">
         <div class="col-md-4">
             <div class="equal-margin">
-                <label>{{vari[0].STORAGE_LOCATION_ASSET_NUMBER}}</label><span *ngIf="(tcmSetup.reqToolNum == 'T' || tcmSetup.toolNumValidate == 'V') && !screenReadOnly">
+                <label>{{lang().STORAGE_LOCATION_ASSET_NUMBER}}</label><span *ngIf="(tcmSetup.reqToolNum == 'T' || tcmSetup.toolNumValidate == 'V') && !screenReadOnly">
                     <font color="red">*</font>
                 </span>
                 <div class="input-group">
                     <input type="text" class="form-control" [disabled]="screenReadOnly" [ngClass]="{'required-field': (tcmSetup.reqToolNum == 'T' || tcmSetup.toolNumValidate == 'V') && !screenReadOnly}" [(ngModel)]="currentRecord.toolNum" id="assetNumberFld" list="storageLocMRUList"
-                        (ngModelChange)="valueChanged($event,'toolNum')" capitalize="true" (blur)="findStorageLocationOnBlur()" [disabled]="screenReadOnly"  name="none" autocomplete="off" (focus)="helpModalListener(vari[0].STORAGE_LOCATION_ASSET_NUMBER, 'Storage_Location_Asset_Number', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:4')"/>
+                        (ngModelChange)="valueChanged($event,'toolNum')" capitalize="true" (blur)="findStorageLocationOnBlur()" [disabled]="screenReadOnly"  name="none" autocomplete="off" (focus)="helpModalListener(lang().STORAGE_LOCATION_ASSET_NUMBER, 'Storage_Location_Asset_Number', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:4')"/>
                         <datalist id="storageLocMRUList">
                             <option *ngFor="let mruData of storageLocMRUValues" value="{{mruData}}">{{mruData}}</option>
                         </datalist>
@@ -109,23 +109,23 @@
             </div>
         </div>
         <div class="col-md-4">
-            <label class="ng-binding" >{{vari[0].PART_NUMBER}}</label><span>
+            <label class="ng-binding" >{{lang().PART_NUMBER}}</label><span>
             </span>
             <select class="form-control" id="partNumberFld"
                 [(ngModel)]="currentRecord.partNumber"
-                [disabled]="currentRecord.transactionType == 'WorkOrder' || screenReadOnly" (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:6')">
+                [disabled]="currentRecord.transactionType == 'WorkOrder' || screenReadOnly" (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:6')">
                 <option *ngFor="let x of pnList" value="{{x}}">{{x}}</option>
             </select>
         </div>
         <div class="col-md-4">
             <div class="row no-gutters has-feedback">
-                <label class="ng-binding" >{{vari[0].WORK_ORDER}}</label>
+                <label class="ng-binding" >{{lang().WORK_ORDER}}</label>
                 <div class="input-group">
                     <input type="text" id="tcm-workorder" list="workOrderMRUList" [(ngModel)]="currentRecord.workOrder"
                         class="form-control"
                         capitalize="true"
                         (keydown)="keydown($event, 'workOrder')"
-                        [disabled]="currentRecord.transactionType == 'Inventory' || screenReadOnly" name="tcm-workorder" autocomplete="off" (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:7')"/>
+                        [disabled]="currentRecord.transactionType == 'Inventory' || screenReadOnly" name="tcm-workorder" autocomplete="off" (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:7')"/>
                         <datalist id="workOrderMRUList">
                             <option *ngFor="let mruData of workOrderMRUValues" value="{{mruData}}">{{mruData}}</option>
                         </datalist>
@@ -152,15 +152,15 @@
     </div>
     <div class="row margin-btn-rows">
         <div class = "col-md-6"> 
-            <label>{{vari[0].STORAGE_TYPE}} </label> 
+            <label>{{lang().STORAGE_TYPE}} </label> 
             <span>
-                <select id='tcmTransactionInDropdown2' class="form-control" [(ngModel)]="currentRecord.storageType" [disabled]="screenReadOnly" (focus)="helpModalListener(vari[0].STORAGE_TYPE, 'STORAGE_TYPE', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:8')">
+                <select id='tcmTransactionInDropdown2' class="form-control" [(ngModel)]="currentRecord.storageType" [disabled]="screenReadOnly" (focus)="helpModalListener(lang().STORAGE_TYPE, 'STORAGE_TYPE', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:8')">
                     <option *ngFor="let x of ['N/A', 'COOLER', 'FREEZER']" value="{{x}}">{{x}}</option>
                 </select> 
             </span>
         </div>
         <div class = "col-md-6">
-            <label>{{vari[0].STOCK_ROOM_LOCATION}} </label>
+            <label>{{lang().STOCK_ROOM_LOCATION}} </label>
             <span>
                  <select id="stockRoomLocation" [(ngModel)]="currentRecord.stockRoomLocation"
                     class="form-control"
@@ -174,7 +174,7 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-6">
-            <label class="ng-binding">{{vari[0].INVENTORY_OUT_STATUS}}</label><span *ngIf="allowOutStatus()">
+            <label class="ng-binding">{{lang().INVENTORY_OUT_STATUS}}</label><span *ngIf="allowOutStatus()">
                 <font color="red">*</font>
             </span>
             <select id='tcmTransactionInDropdown3' [ngClass]="{'required-field': !inventoryOutStatusDisabled()}" class="form-control"
@@ -185,7 +185,7 @@
         </div>
         <div class="col-md-6">
             <div class="equal-margin">
-                <label >{{vari[0].LOCATION_CODE}}</label>
+                <label >{{lang().LOCATION_CODE}}</label>
                 <select class="form-control" id="locationCodeld"
                     [ngClass]="{'required-field': !inventoryOutStatusDisabled() && tcmSetup?.locateCodeValidate == 'V'}"
                     [(ngModel)]="currentRecord.locationCode"
@@ -219,7 +219,7 @@
                 [stateGenericName]="gridListGenericName"
                 [results]="transactionGridData"
                 [gridHelper]="transactionInGridHelper"
-                [lang]="vari[0]">
+                [lang]="lang()">
             </tip-grid>
         </div>
     </div>
@@ -229,39 +229,39 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <h3 class="modal-title tip-font-bold">{{vari[0].RECORD_SPLIT}}</h3>
-                <h5>{{vari[0].SPLIT_CURRENT_RECORD_MULTIPLE_SPLIT_WARNING}}</h5>
+                <h3 class="modal-title tip-font-bold">{{lang().RECORD_SPLIT}}</h3>
+                <h5>{{lang().SPLIT_CURRENT_RECORD_MULTIPLE_SPLIT_WARNING}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-md-6">
-                        <label class="formText">{{vari[0].INVENTORY_ITEM_NUMBER}}</label>
+                        <label class="formText">{{lang().INVENTORY_ITEM_NUMBER}}</label>
                         <input id="tcmTransactionIn3" type="text" class="form-control" [ngModel]="currentSelectedRecord.inventoryItemNumber" readonly>
                     </div>
                     <div class="col-md-6">
-                        <label class="formText">{{vari[0].CURRENT_REMAINING_CONTAINER_QUANTITY}}</label>
+                        <label class="formText">{{lang().CURRENT_REMAINING_CONTAINER_QUANTITY}}</label>
                         <input id="tcmTransactionIn4" type="text" class="form-control" [(ngModel)]="currentSelectedRecord.remainingContainerQty" readonly>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-6">
-                        <label class="formText">{{vari[0].NUMBER_OF_SPLIT_RECORDS_TO_CREATE}}</label>
+                        <label class="formText">{{lang().NUMBER_OF_SPLIT_RECORDS_TO_CREATE}}</label>
                         <input id="tcmTransactionIn5" type="text" class="form-control" [(ngModel)]="splitQuantity" validate-number min="0" max="9999"/>
                     </div>
                     <div class="col-md-6">
-                        <label class="formText">{{vari[0].NEW_REMAINING_CONTAINER_QUANTITY}}</label>
+                        <label class="formText">{{lang().NEW_REMAINING_CONTAINER_QUANTITY}}</label>
                         <input id="tcmTransactionIn6" type="text" class="form-control" [(ngModel)]="newRemainingContainerQty" readonly>
                     </div>
                 </div>
                 <br>
                 <div *ngIf="newRemainingContainerQty < 0">
-                    <h4 class="bold-red">{{vari[0].SUM_OF_RECORDS_IS_GREATER_THAN_REMAINING_QTY}}</h4>
+                    <h4 class="bold-red">{{lang().SUM_OF_RECORDS_IS_GREATER_THAN_REMAINING_QTY}}</h4>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-2" style="margin-right:20px">
                         <button id="tcmTransactionInButton20" type="button" class="btn btn-primary" 
                             [disabled]="isSplitGenerateDisabled()" (click)="generateSplitInventory()">
-                            {{vari[0].GENERATE}}
+                            {{lang().GENERATE}}
                         </button>
                     </div>
                     <div class="col-md-9">
@@ -270,12 +270,12 @@
                                 [gridContainer]="splitRecordListGridContainer"
                                 [gridConfig]="splitRecordListGridConfig"
                                 [results]="splitRecordListData"
-                                [lang]="vari[0]">
+                                [lang]="lang()">
                             </tip-grid>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-6 label-pull-right">
-                                <label class="formText">{{vari[0].GRID_LIST_TOTAL}}</label>
+                                <label class="formText">{{lang().GRID_LIST_TOTAL}}</label>
                             </div>
                             <div class="col-md-6">
                                 <input id="tcmTransactionIn7" type="text" class="form-control" [(ngModel)]="gridListTotal" readonly>
@@ -286,24 +286,24 @@
             </div>
             <div class="modal-footer">
                 <button id='tcmTransactionInButton16' type="button" class="btn btn-primary" data-dismiss="modal" 
-                    [disabled]="!isSplitModalOkEnabled()" (click)="splitModalClickOk()">{{vari[0].OK}}</button>
-                <button id='tcmTransactionInButton17' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    [disabled]="!isSplitModalOkEnabled()" (click)="splitModalClickOk()">{{lang().OK}}</button>
+                <button id='tcmTransactionInButton17' type="button" class="btn btn-primary" data-dismiss="modal">{{lang().CANCEL}}</button>
             </div>
         </div>
     </div>
 </div>
 
-<tip-work-order-find-form [lang]="vari[0]" *ngIf="workOrderFindForm.componentLoaded" (onOkClicked)="selectWorkOrderFindClickOK($event)"></tip-work-order-find-form>
+<tip-work-order-find-form [lang]="lang()" *ngIf="workOrderFindForm.componentLoaded" (onOkClicked)="selectWorkOrderFindClickOK($event)"></tip-work-order-find-form>
 <tip-inventory-item-number-find-form *ngIf="inventoryItemNumberFindForm.componentLoaded"
-    [lang]="vari[0]"
+    [lang]="lang()"
     statusType="OUT"
     [forcedPartNumber]="forcedPartNumber"
     (onOkClicked)="selectInventoryItemNumberFind($event)">
 </tip-inventory-item-number-find-form>
-<tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormClickOK($event)"></tip-asset-number-find-form>
+<tip-asset-number-find-form [lang]="lang()" *ngIf="assetNumberFindForm.componentLoaded" (onOkClicked)="assetNumberFindFormClickOK($event)"></tip-asset-number-find-form>
 <tip-transaction-in-and-out-warning *ngIf="transactionInAndOutWarningComponent.componentLoaded"
-    [lang]="vari[0]" 
+    [lang]="lang()" 
     (onOkClicked)="transactionInAndOutWarningModalClickOk($event)"
     (onCancelClicked)="setFocusToMainField()">
 </tip-transaction-in-and-out-warning>
-<tip-download-file [vari]="vari[0]"></tip-download-file>
+<tip-download-file [lang]="lang()"></tip-download-file>

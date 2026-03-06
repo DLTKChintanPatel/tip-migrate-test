@@ -26,7 +26,6 @@ import { CommonModule } from '@angular/common';
   })
 export class NcTaskPlanTemplate extends BaseComponentController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
-    vari: any[];
     domain: NcTaskPlanTemplateDomain;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
 
@@ -37,7 +36,6 @@ export class NcTaskPlanTemplate extends BaseComponentController implements OnIni
         this.domain = ncTaskPlanTemplateDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {

@@ -1,17 +1,15 @@
-'use strict';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
-// MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import {AssetCategoryDomain} from './assetCategory.domain';
-import MessageDialogBoxService from '../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController from '../../baseComponent.controller';
 import { GenericCodeMaintenanceHeaderButtonRowComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceHeaderButtonRow/genericCodeMaintenanceHeaderButtonRow.component';
 import { AssetCategoryService } from './assetCategory.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { GenericCodeMaintenanceComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenance.component';
 import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceTabs/genericCodeMaintenanceTabs.component';
+import { MESSAGE_DIALOG_BOX, CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 @Component({
 	selector: 'asset-category',
     templateUrl: './assetCategory.html',
@@ -20,23 +18,16 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
     GenericCodeMaintenanceComponent,
     GenericCodeMaintenanceHeaderButtonRowComponent,
     GenericCodeMaintenanceTabsComponent
-  ]
+  ],
+    changeDetection: ChangeDetectionStrategy.OnPush
   })
 export class AssetCategory extends BaseComponentController implements OnInit, OnDestroy{
-    angularDataService: AngularDataService;
-    vari: any[];
-    domain: AssetCategoryDomain;
-    navigationService: NavigationService;
-	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
-    constructor(private assetCategoryService: AssetCategoryService, angularDataService: AngularDataService,
-        assetCategoryDomain: AssetCategoryDomain, private messageDialogBoxService: MessageDialogBoxService,
-        navigationService : NavigationService, tipSharedService: TipSharedService, router: Router) {
-        super("assetCategory", angularDataService, navigationService, assetCategoryDomain, tipSharedService, router);
-        this.domain = assetCategoryDomain;
-        this.angularDataService = angularDataService;
-        this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
-        this.navigationService = navigationService;
+	headerButtonRowComponent = viewChild(GenericCodeMaintenanceHeaderButtonRowComponent);
+
+    constructor(readonly assetCategoryService: AssetCategoryService, readonly angularDataService: AngularDataService,
+        readonly domain: AssetCategoryDomain,
+        readonly navigationService : NavigationService, readonly tipSharedService: TipSharedService, readonly router: Router) {
+        super("assetCategory", angularDataService, navigationService, domain, tipSharedService, router);
     }
     ngOnInit(): void {
         super.onInit();
@@ -46,18 +37,20 @@ export class AssetCategory extends BaseComponentController implements OnInit, On
         super.onDestroy();
     }
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].ASSET_CATEGORY);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().ASSET_CATEGORY);
+        this.showMessageBox(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord(true);
                 }
             });
     }
+
     deleteSelectedRecord() {
         this.deleteOrReactivateSelectedRecord(false);
     }
+
     deleteOrReactivateSelectedRecord(isReactivating: boolean) {
         let params = {
             "isNew":        false,
@@ -70,10 +63,14 @@ export class AssetCategory extends BaseComponentController implements OnInit, On
             .subscribe(data => {
                 if (data.message) {
                     let warningMessage = data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.showMessageBox(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.headerButtonRowComponent.removeFromGrid();
+                    const headerComp = this.headerButtonRowComponent();
+                    if (headerComp) {
+                        headerComp.removeFromGrid();
+                        headerComp.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    }
                 }
             });
     }
-}// Missing CommonModule export
+}

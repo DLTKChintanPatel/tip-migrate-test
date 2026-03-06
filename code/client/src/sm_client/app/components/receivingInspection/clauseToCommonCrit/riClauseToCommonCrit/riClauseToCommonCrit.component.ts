@@ -46,7 +46,6 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
     navigationService: NavigationService;
     newClauseToCommonCritRecord: RiClauseToCommonCrit;
     record: GClauseCode;
-    vari: any[];
     readOnly: boolean;
     commonCriteriaFindFormComponent = new LazyLoadedChildHelper<CommonCriteriaFindFormComponent>();
     @ViewChild(CommonCriteriaFindFormComponent) set commonCriteriaFindFormInit(element: CommonCriteriaFindFormComponent) {
@@ -153,7 +152,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
     getClauseToCommonCritGridConfig() {
         const self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.riClauseToCommonCritListGridContainer);
-        gridConfig['columns'] = this.riClauseToCommonCritService.getListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.riClauseToCommonCritService.getListGridColumns(this.lang());
         gridConfig['paging'] = {
             "pageSize": 10
         };
@@ -370,7 +369,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
     }
 
     openDeleteConfirmationModal() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -472,7 +471,7 @@ export class RiClauseToCommonCriteria extends BaseComponentController implements
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

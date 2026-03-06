@@ -1,7 +1,7 @@
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, effect, viewChild } from "@angular/core";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { GtMasterCommonController } from "../gtMasterCommon.controller";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -49,6 +49,7 @@ import { QueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/queryR
     selector: 'gt-master-grid-view',
     templateUrl: './gtMasterGridView.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
     TipPivotGridComponent,
     QueryBuilderComponent,
@@ -97,31 +98,63 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     pivotGridHelper: TipPivotGridHelper;
     gtMasterListGridCustomStore: CustomStore;
 
-    @ViewChild(GridComponent) gtMasterListGridComponent: GridComponent;
-    @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
+    gtMasterListGridComponent = viewChild.required<GridComponent>(GridComponent);
+    pivotGridComponent = viewChild.required<TipPivotGridComponent>(TipPivotGridComponent);
 
+    contractFindFormRef = viewChild<ContractFindFormComponent>(ContractFindFormComponent);
     contractFindForm = new LazyLoadedChildHelper<ContractFindFormComponent>();
-    @ViewChild(ContractFindFormComponent) set contractFindFormInit(element: ContractFindFormComponent) {
-        this.contractFindForm.componentSetter(element);
-    }
 
+    customerFindFormRef = viewChild<CustomerFindFormComponent>(CustomerFindFormComponent);
     customerFindForm = new LazyLoadedChildHelper<CustomerFindFormComponent>();
-    @ViewChild(CustomerFindFormComponent) set customerFindFormInit(element: CustomerFindFormComponent) {
-        this.customerFindForm.componentSetter(element);
-    }
 
+    partNumberFindFormRef = viewChild<PartNumberFindFormComponent>(PartNumberFindFormComponent);
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
-        this.partNumberFindForm.componentSetter(element);
-    }
 
+    assetFamilyFindFormRef = viewChild<AssetFamilyFindFormComponent>(AssetFamilyFindFormComponent);
     assetFamilyFindForm = new LazyLoadedChildHelper<AssetFamilyFindFormComponent>();
-    @ViewChild(AssetFamilyFindFormComponent) set assetFamilyFindFormInit(element: AssetFamilyFindFormComponent) {
-        this.assetFamilyFindForm.componentSetter(element);
-    }
 
     constructor(private gtMasterGridViewService: GtMasterGridViewService, public gtMasterService: GtMasterService, public domain: GtMasterDomain, public notificationService: NotificationService, public tipSharedService: TipSharedService, public gtTypeDomain: GtTypeDomain, router: Router) {
         super("gtMasterGridView", gtMasterService, domain, tipSharedService, notificationService, gtTypeDomain, router);
+        this.setupLazyLoadedComponentEffects();
+    }
+
+    private setupLazyLoadedComponentEffects(): void {
+        effect(() => {
+            const component = this.contractFindFormRef();
+            if (component) {
+                this.contractFindForm.componentSetter(component);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const component = this.customerFindFormRef();
+            if (component) {
+                this.customerFindForm.componentSetter(component);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const component = this.partNumberFindFormRef();
+            if (component) {
+                this.partNumberFindForm.componentSetter(component);
+            }
+        }, { allowSignalWrites: true });
+
+        effect(() => {
+            const component = this.assetFamilyFindFormRef();
+            if (component) {
+                this.assetFamilyFindForm.componentSetter(component);
+            }
+        }, { allowSignalWrites: true });
+
+        // Watch for data changes to trigger grid refresh
+        effect(() => {
+            this.domain.refreshDataSource();
+            // Refresh grid when parent notifies of data changes (save/delete/reactivate)
+            if (this.domain.lastQuery && this.gtMasterListGridHelper) {
+                this.refreshList();
+            }
+        }, { allowSignalWrites: true });
     }
 
     ngOnInit(): void {
@@ -189,19 +222,19 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                                                                     this.gridListGenericName, this.getGridInstance());
         this.gridListConfig = this.getListGridConfigs();
         this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotGridContainer,
-            this.pivotGridGenericName, this.pivotGridComponent.getPivotInstance());
+            this.pivotGridGenericName, this.pivotGridComponent().getPivotInstance());
 
         this.loadListGridBasedOnPreviousActions();
-        this.checkRecordLockStatusForRefreshingList(this.domain.currentSelectedRecord.toolNum);
+        this.checkRecordLockStatusForRefreshingList(this.domain.currentSelectedRecord()?.toolNum);
     }
 
     getGridInstance(): dxDataGrid {
-        return this.gtMasterListGridComponent?.getGridInstance();
+        return this.gtMasterListGridComponent()?.getGridInstance();
     }
 
     loadListGridBasedOnPreviousActions(): void {
         if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
-            this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.gtMasterListGridComponent);
+            this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.gtMasterListGridComponent());
             this.loadGTMasterData();
         } else if (!isObjectNullOrEmpty(this.domain.lastQuery)) {
             this.domain.queryArg.autoLoad = false;
@@ -254,18 +287,18 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     }
 
     updateGridRow() {
-        let dataGrid = this.gtMasterListGridComponent.getGridInstance();
-        dataGrid.selectRows([this.domain.currentSelectedRecord], false).then(() => {
-            GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedRecord);
+        let dataGrid = this.gtMasterListGridComponent().getGridInstance();
+        dataGrid.selectRows([this.domain.currentSelectedRecord()], false).then(() => {
+            GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.currentSelectedRecord());
         });
     }
 
     getListGridConfigs(): TipGridConfig<ExtendedGtMaster> {
-        let gridConfig = this.gtMasterListGridComponent.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
-        gridConfig.columns = this.gtMasterGridViewService.getListGridColumns(this.vari[0]);
+        let gridConfig = this.gtMasterListGridComponent().getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
+        gridConfig.columns = this.gtMasterGridViewService.getListGridColumns(this.lang());
         gridConfig.toolbar = this.gtMasterListGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, () => this.openPivotGrid()));
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshData.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.lang(), this.pivotGridComponent(), () => this.openPivotGrid()));
         return gridConfig;
     }
 
@@ -282,9 +315,9 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     }
 
     listGridSelect(rowData: ExtendedGtMaster, navigateToPage: boolean): void {
-        this.domain.recordEdited = false;
-        this.domain.currentSelectedRecord = rowData;
-        this.domain.headerToolNum = this.domain.currentSelectedRecord?.toolNum;
+        this.domain.recordEdited.set(false);
+        this.domain.currentSelectedRecord.set(rowData);
+        this.domain.headerToolNum = this.domain.currentSelectedRecord()?.toolNum;
         if (navigateToPage || this.domain.initiateQuery) {
             this.checkIfSelectedGtMasterHasReadOnlyToolStatus();
             this.domain.initiateQuery = false;
@@ -356,7 +389,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
 
         if (!listNullOrEmpty(this.getGridInstance()?.getCombinedFilter())) {
             let loadoption = {filter: this.getGridInstance().getCombinedFilter()};
-            params.loadOptions = this.gtMasterListGridComponent.extractValidLoadOptionsAsPlainObject(loadoption);
+            params.loadOptions = this.gtMasterListGridComponent().extractValidLoadOptionsAsPlainObject(loadoption);
         }
         params.rStatus = this.domain.addCol.active.val ? 'A' : 'I';
         this.domain.lastQuery = params;
@@ -364,7 +397,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     }
 
     setupCustomStoreForQuery(params: QueryBuilderQueryType): void {
-        this.gtMasterListGridCustomStore = this.gtMasterListGridComponent.setupCustomStoreForQuery(
+        this.gtMasterListGridCustomStore = this.gtMasterListGridComponent().setupCustomStoreForQuery(
             this.domain.getKeyName(),
             params,
             (params) => this.performGtMasterListQuery(params)
@@ -398,7 +431,12 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
                 this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (!isPivotGridQuery && !params.exportingData) {
-               this.loadGTAssetTransData(params);
+               // PERFORMANCE FIX: Commented out queryAssetTrans preload call
+               // Issue: This call loads first 20 random transactions from entire database (not filtered by displayed tool numbers)
+               // Impact: Adds 5-10 seconds to grid load time for data that is rarely used and mostly irrelevant
+               // Usage: Data only used in "View Asset Transaction" tab, which filters by selected tool (usually results in 0-2 matches from the 20 random records)
+               // Recommendation: Implement on-demand loading when user navigates to View Asset Transaction tab for specific tool
+               // this.loadGTAssetTransData(params);
                gtMasterListGridData = this.formateDateProperty(gtMasterListGridData);
                this.populateGtMasterDescList();
             }
@@ -430,7 +468,7 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
         this.gtMasterGridViewService.queryGtAssetTrans(params).subscribe( data => {
             $log.info("queryGtAssetTrans result: ", data);
             if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 showModal('#warningMessGTMasterQuery');
             } else {
                 this.domain.viewTransactionListGridData = data.records;
@@ -493,6 +531,8 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
                     }
                 }
                 this.clearMassUpdate();
+                // Trigger grid refresh after mass update
+                this.domain.refreshDataSource.update(val => val + 1);
             }
         }).catch(err => {
             this.clearMassUpdate();
@@ -578,16 +618,20 @@ export class GtMasterGridViewComponent extends GtMasterCommonController implemen
     }
 
     buildAdditionalGridColumns(): TipGridColumn[] {
-        let allSelectedRowsKey = this.domain.gridStateInfo.allSelectedRows.map( r => r.rowKey);
-        const columns = this.gtMasterGridViewService.getListGridColumns(this.vari[0]);
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], this.getGridInstance(),
+        // TFS-2528864: Commented out allSelectedRowsKey logic - causes unwanted row auto-selection
+        // When user manually selects a row, after 5 seconds this setTimeout re-selects all previously
+        // selected rows (including the first row), causing multiple rows to be selected unexpectedly.
+        // NC module doesn't have this logic and works correctly without it.
+        // let allSelectedRowsKey = this.domain.gridStateInfo.allSelectedRows.map( r => r.rowKey);
+        const columns = this.gtMasterGridViewService.getListGridColumns(this.lang());
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.lang(), this.getGridInstance(),
             this.domain.getListGridCurrentPageResults(), columns, []);
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
-        if (!listNullOrEmpty(additionalColumns)) {
-            setTimeout(()=> {
-                this.getGridInstance().selectRows(allSelectedRowsKey, true);
-            }, 5000);
-        }
+        // if (!listNullOrEmpty(additionalColumns)) {
+        //     setTimeout(()=> {
+        //         this.getGridInstance().selectRows(allSelectedRowsKey, true);
+        //     }, 5000);
+        // }
         return additionalColumns;
     }
 

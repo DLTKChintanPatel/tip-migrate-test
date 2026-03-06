@@ -354,7 +354,15 @@ export class NcIdentificationService {
             {
                 "alignment":    'center',
                 "dataField":    'orderQty',
-                "caption":      lang["ORDER_QTY"],
+                "caption":      lang["LOT_QTY"],
+                "dataType":     'number',
+                "width":        '100',
+                "allowEditing": false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'addedWoQty',
+                "caption":      lang["NONCONFORMING_QTY"],
                 "dataType":     'number',
                 "width":        '100',
                 "allowEditing": false

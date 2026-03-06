@@ -1,6 +1,6 @@
 import { RouterModule } from '@angular/router';
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, signal, viewChild, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -41,6 +41,7 @@ import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttribut
 	selector: 'md-manufacturing-plan-routing',
     templateUrl: './mdManufacturingPlanRouting.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         RouterModule,
@@ -48,54 +49,51 @@ import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttribut
         FormsModule,
         RouteCodeFindFormComponent,
         OperationFindFormComponent,
-        MassUpdateWorkOrderComponent,
-        TipTrueFalseValueDirective
-    ],  })
+        MassUpdateWorkOrderComponent
+    ],
+})
 export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
     mdManufacturingPlanRoutingService: MdManufacturingPlanRoutingService;
     continueModelGen: any[];
-    selectRouteStepsGridContainer: string;
+    readonly selectRouteStepsGridContainer = signal<string>("selectRouteStepsGridContainer");
+    readonly selectRouteStepsGridGenericName = signal<string>("selectRouteStepsGridGenericName");
     domain: MdManufacturingPlanDomain;
     planAccessType: string;
     isBUOracleERPIntegrated: any;
     angularDataservice: AngularDataService;
     tipSharedService : TipSharedService;
     messageDialogBoxService: MessageDialogBoxService;
-    selectFirstRouteHistory: boolean;
-    historyRouteCodeGridData: GRouteCode[];
-    historyRouteCodeGridContainer: string;
-    historyRouteCodeGridConfig: any;
-    historyOpStepsGridData: any[];
-    historyOpStepsGridContainer: string;
-    historyOpStepsGridConfig: any;
-    fromCopyPlan: boolean;
+    selectFirstRouteHistory = signal<boolean>(false);
+    historyRouteCodeGridData = signal<GRouteCode[]>([]);
+    readonly historyRouteCodeGridContainer = signal<string>('historyRouteCodeGridContainer');
+    historyRouteCodeGridConfig = signal<any>(null);
+    historyOpStepsGridData = signal<any[]>([]);
+    readonly historyOpStepsGridContainer = signal<string>('historyOpStepsGridContainer');
+    historyOpStepsGridConfig = signal<any>(null);
+    fromCopyPlan = signal<boolean>(false);
     currentSelectedIndex: any;
-    defaultSelectAll: boolean;
+    defaultSelectAll = signal<boolean>(false);
     launchExternalTypeList: string[] | null;
-    selectRouteStepsGridData: any;
+    selectRouteStepsGridData = signal<any>([]);
     originalSelectCopySteps: any;
     saveCopyStepsGridData: any;
-    selectRouteStepsGridConfig: any;
-    hasEditedSelectedStep: boolean;
+    selectRouteStepsGridConfig = signal<any>(null);
+    hasEditedSelectedStep = signal<boolean>(false);
     currentSelectedStep: any;
-    enableEditOption: boolean;
-    selectRouteStepsGridGenericName: string;
+    enableEditOption = signal<boolean>(false);
     selectRouteStepGridHelper: GridHelper;
     mfgRoutingDomain: MdManufacturingPlanRoutingDomain;
     topicSubscribers: any[] = [];
     readonly customTopicCode: string = "PLAN-UPDATE";
 
-    @ViewChild('selectRouteStepGrid') selectRouteStepGrid: GridComponent;
+    selectRouteStepGrid = viewChild.required<GridComponent>('selectRouteStepGrid');
     historyOpStepGridHelper: GridHelper;
-    @ViewChild('historyOpStepGrid') historyOpStepGrid: GridComponent;
+    historyOpStepGrid = viewChild.required<GridComponent>('historyOpStepGrid');
     historyRouteCodeGridHelper: GridHelper;
-    @ViewChild('historyRouteCodeGrid') historyRouteCodeGrid: GridComponent;
-    // @ViewChild(RouteCodeFindFormComponent) set routeCodeFindFormInit(element: RouteCodeFindFormComponent) {
-    //     this.routeCodeFindFormComponent.componentSetter(element);
-    // }
-    @ViewChild(RouteCodeFindFormComponent)  routeCodeFindFormComponent : RouteCodeFindFormComponent;
-    @ViewChild(OperationFindFormComponent)  operationFindFormComponent : OperationFindFormComponent;
-    @ViewChild(MassUpdateWorkOrderComponent) massUpdateWorkOrderComponent : MassUpdateWorkOrderComponent;
+    historyRouteCodeGrid = viewChild.required<GridComponent>('historyRouteCodeGrid');
+    routeCodeFindFormComponent = viewChild.required(RouteCodeFindFormComponent);
+    operationFindFormComponent = viewChild.required(OperationFindFormComponent);
+    massUpdateWorkOrderComponent = viewChild.required(MassUpdateWorkOrderComponent);
 
     constructor(mdManufacturingPlanRoutingService : MdManufacturingPlanRoutingService, angularDataService : AngularDataService,  mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService, protected router: Router, private activatedRoute: ActivatedRoute) {
         super("mdManufacturingPlanRouting", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService, mfgRoutingDomain, router);
@@ -103,41 +101,37 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         this.domain = mdManufacturingPlanDomain;
         this.mfgRoutingDomain = mfgRoutingDomain;
         this.continueModelGen = [];
-        this.selectRouteStepsGridContainer = "selectRouteStepsGridContainer";
-        this.selectRouteStepsGridGenericName = "selectRouteStepsGridGenericName";
         var self = this;
-        this.domain.routeScreenReadOnly = false;
+        this.domain.routeScreenReadOnly.set(false);
         this.angularDataservice = angularDataService;
         this.tipSharedService = tipSharedService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
-        this.historyRouteCodeGridContainer = 'historyRouteCodeGridContainer';
-        this.historyOpStepsGridContainer = 'historyOpStepsGridContainer';
         this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
 
         // Fix Bug #2319898: Check SFE Routing permission instead of MD Routing permission
         if ( this.userData.menuAccessMap.SFEfrmGRouting827?.accessType == "V" || !this.userData.menuAccessMap.SFEfrmGRouting827 ||
                 !this.domain.ifMfgPlanLatest() || this.planAccessType != 'E') {
-            this.domain.routeScreenReadOnly = true;
+            this.domain.routeScreenReadOnly.set(true);
             if ( !this.userData.menuAccessMap.SFEfrmGRouting827 && !this.planAccessType ) {
-                this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
+                this.warningMessage = this.lang().NOT_AUTHORIZED_ROUTING;
                 this.navigate(['/error'], { "data": this.warningMessage });
             }
         }
 
-        if (this.domain.displayDetail == null) {
-            this.domain.displayDetail = false;
+        if (this.domain.displayDetail() == null) {
+            this.domain.displayDetail.set(false);
         }
 
         if (!objectIsEmpty(this.domain.currentSelectedRecord)) {
             if (this.name == "mdManufacturingPlanRouting") {
-                this.domain.routeCodeDataLoaded = false;
+                this.domain.routeCodeDataLoaded.set(false);
                 this.getManufacturingPlanRouteCodeData();
-                this.domain.findRoutingStart = false;
+                this.domain.findRoutingStart.set(false);
             }
-            this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW"
-            || this.domain.currentSelectedRecord.rStatus == 'I' || this.domain.getDisableUpdatedPlanStatus();
+            this.domain.routeScreenReadOnly.set(this.domain.routeScreenReadOnly() || this.domain.currentSelectedRecord.planApprovalStatus != "NEW"
+            || this.domain.currentSelectedRecord.rStatus == 'I' || this.domain.getDisableUpdatedPlanStatus());
         } else {
-            this.domain.routeScreenReadOnly = true;
+            this.domain.routeScreenReadOnly.set(true);
         }
 
         this.getBUIntegratedInterfaceInfo("ORACLE").then(data => {
@@ -150,17 +144,17 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
 
         this.subscribeToEventQueueService(this.domain, 'MANUFACTURING_PLAN_RECORD_CHANGED', () => {
             this.getManufacturingPlanRouteCodeData();
-            this.domain.findRoutingStart = false;
+            this.domain.findRoutingStart.set(false);
             // Fix Bug #2319898: Check SFE Routing permission instead of MD Routing permission
-            this.domain.routeScreenReadOnly = this.userData.menuAccessMap.SFEfrmGRouting827?.accessType == "V" || !this.userData.menuAccessMap.SFEfrmGRouting827;
-            this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW"
-            || this.domain.currentSelectedRecord.rStatus == 'I';
-            this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.planAccessType != 'E' || !this.domain.ifMfgPlanLatest();
+            this.domain.routeScreenReadOnly.set(this.userData.menuAccessMap.SFEfrmGRouting827?.accessType == "V" || !this.userData.menuAccessMap.SFEfrmGRouting827);
+            this.domain.routeScreenReadOnly.set(this.domain.routeScreenReadOnly() || this.domain.currentSelectedRecord.planApprovalStatus != "NEW"
+            || this.domain.currentSelectedRecord.rStatus == 'I');
+            this.domain.routeScreenReadOnly.set(this.domain.routeScreenReadOnly() || this.planAccessType != 'E' || !this.domain.ifMfgPlanLatest());
             this.subscribeToParentMfgPlanForUpdate();
         });
 
         this.subscribeToEventQueueService(this.domain, 'MASS_UPDATE_WORK_ORDER', () => {
-            if (this.name == this.domain.currentScreenName && this.domain.currentSelectedRecord.planApprovalStatus != "NEW") {
+            if (this.name == this.domain.currentScreenName() && this.domain.currentSelectedRecord.planApprovalStatus != "NEW") {
                 this.messageDialogBoxService.show(this.getVariMessage("DO_YOU_WANT_TO_SEARCH_FOR_AND_UPDATE_ANY_RELATED_OPEN_WORK_ORDERS_TO_INCORPORATE_THIS_CHANGE"),
                     this.enums.MESSAGE_DIALOG_BOX.YESNO).then(resp => {
                     if (resp == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -184,8 +178,21 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             this.getManufacturingPlanRouteCodeData(true);
         });
 
-        this.selectFirstRouteHistory = false;
+        this.selectFirstRouteHistory.set(false);
         this.subscribeToParentMfgPlanForUpdate();
+
+        // Setup effect for grid initialization
+        effect(() => {
+            const grid = this.selectRouteStepGrid();
+            if (grid) {
+                this.selectRouteStepGridHelper = new GridHelper(
+                    this.angularDataService,
+                    this.selectRouteStepsGridContainer(),
+                    this.selectRouteStepsGridGenericName(),
+                    grid.getGridInstance()
+                );
+            }
+        }, { allowSignalWrites: true });
     }
 
     ngOnInit(): void {
@@ -197,7 +204,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     ngAfterViewInit(): void {
-        this.selectRouteStepGridHelper = new GridHelper(this.angularDataService, this.selectRouteStepsGridContainer, this.selectRouteStepsGridGenericName, this.selectRouteStepGrid.getGridInstance());
+        // Grid initialization moved to effect in constructor
     }
 
     subscribeToParentMfgPlanForUpdate (): void {
@@ -312,7 +319,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             "rStatus":           "A"
         };
         if (limitOpMethods) {
-            params.launchExternalTypeList = this.domain.alwEditRouteInspStepOnly ? this.domain.allowedOpMethods : [];
+            params.launchExternalTypeList = this.domain.alwEditRouteInspStepOnly() ? this.domain.allowedOpMethods : [];
         }
         return  firstValueFrom(this.mdManufacturingPlanRoutingService.getRoutingData(params))
             .then(data => {
@@ -339,17 +346,17 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
             .subscribe(data => {
                 if (this.isNullOrEmptyString(data.message)) {
                     this.domain.sfeSetup = data.sfePwAdmin;
-                    this.domain.alwEditRouteInspStepOnly = lodash.get(this.domain, "sfeSetup.alwEditRouteInspStepOnly", "F") == "T";
+                    this.domain.alwEditRouteInspStepOnly.set(lodash.get(this.domain, "sfeSetup.alwEditRouteInspStepOnly", "F") == "T");
                 }
             });
     }
 
     allowCreate() {
         let result = true;
-        if (this.domain.routeRecordEdited == true
+        if (this.domain.routeRecordEdited() == true
             || !this.objectIsEmpty(this.domain.routingData.gRouteCode)
-            || this.domain.routeScreenReadOnly
-            || this.domain.findRoutingStart
+            || this.domain.routeScreenReadOnly()
+            || this.domain.findRoutingStart()
             || this.domain.currentSelectedRecord.planApprovalStatus != 'NEW'
         ) {
             result = false;
@@ -359,8 +366,8 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
 
     createRouting() {
         this.domain.routingData = {};
-        this.domain.newRouteRecord = true;
-        this.domain.displayDetail = true;
+        this.domain.newRouteRecord.set(true);
+        this.domain.displayDetail.set(true);
         this.domain.routingData.gRouteCode = {
             "auditTrailRevision": 1,  // TFS-2506384: Changed from routeRev to auditTrailRevision
             "whoModified":        this.userData.loginId,
@@ -381,10 +388,10 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     requestSave() {
-        if (this.domain.newRouteRecord) {
+        if (this.domain.newRouteRecord()) {
             this.saveRouting();
         } else {
-            this.warningMessage = this.vari[0].APPLY_SESSION_CHANGES;
+            this.warningMessage = this.lang().APPLY_SESSION_CHANGES;
            //this.continueModelGen = this.saveRouting;
             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -403,8 +410,8 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     cancelRouting() {
-        this.domain.routeRecordEdited = false;
-        this.domain.newRouteRecord = false;
+        this.domain.routeRecordEdited.set(false);
+        this.domain.newRouteRecord.set(false);
         this.domain.routingData = lodash.cloneDeep(this.domain.clonedRoutingData);
         if (this.domain?.routingData?.gRouteCode?.grouteCodePk > 0) {
             this.unlockRecord(this.domain.routingData.gRouteCode.grouteCodePk, this.mfgRoutingDomain);
@@ -413,17 +420,17 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     canAudit() {
-        return !this.domain.routeRecordEdited && !this.objectIsEmpty(this.domain.routingData) && !this.objectIsEmpty(this.domain.routingData.gRouteCode) && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW'  && !this.domain.getDisableUpdatedPlanStatus();
+        return !this.domain.routeRecordEdited() && !this.objectIsEmpty(this.domain.routingData) && !this.objectIsEmpty(this.domain.routingData.gRouteCode) && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW'  && !this.domain.getDisableUpdatedPlanStatus();
     }
 
     openAuditHistory() {
-        this.historyRouteCodeGridData = [];
+        this.historyRouteCodeGridData.set([]);
 
-        this.historyRouteCodeGridConfig = this.getHistoryRouteCodeGridConfig(this);
+        this.historyRouteCodeGridConfig.set(this.getHistoryRouteCodeGridConfig(this));
 
-        this.historyOpStepsGridData = [];
+        this.historyOpStepsGridData.set([]);
 
-        this.historyOpStepsGridConfig = this.getHistoryOpStepsGridConfig(this);
+        this.historyOpStepsGridConfig.set(this.getHistoryOpStepsGridConfig(this));
         const routeData = this.domain.routingData.gRouteCode;
         let params = {
             "businessUnit":      this.userData.businessUnit,
@@ -443,32 +450,32 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                     this.warningMessage = data.message;
                     showModal("#generalRoutingWarningModal");
                 } else {
-                    this.selectFirstRouteHistory = true;
-                    let historyGrid = this.historyRouteCodeGrid.getGridInstance();
+                    this.selectFirstRouteHistory.set(true);
+                    let historyGrid = this.historyRouteCodeGrid()?.getGridInstance();
                     if (historyGrid) {
                         historyGrid.deselectAll();
                     }
-                    this.historyRouteCodeGridData = data.routeCodeList;
+                    this.historyRouteCodeGridData.set(data.routeCodeList);
                     showModal("#mfgRouteAuditModal");
                 }
             });
     }
 
     getHistoryRouteCodeGridConfig(self) {
-        let gridConfig =  GridComponent.getGridDefaultConfig(this.historyRouteCodeGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.mdManufacturingPlanRoutingService.getHistoryRouteCodeColumns(this.vari[0]);
+        let gridConfig =  GridComponent.getGridDefaultConfig(this.historyRouteCodeGridContainer()); //Load default config from Grid Component
+        gridConfig.columns = this.mdManufacturingPlanRoutingService.getHistoryRouteCodeColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 || this.selectFirstRouteHistory) {
-                this.selectFirstRouteHistory = false;
+                this.selectFirstRouteHistory.set(false);
                 e.component.selectRowsByIndexes([0]);
             }
 
-        let dataGrid = this.historyRouteCodeGrid.getGridInstance( );
-        dataGrid.columnOption(this.historyRouteCodeGridContainer, 'routeReleased', !this.isBUOracleERPIntegrated);
+        let dataGrid = this.historyRouteCodeGrid().getGridInstance();
+        dataGrid.columnOption(this.historyRouteCodeGridContainer(), 'routeReleased', !this.isBUOracleERPIntegrated);
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
@@ -483,8 +490,8 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     getHistoryOpStepsGridConfig(self) {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.historyOpStepsGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.mdManufacturingPlanRoutingService.getHistoryOpStepsColumns(this.vari[0]);
+        let gridConfig = GridComponent.getGridDefaultConfig(this.historyOpStepsGridContainer()); //Load default config from Grid Component
+        gridConfig.columns = this.mdManufacturingPlanRoutingService.getHistoryOpStepsColumns(this.lang());
         //gridConfig.columnMinWidth = 100;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -520,7 +527,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                     this.warningMessage = data.message;
                     showModal("#generalRoutingWarningModal");
                 } else {
-                    this.historyOpStepsGridData = data.operationSteps;
+                    this.historyOpStepsGridData.set(data.operationSteps);
                 }
             });
     }
@@ -528,12 +535,12 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     // plan related functionalities
 
     allowUpdatingRoute() {
-        return !this.domain.findRoutingStart && !this.domain.routeScreenReadOnly && !this.objectIsEmpty(this.domain.routingData.gRouteCode)
+        return !this.domain.findRoutingStart() && !this.domain.routeScreenReadOnly() && !this.objectIsEmpty(this.domain.routingData.gRouteCode)
         && this.domain.routingData.gRouteCode.planApprovalStatus == 'NEW';
     }
 
     canSaveOrCancel() {
-        return this.domain.routeRecordEdited && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW' && this.isCurrentScreenRouteCodeSubTab();
+        return this.domain.routeRecordEdited() && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW' && this.isCurrentScreenRouteCodeSubTab();
     }
 
     isCurrentScreenRouteCodeSubTab() {
@@ -550,7 +557,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     canCopyPlan() {
-        return !this.domain.routeScreenReadOnly && !this.domain.findRoutingStart
+        return !this.domain.routeScreenReadOnly() && !this.domain.findRoutingStart()
             && !this.objectIsEmpty(this.domain.routingData.gRouteCode)
             && this.domain.routingData.gRouteCode.planNumber == this.domain.currentSelectedRecord.planNumber
             && this.domain.routingData.gRouteCode.planRevision == this.domain.currentSelectedRecord.planRevision
@@ -560,35 +567,35 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     openMassUpdate() {
         //marker
         //need to change this after migration
-        this.massUpdateWorkOrderComponent.openMassUpdateWorkOrder(this, this.domain.oldRouteCode, this.domain.routingData.gRouteCode?.auditTrailRevision);  // TFS-2506384: Changed from routeRev to auditTrailRevision
+        this.massUpdateWorkOrderComponent()?.openMassUpdateWorkOrder(this, this.domain.oldRouteCode, this.domain.routingData.gRouteCode?.auditTrailRevision);  // TFS-2506384: Changed from routeRev to auditTrailRevision
     }
 
     findRouting() {
         if (this.hasPlanRevisionOrApprovalStatusChanged()) {
-            this.domain.routeScreenReadOnly = true;
+            this.domain.routeScreenReadOnly.set(true);
             return;
         }
         //angular.element("#routeCodeQuery").modal('show');
         showModal("#routeCodeQuery");
-        this.fromCopyPlan = false;
-        this.routeCodeFindFormComponent.showFindForm(false);
+        this.fromCopyPlan.set(false);
+        this.routeCodeFindFormComponent()?.showFindForm(false);
        // openRouteCodeFindForm(this, false, false, null);
     }
 
     copyPlanClick() {
         if (this.hasPlanRevisionOrApprovalStatusChanged()) {
-            this.domain.routeScreenReadOnly = true;
+            this.domain.routeScreenReadOnly.set(true);
             return;
         }
         this.messageDialogBoxService.show("SELECT_COPY_OP_STEP_REL", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 //angular.element("#routeCodeQuery").modal('show');
                 showModal("#routeCodeQuery");
-                this.fromCopyPlan = true;
+                this.fromCopyPlan.set(true);
                 this.currentSelectedIndex = null;
-                this.defaultSelectAll = true;
-                this.launchExternalTypeList = this.domain.alwEditRouteInspStepOnly ? this.domain.allowedOpMethods : null;
-                this.routeCodeFindFormComponent.showFindForm(false);
+                this.defaultSelectAll.set(true);
+                this.launchExternalTypeList = this.domain.alwEditRouteInspStepOnly() ? this.domain.allowedOpMethods : null;
+                this.routeCodeFindFormComponent()?.showFindForm(false);
               //  openRouteCodeFindForm(this, false, false);
             }
         });
@@ -598,9 +605,9 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         if (this.objectIsEmpty(routeCode)) {
             return;
         }
-        this.getRouteCodeData(routeCode[0], this.fromCopyPlan).then(data=> {
+        this.getRouteCodeData(routeCode[0], this.fromCopyPlan()).then(data=> {
             if (data) {
-                if (this.fromCopyPlan) {
+                if (this.fromCopyPlan()) {
                     this.initSelectRouteStepModal(data);
                 } else {
                     const selectedRouteCode = (data as RoutingDataResponseDTO).routeCode;
@@ -680,8 +687,8 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
 
     // TFS-2506384: Helper method to apply found routing
     private applyFoundRouting(data: RoutingDataResponseDTO, routeCode: any) {
-        this.domain.findRoutingStart = true;
-        this.domain.displayDetail = true;
+        this.domain.findRoutingStart.set(true);
+        this.domain.displayDetail.set(true);
         this.domain.routingData.gRouteCode = data.routeCode;
         this.domain.routingData.gRouteCode.partNumber = routeCode.partNumber;
         this.domain.routingData.gRouteCode.partRevision = routeCode.partRevision;
@@ -730,15 +737,15 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     canAddToPlan() {
-        return this.domain.findRoutingStart == true && !objectIsEmpty(this.domain.routingData.gRouteCode) && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW' && !this.domain.getDisableUpdatedPlanStatus();
+        return this.domain.findRoutingStart() == true && !objectIsEmpty(this.domain.routingData.gRouteCode) && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW' && !this.domain.getDisableUpdatedPlanStatus();
     }
 
     addToPlanClick() {
         if (this.hasPlanRevisionOrApprovalStatusChanged()) {
-            this.domain.routeScreenReadOnly = true;
+            this.domain.routeScreenReadOnly.set(true);
             return;
         }
-        this.warningMessage = this.vari[0].WOULD_YOU_LIKE_TO_APPLY_THIS_ROUTING_TO_THE_CURRENTLY_SELECTED_MANUFACTURING_PLAN;
+        this.warningMessage = this.lang().WOULD_YOU_LIKE_TO_APPLY_THIS_ROUTING_TO_THE_CURRENTLY_SELECTED_MANUFACTURING_PLAN;
        // this.continueModelGen = this.addToPlan;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -757,7 +764,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     warnMismatchPlanNumber() {
         if ((this.domain.currentSelectedRecord && this.domain.routingData.gRouteCode && this.domain.routingData.gRouteCode.planNumber > 0)
         && (this.domain.currentSelectedRecord.planNumber != this.domain.routingData.gRouteCode.planNumber)) {
-            let warnMessage = this.vari[0].ADD_A_ROUTING_AND_ASSOCIATED_INSTRUCTION_FROM_A_DIFFERENT_PART_NUMBER_AND_OR_PART_REVISION;
+            let warnMessage = this.lang().ADD_A_ROUTING_AND_ASSOCIATED_INSTRUCTION_FROM_A_DIFFERENT_PART_NUMBER_AND_OR_PART_REVISION;
             warnMessage = warnMessage.replace('%1%', this.domain.routingData.gRouteCode.partNumber);
             return this.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -830,7 +837,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                                 }
                                 this.domain.routingData.gRouteCode = data.routeCode;
                                 this.domain.clonedRoutingData = lodash.cloneDeep(this.domain.routingData);
-                                this.domain.findRoutingStart = false;
+                                this.domain.findRoutingStart.set(false);
                                 if (params.overwritePlanAlternate) {
                                     this.domain.currentSelectedRecord.alternate = this.domain.routingData.gRouteCode.alternate;
                                 }
@@ -838,10 +845,10 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                                 if (!this.isNullOrEmpty(this.domain.routingData.gRouteCode.routingRevision) && this.domain.currentSelectedRecord.routingRevision == "NEW") {
                                     this.domain.currentSelectedRecord.routingRevision = this.domain.routingData.gRouteCode.routingRevision;
                                 }
-                                this.domain.displayDetail = false;
+                                this.domain.displayDetail.set(false);
                                 //marker
                                 this.domain.dispatchEvent("ROUTING_CHANGED");
-                                this.domain.currentScreenName = this.name;
+                                this.domain.currentScreenName.set(this.name);
                                 this.domain.dispatchEvent("MASS_UPDATE_WORK_ORDER");
                                 this.loadRoutingOperationsData(this.domain.routingData.gRouteCode);
                             }
@@ -865,15 +872,15 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     canRemoveRouting() {
-        return !this.domain.routeScreenReadOnly && !this.objectIsEmpty(this.domain.routingData.gRouteCode) && !this.domain.findRoutingStart && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
+        return !this.domain.routeScreenReadOnly() && !this.objectIsEmpty(this.domain.routingData.gRouteCode) && !this.domain.findRoutingStart() && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
     }
 
     removeRoutingClick() {
         if (this.hasPlanRevisionOrApprovalStatusChanged()) {
-            this.domain.routeScreenReadOnly = true;
+            this.domain.routeScreenReadOnly.set(true);
             return;
         }
-        this.warningMessage = this.vari[0].WARNING_THE_ROUTING_RECORD_CURRENTLY_ASSOCIATED_WITH_THIS_MANUFACTURING_PLAN_WILL_NO_LONGER_BE_ASSOCIATED_AND_ALL_PLAN_NUMBER_SPECIFIC_OPERATION_CODE_AND_SPECIFIC_INSTRUCTIONS_WILL_BE_PERMANENTLY_DELETED;
+        this.warningMessage = this.lang().WARNING_THE_ROUTING_RECORD_CURRENTLY_ASSOCIATED_WITH_THIS_MANUFACTURING_PLAN_WILL_NO_LONGER_BE_ASSOCIATED_AND_ALL_PLAN_NUMBER_SPECIFIC_OPERATION_CODE_AND_SPECIFIC_INSTRUCTIONS_WILL_BE_PERMANENTLY_DELETED;
         //this.continueModelGen = this.removeRouting;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -924,7 +931,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                     this.domain.fromRemoveRouting = true;
                     this.domain.clonedRoutingData = {};
                     this.domain.dispatchEvent("ROUTING_CHANGED");
-                    this.domain.currentScreenName = this.name;
+                    this.domain.currentScreenName.set(this.name);
                     this.domain.dispatchEvent("MASS_UPDATE_WORK_ORDER");
                 }
             });
@@ -932,18 +939,18 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
 
     // route step select modal
     initSelectRouteStepModal(routingData) {
-        this.selectRouteStepsGridData = routingData.operationSteps ? routingData.operationSteps : [];
-        this.originalSelectCopySteps = lodash.cloneDeep(this.selectRouteStepsGridData);
-        this.saveCopyStepsGridData = lodash.cloneDeep(this.selectRouteStepsGridData);
+        this.selectRouteStepsGridData.set(routingData.operationSteps ? routingData.operationSteps : []);
+        this.originalSelectCopySteps = lodash.cloneDeep(this.selectRouteStepsGridData());
+        this.saveCopyStepsGridData = lodash.cloneDeep(this.selectRouteStepsGridData());
         this.clearSelectedStep();
-        this.defaultSelectAll = true;
-        this.selectRouteStepsGridConfig = this.getSelectRoutingStepsGridConfig();
+        this.defaultSelectAll.set(true);
+        this.selectRouteStepsGridConfig.set(this.getSelectRoutingStepsGridConfig());
         showModal("#selectRouteStepsGrid");
     }
 
     getSelectRoutingStepsGridConfig() {
-        let gridConfig = GridComponent.getGridDefaultConfig(this.selectRouteStepsGridContainer);
-        gridConfig.columns = this.mdManufacturingPlanRoutingService.getHistoryOpStepsColumns(this.vari[0]);
+        let gridConfig = GridComponent.getGridDefaultConfig(this.selectRouteStepsGridContainer());
+        gridConfig.columns = this.mdManufacturingPlanRoutingService.getHistoryOpStepsColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'cell'
@@ -974,9 +981,9 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                 if (editableDataFields.includes(e.dataField)) {
                     e.editorOptions.onValueChanged = (args) => {
                         e.setValue(args.value);
-                        this.hasEditedSelectedStep = true;
+                        this.hasEditedSelectedStep.set(true);
                         this.currentSelectedStep = e.row.data;
-                        this.enableEditOption = true;
+                        this.enableEditOption.set(true);
                     };
                 }
             }
@@ -985,8 +992,8 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
         let superContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superContentReady(e);
-            if (this.defaultSelectAll) {
-                this.defaultSelectAll = false;
+            if (this.defaultSelectAll()) {
+                this.defaultSelectAll.set(false);
                 e.component.selectAll();
             } else if (this.currentSelectedIndex != null) {
                 e.component.selectRowsByIndexes(this.currentSelectedIndex);
@@ -997,7 +1004,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     continueCopyRoute() {
-        let dataGrid = this.selectRouteStepGrid.getGridInstance();
+        let dataGrid = this.selectRouteStepGrid()?.getGridInstance();
         let routeSteps = dataGrid.getSelectedRowsData();
         if (routeSteps.length) {
             let hasDup = false;
@@ -1028,7 +1035,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
 
     initiateCopyRoute(routeSteps) {
         let existingOperationSteps = lodash.get(this, "domain.routingData.operationSteps", null);
-        this.selectRouteStepGrid.getGridInstance().clearSelection();
+        this.selectRouteStepGrid()?.getGridInstance().clearSelection();
         getUserDecisionOnFromHostValue(this, routeSteps, existingOperationSteps, this.messageDialogBoxService).then(copyStepsAsHostObj => {
             this.doCopy(routeSteps, copyStepsAsHostObj);
         });
@@ -1062,7 +1069,7 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
                 self.domain.routingData.operationSteps = data.operationSteps;
                 self.domain.clonedRoutingData = lodash.cloneDeep(this.domain.routingData);
                 this.domain.dispatchEvent("ROUTING_CHANGED");
-                self.domain.currentScreenName = this.name;
+                self.domain.currentScreenName.set(this.name);
                 this.domain.dispatchEvent("MASS_UPDATE_WORK_ORDER");
                 this.loadRoutingOperationsData(this.domain.routingData.gRouteCode);
             }
@@ -1078,25 +1085,25 @@ export class MdManufacturingPlanRoutingComponent extends MdManufacturingPlanRout
     }
 
     clearSelectedStep() {
-        this.hasEditedSelectedStep = false;
+        this.hasEditedSelectedStep.set(false);
         this.currentSelectedStep = null;
-        this.enableEditOption = false;
-        let dataGrid = this.selectRouteStepGrid.getGridInstance();
+        this.enableEditOption.set(false);
+        let dataGrid = this.selectRouteStepGrid()?.getGridInstance();
         dataGrid.refresh();
     }
 
     saveTempCopySteps() {
-        let dataGrid = this.selectRouteStepGrid.getGridInstance();
+        let dataGrid = this.selectRouteStepGrid()?.getGridInstance();
         dataGrid.saveEditData().then(() => {
-            this.saveCopyStepsGridData = lodash.cloneDeep(this.selectRouteStepsGridData);
+            this.saveCopyStepsGridData = lodash.cloneDeep(this.selectRouteStepsGridData());
             this.clearSelectedStep();
         });
     }
 
     cancelTempCopySteps() {
-        let dataGrid = this.selectRouteStepGrid.getGridInstance();
+        let dataGrid = this.selectRouteStepGrid()?.getGridInstance();
         dataGrid.cancelEditData();
-        this.selectRouteStepsGridData = lodash.cloneDeep(this.saveCopyStepsGridData);
+        this.selectRouteStepsGridData.set(lodash.cloneDeep(this.saveCopyStepsGridData));
         this.clearSelectedStep();
     }
 

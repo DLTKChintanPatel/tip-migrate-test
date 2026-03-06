@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, OnChanges, SimpleChanges, OnInit, OnDestroy, DoCheck } from '@angular/core';
+import { AfterViewInit, Component, Input, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, OnChanges, SimpleChanges, OnInit, OnDestroy, DoCheck, input } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -18,6 +18,7 @@ import { TipQaUiLabelComponent } from './tip-qa-ui-label/tip-qa-ui-label.compone
 import { ValidationSetupComponent } from './validation-setup/validation-setup.component';
 import { TipQaUiDropDownComponent } from './tip-qa-ui-drop-down/tip-qa-ui-drop-down.component';
 import { TipQaUiCheckBoxComponent } from './tip-qa-ui-check-box/tip-qa-ui-check-box.component';
+import { setupEditorLinkHandlers } from '../../../utils/dxUtils/dxHtmlUtils';
 
 /**
  * BUG FIX: Part Number Quick Find - Numeric validation error on first character entry
@@ -33,8 +34,11 @@ interface TipQaUiState {
     elementValue: any;
     readOnlyState: any;
     attachmentLen: any;
+    isVisible: any;
+    drawRedBorder: any;
     elementType: string;  // BUG FIX: Track elementType changes for OnPush change detection
     isRequired: boolean | string;  // BUG FIX: Track isRequired changes for OnPush change detection
+    dropdownSelectionLength: number;  // BUG FIX: Track dropdown list length so OnPush re-renders when async siteCodeList populates
 }
 
 @Component({
@@ -59,13 +63,12 @@ interface TipQaUiState {
 
 export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDestroy, DoCheck {
     @Input() element: TipQaUiElement;
-    @Input() lang: Map<string, string>;
+    lang = input<Map<string, string>>();
     name: string;
     uniqueGroups: string[];
     groupedSelectionOptions: GroupedSelectionOptions[];
     dropDownSelectionOptions: TipQaDropDownSelectOptions[] = [];
     checkBoxValue: boolean;
-    vari: Array<Map<string, string>>
 
     @ViewChild(TipAttachmentBarComponent) attachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild(GridComponent) gridComponent: GridComponent;
@@ -78,16 +81,19 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
         readOnlyState: null,
         attachmentLen: null,
         elementType: null,  // BUG FIX: Track elementType changes
-        isRequired: null  // BUG FIX: Track isRequired changes
+        dropdownSelectionLength: 0,  // BUG FIX: Track dropdown list length changes
+        isRequired: null,  // BUG FIX: Track isRequired changes
+        isVisible: null,
+        drawRedBorder: null
     };
 
     constructor(angularDataService: AngularDataService, tipSharedService: TipSharedService, private cdr: ChangeDetectorRef) {
         this.name = 'tipQaUi';
-        this.vari = angularDataService.returnLanguage();
         this.tipSharedService = tipSharedService;
     }
 
     ngOnInit(): void {
+        console.log('🔵 TipQaUiComponent (OLD): ngOnInit called', { elementId: this.element?.id });
         if (this.element) {
             this.updatePreviousState();
             this.cdr.markForCheck();
@@ -192,6 +198,11 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
                 container.setAttribute('spellcheck', 'false');
             }
 
+            const editorContent = container != null ? container.querySelector('.ql-editor') : null;
+            if (editorContent) {
+                setupEditorLinkHandlers(editorContent, () => instance.option('readOnly'));
+            }
+
             // Use debounced change detection to reduce excessive calls
             quillInstane.on('text-change', (delta, oldDelta, source) => {
                 if (source == 'user') {
@@ -212,12 +223,19 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
 
     // BUG FIX: Include elementType in current state snapshot for change detection
     private getCurrentState(): TipQaUiState {
+        const dropdownSel = this.element?.dropdownselection;
+        const dropdownSelectionLength = this.isString(dropdownSel)
+            ? (this.element?.dataSource?.[dropdownSel.toString()] as any[])?.length ?? 0
+            : (dropdownSel as TipQaDropDownSelectOptions[])?.length ?? 0;
         return {
             elementValue: this.getElementCurrentValue(),
             readOnlyState: this.element?.isReadOnly,
-            attachmentLen: this.element?.attachmentBarComponent?.coreComponent?.attachments?.length,
+            attachmentLen: this.element?.attachmentBarComponent?.coreComponent()?.attachments?.length,
+            isVisible: this.element?.isVisible,
+            drawRedBorder: this.element?.drawRedBorder,
             elementType: this.element?.elementType,  // BUG FIX: Capture elementType for comparison
-            isRequired: this.element?.isRequired  // BUG FIX: Capture isRequired for comparison
+            isRequired: this.element?.isRequired,  // BUG FIX: Capture isRequired for comparison
+            dropdownSelectionLength
         };
     }
 
@@ -227,10 +245,12 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
 
     // BUG FIX: Compare elementType to detect when field type changes (e.g., QBinputNumber -> QBinputUpper)
     private hasStateChanged(currentState: TipQaUiState): boolean {
-        return currentState.elementValue !== this.previousState.elementValue ||
-               currentState.readOnlyState !== this.previousState.readOnlyState ||
-               currentState.attachmentLen !== this.previousState.attachmentLen ||
-               currentState.elementType !== this.previousState.elementType ||  // BUG FIX: Detect elementType changes
-               currentState.isRequired !== this.previousState.isRequired;  // BUG FIX: Detect isRequired changes
+        if (!this.previousState) return true;
+        return (Object.keys(currentState) as (keyof TipQaUiState)[]).some(
+            key => currentState[key] !== this.previousState![key]
+        );
     }
+
+    trackById = (i: number, item: any) => item?.id ?? item;
+    trackByIndex = (i: number) => i;
 }

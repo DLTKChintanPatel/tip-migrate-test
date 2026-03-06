@@ -4,11 +4,11 @@
         <div class='col-sm-12'>
             <tip-grid
                 [gridContainer]="machineCodeGridContainer"
-                [gridConfig]="machineCodeGridConfig"
-                [results]="domain.originalGridData"
+                [gridConfig]="machineCodeGridConfig()"
+                [results]="machineCodeGridData()"
                 [stateGenericName]="machineCodeGridGenericName"
                 [gridHelper]="machineCodeGridHelper"
-                [lang]="vari[0]">
+                [lang]="lang()">
             </tip-grid>
         </div>
     </div>

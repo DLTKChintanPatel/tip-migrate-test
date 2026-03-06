@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -26,7 +26,7 @@ import { FindFormCustomerResponseDTO } from 'src/sm_client/app/common/dataservic
 })
 
 export class CriticalityCodeFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<CriticalityCodeFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
     multiSelect: boolean = false;
@@ -72,18 +72,18 @@ export class CriticalityCodeFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'toolCriticalityCode',
-                "caption":   this.lang.ASSET_CRITICALITY_CODE
+                "caption":   this.lang()?.ASSET_CRITICALITY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolCriticalityDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption":   this.lang()?.DESCRIPTION
 
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption":   this.lang()?.BUSINESS_UNIT
 
             }
         ];
@@ -101,7 +101,7 @@ export class CriticalityCodeFindFormComponent implements OnInit {
 
         this.angularDataService.listAssetCriticality(params).subscribe(data => {
             if (data.message) {
-				let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+				let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.toolCriticalities;

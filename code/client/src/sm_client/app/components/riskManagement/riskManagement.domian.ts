@@ -10,7 +10,7 @@ import { RiskManagementResponseDTO } from "src/sm_client/app/common/dataservice/
 import { RskAdditionalInfoDTO } from "src/sm_client/app/common/dataservice/dto/rskAdditionalInfoDTO.model";
 import { RskListResultDTO } from "src/sm_client/app/common/dataservice/dto/rskListResultDTO.model";
 import { dateToFrmtDateDetailedWithoutAmPm } from "../../utils/dateUtils";
-import { TipAttachmentBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from "src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component";
 import { QueryRequestDTO } from "src/sm_client/app/common/dataservice/dto/queryRequestDTO.model";
 
 export interface RskProcessQueryParams extends QueryRequestDTO {
@@ -87,6 +87,7 @@ export class RiskManagementDomain extends EventQueueService<RskDomainEvents,any>
     subscribedRecords: number[];
     showTaskPlanningDetail: boolean;
     allAttachmentBarComponents: TipAttachmentBarComponent[] = [];
+    allAttachmentBarSettings: TipAttachmentSettings[];
     lockedByOther: boolean;
     supplierRestrictionObj: any;
     defaultContacts: any[];

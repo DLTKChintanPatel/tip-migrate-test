@@ -39,6 +39,8 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
     saveDataDisable: boolean;
     historyVisible: boolean;
     latestGsetupSn?: number;
+    originalIndexingOptionFromDB?: string; // Track original value from DB before defaults
+    validateDelaSetup: (() => boolean) | null = null;
 
     constructor() {
         super();
@@ -101,6 +103,11 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
                 "title": "DM_VIEWER_LIST"
             },
             {
+                "name": "dela",
+                "url": "/app/accesscontrol/globalproductparameters/globalproductparametersdelastatus",
+                "title": "Dela"
+            },
+            {
                 "name": "comments",
                 "url": "/app/accesscontrol/globalproductparameters/globalproductparameterscomment",
                 "title": "COMMENTS"
@@ -129,6 +136,7 @@ export class GlobalProductParametersDomain extends EventQueueService<GlobalProdu
         this.currentSelectedRecord = {};
         this.lastSelectedRecord = {};
         this.allAttachmentBarComponents = [];
+        this.originalIndexingOptionFromDB = undefined;
     }
 
     getOriginalGridData() : GSetupDTO []{

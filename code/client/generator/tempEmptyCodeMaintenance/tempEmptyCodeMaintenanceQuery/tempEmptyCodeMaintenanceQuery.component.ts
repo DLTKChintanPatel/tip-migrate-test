@@ -19,7 +19,6 @@ import { GenericCodeMaintenanceQueryComponent } from '../../genericCodeMaintenan
 export class TempEmptyCodeMaintenanceQuery extends BaseComponentController implements OnInit, OnDestroy {
     tempEmptyCodeMaintenanceQueryService: TempEmptyCodeMaintenanceQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: TempEmptyCodeMaintenanceDomain;
     messageDialogBoxService: MessageDialogBoxService;
     uiRouter: UIRouter;
@@ -36,7 +35,6 @@ export class TempEmptyCodeMaintenanceQuery extends BaseComponentController imple
         this.domain = tempEmptyCodeMaintenanceDomain;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.uiRouter = tipSharedService.uiRouter;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

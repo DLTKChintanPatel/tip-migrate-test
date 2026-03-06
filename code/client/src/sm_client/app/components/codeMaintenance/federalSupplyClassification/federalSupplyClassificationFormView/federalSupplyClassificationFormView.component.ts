@@ -32,7 +32,6 @@ export class FederalSupplyClassificationFormView extends BaseComponentController
     messageDialogBoxService: MessageDialogBoxService;
     newFederalSupplyClassificationRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -61,8 +60,8 @@ export class FederalSupplyClassificationFormView extends BaseComponentController
 
         this.federalSupplyClassificationFormViewService.saveUpdateFederalSupplyClassification(params).subscribe(data => {
             if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].FEDERAL_SUPPLY_CLASSIFICATION);
+                this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                this.warningMessage = this.warningMessage.replace("%1%", this.lang().FEDERAL_SUPPLY_CLASSIFICATION);
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data) {
                 this.codeMaintenanceFormViewComponent.updateRecordInGrid(data, this.filterBy.bind(this));
@@ -89,7 +88,7 @@ export class FederalSupplyClassificationFormView extends BaseComponentController
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

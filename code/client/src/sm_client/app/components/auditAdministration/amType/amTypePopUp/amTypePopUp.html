@@ -3,20 +3,20 @@
     <div class="row margin-btn-rows">
         <div class="col-sm-6 col-sm-offset-2">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" [attr.title]="vari[0].POP_UP_USED">{{vari[0].POP_UP_USED}}</legend>
+                <legend class="scheduler-border" [attr.title]="lang().POP_UP_USED">{{lang().POP_UP_USED}}</legend>
                 <div class="row">
                     <div class="col-md-4">
-                        <input id='amTypePopUp1' [disabled]="domain.isScreenReadOnly" type="radio" [(ngModel)]="domain.currentSelectedRecord.typeCostPopup" value="N" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].NONE, 'Pop_Up_Used', '147e34e6fbc03eee51603ab956065fe20f43fde0ecb2bbe710859f67a03475dd:0')" />
-                        <label>{{vari[0].NONE}}</label>
+                        <input id='amTypePopUp1' [disabled]="domain.isScreenReadOnly" type="radio" [(ngModel)]="domain.currentSelectedRecord.typeCostPopup" value="N" (ngModelChange)="dataChanged()" (focus)="helpModalListener(lang().NONE, 'Pop_Up_Used', '147e34e6fbc03eee51603ab956065fe20f43fde0ecb2bbe710859f67a03475dd:0')" />
+                        <label>{{lang().NONE}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input id='amTypePopUp3' [disabled]="domain.isScreenReadOnly" type="radio" [(ngModel)]="domain.currentSelectedRecord.typeCostPopup" value="M" (ngModelChange)="dataChanged()" (focus)="helpModalListener(vari[0].MARINE_INDUSTRY_LOCATION, 'Pop_Up_Used', '147e34e6fbc03eee51603ab956065fe20f43fde0ecb2bbe710859f67a03475dd:2')" />
-                        <label>{{vari[0].MARINE_INDUSTRY_LOCATION}}</label>
+                        <input id='amTypePopUp3' [disabled]="domain.isScreenReadOnly" type="radio" [(ngModel)]="domain.currentSelectedRecord.typeCostPopup" value="M" (ngModelChange)="dataChanged()" (focus)="helpModalListener(lang().MARINE_INDUSTRY_LOCATION, 'Pop_Up_Used', '147e34e6fbc03eee51603ab956065fe20f43fde0ecb2bbe710859f67a03475dd:2')" />
+                        <label>{{lang().MARINE_INDUSTRY_LOCATION}}</label>
                     </div>
                     <div class="col-md-4">
                         <button id='amPopUpButton4' class="btn btn-primary btn-md" type="button" name="button"
                         [disabled]="domain.currentSelectedRecord.typeCostPopup != 'M'"
-                        (click)="clickPreviewPopUp(domain.currentSelectedRecord.popupComplete)">{{vari[0].PREVIEW}}</button>
+                        (click)="clickPreviewPopUp(domain.currentSelectedRecord.popupComplete)">{{lang().PREVIEW}}</button>
                     </div>
 
                 </div>
@@ -27,8 +27,8 @@
         <div class="col-sm-6 col-sm-offset-2 scheduler-border">
             <div class="tipitem margin-betn-divs">
                 <div class="row margin-btn-rows">
-                    <label class="wrap-lablel col-sm-10 text-right" [attr.title]="vari[0].FORCE_POP_UP_TO_BE_COMPLETE_BEFORE_AUDIT_CAN_BE_CLOSED">
-                        {{vari[0].FORCE_POP_UP_TO_BE_COMPLETE_BEFORE_AUDIT_CAN_BE_CLOSED }}
+                    <label class="wrap-lablel col-sm-10 text-right" [attr.title]="lang().FORCE_POP_UP_TO_BE_COMPLETE_BEFORE_AUDIT_CAN_BE_CLOSED">
+                        {{lang().FORCE_POP_UP_TO_BE_COMPLETE_BEFORE_AUDIT_CAN_BE_CLOSED }}
                     </label>
                     <div class="col-sm-2">
                         <input id='amTypePopUp4' type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
@@ -38,7 +38,7 @@
                             falseValue="F"
                             (ngModelChange)="dataChanged()"
                             [(ngModel)]="domain.currentSelectedRecord.popupComplete"
-                            (focus)="helpModalListener(vari[0].FORCE_POP_UP_TO_BE_COMPLETE_BEFORE_AUDIT_CAN_BE_CLOSED, 'Force_Pop_Up_Complete', '147e34e6fbc03eee51603ab956065fe20f43fde0ecb2bbe710859f67a03475dd:3')" 
+                            (focus)="helpModalListener(lang().FORCE_POP_UP_TO_BE_COMPLETE_BEFORE_AUDIT_CAN_BE_CLOSED, 'Force_Pop_Up_Complete', '147e34e6fbc03eee51603ab956065fe20f43fde0ecb2bbe710859f67a03475dd:3')" 
                         />     
                     </div>
                 </div>
@@ -47,4 +47,4 @@
     </div>
 </div>
 
-<tip-popup [lang]="vari[0]" *ngIf="tipPopupComponent.componentLoaded"></tip-popup>
+<tip-popup [lang]="lang()" *ngIf="tipPopupComponent.componentLoaded"></tip-popup>

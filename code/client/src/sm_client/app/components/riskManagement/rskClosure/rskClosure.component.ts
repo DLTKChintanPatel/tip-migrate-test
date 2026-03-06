@@ -1,5 +1,5 @@
 import * as lodash from 'lodash';
-import { Component, OnInit, OnDestroy, AfterViewInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { Component, OnInit, OnDestroy, AfterViewInit, QueryList, ViewChild, ViewChildren} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LoadLayoutResponseDTO } from "src/sm_client/app/common/dataservice/dto/loadLayoutResponseDTO.model";
@@ -30,8 +30,7 @@ import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/ti
 import { getAdditionalDmWhereUsedData } from 'src/sm_client/app/utils/tipUtils';
 
 interface RskClosureApqRecord extends ExtendedRskRecord {
-    closureComment?: string,
-}
+    closureComment?: string}
 
 @Component({
     selector: 'rsk-closure',
@@ -140,7 +139,7 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
     setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "rskTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
@@ -294,8 +293,8 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
     updateRskType(): void {
         this.updateCustomElementsValidations();
         this.removeFieldsFromAdminDrawerView();
-        this.rskTypeDomain.recordEdited = true;
-        this.rskTypeDomain.saveDataDisable = false;
+        this.rskTypeDomain.setRecordEdited(true);
+        this.rskTypeDomain.setSaveDataDisable(false);
     }
 
     saveConfiguration(): void {
@@ -527,12 +526,25 @@ export class RskClosureComponent extends RiskManagementCommonController implemen
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.rskRecord.rskPn,
-                null, "Closure Comments", this.rskRecord.rsksn);
-        });
-        this.getAllAttachments();
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBarComponents);
+        if (this.domain.allAttachmentBarComponents && this.domain.allAttachmentBarComponents.length > 0) {
+            this.domain.allAttachmentBarComponents.forEach((att, index) => {
+                const currentSettings = att.settings();
+                this.domain.allAttachmentBarSettings[index] = {
+                    ...currentSettings,
+                    prevAttachGrp: currentSettings.attachmentGrp,
+                    attachmentGrp: this.rskRecord.closureAttachmentGrp,
+                    additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.rskRecord.rskPn,
+                        null, "Closure Comments", this.rskRecord.rsksn)
+                };
+            });
+            this.getAllAttachments();
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                this.domain.allAttachmentBarSettings,
+                this.domain.allAttachmentBarComponents[0].attachmentService,
+                this.domain.allAttachmentBarComponents[0].lang()
+            );
+        }
     }
 }// Missing CommonModule export

@@ -9,12 +9,12 @@
             </div>
         </div>
         <tip-grid #smSupStatusGrid
-            [gridContainer]="smSupStatusGridContainer" 
-            [gridConfig]="smSupStatusGridConfig"
-            [results]="smSupplierStatusGridData" 
-            [stateGenericName]="smSupStatusGridGenericName" 
+            [gridContainer]="smSupStatusGridContainer"
+            [gridConfig]="smSupStatusGridConfig()"
+            [results]="smSupplierStatusGridData()"
+            [stateGenericName]="smSupStatusGridGenericName"
             [gridHelper]="smSupStatusGridHelper"
-            [lang]="vari[0]"
+            [lang]="lang()"
             [templates]="[
                 {templateName: 'loginidViewTemplate', template: loginidViewTemplate},
             ]">
@@ -23,10 +23,14 @@
 </div>
 
 <ng-template #loginidViewTemplate let-options="options">
-    <div *ngIf="options.data.loginid">
-        {{options.data.loginid}}
-        <i class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownRevisedBy(options.value)"></i>
-    </div>
+    @if (options.data.loginid) {
+        <div>
+            {{options.data.loginid}}
+            <i class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownRevisedBy(options.value)"></i>
+        </div>
+    }
 </ng-template>
 
-<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
+@if (infoDrillDown.componentLoaded) {
+    <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+}

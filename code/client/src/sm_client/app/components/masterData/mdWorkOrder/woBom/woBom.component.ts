@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, viewChild, ChangeDetectorRef, effect } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -12,6 +12,7 @@ import { WoBOMRequestDTO } from "src/sm_client/app/common/dataservice/dto/woBOMR
 import { GridHelper } from "src/sm_client/app/components/tipBasicComponents/grid/gridHelper.util";
 import { SnBomLower } from "src/sm_client/app/common/dataservice/domain/snBomLower.model";
 import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
+import { isObjectNullOrEmpty } from "src/sm_client/app/utils/objectUtils";
 
 @Component({
     selector: 'work-order-bom',
@@ -21,20 +22,42 @@ import { MdWorkOrderCommonController } from "../mdWorkOrderCommon.controller";
         CommonModule,
         GridComponent,
         FormsModule
-    ],})
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
 export class WOBomComponent extends MdWorkOrderCommonController implements OnInit, AfterViewInit, OnDestroy {
 
+    // Signal properties (template-reactive properties)
+    woBOMGridConfigSignal = signal<TipGridConfig<SnBomLower>>(null);
+    woBOMGridDataSignal = signal<SnBomLower[]>([]);
+    woBOMGridHelperSignal = signal<GridHelper>(null);
+
+    // Backward-compatible getters and setters
+    get woBOMGridConfig(): TipGridConfig<SnBomLower> { return this.woBOMGridConfigSignal(); }
+    set woBOMGridConfig(value: TipGridConfig<SnBomLower>) { this.woBOMGridConfigSignal.set(value); }
+
+    get woBOMGridData(): SnBomLower[] { return this.woBOMGridDataSignal(); }
+    set woBOMGridData(value: SnBomLower[]) { this.woBOMGridDataSignal.set(value); }
+
+    get woBOMGridHelper(): GridHelper { return this.woBOMGridHelperSignal(); }
+    set woBOMGridHelper(value: GridHelper) { this.woBOMGridHelperSignal.set(value); }
+
+    // Non-signal properties
     woBOMGridContainer: string;
     woBOMGridGenericName: string;
     woBOMGridCanEdit: boolean;
     gridCanEdit: boolean;
-    woBOMGridConfig: TipGridConfig<SnBomLower>;
-    woBOMGridData: SnBomLower[];
-    woBOMGridHelper: GridHelper;
 
-    @ViewChild(GridComponent) woBOMGridComponent: GridComponent;
+    // Signal-based ViewChild
+    woBOMGridComponent = viewChild<GridComponent>(GridComponent);
 
-    constructor(private woBOMService: WOBomService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
+    constructor(
+        private readonly woBOMService: WOBomService,
+        public readonly domain: MdWorkOrderDomain,
+        readonly tipSharedService: TipSharedService,
+        protected readonly router: Router,
+        private readonly cdr: ChangeDetectorRef
+    ) {
         super('workOrderBom', domain, tipSharedService, router);
     }
 
@@ -53,7 +76,7 @@ export class WOBomComponent extends MdWorkOrderCommonController implements OnIni
 
     ngAfterViewInit(): void {
 
-        this.woBOMGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.woBOMGridContainer, this.woBOMGridGenericName, this.woBOMGridComponent.getGridInstance());
+        this.woBOMGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.woBOMGridContainer, this.woBOMGridGenericName, this.woBOMGridComponent().getGridInstance());
         this.woBOMGridConfig = this.listGetGridConfig();
 
     }
@@ -67,13 +90,12 @@ export class WOBomComponent extends MdWorkOrderCommonController implements OnIni
         this.woBOMGridGenericName = 'woBOMGridGeneric';
         this.woBOMGridCanEdit = this.gridCanEdit;
 
-        if ( this.vari ) {
-            this.woBOMGridConfig = this.listGetGridConfig();
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
                 this.woBOMGridConfig = this.listGetGridConfig( );
             } );
+        } else {
+            this.woBOMGridConfig = this.listGetGridConfig();
         }
         this.loadBom();
     }
@@ -85,7 +107,7 @@ export class WOBomComponent extends MdWorkOrderCommonController implements OnIni
 
     listGetGridConfig (): TipGridConfig<SnBomLower> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.woBOMGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.woBOMService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.woBOMService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

@@ -7,7 +7,7 @@ import { IpMasterRelationSamplingService } from './ipMasterRelationSampling.serv
 import { ExtendedIpMaster, ExtendedIpSampLevel, IpMasterRelationDomain } from '../ipMasterRelation.domain';
 import MessageDialogBoxService from '../../../messageDialogBox/messageDialogBox.service';
 import BaseComponentController, { CleanUpEvents, StateTransitionInfo } from '../../../baseComponent.controller';
-import { objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { DOMAIN_EVENT_TYPES, GRID_CONTAINERS_GENERIC_NAMES, MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { GenericCodeMaintenanceFormViewComponent } from 'src/sm_client/app/components/codeMaintenance/genericCodeMaintenance/genericCodeMaintenanceFormView/genericCodeMaintenanceFormView.component';
 import * as lodash from 'lodash';
@@ -43,7 +43,6 @@ export class IpMasterRelationSampling extends BaseComponentController implements
     navigationService: NavigationService;
     newIpMasterRelationRecord: IpSampLevel;
     record: ExtendedIpMaster;
-    vari: any[];
     readOnly: boolean;
     @ViewChild('ipSampLevel') dataGrid: GridComponent;
     @ViewChild('ipSampLevelHist') histDataGrid: GridComponent;
@@ -121,7 +120,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
         setTimeout( function () {
             self.dataLoading = false;
         }, 300 );
-        if ( this.vari ) {
+        if (!isObjectNullOrEmpty(this.lang())) {
             this.ipMasterRelationSamplingListGridConfig = this.ipSampleLevelGetGridConfig( this );
         }
     }
@@ -176,7 +175,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
 
     ipSampleLevelGetGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.ipMasterRelationSamplingListGridContainer);
-        gridConfig.columns = this.ipMasterRelationSamplingService.getListGridColumns( this.vari[0],this);
+        gridConfig.columns = this.ipMasterRelationSamplingService.getListGridColumns( this.lang(),this);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -340,7 +339,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
 
     deleteRow () {
         if (this.selectedRelationIndex !== undefined && this.selectedRelationIndex !== null) {
-            this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(result => {
+            this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(result => {
                 if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     if (!this.domain.currentSelectedRecord.ipMasterPk) {
                         this.ipMasterRelationSamplingList.splice(this.selectedRelationIndex, 1);
@@ -384,7 +383,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
                 if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
                     validData = false;
                     let element = this.getElementByBindValueForValidationOnly(errors[i].fieldName);
-                    str = this.vari[0].ENTER_VALID_VARIABLE;
+                    str = this.lang().ENTER_VALID_VARIABLE;
                     errorMsg += str.replace("%1%", element) + '\n';
                 } else if (errors[i].validationType == 'L') {
                     savedDataWarningMsgs.push( errors[i].fieldName );
@@ -406,10 +405,10 @@ export class IpMasterRelationSampling extends BaseComponentController implements
 
     getElementByBindValueForValidationOnly(bindValue: string) {
         if (bindValue == "partNumber") {
-            return this.vari[0].PART_NUMBER;
+            return this.lang().PART_NUMBER;
         }
         if (bindValue == "operationCode") {
-            return this.vari[0].OPERATION_CODE;
+            return this.lang().OPERATION_CODE;
         }
         return {};
     }
@@ -417,7 +416,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
     showNextWarningMessage(savedDataWarningMsgs: string[]) {
         if (savedDataWarningMsgs.length) {
             let fieldName = savedDataWarningMsgs.pop();
-            let errorMsg = this.vari[0].YES_NO_VARIABLE;
+            let errorMsg = this.lang().YES_NO_VARIABLE;
             errorMsg = errorMsg.replace("%1%", this.getElementByBindValueForValidationOnly(fieldName));
             this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
@@ -442,15 +441,15 @@ export class IpMasterRelationSampling extends BaseComponentController implements
     validateSamplingData() {
         for (let i = 0;i < this.ipMasterRelationSamplingList.length;i++) {
             if (!this.ipMasterRelationSamplingList[i].planCode) {
-                this.warningMessage = this.vari[0].PLEASE_ENTER_PLAN_CODE;
+                this.warningMessage = this.lang().PLEASE_ENTER_PLAN_CODE;
                 this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
                 return false;
             } else if (!this.ipMasterRelationSamplingList[i].currLevel) {
-                this.warningMessage = this.vari[0].PLEASE_ENTER_CURRENT_LEVEL_BEFORE_CONTINUING;
+                this.warningMessage = this.lang().PLEASE_ENTER_CURRENT_LEVEL_BEFORE_CONTINUING;
                 this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
                 return false;
             } else if (!this.ipMasterRelationSamplingList[i].changeReason) {
-                this.warningMessage = this.vari[0].MUST_ENTER_REASON_CHANGED_BEFORE_UPDATING;
+                this.warningMessage = this.lang().MUST_ENTER_REASON_CHANGED_BEFORE_UPDATING;
                 this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
                 return false;
             }
@@ -462,7 +461,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
         for (let i = 0;i < this.ipMasterRelationSamplingList.length;i++) {
             for (let j = 0;j < this.orignalGridData.length && this.ipMasterRelationSamplingList[i].ipMasterPk == 0;j++) {
                 if ( this.orignalGridData[j].planCode == this.ipMasterRelationSamplingList[i].planCode) {
-                    this.warningMessage = this.vari[0].DUPLICATE_PLAN_CODE_EXIST;
+                    this.warningMessage = this.lang().DUPLICATE_PLAN_CODE_EXIST;
                     this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), MESSAGE_DIALOG_BOX.OK);
                     return true;
                 }
@@ -551,7 +550,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
 
     samplingHistoryListGetGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.samplingHistoryListGridContainer);  //Load default config from Grid Component
-        gridConfig.columns = this.ipMasterRelationSamplingService.getListGridColumns( this.vari[0],this );
+        gridConfig.columns = this.ipMasterRelationSamplingService.getListGridColumns( this.lang(),this );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -589,7 +588,7 @@ export class IpMasterRelationSampling extends BaseComponentController implements
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

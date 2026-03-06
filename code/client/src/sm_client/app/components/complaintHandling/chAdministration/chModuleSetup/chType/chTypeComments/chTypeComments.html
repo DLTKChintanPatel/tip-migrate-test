@@ -2,14 +2,14 @@
 <div id="reporting" class="white-bk">
     <div class="row">
         <div class="col-sm-12">
-            <div (focus)="helpModalListener(vari[0].COMMENTS, 'Comments_Global')">
+            <div (focus)="helpModalListener(lang().COMMENTS, 'Comments_Global')">
                 <dx-html-editor id='chTypeCommentsHTMLEditor1' #commentsMemoContainer
                 [(value)]="commentsForType"
                 [readOnly]="domain.isScreenReadOnly">
                 </dx-html-editor>
             </div>
             <tip-attachment-bar class="dropup" #commentsAttachment
-                [vari]="vari"
+                [lang]="lang()"
                 [(settings)]="chTypeAttachmentSettings"
                 (saveAttachmentGrp)="saveChTypeAttachment($event)">
             </tip-attachment-bar>

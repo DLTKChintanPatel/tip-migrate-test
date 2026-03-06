@@ -31,7 +31,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class CaHumanFactoryCategoryQuery extends BaseComponentController {
     caHumanFactoryCategoryQueryService: CaHumanFactoryCategoryQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: CaHumanFactoryCategoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -44,7 +43,6 @@ export class CaHumanFactoryCategoryQuery extends BaseComponentController {
         this.angularDataService = angularDataService;
         this.domain = caHumanFactoryCategoryDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     queryData() {
