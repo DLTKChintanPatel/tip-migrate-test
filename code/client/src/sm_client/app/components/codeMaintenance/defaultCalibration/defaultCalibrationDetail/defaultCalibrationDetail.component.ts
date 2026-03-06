@@ -204,6 +204,7 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
             this.visibleAttachmentBar
     ];
         this.domain.dmTemplateAttachmentBar = this.dmTemplateAttachmentBar;
+        this.domain.dmTemplateAttachmentSettings = this.dmTemplateAttachmentSettings;
     }
 
     loadDataOnScreen () {
@@ -604,7 +605,7 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
 
     listGetGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.defaultCalibrationListGridContainer);
-        gridConfig.columns = this.defaultCalibrationDetailService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.defaultCalibrationDetailService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.paging = {
@@ -634,7 +635,7 @@ export class DefaultCalibrationDetail extends DefaultCalibrationCommonController
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info( "goingtostate=", transitionInfo.goingToState );
                 if ( this.checkGoingToStateToSaveModifiedData(transitionInfo) && ( this.isDataModified || this.domain.modifiedCritRecord ) ) {
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.warnClickOK();
                     });

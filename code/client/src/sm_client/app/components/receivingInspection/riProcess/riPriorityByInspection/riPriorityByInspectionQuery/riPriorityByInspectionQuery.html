@@ -1,17 +1,17 @@
 <!-- --ignore-html-conversion -->
 <tip-code-maintenance-query [domain]="domain">
 
-    <tip-code-maintenance-query-button-row queryButtonRow [showActiveCheckBox]="false" [lang]="vari[0]" [domain]="domain" (onQuery)="queryData()">
+    <tip-code-maintenance-query-button-row queryButtonRow [showActiveCheckBox]="false" [lang]="lang()" [domain]="domain" (onQuery)="queryData()">
     </tip-code-maintenance-query-button-row>
 
     <div queryFields class="row">
         <div class="white-bk" (keyup.enter)="queryData()">
             <div class="row">
                 <div class="col-md-6">
-                    <label>{{vari[0].RECEIVER_NUMBER}}</label>
+                    <label>{{lang().RECEIVER_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
                         <input id='riPriorityByInspectionQuery1' type="text" class="form-control" list="receiverNumberMRUList" [(ngModel)]="domain.queryData.receiverNum" capitalize="true" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Receiver_Number', 'c2b232a5020db24945e5d0d2f36b1d07f21b6b3198d94ec3383d1f71b0479a4f:0')">
+                        (focus)="helpModalListener(lang().RECEIVER_NUMBER, 'Receiver_Number', 'c2b232a5020db24945e5d0d2f36b1d07f21b6b3198d94ec3383d1f71b0479a4f:0')">
                         <span (click)="openReceiverFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -23,10 +23,10 @@
             </div>
             <div class="row">
                 <div class="col-md-6">
-                    <label>{{vari[0].PO_NUMBER}}</label>
+                    <label>{{lang().PO_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
                         <input id='riPriorityByInspectionQuery2' type="text" class="form-control" list="poNumberMRUList" [(ngModel)]="domain.queryData.poNumber" capitalize="true" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', 'c2b232a5020db24945e5d0d2f36b1d07f21b6b3198d94ec3383d1f71b0479a4f:1')" >
+                        (focus)="helpModalListener(lang().PO_NUMBER, 'PO_Number', 'c2b232a5020db24945e5d0d2f36b1d07f21b6b3198d94ec3383d1f71b0479a4f:1')" >
                         <span (click)="openPoNumberFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -38,17 +38,17 @@
             </div>
             <div class="row">
                 <div class="col-md-4">
-                    <label>{{vari[0].PO_LINE_NUMBER}}</label>
+                    <label>{{lang().PO_LINE_NUMBER}}</label>
                     <input id='riPriorityByInspectionQuery3' type="text" validate-number min="0" step="1" class="form-control" [(ngModel)]="domain.queryData.lineNumber"
-                    (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'c2b232a5020db24945e5d0d2f36b1d07f21b6b3198d94ec3383d1f71b0479a4f:2')" >
+                    (focus)="helpModalListener(lang().PO_LINE_NUMBER, 'PO_Line_Number', 'c2b232a5020db24945e5d0d2f36b1d07f21b6b3198d94ec3383d1f71b0479a4f:2')" >
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6">
-                    <label>{{vari[0].PART_NUMBER}}</label>
+                    <label>{{lang().PART_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
                         <input id='riPriorityByInspectionQuery4' type="text" class="form-control" list="partNumberMRUList" [(ngModel)]="domain.queryData.partNumber" capitalize="true" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].PART_NUMBER, 'Part_Number', 'c2b232a5020db24945e5d0d2f36b1d07f21b6b3198d94ec3383d1f71b0479a4f:3')" >
+                        (focus)="helpModalListener(lang().PART_NUMBER, 'Part_Number', 'c2b232a5020db24945e5d0d2f36b1d07f21b6b3198d94ec3383d1f71b0479a4f:3')" >
                         <span (click)="openPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -60,11 +60,11 @@
             </div>
             <div class="row">
                 <div class="col-md-6">
-                    <label>{{vari[0].SUPPLIER}}</label>
+                    <label>{{lang().SUPPLIER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
                         <input id='riPriorityByInspectionQuery5' type="text" class="form-control" list="supplierMRUList" [(ngModel)]="domain.queryData.supplier" (change)="updateSiteCode()"
                             capitalize="true" name="none" autocomplete="off"
-                            (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', 'c2b232a5020db24945e5d0d2f36b1d07f21b6b3198d94ec3383d1f71b0479a4f:4')" >
+                            (focus)="helpModalListener(lang().SUPPLIER, 'Supplier', 'c2b232a5020db24945e5d0d2f36b1d07f21b6b3198d94ec3383d1f71b0479a4f:4')" >
                         <span (click)="openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -76,27 +76,27 @@
             </div>
             <div class="row">
                 <div class="col-md-4">
-                    <label>{{vari[0].SITE_CODE}}</label>
+                    <label>{{lang().SITE_CODE}}</label>
                     <select id='riPriorityByInspectionQueryDropdown1' [(ngModel)]="domain.queryData.siteCode" class="form-control"
-                        (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', 'c2b232a5020db24945e5d0d2f36b1d07f21b6b3198d94ec3383d1f71b0479a4f:5')" >
+                        (focus)="helpModalListener(lang().SITE_CODE, 'Site_Code', 'c2b232a5020db24945e5d0d2f36b1d07f21b6b3198d94ec3383d1f71b0479a4f:5')" >
                         <option *ngFor="let x of siteCodes" value="{{x}}">{{x}}</option>
                     </select>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-2">
-                    <label>{{vari[0].PRIORITY}}</label>
+                    <label>{{lang().PRIORITY}}</label>
                     <select id='riPriorityByInspectionQueryDropdown2' class="form-control" [(ngModel)]="domain.queryData.inspPriority" style="width: 100px;"
-                        (focus)="helpModalListener(vari[0].PRIORITY, 'Priority', 'c2b232a5020db24945e5d0d2f36b1d07f21b6b3198d94ec3383d1f71b0479a4f:6')" >
+                        (focus)="helpModalListener(lang().PRIORITY, 'Priority', 'c2b232a5020db24945e5d0d2f36b1d07f21b6b3198d94ec3383d1f71b0479a4f:6')" >
                         <option *ngFor="let x of inspPriorities" value="{{x}}">{{x}}</option>
                     </select>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-2">
-                    <label>{{vari[0].INSPECTION_STATUS}}</label>
+                    <label>{{lang().INSPECTION_STATUS}}</label>
                     <select id='riPriorityByInspectionQueryDropdown3' [(ngModel)]="domain.queryData.inspStatus" class="form-control" style="width: 100px;"
-                        (focus)="helpModalListener(vari[0].INSPECTION_STATUS, 'INSPECTION_STATUS', 'c2b232a5020db24945e5d0d2f36b1d07f21b6b3198d94ec3383d1f71b0479a4f:7')" >
+                        (focus)="helpModalListener(lang().INSPECTION_STATUS, 'INSPECTION_STATUS', 'c2b232a5020db24945e5d0d2f36b1d07f21b6b3198d94ec3383d1f71b0479a4f:7')" >
                         <option *ngFor="let x of inspStatuses" value="{{x}}">{{x}}</option>
                     </select>
                 </div>
@@ -106,17 +106,17 @@
 </tip-code-maintenance-query>
 
 <tip-supplier-find-form
-    [lang]="vari[0]" (onOkClicked)="supplierFindFormGridClickOk($event)">
+    [lang]="lang()" (onOkClicked)="supplierFindFormGridClickOk($event)">
 </tip-supplier-find-form>
 
 <tip-part-number-find-form
-    [lang]="vari[0]" (onOkClicked)="partFindFormGridClickOk($event)">
+    [lang]="lang()" (onOkClicked)="partFindFormGridClickOk($event)">
 </tip-part-number-find-form>
 
 <tip-po-number-find-form
-    [lang]="vari[0]" (onOkClicked)="poNumberFindFormClickOk($event)">
+    [lang]="lang()" (onOkClicked)="poNumberFindFormClickOk($event)">
 </tip-po-number-find-form>
 
 <tip-receiver-find-form
-    [lang]="vari[0]" (onOkClicked)="receiverFindFormClickOk($event)">
+    [lang]="lang()" (onOkClicked)="receiverFindFormClickOk($event)">
 </tip-receiver-find-form>

@@ -1,6 +1,6 @@
 import { FmeSubscriptionDataSource, FmeSubscriptionParentInfo } from './fme-subscription-data-source';
 import { ExtendedFmeRecord } from './../failureModeEffects.domain';
-import { Component, Input, ViewChild } from "@angular/core";
+import { Component, input, ViewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -25,7 +25,7 @@ export class FmeSubscriptionComponent {
     fmeSubscriptionGridContainer: string;
     fmeSubscriptionGridGenericName: string;
     userData: any;
-    @Input() vari: any;
+    lang = input<any>();
     parentInfo: FmeSubscriptionParentInfo;
     fmeProcessSubscriptionDataSource: FmeSubscriptionDataSource;
     @ViewChild(TipProcessSubscriptionComponent) processSubscriptionComponent: TipProcessSubscriptionComponent;

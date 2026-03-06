@@ -27,7 +27,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class RiPriorityByPoLineNumber extends BaseComponentController implements OnInit, OnDestroy{
     riPriorityByPoLineNumberService: RiPriorityByPoLineNumberService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: RiPriorityByPoLineNumberDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -43,7 +42,6 @@ export class RiPriorityByPoLineNumber extends BaseComponentController implements
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.riPriorityByPoLineNumberService = riPriorityByPoLineNumberService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -57,8 +55,8 @@ export class RiPriorityByPoLineNumber extends BaseComponentController implements
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].RI_PRIORITY_BY_PO_LINE_NUMBER);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().RI_PRIORITY_BY_PO_LINE_NUMBER);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {

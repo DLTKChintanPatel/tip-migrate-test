@@ -28,7 +28,6 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
     tmSetupCommentsService: TmSetupCommentsService;
     domain: TmSetupDomain;
     hasSavedAttachmentBars: boolean;
-    setupAttachSettings: TipAttachmentSettings;
     tmComments: string;
     @ViewChild("setupMemoContainer") setupMemoContainerHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild("attachmentGrpForTmParams") attachmentGrpForTmParamsComponent: TipAttachmentBarComponent;
@@ -43,18 +42,16 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
     ngOnInit(): void {
         super.onInit();
         this.hasSavedAttachmentBars = false;
-        if ( !this.vari ) {
-            this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
-                this.vari = this.angularDataService.returnLanguage();
-            });
-        }
 
         this.subscribeToEventQueueService(this.domain, 'RECORD_CHANGED_OR_SAVED_OR_CANCELED', (event) => {
             this.loadTmSetupCommentsData();
         });
         
         this.subscribeToEventQueueService(this.domain, 'RECORD_EDITABLE', (event) => {
-            this.setupAttachSettings.isViewOnly = !this.domain.setScreenAccess();
+            this.domain.attachmentSettings = {
+                ...this.domain.attachmentSettings,
+                isViewOnly: !this.domain.setScreenAccess()
+            };
         });
         
     }
@@ -66,8 +63,11 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
             this.loadTmSetupCommentsData();
         } else {
             this.tmComments = lodash.get(this, 'domain.currentSelectedRecord.commentsText');
-            this.setupAttachSettings.attachmentGrp = lodash.get(this, 'domain.currentSelectedRecord.attachmentGrp');
-            this.setupAttachSettings.isViewOnly = !this.domain.setScreenAccess();
+            this.domain.attachmentSettings = {
+                ...this.domain.attachmentSettings,
+                attachmentGrp: lodash.get(this, 'domain.currentSelectedRecord.attachmentGrp'),
+                isViewOnly: !this.domain.setScreenAccess()
+            };
         }
     }
 
@@ -76,27 +76,31 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
     }
     
     initAttachmentBars () {
-        this.setupAttachSettings = {
+        let user = this.getUser();
+        let userData = user.getUserData();
+
+        this.domain.attachmentSettings = {
             "isViewOnly":          false,
             "moduleType":          "TM",
-            "canInsertAttachment": true,
-            "maxAttachmentSize":   0,
-            "allowProprietary":    false,
-            "canShowProprietary":  false,
-            "businessUnit":        "",
+            "canInsertAttachment": (userData.businessUnitObj.attachmentInsert == "T"),
+            "maxAttachmentSize":   userData.setupObj.maxAttachmentSize,
+            "allowProprietary":    (userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T"),
+            "canShowProprietary":  (userData.businessUnitObj.proprietaryAttachments == "T"),
+            "businessUnit":        userData.businessUnit,
             "attachmentGrp":       0,
             "viewingDoc":          false,
         };
 
-        this.setupAttachBars( this.setupAttachSettings );
         this.domain.allAttachmentBarComponent = [ this.attachmentGrpForTmParamsComponent ];
     }
 
     loadTmSetupCommentsData() {
-        this.setupAttachSettings.attachmentGrp = 0;
         if (this.domain.currentSelectedRecord) {
-            this.setupAttachSettings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
-            this.setupAttachSettings.isViewOnly = this.domain.accessType != 'E';
+            this.domain.attachmentSettings = {
+                ...this.domain.attachmentSettings,
+                attachmentGrp: this.domain.currentSelectedRecord.attachmentGrp,
+                isViewOnly: this.domain.accessType != 'E'
+            };
             let memoTextReqDto = {
                 "moduleType":   "TM",
                 "rStatus":      "A",
@@ -118,8 +122,11 @@ export class TmSetupComments extends TmSetupCommonController implements OnInit, 
                 this.tmComments = "";
             }
         } else {
-            this.setupAttachSettings.attachmentGrp = 0;
-            this.setupAttachSettings.isViewOnly = true;
+            this.domain.attachmentSettings = {
+                ...this.domain.attachmentSettings,
+                attachmentGrp: 0,
+                isViewOnly: true
+            };
             this.tmComments = "";
         }
     }

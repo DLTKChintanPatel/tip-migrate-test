@@ -6,7 +6,7 @@
                 <div id="QueryParentId" class="white-bk">
                     <tip-query-builder 
                         [queryBuilderConfig]="queryArg" 
-                        [lang]='vari[0]'
+                        [lang]='lang()'
                         [quickFindQuery]="qfQuery"
                         (query)="queryData($event)">
                     </tip-query-builder>
@@ -24,7 +24,7 @@
                     [results]="domain.originalCmGridData" 
                     [stateGenericName]="cmListGenericName" 
                     [gridHelper]="cmListGridHelper"
-                    [lang]="vari[0]">
+                    [lang]="lang()">
                 </tip-grid>
             </div>
         </div>
@@ -37,5 +37,5 @@
     [pivotGridConfig]="pivotGridConfig"
     [results]="pivotDataSource"
     [pivotGridHelper]="pivotGridHelper"
-    [lang]="vari[0]">
+    [lang]="lang()">
 </tip-pivot-grid>

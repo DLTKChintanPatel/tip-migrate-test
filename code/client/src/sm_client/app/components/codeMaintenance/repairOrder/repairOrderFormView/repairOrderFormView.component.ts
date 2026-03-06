@@ -47,7 +47,6 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
     messageDialogBoxService: MessageDialogBoxService;
     domain: RepairOrderDomain;
     navigationService: NavigationService;
-    vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild(CustomerFindFormComponent) customerFindFormComponent: CustomerFindFormComponent;
@@ -90,7 +89,7 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
         this.repairOrderFormViewService.checkRepairOrderClose( params )
             .subscribe( data => {
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newWarning = data.results;
@@ -142,22 +141,22 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
                         }
                         this.saveData();
                     } else {
-                        this.messageDialogBoxService.show(this.vari[0].QUANTITY_CANNOT_BE_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.messageDialogBoxService.show(this.lang().QUANTITY_CANNOT_BE_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.doFocus('quantity');
                         });
                     }
                 } else {
-                    this.messageDialogBoxService.show(this.vari[0].ENTER_QUANTITY, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.messageDialogBoxService.show(this.lang().ENTER_QUANTITY, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.doFocus('quantity');
                     });
                 }
             } else {
-                this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_PART_NUMBER, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.messageDialogBoxService.show(this.lang().ENTER_VALID_PART_NUMBER, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.doFocus('partNumber');
                 });
             }
         } else {
-            this.messageDialogBoxService.show(this.vari[0].ENTER_REPAIR_NUMBER, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.lang().ENTER_REPAIR_NUMBER, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.doFocus('repairNumber');
             });
         }
@@ -177,17 +176,17 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
             .subscribe(data => {
                 if ( data.message ) {
                     if ( data.message == "DUPLICATE_REPAIR_ORDER" ) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.doFocus('repairNumber');
                         });
                     } else if (data.message == 'ENTER_VALID_PART_NUMBER') {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.doFocus('partNumber');
                         });
                     } else {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
@@ -210,7 +209,7 @@ export class RepairOrderFormView extends RepairOrderCommonController implements 
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

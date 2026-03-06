@@ -38,11 +38,11 @@ export class BusinessUnitOracleInterfaceComponent extends BusinessUnitSetupCommo
        this.mrpDispositionCode = [
            {
                "value": 'Reject',
-               "label": this.vari[0].REJECT
+               "label": this.lang().REJECT
            },
            {
                "value": 'Accept',
-               "label": this.vari[0].ACCEPT
+               "label": this.lang().ACCEPT
            }
        ];
 
@@ -85,7 +85,7 @@ export class BusinessUnitOracleInterfaceComponent extends BusinessUnitSetupCommo
 
     enableWarehouseItemRelChanged() {
         if (this.domain.currentBuRecord.enableWarehouseItemRel === 'T') {
-            this.tipSharedService.messageDialogBoxService.show(this.vari[0].ACTIVATE_WAREHOUSE_ITEM_RELATION, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(response => {
+            this.tipSharedService.messageDialogBoxService.show(this.lang().ACTIVATE_WAREHOUSE_ITEM_RELATION, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                     this.enableWarehouseItemRelModified = true;
                     this.dataModified();

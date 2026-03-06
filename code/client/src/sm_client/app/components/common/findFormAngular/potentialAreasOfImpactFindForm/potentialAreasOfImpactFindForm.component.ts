@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -25,7 +25,7 @@ import { RskPotAreaOfImpact } from 'src/sm_client/app/common/dataservice/domain/
     ]
 })
 export class PotentialAreasOfImpactFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<RskPotAreaOfImpact[]>();
     multiSelect: boolean = false;
     findFormData: PotentialAreasOfImpactFindFormType;
@@ -64,12 +64,12 @@ export class PotentialAreasOfImpactFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'potAreaOfImpactName',
-                "caption":   this.lang.POTENTIAL_AREA_OF_IMPACT
+                "caption":   this.lang()?.POTENTIAL_AREA_OF_IMPACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption":   this.lang()?.BUSINESS_UNIT
             }
     ];
 
@@ -89,7 +89,7 @@ export class PotentialAreasOfImpactFindFormComponent implements OnInit {
         this.angularDataService.getPotentialAreasOfImpactList(params)
             .subscribe(data =>{
                 if (data.message) {
-                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.gridInfo.gridData = data.potentialAreasOfImpactList;

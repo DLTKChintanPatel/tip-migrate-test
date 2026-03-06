@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 import * as lodash from 'lodash';
 import BaseComponentController from '../../../../baseComponent.controller';
 import { AcSecurityGroupDomain } from './acSecurityGroup.domain';
@@ -41,7 +41,6 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         let self = this;
         this.navigationService = navigationService;
 
@@ -56,9 +55,7 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
         
        this.activate();
 
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            self.vari = self.angularDataService.returnLanguage();
-        });
+        
 
     }
 
@@ -149,7 +146,7 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
                 // TODO: Fix hlog usage - $log.info( 'saveOrUpdateSecurityGroup: ', data );
                 let message = data.message;
                 if (message) {
-                    let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    let warningMessage = this.lang()[message] ? this.lang()[message] : message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.currentSelectedRecord = record;
@@ -246,7 +243,7 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
     }
 
     triggerDelete() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -256,8 +253,8 @@ export class AcSecurityGroupComponent extends BaseComponentController implements
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].SECURITY_GROUP);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().SECURITY_GROUP);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

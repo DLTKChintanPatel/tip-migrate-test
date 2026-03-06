@@ -28,7 +28,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class FmeVoid extends BaseComponentController implements OnInit, OnDestroy{
     fmeVoidService: FmeVoidService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: FmeVoidDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -44,7 +43,6 @@ export class FmeVoid extends BaseComponentController implements OnInit, OnDestro
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.fmeVoidService = fmeVoidService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 

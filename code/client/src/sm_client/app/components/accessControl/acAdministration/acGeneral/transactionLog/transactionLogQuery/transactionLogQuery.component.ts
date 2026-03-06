@@ -40,7 +40,6 @@ import { CommonModule } from '@angular/common';
 export class TransactionLogQuery extends BaseComponentController implements OnInit, OnDestroy {
     transactionLogQueryService: TransactionLogQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: TransactionLogDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -58,7 +57,6 @@ export class TransactionLogQuery extends BaseComponentController implements OnIn
         this.domain = transactionLogDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
         this.transactionType = ["", "Internal", "Supplier"];
     }
 
@@ -117,7 +115,7 @@ export class TransactionLogQuery extends BaseComponentController implements OnIn
 
     validateDates(dateFrom, dateTo, focusId) {
         if (this.validateDateRange(dateFrom, dateTo) < 0) {
-            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.lang().FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 $(focusId).trigger('focus');
             });
             return false;

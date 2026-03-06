@@ -269,7 +269,7 @@ public class RiskManagementService extends BaseDAO {
         List<String> rskTypesToEdit = allowDenyMap.get("RSKTypesEdit");
 
         List<RskListResultDTO> rskRecords = riskManagementDAO.getRskList(null, userInfo.getRestrictCustomer(),
-                userInfo.getBusinessUnit(), businessUnitList, rskTypesToView, qOptions, maxplus,0, null, request.getShowTaskPlanningDetail(),
+                userInfo.getBusinessUnit(), businessUnitList, rskTypesToView, qOptions, maxplus,0, null, Boolean.TRUE.equals(request.getShowTaskPlanningDetail()),
                 request.getSupplierSiteCodeMap(), userInfo.getLoginId(), utilService.isSupplierRestricted(), userInfo.isActivateSupplierBySiteCode());
         if (!rskRecords.isEmpty() && max > 0 && rskRecords.size() > max) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);

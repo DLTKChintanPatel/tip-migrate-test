@@ -81,7 +81,7 @@ export class RepairOrderWorkOrders extends RepairOrderCommonController implement
 
     getRepairOrderWorkOrdersGridConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.repairOrderWorkOrdersListGridContainer);
-        gridConfig.columns = this.repairOrderWorkOrdersService.getRepairOrderWorkOrdersGridColumns( this.vari[0] );
+        gridConfig.columns = this.repairOrderWorkOrdersService.getRepairOrderWorkOrdersGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -140,7 +140,7 @@ export class RepairOrderWorkOrders extends RepairOrderCommonController implement
             };
             this.repairOrderWorkOrdersService.getWorkOrderRepairNumList(params).subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalWorkOrdersGridData = data.workOrderList ? data.workOrderList : [];

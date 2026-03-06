@@ -25,7 +25,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class LoggedInUsersComponent extends LoggedInUsersCommonController implements OnInit, OnDestroy {
 
     loggedInUsersService: LoggedInUsersService;
-    vari: any[];
     domain: LoggedInUsersDomain;
     messageDialogBoxService: MessageDialogBoxService;
 
@@ -40,7 +39,6 @@ export class LoggedInUsersComponent extends LoggedInUsersCommonController implem
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
         this.loggedInUsersService = loggedInUsersService;
-        this.vari = this.tipSharedService.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {

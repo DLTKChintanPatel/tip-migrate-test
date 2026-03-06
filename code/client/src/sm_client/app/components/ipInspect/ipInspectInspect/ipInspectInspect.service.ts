@@ -1,4 +1,3 @@
-'use strict';
 import { Injectable } from "@angular/core";
 import {IpFaiDetaillistRequestDTO} from "src/sm_client/app/common/dataservice/dto/ipFaiDetaillistRequestDTO.model";
 import {map} from "rxjs/operators";
@@ -22,6 +21,7 @@ import * as lodash from 'lodash';
 import {TipGridColumn} from "src/sm_client/app/components/tipBasicComponents/grid/grid.types";
 import { formatNumberValue } from "src/sm_client/app/utils/numberUtils";
 import { isNullOrUndefined } from "src/sm_client/app/utils/objectUtils";
+import { IpInspectInspect } from "./ipInspectInspect.component";
 
 @Injectable({
     providedIn: "root"
@@ -389,7 +389,7 @@ export  class IpInspectInspectService {
         return columns;
     }
 
-    getIpInspectInspectionColumns(lang: Map<string, string>, ipType, ipRec, ipPwadmin, self){
+    getIpInspectInspectionColumns(lang: Map<string, string>, ipType, ipRec, ipPwadmin, self: IpInspectInspect){
         let columns: TipGridColumn[] = [
             {
                 "alignment":    "center",
@@ -412,7 +412,7 @@ export  class IpInspectInspectService {
                 "visible":      ipRec.isSerialized == 'T' ? true : false,
                 "lookup": {
                     "dataSource": (options) => {
-                        let serialList = lodash.cloneDeep(self.inspectionData.serialList);
+                        let serialList = lodash.cloneDeep(self.inspectionData().serialList);
                         serialList.push({ "serialNum": '' });
                         let dataSourceConfiguration = {
                             "store": serialList
@@ -565,7 +565,7 @@ export  class IpInspectInspectService {
                 "caption":   lang["CRITERIA_STATUS"],
                 "lookup": {
                     "dataSource": (options) => {
-                        let gOperationStatusList = lodash.cloneDeep(self.inspectionData.gOperationStatusList);
+                        let gOperationStatusList = lodash.cloneDeep(self.inspectionData().gOperationStatusList);
                         gOperationStatusList.push({ "statusCode": '' });
                         let dataSourceConfiguration = {
                             "store": gOperationStatusList
@@ -592,7 +592,7 @@ export  class IpInspectInspectService {
                 "allowEditing": (ipType.allowDefectCode == "T") ? true : false,
                 "lookup": {
                     "dataSource": (options) => {
-                        let defectCodeList = lodash.cloneDeep(self.inspectionData.defectCodeList);
+                        let defectCodeList = lodash.cloneDeep(self.inspectionData().defectCodeList);
                         defectCodeList.push({ "defectCode": '' });
                         let dataSourceConfiguration = {
                             "store": defectCodeList
@@ -919,7 +919,7 @@ export  class IpInspectInspectService {
                 "allowEditing": true,
                 "lookup": {
                     "dataSource": (options) => {
-                        let causeCodeList = lodash.cloneDeep(self.inspectionData.causeCodeList);
+                        let causeCodeList = lodash.cloneDeep(self.inspectionData().causeCodeList);
                         causeCodeList.push({ "causeCode": '' });
                         let dataSourceConfiguration = {
                             "store": causeCodeList

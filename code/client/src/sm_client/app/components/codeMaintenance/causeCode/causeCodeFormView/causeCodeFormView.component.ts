@@ -37,8 +37,6 @@ export class CauseCodeFormView extends CauseCodeCommonController implements OnIn
     navigationService: NavigationService;
     newCauseCodeRecord: any;
     record: GCauseCodes;
-    vari: any[];
-
     constructor(causeCodeFormViewService: CauseCodeFormViewService, angularDataService: AngularDataService,
         causeCodeDomain: CauseCodeDomain, causeCodeService: CauseCodeService, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
@@ -49,8 +47,6 @@ export class CauseCodeFormView extends CauseCodeCommonController implements OnIn
         this.causeCodeService = causeCodeService;
         this.domain = causeCodeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
-
         this.record = {};
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.changeRecordTo(this.domain.currentSelectedRecord);
@@ -75,7 +71,7 @@ export class CauseCodeFormView extends CauseCodeCommonController implements OnIn
                 this.domain.dispatchEvent('SAVE_DATA', this.record);
             } else {
                 this.messageDialogBoxService.show(
-                    this.getVariMessage(this.vari[0].ENTER_CAUSE_CODE), MESSAGE_DIALOG_BOX.OK);
+                    this.getVariMessage(this.lang().ENTER_CAUSE_CODE), MESSAGE_DIALOG_BOX.OK);
             }
         });
         this.subscribeToEventQueueService(this.domain, "CANCEL_DATA", () => {
@@ -141,7 +137,7 @@ export class CauseCodeFormView extends CauseCodeCommonController implements OnIn
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

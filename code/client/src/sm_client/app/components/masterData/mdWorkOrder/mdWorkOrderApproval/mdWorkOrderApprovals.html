@@ -23,7 +23,7 @@
     [parentObject]="domain.selectedListRow"
     [revision]="domain.selectedListRow.auditTrailRevision"
     [planApprovalStatus]="domain.selectedListRow.planApprovalStatus"
-    [viewOnly]="approvalViewOnly"
+    [viewOnly]="approvalViewOnlySignal()"
     [fromMdWorkOrder]="true"
     [parentVm]="thisContext"
     >

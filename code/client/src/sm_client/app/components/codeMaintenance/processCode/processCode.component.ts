@@ -28,8 +28,6 @@ export class ProcessCode extends ProcessCodeCommonController implements OnInit, 
     domain: ProcessCodeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
-
     constructor(processCodeService: ProcessCodeService, angularDataService: AngularDataService,
         processCodeDomain: ProcessCodeDomain, messageDialogBoxService: MessageDialogBoxService,
         navigationService: NavigationService, tipSharedService: TipSharedService, router: Router){
@@ -40,8 +38,6 @@ export class ProcessCode extends ProcessCodeCommonController implements OnInit, 
             this.domain = processCodeDomain;
             this.messageDialogBoxService = messageDialogBoxService;
             this.navigationService = navigationService;
-            this.vari = this.angularDataService.languageObject;
-
             this.validateUnAuthorizedAccess("MDfrmProcess953", "NOT_AUTHORIZED");
             this.domain.viewOnly = this.userData.menuAccessMap.MDfrmProcess953.accessType == 'E' ? false : true;
     }
@@ -81,7 +77,7 @@ export class ProcessCode extends ProcessCodeCommonController implements OnInit, 
     }
 
     triggerDelete() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if(response == this.enums.MESSAGE_DIALOG_BOX.YES) this.deleteSegment();
@@ -101,8 +97,8 @@ export class ProcessCode extends ProcessCodeCommonController implements OnInit, 
             .subscribe( data => {
                 if (data?.message ) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
-                    let warningMessage = this.vari[0][data.message];
-                    warningMessage = warningMessage.replace("%1%", this.vari[0].PROCESS_CODE);
+                    let warningMessage = this.lang()[data.message];
+                    warningMessage = warningMessage.replace("%1%", this.lang().PROCESS_CODE);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromGrid();
@@ -111,8 +107,8 @@ export class ProcessCode extends ProcessCodeCommonController implements OnInit, 
     }
 
     reactivateSegment() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].PROCESS_CODE);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().PROCESS_CODE);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -131,8 +127,8 @@ export class ProcessCode extends ProcessCodeCommonController implements OnInit, 
                                 this.domain.currentSelectedRecord.RStatus = "I";
                                 this.domain.currentSelectedRecord.rstatus = "I";
                                 //DUPLICATE_RECORD_IN_OTHER_BU
-                                let warningMessage = this.vari[0][data.message];
-                                warningMessage = warningMessage.replace("%1%", this.vari[0].PROCESS_CODE);
+                                let warningMessage = this.lang()[data.message];
+                                warningMessage = warningMessage.replace("%1%", this.lang().PROCESS_CODE);
                                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                             } else {
                                 this.removeFromGrid();

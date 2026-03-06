@@ -259,15 +259,27 @@ export class RiParameters extends RiParametersCommonController implements OnInit
     }
 
     updateDmWhereUsedList(): void {
-        this.domain.allAttachmentBar.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-            att.settings.attachmentGrp = this.domain.currentSelectedRevision.attachmentGrp;
-            // Currently, domain.allAttachmentBar is implemented to only contain the Comments tab Attachment Bar.
-            // Therefore, we are incorporating DM Where Used within the loop. However, if we decide to add any other Attachment Bar to domain.allAttachmentBar in the future,
-            // we must handle this with caution. This is because the current usage of DM Where Used is specifically designed for the Comments tab Attachment Bar.
-            att.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData("RI Parameters", null, null,
-             "Parameter Comments", null);
-        });
-        TipAttachmentBarComponent.updateDmWhereUsedList(this.domain.allAttachmentBar);
+        if (this.domain.allAttachmentBar && this.domain.allAttachmentBar.length > 0) {
+            this.domain.allAttachmentBar.forEach((att, index) => {
+                const currentSettings = att.settings();
+                this.domain.allAttachmentBarSettings[index] = {
+                    ...currentSettings,
+                    prevAttachGrp: currentSettings.attachmentGrp,
+                    attachmentGrp: this.domain.currentSelectedRevision.attachmentGrp,
+                    // Currently, domain.allAttachmentBar is implemented to only contain the Comments tab Attachment Bar.
+                    // Therefore, we are incorporating DM Where Used within the loop. However, if we decide to add any other Attachment Bar to domain.allAttachmentBar in the future,
+                    // we must handle this with caution. This is because the current usage of DM Where Used is specifically designed for the Comments tab Attachment Bar.
+                    additionalDmWhereUsedData: getAdditionalDmWhereUsedData("RI Parameters", null, null,
+                        "Parameter Comments", null)
+                };
+            });
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                this.domain.allAttachmentBarSettings,
+                this.domain.allAttachmentBar[0].attachmentService,
+                this.domain.allAttachmentBar[0].lang()
+            );
+        }
     }
 }
