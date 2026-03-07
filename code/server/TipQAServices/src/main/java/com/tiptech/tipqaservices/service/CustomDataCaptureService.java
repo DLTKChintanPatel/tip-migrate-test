@@ -438,7 +438,6 @@ public class CustomDataCaptureService {
         String field;
         switch(elem.getElementType()) {
             case "input":
-            case "textarea":
             case "checkbox":
             case "dropdown":
             case "radiogroup":
@@ -561,41 +560,7 @@ public class CustomDataCaptureService {
         QField field = queryDAO.getCustomField ( session, fieldName );
         LOGGER.debug("The QField retrieved is : "+ field);
         if(field == null) {
-            // Determine display label: prioritize edited segmentLabel > defaultSegmentLabel > label
-            String labelToUse = null;
-
-            // Try to get edited segment label from G_UI_RECORDS_TO_ELEMENTS
-            try {
-                String hql = "SELECT gurte.segmentLabel FROM GUiRecordsToElements gurte " +
-                            "WHERE gurte.GUiElementsPk = :elementPk " +
-                            "AND gurte.segmentLabel IS NOT NULL " +
-                            "AND TRIM(gurte.segmentLabel) != ''";
-                org.hibernate.query.Query<String> segmentQuery = session.createQuery(hql, String.class);
-                segmentQuery.setParameter("elementPk", elem.getGUiElementsPk());
-                segmentQuery.setMaxResults(1);
-                labelToUse = segmentQuery.uniqueResult();
-                if (labelToUse != null && !labelToUse.trim().isEmpty()) {
-                    LOGGER.debug("Using edited segment label: " + labelToUse);
-                }
-            } catch (Exception e) {
-                LOGGER.debug("No edited segment label found, will use default: " + e.getMessage());
-            }
-
-            // Fallback to defaultSegmentLabel if no edited label
-            if (labelToUse == null || labelToUse.trim().isEmpty()) {
-                if (elem.getDefaultSegmentLabel() != null && !elem.getDefaultSegmentLabel().trim().isEmpty()) {
-                    labelToUse = elem.getDefaultSegmentLabel();
-                    LOGGER.debug("Using defaultSegmentLabel: " + labelToUse);
-                }
-            }
-
-            // Final fallback to element label
-            if (labelToUse == null || labelToUse.trim().isEmpty()) {
-                labelToUse = elem.getLabel();
-                LOGGER.debug("Using element label: " + labelToUse);
-            }
-
-            String displayKey = labelToUse + ("shopData".equals(screenName) ? "" : "-" + screenName);
+            String displayKey = elem.getLabel() + ("shopData".equals(screenName) ? "" : "-" + screenName);
             if(displayKey.length() > 50) {
                 displayKey = displayKey.substring(0, 50);
             }
