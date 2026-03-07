@@ -1049,20 +1049,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     }
 
     continueCreateOrUpdateCustomElement() {
-        // Validate Default Segment Label is not blank
-        if (!this.segmentRecord.defaultSegmentLabel || this.segmentRecord.defaultSegmentLabel.trim() === '') {
-            this.warningMessage = this.getVariMessage('PLEASE_ENTER_DEFAULT_SEGMENT_LABEL_BEFORE_CONTINUING');
-            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                setTimeout(() => {
-                    const defaultSegmentLabelField = document.getElementById('defaultSegmentLabel') as HTMLInputElement;
-                    if (defaultSegmentLabelField) {
-                        defaultSegmentLabelField.focus();
-                    }
-                }, 100);
-            });
-            return;
-        }
-
         let newElement: CustomElementCreateRequestDTO = {};
 
         newElement['moduleName'] = "SN"; //! property does not exist on DTO

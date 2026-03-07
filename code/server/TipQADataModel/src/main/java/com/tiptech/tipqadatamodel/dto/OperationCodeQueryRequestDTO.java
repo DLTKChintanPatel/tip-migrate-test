@@ -47,7 +47,6 @@ public class OperationCodeQueryRequestDTO {
     private String customDataCaptureEnabled;
     private String segmentType;
     private String segmentName;
-    private String defaultSegmentLabel;
     private Long planNumber;
     private Long planRevision;
     private String commonOperation;
@@ -295,14 +294,6 @@ public class OperationCodeQueryRequestDTO {
 
     public void setSegmentName(String segmentName) {
         this.segmentName = segmentName;
-    }
-
-    public String getDefaultSegmentLabel() {
-        return defaultSegmentLabel;
-    }
-
-    public void setDefaultSegmentLabel(String defaultSegmentLabel) {
-        this.defaultSegmentLabel = defaultSegmentLabel;
     }
 
     public List<String> getOpCodeList() {
