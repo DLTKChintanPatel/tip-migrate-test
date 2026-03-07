@@ -1523,20 +1523,6 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                 if ( error )
                     break;
             }
-
-            // Validate Segment Label or Default Segment Label is not blank
-            const segmentLabelBlank = !element.segmentLabel || element.segmentLabel.trim() === '';
-            const defaultSegmentLabelBlank = !element.defaultSegmentLabel || element.defaultSegmentLabel.trim() === '';
-
-            if (segmentLabelBlank && defaultSegmentLabelBlank) {
-                warningMessage = this.getVariMessage('PLEASE_ENTER_SEGMENT_LABEL_BEFORE_CONTINUING');
-                error = true;
-                break;
-            }
-        }
-
-        if (error) {
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
 
         return !error;
