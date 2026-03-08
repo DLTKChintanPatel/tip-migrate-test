@@ -1992,7 +1992,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                 this.setHeaderInfo(data.nonconformanceDTO.ncRecord);
                 this.clearSelectedLetterAndLine();
                 this.domain.dispatchEvent('NC_RECORD_CHANGED');
-                this.navigateToIdentification(null, true);
+                this.navigateToIdentification({ "ncsn": data.nonconformanceDTO.ncsn }, true);
                 this.splitByChoices();
                 this.letterLists = null;
             }
