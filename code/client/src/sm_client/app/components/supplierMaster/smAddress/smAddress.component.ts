@@ -807,6 +807,9 @@ export class SmAddressComponent extends SupplierMasterCommonController implement
     /** bindDataToScreen binds the SM information to the UI: Fields, grids and the SM Objective attachment bar. */
     bindDataToScreen(): void {
         this.smRecord = this.smAddressData.smResults ? this.smAddressData.smResults : this.smRecord;
+        if (!this.smRecord.siteCode) {
+            this.smRecord.siteCode = this.domain.getCurrentSiteCode();
+        }
         this.formatDate();
         this.loadUILayout();
     }
