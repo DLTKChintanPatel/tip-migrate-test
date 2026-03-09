@@ -512,6 +512,10 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
                 }
             }
 
+          const gridSelectedKeys = dataGrid?.getSelectedRowKeys() ?? [];
+            if (!this.domain.gridStateInfo.shouldUpdateSelectionOnNextLoad && gridSelectedKeys.length === 0) {
+                this.domain.gridStateInfo.listQueryInitiated = true;
+            }
             const response$ = this.angularDataService[this.domain.current.query](params) as Observable<HttpResponse<SFEWorkOrderListResponseDTO & SFETraceableItemListResponseDTO>>;
             const data = await firstValueFrom(response$.pipe(map(res => res.body)));
             const gridData = data.list ?? [];
@@ -572,6 +576,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         }
         // Use currentQueryType to get the correct grid instance
         const dataGrid = this.getDataGridBasedOnQueryType(currentQueryType);
+        if (dataGrid.getSelectedRowKeys().length > 0) {return;}
         const state = dataGrid.state();
 
         //Start incrementing elapsed time every minute
