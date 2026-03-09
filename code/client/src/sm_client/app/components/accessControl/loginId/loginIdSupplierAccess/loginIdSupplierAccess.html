@@ -2,10 +2,10 @@
 <div id="reporting" class=" white-bk" style="padding:20px">
     <div class="row equal-margin">
         <div class="col-sm-12 col-md-12 text-center">
-                <button id='loginIdSupplierAccessButton1' class="btn" title="New" [disabled]="!domain.currentSelectedLoginIdRecord.loginid || domain.isScreenReadOnly" (click)="addSupplierAccess()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button id='loginIdSupplierAccessButton2' class="btn" title="Delete" [disabled]="!domain.currentSelectedLoginIdRecord.loginid || domain.isScreenReadOnly" (click)="deleteSupplierAccess()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button id='loginIdSupplierAccessButton3' class="btn btn-md  btn-primary" (click)="openAuditTrailModal()" attr.title="{{vari[0].AUDIT_TRAIL}}" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vari[0].AUDIT_TRAIL }}</button>
-                <button id='loginIdSupplierAccessButton4' class="btn btn-md  btn-primary" (click)="openAllBusinessUnitsModal()" attr.title="{{vari[0].ALL_BUSINESS_UNITS}}">{{ vari[0].ALL_BUSINESS_UNITS }}</button>
+                <button id='loginIdSupplierAccessButton1' class="btn" title="New" [disabled]="!domain.currentSelectedLoginIdRecord().loginid || domain.isScreenReadOnly()" (click)="addSupplierAccess()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button id='loginIdSupplierAccessButton2' class="btn" title="Delete" [disabled]="!domain.currentSelectedLoginIdRecord().loginid || domain.isScreenReadOnly()" (click)="deleteSupplierAccess()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='loginIdSupplierAccessButton3' class="btn btn-md  btn-primary" (click)="openAuditTrailModal()" attr.title="{{lang().AUDIT_TRAIL}}" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ lang().AUDIT_TRAIL }}</button>
+                <button id='loginIdSupplierAccessButton4' class="btn btn-md  btn-primary" (click)="openAllBusinessUnitsModal()" attr.title="{{lang().ALL_BUSINESS_UNITS}}">{{ lang().ALL_BUSINESS_UNITS }}</button>
         </div>
     </div>
     <div class="row">
@@ -13,10 +13,10 @@
           
             <tip-grid
             [gridContainer]="loginIdSupplierAccessGridContainer"
-            [gridConfig]="loginIdSupplierAccessGridConfig"
-            [results]="loginIdSupplierAccessGridData"
+            [gridConfig]="loginIdSupplierAccessGridConfig()"
+            [results]="loginIdSupplierAccessGridData()"
             [stateGenericName]="loginIdSupplierAccessGenericName"
-            [lang]="vari[0]"
+            [lang]="lang()"
             [gridHelper]="loginIdSupplierAccessGridHelper"
             >
 
@@ -30,22 +30,22 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:70%;">
         <div class="modal-content">
             <div class="modal-header">
-                {{vari[0].AUDIT_TRAIL}}
+                {{lang().AUDIT_TRAIL}}
             </div>
             <div class="modal-body">
              
                 <tip-grid
                 [gridContainer]="supplierHistoryGridContainer"
-                [gridConfig]="supplierHistoryGridConfig"
-                [results]="supplierHistoryData"
+                [gridConfig]="supplierHistoryGridConfig()"
+                [results]="supplierHistoryData()"
                 [stateGenericName]="supplierHistoryGenericName"
-                [lang]="vari[0]"
+                [lang]="lang()"
                 [gridHelper]="supplierHistoryGridHelper"
                 >
                 </tip-grid>
             </div>
             <div class="modal-footer">
-                <button id='loginIdSupplierAccessButton5' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='loginIdSupplierAccessButton5' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -56,21 +56,21 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width:70%;">
         <div class="modal-content">
             <div class="modal-header">
-                {{vari[0].ALL_BUSINESS_UNITS}}
+                {{lang().ALL_BUSINESS_UNITS}}
             </div>
             <div class="modal-body">
                 <tip-grid
                 [gridContainer]="allBusinessUnitsGridContainer"
-                [gridConfig]="allBusinessUnitsGridConfig"
-                [results]="allBusinessUnitsData"
+                [gridConfig]="allBusinessUnitsGridConfig()"
+                [results]="allBusinessUnitsData()"
                 [stateGenericName]="allBusinessUnitsGenericName"
-                [lang]="vari[0]"
+                [lang]="lang()"
                 [gridHelper]="allBusinessUnitsGridHelper"
                 >
                 </tip-grid>
             </div>
             <div class="modal-footer">
-                <button id='loginIdSupplierAccessButton6' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='loginIdSupplierAccessButton6' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -78,4 +78,6 @@
 
 <!-- Supplier Find Form -->
 
-<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindForm.componentLoaded"  (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+@if (supplierFindForm.componentLoaded) {
+  <tip-supplier-find-form [lang]="lang()" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+}

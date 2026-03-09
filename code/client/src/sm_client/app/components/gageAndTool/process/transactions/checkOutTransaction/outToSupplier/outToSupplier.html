@@ -3,7 +3,7 @@
 
     <div class="row" style="margin-bottom: 5px">
         <fieldset class="scheduler-border">
-            <legend class="scheduler-border"> {{vari[0].ITEM_SPECIFIC}} </legend>
+            <legend class="scheduler-border"> {{lang().ITEM_SPECIFIC}} </legend>
             <div class="col-md-4">
                 <div>
                     <button id='outToSupplierButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord()">
@@ -20,7 +20,7 @@
             </div>
             <div class="col-md-8">
                 <div class="col-sm-6 has-feedback">
-                    <label>{{vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
+                    <label>{{lang().DATE_NEXT_CALIBRATION_DUE}}</label>
                     <tip-date-field
                         (onValueChanged)="valueChanged()"
                         className="form-control"
@@ -30,7 +30,7 @@
                         [readOnly]=true
                         max="2999-12-31"
                         min="1753-01-01"
-                        (onFocusIn)="helpModalListener(vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Calibration_Due', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:0')">
+                        (onFocusIn)="helpModalListener(lang().DATE_NEXT_CALIBRATION_DUE, 'Date_Calibration_Due', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:0')">
                     </tip-date-field>
                 </div>
             </div>
@@ -44,7 +44,7 @@
                 [treeHelper]="domain.treeHelper"
                 [stateGenericName]="domain.treeListGenericName"
                 [results]="domain.originalTreeListData"
-                [lang]="vari[0]">
+                [lang]="lang()">
             </tip-tree-list>
         </div>
     </div>
@@ -53,16 +53,16 @@
             <div class="col-sm-6">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label>{{vari[0].SUPPLIER}}</label>
+                        <label>{{lang().SUPPLIER}}</label>
                         <span class="required">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
                         <input type="text" id="supplier" class="form-control" capitalize="true" list="supplierMRUList" [(ngModel)]="domain.outToSupplierInfo.supplier" (blur)="updateSiteCode()"
-                            (focus)="helpModalListener(vari[0].SUPPLIER, 'Supplier', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:1')" >
+                            (focus)="helpModalListener(lang().SUPPLIER, 'Supplier', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:1')" >
                         <datalist id="supplierMRUList">
                             <option *ngFor="let supplierMRUData of supplierMRUValues" [value]="supplierMRUData">{{supplierMRUData}}</option>
                         </datalist>
-                        <span (click)="showInfoDrilldownFrom(domain.outToSupplierInfo.supplier, vari[0].SUPPLIER, infoDrillDownSupplierType, domain.outToSupplierInfo.siteCode)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 70px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
+                        <span (click)="showInfoDrilldownFrom(domain.outToSupplierInfo.supplier, lang().SUPPLIER, infoDrillDownSupplierType, domain.outToSupplierInfo.siteCode)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 70px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
                         <span (click)="openSupplierFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -70,24 +70,24 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label>{{vari[0].SITE_CODE}}</label>
+                        <label>{{lang().SITE_CODE}}</label>
                         <span class="required" [hidden]="userData.businessUnitObj.activateSupplierBySiteCode != 'T'">*</span>
                     </div>
                     <div class="col-sm-6">
                         <select id="siteCode" class="form-control" [(ngModel)]="domain.outToSupplierInfo.siteCode"
-                            (focus)="helpModalListener(vari[0].SITE_CODE, 'Site_Code', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:2')" >
+                            (focus)="helpModalListener(lang().SITE_CODE, 'Site_Code', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:2')" >
                             <option *ngFor="let item of siteCodeList" [value]="item">{{item}}</option>
                         </select>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label>{{vari[0].PO_NUMBER}}</label>
+                        <label>{{lang().PO_NUMBER}}</label>
                         <span class="required" [hidden]="domain.gtSetup.poValidate != 'V'">*</span>
                     </div>
                     <div class="col-sm-6 has-feedback">
                         <input type="text" id="poNumber" class="form-control" capitalize="true"  [(ngModel)]="domain.outToSupplierInfo.poNumber" (blur)="populatePoNumberFields()"
-                        (focus)="helpModalListener(vari[0].PO_NUMBER, 'PO_Number', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:3')" >
+                        (focus)="helpModalListener(lang().PO_NUMBER, 'PO_Number', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:3')" >
                         <span (click)="openPoNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -95,7 +95,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label>{{vari[0].PO_RELEASE_NUMBER}}</label>
+                        <label>{{lang().PO_RELEASE_NUMBER}}</label>
                     </div>
                     <div class="col-sm-8 ">
                         <input type="number" validate-number id="poReleaseNumberId" class="form-control"  [(ngModel)]="domain.outToSupplierInfo.poReleaseNum">
@@ -103,36 +103,36 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label>{{vari[0].PO_LINE_NUMBER}}</label>
+                        <label>{{lang().PO_LINE_NUMBER}}</label>
                     </div>
                     <div class="col-sm-8 ">
                         <input type="number" validate-number id="poLineNumber" class="form-control"  [(ngModel)]="domain.outToSupplierInfo.poLineNumber"
-                            (focus)="helpModalListener(vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:4')" >
+                            (focus)="helpModalListener(lang().PO_LINE_NUMBER, 'PO_Line_Number', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:4')" >
                     </div>
                 </div>
             </div>
             <div class="col-sm-6">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label>{{vari[0].SUPPLIER_NAME}}</label>
+                        <label>{{lang().SUPPLIER_NAME}}</label>
                     </div>
                     <div class="col-sm-8">
                         <input id='outToSupplier2' type="text" class="form-control" [disabled]="true" [(ngModel)]="domain.supplierName"
-                            (focus)="helpModalListener(vari[0].SUPPLIER_NAME, 'Supplier_Name', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:5')" >
+                            (focus)="helpModalListener(lang().SUPPLIER_NAME, 'Supplier_Name', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:5')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label>{{vari[0].SHIPPER_NUMBER}}</label>
+                        <label>{{lang().SHIPPER_NUMBER}}</label>
                     </div>
                     <div class="col-sm-8 ">
                         <input type="text" id="shipperNumber" class="form-control" capitalize="true"  [(ngModel)]="domain.outToSupplierInfo.shipperNumber"
-                            (focus)="helpModalListener(vari[0].SHIPPER_NUMBER, 'Shipper_Number', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:6')" >
+                            (focus)="helpModalListener(lang().SHIPPER_NUMBER, 'Shipper_Number', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:6')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label>{{vari[0].DATE_OF_SHIPPER_DOCUMENT}}</label>
+                        <label>{{lang().DATE_OF_SHIPPER_DOCUMENT}}</label>
                     </div>
                     <div class="col-sm-6 ">
                         <tip-date-field
@@ -143,13 +143,13 @@
                             [(value)]="domain.outToSupplierInfo.dateOfShipperDocument"
                             max="2999-12-31"
                             min="1753-01-01"
-                            (onFocusIn)="helpModalListener(vari[0].DATE_OF_SHIPPER_DOCUMENT, 'Date_of_Shipper_Document', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:7')">
+                            (onFocusIn)="helpModalListener(lang().DATE_OF_SHIPPER_DOCUMENT, 'Date_of_Shipper_Document', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:7')">
                         </tip-date-field>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label>{{vari[0].DATE_SENT}}</label>
+                        <label>{{lang().DATE_SENT}}</label>
                         <span class="required">*</span>
                     </div>
                     <div class="col-sm-6 ">
@@ -162,13 +162,13 @@
                             [readOnly]="domain.gtSetup.allowModDtTaken == 'F'"
                             max="2999-12-31"
                             min="1753-01-01"
-                            (onFocusIn)="helpModalListener(vari[0].DATE_SENT, 'Date_Sent', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:8')">
+                            (onFocusIn)="helpModalListener(lang().DATE_SENT, 'Date_Sent', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:8')">
                         </tip-date-field>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label>{{vari[0].DATE_OF_EXPECTED_RETURN}}</label>
+                        <label>{{lang().DATE_OF_EXPECTED_RETURN}}</label>
                         <span [hidden]="domain.gtSetup.allowNullDateOfReturn != 'F'" class="required">*</span>
                     </div>
                     <div class="col-sm-6 ">
@@ -180,7 +180,7 @@
                             [(value)]="domain.outToSupplierInfo.dateOfExpectedReturn"
                             max="2999-12-31"
                             min="1753-01-01"
-                            (onFocusIn)="helpModalListener(vari[0].DATE_OF_EXPECTED_RETURN, 'Date_Expected_Return', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:9')">
+                            (onFocusIn)="helpModalListener(lang().DATE_OF_EXPECTED_RETURN, 'Date_Expected_Return', '019da1b402171ef4b6760b6e0335991c86cfd7589bc7a3a8e98dc9a48e6a8c7a:9')">
                         </tip-date-field>
                     </div>
                 </div>
@@ -189,7 +189,7 @@
     </div>
     <div class="row margin-btn-rows">
         <fieldset class="scheduler-border">
-            <legend class="scheduler-border"> {{vari[0].COMMENTS}} </legend>
+            <legend class="scheduler-border"> {{lang().COMMENTS}} </legend>
             <dx-html-editor id='outToSupplierHTMLEditor1' #checkOutSupplierCommentsContainer
                 [(value)]="domain.outToSupplierInfo.commentsText"
                 [readOnly]='!domain.bySuppCommentEditable'>
@@ -198,6 +198,6 @@
     </div>
 </div>
 
-<tip-supplier-find-form [lang]="vari[0]" *ngIf="supplierFindFormComponent.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
-<tip-po-number-find-form [lang]="vari[0]" *ngIf="poNumberFindFormComponent.componentLoaded" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
-<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDownComponent.componentLoaded" style="z-index: 1070;"></tip-info-drill-down>
+<tip-supplier-find-form [lang]="lang()" *ngIf="supplierFindFormComponent.componentLoaded" (onOkClicked)="supplierFindFormGridClickOK($event)"></tip-supplier-find-form>
+<tip-po-number-find-form [lang]="lang()" *ngIf="poNumberFindFormComponent.componentLoaded" (onOkClicked)="poNumberFindFormGridClickOK($event)"></tip-po-number-find-form>
+<tip-info-drill-down [lang]="lang()" *ngIf="infoDrillDownComponent.componentLoaded" style="z-index: 1070;"></tip-info-drill-down>

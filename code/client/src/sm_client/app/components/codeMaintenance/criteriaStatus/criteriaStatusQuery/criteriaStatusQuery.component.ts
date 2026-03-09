@@ -32,7 +32,6 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 export class CriteriaStatusQuery extends CriteriaStatusCommonController implements OnInit, OnDestroy {
     criteriaStatusQueryService: CriteriaStatusQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: CriteriaStatusDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -92,7 +91,7 @@ export class CriteriaStatusQuery extends CriteriaStatusCommonController implemen
         this.criteriaStatusQueryService.getCriteriaStatusList( params )
             .subscribe( data => {
                 if ( data.message ) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.criteriaStatusList;

@@ -1,4 +1,4 @@
-'use strict';
+
 import { Injectable } from "@angular/core";
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
 import { map } from "rxjs/operators";
@@ -202,7 +202,7 @@ export class ipInspectResultService {
                 "alignment":     "center",
                 "dataField":     'heatCode', //IP_TRANSACT.HEAT_CODE
                 "caption":       lang.HEAT_CODE,
-                "allowEditing":  (self.canEditIP() && self.domain.inspectDetails.ipRec.inspStatus == 'C' && self.domain.inspectDetails.ipPwadmin.editClosedSerial === 'T'),
+                "allowEditing":  (self.canEditIP() && self.domain.inspectDetails().ipRec.inspStatus == 'C' && self.domain.inspectDetails().ipPwadmin.editClosedSerial === 'T'),
                 "customizeText": function(cell) {
                     return cell.valueText.toUpperCase();
                 }
@@ -211,7 +211,7 @@ export class ipInspectResultService {
                 "alignment":     "center",
                 "dataField":     'dateCode', //IP_TRANSACT.DATE_CODE
                 "caption":       lang.DATE_CODE,
-                "allowEditing":  (self.canEditIP() && self.domain.inspectDetails.ipRec.inspStatus == 'C' && self.domain.inspectDetails.ipPwadmin.editClosedSerial === 'T'),
+                "allowEditing":  (self.canEditIP() && self.domain.inspectDetails().ipRec.inspStatus == 'C' && self.domain.inspectDetails().ipPwadmin.editClosedSerial === 'T'),
                 "customizeText": function(cell) {
                     return cell.valueText.toUpperCase();
                 }
@@ -220,7 +220,7 @@ export class ipInspectResultService {
                 "alignment":     "center",
                 "dataField":     'lotCode', //IP_TRANSACT.LOT_CODE
                 "caption":       lang.LOT_CODE,
-                "allowEditing":  (self.canEditIP() && self.domain.inspectDetails.ipRec.inspStatus == 'C' && self.domain.inspectDetails.ipPwadmin.editClosedSerial === 'T'),
+                "allowEditing":  (self.canEditIP() && self.domain.inspectDetails().ipRec.inspStatus == 'C' && self.domain.inspectDetails().ipPwadmin.editClosedSerial === 'T'),
                 "customizeText": function(cell) {
                     return cell.valueText.toUpperCase();
                 }

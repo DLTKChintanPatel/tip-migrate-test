@@ -582,7 +582,7 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
 
     requiredToolsListGridConfig(): TipGridConfig<GtCritRequiredTools> {
         let gridConfig: TipGridConfig<GtCritRequiredTools> = GridComponent.getGridDefaultConfig(this.requiredToolsGridContainer);
-        gridConfig.columns = this.commonCalibrationDetailService.getrequiredToolsGridColumns(this.vari[0]);
+        gridConfig.columns = this.commonCalibrationDetailService.getrequiredToolsGridColumns(this.lang());
         gridConfig.height = 300;
         gridConfig.paging = {
             "enabled": false,
@@ -678,7 +678,7 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
 
     listGetGridConfig(): TipGridConfig<GtCommCritHistResponseDTO> {
         let gridConfig: TipGridConfig<GtCommCritHistResponseDTO> = GridComponent.getGridDefaultConfig(this.commonCalibrationHistoryListGridContainer);
-        gridConfig.columns = this.commonCalibrationDetailService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.commonCalibrationDetailService.getListGridColumns(this.lang());
         gridConfig.paging = {
             "enabled": false,
             "pageSize": 10,
@@ -795,17 +795,30 @@ export class CommonCalibrationDetailComponent extends CommonCalibrationCommonCon
     }
 
     updateDmWhereUsedList(): void {
-        let dmAttachmentBarComponents = [this.instructionAttachmentBar, this.dmTemplateAttachmentBar];
-        dmAttachmentBarComponents.forEach(att => {
-            att.settings.prevAttachGrp = att.settings.attachmentGrp;
-        });
-        this.instructionAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrp;
-        this.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
-            this.critRecord.critCode, "Criteria Instructions", null);
-        this.dmTemplateAttachmentBar.settings.attachmentGrp = this.critRecord.attachmentGrpTemplate;
-        this.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
-            this.critRecord.critCode, "DM Template Toolbar", null);
-        TipAttachmentBarComponent.updateDmWhereUsedList(dmAttachmentBarComponents);
+        const instructionSettings = this.instructionAttachmentBar.settings();
+        this.instructionAttachSettings = {
+            ...instructionSettings,
+            prevAttachGrp: instructionSettings.attachmentGrp,
+            attachmentGrp: this.critRecord.attachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
+                this.critRecord.critCode, "Criteria Instructions", null)
+        };
+
+        const templateSettings = this.dmTemplateAttachmentBar.settings();
+        this.dmTemplateAttachmentSettings = {
+            ...templateSettings,
+            prevAttachGrp: templateSettings.attachmentGrp,
+            attachmentGrp: this.critRecord.attachmentGrpTemplate,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
+                this.critRecord.critCode, "DM Template Toolbar", null)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.instructionAttachSettings, this.dmTemplateAttachmentSettings],
+            this.instructionAttachmentBar.attachmentService,
+            this.instructionAttachmentBar.lang()
+        );
     }
 
     onCritCodeEdited(): void {

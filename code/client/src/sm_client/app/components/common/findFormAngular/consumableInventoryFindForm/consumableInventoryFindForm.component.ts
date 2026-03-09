@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -29,7 +29,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class ConsumableInventoryFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
 	@Input() qtyOnHand?: boolean;
     @Output() onOkClicked= new EventEmitter<GtInventory[]>();
     multiSelect: boolean = false;
@@ -72,39 +72,39 @@ export class ConsumableInventoryFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'itemNumber',
-                "caption":   this.lang.CONSUMABLE_ITEM
+                "caption":   this.lang()?.CONSUMABLE_ITEM
             },
             {
                 "alignment": 'center',
                 "dataField": 'itemDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption":   this.lang()?.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'location',
-                "caption":   this.lang.STOCK_ROOM_LOCATION
+                "caption":   this.lang()?.STOCK_ROOM_LOCATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'reorder',
-                "caption":   this.lang.REORDER_POINT
+                "caption":   this.lang()?.REORDER_POINT
             },
             {
                 "alignment": 'center',
                 "dataField": 'qtyOnHand',
-                "caption":   this.lang.QUANTITY_ON_HAND
+                "caption":   this.lang()?.QUANTITY_ON_HAND
             },
             {
                 "alignment": 'center',
                 "dataField": 'unitOfMeasure',
-                "caption":   this.lang.UNIT_OF_MEASURE
+                "caption":   this.lang()?.UNIT_OF_MEASURE
             },
             {
                 "alignment": 'center',
                 "dataType":  'date',
                 "dataField": 'lastActivity',
                 "format":    'MM/dd/yyyy',
-                "caption":   this.lang.DATE_LAST_ACTIVE
+                "caption":   this.lang()?.DATE_LAST_ACTIVE
             }
         ];
 
@@ -124,7 +124,7 @@ export class ConsumableInventoryFindFormComponent implements OnInit {
 
         this.angularDataService.getConsumableInventoryList(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.consumableInventoryList;

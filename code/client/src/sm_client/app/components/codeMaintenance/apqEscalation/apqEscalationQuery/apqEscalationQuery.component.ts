@@ -36,7 +36,6 @@ import { CommonModule } from '@angular/common';
 export class ApqEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     apqEscalationQueryService: ApqEscalationQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ApqEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -53,8 +52,6 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
         this.domain = apqEscalationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-    
     }
 
     ngOnInit(): void {
@@ -130,7 +127,7 @@ export class ApqEscalationQuery extends BaseComponentController implements OnIni
     }
 
     getButtonText() {
-        return this.domain.allOpenStatusSelected == false ?  this.vari[0].ALL_OPEN : this.vari[0].CLEAR;
+        return this.domain.allOpenStatusSelected == false ?  this.lang().ALL_OPEN : this.lang().CLEAR;
     }
 
 }

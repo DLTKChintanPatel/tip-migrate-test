@@ -603,7 +603,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setPlanNumber(rr.nextLongOrNull());
             dto.setPlanRevision(rr.nextLongOrNull());
             dto.setPlanApprovalStatus(rr.nextString());
-            dto.setChangeEventNum(rr.nextLongOrNull());
+            dto.setChangeEventNum(rr.nextLongOrZero());
             dto.setOpenNcCount(rr.nextBigDecimalOrZero());
             dto.setNextWorkCenter(rr.nextString());
             dto.setDynamicKey(rr.nextValueAsString());
@@ -639,6 +639,7 @@ public class ShopFloorDAO extends BaseDAO {
                 .baseCte(baseCte)
                 .defaultOrderByColumn(req.getIsInspectionQuery() ? "DATE_ADDED" : "G_WORK_ORDERS_PK")
                 .orderAscendingByDefault(req.getIsInspectionQuery())
+                .tiebreakerOrderByColumn(req.getIsInspectionQuery() ? null : "BATCH_NUMBER")
                 .columnMapping(SfeWorkOrderRouteColumns.toMap())
                 .filterClauseModifier(this::applyFilterPlaceholderReplacements)
                 .sortClauseModifier(this::applySortPlaceholderReplacements)
@@ -1198,7 +1199,7 @@ public class ShopFloorDAO extends BaseDAO {
             dto.setPartDesc(rr.nextString());
             dto.setWorkOrderNoteMtsn(rr.nextLongOrNull());
             dto.setTemplateRoutingSeqIdUsed(rr.nextLongOrNull());
-            dto.setAuditTrailRevision(rr.nextLongOrNull());
+            dto.setAuditTrailRevision(rr.nextLongOrZero());
             dto.setRStatus(rr.nextString());
             dto.setWoSerialCount(rr.nextLongOrNull());
             dto.setPartFamily(rr.nextString());
@@ -5100,6 +5101,9 @@ public class ShopFloorDAO extends BaseDAO {
         }
         StringBuilder sql = new StringBuilder();
         if(!returnJoinedQuery) {
+            // Use ROW_NUMBER() to guarantee exactly one row per WORK_ORDER + BUSINESS_UNIT.
+            // The old MAX(OPDATETIME) approach produced duplicates for serialized work orders
+            // when multiple serials were processed at the same timestamp.
             sql.append(",SNTransCurr AS (\n");
             sql.append("SELECT WORK_ORDER, BUSINESS_UNIT, LAST_OPERATION, \n");
             sql.append("STEP_ORDER, \n");
@@ -5108,14 +5112,23 @@ public class ShopFloorDAO extends BaseDAO {
             sql.append("NEXT_OPERATION_STEP_ORDER_SUB,  \n");
             sql.append("NEXT_WORK_CENTER,  \n");
             sql.append("NEXT_OPERATION  \n");
-            sql.append("FROM SN_TRANS_CURR stc " + lockString + "WHERE (stc.OPDATETIME = (SELECT MAX(OPDATETIME) FROM SN_TRANS_CURR stc2 " + lockString + "WHERE stc.BUSINESS_UNIT = stc2.BUSINESS_UNIT AND stc.WORK_ORDER = stc2.WORK_ORDER \n");
-            sql.append("GROUP BY stc2.WORK_ORDER, stc2.BUSINESS_UNIT)) \n");
+            sql.append("FROM (\n");
+            sql.append("SELECT WORK_ORDER, BUSINESS_UNIT, LAST_OPERATION, STEP_ORDER, STEP_ORDER_SUB, \n");
+            sql.append("NEXT_OPERATION_STEP_ORDER, NEXT_OPERATION_STEP_ORDER_SUB, NEXT_WORK_CENTER, NEXT_OPERATION, \n");
+            sql.append("ROW_NUMBER() OVER (PARTITION BY WORK_ORDER, BUSINESS_UNIT ORDER BY OPDATETIME DESC) AS rn \n");
+            sql.append("FROM SN_TRANS_CURR " + lockString + "\n");
+            sql.append(") t \n");
+            sql.append("WHERE t.rn = 1 \n");
             sql.append(")\n");
 
             sql.append(",SNTransHist AS ( \n");
             sql.append("SELECT WORK_ORDER, BUSINESS_UNIT, NEXT_OPERATION \n");
-            sql.append("FROM SN_TRANS_HIST sth " + lockString + "WHERE (sth.OPDATETIME = (SELECT MAX(OPDATETIME) FROM SN_TRANS_HIST sth2 " + lockString + "WHERE sth.BUSINESS_UNIT = sth2.BUSINESS_UNIT AND sth.WORK_ORDER = sth2.WORK_ORDER \n");
-            sql.append("GROUP BY sth2.WORK_ORDER, sth2.BUSINESS_UNIT)) \n");
+            sql.append("FROM (\n");
+            sql.append("SELECT WORK_ORDER, BUSINESS_UNIT, NEXT_OPERATION, \n");
+            sql.append("ROW_NUMBER() OVER (PARTITION BY WORK_ORDER, BUSINESS_UNIT ORDER BY OPDATETIME DESC) AS rn \n");
+            sql.append("FROM SN_TRANS_HIST " + lockString + "\n");
+            sql.append(") t \n");
+            sql.append("WHERE t.rn = 1 \n");
             sql.append(") \n");
         } else {
             sql.append("LEFT JOIN SNTransCurr SN_TRANS_CURR ON SN_TRANS_CURR.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SN_TRANS_CURR.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");

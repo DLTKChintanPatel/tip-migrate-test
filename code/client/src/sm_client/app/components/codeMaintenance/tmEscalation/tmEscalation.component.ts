@@ -27,7 +27,6 @@ import { CommonModule } from '@angular/common';
 export class TmEscalation extends BaseComponentController implements OnInit, OnDestroy{
     tmEscalationService: TmEscalationService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: TmEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -43,7 +42,6 @@ export class TmEscalation extends BaseComponentController implements OnInit, OnD
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.tmEscalationService = tmEscalationService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 

@@ -2,11 +2,11 @@
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a [routerLink]="['/app/dashboard']">{{vari[0].HOME}}</a>
+            <a [routerLink]="['/app/dashboard']">{{lang().HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a [routerLink]="['/sourceinspection/list']">{{vari[0].SOURCE_INSPECTION}}</a>
+            <a [routerLink]="['/sourceinspection/list']">{{lang().SOURCE_INSPECTION}}</a>
         </li>
     </ul>
 </div>
@@ -17,14 +17,14 @@
             <img src="images/icons/black_icons/receiving_inspection_black.png" title="Source Inspection">
         </span>
     </div>
-    <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].SEQENCE}}">{{vari[0].SEQENCE}} : &nbsp;</div>
-    <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{vari[0].receiverNum}}">{{domain.headerData.receiverNum}}</div>
+    <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().SEQENCE}}">{{lang().SEQENCE}} : &nbsp;</div>
+    <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{lang().receiverNum}}">{{domain.headerData.receiverNum}}</div>
     <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-    <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].STATUS}}">{{vari[0].STATUS}} : &nbsp;</div>
-    <div class="blue-text" style="max-width: 4em; display: inline-block;" attr.title="{{vari[0].inspStatus}}">{{domain.headerData.inspStatus}}</div>
+    <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().STATUS}}">{{lang().STATUS}} : &nbsp;</div>
+    <div class="blue-text" style="max-width: 4em; display: inline-block;" attr.title="{{lang().inspStatus}}">{{domain.headerData.inspStatus}}</div>
     <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
-    <div class="hidden-xs" style="display: inline-block;" attr.title="{{vari[0].ASSIGNED_TO}}">{{vari[0].ASSIGNED_TO}} : &nbsp;</div>
-    <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{vari[0].whoResp}}">{{domain.headerData.whoResp}}</div>
+    <div class="hidden-xs" style="display: inline-block;" attr.title="{{lang().ASSIGNED_TO}}">{{lang().ASSIGNED_TO}} : &nbsp;</div>
+    <div class="blue-text" style="max-width: 8em; display: inline-block;" attr.title="{{lang().whoResp}}">{{domain.headerData.whoResp}}</div>
     <div class="hidden-xs" style="display: inline-block;">
         <a class="open-assignTo" (click)="drilldownAssignedTo()"><i class="glyphicon glyphicon-info-sign"></i></a>
     </div>
@@ -32,9 +32,9 @@
         <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
     </div>
     <div id="purchasingDetail" style="margin-left:10%">
-        <button id='sourceInspectionButton1' class="btn btn-primary" title="{{vari[0].PURCHASING_DETAIL }}" attr.title="{{vari[0].PURCHASING_DETAIL }}" [disabled]="!domain.enablePurchaseDetail"
+        <button id='sourceInspectionButton1' class="btn btn-primary" title="{{lang().PURCHASING_DETAIL }}" attr.title="{{lang().PURCHASING_DETAIL }}" [disabled]="!domain.enablePurchaseDetail"
             (click)="openPoClauseDetail()">
-            <div class="fixed-length" style="width: 120px;">{{vari[0].PURCHASING_DETAIL }}</div>
+            <div class="fixed-length" style="width: 120px;">{{lang().PURCHASING_DETAIL }}</div>
         </button>
     </div>
     <div class="pull-right">
@@ -46,36 +46,36 @@
             <button id='sourceInspectionButton7' class="btn" title="Delete" [disabled]="!canDelete()" [hidden]="hideDelete()" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button id='sourceInspectionButton8' class="btn" title="Save" [disabled]="!canSave()" [hidden]="hideSave()" (click)="saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button id='sourceInspectionButton9' class="btn" title="Cancel" [disabled]="!canCancel()" [hidden]="hideCancel()" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button id='sourceInspectionButton10' class="btn" attr.title="{{vari[0].AUDIT_TRAIL}}" (click)="showAuditTrail()"><i class="fa fa-history"></i></button>
+            <button id='sourceInspectionButton10' class="btn" attr.title="{{lang().AUDIT_TRAIL}}" (click)="showAuditTrail()"><i class="fa fa-history"></i></button>
             <button id='sourceInspectionButton11' class="btn" title="Download" (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>                    
     </div>
 </h4>
 <div style="clear:both;">
     <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
-        <p>{{vari[0].SEQENCE}} <span class="blue-text">{{domain.headerData.receiverNum}}</span></p>
-        <p>{{vari[0].STATUS}} <span class="blue-text">{{domain.headerData.inspStatus}}</span></p>
-        <p>{{vari[0].REVISED_BY}} <span class="blue-text">{{domain.headerData.whoModified}}</span><a class="open-assignTo" (click)="drilldownRevisedBy()"><i class="glyphicon glyphicon-info-sign"></i></a></p>
-        <p>{{vari[0].INSPECTION_QTY}} <span class="blue-text">{{domain.headerData.lotQty}}</span></p>
+        <p>{{lang().SEQENCE}} <span class="blue-text">{{domain.headerData.receiverNum}}</span></p>
+        <p>{{lang().STATUS}} <span class="blue-text">{{domain.headerData.inspStatus}}</span></p>
+        <p>{{lang().REVISED_BY}} <span class="blue-text">{{domain.headerData.whoModified}}</span><a class="open-assignTo" (click)="drilldownRevisedBy()"><i class="glyphicon glyphicon-info-sign"></i></a></p>
+        <p>{{lang().INSPECTION_QTY}} <span class="blue-text">{{domain.headerData.lotQty}}</span></p>
     </div>
 </div>
 <div class="audit-process-wrapper">
     <ul class="nav nav-tabs" role="tablist">
         <li id="auditList" role="presentation"  routerLinkActive="active" style="max-width:7em">
-            <a id="tab_1" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/sourceinspection/list']"
+            <a id="tab_1" attr.title="{{lang().LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/sourceinspection/list']"
                 aria-controls="tab_disposition" role="tab">
-                {{vari[0].LIST}}
+                {{lang().LIST}}
                 </a>
         </li>
         <li id="auditIdentification" role="presentation" routerLinkActive="active" style="max-width:12em">
-            <a id="tab_2" attr.title="{{vari[0].AUDIT_IDENTIFICATION}}" class="inner_tab wrap-lablel" [routerLink]="['/sourceinspection/identification']"
+            <a id="tab_2" attr.title="{{lang().AUDIT_IDENTIFICATION}}" class="inner_tab wrap-lablel" [routerLink]="['/sourceinspection/identification']"
                 aria-controls="tab_disposition" role="tab">
-                {{vari[0].IDENTIFICATION}}
+                {{lang().IDENTIFICATION}}
                 </a>
         </li>
         <li id="auditResults" role="presentation" routerLinkActive="active" style="max-width:8em">
-            <a id="tab_3" attr.title="{{vari[0].AUDIT_RESULTS}}" class="inner_tab wrap-lablel" [routerLink]="['/sourceinspection/results']"
+            <a id="tab_3" attr.title="{{lang().AUDIT_RESULTS}}" class="inner_tab wrap-lablel" [routerLink]="['/sourceinspection/results']"
                 aria-controls="tab_disposition" role="tab">
-                {{vari[0].RESULTS}}
+                {{lang().RESULTS}}
                 </a>
         </li>
     </ul>
@@ -86,7 +86,7 @@
         <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
             <div class="modal-content">
                 <div class="modal-header" style="background-color:#3f4f62;">
-                    <h5 class="modal-title text-center" style="color:white;">{{vari[0].CREATE_SOURCE_INSP}}</h5>
+                    <h5 class="modal-title text-center" style="color:white;">{{lang().CREATE_SOURCE_INSP}}</h5>
                 </div>
                 <div class="modal-body">
                     <div class="row">
@@ -94,7 +94,7 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="col-sm-4">
-                                        <label>{{vari[0].SUPPLIER}}</label><span class="required">*</span>
+                                        <label>{{lang().SUPPLIER}}</label><span class="required">*</span>
                                     </div>
                                     <div class="col-sm-8" *ngIf="!internalUser">
                                         <div>
@@ -111,12 +111,12 @@
                                         <br/>
                                     </div>
                                     <div *ngIf="invalidSupplier" class="alert alert-danger">
-                                        <strong>{{vari[0].SUPPLIER_REQUIRED}}</strong>
+                                        <strong>{{lang().SUPPLIER_REQUIRED}}</strong>
                                     </div>
                                 </div>
                                 <div class="col-sm-12" *ngIf="userData.businessUnitObj.activateSupplierBySiteCode == 'T'">
                                     <div class="col-sm-4">
-                                        <label>{{vari[0].SITE_CODE}}</label>
+                                        <label>{{lang().SITE_CODE}}</label>
                                     </div>
                                     <div class="col-sm-8" *ngIf="!internalUser">
                                         <div>
@@ -135,26 +135,26 @@
                                         <br/>
                                     </div>
                                     <div *ngIf="invalidSiteCode" class="alert alert-danger">
-                                        <strong>{{vari[0].SITECODE_REQUIRED}}</strong>
+                                        <strong>{{lang().SITECODE_REQUIRED}}</strong>
                                     </div>
                                 </div>
                                 <div class="col-sm-12">
                                     <div class="col-sm-4">
-                                        <label>{{vari[0].PO_NUMBER}}</label><span class="required" *ngIf="appliesToSiPoNumber && !siPoLock && poValidate == 'V' && ((releaseNum || releaseNum == 0) && !siPoLineLock)">*</span>
+                                        <label>{{lang().PO_NUMBER}}</label><span class="required" *ngIf="appliesToSiPoNumber && !siPoLock && poValidate == 'V' && ((releaseNum || releaseNum == 0) && !siPoLineLock)">*</span>
                                     </div>
                                     <div class="col-sm-8">
                                         <input id='sourceInspection4' type="text" [(ngModel)]="poNumber" (blur)="poNumberBlur()" 
                                             class="form-control" capitalize="true">
                                         <span (click)="insertPoNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i class="fa fa-ellipsis-v"></i></span>
                                         <div *ngIf="invalidPO" class="alert alert-danger">
-                                            <strong>{{vari[0].ENTER_VALID_PO}}</strong>
+                                            <strong>{{lang().ENTER_VALID_PO}}</strong>
                                         </div>
                                         <br/>
                                     </div>
                                 </div>
                                 <div class="col-sm-12">
                                     <div class="col-sm-4">
-                                        <label>{{vari[0].RELEASE_NUM}}</label><!-- <span *ngIf="!siPoLineLock" class="required">*</span>-->
+                                        <label>{{lang().RELEASE_NUM}}</label><!-- <span *ngIf="!siPoLineLock" class="required">*</span>-->
                                     </div>
                                     <div class="col-sm-8">
                                         <input id='sourceInspection5' type="text" validate-number [(ngModel)]="releaseNum" (blur)="populateFields()" class="form-control uppercase" [disabled]="siPoLineLock">
@@ -163,20 +163,20 @@
                                 </div>
                                 <div class="col-sm-12">
                                     <div class="col-sm-4">
-                                        <label>{{vari[0].PO_LINE_NUMBER}}</label><span *ngIf="reqPoLineSI && appliesToSiNumber && !siPoLineLock" class="required">*</span>
+                                        <label>{{lang().PO_LINE_NUMBER}}</label><span *ngIf="reqPoLineSI && appliesToSiNumber && !siPoLineLock" class="required">*</span>
                                     </div>
                                     <div class="col-sm-8">
                                         <input id='sourceInspection6' type="text" [(ngModel)]="poLineNumber" (blur)="populateFields()" 
                                             class="form-control" [disabled]="siPoLineLock" validate-number>
                                         <div *ngIf="invalidPOLine" class="alert alert-danger">
-                                            <strong>{{vari[0].ENTER_VALID_POLINE}}</strong>
+                                            <strong>{{lang().ENTER_VALID_POLINE}}</strong>
                                         </div>
                                         <br/>
                                     </div>
                                 </div>
                                 <div class="col-sm-12">
                                     <div class="col-sm-4">
-                                        <label>{{vari[0].PART_NUMBER}}</label>
+                                        <label>{{lang().PART_NUMBER}}</label>
                                     </div>
                                     <div class="col-sm-8">
                                         <input id='sourceInspection7' type="text" [(ngModel)]="siPoPartNumber" class="form-control uppercase" disabled name="none" autocomplete="off">
@@ -185,7 +185,7 @@
                                 </div>
                                 <div class="col-sm-12">
                                     <div class="col-sm-4">
-                                        <label>{{vari[0].PART_REVISION}}</label>
+                                        <label>{{lang().PART_REVISION}}</label>
                                     </div>
                                     <div class="col-sm-8">
                                         <input id='sourceInspection8' type="text" [(ngModel)]="siPoPartRevision"
@@ -195,28 +195,28 @@
                                 </div>
                                 <div class="col-sm-12">
                                     <div class="col-sm-4">
-                                        <label>{{vari[0].INSPQTY}}</label><span class="required">*</span>
+                                        <label>{{lang().INSPQTY}}</label><span class="required">*</span>
                                     </div>
                                     <div class="col-sm-8">
                                         <input type="text" validate-number id="inspQty" class="form-control" min="0" [(ngModel)]="inspQty" (blur)="validateInspQty(inspQty)">
                                         <div *ngIf="InspQtyError" class="alert alert-danger">
-                                            <strong>{{vari[0].INSPQTY_NOT_GT}} {{availableQty}}.</strong>
+                                            <strong>{{lang().INSPQTY_NOT_GT}} {{availableQty}}.</strong>
                                         </div>
                                         <div *ngIf="minusQty" class="alert alert-danger">
-                                            <strong>{{vari[0].INSPQTY_NOT_LT}}</strong>
+                                            <strong>{{lang().INSPQTY_NOT_LT}}</strong>
                                         </div>
                                         <div *ngIf="zeroQty" class="alert alert-danger">
-                                            <strong>{{vari[0].QTY_NOT_AVAILABLE_FOR_INSP}}.</strong>
+                                            <strong>{{lang().QTY_NOT_AVAILABLE_FOR_INSP}}.</strong>
                                         </div>
                                         <!-- <div *ngIf="requiredInspQty" class="alert alert-danger">
-                                            <strong>{{vari[0].INSP_QTY_REQ}}.</strong>
+                                            <strong>{{lang().INSP_QTY_REQ}}.</strong>
                                         </div> -->
                                         <br/>
                                     </div>
                                 </div>
                                 <div class="col-sm-12">
                                     <div class="col-sm-4">
-                                        <label>{{vari[0].DATE_SCHEDULING}}</label>
+                                        <label>{{lang().DATE_SCHEDULING}}</label>
                                     </div>
                                     <div class="col-sm-8">
                                         <tip-date-field
@@ -229,7 +229,7 @@
                                 </div>
                                 <div class="col-sm-12">
                                     <div class="col-sm-4">
-                                        <label>{{vari[0].MANUFACTURER}}</label>
+                                        <label>{{lang().MANUFACTURER}}</label>
                                     </div>
                                     <div class="col-sm-8">
                                         <input id='sourceInspection10' type="text" class="form-control" [(ngModel)]="siPomfgPartNumber" 
@@ -238,14 +238,14 @@
                                             <i class="fa fa-ellipsis-v"></i>
                                         </span>
                                         <div *ngIf="manufactureReq" class="alert alert-danger">
-                                            <strong>{{vari[0].MANUFACTURER_REQ}}.</strong>
+                                            <strong>{{lang().MANUFACTURER_REQ}}.</strong>
                                         </div>
                                         <br/>
                                     </div>
                                 </div>
                                 <div class="col-sm-12">
                                     <div class="col-sm-4">
-                                        <label>{{vari[0].SERIALIZED_REC}}</label>
+                                        <label>{{lang().SERIALIZED_REC}}</label>
                                     </div>
                                     <div class="col-sm-8">
                                         <input id='sourceInspection11' type="checkbox" [(ngModel)]="siPartTraceBySerialNumber" [disabled]="disPartTraceBySerialNumber" (ngModelChange)="updatePartTraceBySerialNum()"
@@ -255,18 +255,18 @@
                                 </div>
                                 <div class="col-sm-12">
                                     <div class="col-sm-4">
-                                        <label>{{vari[0].ASSIGNED_TO}}</label>
+                                        <label>{{lang().ASSIGNED_TO}}</label>
                                     </div>
                                     <div class="col-sm-8">
                                         <input id='sourceInspection12' type="text" [(ngModel)]="internalContact" class="form-control" maxlength="8" name="none" autocomplete="off">
-                                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(internalContact, vari[0].ASSIGNED_TO, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(internalContact, lang().ASSIGNED_TO, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                                     </div>
                                 </div>
                                 <div class="col-sm-12" *ngIf="invalidContacts">
                                     <div class="alert alert-danger">
-                                        <strong>{{vari[0].NO_INTERNAL_CONTACTS}}</strong>
+                                        <strong>{{lang().NO_INTERNAL_CONTACTS}}</strong>
                                     </div>
-                                    <div><button id='sourceInspectionButton12' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="clearContactsWarning()"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button></div>
+                                    <div><button id='sourceInspectionButton12' type="button" class="btn btn-primary" attr.title="{{lang().OK }}" (click)="clearContactsWarning()"><div class="fixed-length" style="width: 30px;">{{ lang().OK }}</div></button></div>
                                 </div>
                             </div>
                         </div>
@@ -274,9 +274,9 @@
                 </div>
                 <div>
                     <div class="modal-footer">
-                        <button id='sourceInspectionButton13' type="button" class="btn-sm" *ngIf="!internalUser" (click)="getInternalContact()">{{vari[0].ASSI_INT_CONT}}</button>
-                        <button id='sourceInspectionButton14' type="button" class="btn-sm btn-primary" (click)="siCreate()" [disabled]="invalidInput">{{vari[0].CREATE_SI}}</button>
-                        <button id='sourceInspectionButton15' type="button" class="btn-sm" (mousedown)="cancelSI()" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                        <button id='sourceInspectionButton13' type="button" class="btn-sm" *ngIf="!internalUser" (click)="getInternalContact()">{{lang().ASSI_INT_CONT}}</button>
+                        <button id='sourceInspectionButton14' type="button" class="btn-sm btn-primary" (click)="siCreate()" [disabled]="invalidInput">{{lang().CREATE_SI}}</button>
+                        <button id='sourceInspectionButton15' type="button" class="btn-sm" (mousedown)="cancelSI()" data-dismiss="modal">{{lang().CANCEL}}</button>
                     </div>
                 </div>
             </div>
@@ -287,11 +287,11 @@
         <div class="modal-dialog" role="document" style="margin-top: 160px;">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-title text-center">{{vari[0].DOC_REASSIGNMENTS}}</h5>
+                    <h5 class="modal-title text-center">{{lang().DOC_REASSIGNMENTS}}</h5>
                 </div>
                 <div class="modal-body">
                     <div class="col-sm-4 ">
-                        <label attr.title="{{vari[0].ASSIGNEE_LOGINID_APPR_GRP }}"> {{ vari[0].ASSIGNEE_LOGINID_APPR_GRP}}</label>
+                        <label attr.title="{{lang().ASSIGNEE_LOGINID_APPR_GRP }}"> {{ lang().ASSIGNEE_LOGINID_APPR_GRP}}</label>
                     </div>
                     <div class="col-sm-8 has-feedback">
                         <select id='sourceInspectionDropdown4' [(ngModel)]="newWhoResp" class="form-control" >
@@ -299,16 +299,16 @@
                         </select>
                     </div>
                     <div class="hidden-xs" style="display: inline-block;">
-                        <a class="open-assignTo" (click)="viewInfoDrilldown(newWhoResp, vari[0].ASSIGNEE_LOGINID_APPR_GRP, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></a>
+                        <a class="open-assignTo" (click)="viewInfoDrilldown(newWhoResp, lang().ASSIGNEE_LOGINID_APPR_GRP, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></a>
                     </div>
                 </div>
                 <div>
                     <span><p> </p></span>
                 </div>
                 <div class="modal-footer">
-                    <button id='sourceInspectionButton16' type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL }}" data-dismiss="modal" style="z-index: 2000;"><div class="fixed-length" style="width: 55px;">{{ vari[0].CANCEL }}</div></button>
-                    <button id='sourceInspectionButton17' type="button" class="btn btn-primary" attr.title="{{vari[0].OK }}" (click)="populateInternalContact()" data-dismiss="modal"
-                        style="z-index: 2000;"><div class="fixed-length" style="width: 30px;">{{ vari[0].OK }}</div></button>
+                    <button id='sourceInspectionButton16' type="button" class="btn btn-default" attr.title="{{lang().CANCEL }}" data-dismiss="modal" style="z-index: 2000;"><div class="fixed-length" style="width: 55px;">{{ lang().CANCEL }}</div></button>
+                    <button id='sourceInspectionButton17' type="button" class="btn btn-primary" attr.title="{{lang().OK }}" (click)="populateInternalContact()" data-dismiss="modal"
+                        style="z-index: 2000;"><div class="fixed-length" style="width: 30px;">{{ lang().OK }}</div></button>
                 </div>
             </div>
         </div>
@@ -321,8 +321,8 @@
                     {{infoMessage}}
                 </div>
                 <div class="modal-footer">
-                    <button id='sourceInspectionButton18' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].YES }}"><div class="fixed-length" style="width: 30px;">Yes</div></button>
-                    <button id='sourceInspectionButton19' type="button" class="btn btn-primary" data-dismiss="modal" (click)="setDefaultTraceBySerial()" attr.title="{{vari[0].NO }}"><div class="fixed-length" style="width: 30px;">No</div></button>
+                    <button id='sourceInspectionButton18' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().YES }}"><div class="fixed-length" style="width: 30px;">Yes</div></button>
+                    <button id='sourceInspectionButton19' type="button" class="btn btn-primary" data-dismiss="modal" (click)="setDefaultTraceBySerial()" attr.title="{{lang().NO }}"><div class="fixed-length" style="width: 30px;">No</div></button>
                 </div>
             </div>
         </div>
@@ -336,8 +336,8 @@
                     {{warningMessage}}
                 </div>
                 <div class="modal-footer">
-                    <button id='sourceInspectionButton20' type="button" class="btn btn-primary" data-dismiss="modal" (click)="siDbCreate()" attr.title="{{vari[0].YES }}"><div class="fixed-length" style="width: 30px;">{{vari[0].YES }}</div></button>
-                    <button id='sourceInspectionButton21' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vari[0].NO }}</div></button>
+                    <button id='sourceInspectionButton20' type="button" class="btn btn-primary" data-dismiss="modal" (click)="siDbCreate()" attr.title="{{lang().YES }}"><div class="fixed-length" style="width: 30px;">{{lang().YES }}</div></button>
+                    <button id='sourceInspectionButton21' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().NO }}"><div class="fixed-length" style="width: 30px;">{{lang().NO }}</div></button>
                 </div>
             </div>
         </div>
@@ -352,8 +352,8 @@
                     {{warningMessage}}
                 </div>
                 <div class="modal-footer">
-                    <button id='sourceInspectionButton22' type="button" class="btn btn-primary" data-dismiss="modal" (click)="poResolve(true)" attr.title="{{vari[0].YES }}"><div class="fixed-length" style="width: 30px;">{{vari[0].YES }}</div></button>
-                    <button id='sourceInspectionButton23' type="button" class="btn btn-primary" data-dismiss="modal" (click)="poReject(warningMessage)" attr.title="{{vari[0].NO }}"><div class="fixed-length" style="width: 30px;">{{vari[0].NO }}</div></button>
+                    <button id='sourceInspectionButton22' type="button" class="btn btn-primary" data-dismiss="modal" (click)="poResolve(true)" attr.title="{{lang().YES }}"><div class="fixed-length" style="width: 30px;">{{lang().YES }}</div></button>
+                    <button id='sourceInspectionButton23' type="button" class="btn btn-primary" data-dismiss="modal" (click)="poReject(warningMessage)" attr.title="{{lang().NO }}"><div class="fixed-length" style="width: 30px;">{{lang().NO }}</div></button>
                 </div>
             </div>
         </div>
@@ -367,7 +367,7 @@
                     {{warningMessage}}
                 </div>
                 <div class="modal-footer">
-                    <button id='sourceInspectionButton24' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+                    <button id='sourceInspectionButton24' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
                 </div>
             </div>
         </div>
@@ -399,7 +399,7 @@
                 <div class="col-sm-12 col-md-12 col-lg-12">
             
                     <tip-attachment-bar #commentsAttachment
-                    [vari]="vari"
+                    [lang]="lang()"
                     [(settings)]="poDetailAttachSettings"
                 ></tip-attachment-bar>
                 </div>
@@ -414,7 +414,7 @@
                 <div class="col-sm-12 col-md-12 col-lg-12">
                  
                     <tip-attachment-bar #instructionAttachment
-                    [vari]="vari"
+                    [lang]="lang()"
                     [(settings)]="poLineAttachSettings"
                   
                 ></tip-attachment-bar>
@@ -427,7 +427,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='sourceInspectionButton26' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}">
+                <button id='sourceInspectionButton26' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}">
                     <div class="fixed-length" style="width: 30px;">Ok</div>
                 </button>
             </div>
@@ -435,21 +435,19 @@
     </div>
 </div>
 
-<!-- <tipinfodrilldownform lang='vari[0]' pagescope='vm'></tipinfodrilldownform> -->
-
-<tip-info-drill-down [lang]="vari[0]"  *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
+<tip-info-drill-down [lang]="lang()"  *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>
 
  
 <!-- Supplier Find Form -->
- <tip-supplier-find-form [lang]="vari[0]" (onOkClicked)="supplierFindFormGridClickOK($event)"  *ngIf="supplierFindForm.componentLoaded"></tip-supplier-find-form>
+ <tip-supplier-find-form [lang]="lang()" (onOkClicked)="supplierFindFormGridClickOK($event)"  *ngIf="supplierFindForm.componentLoaded"></tip-supplier-find-form>
     
 <!-- PO Number Find Form -->
-<tip-po-number-find-form [lang]="vari[0]" (onOkClicked)="poNumberFindFormGridClickOK($event)" *ngIf="poNumberFindForm.componentLoaded"></tip-po-number-find-form>
+<tip-po-number-find-form [lang]="lang()" (onOkClicked)="poNumberFindFormGridClickOK($event)" *ngIf="poNumberFindForm.componentLoaded"></tip-po-number-find-form>
 
 <!-- Manufacturer find form -->
-<tip-manufacturer-find-form [lang]="vari[0]" (onOkClicked)="manufacturerFindFormGridClickOK($event)" *ngIf="manufacturerFindForm.componentLoaded"></tip-manufacturer-find-form>
+<tip-manufacturer-find-form [lang]="lang()" (onOkClicked)="manufacturerFindFormGridClickOK($event)" *ngIf="manufacturerFindForm.componentLoaded"></tip-manufacturer-find-form>
 
 
 <!-- Audit Trail modal -->
-<tip-audit-trail [vari]="vari" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
+<tip-audit-trail [lang]="lang()" *ngIf="auditTrailComponent.componentLoaded"></tip-audit-trail>
 

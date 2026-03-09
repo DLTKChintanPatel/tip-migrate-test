@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
@@ -33,7 +33,7 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 })
 
 export class RecordLockFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
     findForm: FindFormDataType;
@@ -72,43 +72,43 @@ export class RecordLockFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'lockSn',
-                "caption":   this.lang.SEQUENCE_NUMBER
+                "caption":   this.lang()?.SEQUENCE_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'lockValue',
-                "caption":   this.lang.LOCK_VALUE
+                "caption":   this.lang()?.LOCK_VALUE
             },
             {
                 "alignment": 'center',
                 "dataField": 'lockBy',
-                "caption":   this.lang.LOCKED_BY
+                "caption":   this.lang()?.LOCKED_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'lockDate',
                 "dataType":  'date',
-                "caption":   this.lang.DATE_LOCKED
+                "caption":   this.lang()?.DATE_LOCKED
             },
             {
                 "alignment": 'center',
                 "dataField": 'moduleCode',
-                "caption":   this.lang.MODULE
+                "caption":   this.lang()?.MODULE
             },
             {
                 "alignment": 'center',
                 "dataField": 'recordLocked',
-                "caption":   this.lang.LOCK_STATUS
+                "caption":   this.lang()?.LOCK_STATUS
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption":   this.lang()?.BUSINESS_UNIT
             },
             {
                 "alignment": 'center',
                 "dataField": 'lockedForOffline',
-                "caption":   this.lang.LOCKED_FOR_OFFLINE
+                "caption":   this.lang()?.LOCKED_FOR_OFFLINE
             }
         ];
 
@@ -144,7 +144,7 @@ export class RecordLockFindFormComponent implements OnInit {
 
         this.angularDataService.findRecordLockList(params).subscribe(data =>{
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.lockFileList;
@@ -178,7 +178,7 @@ export class RecordLockFindFormComponent implements OnInit {
 
     dateChanged(dateField?: string) {
         if (this.findForm.lockDateFrom && this.findForm.lockDateTo && this.findForm.lockDateFrom > this.findForm.lockDateTo) {
-            let warningMessage = this.lang['FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE'] ? this.lang['FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE'] : 'FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE';
+            let warningMessage = this.lang()?.['FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE'] ? this.lang()?.['FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE'] : 'FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE';
             this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.findForm[dateField] = null;
             });

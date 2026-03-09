@@ -2,24 +2,24 @@
 <div class=" white-bk ">
     <div class="row margin-btn-rows">
         <div class="col-md-8 col-sm-8">
-            <h5><strong>{{vari[0].WORK_ORDER_RELATION}}</strong></h5>
+            <h5><strong>{{lang().WORK_ORDER_RELATION}}</strong></h5>
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
                 <button id='tcmWorkOrderRelationButton1' [disabled]="isScreenReadOnly || !domain.currentSelectedRecord.childWorkOrder || domain.canSubmit" class="btn btn-md btn-primary ng-binding" [hidden]="userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'"
-                 (click)="printSheet()">{{vari[0].PRINT_SHEET}}</button>
-                <button id='tcmWorkOrderRelationButton2' [disabled]="isScreenReadOnly || !domain.canSubmit" class="btn btn-md btn-primary ng-binding" (click)="submitData()">{{vari[0].SUBMIT}}</button>
-                <button id='tcmWorkOrderRelationButton3' [disabled]="isScreenReadOnly || cancelButtonDisabled()" class="btn btn-md btn-primary ng-binding" (mousedown)="cancelAllChanges()">{{vari[0].CANCEL}}</button>
+                 (click)="printSheet()">{{lang().PRINT_SHEET}}</button>
+                <button id='tcmWorkOrderRelationButton2' [disabled]="isScreenReadOnly || !domain.canSubmit" class="btn btn-md btn-primary ng-binding" (click)="submitData()">{{lang().SUBMIT}}</button>
+                <button id='tcmWorkOrderRelationButton3' [disabled]="isScreenReadOnly || cancelButtonDisabled()" class="btn btn-md btn-primary ng-binding" (mousedown)="cancelAllChanges()">{{lang().CANCEL}}</button>
             </div>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-6 col-xs-10">
             <div class="row no-gutters has-feedback">
-                <label class="ng-binding">{{vari[0].PARENT_WORK_ORDER}}</label>
+                <label class="ng-binding">{{lang().PARENT_WORK_ORDER}}</label>
                 <input type="text" id="tcmWorkOrderParentInput" [(ngModel)]="domain.currentInputField.parentWorkOrder"
                     class="form-control ng-pristine ng-valid ng-not-empty ng-touched" [disabled]="isScreenReadOnly"
-                    (keydown)="handleKeypressOnParentWorkOrder($event)" capitalize="true" name="tcmWorkOrderParentInput" autocomplete="off" (focus)="helpModalListener(vari[0].PARENT_WORK_ORDER, 'Parent_Work_Order')"/>
+                    (keydown)="handleKeypressOnParentWorkOrder($event)" capitalize="true" name="tcmWorkOrderParentInput" autocomplete="off" (focus)="helpModalListener(lang().PARENT_WORK_ORDER, 'Parent_Work_Order')"/>
                 <span
                     (click)="(isCreatingNew || domain.currentBuffer.length <= 0) && !isScreenReadOnly && openWorkOrderFindForm('parent')"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
@@ -43,10 +43,10 @@
                 </span>
             </div>
             <div class="row no-gutters has-feedback">
-                <label class="ng-binding">{{vari[0].CHILD_WORK_ORDER}}</label>
+                <label class="ng-binding">{{lang().CHILD_WORK_ORDER}}</label>
                 <input type="text" id="tcmWorkOrderChildInput" [(ngModel)]="domain.currentInputField.childWorkOrder"
                     class="form-control ng-pristine ng-valid ng-not-empty ng-touched" [disabled]="isScreenReadOnly"
-                    (ngModelChange)="childWorkOrderChanged()" capitalize="true" name="tcmWorkOrderChildInput" autocomplete="off" (focus)="helpModalListener(vari[0].CHILD_WORK_ORDER, 'Child_Work_Order')"/>
+                    (ngModelChange)="childWorkOrderChanged()" capitalize="true" name="tcmWorkOrderChildInput" autocomplete="off" (focus)="helpModalListener(lang().CHILD_WORK_ORDER, 'Child_Work_Order')"/>
                 <span
                     (click)="!isScreenReadOnly && openWorkOrderFindForm('child')"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
@@ -73,7 +73,7 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-7 col-sm-6">
-            <h5>{{vari[0].PARENT_CHILD_WORK_ORDER_RELATION}}</h5>
+            <h5>{{lang().PARENT_CHILD_WORK_ORDER_RELATION}}</h5>
         </div>
         <div class="col-md-5 col-sm-6">
             <div class="pull-right">
@@ -98,9 +98,9 @@
     <router-outlet></router-outlet>
 </div>
 <tip-work-order-find-form 
-    [lang]="vari[0]" 
+    [lang]="lang()" 
     *ngIf="workOrderFindForm.componentLoaded"
     (onOkClicked)="selectParentWorkOrderFind($event)"
     (onChildOkClicked)="selectChildWorkOrderFind($event)">
 </tip-work-order-find-form>
-<tip-download-file [vari]="vari[0]"></tip-download-file>
+<tip-download-file [lang]="lang()"></tip-download-file>

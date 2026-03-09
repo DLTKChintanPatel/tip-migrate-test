@@ -4,34 +4,38 @@
         <div class="col-sm-12">
             <div class="row">
                 <div class="col-sm-12">
-                    <div class="row"><h4>{{vari[0].EVENT_HISTORY}}</h4></div>
+                    <div class="row"><h4>{{lang().EVENT_HISTORY}}</h4></div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-4">
                     <div class="row">
-                        <button id='tcManageIndentureEventHistoryButton1' class="btn btn-md btn-default" type="button" (click)="addLogEvent()" [disabled]="!showGrid" attr.title="{{vari[0].LOG_EVENT}}">{{vari[0].LOG_EVENT}}</button>
+                        <button id='tcManageIndentureEventHistoryButton1' class="btn btn-md btn-default" type="button" (click)="addLogEvent()" [disabled]="!showGrid()" attr.title="{{lang().LOG_EVENT}}">{{lang().LOG_EVENT}}</button>
                     </div>
                 </div>
                 <div class="col-sm-8">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
-                            <input id='tcManageIndentureEventHistory1' type="text" class="form-control" ngDefaultControl [ngModel]="selectedRow?.partNumber" readonly name="none" autocomplete="off"/>
+                            <label attr.title="{{lang().PART_NUMBER}}">{{lang().PART_NUMBER}}</label>
+                            <input id='tcManageIndentureEventHistory1' type="text" class="form-control" ngDefaultControl [ngModel]="selectedRow()?.partNumber" readonly name="none" autocomplete="off"/>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
-                            <label attr.title="{{vari[0].SERIAL_NUMBER}}">{{vari[0].SERIAL_NUMBER}}</label>
-                            <input id='tcManageIndentureEventHistory2' type="text" class="form-control" ngDefaultControl [ngModel]="selectedRow?.serialNumber" readonly name="none" autocomplete="off"/>
+                            <label attr.title="{{lang().SERIAL_NUMBER}}">{{lang().SERIAL_NUMBER}}</label>
+                            <input id='tcManageIndentureEventHistory2' type="text" class="form-control" ngDefaultControl [ngModel]="selectedRow()?.serialNumber" readonly name="none" autocomplete="off"/>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <!-- <tcmanageindenturelogevents *ngIf="showGrid"/> -->
-                    <log-events-log-event *ngIf="showGrid"></log-events-log-event>
+                    <!-- @if (showGrid()) {
+                        <tcmanageindenturelogevents/>
+                    } -->
+                    @if (showGrid()) {
+                        <log-events-log-event></log-events-log-event>
+                    }
                 </div>
             </div>
         </div>
@@ -46,20 +50,20 @@
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header text-center">
-                <h4 class="modal-title">{{vari[0].EVENT_TYPE}}</h4>
+                <h4 class="modal-title">{{lang().EVENT_TYPE}}</h4>
             </div>
             <div class="modal-body">
                 <tip-grid
                     [gridContainer]="eventTypeListGridContainer"
-                    [gridConfig]="eventTypeListGridConfig"
-                    [results]="eventTypeListGridData"
+                    [gridConfig]="eventTypeListGridConfig()"
+                    [results]="eventTypeListGridData()"
                     [stateGenericName]="eventTypeListGenericName"
-                    [lang]= "vari[0]">
+                    [lang]= "lang()">
                 </tip-grid>
             </div>
             <div class="modal-footer">
-                <button id='tcManageIndentureEventHistoryButton2' type="button" class="btn btn-default" attr.title="{{vari[0].CANCEL}}" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button id='tcManageIndentureEventHistoryButton3' type="button" class="btn btn-primary" [disabled]="eventTypeOkDisabled" attr.title="{{vari[0].OK}}" (click)="selectEventType()" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='tcManageIndentureEventHistoryButton2' type="button" class="btn btn-default" attr.title="{{lang().CANCEL}}" data-dismiss="modal">{{lang().CANCEL}}</button>
+                <button id='tcManageIndentureEventHistoryButton3' type="button" class="btn btn-primary" [disabled]="eventTypeOkDisabled()" attr.title="{{lang().OK}}" (click)="selectEventType()" data-dismiss="modal">{{lang().OK}}</button>
             </div>
         </div>
     </div>

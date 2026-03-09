@@ -70,7 +70,6 @@ export class CharManagementFormView extends CharManagementCommonController imple
     domain: CharManagementDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     readOnly: boolean;
     charManagementDomain: CharManagementDomain;
     toggledOverlay: boolean;
@@ -368,7 +367,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -461,7 +460,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.detectionParams = {};
         this.originalParams = {};
         this.combineMode = false;
-        this.mergeLabel = this.vari[0].MERGE;
+        this.mergeLabel = this.lang().MERGE;
         this.bubblesToCombine = [];
         this.autoScans = [];
         this.initDetectionParams();
@@ -817,9 +816,9 @@ export class CharManagementFormView extends CharManagementCommonController imple
     initDetectionParams() {
         this.autoScanDetectionParams = {
             //populating autoScanDetectionParams from system properties
-            "whiteSpaceParam":       lodash.get(this.vari[0], 'autoScanDetectionParams.WHITE_SPACE_PARAM', 20),
-            "maxFontLineWidthParam": lodash.get(this.vari[0], 'autoScanDetectionParams.MAX_FONTLINE_WIDTH_PARAM', 10),
-            "minTextWidthParam":     lodash.get(this.vari[0], 'autoScanDetectionParams.MIN_TEXT_WIDTH_PARAM', 40),
+            "whiteSpaceParam":       lodash.get(this.lang(), 'autoScanDetectionParams.WHITE_SPACE_PARAM', 20),
+            "maxFontLineWidthParam": lodash.get(this.lang(), 'autoScanDetectionParams.MAX_FONTLINE_WIDTH_PARAM', 10),
+            "minTextWidthParam":     lodash.get(this.lang(), 'autoScanDetectionParams.MIN_TEXT_WIDTH_PARAM', 40),
             "greyScaleParam":        this.getGreyScaleValueForAutoScan()
         };
         this.nameplateDetectionParams = {
@@ -993,13 +992,40 @@ export class CharManagementFormView extends CharManagementCommonController imple
         }
     }
 
+    // Returns a new canvas with the source image rotated by angleDegrees (positive = CW).
+    // Used to pre-rotate vertical-text selections before passing to Tesseract.
+    createRotatedCanvas(sourceCanvas: HTMLCanvasElement, angleDegrees: number): HTMLCanvasElement {
+        const rad = (angleDegrees * Math.PI) / 180;
+        const isNinetyDeg = Math.abs(angleDegrees % 180) === 90;
+        const rotated = document.createElement('canvas');
+        rotated.width  = isNinetyDeg ? sourceCanvas.height : sourceCanvas.width;
+        rotated.height = isNinetyDeg ? sourceCanvas.width  : sourceCanvas.height;
+        const ctx = rotated.getContext('2d');
+        ctx.translate(rotated.width / 2, rotated.height / 2);
+        ctx.rotate(rad);
+        ctx.drawImage(sourceCanvas, -sourceCanvas.width / 2, -sourceCanvas.height / 2);
+        return rotated;
+    }
+
     detect() {
         let self = this;
         let bufferCanvas = document.getElementById('cropped') as HTMLCanvasElement;
         if (this.manualMode) {
             this.showLoadPanel();
         }
-        this.domain.tesseractWorker.recognize(bufferCanvas.toDataURL())
+
+        // If the selection is taller than wide the text is vertical (270° rotation).
+        // Rotate the full buffer canvas 90° CW so each character appears horizontal for OCR.
+        // Using the full buffer canvas (not a cropped region) avoids clipping edge characters
+        // that cropInBufferCanvas draws with a +1 pixel overflow beyond selW/selH.
+        const selH = Math.round(this.detectionParams?.height || 0);
+        const selW = Math.round(this.detectionParams?.width  || 0);
+        let canvasForOcr = bufferCanvas;
+        if (selH > selW) {
+            canvasForOcr = this.createRotatedCanvas(bufferCanvas, 90);
+        }
+
+        this.domain.tesseractWorker.recognize(canvasForOcr.toDataURL())
             .then(({ "data": { text } }) => {
                 if (text && self.detectingHighestSegments) {
                     self.updateHighestSeg(self, text);
@@ -1265,7 +1291,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         let removeList = [];
         for (let i = 0; i < this.bubblesToCombine.length; i++) {
             bubble = this.getBubbleElement(this.bubblesToCombine[i]);
-            combinedText = bubble.value + combinedText;
+            combinedText = bubble.value.trim() + (combinedText ? ' ' + combinedText : '');
             let values = this.updateCombinedParams(bubble.location.x, combinedX,
                 bubble.location.width, combinedWidth);
             combinedX = values[0];
@@ -1318,7 +1344,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         if (this.selectionMode) {
             this.combineBubbles();
         } else if (this.combineMode) {
-            this.mergeLabel = this.vari[0].MERGE;
+            this.mergeLabel = this.lang().MERGE;
             this.combineBubbles();
         } else {
             this.bubbleElements.sort(function(a, b) {
@@ -1329,7 +1355,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
             this.colorCircle(bubble.circle, this.combiningBubbleColor);
             this.stage.update();
             this.combineMode = true;
-            this.mergeLabel = this.vari[0].MERGE_ALL_SELECTED;
+            this.mergeLabel = this.lang().MERGE_ALL_SELECTED;
         }
         this.listElement.style.display = "none";
     }
@@ -2114,6 +2140,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
         let charDimList = [];
         let critRecordList = [];
         textRows = textRows.filter(row => !isNullOrEmptyString(row));
+        textRows = this.consolidateVerticalTextRows(textRows);
         let hasMultiple = textRows.length > 1;
         let index = 1;
         textRows.forEach(textRow => {
@@ -2153,6 +2180,61 @@ export class CharManagementFormView extends CharManagementCommonController imple
         });
         bubble.charDimProperties = JSON.stringify(charDimList);
         bubble.critRecordList = JSON.stringify(critRecordList);
+    }
+
+    // When vertical text (270° rotation) is OCR'd, each character lands on its own
+    // line in the correct reading order (top-to-bottom on the page).
+    // If every row is at most 2 non-whitespace characters (allowing for OCR misreads
+    // of single GDT symbols), merge all rows into one consolidated value.
+    // e.g. ["N","a","m","e"] → ["Name"]  or  ["5",".","0","0","0"] → ["5.000"]
+    consolidateVerticalTextRows(textRows: string[]): string[] {
+        if (textRows.length <= 1) {
+            return textRows;
+        }
+        // Allow up to 2 chars per row to handle OCR misreads of single GDT symbols (e.g. Ø → "0/")
+        const allShortRows = textRows.every(row => row.replace(/\s/g, '').length <= 2);
+        if (!allShortRows) {
+            return textRows;
+        }
+        // Join in OCR order — 270° text reads top-to-bottom so OCR order is already correct
+        const combined = textRows.map(row => row.trim()).join('');
+        // Consolidate only if the combined text contains letters, digits, or engineering/GDT symbols
+        const isRecognisedText = /[a-zA-Z]/.test(combined) || /\d/.test(combined) || /[ØøÔ⌀⊕±°'"#]/.test(combined);
+        if (!isRecognisedText) {
+            return textRows;
+        }
+        return [combined];
+    }
+
+    // Applies the same single-char consolidation to already-stored dimension rows
+    // so that bubbles saved before the fix are corrected when the viewer opens.
+    // saveChanges=true  → persist correction to updatedBubbleList (for editable 'N' state bubbles)
+    // saveChanges=false → fix display only, do not mark bubble as dirty (for accepted/read-only bubbles)
+    consolidateVerticalCharDimRows(saveChanges: boolean = true) {
+        if (!this.charDimensionsList || this.charDimensionsList.length <= 1) {
+            return;
+        }
+        // Allow up to 2 chars per row to handle OCR misreads of single GDT symbols (e.g. Ø → "0/")
+        const allShortRows = this.charDimensionsList.every(
+            row => (row.rowText || '').replace(/\s/g, '').length <= 2
+        );
+        if (!allShortRows) {
+            return;
+        }
+        // Join in OCR order — 270° text reads top-to-bottom so OCR order is already correct
+        const combined = this.charDimensionsList.map(row => (row.rowText || '').trim()).join('');
+        // Consolidate only if the combined text contains letters, digits, or engineering/GDT symbols
+        const isRecognisedText = /[a-zA-Z]/.test(combined) || /\d/.test(combined) || /[ØøÔ⌀⊕±°'"#]/.test(combined);
+        if (!isRecognisedText) {
+            return;
+        }
+        this.initCharDimProperties(combined, this.currentBubbleRecord, this.currentBubbleId);
+        this.charDimensionsList = JSON.parse(this.currentBubbleRecord.charDimProperties);
+        this.critRecordList = JSON.parse(this.currentBubbleRecord.critRecordList);
+        if (saveChanges) {
+            this.charDimEdited = false;
+            this.bubbleUpdated(this.currentBubbleId, 0, false);
+        }
     }
 
     updateCharDimProperties(self?, charDimensionList?, bubbleRecord?) {
@@ -2196,13 +2278,18 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     addTextToCharDim(self, text, index) {
+        let container = document.createElement('div');
+        container.style.display = 'flex';
+        container.style.alignItems = 'center';
+        container.style.position = 'relative';
+        container.style.top = '20px';
+        container.style.marginBottom = '4px';
+
         let html = document.createElement('div');
         html.id = self.getCharDimensionTextId(index);
         html.innerHTML = self.prepareGdtSymbol(text);
         html.contentEditable = this.charDimEnabled ? "true" : "false";
-        html.style.width =  "300px";
-        html.style.position = "relative";
-        html.style.top = '20px';
+        html.style.width = '260px';
         html.style.left = '20px';
         html.style.border = "none";
         html.style.resize = "none";
@@ -2233,7 +2320,45 @@ export class CharManagementFormView extends CharManagementCommonController imple
                 self.scopeApply();
             }
         };
-        $('#charBody').append(html);
+
+        container.appendChild(html);
+
+        if (self.charDimEnabled && self.charDimensionsList.length > 1) {
+            let deleteBtn = document.createElement('button');
+            deleteBtn.type = 'button';
+            deleteBtn.innerHTML = '&times;';
+            deleteBtn.style.marginLeft = '4px';
+            deleteBtn.style.border = 'none';
+            deleteBtn.style.background = 'transparent';
+            deleteBtn.style.cursor = 'pointer';
+            deleteBtn.style.color = '#999';
+            deleteBtn.style.fontSize = '16px';
+            deleteBtn.style.lineHeight = '1';
+            deleteBtn.onclick = function(e) {
+                e.stopPropagation();
+                self.deleteCharDimRow(index - 1);
+            };
+            container.appendChild(deleteBtn);
+        }
+
+        $('#charBody').append(container);
+    }
+
+    deleteCharDimRow(rowIndex: number) {
+        if (!this.charDimEnabled || this.charDimensionsList.length <= 1) {
+            return;
+        }
+        this.updateCharDimProperties(this);
+        this.charDimensionsList.splice(rowIndex, 1);
+        this.critRecordList.splice(rowIndex, 1);
+        this.currentBubbleRecord.charDimProperties = JSON.stringify(this.charDimensionsList);
+        this.currentBubbleRecord.critRecordList = JSON.stringify(this.critRecordList);
+        this.currentBubbleRowIndex = Math.min(this.currentBubbleRowIndex, this.charDimensionsList.length - 1);
+        this.currentBubbleRow = this.charDimensionsList[this.currentBubbleRowIndex] || {};
+        this.charDimModified();
+        this.bubbleUpdated(this.currentBubbleId, 0, false);
+        this.updateCharDim(this, this.charDimensionsList);
+        this.scopeApply();
     }
 
     replaceSpanTags(text) {
@@ -2692,7 +2817,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     getCharManagementCritListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.charMangementCritListContainer);
-        gridConfig.columns = this.charManagementFormViewService.getCritListGridColumns(this.vari[0]);
+        gridConfig.columns = this.charManagementFormViewService.getCritListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -3740,10 +3865,14 @@ export class CharManagementFormView extends CharManagementCommonController imple
         this.currentBubbleRecord = this.getBubble(bubbleElement.id, this.domain.bubbleList);
         if (!isObjectNullOrEmpty(this.currentBubbleRecord)) {
             this.charDimensionsList = JSON.parse(this.currentBubbleRecord.charDimProperties);
+            this.critRecordList = JSON.parse(this.currentBubbleRecord.critRecordList);
+            // Always attempt to consolidate vertical-text OCR rows for display.
+            // Only persist the correction (mark bubble dirty) when the bubble is still editable.
+            const canSave = this.currentBubbleRecord.bubbleState === 'N' && !this.isScreenReadOnly;
+            this.consolidateVerticalCharDimRows(canSave);
             this.currentBubbleRow = (this.charDimensionsList && this.charDimensionsList.length > 0) ?
                 this.charDimensionsList[0] : {};
             this.currentBubbleRowIndex = 0;
-            this.critRecordList = JSON.parse(this.currentBubbleRecord.critRecordList);
             this.charDimEnabled = this.currentBubbleRecord.bubbleState == "N" && !this.isScreenReadOnly;
             this.acceptEditLabel = this.charDimEnabled ? this.getVariMessage("ACCEPT") : this.getVariMessage("EDIT");
             this.updateCharDim(this, this.charDimensionsList);
@@ -3872,7 +4001,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     getPartNumPartRevGridConfig() {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.partNumPartRevGridContainer);
-        gridConfig.columns = self.charManagementFormViewService.getParNumPartRevGridColumns(self.vari[0]);
+        gridConfig.columns = self.charManagementFormViewService.getParNumPartRevGridColumns(self.lang());
         gridConfig.export = { "enabled": false };
         gridConfig.columnChooser = {
             //"visible": false,
@@ -3955,7 +4084,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     getPartNumberHeaderGridConfig() {
         const gridConfig = GridComponent.getGridDefaultConfig(this.partNumberHeaderGridContainer);
-        gridConfig.columns = this.charManagementFormViewService.getPartNumberGridColumns(this.vari[0]);
+        gridConfig.columns = this.charManagementFormViewService.getPartNumberGridColumns(this.lang());
         gridConfig.export = { "enabled": false };
         gridConfig.columnChooser = {
             //"visible": false,
@@ -4014,7 +4143,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     getPartNumberHeaderToMapGridConfig() {
         const gridConfig = GridComponent.getGridDefaultConfig(this.partNumberHeaderToMapGridContainer);
-        gridConfig.columns = this.charManagementFormViewService.getPartNumberHeaderToMapGridColumns(this.vari[0]);
+        gridConfig.columns = this.charManagementFormViewService.getPartNumberHeaderToMapGridColumns(this.lang());
         gridConfig.export = { "enabled": false };
         gridConfig.columnChooser = {
             //"visible": false,
@@ -4089,7 +4218,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
     }
 
     getGreyScaleValueForAutoScan() {
-        let greyScaleValueFromSystem = lodash.get(this.vari[0], 'autoScanDetectionParams.GREY_SCALE_PARAM', null);
+        let greyScaleValueFromSystem = lodash.get(this.lang(), 'autoScanDetectionParams.GREY_SCALE_PARAM', null);
         if (greyScaleValueFromSystem) {
             return greyScaleValueFromSystem;
         }
@@ -4334,7 +4463,7 @@ export class CharManagementFormView extends CharManagementCommonController imple
 
     selectionModeUiChanges(stop) {
         $("#selectionButton").css("background-color", stop ? this.selectionButtonInactiveColor : this.selectionButtonActiveColor);
-        this.mergeLabel = stop ? this.vari[0].MERGE : this.vari[0].MERGE_ALL_SELECTED;
+        this.mergeLabel = stop ? this.lang().MERGE : this.lang().MERGE_ALL_SELECTED;
     }
 
     completeValidation() {

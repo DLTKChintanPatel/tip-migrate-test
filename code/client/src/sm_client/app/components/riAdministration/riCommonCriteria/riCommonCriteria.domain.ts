@@ -1,15 +1,12 @@
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
-import { Injectable } from "@angular/core";
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { Injectable, signal, computed } from "@angular/core";
 import * as lodash from 'lodash';
-import { EventQueueService } from 'src/sm_client/app/appEvent/event.queue.service';
 import { RiCommCrit } from 'src/sm_client/app/common/dataservice/domain/riCommCrit.model';
 import { RiCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain/riCritRequiredTools.model';
 import { RiSetup } from 'src/sm_client/app/common/dataservice/domain/riSetup.model';
 import { CustomElementDTO } from 'src/sm_client/app/common/dataservice/dto/customElementDTO.model';
 import { RiCommonCritQueryRequestDTO } from 'src/sm_client/app/common/dataservice/dto/riCommonCritQueryRequestDTO.model';
 import { DomainInterface } from "../../../interfaces/domain.interface";
-
-export type RiCommonCriteriaDomainEvents = "CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED" | "DATA_DELETED";
 
 export interface ExtendedRiCommCrit extends RiCommCrit {
     operationCode?: any;
@@ -38,39 +35,56 @@ export interface CustomElementDTOExt extends CustomElementDTO {
     providedIn: "root"
 })
 
-export class RiCommonCriteriaDomain extends EventQueueService<RiCommonCriteriaDomainEvents, any>  implements DomainInterface {
+// MIGRATION COMPLETE: EventQueueService removed, using Angular Signals pattern
+// Child components will be migrated to use signals + effect() instead of EventQueueService subscriptions
+export class RiCommonCriteriaDomain implements DomainInterface {
+    // Complex objects - keep as regular properties (not used in templates)
     modifiedCritRecord: any;
     riSetup: RiSetup;
     queryObject: RiCommonCritQueryRequestDTO;
     allAttachmentBarComponents: TipAttachmentBarComponent[];
-    recordModified: boolean;
-    newQueryExecuted: boolean;
-    createNewDisable: boolean;
-    deleteDisable: boolean;
-    saveDataDisable: boolean;
-    recordCreationInProcess: boolean;
-    criteriaGridData: ExtendedRiCommCrit[];
-    selectedListRow: ExtendedRiCommCrit;
-    originalRecord: ExtendedRiCommCrit;
-    currentCritRecordIndex: number;
-    currentRecordIndex: number;
-    currentGridResults: ExtendedRiCommCrit[];
+    allAttachmentBarSettings: TipAttachmentSettings[];
     segmentRecord: CustomElementDTOExt;
-    customDataEdited: boolean;
     gridSettings: any;
-	requiredToolsList: RiCritRequiredTools[];
-	recordModfied: boolean;
-	accessType: string;
-	headerDisable: boolean;
-	includeChildBu: boolean;
+    requiredToolsList: RiCritRequiredTools[];
+    accessType: string;
     businessUnit: string;
     instructionAttachmentBar: TipAttachmentBarComponent;
     dmTemplateAttachmentBar: TipAttachmentBarComponent;
     visibleAttachmentBar: TipAttachmentBarComponent;
-    isReactivatingRecord: boolean;
+
+    // UI State Flags - converted to signals (used in templates)
+    recordModified = signal<boolean>(false);
+    newQueryExecuted = signal<boolean>(false);
+    createNewDisable = signal<boolean>(false);
+    deleteDisable = signal<boolean>(false);
+    saveDataDisable = signal<boolean>(false);
+    recordCreationInProcess = signal<boolean>(false);
+    customDataEdited = signal<boolean>(false);
+    recordModfied = signal<boolean>(false); // Note: typo in original, keeping for compatibility
+    headerDisable = signal<boolean>(false);
+    includeChildBu = signal<boolean>(false);
+    isReactivatingRecord = signal<boolean>(false);
+    isCanceling = signal<boolean>(false);
+
+    // Grid Data - converted to signals (bound to templates)
+    criteriaGridData = signal<ExtendedRiCommCrit[]>([]);
+    selectedListRow = signal<ExtendedRiCommCrit | null>(null);
+    originalRecord = signal<ExtendedRiCommCrit | null>(null);
+    currentGridResults = signal<ExtendedRiCommCrit[]>([]);
+
+    // Indexes - converted to signals
+    currentCritRecordIndex = signal<number>(0);
+    currentRecordIndex = signal<number>(0);
+
+    // Computed Signals - derived reactive values
+    hasSelectedRow = computed(() => this.selectedListRow() !== null);
+    canSaveData = computed(() => this.recordModified() && !this.saveDataDisable());
+    canCreateNew = computed(() => !this.createNewDisable());
+    canDelete = computed(() => !this.deleteDisable());
+    hasGridData = computed(() => this.criteriaGridData().length > 0);
 
     constructor () {
-        super();
         this.initDomainData();
     }
 
@@ -83,65 +97,75 @@ export class RiCommonCriteriaDomain extends EventQueueService<RiCommonCriteriaDo
     }
 
     initDomainData() {
-        this.newQueryExecuted = false;
-        this.createNewDisable = false;
-        this.deleteDisable = false;
-        this.saveDataDisable = false;
-        this.recordCreationInProcess = false;
-        this.recordModified = false;
-        this.criteriaGridData = [];
-        this.selectedListRow = {};
-        this.originalRecord = {};
-        this.currentCritRecordIndex = 0;
-        this.currentRecordIndex = 0;
-        this.currentGridResults = [];
+        // Initialize signals
+        this.newQueryExecuted.set(false);
+        this.createNewDisable.set(false);
+        this.deleteDisable.set(false);
+        this.saveDataDisable.set(false);
+        this.recordCreationInProcess.set(false);
+        this.recordModified.set(false);
+        this.criteriaGridData.set([]);
+        this.selectedListRow.set(null);
+        this.originalRecord.set(null);
+        this.currentCritRecordIndex.set(0);
+        this.currentRecordIndex.set(0);
+        this.currentGridResults.set([]);
+        this.customDataEdited.set(false);
+        this.isReactivatingRecord.set(false);
+        this.isCanceling.set(false);
+
+        // Initialize regular properties
         this.modifiedCritRecord = {};
         this.riSetup = {};
         this.queryObject = {};
         this.segmentRecord = {};
-        this.customDataEdited = false;
         this.gridSettings = {};
-        this.isReactivatingRecord = false;
+        this.allAttachmentBarComponents = [];
+        this.allAttachmentBarSettings = [];
+        this.requiredToolsList = [];
     }
 
     clear(): void {
-        this.criteriaGridData = [];
-        this.selectedListRow = {};
-        this.originalRecord = {};
-        this.currentCritRecordIndex = 0;
-        this.currentRecordIndex = 0;
-        this.currentGridResults = [];
+        // Clear signals
+        this.criteriaGridData.set([]);
+        this.selectedListRow.set(null);
+        this.originalRecord.set(null);
+        this.currentCritRecordIndex.set(0);
+        this.currentRecordIndex.set(0);
+        this.currentGridResults.set([]);
+        this.customDataEdited.set(false);
+
+        // Clear regular properties
         this.segmentRecord = {};
-        this.customDataEdited = false;
         this.gridSettings = {};
     }
 
-    getSelectedListRow(): ExtendedRiCommCrit {
-        return this.selectedListRow;
+    getSelectedListRow(): ExtendedRiCommCrit | null {
+        return this.selectedListRow();
     }
 
     setSelectedListRow(selectedListRow: ExtendedRiCommCrit): void {
-        this.originalRecord = lodash.cloneDeep(selectedListRow);
-        this.selectedListRow = lodash.cloneDeep(selectedListRow);
+        this.originalRecord.set(lodash.cloneDeep(selectedListRow));
+        this.selectedListRow.set(lodash.cloneDeep(selectedListRow));
     }
 
     getCurrentGridResults(): ExtendedRiCommCrit[] {
-        return this.currentGridResults;
+        return this.currentGridResults();
     }
 
     setCurrentGridResults(data: ExtendedRiCommCrit[]): void {
-        this.currentGridResults = data;
+        this.currentGridResults.set(data);
     }
 
     setCurrentRecordIndex(index: number): void {
-        this.currentCritRecordIndex = index;
+        this.currentCritRecordIndex.set(index);
     }
 
     getCurrentRecordIndex(): number {
-        return this.currentCritRecordIndex;
+        return this.currentCritRecordIndex();
     }
 
     getOriginalGridData(): ExtendedRiCommCrit[] {
-        return this.criteriaGridData;
+        return this.criteriaGridData();
     }
 }

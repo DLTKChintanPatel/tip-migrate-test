@@ -67,16 +67,16 @@ export class Activation extends RiParametersCommonController implements OnInit, 
 
     loadOptions() {
         this.dispRiNcBthHstOptions = [
-            { "option": 'N', "label": this.vari[0].NRCB_NONE },
-            { "option": 'R', "label": this.vari[0].NRCB_RI },
-            { "option": 'C', "label": this.vari[0].NRCB_NC },
-            { "option": 'B', "label": this.vari[0].NRCB_BOTH }
+            { "option": 'N', "label": this.lang().NRCB_NONE },
+            { "option": 'R', "label": this.lang().NRCB_RI },
+            { "option": 'C', "label": this.lang().NRCB_NC },
+            { "option": 'B', "label": this.lang().NRCB_BOTH }
         ];
         this.srStatusNotifyOptions = [
             { "option": '', "label": '' },
-            { "option": 'A', "label": this.vari[0].AUD_APPROVED },
-            { "option": 'U', "label": this.vari[0].AUD_UNAPPROVED },
-            { "option": 'D', "label": this.vari[0].AUD_DISAPPROVED }
+            { "option": 'A', "label": this.lang().AUD_APPROVED },
+            { "option": 'U', "label": this.lang().AUD_UNAPPROVED },
+            { "option": 'D', "label": this.lang().AUD_DISAPPROVED }
         ];
     }
 }

@@ -36,7 +36,6 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
 export class AmEscalationQuery extends BaseComponentController implements OnInit, OnDestroy {
     amEscalationQueryService: AmEscalationQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: AmEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -52,7 +51,6 @@ export class AmEscalationQuery extends BaseComponentController implements OnInit
         this.domain = amEscalationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -69,7 +67,7 @@ export class AmEscalationQuery extends BaseComponentController implements OnInit
 
     queryData(){
         if (this.domain.isRecordEdited()) {
-            let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            let warningMessage = this.lang().SAVE_DATA_WARNING;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return;
         }
@@ -98,7 +96,7 @@ export class AmEscalationQuery extends BaseComponentController implements OnInit
                     this.domain.currentSelectedRecord = {};
                 }
                 if (data.maxExceeded) {
-                    let warningMessage = this.vari[0].RESULT_EXCEEDED_MAX_RECORD_COUNT;
+                    let warningMessage = this.lang().RESULT_EXCEEDED_MAX_RECORD_COUNT;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 }
                 this.domain.dispatchEvent(DOMAIN_EVENT_TYPES.RECORD_CHANGED);             

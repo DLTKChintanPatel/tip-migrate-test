@@ -32,7 +32,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class AuditObjectiveCommentsQuery extends BaseComponentController implements OnInit, OnDestroy {
     auditObjectiveCommentsQueryService: AuditObjectiveCommentsQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: AuditObjectiveCommentsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -48,7 +47,6 @@ export class AuditObjectiveCommentsQuery extends BaseComponentController impleme
         this.domain = auditObjectiveCommentsDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -69,7 +67,7 @@ export class AuditObjectiveCommentsQuery extends BaseComponentController impleme
         this.auditObjectiveCommentsQueryService.getObjectiveComments(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("getObjectiveComments results: ", data);
             if (data?.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.originalGridData = data?.objectiveComments || [];
@@ -83,7 +81,7 @@ export class AuditObjectiveCommentsQuery extends BaseComponentController impleme
                     this.domain.currentRecordIndex = -1;
                 }
                 if (data?.maxExceeded) {
-                    let warningMessage = this.vari[0].RESULT_EXCEEDED_MAX_RECORD_COUNT;
+                    let warningMessage = this.lang().RESULT_EXCEEDED_MAX_RECORD_COUNT;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 }
                 this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);

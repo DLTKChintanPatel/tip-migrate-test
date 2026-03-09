@@ -1,8 +1,9 @@
-import { Component, ElementRef, Input, OnChanges, OnInit, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, SimpleChanges } from '@angular/core';
+import { Component, ElementRef, Input, OnChanges, OnInit, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, SimpleChanges, input } from "@angular/core";
 import lodash from 'lodash';
 import { TipQaUiElement } from '../tip-qa-ui.types';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { AutoGrowableTextBoxComponent } from "../auto-growable-text-box/auto-growable-text-box.component";
 
 @Component({
   selector: 'tip-qa-ui-label',
@@ -11,7 +12,8 @@ import { FormsModule } from '@angular/forms';
     standalone: true,
     imports: [
         CommonModule,
-        FormsModule
+        FormsModule,
+        AutoGrowableTextBoxComponent
     ]
 })
 
@@ -20,7 +22,7 @@ import { FormsModule } from '@angular/forms';
 export class TipQaUiLabelComponent implements OnInit, OnChanges {
     @Input() element: TipQaUiElement;
     @Input() parentSelector: string;
-    @Input() lang: Map<string, string>;
+    lang = input<Map<string, string>>();
     @Input() siblingSelectorToNegate: string;
     @Input() extraSpace: number;
     @Input() alternateLabelId: string;

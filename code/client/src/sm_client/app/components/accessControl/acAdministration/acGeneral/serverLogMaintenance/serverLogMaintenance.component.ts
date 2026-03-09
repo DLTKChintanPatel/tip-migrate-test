@@ -37,7 +37,6 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
     serverLogMaintenanceService: ServerLogMaintenanceService;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     serverLogGridContainer: string;
     serverLogGridConfig: TipGridConfig<any>;
     isReadOnly: boolean;
@@ -114,7 +113,7 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
 
     prepareDataSource() : void {
         this.defaultEmailDetails();
-        this.dataSource = this.serverLogMaintenanceService.getGridDataSource(this.vari[0]);
+        this.dataSource = this.serverLogMaintenanceService.getGridDataSource(this.lang());
         this.dataSource = this.dataSource.map(item => {
             item.logLevel = this.getCachedModuleLogLevelValue(item.moduleKey);
             return item;
@@ -133,7 +132,7 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
 
     getGridConfig() : TipGridConfig<any> {
         let gridConfig = GridComponent.getGridDefaultConfig();
-        gridConfig.columns = this.serverLogMaintenanceService.getLogGridColumns(this.vari[0],this);
+        gridConfig.columns = this.serverLogMaintenanceService.getLogGridColumns(this.lang(),this);
         gridConfig.dataSource = this.dataSource;
 
         gridConfig.height = 500;
@@ -367,8 +366,19 @@ export class ServerLogMaintenance extends BaseComponentController implements OnI
     }
 
     updateDmWhereUsedList(): void {
-        this.emailAttachmentBarComponent.settings.prevAttachGrp = this.prevAttachGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.emailAttachmentBarComponent]);
+        const currentSettings = this.emailAttachmentBarComponent.settings();
+        this.emailAttachmentSettings = {
+            ...currentSettings,
+            prevAttachGrp: this.prevAttachGrp,
+            attachmentGrp: this.emailAttachmentSettings.attachmentGrp
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.emailAttachmentSettings],
+            this.emailAttachmentBarComponent.attachmentService,
+            this.emailAttachmentBarComponent.lang()
+        );
     }
 
     dmDocumentFindClickCancel(): void {

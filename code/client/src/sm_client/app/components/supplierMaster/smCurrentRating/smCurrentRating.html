@@ -5,7 +5,7 @@
             <div class="col-sm-12">
                 <div class="pull-right">
                     <button id='smCurrentRatingButton1' [hidden]="!userData.isWebAdmin || supplierCategoryDomain.isSrSetupReadOnly" class="btn btn-sm btn-primary" type="button" name="button"
-                        (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}
+                        (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}
                     </button>
                 </div>
             </div>
@@ -14,7 +14,7 @@
             connectWith="#SMCurrentRatingParentId .tipitem"
             [elementsArray]="adminDrawerView"
             [isVisible]="true"
-            [lang]="vari[0]"
+            [lang]="lang()"
             *ngIf="isFromSupplierCategoryUIConfig && userData.isWebAdmin"
             [sortableOptions]="sortableOptionsSMDrawer">
         </tip-admin-ui-drawer>
@@ -22,7 +22,7 @@
             <div class="row">
                 <div class="col-md-10">
                     <fieldset class="scheduler-border tipitem">
-                        <legend class="scheduler-border" attr.title="{{vari[0].RATING_LAST_CALCULATED}}">{{vari[0].RATING_LAST_CALCULATED}}</legend>
+                        <legend class="scheduler-border" attr.title="{{lang().RATING_LAST_CALCULATED}}">{{lang().RATING_LAST_CALCULATED}}</legend>
                         <tip-ui-sortable
                             connectWith="#SMCurrentRatingParentId .tipitem" 
                             className="row tipitem"
@@ -32,7 +32,7 @@
                             <div *ngFor="let element of criticalView"
                                 class="tip-ui-sortable-item"
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                             </div>
                             <div style="clear: both;"></div>
                         </tip-ui-sortable>
@@ -40,7 +40,7 @@
                 </div>
                 <div class="col-md-10">
                     <fieldset class="scheduler-border tipitem">
-                        <legend class="scheduler-border" attr.title="{{vari[0].BLENDED_RATING}}">{{vari[0].BLENDED_RATING}}</legend>
+                        <legend class="scheduler-border" attr.title="{{lang().BLENDED_RATING}}">{{lang().BLENDED_RATING}}</legend>
                         <tip-ui-sortable
                             connectWith="#SMCurrentRatingParentId .tipitem" 
                             className="row tipitem"
@@ -50,7 +50,7 @@
                             <div *ngFor="let element of ratingSummary"
                                 class="tip-ui-sortable-item"
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                             </div>
                             <div style="clear: both;"></div>
                         </tip-ui-sortable>
@@ -58,7 +58,7 @@
                 </div>
                 <div class="col-md-10">
                     <fieldset class="scheduler-border tipitem">
-                        <legend class="scheduler-border" attr.title="{{vari[0].RATING_GOALS}}">{{vari[0].RATING_GOALS}}</legend>
+                        <legend class="scheduler-border" attr.title="{{lang().RATING_GOALS}}">{{lang().RATING_GOALS}}</legend>
                         <tip-ui-sortable
                             connectWith="#SMCurrentRatingParentId .tipitem" 
                             className="row tipitem"
@@ -68,7 +68,7 @@
                             <div *ngFor="let element of ratingGoals"
                                 class="tip-ui-sortable-item"
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                             </div>
                             <div style="clear: both;"></div>
                         </tip-ui-sortable>
@@ -87,9 +87,9 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='smCurrentRatingButton2' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="clickedOk()"><div class="fixed-length" style="width: 30px;">{{vari[0].OK }}</div></button>
+                <button id='smCurrentRatingButton2' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}" (click)="clickedOk()"><div class="fixed-length" style="width: 30px;">{{lang().OK }}</div></button>
             </div>
         </div>
     </div>
 </div>
-<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-data-segment-find-form [lang]="lang()" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>

@@ -1,7 +1,7 @@
 <!-- --ignore-html-conversion -->
 <div class="container-fluid white-bk">
     <fieldset class="scheduler-border">
-        <legend class="scheduler-border" title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
+        <legend class="scheduler-border" title="{{lang().COMMENTS}}">{{lang().COMMENTS}}</legend>
         <div class="row">
             <div class="col-md-12">
                 <dx-html-editor id='tmSetupCommentsHTMLEditor1' #setupMemoContainer
@@ -10,8 +10,8 @@
                     [disabled]="false">
                 </dx-html-editor>
                 <tip-attachment-bar #attachmentGrpForTmParams
-                    [vari]="vari"
-                    [(settings)]="setupAttachSettings"
+                    [lang]="lang()"
+                    [(settings)]="domain.attachmentSettings"
                     (saveAttachmentGrp)="saveSetupAttachments($event)">
                 </tip-attachment-bar>
             </div>

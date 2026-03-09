@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -27,7 +27,7 @@ import { FindFormGWorkOrderOperationStepsDTO } from 'src/sm_client/app/common/da
 })
 
 export class StepOrderFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<StepOrderFindFormEventType>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -68,27 +68,27 @@ export class StepOrderFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'workOrder',
-                caption:   this.lang.WORK_ORDER,
+                caption:   this.lang()?.WORK_ORDER,
             },
             {
                 alignment: 'center',
                 dataField: 'auditTrailRevision',  // TFS-2506375: Renamed from routeRev to match backend
-                caption:   this.lang.AUDIT_TRAIL_REVISION,  // TFS-2506375: Updated caption from ROUTE_REVISION
+                caption:   this.lang()?.AUDIT_TRAIL_REVISION,  // TFS-2506375: Updated caption from ROUTE_REVISION
             },
             {
                 alignment: 'center',
                 dataField: 'operationCode',
-                caption:   this.lang.OPERATION_CODE,
+                caption:   this.lang()?.OPERATION_CODE,
             },
             {
                 alignment: 'center',
                 dataField: 'stepOrder',
-                caption:   this.lang.STEP_ORDER,
+                caption:   this.lang()?.STEP_ORDER,
             },
             {
                 alignment: 'center',
                 dataField: 'stepOrderSub',
-                caption:   this.lang.SUB_STEP_ORDER,
+                caption:   this.lang()?.SUB_STEP_ORDER,
             }
     ];
 
@@ -110,7 +110,7 @@ export class StepOrderFindFormComponent implements OnInit {
 
         this.angularDataService.findWorkOrderOperationStepsListFormView(params).subscribe(data =>{
             if (data?.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data?.operationCodeList.length > 0) {
@@ -118,7 +118,7 @@ export class StepOrderFindFormComponent implements OnInit {
                     this.stepOrderRowData = this.gridInfo.gridData.find(row => row.stepOrder == data.workOrderHoldStepOrder && row.stepOrderSub == data.workOrderHoldStepOrderSub);
                     this.findFormComponent.navigateToListTab();
                 } else {
-                    let warningMessage = this.lang.NO_ROUTING_EXISTS_FOR_WORK_ORDER_STEP;
+                    let warningMessage = this.lang()?.NO_ROUTING_EXISTS_FOR_WORK_ORDER_STEP;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
                 }
             }
@@ -152,7 +152,7 @@ export class StepOrderFindFormComponent implements OnInit {
             this.findStepOrder(workOrder, operationCode, apliesToFilter, additionalParams);
             this.findFormComponent.showFindForm(this.findFormGridComponent.dataGrid, this.gridInfo?.rowSelectionKey);
         } else {
-            let warningMessage = this.lang.PLEASE_ENTER_VALID_WORK_ORDER_BEFORE_CONTINUING;
+            let warningMessage = this.lang()?.PLEASE_ENTER_VALID_WORK_ORDER_BEFORE_CONTINUING;
             this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
         }
     }

@@ -45,8 +45,6 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
     sfeDashboardService: SfeDashboardService;
     angularDataService: AngularDataService;
     domain: SfeDashboardDomain;
-    vari: any[];
-
     isModified: boolean;
     isWorkAssignmentDataEdited: boolean;
     recentActivityGridContainer: string;
@@ -125,7 +123,6 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         this.sfeDashboardService = sfeDashboardService;
         this.angularDataService = angularDataService;
         this.domain = sfeDashboardDomain;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -134,15 +131,11 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         this.userData = this.angularDataService.getUser().getUserData();
         this.domain.allowDashboardConfig = (this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T");
         // TODO: Fix hlog usage - $log.info("LoggedIn UserId", this.userData.loginId);
-        this.setLanguage();
         this.isModified = false;
         this.isWorkAssignmentDataEdited = false;
         this.activate();
 
         let self = this;
-        if (!this.vari) {
-            this.initLanguage();
-        }
 
         this.recentActivityGridContainer = 'sfeRecentActivityGridContainer';
         this.recentActivityGridGenericName = 'sfeRecentActivityGrid';
@@ -175,9 +168,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         this.currentSelectedOperatorFromOperatorGrid = null;
         this.selectedInterval = "7D";
 
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', ()=> {
-            self.vari = self.angularDataService.returnLanguage();
-        });
+        
 
         this.subscribeToEventQueueService(this.domain, 'tip:logout', (event) => {
             // TODO: Fix hlog usage - $log.info("dashboard tip:logout", event);
@@ -215,7 +206,6 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         let self = this;
 
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=> {
-            self.vari = self.angularDataService.returnLanguage();
             self.workAssignmentsGridConfig = self.getWorkAssignmentsGridConfig();
             self.operatorStatusGridConfig = self.getOperatorStatusGridConfig();
             self.recentActivityGridConfig = self.getRecentActivityGridConfig();
@@ -223,7 +213,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
             self.operatorSkillsGridConfig = self.getOperatorSkillsGridConfig();
         });
 
-        if (self.vari) {
+        if (!isObjectNullOrEmpty(this.lang())) {
             self.workAssignmentsGridConfig = self.getWorkAssignmentsGridConfig();
             self.operatorStatusGridConfig = self.getOperatorStatusGridConfig();
             self.recentActivityGridConfig = self.getRecentActivityGridConfig();
@@ -242,7 +232,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
 
     getOperatorStatusGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.sfeDashboardGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.sfeDashboardService.getOperatorStatusGridColumns(this.vari[0]);
+        gridConfig.columns = this.sfeDashboardService.getOperatorStatusGridColumns(this.lang());
         gridConfig.editing = {
             "mode": 'cell'
         };
@@ -280,7 +270,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
 
     getRecentActivityGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.recentActivityGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.sfeDashboardService.getOperatorRecentActivityGridColumns(this.vari[0]);
+        gridConfig.columns = this.sfeDashboardService.getOperatorRecentActivityGridColumns(this.lang());
         gridConfig.rowDragging = {
             "allowReordering": false,
             // "onReorder":       function(e) {
@@ -300,7 +290,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
 
     getNcActivityGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.ncActivityGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.sfeDashboardService.getOperatorNcActivityGridColumns(this.vari[0]);
+        gridConfig.columns = this.sfeDashboardService.getOperatorNcActivityGridColumns(this.lang());
         gridConfig.rowDragging = {
             "allowReordering": false,
             // "onReorder":       function(e) {
@@ -320,7 +310,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
 
     getOperatorSkillsGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.operatorSkillsGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.sfeDashboardService.getOperatorSkillsGridColumns(this.vari[0]);
+        gridConfig.columns = this.sfeDashboardService.getOperatorSkillsGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.selection = { "mode": 'single' };
@@ -349,7 +339,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
 
     getWorkAssignmentsGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.workAssignmentsGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.sfeDashboardService.getWorkAssignmentsGridColumns(this.vari[0]);
+        gridConfig.columns = this.sfeDashboardService.getWorkAssignmentsGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.selection = { "mode": 'single' };
@@ -576,7 +566,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
 
     drilldownOperator() {
         this.infoDrillDown.loadComponent().then(element => {
-            element.viewInfoDrilldown(this.domain.getOperatorRecord().operator, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            element.viewInfoDrilldown(this.domain.getOperatorRecord().operator, this.lang().ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         })
     }
 
@@ -679,10 +669,6 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
     navBackToSfeDashboard() {
     }
 
-    setLanguage() {
-        this.vari = this.angularDataService.returnLanguage();
-    }
-
     getSkillLevelListFromCommaSeparatedString(skillLevelString) {
         let skillLevelList = [];
         if (!isNullOrEmpty(skillLevelString)) {
@@ -731,7 +717,7 @@ export class SfeDashboard extends BaseComponentController implements OnInit, OnD
         if (businessUnit === self.userData.businessUnit && haveAccessPermission) {
             this.navigate([navigateToState], { "data": { "params": params } });
         } else if (businessUnit === self.userData.businessUnit && !haveAccessPermission) {
-            self.warningMessage = self.vari[0].NO_ACCESS;
+            self.warningMessage = self.lang().NO_ACCESS;
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
             return;
         }

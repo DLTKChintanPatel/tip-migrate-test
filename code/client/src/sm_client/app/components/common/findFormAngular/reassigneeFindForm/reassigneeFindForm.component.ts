@@ -1,5 +1,5 @@
 import $log from 'hlog';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, ElementRef, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -43,7 +43,7 @@ import { UserData } from 'src/sm_client/app/common/user/user';
 })
 
 export class ReassigneeFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Input() fromModuleScreen: string;
     @Input() forceCloseOperationWhenNoData: boolean;
     @Input() parentScope: any;
@@ -93,7 +93,6 @@ export class ReassigneeFindFormComponent implements OnInit {
     disablePrimary: boolean;
     contactList: SupplierContactDTO[];
     disableSecondary: boolean;
-    vari: any;
     openedReassignModal: boolean = false;
     newWhoRespName: string;
 
@@ -104,7 +103,6 @@ export class ReassigneeFindFormComponent implements OnInit {
         this.messageDialogBoxService = messageDialogBoxService;
         this.searchBy = 'person';
         this.hideSearchOn = false;
-        this.vari = this.angularDataService.returnLanguage();
         this.loginIdMRUValues = this.angularDataService.getMRUList("loginIdMRU");
         this.approvalGroupMRUValues = this.angularDataService.getMRUList("approvalGroupMRU");
         this.commodityCodeMRUValues = this.angularDataService.getMRUList("commodityCodeMRU");
@@ -136,89 +134,89 @@ export class ReassigneeFindFormComponent implements OnInit {
             {
                 "alignment":    'center',
                 "dataField":    'loginId',
-                "caption":      this.lang.LOGIN_ID,
+                "caption":      this.lang()?.LOGIN_ID,
                 "cellTemplate": "loginIdInfoTemplate",
             },
             {
                 "alignment":    'center',
                 "dataField":    'apprGrp',
-                "caption":      this.lang.APPROVAL_GROUP,
+                "caption":      this.lang()?.APPROVAL_GROUP,
                 "cellTemplate": "approvalGroupInfoTemplate"
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstName',
-                "caption":   this.lang.FIRST_NAME,
+                "caption":   this.lang()?.FIRST_NAME,
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastName',
-                "caption":   this.lang.LAST_NAME,
+                "caption":   this.lang()?.LAST_NAME,
             },
             {
                 "alignment": 'center',
                 "dataField": 'email',
-                "caption":   this.lang.EMAIL,
+                "caption":   this.lang()?.EMAIL,
             },
             {
                 "alignment": 'center',
                 "dataField": 'groupName',
-                "caption":   this.lang.GRP_NAME,
+                "caption":   this.lang()?.GRP_NAME,
             },
             {
                 "alignment": 'center',
                 "dataField": 'forceLoginIdUse',
-                "caption":   this.lang.FORCE_LOGINID_USE,
+                "caption":   this.lang()?.FORCE_LOGINID_USE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'telephone',
-                "caption":   this.lang.TELEPHONE_NUMBER,
+                "caption":   this.lang()?.TELEPHONE_NUMBER,
             },
             {
                 "alignment": 'center',
                 "dataField": 'titleOccupation',
-                "caption":   this.lang.TITLE_OCCUPATION,
+                "caption":   this.lang()?.TITLE_OCCUPATION,
             },
             {
                 "alignment": 'center',
                 "dataField": 'departmentCode',
-                "caption":   this.lang.DEPARTMENT_CODE,
+                "caption":   this.lang()?.DEPARTMENT_CODE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'departmentName',
-                "caption":   this.lang.DEPARTMENT_NAME,
+                "caption":   this.lang()?.DEPARTMENT_NAME,
             },
             {
                 "alignment": 'center',
                 "dataField": 'departmentNumber',
-                "caption":   this.lang.DEPARTMENT_NUMBER,
+                "caption":   this.lang()?.DEPARTMENT_NUMBER,
             },
             {
                 "alignment": 'center',
                 "dataField": 'modelNumber',
-                "caption":   this.lang.MODEL_NUMBER,
+                "caption":   this.lang()?.MODEL_NUMBER,
             },
             {
                 "alignment": 'center',
                 "dataField": 'commodityCode',
-                "caption":   this.lang.COMMODITY_CODE,
+                "caption":   this.lang()?.COMMODITY_CODE,
             },
             {
                 "alignment": 'center',
                 "dataField": 'description',
-                "caption":   this.lang.DESCRIPTION,
+                "caption":   this.lang()?.DESCRIPTION,
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncEscalationEmailUser',
-                "caption":   this.lang.NC_ESCALATION_EMAIL_USER,
+                "caption":   this.lang()?.NC_ESCALATION_EMAIL_USER,
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT,
+                "caption":   this.lang()?.BUSINESS_UNIT,
             },
         ];
 
@@ -288,12 +286,12 @@ export class ReassigneeFindFormComponent implements OnInit {
         }
         this.angularDataService.findAssigneeList(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.assigneeRecordList;
                 if ((!this.gridInfo.gridData || this.gridInfo.gridData.length == 0) && this.forceCloseOperationWhenNoData) {
-                    this.messageDialogBoxService.show(this.lang.NO_CONTACT_FOR_REASSIGN, new Enums().MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.lang()?.NO_CONTACT_FOR_REASSIGN, new Enums().MESSAGE_DIALOG_BOX.OK);
                     return;
                 }
                 if (this.fromModuleScreen == "LOGIN_ID" || this.searchBy === 'person' ) {
@@ -406,7 +404,7 @@ export class ReassigneeFindFormComponent implements OnInit {
                             this.warningMessage = data.message;
                             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else if (!data?.valid) {
-                            this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                            this.warningMessage = this.lang().INVALID_REASSIGNMENT;
                             this.messageDialogBoxService.show(this.warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.queryToFindAssignee();
@@ -426,7 +424,7 @@ export class ReassigneeFindFormComponent implements OnInit {
                             this.warningMessage = data.message;
                             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else if (!data?.valid) {
-                            this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                            this.warningMessage = this.lang().INVALID_REASSIGNMENT;
                             this.messageDialogBoxService.show(this.warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.queryToFindAssignee();
@@ -505,7 +503,7 @@ export class ReassigneeFindFormComponent implements OnInit {
         } else if (value == value.toLowerCase()) {
             return null;
         } else {
-            return this.lang.INVALID_MIXED;
+            return this.lang()?.INVALID_MIXED;
         }
     }
     validateAssignee() {
@@ -628,7 +626,7 @@ export class ReassigneeFindFormComponent implements OnInit {
         if (modules.includes(this.fromModuleScreen) && this.parentType.forceReassignComment == 'T') {
             if (!this.reassignComntText || this.reassignComntText.length == 0) {
                 if (this.parentType.reasCmntPrmpt == 'T') {
-                    this.warningMessage = this.lang.PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING;
+                    this.warningMessage = this.lang()?.PLEASE_ENTER_A_COMMENT_BEFORE_CONTINUING;
                     showModal("#warningMess");
                 }
                 return;
@@ -924,7 +922,7 @@ export class ReassigneeFindFormComponent implements OnInit {
             } else {
                 this.contactList = data.contactList ? data.contactList : [];
                 if (this.contactList.length == 0) {
-                    this.messageDialogBoxService.show(this.lang.NO_CONTACT_FOR_REASSIGN, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.messageDialogBoxService.show(this.lang()?.NO_CONTACT_FOR_REASSIGN, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.findAssigneeModalClickCancel();
                     });
                 } else {

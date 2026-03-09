@@ -37,8 +37,6 @@ export class SnProcessReportTypeBodyAndClosing extends SnProcessReportTypeCommon
     domain: SnProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
-
     @ViewChild("footerHtmlEditor") footerHtmlEditorComponent: DxHtmlEditorComponent;
     @ViewChild(TipZoomMemoFormComponent) footerZoomMemoFormComponent: TipZoomMemoFormComponent;
     constructor(snProcessReportTypeBodyAndClosingService: SnProcessReportTypeBodyAndClosingService, angularDataService: AngularDataService,

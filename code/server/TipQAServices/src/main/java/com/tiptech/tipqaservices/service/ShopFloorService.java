@@ -564,6 +564,33 @@ public class ShopFloorService {
         Map<String, Boolean> workOrderOperationMap = new HashMap<>();
         workOrderService.specInstByWorkOrderAndOperation(workOrderOperationList, businessUnitList, workOrderOperationMap);
 
+        // Pre-populate customDataFields from element definitions if any operation has custom data enabled
+        // This ensures columns appear even when no data captured yet
+        SFEWorkOrderDTO firstOpWithCustomData = operationList.stream()
+                .filter(op -> "T".equals(op.getDataCapture()))
+                .findFirst()
+                .orElse(null);
+
+        if (firstOpWithCustomData != null) {
+            try {
+                CustomElementGetRequestDTO elementsRequest = new CustomElementGetRequestDTO(
+                        firstOpWithCustomData.getGOperationPk(), firstOpWithCustomData.getOpcodeRevision(),
+                        "SN", "", firstOpWithCustomData.getStepSn(), firstOpWithCustomData.getBusinessUnit());
+                CustomElementGetResponseDTO elemResponse = customDataCaptureService.getElementsByCustomRecord(elementsRequest);
+
+                if (elemResponse != null && elemResponse.getElements() != null) {
+                    for (CustomElementDTO element : elemResponse.getElements()) {
+                        if ("O".equals(element.getDataCaptureLevel())) {
+                            String elementId = String.valueOf(element.getElementId());
+                            customDataFields.put(elementId, new CustomDataFieldDTO(elementId, element.getLabel(), "string"));
+                        }
+                    }
+                }
+            } catch (Exception e) {
+                logger.error("Error fetching custom element definitions", e);
+            }
+        }
+
         // Fetch all custom data for all operations in a single batch query
         Map<String, List<SnCustomDataSummary>> customDataByDynamicKey = fetchCustomDataInBatch(operationList);
 
@@ -3736,7 +3763,20 @@ public class ShopFloorService {
             // Replace table references if needed (similar to how partNumberList does it)
           //  filterString = filterString.replaceAll("G_WORK_ORDERS", "WO");
         }
-        
+
+        // Filter out work orders that are already associated (excludingWorkOrders parameter)
+        if (request.getExcludingWorkOrders() != null && !request.getExcludingWorkOrders().isEmpty()) {
+            String concatenatedWorkOrders = request.getExcludingWorkOrders()
+                    .stream()
+                    .map(excludingWorkOrder -> "'" + excludingWorkOrder + "'")
+                    .collect(Collectors.joining(","));
+            StringBuilder sb = new StringBuilder();
+            sb.append("G_WORK_ORDERS.WORK_ORDER NOT IN (");
+            sb.append(concatenatedWorkOrders);
+            sb.append(")");
+            criteria.add(sb.toString());
+        }
+
         // Get total count and paginated data
         boolean isSupplierRestricted = !isNull(supplierSiteCodeMap) && supplierSiteCodeMap.keySet().size() > 0;
         Pair<Long, List<SFEWorkOrderDTO>> result = shopFloorDAO.findWorkOrderListWithPagination(
@@ -5372,7 +5412,13 @@ public class ShopFloorService {
     public RouteCodeTemplateListUpdateDTO updateRouteCodeTemplateList(RouteCodeTemplateListUpdateDTO request) throws SQLException{
         RouteCodeTemplateListUpdateDTO response = new RouteCodeTemplateListUpdateDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getOperationRecord().getBusinessUnit());
-        GOperation operation = operationDAO.getOperation(request.getOperationRecord().getOperationCode(), request.getOperationRecord().getPlanNumber(), request.getOperationRecord().getPlanRevision(), buList);
+        // MUST use getOperationByRev to get the correct revision of the operation code
+        GOperation operation = operationDAO.getOperationByRev(
+                request.getOperationRecord().getOperationCode(),
+                buList,
+                request.getOperationRecord().getPlanNumber(),
+                request.getOperationRecord().getPlanRevision(),
+                request.getOperationRecord().getRevision());
 
         for(RouteCodeTemplateResponseDTO record : request.getRouteCodeTemplateList()){
             FindFormRouteCodeRequestDTO routeCodeRequest = new FindFormRouteCodeRequestDTO();
@@ -5461,6 +5507,16 @@ public class ShopFloorService {
 
     public OpenWOWithWaitingOperationRoutingRecordsUpdateDTO updateOpenWOWithWaitingOperationRoutingRecords(OpenWOWithWaitingOperationRoutingRecordsUpdateDTO request) throws SQLException{
         OpenWOWithWaitingOperationRoutingRecordsUpdateDTO response = new OpenWOWithWaitingOperationRoutingRecordsUpdateDTO();
+
+        // MUST use getOperationByRev to get the correct revision of the operation code
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getOperationRecord().getBusinessUnit());
+        GOperation operation = operationDAO.getOperationByRev(
+                request.getOperationRecord().getOperationCode(),
+                buList,
+                request.getOperationRecord().getPlanNumber(),
+                request.getOperationRecord().getPlanRevision(),
+                request.getOperationRecord().getRevision());
+
         for(OpenWOWaitingOperationRoutingRecordResponseDTO record : request.getOpenWOWaitingOperationRoutingList()){
             GWorkOrders workOrderRecord = workOrderDAO.getGWorkOrder(record.getWorkOrder(), record.getBusinessUnit());
             workOrderDAO.updateWORouteRev(workOrderRecord.getWorkOrder(), workOrderRecord.getAuditTrailRevision(),
@@ -5468,6 +5524,11 @@ public class ShopFloorService {
             GWorkOrders gWO = workOrderDAO.getGWorkOrder(record.getWorkOrder(), record.getBusinessUnit());
             workOrderDAO.insertGWorkOrdersAudit(gWO);
             GWorkOrderOperationSteps gWorkOrderOperationStepsOld = workOrderOperationStepsDAO.getWOOperationStepsRecord(record.getWorkOrder(), record.getAuditTrailRevision(), record.getOperationCode(), record.getStepOrder(), record.getStepOrderSub(), record.getBusinessUnit());
+
+            // Inactivate the old step to avoid duplicate key constraint violation
+            gWorkOrderOperationStepsOld.setRStatus("I");
+            workOrderOperationStepsDAO.saveOrUpdateWOOperationSteps(gWorkOrderOperationStepsOld, false);
+
             GWorkOrderOperationSteps gWorkOrderOperationStepsNew = new GWorkOrderOperationSteps();
             BeanUtils.copyProperties(gWorkOrderOperationStepsOld, gWorkOrderOperationStepsNew);
             //Operation Record was copying MBU business unit to LBU Operation Step
@@ -5475,10 +5536,17 @@ public class ShopFloorService {
             gWorkOrderOperationStepsNew.setStepSn(0);
             gWorkOrderOperationStepsNew.setAuditTrailRevision(gWorkOrderOperationStepsOld.getAuditTrailRevision() +1);
             gWorkOrderOperationStepsNew.setOpcodeRevision(request.getOperationRecord().getRevision());
+            gWorkOrderOperationStepsNew.setRStatus("A");
             gWorkOrderOperationStepsNew.setWhoModifiedStep(userInfo.getLoginId());
             gWorkOrderOperationStepsNew.setDateModifiedStep(dateUtils.getCurrentUTCDate());
             gWorkOrderOperationStepsNew.setMfgPercentageCmplt(0L);
-            saveOperationStepWithCustomData(gWorkOrderOperationStepsNew, true);
+
+            // Explicitly set GOperationHistPk to link to the updated operation code revision
+            if(operation != null && operation.getGOperationHistPk() != null) {
+                gWorkOrderOperationStepsNew.setGOperationHistPk(operation.getGOperationHistPk());
+            }
+
+            workOrderOperationStepsDAO.saveOrUpdateWOOperationSteps(gWorkOrderOperationStepsNew, true);
             if (isNullorEmpty(request.getOperationRecord().getInspectApprovalGrp()) && manufacturingPlanService.isInspectionOpStep(gWorkOrderOperationStepsNew.getLaunchExternalType())) {
                 dashboardService.decreaseCallBoardCount(gWorkOrderOperationStepsNew.getWorkOrder(), gWorkOrderOperationStepsNew.getBusinessUnit(),
                         gWorkOrderOperationStepsNew.getStepOrder(), gWorkOrderOperationStepsNew.getStepOrderSub());
@@ -6255,7 +6323,7 @@ public class ShopFloorService {
                 WoOpStepResultDTO woStep = isRouteStepInWorkOrderStepList(routeStep, woStepList);
                 if (woStep == null) {
                     GWorkOrderOperationSteps operationStepDb = new GWorkOrderOperationSteps();
-                    BeanUtils.copyProperties(routeStep, operationStepDb, "skillLevel", "toolNum", "routeRev", "stepQty");
+                    BeanUtils.copyProperties(routeStep, operationStepDb, "skillLevel", "toolNum", "auditTrailRevision", "stepQty");  // TFS-2434522: Renamed ignore property from "routeRev" to "auditTrailRevision" to match GRouteOperationSteps entity
                     operationStepDb.setWhoModifiedStep(userInfo.getLoginId());
                     operationStepDb.setDateModifiedStep(dateUtils.getCurrentUTCDate());
 
@@ -6285,7 +6353,7 @@ public class ShopFloorService {
 
                 } else if ("W".equals(woStep.getOperationStatus())) {
                     GWorkOrderOperationSteps operationStepDb = workOrderOperationStepsDAO.getWorkOrderOperationStepsByPk(woStep.getGWorkOrderOperStepsPk());
-                    BeanUtils.copyProperties(routeStep, operationStepDb, "businessUnit", "skillLevel", "toolNum", "routeRev", "stepQty");
+                    BeanUtils.copyProperties(routeStep, operationStepDb, "businessUnit", "skillLevel", "toolNum", "auditTrailRevision", "stepQty");  // TFS-2434522: Renamed ignore property from "routeRev" to "auditTrailRevision" to match GRouteOperationSteps entity
                     if(isNullorEmpty(operationStepDb.getOperationStatus())){
                         operationStepDb.setOperationStatus("W"); // Not nullable field
                     }

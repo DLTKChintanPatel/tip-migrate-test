@@ -1,5 +1,5 @@
 'use strict';
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, effect, ElementRef, OnDestroy, OnInit, output, signal, viewChild } from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -19,7 +19,7 @@ import { ManufacturerFindFormComponent } from 'src/sm_client/app/components/comm
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
 import { TipQaUiElement } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types';
 import { TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { ReceivingInspectionProcessDomain } from '../../receivingInspectionProcess.domain';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { RiAssociatedSubTierSuppliersListing } from '../riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.component';
@@ -36,18 +36,19 @@ import { listNullOrEmpty } from 'src/sm_client/app/utils/listUtils';
 import { ItemMasterDTO } from 'src/sm_client/app/common/dataservice/dto/itemMasterDTO.model';
 import { RiTransact } from 'src/sm_client/app/common/dataservice/domain/riTransact.model';
 import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrueFalseValue/tipTrueFalseValue.directive';
 
 @Component({
     selector: 'ri-initiation-modal',
     templateUrl: './RIInitiation.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
         TipUiSortableComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         FactoryFindFormComponent,
         LocationFindFormComponent,
         ManufacturerFindFormComponent,
@@ -60,9 +61,8 @@ import { TipTrueFalseValueDirective } from 'src/sm_client/app/common/tipAttribut
     ]
 })
 export class RIInitiation extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit {
-    @Input() lang: any;
-    @Output() okfunction= new EventEmitter<any>();
-    @Output() RIInitiationClickCancel= new EventEmitter<any>();
+    okfunction = output<void>();
+    RIInitiationClickCancel = output<void>();
     parentScope: RIInitiation;
     modalHeader: string;
     headerList:any;
@@ -71,7 +71,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     inspectionParams: any = {};
     okOrCancelClickedInInitiationModal: boolean;
     sortableOptionsCriticalView: TipUiSortableOptions;
-    criticalView: TipQaUiElement[];
+    override criticalView = signal<TipQaUiElement[]>([]);
     receiving: boolean;
     transactList: RiTransactDTO[];
     isFieldsReadOnly:boolean;
@@ -80,50 +80,92 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     originalTransactList: RiTransactDTO[];
     defaultInspectionTypeSet: boolean;
     itemMasterData: ItemMasterDTO;
-    @ViewChild('riinitiationmodal', { static: false }) riinitiationmodal: ElementRef;
+    refreshDataSource = signal<number>(0);
+
+    riinitiationmodal = viewChild.required<ElementRef>('riinitiationmodal');
+
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
-    @ViewChild(LocationFindFormComponent) set locationFindFormInit(e: LocationFindFormComponent) {
-        this.locationFindForm.componentSetter(e);
-    }
-    // @ViewChild(RiSerialMod)
+    locationFindFormSignal = viewChild(LocationFindFormComponent);
 
     manufacturerFindFormComponent = new LazyLoadedChildHelper<ManufacturerFindFormComponent>();
-    @ViewChild(ManufacturerFindFormComponent) set manufacturerFindFormComponentInit(element: ManufacturerFindFormComponent) {
-        this.manufacturerFindFormComponent.componentSetter(element);
-    }
+    manufacturerFindFormComponentSignal = viewChild(ManufacturerFindFormComponent);
 
     factoryFindFormComponent = new LazyLoadedChildHelper<FactoryFindFormComponent>();
-    @ViewChild(FactoryFindFormComponent) set factoryFindFormComponentInit(element: FactoryFindFormComponent) {
-        this.factoryFindFormComponent.componentSetter(element);
-    }
+    factoryFindFormComponentSignal = viewChild(FactoryFindFormComponent);
 
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(element);
-    }
+    infoDrillDownSignal = viewChild(TipInfoDrilldownComponent);
 
     subTierModal: LazyLoadedChildHelper<RiAssociatedSubTierSuppliersListing> = new LazyLoadedChildHelper();
-    @ViewChild(RiAssociatedSubTierSuppliersListing) set subTierModalInit(element: RiAssociatedSubTierSuppliersListing) {
-        this.subTierModal.componentSetter(element);
-    }
+    subTierModalSignal = viewChild(RiAssociatedSubTierSuppliersListing);
 
     riSerialNumberModal = new LazyLoadedChildHelper<RISerialNumber>();
-    @ViewChild(RISerialNumber) set riSerialModalInit(e: RISerialNumber) {
-        this.riSerialNumberModal.componentSetter(e);
-    }
+    riSerialNumberModalSignal = viewChild(RISerialNumber);
 
     programCodeFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();
-    @ViewChild(ProgramFindFormComponent) set ProgramCodeFindFormInit(e: ProgramFindFormComponent) {
-        this.programCodeFindForm.componentSetter(e);
-    }
+    programCodeFindFormSignal = viewChild(ProgramFindFormComponent);
 
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
-    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
-        this.projectFindForm.componentSetter(element);
-    }
+    projectFindFormSignal = viewChild(ProjectFindFormComponent);
 
-    constructor(public riInitiationService: RIInitiationService, public domain: ReceivingInspectionDomain, public receivingInspectionService:ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router ) {
+    constructor(public riInitiationService: RIInitiationService, public domain: ReceivingInspectionProcessDomain, public receivingInspectionService:ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public navigationService: NavigationService, router: Router ) {
         super("RIInitiation", receivingInspectionService, domain, notificationService, tipSharedService, true, router);
+
+        effect(() => {
+            const element = this.locationFindFormSignal();
+            if (element) {
+                this.locationFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.manufacturerFindFormComponentSignal();
+            if (element) {
+                this.manufacturerFindFormComponent.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.factoryFindFormComponentSignal();
+            if (element) {
+                this.factoryFindFormComponent.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.infoDrillDownSignal();
+            if (element) {
+                this.infoDrillDown.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.subTierModalSignal();
+            if (element) {
+                this.subTierModal.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.riSerialNumberModalSignal();
+            if (element) {
+                this.riSerialNumberModal.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.programCodeFindFormSignal();
+            if (element) {
+                this.programCodeFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.projectFindFormSignal();
+            if (element) {
+                this.projectFindForm.componentSetter(element);
+            }
+        });
 
     }
     ngOnInit(): void {
@@ -142,7 +184,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
 
         this.subscribeToEventQueueService(this.domain, "RECEIVING_INSPECTION_INITIALIZE_LAYOUT", () => {
             self.getDefaultUIConfig();
-            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(self.criticalView);
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(self.criticalView());
         });
     }
     ngOnDestroy(): void {
@@ -276,13 +318,16 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 this.domain.suffixFocusId = 'Initiation';
                 this.valueChanged();
                 this.handleValidationErrors(data.message, false, true);
-            } else if (this.domain.isInitiationCompleting) {
+            } else{
+                this. domain.dispatchEvent("UPDATE_IDENTIFICATION_FIELDS");
+                 if (this.domain.isInitiationCompleting) {
                 this.performNextStep = this.saveInitializationData;
                 this.saveInitializationData();
-            } else {
+                } else {
                 this.valueChanged();
                 this.handleSnSaveAndCriteriaLoad(serialList);
-            }
+                }
+            }   
         });
     }
 
@@ -292,25 +337,14 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
         if (hasTransactData) {
             // Save serials with full error handling, then proceed if successful
             this.saveSerialNumbersWithErrorHandling(serialList).then(() => {
-                return this.checkAndShowSkipLotModal();
-            }).then((result) => {
-                if (result.action === 'none' || result.action === 'continue') {
-                    return this.loadCriteriaBeforeInitiation();
-                }
+                this.checkSkipLotAndLoadCriteria();
             }).catch(() => {
                 // If save failed or warnings rejected, stay in modal
                 console.log("❌ [Initiation] Serial save failed/rejected, staying in modal");
-                // Don't call loadCriteriaBeforeInitiation() - user stays in modal
             });
         } else {
             // No serials to save, check skip lot then proceed directly
-            this.checkAndShowSkipLotModal().then((result) => {
-                if (result.action === 'none' || result.action === 'continue') {
-                    return this.loadCriteriaBeforeInitiation();
-                }
-            }).catch(() => {
-                console.log("[Initiation] Criteria loading failed, staying in modal");
-            });
+            this.checkSkipLotAndLoadCriteria();
         }
     }
 
@@ -351,7 +385,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             this.updateRiRecordLocally(res.transactList, hasSerialNumber);
             this.saveRiRecord().then(() => {
                 // This will trigger navigation to criteria tab through parent component
-                this.okfunction.emit();
+                this.okfunction.emit(undefined);
             });
         });
     }
@@ -406,11 +440,11 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
 
     hideModal() {
-        hideModal(this.riinitiationmodal.nativeElement);
+        hideModal(this.riinitiationmodal().nativeElement);
     }
 
     clickCancel() {
-        this.domain.riAssociatedSubTierSuppliersGridData = [];
+        this.domain.riAssociatedSubTierSuppliersGridData.set([]);
     }
 
     initUISortingOptions() {
@@ -421,7 +455,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             },
             "update": () => {
                 if (this.receiving) {
-                    this.criticalView.map(function (i) {
+                    this.criticalView().map(function (i) {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                             //TODO: this function is called from here but declared in Indentification
@@ -461,6 +495,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                     this.domain.modifiedRiIdentRec = lodash.cloneDeep(this.domain.riIdentRec);
                     this.initializeUILayout(true);
                 }
+                this.refreshDataSource.set(this.refreshDataSource() + 1);
             });
         }
         if (promise) {
@@ -469,7 +504,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 this.updateSiteCode();
                 this.getDefaultUIConfig();
                 this.initUISortingOptions();
-                uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
+                uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView());
                 if (immediate) {
                     this.defaultInspectionTypeSet = true;
                     this.setDefaultInspectionType();
@@ -479,16 +514,18 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                             this.defaultInspectionTypeSet = true;
                             this.setDefaultInspectionType();
                         }
+                        this.refreshDataSource.set(this.refreshDataSource() + 1);
                     }, 100);
                 }
                 this.originalTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+                this.refreshDataSource.set(this.refreshDataSource() + 1);
             });
         } else {
             this.setInspectParams();
             this.updateSiteCode();
             this.getDefaultUIConfig();
             this.initUISortingOptions();
-            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
+            uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView());
             if (immediate) {
                 this.defaultInspectionTypeSet = true;
                 this.setDefaultInspectionType();
@@ -498,9 +535,11 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                         this.defaultInspectionTypeSet = true;
                         this.setDefaultInspectionType();
                     }
+                    this.refreshDataSource.set(this.refreshDataSource() + 1);
                 }, 100);
             }
             this.originalTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
+            this.refreshDataSource.set(this.refreshDataSource() + 1);
         }
     }
 
@@ -517,6 +556,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             } else {
                 this.domain.skipMaster = data.riMaster;
             }
+            this.refreshDataSource.set(this.refreshDataSource() + 1);
         });
     }
 
@@ -627,15 +667,15 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             self.inspectionParams.iitype = 'O';
         }
         self.inspectionParams.faiIncomplete = 'F';
-        if (self.criticalView) {
-            self.criticalView.forEach(obj => {
+        if (self.criticalView()) {
+            self.criticalView().forEach(obj => {
                 if (obj.bindValue == 'iitype') obj.isReadOnly = false;
             });
         }
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(self.criticalView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(self.criticalView());
         let params1 = {
-            "businessUnit": self.domain.currentSelectedRI.businessUnit ? self.domain.currentSelectedRI.businessUnit : self.userData.businessUnit,
-            "partNumber":   self.domain.currentSelectedRI.partNumber
+            "businessUnit": self.domain.modifiedRiIdentRec?.riRecord?.businessUnit || self.domain.currentSelectedRI.businessUnit || self.userData.businessUnit,
+            "partNumber":   self.domain.modifiedRiIdentRec?.riRecord?.partNumber || self.domain.currentSelectedRI.partNumber
         };
         firstValueFrom(self.riInitiationService.getItemMaster(params1)).then(result => result).then(data1 => {
             this.itemMasterData = data1.itemMaster;
@@ -668,23 +708,23 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                                 self.inspectionParams.iitype = self.domain.riSetup.inspTypeDflt ? self.domain.riSetup.inspTypeDflt : 'L';
                             } else if (choice == self.enums.MESSAGE_DIALOG_BOX.CANCEL) {
                                 self.cancelChanges();
-                                ($(this.riinitiationmodal.nativeElement) as any).modal('hide');
+                                ($(this.riinitiationmodal().nativeElement) as any).modal('hide');
                             }
-                            self.modalHeader = self.vari[0][self.headerList[self.inspectionParams.iitype]];
+                            self.modalHeader = self.lang()[self.headerList[self.inspectionParams.iitype]];
                         });
                     }
-                    self.modalHeader = self.vari[0][self.headerList[self.inspectionParams.iitype]];
+                    self.modalHeader = self.lang()[self.headerList[self.inspectionParams.iitype]];
                 });
                 self.inspectionParams.iitype = self.domain.riSetup.inspTypeDflt ? self.domain.riSetup.inspTypeDflt : 'L';
             } else {
                 if (!this.isSourceInspRecord()) {
                     self.inspectionParams.iitype = self.domain.riSetup.inspTypeDflt ? self.domain.riSetup.inspTypeDflt : 'L';
                 }
-                self.modalHeader = self.vari[0][self.headerList[self.inspectionParams.iitype]];
+                self.modalHeader = self.lang()[self.headerList[self.inspectionParams.iitype]];
             }
         });
         // });
-        self.modalHeader = self.vari[0][self.headerList[self.inspectionParams.iitype]];
+        self.modalHeader = self.lang()[self.headerList[self.inspectionParams.iitype]];
     }
 
     setInspectParams() {
@@ -705,7 +745,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             };
             this.savedManufacturer = this.domain.currentSelectedRI.manufacturer;
             this.oldIitype = this.inspectionParams.iitype;
-            this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
+            this.modalHeader = this.lang()[this.headerList[this.inspectionParams.iitype]];
         }
     }
 
@@ -767,12 +807,12 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
 
         // Emit cancel event to parent component
         if (this.RIInitiationClickCancel) {
-            this.RIInitiationClickCancel.emit();
+            this.RIInitiationClickCancel.emit(undefined);
         }
     }
 
     getDefaultUIConfig() {
-        this.criticalView = [
+        this.criticalView.set([
             {
                 "id":             "partRevisionInitiation",
                 "elementType":    "input",
@@ -908,7 +948,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "ngClickEvent":   this.openProjectFindForm.bind(this),
                 "helpdoc_key":    "PROJECT"
             },
-        ];
+        ]);
     }
 
     updateSiteCode() {
@@ -929,13 +969,14 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 if (this.inspectionParams.siteCodeList && this.inspectionParams.siteCode && this.inspectionParams.siteCodeList.indexOf(this.inspectionParams.siteCode) < 0) {
                     this.inspectionParams.siteCode = "";
                 }
+                this.refreshDataSource.set(this.refreshDataSource() + 1);
             });
         }
     }
 
     initialFaiMessage (key) {
         if (this.domain.riSetup.notifyFai == 'T') {
-            let msg = this.vari[0][key];
+            let msg = this.lang()[key];
             msg = msg.replace( "%1%", this.domain.modifiedRiIdentRec.riRecord.partNumber );
             this.tipSharedService.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                 if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -950,39 +991,39 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                     this.inspectionParams.iitype = this.oldIiType;
                     $('#iitypeInitiation').focus();
                 }
-                this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
+                this.modalHeader = this.lang()[this.headerList[this.inspectionParams.iitype]];
             });
         }
     }
 
     setIITypeRO() {
-        if (this.criticalView) {
-            this.criticalView.forEach(obj => {
+        if (this.criticalView()) {
+            this.criticalView().forEach(obj => {
                 if (obj.bindValue == 'iitype') obj.isReadOnly = true;
             });
         }
-        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView);
+        uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues(this.criticalView());
     }
 
     inspectionTypeChanged() {
         if (this.oldIitype == 'F' && this.inspectionParams.iitype != 'F' && this.domain.riSetup.notifyFai == 'T') {
-            let msg = this.vari[0].FAI_NOT_ON_FILE.replace( "%1%", this.domain.modifiedRiIdentRec.riRecord.partNumber );
+            let msg = this.lang().FAI_NOT_ON_FILE.replace( "%1%", this.domain.modifiedRiIdentRec.riRecord.partNumber );
             this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                 if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     if (!this.isSourceInspRecord()) {
                         this.inspectionParams.iitype = 'F';
                         this.oldIitype = 'F';
                     }
-                    this.modalHeader = this.vari[0][this.headerList['F']];
+                    this.modalHeader = this.lang()[this.headerList['F']];
                 } else {
                     this.oldIitype = this.inspectionParams.iitype;
-                    this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
+                    this.modalHeader = this.lang()[this.headerList[this.inspectionParams.iitype]];
                     $('#iitypeInitiation').focus();
                 }
             });
         } else {
             this.oldIitype = this.inspectionParams.iitype;
-            this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
+            this.modalHeader = this.lang()[this.headerList[this.inspectionParams.iitype]];
         }
     }
 
@@ -996,7 +1037,9 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
     factoryFindFormGridClickOK(rowData) {
         this.inspectionParams.factoryCode = rowData[0].factoryCode;
-        this.locationCodeOrFactoryCodeChanged();
+        this.locationCodeOrFactoryCodeChanged().then(() => {
+            this.refreshDataSource.set(this.refreshDataSource() + 1);
+        });
     }
 
     openLocationFindForm() {
@@ -1006,7 +1049,9 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
     locationFindFormGridClickOK(rowData) {
         this.inspectionParams.location = rowData[0].locateCode;
-        this.locationCodeOrFactoryCodeChanged();
+        this.locationCodeOrFactoryCodeChanged().then(() => {
+            this.refreshDataSource.set(this.refreshDataSource() + 1);
+        });
     }
 
     openManufacturerFindForm() {
@@ -1017,13 +1062,15 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     manufacturerFindFormGridClickOK(rowData) {
         if (rowData && rowData.length > 0) {
             this.inspectionParams.manufacturer = rowData[0].manufacturer;
-            this.manufacturerChanged();
+            this.manufacturerChanged().then(() => {
+                this.refreshDataSource.set(this.refreshDataSource() + 1);
+            });
         }
 
     }
 
     supplierDrillDownOpen() {
-        this.showInfoDrilldownFrom(this.inspectionParams.supplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER);
+        this.showInfoDrilldownFrom(this.inspectionParams.supplier, this.lang().SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER);
     }
 
     showInfoDrilldownFrom(fieldData, caption, type) {
@@ -1080,8 +1127,8 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
 
     openRIAssociatedSubTierModal() {
-        if (this.domain.riAssociatedSubTierSuppliersGridData && this.domain.riAssociatedSubTierSuppliersGridData.length > 0) {
-
+        const gridData = this.domain.riAssociatedSubTierSuppliersGridData();
+        if (gridData && gridData.length > 0) {
             this.openRiAssociatedSubTierSuppliersModal();
             return;
         }
@@ -1096,7 +1143,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.riAssociatedSubTierSuppliersGridData = data.subtiers ? data.subtiers : [];
+                    this.domain.riAssociatedSubTierSuppliersGridData.set(data.subtiers ? data.subtiers : []);
                     this.openRiAssociatedSubTierSuppliersModal();
                 }
             });
@@ -1104,14 +1151,14 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
 
     openRiAssociatedSubTierSuppliersModal() {
         this.domain.associatedSubtiersIndices = [];
-        ($(this.riinitiationmodal.nativeElement) as any).modal('hide');
+        ($(this.riinitiationmodal().nativeElement) as any).modal('hide');
         this.subTierModal.loadComponent().then(element=>{
             element.openRIAssociatedSubTierSuppliersListingModal('RIInitiation');
         })
     }
 
     showRIInitiationModal() {
-        ($(this.riinitiationmodal.nativeElement) as any).modal('show');
+        ($(this.riinitiationmodal().nativeElement) as any).modal('show');
     }
 
     disableAddSubTier() {
@@ -1166,16 +1213,17 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 && this.domain.currentSelectedRI.isLotControlled != 'T';
     }
     openRIInitiationModal() {
-        ($(this.riinitiationmodal.nativeElement) as any).modal('show');
+        ($(this.riinitiationmodal().nativeElement) as any).modal('show');
         this.getMaster();
         this.defaultInspectionTypeSet = false;
         this.initializeUILayout();
         this.okOrCancelClickedInInitiationModal = false;
         this.setOriginalTransactListIfEscapeButtonClicked('riinitiationmodal');
+        this.refreshDataSource.set(this.refreshDataSource() + 1);
     }
 
     locationCodeOrFactoryCodeChanged() {
-        this.hasRelLocationCodeWithFactoryCode(this.inspectionParams.factoryCode, this.inspectionParams.location).then((hasRelation) => {
+        return this.hasRelLocationCodeWithFactoryCode(this.inspectionParams.factoryCode, this.inspectionParams.location).then((hasRelation) => {
             if (!hasRelation) {
                 this.inspectionParams.factoryCode = "";
                 let warningMessage = this.getVariMessage("FACTORY_INVALID_AGAINST_LOCATION");
@@ -1201,6 +1249,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     }
     programFindFormGridClickOK(rowData: ProgramFindFormEvent) {
         this.inspectionParams.programCode = rowData[0].programCode;
+        this.refreshDataSource.set(this.refreshDataSource() + 1);
     }
 
     openProjectFindForm() {
@@ -1211,6 +1260,7 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
 
     projectFindFormGridClickOK(rowData: ProjectFindFormEvent) {
         this.inspectionParams.wdsProject = rowData[0].project;
+        this.refreshDataSource.set(this.refreshDataSource() + 1);
     }
 
     inspectParamsForValidation(riRecord: any, isValidatingIdentificationTab: boolean): RICriteriaRequestDTO {
@@ -1234,13 +1284,36 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
                 "partGroup":            this.domain.modifiedRiIdentRec.riRecord.partGroup,
             }
         } else {
-            // Field validation parameters for Initialization Modal (only include minimal validations)
-            return {
-                "supplier":             riRecord.supplier,
-                "siteCode":             riRecord.siteCode,
-                "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber,
-                "partGroup":            this.domain.modifiedRiIdentRec.riRecord.partGroup
-                // Removed all other field validations from the initialization modal
+            // Field validation parameters for Inspection Parameters Modal
+            // For Source Inspection (SI), these fields are NOT in the initiation modal and should only be
+            // validated during Identification save. For Receiving Inspection (RI), these fields ARE in the
+            // initiation modal and should be validated here (Ticket 2530509).
+            const isSI = this.isSourceInspRecord();
+            console.log('🔍 [DEBUG] inspectParamsForValidation - isSourceInspRecord:', isSI);
+            console.log('🔍 [DEBUG] inspOrigin:', this.domain.currentSelectedRI?.inspOrigin);
+
+            if (isSI) {
+                // Source Inspection: Only validate minimal fields (fields not in SI initiation modal)
+                console.log('✅ [DEBUG] Returning minimal fields for SI');
+                return {
+                    "supplier":             riRecord.supplier,
+                    "siteCode":             riRecord.siteCode,
+                    "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber
+                }
+            } else {
+                // Receiving Inspection: Validate all inspection parameter fields (they ARE in RI initiation modal)
+                console.log('✅ [DEBUG] Returning all fields for RI');
+                return {
+                    "supplier":             riRecord.supplier,
+                    "siteCode":             riRecord.siteCode,
+                    "manufacturer":         this.domain.initiationData?.manufacturer,
+                    "location":             this.domain.initiationData?.location,
+                    "factoryCode":          this.domain.initiationData?.factoryCode,
+                    "programCode":          this.domain.initiationData?.programCode,
+                    "wdsProject":           this.domain.initiationData?.wdsProject,
+                    "partRevision":         this.domain.initiationData?.partRevision,
+                    "partNumber":           this.domain.modifiedRiIdentRec.riRecord.partNumber
+                }
             }
         }
     }
@@ -1250,12 +1323,12 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
             let missingParams = this.getMissingSiRequiredParams();
             if (!isNullOrEmpty(missingParams)) {
                 if (this.domain.riSetup.invokeTraceControl.toUpperCase() == "P") {
-                    let message = this.vari[0].NON_SERIALIZED_WARN_MSG_PREVENT;
+                    let message = this.lang().NON_SERIALIZED_WARN_MSG_PREVENT;
                     message = message.replace("%1%", missingParams);
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     reject();
                 } else if (this.domain.riSetup.invokeTraceControl.toUpperCase() == "M") {
-                    let message = this.vari[0].NON_SERIALIZED_WARN_MSG_SOFT;
+                    let message = this.lang().NON_SERIALIZED_WARN_MSG_SOFT;
                     message = message.replace("%1%", missingParams);
                     this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                     .then(response => {
@@ -1304,9 +1377,9 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     shouldWarnSiForLotCode(): string {
         let missingParam = null;
         let currentTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
-        // Bug 2480930: Check specific traceability flag instead of generic isPartNumLotControlled()
+        // Bug 2480930: Check specific traceability flag only
         if (this.isSourceInspRecord()
-        && (this.domain.currentSelectedRI.isLotControlled == 'T' || this.itemMasterData?.traceByLotCode == 'T')
+        && this.itemMasterData?.traceByLotCode == 'T'
         && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0 ||
         currentTransactList.some(row => !row.lotCode))) {
             missingParam = "Lot Code";
@@ -1317,9 +1390,9 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     shouldWarnSiForDateCode(): string {
         let missingParam = null;
         let currentTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
-        // Bug 2480930: Check specific traceability flag instead of generic isPartNumLotControlled()
+        // Bug 2480930: Check specific traceability flag only
         if (this.isSourceInspRecord()
-        && (this.domain.currentSelectedRI.isLotControlled == 'T' || this.itemMasterData?.traceByDateCode == 'T')
+        && this.itemMasterData?.traceByDateCode == 'T'
         && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0
         || currentTransactList.some(row => !row.dateCode))) {
             missingParam = "Date Code";
@@ -1330,9 +1403,9 @@ export class RIInitiation extends  ReceivingInspectionCommonController implement
     shouldWarnSiForHeatCode(): string {
         let missingParam = null;
         let currentTransactList = lodash.cloneDeep(this.domain.modifiedRiIdentRec.transactList);
-        // Bug 2480930: Check specific traceability flag instead of generic isPartNumLotControlled()
+        // Bug 2480930: Check specific traceability flag only
         if (this.isSourceInspRecord()
-        && (this.domain.currentSelectedRI.isLotControlled == 'T' || this.itemMasterData?.traceByHeatCode == 'T')
+        && this.itemMasterData?.traceByHeatCode == 'T'
         && (isNullOrUndefined(currentTransactList) || currentTransactList.length == 0 ||
         currentTransactList.some(row => !row.heatCode)
         )) {

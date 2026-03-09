@@ -78,8 +78,7 @@ export class ChTypeRelProductGroupComponent extends ChTypeCommonController imple
         this.domain.relationDataEdited = false;
         this.setEditingAccess();
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
+        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", () => {
             this.gridConfig = this.getGridConfig();
         });
         
@@ -139,7 +138,7 @@ export class ChTypeRelProductGroupComponent extends ChTypeCommonController imple
     }
 
     getGridConfig(): TipGridConfig<ChTypeToProductGroupDTO> {
-        let gridColumns: Array<TipGridColumn> = this.relationService.getGridColumns(this.vari[0]);
+        let gridColumns: Array<TipGridColumn> = this.relationService.getGridColumns(this.lang());
         let gridConfig: TipGridConfig<ChTypeToProductGroupDTO> = GenericRelationTabUtils.getDefaultRelationTabGridConfig<ChTypeToProductGroupDTO,
             ChTypeDomain, ChTypeRelProductGroupService>(this, gridColumns, this.domain);
 

@@ -40,7 +40,6 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
     domain: FactoryToDefectRelationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     multiSelectDefectCodeFindForm: boolean;
     relationDataEdited: boolean;
     factoryToDefectCodeRelGridConfig: TipGridConfig<DefectFactoryRelDTO>;
@@ -107,7 +106,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.factoryToDefectCodeRelGridContainer);
-        gridConfig.columns = this.factoryToDefectRelationDefectCodeService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.factoryToDefectRelationDefectCodeService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -196,7 +195,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
     }
 
     deleteDefectCodeRelation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
@@ -213,7 +212,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
         };
         this.factoryToDefectRelationDefectCodeService.deleteFactoryToDefectCode(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.factoryToDefectRelationGridData = lodash.get(data, 'factoryDefectData', []);
@@ -290,7 +289,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
                     params.gFctryDfctRel.push(FactoryDefectRel);
                     params.oldRecordKey = this.oldRecord.gfctryDfctRelPk ? this.oldRecord.gfctryDfctRelPk : 0;
                 } else {
-                    let warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_FACTORY_TO_DEFECT_REL_EXIST);
+                    let warningMessage = this.getVariMessage(this.lang().DUPLICATE_FACTORY_TO_DEFECT_REL_EXIST);
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     this.multiSelectDefectCodeFindForm = false;
                     break;
@@ -298,7 +297,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
                 params.factoryCode = lodash.get(this.domain, 'currentSelectedRecord.factoryCode');
             } else {
                 exists = true;
-                let warningMessage = this.getVariMessage(this.vari[0].ENTER_VALID_DEFECT_CODE);
+                let warningMessage = this.getVariMessage(this.lang().ENTER_VALID_DEFECT_CODE);
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             }
         }
@@ -317,7 +316,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
             params.queryLbu = this.domain.queryData.usingChildren;
             this.factoryToDefectRelationDefectCodeService.saveFactoryToDefectCode(params).subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     if (data.message == "ENTER_VALID_DEFECT_CODE") {
                         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                         if (this.oldRecord.gfctryDfctRelPk != 0) {
@@ -419,7 +418,7 @@ export class FactoryToDefectRelationDefectCode extends FactoryToDefectRelationCo
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.relationDataEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

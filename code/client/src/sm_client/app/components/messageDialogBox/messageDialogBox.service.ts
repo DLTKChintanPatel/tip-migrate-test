@@ -1,6 +1,6 @@
-import { first, map } from 'rxjs/operators';
-import { Injectable } from "@angular/core";
-import { BsModalRef, BsModalService, ModalOptions } from 'ngx-bootstrap/modal';
+import { first } from 'rxjs/operators';
+import { computed, Injectable } from "@angular/core";
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { MessageDialogBox } from './messageDialogBox.component';
@@ -8,29 +8,24 @@ import { MessageDialogBox } from './messageDialogBox.component';
 @Injectable({
     providedIn: 'root',
 })
-
-export default class MessageDialogBoxService {
-    
+export  default class MessageDialogBoxService {
+    readonly lang = computed(() => this.angularDataService?.languageObject()?.[0]);
     bsModalRef?: BsModalRef;
-    vari: any[];
+    
     constructor(public modalService: BsModalService, public angularDataService: AngularDataService) {
     }
 
     show(key, modalMode, modalHeader?, { isHtmlMessage, onModalReady } = { "isHtmlMessage": false,"onModalReady": null }, preserveSpace?: boolean) : Promise<string> {
         return new Promise<string>((resolve) => {
-            let modalMessage: string = key.trim();
-            if (!this.vari || this.vari.length <= 0) {
-                this.vari = this.angularDataService.returnLanguage();
-            }
-            if (this.vari[0][modalMessage]) {
-                modalMessage = this.vari[0][modalMessage];
+            let modalMessage: string = key?.trim();
+            if (modalMessage && this.lang()[modalMessage]) {
+                modalMessage = this.lang()[modalMessage];
             }
             const currentInitialState = {
                 message: modalMessage,
                 modalMode: modalMode,
                 modalHeader: modalHeader,
                 isHtmlMessage: isHtmlMessage,
-                vari: this.vari,
                 preserveSpace: preserveSpace,
             };
 
@@ -71,3 +66,5 @@ export default class MessageDialogBoxService {
         });
     }
 }
+
+

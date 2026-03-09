@@ -1,5 +1,5 @@
 'use strict';
-import { Component, ViewChild, AfterViewInit, Input, Output, EventEmitter, SimpleChanges } from '@angular/core';
+import { Component, ViewChild, AfterViewInit, Input, Output, EventEmitter, SimpleChanges , input} from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -37,7 +37,7 @@ export class GenericHistory implements AfterViewInit {
     @Input() gridConfig: TipGridConfig<any>;
     @Input() gridContainer: string;
     @Input() stateGenericName: string;
-    @Input() vari: any;
+    lang = input<any>();
     @Input() comment: string;
     @Input() moduleType: string;
     @Input() commentMtsnFieldName: string;
@@ -186,7 +186,7 @@ export class GenericHistory implements AfterViewInit {
 			datagrid.byKey(key).then(data => {
                 this.infoDrillDown.loadComponent()
                     .then(element => {
-                        element.showInfoDrilldown(this.vari[0].TRANSACTED_BY, {
+                        element.showInfoDrilldown(this.lang().TRANSACTED_BY, {
                             drilldownType: new Enums().INFO_DRILLDOWN_TYPE.ASSIGNTO,
                             drilldownValue: data.actionBy,
                             businessUnit: data.businessUnit
@@ -203,7 +203,7 @@ export class GenericHistory implements AfterViewInit {
 			datagrid.byKey(key).then(data => {
                 this.infoDrillDown.loadComponent()
                     .then(element => {
-                        element.showInfoDrilldown(this.vari[0].AFTER_RESPONSIBLE, {
+                        element.showInfoDrilldown(this.lang().AFTER_RESPONSIBLE, {
                             drilldownType: new Enums().INFO_DRILLDOWN_TYPE.ASSIGNTO,
                             drilldownValue: data.afterResp,
                             businessUnit: data.businessUnit
@@ -220,7 +220,7 @@ export class GenericHistory implements AfterViewInit {
 			datagrid.byKey(key).then(data => {
                 this.infoDrillDown.loadComponent()
                     .then(element => {
-                        element.showInfoDrilldown(this.vari[0].DEPARTMENT_DETAILS, {
+                        element.showInfoDrilldown(this.lang().DEPARTMENT_DETAILS, {
                             drilldownType: new Enums().INFO_DRILLDOWN_TYPE.DEPARTMENT,
                             drilldownValue: data.afterDept,
                             businessUnit: data.businessUnit
@@ -241,8 +241,18 @@ export class GenericHistory implements AfterViewInit {
     }
 
     updateDmWhereUsedList(updatedAttachmentGrp: number): void {
-        this.attachmentBar.settings.prevAttachGrp = this.attachmentBar.settings.attachmentGrp;
-        this.attachmentBar.settings.attachmentGrp = updatedAttachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.attachmentBar]);
+        const currentSettings = this.attachmentBar.settings();
+        this.commentAttachmentSetting = {
+            ...currentSettings,
+            prevAttachGrp: currentSettings.attachmentGrp,
+            attachmentGrp: updatedAttachmentGrp
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.commentAttachmentSetting],
+            this.attachmentBar.attachmentService,
+            this.attachmentBar.lang()
+        );
     }
 }

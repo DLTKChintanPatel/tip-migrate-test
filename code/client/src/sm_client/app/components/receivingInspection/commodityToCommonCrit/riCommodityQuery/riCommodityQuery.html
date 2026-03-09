@@ -1,7 +1,7 @@
 
     <tip-code-maintenance-query [domain]="domain">
     
-        <tip-code-maintenance-query-button-row queryButtonRow [lang]="vari[0]" [domain]="domain" [showActiveCheckBox]="false" (onQuery)="queryData()">
+        <tip-code-maintenance-query-button-row queryButtonRow [lang]="lang()" [domain]="domain" [showActiveCheckBox]="false" (onQuery)="queryData()">
         </tip-code-maintenance-query-button-row>
     
         <div queryFields class="row">
@@ -9,12 +9,12 @@
                 <div id="" class="white-bk" (keyup.enter)="queryData()">
                     <div class="row margin-btn-rows">
                         <div class="col-md-2 col-sm-3">
-                            <label>{{vari[0].COMMODITY_CODE}}</label>    
+                            <label>{{lang().COMMODITY_CODE}}</label>    
                         </div> 
                         <div class="col-md-4 co-md-6">
                             <div class="input-group add-on has-feedback">
                                 <input id='riCommodityQuery1' type="text" class="form-control" list="commodityCodeMRUList" [(ngModel)]="domain.queryData.commodityCode" capitalize="true" name="none" autocomplete="off"
-                                (focus)="helpModalListener(vari[0].COMMODITY_CODE, 'Commodity_Code', '9fd3181da53c9977e67d8bdacb27bcffc9adec7d7c47a9910be4f3b6bfb87be7:0')" > 
+                                (focus)="helpModalListener(lang().COMMODITY_CODE, 'Commodity_Code', '9fd3181da53c9977e67d8bdacb27bcffc9adec7d7c47a9910be4f3b6bfb87be7:0')" > 
                                 <datalist id="commodityCodeMRUList">
                                     <option *ngFor="let mruData of commodityCodeMRUValues" value="{{mruData}}">{{mruData}}</option>
                                 </datalist>
@@ -24,13 +24,13 @@
                     </div> 
                     <div class="row margin-btn-rows">
                         <div class="col-md-2 col-sm-4">
-                            <label>{{vari[0].DESCRIPTION}}</label>    
+                            <label>{{lang().DESCRIPTION}}</label>    
                         </div> 
                         <div class="col-md-4 co-md-8">
                             <div class="input-group add-on has-feedback">
                                 <input id='riCommodityQuery2' type="text" class="form-control" [(ngModel)]="domain.queryData.description" name="none" autocomplete="off"
-                                (focus)="helpModalListener(vari[0].DESCRIPTION, 'DESCRIPTION', '9fd3181da53c9977e67d8bdacb27bcffc9adec7d7c47a9910be4f3b6bfb87be7:1')"
-                                (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '9fd3181da53c9977e67d8bdacb27bcffc9adec7d7c47a9910be4f3b6bfb87be7:2')" >
+                                (focus)="helpModalListener(lang().DESCRIPTION, 'DESCRIPTION', '9fd3181da53c9977e67d8bdacb27bcffc9adec7d7c47a9910be4f3b6bfb87be7:1')"
+                                (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '9fd3181da53c9977e67d8bdacb27bcffc9adec7d7c47a9910be4f3b6bfb87be7:2')" >
                             </div>
                         </div>   
                     </div> 
@@ -41,7 +41,7 @@
     </tip-code-maintenance-query>
 
     <tip-commodity-find-form *ngIf="commodityFindFormComponent.componentLoaded"
-    [lang]="vari[0]" (onOkClicked)="commodityFindFormGridClickOK($event)">
+    [lang]="lang()" (onOkClicked)="commodityFindFormGridClickOK($event)">
     </tip-commodity-find-form>
     
     

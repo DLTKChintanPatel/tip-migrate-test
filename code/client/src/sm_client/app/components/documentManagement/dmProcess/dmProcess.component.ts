@@ -1,5 +1,5 @@
-import { Router, RouterModule } from '@angular/router';
-import { Component, OnInit, OnDestroy, AfterViewInit, ViewChild } from "@angular/core";
+﻿import { Router, RouterModule } from '@angular/router';
+import { ChangeDetectionStrategy, Component, OnInit, OnDestroy, AfterViewInit, viewChild, effect } from "@angular/core";
 import { DxHtmlEditorModule, DxHtmlEditorComponent } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -48,7 +48,9 @@ import { ClipboardLinkParamsType } from "src/sm_client/app/utils/utilTypes";
 import { TipNavigationBarComponent } from "src/sm_client/app/components/tipBasicComponents/tip-nav-bar/tip-nav-bar.component";
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
 import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipTrimSpace/tipTrimSpace.module';
+
 @Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
     selector: 'dmProcess',
     templateUrl: './dmProcess.html',
     standalone: true,
@@ -69,44 +71,28 @@ import { TipTrimSpaceModule } from 'src/sm_client/app/common/tipAttributeDirecti
         TipNavigationBarComponent,
         TipTrimSpaceModule,
         TipAttributeDirectivesModule
-    ],})
+    ]
+})
 export class DmProcessComponent extends DmProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
-    
-    @ViewChild('dmTypeListGrid') dmTypeListGrid: GridComponent;
-    @ViewChild('dmAttachGrid') dmAttachGrid: GridComponent;
-    @ViewChild('loginIdGrid') loginIdGrid: GridComponent;
-    // @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
-    @ViewChild('documentObsoletedCommentsContainer') documentObsoletedCommentsContainer: DxHtmlEditorComponent;
-    @ViewChild('documentReverseCommentsContainer') documentReverseCommentsContainer: DxHtmlEditorComponent;
-    @ViewChild('documentReassignCommentContainer') documentReassignCommentContainer: DxHtmlEditorComponent;
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        this.domain.infoDrillDown.componentSetter(element);
-    }
-    @ViewChild(ReassigneeFindFormComponent) set reassignFindFormInit(element: ReassigneeFindFormComponent) {
-        this.domain.reassignFindForm.componentSetter(element);
-    }
-    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(element: LoginIdFindFormComponent) {
-        this.domain.loginIdFindForm.componentSetter(element);
-    }
-    @ViewChild(AuditFindFormComponent) set auditFindFormInit(element: AuditFindFormComponent) {
-        this.domain.auditFindForm.componentSetter(element);
-    }
-    @ViewChild(ReceiverFindFormComponent) set receiverFindFormInit(element: ReceiverFindFormComponent) {
-        this.domain.receiverFindForm.componentSetter(element);
-    }
-    @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
-        this.domain.poNumberFindForm.componentSetter(element);
-    }
-    @ViewChild(LocationFindFormComponent) set locationFindFormInit(element: LocationFindFormComponent) {
-        this.domain.locationFindForm.componentSetter(element);
-    }
-    
-    dmSubscriptionComponent = new LazyLoadedChildHelper<DmSubscriptionComponent>();
-    @ViewChild(DmSubscriptionComponent) set dmSubscriptionComponentInit(element: DmSubscriptionComponent) {
-        this.dmSubscriptionComponent.componentSetter(element);
-    }
 
-    @ViewChild('dmNavBar') dmNavBar: TipNavigationBarComponent;
+    dmTypeListGrid = viewChild.required<GridComponent>('dmTypeListGrid');
+    dmAttachGrid = viewChild.required<GridComponent>('dmAttachGrid');
+    loginIdGrid = viewChild.required<GridComponent>('loginIdGrid');
+    // @ViewChild('documentReversalCommentsContainer') documentReversalCommentsContainer: DxHtmlEditorComponent;
+    documentObsoletedCommentsContainer = viewChild.required<DxHtmlEditorComponent>('documentObsoletedCommentsContainer');
+    documentReverseCommentsContainer = viewChild.required<DxHtmlEditorComponent>('documentReverseCommentsContainer');
+    documentReassignCommentContainer = viewChild.required<DxHtmlEditorComponent>('documentReassignCommentContainer');
+    infoDrillDownRef = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
+    reassignFindFormRef = viewChild<ReassigneeFindFormComponent>(ReassigneeFindFormComponent);
+    loginIdFindFormRef = viewChild<LoginIdFindFormComponent>(LoginIdFindFormComponent);
+    auditFindFormRef = viewChild<AuditFindFormComponent>(AuditFindFormComponent);
+    receiverFindFormRef = viewChild<ReceiverFindFormComponent>(ReceiverFindFormComponent);
+    poNumberFindFormRef = viewChild<PoNumberFindFormComponent>(PoNumberFindFormComponent);
+    locationFindFormRef = viewChild<LocationFindFormComponent>(LocationFindFormComponent);
+    dmNavBar = viewChild.required<TipNavigationBarComponent>('dmNavBar');
+
+    dmSubscriptionComponent = new LazyLoadedChildHelper<DmSubscriptionComponent>();
+    dmSubscriptionComponentRef = viewChild<DmSubscriptionComponent>(DmSubscriptionComponent);
 
     focusId: string = "";
     dmProcessValid: any = {};
@@ -117,7 +103,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     isObsoleteFlag: boolean;
     dmDocumentToKeywordList: DmDocumentToKeyword[];
     documentObsoleteCommentModel: string;
-    createDm: any;
+    createDm: DmDocument;
     useSession: boolean;
     attachedDocuments: AttachmentUploadDTO[];
     documentNames: string[];
@@ -134,14 +120,14 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     errorMessageShow: boolean;
     documentReassignCommentModel: string;
     promptForCommentsReassign: boolean;
-    thisContext: any;
+    thisContext: DmProcessComponent;
     documentReversalCommentModel: string;
     documentReversalAskComments: boolean;
     errorShowForEmail: boolean;
     errorShow: boolean;
     reassignFindFormField: string;
 
-    constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, public dmProcessService: DmProcessService, notificationService: NotificationService, protected router: Router) {
+    constructor(domain: DmProcessDomain, tipSharedService: TipSharedService, public dmProcessService: DmProcessService, notificationService: NotificationService, router: Router) {
         super("dmProcess", domain, tipSharedService, dmProcessService, notificationService, router);
         this.domain = domain;
         this.dmProcessService = dmProcessService;
@@ -149,21 +135,74 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.notificationService = notificationService;
         this.createDm = {};
         this.createDm.type = {};
+
+        // Reactively initialize lazy loaded components when they appear in DOM
+        effect(() => {
+            this.initializeLazyLoadedComponents();
+        });
+    }
+
+    /**
+     * Initialize lazy loaded component references.
+     * Called reactively by effect() when components appear in DOM.
+     */
+    private initializeLazyLoadedComponents(): void {
+        const infoDrillDown = this.infoDrillDownRef();
+        if (infoDrillDown) {
+            this.domain.infoDrillDown.componentSetter(infoDrillDown);
+        }
+
+        const reassignForm = this.reassignFindFormRef();
+        if (reassignForm) {
+            this.domain.reassignFindForm.componentSetter(reassignForm);
+        }
+
+        const loginIdForm = this.loginIdFindFormRef();
+        if (loginIdForm) {
+            this.domain.loginIdFindForm.componentSetter(loginIdForm);
+        }
+
+        const auditForm = this.auditFindFormRef();
+        if (auditForm) {
+            this.domain.auditFindForm.componentSetter(auditForm);
+        }
+
+        const receiverForm = this.receiverFindFormRef();
+        if (receiverForm) {
+            this.domain.receiverFindForm.componentSetter(receiverForm);
+        }
+
+        const poNumberForm = this.poNumberFindFormRef();
+        if (poNumberForm) {
+            this.domain.poNumberFindForm.componentSetter(poNumberForm);
+        }
+
+        const locationForm = this.locationFindFormRef();
+        if (locationForm) {
+            this.domain.locationFindForm.componentSetter(locationForm);
+        }
+
+        const dmSubscription = this.dmSubscriptionComponentRef();
+        if (dmSubscription) {
+            this.dmSubscriptionComponent.componentSetter(dmSubscription);
+        }
     }
     
     ngOnInit(): void {
         super.onInit();
-        this.vari = this.angularDataService.returnLanguage();
         this.userData = this.angularDataService.getUser().getUserData();
         this.domain.onBusinessUnitUpdated(this.userData);
         this.domain.allAttachmentBarComponents = [];
         this.reassign = {};
         this.pwAdmin = {};
-        this.domain.dmData.dmRecord = this.domain.dmData.dmRecord ?? {};
+        this.domain.dmData.update(dmData => {
+            dmData.dmRecord = dmData.dmRecord ?? {};
+            return dmData;
+        });
         this.dmTypeListGridContainer = GRID_CONTAINERS_GENERIC_NAMES.DM_TYPE_LIST_GRID_CONTAINER;
         let isReadOnlyScreen = (this.userData.menuAccessMap.DMfrmDmProcess646 && this.userData.menuAccessMap.DMfrmDmProcess646.accessType == "E" ? false : true);
-        if (!isReadOnlyScreen && this.domain.saveDataDisable && this.domain.selectedListRow) {
-            isReadOnlyScreen = (this.domain.selectedListRow.businessUnit === this.userData.businessUnit ? false : true);
+        if (!isReadOnlyScreen && this.domain.saveDataDisable() && this.domain.selectedListRow()) {
+            isReadOnlyScreen = (this.domain.selectedListRow().businessUnit === this.userData.businessUnit ? false : true);
         }
         this.domain.setScreenViewOnly(isReadOnlyScreen);
         if (!this.domain.getPwadmin() || !this.tipSharedService.stateInfoService.getPreviousState().includes("/app/documentmanagement/dmprocess")) {
@@ -188,9 +227,9 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     ngAfterViewInit(): void {
         this.dmTypeListGridConfig = this.getDmTypeListGridConfig();
         // this.setEditorConfigToComponent(this.documentReversalCommentsContainer);
-        this.setEditorConfigToComponent(this.documentObsoletedCommentsContainer);
-        this.setEditorConfigToComponent(this.documentReverseCommentsContainer);
-        this.domain.obsoleteDis = this.pwAdmin && this.pwAdmin.allowMarkObs == 'F' ? true : false;
+        this.setEditorConfigToComponent(this.documentObsoletedCommentsContainer());
+        this.setEditorConfigToComponent(this.documentReverseCommentsContainer());
+        this.domain.obsoleteDis.set(this.pwAdmin && this.pwAdmin.allowMarkObs == 'F' ? true : false);
     }
 
     getPwadmin(): void {
@@ -201,7 +240,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
         this.dmProcessService.getDmPwAdmin(params)
             .subscribe(data => {
-                // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
@@ -235,13 +273,12 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     getDmTypeListGridConfig(): TipGridConfig<DmType> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.dmTypeListGridContainer);
-        gridConfig['columns'] = this.getDmTypeListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.getDmTypeListGridColumns(this.lang());
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
-            // TODO: Fix hlog usage - $log.info('onContentReady');
             superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -249,7 +286,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             }
         };
         gridConfig['onRowClick'] = (e) => {
-            // TODO: Fix hlog usage - $log.info('onRowClick', e);
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 if (gridDoubleClick(e)) {
                     this.dmTypeSelectOkClick();
@@ -284,9 +320,10 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.isObsoleteFlag = true;
         this.messageDialogBoxService.show("MARK_DOC_OBSOLETE_YES_NO", MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == MESSAGE_DIALOG_BOX.YES) {
-                this.lockDmRecord(this.domain.dmData.dmRecord.dmsn).then(data => {
-                    if (this.domain.lockedDmsn == this.domain.dmData.dmRecord.dmsn && !this.domain.lockedByOther) {
-                        if (this.domain.dmData.dmType.promptForCommentsStatus === "T") {
+                const dmData = this.domain.dmData();
+                this.lockDmRecord(dmData.dmRecord.dmsn).then(data => {
+                    if (this.domain.lockedDmsn == dmData.dmRecord.dmsn && !this.domain.lockedByOther) {
+                        if (dmData.dmType.promptForCommentsStatus === "T") {
                             showModal('#obsoleteCommentsModal');
                         } else {
                             this.setDmObsolete("");
@@ -301,7 +338,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     setDmObsolete(comments: string): void {
         let params: DmDocumentManagementRequestDTO = {};
-        copyProperties(this.domain.dmData.dmRecord, params);
+        copyProperties(this.domain.dmData().dmRecord, params);
         params.comments = comments;
         params.dmStatus = 'OBS';
         params.docReviewDate = params.docReviewDate ? dateToFrmtDate(params.docReviewDate) : null;
@@ -309,14 +346,17 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else if (data.dmDocument) {
-                this.domain.dmData.dmRecord = data.dmDocument;
+                this.domain.dmData.update(dmData => {
+                    dmData.dmRecord = data.dmDocument;
+                    return dmData;
+                });
                 this.dmDocumentToKeywordList = data.dmDocument.dmDocumentToKeywordList;
-                this.domain.createNewDisable = false;
-                this.domain.saveDataDisable = true;
-                this.domain.obsoleteDis = this.domain.dmData.dmRecord.dmStatus == "OBS" ? true : false;
+                this.domain.createNewDisable.set(false);
+                this.domain.saveDataDisable.set(true);
+                this.domain.obsoleteDis.set(this.domain.dmData().dmRecord.dmStatus == "OBS" ? true : false);
                 this.documentObsoletedClickRestore();
                 if (this.domain.getPwadmin().alwObsoleteDocPrint != "T") {
-                    this.dmNavBar.firstRecord();
+                    this.dmNavBar().firstRecord();
                     let data = {
                         "params": this.domain.lastQuery
                     };
@@ -347,9 +387,12 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     dmTypeSelectOkClick(): void {
-        this.domain.dmData.dmRecord = {};
+        this.domain.dmData.update(dmData => {
+            dmData.dmRecord = {};
+            return dmData;
+        });
         hideModal('#DmTypeSelect');
-        let dataGrid = this.dmTypeListGrid.getGridInstance();
+        let dataGrid = this.dmTypeListGrid().getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         this.createDm.dmTypeCode = selectedRows[0].dmTypeCode;
         this.createDm.type = selectedRows[0];
@@ -440,7 +483,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             hideModal('#DmRevisionSelect');
             this.selectFiles();
         } else {
-            this.warningMessage = this.vari[0].DM_REVISION_NOT_FORMATTED_CORRECTLY;
+            this.warningMessage = this.lang().DM_REVISION_NOT_FORMATTED_CORRECTLY;
             this.showWarningMessage("DM_REVISION_NOT_FORMATTED_CORRECTLY");
         }
     }
@@ -460,7 +503,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     allowCreate(): boolean {
         let disable = true;
         if (this.pwAdmin) {
-            if (this.pwAdmin.allowDocumentCreation === "T" && this.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" && this.domain.saveDataDisable) {
+            if (this.pwAdmin.allowDocumentCreation === "T" && this.userData.menuAccessMap.DMfrmDmProcess646.accessType === "E" && this.domain.saveDataDisable()) {
                 disable = false;
             }
         }
@@ -477,7 +520,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.useSession = false;
         let sessionVar = this.domain.getSessionVariables();
         if (sessionVar != null && sessionVar.enable === "T") {
-            this.warningMessage = this.vari[0].USE_SESSION_VARIABLES;
+            this.warningMessage = this.lang().USE_SESSION_VARIABLES;
             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage("USE_SESSION_VARIABLES"), MESSAGE_DIALOG_BOX.YESNO).then((response) => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
                     if (sessionVar.dmType != null && sessionVar.dmType != "") {
@@ -506,7 +549,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     clickWarningYes(): void {
         if (this.isObsoleteFlag) {
-            if (this.domain.dmData.dmType.promptForCommentsStatus === "T") {
+            if (this.domain.dmData().dmType.promptForCommentsStatus === "T") {
                 showModal('#obsoleteCommentsModal');
             } else {
                 this.setDmObsolete("");
@@ -605,7 +648,6 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             "businessUnit":      this.userData.businessUnit
         };
         this.dmProcessService.validateDocumentAttachment(params).subscribe(data => {
-            // TODO: Fix hlog usage - $log.info("validateDocumentAttachment result: ", data);
             if (data.message) {
                 this.showWarningMessage(data.message).then(() => {
                     this.selectFiles();
@@ -750,12 +792,12 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         let errorMessage = "";
         let isValid = true;
         if (!this.createDm.owner) {
-            let str = this.vari[0].ENTER_VALID_VARIABLE;
+            let str = this.lang().ENTER_VALID_VARIABLE;
             errorMessage += str.replace("%1%", 'OWNER') + '\n';
             isValid = false;
         }
         if (!this.createDm.docAuthor) {
-            let str = this.vari[0].ENTER_VALID_VARIABLE;
+            let str = this.lang().ENTER_VALID_VARIABLE;
             errorMessage += str.replace("%1%", 'AUTHOR') + '\n';
             isValid = false;
         }
@@ -802,21 +844,24 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                             }
                             if (data.documentList.length > 0) {
                                 for (let i = 0; i < data.documentList.length; i++) {
-                                    this.domain.dmResults.push(data.documentList[i]);
+                                    this.domain.dmResults().push(data.documentList[i]);
                                     this.domain.getCurrentGridResults().push(data.documentList[i]);
                                 }
                                 this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().length - 1;
-                                this.domain.selectedListRow = this.domain.getCurrentGridResults()[this.domain.currentDmRecordIndex];
-                                this.domain.dmData.dmRecord = this.domain.selectedListRow;
-                                this.domain.dmData.keyword = [];
-                                this.domain.createNewDisable = false;
-                                this.domain.deleteDisable = false;
-                                this.domain.saveDataDisable = true;
+                                this.domain.selectedListRow.set(this.domain.getCurrentGridResults()[this.domain.currentDmRecordIndex]);
+                                this.domain.dmData.update(dmData => {
+                                    dmData.dmRecord = this.domain.selectedListRow();
+                                    dmData.keyword = [];
+                                    return dmData;
+                                });
+                                this.domain.createNewDisable.set(false);
+                                this.domain.deleteDisable.set(false);
+                                this.domain.saveDataDisable.set(true);
                                 this.domain.makeDmCopy();
                                 if (this.tipSharedService.stateInfoService.getCurrentState().includes("dmparentdocument")) {
-                                    this.listGridSelect(this.domain.selectedListRow, false, true);
+                                    this.listGridSelect(this.domain.selectedListRow(), false, true);
                                 } else {
-                                    this.listGridSelect(this.domain.selectedListRow, true, true);
+                                    this.listGridSelect(this.domain.selectedListRow(), true, true);
                                 }
                             }
                         }
@@ -830,12 +875,11 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     createDmDocument(): void {
         this.unlockDm();
-        // TODO: Fix hlog usage - $log.info("createDmDocument: ", this.documentNames[0]);
         this.domain.setDefaults(this.userData, this.createDm, this.documentNames[0]);
-        this.domain.saveDataDisable = false;
+        this.domain.saveDataDisable.set(false);
         if (this.createDm.type.autoSaveDoc === "T") {
             let params: DmDocumentManagementRequestDTO = {};
-            copyProperties(lodash.cloneDeep(this.domain.dmData.dmRecord), params);
+            copyProperties(lodash.cloneDeep(this.domain.dmData().dmRecord), params);
             let uploadPromise = Promise.resolve(true);
             if (this.attachedDocuments && this.attachedDocuments.length > 0) {
                 uploadPromise = this.uploadMultipleFilesAndGetAttachObjectWithDmrsn(this.attachedDocuments.slice(0, 1)).then(({ uploadedAttachmentList, errorUploadingFiles }) => {
@@ -855,26 +899,31 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 if (uploadSuccessful) {
                     params.docReviewDate = params.docReviewDate ? dateToFrmtDate(params.docReviewDate) : null;
                     this.dmProcessService.saveOrUpdateDmDocument(params).subscribe(data => {
-                        // TODO: Fix hlog usage - $log.info("saveOrUpdateDmDocument response: ", data);
                         if (data.message && data.message != "AUTO_PROCESS") {
                             if (data.validationFailed){
                                 this.handleValidationErrors(data.message, data.validationFailed);
-                                this.domain.dmData.attachedDocuments = this.attachedDocuments;
+                                this.domain.dmData.update(dmData => {
+                                    dmData.attachedDocuments = this.attachedDocuments;
+                                    return dmData;
+                                });
                             } else {
                                 this.showWarningMessage(data.message);
                             }
                         } else if (data.dmDocument) {
-                            if (!this.domain.dmData.dmRecord.dmsn) {
-                                this.domain.dmResults.push(data.dmDocument);
+                            if (!this.domain.dmData().dmRecord.dmsn) {
+                                this.domain.dmResults().push(data.dmDocument);
                                 this.domain.getCurrentGridResults().push(data.dmDocument);
                                 this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().length - 1;
-                                this.domain.selectedListRow = data.dmDocument;
+                                this.domain.selectedListRow.set(data.dmDocument);
                             }
-                            this.domain.dmData.dmRecord = data.dmDocument;
-                            this.domain.dmData.keyword = data.dmDocumentToKeywordList ;
-                            this.domain.createNewDisable = false;
-                            this.domain.deleteDisable = false;
-                            this.domain.saveDataDisable = true;
+                            this.domain.dmData.update(dmData => {
+                                dmData.dmRecord = data.dmDocument;
+                                dmData.keyword = data.dmDocumentToKeywordList;
+                                return dmData;
+                            });
+                            this.domain.createNewDisable.set(false);
+                            this.domain.deleteDisable.set(false);
+                            this.domain.saveDataDisable.set(true);
                             this.domain.makeDmCopy();
                             if (data.message && data.message === "AUTO_PROCESS") {
                                 this.processDm();
@@ -889,7 +938,10 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 }
             });
         } else {
-            this.domain.dmData.attachedDocuments = this.attachedDocuments;
+            this.domain.dmData.update(dmData => {
+                dmData.attachedDocuments = this.attachedDocuments;
+                return dmData;
+            });
             if (this.tipSharedService.stateInfoService.getCurrentState().includes("dmparentdocument")) {
                 this.domain.dispatchEvent("SELECTED_ROW_CHANGED");
             } else {
@@ -900,7 +952,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     getDmAttachGridConfig(): TipGridConfig<AttachmentUploadDTO> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.dmAttachGridContainer);   //Load default config from Grid Component
-        gridConfig['columns'] = this.gettDmAttachGridGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.gettDmAttachGridGridColumns(this.lang());
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
@@ -1002,18 +1054,19 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         if (isUpdateButtonClicked) {
             this.dmProcessValid.childCheckConfirmed = true;
         }
+        const dmData = this.domain.dmData();
         let params: DmDocumentRequestDTO = {
             "businessUnit":             this.userData.businessUnit,
-            "dmsn":                     this.domain.dmData.dmRecord.dmsn,
-            "dmStatus":                 this.domain.dmData.dmRecord.dmStatus,
+            "dmsn":                     dmData.dmRecord.dmsn,
+            "dmStatus":                 dmData.dmRecord.dmStatus,
             "byPassSecondary":          this.dmProcessValid.byPassSecondary,
             "byPassParent":             this.dmProcessValid.byPassParent,
             "byPassUpdateChild":        this.dmProcessValid.byPassUpdateChild,
             "useSystemCalculatedDate":  this.dmProcessValid.useSystemCalculatedDate,
             "childCheckConfirmed":      this.dmProcessValid.childCheckConfirmed,
             "assignTo":                 loginId,
-            "suppliers":                this.domain.dmData.suppliers,
-            "customers":                this.domain.dmData.customers,
+            "suppliers":                dmData.suppliers,
+            "customers":                dmData.customers,
             "childWarningAcknowledged": this.dmProcessValid.childWarningAcknowledged
         };
         this.dmProcessService.documentProcessToNextStatus(params).subscribe(data => {
@@ -1022,7 +1075,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     this.showWarningMessage("NO_SECONDARY_DOCUMENT_ASSOICATED_PRVT");
                 } else if(data.message == "CANNOT_RELEASE_THE_DOCUMENT_UNTILL_THE_LINKED_NC_IS_CLOSED"){
                     let warningMessage = this.getVariMessage("CANNOT_RELEASE_THE_DOCUMENT_UNTILL_THE_LINKED_NC_IS_CLOSED");
-                    warningMessage = warningMessage.replace("%1%", this.domain.dmData.dmRecord.ncsn.toString());
+                    warningMessage = warningMessage.replace("%1%", this.domain.dmData().dmRecord.ncsn.toString());
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else if (data.message == "NO_SECONDARY_DOCUMENT_ASSOICATED_WARN") {
                     this.messageDialogBoxService.show("NO_SECONDARY_DOCUMENT_ASSOICATED_WARN", MESSAGE_DIALOG_BOX.YESNO).then(response => {
@@ -1095,7 +1148,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 } else if (data.message == "ALL_RECORDS_MUST_BE_APPROVED") {
                     this.showWarningMessage("ALL_RECORDS_MUST_BE_APPROVED");
                 } else if (data.message == "CHILD_DOCS_NOT_READY_FOR_RELEASE") {
-                    let warningMessage = this.vari[0].CHILD_DOCS_NOT_READY_FOR_RELEASE;
+                    let warningMessage = this.lang().CHILD_DOCS_NOT_READY_FOR_RELEASE;
                     //fill in child docs
                     let childDocsFailureList = [];
                     for (var i = 0;i < data.childDocsFailures.length;i++) {
@@ -1138,16 +1191,19 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             } else {
                 this.dmProcessValid = {};
                 //set approvals if processing to WA
-                if (data.dmApprGroup && data.dmApprGroup.length > 0) {
-                    this.domain.dmData.approvals = data.dmApprGroup;
-                }
-                if (data.dmNotifications && data.dmNotifications.length > 0) {
-                    this.domain.dmData.dmNotoficationsList = data.dmNotifications;
-                }
-                //set new dmRecord
-                this.domain.dmData.dmRecord = lodash.cloneDeep(data.dmDocument);
-                if (this.domain.dmData.dmRecord) {
-                    this.domain.dmData.childDocs = data.childDocs;
+                this.domain.dmData.update(dmData => {
+                    if (data.dmApprGroup && data.dmApprGroup.length > 0) {
+                        dmData.approvals = data.dmApprGroup;
+                    }
+                    if (data.dmNotifications && data.dmNotifications.length > 0) {
+                        dmData.dmNotoficationsList = data.dmNotifications;
+                    }
+                    //set new dmRecord
+                    dmData.dmRecord = lodash.cloneDeep(data.dmDocument);
+                    dmData.childDocs = data.childDocs;
+                    return dmData;
+                });
+                if (this.domain.dmData().dmRecord) {
                     //reset domain copy
                     this.domain.makeDmCopy();
 
@@ -1158,28 +1214,29 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                         for (var i = 0;i < data.childDocsFailures.length; i++) {
                             childDocsFailureList.push("\n" + data.childDocsFailures[i].childDmsn + " - " + this.getVariMessage(data.childDocsFailures[i].childErrMsg));
                         }
-                        let warningMessage = this.vari[0].FAILED_TO_PROCESS_CHILD_DOCS;
+                        let warningMessage = this.lang().FAILED_TO_PROCESS_CHILD_DOCS;
                         warningMessage = warningMessage.replace("%1%", childDocsFailureList.toString());
                         this.showWarningMessage(warningMessage);
                     }
 
                     // updating dmList grid
-                    let index = this.domain.dmResults.findIndex(obj => obj.dmsn === this.domain.dmData.dmRecord.dmsn);
+                    const dmData = this.domain.dmData();
+                    let index = this.domain.dmResults().findIndex(obj => obj.dmsn === dmData.dmRecord.dmsn);
                     if (index >= 0) {
-                        this.domain.dmResults[index] = lodash.merge(this.domain.dmResults[index], this.domain.dmData.dmRecord);
+                        this.domain.dmResults()[index] = lodash.merge(this.domain.dmResults()[index], dmData.dmRecord);
                     }
                     let currentGridResult = this.domain.getCurrentGridResults();
-                    index = currentGridResult.findIndex(obj => obj.dmsn === this.domain.dmData.dmRecord.dmsn);
+                    index = currentGridResult.findIndex(obj => obj.dmsn === dmData.dmRecord.dmsn);
                     if (index >= 0) {
-                        currentGridResult[index] = lodash.merge(currentGridResult[index], this.domain.dmData.dmRecord);
+                        currentGridResult[index] = lodash.merge(currentGridResult[index], dmData.dmRecord);
                         this.domain.currentDmRecordIndex = index;
-                        this.domain.selectedListRow = currentGridResult[index];
+                        this.domain.selectedListRow.set(currentGridResult[index]);
                     }
 
                     // updating dmList child data
-                    if (this.domain.dmData.dmRecord.parentDocument === "T") {
-                        if (this.domain.dmData.childDocs && this.domain.dmData.childDocs.length > 0) {
-                            let childDocSns = this.domain.dmData.childDocs.map(childDoc => childDoc.childDmsn);
+                    if (dmData.dmRecord.parentDocument === "T") {
+                        if (dmData.childDocs && dmData.childDocs.length > 0) {
+                            let childDocSns = dmData.childDocs.map(childDoc => childDoc.childDmsn);
                             let params: DmLoadProcessedChildDocumentsRequestDTO = {
                                 'childDocSns':  childDocSns,
                                 "businessUnit": this.userData.businessUnit,
@@ -1191,9 +1248,9 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                                     if (data.childDocs) {
                                         let childDocs = data.childDocs;
                                         for (var i = 0; i < childDocs.length; i++) {
-                                            let index = this.domain.dmResults.findIndex(obj => obj.dmsn === childDocs[i].dmsn);
+                                            let index = this.domain.dmResults().findIndex(obj => obj.dmsn === childDocs[i].dmsn);
                                             if (index >= 0) {
-                                                this.domain.dmResults[index] = lodash.merge(this.domain.dmResults[index], childDocs[i]);
+                                                this.domain.dmResults()[index] = lodash.merge(this.domain.dmResults()[index], childDocs[i]);
                                             }
 
                                             let currentGridResults = this.domain.getCurrentGridResults();
@@ -1208,13 +1265,13 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                         }
                     }
 
-                    if (this.domain.dmData.dmRecord.dmStatus == "WE") {
+                    if (dmData.dmRecord.dmStatus == "WE") {
                         this.navigate(['/app/documentmanagement/dmprocess/dmevaluation/dmparentdocument']);
-                    } else if (this.domain.dmData.dmRecord.dmStatus == "WA") {
+                    } else if (dmData.dmRecord.dmStatus == "WA") {
                         this.navigate(['/app/documentmanagement/dmprocess/dmapprovals']);
-                    } else if (this.domain.dmData.dmRecord.dmStatus == "WR") {
+                    } else if (dmData.dmRecord.dmStatus == "WR") {
                         this.navigate(['/app/documentmanagement/dmprocess/dmrelease']);
-                    } else if (this.domain.dmData.dmRecord.dmStatus == "REL") {
+                    } else if (dmData.dmRecord.dmStatus == "REL") {
                         this.navigate(['/app/documentmanagement/dmprocess/dmreleaseddocument']);
                     }
                 } else {
@@ -1230,7 +1287,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     forceLoginIdModalClickOk(): void {
-        let dataGrid = this.loginIdGrid.getGridInstance();
+        let dataGrid = this.loginIdGrid().getGridInstance();
         let selectedRows = dataGrid.getSelectedRowsData();
         this.assignToTemp = selectedRows[0].loginid;
         hideModal('#forceLoginIdModal');
@@ -1246,23 +1303,24 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             disable = true;
         } else if (this.stateCurrentNameIncludes("dmreleaseddocument")) {
             disable = true;
-        } else if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly && this.hasTypeEditAccess())  {
-            if (this.domain.dmData.dmRecord.dmStatus == "WE") {
-                if (!this.stateCurrentNameIncludes("dmevaluation") || this.domain.dmData.dmRecord.dateCheckedout) { //Disable process when document is checked out
+        } else if (this.domain.dmData && this.domain.dmData().dmRecord && this.domain.saveDataDisable() && !this.domain.screenViewOnly() && this.hasTypeEditAccess())  {
+            const dmData = this.domain.dmData();
+            if (dmData.dmRecord.dmStatus == "WE") {
+                if (!this.stateCurrentNameIncludes("dmevaluation") || dmData.dmRecord.dateCheckedout) { //Disable process when document is checked out
                     disable = true;
                 }
-            } else if (this.domain.dmData.dmRecord.dmStatus == "WA") {
+            } else if (dmData.dmRecord.dmStatus == "WA") {
                 if (!this.stateCurrentNameIncludes("dmapprovals")) {
                     disable = true;
                 }
-                if (this.domain.dmData.approvals) {
-                    for (var i = 0;i < this.domain.dmData.approvals.length;i++) {
-                        if ((this.domain.dmData.approvals[i].approvalStatus == null || this.domain.dmData.approvals[i].approvalStatus == "") && this.domain.dmData.approvals[i].docRev == this.domain.dmData.dmRecord.docRev) {
+                if (dmData.approvals) {
+                    for (var i = 0;i < dmData.approvals.length;i++) {
+                        if ((dmData.approvals[i].approvalStatus == null || dmData.approvals[i].approvalStatus == "") && dmData.approvals[i].docRev == dmData.dmRecord.docRev) {
                             disable = true;
                         }
                     }
                 }
-            } else if (this.domain.dmData.dmRecord.dmStatus == "WR") {
+            } else if (dmData.dmRecord.dmStatus == "WR") {
                 if (!this.stateCurrentNameIncludes("dmrelease")) {
                     disable = true;
                 }
@@ -1286,11 +1344,11 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
             disable = true;
         } else if (this.domain.lockedByOther) {
             disable = true;
-        } else if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly && this.hasTypeEditAccess()) {
+        } else if (this.domain.dmData && this.domain.dmData().dmRecord && this.domain.saveDataDisable() && !this.domain.screenViewOnly() && this.hasTypeEditAccess()) {
             if(this.shouldDisableUpdateBtnForCurrentTab()) {
                 disable = true;
             }
-            if (this.domain.dmData.dmRecord.dmStatus != "REL") {
+            if (this.domain.dmData().dmRecord.dmStatus != "REL") {
                 disable = true;
             }
         } else {
@@ -1300,12 +1358,13 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     allowPrev(): boolean {
-        return this.domain.saveDataDisable;
+        return this.domain.saveDataDisable();
     }
 
     allowNext(): boolean {
-        return this.domain.saveDataDisable;
+        return this.domain.saveDataDisable();
     }
+
     selectDMGridRow(index: number): void {
         this.domain.currentDmRecordIndex = index;
         this.listGridSelect(this.domain.getCurrentGridResults()[this.domain.currentDmRecordIndex], false, true);
@@ -1319,10 +1378,11 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         if (this.domain.sName?.indexOf('.dmlist') > -1) {
             return true;
         }
-        if (!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin || this.domain.screenViewOnly) {
+        const dmData = this.domain.dmData();
+        if (!dmData.dmRecord || !this.domain.saveDataDisable() || !this.pwAdmin || this.domain.screenViewOnly()) {
             return true;
         }
-        if (!this.domain.dmData.dmType || !this.hasTypeEditAccess()) {
+        if (!dmData.dmType || !this.hasTypeEditAccess()) {
             return true;
         }
         if (this.stateCurrentNameIncludes("dmreleaseddocument")) {
@@ -1330,19 +1390,19 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         }
         //reverse document from status other (WR & WA)
         if (this.pwAdmin.alwRvrsRvsOther == "T") {
-            if (this.stateCurrentNameIncludes("dmevaluation") && (this.domain.dmData.dmRecord.dmStatus === "WA" || this.domain.dmData.dmRecord.dmStatus === "WR")) {
+            if (this.stateCurrentNameIncludes("dmevaluation") && (dmData.dmRecord.dmStatus === "WA" || dmData.dmRecord.dmStatus === "WR")) {
                 return false;
             }
-            if (this.stateCurrentNameIncludes("dmapprovals") && this.domain.dmData.dmRecord.dmStatus === "WR") {
+            if (this.stateCurrentNameIncludes("dmapprovals") && dmData.dmRecord.dmStatus === "WR") {
                 return false;
             }
         }
         //reverse document from REL
-        if (this.pwAdmin.alwRvrsRvsCls == "T" && this.domain.dmData.dmRecord.dmStatus === "REL" && this.stateCurrentNameIncludes("dmrelease")) {
+        if (this.pwAdmin.alwRvrsRvsCls == "T" && dmData.dmRecord.dmStatus === "REL" && this.stateCurrentNameIncludes("dmrelease")) {
             return false;
         }
 
-        if (this.pwAdmin.alwRvrsRvsOther == "T" && this.domain.dmData.dmType.alwRvrsFromObs === "T" && this.domain.dmData.dmRecord.dmStatus === "OBS") {
+        if (this.pwAdmin.alwRvrsRvsOther == "T" && dmData.dmType.alwRvrsFromObs === "T" && dmData.dmRecord.dmStatus === "OBS") {
             return false;
         }
 
@@ -1357,24 +1417,26 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         if (this.domain.sName?.indexOf('.dmlist') > -1) {
             return true;
         }
-        if (!this.domain.dmData || !this.domain.dmData.dmRecord || !this.domain.dmData.dmRecord.dmStatus || this.domain.dmData.dmRecord.dmStatus == 'VD') {
+        const dmData = this.domain.dmData();
+        if (!this.domain.dmData || !dmData.dmRecord || !dmData.dmRecord.dmStatus || dmData.dmRecord.dmStatus == 'VD') {
             return true;
         }
-        if (this.domain.obsoleteDis ||  this.isRecordObsolete() || !this.hasTypeEditAccess()) {
+        if (this.domain.obsoleteDis() ||  this.isRecordObsolete() || !this.hasTypeEditAccess()) {
             return true;
         }
         return false;
     }
 
     toggleReverseDm(): void {
-        this.lockDmRecord(this.domain.dmData.dmRecord.dmsn).then(data => {
-            if (this.domain.lockedDmsn == this.domain.dmData.dmRecord.dmsn) {
+        const dmData = this.domain.dmData();
+        this.lockDmRecord(dmData.dmRecord.dmsn).then(data => {
+            if (this.domain.lockedDmsn == dmData.dmRecord.dmsn) {
                 this.warningMessage = "";
-                if (this.domain.dmData.dmType.promptForCommentsReverse === "T") {
-                    if (this.pwAdmin.alwRvrsRvsOther == "T" && this.domain.dmData.dmType.alwRvrsFromObs === "T" && this.domain.dmData.dmRecord.dmStatus === "OBS") {
-                        this.warningMessage = this.vari[0].DM_REVERSE_OBSOLETE;
+                if (dmData.dmType.promptForCommentsReverse === "T") {
+                    if (this.pwAdmin.alwRvrsRvsOther == "T" && dmData.dmType.alwRvrsFromObs === "T" && dmData.dmRecord.dmStatus === "OBS") {
+                        this.warningMessage = this.lang().DM_REVERSE_OBSOLETE;
                     } else {
-                        this.warningMessage = this.vari[0].REVERSE_DM_TO_STATUS;
+                        this.warningMessage = this.lang().REVERSE_DM_TO_STATUS;
                         if (this.stateCurrentNameIncludes("dmevaluation")) {
                             this.warningMessage = this.warningMessage + ' "WE"';
                         } else if (this.stateCurrentNameIncludes("dmapprovals")) {
@@ -1387,7 +1449,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                     this.errorMessageShow = false;
                     showModal("#reverseCommentsModal");
                 } else {
-                    let warningMessage = this.vari[0].DO_YOU_WANT_TO_REVERSE_THE_CURRENT_DOCUMENT;
+                    let warningMessage = this.lang().DO_YOU_WANT_TO_REVERSE_THE_CURRENT_DOCUMENT;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                         .then(response => {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1409,7 +1471,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     reverseCommentsClick(): void {
-        if (this.domain.dmData.dmType.forceReverseComment === "T" && this.documentReverseCommentModel == "") {
+        if (this.domain.dmData().dmType.forceReverseComment === "T" && this.documentReverseCommentModel == "") {
             this.errorMessageShow = true;
             showModal("#reverseCommentsModal");
         } else {
@@ -1426,17 +1488,18 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     reverseDm(dependancyVal: boolean, updateChildren: boolean, parentVal: boolean): void {
         let reverseComments = this.documentReverseCommentModel;
+        const dmData = this.domain.dmData();
 
         let params: DmDocumentReverseRequestDTO = {
             "businessUnit":   this.userData.businessUnit,
-            "dmsn":           this.domain.dmData.dmRecord.dmsn,
+            "dmsn":           dmData.dmRecord.dmsn,
             "comments":       reverseComments,
             "dependancyVal":  dependancyVal,
             "updateChildren": updateChildren,
             "parentVal":      parentVal
         };
-        if (this.pwAdmin.alwRvrsRvsOther == "T" && this.domain.dmData.dmType.alwRvrsFromObs === "T" && this.domain.dmData.dmRecord.dmStatus === "OBS") {
-            if (this.domain.dmData.dmType.resetObsStatusToWe == 'T' || !this.domain.dmData.dmRecord.dateReleased) {
+        if (this.pwAdmin.alwRvrsRvsOther == "T" && dmData.dmType.alwRvrsFromObs === "T" && dmData.dmRecord.dmStatus === "OBS") {
+            if (dmData.dmType.resetObsStatusToWe == 'T' || !dmData.dmRecord.dateReleased) {
                 params.toState = "WE";
             } else {
                 params.toState = "REL";
@@ -1476,8 +1539,11 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 }
             } else {
                 //set new dmRecord
-                this.domain.dmData.dmRecord = lodash.cloneDeep(data.dmDocument);
-                this.domain.dmData.childDocs = data.childDocs;
+                this.domain.dmData.update(dmData => {
+                    dmData.dmRecord = lodash.cloneDeep(data.dmDocument);
+                    dmData.childDocs = data.childDocs;
+                    return dmData;
+                });
 
                 //reset domain copy
                 this.domain.makeDmCopy();
@@ -1507,10 +1573,11 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         if (this.stateCurrentNameIncludes("dmreleaseddocument")) {
             return true;
         }
-        if (!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin || this.domain.screenViewOnly) {
+        const dmData = this.domain.dmData();
+        if (!dmData.dmRecord || !this.domain.saveDataDisable() || !this.pwAdmin || this.domain.screenViewOnly()) {
             return true;
         }
-        if (!this.domain.dmData.dmType || !this.hasTypeEditAccess()) {
+        if (!dmData.dmType || !this.hasTypeEditAccess()) {
             return true;
         }
         if (this.pwAdmin && this.pwAdmin.alwReassign === "T") {
@@ -1521,15 +1588,16 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     toggleReassign(): void {
-        this.lockDmRecord(this.domain.dmData.dmRecord.dmsn).then(data => {
-            if (this.domain.lockedDmsn == this.domain.dmData.dmRecord.dmsn) {
+        const dmData = this.domain.dmData();
+        this.lockDmRecord(dmData.dmRecord.dmsn).then(data => {
+            if (this.domain.lockedDmsn == dmData.dmRecord.dmsn) {
                 this.documentReassignCommentModel = "";
                 this.errorMessageShow = false;
                 this.reassign = {};
-                this.promptForCommentsReassign = this.domain.dmData.dmType.promptForCommentsReassign === "T" ? true : false;
+                this.promptForCommentsReassign = dmData.dmType.promptForCommentsReassign === "T" ? true : false;
                 if(this.promptForCommentsReassign) {
                     setTimeout(() => {
-                        this.setEditorConfigToComponent(this.documentReassignCommentContainer);
+                        this.setEditorConfigToComponent(this.documentReassignCommentContainer());
                     }, 0);
                 }
                 showModal("#reassignCommentsModal");
@@ -1588,9 +1656,10 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     reassignCommentsClick(): void {
-        if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.whoResp == this.reassign.loginId) {
+        const dmData = this.domain.dmData();
+        if (this.domain.dmData && dmData.dmRecord && dmData.dmRecord && dmData.dmRecord.whoResp == this.reassign.loginId) {
             this.showWarningMessage("SAME_WHO_RESP_REASSIGN_WARN");
-        } else if (this.domain.dmData.dmType.forceReassignComment === "T" && this.documentReassignCommentModel == "") {
+        } else if (dmData.dmType.forceReassignComment === "T" && this.documentReassignCommentModel == "") {
             this.errorMessageShow = true;
             showModal("#reassignCommentsModal");
         } else {
@@ -1600,11 +1669,12 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     reassignDm(): void {
+        const dmData = this.domain.dmData();
         let validationParams = {
             "businessUnit":               this.userData.businessUnit,
             "loginId":                    this.reassign.loginId,
             "activateSupplierBySiteCode": this.userData.activateSupplierBySiteCode,
-            "dmsn":                       this.domain.dmData.dmRecord.dmsn,
+            "dmsn":                       dmData.dmRecord.dmsn,
             "ccLoginId":                  this.reassign.emailId
         };
         this.dmProcessService.validateDmDocumentReassignmentUser(validationParams).subscribe( data => {
@@ -1613,13 +1683,13 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.unlockDm();
             } else if (!data?.valid) {
-                let warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                let warningMessage = this.lang().INVALID_REASSIGNMENT;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 this.unlockDm();
             } else {
                 let params = {
                     "businessUnit": this.userData.businessUnit,
-                    "dmsn":         this.domain.dmData.dmRecord.dmsn,
+                    "dmsn":         dmData.dmRecord.dmsn,
                     "newDmWhoResp": this.reassign.loginId,
                     "emailResp":    this.reassign.emailId,
                     "comments":     this.documentReassignCommentModel
@@ -1630,7 +1700,10 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
                         this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         //set new dmRecord
-                        this.domain.dmData.dmRecord = lodash.cloneDeep(data.dmDocument);
+                        this.domain.dmData.update(dmData => {
+                            dmData.dmRecord = lodash.cloneDeep(data.dmDocument);
+                            return dmData;
+                        });
 
                         //reset domain copy
                         this.domain.makeDmCopy();
@@ -1645,7 +1718,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
 
     subscribeDisable(): boolean {
         //defaults no record or record edited
-        if (objectIsEmpty(this.domain.dmData.dmRecord) || !this.domain.saveDataDisable || !this.pwAdmin) {
+        if (objectIsEmpty(this.domain.dmData().dmRecord) || !this.domain.saveDataDisable() || !this.pwAdmin) {
             return true;
         }
         if (this.stateCurrentNameIncludes("dmreleaseddocument")) {
@@ -1666,9 +1739,9 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
     
     drilldownAssignedTo(): void {
-        this.showInfoDrillDown(this.vari[0].ASSIGNED_TO, {
+        this.showInfoDrillDown(this.lang().ASSIGNED_TO, {
             drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-            drilldownValue: this.domain.dmData.dmRecord.whoResp,
+            drilldownValue: this.domain.dmData().dmRecord.whoResp,
             businessUnit: this.userData.businessUnit
         });
     }
@@ -1684,7 +1757,8 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     allowCopyToClipboard() {
-        if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn && !this.domain.dmCreating) {
+        const dmData = this.domain.dmData();
+        if (this.domain.dmData && dmData.dmRecord && dmData.dmRecord.dmsn && !this.domain.dmCreating) {
             return true;
         } else {
             return false;
@@ -1692,18 +1766,19 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
     }
 
     copyToClipboard(): void {
-        const dmRecord: ExtendedDmData = this.domain.dmData;
+        const dmData: ExtendedDmData = this.domain.dmData();
         const params: ClipboardLinkParamsType = {
             "state"        : "/app/documentmanagement/dmprocess/dmevaluation/dmparentdocument",
             "snKey"        : "dmsn",
-            "snValue"      : Number(dmRecord.dmRecord.dmsn).toString(),
-            "businessUnit" : dmRecord.dmRecord.businessUnit
+            "snValue"      : Number(dmData.dmRecord.dmsn).toString(),
+            "businessUnit" : dmData.dmRecord.businessUnit
         };
         copyLinkToClipboard(params);
     }
 
     isRecordObsolete(): boolean {
-        return (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus == 'OBS') || this.domain.screenViewOnly;
+        const dmData = this.domain.dmData();
+        return (this.domain.dmData && dmData.dmRecord && dmData.dmRecord.dmStatus == 'OBS') || this.domain.screenViewOnly();
     }
 
     validateAssignee(isFromEmail: boolean) {
@@ -1760,7 +1835,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         this.dmSubscriptionComponent.loadComponent()
             .then(element => {
                 element.openDmSubscriptionPrompt(
-                    this.domain.dmData.dmRecord,
+                    this.domain.dmData().dmRecord,
                     this.domain.getPwadmin()
                 );
             });
@@ -1778,7 +1853,7 @@ export class DmProcessComponent extends DmProcessCommonController implements OnI
         if (data.index > -1) {
             this.unlockDm();
             this.domain.currentDmRecordIndex = data.index;
-            this.domain.selectedListRow = null;
+            this.domain.selectedListRow.set(null);
             this.listGridSelect(this.domain.getListGridHeaderPageResults()[data.index]);
         }
     }

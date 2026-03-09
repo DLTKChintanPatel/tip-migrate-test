@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, signal, viewChild, effect } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';// MIGRATION: UI-Router removed, using NavigationService
 import { Router } from '@angular/router';
@@ -29,6 +29,7 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 	selector: 'md-manufacturing-plan-routing-op-step',
     templateUrl: './mdManufacturingPlanRoutingOpStep.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -41,40 +42,38 @@ import { DxTextBoxModule } from 'devextreme-angular/ui/text-box';
 export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPlanRoutingCommonController implements OnInit, OnDestroy{
     mdManufacturingPlanRoutingOpStepService: MdManufacturingPlanRoutingOpStepService;
     operationCodes: any[];
-    opStepListGridData: GRouteOperationSteps[];
+    opStepListGridData = signal<GRouteOperationSteps[]>([]);
     findFormLoaded: any;
-    gridListContainer: string;
-    opStepListGenericName: string;
+    readonly gridListContainer = signal<string>('mfgRoutingStepGridListContainer');
+    readonly opStepListGenericName = signal<string>('mfgRoutingStepGridListGenericName');
     domain:MdManufacturingPlanDomain;
-    opRecordedEdited: boolean;
-    recordEdited: boolean;
-    opNewRecord: boolean;
+    opRecordedEdited = signal<boolean>(false);
+    recordEdited = signal<boolean>(false);
+    opNewRecord = signal<boolean>(false);
     newRec: number;
-    isCommaneOperation: boolean;
+    isCommaneOperation = signal<boolean>(false);
     dataWithCommaneOperation: any;
-    alternateGrpPopulating: boolean;
-    selectedStepIndex: number;
-    selectedStep: any;
+    alternateGrpPopulating = signal<boolean>(false);
+    selectedStepIndex = signal<number>(0);
+    selectedStep = signal<any>({});
     mfgRoutingDomain: MdManufacturingPlanRoutingDomain;
 
     opStepListGridHelper: GridHelper;
-    @ViewChild('opStepListGridComponent') opStepListGridComponent: GridComponent;
-    @ViewChild(WorkCenterFindFormComponent)  workCenterFindFormComponent : WorkCenterFindFormComponent;
-    @ViewChild(DepartmentFindFormComponent)  departmentFindFormComponent : DepartmentFindFormComponent;
+    opStepListGridComponent = viewChild.required<GridComponent>('opStepListGridComponent');
+    workCenterFindFormComponent = viewChild<WorkCenterFindFormComponent>(WorkCenterFindFormComponent);
+    departmentFindFormComponent = viewChild<DepartmentFindFormComponent>(DepartmentFindFormComponent);
     messageDialogBoxService: MessageDialogBoxService;
-    gridListConfig: any;
+    gridListConfig = signal<any>(null);
     selectedStepCopy: any;
     angularDataService: any;
     mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent;
     gridKey: GRouteOperationSteps;
-    additionalCondition: boolean;
+    additionalCondition = signal<boolean>(false);
     name: string;
     lookUpParams: any = {};
     planAccessType: string;
+    operationFindFormRef = viewChild(OperationFindFormComponent);
     operationFindFormComponent = new LazyLoadedChildHelper<OperationFindFormComponent>();
-    @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
-        this.operationFindFormComponent.componentSetter(element);
-    }
 
     constructor(mdManufacturingPlanRoutingOpStepService : MdManufacturingPlanRoutingOpStepService, angularDataService : AngularDataService, mdManufacturingPlanDomain: MdManufacturingPlanDomain, navigationService: NavigationService, tipSharedService: TipSharedService, mdManufactruingPlanRoutingComponent: MdManufacturingPlanRoutingComponent, mfgRoutingDomain: MdManufacturingPlanRoutingDomain, public notificationService: NotificationService, protected router: Router) {
         super("MdManufacturingPlanRoutingOpStep", angularDataService, navigationService, mdManufacturingPlanDomain,  tipSharedService, mfgRoutingDomain, router);
@@ -82,40 +81,31 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         this.domain = mdManufacturingPlanDomain;
         this.mfgRoutingDomain = mfgRoutingDomain;
         this.operationCodes = [];
-        this.opStepListGridData = [];
         this.findFormLoaded = {};
-        this.gridListContainer = 'mfgRoutingStepGridListContainer';
-        this.opStepListGenericName = 'mfgRoutingStepGridListGenericName';
         this.name = "MdManufacturingPlanRoutingOpStep";
         if (this.domain.routingData && this.domain.routingData.operationSteps) {
-            this.opStepListGridData = this.domain.routingData.operationSteps;
+            this.opStepListGridData.set(this.domain.routingData.operationSteps);
         }
-        this.opRecordedEdited = false;
-        this.domain.recordEdited = false;
-        this.recordEdited = false;
-        this.opNewRecord = false;
+        this.domain.recordEdited.set(false);
         this.newRec = 0;
-        this.isCommaneOperation = false;
         this.dataWithCommaneOperation = null;
-        this.alternateGrpPopulating = false;
         this.navigationService = navigationService;
         this.messageDialogBoxService = this.tipSharedService.messageDialogBoxService;
         this.mdManufactruingPlanRoutingComponent = mdManufactruingPlanRoutingComponent;
-        this.additionalCondition = false;
         var self = this;
-        this.domain.routeScreenReadOnly = false;
+        this.domain.routeScreenReadOnly.set(false);
         this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
 
         // Fix Bug #2319898: Check SFE Routing permission instead of MD Routing permission
         if ( this.userData.menuAccessMap.SFEfrmGRouting827?.accessType == "V" || !this.userData.menuAccessMap.SFEfrmGRouting827 ||
                 !this.domain.ifMfgPlanLatest() || this.planAccessType != 'E') {
-            this.domain.routeScreenReadOnly = true;
+            this.domain.routeScreenReadOnly.set(true);
         }
         if (!objectIsEmpty(this.domain.currentSelectedRecord)) {
-            this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW"
-            || this.domain.currentSelectedRecord.rStatus == 'I' || this.domain.getDisableUpdatedPlanStatus();
+            this.domain.routeScreenReadOnly.set(this.domain.routeScreenReadOnly() || this.domain.currentSelectedRecord.planApprovalStatus != "NEW"
+            || this.domain.currentSelectedRecord.rStatus == 'I' || this.domain.getDisableUpdatedPlanStatus());
         } else {
-            this.domain.routeScreenReadOnly = true;
+            this.domain.routeScreenReadOnly.set(true);
         }
 
         this.subscribeToEventQueueService(this.domain, 'ROUTING_CREATE', () => {
@@ -123,42 +113,64 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         });
 
         this.subscribeToEventQueueService(this.domain, 'ROUTING_CHANGED', () => {
-            self.opStepListGridData = self.domain.routingData.operationSteps;
-            self.domain.routeCodeDataLoaded = true;
-            if (self.opStepListGridData && self.opStepListGridData.length > 0) {
-                self.selectedStepIndex = 0;
-                self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
-                self.domain.currentSelectedRoutingOperationStep = self.selectedStep;
-                let dataGrid = this.opStepListGridComponent.getGridInstance();
+            self.opStepListGridData.set(self.domain.routingData.operationSteps);
+            self.domain.routeCodeDataLoaded.set(true);
+            if (self.opStepListGridData() && self.opStepListGridData().length > 0) {
+                self.selectedStepIndex.set(0);
+                self.selectedStep.set(self.opStepListGridData()[self.selectedStepIndex()]);
+                self.domain.currentSelectedRoutingOperationStep = self.selectedStep();
+                let dataGrid = this.opStepListGridComponent()?.getGridInstance();
                 if (dataGrid) {
-                    dataGrid.selectRows(self.selectedStep, true );
+                    dataGrid.selectRows(self.selectedStep(), true );
                 }
             } else {
-                self.opStepListGridData = [];
-                self.domain.routingData.operationSteps = self.opStepListGridData;
-                self.selectedStepIndex = 0;
-                self.selectedStep = {};
-                self.domain.currentSelectedRoutingOperationStep = self.selectedStep;
+                self.opStepListGridData.set([]);
+                self.domain.routingData.operationSteps = self.opStepListGridData();
+                self.selectedStepIndex.set(0);
+                self.selectedStep.set({});
+                self.domain.currentSelectedRoutingOperationStep = self.selectedStep();
             }
-            self.opRecordedEdited = false;
-            self.domain.recordEdited = false;
-            self.recordEdited = false;
+            self.opRecordedEdited.set(false);
+            self.domain.recordEdited.set(false);
+            self.recordEdited.set(false);
         });
 
         this.subscribeToEventQueueService(this.domain, 'GO_TO_MFG_SPECIFIC_INSTRUCTION', () => {
-            self.domain.currentSelectedRoutingOperationStep = self.selectedStep;
-            self.domain.selectedRouteStepForNavigationPurpose = self.selectedStep;
+            self.domain.currentSelectedRoutingOperationStep = self.selectedStep();
+            self.domain.selectedRouteStepForNavigationPurpose = self.selectedStep();
             this.navigate(['/app/masterdata/mdmanufacturingplan/mdmanufacturingplanspecificinstructions/mfgspecificinstructionlist'], {});
 
         }); 
         this.subscribeToEventQueueService(this.mfgRoutingDomain, "SET_SCREEN_VIEW_ONLY", () => {
-            self.domain.routeScreenReadOnly = true;
+            self.domain.routeScreenReadOnly.set(true);
         });
 
         this.subscribeToEventQueueService(this.mfgRoutingDomain, "RECORD_REFRESHED", () => {
             console.log('Record Refreshed');
-            self.opStepListGridData = self.domain.routingData.operationSteps;
+            self.opStepListGridData.set(self.domain.routingData.operationSteps);
         });
+
+        // Effect for grid initialization
+        effect(() => {
+            const grid = this.opStepListGridComponent();
+            if (grid) {
+                this.opStepListGridHelper = new GridHelper(
+                    this.angularDataService,
+                    this.gridListContainer(),
+                    this.opStepListGenericName(),
+                    grid.getGridInstance()
+                );
+                this.gridListConfig.set(this.getListGridConfigs());
+            }
+        }, { allowSignalWrites: true });
+
+        // Effect for operation find form component
+        effect(() => {
+            const component = this.operationFindFormRef();
+            if (component) {
+                this.operationFindFormComponent.componentSetter(component);
+            }
+        }, { allowSignalWrites: true });
     }
 
     ngOnDestroy(): void {
@@ -170,8 +182,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     }
 
     ngAfterViewInit(): void {
-        this.opStepListGridHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.opStepListGenericName, this.opStepListGridComponent.getGridInstance());
-        this.gridListConfig = this.getListGridConfigs();
+        // Grid initialization moved to effect in constructor
         if (this.domain?.routingData?.gRouteCode?.grouteCodePk > 0) {
             this.lockStatusCheck(this.domain.routingData.gRouteCode.grouteCodePk, this.notificationService, this.mfgRoutingDomain);
         }
@@ -180,15 +191,15 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     addStepRelation() {
         var self = this;
         this.dataEdited();
-        this.domain.recordEdited = true;
-        this.recordEdited = true;
-        this.opNewRecord = true;
-        this.domain.routeRecordEdited = true;
+        this.domain.recordEdited.set(true);
+        this.recordEdited.set(true);
+        this.opNewRecord.set(true);
+        this.domain.routeRecordEdited.set(true);
         let params = {
             "stepOrderSub":           1,
             "routeNumber":            self.domain.routingData.gRouteCode.routeNumber,
             "altOperation":           "N",
-            "launchExternalType":     !self.domain.alwEditRouteInspStepOnly ? "N" : "I",
+            "launchExternalType":     !self.domain.alwEditRouteInspStepOnly() ? "N" : "I",
             "operationCode":          '',
             "routingSequenceId":      self.domain.routingData.gRouteCode.routingSequenceId,
             "opControlInspection":    'F',
@@ -203,16 +214,16 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
             "addedAt":                new Date().getTime(), // this is a unique id for the step without pk,
             "auditTrailRevision":     self.domain.routingData.gRouteCode?.auditTrailRevision
         };
-        this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
-        if (this.selectedStepIndex > this.opStepListGridData.length) {
-            this.selectedStepIndex = this.opStepListGridData.length;
+        this.selectedStepIndex.set(this.selectedStepIndex() != null ? this.selectedStepIndex() + 1 : this.opStepListGridData().length);
+        if (this.selectedStepIndex() > this.opStepListGridData().length) {
+            this.selectedStepIndex.set(this.opStepListGridData().length);
         }
-        this.opStepListGridData.splice(this.selectedStepIndex, 0, params);
-        this.selectedStep = params;
+        this.opStepListGridData().splice(this.selectedStepIndex(), 0, params);
+        this.selectedStep.set(params);
         this.domain.currentSelectedRoutingOperationStep = params;
-        this.newRec = this.selectedStepIndex;
-        let dataGrid = this.opStepListGridComponent.getGridInstance( );
-        this.selectStepRowByIndexOfOpStepListGridData( this.selectedStepIndex, dataGrid);
+        this.newRec = this.selectedStepIndex();
+        let dataGrid = this.opStepListGridComponent()?.getGridInstance( );
+        this.selectStepRowByIndexOfOpStepListGridData( this.selectedStepIndex(), dataGrid);
         this.clearCommonOperationCheck(this);
     }
 
@@ -221,39 +232,39 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         if (data.stepOrder) {
             if (data.operationCode) {
                 var duplicate = 0;
-                for (var i = 0; i < this.opStepListGridData.length;i++) {
-                    if ((this.opStepListGridData[i].stepOrder == data.stepOrder) &&
-                    ((this.opStepListGridData[i].stepOrderSub == data.stepOrderSub))) {
+                for (var i = 0; i < this.opStepListGridData().length;i++) {
+                    if ((this.opStepListGridData()[i].stepOrder == data.stepOrder) &&
+                    ((this.opStepListGridData()[i].stepOrderSub == data.stepOrderSub))) {
                         duplicate++;
                     }
                 }
                 if (duplicate > 1) {
                     response = false;
-                    this.warningMessage = this.vari[0].DUPLICATE_ROUTING_STEP;
+                    this.warningMessage = this.lang().DUPLICATE_ROUTING_STEP;
                     showModal("#generalRoutingOpWarningModal");
                 }
             } else {
                 response = false;
-                this.warningMessage = this.vari[0].BLANK_OPERATION_CODE;
+                this.warningMessage = this.lang().BLANK_OPERATION_CODE;
                 showModal("#generalRoutingOpWarningModal");
             }
         } else {
             response = false;
-            this.warningMessage = this.vari[0].BLANK_STEP_ORDER;
+            this.warningMessage = this.lang().BLANK_STEP_ORDER;
             showModal("#generalRoutingOpWarningModal");
         }
 
         if (data.opControlInspection == "T" && data.launchExternalType != "I") {
             if (data.opControlInspection == "T" && data.launchExternalType != "S") {
                 response = false;
-                this.warningMessage = this.vari[0].OPERATION_CODE_INSPECTION;
+                this.warningMessage = this.lang().OPERATION_CODE_INSPECTION;
                 showModal("#generalRoutingOpWarningModal");
             }
         }
 
         if (data.opControlInspection != "T" && data.launchExternalType != "N" && data.launchExternalType != "P") {
             response = false;
-            this.warningMessage = this.vari[0].OPERATION_CODE_NOT_INSPECTION;
+            this.warningMessage = this.lang().OPERATION_CODE_NOT_INSPECTION;
             showModal("#generalRoutingOpWarningModal");
         }
 
@@ -274,7 +285,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     validateOperationStepDates(data): boolean {
         // // PREVENT-UM-0002: Start Date is required
         if( !data.startDate || data.startDate === null || data.startDate === '' ) {
-            this.warningMessage = this.vari[0].STARTING_DATE_REQUIRED;
+            this.warningMessage = this.lang().STARTING_DATE_REQUIRED;
             // TFS-2093935-JMW-0014.05: Focus to Start Date after modal closes
             $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
                 this.setFocusToDateField(data, 'startDate');
@@ -287,7 +298,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
             let startTime = new Date(data.startDate).getTime();
             let endTime = new Date(data.endDate).getTime();
             if ( endTime <startTime ) {
-                this.warningMessage = this.vari[0].VERIFY_ENDING_DATE;
+                this.warningMessage = this.lang().VERIFY_ENDING_DATE;
                 // TFS-2093935-JMW-0014.10: Focus to End Date after modal closes
                 $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
                     this.setFocusToDateField(data, 'endDate');
@@ -305,7 +316,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
 
             if (parentSubStep.stepOrderSub ==  data.stepOrderSub) {
                 // This IS the parent substep - check that its date is <= all other substeps
-                const childSubSteps = this.opStepListGridData.filter( step =>
+                const childSubSteps = this.opStepListGridData().filter( step =>
                     step.stepOrder === data.stepOrder && step.stepOrderSub > data.stepOrderSub
                 );
 
@@ -313,7 +324,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                     if ( childStep.startDate ) {
                         const childStepTime = new Date(childStep.startDate).getTime();
                         if(currentStepTime > childStepTime) {
-                            this.warningMessage = this.vari[0].VERIFY_ASSO_STEP_ORDER;
+                            this.warningMessage = this.lang().VERIFY_ASSO_STEP_ORDER;
                             // TFS-2093935-JMW-0014.07: Focus to Start Date after modal closes
                             $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
                                 this.setFocusToDateField(data, 'startDate');
@@ -328,7 +339,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                 if ( parentSubStep.startDate ) {
                     const parentStepTime = new Date(parentSubStep.startDate).getTime();
                     if( parentStepTime > currentStepTime ) {
-                        this.warningMessage = this.vari[0].VERIFY_ASSO_STEP_ORDER;
+                        this.warningMessage = this.lang().VERIFY_ASSO_STEP_ORDER;
                         // TFS-2093935-JMW-0014.07: Focus to Start Date after modal closes
                         $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
                             this.setFocusToDateField(data, 'startDate');
@@ -344,12 +355,12 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
 
     /**
      * Find the parent substep (smallest/lowest substep) for the same step order
-     * Example: If Step 10 has substeps 4, 5, 6 → Parent is 10.4
+     * Example: If Step 10 has substeps 4, 5, 6 â†’ Parent is 10.4
      * TFS-2093935-JMW-0014.06
      */
     findParentSubStep(stepOrder: number): any {
         // Get all sub-steps for the same step order
-        const allSubSteps = this.opStepListGridData.filter(step =>
+        const allSubSteps = this.opStepListGridData().filter(step =>
             step.stepOrder === stepOrder
         );
 
@@ -370,8 +381,8 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
      */
     setFocusToDateField(data: any, fieldName: string): void {
         if (this.opStepListGridComponent) {
-            const dataGrid = this.opStepListGridComponent.getGridInstance();
-            const rowIndex = this.opStepListGridData.indexOf(data);
+            const dataGrid = this.opStepListGridComponent()?.getGridInstance();
+            const rowIndex = this.opStepListGridData().indexOf(data);
             if (rowIndex >= 0) {
                 setTimeout(() => {
                     dataGrid.editCell(rowIndex, fieldName);
@@ -382,18 +393,18 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
 
     saveStepRelation() {
         if(this.opStepListGridComponent){
-            const dataGrid = this.opStepListGridComponent.getGridInstance();
+            const dataGrid = this.opStepListGridComponent()?.getGridInstance();
             dataGrid.closeEditCell();
         }
-        if (this.RowValidation(this.selectedStep, false)) {
-            this.opRecordedEdited = false;
-            this.domain.recordEdited = false;
-            this.recordEdited = true;
-            this.opNewRecord = false;
-            this.newRec = this.selectedStepIndex;
-            this.alternateGrpPopulating = false;
+        if (this.RowValidation(this.selectedStep(), false)) {
+            this.opRecordedEdited.set(false);
+            this.domain.recordEdited.set(false);
+            this.recordEdited.set(true);
+            this.opNewRecord.set(false);
+            this.newRec = this.selectedStepIndex();
+            this.alternateGrpPopulating.set(false);
             // if (this.dataWithCommaneOperation != null && this.isCommaneOperation) {
-            //     let warningMessage = this.vari[0].REMOVING_THE_OPERATION_COMMON_OPERATION_FLAG_WILL_CLONE_THE_OPERATION_CODE_AND_UPDATE_THE_ROUGING_TO_MAKE_THE_OPERATION_CODE_PLAN_SPECIFIC;
+            //     let warningMessage = this.lang().REMOVING_THE_OPERATION_COMMON_OPERATION_FLAG_WILL_CLONE_THE_OPERATION_CODE_AND_UPDATE_THE_ROUGING_TO_MAKE_THE_OPERATION_CODE_PLAN_SPECIFIC;
             //     warningMessage = warningMessage.replace("%1%", '(' + this.dataWithCommaneOperation.operationCode + ')');
 
             //     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
@@ -408,35 +419,35 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
 
     clearCommonOperationCheck(self) {
         self.dataWithCommaneOperation = null;
-        self.isCommaneOperation = false;
+        self.isCommaneOperation.set(false);
     }
 
     rowCancelChanges() {
-        if (this.opNewRecord == true) {
-            this.opStepListGridData.splice(this.selectedStepIndex, 1);
-            if (this.opStepListGridData.length > 0) {
-                if (this.selectedStepIndex == 0) {
-                    this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+        if (this.opNewRecord() == true) {
+            this.opStepListGridData().splice(this.selectedStepIndex(), 1);
+            if (this.opStepListGridData().length > 0) {
+                if (this.selectedStepIndex() == 0) {
+                    this.selectedStep.set(this.opStepListGridData()[this.selectedStepIndex()]);
                 } else {
-                    this.selectedStepIndex--;
-                    this.newRec = this.selectedStepIndex;
-                    this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                    this.selectedStepIndex.set(this.selectedStepIndex() - 1);
+                    this.newRec = this.selectedStepIndex();
+                    this.selectedStep.set(this.opStepListGridData()[this.selectedStepIndex()]);
                 }
-                let dataGrid = this.opStepListGridComponent.getGridInstance();
-                dataGrid.selectRows(this.selectedStep, false );
+                let dataGrid = this.opStepListGridComponent()?.getGridInstance();
+                dataGrid.selectRows(this.selectedStep(), false );
             }
         } else {
             if (this.selectedStepCopy) {
-                this.selectedStep = this.selectedStepCopy;
-                this.opStepListGridData[this.selectedStepIndex] = this.selectedStepCopy;
+                this.selectedStep.set(this.selectedStepCopy);
+                this.opStepListGridData()[this.selectedStepIndex()] = this.selectedStepCopy;
             }
         }
 
-        this.domain.currentSelectedRoutingOperationStep = this.selectedStep;
-        this.opRecordedEdited = false;
-        this.domain.recordEdited = false;
-        this.opNewRecord = false;
-        this.alternateGrpPopulating = false;
+        this.domain.currentSelectedRoutingOperationStep = this.selectedStep();
+        this.opRecordedEdited.set(false);
+        this.domain.recordEdited.set(false);
+        this.opNewRecord.set(false);
+        this.alternateGrpPopulating.set(false);
         this.clearCommonOperationCheck(this);
         if (this.domain?.routingData?.gRouteCode?.grouteCodePk > 0) {
             this.unlockRecord(this.domain.routingData.gRouteCode.grouteCodePk, this.mfgRoutingDomain);
@@ -458,7 +469,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     selectStepRowByIndexOfOpStepListGridData(index, dataGrid) {
         let record = lodash.get(this, 'opStepListGridData', [])[index];
         if (!dataGrid) {
-            dataGrid = this.opStepListGridComponent.getGridInstance();
+            dataGrid = this.opStepListGridComponent()?.getGridInstance();
         }
         if (record && dataGrid) {
             let visibleDataRows = dataGrid.getVisibleRows();
@@ -477,26 +488,26 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     deleteStepRelation() {
         //this.domain.routeRecordEdited = true;
         this.dataEdited();
-        this.domain.recordEdited = true;
-        this.recordEdited = true;
-        this.opStepListGridData.splice(this.selectedStepIndex, 1);
-        if (this.opStepListGridData.length > 0) {
-            if (this.selectedStepIndex == 0) {
-                this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+        this.domain.recordEdited.set(true);
+        this.recordEdited.set(true);
+        this.opStepListGridData().splice(this.selectedStepIndex(), 1);
+        if (this.opStepListGridData().length > 0) {
+            if (this.selectedStepIndex() == 0) {
+                this.selectedStep.set(this.opStepListGridData()[this.selectedStepIndex()]);
             } else {
-                this.selectedStepIndex--;
-                this.newRec = this.selectedStepIndex;
-                this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                this.selectedStepIndex.set(this.selectedStepIndex() - 1);
+                this.newRec = this.selectedStepIndex();
+                this.selectedStep.set(this.opStepListGridData()[this.selectedStepIndex()]);
             }
-            this.domain.currentSelectedRoutingOperationStep = this.selectedStep;
-            let dataGrid = this.opStepListGridComponent.getGridInstance();
-            dataGrid.selectRows(this.selectedStep, false );
+            this.domain.currentSelectedRoutingOperationStep = this.selectedStep();
+            let dataGrid = this.opStepListGridComponent()?.getGridInstance();
+            dataGrid.selectRows(this.selectedStep(), false );
         }
         this.clearCommonOperationCheck(this);
     }
 
     applyRequest() {
-        this.warningMessage = this.vari[0].APPLY_SESSION_CHANGES;
+        this.warningMessage = this.lang().APPLY_SESSION_CHANGES;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.applyStepRelation();
@@ -515,14 +526,14 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
 
     applyStepRelation() {
         var allowSave = true;
-        if (!this.validateOperationStepsList(this.opStepListGridData)) {
+        if (!this.validateOperationStepsList(this.opStepListGridData())) {
             return;
         }
-        for (var i = 0; i < this.opStepListGridData.length;i++) {
-            if (!this.RowValidation(this.opStepListGridData[i], true)) {
+        for (var i = 0; i < this.opStepListGridData().length;i++) {
+            if (!this.RowValidation(this.opStepListGridData()[i], true)) {
                 allowSave = false;
             }
-            this.trueToT(this.opStepListGridData[i]);
+            this.trueToT(this.opStepListGridData()[i]);
         }
 
         if (allowSave == true) {
@@ -532,8 +543,8 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                 "planNumber":              this.domain.currentSelectedRecord.planNumber,
                 "planRevision":            this.domain.currentSelectedRecord.planRevision,
                 "routeCode":               this.domain.routingData.gRouteCode,
-                "operationSteps":          this.opStepListGridData,
-                "forceCloneOperationList": lodash.get(this, "opStepListGridData", []).filter(r => r.commonOperation == false).map(r => r.operationCode)
+                "operationSteps":          this.opStepListGridData(),
+                "forceCloneOperationList": (this.opStepListGridData() || []).filter(r => r.commonOperation === 'F').map(r => r.operationCode)
             };
             this.domain.oldRouteCode = lodash.cloneDeep(this.domain.routingData.gRouteCode);
             this.mdManufacturingPlanRoutingOpStepService.applyRoutingOperationStepsForMfg(params)
@@ -548,22 +559,22 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                         this.domain.routingData.operationSteps = data.operationSteps;
                         this.domain.clonedRoutingData = lodash.cloneDeep(this.domain.routingData);
                         // this.getOperationCodeDetailsListForMfg();
-                        this.opStepListGridData = data.operationSteps;
-                        this.domain.newRouteRecord = false;
-                        this.domain.routeRecordEdited = false;
-                        this.recordEdited = false;
+                        this.opStepListGridData.set(data.operationSteps);
+                        this.domain.newRouteRecord.set(false);
+                        this.domain.routeRecordEdited.set(false);
+                        this.recordEdited.set(false);
 
-                        for (let j = 0; j < this.opStepListGridData.length; j++) {
-                            if (this.selectedStep.stepOrder == this.opStepListGridData[j].stepOrder && this.selectedStep.stepOrderSub == this.opStepListGridData[j].stepOrderSub) {
-                                this.selectedStepIndex = j;
+                        for (let j = 0; j < this.opStepListGridData().length; j++) {
+                            if (this.selectedStep().stepOrder == this.opStepListGridData()[j].stepOrder && this.selectedStep().stepOrderSub == this.opStepListGridData()[j].stepOrderSub) {
+                                this.selectedStepIndex.set(j);
                             }
                         }
 
-                        this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
-                        this.domain.currentSelectedRoutingOperationStep = this.selectedStep;
+                        this.selectedStep.set(this.opStepListGridData()[this.selectedStepIndex()]);
+                        this.domain.currentSelectedRoutingOperationStep = this.selectedStep();
                         this.domain.dispatchEvent("MASS_UPDATE_WORK_ORDER");
-                        this.domain.currentScreenName = this.name;
-                        this.newRec = this.selectedStepIndex;
+                        this.domain.currentScreenName.set(this.name);
+                        this.newRec = this.selectedStepIndex();
                         this.domain.dispatchEvent("MASS_UPDATE_WORK_ORDER");
                         this.mdManufactruingPlanRoutingComponent.loadRoutingOperationsData(this.domain.routingData.gRouteCode);
                         this.resetRecordSubscription( this.domain.oldRouteCode.grouteCodePk, this.domain.routingData.gRouteCode.grouteCodePk, this.notificationService, this.mfgRoutingDomain);
@@ -573,7 +584,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     }
   
     cancelRequest() {
-        this.warningMessage = this.vari[0].CANCEL_SESSION_CHANGES;
+        this.warningMessage = this.lang().CANCEL_SESSION_CHANGES;
         this.clearCommonOperationCheck(this);
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -587,18 +598,18 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     }
 
     cancelStepRelation() {
-        this.opRecordedEdited = false;
-        this.domain.recordEdited = false;
-        this.recordEdited = false;
-        this.alternateGrpPopulating = false;
+        this.opRecordedEdited.set(false);
+        this.domain.recordEdited.set(false);
+        this.recordEdited.set(false);
+        this.alternateGrpPopulating.set(false);
         this.mdManufactruingPlanRoutingComponent.cancelRouting();
     }
 
     getListGridConfigs () {
         var self = this;
-        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer); //Load default config from Grid Component
-        //When user reload the page then vari is null that's why we are passing empty object to prevent exception
-        gridConfig.columns = this.mdManufacturingPlanRoutingOpStepService.getListGridColumns(this.vari ? this.vari[0] : {});
+        let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer()); //Load default config from Grid Component
+        //When user reload the page then lang is null that's why we are passing empty object to prevent exception
+        gridConfig.columns = this.mdManufacturingPlanRoutingOpStepService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -625,22 +636,22 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
             // }
             var keys = e.component.getSelectedRowKeys();
 
-            if (keys.length != 0 && ((e.component.getSelectedRowKeys()[0].commonOperation == 'T' || e.component.getSelectedRowKeys()[0].commonOperation == true) && this.domain.routingData.gRouteCode.planApprovalStatus == 'NEW') ) {
-                self.dataWithCommaneOperation = e.component.getSelectedRowKeys()[0];
+            if (keys.length != 0 && keys[0] && ((keys[0].commonOperation == 'T' || keys[0].commonOperation == true) && this.domain.routingData.gRouteCode.planApprovalStatus == 'NEW') ) {
+                self.dataWithCommaneOperation = keys[0];
                 // e.component.columnOption("commonOperation", "allowEditing", true);
             }
 
-            if (self.dataWithCommaneOperation != null && keys.length != 0) {
-                if (e.component.getSelectedRowKeys()[0].commonOperation == 'F' || e.component.getSelectedRowKeys()[0].commonOperation == false) {
-                    self.isCommaneOperation = true;
+            if (self.dataWithCommaneOperation != null && keys.length != 0 && keys[0]) {
+                if (keys[0].commonOperation == 'F' || keys[0].commonOperation == false) {
+                    self.isCommaneOperation.set(true);
                 }
             }
 
             if ( keys.length == 0 && !self.newRec) {
                 this.selectStepRowByIndexOfOpStepListGridData(0, e.component);
-                self.selectedStepIndex = 0;
-                self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
-                self.domain.currentSelectedRoutingOperationStep = self.selectedStep;
+                self.selectedStepIndex.set(0);
+                self.selectedStep.set(self.opStepListGridData()[self.selectedStepIndex()]);
+                self.domain.currentSelectedRoutingOperationStep = self.selectedStep();
             } else {
                 this.selectStepRowByIndexOfOpStepListGridData(self.newRec, e.component);
             }
@@ -658,7 +669,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                     });
                 if (rowToSelect) {
                     e.component.selectRows(rowToSelect.key, false);
-                    if (this.domain.routeCodeDataLoaded) {
+                    if (this.domain.routeCodeDataLoaded()) {
                         this.domain.selectedRouteStepForNavigationPurpose = null;
                     }
                 }
@@ -666,13 +677,13 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         };
         gridConfig.onSelectionChanged = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onSelectionChanged', e );
-            if (self.opRecordedEdited == false) {
-                self.selectedStepIndex = self.opStepListGridData.indexOf(e.selectedRowsData[0]);
-                self.newRec = self.selectedStepIndex;
-                self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
-                self.domain.currentSelectedRoutingOperationStep = self.selectedStep;
-            } else {
-                this.selectStepRowByIndexOfOpStepListGridData(self.selectedStepIndex, e.component);
+            if (self.opRecordedEdited() == false && e.selectedRowsData?.[0]) {
+                self.selectedStepIndex.set(self.opStepListGridData().indexOf(e.selectedRowsData[0]));
+                self.newRec = self.selectedStepIndex();
+                self.selectedStep.set(self.opStepListGridData()[self.selectedStepIndex()]);
+                self.domain.currentSelectedRoutingOperationStep = self.selectedStep();
+            } else if (self.opRecordedEdited() == true) {
+                this.selectStepRowByIndexOfOpStepListGridData(self.selectedStepIndex(), e.component);
             }
         };
         gridConfig.onRowClick = ( e ) => {
@@ -701,15 +712,15 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                 }
             }
             if (e.rowType == 'data' && e.data) {
-                let index = self.opStepListGridData.indexOf( e.data );
-                console.log("Here is the opRecordedEdited", this.opRecordedEdited);
-                console.log("opRecordedEdited self", self.opRecordedEdited);
-                if (self.opRecordedEdited == false) {
+                let index = self.opStepListGridData().indexOf( e.data );
+                console.log("Here is the opRecordedEdited", this.opRecordedEdited());
+                console.log("opRecordedEdited self", self.opRecordedEdited());
+                if (self.opRecordedEdited() == false) {
                     self.newRec = index ;
                     this.selectStepRowByIndexOfOpStepListGridData(self.newRec, e.component);
                 } else {
-                    if (index >= 0 && index != self.selectedStepIndex) {
-                        this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    if (index >= 0 && index != self.selectedStepIndex()) {
+                        this.warningMessage = this.lang().SAVE_DATA_WARNING;
                         showModal("#generalRoutingOpWarningModal");
                        // angular.element('#generalRoutingOpWarningModal').modal('show');
                     }
@@ -726,8 +737,8 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
             //     self.newRec = self.opStepListGridData.indexOf( e.data );
             //     e.component.selectRowsByIndexes( self.newRec );
             // }
-            var index = self.opStepListGridData.indexOf( e.data );
-            if (self.opRecordedEdited == true && (index >= 0 && index != self.selectedStepIndex)) {
+            var index = self.opStepListGridData().indexOf( e.data );
+            if (self.opRecordedEdited() == true && (index >= 0 && index != self.selectedStepIndex())) {
                 e.cancel = true;
             }
             if (e.data.launchExternalType == "P" && (e.column.dataField == "opControlInspection" || e.column.dataField == "opControlManufacturing" || e.column.dataField == "opControlOsp")) {
@@ -781,7 +792,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                         if(options.data.altOperation != null){
                             container.append(options.data.altOperation);
                         }
-                        let additionalCondition = options.data.alternateGrp && !self.alternateGrpPopulating;
+                        let additionalCondition = options.data.alternateGrp && !self.alternateGrpPopulating();
                         self.checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition);
                     };
                 }
@@ -790,7 +801,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                         if(options.data.stepOrder != null){
                             container.append(options.data.stepOrder);
                         }
-                        let additionalCondition = options.data.alternateGrp && !self.alternateGrpPopulating;
+                        let additionalCondition = options.data.alternateGrp && !self.alternateGrpPopulating();
                         self.checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition);
                     };
                 }
@@ -799,7 +810,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                         if(options.data.stepOrderSub != null){
                             container.append(options.data.stepOrderSub);
                         }
-                        let additionalCondition = options.data.alternateGrp && !self.alternateGrpPopulating;
+                        let additionalCondition = options.data.alternateGrp && !self.alternateGrpPopulating();
                         self.checkAndAddReadOnlyToCellTemplate(self, container, options, additionalCondition);
                     };
                 }
@@ -879,95 +890,95 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                     e.editorElement.classList.add( "uppercase" );
                     e.editorOptions.readOnly = !canOpEditSpecInst;
                     e.editorOptions.onValueChanged = (args) => {
-                        if (self.opRecordedEdited == false)  {
-                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep);
+                        if (self.opRecordedEdited() == false)  {
+                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep());
                         }
                         e.setValue(args.value.toUpperCase());
-                        self.opRecordedEdited = true;
+                        self.opRecordedEdited.set(true);
                         if (args.value == "P") {
-                            self.selectedStep.opControlInspection = false;
-                            self.selectedStep.opControlManufacturing = true;
-                            self.selectedStep.opControlOsp = false;
+                            self.selectedStep().opControlInspection = false;
+                            self.selectedStep().opControlManufacturing = true;
+                            self.selectedStep().opControlOsp = false;
                         }
                     };
                 } else if ( e.dataField == 'deptCode' ) {
                     e.editorElement.classList.add( "uppercase" );
                     e.editorOptions.readOnly = !canOpEditSpecInst;
                     e.editorOptions.onValueChanged = (args) => {
-                        if (self.opRecordedEdited == false)  {
-                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep);
+                        if (self.opRecordedEdited() == false)  {
+                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep());
                         }
                         e.setValue(args.value.toUpperCase());
-                        self.opRecordedEdited = true;
+                        self.opRecordedEdited.set(true);
                     };
                 } else if ( e.dataField == 'workCenter' ) {
                     e.editorElement.classList.add( "uppercase" );
                     e.editorOptions.readOnly = !canOpEditSpecInst;
                     e.editorOptions.onValueChanged = (args) => {
-                        if (self.opRecordedEdited == false)  {
-                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep);
+                        if (self.opRecordedEdited() == false)  {
+                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep());
                         }
                         e.setValue(args.value.toUpperCase());
-                        self.opRecordedEdited = true;
+                        self.opRecordedEdited.set(true);
                     };
                 } else if ( e.dataField == 'reworkType' ) {
                     e.editorElement.classList.add( "uppercase" );
                     e.editorOptions.readOnly = !canOpEditSpecInst;
                     e.editorOptions.onValueChanged = (args) => {
-                        if (self.opRecordedEdited == false)  {
-                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep);
+                        if (self.opRecordedEdited() == false)  {
+                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep());
                         }
                         e.setValue(args.value.toUpperCase());
-                        self.opRecordedEdited = true;
+                        self.opRecordedEdited.set(true);
                     };
                 } else if ( e.dataField == 'operationHours' ) {
                     e.editorElement.classList.add( "uppercase" );
                     e.editorOptions.readOnly = !canOpEditSpecInst;
                     e.editorOptions.onValueChanged = (args) => {
-                        if (self.opRecordedEdited == false)  {
-                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep);
+                        if (self.opRecordedEdited() == false)  {
+                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep());
                         }
                         e.setValue(args.value);
-                        self.opRecordedEdited = true;
+                        self.opRecordedEdited.set(true);
                     };
                 } else if ( e.dataField == 'altOperation' ) {
-                    e.editorOptions.readOnly = !canOpEditSpecInst || (e.row.data.alternateGrp && !self.alternateGrpPopulating);
+                    e.editorOptions.readOnly = !canOpEditSpecInst || (e.row.data.alternateGrp && !self.alternateGrpPopulating());
                     e.editorElement.classList.add( "uppercase" );
                     e.editorOptions.onValueChanged = (args) => {
-                        if (self.opRecordedEdited == false)  {
-                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep);
+                        if (self.opRecordedEdited() == false)  {
+                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep());
                         }
                         e.setValue(args.value.toUpperCase());
-                        self.opRecordedEdited = true;
+                        self.opRecordedEdited.set(true);
                     };
                 } else if ( e.dataField == 'priorityOverrideType' ) {
                     e.editorElement.classList.add( "uppercase" );
                     e.editorOptions.readOnly = !canOpEditSpecInst;
                     e.editorOptions.onValueChanged = (args) => {
-                        if (self.opRecordedEdited == false)  {
-                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep);
+                        if (self.opRecordedEdited() == false)  {
+                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep());
                         }
                         e.setValue(args.value.toUpperCase());
-                        self.opRecordedEdited = true;
+                        self.opRecordedEdited.set(true);
                     };
                 } else if ( e.dataField == 'routingSequenceId' ) {
                     e.editorElement.classList.add( "uppercase" );
                     e.editorOptions.readOnly = !canOpEditSpecInst;
                     e.editorOptions.onValueChanged = (args) => {
-                        if (self.opRecordedEdited == false)  {
-                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep);
+                        if (self.opRecordedEdited() == false)  {
+                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep());
                         }
                         e.setValue(args.value);
-                        self.opRecordedEdited = true;
+                        self.opRecordedEdited.set(true);
                     };
                 } else if (e.dataField == 'commonOperation') {
                     e.editorOptions.onValueChanged = (args) => {
-                        if (self.opRecordedEdited == false) {
-                            self.selectedStep = e.row.data;
-                            self.domain.currentSelectedRoutingOperationStep = self.selectedStep;
-                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep);
-                            let dataGrid = this.opStepListGridComponent.getGridInstance();
-                            dataGrid.selectRows(self.selectedStep, false);
+                        if (self.opRecordedEdited() == false) {
+                            self.selectedStep.set(e.row.data);
+                            self.domain.currentSelectedRoutingOperationStep = self.selectedStep();
+                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep());
+                            let dataGrid = this.opStepListGridComponent()?.getGridInstance();
+                            dataGrid.selectRows(self.selectedStep(), false);
                         } else if (e.row && e.row.data && self.selectedStepCopy
                             && e.row.data.stepOrder != self.selectedStepCopy.stepOrder
                             && e.row.data.stepOrderSub != self.selectedStepCopy.stepOrderSub) {
@@ -977,37 +988,37 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                         if (self.selectedStepCopy.commonOperation == 'T' || self.selectedStepCopy.commonOperation === true) {
                             e.setValue(args.value);
                             this.dataWithCommaneOperation = self.selectedStepCopy;
-                            self.opRecordedEdited = true;
+                            self.opRecordedEdited.set(true);
                         } else {
                             e.setValue(false);
                         }
                     };
                 } else if (e.dataField == 'stepOrder') {
-                    e.editorOptions.readOnly = !canOpEditSpecInst || (e.row.data.alternateGrp && !self.alternateGrpPopulating);
+                    e.editorOptions.readOnly = !canOpEditSpecInst || (e.row.data.alternateGrp && !self.alternateGrpPopulating());
                     e.editorOptions.onValueChanged = (args) => {
-                        if (self.opRecordedEdited == false) {
-                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep);
+                        if (self.opRecordedEdited() == false) {
+                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep());
                         }
                         e.setValue(args.value);
-                        self.opRecordedEdited = true;
+                        self.opRecordedEdited.set(true);
                     };
                 } else if (e.dataField == 'stepOrderDesc') {
                     e.editorOptions.readOnly = !canOpEditSpecInst;
                     e.editorOptions.onValueChanged = (args) => {
-                        if (self.opRecordedEdited == false) {
-                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep);
+                        if (self.opRecordedEdited() == false) {
+                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep());
                         }
                         e.setValue(args.value);
-                        self.opRecordedEdited = true;
+                        self.opRecordedEdited.set(true);
                     };
                 } else if (e.dataField == 'stepOrderSub') {
-                    e.editorOptions.readOnly = !canOpEditSpecInst || (e.row.data.alternateGrp && !self.alternateGrpPopulating);
+                    e.editorOptions.readOnly = !canOpEditSpecInst || (e.row.data.alternateGrp && !self.alternateGrpPopulating());
                     e.editorOptions.onValueChanged = (args) => {
-                        if (self.opRecordedEdited == false) {
-                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep);
+                        if (self.opRecordedEdited() == false) {
+                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep());
                         }
                         e.setValue(args.value);
-                        self.opRecordedEdited = true;
+                        self.opRecordedEdited.set(true);
                     };
                 } else if (e.dataField == 'opControlInspection') {
                     if (!canOpEditSpecInst || e.row.data.launchExternalType == 'P') {
@@ -1032,13 +1043,13 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                 } else if ( e.dataField == 'alternateGrp' ) {
                     e.editorOptions.onValueChanged = (args) => {
                         if (isNullOrEmptyString(args.previousValue)) {
-                            self.alternateGrpPopulating = true;
+                            self.alternateGrpPopulating.set(true);
                         }
-                        if (self.opRecordedEdited == false) {
-                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep);
+                        if (self.opRecordedEdited() == false) {
+                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep());
                         }
                         e.setValue(args.value);
-                        self.opRecordedEdited = true;
+                        self.opRecordedEdited.set(true);
                     };
                     e.editorOptions.readOnly = e.row.data.altOperation !== 'Y' || !canOpEditSpecInst;
                 } else if (e.dataField == 'startDate') {
@@ -1047,26 +1058,26 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                     // Only allow editing if not from host and can edit step
                     e.editorOptions.readOnly = !canOpEditSpecInst || e.row.data.fromHost === 'T';
                     e.editorOptions.onValueChanged = (args) => {
-                        if (self.opRecordedEdited == false) {
-                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep);
+                        if (self.opRecordedEdited() == false) {
+                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep());
                         }
                         e.setValue(args.value);
-                        self.opRecordedEdited = true;
+                        self.opRecordedEdited.set(true);
                     };
                 } else if (e.dataField == 'endDate') {
                     // TFS-2093935-JMW-0014.02: Control editability based on From Host flag
                     // Only allow editing if not from host and can edit step
                     e.editorOptions.readOnly = !canOpEditSpecInst || e.row.data.fromHost === 'T';
                     e.editorOptions.onValueChanged = (args) => {
-                        if (self.opRecordedEdited == false) {
-                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep);
+                        if (self.opRecordedEdited() == false) {
+                            self.selectedStepCopy = lodash.cloneDeep(self.selectedStep());
                         }
                         e.setValue(args.value);
-                        self.opRecordedEdited = true;
+                        self.opRecordedEdited.set(true);
                     };
                 }
             }
-            self.domain.recordEdited = self.opRecordedEdited;
+            self.domain.recordEdited.set(self.opRecordedEdited());
         };
 
         gridConfig.onRowUpdating = ( e ) => {
@@ -1130,23 +1141,23 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     }
 
     onDeptCodeValueChanged(e, options){
-        if (!this.opRecordedEdited) {
-            this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
+        if (!this.opRecordedEdited()) {
+            this.selectedStepCopy = lodash.cloneDeep(this.selectedStep());
         }
         options.setValue(e.value ? e.value.toUpperCase() : '');
         options.data.deptCode = e.value ? e.value.toUpperCase() : '';
         this.dataEdited();
-        this.domain.recordEdited = true;
+        this.domain.recordEdited.set(true);
     }
 
     onWorkCenterValueChanged(e, options){
-        if (!this.opRecordedEdited) {
-            this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
+        if (!this.opRecordedEdited()) {
+            this.selectedStepCopy = lodash.cloneDeep(this.selectedStep());
         }
         options.setValue(e.value ? e.value.toUpperCase() : '');
         options.data.workCenter = e.value ? e.value.toUpperCase() : '';
         this.dataEdited();
-        this.domain.recordEdited = true;
+        this.domain.recordEdited.set(true);
     }
 
     canEditOpStep(data) {
@@ -1154,16 +1165,16 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     }
 
     onValueChangedForEditableCheckboxInStepGrid(e, args) {
-        if (this.opRecordedEdited == false) {
-            let index = this.opStepListGridData.indexOf( e.row.data );
-            if (e.row.data && index != this.selectedStepIndex) {
-                this.selectedStepIndex = index;
-                this.newRec = this.selectedStepIndex;
-                this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
-                this.domain.currentSelectedRoutingOperationStep = this.selectedStep;
+        if (this.opRecordedEdited() == false) {
+            let index = this.opStepListGridData().indexOf( e.row.data );
+            if (e.row.data && index != this.selectedStepIndex()) {
+                this.selectedStepIndex.set(index);
+                this.newRec = this.selectedStepIndex();
+                this.selectedStep.set(this.opStepListGridData()[this.selectedStepIndex()]);
+                this.domain.currentSelectedRoutingOperationStep = this.selectedStep();
                 this.selectStepRowByIndexOfOpStepListGridData(index, e.component);
             }
-            this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
+            this.selectedStepCopy = lodash.cloneDeep(this.selectedStep());
         }
         e.setValue(args.value);
         this.dataEdited();
@@ -1171,20 +1182,20 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
 
     openOperationFindForm(rowIndex) {
         if (this.allowUpdatingPlanRouting()) {
-            let datagrid = this.opStepListGridComponent.getGridInstance();
+            let datagrid = this.opStepListGridComponent()?.getGridInstance();
             this.gridKey = datagrid.getKeyByRowIndex(rowIndex);
-            if (this.opRecordedEdited) {
-                if (this.selectedStep !== this.gridKey) {
+            if (this.opRecordedEdited()) {
+                if (this.selectedStep() !== this.gridKey) {
                     return;
                 }
             }
             if (!this.canEditOpStep(this.gridKey)) {
                 return;
             }
-            this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
-            this.selectedStep = this.gridKey;
-            this.domain.currentSelectedRoutingOperationStep = this.selectedStep;
-            datagrid.selectRows([this.selectedStep], false);
+            this.selectedStepIndex.set(this.opStepListGridData().indexOf(this.gridKey));
+            this.selectedStep.set(this.gridKey);
+            this.domain.currentSelectedRoutingOperationStep = this.selectedStep();
+            datagrid.selectRows([this.selectedStep()], false);
             this.findFormLoaded.operationFindForm = true;
             this.lookUpParams = {
                 "appliesTo": [
@@ -1215,8 +1226,8 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         // this.findFormLoaded.operationFindForm = false;
         if (rows && rows.length > 0 && rows[0] && rows[0].operationCode) {
             if (rows[0].appliesToMfg == 'T') {
-                if (!this.opRecordedEdited) {
-                    this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
+                if (!this.opRecordedEdited()) {
+                    this.selectedStepCopy = lodash.cloneDeep(this.selectedStep());
                 }
                 this.gridKey.operationCode = rows[0].operationCode;
                 this.gridKey.operationDesc = rows[0].operationDesc;
@@ -1236,7 +1247,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                 this.gridKey.planRevision = rows[0].planRevision;
                 this.gridKey.goperationHistPk = rows[0].goperationHistPk;
                 this.dataEdited();
-                this.domain.recordEdited = true;
+                this.domain.recordEdited.set(true);
             } else {
                 this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_MFG_PLAN'), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
@@ -1245,22 +1256,22 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
 
     workCenterFind(selectedRowPk) {
         if (this.allowUpdatingPlanRouting()) {
-            let datagrid = this.opStepListGridComponent.getGridInstance();
+            let datagrid = this.opStepListGridComponent()?.getGridInstance();
             this.gridKey = this.getGridKeyForSelectedRow(selectedRowPk);
-            if (this.opRecordedEdited) {
-                if (this.selectedStep !== this.gridKey) {
+            if (this.opRecordedEdited()) {
+                if (this.selectedStep() !== this.gridKey) {
                     return;
                 }
             }
             if (!this.canEditOpStep(this.gridKey)) {
                 return;
             }
-            this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
-            this.selectedStep = this.gridKey;
-            this.domain.currentSelectedRoutingOperationStep = this.selectedStep;
-            datagrid.selectRows(this.selectedStep, false);
+            this.selectedStepIndex.set(this.opStepListGridData().indexOf(this.gridKey));
+            this.selectedStep.set(this.gridKey);
+            this.domain.currentSelectedRoutingOperationStep = this.selectedStep();
+            datagrid.selectRows(this.selectedStep(), false);
             this.findFormLoaded.workCenterFindForm = true;
-            this.workCenterFindFormComponent.showFindForm();
+            this.workCenterFindFormComponent()?.showFindForm();
             //openWorkCenterFindForm(this);
             
         }
@@ -1268,71 +1279,71 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
 
     workCenterFindFormGridClickOK(data) {
         if (data && data[0].workCenter) {
-            if (!this.opRecordedEdited) {
-                this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
+            if (!this.opRecordedEdited()) {
+                this.selectedStepCopy = lodash.cloneDeep(this.selectedStep());
             }
             this.gridKey.workCenter = data[0].workCenter;
             this.dataEdited();
-            this.domain.recordEdited = true;
+            this.domain.recordEdited.set(true);
         }
     }
 
     openDepartmentFind(selectedRowPk) {
         if (this.allowUpdatingPlanRouting()) {
-            let datagrid = this.opStepListGridComponent.getGridInstance();
+            let datagrid = this.opStepListGridComponent()?.getGridInstance();
             this.gridKey = this.getGridKeyForSelectedRow(selectedRowPk);
-            if (this.opRecordedEdited) {
-                if (this.selectedStep !== this.gridKey) {
+            if (this.opRecordedEdited()) {
+                if (this.selectedStep() !== this.gridKey) {
                     return;
                 }
             }
             if (!this.canEditOpStep(this.gridKey)) {
                 return;
             }
-            this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
-            this.selectedStep = this.gridKey;
-            this.domain.currentSelectedRoutingOperationStep = this.selectedStep;
-            datagrid.selectRows(this.selectedStep, false);
+            this.selectedStepIndex.set(this.opStepListGridData().indexOf(this.gridKey));
+            this.selectedStep.set(this.gridKey);
+            this.domain.currentSelectedRoutingOperationStep = this.selectedStep();
+            datagrid.selectRows(this.selectedStep(), false);
             this.findFormLoaded.departmentFindForm = true;
-            this.departmentFindFormComponent.showFindForm();
+            this.departmentFindFormComponent()?.showFindForm();
            // openDepartmentFindForm(this);
         }
     }
 
     departmentFindFormGridClickOK(rows) {
         if (rows != null && rows.length > 0) {
-            if (!this.opRecordedEdited) {
-                this.selectedStepCopy = lodash.cloneDeep(this.selectedStep);
+            if (!this.opRecordedEdited()) {
+                this.selectedStepCopy = lodash.cloneDeep(this.selectedStep());
             }
             this.gridKey.deptCode = rows[0].deptCode;
             this.dataEdited();
-            this.domain.recordEdited = true;
+            this.domain.recordEdited.set(true);
         }
     }
 
     gapInAlternateGroupExists(currentPos, limit) {
         return (currentPos > 0 && currentPos + 1 < limit
-            && this.opStepListGridData[currentPos + 1].alternateGrp && this.opStepListGridData[currentPos - 1].alternateGrp
-            && this.opStepListGridData[currentPos].alternateGrp !== this.opStepListGridData[currentPos + 1].alternateGrp
-            && this.opStepListGridData[currentPos - 1].alternateGrp === this.opStepListGridData[currentPos + 1].alternateGrp);
+            && this.opStepListGridData()[currentPos + 1].alternateGrp && this.opStepListGridData()[currentPos - 1].alternateGrp
+            && this.opStepListGridData()[currentPos].alternateGrp !== this.opStepListGridData()[currentPos + 1].alternateGrp
+            && this.opStepListGridData()[currentPos - 1].alternateGrp === this.opStepListGridData()[currentPos + 1].alternateGrp);
     }
 
     existAlternateGroupWithoutSeq(currentPos, limit) {
         if ((currentPos - 1) >= 0 &&
-            (this.opStepListGridData[currentPos - 1].alternateGrp) != this.opStepListGridData[currentPos].alternateGrp) {
+            (this.opStepListGridData()[currentPos - 1].alternateGrp) != this.opStepListGridData()[currentPos].alternateGrp) {
             for (let index = currentPos - 2 ; index >= 0; index--) {
-                if (this.opStepListGridData[index].alternateGrp
-                    && this.opStepListGridData[index].alternateGrp == this.opStepListGridData[currentPos].alternateGrp) {
+                if (this.opStepListGridData()[index].alternateGrp
+                    && this.opStepListGridData()[index].alternateGrp == this.opStepListGridData()[currentPos].alternateGrp) {
                     return true;
                 }
             }
         }
 
         if ((currentPos + 1) < limit &&
-            (this.opStepListGridData[currentPos + 1].alternateGrp) != this.opStepListGridData[currentPos].alternateGrp) {
+            (this.opStepListGridData()[currentPos + 1].alternateGrp) != this.opStepListGridData()[currentPos].alternateGrp) {
             for (let index = currentPos + 2 ; index < limit; index++) {
-                if (this.opStepListGridData[index].alternateGrp
-                    && this.opStepListGridData[index].alternateGrp == this.opStepListGridData[currentPos].alternateGrp) {
+                if (this.opStepListGridData()[index].alternateGrp
+                    && this.opStepListGridData()[index].alternateGrp == this.opStepListGridData()[currentPos].alternateGrp) {
                     return true;
                 }
             }
@@ -1344,19 +1355,19 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         let errorMessage = applyingStepList ?
             'APPLYING_OP_STEP_ALT_GRP_BREAKS_SEQUENCE'
             :
-            this.opNewRecord ? 'INSERTION_OP_STEP_ALT_GRP_BREAKS_SEQUENCE' : 'EDITING_OP_STEP_ALT_GRP_BREAKS_SEQUENCE';
+            this.opNewRecord() ? 'INSERTION_OP_STEP_ALT_GRP_BREAKS_SEQUENCE' : 'EDITING_OP_STEP_ALT_GRP_BREAKS_SEQUENCE';
 
-        let currentPos = this.opStepListGridData
+        let currentPos = this.opStepListGridData()
             .findIndex(row => row.stepOrder === data.stepOrder
                                         && row.stepOrderSub === data.stepOrderSub && row.businessUnit === data.businessUnit);
 
-        if (this.gapInAlternateGroupExists(currentPos, this.opStepListGridData.length)) {
+        if (this.gapInAlternateGroupExists(currentPos, this.opStepListGridData().length)) {
             isValid = false;
             this.messageDialogBoxService.show(this.getVariMessage(errorMessage).replace("%1%", data.alternateGrp),
                 this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                // focusGridCell(this.gridListContainer, currentPos, 'alternateGrp');
             });
-        } else if (this.existAlternateGroupWithoutSeq(currentPos, this.opStepListGridData.length)) {
+        } else if (this.existAlternateGroupWithoutSeq(currentPos, this.opStepListGridData().length)) {
             isValid = false;
             errorMessage = 'APPLYING_OP_STEP_ALT_GRP_BREAKS_SEQUENCE';
             this.messageDialogBoxService.show(this.getVariMessage(errorMessage).replace("%1%", data.alternateGrp),
@@ -1368,8 +1379,8 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     }
 
     getGridKeyForSelectedRow(selectedRowPk) {
-        let selectedRowIndex = this.opStepListGridData.findIndex(item => item.grouteOperationStepsPk === selectedRowPk);
-        return this.opStepListGridData[selectedRowIndex];
+        let selectedRowIndex = this.opStepListGridData().findIndex(item => item.grouteOperationStepsPk === selectedRowPk);
+        return this.opStepListGridData()[selectedRowIndex];
     }
 
     navigateToRouteTab() {
@@ -1377,7 +1388,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     }
 
     canAddToPlan(): boolean {
-        return this.domain.findRoutingStart == true && !objectIsEmpty(this.domain.routingData.gRouteCode) && 
+        return this.domain.findRoutingStart() == true && !objectIsEmpty(this.domain.routingData.gRouteCode) &&
             this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
     }
 
@@ -1390,7 +1401,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     }
 
     allowUpdatingPlanRouting(){
-        return !this.domain.findRoutingStart && !this.domain.routeScreenReadOnly && !objectIsEmpty(this.domain.routingData.gRouteCode)
+        return !this.domain.findRoutingStart() && !this.domain.routeScreenReadOnly && !objectIsEmpty(this.domain.routingData.gRouteCode)
         && this.domain.routingData.gRouteCode.planApprovalStatus == 'NEW';
     }
 
@@ -1403,7 +1414,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
         super.cleanup(eventType);
         if (eventType != "stateChange") {
             return true;
-        } else if ((this.opRecordedEdited || this.recordEdited) && transitionInfo.goingToState != transitionInfo.leavingState) {
+        } else if ((this.opRecordedEdited() || this.recordEdited()) && transitionInfo.goingToState != transitionInfo.leavingState) {
             this.showMessageBox('SAVE_DATA_WARNING', this.enums.MESSAGE_DIALOG_BOX.OK)
             return false;
         } else if (!transitionInfo.goingToState.includes("routing") && this.canAddToPlan()) {
@@ -1417,11 +1428,11 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
     dataEdited(): void {
         if (this.hasPlanRevisionOrApprovalStatusChanged()) {
             this.rowCancelChanges();
-            this.domain.routeScreenReadOnly = true;
-            this.domain.isPlanUpdated = true;
+            this.domain.routeScreenReadOnly.set(true);
+            this.domain.isPlanUpdated.set(true);
             return;
         }
-        this.opRecordedEdited = true;
+        this.opRecordedEdited.set(true);
         if (this.domain?.routingData?.gRouteCode?.grouteCodePk > 0) {
             this.lockRecord(this.domain.routingData.gRouteCode.grouteCodePk, this.mfgRoutingDomain);
         }

@@ -4,24 +4,24 @@
     <div class="row" (keyup)="$event.keyCode == 13 && performQuery()">
         <div class="col-md-6 col-sm-6">
             <div class="equal-margin">
-                <label>{{vari[0].SEGMENT_TYPE }}</label>
+                <label>{{lang().SEGMENT_TYPE }}</label>
                 <select id='dataSegmentQueryDropdown1' class="form-control"
                 [(ngModel)]="segmentTypeId"
-                (focus)="helpModalListener(vari[0].SEGMENT_TYPE, 'Segment_Type')">
+                (focus)="helpModalListener(lang().SEGMENT_TYPE, 'Segment_Type')">
                     <option *ngFor="let option of filterSegmentTypeList(); trackBy: trackById" [value]="option.id">{{option.name}}</option>
                 </select>
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].SEGMENT_NAME}}">{{vari[0].SEGMENT_NAME}}</label>
-                <input id='dataSegmentQuery1' type="text" class="form-control" [(ngModel)]="segmentName" maxlength="40" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SEGMENT_NAME, 'Segment_Name')" />
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().SEGMENT_NAME}}">{{lang().SEGMENT_NAME}}</label>
+                <input id='dataSegmentQuery1' type="text" class="form-control" [(ngModel)]="segmentName" maxlength="40" name="none" autocomplete="off" (focus)="helpModalListener(lang().SEGMENT_NAME, 'Segment_Name')" />
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DEFAULT_SEGMENT_LABEL}}">{{vari[0].DEFAULT_SEGMENT_LABEL}}</label>
-                <input id='dataSegmentQuery_defaultLabel' type="text" class="form-control" [(ngModel)]="defaultSegmentLabel" maxlength="40" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DEFAULT_SEGMENT_LABEL, 'Default_Segment_Label')" />
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().DEFAULT_SEGMENT_LABEL}}">{{lang().DEFAULT_SEGMENT_LABEL}}</label>
+                <input id='dataSegmentQuery_defaultLabel' type="text" class="form-control" [(ngModel)]="defaultSegmentLabel" maxlength="40" name="none" autocomplete="off" (focus)="helpModalListener(lang().DEFAULT_SEGMENT_LABEL, 'Default_Segment_Label')" />
             </div>
             <!---->
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" attr.title="{{vari[0].APPLIES_TO}}">{{vari[0].APPLIES_TO}}</legend>
+                <legend class="scheduler-border" attr.title="{{lang().APPLIES_TO}}">{{lang().APPLIES_TO}}</legend>
                 <div class="row">
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToAM"
@@ -30,7 +30,7 @@
                             [(ngModel)]="appliesToAM"
                             (focus)="helpModalListener('AM', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:0')"
                         ></dx-check-box>
-                        <label attr.title="{{vari[0].AUDIT_MANAGEMENT}}">AM</label>
+                        <label attr.title="{{lang().AUDIT_MANAGEMENT}}">AM</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToCA"
@@ -39,7 +39,7 @@
                             [(ngModel)]="appliesToCA"
                             (focus)="helpModalListener('CA', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:1')"
                         ></dx-check-box>
-                        <label attr.title="{{vari[0].CORRECTIVE_ACTION}}">CA</label>
+                        <label attr.title="{{lang().CORRECTIVE_ACTION}}">CA</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToCH"
@@ -48,7 +48,7 @@
                             [(ngModel)]="appliesToCH"
                             (focus)="helpModalListener('CH', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:2')"
                         ></dx-check-box>
-                        <label attr.title="{{vari[0].COMPLAINT_HANDLING}}" >CH</label>
+                        <label attr.title="{{lang().COMPLAINT_HANDLING}}" >CH</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToDM"
@@ -57,7 +57,7 @@
                             [(ngModel)]="appliesToDM"
                             (focus)="helpModalListener('DM', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:3')"
                         ></dx-check-box>
-                        <label attr.title="{{vari[0].DOCUMENT_MANAGEMENT}}">DM</label>
+                        <label attr.title="{{lang().DOCUMENT_MANAGEMENT}}">DM</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToGT"
@@ -66,7 +66,7 @@
                             [(ngModel)]="appliesToGT"
                             (focus)="helpModalListener('GT', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:4')"
                         ></dx-check-box>
-                        <label attr.title="{{vari[0].GAGE_AND_TOOL_MANAGEMENT}}">GT</label>
+                        <label attr.title="{{lang().GAGE_AND_TOOL_MANAGEMENT}}">GT</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToIP"
@@ -75,7 +75,7 @@
                             [(ngModel)]="appliesToIP"
                             (focus)="helpModalListener('IP', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:5')"
                         ></dx-check-box>
-                        <label attr.title="{{vari[0].INPROCESS_INSPECTION}}">IP</label>
+                        <label attr.title="{{lang().INPROCESS_INSPECTION}}">IP</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToNC"
@@ -84,7 +84,7 @@
                             [(ngModel)]="appliesToNC"
                             (focus)="helpModalListener('NC', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:6')"
                         ></dx-check-box>
-                        <label attr.title="{{vari[0].NC}}">NC</label>
+                        <label attr.title="{{lang().NC}}">NC</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToRI"
@@ -93,7 +93,7 @@
                             [(ngModel)]="appliesToRI"
                             (focus)="helpModalListener('RI', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:7')"
                         ></dx-check-box>
-                        <label attr.title="{{vari[0].RECEIVING_INSPECTION}}" >RI</label>
+                        <label attr.title="{{lang().RECEIVING_INSPECTION}}" >RI</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToSR"
@@ -102,7 +102,7 @@
                             [(ngModel)]="appliesToSR"
                             (focus)="helpModalListener('APPLIES_TO_SR', 'Applies_to_SR')"
                         ></dx-check-box>
-                        <label (mouseenter)="openHelpInfo('Applies_to')" (mouseleave)="cleanHelpTimer()" attr.title="{{vari[0].SUPPLIER_RATING}}">{{vari[0].SR_MODULE}}</label>
+                        <label (mouseenter)="openHelpInfo('Applies_to')" (mouseleave)="cleanHelpTimer()" attr.title="{{lang().SUPPLIER_RATING}}">{{lang().SR_MODULE}}</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToAPQ"
@@ -111,7 +111,7 @@
                             [(ngModel)]="appliesToAPQ"
                             (focus)="helpModalListener('APQ', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:10')"
                         ></dx-check-box>
-                        <label attr.title="{{vari[0].ADV_PRODUCT_QUALITY}}">APQ</label>
+                        <label attr.title="{{lang().ADV_PRODUCT_QUALITY}}">APQ</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToRSK"
@@ -120,7 +120,7 @@
                             [(ngModel)]="appliesToRSK"
                             (focus)="helpModalListener('RSK', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:11')"
                         ></dx-check-box>
-                        <label attr.title="{{vari[0].RISK_MANAGEMENT}}">RSK</label>
+                        <label attr.title="{{lang().RISK_MANAGEMENT}}">RSK</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToFME"
@@ -129,7 +129,7 @@
                             [(ngModel)]="appliesToFME"
                             (focus)="helpModalListener('FME', 'Applies_to')"
                         ></dx-check-box>
-                        <label attr.title="{{vari[0].FAILURE_MODE_EFFECTS}}">{{vari[0].FME_MODULE}}</label>
+                        <label attr.title="{{lang().FAILURE_MODE_EFFECTS}}">{{lang().FME_MODULE}}</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToCM"
@@ -137,7 +137,7 @@
                             (onValueChanged)="checkBoxToggled($event)"
                             [(ngModel)]="appliesToCM"
                         ></dx-check-box>
-                        <label attr.title="{{vari[0].CHANGE_MANAGEMENT}}">{{vari[0].CM_MODULE}}</label>
+                        <label attr.title="{{lang().CHANGE_MANAGEMENT}}">{{lang().CM_MODULE}}</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
                         <dx-check-box id="appliesToSN"
@@ -146,7 +146,7 @@
                             [(ngModel)]="appliesToSN"
                             (focus)="helpModalListener('SN', 'Applies_to')"
                         ></dx-check-box>
-                        <label attr.title="{{vari[0].SERIALIZED_TEST_AND_INSPECTION}}">{{vari[0].SN_MODULE}}</label>
+                        <label attr.title="{{lang().SERIALIZED_TEST_AND_INSPECTION}}">{{lang().SN_MODULE}}</label>
                     </div>
                 </div>
                 <hr style="background: #ddd; height: 2px; margin: 5px 0;">
@@ -158,7 +158,7 @@
                             [(ngModel)]="appliesToFleetManagement"
                             (focus)="helpModalListener('Fleet_Management', 'Applies_to')"
                         ></dx-check-box>
-                        <label attr.title="{{vari[0].FLEET_MANAGEMENT}}">{{vari[0].FLEET_MANAGEMENT}}</label>
+                        <label attr.title="{{lang().FLEET_MANAGEMENT}}">{{lang().FLEET_MANAGEMENT}}</label>
                     </div>
                 </div>
                 <hr style="background: #ddd; height: 2px; margin: 5px 0;">
@@ -175,24 +175,24 @@
                 </div>
             </fieldset>
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" attr.title="{{vari[0].DATA_CAPTURE_LEVEL}}">{{vari[0].DATA_CAPTURE_LEVEL}}<span class="required">*</span></legend>
+                <legend class="scheduler-border" attr.title="{{lang().DATA_CAPTURE_LEVEL}}">{{lang().DATA_CAPTURE_LEVEL}}<span class="required">*</span></legend>
                 <div class="row">
                     <!-- ! (click)="selectDataCaptureLevel()" -->
                     <div class="col-md-12">
-                        <input id='dataSegmentQuery2' type="radio" [(ngModel)]="dataCaptureLevel" value="O" (focus)="helpModalListener(vari[0].OPERATION, 'Data_Capture_Level', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:9')" />
-                        <label>{{vari[0].OPERATION}}</label>
+                        <input id='dataSegmentQuery2' type="radio" [(ngModel)]="dataCaptureLevel" value="O" (focus)="helpModalListener(lang().OPERATION, 'Data_Capture_Level', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:9')" />
+                        <label>{{lang().OPERATION}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input id='dataSegmentQuery3' type="radio" [(ngModel)]="dataCaptureLevel" value="P" (focus)="helpModalListener(vari[0].PIECE, 'Data_Capture_Level', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:10')" />
-                        <label>{{vari[0].PIECE}}</label>
+                        <input id='dataSegmentQuery3' type="radio" [(ngModel)]="dataCaptureLevel" value="P" (focus)="helpModalListener(lang().PIECE, 'Data_Capture_Level', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:10')" />
+                        <label>{{lang().PIECE}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input id='dataSegmentQuery4' type="radio" [(ngModel)]="dataCaptureLevel" value="" (focus)="helpModalListener(vari[0].IGNORE, 'Data_Capture_Level',  '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:11')" />
-                        <label>{{vari[0].IGNORE}}</label>
+                        <input id='dataSegmentQuery4' type="radio" [(ngModel)]="dataCaptureLevel" value="" (focus)="helpModalListener(lang().IGNORE, 'Data_Capture_Level',  '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:11')" />
+                        <label>{{lang().IGNORE}}</label>
                     </div>
                 </div>
             </fieldset>
@@ -203,18 +203,18 @@
                 <span *ngIf="showChildBUCheckBox()">
                     <dx-check-box id='dataSegmentQueryCheckbox1' class="dx-check-box-font-fix"
                         [value]="false"
-                        text="{{vari[0].INCLUDE_CHILD_BU}}"
+                        text="{{lang().INCLUDE_CHILD_BU}}"
                         [(ngModel)]="domain.usingChildren"
                     ></dx-check-box>
                 </span>
                 <dx-check-box id='dataSegmentQueryCheckbox2'
                     [value]="true"
                     [(ngModel)]="domain.active"
-                    (focus)="helpModalListener(vari[0].ACTIVE, 'Active_Status', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:12')"
+                    (focus)="helpModalListener(lang().ACTIVE, 'Active_Status', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:12')"
                 ></dx-check-box>
-                <label>{{vari[0].ACTIVE}}</label>
-                <button id='dataSegmentQueryButton1' class="btn btn-md btn-primary" (click)="clear()">{{ vari[0].CLEAR }}</button>
-                <button id='dataSegmentQueryButton2' class="btn btn-md btn-primary" (click)="performQuery()">{{ vari[0].OK }}</button>
+                <label>{{lang().ACTIVE}}</label>
+                <button id='dataSegmentQueryButton1' class="btn btn-md btn-primary" (click)="clear()">{{ lang().CLEAR }}</button>
+                <button id='dataSegmentQueryButton2' class="btn btn-md btn-primary" (click)="performQuery()">{{ lang().OK }}</button>
             </div>
         </div>
     </div>
@@ -228,8 +228,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='dataSegmentQueryButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}">
-                    <div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div>
+                <button id='dataSegmentQueryButton3' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK}}">
+                    <div class="fixed-length" style="width: 30px;">{{lang().OK}}</div>
                 </button>
             </div>
         </div>

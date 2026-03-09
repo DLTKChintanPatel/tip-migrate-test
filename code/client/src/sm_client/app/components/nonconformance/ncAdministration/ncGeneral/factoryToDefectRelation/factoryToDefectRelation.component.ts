@@ -29,7 +29,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 })
 export class FactoryToDefectRelation extends FactoryToDefectRelationCommonController implements OnInit, OnDestroy{
     angularDataService: AngularDataService;
-    vari: any[];
     domain: FactoryToDefectRelationDomain;
 
     constructor(factoryToDefectRelationService: FactoryToDefectRelationService, angularDataService: AngularDataService,
@@ -40,7 +39,6 @@ export class FactoryToDefectRelation extends FactoryToDefectRelationCommonContro
         this.domain = factoryToDefectRelationDomain;
         this.angularDataService = angularDataService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit(): void {
