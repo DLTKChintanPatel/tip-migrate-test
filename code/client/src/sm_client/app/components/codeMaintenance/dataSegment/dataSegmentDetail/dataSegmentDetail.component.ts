@@ -552,11 +552,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             this.previewElement = lodash.cloneDeep(this.segmentRecord);
             this.previewElement.elementType = this.selectedElementType.id;
 
-            // Use defaultSegmentLabel for preview if populated, otherwise use label
-            if (this.previewElement.defaultSegmentLabel) {
-                this.previewElement.label = this.previewElement.defaultSegmentLabel;
-            }
-
             if (this.previewElement.elementType == 'radiogroup') {
                 this.prepareRadioOptionsForPreview();
             }
@@ -1489,6 +1484,15 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         if (!this.segmentRecord.label) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_A_SEGMENT_NAME_BEFORE_CONTINUING;
             showModal('#warningModal');
+            return false;
+        }
+        // WR-2329766-JMW-0004.06: Validate Default Segment Label for new segments
+        if (this.newRecord && (!this.segmentRecord.defaultSegmentLabel || this.segmentRecord.defaultSegmentLabel.trim() === '')) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_A_DEFAULT_SEGMENT_LABEL_BEFORE_CONTINUING;
+            showModal('#warningModal');
+            $('#warningModal').one('hidden.bs.modal', () => {
+                this.setFocus('defaultSegmentLabel');
+            });
             return false;
         }
         let isValid = ((this.segmentRecord.appliesToOperation == true)

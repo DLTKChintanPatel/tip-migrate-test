@@ -165,6 +165,10 @@
                 <input id='operationCodeQuery6' type="text" maxlength="40" class="form-control" [(ngModel)]="segmentName" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].SEGMENT_NAME, 'Segment_Name', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:21')">
             </div>
             <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].DEFAULT_SEGMENT_LABEL}}">{{vari[0].DEFAULT_SEGMENT_LABEL}}</label>
+                <input id='operationCodeQuery8' type="text" maxlength="40" class="form-control" [(ngModel)]="defaultSegmentLabel" name="none" autocomplete="off" (focus)="helpModalListener(vari[0].DEFAULT_SEGMENT_LABEL, 'Default_Segment_Label', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:22')">
+            </div>
+            <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{vari[0].PLAN_NUMBER}}">{{vari[0].PLAN_NUMBER}}</label>
                 <input id='operationCodeQuery7' type="text" validate-number class="form-control" [(ngModel)]="planNumber" (focus)="helpModalListener(vari[0].PLAN_NUMBER, 'Plan_Number', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:22')" name="none">
            </div>    

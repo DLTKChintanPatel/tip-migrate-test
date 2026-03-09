@@ -4,7 +4,7 @@
     [style.cursor]="element.segmentLabelEditEnabled ? 'pointer' : ''"
     style="pointer-events: auto;"
     (click)="startSegmentLabelEdit()">{{element.segmentLabel || element.defaultSegmentLabel || lang[displayLabelId] || element.label}}
-    <span *ngIf="element.segmentLabel || element.defaultSegmentLabel" class="glyphicon glyphicon-info-sign" title="{{element.label}}" style="cursor:help;margin-left:4px;font-size:smaller;pointer-events:auto;"></span>
+    <span *ngIf="element.segmentLabel || element.defaultSegmentLabel" class="glyphicon glyphicon-info-sign" title="{{element.label}}" style="cursor:default;margin-left:4px;font-size:smaller;pointer-events:auto;"></span>
 </label>
 <input *ngIf="segmentLabelEditing"
     type="text"
