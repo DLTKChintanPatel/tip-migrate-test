@@ -340,9 +340,12 @@ export class GtProcessCommonController extends BaseComponentController {
 
                 if (this.isInit) {
                     // During initiation, we already have all the data from the init response
-                    // Don't reload or dispatch events - just navigate to let the component load fresh
+                    // Lock the newly-created record first, then navigate so the lock is
+                    // registered (and WebSocket notification broadcast) before the component unmounts
                     this.isInit = false;
-                    this.navigateWithReload('/app/gtprocess/gtprocesstoolcriteria', {});
+                    this.lockGtRecord(data.gtCalRecord.gtsn).then(() => {
+                        this.navigateWithReload('/app/gtprocess/gtprocesstoolcriteria', {});
+                    });
                 } else {
                     // For other operations (not initiation), reload data and notify components
                     this.loadGtProcessData();
@@ -867,7 +870,11 @@ export class GtProcessCommonController extends BaseComponentController {
     clickWarningYes () {
         switch ( this.ynSelect ) {
             case "statusSToWWarn":
-                this.statusChange("W");
+                this.lockGtRecord(this.domain.gtSelectRow.gtsn).then(() => {
+                    if (this.domain.lockedSn === this.domain.gtSelectRow.gtsn) {
+                        this.statusChange("W");
+                    }
+                });
                 break;
             default: {
                 var self = this;
