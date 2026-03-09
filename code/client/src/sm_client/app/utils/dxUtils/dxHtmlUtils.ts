@@ -159,7 +159,10 @@ export function setupEmptyTableCleanup(quillInstance: any) {
                 let removed = false;
                 tables.forEach((table: HTMLElement) => {
                     const text = (table.textContent || '').replace(/[\s\u00A0\u200B]+/g, '');
-                    if (!text) {
+                    // Also check for non-text content (images, video, etc.) so that
+                    // tables containing only images are NOT incorrectly deleted.
+                    const hasMedia = table.querySelector('img, video, iframe, embed, object') !== null;
+                    if (!text && !hasMedia) {
                         table.parentNode?.removeChild(table);
                         removed = true;
                     }
@@ -251,7 +254,8 @@ export function getDefaultTinyMCEEditorConfig(self: any, isReadOnly: boolean) {
                     const tables = editor.dom.select('table');
                     tables.forEach((table: HTMLElement) => {
                         const text = (table.textContent || '').replace(/[\s\u00A0\u200B]+/g, '');
-                        if (!text) {
+                        const hasMedia = table.querySelector('img, video, iframe, embed, object') !== null;
+                        if (!text && !hasMedia) {
                             editor.dom.remove(table);
                         }
                     });
