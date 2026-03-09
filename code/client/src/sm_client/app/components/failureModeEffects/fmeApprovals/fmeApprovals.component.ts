@@ -537,7 +537,7 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
 
     getApprovalsGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.fmeApprovalsGridContainer);
-        gridConfig.columns = this.fmeApprovalsService.getApprovalsGridColumns(this.vari[0]);
+        gridConfig.columns = this.fmeApprovalsService.getApprovalsGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.sorting = {
             "mode": this.fmePwadmin.alwApprGroupAdd == 'T' ? 'multiple' : 'none'
@@ -635,10 +635,20 @@ export class FmeApprovalsComponent extends FailureModeEffectsCommonController im
     }
 
     updateDmWhereUsedList(): void {
-        this.updateCommentAttachment.settings.prevAttachGrp = this.previousAttachmentGrp;
-        this.updateCommentAttachment.settings.attachmentGrp = this.fmeRecord.attachGrpAppr;
-        this.updateCommentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, this.fmeRecord.fmePn, 
-            null, "Approval Comments", this.fmeRecord.fmesn);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.updateCommentAttachment]);
+        const settings = this.updateCommentAttachment.settings();
+        this.updateCommentsAttachSettings = {
+            ...settings,
+            prevAttachGrp: this.previousAttachmentGrp,
+            attachmentGrp: this.fmeRecord.attachGrpAppr,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, this.fmeRecord.fmePn,
+                null, "Approval Comments", this.fmeRecord.fmesn)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.updateCommentsAttachSettings],
+            this.updateCommentAttachment.attachmentService,
+            this.updateCommentAttachment.lang()
+        );
     }
 }// Missing CommonModule export

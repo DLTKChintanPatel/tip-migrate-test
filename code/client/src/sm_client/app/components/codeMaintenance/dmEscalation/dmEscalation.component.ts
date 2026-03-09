@@ -25,7 +25,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class DmEscalation extends BaseComponentController implements OnInit, OnDestroy{
     dmEscalationService: DmEscalationService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: DmEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -41,12 +40,9 @@ export class DmEscalation extends BaseComponentController implements OnInit, OnD
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.dmEscalationService = dmEscalationService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
 
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
     }
 
     ngOnInit(): void {

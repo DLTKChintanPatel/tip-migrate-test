@@ -2,7 +2,7 @@
 <div class="white-bk">
         <div class="row margin-btn-rows" style="padding-bottom:10px">
             <div>
-                <h4 class="col-xs-3">{{vari[0].NC_TYPE_SETUP}}</h4>
+                <h4 class="col-xs-3">{{lang().NC_TYPE_SETUP}}</h4>
                 <div class="col-xs-9">
                     <div class="pull-right">
                         <button id='ncTypeSetupButton1' class="btn" title="Beginning" [disabled]="!allowPrev() || isLanguageEdited()" (click)="firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
@@ -17,15 +17,15 @@
                 </div>
                 <div class="col-xs-12">
                     <div class="col-xs-2">
-                        <label>{{vari[0].NC_TYPE}}</label>
+                        <label>{{lang().NC_TYPE}}</label>
                     </div>
                     <div class="col-xs-2">
                         <input id='ncTypeSetup1' type="text" class="col-xs-3 form-control" [disabled]="true" [(ngModel)]="domain.ncType.typeCode" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].NC_TYPE, 'NC_Type', 'e18248af11dff111f48216a399044da8d60a4cf54cba6ddc8090cb2a7b5b8788:0')" />
+                        (focus)="helpModalListener(lang().NC_TYPE, 'NC_Type', 'e18248af11dff111f48216a399044da8d60a4cf54cba6ddc8090cb2a7b5b8788:0')" />
                     </div>
                     <div class="col-xs-8">
                         <input id='ncTypeSetup2' type="text" class="col-xs-6 form-control" [(ngModel)]="domain.ncType.typeDesc" [disabled]="true" name="none" autocomplete="off"
-                        (focus)="helpModalListener(vari[0].NC_TYPE, 'NC_Type', 'e18248af11dff111f48216a399044da8d60a4cf54cba6ddc8090cb2a7b5b8788:1')" />
+                        (focus)="helpModalListener(lang().NC_TYPE, 'NC_Type', 'e18248af11dff111f48216a399044da8d60a4cf54cba6ddc8090cb2a7b5b8788:1')" />
                     </div>
                 </div>
             </div>
@@ -35,110 +35,110 @@
             <li id="nctypelist" role="presentation" routerLinkActive="active" >
                 <a id="tab_0" attr.title="NC Type List" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/nctypelist']"
                     aria-controls="" role="tab">
-                    {{vari[0].NC_TYPE_LIST}}
+                    {{lang().NC_TYPE_LIST}}
                 </a>
             </li>
             <li id="activation" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}">
                 <a id="tab_0" attr.title="Activation" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/nctypesetupactivation']"
                     aria-controls="" role="tab">
-                    {{vari[0].ACTIVATION}}
+                    {{lang().ACTIVATION}}
                 </a>
             </li>
             <li id="integration" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}">
                 <a id="tab_0" attr.title="Integration" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/nctypesetupintegration']"
                     aria-controls="" role="tab">
-                    {{vari[0].INTEGRATION}}
+                    {{lang().INTEGRATION}}
                 </a>
             </li>
             <li id="codeusage" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}">
                 <a id="tab_0" attr.title="Code Usage" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/nctypesetupcodeusage']"
                     aria-controls="" role="tab">
-                    {{vari[0].CODE_USAGE}}
+                    {{lang().CODE_USAGE}}
                 </a>
             </li>
             <li id="popup" role="presentation" routerLinkActive="active">
                 <a id="tab_0" attr.title="Pop Up" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/popup']"
                     aria-controls="" role="tab">
-                    {{vari[0].POP_UP}}
+                    {{lang().POP_UP}}
                 </a>
             </li>
             <li id="validation" role="presentation" routerLinkActive="active">
-                <a id="tab_0" attr.title="{{vari[0].VALIDATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/validation']"
+                <a id="tab_0" attr.title="{{lang().VALIDATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/validation']"
                     aria-controls="" role="tab">
-                    {{vari[0].VALIDATION}}
+                    {{lang().VALIDATION}}
                 </a>
             </li>
             <li id="uiconfig" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}">
-                <a id="tab_0" attr.title="{{vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/nctypesetupuiconfig']"
+                <a id="tab_0" attr.title="{{lang().UI_CONFIG}}" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/nctypesetupuiconfig']"
                     aria-controls="" role="tab">
-                    {{vari[0].UI_CONFIG}}
+                    {{lang().UI_CONFIG}}
                 </a>
              </li>
             <li id="voidrevision" role="presentation" routerLinkActive="active">
-                <a id="tab_0" attr.title="{{vari[0].VOID_REV_REASSIGN}}" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/voidrevreassign']"
+                <a id="tab_0" attr.title="{{lang().VOID_REV_REASSIGN}}" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/voidrevreassign']"
                     aria-controls="" role="tab">
-                    {{vari[0].VOID_REV_REASSIGN}}
+                    {{lang().VOID_REV_REASSIGN}}
                 </a>
             </li>
             <li id="approvalgroup" role="presentation" routerLinkActive="active">
-                <a id="tab_0" attr.title="{{vari[0].APPROVAL_GROUP}}" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/approvalgroup']"
+                <a id="tab_0" attr.title="{{lang().APPROVAL_GROUP}}" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/approvalgroup']"
                     aria-controls="" role="tab">
-                    {{vari[0].APPROVAL_GROUP}}
+                    {{lang().APPROVAL_GROUP}}
                 </a>
             </li>
             <li id="taskplantemplate" role="presentation" routerLinkActive="active">
-                <a id="tab_0" attr.title="{{vari[0].TASK_PLAN_TEMPLATE}}" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/taskplantemplate']"
+                <a id="tab_0" attr.title="{{lang().TASK_PLAN_TEMPLATE}}" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/taskplantemplate']"
                     aria-controls="" role="tab">
-                    {{vari[0].TASK_PLAN_TEMPLATE}}
+                    {{lang().TASK_PLAN_TEMPLATE}}
                 </a>
             </li>
             <li id="catyperelation" role="presentation" routerLinkActive="active">
-                <a id="tab_0" attr.title="{{vari[0].CA_TYPE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/catyperelation']"
+                <a id="tab_0" attr.title="{{lang().CA_TYPE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/catyperelation']"
                     aria-controls="" role="tab">
-                    {{vari[0].CA_TYPE_RELATION}}
+                    {{lang().CA_TYPE_RELATION}}
                 </a>
             </li>
             <li id="processreportrelation" role="presentation" routerLinkActive="active">
-                <a id="tab_0" attr.title="{{vari[0].PROCESS_REPORT_TYPE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/processreporttyperelation']"
+                <a id="tab_0" attr.title="{{lang().PROCESS_REPORT_TYPE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/processreporttyperelation']"
                     aria-controls="" role="tab">
-                    {{vari[0].PROCESS_REPORT_TYPE_RELATION}}
+                    {{lang().PROCESS_REPORT_TYPE_RELATION}}
                 </a>
             </li>
             <li id="causeCodeRelation" role="presentation" routerLinkActive="active">
-                <a id="tab_0" attr.title="{{vari[0].CAUSE_CODE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/nctypesetupcausecoderelation']"
+                <a id="tab_0" attr.title="{{lang().CAUSE_CODE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/nctypesetupcausecoderelation']"
                     aria-controls="" role="tab">
-                    {{vari[0].CAUSE_CODE_RELATION}}
+                    {{lang().CAUSE_CODE_RELATION}}
                 </a>
             </li>
             <li id="defectCodeRelation" role="presentation" routerLinkActive="active">
-                <a id="tab_0" attr.title="{{vari[0].DEFECT_CODE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/nctypesetupdefectcoderelation']"
+                <a id="tab_0" attr.title="{{lang().DEFECT_CODE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/nctypesetupdefectcoderelation']"
                     aria-controls="" role="tab">
-                    {{vari[0].DEFECT_CODE_RELATION}}
+                    {{lang().DEFECT_CODE_RELATION}}
                 </a>
             </li>
             <li id="dispCodeRelation" role="presentation" routerLinkActive="active">
-                <a id="tab_0" attr.title="{{vari[0].DISP_CODE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/nctypesetupdispcoderelation']"
+                <a id="tab_0" attr.title="{{lang().DISP_CODE_RELATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/nctypesetupdispcoderelation']"
                     aria-controls="" role="tab">
-                    {{vari[0].DISP_CODE_RELATION}}
+                    {{lang().DISP_CODE_RELATION}}
                 </a>
             </li>
             <li id="notifications" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}">
-                <a id="tab_0" attr.title="{{vari[0].NOTIFICATIONS}}" class="inner_tab wrap-lablel"
+                <a id="tab_0" attr.title="{{lang().NOTIFICATIONS}}" class="inner_tab wrap-lablel"
                     [routerLink]="['/app/nctypesetup/notifications']"
                     aria-controls="" role="tab">
-                    {{vari[0].NOTIFICATIONS}}
+                    {{lang().NOTIFICATIONS}}
                 </a>
             </li>
             <li id="comments" role="presentation" routerLinkActive="active">
-                <a id="tab_0" attr.title="{{vari[0].COMMENTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/comments']"
+                <a id="tab_0" attr.title="{{lang().COMMENTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/comments']"
                     aria-controls="" role="tab">
-                    {{vari[0].COMMENTS}}
+                    {{lang().COMMENTS}}
                 </a>
             </li>
             <li id="history" role="presentation" routerLinkActive="active">
-                <a id="tab_0" attr.title="{{vari[0].HISTORY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/history']"
+                <a id="tab_0" attr.title="{{lang().HISTORY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/nctypesetup/history']"
                     aria-controls="" role="tab">
-                    {{vari[0].HISTORY}}
+                    {{lang().HISTORY}}
                 </a>
             </li>
         </ul>

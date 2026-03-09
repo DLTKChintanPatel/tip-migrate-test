@@ -8,30 +8,44 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 /**
- * Filter that adds cache control headers to prevent browser caching
- * This ensures users always get the latest version of resources without manually clearing cache
+ * Filter that adds cache control headers to static assets.
+ * Hashed JS/CSS files (e.g. main.abc12345.js) are cached long-term since their
+ * filename changes whenever content changes. HTML and un-hashed files always revalidate.
  */
 public class CacheControlFilter extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
-        
-        // Add cache control headers to prevent caching
-        response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
-        response.setHeader("Pragma", "no-cache");
-        response.setHeader("Expires", "0");
-        
-        // Continue with the filter chain
+
+        String path = request.getRequestURI();
+
+        if (isHashedStaticAsset(path)) {
+            // Content-addressed file: safe to cache for 1 year
+            response.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+        } else {
+            // HTML and un-hashed files: always revalidate
+            response.setHeader("Cache-Control", "no-cache, must-revalidate");
+            response.setHeader("Pragma", "no-cache");
+            response.setHeader("Expires", "0");
+        }
+
         filterChain.doFilter(request, response);
     }
-    
+
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-        // Apply this filter only to client resources that need to be updated immediately
         String path = request.getRequestURI();
-        
-        // Only apply no-cache headers to HTML, JS, and CSS files
         return !(path.endsWith(".html") || path.endsWith(".js") || path.endsWith(".css"));
+    }
+
+    /**
+     * Returns true for JS/CSS files whose name contains a content hash segment
+     * (8+ lowercase hex characters), as produced by Angular's outputHashing: "all".
+     * Examples: main.a1b2c3d4e5f6a7b8.js, styles.3f9a2c1d.css
+     */
+    private boolean isHashedStaticAsset(String path) {
+        return (path.endsWith(".js") || path.endsWith(".css"))
+            && path.matches(".*\\.[a-f0-9]{8,}\\.(js|css)$");
     }
 }

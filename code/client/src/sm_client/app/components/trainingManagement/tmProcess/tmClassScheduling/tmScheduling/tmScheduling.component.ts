@@ -144,7 +144,7 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
 
     tmClassSchedulingSetGridConfig(): TipGridConfig<TmSchedulingDTO> {
         let gridConfig: TipGridConfig<TmSchedulingDTO> = GridComponent.getGridDefaultConfig(this.tmClassSchedulingListGridContainer);
-        gridConfig.columns = this.tmSchedulingService.getLocationCodeBinLocationGridColumns(this.vari[0], this.isReadOnlyScheduledConfirmedAttandenceColumn(), this);
+        gridConfig.columns = this.tmSchedulingService.getLocationCodeBinLocationGridColumns(this.lang(), this.isReadOnlyScheduledConfirmedAttandenceColumn(), this);
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": this.gridcanedit
@@ -639,11 +639,21 @@ export class TmSchedulingComponent extends TmClassSchedulingCommonController imp
     }
 
     updateDmWhereUsedList(): void {
-        this.tmSchedulingAttachment.settings.prevAttachGrp = this.tmSchedulingAttachment.settings.attachmentGrp;
-        this.tmSchedulingAttachment.settings.attachmentGrp = this.selectedRelationKey?.attachmentGrp;
-        this.tmSchedulingAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null,
-            null, "Class Schedule Comments", this.domain.currentSelectedRecord.trainingClassSn);
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.tmSchedulingAttachment]);
+        const currentSettings = this.tmSchedulingAttachment.settings();
+        this.tmSchedulingAttachmentSettings = {
+            ...currentSettings,
+            prevAttachGrp: currentSettings.attachmentGrp,
+            attachmentGrp: this.selectedRelationKey?.attachmentGrp,
+            additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null,
+                null, "Class Schedule Comments", this.domain.currentSelectedRecord.trainingClassSn)
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.tmSchedulingAttachmentSettings],
+            this.tmSchedulingAttachment.attachmentService,
+            this.tmSchedulingAttachment.lang()
+        );
     }
 
     isObjectNullOrEmpty(obj: any): boolean {

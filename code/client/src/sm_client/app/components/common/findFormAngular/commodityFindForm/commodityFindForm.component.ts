@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -27,7 +27,7 @@ import { GCommCode } from 'src/sm_client/app/common/dataservice/domain/gCommCode
 })
 
 export class CommodityFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Input() includeInactive: boolean;
     @Output() onOkClicked= new EventEmitter<CommodityFindFormEvent>();
     @Output() onCancelClicked= new EventEmitter<any>();
@@ -73,17 +73,17 @@ export class CommodityFindFormComponent implements OnInit {
             {
                 alignment: 'center',
                 dataField: 'commRefNum',
-                caption:   this.lang.COMMODITY_CODE,
+                caption:   this.lang()?.COMMODITY_CODE,
             },
             {
                 alignment: 'center',
                 dataField: 'commDesc',
-                caption:   this.lang.DESCRIPTION,
+                caption:   this.lang()?.DESCRIPTION,
             },
             {
                 alignment: 'center',
                 dataField: 'businessUnit',
-                caption:   this.lang.BUSINESS_UNIT,
+                caption:   this.lang()?.BUSINESS_UNIT,
             }
 
         ];
@@ -104,7 +104,7 @@ export class CommodityFindFormComponent implements OnInit {
         };
         this.angularDataService.getCommodityList( params ).subscribe( data =>{
             if ( data?.message ) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK)
             } else {
                 this.gridInfo.gridData = data.commodityCodeList;

@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild , input} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -112,7 +112,7 @@ export type LinkedCaRecordCreateDataInfo = {
 })
 export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit {
 
-	@Input() vari: any;
+	lang = input<any>();
 	@Output() cancelCreationUnlock = new EventEmitter();
 
 	@ViewChild('caTypeModal', { static: false }) caTypeModal: ElementRef;
@@ -211,7 +211,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 
 	getLetterDataGridConfig(): TipGridConfig<LinkedCaCreationLineLetterType> {
 		let gridConfig = GridComponent.getGridDefaultConfig(this.letterDataGridContainer);
-		gridConfig.columns = this.getLetterDataGridColumns(this.vari[0], this.params.letterFieldName);
+		gridConfig.columns = this.getLetterDataGridColumns(this.lang(), this.params.letterFieldName);
 		gridConfig.selection = {
 			"mode": "multiple"
 		};
@@ -225,7 +225,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 			this.selectedLetters = rows;
 			this.initCA();
 		} else {
-			this.tipSharedService.messageDialogBoxService.show(this.vari[0].AT_LEAST_ONE_ROW, MESSAGE_DIALOG_BOX.OK);
+			this.tipSharedService.messageDialogBoxService.show(this.lang().AT_LEAST_ONE_ROW, MESSAGE_DIALOG_BOX.OK);
 		}
 	}
 
@@ -251,6 +251,9 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 					this.createCaWithCaType(this.caTypeListGridData[0]);
 				} else {
 					showModal(this.caTypeModal.nativeElement);
+					setTimeout(() => {
+						this.caTypeListGrid.getGridInstance().refresh();
+					}, 100);
 				}
 			}
 		});
@@ -622,7 +625,7 @@ export class TipLinkedCaCreationPromptComponent implements OnInit, AfterViewInit
 
 	getCaTypeListGridConfigs(): TipGridConfig<CaType> {
 		let gridConfig = GridComponent.getGridDefaultConfig(this.caTypeGridContainerLinkedCa);
-		gridConfig.columns = this.getCaTypeListGridColumns(this.vari[0]);
+		gridConfig.columns = this.getCaTypeListGridColumns(this.lang());
 		gridConfig.columnAutoWidth = true;
 		gridConfig.wordWrapEnabled = true;
 		gridConfig.editing = {

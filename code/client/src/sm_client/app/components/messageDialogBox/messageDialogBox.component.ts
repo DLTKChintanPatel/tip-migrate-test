@@ -1,4 +1,4 @@
-import { Component, OnInit} from "@angular/core";
+import { ChangeDetectionStrategy, Component, computed, OnInit} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -8,6 +8,7 @@ import { Subject } from "rxjs";
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
     selector: 'message-dialog-box',
     templateUrl: './messageDialogBox.html',
     standalone: true,
@@ -18,7 +19,7 @@ import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 })
 
 export class MessageDialogBox implements OnInit {
-    vari: any[];
+    readonly lang = computed(() => this.angularDataService?.languageObject()?.[0]);
     modalMode: String;
     showOk: boolean;
     showYes: boolean;
@@ -38,7 +39,6 @@ export class MessageDialogBox implements OnInit {
 
     constructor(public bsModalService: BsModalService, public tipSharedService: TipSharedService, public bsModalRef: BsModalRef) {
         this.angularDataService = this.tipSharedService.angularDataService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

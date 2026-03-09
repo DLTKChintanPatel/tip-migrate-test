@@ -1,6 +1,7 @@
 'use strict';
 
-import { Component, OnInit, AfterViewInit, ViewChild, ElementRef, Input, Output, EventEmitter } from '@angular/core';
+import { Component, DestroyRef, inject, OnInit, AfterViewInit, ViewChild, ElementRef, Input, Output, EventEmitter, input } from "@angular/core";
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -103,14 +104,14 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
     ]
 })
 export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
-    @Input() lang: any;
+    private destroyRef = inject(DestroyRef);
+    lang = input<any>();
     @Input() parentScope: any;
     @Output() onCancelClicked = new EventEmitter<any[]>();
     name: string;
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     userData: any;
-    vari: any;
     thisScope: CopyMultiNcFormComponent;
     fromModuleScreen: string;
     enums: Enums;
@@ -487,7 +488,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             params.useRelation = this.typeCode.useDisToTypRel;
             params.typeCode = this.newNc.ncType;
             this.angularDataService.nonconformanceDispositionCodes(params)
-                .pipe(map(response => response.body)).subscribe(data => {
+                .pipe(map(response => response.body), takeUntilDestroyed(this.destroyRef)).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info("nonconformanceDispositionCodes", data);
                     if (data[0].message) {
                         this.warningMessage = this.getVariMessage(data[0].message);
@@ -507,7 +508,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             params.useRelation = this.typeCode.useCcToTypeRel;
             params.typeCode = this.newNc.ncType;
             this.angularDataService.getCauseCodesForNcType(params)
-                .pipe(map(response => response.body)).subscribe(data => {
+                .pipe(map(response => response.body), takeUntilDestroyed(this.destroyRef)).subscribe(data => {
                     // TODO: Fix hlog usage - $log.info("getCauseCodesForNcType ", data);
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
@@ -567,7 +568,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             this.defRes = this.angularDataService.getDefectCodeBasedOnType(params);
             this.useDefToTypRel = this.typeCode.useDefToTypRel;
         }
-        this.defRes.pipe(map(response => response.body)).subscribe(data => {
+        this.defRes.pipe(map(response => response.body), takeUntilDestroyed(this.destroyRef)).subscribe(data => {
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 showModal(this.copyMultiNcWarningMess.nativeElement);
@@ -610,7 +611,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 "supplier":     this.newNc.ncSupplier
             };
             let tempSiteCode = this.newNc.siteCode;
-            this.angularDataService.getSupplierName(params).pipe(map(result => result.body)).subscribe(data => {
+            this.angularDataService.getSupplierName(params).pipe(map(result => result.body), takeUntilDestroyed(this.destroyRef)).subscribe(data => {
                 this.siteCodeList = data.siteCodeList ? data.siteCodeList : [];
                 this.newNc.siteCode = tempSiteCode;
                 if (this.siteCodeList && tempSiteCode && this.siteCodeList.indexOf(this.newNc.siteCode) < 0) {
@@ -660,7 +661,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     buildMessageString(key) {
-        let str = this.lang.ENTER_VALID_VARIABLE;
+        let str = this.lang()?.ENTER_VALID_VARIABLE;
         let displayKey = this.idDisplayMap.get(key);
         displayKey = (displayKey ? displayKey : key);
         let repStr = this.getVariMessage(displayKey);
@@ -687,7 +688,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                     this.validData = false;
                     // Have to handle FORCE_MATCHING_PART differently
                     if (key == 'ncRcvrWoPn') {
-                        errorMsg = this.lang.RCVR_WO_PN_ERROR;
+                        errorMsg = this.lang()?.RCVR_WO_PN_ERROR;
                         this.focusId = 'workOrder';
                     } else {
                         this.redBorder[key] = true;
@@ -721,7 +722,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             // Have to handle FORCE_MATCHING_PART differently
             this.focusId = key;
             if (key == 'ncRcvrWoPn') {
-                this.warningMessage = this.lang.RCVR_WO_PN_WARN;
+                this.warningMessage = this.lang()?.RCVR_WO_PN_WARN;
             } else {
                 this.warningMessage = this.buildMessageString(key);
             }
@@ -766,7 +767,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     cancelChangesWarn() {
-        this.warningMessage = this.lang.CANCEL_CHANGES;
+        this.warningMessage = this.lang()?.CANCEL_CHANGES;
         this.yesnoChoice = 'cancel';
         showModal(this.copyMultiNcYesNoWarnMess.nativeElement);
     }
@@ -878,7 +879,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
             this.angularDataService.addMRUEntry("supplierMRU", request.ncSupplier);
         }
 
-        this.angularDataService.nonconformanceCreate(request).pipe(map(response => response.body)).subscribe(data => {
+        this.angularDataService.nonconformanceCreate(request).pipe(map(response => response.body), takeUntilDestroyed(this.destroyRef)).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("nonconformanceCreate", data);
             if (data.message) {
                 this.handleValidationErrors(data.message);
@@ -915,8 +916,8 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     deleteWarning() {
         //
-        let t = this.lang.NONCONFORMANCE;
-        let w = this.lang.YES_NO_VARIABLE_DELETE;
+        let t = this.lang()?.NONCONFORMANCE;
+        let w = this.lang()?.YES_NO_VARIABLE_DELETE;
         this.warningMessage = w.replace("%1%", t);
         this.yesnoChoice = 'delete';
         showModal(this.copyMultiNcYesNoWarnMess.nativeElement);
@@ -1042,7 +1043,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 "isNcViewOnly": true,
                 "shouldFetchWorkCenterDescription": true
             };
-            this.angularDataService.getNonConformance(params).pipe(map(response => response.body)).subscribe(data => {
+            this.angularDataService.getNonConformance(params).pipe(map(response => response.body), takeUntilDestroyed(this.destroyRef)).subscribe(data => {
                 // TODO: Fix hlog usage - $log.info("getNonConformance", data);
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
@@ -1136,58 +1137,58 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     }
 
     localValidate() {
-        let base = this.lang.ENTER_VALID_VARIABLE;
+        let base = this.lang()?.ENTER_VALID_VARIABLE;
         let t;
         let sub;
         let message = "";
 
         if (this.typeCode.woValidate === 'V' && !this.newNc.workOrder) {
-            t = this.lang.WORK_ORDER;
+            t = this.lang()?.WORK_ORDER;
             sub = base.replace("%1%", t);
             message = message + (message.length > 0 ? "\n" : "") + sub;
         }
         if (this.typeCode.forceDisPre == 'T' && !this.newNcLines[0].disposition) {
-            t = this.lang.PREDISPOSITION;
+            t = this.lang()?.PREDISPOSITION;
             sub = base.replace("%1%", t);
             message = message + (message.length > 0 ? "\n" : "") + sub;
         }
         if (this.typeCode.forceDefectQty == 'T' && !this.newNcLines[0].defectQty) {
-            t = this.lang.DEFECT_QTY;
+            t = this.lang()?.DEFECT_QTY;
             sub = base.replace("%1%", t);
             message = message + (message.length > 0 ? "\n" : "") + sub;
         }
         if (this.typeCode.forcePartRevision == 'T' && !this.newNc.ncPnRev) {
-            t = this.lang.PART_REVISION;
+            t = this.lang()?.PART_REVISION;
             sub = base.replace("%1%", t);
             message = message + (message.length > 0 ? "\n" : "") + sub;
         }
         if (this.typeCode.forceNcSummary == 'T' && !this.newNc.ncSummary) {
-            t = this.lang.SUMMARY;
+            t = this.lang()?.SUMMARY;
             sub = base.replace("%1%", t);
             message = message + (message.length > 0 ? "\n" : "") + sub;
         }
         if (this.typeCode.forceLotCode == 'T' && !this.newNc.lotNumber) {
-            t = this.lang.LOT_CODE;
+            t = this.lang()?.LOT_CODE;
             sub = base.replace("%1%", t);
             message = message + (message.length > 0 ? "\n" : "") + sub;
         }
         if (this.typeCode.forceInspectQty == 'T' && !this.newNc.ncQtyInsp) {
-            t = this.lang.QUANTITY_INSPECTED;
+            t = this.lang()?.QUANTITY_INSPECTED;
             sub = base.replace("%1%", t);
             message = message + (message.length > 0 ? "\n" : "") + sub;
         }
         if (this.typeCode.forceDrawingNum == 'T' && !this.newNc.ncDrawNum) {
-            t = this.lang.DRAWING_NUMBER;
+            t = this.lang()?.DRAWING_NUMBER;
             sub = base.replace("%1%", t);
             message = message + (message.length > 0 ? "\n" : "") + sub;
         }
         if (this.typeCode.forceDrawingRev == 'T' && !this.newNc.ncDrawRev) {
-            t = this.lang.DRAWING_REVISION;
+            t = this.lang()?.DRAWING_REVISION;
             sub = base.replace("%1%", t);
             message = message + (message.length > 0 ? "\n" : "") + sub;
         }
         if (this.typeCode.forceReferenceDoc == 'T' && !this.newNc.ncReferenceDoc) {
-            t = this.lang.REFERENCE_DOCUMENT;
+            t = this.lang()?.REFERENCE_DOCUMENT;
             sub = base.replace("%1%", t);
             message = message + (message.length > 0 ? "\n" : "") + sub;
         }
@@ -1270,7 +1271,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
         };
 
         this.angularDataService.ncMultiCreate(params)
-            .pipe(map(response => response.body)).subscribe(data => {
+            .pipe(map(response => response.body), takeUntilDestroyed(this.destroyRef)).subscribe(data => {
             // TODO: Fix hlog usage - $log.info("ncMultiCreate results: ", data);
             if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
@@ -1289,7 +1290,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 }
                 this.cmnfFirstRecord();
 
-                this.warningMessage = this.lang.PRINT_CREATED_NC;
+                this.warningMessage = this.lang()?.PRINT_CREATED_NC;
                 this.yesnoChoice = 'endSession';
                 showModal(this.copyMultiNcYesNoWarnMess.nativeElement);
             }
@@ -1332,7 +1333,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     cancelSessionWarn() {
         if (this.newNcList.length > 0) {
-            this.warningMessage = this.lang.CANCEL_SESSION_CHANGES;
+            this.warningMessage = this.lang()?.CANCEL_SESSION_CHANGES;
             this.yesnoChoice = 'cancelSession';
             showModal(this.copyMultiNcYesNoWarnMess.nativeElement);
         } else {
@@ -1430,7 +1431,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     lookupProject() {
         // TODO: Fix hlog usage - $log.info("lookupProject");
         if (!this.typeCode) {
-            this.warningMessage = this.lang.PLEASE_ENTER_NC_TYPE;
+            this.warningMessage = this.lang()?.PLEASE_ENTER_NC_TYPE;
             showModal(this.copyMultiNcWarningMess.nativeElement);
         } else {
             let params = {
@@ -1507,7 +1508,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     lookupLocation() {
         // TODO: Fix hlog usage - $log.info("lookupLocation");
         if (!this.typeCode) {
-            this.warningMessage = this.lang.PLEASE_ENTER_NC_TYPE;
+            this.warningMessage = this.lang()?.PLEASE_ENTER_NC_TYPE;
             showModal(this.copyMultiNcWarningMess.nativeElement);
         }
         let params = {
@@ -1578,7 +1579,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     lookupOperation() {
         // TODO: Fix hlog usage - $log.info("lookupOperation");
         if (!this.typeCode) {
-            this.warningMessage = this.lang.PLEASE_ENTER_NC_TYPE;
+            this.warningMessage = this.lang()?.PLEASE_ENTER_NC_TYPE;
             showModal(this.copyMultiNcWarningMess.nativeElement);
         }
         this.operationFindFormParams = {
@@ -1634,7 +1635,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     lookupProgramCode() {
         // TODO: Fix hlog usage - $log.info("lookupProgramCode");
         if (!this.typeCode) {
-            this.warningMessage = this.lang.PLEASE_ENTER_NC_TYPE;
+            this.warningMessage = this.lang()?.PLEASE_ENTER_NC_TYPE;
             showModal(this.copyMultiNcWarningMess.nativeElement);
         } else {
             let params = {
@@ -1677,7 +1678,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     getCopyMultiNcGridConfig(self) {
         let h = Math.round((this.wh - 180) * .75 * .5);
         let gridConfig = GridComponent.getGridDefaultConfig(this.copyMultiNcListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.getCopyMultiNcListGridColumns(this.lang);
+        gridConfig.columns = this.getCopyMultiNcListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = h;
@@ -1727,7 +1728,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
     getCopyMultiNcLineGridConfig() {
         let h = Math.round((this.wh - 180) * .75 * .25);
         let gridConfig = GridComponent.getGridDefaultConfig(this.copyMultiNcListLineGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.getCopyMultiNcLineGridColumns(this.lang);
+        gridConfig.columns = this.getCopyMultiNcLineGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = h;
@@ -1955,8 +1956,8 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     getVariMessage(message) {
         let warning;
-        if (this.lang[message]) {
-            warning = this.lang[message];
+        if (this.lang()?.[message]) {
+            warning = this.lang()?.[message];
         } else {
             warning = message;
         }
@@ -1971,7 +1972,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 "businessUnit": this.userData.businessUnit
             };
             this.angularDataService.findWorkCenterList(params)
-                .pipe(map(response => response.body)).subscribe(data => {
+                .pipe(map(response => response.body), takeUntilDestroyed(this.destroyRef)).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = data.message;
                         // angular.element('#warningMess').modal('show');
@@ -1995,7 +1996,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 "businessUnit": this.userData.businessUnit
             };
             this.angularDataService.findWorkCenterList(params)
-                .pipe(map(response => response.body)).subscribe(data => {
+                .pipe(map(response => response.body), takeUntilDestroyed(this.destroyRef)).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = data.message;
                         this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage),
@@ -2022,7 +2023,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
                 "poLine": ncRecord.ncLn
             };
             this.angularDataService.getPurchasingDetailForByReceiver(params)
-                .pipe(map(response => response.body)).subscribe(data => {
+                .pipe(map(response => response.body), takeUntilDestroyed(this.destroyRef)).subscribe(data => {
                     if (data.message) {
                         this.warningMessage = this.getVariMessage(data.message);
                         showModal(this.copyMultiNcWarningMess.nativeElement);
@@ -2043,7 +2044,7 @@ export class CopyMultiNcFormComponent implements OnInit, AfterViewInit {
 
     getPuchasingDetailGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.purchasingDetailGridContainer);   //Load default config from Grid Component
-        gridConfig['columns'] = this.getReceiptsGridColumns(this.lang);
+        gridConfig['columns'] = this.getReceiptsGridColumns(this.lang());
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig.height = 300;

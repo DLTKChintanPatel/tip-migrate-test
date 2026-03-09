@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -100,7 +100,6 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
         this.tipSharedService = tipSharedService;
         this.supplierRecoveryService = supplierRecoveryService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.vari = this.angularDataService.returnLanguage();
         this.supplier = "";
         this.canumber = "";
         this.refNumber = "";
@@ -182,14 +181,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
   
     ngAfterViewInit(): void{
         this.gridListHelper = new GridHelper(this.angularDataService, this.gridListContainer, this.gridListGenericName, this.gridDataComponent.getGridInstance());
-        if (this.vari) {
-            this.gridListConfig = this.getListGridConfigs(this);
-        } else {
-            let self = this;
-            self.vari = self.angularDataService.returnLanguage();
-            self.gridListConfig = self.getListGridConfigs(self);
-           
-        }
+        this.gridListConfig = this.getListGridConfigs(this);
         this.setEditorConfigForComments(this.specRemarkTextContainer);
     }
 
@@ -250,7 +242,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
 
     getListGridConfigs (self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer); //Load default config from Grid Component
-        gridConfig['columns'] = this.supplierRecoveryService.getGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.supplierRecoveryService.getGridColumns(this.lang());
         gridConfig.editing = {
             "mode": 'row'
         };
@@ -421,7 +413,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
         this.supplierRecoveryService.getSQMData(params)
             .subscribe(data => {
                 if (isNullOrEmpty(this.supplierMasterDomain.getCurrentSiteCode())) {
-                    this.warningMessage =this.vari[0]["PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING"];
+                    this.warningMessage =this.lang()["PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING"];
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.navigate(['/app/suppliermaster/smaddress']);
                     });
@@ -499,7 +491,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrillDown(data.enteredBy, this.vari[0].ENTERED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.viewInfoDrillDown(data.enteredBy, this.lang().ENTERED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
     }
@@ -509,7 +501,7 @@ export class SupplierRecoveryComponent extends BaseComponentController implement
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrillDown(data.processedBy, this.vari[0].PROCESSED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.viewInfoDrillDown(data.processedBy, this.lang().PROCESSED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
     }

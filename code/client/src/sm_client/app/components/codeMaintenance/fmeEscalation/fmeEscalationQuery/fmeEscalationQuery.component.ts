@@ -38,7 +38,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class FmeEscalationQuery extends BaseComponentController {
     fmeEscalationQueryService: FmeEscalationQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: FmeEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     fmeTypeList?: FmeType[];
@@ -53,7 +52,6 @@ export class FmeEscalationQuery extends BaseComponentController {
         this.angularDataService = angularDataService;
         this.domain = fmeEscalationDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {

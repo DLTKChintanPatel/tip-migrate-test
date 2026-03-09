@@ -3,13 +3,13 @@
 <div class="modal" id="newuserDetectMessage" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog" style="margin-top: 165px;width:700px;height:500px;" role="document">
         <div class="modal-content">
-            <div class="modal-body" style="font-size:16px;" attr.title="{{scope?.vari?.[0]?.NEW_USER_DETECT_NEED_RELOGIN}}">
-                {{scope?.vari?.[0]?.NEW_USER_DETECT_NEED_RELOGIN}}
+            <div class="modal-body" style="font-size:16px;" attr.title="{{scope?.lang()?.NEW_USER_DETECT_NEED_RELOGIN}}">
+                {{scope?.lang()?.NEW_USER_DETECT_NEED_RELOGIN}}
                 <br/>
             </div>
             <div class="modal-footer">
                 <button id='newUserDetectAndLogoutButton1' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="Ok" (click)="scope.goHome()">
-                    <div class="fixed-length" style="width:30px;">{{scope?.vari?.[0]?.OK}}</div>
+                    <div class="fixed-length" style="width:30px;">{{scope?.lang()?.OK}}</div>
                 </button>
             </div>
         </div>

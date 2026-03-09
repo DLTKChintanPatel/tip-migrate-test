@@ -13,7 +13,6 @@ import {isObjectNullOrEmpty} from "src/sm_client/app/utils/objectUtils";
 
 export class NcProcessReportTypeCommonController extends BaseComponentController {
     angularDataService: AngularDataService;
-    vari: any[];
     domain: NcProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;

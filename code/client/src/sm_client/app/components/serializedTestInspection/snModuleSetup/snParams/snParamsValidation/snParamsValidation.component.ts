@@ -39,26 +39,26 @@ export class SnParamsValidation extends SnParamsCommonController implements OnIn
         this.cdbOptions = [ 'C', 'D', 'B' ];
         this.validationTypes2 = [ {
             "id":   'O',
-            "name": this.vari[0]['O_TO_TURN_VALIDATIONS_OFF']
+            "name": this.lang()['O_TO_TURN_VALIDATIONS_OFF']
         }, {
             "id":   'L',
-            "name": this.vari[0]['L_TO_TURN_LOOKUPS_ON']
+            "name": this.lang()['L_TO_TURN_LOOKUPS_ON']
         }, {
             "id":   'V',
-            "name": this.vari[0]['V_TO_TURN_VALIDATIONS_ON']
+            "name": this.lang()['V_TO_TURN_VALIDATIONS_ON']
         }, {
             "id":   'N',
-            "name": this.vari[0]['N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES']
+            "name": this.lang()['N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES']
         } ];
         this.nmpOptions = [ {
             "id":   'N',
-            "name": this.vari[0]['NMP_NO_MESSAGE']
+            "name": this.lang()['NMP_NO_MESSAGE']
         }, {
             "id":   'M',
-            "name": this.vari[0]['NMP_MESSAGE']
+            "name": this.lang()['NMP_MESSAGE']
         }, {
             "id":   'P',
-            "name": this.vari[0]['NMP_PREVENT']
+            "name": this.lang()['NMP_PREVENT']
         } ];
 
         this.serialPartNumberOptions = [ {
@@ -70,9 +70,6 @@ export class SnParamsValidation extends SnParamsCommonController implements OnIn
         } ];
 
         this.manageScreenAccess();
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
 		this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
             this.manageScreenAccess();
         });

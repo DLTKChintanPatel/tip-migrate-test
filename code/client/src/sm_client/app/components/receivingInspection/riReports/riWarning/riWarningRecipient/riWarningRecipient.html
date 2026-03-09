@@ -23,7 +23,7 @@
                 [gridContainer]="gridContainer" 
                 [gridConfig]="gridConfig" 
                 [results]="gridData"
-                [lang]= "vari[0]"
+                [lang]= "lang()"
                 [stateGenericName]="gridGenericName"
                 [gridHelper]="gridHelper"
                 [templates]="[
@@ -58,4 +58,4 @@
 </ng-template>
 
 
-<tip-login-id-find-form [lang]="vari[0]"  (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-login-id-find-form [lang]="lang()"  (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

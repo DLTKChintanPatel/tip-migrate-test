@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, OnChanges, SimpleChanges, OnInit, OnDestroy, DoCheck } from '@angular/core';
+import { AfterViewInit, Component, Input, ViewChild, ChangeDetectionStrategy, ChangeDetectorRef, OnChanges, SimpleChanges, OnInit, OnDestroy, DoCheck, input } from "@angular/core";
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -35,11 +35,11 @@ interface TipQaUiState {
     elementValue: any;
     readOnlyState: any;
     attachmentLen: any;
-    isRequired: any;
     isVisible: any;
     drawRedBorder: any;
     elementType: string;  // BUG FIX: Track elementType changes for OnPush change detection
-    //isRequired: boolean | string;  // BUG FIX: Track isRequired changes for OnPush change detection
+    isRequired: boolean | string;  // BUG FIX: Track isRequired changes for OnPush change detection
+    dropdownSelectionLength: number;  // BUG FIX: Track dropdown list length so OnPush re-renders when async siteCodeList populates
 }
 
 @Component({
@@ -64,13 +64,12 @@ interface TipQaUiState {
 
 export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDestroy, DoCheck {
     @Input() element: TipQaUiElement;
-    @Input() lang: Map<string, string>;
+    lang = input<Map<string, string>>();
     name: string;
     uniqueGroups: string[];
     groupedSelectionOptions: GroupedSelectionOptions[];
     dropDownSelectionOptions: TipQaDropDownSelectOptions[] = [];
     checkBoxValue: boolean;
-    vari: Array<Map<string, string>>
 
     @ViewChild(TipAttachmentBarComponent) attachmentBarComponent: TipAttachmentBarComponent;
     @ViewChild(GridComponent) gridComponent: GridComponent;
@@ -83,6 +82,7 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
         readOnlyState: null,
         attachmentLen: null,
         elementType: null,  // BUG FIX: Track elementType changes
+        dropdownSelectionLength: 0,  // BUG FIX: Track dropdown list length changes
         isRequired: null,  // BUG FIX: Track isRequired changes
         isVisible: null,
         drawRedBorder: null
@@ -90,11 +90,11 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
 
     constructor(angularDataService: AngularDataService, tipSharedService: TipSharedService, private cdr: ChangeDetectorRef) {
         this.name = 'tipQaUi';
-        this.vari = angularDataService.returnLanguage();
         this.tipSharedService = tipSharedService;
     }
 
     ngOnInit(): void {
+        console.log('🔵 TipQaUiComponent (OLD): ngOnInit called', { elementId: this.element?.id });
         if (this.element) {
             this.updatePreviousState();
             this.cdr.markForCheck();
@@ -227,14 +227,19 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
 
     // BUG FIX: Include elementType in current state snapshot for change detection
     private getCurrentState(): TipQaUiState {
+        const dropdownSel = this.element?.dropdownselection;
+        const dropdownSelectionLength = this.isString(dropdownSel)
+            ? (this.element?.dataSource?.[dropdownSel.toString()] as any[])?.length ?? 0
+            : (dropdownSel as TipQaDropDownSelectOptions[])?.length ?? 0;
         return {
             elementValue: this.getElementCurrentValue(),
             readOnlyState: this.element?.isReadOnly,
-            attachmentLen: this.element?.attachmentBarComponent?.coreComponent?.attachments?.length,
+            attachmentLen: this.element?.attachmentBarComponent?.coreComponent()?.attachments?.length,
             isVisible: this.element?.isVisible,
             drawRedBorder: this.element?.drawRedBorder,
             elementType: this.element?.elementType,  // BUG FIX: Capture elementType for comparison
-            isRequired: this.element?.isRequired  // BUG FIX: Capture isRequired for comparison
+            isRequired: this.element?.isRequired,  // BUG FIX: Capture isRequired for comparison
+            dropdownSelectionLength
         };
     }
 
@@ -249,4 +254,7 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
             key => currentState[key] !== this.previousState![key]
         );
     }
+
+    trackById = (i: number, item: any) => item?.id ?? item;
+    trackByIndex = (i: number) => i;
 }
