@@ -1180,7 +1180,7 @@ export class NonconformanceCommonController extends BaseComponentController {
     }
 
     isSegmentLabelEditAllowed(): boolean {
-        return this.isFromNcUIConfig;
+        return this.isFromNcUIConfig();
     }
 
     resetSegmentLabelEditEnabled(): void {
@@ -1236,7 +1236,7 @@ export class NonconformanceCommonController extends BaseComponentController {
         if (this.isSegmentLabelEditAllowed()) {
             elementToView.onSegmentLabelEdit = (newLabel: string) => {
                 elementToView.segmentLabel = newLabel;
-                this.isCustomElementUpdated = true;
+                this.isCustomElementUpdated.set(true);
                 this.domain.updateNcType();
             };
         }

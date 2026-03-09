@@ -883,7 +883,7 @@ export class CorrectiveActionCommonController extends BaseComponentController {
         if (this.isSegmentLabelEditAllowed()) {
             elementToView.onSegmentLabelEdit = (newLabel: string) => {
                 elementToView.segmentLabel = newLabel;
-                this.isCustomElementUpdated = true;
+                this.isCustomElementUpdated.set(true);
                 this.domain.updateCaType();
             };
         }

@@ -68,7 +68,7 @@
             <div class="config-section">
                 <div class="section-header">
                     <h4 class="section-title">
-                        {{vari[0].AI_AGENT_EMBEDDING_CONFIG || 'Embedding Model Configuration'}}
+                        {{lang().AI_AGENT_EMBEDDING_CONFIG || 'Embedding Model Configuration'}}
                         <span class="info-tooltip-wrapper">
                             <span class="info-icon">i</span>
                             <span class="tooltip-text">Configures the AI model used to convert documents into searchable vectors.</span>
@@ -79,7 +79,7 @@
                     <div class="row field-row">
                         <!-- Embedding API URL (Left) -->
                         <div class="col-sm-6">
-                            <span class="field-text">{{vari[0].AI_AGENT_EMBEDDING_URL || 'Embedding API URL'}} <span class="required-asterisk">*</span></span>
+                            <span class="field-text">{{lang().AI_AGENT_EMBEDDING_URL || 'Embedding API URL'}} <span class="required-asterisk">*</span></span>
                             <input
                                 id="gppEmbeddingApiUrl"
                                 name="embeddingApiUrl"
@@ -97,7 +97,7 @@
 
                         <!-- Embedding API Key (Right) with Test Connection -->
                         <div class="col-sm-6">
-                            <span class="field-text">{{vari[0].AI_AGENT_EMBEDDING_API_KEY || 'Embedding API Key'}} <span class="required-asterisk">*</span></span>
+                            <span class="field-text">{{lang().AI_AGENT_EMBEDDING_API_KEY || 'Embedding API Key'}} <span class="required-asterisk">*</span></span>
                             <div class="key-test-wrapper">
                                 <div class="input-group api-key-group">
                                     <input
@@ -128,7 +128,7 @@
                                     [disabled]="!canTestEmbeddingConnection()"
                                     (click)="testEmbeddingConnection()">
                                     <i class="fa fa-spinner fa-spin" *ngIf="testEmbeddingConnectionInProgress"></i>
-                                    {{vari[0].AI_AGENT_TEST_CONNECTION || 'Test Connection'}}
+                                    {{lang().AI_AGENT_TEST_CONNECTION || 'Test Connection'}}
                                 </button>
                             </div>
                         </div>
@@ -137,7 +137,7 @@
                     <div class="row field-row">
                         <!-- Embedding Model (Left) -->
                         <div class="col-sm-6">
-                            <span class="field-text">{{vari[0].AI_AGENT_EMBEDDING_MODEL || 'Embedding Model'}} <span class="required-asterisk">*</span></span>
+                            <span class="field-text">{{lang().AI_AGENT_EMBEDDING_MODEL || 'Embedding Model'}} <span class="required-asterisk">*</span></span>
                             <input
                                 id="gppAIAgentEmbeddingModel"
                                 name="embeddingModel"
@@ -154,7 +154,7 @@
 
                         <!-- Rate Limit (Right) -->
                         <div class="col-sm-6">
-                            <span class="field-text">{{vari[0].AI_AGENT_RATE_LIMIT || 'Rate Limit'}} <span class="label-suffix">(Requests per Minute)</span> <span class="required-asterisk">*</span></span>
+                            <span class="field-text">{{lang().AI_AGENT_RATE_LIMIT || 'Rate Limit'}} <span class="label-suffix">(Requests per Minute)</span> <span class="required-asterisk">*</span></span>
                             <input
                                 id="gppAIAgentEmbeddingRateLimit"
                                 type="number"
@@ -176,7 +176,7 @@
             <div class="config-section">
                 <div class="section-header">
                     <h4 class="section-title">
-                        {{vari[0].AI_AGENT_COMPLETION_CONFIG || 'Completion Model Configuration'}}
+                        {{lang().AI_AGENT_COMPLETION_CONFIG || 'Completion Model Configuration'}}
                         <span class="info-tooltip-wrapper">
                             <span class="info-icon">i</span>
                             <span class="tooltip-text">Configures the AI model used to generate chat responses.</span>
@@ -188,7 +188,7 @@
                     <div class="row field-row">
                         <!-- Completion API URL (Left) -->
                         <div class="col-sm-6">
-                            <span class="field-text">{{vari[0].AI_AGENT_COMPLETION_URL || 'Completion API URL'}} <span class="required-asterisk">*</span></span>
+                            <span class="field-text">{{lang().AI_AGENT_COMPLETION_URL || 'Completion API URL'}} <span class="required-asterisk">*</span></span>
                             <input
                                 id="gppCompletionApiUrl"
                                 name="completionApiUrl"
@@ -206,7 +206,7 @@
 
                         <!-- Completion API Key (Right) with Test Connection -->
                         <div class="col-sm-6">
-                            <span class="field-text">{{vari[0].AI_AGENT_COMPLETION_API_KEY || 'Completion API Key'}} <span class="required-asterisk">*</span></span>
+                            <span class="field-text">{{lang().AI_AGENT_COMPLETION_API_KEY || 'Completion API Key'}} <span class="required-asterisk">*</span></span>
                             <div class="key-test-wrapper">
                                 <div class="input-group api-key-group">
                                     <input
@@ -237,7 +237,7 @@
                                     [disabled]="!canTestCompletionConnection()"
                                     (click)="testCompletionConnection()">
                                     <i class="fa fa-spinner fa-spin" *ngIf="testCompletionConnectionInProgress"></i>
-                                    {{vari[0].AI_AGENT_TEST_CONNECTION || 'Test Connection'}}
+                                    {{lang().AI_AGENT_TEST_CONNECTION || 'Test Connection'}}
                                 </button>
                             </div>
                         </div>
@@ -246,7 +246,7 @@
                     <div class="row field-row">
                         <!-- Completion Model (Left) -->
                         <div class="col-sm-6">
-                            <span class="field-text">{{vari[0].AI_AGENT_COMPLETION_MODEL || 'Completion Model'}} <span class="required-asterisk">*</span></span>
+                            <span class="field-text">{{lang().AI_AGENT_COMPLETION_MODEL || 'Completion Model'}} <span class="required-asterisk">*</span></span>
                             <input
                                 id="gppAIAgentCompletionModel"
                                 name="completionModel"
@@ -263,7 +263,7 @@
 
                         <!-- Max Tokens per Response (Right) -->
                         <div class="col-sm-6">
-                            <span class="field-text">{{vari[0].AI_AGENT_MAX_TOKENS || 'Max Tokens per Response'}} <span class="required-asterisk">*</span></span>
+                            <span class="field-text">{{lang().AI_AGENT_MAX_TOKENS || 'Max Tokens per Response'}} <span class="required-asterisk">*</span></span>
                             <input
                                 id="gppAIAgentMaxTokens"
                                 type="number"
@@ -285,7 +285,7 @@
             <div class="config-section">
                 <div class="section-header">
                     <h4 class="section-title">
-                        {{vari[0].AI_AGENT_DOCUMENT_CONFIG || 'Document and Indexing Configuration'}}
+                        {{lang().AI_AGENT_DOCUMENT_CONFIG || 'Document and Indexing Configuration'}}
                         <span class="info-tooltip-wrapper">
                             <span class="info-icon">i</span>
                             <span class="tooltip-text">This will process all existing DM documents with AI. Token usage and cost may be significant for large document volumes.</span>
@@ -305,7 +305,7 @@
                                         [disabled]="domain.viewOnly"
                                         (ngModelChange)="onFieldChange()"
                                         [(ngModel)]="domain.currentSelectedRecord.indexingOption">
-                                    {{vari[0].AI_AGENT_INDEX_ALL || 'Index All Historical & Future Documents'}}
+                                    {{lang().AI_AGENT_INDEX_ALL || 'Index All Historical & Future Documents'}}
                                 </label>
                                 <label class="radio-inline">
                                     <input
@@ -315,7 +315,7 @@
                                         [disabled]="domain.viewOnly"
                                         (ngModelChange)="onFieldChange()"
                                         [(ngModel)]="domain.currentSelectedRecord.indexingOption">
-                                    {{vari[0].AI_AGENT_INDEX_FROM_DATE || 'Index From Date'}}
+                                    {{lang().AI_AGENT_INDEX_FROM_DATE || 'Index From Date'}}
                                     <input
                                         id="gppIndexStartDate"
                                         type="text"
@@ -335,7 +335,7 @@
                                         [disabled]="domain.viewOnly"
                                         (ngModelChange)="onFieldChange()"
                                         [(ngModel)]="domain.currentSelectedRecord.indexingOption">
-                                    {{vari[0].AI_AGENT_INDEX_NEW_ONLY || 'Index Only New Documents'}}
+                                    {{lang().AI_AGENT_INDEX_NEW_ONLY || 'Index Only New Documents'}}
                                 </label>
                             </div>
                         </div>
@@ -344,7 +344,7 @@
                     <!-- Document Type Multi-select with Tag Display -->
                     <div class="row field-row">
                         <div class="col-sm-12">
-                            <span class="field-text">{{vari[0].AI_AGENT_DOCUMENT_TYPE || 'Document Type'}} <span class="required-asterisk">*</span></span>
+                            <span class="field-text">{{lang().AI_AGENT_DOCUMENT_TYPE || 'Document Type'}} <span class="required-asterisk">*</span></span>
                             <div class="document-type-selector">
                                 <div class="selected-tags" [class.is-invalid]="completionValidated && isDocumentTypesInvalid()">
                                     <span class="tag" *ngFor="let type of getSelectedDocumentTypes()">
@@ -358,12 +358,12 @@
                                         (change)="onDocumentTypeSelect($event)"
                                         [value]="''">
                                         <option value="" disabled selected>Select types...</option>
-                                        <option value="word" [disabled]="isDocumentTypeSelected('word')">{{vari[0].AI_AGENT_DOC_TYPE_WORD || 'Word Processing'}}</option>
-                                        <option value="pdf" [disabled]="isDocumentTypeSelected('pdf')">{{vari[0].AI_AGENT_DOC_TYPE_PDF || 'PDF'}}</option>
-                                        <option value="images" [disabled]="isDocumentTypeSelected('images')">{{vari[0].AI_AGENT_DOC_TYPE_IMAGES || 'Imaging'}}</option>
-                                        <option value="excel" [disabled]="isDocumentTypeSelected('excel')">{{vari[0].AI_AGENT_DOC_TYPE_EXCEL || 'XLS'}}</option>
-                                        <option value="powerpoint" [disabled]="isDocumentTypeSelected('powerpoint')">{{vari[0].AI_AGENT_DOC_TYPE_POWERPOINT || 'PowerPoint'}}</option>
-                                        <option value="text" [disabled]="isDocumentTypeSelected('text')">{{vari[0].AI_AGENT_DOC_TYPE_TEXT || 'Text Files'}}</option>
+                                        <option value="word" [disabled]="isDocumentTypeSelected('word')">{{lang().AI_AGENT_DOC_TYPE_WORD || 'Word Processing'}}</option>
+                                        <option value="pdf" [disabled]="isDocumentTypeSelected('pdf')">{{lang().AI_AGENT_DOC_TYPE_PDF || 'PDF'}}</option>
+                                        <option value="images" [disabled]="isDocumentTypeSelected('images')">{{lang().AI_AGENT_DOC_TYPE_IMAGES || 'Imaging'}}</option>
+                                        <option value="excel" [disabled]="isDocumentTypeSelected('excel')">{{lang().AI_AGENT_DOC_TYPE_EXCEL || 'XLS'}}</option>
+                                        <option value="powerpoint" [disabled]="isDocumentTypeSelected('powerpoint')">{{lang().AI_AGENT_DOC_TYPE_POWERPOINT || 'PowerPoint'}}</option>
+                                        <option value="text" [disabled]="isDocumentTypeSelected('text')">{{lang().AI_AGENT_DOC_TYPE_TEXT || 'Text Files'}}</option>
                                     </select>
                                 </div>
                             </div>
@@ -377,18 +377,18 @@
                                 <span class="info-tooltip-wrapper">
                                     <button class="btn btn-default"
                                             (click)="onToggleBatchStatus.emit()"
-                                            attr.title="{{indexingEnabled ? vari[0].DISABLE : vari[0].ENABLE}}"
+                                            attr.title="{{indexingEnabled ? lang().DISABLE : lang().ENABLE}}"
                                             [disabled]="screenIsViewOnly || isRunOnce">
-                                        {{indexingEnabled ? (vari[0].DISABLE || 'Disable') : (vari[0].ENABLE || 'Enable')}}
+                                        {{indexingEnabled ? (lang().DISABLE || 'Disable') : (lang().ENABLE || 'Enable')}}
                                     </button>
                                     <span class="tooltip-text" *ngIf="!indexingEnabled">When enabled, indexing runs automatically every 12 hours.</span>
                                     <span class="tooltip-text" *ngIf="indexingEnabled">When disabled, automatic indexing stops. Dela will no longer process new documents.</span>
                                 </span>
                                 <button class="btn btn-default"
                                         [disabled]="screenIsViewOnly || !indexingEnabled"
-                                        attr.title="{{vari[0].RUN_ONCE || 'Run Once'}}"
+                                        attr.title="{{lang().RUN_ONCE || 'Run Once'}}"
                                         (click)="onTriggerRunOnce.emit()">
-                                    {{vari[0].RUN_ONCE || 'Run Once'}}
+                                    {{lang().RUN_ONCE || 'Run Once'}}
                                 </button>
                             </div>
                         </div>

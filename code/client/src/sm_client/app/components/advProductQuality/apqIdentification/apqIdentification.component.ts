@@ -537,7 +537,7 @@ export class ApqIdentificationComponent extends AdvProductQualityCommonControlle
         viewList.forEach(item => {
             this.mergeUiLayout(item, uiLayoutObj, allSavedElements, allDefaultElements);
         });
-        this.resetSegmentLabelEditEnabled([ this.adminDrawerView, this.partView, this.criticalView, this.standardView ]);
+        this.resetSegmentLabelEditEnabled([ this.adminDrawerView(), this.partView(), this.criticalView(), this.standardView() ]);
     }
 
     mergeUiLayout(viewName: string, uiLayoutObj, allSavedElements: Map<string|number, TipQaUiElement>, allDefaultElements: Map<string|number, TipQaUiElement>) {
