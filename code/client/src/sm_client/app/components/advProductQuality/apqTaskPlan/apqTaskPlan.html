@@ -8,7 +8,7 @@
                 [gridConfig]="apqTaskPlanGridConfig"
                 [stateGenericName]="apqTaskPlanGridGenericName"
                 [results]="apqTaskPlanGridData"
-                [lang]="vari[0]"
+                [lang]="lang()"
                 [gridHelper]="apqTaskPlanGridHelper"
                 [templates]="[
                 {
@@ -49,9 +49,9 @@
         <div class="tipitem margin-betn-divs">
             <div class="row">
                 <div class="slimAttachmentBar col-md-6 col-sm-12">
-                    <div title="{{vari[0].TASK_DESCRIPTION}}">
+                    <div title="{{lang().TASK_DESCRIPTION}}">
                         <span>
-                            <label class="wrap-lablel" style="width:95px">{{vari[0].TASK_DESCRIPTION}}</label>
+                            <label class="wrap-lablel" style="width:95px">{{lang().TASK_DESCRIPTION}}</label>
                             <label (click)="openZoomMemoForm(null, taskDescriptionComment)"
                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px"
                                 class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
@@ -62,28 +62,28 @@
                         ></dx-html-editor>
                         <tip-attachment-bar
                             #taskDescriptionAttachmentComponent
-                            [vari]="vari"
+                            [lang]="lang()"
                             [(settings)]="taskDescriptionAttachSettings"
                             (saveAttachmentGrp)="saveTaskDescriptionAttachments($event)"
                         ></tip-attachment-bar>
                     </div>
                 </div>
                 <div class="slimAttachmentBar col-md-6 col-sm-12">
-                    <div title="{{vari[0].RESULTS_ACTION_TAKEN}}">
+                    <div title="{{lang().RESULTS_ACTION_TAKEN}}">
                         <span>
-                            <label class="wrap-lablel" style="width:95px">{{vari[0].RESULTS_ACTION_TAKEN}}</label>
+                            <label class="wrap-lablel" style="width:95px">{{lang().RESULTS_ACTION_TAKEN}}</label>
                             <label (click)="openZoomMemoForm(null, taskResultsComment)"
                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px"
                                 class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                         </span>
-                        
+
                         <dx-html-editor id='apqTaskPlanHTMLEditor2' #taskResultComponent
                             [(value)]="zoomResultDataSource.taskResultsText"
                             [readOnly]="isSelectedTaskViewOnly()"
                         ></dx-html-editor>
                         <tip-attachment-bar
                             #taskResultAttachmentComponent
-                            [vari]="vari"
+                            [lang]="lang()"
                             [(settings)]="taskResultsAttachSettings"
                             (saveAttachmentGrp)="saveTaskResultsAttachments($event)"
                         ></tip-attachment-bar>
@@ -94,35 +94,35 @@
         <div class="fixed-footer-button page-content-full-width apq-task-plan-footer text-right">
             <div class="div-display-inline">
                 <button id='apqTaskPlanButton1' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly"
-                    (click)="saveButtonClick()">{{vari[0].SAVE}}</button>
+                    (click)="saveButtonClick()">{{lang().SAVE}}</button>
             </div>
             <div class="div-display-inline">
                 <button id='apqTaskPlanButton2' class="btn btn-primary btn-md" type="button" name="button"
-                    (mousedown)="cancelAndNavBack()">{{vari[0].CANCEL}}</button>
+                    (mousedown)="cancelAndNavBack()">{{lang().CANCEL}}</button>
             </div>
             <div class="div-display-inline">
                 <button id='apqTaskPlanCloseButton' class="btn btn-primary btn-md" type="button" name="button"
-                    (click)="closeAndNavBack()">{{vari[0].CLOSE}}</button>
+                    (click)="closeAndNavBack()">{{lang().CLOSE}}</button>
             </div>
             <div class="div-display-inline">
                 <button id='apqTaskPlanButton3' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly"
-                    (click)="openApqTaskCodeGrid()">{{vari[0].INSERT_TASK}}</button>
+                    (click)="openApqTaskCodeGrid()">{{lang().INSERT_TASK}}</button>
             </div>
             <div class="div-display-inline">
                 <button id='apqTaskPlanButton4' class="btn btn-primary btn-md" type="button" name="button" [disabled]="isScreenViewOnly"
-                    (click)="openTaskPlanTemplateGrid()">{{vari[0].TASK_PLAN_TEMPLATES}}</button>
+                    (click)="openTaskPlanTemplateGrid()">{{lang().TASK_PLAN_TEMPLATES}}</button>
             </div>
             <div class="div-display-inline">
                 <button id='apqTaskPlanButton5' class="btn btn-primary btn-md" type="button" name="button" [disabled]="deleteDisable()"
-                    (click)="clickDelete()">{{vari[0].DELETE_TASKS}}</button>
+                    (click)="clickDelete()">{{lang().DELETE_TASKS}}</button>
             </div>
             <div class="div-display-inline">
                 <button id='apqTaskPlanButton7' class="btn btn-primary btn-md" type="button" name="button" (click)="clickComplete()"
-                   [disabled]="completeDisabled()">{{vari[0].COMPLETE_REOPEN}}</button>
+                   [disabled]="completeDisabled()">{{lang().COMPLETE_REOPEN}}</button>
             </div>
             <div class="div-display-inline">
                 <button id='apqTaskPlanButton8' class="btn btn-primary btn-md" type="button" name="button" (click)="clickApproveDisapprove()"
-                   [disabled]="approveDisapproveDisabled()">{{vari[0].APPROVE_DISAPPROVE}}</button>
+                   [disabled]="approveDisapproveDisabled()">{{lang().APPROVE_DISAPPROVE}}</button>
             </div>
         </div>
     </div>
@@ -131,15 +131,20 @@
 <ng-template #approvedByViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.approvedBy}}
-        <i *ngIf="options.data.approvedBy" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownAssignedTo(options.data.assignTo)"></i>
+        @if (options.data.approvedBy) {
+            <i class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownAssignedTo(options.data.assignTo)"></i>
+        }
     </div>
 </ng-template>
 <ng-template #assignToViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.assignTo}}
-        <i *ngIf="options.data.assignTo" class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownAssignedTo(options.value)"></i>
-        <i *ngIf="isTaskEditable(options.data)" 
-            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
+        @if (options.data.assignTo) {
+            <i class="glyphicon glyphicon-info-sign show-pointer" (click)="drilldownAssignedTo(options.value)"></i>
+        }
+        @if (isTaskEditable(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
@@ -147,16 +152,18 @@
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.value" [maxLength]="8" (onValueChanged)="onKeyPressInput(options, $event)">
         </dx-text-box>
-        <i *ngIf="isTaskEditable(options.data)"
-            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
+        @if (isTaskEditable(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openPersonApprovalGroupModal(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
 <ng-template #taskCodeViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.taskCode}}
-        <i *ngIf="isTaskEditable(options.data)" 
-            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openDmTaskCodeFindForm(options.rowIndex)"></i>
+        @if (isTaskEditable(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openDmTaskCodeFindForm(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
@@ -164,8 +171,9 @@
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.value" [maxLength]="10"  [inputAttr]="{'style': 'text-transform: uppercase'}" (onValueChanged)="validateAndSetTaskCode($event, options)">
         </dx-text-box>
-        <i *ngIf="isTaskEditable(options.data)"
-            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openDmTaskCodeFindForm(options.rowIndex)"></i>
+        @if (isTaskEditable(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openDmTaskCodeFindForm(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 <ng-template #taskSequenceEditTemplate let-options="options" class="cell-findform-editbox">
@@ -178,8 +186,9 @@
 <ng-template #riskLevelViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.data.riskAssessmentLevel}}
-        <i *ngIf="isTaskEditable(options.data)" 
-            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openRiskAssessmentModal(options.rowIndex)"></i>
+        @if (isTaskEditable(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openRiskAssessmentModal(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 
@@ -187,8 +196,9 @@
     <div class="cell-findform-editbox">
         <dx-text-box [value]="options.value" (onValueChanged)="options.setValue($event.value)">
         </dx-text-box>
-        <i *ngIf="isTaskEditable(options.data)"
-            class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openRiskAssessmentModal(options.rowIndex)"></i>
+        @if (isTaskEditable(options.data)) {
+            <i class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openRiskAssessmentModal(options.rowIndex)"></i>
+        }
     </div>
 </ng-template>
 <!-- Insert Task Modal -->
@@ -196,7 +206,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].PLEASE_SELECT_TASK_CODES}}</h5>
+                <h5 class="modal-title text-center">{{lang().PLEASE_SELECT_TASK_CODES}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -208,7 +218,7 @@
                                     [gridContainer]="apqTaskCodeGridContainer"
                                     [gridConfig]="apqTaskCodeGridConfig"
                                     [results]="apqTaskCodeGridData"
-                                    [lang]="vari[0]"
+                                    [lang]="lang()"
                                 ></tip-grid>
                             </div>
                             <div class="col-sm-12">
@@ -218,7 +228,7 @@
                                     [disabled]="true"
                                 ></dx-html-editor>
                                 <tip-attachment-bar
-                                    [vari]="vari"
+                                    [lang]="lang()"
                                     [(settings)]="apqTaskCodeAttachSettings"
                                 ></tip-attachment-bar>
                             </div>
@@ -227,9 +237,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='apqTaskPlanButton9' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='apqTaskPlanButton9' type="button" class="btn-sm" data-dismiss="modal">{{lang().CANCEL}}</button>
                 <button id='apqTaskPlanButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal"
-                    (click)="insertTaskByApqTaskCode()">{{vari[0].INSERT}}</button>
+                    (click)="insertTaskByApqTaskCode()">{{lang().INSERT}}</button>
             </div>
         </div>
     </div>
@@ -240,7 +250,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 50px !important ; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].PLEASE_SELECT_TASK_PLAN_TEMPLATE}}</h5>
+                <h5 class="modal-title text-center">{{lang().PLEASE_SELECT_TASK_PLAN_TEMPLATE}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -252,7 +262,7 @@
                                     [gridContainer]="taskPlanTemplateUpperGridContainer"
                                     [gridConfig]="taskPlanTemplateUpperGridConfig"
                                     [results]="taskPlanTemplateUpper"
-                                    [lang]="vari[0]"
+                                    [lang]="lang()"
                                 ></tip-grid>
                             </div>
                             <div class="col-sm-12">
@@ -261,7 +271,7 @@
                                     [gridContainer]="taskPlanTemplateLowerGridContainer"
                                     [gridConfig]="taskPlanTemplateLowerGridConfig"
                                     [results]="taskPlanTemplateLower"
-                                    [lang]="vari[0]"
+                                    [lang]="lang()"
                                 ></tip-grid>
                             </div>
                             <div class="col-sm-12">
@@ -269,7 +279,7 @@
                                     style="overflow:auto;height:100px" id="apqTaskTemplateText" readonly
                                     [innerHtml]="apqTaskTemplateText" rows="4" cols="55"></div>v
                                 <tip-attachment-bar
-                                    [vari]="vari"
+                                    [lang]="lang()"
                                     [(settings)]="apqTaskTemplateAttachSettings"
                                 ></tip-attachment-bar>
                             </div>
@@ -278,9 +288,9 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='apqTaskPlanButton11' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='apqTaskPlanButton11' type="button" class="btn-sm" data-dismiss="modal">{{lang().CANCEL}}</button>
                 <button id='apqTaskPlanButton12' type="button" class="btn-sm btn-primary" data-dismiss="modal"
-                    (click)="insertTaskUsingTemplate()">{{vari[0].INSERT}}</button>
+                    (click)="insertTaskUsingTemplate()">{{lang().INSERT}}</button>
             </div>
         </div>
     </div>
@@ -292,11 +302,11 @@
         <div class="modal-content">
             <div class="modal-header">
                 <div class="col-sm-2">
-                    <label>{{vari[0].RISK_ASSESSMENT}}</label>
+                    <label>{{lang().RISK_ASSESSMENT}}</label>
                 </div>
                 <div class="col-sm-4">
                     <div class="col-sm-6">
-                        <label class="pull-right">{{vari[0].TASK_CODE}}</label>
+                        <label class="pull-right">{{lang().TASK_CODE}}</label>
                     </div>
                     <div class="col-sm-6">
                         <input id='apqTaskPlan1' type="text" class="form-control input-sm" [(ngModel)]="currentSelectedApqTaskPlanRow.taskCode" readonly autocomplete="off"/>
@@ -304,7 +314,7 @@
                 </div>
                 <div class="col-sm-6">
                     <div class="col-sm-4">
-                        <label class="pull-right">{{vari[0].TASK_DESCRIPTION}}</label>
+                        <label class="pull-right">{{lang().TASK_DESCRIPTION}}</label>
                     </div>
                     <div class="col-sm-8">
                         <input id='apqTaskPlan2' type="text" class="form-control input-sm" [(ngModel)]="currentSelectedApqTaskPlanRow.taskDesc" readonly autocomplete="off"/>
@@ -314,22 +324,24 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-md-6">
-                        <label >{{ vari[0].RISK_ASSESSMENT_LEVEL }}</label>
+                        <label >{{ lang().RISK_ASSESSMENT_LEVEL }}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6">
                         <select id='apqTaskPlanDropdown1' class="form-control" [(ngModel)]="riskAssessmentLevel" (ngModelChange)="setRiskModalModified()" [disabled]="calculateRiskNumber() === 0">
-                            <option *ngFor="let x of domain.riskAssessmentLevelList" [value]="x">{{x}}</option>
+                            @for (x of domain.riskAssessmentLevelList(); track x) {
+                                <option [value]="x">{{x}}</option>
+                            }
                         </select>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6">
-                        <label >{{ vari[0].RISK_DESCRIPTION }}</label>
+                        <label >{{ lang().RISK_DESCRIPTION }}</label>
                     </div>
                     <div class="col-md-6">
-                        <label >{{ vari[0].RISK_MITIGATIONS }}</label>
+                        <label >{{ lang().RISK_MITIGATIONS }}</label>
                     </div>
                 </div>
                 <div class="row">
@@ -342,36 +354,42 @@
                 </div>
                 <div class="row">
                     <div class="col-md-6">
-                        <label >{{ vari[0].LIKELIHOOD_OF_OCCURRENCE }}</label>
+                        <label >{{ lang().LIKELIHOOD_OF_OCCURRENCE }}</label>
                     </div>
                     <div class="col-md-6">
-                        <label >{{ vari[0].CONTROLS_EFFECTIVENESS_RATING }}</label>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-6">
-                        <select id='apqTaskPlanDropdown2' class="form-control" [(ngModel)]="occurrence" (ngModelChange)="setRiskModalModified()"> 
-                            <option *ngFor="let x of [1, 2, 3, 4, 5]" [value]="x">{{x}}</option>
-                        </select>
-                    </div>
-                    <div class="col-md-6">
-                        <select id='apqTaskPlanDropdown3' class="form-control" [(ngModel)]="effectiveness" (ngModelChange)="setRiskModalModified()"> 
-                            <option *ngFor="let x of [1, 2, 3, 4, 5]" [value]="x">{{x}}</option>
-                        </select>
+                        <label >{{ lang().CONTROLS_EFFECTIVENESS_RATING }}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6">
-                        <label >{{ vari[0].IMPACT_TO_THE_ORGANIZATION }}</label>
+                        <select id='apqTaskPlanDropdown2' class="form-control" [(ngModel)]="occurrence" (ngModelChange)="setRiskModalModified()">
+                            @for (x of [1, 2, 3, 4, 5]; track x) {
+                                <option [value]="x">{{x}}</option>
+                            }
+                        </select>
                     </div>
                     <div class="col-md-6">
-                        <label >{{ vari[0].RISK_NUMBER }}</label>
+                        <select id='apqTaskPlanDropdown3' class="form-control" [(ngModel)]="effectiveness" (ngModelChange)="setRiskModalModified()">
+                            @for (x of [1, 2, 3, 4, 5]; track x) {
+                                <option [value]="x">{{x}}</option>
+                            }
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label >{{ lang().IMPACT_TO_THE_ORGANIZATION }}</label>
+                    </div>
+                    <div class="col-md-6">
+                        <label >{{ lang().RISK_NUMBER }}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6">
                         <select id='apqTaskPlanDropdown4' class="form-control" [(ngModel)]="organization" (ngModelChange)="setRiskModalModified()">
-                            <option *ngFor="let x of [1, 2, 3, 4, 5]" [value]="x">{{x}}</option>
+                            @for (x of [1, 2, 3, 4, 5]; track x) {
+                                <option [value]="x">{{x}}</option>
+                            }
                         </select>
                     </div>
                     <div class="col-md-6">
@@ -382,20 +400,26 @@
                     <div class="col-md-6">
                     </div>
                     <div class="col-md-6">
-                        <label>{{ vari[0].OCCURRENCE_X_ORGANIZATION_X_EFFECTIVENESS }}</label>
+                        <label>{{ lang().OCCURRENCE_X_ORGANIZATION_X_EFFECTIVENESS }}</label>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='apqTaskPlanButton13' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" >{{vari[0].CANCEL}}</button>
-                <button id='apqTaskPlanButton14' type="button" class="btn btn-sm btn-primary" (click)="riskAssessmentModalClickOk()">{{vari[0].OK}}</button>
+                <button id='apqTaskPlanButton13' type="button" class="btn btn-sm btn-primary" data-dismiss="modal" >{{lang().CANCEL}}</button>
+                <button id='apqTaskPlanButton14' type="button" class="btn btn-sm btn-primary" (click)="riskAssessmentModalClickOk()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
 </div>
 
-<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
-<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDownComponent.componentLoaded"></tip-info-drill-down>
-<tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="thisContext" ></tip-reassignee-find-form>
-<tip-dm-task-code-find-form [lang]="vari[0]"></tip-dm-task-code-find-form>
-<tip-task-plan-common *ngIf="taskPlanCommonComponent.componentLoaded" (onReasonDateExtendedModalClosed)="updateDateExtendedReasonFunc($event)"></tip-task-plan-common>
+<tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
+@if (infoDrillDownComponent.componentLoaded) {
+    <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+}
+@if (reassignFindForm.componentLoaded) {
+    <tip-reassignee-find-form [lang]="lang()" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="thisContext" ></tip-reassignee-find-form>
+}
+<tip-dm-task-code-find-form [lang]="lang()"></tip-dm-task-code-find-form>
+@if (taskPlanCommonComponent.componentLoaded) {
+    <tip-task-plan-common (onReasonDateExtendedModalClosed)="updateDateExtendedReasonFunc($event)"></tip-task-plan-common>
+}

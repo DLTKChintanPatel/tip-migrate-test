@@ -29,7 +29,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class EventLocation extends BaseComponentController implements OnInit, OnDestroy{
     eventLocationService: EventLocationService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: EventLocationDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -45,7 +44,6 @@ export class EventLocation extends BaseComponentController implements OnInit, On
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.eventLocationService = eventLocationService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -59,8 +57,8 @@ export class EventLocation extends BaseComponentController implements OnInit, On
     }
 
     reactivateSelectedRecord() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].EVENT_LOCATION);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().EVENT_LOCATION);
         this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == MESSAGE_DIALOG_BOX.YES) {
@@ -87,7 +85,7 @@ export class EventLocation extends BaseComponentController implements OnInit, On
             .subscribe( data => {
                 if ( data.message ) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].EVENT_LOCATION);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().EVENT_LOCATION);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.headerButtonRowComponent.removeFromGrid();

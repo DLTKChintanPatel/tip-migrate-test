@@ -1,6 +1,6 @@
 import { RouterModule, Router } from '@angular/router';
 'use strict';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, signal, computed, effect, ChangeDetectorRef, viewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -15,7 +15,7 @@ import { TipDownloadFileComponent } from '../tipBasicComponents/tip-download-fil
 import { GridHelper } from '../tipBasicComponents/grid/gridHelper.util';
 import { GridComponent } from '../tipBasicComponents/grid/grid.component';
 import { TipEmailReportComponent } from '../tipBasicComponents/tip-email-report/tip-email-report.component';
-import { TipNavigationEvent } from '../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
+import { TipNavigationBarComponent, TipNavigationEvent } from '../tipBasicComponents/tip-nav-bar/tip-nav-bar.component';
 import { NotificationService } from '../../common/notification/notification.service';
 import { objectIsEmpty } from '../../utils/objectUtils';
 import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module';
@@ -24,6 +24,7 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 	selector: 'gt-process',
     templateUrl: './gtProcess.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         RouterModule,
@@ -31,18 +32,18 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
         FormsModule,
         TipDownloadFileComponent,
         TipEmailReportComponent,
-        TipAttributeDirectivesModule
+        TipAttributeDirectivesModule,
+        TipNavigationBarComponent
     ]
 })
 export class GtProcess extends GtProcessCommonController implements OnInit, OnDestroy, AfterViewInit{
     angularDataService: AngularDataService;
-    vari: any[];
     domain: GtProcessDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-    @ViewChild('procedureListGrid') procedureListGridComponent: GridComponent;
-    @ViewChild('gtPreviewCritGrid') gtPreviewCritGridComponent: GridComponent;
+    gtPreviewCritGridComponent = viewChild<GridComponent>('gtPreviewCritGrid');
+    procedureListGridComponent = viewChild<GridComponent>('procedureListGrid')
     @ViewChild(TipEmailReportComponent) tipEmailReportComponent: TipEmailReportComponent;
     constructor(gtProcessDomain: GtProcessDomain, tipSharedService: TipSharedService,public gtProcessService: GtProcessService, public notificationService: NotificationService, router: Router) {
         super("gtProcess", tipSharedService.angularDataService, tipSharedService.navigationService, tipSharedService, gtProcessService, gtProcessDomain, notificationService, router);
@@ -77,7 +78,7 @@ export class GtProcess extends GtProcessCommonController implements OnInit, OnDe
 
     setRecord(record: any): void {
         if (record) {
-            this.domain.gtSelectRow = record;
+            this.domain.gtSelectRow.set(record);
             this.updateGtProcessData();
         }
     }
@@ -91,7 +92,7 @@ export class GtProcess extends GtProcessCommonController implements OnInit, OnDe
     updateGtProcessData(): void {
         // Implement logic to update GT process data when record changes
         // This should include any tab-specific data loading, validation, etc.
-        if (this.domain.gtSelectRow) {
+        if (this.domain.gtSelectRow()) {
             // Load detailed data using the common controller method
             this.loadGtProcessData();
             // Note: The GT_PROCESS_CHANGED event is dispatched from loadGtProcessData()
@@ -108,11 +109,12 @@ export class GtProcess extends GtProcessCommonController implements OnInit, OnDe
     }
 
     isReverseEnabled() {
-        return !objectIsEmpty(this.domain.gtSelectRow) && !this.domain.recordEdited && this.domain.gtSelectRow.inspStatus != 'W' && !this.domain.viewOnlyUser;
-    }
+
+        return !objectIsEmpty(this.domain.gtSelectRow) && !this.domain.recordEdited && this.domain.gtSelectRow().inspStatus != 'W' && !this.domain.viewOnlyUser && !this.domain.lockedByOther;
+   }
 
 
     isEditingRecord(): boolean {
-        return this.domain.recordEdited || false;
+        return this.domain.recordEdited() || false;
     }
 }

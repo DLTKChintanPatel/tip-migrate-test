@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, QueryList, ViewChild, ViewChildren} from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -48,8 +48,7 @@ import { PartNumberResponseDTO } from "src/sm_client/app/common/dataservice/dto/
 
 interface CmIdentificationCmRecord extends ExtendedCmRecord {
     supplierList?: string[],
-    siteCodeList?: string[],
-}
+    siteCodeList?: string[]}
 type CmTypeFieldConfigs = { lockField: string; validationField: string; requiredField: string; forceRequiredField: string; canFlowOverField: string; }
 
 @Component({
@@ -80,7 +79,6 @@ type CmTypeFieldConfigs = { lockField: string; validationField: string; required
     ]
 })
 export class CmIdentificationComponent extends ChangemanagementCommonController implements OnInit, OnDestroy, AfterViewInit {
-
     criticalView: TipQaUiElement[] = [];
     partView: TipQaUiElement[] = [];
     standardView: TipQaUiElement[] = [];
@@ -243,7 +241,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     setLanguageFromUiConfiguration(): void {
         const lang = lodash.get(this, "cmTypeDomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
@@ -489,7 +487,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
         };
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                let warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                let warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -1028,32 +1026,32 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
     }
 
     drilldownBuyer(): void {
-        this.showInfoDrilldownFrom(this.cmRecord.cmBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
+        this.showInfoDrilldownFrom(this.cmRecord.cmBuyer, this.lang().PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
     }
 
     drilldownPlanner(): void {
-        this.showInfoDrilldownFrom(this.cmRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+        this.showInfoDrilldownFrom(this.cmRecord.planner, this.lang().PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
     }
 
     supplierDrillDownOpen(): void {
-        this.showInfoDrilldownFrom(this.cmRecord.cmSupplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.cmRecord.siteCode);
+        this.showInfoDrilldownFrom(this.cmRecord.cmSupplier, this.lang().SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.cmRecord.siteCode);
     }
 
     partNumberDrillDownOpen(): void{
-        this.showInfoDrilldownFrom(this.cmRecord.cmPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
+        this.showInfoDrilldownFrom(this.cmRecord.cmPn, this.lang().PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
     }
 
     ownerDrillDownOpen(): void {
-        this.showInfoDrilldownFrom(this.cmRecord.owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.cmRecord.owner, this.lang().OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     //Author
     drilldownCmInspector(): void {
-        this.showInfoDrilldownFrom(this.cmRecord.cmInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.cmRecord.cmInspector, this.lang().AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     drilldownRevisedBy(): void {
-        this.showInfoDrilldownFrom(this.cmRecord.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.showInfoDrilldownFrom(this.cmRecord.whoModified, this.lang().REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     showInfoDrilldownFrom(fieldData: string, caption: string, type: number, fieldData2?: string): void {
@@ -1101,8 +1099,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
             "cmCommodity":          this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverCommodityCode"),
             "cmModelNumber":        this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverEndUsePartModelNumber"),
             "partDescription":      this.makeCmTypeFieldConfigsObject(null, null, null, null, "flowOverPartDescription"),
-            "customerName":         this.makeCmTypeFieldConfigsObject("lockCustomerName", "customerNameValidate", null, null, null),
-        };
+            "customerName":         this.makeCmTypeFieldConfigsObject("lockCustomerName", "customerNameValidate", null, null, null)};
     }
 
     defaultUiFields(): void {
@@ -1988,7 +1985,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                             this.clearPartNumberAndRelatedFields();
 
                             if (this.domain.getCmType()?.poNumberValidate === 'L') {
-                                this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
+                                this.warningMessage = this.lang()[message] + " " + this.lang().WOULD_YOU_LIKE_TO_CONTINUE;
                                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                                     .then(response => {
                                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1998,7 +1995,7 @@ export class CmIdentificationComponent extends ChangemanagementCommonController 
                                         }
                                     });
                             } else {
-                                this.warningMessage = this.vari[0][message] + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO;
+                                this.warningMessage = this.lang()[message] + " " + this.lang().PLEASE_ENTER_CORRECT_INFO;
                                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 this.poValidationFailure();
                             }

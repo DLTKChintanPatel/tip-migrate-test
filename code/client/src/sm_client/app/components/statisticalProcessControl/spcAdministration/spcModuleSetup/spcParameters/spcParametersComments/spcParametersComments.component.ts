@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, OnDestroy, OnInit, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, signal} from '@angular/core';
 import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -20,22 +20,24 @@ import * as lodash from 'lodash';
     selector: 'spc-parameters-comments',
     templateUrl: './spcParametersComments.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         DxHtmlEditorModule,
         FormsModule,
         TipAttachmentBarComponent
-    ],    
+    ],
 })
 export class SpcParametersComments extends SpcParametersCommonController implements OnInit, OnDestroy, AfterViewInit {
     domain: SpcParametersDomain;
-    commentsAttachSettings: TipAttachmentSettings;
     spcParametersCommentsService: SpcParametersCommentsService;
-    memoLoading: boolean;
-    commentsText: string;
 
-    @ViewChild("commentsTextEditor") commentsTextEditor: DxHtmlEditorComponent;
-    @ViewChild("commentsAttachment") commentsAttachmentBar: TipAttachmentBarComponent;
+    // Signal properties
+    commentsText = signal<string>("");
+    memoLoading = signal<boolean>(false);
+
+    commentsTextEditor = viewChild.required<DxHtmlEditorComponent>("commentsTextEditor");
+    commentsAttachmentBar = viewChild.required<TipAttachmentBarComponent>("commentsAttachment");
 
     constructor(spcParametersCommentsService: SpcParametersCommentsService, spcParametersDomain: SpcParametersDomain, tipSharedService: TipSharedService, protected router: Router) {
         super("spcParametersComments", spcParametersDomain, tipSharedService, router);
@@ -46,7 +48,7 @@ export class SpcParametersComments extends SpcParametersCommonController impleme
 
     ngOnInit(): void {
         super.onInit();
-        this.memoLoading = false;
+        this.memoLoading.set(false);
         this.loadMemoText();
 
         this.subscribeToEventQueueService(this.domain, "SPC_PARAMETERS_RECORD_CHANGED", () => {
@@ -66,19 +68,21 @@ export class SpcParametersComments extends SpcParametersCommonController impleme
     }
 
     setCommentsAttachSettings() {
-        this.commentsAttachSettings = {
+        let user = this.getUser();
+        let userData = user.getUserData();
+
+        this.domain.attachmentSettings = {
             "isViewOnly": this.isFieldReadOnly(),
             "viewingDoc": false,
             "moduleType": "CA",
-            "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
+            "canInsertAttachment": (userData.businessUnitObj.attachmentInsert == "T"),
+            "maxAttachmentSize": userData.setupObj.maxAttachmentSize,
+            "allowProprietary": (userData.consolidatedSecurityGroup.allowProprietaryAttachments == "T"),
+            "canShowProprietary": (userData.businessUnitObj.proprietaryAttachments == "T"),
             "businessUnit": this.domain.currentSelectedRecord.businessUnit,
             "attachmentGrp": this.domain.currentSelectedRecord.attachmentGrp,
         };
-        this.setupAttachBars(this.commentsAttachSettings);
-        this.domain.allAttachmentBarComponents = [this.commentsAttachmentBar];
+        this.domain.allAttachmentBarComponents = [this.commentsAttachmentBar()];
     }
 
     commentsAttachmentSaveEvent(attachmentGrp) {
@@ -86,12 +90,18 @@ export class SpcParametersComments extends SpcParametersCommonController impleme
         this.domain.recordEdited = true;
     }
 
+
     updateTcmParamsCommentsText() {
-        if (!this.memoLoading && this.commentsText != this.domain.currentSelectedRecord.commentsText) {
+        if (!this.memoLoading() && this.commentsText() != this.domain.currentSelectedRecord.commentsText) {
             this.domain.currentSelectedRecord.commentsUpdated = true;
             this.domain.recordEdited = true;
-            this.domain.currentSelectedRecord.commentsText = this.commentsText;
+            this.domain.currentSelectedRecord.commentsText = this.commentsText();
         }
+    }
+
+    // Helper method for template binding
+    onCommentsTextChange(value: string): void {
+        this.commentsText.set(value);
     }
 
     setCommentsTextEditor() {
@@ -107,7 +117,7 @@ export class SpcParametersComments extends SpcParametersCommonController impleme
             });
             removeFontOnPasteFromHtml(quillInstane);
         };
-        setHtmlConfigToComponent(this.commentsTextEditor, editorConfig);
+        setHtmlConfigToComponent(this.commentsTextEditor(), editorConfig);
     }
 
     loadMemoText() {
@@ -138,11 +148,11 @@ export class SpcParametersComments extends SpcParametersCommonController impleme
 
     setMemoText(mtsn, text) {
         if (mtsn == this.domain.currentSelectedRecord.commentsMtsn) {
-            this.memoLoading = true;
+            this.memoLoading.set(true);
             setTimeout(() => {
-                this.commentsText = lodash.cloneDeep(text);
+                this.commentsText.set(lodash.cloneDeep(text));
                 this.domain.currentSelectedRecord.commentsText = lodash.cloneDeep(text);
-                this.memoLoading = false;
+                this.memoLoading.set(false);
             }, 300);
         }
     }

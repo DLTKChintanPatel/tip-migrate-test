@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy, signal, viewChild, ChangeDetectorRef, effect } from "@angular/core";
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -30,28 +30,97 @@ import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/
         ValidateNumber,
         ContractFindFormComponent,
         ProjectFindFormComponent
-    ],})
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
 export class WOPriorityComponent extends MdWorkOrderCommonController implements OnInit, OnDestroy {
-    
-    recordEdited: boolean;
-    sfePriority: SfePriority = {};
-    curresntSfePriority: SfePriority = {};
-    workOrderData: WorkOrderQueryResultMod = {};
-    prioritySequence: number;
-    isLoading: boolean;
 
+    // Signal properties
+    recordEditedSignal = signal<boolean>(false);
+    sfePrioritySignal = signal<SfePriority>({});
+    curresntSfePrioritySignal = signal<SfePriority>({});
+    workOrderDataSignal = signal<WorkOrderQueryResultMod>({});
+    prioritySequenceSignal = signal<number>(null);
+    isLoadingSignal = signal<boolean>(false);
+
+    // Backward-compatible getters and setters
+    get recordEdited(): boolean { return this.recordEditedSignal(); }
+    set recordEdited(value: boolean) { this.recordEditedSignal.set(value); }
+
+    get sfePriority(): SfePriority { return this.sfePrioritySignal(); }
+    set sfePriority(value: SfePriority) { this.sfePrioritySignal.set(value); }
+
+    get curresntSfePriority(): SfePriority { return this.curresntSfePrioritySignal(); }
+    set curresntSfePriority(value: SfePriority) { this.curresntSfePrioritySignal.set(value); }
+
+    get workOrderData(): WorkOrderQueryResultMod { return this.workOrderDataSignal(); }
+    set workOrderData(value: WorkOrderQueryResultMod) { this.workOrderDataSignal.set(value); }
+
+    get prioritySequence(): number { return this.prioritySequenceSignal(); }
+    set prioritySequence(value: number) { this.prioritySequenceSignal.set(value); }
+
+    get isLoading(): boolean { return this.isLoadingSignal(); }
+    set isLoading(value: boolean) { this.isLoadingSignal.set(value); }
+
+    // Signal-based ViewChild
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
-    @ViewChild(ProjectFindFormComponent) set projectFindFormInit(element: ProjectFindFormComponent) {
-        this.projectFindForm.componentSetter(element);
-    }
+    projectFindFormComponent = viewChild<ProjectFindFormComponent>(ProjectFindFormComponent);
 
     contractFindForm = new LazyLoadedChildHelper<ContractFindFormComponent>();
-    @ViewChild(ContractFindFormComponent) set contractFindFormInit(element: ContractFindFormComponent) {
-        this.contractFindForm.componentSetter(element);
+    contractFindFormComponent = viewChild<ContractFindFormComponent>(ContractFindFormComponent);
+
+    constructor(
+        private readonly woPriorityService: WOPriorityService,
+        public readonly domain: MdWorkOrderDomain,
+        readonly tipSharedService: TipSharedService,
+        protected readonly router: Router,
+        private readonly cdr: ChangeDetectorRef
+    ) {
+        super("woPriority", domain, tipSharedService, router);
+
+        // Effects needed for LazyLoadedChildHelper pattern
+        effect(() => {
+            const element = this.projectFindFormComponent();
+            if (element) {
+                this.projectFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.contractFindFormComponent();
+            if (element) {
+                this.contractFindForm.componentSetter(element);
+            }
+        });
     }
 
-    constructor(private woPriorityService: WOPriorityService, public domain: MdWorkOrderDomain, tipSharedService: TipSharedService, protected router: Router) {
-        super("woPriority", domain, tipSharedService, router)
+    // Helper functions for signal updates
+    onSfePriorityChange(property: string, event: any): void {
+        this.updateSfePriorityProperty(property, event);
+        this.dataChanged();
+    }
+
+    onWorkOrderDataChange(property: string, event: any): void {
+        this.updateWorkOrderDataProperty(property, event);
+        this.dataChangedForWO();
+    }
+
+    updateSfePriorityProperty(property: string, value: any): void {
+        this.sfePrioritySignal.update(sp => {
+            sp[property] = value;
+            return sp;
+        });
+    }
+
+    updateWorkOrderDataProperty(property: string, value: any): void {
+        this.workOrderDataSignal.update(wo => {
+            wo[property] = value;
+            return wo;
+        });
+    }
+
+    updatePrioritySequence(value: number): void {
+        this.prioritySequenceSignal.set(value);
     }
     ngOnInit(): void {
         super.onInit();
@@ -166,7 +235,7 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
         this.woPriorityService.updateSaveSfePriority(params)
             .subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.setSfePriority(data);
@@ -179,7 +248,7 @@ export class WOPriorityComponent extends MdWorkOrderCommonController implements 
     }
 
     openDeleteConfirmModal(): void {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

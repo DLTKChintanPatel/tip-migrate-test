@@ -26,7 +26,6 @@ import { CaReportsPareto } from './caReportsPareto/caReportsPareto.component';
 export class CaReports extends CaReportsCommonController implements OnInit, OnDestroy{
     caReportsService: CaReportsService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: CaReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -42,7 +41,6 @@ export class CaReports extends CaReportsCommonController implements OnInit, OnDe
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.caReportsService = caReportsService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
         this.domain.supplierRestrictionObj = this.getSupplierRestrictionInformation();
     }

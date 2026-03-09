@@ -216,7 +216,7 @@ export class RiskManagementCommonController extends BaseComponentController {
         this.domain.lockedSnInCurrentSession = 0;
         this.domain.currentRecordLockedByOther = true;
         if (!objectIsEmpty(recordLockStatus)) {
-            this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, recordLockStatus);
+            this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), recordLockStatus);
         }
         this.makeScreenViewOnly();
     }
@@ -230,7 +230,7 @@ export class RiskManagementCommonController extends BaseComponentController {
     setRecordLockedInCurrentSession(sn: number, recordLockStatus: any): void {
         this.domain.lockedSnInCurrentSession = sn;
         this.domain.currentRecordLockedByOther = false;
-        this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.vari, recordLockStatus);
+        this.domain.recordLockStatusMessage = generateRecordLockInfoMessage(this.lang(), recordLockStatus);
     }
 
     setCurrentRecord ( record ): Promise<any> {
@@ -246,6 +246,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                 } else if ( data.rskRecord ) {
                     this.setRskDataInScreen(data);
                     this.getPotentialAreasOfImpactList();
+                    this.subscribeForRecordLockNotification();
                     this.domain.dispatchEvent( this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED );
                 }
             } );
@@ -1143,7 +1144,7 @@ export class RiskManagementCommonController extends BaseComponentController {
         notFoundFields.forEach(key => {
             notFoundFieldLabels.push(this.getVariMessage(this.getDisplayLabel(key)));
         });
-        warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
+        warningMessage = prepareSingularMessage(notFoundFieldLabels, this.lang());
         return warningMessage;
     }
 
@@ -1275,12 +1276,12 @@ export class RiskManagementCommonController extends BaseComponentController {
 
     drilldownRevisedBy(): void {
         if (!this.isFromUIConfig) {
-            this.viewInfoDrilldown(this.domain.getRskRecord().whoModified, this.vari[0].REVISED_BY, INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.viewInfoDrilldown(this.domain.getRskRecord().whoModified, this.lang().REVISED_BY, INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }
     }
 
     drilldownAssignedTo(): void {
-        this.viewInfoDrilldown(this.domain.headerInfo.rskWhoResp, this.vari[0].ASSIGNED_TO, INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.viewInfoDrilldown(this.domain.headerInfo.rskWhoResp, this.lang().ASSIGNED_TO, INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     viewDeptDrillDown(drilldownValue: string, caption: string){

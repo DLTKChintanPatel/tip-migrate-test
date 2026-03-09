@@ -813,8 +813,11 @@ public class NonconformSplitService {
                             nonconformanceDAO.writeNcDispManager(session, newMgr);
                             if(curDispLetters.get(key).isEmpty()) {
                                 nonconformanceDAO.moveNcDispManagerHist(session, busUnit, ncOrig.getNcsn(), rec.ncRec.getNcsn(), dlet, newLetter, dlineNum, didx);
-//                            nonconformanceDAO.deleteNcDispManager(session, oldMgr);
+                                nonconformanceDAO.deleteNcDispManager(session, oldMgr);
                             }
+                        }
+                        if(curDispLetters.get(key).isEmpty()) {
+                            nonconformanceDAO.deleteNclineD(session, curLineD);
                         }
                     }
                 }
@@ -835,10 +838,12 @@ public class NonconformSplitService {
             Ncline curLine = getLetterLine(curLines, let);
             if(curTrans.isEmpty()) {
                 // remove ncline for let
-//                nonconformanceDAO.deleteNcline(session, curLine);
+                nonconformanceDAO.deleteNcline(session, curLine);
                 // remove nclineC for let
-//                NclineC curLineC = getLetterLineC(curCLines, let);
-//                nonconformanceDAO.deleteNclineC(session, curLineC);
+                NclineC curLineC = getLetterLineC(curCLines, let);
+                if(curLineC != null) {
+                    nonconformanceDAO.deleteNclineC(session, curLineC);
+                }
             } else {
                 BigDecimal qty = getTotal(origSmList.stream().filter(c -> curTrans.contains(c.getNcTransactSn())).map(c -> c.getQuantity()).collect(Collectors.toList()));
                 curLine.setLineQty(qty);
@@ -892,6 +897,10 @@ public class NonconformSplitService {
             for (String let : moveLetList) {
                 List<NclineD> movingDLines = getNclineDsForLetter(curDLines, let, null);
                 for (NclineD nclineD : movingDLines) {
+                    String dispKey = nclineD.getNcLetter() + getPaddedNcsn(nclineD.getLineNumber());
+                    if (curDispLetters.get(dispKey) == null || curDispLetters.get(dispKey).isEmpty()) {
+                        continue; // already deleted (all serials moved out), skip
+                    }
                     String message = (nclineD.getDispMtsn() != null) ?
                             memoService.getMemoText(new MemoRequestDTO("NC", let, nclineD.getDispMtsn()), req.getBusinessUnit()).getText() : "";
                     message = getDiscripancyText(message, ncNew, ncOrig);
@@ -1270,25 +1279,26 @@ public class NonconformSplitService {
 
         //update splitToNcnumber and description message
         if (req.isSplitFromDisposition()) {
-            for (String moveLetter : moveLetters.keySet()) {
-                List<NclineD> movingDLines = getNclineDsForLetter(curDLines, moveLetter, null);
-                for (NclineD nclineD : movingDLines) {
-                    String message = (nclineD.getDispMtsn() != null) ?
-                            memoService.getMemoText(session, new MemoRequestDTO("NC", moveLetter, nclineD.getDispMtsn()), req.getBusinessUnit(), false).getText() : "";
-                    if (!"".equals(message)) {
-                        message += "<br>";
-                    }
-                    message += "This Nonconformance was split by letter at Status " + ncOrig.getNcStatus() + " into following Nonconformance:" + "<br>" + nc.getNcnumber();
-                    long dispMtsn = memosDAO.updateMemo(session, "NC", message, req.getBusinessUnit(), 0L);
-                    if (nclineD.getSplitToNcnumber() == null) {
-                        nclineD.setSplitToNcnumber(nc.getNcnumber());
-                    } else {
-                        nclineD.setSplitToNcnumber("MULTIPLE");
-                    }
-                    nclineD.setDispMtsn(dispMtsn);
-                    nclineD.setRevision(nclineD.getRevision() + 1);
-                    nonconformanceDAO.updateNclineD(session, nclineD);
+            for (NclineD nclineD : curDLines) {
+                String baseLetter = nclineD.getNcLetter().substring(0, 1);
+                if (moveLetters.containsKey(baseLetter)) {
+                    continue; // already deleted and moved to child NC, skip
                 }
+                String message = (nclineD.getDispMtsn() != null) ?
+                        memoService.getMemoText(session, new MemoRequestDTO("NC", nclineD.getNcLetter(), nclineD.getDispMtsn()), req.getBusinessUnit(), false).getText() : "";
+                if (!"".equals(message)) {
+                    message += "<br>";
+                }
+                message += "This Nonconformance was split by letter at Status " + ncOrig.getNcStatus() + " into following Nonconformance:" + "<br>" + nc.getNcnumber();
+                long dispMtsn = memosDAO.updateMemo(session, "NC", message, req.getBusinessUnit(), 0L);
+                if (nclineD.getSplitToNcnumber() == null) {
+                    nclineD.setSplitToNcnumber(nc.getNcnumber());
+                } else {
+                    nclineD.setSplitToNcnumber("MULTIPLE");
+                }
+                nclineD.setDispMtsn(dispMtsn);
+                nclineD.setRevision(nclineD.getRevision() + 1);
+                nonconformanceDAO.updateNclineD(session, nclineD);
             }
         } else {
             for (String moveLetter : moveLetters.keySet()) {

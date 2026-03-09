@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
@@ -41,21 +41,19 @@ export class Codeusage extends RiParametersCommonController implements OnInit, O
 
         this.domain = riParametersDomain;
         this.angularDataService = tipSharedService.angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
         super.onInit();
         this.frcDefectCodeFailCritOptions = [ {
             "id":   'N',
-            "name": this.vari[0].NMP_NO_MESSAGE
+            "name": this.lang().NMP_NO_MESSAGE
         }, {
             "id":   'M',
-            "name": this.vari[0].NMP_MESSAGE
+            "name": this.lang().NMP_MESSAGE
         }, {
             "id":   'P',
-            "name": this.vari[0].NMP_PREVENT
+            "name": this.lang().NMP_PREVENT
         } ];
     }
 

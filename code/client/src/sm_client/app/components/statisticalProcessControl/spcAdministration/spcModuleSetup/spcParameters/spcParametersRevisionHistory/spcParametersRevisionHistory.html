@@ -4,11 +4,11 @@
         <div class='col-xs-12'>
             <tip-grid
                 [gridContainer]="gridContainer"
-                [gridConfig]="gridConfig"
-                [results]="domain.originalGridData"
-                [lang]="vari[0]"
+                [gridConfig]="gridConfig()"
+                [results]="gridData()"
+                [lang]="lang()"
                 [stateGenericName]="gridGenericName"
-                [gridHelper]="gridHelper">
+                [gridHelper]="gridHelper()">
             </tip-grid>
         </div>
     </div>

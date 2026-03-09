@@ -49,6 +49,17 @@
             <DefaultRolloverStrategy fileIndex="min" max="30"/>
         </RollingFile>
 
+        <!-- Log file for Dela AI Assistant (Performance & Debug) -->
+        <RollingFile name="DelaRollingFile" fileName="${sys:catalina.home}/TipQA/logs/DelaAI.log"
+                     filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/DelaAI-%d{MM-dd-yyyy}-%i.log.gz">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p %c{1}:%L - %m%n"/>
+            <Policies>
+                <TimeBasedTriggeringPolicy/>
+                <SizeBasedTriggeringPolicy size="50 MB"/>
+            </Policies>
+            <DefaultRolloverStrategy fileIndex="min" max="30"/>
+        </RollingFile>
+
         <!-- Log file for AC module-->
         <RollingFile name="AcRollingFile" fileName="${sys:catalina.home}/TipQA/logs/AcModule.log"
                      filePattern="${sys:catalina.home}/TipQA/logs/$${date:yyyy-MM}/AcModule-%d{MM-dd-yyyy}-%i.log.gz">
@@ -1055,6 +1066,20 @@
         <Logger name="com.tiptech.tipqaweb.controller.WorkDayController" level="ERROR">
             <AppenderRef ref="AcRollingFile"/>
         </Logger>
+
+        <!-- ==================================================================== -->
+        <!-- Dela AI Assistant Loggers (Performance Tracking & Debug)            -->
+        <!-- ==================================================================== -->
+        <Logger name="com.tiptech.tipqaweb.controller.DelaController" level="DEBUG" additivity="false">
+            <AppenderRef ref="DelaRollingFile"/>
+            <AppenderRef ref="Console"/>
+        </Logger>
+
+        <Logger name="com.tiptech.dela" level="DEBUG" additivity="false">
+            <AppenderRef ref="DelaRollingFile"/>
+            <AppenderRef ref="Console"/>
+        </Logger>
+        <!-- ==================================================================== -->
 
         <Logger name="com.tiptech.tipqaweb.listener.TipServletContextListener" level="ERROR">
             <AppenderRef ref="AcRollingFile"/>

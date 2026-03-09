@@ -2,17 +2,17 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-sm-2 text-right">
-            <label>{{vari[0].REPORT_SETUP_TYPE}}</label>
+            <label>{{lang().REPORT_SETUP_TYPE}}</label>
         </div>
         <div class="col-sm-2">
             <input id='caProcessReportType1' type="text" class="form-control" [value]="domain?.record?.caRptType" readonly name="none" autocomplete="off">
         </div>
         <div class="col-sm-2 text-right">
-            <label>{{vari[0].BUSINESS_UNIT}}</label>
+            <label>{{lang().BUSINESS_UNIT}}</label>
         </div>
         <div class="col-sm-1">
             <input id='caProcessReportType2' type="text" class="form-control" [value]="domain?.record?.businessUnit" readonly name="none" autocomplete="off"
-                   (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'd5f6b455751cf2628358f3542c421398c67475e890289110139d07f57e8667ca:1')" >
+                   (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', 'd5f6b455751cf2628358f3542c421398c67475e890289110139d07f57e8667ca:1')" >
         </div>
         <div class="col-sm-5">
             <div class="pull-right">
@@ -36,25 +36,25 @@
             <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_list" class="inner_tab wrap-label" [routerLink]="['/app/caprocessreporttype/caprocessreporttypelist']" aria-controls="tab_disposition"
                    role="tab">
-                    {{vari[0].LIST}}
+                    {{lang().LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_general" class="inner_tab wrap-label" [routerLink]="['/app/caprocessreporttype/caprocessreporttypegeneral']" aria-controls="tab_disposition"
                    role="tab">
-                    {{vari[0].GENERAL}}
+                    {{lang().GENERAL}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_introduction" class="inner_tab wrap-label" [routerLink]="['/app/caprocessreporttype/caprocessreporttypeintroduction']" aria-controls="tab_disposition"
                    role="tab">
-                    {{vari[0].INTRODUCTION}}
+                    {{lang().INTRODUCTION}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_body_and_closing" class="inner_tab wrap-label" [routerLink]="['/app/caprocessreporttype/caprocessreporttypebodyandclosing']" aria-controls="tab_disposition"
                    role="tab">
-                    {{vari[0].BODY_AND_CLOSING}}
+                    {{lang().BODY_AND_CLOSING}}
                 </a>
             </li>
         </ul>

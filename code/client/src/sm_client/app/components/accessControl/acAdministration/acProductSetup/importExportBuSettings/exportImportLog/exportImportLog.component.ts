@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { Component, computed, OnDestroy, OnInit, ViewChild, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import CustomStore from "devextreme/data/custom_store";
@@ -31,7 +31,7 @@ const ModalId = "exportImportLogModal";
 })
 
 export class ExportImportLogComponent implements OnInit, OnDestroy {
-	@Input() lang: any;
+	lang = input<any>();
     queryData: any;
     exportImportLogList: any;
     exportImportLogGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
@@ -40,7 +40,6 @@ export class ExportImportLogComponent implements OnInit, OnDestroy {
     @ViewChild(GridComponent) exportImportLogDataGrid: GridComponent;
     customStore: CustomStore;
     userData: any;
-    vari: any;
     messageDialogBoxService: MessageDialogBoxService;
     isExporting : boolean = false;
 
@@ -55,7 +54,6 @@ export class ExportImportLogComponent implements OnInit, OnDestroy {
         this.exportImportLogGridContainer = GRID_CONTAINERS_GENERIC_NAMES.EXPORT_IMPORT_LOG_GRID_CONTAINER;
         this.modalActive = false;
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
-        this.vari = this.tipSharedService.angularDataService.returnLanguage();
     }
     
     ngOnDestroy(): void {
@@ -88,7 +86,7 @@ export class ExportImportLogComponent implements OnInit, OnDestroy {
                     return firstValueFrom(this.exportImportLogService.getExportImportLogs(params))
                         .then( (data) => {
                             if (data.message) {
-                                this.messageDialogBoxService.show(getVariMessage(this.vari, data.message), MESSAGE_DIALOG_BOX.OK);
+                                this.messageDialogBoxService.show(getVariMessage(this.lang(), data.message), MESSAGE_DIALOG_BOX.OK);
                                 return Promise.resolve({
                                     "data":       [],
                                     "totalCount": 0
@@ -131,7 +129,7 @@ export class ExportImportLogComponent implements OnInit, OnDestroy {
 
     getGridConfigs(): TipGridConfig<any> {
         let gridConfig: TipGridConfig<any> = GridComponent.getGridDefaultConfig(this.exportImportLogGridContainer);
-        gridConfig.columns = this.exportImportLogService.getLogGridColumns(this.lang);
+        gridConfig.columns = this.exportImportLogService.getLogGridColumns(this.lang());
         gridConfig.dataSource = this.customStore as any;
         gridConfig.remoteOperations = {
             "paging": true

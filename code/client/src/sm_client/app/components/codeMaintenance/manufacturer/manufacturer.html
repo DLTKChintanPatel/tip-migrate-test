@@ -2,7 +2,7 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vari[0].MANUFACTURER}}</h4>
+            <h4>{{ lang().MANUFACTURER}}</h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
@@ -27,7 +27,7 @@
 
                 <button id='manufacturerButton9' class="btn btn-primary" title="Reactivate" [disabled]="!canReactivate()"
                     [hidden]="!domain.currentSelectedRecord?.RStatus || domain.currentSelectedRecord?.RStatus != 'I'"
-                    (click)="openReactiveConfirmModel()"> {{ vari[0].REACTIVATE }}</button>
+                    (click)="openReactiveConfirmModel()"> {{ lang().REACTIVATE }}</button>
             </div>
         </div>
     </div>
@@ -38,20 +38,20 @@
             <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_manufacturer_query" class="inner_tab wrap-lablel"
                     [routerLink]="['/app/codemaintenance/manufacturer/manufacturerquery']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SM_QUERY}}
+                    {{lang().SM_QUERY}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_manufacturer_list" class="inner_tab wrap-lablel"
                     [routerLink]="['/app/codemaintenance/manufacturer/manufacturerlist']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].LIST}}
+                    {{lang().LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_manufacturer_form" class="inner_tab wrap-lablel"
                     [routerLink]="['/app/codemaintenance/manufacturer/manufacturerformview']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].MANUFACTURER}}
+                    {{lang().MANUFACTURER}}
                 </a>
             </li>
         </ul>
@@ -68,8 +68,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='manufacturerButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="confirmDelete()">{{vari[0].YES}}</button>
-                <button id='manufacturerButton11' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
+                <button id='manufacturerButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="confirmDelete()">{{lang().YES}}</button>
+                <button id='manufacturerButton11' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().NO}}</button>
             </div>
         </div>
     </div>
@@ -82,7 +82,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='manufacturerButton12' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='manufacturerButton12' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().OK}}</button>
             </div>
         </div>
     </div>

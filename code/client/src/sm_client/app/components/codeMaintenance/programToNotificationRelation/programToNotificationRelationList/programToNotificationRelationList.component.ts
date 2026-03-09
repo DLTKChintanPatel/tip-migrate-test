@@ -41,7 +41,7 @@ export class ProgramToNotificationRelationListComponent extends ProgramToNotific
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GProgramCode, ProgramToNotificationRelationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
-            this.programToNotificationRelationListService.getListGridColumns(this.vari[0]),
+            this.programToNotificationRelationListService.getListGridColumns(this.lang()),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 }// Missing CommonModule export

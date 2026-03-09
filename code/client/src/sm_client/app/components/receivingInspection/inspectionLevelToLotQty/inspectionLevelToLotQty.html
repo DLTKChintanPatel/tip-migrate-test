@@ -4,15 +4,15 @@
         <div class="col-md-8 col-sm-8">
             <div class="row" style="margin-bottom: 10px !important;">
                 <div class="col-sm-3">
-                    <label>{{vari[0].INSPECTION_LEVEL}}</label>
+                    <label>{{lang().INSPECTION_LEVEL}}</label>
                 </div>
                 <div class="col-sm-2">
                     <input id='inspectionLevelToLotQty1' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.inspectionLevel" readonly name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].INSPECTION_LEVEL, 'Inspection_Level', '5bf1cf3b036747a68836e8b4fbd731dd0f4199d7778ce4fed8e11816b9b6f9b0:0')" >
+                    (focus)="helpModalListener(lang().INSPECTION_LEVEL, 'Inspection_Level', '5bf1cf3b036747a68836e8b4fbd731dd0f4199d7778ce4fed8e11816b9b6f9b0:0')" >
                 </div>
                 <div class="col-sm-4">
                     <input id='inspectionLevelToLotQty2' type="text" class="form-control" [(ngModel)]="domain.currentSelectedRecord.inspLevelName" readonly name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].INSPECTION_LEVEL, 'Inspection_Level', '5bf1cf3b036747a68836e8b4fbd731dd0f4199d7778ce4fed8e11816b9b6f9b0:1')" >
+                    (focus)="helpModalListener(lang().INSPECTION_LEVEL, 'Inspection_Level', '5bf1cf3b036747a68836e8b4fbd731dd0f4199d7778ce4fed8e11816b9b6f9b0:1')" >
                 </div>
             </div>
         </div>
@@ -27,6 +27,6 @@
     </div>
 </div>
 <div class="white-bk">
-    <tip-code-maintenance-tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    <tip-code-maintenance-tabs [lang]="lang()" [tabInfoList]="domain.getTabInfoList()">
     </tip-code-maintenance-tabs>
 </div>

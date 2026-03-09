@@ -272,7 +272,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
     getCmTypeListGridConfig () : TipGridConfig<CmType> {
         let gridConfig: TipGridConfig<CmType> = GridComponent.getGridDefaultConfig(this.cmTypeListGridContainer);
-        gridConfig.columns = this.changeManagementService.getCmTypeListGridColumns( this.vari[0] );
+        gridConfig.columns = this.changeManagementService.getCmTypeListGridColumns( this.lang() );
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onContentReady' );
@@ -420,7 +420,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     }
 
     deleteCmRecord(): void {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO).then((result) => {
             if (result == MESSAGE_DIALOG_BOX.YES) {
                 this.doDeleteRecord();
             }
@@ -458,7 +458,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
     drilldownAssignedTo(): void {
         this.infoDrillDown.loadComponent()
             .then(element => {
-                element.showInfoDrilldown(this.vari[0].ASSIGNED_TO, {
+                element.showInfoDrilldown(this.lang().ASSIGNED_TO, {
                     drilldownType: INFO_DRILLDOWN_TYPE.ASSIGNTO,
                     drilldownValue: this.domain.getCmRecord().cmWhoResp,
                     businessUnit: this.userData.businessUnit
@@ -519,17 +519,17 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
         if(dateAndAssgnToList.length > 0 || assignToList.length > 0  || dateList.length > 0){         
             if(dateAndAssgnToList.length > 0){
-                validationMessage +=  this.vari[0].DUE_DATE_AND_ASSIGNED_TO_REQUIRED_FOR_TASK_CODE + ":"
+                validationMessage +=  this.lang().DUE_DATE_AND_ASSIGNED_TO_REQUIRED_FOR_TASK_CODE + ":"
                                        + dateAndAssgnToList.toString() + "\n" ;
             }
     
             if(assignToList.length > 0){
-                validationMessage += this.vari[0].ASSIGNED_TO_REQUIRED_FOR_TASK_CODE + ":"
+                validationMessage += this.lang().ASSIGNED_TO_REQUIRED_FOR_TASK_CODE + ":"
                                      + assignToList.toString() + "\n";
             }
     
             if(dateList.length > 0 ){
-                validationMessage += this.vari[0].DUE_DATE_REQUIRED_FOR_TASK_CODE + ":"
+                validationMessage += this.lang().DUE_DATE_REQUIRED_FOR_TASK_CODE + ":"
                                      + dateList.toString() + "\n";
             }
         }
@@ -604,7 +604,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
 
     getLoginIdGridConfig (): TipGridConfig<GApprGroupsToLoginRel> {
         let gridConfig: TipGridConfig<GApprGroupsToLoginRel> = GridComponent.getGridDefaultConfig(this.loginIdContainer); //Load default config from Grid Component
-        gridConfig.columns = this.changeManagementService.getLoginIdGridColumns( this.vari[0] );
+        gridConfig.columns = this.changeManagementService.getLoginIdGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
@@ -916,7 +916,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.cancelReassignModal();
                 } else if (!data?.valid) {
-                    this.warningMessage = this.vari[0].INVALID_REASSIGNMENT;
+                    this.warningMessage = this.lang().INVALID_REASSIGNMENT;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.cancelReassignModal();
                 } else {
@@ -932,7 +932,7 @@ export class ChangeManagementComponent extends ChangemanagementCommonController 
                         if (data?.message) {
                             this.showMessageBox(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else if (data?.cmData) {
-                            let message = this.vari[0].CM_REASSIGNED_TO + " " + data.cmData.cmRecord?.cmWhoResp;
+                            let message = this.lang().CM_REASSIGNED_TO + " " + data.cmData.cmRecord?.cmWhoResp;
                             this.showMessageBox(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                             this.domain.setCmData(data.cmData);
                             this.domain.setSelectedListRow(data.cmData.cmRecord);

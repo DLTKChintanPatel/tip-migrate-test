@@ -38,7 +38,6 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
     navigationService: NavigationService;
     newDmVoidDocumentRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
     commentText?: string;
     commentsAttachSettings?: TipAttachmentSettings;
@@ -124,16 +123,16 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
     }
 
     lookupAuthor() {
-        this.infoDrillDownComponent.viewInfoDrilldown(this.record.docAuthor, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.infoDrillDownComponent.viewInfoDrilldown(this.record.docAuthor, this.lang().AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     lookupOwner() {
-        this.infoDrillDownComponent.viewInfoDrilldown(this.record.owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.infoDrillDownComponent.viewInfoDrilldown(this.record.owner, this.lang().OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     confirmVoid() {
         if (this.voidAllowed()) {
-            this.warningMessage = this.vari[0].WARNING_VOID_DOCUMENT;
+            this.warningMessage = this.lang().WARNING_VOID_DOCUMENT;
             showModal('#warningVoidYesNo');
         }
     }
@@ -208,7 +207,7 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
                 super.cleanup();
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -228,8 +227,18 @@ export class DmVoidDocumentFormView extends BaseComponentController implements O
     }
 
     updateDmWhereUsedList(): void {
-        this.attachmentBarComponent.settings.prevAttachGrp = this.attachmentBarComponent.settings.attachmentGrp;
-        this.attachmentBarComponent.settings.attachmentGrp = this.attachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.attachmentBarComponent]);
+        const currentSettings = this.attachmentBarComponent.settings();
+        this.commentsAttachSettings = {
+            ...currentSettings,
+            prevAttachGrp: currentSettings.attachmentGrp,
+            attachmentGrp: this.attachmentGrp
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.commentsAttachSettings],
+            this.attachmentBarComponent.attachmentService,
+            this.attachmentBarComponent.lang()
+        );
     }
 }

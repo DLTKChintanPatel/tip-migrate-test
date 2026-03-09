@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from "@angular/core";
+import { Component, EventEmitter, OnInit, Output , input} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import * as lodash from 'lodash';
@@ -25,6 +25,7 @@ import { GtPreventMaintenance } from "src/sm_client/app/common/dataservice/domai
     ],    
   })
 export class MaintenanceDetailsComponent implements OnInit {
+    lang = input<any>();
     @Output() onSaveClicked = new EventEmitter<number>();
 
     maintenanceDetailsUpperGridContainer: string;
@@ -35,7 +36,6 @@ export class MaintenanceDetailsComponent implements OnInit {
     selectedRelationMiddle: GtPreventMaintenance;
     selectedRelationLower: GtIntervalResult;
     userData: any;
-    vari: any;
     maintenanceDetailsUpperGridConfig: TipGridConfig<GtPreventMaintenance>;
     maintenanceDetailsMiddleGridConfig: TipGridConfig<GtPreventMaintenance>;
     maintenanceDetailsLowerGridConfig: TipGridConfig<GtIntervalResult>;
@@ -63,7 +63,6 @@ export class MaintenanceDetailsComponent implements OnInit {
         this.selectedRelationMiddle = {};
         this.selectedRelationUpper = {};
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
     }
 
     initialize() {
@@ -123,7 +122,7 @@ export class MaintenanceDetailsComponent implements OnInit {
 
     getUpperGridConfig(): TipGridConfig<GtPreventMaintenance> {
         let gridConfig =  GridComponent.getGridDefaultConfig(this.maintenanceDetailsUpperGridContainer);
-        gridConfig['columns'] = this.getMaintenanceDetailsUpperGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.getMaintenanceDetailsUpperGridColumns(this.lang());
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig.editing = {
@@ -165,7 +164,7 @@ export class MaintenanceDetailsComponent implements OnInit {
 
     getMiddleGridConfig(): TipGridConfig<GtPreventMaintenance> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.maintenanceDetailsMiddleGridContainer);
-        gridConfig['columns'] = this.getMaintenanceDetailsMiddleGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.getMaintenanceDetailsMiddleGridColumns(this.lang());
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['height'] = 200;
@@ -191,7 +190,7 @@ export class MaintenanceDetailsComponent implements OnInit {
 
     getLowerGridConfig(): TipGridConfig<GtIntervalResult> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.maintenanceDetailsLowerGridContainer);
-        gridConfig['columns'] = this.getMaintenanceDetailsLowerGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.getMaintenanceDetailsLowerGridColumns(this.lang());
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['height'] = 200;
@@ -307,7 +306,7 @@ export class MaintenanceDetailsComponent implements OnInit {
     }
 
     showOkWarningMessage(message: string): Promise<string> {
-        let warningMessage = this.vari[message] ? this.vari[message] : message;
+        let warningMessage = this.lang()[0]?.message ? this.lang()[0].message : message;
         return this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
     }
 
