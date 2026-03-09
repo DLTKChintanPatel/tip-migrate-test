@@ -660,6 +660,8 @@ public class NcTypeDAO extends BaseDAO {
             saveNcType.setNcTypeExt(ncExt);
             ncExt.setNcType(saveNcType);
         }
+        if (nctype.getReqApprRejectReason() == null) nctype.setReqApprRejectReason("N");
+        if (nctype.getReqApprRejectComment() == null) nctype.setReqApprRejectComment("N");
         BeanUtils.copyProperties(nctype, ncExt, propertiesToIgnore);
 
         saveNcType.setRevDate(utilDAO.getCurrentUTCDate());
