@@ -381,7 +381,7 @@ export class GtProcessCommonController extends BaseComponentController {
     //                 self.domain.gtToolUsageData = data.gtToolUsage == null ? [] : data.gtToolUsage;
     //                 self.domain.gtCritRequiredTools = data.requiredTools == null ? [] : data.requiredTools;
     //                 this.domain.gtSelectRow.inspStatus = "S";
-    //                 this.domain.gtSelectRow.gtsn = crit.gtsn;
+    //                 this.domain.gtSelectRow().gtsn = crit.gtsn;
     //                 //this.navigateToState('app.gtprocess.gtprocessident');
     //                 this.navigateToState('app.gtprocess.gtprocesstoolcriteria', null, true);
     //             }
@@ -870,8 +870,8 @@ export class GtProcessCommonController extends BaseComponentController {
     clickWarningYes () {
         switch ( this.ynSelect ) {
             case "statusSToWWarn":
-                this.lockGtRecord(this.domain.gtSelectRow.gtsn).then(() => {
-                    if (this.domain.lockedSn === this.domain.gtSelectRow.gtsn) {
+                this.lockGtRecord(this.domain.gtSelectRow().gtsn).then(() => {
+                    if (this.domain.lockedSn === this.domain.gtSelectRow().gtsn) {
                         this.statusChange("W");
                     }
                 });

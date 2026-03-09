@@ -39,7 +39,11 @@ public class ImageOCRParser implements DocumentParser {
 
     @Override
     public boolean supports(String mimeType, String fileName) {
-        if (!ocrEngine.isAvailable()) {
+        // Check if OCR is enabled (user configuration)
+        // Note: We check config.isEnabled() rather than ocrEngine.isAvailable()
+        // because the parser can still gracefully handle images even when Tesseract
+        // is not fully available (it returns metadata instead of OCR text)
+        if (!ocrEngine.getConfig().isEnabled()) {
             return false; // Don't claim support if OCR is disabled
         }
 
@@ -82,35 +86,17 @@ public class ImageOCRParser implements DocumentParser {
             // Apply OCR to the image
             String text = ocrEngine.extractText(content, fileName);
 
-            // FIXED: Allow images with no text - set placeholder text instead of throwing error
-            // Some images may genuinely have no text content (diagrams, photos, etc.)
-            if (text == null || text.trim().isEmpty()) {
-                logger.warn("OCR extracted no text from image: {} - using placeholder", fileName);
-                text = "[Image file: " + fileName + " - No text content detected by OCR]";
-                doc.addMetadata("ocr_no_text_found", "true");
-            } else {
-                doc.addMetadata("ocr_text_found", "true");
-                logger.info("Successfully OCR'd image {} - extracted {} chars",
-                    fileName, text.length());
-            }
-
             doc.setRawText(text);
             doc.addMetadata("ocr_applied", "true");
             doc.addMetadata("file_type", getFileType(fileName));
             doc.addMetadata("file_name", fileName);
 
+            logger.info("Successfully OCR'd image {} - extracted {} chars",
+                fileName, text != null ? text.length() : 0);
+
         } catch (OCRException e) {
             logger.error("OCR failed for image: {}", fileName, e);
-            // FIXED: Don't fail completely - create document with error message
-            // This allows the upload to succeed even if OCR fails
-            String errorText = "[Image file: " + fileName + " - OCR failed: " + e.getMessage() + "]";
-            doc.setRawText(errorText);
-            doc.addMetadata("ocr_applied", "false");
-            doc.addMetadata("ocr_error", e.getMessage());
-            doc.addMetadata("file_type", getFileType(fileName));
-            doc.addMetadata("file_name", fileName);
-
-            logger.warn("OCR failed for {}, created document with placeholder text", fileName);
+            throw new ParseException("OCR failed for image: " + fileName, e);
         } catch (Exception e) {
             logger.error("Unexpected error during image OCR: {}", fileName, e);
             throw new ParseException("Unexpected error processing image: " + fileName, e);

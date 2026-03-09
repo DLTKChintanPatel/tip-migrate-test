@@ -110,7 +110,7 @@ export class GtProcess extends GtProcessCommonController implements OnInit, OnDe
 
     isReverseEnabled() {
 
-        return !objectIsEmpty(this.domain.gtSelectRow) && !this.domain.recordEdited && this.domain.gtSelectRow.inspStatus != 'W' && !this.domain.viewOnlyUser && !this.domain.lockedByOther;
+        return !objectIsEmpty(this.domain.gtSelectRow) && !this.domain.recordEdited && this.domain.gtSelectRow().inspStatus != 'W' && !this.domain.viewOnlyUser && !this.domain.lockedByOther;
    }
 
 

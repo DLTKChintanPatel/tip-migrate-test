@@ -429,7 +429,7 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
                 const duplicate = routings.find(r => (r?.grouteCodePk || 0) > 0 && r.grouteCodePk !== currentPk);
 
                 if (duplicate) {
-                    this.warningMessage = this.vari[0].DUPLICATE_ROUTING;
+                    this.warningMessage = this.lang().DUPLICATE_ROUTING;
                     this.focusId = "routeCode";
                     showModal("#generalRoutingRouteWarningModal");
                 } else {
