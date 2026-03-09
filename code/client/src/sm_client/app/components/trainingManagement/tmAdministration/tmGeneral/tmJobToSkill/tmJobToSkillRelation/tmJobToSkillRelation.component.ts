@@ -41,7 +41,6 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
     domain: TmJobToSkillDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     readOnly: boolean;
     @ViewChild(SkillLevelFindFormComponent) skillLevelFindFormComponent: SkillLevelFindFormComponent;
     @ViewChild(GridComponent) dataGrid: GridComponent;
@@ -180,7 +179,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
                 super.cleanup()
                 //, TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
@@ -243,7 +242,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
 
     getTmJobToSkillRelGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.tmJobToSkillRelationGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.tmJobToSkillRelationService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.tmJobToSkillRelationService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -517,7 +516,7 @@ export class TmJobToSkillRelation extends BaseComponentController implements OnI
         }
         let exist = relationList.some(item => this.tmJobToSkillRelationListData.some(item2 => item2.skillLevel == item.skillLevel));
         if (exist) {
-            let warningMessage = this.vari[0].A_DUPLICATE_SKILL_LEVEL_RECORD_EXIST;
+            let warningMessage = this.lang().A_DUPLICATE_SKILL_LEVEL_RECORD_EXIST;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }

@@ -73,8 +73,7 @@ export class ChTypeRelCaTypeComponent extends ChTypeCommonController implements 
         this.caTypeLookUpData = [];
         this.setEditingAccess();
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
+        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", () => {
             this.gridConfig = this.getGridConfig();
         });
         
@@ -151,7 +150,7 @@ export class ChTypeRelCaTypeComponent extends ChTypeCommonController implements 
     }
 
     getGridConfig(): TipGridConfig<ChTypeCaTypeDTO> {
-        let gridColumns: Array<TipGridColumn> = this.relationService.getGridColumns(this.vari[0], this.caTypeLookUpData);
+        let gridColumns: Array<TipGridColumn> = this.relationService.getGridColumns(this.lang(), this.caTypeLookUpData);
         let gridConfig: TipGridConfig<ChTypeCaTypeDTO> = GenericRelationTabUtils.getDefaultRelationTabGridConfig<ChTypeCaTypeDTO,
             ChTypeDomain, ChTypeRelCaTypeService>(this, gridColumns, this.domain);
 

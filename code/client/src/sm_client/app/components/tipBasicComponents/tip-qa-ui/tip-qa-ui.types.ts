@@ -242,6 +242,8 @@ export type TipQaUiElement = {
     attachmentBarComponent?: TipAttachmentBarComponent;
     canPrint?: boolean;
     isPrintIconVisible?: boolean;
+    canEditWithoutReversing?: boolean;
+    isEditWithoutReversingIconVisible?: boolean;
     showSeconds?: boolean;
     title?: string;
     displayGrouBoxTitle?: string;

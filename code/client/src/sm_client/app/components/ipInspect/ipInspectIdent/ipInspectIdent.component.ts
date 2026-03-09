@@ -1,7 +1,5 @@
-'use strict';
-import * as lodash from 'lodash';
 import clone from 'clone';
-import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import {AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, OnInit, signal, computed, effect, viewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -24,7 +22,6 @@ import {TipGridColumn, TipGridConfig} from "src/sm_client/app/components/tipBasi
 import {IpRecordToProcDTO} from "src/sm_client/app/common/dataservice/dto/ipRecordToProcDTO.model";
 import {SerialDTO} from "src/sm_client/app/common/dataservice/dto/serialDTO.model";
 import {TipQaUiElement} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
-import {TipUiSortableOptions} from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import {IpTypeParamsDomain} from "../../ipInspectAdministration/ipTypeParams/ipTypeParams.domain";
 import {IpInspectCommonController} from "../ipInspectCommon.controller";
 import {uiLayoutUtils} from "../../../utils/uiLayoutUtils";
@@ -38,18 +35,18 @@ import {LocationFindFormComponent} from "src/sm_client/app/components/common/fin
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { TipZoomMemoFormComponent } from 'src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { TipQaUiLabelComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui-label/tip-qa-ui-label.component';
-import { TipQaUiComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component';
-import { TipUiSortableComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
+import { TipUiSortableComponent, TipUiSortableOptions } from 'src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component';
 import { TipValidationTypeInfoComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component';
-import { getShallowCopiedPropertiesWithRefIntact, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { getShallowCopiedPropertiesWithRefIntact, isNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 
 @Component({
     selector: 'ip-inspect-ident',
     templateUrl: './ipInspectIdent.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         GridComponent,
@@ -57,7 +54,7 @@ import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
         TipZoomMemoFormComponent,
         TipAuditTrailComponent,
         TipAdminUiDrawerComponent,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipUiSortableComponent,
         TipValidationTypeInfoComponent,
         ProgramFindFormComponent,
@@ -76,134 +73,162 @@ import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
     ]
 })
 export class IpInspectIdent  extends IpInspectCommonController implements OnInit, OnDestroy, AfterViewInit{
-    adminDrawerView: TipQaUiElement[] = [];
-    criticalView: TipQaUiElement[] = [];
-    partView: TipQaUiElement[] = [];
-    standardView: TipQaUiElement[] = [];
+    readonly criticalView = signal<TipQaUiElement[]>([]);
     receiving: boolean;
-    updating: boolean;
-    goingToStateWithoutSaving:string;
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    sortableOptionsPartView: TipUiSortableOptions;
-    sortableOptionsStandardView: TipUiSortableOptions;
-    findFormLoaded:any;
-    isFromIpUiConfig: boolean;
-    customElementData:any;
-    customDataDivArray: any;
-    isFromAmUIConfig:boolean;
-    hasCustomElement:boolean;
-    tipUiSortableOptions: TipUiSortableOptions;
-    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
+    readonly sortableOptionsAdminDrawer = signal<TipUiSortableOptions>(null);
+    readonly sortableOptionsCriticalView = signal<TipUiSortableOptions>(null);
+    readonly canEditIpUiConfig = signal(false);
+    readonly historyRecord = signal(false);
+    readonly zoomMemoForm = viewChild<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
     auditTrailComponent = new LazyLoadedChildHelper<TipAuditTrailComponent>();
-    @ViewChild(TipAuditTrailComponent) set auditTrailComponentInit(element: TipAuditTrailComponent) {
-        this.auditTrailComponent.componentSetter(element);
-    }
+    readonly auditTrailComponentRef = viewChild<TipAuditTrailComponent>(TipAuditTrailComponent);
     workOrderFindForm = new LazyLoadedChildHelper<WorkOrderFindFormComponent>();
-    @ViewChild(WorkOrderFindFormComponent) set WorkOrderFindFormInit(e: WorkOrderFindFormComponent) {
-        this.workOrderFindForm.componentSetter(e);
-    }
+    readonly workOrderFindFormRef = viewChild<WorkOrderFindFormComponent>(WorkOrderFindFormComponent);
     warehouseFindForm = new LazyLoadedChildHelper<WarehouseFindFormComponent>();
-    @ViewChild(WarehouseFindFormComponent) set WarehouseFindFormInit(e: WarehouseFindFormComponent) {
-        this.warehouseFindForm.componentSetter(e);
-    }
+    readonly warehouseFindFormRef = viewChild<WarehouseFindFormComponent>(WarehouseFindFormComponent);
     factoryFindForm = new LazyLoadedChildHelper<FactoryFindFormComponent>();
-    @ViewChild(FactoryFindFormComponent) set FactoryFindFormInit(e: FactoryFindFormComponent) {
-        this.factoryFindForm.componentSetter(e);
-    }
+    readonly factoryFindFormRef = viewChild<FactoryFindFormComponent>(FactoryFindFormComponent);
     programCodeFindForm = new LazyLoadedChildHelper<ProgramFindFormComponent>();
-    @ViewChild(ProgramFindFormComponent) set ProgramCodeFindFormInit(e: ProgramFindFormComponent) {
-        this.programCodeFindForm.componentSetter(e);
-    }
+    readonly programCodeFindFormRef = viewChild<ProgramFindFormComponent>(ProgramFindFormComponent);
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    @ViewChild(PartNumberFindFormComponent) set PartNumberFindFormInit(e: PartNumberFindFormComponent) {
-        this.partNumberFindForm.componentSetter(e);
-    }
-
+    readonly partNumberFindFormRef = viewChild<PartNumberFindFormComponent>(PartNumberFindFormComponent);
     commodityCodeFindForm = new LazyLoadedChildHelper<CommodityFindFormComponent>();
-    @ViewChild(CommodityFindFormComponent) set CommodityFindFormInit(e:CommodityFindFormComponent) {
-        this.commodityCodeFindForm.componentSetter(e);
-    }
-
+    readonly commodityCodeFindFormRef = viewChild<CommodityFindFormComponent>(CommodityFindFormComponent);
     partGroupFindForm = new LazyLoadedChildHelper<PartGroupFindFormComponent>();
-    @ViewChild(PartGroupFindFormComponent) set PartGroupFindFormInit(e:PartGroupFindFormComponent) {
-        this.partGroupFindForm.componentSetter(e);
-    }
+    readonly partGroupFindFormRef = viewChild<PartGroupFindFormComponent>(PartGroupFindFormComponent);
     projectFindForm = new LazyLoadedChildHelper<ProjectFindFormComponent>();
-    @ViewChild(ProjectFindFormComponent) set ProjectFindFormInit(e:ProjectFindFormComponent) {
-        this.projectFindForm.componentSetter(e);
-    }
+    readonly projectFindFormRef = viewChild<ProjectFindFormComponent>(ProjectFindFormComponent);
     contractFindForm = new LazyLoadedChildHelper<ContractFindFormComponent>();
-    @ViewChild(ContractFindFormComponent) set ContractFindFormInit(e:ContractFindFormComponent) {
-        this.contractFindForm.componentSetter(e);
-    }
+    readonly contractFindFormRef = viewChild<ContractFindFormComponent>(ContractFindFormComponent);
     workCenterFindForm = new LazyLoadedChildHelper<WorkCenterFindFormComponent>();
-    @ViewChild(WorkCenterFindFormComponent) set WorkCenterFindFormInit(e:WorkCenterFindFormComponent) {
-        this.workCenterFindForm.componentSetter(e);
-    }
+    readonly workCenterFindFormRef = viewChild<WorkCenterFindFormComponent>(WorkCenterFindFormComponent);
     locationFindForm = new LazyLoadedChildHelper<LocationFindFormComponent>();
-    @ViewChild(LocationFindFormComponent) set LocationFindFormInit(e:LocationFindFormComponent) {
-        this.locationFindForm.componentSetter(e);
-    }
+    readonly locationFindFormRef = viewChild<LocationFindFormComponent>(LocationFindFormComponent);
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
-    @ViewChild(DataSegmentFindFormComponent) set dataSegmentFindFormInit(element: DataSegmentFindFormComponent) {
-        this.dataSegmentFindForm.componentSetter(element)
-    }
-    @ViewChild(GridComponent) dataGrid: GridComponent;
-    @ViewChild('inspectionIdentProcessCodeModal', { static: false }) processCodeElement: ElementRef;
-    @ViewChild('inspectionIdentSerialModal', { static: false }) inspSerialElement: ElementRef;
-    inspectionIdentSerialGridContainer:string;
-    inspectionIdentSerialGridData:SerialDTO[];
-    inspectionIdentSerialGridConfig: TipGridConfig<SerialDTO>
-    inspectionIdentProcessCodeGridConfig: TipGridConfig<IpRecordToProcDTO>
-    canEditIpUiConfig: boolean;
-    historyRecord: boolean;
-    focusId:string;
-    ipIdentService: IpInspectIdentService;
-    sfeRO:boolean;
-    inspectionIdentProcessCodeGridContainer:string;
-    inspectionIdentProcessCodeGridData: IpRecordToProcDTO[];
-    revisionLabelElement:TipQaUiElement;
-    revisedByLabelElement:TipQaUiElement;
-    dateRevisedLabelElement:TipQaUiElement;
-    viewlooker: TipQaUiElement[];
-    @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
-        if(element) {
-            element.handleAdminUIPaneOpenClose('ipInspectIdentParentId', false);
-        }
-    }
-    // MIGRATION: StateParams replaced with any type for Angular Router compatibility
+    readonly dataSegmentFindFormRef = viewChild<DataSegmentFindFormComponent>(DataSegmentFindFormComponent);
+    readonly dataGrid = viewChild<GridComponent>(GridComponent);
+    readonly processCodeElement = viewChild<ElementRef>('inspectionIdentProcessCodeModal');
+    readonly inspSerialElement = viewChild<ElementRef>('inspectionIdentSerialModal');
+    inspectionIdentSerialGridContainer = "inspectionIdentSerialGridContainer";
+    readonly inspectionIdentSerialGridData = signal<SerialDTO[]>([]);
+    readonly inspectionIdentSerialGridConfig = signal<TipGridConfig<SerialDTO>>(null);
+    readonly inspectionIdentProcessCodeGridData = signal<IpRecordToProcDTO[]>([]);
+    readonly inspectionIdentProcessCodeGridConfig = signal<TipGridConfig<IpRecordToProcDTO>>(null);
+    inspectionIdentProcessCodeGridContainer = "inspectionIdentProcessCodeGridContainer";
+    readonly revisionLabelElement = signal<TipQaUiElement>(null);
+    readonly revisedByLabelElement = signal<TipQaUiElement>(null);
+    readonly dateRevisedLabelElement = signal<TipQaUiElement>(null);
+    readonly adminUiDrawerRef = viewChild<TipAdminUiDrawerComponent>(TipAdminUiDrawerComponent);
     stateParams: any;
 
-    constructor(public ipInspectIdentService: IpInspectIdentService, public ipInspectService: IpInspectService, public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router) {
+    constructor(public ipIdentService: IpInspectIdentService, public ipInspectService: IpInspectService, public domain: IpInspectDomain, public ipTypeParamsDomain: IpTypeParamsDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router) {
        super( 'ipInspectIdent', domain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService, router);
         this.name = "ipInspectIdent";
-        this.domain = domain;
-        this.ipIdentService = ipInspectIdentService;
+        this.setupLazyLoadedHelpers();
+        this.setupDataSourceTracking();
+    }
+
+    // Wire up viewChild signals to LazyLoadedChildHelpers
+    private setupLazyLoadedHelpers() {
+        effect(() => {
+            const component = this.auditTrailComponentRef();
+            if (component) this.auditTrailComponent.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.workOrderFindFormRef();
+            if (component) this.workOrderFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.warehouseFindFormRef();
+            if (component) this.warehouseFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.factoryFindFormRef();
+            if (component) this.factoryFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.programCodeFindFormRef();
+            if (component) this.programCodeFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.partNumberFindFormRef();
+            if (component) this.partNumberFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.commodityCodeFindFormRef();
+            if (component) this.commodityCodeFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.partGroupFindFormRef();
+            if (component) this.partGroupFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.projectFindFormRef();
+            if (component) this.projectFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.contractFindFormRef();
+            if (component) this.contractFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.workCenterFindFormRef();
+            if (component) this.workCenterFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.locationFindFormRef();
+            if (component) this.locationFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.dataSegmentFindFormRef();
+            if (component) this.dataSegmentFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const element = this.adminUiDrawerRef();
+            if (element) element.handleAdminUIPaneOpenClose('ipInspectIdentParentId', false);
+        });
+    }
+
+    // Track domain.inspectDetails and customElementData changes and update element dataSources reactively
+    private setupDataSourceTracking() {
+        effect(() => {
+            const ipRec = this.domain.inspectDetails()?.ipRec;
+            const customData = this.customElementData();
+
+            if (!ipRec) return;
+
+            this.criticalView.update(elements =>
+                elements.map(el => ({
+                    ...el,
+                    dataSource: el.isCustomElement ? customData : ipRec
+                }))
+            );
+
+            this.adminDrawerView.update(elements =>
+                elements.map(el => ({
+                    ...el,
+                    dataSource: el.isCustomElement ? customData : ipRec
+                }))
+            );
+        });
     }
 
     ngOnInit(): void {
         super.onInit();
         this.stateParams = this.tipSharedService.navigationService.getCurrentParams();
-        this.domain.ipsn = this.stateParams.ipsn != null ? this.stateParams.ipsn : null;
-        this.domain.stateToReturn = this.stateParams.stateToReturn != null ? this.stateParams.stateToReturn : null;
-        this.domain.sessionSn = this.stateParams.sessionSn != null ? this.stateParams.sessionSn : null;
-        
-        this.domain.inspectDetails.ipRec = {};
-        this.sfeRO = ( this.domain.locus === 'SFE' ? true : false );
+        this.domain.ipsn = this.stateParams.ipsn ?? null;
+        this.domain.stateToReturn = this.stateParams.stateToReturn ?? null;
+        this.domain.sessionSn = this.stateParams.sessionSn ?? null;
 
-        this.inspectionIdentProcessCodeGridContainer = "inspectionIdentProcessCodeGridContainer";
-        this.inspectionIdentProcessCodeGridData = [] as IpRecordToProcDTO[];
+        this.domain.inspectDetails.update(details => ({ ...details, ipRec: {} }));
 
-        this.inspectionIdentSerialGridContainer = "inspectionIdentSerialGridContainer";
+        this.inspectionIdentProcessCodeGridData.set([]);
 
-        this.isFromIpUiConfig = false;
-        this.canEditIpUiConfig = (this.userData.menuAccessMap.IPfrmIpType478 && this.userData.menuAccessMap.IPfrmIpType478.accessType === "E");
-        this.historyRecord = (this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory) ? true : false;
-        this.findFormLoaded = {};
+        this.isFromIpUiConfig.set(false);
+        this.canEditIpUiConfig.set(this.userData.menuAccessMap.IPfrmIpType478?.accessType === "E");
+        this.historyRecord.set(!!this.ipTypeParamsDomain?.showIpTypeHistory);
         this.domain.setIsStateFromIpUIConfig( false );
         if (this.tipSharedService.stateInfoService.stateInfo.previousState.includes("/app/iptypeparams")) {
-            this.isFromIpUiConfig = true;
+            this.isFromIpUiConfig.set(true);
             this.domain.setIsStateFromIpUIConfig( true );
             this.setLanguageFromUiConfiguration();
         }
@@ -237,14 +262,14 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         });
 
         this.subscribeToEventQueueService(this.domain, "CUSTOM_DATE_TIME_MODIFIED", (event) => {
-            this.dataModified();
+            this.valChanged();
         });
 
         this.subscribeToEventQueueService(this.ipTypeParamsDomain, "UI_CONFIG_LANGUAGE_CHANGED", (event) => {
             this.setLanguageFromUiConfiguration();
         });
 
-        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {        
+        this.subscribeToEventQueueService(this.domain, "RECORD_REFRESHED", () => {
             this.unlockIP(false);
             this.getData();
         });
@@ -255,9 +280,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     setLanguageFromUiConfiguration() {
-        const lang = lodash.get(this, "ipTypeParamsDomain.localizationService.modifiedLang", null);
+        const lang = this.ipTypeParamsDomain?.localizationService?.modifiedLang;
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
@@ -267,39 +292,25 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     }
 
-    changeState () {
-        this.domain.setFlagChange( false );
-        if ( this.goingToStateWithoutSaving ) {
-            TipAttachmentBarComponent.cancelAttachmentBars(this.allCreateAttachmentBars).then(() => {
-                this.navigate([this.goingToStateWithoutSaving]);
-            });
-        }
-    }
-
     typeCodeShift () {
         this.setConditionalAttributes( 'domain.inspectDetails.ipRec' , {});
     }
 
     getData () {
         const canPoupulateData = (
-            (this.domain.ipsn != null || (this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk))
+            (this.domain.ipsn != null || (this.domain.ipSelectRow()?.ipRecordPk))
             && !this.domain.getIsStateFromIpUIConfig()
         );
         if (canPoupulateData) {
-            var self = this;
-            // if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.ipSelectRow.ipRecordPk == this.domain.inspectDetails.ipRec.ipRecordPk) {
-            //     this.loadUiLayout(self);
-            // } else {
-
             this.getInspectionData().then(data => {
-                if (this.domain.ncHoldStatusWorkflow != true) {
+                if (this.domain.ncHoldStatusWorkflow()) {
+                    this.loadUiLayOutAandSetEnumTypes();
+                } else {
                     this.checkNcWorkFlowValidation().then(() => {
                         this.loadUiLayOutAandSetEnumTypes();
                     }).catch(()=>{
                         this.loadUiLayOutAandSetEnumTypes();
                     });
-                } else {
-                    this.loadUiLayOutAandSetEnumTypes();
                 }
                 if(this.stateParams.isInitiating) {
                     this.domain.dispatchEvent("INITIATE_IP");
@@ -307,14 +318,18 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 }
             });
         } else {
-            this.domain.inspectDetails = {};
-            this.domain.inspectDetails.ipRec = {};
+            this.domain.inspectDetails.set({ ipRec: {} });
             this.loadUiLayOutAandSetEnumTypes();
         }
     }
 
     loadUiLayOutAandSetEnumTypes() {
-        this.domain.inspectDetails.ipRec.enumTypes =  this.domain.defaultIptype;
+        this.domain.inspectDetails.update(details => {
+            if (details?.ipRec) {
+                details.ipRec.enumTypes = this.domain.defaultIptype;
+            }
+            return details;
+        });
         this.loadUiLayout();
     }
 
@@ -323,10 +338,10 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             this.lookUpUIElementById.get(element).isReadOnly = true;
         }
         this.lookUpUIElementById.get(element).validationType = validateValue;
-        this.lookUpUIElementById.get(element).isLocked = readOnlyValue == 'T' ? true : false;
-        this.lookUpUIElementById.get(element).forceRequired = forceRequired == 'T' ? true : false;
-        this.lookUpUIElementById.get(element).isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
-        this.lookUpUIElementById.get(element).isVisible = validateValue == 'D' ? false : true;
+        this.lookUpUIElementById.get(element).isLocked = readOnlyValue == 'T';
+        this.lookUpUIElementById.get(element).forceRequired = forceRequired == 'T';
+        this.lookUpUIElementById.get(element).isRequired = !!((readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')));
+        this.lookUpUIElementById.get(element).isVisible = validateValue != 'D';
         this.addDisableElementToAdminDrawer(validateValue, element);
     }
 
@@ -365,13 +380,13 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView(), this.adminDrawerView() ];
         uiLayoutUtils.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the ncType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView(), this.adminDrawerView() ];
         uiLayoutUtils.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateIpType.bind(this));
     }
 
@@ -379,22 +394,23 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     uiConfigSetup() {
         this.activateTypeCodeSetup();
         this.assignTypeCodeChangeEvent();
+        this.criticalView.set([...this.criticalView()]);
+        this.adminDrawerView.set([...this.adminDrawerView()]);
     }
 
     loadUiLayout () {
-        let self = this;
         this.defaultUiFields();
-        if (this.ipTypeParamsDomain && this.isFromIpUiConfig) {
+        if (this.ipTypeParamsDomain && this.isFromIpUiConfig()) {
             this.myType =  this.ipTypeParamsDomain.selectedListRow ? this.ipTypeParamsDomain.selectedListRow : null;
         } else {
-            this.myType = this.domain.getIsStateFromIpUIConfig() ? this.domain.ipType : this.domain.inspectDetails ? this.domain.inspectDetails.ipTypeObj : null;
+            this.myType = this.domain.getIsStateFromIpUIConfig() ? this.domain.ipType : this.domain.inspectDetails()?.ipTypeObj ?? null;
         }
         if (this.myType ) {
             let tcode = this.myType.typeCode;
             let typeRev = this.myType.typeRev;
 
             let loadCustomElementPromise = this.loadCustomElements();
-            Promise.all([ loadCustomElementPromise ]).then(() => {
+            loadCustomElementPromise.then(() => {
                 let params = {
                     "loginId":      this.userData.loginId,
                     "screenName":   this.name,
@@ -402,44 +418,49 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                     "typeRev": 		   typeRev,
                     "businessUnit": this.userData.businessUnit
                 };
-                //var self = this;
 
                 super.loadUILayout( params ).then( result =>{
-                    if ( result && lodash.isString( result.layoutObject ) ) {
+                    if ( result && typeof result.layoutObject === 'string' ) {
                         let uiLayoutObj = JSON.parse( result.layoutObject );
                         if ( uiLayoutObj ) {
                             let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView,  uiLayoutObj.adminDrawerView ]);
-                            let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView,  this.adminDrawerView ]);
+                            let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView(),  this.adminDrawerView() ]);
                             if (uiLayoutObj.criticalView) {
-                                this.criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+                                this.criticalView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView(), allSavedElements, allDefaultElements));
                             }
                             if (uiLayoutObj.adminDrawerView) {
-                                this.adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
+                                this.adminDrawerView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView(), allSavedElements, allDefaultElements));
                             }
                         }
                     }
 
                     this.initUISortingOptions();
-                    let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
+                    let combinedArrayOfAllSection = [ this.criticalView(), this.adminDrawerView() ];
                     this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
-                    this.enableDisableShowHideFields( self );
-                    this.assignViewDataSources( this.criticalView, this.adminDrawerView );
+                    this.enableDisableShowHideFields();
+                    this.assignViewDataSources( this.criticalView(), this.adminDrawerView() );
                     if (!this.canEditIpUiConfig) {
-                        uiLayoutUtils.disableValidationIcons(this.criticalView);
-                        uiLayoutUtils.disableValidationIcons(this.adminDrawerView);
+                        this.criticalView.update(view => {
+                            uiLayoutUtils.disableValidationIcons(view);
+                            return [...view];
+                        });
+                        this.adminDrawerView.update(view => {
+                            uiLayoutUtils.disableValidationIcons(view);
+                            return [...view];
+                        });
                     }
-                    if (this.isFromIpUiConfig && this.userData.isWebAdmin) {
+                    if (this.isFromIpUiConfig() && this.userData.isWebAdmin) {
                         this.uiConfigSetup(); //Only for IpType maintenance
                     }
-                    if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn > 0) {
+                    if (this.domain.inspectDetails()?.ipRec && this.domain.inspectDetails().ipRec.ipsn > 0) {
                         if (this.canEditIP()) {
                             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
-                            this.checkRecordLockStatus(this.domain.inspectDetails.ipRec.ipsn).then( data => {
+                            this.checkRecordLockStatus(this.domain.inspectDetails().ipRec.ipsn).then( data => {
                                 if (!objectIsEmpty(data)) {
                                     if (data.message) {
                                         this.warningMessage = this.getVariMessage(data.message);
                                         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
-                                    } else if ( data.isLocked && this.domain.lockedByOther) {
+                                    } else if ( data.isLocked && this.domain.lockedByOther()) {
                                         //Only two fields are editable in screen
                                         this.setScreenViewOnly();
                                         if (data.lockedBy != this.userData.loginId) {
@@ -447,16 +468,13 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                                             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
                                         }
                                     } else {
-                                        this.subscribeRecordLockUpdate(this.domain.inspectDetails.ipRec);
+                                        this.subscribeRecordLockUpdate(this.domain.inspectDetails().ipRec);
                                     }
                                 }
                             });
                         }
                     }
                     this.loadCustomElementsData();
-                    // setTimeout(() => {
-                    //     this.scope.$apply();
-                    // });
                 } );
             });
         }
@@ -468,7 +486,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     getAllAttachmentBarSettings () {
         let attachmentSettingsArray = [];
-        this.criticalView.forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
+        this.criticalView().forEach(element => attachmentSettingsArray.push(element.attachmentSettings));
         return attachmentSettingsArray.filter(settings => settings);
     }
 
@@ -487,10 +505,12 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     assignViewDataSources ( criticalView, adminDrawerView ) {
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( criticalView );
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( adminDrawerView );
+        this.criticalView.set([...this.criticalView()]);
+        this.adminDrawerView.set([...this.adminDrawerView()]);
     }
 
     defaultUiFields () {
-        this.adminDrawerView = [
+        this.adminDrawerView.set([
             {
                 "id":                      "projectDesc",
                 "elementType":             "input",
@@ -499,7 +519,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":               "projectDesc",
                 "maxlength":               60,
                 "isLockIconVisible":       false,
@@ -518,15 +538,15 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":        this.domain.inspectDetails.ipRec,
+                "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":         "customerName",
                 "ngClickEvent":      this.openCustomerFind.bind(this),
                 "ngChangeEvent":     this.valChanged.bind(this),
                 "helpdoc_key":       "CUSTOMER_NAME"
             }
-    ];
+        ]);
 
-        this.criticalView = [
+        this.criticalView.set([
 
             {
                 "id":             "ipsn",
@@ -536,7 +556,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":     true,
                 "isRequired":     false,
                 "drawRedBorder":  false,
-               "dataSource": this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":      "ipsn",
                 "helpdoc_key":    "SEQUENCE_NUMBER"
             },
@@ -548,7 +568,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        true,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":         "inspStatus",
                 "ngChangeEvent":     this.valChanged.bind(this),
                 "helpdoc_key":       "INSPECTION_STATUS"
@@ -561,7 +581,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        true,
                 "isRequired":        true,
                 "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":         "iptype",
                 "dropdownselection": "enumTypes",
                 "ngChangeEvent":     this.valChanged.bind(this),
@@ -575,16 +595,16 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":               "partNumber",
                 "ngClickEvent":        this.openPartFind.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "ngBlurEvent":         this.loadPartNumberDetails.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isLookupIconVisible":     !(this.ipTypeParamsDomain?.showIpTypeHistory),
+                "isNullIconVisible":       !(this.ipTypeParamsDomain?.showIpTypeHistory),
+                "isValidationIconVisible": !(this.ipTypeParamsDomain?.showIpTypeHistory),
                 "helpdoc_key":             "PART_NUMBER"
             },
             {
@@ -595,7 +615,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        true,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":         "partDesc",
                 "ngChangeEvent":  this.valChanged.bind(this),
                 "helpdoc_key":       "PART_DESCRIPTION"
@@ -608,7 +628,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":         "partRevision",
                 "maxlength":         20,
                 "ngChangeEvent": this.valChanged.bind(this),
@@ -623,7 +643,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":         "partCriticalityCode",
                 "ngChangeEvent": this.valChanged.bind(this),
                 "ngClickEvent":  this.openPartCriticalityFindForm.bind(this),
@@ -638,15 +658,15 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":               "commRefNum",
                 "ngClickEvent":        this.openCommodityFind.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isLookupIconVisible":     !(this.ipTypeParamsDomain?.showIpTypeHistory),
+                "isNullIconVisible":       !(this.ipTypeParamsDomain?.showIpTypeHistory),
+                "isValidationIconVisible": !(this.ipTypeParamsDomain?.showIpTypeHistory),
                 "helpdoc_key":             "COMMODITY_CODE"
             },
             {
@@ -657,15 +677,15 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":               "partGroup",
                 "ngClickEvent":        this.openPartGroupFind.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isLookupIconVisible":     !(this.ipTypeParamsDomain?.showIpTypeHistory),
+                "isNullIconVisible":       !(this.ipTypeParamsDomain?.showIpTypeHistory),
+                "isValidationIconVisible": !(this.ipTypeParamsDomain?.showIpTypeHistory),
                 "helpdoc_key":             "PART_GROUP"
             },
             {
@@ -676,7 +696,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":         "productGroup",
                 "ngClickEvent":  this.openProdGroupFind.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
@@ -692,7 +712,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":         "productSubgroup",
                 "ngClickEvent":      this.openProdSubGroupFind.bind(this),
                 "ngChangeEvent":     this.valChanged.bind(this),
@@ -706,16 +726,16 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":               "location",
                 "ngClickEvent":            this.openLocationCodeFindForm.bind(this),
                 "ngBlurEvent":             this.locationCodeOrFactoryCodeChanged.bind(this),
                 "ngChangeEvent":           this.valChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isLookupIconVisible":     !(this.ipTypeParamsDomain?.showIpTypeHistory),
+                "isNullIconVisible":       !(this.ipTypeParamsDomain?.showIpTypeHistory),
+                "isValidationIconVisible": !(this.ipTypeParamsDomain?.showIpTypeHistory),
                 "helpdoc_key":             "LOCATION_CODE"
             },
             {
@@ -726,16 +746,16 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":               "factoryCode",
                 "ngClickEvent":            this.openFactoryCodeFindForm.bind(this),
                 "ngBlurEvent":             this.locationCodeOrFactoryCodeChanged.bind(this),
                 "ngChangeEvent":           this.valChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isLookupIconVisible":     !(this.ipTypeParamsDomain?.showIpTypeHistory),
+                "isNullIconVisible":       !(this.ipTypeParamsDomain?.showIpTypeHistory),
+                "isValidationIconVisible": !(this.ipTypeParamsDomain?.showIpTypeHistory),
                 "helpdoc_key":             "FACTORY_CODE"
             },
             {
@@ -746,15 +766,15 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":               "warehouse",
                 "ngClickEvent":        this.openWarehouseFindForm.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isLookupIconVisible":     !(this.ipTypeParamsDomain?.showIpTypeHistory),
+                "isNullIconVisible":       !(this.ipTypeParamsDomain?.showIpTypeHistory),
+                "isValidationIconVisible": !(this.ipTypeParamsDomain?.showIpTypeHistory),
                 "helpdoc_key":             "WAREHOUSE"
             },
             {
@@ -766,15 +786,15 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":               "workOrder",
                 "ngClickEvent":        this.openWorkOrderFind.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isLookupIconVisible":     !(this.ipTypeParamsDomain?.showIpTypeHistory),
+                "isNullIconVisible":       !(this.ipTypeParamsDomain?.showIpTypeHistory),
+                "isValidationIconVisible": !(this.ipTypeParamsDomain?.showIpTypeHistory),
                 "helpdoc_key":             "WORK_ORDER"
             },
             {
@@ -785,17 +805,16 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":               "operationCode",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isLookupIconVisible":     !(this.ipTypeParamsDomain?.showIpTypeHistory),
+                "isNullIconVisible":       !(this.ipTypeParamsDomain?.showIpTypeHistory),
+                "isValidationIconVisible": !(this.ipTypeParamsDomain?.showIpTypeHistory),
                 "helpdoc_key":             "OPERATION_CODE",
-                "maxlength":                15,
-            },
+                "maxlength":                15},
             {
                 "id":                "currentOperation",
                 "elementType":       "input",
@@ -804,7 +823,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":         "currentOperation",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "CURRENT_OPERATION",
@@ -818,7 +837,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":         "currentOperDesc",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "DESCRIPTION"
@@ -831,11 +850,11 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":               "stepOrder",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isRequiredIconVisible":   !(this.ipTypeParamsDomain?.showIpTypeHistory),
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
@@ -851,11 +870,11 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":               "stepOrderSub",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isRequiredIconVisible":   !(this.ipTypeParamsDomain?.showIpTypeHistory),
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
@@ -872,15 +891,14 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":               "workCenter",
                 "ngClickEvent":        this.openWorkCenterFind.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isLookupIconVisible":     !(this.ipTypeParamsDomain?.showIpTypeHistory),
+                "isNullIconVisible":       !(this.ipTypeParamsDomain?.showIpTypeHistory),
+                "isValidationIconVisible": !(this.ipTypeParamsDomain?.showIpTypeHistory),
                 "helpdoc_key":             "WORK_CENTER"
             },
             {
@@ -891,7 +909,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":         "drawingNumber",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "DRAWING_NUMBER"
@@ -904,7 +922,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":         "drawingRev",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "DRAWING_REVISION"
@@ -918,15 +936,15 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-                "dataSource":          this.domain.inspectDetails.ipRec,
+                "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":               "programCode",
                 "ngClickEvent":        this.openProgramFind.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isLookupIconVisible":     !(this.ipTypeParamsDomain?.showIpTypeHistory),
+                "isNullIconVisible":       !(this.ipTypeParamsDomain?.showIpTypeHistory),
+                "isValidationIconVisible": !(this.ipTypeParamsDomain?.showIpTypeHistory),
                 "helpdoc_key":             "PROGRAM_CODE"
             },
             {
@@ -937,7 +955,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":         "salesOrderNumber",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "SALES_ORDER_NUMBER"
@@ -950,7 +968,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":         "salesOrderLineNumber",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "SALES_ORDER_LINE_ITEM"
@@ -964,11 +982,11 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-                "dataSource":        this.domain.inspectDetails.ipRec,
+                "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":         "customerNumber",
                 "ngClickEvent":      this.openCustomerFind.bind(this),
                 "ngChangeEvent":     this.valChanged.bind(this),
-                "ngBlurEvent":       () => populateCustomerName(this.domain.inspectDetails.ipRec, this.angularDataService),
+                "ngBlurEvent":       () => populateCustomerName(this.domain.inspectDetails().ipRec, this.angularDataService),
                 "helpdoc_key":       "CUSTOMER_NUM"
             },
             {
@@ -979,11 +997,11 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":         "contract",
                 "ngClickEvent":  this.openContractFind.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
-                "isLockIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isLockIconVisible": !(this.ipTypeParamsDomain?.showIpTypeHistory),
                 "helpdoc_key":       "CONTRACT"
             },
             {
@@ -994,15 +1012,15 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":               "project",
                 "ngClickEvent":        this.openProjectFind.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "ngBlurEvent":         this.getProjectData.bind(this),
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isLookupIconVisible":     !(this.ipTypeParamsDomain?.showIpTypeHistory),
+                "isNullIconVisible":       !(this.ipTypeParamsDomain?.showIpTypeHistory),
+                "isValidationIconVisible": !(this.ipTypeParamsDomain?.showIpTypeHistory),
                 "helpdoc_key":             "PROJECT_NUMBER"
             },
             {
@@ -1014,7 +1032,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":         "fracasIdentifier",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "ngClickEvent":  this.openFracasIdentifierFindForm.bind(this),
@@ -1028,7 +1046,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":         "lotQty",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "INSPECTION_QUANTITY"
@@ -1041,7 +1059,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        true,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":         "typeCode",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "INSPECTION_TYPE"
@@ -1054,7 +1072,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":         "hostOrderNumber",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "HOST_ORDER_NUMBER"
@@ -1068,7 +1086,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":         "partPlanner",
                 "ngClickEvent":  this.findPlanner.bind(this),
                 "ngChangeEvent": this.valChanged.bind(this),
@@ -1083,7 +1101,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":         "orderDate",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "DATE_RELEASED"
@@ -1096,7 +1114,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":         "dueDate",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "DATE_COMPLETION_SCHEDULED"
@@ -1109,10 +1127,10 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":               "dateInsp",
                 "ngChangeEvent":       this.valChanged.bind(this),
-                "isLockIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isLockIconVisible":       !(this.ipTypeParamsDomain?.showIpTypeHistory),
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
@@ -1127,7 +1145,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":               "startedBy",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isDrilldown":             true,
@@ -1143,17 +1161,17 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":              false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
-               "dataSource":          this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":               "workSupervisor",
                 "ngClickEvent":        this.findSuper.bind(this),
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "isDrilldown":             true,
                 "drilldownClickEvent": this.drilldownWorkSupervisor.bind(this),
-                "isLockIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isLockIconVisible":       !(this.ipTypeParamsDomain?.showIpTypeHistory),
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isNullIconVisible":       !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
-                "isValidationIconVisible": !(this.ipTypeParamsDomain && this.ipTypeParamsDomain.showIpTypeHistory),
+                "isLookupIconVisible":     !(this.ipTypeParamsDomain?.showIpTypeHistory),
+                "isNullIconVisible":       !(this.ipTypeParamsDomain?.showIpTypeHistory),
+                "isValidationIconVisible": !(this.ipTypeParamsDomain?.showIpTypeHistory),
                 "helpdoc_key":             "WORK_SUPERVISOR"
             },
             {
@@ -1164,7 +1182,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":         "mfgProcessRef",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "MANUFACTURING_PROCESS_REF"
@@ -1178,7 +1196,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":         "mfgPartNumber",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "ngClickEvent":  this.openMfgPartFindForm.bind(this),
@@ -1193,7 +1211,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":         "supplierPartNumber",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "ngClickEvent":  this.openSupPartFindForm.bind(this),
@@ -1207,17 +1225,15 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "isReadOnly":        false,
                 "isRequired":        false,
                 "drawRedBorder":     false,
-               "dataSource":    this.domain.inspectDetails.ipRec,
+               "dataSource": this.domain.inspectDetails().ipRec,
                 "bindValue":         "reinspect",
                 "ngChangeEvent":       this.valChanged.bind(this),
                 "helpdoc_key":       "REINSPECTION_CB"
             }
-    ];
+        ]);
 
-        this.viewlooker = this.criticalView;
-
-        if (this.isFromIpUiConfig && this.ipTypeParamsDomain) {
-            [ ...this.criticalView
+        if (this.isFromIpUiConfig() && this.ipTypeParamsDomain) {
+            [ ...this.criticalView()
             ]
                 .forEach(element => {
                     if (element) {
@@ -1225,17 +1241,19 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
                 });
+            // Update signal after mutation - create new array reference for change detection
+            this.criticalView.set([...this.criticalView()]);
         }
-        this.dateRevisedLabelElement = this.createTipUiElementForNonUiConfigLabel("DATE_REVISED");
-        this.revisedByLabelElement = this.createTipUiElementForNonUiConfigLabel("REVISED_BY");
-        this.revisionLabelElement = this.createTipUiElementForNonUiConfigLabel("REVISION");
+        this.dateRevisedLabelElement.set(this.createTipUiElementForNonUiConfigLabel("DATE_REVISED"));
+        this.revisedByLabelElement.set(this.createTipUiElementForNonUiConfigLabel("REVISED_BY"));
+        this.revisionLabelElement.set(this.createTipUiElementForNonUiConfigLabel("REVISION"));
     }
 
     createTipUiElementForNonUiConfigLabel(displayLabelID) {
         let element: TipQaUiElement =  {
             "displayLabelID": displayLabelID
         };
-        if (this.isFromIpUiConfig && this.ipTypeParamsDomain) {
+        if (this.isFromIpUiConfig() && this.ipTypeParamsDomain) {
             element.localizationService = this.ipTypeParamsDomain.localizationService;
             element.labelEditEnabled = this.userData.isWebAdmin;
         }
@@ -1245,21 +1263,21 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     viewInfoDrilldown() {
         this.domain.infoDrillDown.loadComponent()
             .then(element => {
-                element.showInfoDrilldown(this.vari[0].REVISED_BY, {
+                element.showInfoDrilldown(this.lang().REVISED_BY, {
                     drilldownType: this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO,
-                    drilldownValue: this.domain.inspectDetails.ipRec.whoModified,
+                    drilldownValue: this.domain.inspectDetails().ipRec.whoModified,
                     businessUnit: this.userData.businessUnit
                 });
             })
     }
 
-    enableDisableShowHideFields ( self ) {
+    enableDisableShowHideFields() {
 
         // set default readonly and change...
-        Object.keys( this.lookUpUIElementById ).forEach( function ( key ) {
+        Object.keys( this.lookUpUIElementById ).forEach( ( key ) => {
             let item = this.lookUpUIElementById.get(key);
             item.isReadOnly = false;
-            item.ngChangeEventName = "valChanged";
+            item.ngChangeEvent = this.valChanged.bind(this);
         } );
         // special readonly
         this.lookUpUIElementById.get("ipsn").isReadOnly = true;
@@ -1268,7 +1286,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         this.lookUpUIElementById.get("projectDesc").isReadOnly = true;
         // do conditional
         let elem;
-        this.setConditionalAttributes(this.domain.inspectDetails.ipRec, this.lookUpUIElementById );
+        this.setConditionalAttributes(this.domain.inspectDetails().ipRec, this.lookUpUIElementById );
 
         if ( this.myType ) {
             this.setElementState("workSupervisor", this.myType.lockWorkSupervisorFld, this.myType.workSupervisorValidate, "F");
@@ -1287,13 +1305,11 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 elem.isVisible = false;
             }
             this.addDisableElementToAdminDrawer(this.myType.manProcessRefValidate, "mfgProcessRef");
-            if (this.domain.inspectDetails.ipRec) {
-                if ( this.domain.inspectDetails.ipRec.workOrder && this.myType.defaultManProcRefToWo === 'T' ) {
-                    this.domain.inspectDetails.ipRec.mfgProcessRef = this.domain.inspectDetails.ipRec.workOrder;
-                } else {
-                    if (this.domain.origDetails.ipRec) {
-                        this.domain.inspectDetails.ipRec.mfgProcessRef = this.domain.origDetails.ipRec.mfgProcessRef;
-                    }
+            if (this.domain.inspectDetails().ipRec) {
+                if ( this.domain.inspectDetails().ipRec.workOrder && this.myType.defaultManProcRefToWo === 'T' ) {
+                    this.domain.inspectDetails().ipRec.mfgProcessRef = this.domain.inspectDetails().ipRec.workOrder;
+                } else if (this.domain.origDetails.ipRec) {
+                    this.domain.inspectDetails().ipRec.mfgProcessRef = this.domain.origDetails.ipRec.mfgProcessRef;
                 }
             }
 
@@ -1329,7 +1345,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             // sn validate
 
             // disable if sfe
-            if ( this.domain.locus === 'SFE' ) {
+            if ( this.domain.locus() === 'SFE' ) {
                 this.lookUpUIElementById.get("ipsn").isReadOnly = true;
                 this.lookUpUIElementById.get("partDesc").isReadOnly = true;
                 this.lookUpUIElementById.get("partRevision").isReadOnly = true;
@@ -1348,8 +1364,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             }
 
             //
-            if ( this.domain.IPAccess !== 'E' || !this.domain.inspectDetails.ipRec || this.domain.inspectDetails.ipRec.inspStatus === 'W' || (this.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp !== 'T')
-                    || this.domain.ncHoldStatusWorkflow || this.isFromIpUiConfig) {
+            if ( this.domain.IPAccess !== 'E' || !this.domain.inspectDetails().ipRec || this.domain.inspectDetails().ipRec.inspStatus === 'W'
+                || (this.domain.inspectDetails().ipRec.inspStatus == 'C' && this.domain.inspectDetails().ipPwadmin.editClosedInsp !== 'T')
+                || this.domain.ncHoldStatusWorkflow() || this.isFromIpUiConfig()) {
                 this.setScreenViewOnly();
             }
         }
@@ -1359,8 +1376,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
             let alreadyHidden = false;
-            for (let i = 0; i < this.adminDrawerView.length; i++) {
-                let hiddenElement = this.adminDrawerView[i];
+            for (let i = 0; i < this.adminDrawerView().length; i++) {
+                let hiddenElement = this.adminDrawerView()[i];
                 if (hiddenElement.id === element) {
                     //Field is already in side drawer, then don't do anything
                     alreadyHidden = true;
@@ -1372,22 +1389,22 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 let elmentToMove = clone.clonePrototype(this.lookUpUIElementById.get(element));
                 this.lookUpUIElementById.delete(element);
                 elmentToMove.isVisible = true;
-                this.criticalView = this.criticalView.filter(function (el) {
+                this.criticalView.set(this.criticalView().filter(function (el) {
                     return el.id != element;
-                });
-                this.adminDrawerView.push(elmentToMove);
+                }));
+                this.adminDrawerView.update(arr => [...arr, elmentToMove]);
                 this.lookUpUIElementById.set(elmentToMove.id, elmentToMove);
             }
         }
     }
 
     initUISortingOptions () {
-        this.sortableOptionsAdminDrawer = {
+        this.sortableOptionsAdminDrawer.set({
             "stop":        () => {
                 this.updateIpType();
             }
-        };
-        this.sortableOptionsCriticalView = {
+        });
+        this.sortableOptionsCriticalView.set({
             //to do(arman)
             "receive":     () => {
                 this.receiving = true;
@@ -1397,7 +1414,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             },
             "update":  (ui) => {
                 if (this.receiving) {
-                    this.criticalView.map((i) => {
+                    this.criticalView().map((i) => {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                             this.updateIpType();
@@ -1407,16 +1424,16 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                     this.receiving = false;
                 }
             }
-        };
+        });
 
         //Disable drag and drop when accessType is 'N' or 'V'
-        if ( !this.userData.isWebAdmin || !this.canEditIpUiConfig || !this.isFromIpUiConfig || this.historyRecord ) {
-            this.sortableOptionsAdminDrawer = {
+        if ( !this.userData.isWebAdmin || !this.canEditIpUiConfig() || !this.isFromIpUiConfig() || this.historyRecord() ) {
+            this.sortableOptionsAdminDrawer.set({
                 "disabled": true
-            };
-            this.sortableOptionsCriticalView = {
+            });
+            this.sortableOptionsCriticalView.set({
                 "disabled": true
-            };
+            });
         }
     }
 
@@ -1429,8 +1446,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         this.updateRecordsToElementsRelation();
         let ipType = this.ipTypeParamsDomain.selectedListRow.typeCode;
         let typeRev = this.ipTypeParamsDomain.selectedListRow.typeRev;
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView(), true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView(), true);
 
         let uiLayout = { "criticalView": criticalView,  "adminDrawerView": adminDrawerView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
@@ -1445,7 +1462,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         };
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                this.warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
             this.updateCreateUi(adminDrawerView, criticalView);
@@ -1467,20 +1484,19 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
                 "typeRev": 		   typeRev,
                 "businessUnit": this.userData.businessUnit
             };
-            let self = this;
             super.loadUILayout( params ).then( result =>{
                 let criticalView = [];
                 let adminDrawerView = [];
-                if ( result && lodash.isString( result.layoutObject ) ) {
+                if ( result && typeof result.layoutObject === 'string' ) {
                     let uiLayoutObj = JSON.parse( result.layoutObject );
                     if ( uiLayoutObj ) {
                         let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.adminDrawerView ]);
-                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.adminDrawerView ]);
+                        let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView(), this.adminDrawerView() ]);
                         if (uiLayoutObj.criticalView && uiLayoutObj.criticalView.length > 0) {
-                            criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+                            criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView(), allSavedElements, allDefaultElements);
                         }
                         if (uiLayoutObj.adminDrawerView && uiLayoutObj.adminDrawerView.length > 0) {
-                            adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
+                            adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView(), allSavedElements, allDefaultElements);
                         }
                         this.updateCreateElements(identAdminDrawerView, identCriticalView, criticalView, adminDrawerView);
                     }
@@ -1496,41 +1512,41 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     updateCreateElements(identAdminDrawerView, identCriticalView, criticalView, adminDrawerView) {
         //find elements that need to be hidden
-        for (var i = 0; i < identAdminDrawerView.length; i++) {
-            for (var c = 0; c < criticalView.length; c++) {
-                if (criticalView[c].id == identAdminDrawerView[i].id) {
+        for (const element of identAdminDrawerView) {
+            for (let c = 0; c < criticalView.length; c++) {
+                if (criticalView[c].id == element.id) {
                     criticalView.splice(c, 1);
                     break;
                 }
             }
-            for (var e = 0; e < adminDrawerView.length; e++) {
-                if (adminDrawerView[e].id == identAdminDrawerView[i].id) {
+            for (let e = 0; e < adminDrawerView.length; e++) {
+                if (adminDrawerView[e].id == element.id) {
                     adminDrawerView.splice(e, 1);
                     break;
                 }
             }
         }
 
-        for (var a = 0; a < identCriticalView.length; a++) {
+        for (const element of identCriticalView) {
             let found = false;
             if (found == false) {
-                for (var b = 0; b < criticalView.length; b++) {
-                    if (criticalView[b].id == identCriticalView[a].id) {
+                for (let b = 0; b < criticalView.length; b++) {
+                    if (criticalView[b].id == element.id) {
                         found = true;
                         break;
                     }
                 }
             }
             if (found == false) {
-                for (var d = 0; d < adminDrawerView.length; d++) {
-                    if (adminDrawerView[d].id == identCriticalView[a].id) {
+                for (let d = 0; d < adminDrawerView.length; d++) {
+                    if (adminDrawerView[d].id == element.id) {
                         found = true;
                         break;
                     }
                 }
             }
             if (found == false) {
-                adminDrawerView.push(identCriticalView[a]);
+                adminDrawerView.push(element);
             }
         }
 
@@ -1550,32 +1566,33 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         };
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                this.warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
     }
 
     setScreenViewOnly () {
-        let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.criticalView(), this.adminDrawerView() ];
         uiLayoutUtils.setScreenViewOnly( combinedArrayOfAllSection );
+        // Update signals after mutation - create new array references for change detection
+        this.criticalView.set([...this.criticalView()]);
+        this.adminDrawerView.set([...this.adminDrawerView()]);
     }
 
     auditTrail () {
         this.warningMessage = "Coming Soon!";
-        //angular.element( '#warningMess' ).modal( 'show' );
         this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     showAuditTrail() {
         this.auditTrailComponent.loadComponent()
             .then(element => {
-                element.showAuditTrail("IP", this.domain.inspectDetails.ipRec.ipsn, this.domain.inspectDetails.ipRec.businessUnit)
+                element.showAuditTrail("IP", this.domain.inspectDetails().ipRec.ipsn, this.domain.inspectDetails().ipRec.businessUnit)
             });
     }
 
     openPartFind () {
-        this.findFormLoaded.partNumberFindForm = true;
         this.partNumberFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(false);
@@ -1584,7 +1601,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     partNumberFindFormGridClickOK ( rowData ) {
         if (rowData && rowData.length > 0) {
-            this.domain.inspectDetails.ipRec.partNumber = rowData[0].partNumber;
+            this.domain.inspectDetails().ipRec.partNumber = rowData[0].partNumber;
             this.loadPartNumberDetails(null);
             this.valChanged();
         }
@@ -1593,13 +1610,12 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     openProgramFind () {
         let params:any = {};
         params.moduleType = 'IP';
-        if ( this.domain.inspectDetails.ipRec.contract ) {
-            params.contract = this.domain.inspectDetails.ipRec.contract;
+        if ( this.domain.inspectDetails().ipRec.contract ) {
+            params.contract = this.domain.inspectDetails().ipRec.contract;
         }
-        if ( this.domain.inspectDetails.ipRec.project ) {
-            params.project = this.domain.inspectDetails.ipRec.project;
+        if ( this.domain.inspectDetails().ipRec.project ) {
+            params.project = this.domain.inspectDetails().ipRec.project;
         }
-        this.findFormLoaded.programFindForm = true;
         this.programCodeFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(params,false);
@@ -1608,15 +1624,13 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     programFindFormGridClickOK ( rowData ) {
-        //angular.element( '#programQuery' ).modal( 'hide' );
         if (rowData && rowData.length > 0) {
-            this.domain.inspectDetails.ipRec.programCode = rowData[0].programCode;
+            this.domain.inspectDetails().ipRec.programCode = rowData[0].programCode;
             this.valChanged();
         }
     }
 
     openCommodityFind () {
-        this.findFormLoaded.commodityFindForm = true;
         this.commodityCodeFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(false);
@@ -1625,14 +1639,12 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     commodityFindFormGridClickOK ( rowData ) {
         if (rowData && rowData.length > 0) {
-            this.domain.inspectDetails.ipRec.commRefNum = rowData[0].commRefNum;
+            this.domain.inspectDetails().ipRec.commRefNum = rowData[0].commRefNum;
             this.valChanged();
         }
     }
 
     openPartGroupFind () {
-        this.findFormLoaded.partGroupFindForm = true;
-
         this.partGroupFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(false);
@@ -1641,7 +1653,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     partGroupFindFormGridClickOK ( rowData ) {
         if (rowData && rowData.length > 0) {
-            this.domain.inspectDetails.ipRec.partGroup = rowData[0].partGroup;
+            this.domain.inspectDetails().ipRec.partGroup = rowData[0].partGroup;
             this.valChanged();
         }
     }
@@ -1654,14 +1666,17 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     selectWorkOrderFind ( rowData ) {
+        // Handle both single object (from WorkOrderFindFormEvent) and array
         if (rowData) {
-            this.domain.inspectDetails.ipRec.workOrder = rowData[0].workOrder;
-            this.valChanged();
+            let workOrderData = Array.isArray(rowData) ? rowData[0] : rowData;
+            if (workOrderData) {
+                this.domain.inspectDetails().ipRec.workOrder = workOrderData.workOrder;
+                this.valChanged();
+            }
         }
     }
 
     openContractFind () {
-        this.findFormLoaded.contractFindForm = true;
         this.contractFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(false);
@@ -1670,16 +1685,14 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     contractFindFormGridClickOK ( rowData ) {
         if (rowData && rowData.length > 0) {
-            this.domain.inspectDetails.ipRec.contract = rowData[0].contract;
+            this.domain.inspectDetails().ipRec.contract = rowData[0].contract;
             this.valChanged();
         }
     }
 
     openProjectFind () {
-        this.findFormLoaded.projectFindForm = true;
-
             let params: any = {};
-            params.programCode = this.domain.inspectDetails.ipRec.programCode;
+            params.programCode = this.domain.inspectDetails().ipRec.programCode;
         this.projectFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(params,false);
@@ -1689,35 +1702,35 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     projectFindFormGridClickOK ( rowData ) {
         if (rowData && rowData.length > 0) {
-            this.domain.inspectDetails.ipRec.project = rowData[0].project;
-            this.domain.inspectDetails.ipRec.projectDesc = rowData[0].projectDesc;
-            this.domain.inspectDetails.ipRec.contract = rowData[0].contract;
-            this.domain.inspectDetails.ipRec.priority = rowData[0].priorityRating;
+            this.domain.inspectDetails().ipRec.project = rowData[0].project;
+            this.domain.inspectDetails().ipRec.projectDesc = rowData[0].projectDesc;
+            this.domain.inspectDetails().ipRec.contract = rowData[0].contract;
+            this.domain.inspectDetails().ipRec.priority = rowData[0].priorityRating;
             this.valChanged();
         }
     }
 
     getProjectData() {
-        if (!this.isNullOrEmpty(this.domain.inspectDetails.ipRec.project)) {
+        if (!isNullOrEmpty(this.domain.inspectDetails().ipRec.project)) {
             let params = {
-                "project":      this.domain.inspectDetails.ipRec.project,
+                "project":      this.domain.inspectDetails().ipRec.project,
                 "businessUnit": this.userData.businessUnit
             };
-            this.ipInspectIdentService.getProjectList(params).subscribe(data => {
+            this.ipIdentService.getProjectList(params).subscribe(data => {
                 if (data.message) {
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let projectList = data.projectList;
                     if (projectList && projectList.length > 0) {
                         if (projectList[0].contract) {
-                            this.domain.inspectDetails.ipRec.contract = projectList[0].contract;
+                            this.domain.inspectDetails().ipRec.contract = projectList[0].contract;
                         }
-                        this.domain.inspectDetails.ipRec.priority = projectList[0].priorityRating;
-                        this.domain.inspectDetails.ipRec.projectDesc = projectList[0].projectDesc;
+                        this.domain.inspectDetails().ipRec.priority = projectList[0].priorityRating;
+                        this.domain.inspectDetails().ipRec.projectDesc = projectList[0].projectDesc;
                     } else {
-                        this.domain.inspectDetails.ipRec.priority = '';
-                        this.domain.inspectDetails.ipRec.projectDesc = '';
-                        this.domain.inspectDetails.ipRec.contract = '';
+                        this.domain.inspectDetails().ipRec.priority = '';
+                        this.domain.inspectDetails().ipRec.projectDesc = '';
+                        this.domain.inspectDetails().ipRec.contract = '';
                     }
                 }
             });
@@ -1725,8 +1738,6 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     openWorkCenterFind () {
-        this.findFormLoaded.workCenterFindForm = true;
-
         this.workCenterFindForm.loadComponent()
             .then(element => {
                 element.showFindForm(false);
@@ -1735,7 +1746,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
 
     workCenterFindFormGridClickOK ( rowData ) {
         if (rowData) {
-            this.domain.inspectDetails.ipRec.workCenter = rowData[0].workCenter;
+            this.domain.inspectDetails().ipRec.workCenter = rowData[0].workCenter;
             this.valChanged();
         }
     }
@@ -1750,8 +1761,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     locationFindFormGridClickOK(selectedRows) {
-        if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].locateCode) {
-            this.domain.inspectDetails.ipRec.location = selectedRows[0].locateCode;
+        if (selectedRows && selectedRows.length > 0 && selectedRows[0]?.locateCode) {
+            this.domain.inspectDetails().ipRec.location = selectedRows[0].locateCode;
             this.locationCodeOrFactoryCodeChanged();
             this.valChanged();
         }
@@ -1761,22 +1772,22 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         let useLocatioToFactoryRel = this.myType.useLocationFactoryRel == "T";
         this.factoryFindForm.loadComponent()
             .then(element => {
-                element.showFindForm("IP", false, useLocatioToFactoryRel ? this.domain.inspectDetails.ipRec.location : null);
+                element.showFindForm("IP", false, useLocatioToFactoryRel ? this.domain.inspectDetails().ipRec.location : null);
             });
     }
 
     factoryFindFormGridClickOK (selectedRows) {
-        if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].factoryCode) {
-            this.domain.inspectDetails.ipRec.factoryCode = selectedRows[0].factoryCode;
+        if (selectedRows && selectedRows.length > 0 && selectedRows[0]?.factoryCode) {
+            this.domain.inspectDetails().ipRec.factoryCode = selectedRows[0].factoryCode;
             this.locationCodeOrFactoryCodeChanged();
             this.valChanged();
         }
     }
 
     locationCodeOrFactoryCodeChanged(): void {
-        this.isValidFactoryAgainstLocation(this.domain.inspectDetails.ipRec.factoryCode, this.domain.inspectDetails.ipRec.location).then(valid => {
+        this.isValidFactoryAgainstLocation(this.domain.inspectDetails().ipRec.factoryCode, this.domain.inspectDetails().ipRec.location).then(valid => {
             if (!valid) {
-                this.domain.inspectDetails.ipRec.factoryCode = "";
+                this.domain.inspectDetails().ipRec.factoryCode = "";
             }
         });
     }
@@ -1789,88 +1800,87 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     warehouseFindFormGridClickOK (rowData) {
-        if (rowData && rowData[0].warehouse) {
-            this.domain.inspectDetails.ipRec.warehouse = rowData[0].warehouse;
+        if (rowData?.[0].warehouse) {
+            this.domain.inspectDetails().ipRec.warehouse = rowData[0].warehouse;
             this.valChanged();
         }
     }
 
     openZoomMemoForm (e: Event, element: TipQaUiElement) {
-        this.zoomMemoForm.openZoomMemoForm(element);
+        const form = this.zoomMemoForm();
+        if (form) form.openZoomMemoForm(element);
     }
 
     saveIpIdent () {
-        var self = this;
+        let params = structuredClone(this.domain.inspectDetails());
 
-        let params = lodash.cloneDeep(this.domain.inspectDetails);
-
-        params.ipRec.orderDate = dateToFrmtDate(this.domain.inspectDetails.ipRec.orderDate);
-        params.ipRec.dueDate = dateToFrmtDate(this.domain.inspectDetails.ipRec.dueDate);
+        params.ipRec.orderDate = dateToFrmtDate(this.domain.inspectDetails().ipRec.orderDate);
+        params.ipRec.dueDate = dateToFrmtDate(this.domain.inspectDetails().ipRec.dueDate);
         params.isFromIpMaintainance = false;
         if(this.domain.editClosedComment) {
-            params.editClosedComment = lodash.cloneDeep(this.domain.editClosedComment);
+            params.editClosedComment = structuredClone(this.domain.editClosedComment);
             this.domain.editClosedComment = "";
         }
         this.ipIdentService.saveIPInspectDTO( params ).subscribe( data => {
             if ( data.message ) {
                 this.setLookupObj( this.lookUpUIElementById );
-                this.setIpDto( this.domain.inspectDetails );
+                this.setIpDto( this.domain.inspectDetails() );
                 this.handleValidationErrors( data.message, true, true );
-            } else {
-                if ( data ) {
-                    if(this.domain.origDetails.ipRec.partNumber !== data.ipRec.partNumber) {
-                        this.applyDmWhereUsedChanges(this.userData.businessUnit, "IP", this.domain.ipSelectRow.ipsn, this.domain.ipSelectRow.ipsn, data.ipRec.partNumber);
-                    }
-
-					const ipRecCopy = getShallowCopiedPropertiesWithRefIntact(this.domain.inspectDetails.ipRec, data.ipRec);
-                    this.domain.inspectDetails = data;
-					this.domain.inspectDetails.ipRec = ipRecCopy;
-
-                    if(lodash.get("this.domain.inspectDetails.ipRec", "orderDate",null)) {
-                        this.domain.inspectDetails.ipRec.orderDate = frmtDateToDate(this.domain.inspectDetails.ipRec.orderDate).toString();
-                    }
-                    if(lodash.get("this.domain.inspectDetails.ipRec", "dueDate",null)) {
-                        this.domain.inspectDetails.ipRec.dueDate = frmtDateToDate(this.domain.inspectDetails.ipRec.dueDate).toString();
-                    }
-                    this.domain.inspectDetails.ipRec.enumTypes =  this.domain.defaultIptype;
-                    this.domain.inspectDetails.ipRec.eventScope = "ipInspectIdent";
-                    this.domain.origDetails =lodash.cloneDeep( this.domain.inspectDetails );
-                    this.assignViewDataSources( this.criticalView, this.adminDrawerView );
-                    this.saveCustomElementsData(null).then(() => {
-                        this.domain.setFlagChange( false );
-                        this.unlockIP( false );
-                        this.ipDataWasSaved();
-                    });
+            } else if ( data ) {
+                if(this.domain.origDetails?.ipRec?.partNumber !== data.ipRec.partNumber) {
+                    this.applyDmWhereUsedChanges(this.userData.businessUnit, "IP", this.domain.ipSelectRow()?.ipsn, this.domain.ipSelectRow()?.ipsn, data.ipRec.partNumber);
                 }
+
+                const ipRecCopy = getShallowCopiedPropertiesWithRefIntact(this.domain.inspectDetails()?.ipRec, data.ipRec);
+                data.ipRec = ipRecCopy;
+
+                if(data.ipRec?.orderDate) {
+                    data.ipRec.orderDate = frmtDateToDate(data.ipRec.orderDate).toString();
+                }
+                if(data.ipRec?.dueDate) {
+                    data.ipRec.dueDate = frmtDateToDate(data.ipRec.dueDate).toString();
+                }
+                data.ipRec.enumTypes =  this.domain.defaultIptype;
+                data.ipRec.eventScope = "ipInspectIdent";
+
+                this.domain.inspectDetails.set(data);
+                this.domain.origDetails = structuredClone(this.domain.inspectDetails());
+                this.assignViewDataSources( this.criticalView(), this.adminDrawerView() );
+                this.saveCustomElementsData(null).then(() => {
+                    this.domain.setFlagChange( false );
+                    this.unlockIP( false );
+                    this.ipDataWasSaved();
+                });
             }
         } );
     }
 
     cancelIpIdent () {
         this.unlockIP( false );
-        this.domain.inspectDetails = lodash.cloneDeep( this.domain.origDetails );
+        this.domain.inspectDetails.set(structuredClone(this.domain.origDetails));
         this.domain.setFlagChange( false );
         this.loadUiLayout();
     }
 
     inpspectionIdentProcessCodeModal () {
-
-        ($(this.processCodeElement.nativeElement) as any).modal('show');
-        this.inspectionIdentProcessCodeGridConfig = this.getInspectionIdentProcessCodeConfig();
-        if (this.domain.inspectDetails && this.domain.inspectDetails.processCodeRel) {
-            this.inspectionIdentProcessCodeGridData = this.domain.inspectDetails.processCodeRel;
+        const element = this.processCodeElement();
+        if (element) {
+            ($(element.nativeElement) as any).modal('show');
+        }
+        this.inspectionIdentProcessCodeGridConfig.set(this.getInspectionIdentProcessCodeConfig());
+        if (this.domain.inspectDetails()?.processCodeRel) {
+            this.inspectionIdentProcessCodeGridData.set(this.domain.inspectDetails().processCodeRel);
         } else {
-            this.inspectionIdentProcessCodeGridData = [];
+            this.inspectionIdentProcessCodeGridData.set([]);
         }
     }
 
     getInspectionIdentProcessCodeConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig<IpRecordToProcDTO>(this.inspectionIdentProcessCodeGridContainer);
-        gridConfig.columns = this.getInspectionIdentProcessCodeColumns( this.vari[0] );
+        gridConfig.columns = this.getInspectionIdentProcessCodeColumns( this.lang() );
         gridConfig.height = 400;
         gridConfig.scrolling = {
-            "mode": 'virtual',
-        };
+            "mode": 'virtual'};
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady(e);
@@ -1883,33 +1893,27 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             {
                 "alignment": "center",
                 "dataField": "processCode",
-                "caption":   lang["PROCESS_CODE"],
-            },
+                "caption":   lang["PROCESS_CODE"]},
             {
                 "alignment": "center",
                 "dataField": "processDesc",
-                "caption":   lang["DESCRIPTION"],
-            },
+                "caption":   lang["DESCRIPTION"]},
             {
                 "alignment": "center",
                 "dataField": "processSpec",
-                "caption":   lang["SPECIFICATION"],
-            },
+                "caption":   lang["SPECIFICATION"]},
             {
                 "alignment": "center",
                 "dataField": "customerApproval",
-                "caption":   lang["CUSTOMER_APPROVAL_VARIFICATION"],
-            },
+                "caption":   lang["CUSTOMER_APPROVAL_VARIFICATION"]},
             {
                 "alignment": "center",
                 "dataField": "specialProcess",
-                "caption":   lang["SPECIAL_PROCESS_SUPPLIER_CODE"],
-            },
+                "caption":   lang["SPECIAL_PROCESS_SUPPLIER_CODE"]},
             {
                 "alignment": "center",
                 "dataField": "whoModified",
-                "caption":   lang["REVISED_BY"],
-            },
+                "caption":   lang["REVISED_BY"]},
             {
                 "alignment": "center",
                 "dataField": "dateModified",
@@ -1921,32 +1925,36 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     }
 
     inpspectionIdentSerialModal () {
-        ($(this.inspSerialElement.nativeElement) as any).modal('show');
-        this.inspectionIdentSerialGridConfig = this.getInspectionIdentSerialConfig();
-        if (this.domain.inspectDetails && this.domain.inspectDetails.serialList) {
-            this.inspectionIdentSerialGridData = this.domain.inspectDetails.serialList;
+        const element = this.inspSerialElement();
+        if (element) {
+            ($(element.nativeElement) as any).modal('show');
+        }
+        this.inspectionIdentSerialGridConfig.set(this.getInspectionIdentSerialConfig());
+        if (this.domain.inspectDetails()?.serialList) {
+            this.inspectionIdentSerialGridData.set(this.domain.inspectDetails().serialList);
         } else {
-            this.inspectionIdentSerialGridData = [];
+            this.inspectionIdentSerialGridData.set([]);
         }
     }
 
     canAddOrRemoveTraceability() {
         //nontraceable button should always be avaliable
-        return (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && (this.domain.inspectDetails.ipRec.inspStatus != "W") && ((this.domain.inspectDetails.ipRec.isSerialized == 'T') ? (this.domain.inspectDetails.serialList && this.domain.inspectDetails.serialList.length) : true));
+        return this.domain.inspectDetails()?.ipRec?.inspStatus != "W" 
+            && (this.domain.inspectDetails()?.ipRec?.isSerialized == 'T' 
+                ? this.domain.inspectDetails().serialList?.length : true);
     }
 
     canAddOrRemoveSerial() {
-        let res = this.domain.inspectDetails && this.domain.inspectDetails.ipRec && (this.domain.inspectDetails.ipRec.inspStatus != "W");
+        let res = this.domain.inspectDetails()?.ipRec?.inspStatus != "W";
         return (res);
     }
 
     getInspectionIdentSerialConfig () {
         let gridConfig = GridComponent.getGridDefaultConfig<SerialDTO>(this.inspectionIdentSerialGridContainer);
-        gridConfig.columns = this.getInspectionIdentSerialColumns( this.vari[0] );
+        gridConfig.columns = this.getInspectionIdentSerialColumns( this.lang() );
         gridConfig.height = 400;
         gridConfig.scrolling = {
-            "mode": 'virtual',
-        };
+            "mode": 'virtual'};
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady(e);
@@ -1959,35 +1967,28 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             {
                 "alignment": "center",
                 "dataField": "serialNum",
-                "caption":   lang["SERIAL_NUMBER"],
-            },
+                "caption":   lang["SERIAL_NUMBER"]},
             {
                 "alignment": "center",
                 "dataField": "partNumber",
-                "caption":   lang["PART_NUMBER"],
-            },
+                "caption":   lang["PART_NUMBER"]},
             {
                 "alignment": "center",
                 "dataField": "mrpStatus",
-                "caption":   lang["MRP_STATUS"],
-            },
+                "caption":   lang["MRP_STATUS"]},
             {
                 "alignment": "center",
                 "dataField": "businessUnit",
-                "caption":   lang["BUSINESS_UNIT"],
-            }
+                "caption":   lang["BUSINESS_UNIT"]}
     ];
         return columns;
     }
 
     /**Called when user click on Add Data segment from IP Type setup */
     addDataSegment() {
-        this.findFormLoaded.dataSegmentFindForm = true;
-
-            let findFormParams: any = {
-                "appliesTo": "IP"
-            };
-            //openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+        let findFormParams: any = {
+            "appliesTo": "IP"
+        };
         this.dataSegmentFindForm.loadComponent().then( (element) => {
             element.showFindForm(findFormParams);
         });
@@ -1998,16 +1999,15 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     dataSegmentFindFormGridClickOK (selectedRow) {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
         if ( selectedElements ) {
-            for (let i = 0; i < selectedElements.length; i++) {
-                let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
+            for (const element of selectedElements) {
+                let duplicateElement = this.lookUpUIElementById.get(element.elementId);
                 if ( duplicateElement ) {
-                    this.warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB;
+                    this.warningMessage = this.lang().DUPLICATE_DATA_SEGMENT_IN_TAB;
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK)
                 } else {
-                    let newElementToAdd = lodash.cloneDeep( selectedElements[i] );
-                    // newElementToAdd.isRequired = 'T';
+                    let newElementToAdd = structuredClone( element );
                     this.prepareElementToDisplay( newElementToAdd, true );
-                    this.adminDrawerView.push( newElementToAdd );
+                    this.adminDrawerView.update(arr => [...arr, newElementToAdd]);
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
@@ -2022,9 +2022,9 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
     /**Call this function for each custom element */
     prepareElementToDisplay( elementToView, isFieldReadOnly = false ) {
         elementToView.id = elementToView.elementId;
-        elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
-        elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        isFieldReadOnly = isFieldReadOnly || this.isFromIpUiConfig;
+        elementToView.isRequired = elementToView.isRequired === "T";
+        elementToView.mruCapable = elementToView.mruCapable === "T";
+        isFieldReadOnly = isFieldReadOnly || this.isFromIpUiConfig();
         elementToView.isReadOnly = isFieldReadOnly;
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
@@ -2038,13 +2038,16 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             };
         }
         if (this.name == "ipInspectIdent") {
-            elementToView.canFlowOver = elementToView.canFlowOver === "T" ? true : false;
+            elementToView.canFlowOver = elementToView.canFlowOver === "T";
             //copy original value forcanFlowOver
-            elementToView.orignalCanFlowOver = lodash.cloneDeep(elementToView.canFlowOver);
+            elementToView.orignalCanFlowOver = structuredClone(elementToView.canFlowOver);
         }
 
-        if (this.isFromAmUIConfig) {
+        if (this.isFromIpUiConfig()) {
             elementToView.typeCodeSetup = true;
+            elementToView.typeCodeChangeEvent = () => {
+                this.updateIpType();
+            };
         }
 
         if (elementToView.elementType === 'timeControlled') {
@@ -2061,7 +2064,7 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         //Convert String to JSON object
         if (elementToView.attributes) {
             let lData = JSON.parse(elementToView.attributes);
-            for (var key in lData) {
+            for (let key in lData) {
                 if (key == 'dropdownselection') {
                     elementToView[key] = lData[key].map(element => {
                         return element.trim().length > 0 ? element.trim() : element;
@@ -2072,9 +2075,8 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
             }
         }
         elementToView.dataSourceName = "customElementData";
-        elementToView.dataSource = this.customElementData;
-        elementToView.ngChangeEventName = "dataModified"
-        elementToView.ngChangeEvent = this.dataModified.bind(this);
+        elementToView.dataSource = this.customElementData();
+        elementToView.ngChangeEvent = this.valChanged.bind(this);
         elementToView.zoomMemoEvent = this.openZoomMemoForm.bind(this);
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
@@ -2114,41 +2116,36 @@ export class IpInspectIdent  extends IpInspectCommonController implements OnInit
         let params: CustomElementGetRequestDTO = {
             "moduleFk":     this.myType.ipTypeKey,
             "moduleRev":    this.myType.typeRev,
-            "moduleSn":     this.domain.inspectDetails.ipRec ? this.domain.inspectDetails.ipRec.ipsn : 0,
+            "moduleSn":     this.domain.inspectDetails().ipRec?.ipsn || 0,
             "businessUnit": this.myType ? this.myType.businessUnit : "",
             "moduleName":   "IP",
             "screenName":   this.name
         };
-        // this.customDataCaptureView = [];
-        this.customElementData = {};
+        this.customElementData.set({});
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
-            return firstValueFrom(this.ipInspectIdentService.getAllCustomElements(params)).then(data => {
+            return firstValueFrom(this.ipIdentService.getAllCustomElements(params)).then(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                     this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.customDataDivArray = [];
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
-                        for (let i = 0; i < data.elements.length; i++) {
-                            data.elements[i].isCustomElement = true;
-                            this.prepareElementToDisplay(data.elements[i]);
-                            this.adminDrawerView.push(data.elements[i]);
-                            this.customDataDivArray.push(data.elements[i].elementId);
+                        for (const element of data.elements) {
+                            element.isCustomElement = true;
+                            this.prepareElementToDisplay(element);
+                            this.adminDrawerView.update(arr => [...arr, element]);
+                            this.customDataDivArray.push(element.elementId);
                         }
                     }
                 }
-                return Promise.resolve([]);
+                return [];
             });
         } else {
             return Promise.resolve([]);
         }
-    }
-
-    dataModified() {
-        this.domain.setFlagChange(true);
     }
 
     attachmentModifiedCustomElement(elementToView, attachmentGrp): void {

@@ -64,7 +64,6 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
     dispPopUps: GDllForms[];
     caCoPopUps: GDllForms[];
     flwPopUps: GDllForms[];
-    vari: any;
     remarksAttachmentSettings: TipAttachmentSettings;
     fiveWhyPopUpTitle: string;
     popupCodeSetupData: PopupSetupResponseDTO;
@@ -200,7 +199,7 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
     getCa6mPopUpGridConfig() {
         let treeListConfig = TipTreeListComponent.getTreeListDefaultConfig();
         treeListConfig.keyExpr = 'gDllCodesPk';
-        treeListConfig.columns = this.getCa6mPopUpGridColumns(this.vari[0]);
+        treeListConfig.columns = this.getCa6mPopUpGridColumns(this.lang());
         treeListConfig.parentIdExpr = 'parentPk';
         return treeListConfig;
     }
@@ -208,7 +207,7 @@ export class CaTypeCaPopUp extends CaTypeCommonController implements OnInit, OnD
     getCaSupplierRecoveryPopUpGridConfig() {
         var self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.caSupplierRecoveryContainer);
-        gridConfig.columns = self.getCaSupplierRecoveryPopUpGridColumns(this.vari[0]);
+        gridConfig.columns = self.getCaSupplierRecoveryPopUpGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 250;

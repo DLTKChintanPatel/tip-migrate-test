@@ -395,7 +395,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
             return firstValueFrom(this.supplierMasterService.getSavedCustomElementDataForSr(params)).then(result => result).then(data => {
                 let message = data.message;
                 if (message) {
-                    let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    let warningMessage = this.lang()[message] ? this.lang()[message] : message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.customElementsData) {
@@ -516,7 +516,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
             this.supplierMasterService.updateRecordsToElementsRelation(params).subscribe(data => {
                 let message = data.message;
                 if (message) {
-                    this.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.lang()[message] ? this.lang()[message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.isCustomElementUpdated = false;
                 }
@@ -585,7 +585,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
             for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById.get(selectedElements[i].elementId);
                 if (duplicateElement) {
-                    this.messageDialogBoxService.show(this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB, MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.lang().DUPLICATE_DATA_SEGMENT_IN_TAB, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElement = lodash.cloneDeep(selectedElements[i]);
                     let newElementToAdd = this.prepareElementToDisplay(newElement, true);
@@ -684,7 +684,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
         notFoundFields.forEach(key => {
             notFoundFieldLabels.push(this.getVariMessage(this.getDisplayLabel(key)));
         });
-        warningMessage = prepareSingularMessage(notFoundFieldLabels, this.vari);
+        warningMessage = prepareSingularMessage(notFoundFieldLabels, this.lang());
         return warningMessage;
     }
 

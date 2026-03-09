@@ -142,6 +142,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.logging.Level;
 import java.util.stream.Collectors;
 
@@ -1921,8 +1922,22 @@ public class TrainingManagementService {
             if(tmPersonnelDTO.getTmPersonnelPk() > 0){
                tmPersonnel =  tmPersonnelDAO.getTmPersonnelRecordByPk(tmPersonnelDTO.getTmPersonnelPk());
             }
-            if((!isNullorEmpty(tmPersonnelDTO.getLoginid()) && tmPersonnelDTO.getRevision() == 1) || (tmPersonnelDTO.getRevision() > 1 && (isNullorEmpty(tmPersonnelDTO.getLoginid()) || !tmPersonnelDTO.getLoginid().equals(tmPersonnel.getLoginid())))){
-                if(!isNullorEmpty(tmPersonnelDTO.getPersonnelId()) || !isNullorEmpty(tmPersonnelDTO.getFirstInitial()) || !isNullorEmpty(tmPersonnelDTO.getFirstname()) || !isNullorEmpty(tmPersonnelDTO.getLastname()) || !isNullorEmpty(tmPersonnelDTO.getPhone()) || !isNullorEmpty(tmPersonnelDTO.getPhoneExtension()) || !isNullorEmpty(tmPersonnelDTO.getInspStampId())){
+
+            boolean acFieldChanged = false;
+            if(tmPersonnelDTO.getRevision() > 1 && tmPersonnel != null){
+                acFieldChanged = !Objects.equals(tmPersonnelDTO.getPersonnelId(), tmPersonnel.getPersonnelId())
+                    || !Objects.equals(tmPersonnelDTO.getFirstInitial(), tmPersonnel.getFirstInitial())
+                    || !Objects.equals(tmPersonnelDTO.getFirstname(), tmPersonnel.getFirstname())
+                    || !Objects.equals(tmPersonnelDTO.getLastname(), tmPersonnel.getLastname())
+                    || !Objects.equals(tmPersonnelDTO.getPhone(), tmPersonnel.getPhone())
+                    || !Objects.equals(tmPersonnelDTO.getPhoneExtension(), tmPersonnel.getPhoneExtension())
+                    || !Objects.equals(tmPersonnelDTO.getInspStampId(), tmPersonnel.getInspStampId())
+                    || !Objects.equals(tmPersonnelDTO.getEmail(), tmPersonnel.getEmail());
+            }
+
+            if((!isNullorEmpty(tmPersonnelDTO.getLoginid()) && tmPersonnelDTO.getRevision() == 1) || (tmPersonnelDTO.getRevision() > 1 && tmPersonnel != null && (isNullorEmpty(tmPersonnelDTO.getLoginid()) || !tmPersonnelDTO.getLoginid().equals(tmPersonnel.getLoginid())))
+               || (!isNullorEmpty(tmPersonnelDTO.getLoginid()) && tmPersonnelDTO.getRevision() > 1 && acFieldChanged)){
+                if(!isNullorEmpty(tmPersonnelDTO.getPersonnelId()) || !isNullorEmpty(tmPersonnelDTO.getFirstInitial()) || !isNullorEmpty(tmPersonnelDTO.getFirstname()) || !isNullorEmpty(tmPersonnelDTO.getLastname()) || !isNullorEmpty(tmPersonnelDTO.getPhone()) || !isNullorEmpty(tmPersonnelDTO.getPhoneExtension()) || !isNullorEmpty(tmPersonnelDTO.getInspStampId()) || !isNullorEmpty(tmPersonnelDTO.getEmail())){
                     AcIds acIds = session == null? accessControlDAO.getLoginId(tmPersonnelDTO.getLoginid())
                             : accessControlDAO.getLoginId(session, tmPersonnelDTO.getLoginid());
                     if(!isNull(acIds)){
@@ -1932,6 +1947,8 @@ public class TrainingManagementService {
                         acIds.setFirstInitial(!isNullorEmpty(tmPersonnelDTO.getFirstInitial())? tmPersonnelDTO.getFirstInitial() : acIds.getFirstInitial());
                         acIds.setPhone(!isNullorEmpty(tmPersonnelDTO.getPhone())? tmPersonnelDTO.getPhone() : acIds.getPhone());
                         acIds.setPhoneExtension(!isNullorEmpty(tmPersonnelDTO.getPhoneExtension())? tmPersonnelDTO.getPhoneExtension() : acIds.getPhoneExtension());
+                        acIds.setInspStampId(!isNullorEmpty(tmPersonnelDTO.getInspStampId())? tmPersonnelDTO.getInspStampId() : acIds.getInspStampId());
+                        acIds.setEmail(!isNullorEmpty(tmPersonnelDTO.getEmail())? tmPersonnelDTO.getEmail() : acIds.getEmail());
                         acIds.setRevision(acIds.getRevision() + 1);
                         acIds.setWhoModified(userInfo.getLoginId());
                         acIds.setDateModified(dateUtils.getCurrentUTCDate());

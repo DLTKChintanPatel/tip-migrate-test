@@ -32,8 +32,6 @@ export class FracasList extends FracasCommonController implements OnInit, OnDest
     domain: FracasDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
-
     gridListGenericName: string;
     gridListContainer: string;
     gridListConfig: TipGridConfig<any>;
@@ -100,7 +98,7 @@ export class FracasList extends FracasCommonController implements OnInit, OnDest
 
     getListGridConfigs (self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer); //Load default config from Grid Component
-        gridConfig.columns = this.fracasListService.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.fracasListService.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.paging = {

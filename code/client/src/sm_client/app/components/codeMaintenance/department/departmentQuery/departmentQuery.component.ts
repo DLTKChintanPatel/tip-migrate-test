@@ -34,7 +34,6 @@ export class DepartmentQuery extends DepartmentCommonController implements OnIni
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     constructor(departmentQueryService: DepartmentQueryService, angularDataService: AngularDataService, navigationService: NavigationService,
                 tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
         super("departmentquery", angularDataService, navigationService, departmentDomain, messageDialogBoxService, tipSharedService, router);
@@ -42,7 +41,6 @@ export class DepartmentQuery extends DepartmentCommonController implements OnIni
         this.domain = departmentDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.angularDataService = angularDataService;
-        this.vari = this.angularDataService.languageObject
     }
 
     ngOnInit(): void {

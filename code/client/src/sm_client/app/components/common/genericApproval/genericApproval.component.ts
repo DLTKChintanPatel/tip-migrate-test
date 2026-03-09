@@ -1,4 +1,5 @@
-import { AfterViewInit, Component, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, ChangeDetectorRef, DestroyRef, inject, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
@@ -49,7 +50,8 @@ import { RowDraggingReorderEvent } from "devextreme/ui/data_grid";
     ]
 })
 export class GenericApprovalComponent extends BaseComponentController implements OnInit, AfterViewInit, OnDestroy {
-    
+    private destroyRef = inject(DestroyRef);
+
     @Input() planItem: string;
     @Input() planNumber: number;
     @Input() planRevision: number ;
@@ -78,6 +80,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
     dateCompleted: string;
     whoCompleted: string;
     gaApprovalsGridData: GPlanAppr[] = [];
+    private loadGridRequestId: number = 0;
     gaRowData: GPlanAppr = {};
     selectedRowData: GPlanAppr = {};
     shouldValidateOperationSteps: boolean;
@@ -104,7 +107,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
     @ViewChild("approvalEditor") approvalEditor : DxHtmlEditorComponent;
     @ViewChild("approvalCommentsEditor") approvalCommentsEditor : DxHtmlEditorComponent;
 
-    constructor(private gaApprovalsService: GenericApprovalService, tipSharedService: TipSharedService, router: Router) {
+    constructor(private gaApprovalsService: GenericApprovalService, tipSharedService: TipSharedService, router: Router, private cdr: ChangeDetectorRef) {
         super("gaApprovals", tipSharedService.angularDataService, tipSharedService.navigationService, null, tipSharedService, router);
     }
 
@@ -115,17 +118,12 @@ export class GenericApprovalComponent extends BaseComponentController implements
         this.subscribeToEventQueueService(this.parentVm.domain, 'APPROVAL_PARENT_RECORD_CHANGED', () => {
             this.activate();
         });
-        this.subscribeToEventQueueService(this.parentVm.domain, 'LANGUAGE_READY',  () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
-        this.subscribeToEventQueueService(this.parentVm.domain, 'UPDATE_LANG',  () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
 
     }
     ngAfterViewInit(): void {
        this.gaApprovalsGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gaApprovalsGridContainer, this.gaApprovalsGridGenericName, this.gaApprovalsGridComponent.getGridInstance());
-       this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari ? this.vari[0] : {});
+       this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.lang());
        this.getEditorConfigForIns();
        this.getEditorConfigForComments();
        this.activate();
@@ -135,7 +133,6 @@ export class GenericApprovalComponent extends BaseComponentController implements
     }
 
     onConstructor(): void {
-        this.vari = this.angularDataService.returnLanguage();
         this.gaApprovalsGridContainer = GRID_CONTAINERS_GENERIC_NAMES.GENERIC_APPROVALS_GRID_CONTAINER;
         this.gaApprovalsGridGenericName = GRID_CONTAINERS_GENERIC_NAMES.GENERIC_APPROVALS_GRID_GENERIC_NAME;
         this.userData = this.tipSharedService.angularDataService.getUser().getUserData();
@@ -152,6 +149,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             "businessUnit": this.userData.businessUnit,
         };
          this.gaApprovalsService.getSFEPwAdmin(params)
+            .pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe(data => {
                 this.sfeSetup = data.sfePwAdmin;
             });
@@ -179,7 +177,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                     "planRevision": this.planRevision,
                     "businessUnit": this.userData.businessUnit
                 };
-                this.gaApprovalsService.getMfgPlanByNumberAndRevision(params).subscribe(data => {
+                this.gaApprovalsService.getMfgPlanByNumberAndRevision(params).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
                     } else if (data.gManufacturingPlan) {
@@ -192,7 +190,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             this.loadGAApprovalsGrid();
             this.loadCommentMemoText();
         } else {
-            this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari ? this.vari[0] : {});
+            this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.lang());
             this.gaApprovalsGridData = [];
             this.memoText = null;
             this.commentsAttachSettings.attachmentGrp = 0;
@@ -296,32 +294,38 @@ export class GenericApprovalComponent extends BaseComponentController implements
             "specInstSn":   this.specInstSn,
             "businessUnit": this.businessUnit
         };
+        const requestId = ++this.loadGridRequestId;
        this.gaApprovalsService.getGAApprovalsData( param )
+            .pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'Received: ', data );
+                if (requestId !== this.loadGridRequestId) {
+                    return;
+                }
                 if ( data.message ) {
                     this.showWarningMessage(data.message);
                 } else {
                     this.gaApprovalsGridData = data.gplanApprList  ? data.gplanApprList : [];
                     // this.gaApprovalsGridData = this.gaApprovalsGridData.sort((a, b) => a.asmntOrder - b.asmntOrder);
                     this.gaApprovalsGridData = this.gaApprovalsGridData.sort((a: any, b: any) => (a.revision == b.revision) ? (a.asmntOrder - b.asmntOrder) : (b.revision - a.revision));
-                    //When user reload the page then vari is null that's why we are passing empty object to prevent exception
-                    this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari ? this.vari[0] : {});
+                    //When user reload the page then lang is null that's why we are passing empty object to prevent exception
+                    this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.lang());
                     let dataGrid = this.gaApprovalsGridComponent.getGridInstance();
                     if (dataGrid) {
                         dataGrid.deselectAll();
                     }
+                    this.cdr.markForCheck();
                 }
             } );
     }
 
-    getApprovalsGridConfig ( vari ): TipGridConfig<any> {
+    getApprovalsGridConfig ( lang ): TipGridConfig<any> {
         if (!this.planItem) {
             return;
         }
         let gridConfig = GridComponent.getGridDefaultConfig(this.gaApprovalsGridContainer); //Load default config from Grid Component
         let showAssignOrder = this.screenName == "workInstruction" ? true : false;
-        gridConfig.columns = this.gaApprovalsService.getApprovalsGridColumns(vari, this.planItem, showAssignOrder);
+        gridConfig.columns = this.gaApprovalsService.getApprovalsGridColumns(lang, this.planItem, showAssignOrder);
         gridConfig.columnAutoWidth = true;
         gridConfig.height = 300;
         gridConfig.paging = {
@@ -378,11 +382,13 @@ export class GenericApprovalComponent extends BaseComponentController implements
     }
 
     readyForApproval(): void {
-        if (this.shouldValidateOperationSteps && !this.validateOperationStepsList(this.parentVm.domain.workInstructions.opListGridData)) {
+        const opListGridData = this.parentVm.domain.workInstructions().opListGridData;
+
+        if (this.shouldValidateOperationSteps && !this.validateOperationStepsList(opListGridData ?? [])) {
             return;
         }
         if (!this.planApprovalType) {
-            let warningMessage = this.vari[0].PLEASE_ENTER_PLAN_APPROVAL_TYPE_BEFORE_CONTINUING;
+            let warningMessage = this.lang().PLEASE_ENTER_PLAN_APPROVAL_TYPE_BEFORE_CONTINUING;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             if (this.hasPlanRevisionOrApprovalStatusChanged()) {
@@ -414,14 +420,14 @@ export class GenericApprovalComponent extends BaseComponentController implements
         };
         this.dateCompleted = null;
         this.whoCompleted = null;
-        this.gaApprovalsService.readyForApproval(params).subscribe(data => {
+        this.gaApprovalsService.readyForApproval(params).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(data => {
             this.unlockGenericRecord();
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
                 // Send notification after successful approval for Work Instructions
                 if (this.screenName === "workInstruction" && this.parentVm) {
-                    this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions.selectedWo?.workOrder, this.parentVm.domain.wiLockModuleCode);
+                    this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions().selectedWo?.workOrder, this.parentVm.domain.wiLockModuleCode);
                 }
                 this.reload(data);
             }
@@ -501,7 +507,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             "gPlanningApprovalType":     this.planningApprovalType,
             "revisionForCancelApproval": this.stateName.includes("workinstruction") ? this.revision : null,
         };
-        this.gaApprovalsService.cancelApproval(params).subscribe(data => {
+        this.gaApprovalsService.cancelApproval(params).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(data => {
             if (data.message) {
                 this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -510,13 +516,13 @@ export class GenericApprovalComponent extends BaseComponentController implements
                         "workOrder":    this.itemValue,
                         "businessUnit": this.businessUnit
                     };
-                    this.gaApprovalsService.getWorkOrder(params1).subscribe(data1 => {
+                    this.gaApprovalsService.getWorkOrder(params1).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(data1 => {
                         if (data.message) {
                             this.tipSharedService.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             // Send notification after successful cancel approval for Work Instructions
                             if (this.screenName === "workInstruction" && this.parentVm) {
-                                this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions.selectedWo?.workOrder, this.parentVm.domain.wiLockModuleCode);
+                                this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions().selectedWo?.workOrder, this.parentVm.domain.wiLockModuleCode);
                             }
                             this.reload(data1.workOrder);
                         }
@@ -593,14 +599,14 @@ export class GenericApprovalComponent extends BaseComponentController implements
             "screenName":         this.screenName
         };
        
-        this.gaApprovalsService.createUpdatePlanApprovals(params).subscribe(data => {
+        this.gaApprovalsService.createUpdatePlanApprovals(params).pipe(takeUntilDestroyed(this.destroyRef)).subscribe(data => {
             let message = data.message;
             if (message) {
                 this.showWarningMessage(message);
             } else {
                 // Send notification after successful add requirement for Work Instructions
                 if (this.screenName === "workInstruction" && this.parentVm) {
-                    this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions.selectedWo?.workOrder, this.parentVm.domain.wiLockModuleCode);
+                    this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions().selectedWo?.workOrder, this.parentVm.domain.wiLockModuleCode);
                 }
                 this.loadGAApprovalsGrid();
             }
@@ -713,6 +719,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             "moduleName":         this.moduleName
         };
         this.gaApprovalsService.validateApprovedGrp(params)
+            .pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessageAndUnlock(data.message);
@@ -724,7 +731,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                             this.nextStatus = status;
                             showModal("#changeApprovalModel");
                         } else {
-                            let message = this.vari[0].FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;
+                            let message = this.lang().FORCE_RE_AUTHENTICATION_FOR_APPROVAL_WARNING;
                             this.showWarningMessageAndUnlock(message);
                         }
                     }
@@ -739,6 +746,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                 "businessUnit": this.userData.businessUnit
             };
             this.gaApprovalsService.getWoApprovalValidationResult(params)
+                .pipe(takeUntilDestroyed(this.destroyRef))
                 .subscribe(data => {
                     if (data.message) {
                         if (data.message === "NO_VALIDATION_REQUIRED") {
@@ -816,6 +824,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             "screenName":         this.screenName
         };
         this.gaApprovalsService.createUpdatePlanApprovals(params)
+            .pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -835,7 +844,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                     }
                     // Send notification after successful mark approval for Work Instructions
                     if (this.screenName === "workInstruction" && this.parentVm) {
-                        this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions.selectedWo?.workOrder, this.parentVm.domain.wiLockModuleCode);
+                        this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions().selectedWo?.workOrder, this.parentVm.domain.wiLockModuleCode);
                     }
                     this.loadGAApprovalsGrid();
                 }
@@ -855,6 +864,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                 "businessUnit": this.userData.businessUnit
             };
             this.gaApprovalsService.getWoApprovalValidationResult(params)
+                .pipe(takeUntilDestroyed(this.destroyRef))
                 .subscribe(data => {
                     if (data.message) {
                         if (data.message === "NO_VALIDATION_REQUIRED") {
@@ -886,6 +896,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             };
             hideModal('#changeApprovalModel');
             this.gaApprovalsService.validateApprovedGrp( params )
+                .pipe(takeUntilDestroyed(this.destroyRef))
                 .subscribe( data => {
                     // TODO: Fix hlog usage - $log.info( 'Received: ', data );
                     if (data.message) {
@@ -918,6 +929,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             "businessUnit": this.userData.businessUnit
         };
         this.gaApprovalsService.getMemoText( params )
+            .pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe( res => {
                 if (res.message) {
                     this.showWarningMessage(res.message);
@@ -961,6 +973,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             };
 
             this.gaApprovalsService.updateApprovalComment( params )
+                .pipe(takeUntilDestroyed(this.destroyRef))
                 .subscribe( data => {
                     if (data.message) {
                         this.showWarningMessage(data.message);
@@ -975,7 +988,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
                             this.notifyParentToUpdateData(refreshData);
                             // Send notification after successful save comments for Work Instructions
                             if (this.screenName === "workInstruction" && this.parentVm) {
-                                this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions.selectedWo?.workOrder, this.parentVm.domain.wiLockModuleCode);
+                                this.parentVm.sendNotificationWithValue(0, this.parentVm.domain.workInstructions().selectedWo?.workOrder, this.parentVm.domain.wiLockModuleCode);
                             }
                             this.unlockGenericRecord();
                             this.updateDmWhereUsedList();
@@ -1007,6 +1020,7 @@ export class GenericApprovalComponent extends BaseComponentController implements
             "approvalList": this.gaApprovalsGridData.filter(row => row.planItem == this.planItem)
         };
         this.gaApprovalsService.sortApprovals( sortApprovalsReqDto )
+            .pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe( (data) => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -1053,10 +1067,20 @@ export class GenericApprovalComponent extends BaseComponentController implements
     }
 
     updateDmWhereUsedList(): void {
-        this.updatecommentsAttachComponent.settings.prevAttachGrp = this.previousMemoAttachement;
-        this.updatecommentsAttachComponent.settings.attachmentGrp = this.parentObject.attachGrpAppr;
-        this.updatecommentsAttachComponent.settings.planNumber = this.planNumber?.toString();
-        this.updatecommentsAttachComponent.settings.planRevision = this.planRevision?.toString();
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.updatecommentsAttachComponent]);
+        const currentSettings = this.updatecommentsAttachComponent.settings();
+        this.updatecommentsAttachSettings = {
+            ...currentSettings,
+            prevAttachGrp: this.previousMemoAttachement,
+            attachmentGrp: this.parentObject.attachGrpAppr,
+            planNumber: this.planNumber?.toString(),
+            planRevision: this.planRevision?.toString()
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.updatecommentsAttachSettings],
+            this.updatecommentsAttachComponent.attachmentService,
+            this.updatecommentsAttachComponent.lang()
+        );
     }
 }// Missing CommonModule export

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -30,7 +30,7 @@ import { FindFormButtonRowComponent } from '../genericFindForm/findFormButtonRow
     ]
 })
 export class DataSegmentFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<DataSegmentFindFormEvent>();
     multiSelect: boolean = false;
     firstLoad: boolean = true;
@@ -84,17 +84,17 @@ export class DataSegmentFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'label',
-                "caption":   this.lang.SEGMENT_NAME
+                "caption":   this.lang()?.SEGMENT_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'defaultSegmentLabel',
-                "caption":   this.lang.DEFAULT_SEGMENT_LABEL
+                "caption":   this.lang()?.DEFAULT_SEGMENT_LABEL
             },
             {
                 "alignment":    'center',
                 "dataField":    'elementType',
-                "caption":      this.lang.SEGMENT_TYPE,
+                "caption":      this.lang()?.SEGMENT_TYPE,
                 "calculateCellValue": (data) => {
                     let segmentType = this.segmentTypeList.find( x => x.id === data.elementType );
                     return data.elementType ? segmentType.name : "";
@@ -103,12 +103,12 @@ export class DataSegmentFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption":   this.lang()?.BUSINESS_UNIT
             },
             {
                 "alignment":    'center',
                 "dataField":    'dataCaptureLevel',
-                "caption":      this.lang.DATA_CAPTURE_LEVEL,
+                "caption":      this.lang()?.DATA_CAPTURE_LEVEL,
                 "calculateCellValue": (data) => {
                     let segmentType = this.getSegmentTypeLevelList().find( x => x.type === data.dataCaptureLevel );
                     return segmentType ? segmentType.name : data.dataCaptureLevel;
@@ -117,7 +117,7 @@ export class DataSegmentFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToOperation',
-                "caption":            this.lang.APPLIES_TO_OPERATION,
+                "caption":            this.lang()?.APPLIES_TO_OPERATION,
                 "dataType":           'boolean',
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToOperation == 'T' || data.appliesToOperation == true) ? true : false;
@@ -127,7 +127,7 @@ export class DataSegmentFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToNC',
-                "caption":            this.lang.APPLIES_TO_NC_NAME,
+                "caption":            this.lang()?.APPLIES_TO_NC_NAME,
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToNC == 'T' || data.appliesToNC == true) ? true : false;
                     return cellvalue;
@@ -136,7 +136,7 @@ export class DataSegmentFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToRI',
-                "caption":            this.lang.APPLIES_TO_RI,
+                "caption":            this.lang()?.APPLIES_TO_RI,
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToRI == 'T' || data.appliesToRI == true) ? true : false;
                     return cellvalue;
@@ -145,7 +145,7 @@ export class DataSegmentFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToIP',
-                "caption":            this.lang.APPLIES_TO_IP,
+                "caption":            this.lang()?.APPLIES_TO_IP,
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToIP == 'T' || data.appliesToIP == true) ? true : false;
                     return cellvalue;
@@ -154,7 +154,7 @@ export class DataSegmentFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToCH',
-                "caption":            this.lang.APPLIES_TO_CH,
+                "caption":            this.lang()?.APPLIES_TO_CH,
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToCH == 'T' || data.appliesToCH == true) ? true : false;
                     return cellvalue;
@@ -163,7 +163,7 @@ export class DataSegmentFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToAM',
-                "caption":            this.lang.APPLIES_TO_AM,
+                "caption":            this.lang()?.APPLIES_TO_AM,
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToAM == 'T' || data.appliesToAM == true) ? true : false;
                     return cellvalue;
@@ -172,7 +172,7 @@ export class DataSegmentFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToDM',
-                "caption":            this.lang.APPLIES_TO_DM,
+                "caption":            this.lang()?.APPLIES_TO_DM,
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToDM == 'T' || data.appliesToDM == true) ? true : false;
                     return cellvalue;
@@ -181,7 +181,7 @@ export class DataSegmentFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToGT',
-                "caption":            this.lang.APPLIES_TO_GT,
+                "caption":            this.lang()?.APPLIES_TO_GT,
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToGT == 'T' || data.appliesToGT == true) ? true : false;
                     return cellvalue;
@@ -190,7 +190,7 @@ export class DataSegmentFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToCA',
-                "caption":            this.lang.APPLIES_TO_CA,
+                "caption":            this.lang()?.APPLIES_TO_CA,
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToCA == 'T' || data.appliesToCA == true) ? true : false;
                     return cellvalue;
@@ -199,7 +199,7 @@ export class DataSegmentFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToSR',
-                "caption":            this.lang.APPLIES_TO_SR,
+                "caption":            this.lang()?.APPLIES_TO_SR,
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToSR == 'T' || data.appliesToSR == true) ? true : false;
                     return cellvalue;
@@ -208,7 +208,7 @@ export class DataSegmentFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToAPQ',
-                "caption":            this.lang.APPLIES_TO_APQ,
+                "caption":            this.lang()?.APPLIES_TO_APQ,
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToAPQ == 'T' || data.appliesToAPQ == true) ? true : false;
                     return cellvalue;
@@ -217,7 +217,7 @@ export class DataSegmentFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToRSK',
-                "caption":            this.lang.APPLIES_TO_RSK,
+                "caption":            this.lang()?.APPLIES_TO_RSK,
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToRSK == 'T' || data.appliesToRSK == true) ? true : false;
                     return cellvalue;
@@ -226,7 +226,7 @@ export class DataSegmentFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToFME',
-                "caption":            this.lang.APPLIES_TO_FME,
+                "caption":            this.lang()?.APPLIES_TO_FME,
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToFME == 'T' || data.appliesToFME == true) ? true : false;
                     return cellvalue;
@@ -235,7 +235,7 @@ export class DataSegmentFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToFleetManagement',
-                "caption":            this.lang.APPLIES_TO_FLEET_MANAGEMENT,
+                "caption":            this.lang()?.APPLIES_TO_FLEET_MANAGEMENT,
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToFleetManagement == 'T' || data.appliesToFleetManagement == true) ? true : false;
                     return cellvalue;
@@ -244,7 +244,7 @@ export class DataSegmentFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToSN',
-                "caption":            this.lang.APPLIES_TO_SN,
+                "caption":            this.lang()?.APPLIES_TO_SN,
                 "calculateCellValue": (data) => {
                     let cellvalue = (data.appliesToSN == 'T' || data.appliesToSN == true) ? true : false;
                     return cellvalue;
@@ -292,7 +292,7 @@ export class DataSegmentFindFormComponent implements OnInit {
         this.angularDataService.findCustomElement(params)
             .subscribe(data =>{
                 if (data.message) {
-                    let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                    let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.updateElementType(data.customElements);
@@ -312,28 +312,28 @@ export class DataSegmentFindFormComponent implements OnInit {
 
     getSegmentTypeList(fromEngr?:boolean) {
         let elementTypes = fromEngr === true ? [
-            { id: 'checkbox', name: this.lang.CHECK_BOX },
-            { id: 'date', name: this.lang.DATE },
-            { id: 'input', name: this.lang.TEXT_FIELD },
-            { id: 'number', name: this.lang.NUMERIC_FIELD },
-            { id: 'dropdown', name: this.lang.DROPDOWN_SELECT }
+            { id: 'checkbox', name: this.lang()?.CHECK_BOX },
+            { id: 'date', name: this.lang()?.DATE },
+            { id: 'input', name: this.lang()?.TEXT_FIELD },
+            { id: 'number', name: this.lang()?.NUMERIC_FIELD },
+            { id: 'dropdown', name: this.lang()?.DROPDOWN_SELECT }
         ] : [
-            { id: 'checkbox', name: this.lang.CHECK_BOX },
-            { id: 'date', name: this.lang.DATE },
-            { id: 'datetimewithstamp', name: this.lang.DATE_AND_TIME },
-            { id: 'input', name: this.lang.TEXT_FIELD },
-            { id: 'number', name: this.lang.NUMERIC_FIELD },
-            { id: 'textarea', name: this.lang.TEXT_BOX },
-            { id: 'attachmentbarWithTextarea', name: this.lang.TEXT_BOX_WITH_ATTACHMENT },
-            { id: 'dropdown', name: this.lang.DROPDOWN_SELECT },
-            { id: 'timeControlled', name: this.lang.TIME_CONTROLLED },
-            { id: 'sectionHeader', name: this.lang.SECTION_HEADER },
-            { id: 'radiogroup', name: this.lang.RADIO_SELECT },
-            { id: 'timeLapseEvent', name: this.lang.TIME_LAPSE_EVENT },
-            { id: 'spcDataEntry', name: this.lang.SPC_DATA_ENTRY },
-            { id: 'customDataCalculation', name: this.lang.CUSTOM_DATA_CALCULATION },
-            { id: 'recordAsset', name: this.lang.RECORD_ASSET_NUMBER_FAMILY },
-            { id: 'receiverInterface', name: this.lang.RECEIVER_INTERFACE }
+            { id: 'checkbox', name: this.lang()?.CHECK_BOX },
+            { id: 'date', name: this.lang()?.DATE },
+            { id: 'datetimewithstamp', name: this.lang()?.DATE_AND_TIME },
+            { id: 'input', name: this.lang()?.TEXT_FIELD },
+            { id: 'number', name: this.lang()?.NUMERIC_FIELD },
+            { id: 'textarea', name: this.lang()?.TEXT_BOX },
+            { id: 'attachmentbarWithTextarea', name: this.lang()?.TEXT_BOX_WITH_ATTACHMENT },
+            { id: 'dropdown', name: this.lang()?.DROPDOWN_SELECT },
+            { id: 'timeControlled', name: this.lang()?.TIME_CONTROLLED },
+            { id: 'sectionHeader', name: this.lang()?.SECTION_HEADER },
+            { id: 'radiogroup', name: this.lang()?.RADIO_SELECT },
+            { id: 'timeLapseEvent', name: this.lang()?.TIME_LAPSE_EVENT },
+            { id: 'spcDataEntry', name: this.lang()?.SPC_DATA_ENTRY },
+            { id: 'customDataCalculation', name: this.lang()?.CUSTOM_DATA_CALCULATION },
+            { id: 'recordAsset', name: this.lang()?.RECORD_ASSET_NUMBER_FAMILY },
+            { id: 'receiverInterface', name: this.lang()?.RECEIVER_INTERFACE }
         ];
         elementTypes.sort((a, b) => a.name.localeCompare(b.name));
         return elementTypes;
@@ -341,8 +341,8 @@ export class DataSegmentFindFormComponent implements OnInit {
 
     getSegmentTypeLevelList() {
         let levelTypes = [
-            { type: 'O', name: this.lang.OPERATION },
-            { type: 'P', name: this.lang.PIECE }
+            { type: 'O', name: this.lang()?.OPERATION },
+            { type: 'P', name: this.lang()?.PIECE }
         ];
         return levelTypes;
     }

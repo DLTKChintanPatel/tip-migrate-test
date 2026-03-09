@@ -40,11 +40,11 @@
 <div class="Header-drawable-wrapper white-bk">
     <div class="row">
         <div class="col-sm-3 col-md-1 col-lg-1">
-            <label>{{vari[0].DAY_OF_WEEK }}</label>
+            <label>{{lang().DAY_OF_WEEK }}</label>
         </div>
         <div class="col-md-5 col-md-3 col-lg-3">
             <select id='dayOfWeekDropdown1' class="form-control" [(ngModel)]="objectData.currentSelectedDay.day" (change)="updateDay()"
-                (focus)="helpModalListener(vari[0].DAY_OF_WEEK, 'Day_of_the_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:0')">
+                (focus)="helpModalListener(lang().DAY_OF_WEEK, 'Day_of_the_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:0')">
                 <option value="{{item.day}}" *ngFor="let item of listOfDays">{{item.day}}</option>
             </select>
         </div>
@@ -276,20 +276,20 @@
     <br/>
     <div class="row">
         <div class="col-sm-3 col-md-2 col-lg-2">
-            <label>{{vari[0].TOTAL_HRS_DAY_WEEK }}</label>
+            <label>{{lang().TOTAL_HRS_DAY_WEEK }}</label>
         </div>
         <div class="col-sm-2 col-md-2 col-lg-2">
             <input id='dayOfWeek25' type="text" [(ngModel)]="objectData.currentSelectedData.hrs" class="form-control" readonly name="none" autocomplete="off"
-            (focus)="helpModalListener(vari[0].TOTAL_HRS_DAY_WEEK, 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:25')" >
+            (focus)="helpModalListener(lang().TOTAL_HRS_DAY_WEEK, 'Total_Hours_for_Day_of_Week', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:25')" >
         </div>
     </div>
     <div class="row">
         <div class="col-sm-3 col-md-2 col-lg-2">
-            <label>{{vari[0].BUSINESS_UNIT}}</label>
+            <label>{{lang().BUSINESS_UNIT}}</label>
         </div>
         <div class="col-sm-2 col-md-2 col-lg-2">
             <input id='dayOfWeek26' type="text" [(ngModel)]="objectData.currentSelectedData.businessUnit" class="form-control" readonly name="none" autocomplete="off"
-            (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:26')" >
+            (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', 'c48689929dec4bc38db903bfff4db5b74c5f3f1d1b2e262f4c45ffd36398718e:26')" >
         </div>
     </div>
 </div>
@@ -303,7 +303,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='dayOfWeekButton9' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='dayOfWeekButton9' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().OK}}</button>
             </div>
         </div>
     </div>

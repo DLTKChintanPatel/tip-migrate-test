@@ -1,36 +1,36 @@
 <!-- --ignore-html-conversion -->
-<tip-code-maintenance-form-view [lang]="vari[0]" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
+<tip-code-maintenance-form-view [lang]="lang()" [domain]="domain" [record]="record" (recordChange)="recordChanged($event)" (onSave)="saveData()">
     <div id="" class="white-bk">
         <div class="row">
             <div class="col-md-3 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel"
-                        >{{vari[0].PASS_OR_FAIL_CODE}}</label>
+                        >{{lang().PASS_OR_FAIL_CODE}}</label>
                     <input id='amPassFailCodeFormView1' id = "passOrFailCode" type="text" maxlength="10" class="form-control uppercase"
                        [disabled]="readOnly || record.rStatus == 'I'"
                         [(ngModel)]="record.pfCode" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" name="none" autocomplete="off"
-                       (focus)="helpModalListener(vari[0].PASS_OR_FAIL_CODE, 'Pass_or_Fail_Code', '5ea7b150372044a85c643d42060cd74ff9ebbbcd9231508ae49d88d71aabd9e9:0')" >
+                       (focus)="helpModalListener(lang().PASS_OR_FAIL_CODE, 'Pass_or_Fail_Code', '5ea7b150372044a85c643d42060cd74ff9ebbbcd9231508ae49d88d71aabd9e9:0')" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel">{{vari[0].DESCRIPTION}}</label>
+                    <label class="wrap-lablel">{{lang().DESCRIPTION}}</label>
                     <input id='amPassFailCodeFormView2' type="text" maxlength="50" class="form-control"
                         [disabled]="readOnly || record.rStatus == 'I'"
                         [(ngModel)]="record.pfCodeDesc" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()" autocomplete="off"  name="none"
-                       (focus)="helpModalListener(vari[0].DESCRIPTION, 'Description', '5ea7b150372044a85c643d42060cd74ff9ebbbcd9231508ae49d88d71aabd9e9:1')"/>
+                       (focus)="helpModalListener(lang().DESCRIPTION, 'Description', '5ea7b150372044a85c643d42060cd74ff9ebbbcd9231508ae49d88d71aabd9e9:1')"/>
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-3 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label>{{vari[0].STATUS}}</label>
+                    <label>{{lang().STATUS}}</label>
                     <select id='amPassFailCodeFormViewDropdown1' class="form-control input-sm" [(ngModel)]="record.pfCodeStatus" (ngModelChange)="codeMaintenanceFormViewComponent.valueChanged()"
                         style="width: 100px" [disabled]="readOnly || record.rStatus == 'I'"
-                       (focus)="helpModalListener(vari[0].STATUS, 'Pass_Fail_Status', '5ea7b150372044a85c643d42060cd74ff9ebbbcd9231508ae49d88d71aabd9e9:2')" >
+                       (focus)="helpModalListener(lang().STATUS, 'Pass_Fail_Status', '5ea7b150372044a85c643d42060cd74ff9ebbbcd9231508ae49d88d71aabd9e9:2')" >
                        <option *ngFor="let option of domain.statusOptions" [value]="option.id"> {{option.name}} </option>
                     </select>
                 </div>
@@ -40,28 +40,28 @@
             <div class="col-md-3 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel"
-                        >{{vari[0].BUSINESS_UNIT}}</label>
+                        >{{lang().BUSINESS_UNIT}}</label>
                     <input id='amPassFailCodeFormView3' type="text" maxlength="40" class="form-control" readonly
                         [(ngModel)]="record.businessUnit" name="none" autocomplete="off"
-                       (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '5ea7b150372044a85c643d42060cd74ff9ebbbcd9231508ae49d88d71aabd9e9:3')" >
+                       (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', '5ea7b150372044a85c643d42060cd74ff9ebbbcd9231508ae49d88d71aabd9e9:3')" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-3 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel">{{vari[0].REVISED_BY}}</label>
+                    <label class="wrap-lablel">{{lang().REVISED_BY}}</label>
                     <input id='amPassFailCodeFormView4' type="text" class="form-control input-sm" [(ngModel)]="record.revisedBy" readonly name="none"
-                   (focus)="helpModalListener(vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '5ea7b150372044a85c643d42060cd74ff9ebbbcd9231508ae49d88d71aabd9e9:4')" />
+                   (focus)="helpModalListener(lang().REVISED_BY, 'Revised_By_or_Reviewed_By', '5ea7b150372044a85c643d42060cd74ff9ebbbcd9231508ae49d88d71aabd9e9:4')" />
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-3 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel">{{vari[0].DATE_REVISED}}</label>
+                    <label class="wrap-lablel">{{lang().DATE_REVISED}}</label>
                     <input id='amPassFailCodeFormView5' type="text" class="form-control input-sm" [value]="dateToFrmtDateDetailed(record.dateRevised)" readonly name="none"
-                   (focus)="helpModalListener(vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '5ea7b150372044a85c643d42060cd74ff9ebbbcd9231508ae49d88d71aabd9e9:5')" />
+                   (focus)="helpModalListener(lang().DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '5ea7b150372044a85c643d42060cd74ff9ebbbcd9231508ae49d88d71aabd9e9:5')" />
                 </div>
             </div>
         </div>

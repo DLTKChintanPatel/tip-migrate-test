@@ -1,14 +1,13 @@
-<!-- --ignore-html-conversion -->
 <div class="white-bk">
     <div class="row">
         <div class="col-xs-12" style="height:300px">
-            <tip-grid #dmActionHistoryListGrid 
-                [gridContainer]="dmActionHistoryGridContainer" 
-                [gridConfig]="dmActionHistoryGridConfig"
-                [results]="dmActionHistoryData" 
-                [stateGenericName]="dmActionHistoryGenericName" 
+            <tip-grid #dmActionHistoryListGrid
+                [gridContainer]="dmActionHistoryGridContainer"
+                [gridConfig]="dmActionHistoryGridConfig()"
+                [results]="dmActionHistoryData()"
+                [stateGenericName]="dmActionHistoryGenericName"
                 [gridHelper]="gridHelper"
-                [lang]="vari[0]"
+                [lang]="lang()"
                 [templates]="[
                     {
                         templateName: 'departmentViewTemplate',
@@ -31,20 +30,20 @@
     <div>
         <div class="row">
             <div class="col-sm-12">
-                {{vari[0].COMMENTS}}
+                {{lang().COMMENTS}}
             </div>
         </div>
         <div class="row">
             <div class="col-sm-12" style="padding-bottom: 25px">
                 <dx-html-editor id='dmActionHistoryHTMLEditor1' #dmActionHistoryComments
-                    [(value)]="currentActionHistoryComments"
+                    [value]="currentActionHistoryComments()"
                     [readOnly]="true"
                     [disabled]="false"
                     [height]="250">
                 </dx-html-editor>
                 <tip-attachment-bar #dmActionHistoryAttachment
-                    [vari]="vari"
-                    [(settings)]="commentsAttachSettings">
+                    [lang]="lang()"
+                    [settings]="commentsAttachSettings()">
                 </tip-attachment-bar>
             </div>
         </div>
@@ -54,22 +53,26 @@
 <ng-template #departmentViewTemplate let-options="options">
     <div class="cell-findform-editbox" >
         {{options.value}}
-        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, vari[0].DEPARTMENT_DETAILS, this.enums.INFO_DRILLDOWN_TYPE.DEPARTMENT)"></i>
+        @if (options.value) {
+            <i class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, lang().DEPARTMENT_DETAILS, this.enums.INFO_DRILLDOWN_TYPE.DEPARTMENT)"></i>
+        }
     </div>
 </ng-template>
 
 <ng-template #actionByViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, vari[0].ACTION_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
+        @if (options.value) {
+            <i class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, lang().ACTION_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
+        }
     </div>
 </ng-template>
 
 <ng-template #afterRespViewTemplate let-options="options">
     <div class="cell-findform-editbox">
         {{options.value}}
-        <i *ngIf="options.value" class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, vari[0].AFTER_RESPONSIBLE, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
+        @if (options.value) {
+            <i class="glyphicon glyphicon-info-sign show-pointer" (click)="viewInfoDrillDown(options.value, lang().AFTER_RESPONSIBLE, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></i>
+        }
     </div>
 </ng-template>
-
-<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDown.componentLoaded"></tip-info-drill-down>

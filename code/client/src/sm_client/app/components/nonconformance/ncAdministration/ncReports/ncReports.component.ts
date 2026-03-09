@@ -28,7 +28,6 @@ import { TipDownloadFileComponent } from 'src/sm_client/app/components/tipBasicC
 export class NcReports extends NcReportsCommonController implements OnInit, OnDestroy{
     ncReportsService: NcReportsService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: NcReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -40,7 +39,6 @@ export class NcReports extends NcReportsCommonController implements OnInit, OnDe
         navigationService: NavigationService, tipSharedService: TipSharedService, router: Router) {
         super("ncReports", ncReportsService, angularDataService, messageDialogBoxService, navigationService, ncReportsDomain, tipSharedService, router);
         this.ncReportsService = ncReportsService;
-        this.vari = this.angularDataService.returnLanguage();
         this.domain = ncReportsDomain;
     }
 

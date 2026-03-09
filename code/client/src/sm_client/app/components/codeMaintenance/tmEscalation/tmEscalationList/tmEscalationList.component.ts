@@ -25,7 +25,6 @@ export class TmEscalationList extends BaseComponentController implements OnInit,
     tmEscalationListService: TmEscalationListService;
     domain: TmEscalationDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GSkillsToEmp> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -41,8 +40,6 @@ export class TmEscalationList extends BaseComponentController implements OnInit,
 
         this.domain = tmEscalationDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -53,7 +50,7 @@ export class TmEscalationList extends BaseComponentController implements OnInit,
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GSkillsToEmp, TmEscalationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.tmEscalationListService.getListGridColumns(this.vari[0]), 
+            this.tmEscalationListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

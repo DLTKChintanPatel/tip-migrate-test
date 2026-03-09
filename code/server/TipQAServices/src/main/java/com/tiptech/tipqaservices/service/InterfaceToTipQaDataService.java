@@ -125,6 +125,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import static com.tiptech.tipqadatamodel.util.ListUtils.isListNullOrEmpty;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -2712,7 +2713,7 @@ public class InterfaceToTipQaDataService {
                         itemMaster.setCustomerReportable("F");
                     } else {
                         String[] defaultProperties = {"traceByHeatCode", "traceByTraceCode", "autoGenSerialNumber"
-                                , "itemCfeGfe", "proprietary", "traceByUid", "traceByWorkOrder", "configurationRequired",
+                                , "itemCfeGfe", "traceByUid", "traceByWorkOrder", "configurationRequired",
                                 "timeControlledItem", "softwareRequired", "hazmatControlled",
                                "softwareType", "setLineReplaceableUnit", "mslLevel", "cotsItem",
                                 "externallyManaged"};
@@ -2736,7 +2737,6 @@ public class InterfaceToTipQaDataService {
                     }
                     itemMaster.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                     itemMaster.setDateModified(dateUtils.getCurrentUTCDate());
-                    itemMaster.setDesignAuthority("F");
                     itemMaster.setReceivingOpportunityCount(1L);
 
                     try {
@@ -3634,10 +3634,10 @@ public class InterfaceToTipQaDataService {
                         countReceiverRecord = stgWoPickListDAO.referentialTraceabilityCount(
                                 stgWoPickList.getBusinessUnit(), stgWoPickList.getComponent(),
                                 stgWoPickList.getBatchLotCode());
-                        List<Object[]> lotControlledHeatCodes = stgWoPickListDAO.getLotControlledHeatCode(
+                        List<String> lotControlledHeatCodes = stgWoPickListDAO.getLotControlledHeatCode(
                                 stgWoPickList.getComponent(), stgWoPickList.getBatchLotCode(), businessUnit);
-                        for (Object[] heatCode : lotControlledHeatCodes) {
-                            heatCodes.add((String) heatCode[0]);
+                        for (String heatCode : lotControlledHeatCodes) {
+                            heatCodes.add(heatCode);
                         }
                     }
                 }
@@ -6397,6 +6397,7 @@ public class InterfaceToTipQaDataService {
                         propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames),
                                 Arrays.stream(stgOnlyProperties)).toArray(String[]::new);
                     } else {
+                        long oldRevision = gOperation.getRevision();
                         gOperation.setRevision(gOperation.getRevision() + 1L);
                         String[] defaultProperties = {"reqSfeWitness", "setRouteCode", "setDefectPopupSn",
                         "setAppliesToIp", "setAppliesToRouting", "setAppliesToNc", "setAppliesToSpc", "setSnPopupType"
@@ -6427,9 +6428,31 @@ public class InterfaceToTipQaDataService {
                     gOperation.setHostOrganization(stgOperation.getHostOrganization());
                     gOperation.setOperationDesc(stgOperation.getOperationDesc());
 
+                    // Copy asset requirements from previous revision if updating existing operation
+                    List<OpCritRequiredTools> requiredToolsToSave = null;
+                    if (!newRecord) {
+                        long oldRevision = gOperation.getRevision() - 1L; // We just incremented it above
+                        List<OpCritRequiredTools> previousRevisionTools = gOperationDAO.getOpCriteriaReqToolList(
+                            gOperation.getOperationCode(),
+                            oldRevision,
+                            gOperation.getBusinessUnit(),
+                            gOperation.getPlanNumber(),
+                            gOperation.getPlanRevision()
+                        );
+                        if(previousRevisionTools != null && !previousRevisionTools.isEmpty()) {
+                            requiredToolsToSave = new ArrayList<>();
+                            for(OpCritRequiredTools oldTool : previousRevisionTools) {
+                                OpCritRequiredTools newTool = new OpCritRequiredTools();
+                                newTool.setAssetName(oldTool.getAssetName());
+                                newTool.setAssetType(oldTool.getAssetType());
+                                requiredToolsToSave.add(newTool);
+                            }
+                        }
+                    }
+
                     Boolean saveResult = true;
                     try {
-                        gOperationDAO.saveOrUpdateOperationCode(gOperation, newRecord, null, null);
+                        gOperationDAO.saveOrUpdateOperationCode(gOperation, newRecord, null, requiredToolsToSave);
                         if (newRecord) {
                             GOperationExt routingExt = gOperationDAO.getGRoutingExt(gOperation);
                             gOperationDAO.UpdateOperationCodePlanApprovalStatus(routingExt);
@@ -7504,7 +7527,7 @@ public class InterfaceToTipQaDataService {
             if (!isNullorEmpty(stgReceiver.getWarehouse())) {
                 warehouseList = warehouseDAO.getWarehouse(stgReceiver.getWarehouse(), businessUnits);
             }
-            if(warehouseList != null && !warehouseList.isEmpty() && !isNullorEmpty(warehouseList.get(0).getCountry())) {
+            if(!isListNullOrEmpty(warehouseList) && !isNullorEmpty(warehouseList.get(0).getCountry())) {
                 riRecord.setCountry(warehouseList.get(0).getCountry());
             } else {
                 RiSetup riSetup = riSetupDAO.getSiConfig(riRecord.getBusinessUnit());
@@ -7529,6 +7552,14 @@ public class InterfaceToTipQaDataService {
     }
 
     private void updateRiRecordDefaults(RiRecord riRecord, Map<String, String> defaultReceiverValues) {
+        // BUG FIX 2508965: Commented out dfltKeyRelVal logic for supplier, manufacturer, partNumber, and partFamily
+        // Per the RI Parameters label: "Substitute value to be used when supplier, manufacturer, part number or
+        // part family is not used IN A RELATION or either is null"
+        // "IN A RELATION" means this value should ONLY be applied to RI_MASTER (relation/template records),
+        // NOT to RI_RECORD (actual receiver/inspection records).
+        // Historically, this parameter was never intended to add N/A values to Receivers or Criteria.
+
+        /*
         String dfltKeyValue = defaultReceiverValues.get("dfltKeyValue");
         if(!isNullorEmpty(dfltKeyValue)) {
             if (isNullorEmpty(riRecord.getSupplier())) {
@@ -7547,6 +7578,7 @@ public class InterfaceToTipQaDataService {
                 riRecord.setPartFamily(dfltKeyValue);
             }
         }
+        */
 
         if(isNullorEmpty(riRecord.getPartGroup())) {
             riRecord.setPartGroup(defaultReceiverValues.get("partGroup"));
@@ -11383,7 +11415,7 @@ stgSpecificCriteria.getSiteCode() : null,
             return true;
         }
 
-        Long receivedQuantity;
+        BigDecimal receivedQuantity;
         List<StgSerialNum> stgSerialNums;
 
         if("T".equals(stgReceiver.getIsSerialControlled()) || "T".equals(stgReceiver.getIsTraceableControlled())) {
@@ -11391,7 +11423,9 @@ stgSpecificCriteria.getSiteCode() : null,
             if(isNull(stgSerialNums) || stgSerialNums.isEmpty()) {
                 return false;
             } else if("T".equals(stgReceiver.getIsSerialControlled())) {
-                receivedQuantity = stgSerialNums.stream().mapToLong(s -> s.getQuantity().longValue()).sum();
+                receivedQuantity = stgSerialNums.stream()
+                        .map(s -> s.getQuantity())
+                        .reduce(BigDecimal.ZERO, BigDecimal::add);
             } else {
                 receivedQuantity = stgSerialNums.stream()
                         .filter(s -> !isNullorEmpty(s.getDateCode())
@@ -11399,9 +11433,10 @@ stgSpecificCriteria.getSiteCode() : null,
                                 || !isNullorEmpty(s.getHeatCode())
                                 || !isNullorEmpty(s.getTraceCode())
                                 || !isNull(s.getShelfLifeExpire()))
-                        .mapToLong(s -> s.getQuantity().longValue()).sum();
+                        .map(s -> s.getQuantity())
+                        .reduce(BigDecimal.ZERO, BigDecimal::add);
             }
-            return receivedQuantity.equals(stgReceiver.getLotQty().longValue());
+            return receivedQuantity.compareTo(stgReceiver.getLotQty()) == 0;
         }
         return true;
     }

@@ -107,7 +107,7 @@ export class GtTypeList extends GtTypeCommonController implements OnInit, OnDest
 
     getGtTypeListGridConfigs(): TipGridConfig<ExtendedGtType> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gtTypeListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.gtTypeListService.getGTTypeListGridColumns(this.vari[0]);
+        gridConfig.columns = this.gtTypeListService.getGTTypeListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 500;

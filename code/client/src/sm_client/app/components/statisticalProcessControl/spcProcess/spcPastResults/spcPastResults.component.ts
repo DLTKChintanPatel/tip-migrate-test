@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, ChangeDetectionStrategy, ChangeDetectorRef, signal, computed } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';import * as lodash from 'lodash';
@@ -21,16 +21,19 @@ import { SpcPastResultsService } from './spcPastResults.service';
 import { MESSAGE_DIALOG_BOX } from 'src/sm_client/app/components/common/enums-angular';
 import { SpcSubgroupDTO } from 'src/sm_client/app/common/dataservice/dto/spcSubgroupDTO.model';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
+import { isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'spc-past-results',
     templateUrl: './spcPastResults.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
-        RouterModule,        GridComponent,
+        RouterModule,
+        GridComponent,
         FormsModule
-    ],    
+    ],
 })
 export class SpcPastResultsComponent extends BaseComponentController implements OnInit, OnDestroy {
     spcPastResultsService: SpcPastResultsService;
@@ -39,12 +42,42 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
     messageDialogBoxService: MessageDialogBoxService;
     spcPartResultsCaTypeGridContainer: string;
     tipSharedService : TipSharedService;
-    caTypeListGridConfig: TipGridConfig<any>;
-    caTypeListGridData: CaType[] ;
-    @ViewChild('spcPartResultGridComponent') spcPartResultGridComponent: GridComponent;
+    spcPartResultGridComponent = viewChild.required<GridComponent>('spcPartResultGridComponent');
     setup: any;
 
-    constructor(spcPastResultsService : SpcPastResultsService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, router: Router){
+    // Signal properties for grid
+    caTypeListGridConfig = signal<TipGridConfig<any> | null>(null);
+    caTypeListGridData = signal<CaType[]>([]);
+
+    // Signal properties for navigation state
+    gridDataResults = signal<any[]>([]);
+    currentRecordIndex = signal<number>(0);
+
+    // Signal properties for Create CA button state
+    caPwadminAllowDocumentCreation = signal<string>('F');
+    sessionAvailable = signal<boolean>(false);
+    readOnly = signal<boolean>(false);
+
+    // Computed signals for button states
+    allowPrevRecord = computed(() =>
+        this.gridDataResults().length > 1 && this.currentRecordIndex() > 0
+    );
+    allowNextRecord = computed(() =>
+        this.gridDataResults().length > 1 && this.currentRecordIndex() < this.gridDataResults().length - 1
+    );
+    allowFirstRecord = computed(() =>
+        this.gridDataResults().length > 1 && this.currentRecordIndex() > 0
+    );
+    allowLastRecord = computed(() =>
+        this.gridDataResults().length > 1 && this.currentRecordIndex() < this.gridDataResults().length - 1
+    );
+
+    // Computed signal for Create CA button disabled state
+    createCaButtonDisabled = computed(() =>
+        this.caPwadminAllowDocumentCreation() !== 'T' || !this.sessionAvailable() || this.readOnly()
+    );
+
+    constructor(spcPastResultsService : SpcPastResultsService, spcPastResultsDomain: SpcPastResultsDomain, navigationService: NavigationService, tipSharedService: TipSharedService, angularDataService: AngularDataService, router: Router, private cdr: ChangeDetectorRef){
         super("spcPastResults", angularDataService, navigationService, spcPastResultsDomain,  tipSharedService, router);
         
         this.spcPastResultsService = spcPastResultsService;
@@ -55,7 +88,6 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
         this.angularDataService = angularDataService;
         this.spcPartResultsCaTypeGridContainer = "spcPartResultsCaTypeGridContainer";
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         if (!this.angularDataService.getCaReturning() && !this.tipSharedService.stateInfoService.getPreviousState().includes("/app/statisticalprocesscontrol/spcpastresults")) {
             this.domain.clear();
         }
@@ -66,23 +98,22 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
         }, 0);
 
         this.domain.readOnly = !this.userData.menuAccessMap.SPCfrmSpcPastResults302 || this.userData.menuAccessMap.SPCfrmSpcPastResults302.accessType !== 'E' || this.userData.businessUnitObj.buIsMasterBu !== 'F';
+        this.readOnly.set(this.domain.readOnly);
         // TODO: Fix hlog usage - $log.info("SpcPastResults:", this);
-        if (!this.vari) {
-            this.initLanguage();
-        }
 
-        if (this.vari) {
-            this.caTypeListGridConfig = this.getCaTypeListGridConfigs();
-        } else {
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-                this.vari = this.angularDataService.returnLanguage();
-                this.caTypeListGridConfig = this.getCaTypeListGridConfigs();
+                this.caTypeListGridConfig.set(this.getCaTypeListGridConfigs());
+                this.cdr.markForCheck();
             });
+        } else {
+            this.caTypeListGridConfig.set(this.getCaTypeListGridConfigs());
+            this.cdr.markForCheck();
         }
 
         let self = this;
         this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            self.vari = self.angularDataService.returnLanguage();
+            self.cdr.markForCheck();
         });
 
         this.getPwadmin();
@@ -94,6 +125,42 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
 
     ngOnInit(): void {
         super.onInit();
+
+        // Initialize signals from domain
+        if (this.domain.gridDataResults) {
+            this.gridDataResults.set(this.domain.gridDataResults);
+        }
+        if (this.domain.currentRecordIndex !== undefined) {
+            this.currentRecordIndex.set(this.domain.currentRecordIndex);
+        }
+
+        // Initialize sessionAvailable signal based on currentSelectedRecord
+        if (this.domain.currentSelectedRecord &&
+            !(Object.keys(this.domain.currentSelectedRecord).length === 0 && this.domain.currentSelectedRecord.constructor === Object)) {
+            this.sessionAvailable.set(true);
+        } else {
+            this.sessionAvailable.set(false);
+        }
+
+        // Subscribe to domain events to sync signals
+        this.subscribeToEventQueueService(this.domain, 'SPC_PAST_RESULTS_RECORD_CHANGED', () => {
+            if (this.domain.gridDataResults) {
+                this.gridDataResults.set(this.domain.gridDataResults);
+            }
+            if (this.domain.currentRecordIndex !== undefined) {
+                this.currentRecordIndex.set(this.domain.currentRecordIndex);
+            }
+            // Sync sessionAvailable when record changes
+            if (this.domain.currentSelectedRecord &&
+                !(Object.keys(this.domain.currentSelectedRecord).length === 0 && this.domain.currentSelectedRecord.constructor === Object)) {
+                this.sessionAvailable.set(true);
+            } else {
+                this.sessionAvailable.set(false);
+            }
+            this.cdr.markForCheck();
+        });
+
+        this.cdr.markForCheck();
     }
 
     getPwadmin () {
@@ -104,54 +171,43 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
         this.spcPastResultsService.getCaPwAdmin(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info('get pwadmin: ', data);
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.caPwadmin = data.caPwadmin;
+                this.caPwadminAllowDocumentCreation.set(data.caPwadmin?.allowDocumentCreation || 'F');
             }
         });
-    }
-
-    allowPrevRecord() {
-        return this.domain.gridDataResults && this.domain.gridDataResults.length > 1 && this.domain.currentRecordIndex > 0;
     }
 
     prevRecord() {
         if (this.allowPrevRecord()) {
             this.domain.currentRecordIndex--;
+            this.currentRecordIndex.set(this.domain.currentRecordIndex);
             this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
         }
-    }
-
-    allowNextRecord() {
-        return this.domain.gridDataResults && this.domain.gridDataResults.length > 1 && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1;
     }
 
     nextRecord() {
         if (this.allowNextRecord()) {
             this.domain.currentRecordIndex++;
+            this.currentRecordIndex.set(this.domain.currentRecordIndex);
             this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
         }
-    }
-
-    allowFirstRecord() {
-        return this.domain.gridDataResults && this.domain.gridDataResults.length > 1 && this.domain.currentRecordIndex > 0;
     }
 
     firstRecord() {
         if (this.allowFirstRecord()) {
             this.domain.currentRecordIndex = 0;
+            this.currentRecordIndex.set(0);
             this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
         }
-    }
-
-    allowLastRecord() {
-        return this.domain.gridDataResults && this.domain.gridDataResults.length > 1 && this.domain.currentRecordIndex < this.domain.gridDataResults.length - 1;
     }
 
     lastRecord() {
         if (this.allowLastRecord()) {
             this.domain.currentRecordIndex = this.domain.gridDataResults.length - 1;
+            this.currentRecordIndex.set(this.domain.currentRecordIndex);
             this.setRecord(this.domain.gridDataResults[this.domain.currentRecordIndex]);
         }
     }
@@ -160,8 +216,10 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
         this.domain.currentSelectedRecord = record;
         if (Object.keys(this.domain.currentSelectedRecord).length === 0 && this.domain.currentSelectedRecord.constructor === Object) {
             this.domain.sessionAvailable = false;
+            this.sessionAvailable.set(false);
         } else {
             this.domain.sessionAvailable = true;
+            this.sessionAvailable.set(true);
         }
         this.domain.dispatchEvent('SPC_PAST_RESULTS_RECORD_CHANGED');
     }
@@ -173,24 +231,25 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
         this.spcPastResultsService.getCaTypesListForSpc(params).subscribe(data => {
             // TODO: Fix hlog usage - $log.info('Received: ', data);
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.caTypeListGridData = data.caTypes;
-                if (this.caTypeListGridData.length > 1) {
+                this.caTypeListGridData.set(data.caTypes);
+                this.cdr.markForCheck();
+                if (this.caTypeListGridData().length > 1) {
                     //angular.element('#caTypeModal').modal('show');
                     showModal("#caTypeModal");
-                } else if (this.caTypeListGridData.length == 1) {
-                    this.createCaWithCaType(this.caTypeListGridData[0]);
+                } else if (this.caTypeListGridData().length == 1) {
+                    this.createCaWithCaType(this.caTypeListGridData()[0]);
                 } else {
-                    this.messageDialogBoxService.show(this.vari[0].NO_TYPES_AVAILABLE, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.lang().NO_TYPES_AVAILABLE, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }
         });
     }
 
     selectedCaType() {
-        let rows = this.spcPartResultGridComponent.getGridInstance().getSelectedRowsData();
+        let rows = this.spcPartResultGridComponent().getGridInstance().getSelectedRowsData();
         if (rows.length > 0) {
             this.createCaWithCaType(rows[0]);
         }
@@ -201,14 +260,14 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
             let params = { "businessUnit": this.userData.businessUnit };
             return firstValueFrom(this.angularDataService.getSpcSetup(params).pipe(map(response => response.body ))).then(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else if (data.spcSetupList.length > 0) {
                     this.setup = data.spcSetupList[0];
                     return true;
                 } else {
-                    this.messageDialogBoxService.show(this.vari[0].NO_SPC_SETUP_AVAILABLE, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.lang().NO_SPC_SETUP_AVAILABLE, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
             });
@@ -319,7 +378,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
         };
         this.spcPastResultsService.getCaRecord(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 // TODO: Fix hlog usage - $log.info('getCaRecord', data);
@@ -401,7 +460,7 @@ export class SpcPastResultsComponent extends BaseComponentController implements 
 
     getCaTypeListGridConfigs () {
         let gridConfig = GridComponent.getGridDefaultConfig(this.spcPartResultsCaTypeGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.spcPastResultsService.getCaTypeListGridColumns( this.vari[0] );
+        gridConfig.columns = this.spcPastResultsService.getCaTypeListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

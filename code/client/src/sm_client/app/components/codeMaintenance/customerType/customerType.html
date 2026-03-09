@@ -2,7 +2,7 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vari[0].CUSTOMER_TYPE}}</h4>
+            <h4>{{ lang().CUSTOMER_TYPE}}</h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
@@ -17,7 +17,7 @@
                 <button id='customerTypeButton7' class="btn" title="Save" [disabled]="disableSaveOrCancel()" [hidden]="domain.currentSelectedRecord?.rstatus == 'I'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button id='customerTypeButton8' class="btn" title="Cancel" [disabled]="disableSaveOrCancel()" [hidden]="domain.currentSelectedRecord?.rstatus == 'I'" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
                 
-                <button id='customerTypeButton9' class="btn btn-primary" title="{{vari[0].REACTIVATE}}" [disabled]="disableReactivate()" [hidden]="!domain.currentSelectedRecord?.rstatus || domain.currentSelectedRecord?.rstatus != 'I'" (click)="openReactiveConfirmModal()">{{ vari[0].REACTIVATE }}</button>               
+                <button id='customerTypeButton9' class="btn btn-primary" title="{{lang().REACTIVATE}}" [disabled]="disableReactivate()" [hidden]="!domain.currentSelectedRecord?.rstatus || domain.currentSelectedRecord?.rstatus != 'I'" (click)="openReactiveConfirmModal()">{{ lang().REACTIVATE }}</button>               
             </div>
         </div>
     </div>
@@ -28,19 +28,19 @@
             <li role="presentation" routerLinkActive="active">
                 <a id="tab_7_query" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/customertype/customertypequery']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].QUERY}}
+                    {{lang().QUERY}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="tab_7_list" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/customertype/customertypelist']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].LIST}}
+                    {{lang().LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="tab_7_form_view" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/customertype/customertypeformview']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].FORM_VIEW}}
+                    {{lang().FORM_VIEW}}
                 </a>
             </li>
         </ul>

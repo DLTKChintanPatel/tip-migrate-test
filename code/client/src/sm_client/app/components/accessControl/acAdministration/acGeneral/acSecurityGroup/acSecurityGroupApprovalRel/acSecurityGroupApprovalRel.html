@@ -3,19 +3,19 @@
     <div class="row ">
         <div class="col-md-12">
             <div class="pull-right">
-                <button id='acSecurityGroupApprovalRelButton1' class="btn btn-sm" attr.title="{{vari[0].NEW}}" [disabled]="(objectIsEmpty(domain.currentSelectedRecord) || relationDataEdited == true || domain.viewOnly)"
+                <button id='acSecurityGroupApprovalRelButton1' class="btn btn-sm" attr.title="{{lang().NEW}}" [disabled]="(objectIsEmpty(domain.currentSelectedRecord) || relationDataEdited == true || domain.viewOnly)"
                     (click)="addSecurityGroupRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='acSecurityGroupApprovalRelButton2' class="btn btn-sm" attr.title="{{vari[0].DELETE}}" [disabled]="(objectIsEmpty(domain.currentSelectedRecord) || relationDataEdited == true || domain.viewOnly || disableDeleteButton || !selectedRelation || secGrpToApprRelationGridData.length === 0)"
+                <button id='acSecurityGroupApprovalRelButton2' class="btn btn-sm" attr.title="{{lang().DELETE}}" [disabled]="(objectIsEmpty(domain.currentSelectedRecord) || relationDataEdited == true || domain.viewOnly || disableDeleteButton || !selectedRelation || secGrpToApprRelationGridData.length === 0)"
                     (click)="deleteSecurityGroupRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='acSecurityGroupApprovalRelButton3' class="btn btn-sm" attr.title="{{vari[0].SAVE}}" [disabled]="relationDataEdited == false || domain.viewOnly"
+                <button id='acSecurityGroupApprovalRelButton3' class="btn btn-sm" attr.title="{{lang().SAVE}}" [disabled]="relationDataEdited == false || domain.viewOnly"
                     (click)="saveSecurityGroupRelation()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='acSecurityGroupApprovalRelButton4' class="btn btn-sm" attr.title="{{vari[0].CANCEL}}" [disabled]="relationDataEdited == false || domain.viewOnly"
+                <button id='acSecurityGroupApprovalRelButton4' class="btn btn-sm" attr.title="{{lang().CANCEL}}" [disabled]="relationDataEdited == false || domain.viewOnly"
                     (click)="rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
@@ -28,7 +28,7 @@
                 [gridContainer]="gridListContainer" 
                 [gridConfig]="gridListConfig" 
                 [results]="secGrpToApprRelationGridData"
-                [lang]="vari[0]" 
+                [lang]="lang()" 
                 [templates]="[
                     {
                         templateName: 'approvalGroupViewTemplate',
@@ -63,7 +63,7 @@
 </ng-template>
 
 <tip-reassignee-find-form 
-    [lang]="vari[0]" 
+    [lang]="lang()" 
     [fromModuleScreen]="fromModuleScreen" 
     [approvalOnly]="true"
     [parentScope]="thisContext">

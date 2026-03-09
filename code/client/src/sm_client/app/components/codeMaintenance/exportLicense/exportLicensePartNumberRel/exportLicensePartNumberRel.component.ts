@@ -43,7 +43,6 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
     domain: ExportLicenseDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     multiSelectPartNumberFindForm: boolean;
     partNumberRelationListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>;
     lowerPartNumberRelationListGridConfig: TipGridConfig<AcExportLicenseDetailDTO>;
@@ -162,7 +161,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.partNumberRelationListGridContainer);
-        gridConfig.columns = this.exportLicensePartNumberRelService.getUpperPartNumberListGridColumns(this.vari[0]);
+        gridConfig.columns = this.exportLicensePartNumberRelService.getUpperPartNumberListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
@@ -236,7 +235,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
                 e.data.partNumber = lodash.toUpper(e.data.partNumber);
             }
             if (this.checkIfSameRecordExist(e.data.partNumber)) {
-                let warningMessage = this.getVariMessage(this.vari[0].PART_NUMBER_RECORD_EXPORT_REL_EXIST);
+                let warningMessage = this.getVariMessage(this.lang().PART_NUMBER_RECORD_EXPORT_REL_EXIST);
                 warningMessage = warningMessage.replace("%1%", e.data.partNumber);
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 if (this.relationNewRecord) {
@@ -255,7 +254,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
 
     getLowerListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.lowerPartNumberRelationListGridContainer);
-        gridConfig.columns = this.exportLicensePartNumberRelService.getLowerPartNumberListGridColumns(this.vari[0]);
+        gridConfig.columns = this.exportLicensePartNumberRelService.getLowerPartNumberListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {
@@ -327,7 +326,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
                 e.data.partNumber = lodash.toUpper(e.data.partNumber);
             }
             if (this.checkIfSameRecordExist(e.data.partNumber)) {
-                let warningMessage = this.getVariMessage(this.vari[0].PART_NUMBER_RECORD_EXPORT_REL_EXIST);
+                let warningMessage = this.getVariMessage(this.lang().PART_NUMBER_RECORD_EXPORT_REL_EXIST);
                 warningMessage = warningMessage.replace("%1%", e.data.partNumber);
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 if (this.relationNewRecord) {
@@ -346,7 +345,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
 
     getBomPartRevisionGrid (  ) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.bomPartRevListGridContainer);
-        gridConfig.columns = this.exportLicensePartNumberRelService.getBomPartRevListGridColumns(this.vari[0]);
+        gridConfig.columns = this.exportLicensePartNumberRelService.getBomPartRevListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
@@ -372,7 +371,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
     }
 
     deletePartNumberRelation(isFromLower?: boolean) {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     if (isFromLower) {
@@ -458,7 +457,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
             }
         }
         if (duplicateList.length > 0) {
-            let warningMessage = this.getVariMessage(this.vari[0].PART_NUMBER_RECORD_EXPORT_REL_EXIST);
+            let warningMessage = this.getVariMessage(this.lang().PART_NUMBER_RECORD_EXPORT_REL_EXIST);
             warningMessage = warningMessage.replace("%1%", duplicateList.join());
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             if (this.relationNewRecord) {
@@ -585,7 +584,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
                     this.getUpperLevelPartRevListInfo(rows[0], false);
                 }
             } else {
-                let warningMessage = this.getVariMessage(this.vari[0].PART_NUMBER_RECORD_EXPORT_REL_EXIST);
+                let warningMessage = this.getVariMessage(this.lang().PART_NUMBER_RECORD_EXPORT_REL_EXIST);
                 warningMessage = warningMessage.replace("%1%", rows[0].partNumber);
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             }
@@ -616,7 +615,7 @@ export class ExportLicensePartNumberRel extends ExportLicenseCommonController im
                 } else {
                     if ( data.snLowerBomList.length > 0 ) {
                         this.newLowerPartList = data.snLowerBomList;
-                        let lowerPnAddMessage = this.vari[0].ADD_LOWER_LEVEL_IDENTURE_BOM;
+                        let lowerPnAddMessage = this.lang().ADD_LOWER_LEVEL_IDENTURE_BOM;
                         this.messageDialogBoxService.show(lowerPnAddMessage, MESSAGE_DIALOG_BOX.YESNOCANCEL).then (res => {
                             if (res == MESSAGE_DIALOG_BOX.YES) {
                                 this.addLowerPn();

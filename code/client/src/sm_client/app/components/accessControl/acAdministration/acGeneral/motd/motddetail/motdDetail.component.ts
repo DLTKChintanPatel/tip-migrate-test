@@ -377,7 +377,7 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
         params.motd.expireDate = dateToFrmtDate(params.motd.expireDate);
         this.motdDetailService.saveOrUpdateMotd(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.motd) {
                 let motd: ExtendedGMotd = data.motd;
@@ -560,17 +560,27 @@ export class MotdDetail extends MotdCommonController implements OnInit, OnDestro
     }
 
     updateDmWhereUsedList(): void {
-        this.motdDetailAttachments.settings.prevAttachGrp = this.motdDetailAttachments.settings.attachmentGrp;
-        this.motdDetailAttachments.settings.attachmentGrp = this.domain.selectedRow.attachmentGrp;
-        this.motdDetailAttachments.settings.additionalDmWhereUsedData = lodash.cloneDeep(getAdditionalDmWhereUsedData(null,
-            null, null, "Message of the Day", this.record.motdTitle));
-        this.motdDetailAttachments.settings.whereUsedModule = "AC"
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.motdDetailAttachments]);
+        const currentSettings = this.motdDetailAttachments.settings();
+        this.motdAttachmentSettings = {
+            ...currentSettings,
+            prevAttachGrp: currentSettings.attachmentGrp,
+            attachmentGrp: this.domain.selectedRow.attachmentGrp,
+            additionalDmWhereUsedData: lodash.cloneDeep(getAdditionalDmWhereUsedData(null,
+                null, null, "Message of the Day", this.record.motdTitle)),
+            whereUsedModule: "AC"
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.motdAttachmentSettings],
+            this.motdDetailAttachments.attachmentService,
+            this.motdDetailAttachments.lang()
+        );
     }
 
     updateDmWhereAfterTitleUpdate(prevTitle?: string, currTitle?: string): void {
-        if(this.record.motdSn > 0 && this.motdDetailAttachments.settings.prevAttachGrp ==
-            this.motdDetailAttachments.settings.attachmentGrp && prevTitle != currTitle) {
+        if(this.record.motdSn > 0 && this.motdAttachmentSettings.prevAttachGrp ==
+            this.motdAttachmentSettings.attachmentGrp && prevTitle != currTitle) {
                this.applyDmWhereUsedChanges(this.userData.businessUnit, "AC", currTitle, prevTitle, null);
         }
     }

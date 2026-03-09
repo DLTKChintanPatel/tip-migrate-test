@@ -29,7 +29,6 @@ export class PlanningTypeFormView extends PlanningTypeCommonController implement
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
     record: any;
-    vari: any[];
     readOnly: boolean;
     segmentRecord: any;
     viewOnly: boolean;
@@ -89,7 +88,7 @@ export class PlanningTypeFormView extends PlanningTypeCommonController implement
         let isValid = true;
         if (!this.record.planningType) {
             isValid = false;
-            let warningMessage = this.vari[0].PLEASE_ENTER_A_PLANNING_TYPE_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_PLANNING_TYPE_BEFORE_CONTINUING : "PLEASE_ENTER_A_PLANNING_TYPE_BEFORE_CONTINUING";
+            let warningMessage = this.lang().PLEASE_ENTER_A_PLANNING_TYPE_BEFORE_CONTINUING ? this.lang().PLEASE_ENTER_A_PLANNING_TYPE_BEFORE_CONTINUING : "PLEASE_ENTER_A_PLANNING_TYPE_BEFORE_CONTINUING";
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                     $("#planningType").focus();
@@ -97,7 +96,7 @@ export class PlanningTypeFormView extends PlanningTypeCommonController implement
             });
         } else if (!this.record.planningDesc) {
             isValid = false;
-            let warningMessage = this.vari[0].PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING : "PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING";
+            let warningMessage = this.lang().PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING ? this.lang().PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING : "PLEASE_ENTER_A_DESCRIPTION_BEFORE_CONTINUING";
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                     $("#description").focus();
@@ -125,8 +124,8 @@ export class PlanningTypeFormView extends PlanningTypeCommonController implement
         this.planningTypeFormViewService.saveOrUpdatePlanningType(params).subscribe(data => {
             if (data.message) {
                 //DUPLICATE_RECORD_IN_OTHER_BU
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                warningMessage = warningMessage.replace("%1%", this.vari[0].PLANNING_TYPE);
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                warningMessage = warningMessage.replace("%1%", this.lang().PLANNING_TYPE);
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 $("#planningType").focus();
             } else if (data.gPlanningType) {
@@ -163,7 +162,7 @@ export class PlanningTypeFormView extends PlanningTypeCommonController implement
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

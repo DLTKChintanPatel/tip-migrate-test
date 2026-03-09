@@ -15,14 +15,14 @@
                 style="padding:10px; height: inherit;"
                 [hidden]="!isVisible">
                 <div class="form-group col-md-12 tip-ui-sortable-item" *ngFor="let element of elementsArray">
-                    <tip-qa-ui [element]="element" [lang]="lang"></tip-qa-ui>
+                    <tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>
                 </div>
                 <div style="clear:both"></div>
             </tip-ui-sortable>
         </ng-container>
         <ng-template #withoutSortableTemplate>
             <div class="form-group col-md-12" *ngFor="let element of elementsArray">
-                <tip-qa-ui [element]="element" [lang]="lang"></tip-qa-ui>
+                <tip-qa-ui [element]="element" [lang]="lang()"></tip-qa-ui>
             </div>
         </ng-template>
     </div>

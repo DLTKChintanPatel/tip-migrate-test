@@ -1,6 +1,6 @@
 'use strict';
 
-import { Component, OnInit, Inject, Input } from '@angular/core';
+import { Component, OnInit, Input, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -17,7 +17,9 @@ import { GenericCodeMaintenanceCommonController } from '../genericCodeMaintenanc
     imports: [
         CommonModule,
         FormsModule
-    ],  })
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
+})
 export class GenericCodeMaintenanceQueryComponent extends GenericCodeMaintenanceCommonController implements OnInit{
 	@Input() domain: CodeMaintenanceDomainInterface<any, any>;
 
@@ -27,12 +29,5 @@ export class GenericCodeMaintenanceQueryComponent extends GenericCodeMaintenance
 
 	ngOnInit(): void {
 		super.onInit(this.domain);
-	}
-
-	performQuery(): void {
-		// Dispatch query event to trigger query execution
-		if (this.domain) {
-			this.domain.dispatchEvent('QUERY_REQUESTED');
-		}
 	}
 }

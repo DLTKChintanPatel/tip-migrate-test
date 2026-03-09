@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
@@ -15,12 +15,9 @@ export class CriteriaClassificationCommonController extends BaseComponentControl
        
         this.domain = criteriaClassificationDomain;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.criticalityCodeList = ['', 'Major', 'Minor', 'Critical'];
 
-        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', ()=> {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
 
         this.setAccess();
     }

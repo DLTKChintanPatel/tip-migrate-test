@@ -51,7 +51,6 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
     angularDataService: AngularDataService;
     domain: ExportLicenseDomain;
     navigationService: NavigationService;
-    vari: any[];
     readOnly: boolean;
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
     @ViewChild("commentAttachment") commentAttachment: TipAttachmentBarComponent;
@@ -254,7 +253,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('getExportLicenseAuditTrailData ', data);
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.auditExportLicenseGridData = data.exportLicenseHistoryList ? data.exportLicenseHistoryList : [];
@@ -266,7 +265,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
 
     getAuditExportLicenseGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.auditExportLicenseGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.exportLicenseFormViewService.getExportLicenseAuditGridColumns(this.vari[0]);
+        gridConfig.columns = this.exportLicenseFormViewService.getExportLicenseAuditGridColumns(this.lang());
         gridConfig.height = 300;
         gridConfig.paging = {
             "enabled":  false,
@@ -327,7 +326,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
             .subscribe(data => {
                 // TODO: Fix hlog usage - $log.info('getExportLicenseData: ', data);
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.auditExportLicenseRelations = data.exportLicenseRelations;
@@ -342,7 +341,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
     //Audit Trail Login Id Relation
     getAuditLoginIdRelationListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.auditLoginIdRelationListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.exportLicenseFormViewService.getAuditLoginIdRelationListGridColumns(this.vari[0]);
+        gridConfig.columns = this.exportLicenseFormViewService.getAuditLoginIdRelationListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
@@ -354,7 +353,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
     //Audit Trail Upper Part Num Rel
     getAuditUpperPartNumRelListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.auditUpperPartNumRelListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.exportLicenseFormViewService.getAuditUpperPartNumRelListColumns(this.vari[0]);
+        gridConfig.columns = this.exportLicenseFormViewService.getAuditUpperPartNumRelListColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
@@ -366,7 +365,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
     //Audit Trail Lower Part Num Rel
     getAuditLowerPartNumRelListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.auditLowerPartNumRelListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.exportLicenseFormViewService.getAuditLowerPartNumRelListColumns(this.vari[0]);
+        gridConfig.columns = this.exportLicenseFormViewService.getAuditLowerPartNumRelListColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
@@ -382,7 +381,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
     //Audit Trail Country Code Relation
     getAuditCountryCodeRelationListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.auditCountryCodeRelationListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.exportLicenseFormViewService.getCountryCodeExportRelListColumns(this.vari[0]);
+        gridConfig.columns = this.exportLicenseFormViewService.getCountryCodeExportRelListColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
@@ -501,7 +500,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
         var upperParts = this.domain.exportLicenseRelations.filter(this.getUpperPartRecordsFromDomain).map(x => x.partNumber);
         var upperDuplicates = this.getDuplicateRecords(upperParts);
         if (upperDuplicates.length > 0) {
-            let warningMessage = this.vari[0].DUPLICATE_UPPER_PART_NUMBER_RECORDS_EXISTS;
+            let warningMessage = this.lang().DUPLICATE_UPPER_PART_NUMBER_RECORDS_EXISTS;
             warningMessage = warningMessage.replace("%1%", upperDuplicates.join());
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return upperDuplicates;
@@ -510,7 +509,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
         var lowerParts = this.domain.exportLicenseRelations.filter(this.getLowerPartRecordsFromDomain).map(x => x.partNumber);
         var lowerDuplicates = this.getDuplicateRecords(lowerParts);
         if (lowerDuplicates.length > 0) {
-            let warningMessage = this.vari[0].DUPLICATE_LOWER_PART_NUMBER_RECORDS_EXISTS;
+            let warningMessage = this.lang().DUPLICATE_LOWER_PART_NUMBER_RECORDS_EXISTS;
             warningMessage = warningMessage.replace("%1%", lowerDuplicates.join());
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return lowerDuplicates;
@@ -522,7 +521,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
         let countryCodes = this.domain.exportLicenseRelations.filter(this.getCountryRecordsFromDomain).map(x => x.countryCode);
         let countryCodeDuplicates = this.getDuplicateRecords(countryCodes);
         if (countryCodeDuplicates.length > 0) {
-            let warningMessage = this.vari[0].DUPLICATE_COUNTRY_CODE_RECORD_EXPORT_REL_EXIST;
+            let warningMessage = this.lang().DUPLICATE_COUNTRY_CODE_RECORD_EXPORT_REL_EXIST;
             warningMessage = warningMessage.replace("%1%", countryCodeDuplicates.join());
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return countryCodeDuplicates;
@@ -574,7 +573,7 @@ export class ExportLicenseFormView extends ExportLicenseCommonController impleme
     }
 
     drilldownRevisedBy (revisedBy: string) {
-        this.infoDrilldown.viewInfoDrilldown( revisedBy, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.infoDrilldown.viewInfoDrilldown( revisedBy, this.lang().REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
 
     prevRecord() {
