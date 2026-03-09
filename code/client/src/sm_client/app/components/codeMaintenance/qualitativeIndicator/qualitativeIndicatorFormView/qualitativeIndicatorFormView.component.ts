@@ -33,7 +33,6 @@ export class QualitativeIndicatorFormView extends BaseComponentController implem
     messageDialogBoxService: MessageDialogBoxService;
     newQualitativeIndicatorRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -90,7 +89,7 @@ export class QualitativeIndicatorFormView extends BaseComponentController implem
             .subscribe( data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].QUALITATIVE_CODE);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().QUALITATIVE_CODE);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 } else {
                     let srQICCodesRecord = data.srQICCodes;
@@ -114,7 +113,7 @@ export class QualitativeIndicatorFormView extends BaseComponentController implem
             .subscribe( data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].QUALITATIVE_CODE);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().QUALITATIVE_CODE);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 } else {
                     let srQICCodesRecord = data.srQICCodes;
@@ -142,7 +141,7 @@ export class QualitativeIndicatorFormView extends BaseComponentController implem
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

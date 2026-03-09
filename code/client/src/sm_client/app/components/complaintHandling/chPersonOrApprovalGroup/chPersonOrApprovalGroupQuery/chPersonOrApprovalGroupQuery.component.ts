@@ -36,7 +36,6 @@ import { CommonModule } from '@angular/common';
   })
 export class ChPersonOrApprovalGroupQuery extends BaseComponentController implements OnInit, OnDestroy {
     chPersonOrApprovalGroupQueryService: ChPersonOrApprovalGroupQueryService;
-    vari: any[];
     domain: ChPersonOrApprovalGroupDomain;
     loginIdFindForm: LoginIdFindFormComponent;
     departmentFindForm: DepartmentFindFormComponent;
@@ -84,7 +83,7 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
         };
         this.chPersonOrApprovalGroupQueryService.getChPersonList(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] || data.message;
+                let warningMessage = this.lang()[data.message] || data.message;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.queriedScreen = this.domain.queryScreen;
@@ -106,7 +105,7 @@ export class ChPersonOrApprovalGroupQuery extends BaseComponentController implem
         };
         this.chPersonOrApprovalGroupQueryService.getChApprovalGroupList(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] || data.message;
+                let warningMessage = this.lang()[data.message] || data.message;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.queriedScreen = this.domain.queryScreen;

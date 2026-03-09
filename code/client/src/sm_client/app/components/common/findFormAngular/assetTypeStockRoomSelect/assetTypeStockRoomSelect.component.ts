@@ -1,5 +1,5 @@
 'use strict';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit, ElementRef } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, ElementRef, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -27,7 +27,7 @@ import { NavigationService } from 'src/sm_client/app/services/navigation.service
 })
 
 export class AssetTypeStockRoomSelectComponent implements OnInit {
-    @Input() lang: any;
+    lang = input<any>();
     @Output() onOkClicked = new EventEmitter<{ gtStockRoom: any, gtStockRoomList: AcGtAccess[], noSelect: boolean }>();
     @ViewChild(FindFormComponent) findFormComponent: FindFormComponent;
     @ViewChild('assetTypeStockRoomSelect', { static: false }) assetTypeStockRoomSelect: ElementRef;
@@ -35,7 +35,6 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
     multiSelect: boolean = false;
     angularDataService: AngularDataService;
     userData: any;
-    vari: any[];
     navigationService: NavigationService;
     messageDialogBoxService: MessageDialogBoxService;
     gridInfo: FindFormGridInfo<AcGtAccess> = {};
@@ -80,22 +79,22 @@ export class AssetTypeStockRoomSelectComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'gtype',
-                "caption": this.lang.GT_TYPE
+                "caption": this.lang()?.GT_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'gtTypeDesc',
-                "caption": this.lang.DESCRIPTION
+                "caption": this.lang()?.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'stockRoom',
-                "caption": this.lang.STOCK_ROOM
+                "caption": this.lang()?.STOCK_ROOM
             },
             {
                 "alignment": 'center',
                 "dataField": 'stockRoomDesc',
-                "caption": this.lang.DESCRIPTION
+                "caption": this.lang()?.DESCRIPTION
             }
     ];
 

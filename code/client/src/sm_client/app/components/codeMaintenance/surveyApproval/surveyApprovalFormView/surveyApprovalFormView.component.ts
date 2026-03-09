@@ -36,7 +36,6 @@ export class SurveyApprovalFormView extends BaseComponentController implements O
     messageDialogBoxService: MessageDialogBoxService;
     newSurveyApprovalRecord: any;
     record: any;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -63,7 +62,7 @@ export class SurveyApprovalFormView extends BaseComponentController implements O
 
     validationCheck() {
         if (!this.record.appClass && this.record.appClass != "") {
-            let warningMessage = this.vari[0].ENTER_SURVEY_APPROVAL;
+            let warningMessage = this.lang().ENTER_SURVEY_APPROVAL;
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             return true;
         }
@@ -92,7 +91,7 @@ export class SurveyApprovalFormView extends BaseComponentController implements O
             .subscribe( data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SURVEY_APPROVAL_CLASS);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().SURVEY_APPROVAL_CLASS);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 } else {
                     let gAppClassRecord = data.gAppClass;
@@ -115,7 +114,7 @@ export class SurveyApprovalFormView extends BaseComponentController implements O
             .subscribe( data => {
                 if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].SURVEY_APPROVAL_CLASS);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().SURVEY_APPROVAL_CLASS);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 } else {
                     let gAppClassRecord = data.gAppClass;
@@ -143,7 +142,7 @@ export class SurveyApprovalFormView extends BaseComponentController implements O
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

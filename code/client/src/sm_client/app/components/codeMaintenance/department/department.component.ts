@@ -29,7 +29,6 @@ export class Department extends DepartmentCommonController implements OnInit, On
     angularDataService: AngularDataService;
     domain: DepartmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
-    vari: any[];
     constructor( departmentService: DepartmentService, angularDataService: AngularDataService, navigationService: NavigationService,
                 tipSharedService: TipSharedService, departmentDomain: DepartmentDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
         super("department", angularDataService, navigationService, departmentDomain, messageDialogBoxService, tipSharedService, router);
@@ -38,7 +37,6 @@ export class Department extends DepartmentCommonController implements OnInit, On
         this.domain = departmentDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
     }
 
     ngOnInit() {

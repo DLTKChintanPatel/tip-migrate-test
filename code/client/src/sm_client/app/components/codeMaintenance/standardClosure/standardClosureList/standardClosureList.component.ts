@@ -23,7 +23,6 @@ export class StandardClosureList extends BaseComponentController implements OnIn
     standardClosureListService: StandardClosureListService;
     domain: StandardClosureDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GStandardClosure> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -38,8 +37,6 @@ export class StandardClosureList extends BaseComponentController implements OnIn
 
         this.domain = standardClosureDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -50,7 +47,7 @@ export class StandardClosureList extends BaseComponentController implements OnIn
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GStandardClosure, StandardClosureDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.standardClosureListService.getListGridColumns(this.vari[0]), 
+            this.standardClosureListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

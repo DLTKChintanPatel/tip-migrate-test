@@ -1,11 +1,13 @@
 <!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
+    <!-- Hidden element to trigger OnPush change detection via signal -->
+    <span [hidden]="true">{{refreshDataSource()}}</span>
     <div id="SMReportSetupParentId" class="white-bk">
         <div class="row" [hidden]="!isFromSupplierCategoryUIConfig">
             <div class="col-sm-12">
                 <div class="pull-right">
                     <button id='smReportSetupButton1' [hidden]="!userData.isWebAdmin || supplierCategoryDomain.isSrSetupReadOnly" class="btn btn-sm btn-primary" type="button" name="button"
-                        (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}
+                        (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}
                     </button>
                 </div>
             </div>
@@ -14,14 +16,14 @@
             connectWith="#SMReportSetupParentId .tipitem"
             [elementsArray]="adminDrawerView"
             [isVisible]="true"
-            [lang]="vari[0]"
+            [lang]="lang()"
             *ngIf="isFromSupplierCategoryUIConfig && userData.isWebAdmin"
             [sortableOptions]="sortableOptionsSMDrawer">
         </tip-admin-ui-drawer>
         <div class="row">
             <div class="col-md-12">
                 <fieldset class="scheduler-border tipitem">
-                    <legend class="scheduler-border" attr.title="{{vari[0].RATING_LETTER_CONTACT}}">{{vari[0].RATING_LETTER_CONTACT}}</legend>
+                    <legend class="scheduler-border" attr.title="{{lang().RATING_LETTER_CONTACT}}">{{lang().RATING_LETTER_CONTACT}}</legend>
                     <tip-ui-sortable
                         connectWith="#SMReportSetupParentId .tipitem" 
                         [(list)]="criticalView"
@@ -31,7 +33,7 @@
                         <div *ngFor="let element of criticalView"
                             class="tip-ui-sortable-item"
                             [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
                     </tip-ui-sortable>
@@ -41,7 +43,7 @@
         <div class="row">
             <div class="col-md-5">
                 <fieldset class="scheduler-border tipitem">
-                    <legend class="scheduler-border" attr.title="{{vari[0].TARGET}}">{{vari[0].TARGET}}</legend>
+                    <legend class="scheduler-border" attr.title="{{lang().TARGET}}">{{lang().TARGET}}</legend>
                     <tip-ui-sortable
                         connectWith="#SMReportSetupParentId .tipitem"
                         [(list)]="targetView"
@@ -51,7 +53,7 @@
                         <div *ngFor="let element of targetView"
                             class="tip-ui-sortable-item"
                             [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                        <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
                     </tip-ui-sortable>  
@@ -67,14 +69,14 @@
                     <div *ngFor="let element of printView"
                         class="tip-ui-sortable-item"
                         [ngClass]="{'form-group col-xs-12 col-sm-12 col-md-12 col-lg-6': element.isVisible}" >
-                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                        <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
                 </tip-ui-sortable>
             </div>
             <div class="col-md-4">
                 <fieldset class="scheduler-border tipitem">
-                    <legend class="scheduler-border" attr.title="{{vari[0].DESTINATION}}">{{vari[0].DESTINATION}}</legend>
+                    <legend class="scheduler-border" attr.title="{{lang().DESTINATION}}">{{lang().DESTINATION}}</legend>
                     <tip-ui-sortable
                         connectWith="#SMReportSetupParentId .tipitem" 
                         [(list)]="destinationView"
@@ -84,7 +86,7 @@
                         <div *ngFor="let element of destinationView"
                             class="tip-ui-sortable-item"
                             [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                        <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
                     </tip-ui-sortable>
@@ -94,7 +96,7 @@
         <div class="row">
             <div class="col-md-12">
                 <fieldset class="scheduler-border tipitem" ui-sortable="sortableOptionsRatingAlertView" ng-model="ratingAlertView">
-                    <legend class="scheduler-border" attr.title="{{vari[0].RATING_ALERT_NOTIFICATION_REPORT}}">{{vari[0].RATING_ALERT_NOTIFICATION_REPORT}}</legend>
+                    <legend class="scheduler-border" attr.title="{{lang().RATING_ALERT_NOTIFICATION_REPORT}}">{{lang().RATING_ALERT_NOTIFICATION_REPORT}}</legend>
                     <tip-ui-sortable
                         connectWith="#SMReportSetupParentId .tipitem" 
                         [(list)]="ratingAlertView"
@@ -104,7 +106,7 @@
                         <div *ngFor="let element of ratingAlertView"
                                 class="tip-ui-sortable-item"
                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                        <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                        <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
                     </tip-ui-sortable>
@@ -123,10 +125,10 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='smReportSetupButton2' type="button" class="btn btn-primary" (click)="clickedOk()" attr.title="{{vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+                <button id='smReportSetupButton2' type="button" class="btn btn-primary" (click)="clickedOk()" attr.title="{{lang().OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
             </div>
         </div>
     </div>
 </div>
-<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
-<tip-login-id-find-form [lang]="vari[0]" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-data-segment-find-form [lang]="lang()" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-login-id-find-form [lang]="lang()" *ngIf="loginIdFindForm.componentLoaded" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

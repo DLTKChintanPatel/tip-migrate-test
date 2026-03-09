@@ -1,7 +1,7 @@
 <!-- --ignore-html-conversion -->
 <div class="modal" id="processSubscriptionModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="width:80%;">
-        <div class="modal-content" *ngIf="vari">
+        <div class="modal-content" *ngIf="lang()">
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{headerTitle}}</h5>
             </div>
@@ -34,13 +34,13 @@
                             {templateName: 'loginViewTemplate', template: loginViewTemplate},
                             {templateName: 'loginEditTemplate', template: loginEditTemplate},
                         ]"
-                        [lang]="vari[0]">
+                        [lang]="lang()">
                     </tip-grid>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id='tip-process-subscription.componentButton9' type="button" class="btn btn-default" (click)="subscriptionClickOk()">{{vari[0].OK}}</button>
-                <button id='tip-process-subscription.componentButton10' type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                <button id='tip-process-subscription.componentButton9' type="button" class="btn btn-default" (click)="subscriptionClickOk()">{{lang().OK}}</button>
+                <button id='tip-process-subscription.componentButton10' type="button" class="btn btn-primary" data-dismiss="modal">{{lang().CANCEL}}</button>
             </div>
         </div>
     </div>
@@ -60,4 +60,4 @@
         <i *ngIf="parentInfo && parentInfo.allowSubscribeAllLogin == 'T'" class="fa fa-ellipsis-v absolute-icon-middle-right" (click)="openLoginIdFindForm(options.rowIndex)"></i>
     </div>
 </ng-template>
-<tip-login-id-find-form *ngIf="loginFindForm.componentLoaded" [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-login-id-find-form *ngIf="loginFindForm.componentLoaded" [lang]="lang()" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>

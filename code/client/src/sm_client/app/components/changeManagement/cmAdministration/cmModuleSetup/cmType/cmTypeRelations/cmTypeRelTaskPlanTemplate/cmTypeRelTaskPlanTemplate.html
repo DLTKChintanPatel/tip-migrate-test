@@ -2,25 +2,25 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="repor">
     <div class="row ">
         <div class="col-md-8 col-xs-12">
-            {{vari[0].CHANGES_TO_THIS_SCREEN_DO_NOT_IMPACT_THE_RECORD_HISTORY}}
+            {{lang().CHANGES_TO_THIS_SCREEN_DO_NOT_IMPACT_THE_RECORD_HISTORY}}
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button id='cmTypeRelTaskPlanTemplateButton1' class="btn" attr.title="{{vari[0].NEW}}"
+                <button id='cmTypeRelTaskPlanTemplateButton1' class="btn" attr.title="{{lang().NEW}}"
                     [disabled]="domain.relationDataEdited || relationIsScreenReadOnly" (click)="addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button id='cmTypeRelTaskPlanTemplateButton2' class="btn" attr.title="{{vari[0].DELETE}}"
+                <button id='cmTypeRelTaskPlanTemplateButton2' class="btn" attr.title="{{lang().DELETE}}"
                     [disabled]="domain.relationDataEdited  || relationIsScreenReadOnly || disableDeleteButton || gridData.length == 0"
                     (click)="openDeleteRelationConfirmation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button id='cmTypeRelTaskPlanTemplateButton3' class="btn" attr.title="{{vari[0].SAVE}}"
+                <button id='cmTypeRelTaskPlanTemplateButton3' class="btn" attr.title="{{lang().SAVE}}"
                     [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
                     (click)="saveRelationChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button id='cmTypeRelTaskPlanTemplateButton4' class="btn" attr.title="{{vari[0].CANCEL}}"
+                <button id='cmTypeRelTaskPlanTemplateButton4' class="btn" attr.title="{{lang().CANCEL}}"
                     [disabled]="!domain.relationDataEdited || relationIsScreenReadOnly"
                     (click)="cancelRelationChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
@@ -36,7 +36,7 @@
                 [results]="gridData" 
                 [stateGenericName]="gridContainerGenericName" 
                 [gridHelper]="gridHelper"
-                [lang]="vari[0]" 
+                [lang]="lang()" 
                 [templates]="[
                     {templateName: 'templateNameViewTemplate', template: templateNameViewTemplate},
                     {templateName: 'templateNameEditTemplate', template: templateNameEditTemplate},
@@ -72,7 +72,7 @@
 </ng-template>
 
 <tip-task-plan-template-find-form *ngIf="taskPlanTemplateFindForm.componentLoaded"
-    [lang]="vari[0]"
+    [lang]="lang()"
     appliesTo="CM"
     (onOkClicked)="taskPlanTemplateFindFormGridClickOK($event)">
 </tip-task-plan-template-find-form>

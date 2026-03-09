@@ -1,12 +1,12 @@
 <!-- --ignore-html-conversion -->
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
     <tip-grid #specificInstructionListGridComponent
-        [gridContainer]="specificInstructionListGridContainer" 
-        [gridConfig]="specificInstrucionListGridConfig" 
-        [results]="specificInstructionGridData"
+        [gridContainer]="specificInstructionListGridContainer"
+        [gridConfig]="specificInstrucionListGridConfig()"
+        [results]="specificInstructionGridData()"
         [stateGenericName]="specificInstructionListGenericName"
-        [lang]="vari[0]"
-        [gridHelper] = "specificInstructionGridHelper"
+        [lang]="lang()"
+        [gridHelper] = "specificInstructionGridHelper()"
         >
     </tip-grid> 
     <!-- gridcanedit="specificInstructionListGridCanEdit" selectedgridlayoutconfig="selectedGridLayoutConfig[specificInstructionListGridContainer]"

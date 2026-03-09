@@ -2,13 +2,13 @@
 
 <div *ngIf="element.elementType == 'tippopuplabel'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel">
-		<label [ngStyle]="element.cssStyle" (click)="element.ngClickEvent && element.ngClickEvent($event, element)">{{lang[element.displayLabelID] || element.label || '&nbsp;'}}</label>
+		<label [ngStyle]="element.cssStyle" (click)="element.ngClickEvent && element.ngClickEvent($event, element)">{{lang()[element.displayLabelID] || element.label || '&nbsp;'}}</label>
 	</div>
 </div>
 
 <div *ngIf="element.elementType == 'tippopupinput'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel" *ngIf="element.displayLabelID || element.label">
-		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label" [ngStyle]="element.cssStyleTipQaUiLabel"></tip-qa-ui-label><span [hidden]="!element.isRequired" class="required">*</span>
+		<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label" [ngStyle]="element.cssStyleTipQaUiLabel"></tip-qa-ui-label><span [hidden]="!element.isRequired" class="required">*</span>
 	</div>
 	<div>
 		<input type="text" autocomplete="off"
@@ -31,7 +31,7 @@
 
 <div *ngIf="element.elementType == 'tippopupsearchableinput' && element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 		<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel">
-			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+			<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
 		</div>
 		<div >
@@ -51,7 +51,7 @@
 
 <div *ngIf="element.elementType == 'tippopupsearchableinputwithdescription' && element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 		<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel">
-			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+			<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
 		</div>
 		<div >
@@ -74,7 +74,7 @@
 
 <div *ngIf="element.elementType == 'tippopupcheckbox'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel" [ngClass]="{'required-field2': element.drawRedBorder || element.isRequired}" >
-		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-checkbox-label tipui-label" 
+		<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-checkbox-label tipui-label" 
 			[ngClass]="{'tipui-checkbox-label-required':element.isRequired}" siblingSelectorToNegate="#{{element.id}}" 
 			extraSpace="{{element.isRequired ? 12: 0}}">
 		</tip-qa-ui-label>
@@ -87,7 +87,7 @@
 			tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
 		<i [hidden]="!element.isDrilldown" (click)="element.drilldownClickEvent && element.drilldownClickEvent($event, element)"  
 		style="pointer-events: auto;cursor:pointer;" class="glyphicon glyphicon-info-sign"></i>
-			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+			<validation-setup [(element)]="element" [lang]="lang()"></validation-setup>
 	</div>	
 </div>
 
@@ -95,7 +95,7 @@
 	<!-- <div class="row form-inline"> -->
 		<div  [ngClass]="{'required-field2': element.drawRedBorder || element.isRequired}" >
 			<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel" style="text-align:right">
-				<tip-qa-ui-label [element]="element" [lang]="lang" class="tipui-checkbox-label tipui-label" 
+				<tip-qa-ui-label [element]="element" [lang]="lang()" class="tipui-checkbox-label tipui-label" 
 					extraSpace="{{element.isRequired ? 49: 37}}">
 				</tip-qa-ui-label>
 				<span [hidden]="!element.isRequired" class="required">*</span>
@@ -103,7 +103,7 @@
 			<div class="{{element.cssClass}}" [ngStyle]="element.cssStyle">
 				<tip-qa-ui-check-box [element]="element" [(value)]="element.dataSource[element.bindValue]" [isDisabled]="element.isReadOnly || element.isDisabled">
 				</tip-qa-ui-check-box>
-				<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+				<validation-setup [(element)]="element" [lang]="lang()"></validation-setup>
 			</div>
 
 		</div>
@@ -113,11 +113,11 @@
 <div *ngIf="element.elementType == 'tippopupdate'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	<div >
 		<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel"> 
-			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+			<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 		</div>
 		
 		<div>
-			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+			<validation-setup [(element)]="element" [lang]="lang()"></validation-setup>
 			<tip-date-field 
 				inputId="{{element.id}}"
 				type="date"
@@ -143,11 +143,11 @@
 <div *ngIf="element.elementType == 'tippopupdatetime'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	<div >
 		<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel"> 
-			<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+			<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 		</div>
 		
 		<div>
-			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+			<validation-setup [(element)]="element" [lang]="lang()"></validation-setup>
 			<tip-date-field 
 				inputId="{{element.id}}"
 				type="datetime"
@@ -173,12 +173,12 @@
     <div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel">
         <label  (mouseover)="element.labelMouseEnterEvent && element.labelMouseEnterEvent($event, element)" 
             (mouseout)="element.labelMuseLeaveEvent && element.labelMouseLeaveEvent($event, element)">
-            {{lang[element.displayLabelID] || element.label}}
+            {{lang()[element.displayLabelID] || element.label}}
         </label>
         <span [hidden]="!element.isRequired" class="required">*</span>
     </div>
     <div>
-        <validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+        <validation-setup [(element)]="element" [lang]="lang()"></validation-setup>
         <input id="{{element.id}}" type="text" class="{{element.cssClass}}" [ngStyle]="element.cssStyle" validate-number maxlength="{{element.maxlength}}" min="{{element.numMinValue}}" 
             max="{{element.numMaxValue}}" [(ngModel)]="element.dataSource[element.bindValue]" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" 
             makeValidFloatingPointData [integerLen]="element.integerLen" [floatLen]="element.floatLen" 
@@ -194,15 +194,15 @@
     <div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel">
         <label (mouseover)="element.labelMouseEnterEvent && element.labelMouseEnterEvent($event, element)" 
             (mouseout)="element.labelMuseLeaveEvent && element.labelMouseLeaveEvent($event, element)">
-            {{lang[element.displayLabelID] || element.label}}
+            {{lang()[element.displayLabelID] || element.label}}
         </label>
         <span [hidden]="!element.isRequired" class="required">*</span>
     </div>
     <div class="{{element.cssClass}}" [ngStyle]="element.cssStyle" 
 		[ngClass]="{'required-field2': element.drawRedBorder || element.isRequired,  'tip-red-background': element.drawRedBackGround}">
-        <validation-setup [(element)]="element" [lang]="lang"></validation-setup>
-        <div *ngFor="let option of element.radioGroupOptions; let i = index"
-			class="{{option.cssClass ? option.cssClass : element.cssOptionsClass}}" 
+        <validation-setup [(element)]="element" [lang]="lang()"></validation-setup>
+        <div *ngFor="let option of element.radioGroupOptions; let i = index; trackBy: trackByIndex"
+			class="{{option.cssClass ? option.cssClass : element.cssOptionsClass}}"
 			[ngStyle]="option.cssStyle ? option.cssStyle : element.cssOptionsStyle" >
 			<input id='tip-qa-ui3-{{i}}' 
 				type="radio" name="{{element.id}}" 
@@ -212,14 +212,14 @@
 				[value]="option.displayKey || option" 
 				[disabled]="element.isReadOnly" 
 				(focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
-			{{lang[option.displayValue] || option}}
+			{{lang()[option.displayValue] || option}}
 		</div>
     </div>
 </div>
 
 <div *ngIf="element.elementType == 'tippopupdropdown'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel">
-		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+		<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 		<span [hidden]="!element.isRequired" class="required">*</span>
 	</div>
 	<div>
@@ -228,7 +228,7 @@
 		(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" 
 		[disabled]="element.isReadOnly" (keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"  
 		(click)="element.ngClickEvent && element.ngClickEvent($event, element)">
-			<option *ngFor="let temp of getDropDownList()" [value]="checkifFieldIsNullOrUndefined(temp.id) ? temp: temp.id"  [hidden]="temp.isItemDeleted">
+			<option *ngFor="let temp of getDropDownList(); trackBy: trackById" [value]="checkifFieldIsNullOrUndefined(temp.id) ? temp: temp.id"  [hidden]="temp.isItemDeleted">
 				{{checkifFieldIsNullOrUndefined(temp.name) ? temp: temp.name}}
 			</option>
 	</select>
@@ -240,12 +240,12 @@
 		<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel" *ngIf="element.displayLabelID != null">
 			<label  (mouseover)="element.labelMouseEnterEvent && element.labelMouseEnterEvent($event, element)" 
 			(mouseout)="element.labelMouseLeaveEvent && element.labelMouseLeaveEvent($event, element)">
-			{{lang[element.displayLabelID] || element.label}}
+			{{lang()[element.displayLabelID] || element.label}}
 		</label>
 		<span [hidden]="!element.isRequired" class="required">*</span>
 		</div>
 		<div class="{{element.cssClass}} text-left" [ngStyle]="element.cssStyle">
-			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+			<validation-setup [(element)]="element" [lang]="lang()"></validation-setup>
 			<dx-html-editor id='tip-qa-uiHTMLEditor4' valueType="html"
 				name="{{element.bindValue}}"
 				height="{{element.height? element.height : '120px'}}"
@@ -263,9 +263,9 @@
 
 <div *ngIf="element.elementType == 'tippopupgroupbox'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	<fieldset class="scheduler-border" class="{{element.cssClassFieldset}}">
-		<legend class="scheduler-border" [hidden]="!element.displayGrouBoxTitle" attr.title="{{lang[element.displayGrouBoxTitle]}}">{{lang[element.displayGrouBoxTitle]}}</legend>
-		<div *ngFor="let subElement of element.subElements">
-			<tip-popup-ui-elements [lang]="lang" [element]="subElement"
+		<legend class="scheduler-border" [hidden]="!element.displayGrouBoxTitle" attr.title="{{lang()[element.displayGrouBoxTitle]}}">{{lang()[element.displayGrouBoxTitle]}}</legend>
+		<div *ngFor="let subElement of element.subElements; trackBy: trackByIndex">
+			<tip-popup-ui-elements [lang]="lang()" [element]="subElement"
 				(addRecordClicked)="addRecordClicked.emit($event)"
 				(deleteRecordClicked)="deleteRecordClicked.emit($event)"
 				(saveRecordClicked)="saveRecordClicked.emit($event)"
@@ -279,16 +279,16 @@
 	<div class="row form-inline">
 		<button id="{{element.id}}" type="button" class="{{element.cssClass}}" [disabled]="element.isDisabled" 
 			(click)="element.ngClickEvent && element.ngClickEvent($event, element)">
-			{{lang[element.displayLabelID] || element.label}}
+			{{lang()[element.displayLabelID] || element.label}}
 		</button>
 	</div>
 </div>
 
 <div *ngIf="element.elementType == 'tippopupradiogroupbox'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	<fieldset class="scheduler-border">
-		<legend class="scheduler-border" attr.title="{{lang[element.displayRadioGroupTitle]}}">{{lang[element.displayRadioGroupTitle]}}</legend>
+		<legend class="scheduler-border" attr.title="{{lang()[element.displayRadioGroupTitle]}}">{{lang()[element.displayRadioGroupTitle]}}</legend>
 		<div style="justify-content: center;">
-			<div class="{{element.cssClass}}" [ngStyle]="element.cssStyle" *ngFor="let option of element.radioGroupOptions; let i = index">
+			<div class="{{element.cssClass}}" [ngStyle]="element.cssStyle" *ngFor="let option of element.radioGroupOptions; let i = index; trackBy: trackByIndex">
 				<input id='tip-qa-ui3-{{i}}' type="radio" name="{{element.id}}" (click)="element.ngClickEvent && element.ngClickEvent($event, element)" [(ngModel)]="element.dataSource[element.bindValue]" 
 				(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)" [value]="option.displayKey || option" 
 				[disabled]="element.isReadOnly" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
@@ -300,8 +300,8 @@
  
 <div *ngIf="element.elementType == 'tippopupgroup'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	<div class="scheduler-border">
-		<div *ngFor="let subElement of element.subElements">
-			<tip-popup-ui-elements [lang]="lang" [element]="subElement"></tip-popup-ui-elements>
+		<div *ngFor="let subElement of element.subElements; trackBy: trackByIndex">
+			<tip-popup-ui-elements [lang]="lang()" [element]="subElement"></tip-popup-ui-elements>
 		</div>
 	</div>			
 </div>
@@ -317,7 +317,7 @@
 -->
 <div *ngIf="element.elementType == 'tippopupinputwithdropdown'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel">
-		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+		<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 		<span [hidden]="!element.isRequired" class="required">*</span>
 	</div>
 	<div class="{{element.cssClass}}" [ngStyle]="element.cssStyle" style="text-align: left;">
@@ -334,7 +334,7 @@
 			(ngModelChange)="element.ngChangeEvent && element.ngChangeEvent($event, element)"
 			(keyup)="$event.keyCode == 13 && element.ngEnterEvent && element.ngEnterEvent($event, element)"
 			(click)="element.ngClickEvent && element.ngClickEvent($event, element)">
-			<option *ngFor="let dropdownObj of getDropDownList()" [value]="dropdownObj.id ?? dropdownObj.name" [hidden]="dropdownObj.isItemDeleted">
+			<option *ngFor="let dropdownObj of getDropDownList(); trackBy: trackById" [value]="dropdownObj.id ?? dropdownObj.name" [hidden]="dropdownObj.isItemDeleted">
 				{{dropdownObj.name + (dropdownObj.description ? " - " + dropdownObj.description : '')}}
 			</option>
 		</select>
@@ -343,7 +343,7 @@
 
 <div *ngIf="element.elementType == 'tippopupDropdownWithDescription'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel">
-		<tip-qa-ui-label [element]="element" [lang]="lang" parent-selector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
+		<tip-qa-ui-label [element]="element" [lang]="lang()" parent-selector=".col-sm-12" class="tipui-label"></tip-qa-ui-label>
 		<span [hidden]="!element.isRequired" class="required">*</span>
 	</div>
 	<div>
@@ -352,7 +352,7 @@
 			[ngClass]="{'required-field': element.drawRedBorder || element.isRequired}" 
 			[disabled]="element.isReadOnly"
 			(click)="element.ngClickEvent && element.ngClickEvent($event, element)">
-			<option *ngFor="let temp of getDropDownList()" [value]="temp[element.codePropertyName]" [hidden]="temp.isItemDeleted">
+			<option *ngFor="let temp of getDropDownList(); trackBy: trackById" [value]="temp[element.codePropertyName]" [hidden]="temp.isItemDeleted">
 				{{((temp[element.codePropertyName] ? temp[element.codePropertyName] : '') + (temp[element.descriptionPropertyName] ?  ' - ' + temp[element.descriptionPropertyName] : ''))}}
 			</option>
 		</select>
@@ -361,16 +361,16 @@
 
 <div *ngIf="element.elementType == 'tippopuptabgroup'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	<ul class="nav nav-tabs" role="tablist">
-		<li *ngFor="let tabElement of element.subElements; let i = index" id="tabTitle{{i}}" class="nav-item" [attr.title]="lang[tabElement.tabTitle]" role="presentation" [ngStyle]="element.cssStyle">
-			<a [attr.title]="lang[tabTitle]" class="nav-link" (click)="tabElement.ngClickEvent && tabElement.ngClickEvent($event)">
-				{{lang[tabElement.tabTitle]}}
+		<li *ngFor="let tabElement of element.subElements; let i = index; trackBy: trackByIndex" id="tabTitle{{i}}" class="nav-item" [attr.title]="lang()[tabElement.tabTitle]" role="presentation" [ngStyle]="element.cssStyle">
+			<a [attr.title]="lang()[tabTitle]" class="nav-link" (click)="tabElement.ngClickEvent && tabElement.ngClickEvent($event)">
+				{{lang()[tabElement.tabTitle]}}
 			</a>
 		</li>
 	</ul>
-	<div *ngFor="let tabElement of element.subElements; let i = index">
+	<div *ngFor="let tabElement of element.subElements; let i = index; trackBy: trackByIndex">
 		<div *ngIf="tabElement.isTabActive">
-			<div *ngFor="let subElement of tabElement.subElements">
-				<tip-popup-ui-elements [lang]="lang" [element]="subElement"></tip-popup-ui-elements>
+			<div *ngFor="let subElement of tabElement.subElements; trackBy: trackByIndex">
+				<tip-popup-ui-elements [lang]="lang()" [element]="subElement"></tip-popup-ui-elements>
 			</div>
 		</div>
 	</div>
@@ -378,7 +378,7 @@
 
 <div *ngIf="element.elementType == 'tippopupcheckboxWithTextRight'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel" [ngClass]="{'required-field2': element.drawRedBorder || element.isRequired}" >
-		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-checkbox-label tipui-label" 
+		<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-checkbox-label tipui-label" 
 			[ngClass]="{'tipui-checkbox-label-required':element.isRequired}" siblingSelectorToNegate="#{{element.id}}" 
 			extraSpace="{{element.isRequired ? 12: 0}}">
 		</tip-qa-ui-label>
@@ -391,16 +391,16 @@
 			tipTrueFalseValue trueValue="T" falseValue="F" (focus)="helpModalListener(element.displayLabelID, element.helpdoc_key, element.helpdoc_key)"/>
 		<i [hidden]="!element.isDrilldown" (click)="element.drilldownClickEvent && element.drilldownClickEvent($event, element)"  
 		style="pointer-events: auto;cursor:pointer;" class="glyphicon glyphicon-info-sign"></i>
-			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+			<validation-setup [(element)]="element" [lang]="lang()"></validation-setup>
 	</div>
 	<div class="{{element.cssClassLabelRight}}" [ngStyle]="element.cssStyleLabelRight">
-		<label [ngStyle]="" (click)="element.ngClickEvent && element.ngClickEvent($event, element)">{{lang[element.displayLabelIDRight] || element.labelRight || '&nbsp;'}}</label>
+		<label [ngStyle]="" (click)="element.ngClickEvent && element.ngClickEvent($event, element)">{{lang()[element.displayLabelIDRight] || element.labelRight || '&nbsp;'}}</label>
 	</div>
 </div>
 
 <div *ngIf="element.elementType == 'tippopupinputwithicon'" [hidden]="!element.isVisible" class="{{element.cssClassParent}}" [ngStyle]="element.cssStyleParent">
 	<div class="{{element.cssClassLabel}}" [ngStyle]="element.cssStyleLabel" *ngIf="element.displayLabelID || element.label">
-		<tip-qa-ui-label [element]="element" [lang]="lang" parentSelector=".col-sm-12" class="tipui-label" [ngStyle]="element.cssStyleTipQaUiLabel"></tip-qa-ui-label>
+		<tip-qa-ui-label [element]="element" [lang]="lang()" parentSelector=".col-sm-12" class="tipui-label" [ngStyle]="element.cssStyleTipQaUiLabel"></tip-qa-ui-label>
 		<span [hidden]="!element.isRequired" class="required">*</span>
 	</div>
 	<div class="{{element.cssClass}} form-group has-feedback">
@@ -436,12 +436,12 @@
 			<label 
 				(mouseover)="element.labelMouseEnterEvent && element.labelMouseEnterEvent($event, element)" 
 				(mouseout)="element.labelMouseLeaveEvent && element.labelMouseLeaveEvent($event, element)">
-				{{lang[element.displayLabelID] || element.label}}
+				{{lang()[element.displayLabelID] || element.label}}
 			</label>
 			<span [hidden]="!element.isRequired" class="required">*</span>
 		</div>
 		<div class="{{element.cssClass}} text-left" [ngStyle]="element.cssStyle">
-			<validation-setup [(element)]="element" [lang]="lang"></validation-setup>
+			<validation-setup [(element)]="element" [lang]="lang()"></validation-setup>
 			<dx-text-area id='tippopuptextareawithouthtml'
 				name="{{element.bindValue}}"
 				height="{{element.height? element.height : '80px'}}"
@@ -464,30 +464,30 @@
 		<div class="col-md-12">
 			<div class="text-center">
 				<span *ngIf="element.gridPopup?.enableNavigation">
-					<button class="btn" [disabled]="!allowFirst(element)" (click)="firstRecord(element)" [attr.title]="lang.BEGINNING">
+					<button class="btn" [disabled]="!allowFirst(element)" (click)="firstRecord(element)" [attr.title]="lang()?.BEGINNING">
 						<i class="glyphicon glyphicon-step-backward noMargin"></i>
 					</button>
-					<button class="btn" [disabled]="!allowPrev(element)" (click)="prevRecord(element)" [attr.title]="lang.BACK">
+					<button class="btn" [disabled]="!allowPrev(element)" (click)="prevRecord(element)" [attr.title]="lang()?.BACK">
 						<i class="glyphicon glyphicon-backward noMargin"></i>
 					</button>
-					<button class="btn" [disabled]="!allowNext(element)" (click)="nextRecord(element)" [attr.title]="lang.FORWARD">
+					<button class="btn" [disabled]="!allowNext(element)" (click)="nextRecord(element)" [attr.title]="lang()?.FORWARD">
 						<i class="glyphicon glyphicon-forward noMargin"></i>
 					</button>
-					<button class="btn" [disabled]="!allowLast(element)" (click)="lastRecord(element)" [attr.title]="lang.END">
+					<button class="btn" [disabled]="!allowLast(element)" (click)="lastRecord(element)" [attr.title]="lang()?.END">
 						<i class="glyphicon glyphicon-step-forward noMargin"></i>
 					</button>
 				</span>
 				<span *ngIf="element.gridPopup?.showCrudButtons">
-					<button id="{{element.id}}AddButton" class="btn" title="{{lang.ADD}}" [disabled]="!canAddRecord(element)" (click)="addRecord(element)">
+					<button id="{{element.id}}AddButton" class="btn" title="{{lang()?.ADD}}" [disabled]="!canAddRecord(element)" (click)="addRecord(element)">
 						<i class="glyphicon glyphicon-plus noMargin"></i>
 					</button>
-					<button id="{{element.id}}DeleteButton" class="btn" title="{{lang.DELETE}}" [disabled]="!canDeleteRecord(element)" (click)="deleteRecord(element)">
+					<button id="{{element.id}}DeleteButton" class="btn" title="{{lang()?.DELETE}}" [disabled]="!canDeleteRecord(element)" (click)="deleteRecord(element)">
 						<i class="glyphicon glyphicon-minus noMargin"></i>
 					</button>
-					<button id="{{element.id}}SaveButton" class="btn" title="{{lang.SAVE}}" [disabled]="!canSaveRecord(element)" (click)="saveRecord(element)">
+					<button id="{{element.id}}SaveButton" class="btn" title="{{lang()?.SAVE}}" [disabled]="!canSaveRecord(element)" (click)="saveRecord(element)">
 						<i class="glyphicon glyphicon-ok noMargin"></i>
 					</button>
-					<button id="{{element.id}}CancelButton" class="btn" title="{{lang.CANCEL}}" [disabled]="!canCancelRecord(element)" (click)="cancelRecord(element)">
+					<button id="{{element.id}}CancelButton" class="btn" title="{{lang()?.CANCEL}}" [disabled]="!canCancelRecord(element)" (click)="cancelRecord(element)">
 						<i class="glyphicon glyphicon-remove noMargin"></i>
 					</button>
 				</span>
@@ -497,7 +497,7 @@
 	<tip-grid
 		[gridConfig]="element.gridConfig"
 		[results]="element.gridPopup.originalGridData"
-		[lang]="lang"
+		[lang]="lang()"
 		[templates]="[
 			{templateName: 'personnelIdViewTemplate', template: personnelIdViewTemplate},
 			{templateName: 'personnelIdEditTemplate', template: personnelIdEditTemplate},
@@ -557,5 +557,5 @@
     </div>
 </ng-template>
 
-<tip-personnel-id-find-form [lang]="lang" *ngIf="personnelIdFindForm.componentLoaded" (onOkClicked)="personnelIdFindFormGridClickOK($event)"></tip-personnel-id-find-form>
-<tip-job-code-find-form [lang]="lang" *ngIf="jobCodeFindForm.componentLoaded" (onOkClicked)="jobCodeFindFormGridClickOK($event)"></tip-job-code-find-form>
+<tip-personnel-id-find-form [lang]="lang()" *ngIf="personnelIdFindForm.componentLoaded" (onOkClicked)="personnelIdFindFormGridClickOK($event)"></tip-personnel-id-find-form>
+<tip-job-code-find-form [lang]="lang()" *ngIf="jobCodeFindForm.componentLoaded" (onOkClicked)="jobCodeFindFormGridClickOK($event)"></tip-job-code-find-form>

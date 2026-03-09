@@ -62,7 +62,6 @@ import { TipDateFieldModule } from 'src/sm_client/app/components/tipBasicCompone
 export class NcReportsListing extends NcReportsCommonController implements OnInit, OnDestroy{
     ncReportsListingService: NcReportsListingService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: NcReportsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -168,7 +167,6 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.ncReportsListingService = ncReportsListingService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
         this.record = {};
     }
@@ -291,11 +289,11 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
 
     chooseDownloadReportType() {
         if (this.record.dateCreatedFrom && this.record.dateCreatedTo && !this.isValid(this.record)) {
-            this.messageDialogBoxService.show(this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.lang().FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE, this.enums.MESSAGE_DIALOG_BOX.OK);
             return ;
         }
         if (!(this.record.ncStatus && this.record.ncStatus.length > 0 && this.record.ncType && this.record.ncType.length > 0)) {
-            this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_RECORD_STATUS_OR_NC_TYPE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(this.lang().PLEASE_ENTER_A_RECORD_STATUS_OR_NC_TYPE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
         this.domain.downloadParams = {method: "PUT", name: 'nc/report/listing', fields: this.prepParamsForReport()};
@@ -339,7 +337,7 @@ export class NcReportsListing extends NcReportsCommonController implements OnIni
         let fromDate = new Date();
         fromDate.setDate(fromDate.getDate() - 180);
         this.record.dateCreatedFrom = fromDate;
-        this.domain.reportType = { 'value': 'PDF', 'text': this.vari[0].PDF_FILE };
+        this.domain.reportType = { 'value': 'PDF', 'text': this.lang().PDF_FILE };
         this.record.groupBy = "partNumber";
         this.record.showBlank = true;
         if (this.userData.restrictCustomer) {

@@ -91,7 +91,6 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     toleranceValidationList: { id: string; name: any; }[]
     updatedRecordAssetRowIndex: number;
     dataSegmentTypeList: any[];
-    vari: any[];
     segmentNameMaxLength: number;
     
     //* grid containers
@@ -189,9 +188,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     ngOnInit(): void {
         super.onInit();
 
-        this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', ()=>{
-            this.vari = this.angularDataService.returnLanguage();
-            this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', ()=>{
+            this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.lang());
         });
         this.subscribeToEventQueueService(this.domain, 'SEGMENT_RECORD_CHANGED', ()=>{
             this.configureGrids();
@@ -267,7 +265,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.receiverIntefaceFieldList = [ 'CUSTOM1', 'CUSTOM2', 'CUSTOM3' ];
         this.toleranceValidationList = this.getToleranceValidationList();
         this.filteredReceiverIntefaceFieldList = lodash.cloneDeep(this.receiverIntefaceFieldList);
-        this.methodDescs = { '%': this.vari[0].PERCENTAGE, 'F': this.vari[0].FIXED_SIZE };
+        this.methodDescs = { '%': this.lang().PERCENTAGE, 'F': this.lang().FIXED_SIZE };
         this.methodDesc = '';
         this.initializedAppliesTo = false;
         this.findFormLoaded = {
@@ -275,8 +273,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             tipAssetNumberFindForm: false,
             tipAssetFamilyFindForm: false
         };
-        this.pieceSegmentTypeList = this.dataSegmentService.getPieceSegmentTypeList(this.vari[0]);
-        this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+        this.pieceSegmentTypeList = this.dataSegmentService.getPieceSegmentTypeList(this.lang());
+        this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.lang());
         this.redirectToState = this.navigationService.getCurrentParams()['redirectToState'];
         this.newRecord = false;
         this.isFirstTimeLapseRow = true;
@@ -300,7 +298,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 if (!this.domain.saveDataDisable || this.editCustomDataRow) {
                     // event.preventDefault();
                     doLogout = false;
-                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.warningMessage = this.lang().SAVE_DATA_WARNING;
                     showModal('#warningModal');
                 }
                 // doLogout = false;
@@ -333,15 +331,15 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         return [
             {
                 'id':   'N',
-                'name': this.vari[0].N_NO_VALIDATION_WARNING
+                'name': this.lang().N_NO_VALIDATION_WARNING
             },
             {
                 'id':   'M',
-                'name': this.vari[0].M_MESSAGE_WARNING
+                'name': this.lang().M_MESSAGE_WARNING
             },
             {
                 'id':   'P',
-                'name': this.vari[0].P_PREVENT_COMPLETION_WITHOUT_OVERRIDE
+                'name': this.lang().P_PREVENT_COMPLETION_WITHOUT_OVERRIDE
             }
         ];
     }
@@ -350,7 +348,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.newRecord = false;
         if (this.domain.currentSelectedDataSegment) {
             this.segmentRecord = lodash.cloneDeep(this.domain.currentSelectedDataSegment);
-            let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+            let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.lang());
             let segmentType = segmentTypeList.find( x => x.id === this.segmentRecord.elementType );
             this.domain.elementType = segmentType ? segmentType.name : this.segmentRecord.elementType;
             this.domain.label = this.segmentRecord.label;
@@ -595,9 +593,9 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                         elem.drawRedBorder = elem.required;
                         let label;
                         if (this.segmentRecord.assetInputType == 'assetNumber') {
-                            label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED;
+                            label = this.lang().RECORD_ASSET_NUMBER_WHEN_USED;
                         } else if (this.segmentRecord.assetInputType == 'assetFamily') {
-                            label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
+                            label = this.lang().RECORD_ASSET_FAMILY_WHEN_USED;
                         }
                         elem.label = label.replace('%1%', groupsToShow[i].groupName ?  groupsToShow[i].groupName : '');
                         elem.id = this.previewElement.id + "" + i;
@@ -887,7 +885,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                         this.segmentRecord.spcCritSn = data.element['spcCritSn']; //! element does not exist in the DTO
                         this.segmentRecord.elementType = data.element.elementType;
                         this.domain.currentSelectedDataSegment = lodash.cloneDeep(this.segmentRecord);
-                        let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+                        let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.lang());
                         let segmentType = segmentTypeList.find( x => x.id === this.segmentRecord.elementType );
                         this.domain.elementType = segmentType ? segmentType.name : this.segmentRecord.elementType;
                         this.domain.label = this.segmentRecord.label;
@@ -948,7 +946,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     getListInvItemNumberGridConfig(self: this) {
         let gridConfig = GridComponent.getGridDefaultConfig<any>(this.invItemNumberGridContainer);
 
-        gridConfig.columns = self.dataSegmentDetailService.getInvItemNumberGridColumns(this.vari[0]);
+        gridConfig.columns = self.dataSegmentDetailService.getInvItemNumberGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = { "mode": 'infinite' };
@@ -983,10 +981,10 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.dataSegmentDetailService.getInventoryItemNumberRecords(params).subscribe(result => {
             if ((result as any).message) {
                 let msg = this.getVariMessage((result as any).message);
-                let warningMessage = this.vari[0].msg ? this.vari[0].msg : msg;
+                let warningMessage = this.lang().msg ? this.lang().msg : msg;
                 this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (this.objectIsEmpty(result.inventoryRecords)) {
-                this.showWarningMessage(this.vari[0].PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showWarningMessage(this.lang().PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.invItemNumberGridData = result.inventoryRecords;
             }
@@ -1022,7 +1020,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 "alignment":       'center',
                 "dataField":       'serialNum',
                 "allowReordering": false,
-                "caption":         this.vari[0].PIECE
+                "caption":         this.lang().PIECE
             }
         ];
         for(let i=0; i<customDataCaptureView.length; i++) {
@@ -1122,7 +1120,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 
                 for (let i = 0; i < customAttributes.dropdownselection.length; i++ ) {
                     if (customAttributes.dropdownselection[i].length > 81) {
-                        this.warningMessage = this.vari[0].DROPDOWN_OPTION_LIMIT_WARNING;
+                        this.warningMessage = this.lang().DROPDOWN_OPTION_LIMIT_WARNING;
                         showModal("#warningModal");
                         return;
                     }
@@ -1151,12 +1149,12 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             for (let index = 0; index < this.domain.customDataCalcGridData.length ;) {
                 let row = this.domain.customDataCalcGridData[index];
                 if (row.retrievalMethod == "Formula" && row.formula == "") {
-                    let warningMessage = this.vari[0].A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD;
+                    let warningMessage = this.lang().A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD;
                     warningMessage = warningMessage.replace("%1%", this.segmentRecord.label);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {});//!
                     return;
                 } else if ((row.retrievalMethod == "Static" || row.retrievalMethod == "Polling") && !row.testName) {
-                    let warningMessage = this.vari[0].PLEASE_ENTER_A_TEST_NAME_BEFORE_CONTINUING;
+                    let warningMessage = this.lang().PLEASE_ENTER_A_TEST_NAME_BEFORE_CONTINUING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         let rowIndex = gridCustom.getRowIndexByKey(row);
                         if (rowIndex != -1) {
@@ -1228,7 +1226,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.dataSegmentService.createOrUpdateCustomElement(params).subscribe(data => {
             if ((data as any).message) {
                 let message = this.getVariMessage((data as any).message);
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                 showModal("#warningModal");
             } else {
                 if (data.element) {
@@ -1244,7 +1242,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                     this.segmentRecord.elementType = data.element.elementType;
                     this.segmentRecord.attributes = data.element.attributes;
                     this.domain.currentSelectedDataSegment = lodash.cloneDeep(this.segmentRecord);
-                    let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+                    let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.lang());
                     let segmentType = segmentTypeList.find( x => x.id === this.segmentRecord.elementType );
                     this.domain.elementType = segmentType ? segmentType.name : this.segmentRecord.elementType;
                     this.domain.label = this.segmentRecord.label;
@@ -1333,7 +1331,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.dataSegmentService.createOrUpdateCustomElement(params).subscribe(data => {
             if ((data as any).message) {
                 let message = this.getVariMessage((data as any).message);
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                 showModal("#warningModal");
             } else {
                 if (data.element) {
@@ -1344,7 +1342,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                     this.segmentRecord.revision = data.element.revision;
                     this.segmentRecord.attributes = data.element.attributes;
                     this.domain.currentSelectedDataSegment = lodash.cloneDeep(this.segmentRecord);
-                    let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+                    let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.lang());
                     let segmentType = segmentTypeList.find( x => x.id === this.segmentRecord.elementType );
                     this.domain.elementType = segmentType ? segmentType.name : this.segmentRecord.elementType;
                     this.domain.label = this.segmentRecord.label;
@@ -1370,14 +1368,14 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         function validateGridData(self) {
             var firstRow = self.timeLapseEventListData.find(r => r.id == 0);
             if (!firstRow) {
-                self.warningMessage = self.vari[0].FIRST_DATA_SEGMENT_DATE_TIME;
+                self.warningMessage = self.lang().FIRST_DATA_SEGMENT_DATE_TIME;
                 showModal("#warningModal");
                 return false;
             }
 
             var element = self.timeLapseRowLookUp.find(r => r.guiElementsPk == firstRow.elementsPk);
             if (element.elementType != 'datetime') {
-                self.warningMessage = self.vari[0].FIRST_DATA_SEGMENT_DATE_TIME;
+                self.warningMessage = self.lang().FIRST_DATA_SEGMENT_DATE_TIME;
                 showModal("#warningModal");
                 return false;
             } else {
@@ -1424,7 +1422,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.dataSegmentDetailService.customElementAuditTrail(params).subscribe(data => {
             if ((data as any).message) {
                 let message = this.getVariMessage((data as any).message);
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                 showModal("#warningModal");
             } else {
                 if (data.customElements) {
@@ -1446,7 +1444,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     auditTrailGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.dataSegmentHistoryGridContainer); //Load default config from Grid Component
 
-        gridConfig.columns = this.dataSegmentDetailService.getHistoryGridColumns(this.vari[0], this.segmentTypeList);
+        gridConfig.columns = this.dataSegmentDetailService.getHistoryGridColumns(this.lang(), this.segmentTypeList);
         gridConfig.height = 350;
         gridConfig.stateStoring = this.dataSegmentHistoryGridHelper.initGridStateStoring();
         gridConfig.toolbar = this.dataSegmentHistoryGridHelper.getToolBarConfig(gridConfig.columns);
@@ -1475,7 +1473,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
 
     isValidCustomElement() {
         if (!this.segmentRecord.label) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_A_SEGMENT_NAME_BEFORE_CONTINUING;
+            this.warningMessage = this.lang().PLEASE_ENTER_A_SEGMENT_NAME_BEFORE_CONTINUING;
             showModal('#warningModal');
             return false;
         }
@@ -1496,7 +1494,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         || (this.segmentRecord.appliesToFleetManagement == true)
         || (this.segmentRecord.appliesToCH == true));
         if (!isValid) {
-            this.warningMessage = this.vari[0].APPLIES_TO_SELECTION_IS_REQUIRED;
+            this.warningMessage = this.lang().APPLIES_TO_SELECTION_IS_REQUIRED;
             showModal('#warningModal');
             return false;
         }
@@ -1537,7 +1535,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         let gridConfig = GridComponent.getGridDefaultConfig(this.timeLapseEventListGridConainer);   //Load default config from Grid Component
 
         gridConfig.height = 200;
-        gridConfig.columns = this.dataSegmentDetailService.getTimeLapseEventListColumns(this.vari[0], this.timeLapseRowLookUp);
+        gridConfig.columns = this.dataSegmentDetailService.getTimeLapseEventListColumns(this.lang(), this.timeLapseRowLookUp);
         gridConfig.filterRow = { "visible": false };
         gridConfig.groupPanel = { "visible": false };
         gridConfig.sorting = { "mode": "none" };
@@ -1635,7 +1633,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                     });
                 } else {
                     if (!hideMessage) {
-                        this.messageDialogBoxService.show(this.vari[0].SEGMENT_NAME_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.messageDialogBoxService.show(this.lang().SEGMENT_NAME_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     deferred.reject();
                 }
@@ -1889,7 +1887,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     getCustomDataCalcGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.customDataCalcGridContainer);
 
-        gridConfig.columns = this.getCustomDataCalcGridColumns(this.vari ? this.vari[0] : {});
+        gridConfig.columns = this.getCustomDataCalcGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.filterRow = { "visible": false };
@@ -1985,7 +1983,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         let rowKeys = this.customDataCalcGridInstance.getSelectedRowKeys();
         let self = this;
         if (rowKeys.length > 0) {
-            let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+            let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     lodash.forEach(rowKeys, (row, key) => {
@@ -2040,12 +2038,12 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         let dataGrid = this.recordAssetGroupsGridComponent?.getGridInstance();
         if (dataGrid) {
             if (this.segmentRecord.assetInputType == 'assetNumber') {
-                dataGrid.columnOption("assetValue", "caption", this.vari[0].ASSET_NUMBER_TO_CAPTURE);
+                dataGrid.columnOption("assetValue", "caption", this.lang().ASSET_NUMBER_TO_CAPTURE);
                 dataGrid.columnOption("assetValue", "cellTemplate", this.getViewCellTemplateForAssetGrid());
                 dataGrid.columnOption("assetValue", "editCellTemplate", this.getEditCellTemplateForAssetGrid());
                 this.domain.recordAssetGroupsGridData = this.assetNumberGroupGrid ? this.assetNumberGroupGrid : [];
             } else if (this.segmentRecord.assetInputType == 'assetFamily') {
-                dataGrid.columnOption("assetValue", "caption", this.vari[0].ASSET_FAMILY_TO_CAPTURE);
+                dataGrid.columnOption("assetValue", "caption", this.lang().ASSET_FAMILY_TO_CAPTURE);
                 dataGrid.columnOption("assetValue", "cellTemplate", this.getViewCellTemplateForAssetGrid());
                 dataGrid.columnOption("assetValue", "editCellTemplate", this.getEditCellTemplateForAssetGrid());
                 this.domain.recordAssetGroupsGridData = this.assetFamilyGroupGrid ? this.assetFamilyGroupGrid : [];
@@ -2158,7 +2156,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 });
                 this.filteredReceiverIntefaceFieldList = this.filteredReceiverIntefaceFieldList.filter(item => !alreadyUsedReceiverFields.includes(item));
                 if (this.filteredReceiverIntefaceFieldList.length === 0) {
-                    this.warningMessage = this.vari[0].ALL_CUSTOM_FIELD_LINKED;
+                    this.warningMessage = this.lang().ALL_CUSTOM_FIELD_LINKED;
                     showModal('#warningModal');
                     this.cancelChanges();
                 } else {
@@ -2176,7 +2174,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         this.segmentRecord.assetInputType = 'assetNumber';
         let dataGrid = this.recordAssetGroupsGridComponent.getGridInstance();
         if (dataGrid) {
-            dataGrid.columnOption("assetValue", "caption", this.vari[0].ASSET_NUMBER_TO_CAPTURE);
+            dataGrid.columnOption("assetValue", "caption", this.lang().ASSET_NUMBER_TO_CAPTURE);
             dataGrid.columnOption("assetValue", "cellTemplate", this.getViewCellTemplateForAssetGrid());
             dataGrid.columnOption("assetValue", "editCellTemplate", this.getEditCellTemplateForAssetGrid());
         }
@@ -2185,8 +2183,8 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     }
 
     testConnection() {
-        if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
-            let url = this.vari[0].GET_REQUEST_URL_PREFIX;
+        if (this.lang().GET_REQUEST_URL_PREFIX && this.lang().GET_REQUEST_URL_PREFIX != null) {
+            let url = this.lang().GET_REQUEST_URL_PREFIX;
             let params = {
                 "deviceId":      this.segmentRecord.machineDataDeviceId ? this.segmentRecord.machineDataDeviceId : "",
                 "testName":      this.segmentRecord.machineDataTestName ? this.segmentRecord.machineDataTestName : "",
@@ -2195,12 +2193,12 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             };
             this.dataSegmentDetailService.getInspectMachineFuncResponse(url, params).then(data=>{ //! api call returns any, not promise
                 if ((data as any)?.message) {
-                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED + "\n " + this.getVariMessage((data as any).message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.lang().CONNECTION_FAILED + "\n " + this.getVariMessage((data as any).message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.messageDialogBoxService.show(this.vari[0].CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.messageDialogBoxService.show(this.lang().CONNECTION_SUCCESS, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }, response => {
-                this.messageDialogBoxService.show(this.vari[0].CONNECTION_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.lang().CONNECTION_FAILED, this.enums.MESSAGE_DIALOG_BOX.OK);
             });
         }
     }
@@ -2265,7 +2263,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
     getRecordAssetGroupsGridConfig(self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.recordAssetGroupsGridContainer);
 
-        gridConfig.columns = this.getRecordAssetGroupsGridColumns(this.vari[0]);
+        gridConfig.columns = this.getRecordAssetGroupsGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -2364,7 +2362,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         let dataGrid = this.recordAssetGroupsGridComponent.getGridInstance();
         let rowKeys = dataGrid.getSelectedRowKeys();
         if (rowKeys && rowKeys.length > 0) {
-            let warningMsg = this.vari[0].DELETE_RECORD_CONFIRM;
+            let warningMsg = this.lang().DELETE_RECORD_CONFIRM;
             this.messageDialogBoxService.show(warningMsg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let index = this.domain.recordAssetGroupsGridData.indexOf(rowKeys[0]);

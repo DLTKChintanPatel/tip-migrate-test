@@ -30,7 +30,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class EventsQueryComponent extends EventsCommonController {
     eventsQueryService: EventsQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: EventsDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -43,7 +42,6 @@ export class EventsQueryComponent extends EventsCommonController {
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = eventsDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     

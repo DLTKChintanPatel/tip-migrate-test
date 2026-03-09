@@ -1,7 +1,7 @@
 <!-- --ignore-html-conversion -->
 <div id="comments" class=" white-bk" style="padding:20px">
     <fieldset class="scheduler-border">
-        <legend class="scheduler-border" attr.title={{vari[0].COMMENTS}}>{{vari[0].COMMENTS}}</legend>
+        <legend class="scheduler-border" attr.title={{lang().COMMENTS}}>{{lang().COMMENTS}}</legend>
         <div class="row">
             <div class="col-md-12 col-xs-12 col-sm-12">
 
@@ -11,7 +11,7 @@
               ></dx-html-editor>
             
                 <tip-attachment-bar #ipGlobalParamsCommentsAttachment
-                [vari]="vari"
+                [lang]="lang()"
                 [(settings)]="ipSetupAttachmentSettings"
                 (saveAttachmentGrp)="ipSetupAttachmentSaveEvent($event)"
              ></tip-attachment-bar>

@@ -19,6 +19,7 @@ public class PaginationQueryParams {
     private CteQueryResponseDTO baseCte;
     private String defaultOrderByColumn;
     private boolean orderAscendingByDefault;
+    private String tiebreakerOrderByColumn;
     private Map<String, Map<String, String>> columnMapping;
     private UnaryOperator<String> filterClauseModifier;
     private UnaryOperator<String> sortClauseModifier;
@@ -101,6 +102,11 @@ public class PaginationQueryParams {
 
         public Builder orderAscendingByDefault(boolean orderAscendingByDefault) {
             params.orderAscendingByDefault = orderAscendingByDefault;
+            return this;
+        }
+
+        public Builder tiebreakerOrderByColumn(String tiebreakerOrderByColumn) {
+            params.tiebreakerOrderByColumn = tiebreakerOrderByColumn;
             return this;
         }
 
@@ -190,6 +196,14 @@ public class PaginationQueryParams {
 
     public void setOrderAscendingByDefault(boolean orderAscendingByDefault) {
         this.orderAscendingByDefault = orderAscendingByDefault;
+    }
+
+    public String getTiebreakerOrderByColumn() {
+        return tiebreakerOrderByColumn;
+    }
+
+    public void setTiebreakerOrderByColumn(String tiebreakerOrderByColumn) {
+        this.tiebreakerOrderByColumn = tiebreakerOrderByColumn;
     }
 
     public Map<String, Map<String, String>> getColumnMapping() {

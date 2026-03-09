@@ -80,8 +80,7 @@ export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController im
         this.domain.relationDataEdited = false;
         this.setEditingAccess();
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
+        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", () => {
             this.gridConfig = this.getGridConfig();
         });
         
@@ -134,7 +133,7 @@ export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController im
     }
 
     getGridConfig() {
-        let gridColumns = this.relationService.getGridColumns(this.vari[0]);
+        let gridColumns = this.relationService.getGridColumns(this.lang());
         if (!this.domain.currentSelectedRecord.enableApprovalRelationValue) {
             let locationCodeColumnIndex = gridColumns.findIndex(item => item["dataField"] == 'locateCode');
             if (locationCodeColumnIndex != -1) {
@@ -250,7 +249,7 @@ export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController im
             }).indexOf(this.selectedRelation.groupId) != this.gridData.map(item => {
                 return item.groupId;
             }).lastIndexOf(this.selectedRelation.groupId)) {
-                let warningMessage = this.vari[0].DUPLICATE;
+                let warningMessage = this.lang().DUPLICATE;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }
@@ -272,7 +271,7 @@ export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController im
     }
 
     openDeleteRelationConfirmation() {
-        this.tipSharedService.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.tipSharedService.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }
@@ -332,7 +331,7 @@ export class FmeTypeRelApprovalGroupComponent extends FmeTypeCommonController im
                             };
                             this.relationService.updateSaveRelationRecord(params).subscribe(data => {
                                 if (data.message) {
-                                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 } else {
                                     this.gridData.push(data.fmeTypeApprGroupRelRecord);

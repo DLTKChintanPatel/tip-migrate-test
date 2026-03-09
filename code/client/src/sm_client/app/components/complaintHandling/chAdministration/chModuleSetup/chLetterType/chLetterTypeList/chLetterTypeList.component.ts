@@ -35,8 +35,6 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
     domain: ChLetterTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
-
     chLetterTypeRowData: any;
 
     gridData: any[];
@@ -55,8 +53,6 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
         this.domain = chLetterTypeDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         this.gridContainer = GRID_CONTAINERS_GENERIC_NAMES.CH_LETTER_TYPE_LIST_GRID_CONTAINER;
         this.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.CH_LETTER_TYPE_LIST_GRID_GENERIC_NAME;
     }
@@ -142,7 +138,7 @@ export class ChLetterTypeList extends ChLetterTypeCommonController implements On
 
      getListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridContainer);
-        gridConfig.columns = this.chLetterTypeListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.chLetterTypeListService.getListGridColumns(this.lang());
         gridConfig.scrolling = {
             "mode": 'infinite'
         };

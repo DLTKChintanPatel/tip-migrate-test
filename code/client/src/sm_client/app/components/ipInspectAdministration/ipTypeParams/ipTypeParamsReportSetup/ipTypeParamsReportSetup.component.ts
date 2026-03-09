@@ -40,10 +40,6 @@ export class IpTypeParamsReportSetup extends IpTypeParamsCommonController implem
     ngOnInit(): void {
         super.onInit();
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
-
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
             this.loadIpTypeReportMemoData("reportHeaderComments", "reportHeaderCommentsText", this.domain.selectedListRow ? this.domain.selectedListRow.pageHeaderMtsn : 0);
             this.loadIpTypeReportMemoData("reportFooterComments", "reportFooterCommentsText", this.domain.selectedListRow ? this.domain.selectedListRow.pageFooterMtsn : 0);

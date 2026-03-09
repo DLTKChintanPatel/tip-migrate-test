@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild } from "@angular/core";
+import { Component, input, viewChild, signal, ChangeDetectionStrategy } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -15,18 +15,23 @@ import { TipProcessSubscriptionComponent } from "../../../tipProcessComponents/t
         CommonModule,
         FormsModule,
         TipProcessSubscriptionComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class DmSubscriptionComponent {
+    lang = input<any>();
+
     dmSubscriptionGridContainer: string;
     dmSubscriptionGridGenericName: string;
-    userData: any;
-    @Input() vari: any;
-    parentInfo: DmSubscriptionParentInfo;
+    parentInfo = signal<DmSubscriptionParentInfo>(null);
     dmProcessSubscriptionDataSource: DmSubscriptionDataSource;
-    @ViewChild(TipProcessSubscriptionComponent) processSubscriptionComponent: TipProcessSubscriptionComponent;
+
+    // Signal-based view children
+    processSubscriptionComponent = viewChild.required<TipProcessSubscriptionComponent>(TipProcessSubscriptionComponent);
+
     constructor(private angularDataService: AngularDataService) {
         this.dmSubscriptionGridContainer = 'dmSubscriptionGridContainer';
+        this.dmSubscriptionGridGenericName = 'dmSubscriptionGridGenericName';
         this.dmProcessSubscriptionDataSource = new DmSubscriptionDataSource(this.angularDataService);
     }
     
@@ -36,7 +41,7 @@ export class DmSubscriptionComponent {
             "allowSubscribeOwnLogin": dmPwadmin.allowSubscribeOwnLogin,
             "allowSubscribeAllLogin": dmPwadmin.allowSubscribeAllLogin
         };
-        this.parentInfo = params;
-        this.processSubscriptionComponent.openSubscriptionPrompt(params);
+        this.parentInfo.set(params);
+        this.processSubscriptionComponent().openSubscriptionPrompt(params);
     }
-}// Missing CommonModule export
+}

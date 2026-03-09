@@ -1,5 +1,5 @@
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -28,7 +28,7 @@ import { AcSecurityGroupDTO } from 'src/sm_client/app/common/dataservice/dto/acS
 })
 
 export class SecurityGroupFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<any[]>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -68,17 +68,17 @@ export class SecurityGroupFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'securityGroup',
-                "caption":   this.lang.SECURITY_GROUP,
+                "caption":   this.lang()?.SECURITY_GROUP,
             },
             {
                 "alignment": 'center',
                 "dataField": 'securityDesc',
-                "caption":   this.lang.DESCRIPTION,
+                "caption":   this.lang()?.DESCRIPTION,
             },
             {
                 "alignment": 'center',
                 "dataField": 'licForViewOnlyAccess',
-                "caption":   this.lang.LICENSED_FOR_VIEW_ONLY_ACCESS,
+                "caption":   this.lang()?.LICENSED_FOR_VIEW_ONLY_ACCESS,
             }
     ];
 
@@ -98,7 +98,7 @@ export class SecurityGroupFindFormComponent implements OnInit {
 
         this.angularDataService.findSecurityGroupList(params).subscribe(data =>{
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.securityGroupList;

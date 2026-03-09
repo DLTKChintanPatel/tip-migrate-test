@@ -2,7 +2,7 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vari[0].PROJECT}}</h4>
+            <h4>{{ lang().PROJECT}}</h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
@@ -21,7 +21,7 @@
                     (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button id='projectButton8' class="btn" title="Cancel" [disabled]="!canSaveOrCancel()" [hidden]="domain.currentSelectedRecord && domain.currentSelectedRecord.rStatus == 'I'"
                     (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                <button id='projectButton9' *ngIf="domain.currentSelectedRecord && domain.currentSelectedRecord.rStatus == 'I'" [disabled]="domain.screenIsViewOnly || (domain.currentSelectedRecord && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" class="btn btn-primary btn-md" type="button" (click)="reactivateSelectedRecord()">{{vari[0].REACTIVATE}}</button>
+                <button id='projectButton9' *ngIf="domain.currentSelectedRecord && domain.currentSelectedRecord.rStatus == 'I'" [disabled]="domain.screenIsViewOnly || (domain.currentSelectedRecord && domain.currentSelectedRecord.businessUnit != userData.businessUnit)" class="btn btn-primary btn-md" type="button" (click)="reactivateSelectedRecord()">{{lang().REACTIVATE}}</button>
             </div>
         </div>
     </div>
@@ -30,21 +30,21 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_project_query" attr.title={{vari[0].SM_QUERY}} class="inner_tab wrap-lablel"
+                <a id="nav_tab_project_query" attr.title={{lang().SM_QUERY}} class="inner_tab wrap-lablel"
                     [routerLink]="['/app/codemaintenance/project/projectquery']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SM_QUERY}}
+                    {{lang().SM_QUERY}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_project_list" attr.title={{vari[0].LIST}} class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/project/projectlist']"
+                <a id="nav_tab_project_list" attr.title={{lang().LIST}} class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/project/projectlist']"
                     aria-controls="tab_disposition" role="tab">
-                    {{vari[0].LIST}}
+                    {{lang().LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="nav_tab_project_form" attr.title={{vari[0].PROJECT}} class="inner_tab wrap-lablel"
+                <a id="nav_tab_project_form" attr.title={{lang().PROJECT}} class="inner_tab wrap-lablel"
                     [routerLink]="['/app/codemaintenance/project/projectformview']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].PROJECT}}
+                    {{lang().PROJECT}}
                 </a>
             </li>
         </ul>

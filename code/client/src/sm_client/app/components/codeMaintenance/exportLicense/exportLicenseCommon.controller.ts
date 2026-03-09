@@ -82,7 +82,7 @@ export class ExportLicenseCommonController extends BaseComponentController {
                         let data = resp as ExportLicenseGetResponseDTO;
                         // TODO: Fix hlog usage - $log.info('getExportLicenseData: ', data);
                         if (data.message) {
-                            let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                            let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                             return false;
                         } else {
@@ -112,12 +112,12 @@ export class ExportLicenseCommonController extends BaseComponentController {
                     // TODO: Fix hlog usage - $log.info('saveUpdateExportLicense: ', data);
                     let messages = ['RECORD_NOT_FOUND', 'EL_LOGIN_IDS_IS_INVALID', 'EL_PART_NUMBERS_IS_INVALID', 'EL_COUNTRY_CODES_IS_INVALID', 
                                     'INVALID_EXPORT_CLASSIFICATION_US', 'INVALID_EXPORT_CLASSIFICATION_UK'];
-                    let replaceMessage = this.vari[0].EXPORT_LICENSE;
+                    let replaceMessage = this.lang().EXPORT_LICENSE;
                     if (data.message && messages.includes(data.message)) {
                         replaceMessage =  data.invalidData;
                     }
                     if (data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                         warningMessage = warningMessage.replace("%1%", replaceMessage);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
@@ -179,16 +179,27 @@ export class ExportLicenseCommonController extends BaseComponentController {
 
     updateDmWhereUsedList(): void {
         if (this.domain.commentAttachment) {
-            this.domain.commentAttachment.settings.prevAttachGrp = this.prevAttachGrp;
-            this.domain.commentAttachment.settings.attachmentGrp = this.domain.record.attachmentGrp;
-            this.domain.commentAttachment.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, null, 
-                "Export License", this.domain.record.exportLicense);
-            TipAttachmentBarComponent.updateDmWhereUsedList([this.domain.commentAttachment]);
+            const commentSettings = this.domain.commentAttachment.settings();
+            this.domain.commentAttachmentSettings = {
+                ...commentSettings,
+                prevAttachGrp: this.prevAttachGrp,
+                attachmentGrp: this.domain.record.attachmentGrp,
+                additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null, null,
+                    "Export License", this.domain.record.exportLicense)
+            };
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                [this.domain.commentAttachmentSettings],
+                this.domain.commentAttachment.attachmentService,
+                this.domain.commentAttachment.lang()
+            );
         }
     }
 
     updateDmWhereAfterLicenseUpdate(prevLicense?:string, currLicense?: string): void {
-        if(this.domain.commentAttachment.settings.prevAttachGrp == this.domain.commentAttachment.settings.attachmentGrp && prevLicense != currLicense) {
+        const commentSettings = this.domain.commentAttachment.settings();
+        if(commentSettings.prevAttachGrp == commentSettings.attachmentGrp && prevLicense != currLicense) {
             this.applyDmWhereUsedChanges(this.userData.businessUnit, "AC", currLicense,prevLicense, null);
         }
     }
@@ -201,7 +212,7 @@ export class ExportLicenseCommonController extends BaseComponentController {
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && !(transitionInfo.leavingState.includes("/exportlicensequery") || transitionInfo.leavingState.includes("/exportlicenselist"))
                         && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

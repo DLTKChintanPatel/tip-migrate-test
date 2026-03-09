@@ -1,10 +1,8 @@
-'use strict';
-
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { GridComponent } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
 import { EventQueueService } from '../../../appEvent/event.queue.service';
 import { GenericCodeMaintenanceUtils } from '../genericCodeMaintenance/genericCodeMaintenance.utils';
-import { DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
+import { BaseQueryData, DomainEventTypes, TabInfo } from '../genericCodeMaintenance/genericCodeMaintenance.types';
 import { CodeMaintenanceDomainInterface } from '../../../interfaces/codeMaintenanceDomain.interface';
 import { CODE_MAINTENANCE_TABS } from 'src/sm_client/app/components/common/enums-angular';
 import { RskVoidDTO } from 'src/sm_client/app/common/dataservice/dto/rskVoidDTO.model';
@@ -12,43 +10,40 @@ import { DomainInterface } from "src/sm_client/app/interfaces/domain.interface";
 
 export type RskVoidDomainEventTypes = DomainEventTypes;
 
+type RskVoidQueryDataType = BaseQueryData;
+
 @Injectable({
   providedIn: 'root',
 })
 export class RskVoidDomain extends EventQueueService<RskVoidDomainEventTypes, any> implements DomainInterface, CodeMaintenanceDomainInterface<RskVoidDTO, RskVoidDomainEventTypes> {
-    currentRecordIndex: number;
-    currentGridResults: (RskVoidDTO) [];
-    recordEdited: boolean;
-    currentSelectedRecord: RskVoidDTO;
-    originalGridData: (RskVoidDTO) [];
-    newRecord: boolean;
-    queryData: { active: boolean; usingChildren: boolean;};
+    readonly originalGridDataSignal = signal<RskVoidDTO[]>([]);
+    readonly currentSelectedRecord = signal<RskVoidDTO>(null);
+    readonly currentRecordIndex = signal(0);
+    readonly currentGridResults = signal<RskVoidDTO[]>([]);
+    readonly recordEdited = signal(false);
+    readonly newRecord = signal(false);
+    readonly viewOnly = signal(false);
+    readonly dataGrid = signal<GridComponent>(null);
+
+    queryData: RskVoidQueryDataType;
     businessUnit: string;
-    dataGrid: GridComponent;
     gridSettings: any;
     buIndependent: boolean;
     menuAccessKey: string;
     tabInfoList: TabInfo[];
-    viewOnly: boolean;
+
+    get originalGridData() {
+        return this.originalGridDataSignal();
+    }
+    set originalGridData(value: RskVoidDTO[]) {
+        this.originalGridDataSignal.set(value);
+    }
 
     constructor () {
         super();
-        // Country code is bu Independent, if your module is not bu independent set false here;
         this.buIndependent = false;
-        
-        // Set your menu access param key here
         this.menuAccessKey = 'RSKfrmRskVoid1121';
-
-        // Returns tab list of 3 tabs - Query, List, Form View - Check method info
-        // In case your tabs are different add to the default list or prepare your own list.
-        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/rskvoid", "FORM_VIEW");
-        this.tabInfoList = this.tabInfoList.map(obj => {
-            if (obj.name === CODE_MAINTENANCE_TABS.FORM_VIEW) {
-              return {...obj, url: '/app/rskvoid/rskvoidform'};
-            }
-
-            return obj;
-          });
+        this.tabInfoList = GenericCodeMaintenanceUtils.getDefaultTabInfoList("/app/rskvoid");
         this.clear();
     }
 
@@ -62,27 +57,28 @@ export class RskVoidDomain extends EventQueueService<RskVoidDomainEventTypes, an
 
     clear () {
         this.clearQueryData();
-        this.recordEdited = false;
-        this.newRecord = false;
-        this.originalGridData = [];
-        this.currentGridResults = [];
-        this.currentSelectedRecord = null;
+        this.setRecordEdited(false);
+        this.setNewRecord(false);
+        this.setOriginalGridData([]);
+        this.setCurrentGridResults([]);
+        this.setCurrentSelectedRecord(null);
+        this.setCurrentRecordIndex(0);
     }
 
     getOriginalGridData() {
-        return this.originalGridData;
+        return this.originalGridDataSignal();
     }
 
     getCurrentGridResults() {
-        return this.currentGridResults;
+        return this.currentGridResults();
     }
 
     getCurrentSelectedRecord() {
-        return this.currentSelectedRecord;
+        return this.currentSelectedRecord();
     }
 
     getCurrentRecordIndex() {
-        return this.currentRecordIndex;
+        return this.currentRecordIndex();
     }
 
     getGridSetting() {
@@ -90,19 +86,19 @@ export class RskVoidDomain extends EventQueueService<RskVoidDomainEventTypes, an
     }
 
     setOriginalGridData(originalGridData: RskVoidDTO[]) {
-        this.originalGridData = originalGridData;
+        this.originalGridDataSignal.set(originalGridData);
     }
 
     setCurrentGridResults(currentGridResults: RskVoidDTO[]) {
-        this.currentGridResults = currentGridResults;
+        this.currentGridResults.set(currentGridResults);
     }
 
     setCurrentSelectedRecord(currentSelectedRecord: RskVoidDTO) {
-        this.currentSelectedRecord = currentSelectedRecord;
+        this.currentSelectedRecord.set(currentSelectedRecord);
     }
 
     setCurrentRecordIndex(currentRecordIndex: number) {
-        this.currentRecordIndex = currentRecordIndex;
+        this.currentRecordIndex.set(currentRecordIndex);
     }
 
     setGridSetting(gridSetting) {
@@ -122,8 +118,8 @@ export class RskVoidDomain extends EventQueueService<RskVoidDomainEventTypes, an
     }
 
     clearFlags() {
-        this.recordEdited = false;
-        this.newRecord = false;
+        this.setRecordEdited(false);
+        this.setNewRecord(false);
     }
 
     getNewRecord(userData: any) {
@@ -133,35 +129,35 @@ export class RskVoidDomain extends EventQueueService<RskVoidDomainEventTypes, an
     }
 
     setDataGrid(dataGrid: GridComponent) {
-        this.dataGrid = dataGrid;
+        this.dataGrid.set(dataGrid);
     }
 
     getDataGrid() {
-        return this.dataGrid;
+        return this.dataGrid();
     }
 
     setViewOnly(viewOnly: boolean) {
-        this.viewOnly = viewOnly;
+        this.viewOnly.set(viewOnly);
     }
 
     isViewOnly() {
-        return this.viewOnly;
+        return this.viewOnly();
     }
 
     setRecordEdited(recordEdited: boolean) {
-        this.recordEdited = recordEdited;
+        this.recordEdited.set(recordEdited);
     }
 
     isRecordEdited() {
-        return this.recordEdited;
+        return this.recordEdited();
     }
 
     setNewRecord(newRecord: boolean) {
-        this.newRecord = newRecord;
+        this.newRecord.set(newRecord);
     }
 
     isNewRecord() {
-        return this.newRecord;
+        return this.newRecord();
     }
 
     clearQueryData(){

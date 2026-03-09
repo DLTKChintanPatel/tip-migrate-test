@@ -14,7 +14,7 @@ import { TipAttachmentBarModule } from "src/sm_client/app/components/tipBasicCom
 import { TipZoomMemoFormModule } from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.module";
 import { TipAuditTrailModule } from "../../../tipProcessComponents/tip-audit-trail/tip-audit-trail.module";
 import { TipSfeClockModule } from "src/sm_client/app/components/common/tipSfeClockAngular/tipSfeClock.module";
-import { TipQaUiModule } from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.module";
+import { TipQaUiSignalComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component';
 import { TipDownloadFileModule } from "src/sm_client/app/components/tipBasicComponents/tip-download-file/tip-download-file.module";
 import { TipUidFormModule } from "src/sm_client/app/components/common/uidForm/tipUidForm.module";
 // MIGRATION: State files will be converted to Angular Router routes
@@ -35,7 +35,7 @@ import { TipUidFormModule } from "src/sm_client/app/components/common/uidForm/ti
         TipZoomMemoFormModule,
         TipAuditTrailModule,
         TipSfeClockModule,
-        TipQaUiModule,
+        TipQaUiSignalComponent,
         TipDownloadFileModule,
         TipUidFormModule
     ],
