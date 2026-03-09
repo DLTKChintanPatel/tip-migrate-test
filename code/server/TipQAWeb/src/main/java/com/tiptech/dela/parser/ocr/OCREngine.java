@@ -120,9 +120,10 @@ public class OCREngine {
             throw new OCRException("Image bytes are null or empty");
         }
 
-        // If OCR is not available, return metadata only
+        // If OCR is not available (Tesseract not initialized), throw exception
+        // This indicates a configuration problem that should be fixed
         if (!ocrAvailable) {
-            return extractMetadata(imageBytes, fileName);
+            throw new OCRException("OCR engine is not available - Tesseract initialization failed");
         }
 
         try {
@@ -144,7 +145,7 @@ public class OCREngine {
 
             if (text == null || text.trim().isEmpty()) {
                 logger.warn("Tess4j OCR extracted no text from: {}", fileName);
-                return extractMetadata(imageBytes, fileName);
+                throw new OCRException("No text found in image: " + fileName);
             }
 
             String cleanText = text.trim();
@@ -154,9 +155,7 @@ public class OCREngine {
         } catch (TesseractException e) {
             logger.error("Tess4j OCR failed for {}: {}", fileName, e.getMessage());
             logger.debug("Full stack trace:", e);
-
-            // Fallback to metadata
-            return extractMetadata(imageBytes, fileName);
+            throw new OCRException("Tesseract OCR failed: " + e.getMessage(), e);
 
         } catch (IOException e) {
             logger.error("Failed to process image {}: {}", fileName, e.getMessage(), e);
@@ -179,14 +178,13 @@ public class OCREngine {
             throw new OCRException("OCR is disabled in configuration");
         }
 
+        if (image == null) {
+            throw new OCRException("BufferedImage is null");
+        }
+
+        // If OCR is not available (Tesseract not initialized), throw exception
         if (!ocrAvailable) {
-            try {
-                java.io.ByteArrayOutputStream baos = new java.io.ByteArrayOutputStream();
-                ImageIO.write(image, "PNG", baos);
-                return extractMetadata(baos.toByteArray(), imageName);
-            } catch (IOException e) {
-                throw new OCRException("Failed to process image: " + e.getMessage(), e);
-            }
+            throw new OCRException("OCR engine is not available - Tesseract initialization failed");
         }
 
         try {
@@ -196,10 +194,7 @@ public class OCREngine {
 
             if (text == null || text.trim().isEmpty()) {
                 logger.warn("Tess4j OCR extracted no text from BufferedImage: {}", imageName);
-                // Convert to bytes for metadata extraction
-                java.io.ByteArrayOutputStream baos = new java.io.ByteArrayOutputStream();
-                ImageIO.write(image, "PNG", baos);
-                return extractMetadata(baos.toByteArray(), imageName);
+                throw new OCRException("No text found in BufferedImage: " + imageName);
             }
 
             String cleanText = text.trim();
@@ -208,17 +203,7 @@ public class OCREngine {
 
         } catch (TesseractException e) {
             logger.error("Tess4j OCR failed for BufferedImage {}: {}", imageName, e.getMessage());
-
-            // Fallback to metadata
-            try {
-                java.io.ByteArrayOutputStream baos = new java.io.ByteArrayOutputStream();
-                ImageIO.write(image, "PNG", baos);
-                return extractMetadata(baos.toByteArray(), imageName);
-            } catch (IOException ioEx) {
-                throw new OCRException("Failed to process image: " + ioEx.getMessage(), ioEx);
-            }
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new OCRException("Tesseract OCR failed: " + e.getMessage(), e);
         }
     }
 
