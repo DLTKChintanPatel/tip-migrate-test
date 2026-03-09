@@ -124,6 +124,10 @@ public class DMTypeDAO extends BaseDAO{
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
+            if (dmType.getDmTypeExt() != null) {
+                if (dmType.getDmTypeExt().getReqApprRejectReason() == null) dmType.getDmTypeExt().setReqApprRejectReason("N");
+                if (dmType.getDmTypeExt().getReqApprRejectComment() == null) dmType.getDmTypeExt().setReqApprRejectComment("N");
+            }
             session.saveOrUpdate(dmType);
             DmTypeHist dmTypeHist=new DmTypeHist();
             DmTypeExtHist dmTypeExtHist = new DmTypeExtHist();

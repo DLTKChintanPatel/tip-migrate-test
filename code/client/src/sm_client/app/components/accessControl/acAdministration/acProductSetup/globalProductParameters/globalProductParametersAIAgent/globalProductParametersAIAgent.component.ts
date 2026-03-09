@@ -419,18 +419,18 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
         this.globalProductParametersService.testAIAgentConnection(config).subscribe({
             next: (response: any) => {
                 if (response.success) {
-                    this.connectionSuccessMessage = response.message || this.vari[0].AI_AGENT_EMBEDDING_CONNECTION_SUCCESS || 'Embedding connection successful';
+                    this.connectionSuccessMessage = response.message || this.lang().AI_AGENT_EMBEDDING_CONNECTION_SUCCESS || 'Embedding connection successful';
                     this.showConnectionSuccess = true;
                     this.scheduleAutoClose();
                 } else {
-                    this.connectionFailureMessage = response.message || this.vari[0].AI_AGENT_EMBEDDING_CONNECTION_FAILED || 'Embedding connection failed';
+                    this.connectionFailureMessage = response.message || this.lang().AI_AGENT_EMBEDDING_CONNECTION_FAILED || 'Embedding connection failed';
                     this.showConnectionFailure = true;
                     this.scheduleAutoClose();
                 }
                 this.testEmbeddingConnectionInProgress = false;
             },
             error: (error) => {
-                this.connectionFailureMessage = this.vari[0].AI_AGENT_EMBEDDING_CONNECTION_FAILED || 'Embedding Connection Failed';
+                this.connectionFailureMessage = this.lang().AI_AGENT_EMBEDDING_CONNECTION_FAILED || 'Embedding Connection Failed';
                 this.showConnectionFailure = true;
                 this.scheduleAutoClose();
                 this.testEmbeddingConnectionInProgress = false;
@@ -469,18 +469,18 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
         this.globalProductParametersService.testAIAgentConnection(config).subscribe({
             next: (response: any) => {
                 if (response.success) {
-                    this.connectionSuccessMessage = response.message || this.vari[0].AI_AGENT_COMPLETION_CONNECTION_SUCCESS || 'Completion connection successful';
+                    this.connectionSuccessMessage = response.message || this.lang().AI_AGENT_COMPLETION_CONNECTION_SUCCESS || 'Completion connection successful';
                     this.showConnectionSuccess = true;
                     this.scheduleAutoClose();
                 } else {
-                    this.connectionFailureMessage = response.message || this.vari[0].AI_AGENT_COMPLETION_CONNECTION_FAILED || 'Completion connection failed';
+                    this.connectionFailureMessage = response.message || this.lang().AI_AGENT_COMPLETION_CONNECTION_FAILED || 'Completion connection failed';
                     this.showConnectionFailure = true;
                     this.scheduleAutoClose();
                 }
                 this.testCompletionConnectionInProgress = false;
             },
             error: (error) => {
-                this.connectionFailureMessage = this.vari[0].AI_AGENT_COMPLETION_CONNECTION_FAILED || 'Completion Connection Failed';
+                this.connectionFailureMessage = this.lang().AI_AGENT_COMPLETION_CONNECTION_FAILED || 'Completion Connection Failed';
                 this.showConnectionFailure = true;
                 this.scheduleAutoClose();
                 this.testCompletionConnectionInProgress = false;

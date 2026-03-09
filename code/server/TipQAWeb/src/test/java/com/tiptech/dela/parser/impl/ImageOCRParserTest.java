@@ -128,11 +128,19 @@ class ImageOCRParserTest {
     void testParsePNG() throws IOException {
         byte[] imageBytes = createTestImage("TEST TEXT", "png");
 
-        // In test environment without Tesseract, this will throw OCRException
-        // In production with Tesseract, it would extract text
-        assertThrows(ParseException.class, () -> {
-            parser.parse(imageBytes, "test.png");
-        }, "Should attempt OCR on PNG image");
+        // Handle both cases: with and without Tesseract
+        try {
+            ParsedDocument doc = parser.parse(imageBytes, "test.png");
+            // If OCR succeeds (Tesseract available)
+            assertNotNull(doc.getRawText(), "Should extract text");
+            assertEquals("true", doc.getMetadata().get("ocr_applied"));
+            assertEquals("PNG", doc.getMetadata().get("file_type"));
+        } catch (ParseException e) {
+            // Expected in test environment without Tesseract
+            assertTrue(e.getMessage().contains("OCR") ||
+                       e.getMessage().contains("Tesseract"),
+                "Exception should be OCR-related");
+        }
     }
 
     @Test
@@ -140,9 +148,18 @@ class ImageOCRParserTest {
     void testParseJPEG() throws IOException {
         byte[] imageBytes = createTestImage("SAMPLE", "jpg");
 
-        assertThrows(ParseException.class, () -> {
-            parser.parse(imageBytes, "test.jpg");
-        }, "Should attempt OCR on JPEG image");
+        // Handle both cases: with and without Tesseract
+        try {
+            ParsedDocument doc = parser.parse(imageBytes, "test.jpg");
+            // If OCR succeeds (Tesseract available)
+            assertNotNull(doc.getRawText(), "Should extract text");
+            assertEquals("true", doc.getMetadata().get("ocr_applied"));
+        } catch (ParseException e) {
+            // Expected in test environment without Tesseract
+            assertTrue(e.getMessage().contains("OCR") ||
+                       e.getMessage().contains("Tesseract"),
+                "Exception should be OCR-related");
+        }
     }
 
     @Test
@@ -213,10 +230,18 @@ class ImageOCRParserTest {
         // Create large but valid image (under 20MB limit)
         byte[] largeImage = createTestImage("LARGE IMAGE", "png");
 
-        // Should attempt OCR (will fail without Tesseract)
-        assertThrows(ParseException.class, () -> {
-            parser.parse(largeImage, "large.png");
-        }, "Should handle large image");
+        // Handle both cases: with and without Tesseract
+        try {
+            ParsedDocument doc = parser.parse(largeImage, "large.png");
+            // If OCR succeeds (Tesseract available)
+            assertNotNull(doc.getRawText(), "Should extract text");
+            assertEquals("true", doc.getMetadata().get("ocr_applied"));
+        } catch (ParseException e) {
+            // Expected in test environment without Tesseract
+            assertTrue(e.getMessage().contains("OCR") ||
+                       e.getMessage().contains("Tesseract"),
+                "Exception should be OCR-related");
+        }
     }
 
     // Helper methods

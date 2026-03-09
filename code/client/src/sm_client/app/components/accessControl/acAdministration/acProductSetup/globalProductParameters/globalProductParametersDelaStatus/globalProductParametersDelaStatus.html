@@ -4,12 +4,12 @@
     <ul class="nav nav-tabs dela-subtabs" role="tablist">
         <li role="presentation" [class.active]="activeSubTab === 'setup'">
             <a (click)="activeSubTab = 'setup'" role="tab" style="cursor: pointer;">
-                {{vari[0].DELA_SETUP || 'Setup'}}
+                {{lang().DELA_SETUP || 'Setup'}}
             </a>
         </li>
         <li role="presentation" [class.active]="activeSubTab === 'status'">
             <a (click)="activeSubTab = 'status'" role="tab" style="cursor: pointer;">
-                {{vari[0].DELA_STATUS_MONITORING_USAGE || 'Status & Monitoring'}}
+                {{lang().DELA_STATUS_MONITORING_USAGE || 'Status & Monitoring'}}
             </a>
         </li>
     </ul>
@@ -35,7 +35,7 @@
                 <div class="panel panel-default">
                     <div class="panel-heading">
                         <h4 class="panel-title" style="display:flex; align-items:center; justify-content:space-between;">
-                            <span>{{vari[0].DELA_INDEXING_STATUS || 'Indexing Status and Monitoring'}}</span>
+                            <span>{{lang().DELA_INDEXING_STATUS || 'Indexing Status and Monitoring'}}</span>
                             <span *ngIf="isPolling" class="live-badge">
                                 <span class="live-dot"></span> Live
                             </span>
@@ -46,7 +46,7 @@
                             <!-- Status -->
                             <div class="col-sm-6">
                                 <div class="status-item">
-                                    <label class="status-label">{{vari[0].DELA_STATUS_LABEL || 'Status'}}</label>
+                                    <label class="status-label">{{lang().DELA_STATUS_LABEL || 'Status'}}</label>
                                     <div class="status-value">
                                         <span class="status-indicator" [ngClass]="getStatusClass()">●</span>
                                         <span>{{statusData.indexingStatus}}</span>
@@ -57,7 +57,7 @@
                             <!-- Indexing Progress -->
                             <div class="col-sm-6">
                                 <div class="status-item">
-                                    <label class="status-label">{{vari[0].DELA_INDEXING_PROGRESS || 'Indexing Progress'}}</label>
+                                    <label class="status-label">{{lang().DELA_INDEXING_PROGRESS || 'Indexing Progress'}}</label>
                                     <div class="progress-container">
                                         <div class="progress">
                                             <div class="progress-bar progress-bar-info"
@@ -81,7 +81,7 @@
                             <!-- Failed Documents -->
                             <div class="col-sm-6">
                                 <div class="status-item">
-                                    <label class="status-label">{{vari[0].DELA_FAILED_DOCUMENTS || 'Failed Documents'}}</label>
+                                    <label class="status-label">{{lang().DELA_FAILED_DOCUMENTS || 'Failed Documents'}}</label>
                                     <div class="status-value">
                                         <span>{{statusData.failedDocuments.count}} documents failed to index</span>
                                         <span *ngIf="statusData.failedDocuments.hasErrors && statusData.failedDocuments.count > 0"> | </span>
@@ -89,7 +89,7 @@
                                            class="error-link"
                                            (click)="showErrorDetails()"
                                            style="cursor: pointer;">
-                                            {{vari[0].DELA_ERRORS || 'Errors'}}
+                                            {{lang().DELA_ERRORS || 'Errors'}}
                                         </a>
                                     </div>
                                 </div>
@@ -98,7 +98,7 @@
                             <!-- Last Indexed Document -->
                             <div class="col-sm-6">
                                 <div class="status-item">
-                                    <label class="status-label">{{vari[0].DELA_LAST_INDEXED_DOCUMENT || 'Last Indexed Document'}}</label>
+                                    <label class="status-label">{{lang().DELA_LAST_INDEXED_DOCUMENT || 'Last Indexed Document'}}</label>
                                     <div class="status-value">
                                         <span *ngIf="statusData.lastIndexedDocument.name">
                                             {{statusData.lastIndexedDocument.name}}

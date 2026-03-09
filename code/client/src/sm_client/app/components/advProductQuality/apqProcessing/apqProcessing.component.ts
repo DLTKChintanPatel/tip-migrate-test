@@ -392,7 +392,7 @@ export class ApqProcessingComponent extends AdvProductQualityCommonController im
         viewList.forEach(item => {
             this.mergeUiLayout(item, uiLayoutObj, allSavedElements, allDefaultElements);
         });
-        this.resetSegmentLabelEditEnabled([ this.adminDrawerView, this.standardView, this.riskAssessmentView ]);
+        this.resetSegmentLabelEditEnabled([ this.adminDrawerView(), this.standardView(), this.riskAssessmentView() ]);
     }
 
     mergeUiLayout(viewName, uiLayoutObj, allSavedElements, allDefaultElements) {

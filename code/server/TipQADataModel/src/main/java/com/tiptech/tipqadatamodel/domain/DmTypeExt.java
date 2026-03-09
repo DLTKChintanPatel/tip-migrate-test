@@ -29,6 +29,8 @@ public class DmTypeExt extends DomainBase {
         this.notiTempltWarnUser = "Default DM Escalation Template";
         this.notiTempltEscalation = "Default DM Escalation Template";
         this.notiTempltReassigned = "Default DM Notification Template";
+        this.reqApprRejectReason = "N";
+        this.reqApprRejectComment = "N";
     }
 
     public long getDmTypePk() {
