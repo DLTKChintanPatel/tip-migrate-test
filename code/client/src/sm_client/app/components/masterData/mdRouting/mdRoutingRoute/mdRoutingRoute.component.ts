@@ -409,6 +409,38 @@ export class MdRoutingRouteComponent extends MdRoutingCommonController implement
             return;
         }
 
+        // TFS-2093937: Check for duplicate routing before navigation
+        const isHostManaged = this.routeCode.hostManaged === 'T';
+        const currentPk = this.routeCode.grouteCodePk || 0;
+
+        let searchParams: any = {
+            "businessUnit":  this.userData.businessUnit,
+            "routeCode":     this.routeCode.routeCode,
+            "routingNumber": this.routeCode.routeNumber
+        };
+
+        if (isHostManaged) {
+            searchParams.routingRevision = this.routeCode.routingRevision || '';
+        }
+
+        this.angularDataService.getRoutingList(searchParams).pipe(map(response => response.body))
+            .subscribe(data => {
+                const routings = data?.routeList || [];
+                const duplicate = routings.find(r => (r?.grouteCodePk || 0) > 0 && r.grouteCodePk !== currentPk);
+
+                if (duplicate) {
+                    this.warningMessage = this.vari[0].DUPLICATE_ROUTING;
+                    this.focusId = "routeCode";
+                    showModal("#generalRoutingRouteWarningModal");
+                } else {
+                    this.proceedToOperationSteps();
+                }
+            }, error => {
+                this.proceedToOperationSteps();
+            });
+    }
+
+    proceedToOperationSteps() {
         // Validation passed - update domain with current form values
         // Keep changes in memory for Apply function to save later
         this.domain.routingData.routeCode = lodash.cloneDeep(this.routeCode);
