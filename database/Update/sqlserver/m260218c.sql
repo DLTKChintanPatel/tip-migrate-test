@@ -10,9 +10,9 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-select @filename = 'm260218a'
+select @filename = 'm260218c'
 
-execute @res = update_begin_step @p_update_filename = @filename, @p_version = 'TBD';
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.20';
 if @res = 1
 Begin
   PRINT 'skipped ' + @filename
@@ -26,7 +26,7 @@ Begin
 	-- ----------------------------------------------------------------------
 
 	-- Populate DEFAULT_SEGMENT_LABEL with LABEL value for all Data Segments
-	UPDATE G_UI_ELEMENTS SET DEFAULT_SEGMENT_LABEL = LABEL;
+	UPDATE G_UI_ELEMENTS SET DEFAULT_SEGMENT_LABEL = LABEL WHERE DEFAULT_SEGMENT_LABEL IS NULL;
 
 	PRINT 'Updated DEFAULT_SEGMENT_LABEL with LABEL for all Data Segments';
 
