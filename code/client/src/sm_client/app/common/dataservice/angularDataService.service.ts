@@ -1,5 +1,5 @@
 'use strict';
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import $log from 'hlog';
 import $ from 'jquery';
 import { HttpClient, HttpErrorResponse, HttpHeaders, HttpResponse } from '@angular/common/http';
@@ -2864,7 +2864,7 @@ import { AssociatedSubTierListRequestDTO } from './dto/associatedSubTierListRequ
 import { AssociatedSubTierListResponseDTO } from './dto/associatedSubTierListResponseDTO.model';
 import { ValidateGVendorsRequestDTO } from './dto/validateGVendorsRequestDTO.model';
 import { ValidateGVendorsResponseDTO } from './dto/validateGVendorsResponseDTO.model';
-import { isNullOrEmptyString } from '../../utils/objectUtils';
+import { isNullOrEmptyString, isObjectNullOrEmpty } from '../../utils/objectUtils';
 import { ChangeBURequestDTO } from './dto/changeBURequestDTO.model';
 import { ChangeBUResponseDTO } from './dto/changeBUResponseDTO.model';
 import { AllocationStatusReasonCodeListDTO } from './dto/allocationStatusReasonCodeListDTO.model';
@@ -2949,7 +2949,7 @@ export class AngularDataService {
     systemDelimiter: string;
 
     deleteOnUnload: boolean;
-    languageObject: any;
+    readonly languageObject = signal<any>([{}]);
 
     loadingVisible: boolean;
     pollForLoggedInUsersTimeout: any;
@@ -2962,7 +2962,6 @@ export class AngularDataService {
     savedFiles: any[] = [];
     editedFiles: any[] = [];
     lastUserActivityUpdated: number;
-    vari: any;
     listDelimiters: any = ',';
     caReturning: boolean;
     nonconformSavedData: any;
@@ -3016,19 +3015,33 @@ export class AngularDataService {
     }
 
     updateLanguage(changes) {
-        let langProperties = this.languageObject[0];
-        if (changes && langProperties) {
-            changes.forEach(({ key, label }) => {
-                if (key && label) {
-                    langProperties[key] = label;
-                }
+        if (changes && changes.length > 0) {
+            this.languageObject.update(currentValue => {
+                if (!currentValue?.[0]) return currentValue;
+
+                // Create a shallow copy of the array
+                const newArray = [...currentValue];
+                // Create a shallow copy of the first element (the Map)
+                const newLangProperties = { ...newArray[0] };
+
+                // Apply changes to the copy
+                changes.forEach(({ key, label }) => {
+                    if (key && label) {
+                        newLangProperties[key] = label;
+                    }
+                });
+
+                // Update the first element with the new copy
+                newArray[0] = newLangProperties;
+
+                return newArray;
             });
         }
     }
 
     setLanguage(lang) {
         // alert("ds  "+lang);
-        this.languageObject = lang;
+        this.languageObject.set(lang);
     }
 
     getLanguageListFromServer() {
@@ -3036,7 +3049,7 @@ export class AngularDataService {
     }
 
     returnLanguage() {
-        return this.languageObject;
+        return this.languageObject();
     }
 
     setUser(user: User) {
@@ -3141,10 +3154,8 @@ export class AngularDataService {
                 console.error('Server Request Error Response: ', response);
                 console.info('response: ', response.statusText);
                 if (response.status == 401 || response.statusText == 'Unauthorized') {
-                    let vari = this.getLanguageObject();
-                    if (!vari || !vari[0]) {
-                        vari = [];
-                        vari.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
+                    if (isObjectNullOrEmpty(this.returnLanguage()?.[0])) {
+                        this.setLanguage([{ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" }]);
                     }
                     showModal('#loggedoutMessage'); //Modal will redirect user to home.html
                 }
@@ -3152,10 +3163,6 @@ export class AngularDataService {
                 return throwError(response);
             }),
         );
-    }
-
-    getLanguageObject() {
-        return this.languageObject;
     }
 
     getDummyObservable<T>() {
@@ -3205,6 +3212,32 @@ export class AngularDataService {
             if (!customHeader) customHeader = new HttpHeaders();
             const putObservable = this.http.put<T>(url, queryJson, { observe: 'response', headers: customHeader });
             return this.processPutResponse(putObservable, hideLoadPanel, false, true, () => {
+
+            })
+        });
+    }
+
+    doPost<T>(api: string, queryData?: any, hideLoadPanel: any = null, customHeader: HttpHeaders = null) {
+        return defer(() => {
+            const url = this.getBaseApiUrl() + api;
+            let ms = new Date().getTime();
+            let queryJson = this.preProcessPutRequest(queryData, hideLoadPanel);
+
+            if (!customHeader) customHeader = new HttpHeaders();
+            const postObservable = this.http.post<T>(url, queryJson, { observe: 'response', headers: customHeader });
+            return this.processPutResponse(postObservable, hideLoadPanel, false, true, () => {
+
+            })
+        });
+    }
+
+    doGet<T>(api: string, hideLoadPanel: any = null, customHeader: HttpHeaders = null) {
+        return defer(() => {
+            const url = this.getBaseApiUrl() + api;
+
+            if (!customHeader) customHeader = new HttpHeaders();
+            const getObservable = this.http.get<T>(url, { observe: 'response', headers: customHeader });
+            return this.processPutResponse(getObservable, hideLoadPanel, false, true, () => {
 
             })
         });
@@ -3339,9 +3372,8 @@ export class AngularDataService {
                     $log.error('Server Request Error: ', response);
                     $log.info('response: ', response.statusText);
                     if (response.status == 401 || response.statusText == 'Unauthorized') {
-                        if (!this.vari || !this.vari[0]) {
-                            this.vari = [];
-                            this.vari.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
+                        if (isObjectNullOrEmpty(this.returnLanguage()?.[0])) {
+                            this.setLanguage([{ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" }]);
                         }
                         showModal('#loggedoutMessage'); //Modal will redirect user to home.html
                     }
@@ -3500,9 +3532,8 @@ export class AngularDataService {
                 $log.error('Server Request Error: ', response);
                 $log.info('response: ', response.statusText);
                 if (response.status == 401 || response.statusText == 'Unauthorized') {
-                    if (!this.languageObject || !this.languageObject[0]) {
-                        this.languageObject = [];
-                        this.languageObject.push({ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" });
+                    if (isObjectNullOrEmpty(this.returnLanguage()?.[0])) {
+                        this.setLanguage([{ "LOGIN_EXPIRED_RELOGIN": "Invalid login id or Password or Access" }]);
                     }
                     showModal('#loggedoutMessage'); //Modal will redirect user to home.html
                 }
@@ -11354,6 +11385,42 @@ export class AngularDataService {
 
     testD365RestConnection(params: D365RestConnectionRequestDTO) {
         return this.doPut<BaseDTO>('interface/testD365RestConnection', params);
+    }
+
+    testDelaConnection(params: any) {
+        return this.doPost<any>('sm/dela/config/test-connection', params);
+    }
+
+    startDelaBatchJob() {
+        return this.doPost<any>('sm/dela/admin/batch/start', {}, true);
+    }
+
+    getBatchJobStatus() {
+        return this.doGet<any>('sm/dela/admin/batch/status');
+    }
+
+    stopDelaBatchJob() {
+        return this.doPost<any>('sm/dela/admin/batch/stop', {}, true);
+    }
+
+    getSkippedDocuments() {
+        return this.doGet<any>('sm/dela/admin/batch/skipped-documents');
+    }
+
+    retrySkippedDocuments() {
+        return this.doPost<any>('sm/dela/admin/batch/retry-skipped', {}, true);
+    }
+
+    getDelaEnabledStatus() {
+        return this.doGet<any>('sm/dela/admin/batch/config/enabled');
+    }
+
+    enableDelaScheduler() {
+        return this.doPost<any>('sm/dela/admin/batch/scheduler/enable', {}, true);
+    }
+
+    disableDelaScheduler() {
+        return this.doPost<any>('sm/dela/admin/batch/scheduler/disable', {}, true);
     }
 
     //Global product Parameters

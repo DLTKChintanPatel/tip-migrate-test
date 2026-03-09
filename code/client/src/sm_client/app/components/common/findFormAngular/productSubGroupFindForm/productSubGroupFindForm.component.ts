@@ -1,5 +1,5 @@
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
@@ -27,7 +27,7 @@ import { ChProductSubgroup } from "src/sm_client/app/common/dataservice/domain/c
 })
 
 export class ProductSubGroupFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<ProductSubGroupFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -65,17 +65,17 @@ export class ProductSubGroupFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'productSubgroup',
-                "caption":   this.lang.PRODUCT_SUB_GROUP
+                "caption":   this.lang()?.PRODUCT_SUB_GROUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'productSubgroupDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption":   this.lang()?.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESSS_UNIT
+                "caption":   this.lang()?.BUSINESSS_UNIT
             }
         ];
 
@@ -94,7 +94,7 @@ export class ProductSubGroupFindFormComponent implements OnInit {
 
         this.angularDataService.getProductSubGroupList(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.productSubGroup;

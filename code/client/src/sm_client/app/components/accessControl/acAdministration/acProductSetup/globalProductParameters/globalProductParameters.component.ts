@@ -59,13 +59,50 @@ export class GlobalProductParametersComponent extends GlobalProductParametersCom
     }
 
     saveData() : void {
+        // If the Dela Setup tab is active it registers a validation callback.
+        // Call it before saving; if it returns false the popup is already shown in the child.
+        if (this.domain.validateDelaSetup && !this.domain.validateDelaSetup()) {
+            return;
+        }
+
         TipAttachmentBarComponent.saveAttachmentBars(this.domain.allAttachmentBarComponents).then(() => {
+            const currentIndexingOption = this.domain.currentSelectedRecord?.indexingOption;
+
+            // FIRE-AND-FORGET: Start the batch job in parallel with save (don't wait for save to complete)
+            // This runs immediately in the background without blocking the UI or waiting for save
+            // Trigger batch job whenever saving with any indexing option selected
+            /*if (currentIndexingOption &&
+                (currentIndexingOption === 'all' || currentIndexingOption === 'fromDate' || currentIndexingOption === 'newOnly')) {
+
+                // Fire the batch job start immediately - runs in parallel with save
+                this.globalProductParametersService.startDelaBatchJob().subscribe({
+                    next: (batchResult: any) => {
+                        console.log('DMS Vector Sync batch job started:', batchResult);
+                    },
+                    error: (error) => {
+                        console.error('Error starting batch job:', error);
+                        if (error?.error?.errorCode === 'SYNC_BLOCKED') {
+                            this.tipSharedService.messageDialogBoxService.show(
+                                error.error.message || 'Another sync is currently running. The batch job will need to be started manually after the current job completes.',
+                                this.enums.MESSAGE_DIALOG_BOX.OK
+                            );
+                        }
+                    }
+                });
+            } */
+
             let params : GSetupDTO = {
                 ...this.domain.currentSelectedRecord,
                 "loginId":      this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
 
+            // Convert documentTypes array to JSON string if it's an array
+            if (Array.isArray(params.documentTypes)) {
+                params.documentTypes = JSON.stringify(params.documentTypes);
+            }
+
+            // Save runs in parallel with batch job (fire-and-forget)
             this.globalProductParametersService.updateGSetup( params )
                 .subscribe( result => {
                     if ( result.message ) {

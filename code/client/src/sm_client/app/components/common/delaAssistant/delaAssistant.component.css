@@ -1,0 +1,100 @@
+/**
+ * Dela AI Assistant Component Styles
+ *
+ * These styles provide integration-specific styling for Dela in TIP.
+ * The Dela web component has its own internal styles (in shadow DOM).
+ * These styles only affect the wrapper and positioning.
+ */
+
+/* Wrapper container */
+.dela-assistant-wrapper {
+    /* The wrapper doesn't need much styling as Dela handles its own positioning */
+    /* via the FAB (Floating Action Button) */
+    position: relative;
+    z-index: 9999; /* Ensure Dela appears above TIP content */
+}
+
+/* Ensure Dela doesn't interfere with TIP's layout */
+.dela-assistant-wrapper > * {
+    /* The deltek-assistant element is a custom element with shadow DOM */
+    /* Its internal styles are isolated and won't affect TIP */
+}
+
+/**
+ * Optional: Custom positioning overrides
+ * Uncomment and adjust if you need to change Dela's default positioning
+ */
+
+/*
+deltek-assistant {
+    !* Dela's FAB is positioned at bottom-right by default *!
+    !* Adjust if it conflicts with TIP's UI elements *!
+}
+*/
+
+/**
+ * Optional: Responsive adjustments for mobile/tablet
+ */
+@media (max-width: 768px) {
+    .dela-assistant-wrapper {
+        /* Dela handles responsive design internally */
+        /* Add any TIP-specific mobile adjustments here if needed */
+    }
+}
+
+/**
+ * Optional: Theme integration
+ * If you want to customize Dela's colors to match TIP's theme,
+ * you would need to use CSS custom properties (CSS variables)
+ * that Dela's components might expose.
+ *
+ * Example (if Dela supports theming):
+ */
+
+/*
+deltek-assistant {
+    --dela-primary-color: #your-tip-primary-color;
+    --dela-secondary-color: #your-tip-secondary-color;
+    --dela-background-color: #your-tip-bg-color;
+    --dela-text-color: #your-tip-text-color;
+}
+*/
+
+/**
+ * Accessibility: Ensure Dela is keyboard accessible
+ * Dela should handle this internally, but you can add additional
+ * focus indicators if needed for TIP's accessibility requirements
+ */
+
+/*
+deltek-assistant:focus-within {
+    outline: 2px solid #your-focus-color;
+    outline-offset: 2px;
+}
+*/
+
+/**
+ * Print styles: Hide Dela when printing
+ */
+@media print {
+    .dela-assistant-wrapper {
+        display: none !important;
+    }
+}
+
+/**
+ * Loading state (optional)
+ * If you want to show a loading indicator while Dela initializes
+ */
+.dela-assistant-wrapper.loading::before {
+    content: '';
+    /* Add loading spinner styles if needed */
+}
+
+/**
+ * Error state (optional)
+ * If Dela fails to load, you can style the error state
+ */
+.dela-assistant-wrapper.error {
+    /* Hide or show error message */
+}

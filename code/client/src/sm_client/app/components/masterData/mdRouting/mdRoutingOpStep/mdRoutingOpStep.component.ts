@@ -99,7 +99,6 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         this.mdRoutingComponent = mdRoutingComponent;
         this.userData = this.angularDataService.getUser().getUserData();
         this.mdRoutingOpStepService = mdRoutingOpStepService;
-        this.vari = this.angularDataService.returnLanguage();
         this.operationCodes = [];
         this.getOperationCodes();
         //this.findFormLoaded = {};
@@ -120,10 +119,6 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         this.opNewRecord = false;
         this.newRec = 0;
         this.continueModel = [];
-
-        if ( !this.vari ) {
-            this.initLanguage();
-        }
 
         let self = this;
 
@@ -213,7 +208,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
 
             if ((!nonDeletedSteps || nonDeletedSteps.length === 0)) {
                 // TFS-2093935-JMW-0005.19: Show PREVENT-UM-0001 warning
-                self.warningMessage = self.vari[0].ROUTING_OPERATION_STEP_REQUIRED;
+                self.warningMessage = self.lang().ROUTING_OPERATION_STEP_REQUIRED;
                 self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 $log.info('TFS-2093935-JMW-0005.19: PREVENT-UM-0001 warning shown - no non-deleted operation steps exist (non-Host-Managed routing)');
                 // TFS-2093935-JMW-0005.20: Cancel save attempt, stay on OpStep tab (implicit by returning)
@@ -420,31 +415,31 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 }
                 if (duplicate > 1) {
                     response = false;
-                    this.warningMessage = this.vari[0].DUPLICATE_ROUTING_STEP;
+                    this.warningMessage = this.lang().DUPLICATE_ROUTING_STEP;
                     showModal("#generalRoutingOpWarningModal");
                 }
             } else {
                 response = false;
-                this.warningMessage = this.vari[0].BLANK_OPERATION_CODE;
+                this.warningMessage = this.lang().BLANK_OPERATION_CODE;
                 showModal("#generalRoutingOpWarningModal");
             }
         } else {
             response = false;
-            this.warningMessage = this.vari[0].BLANK_STEP_ORDER;
+            this.warningMessage = this.lang().BLANK_STEP_ORDER;
             showModal("#generalRoutingOpWarningModal");
         }
 
         if (data.opControlInspection == "T" && data.launchExternalType != "I") {
             if (data.opControlInspection == "T" && data.launchExternalType != "S") {
                 response = false;
-                this.warningMessage = this.vari[0].OPERATION_CODE_INSPECTION;
+                this.warningMessage = this.lang().OPERATION_CODE_INSPECTION;
                 showModal("#generalRoutingOpWarningModal");
             }
         }
 
         if (data.opControlInspection != "T" && data.launchExternalType != "N" && data.launchExternalType != "P") {
             response = false;
-            this.warningMessage = this.vari[0].OPERATION_CODE_NOT_INSPECTION;
+            this.warningMessage = this.lang().OPERATION_CODE_NOT_INSPECTION;
             showModal("#generalRoutingOpWarningModal");
         }
 
@@ -467,7 +462,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
     validateOperationStepDates(data): boolean {
         // PREVENT-UM-0002: Start Date is required
         if (!data.startDate || data.startDate === null || data.startDate === '') {
-            this.warningMessage = this.vari[0].STARTING_DATE_REQUIRED;
+            this.warningMessage = this.lang().STARTING_DATE_REQUIRED;
             // TFS-2093935-JMW-0013.05: Focus to Start Date after modal closes
             $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
                 this.setFocusToDateField(data, 'startDate');
@@ -482,7 +477,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
             const endTime = new Date(data.endDate).getTime();
 
             if (endTime < startTime) {
-                this.warningMessage = this.vari[0].VERIFY_ENDING_DATE;
+                this.warningMessage = this.lang().VERIFY_ENDING_DATE;
                 // TFS-2093935-JMW-0013.10: Focus to End Date after modal closes
                 $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
                     this.setFocusToDateField(data, 'endDate');
@@ -508,7 +503,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                     if (childStep.startDate) {
                         const childStepTime = new Date(childStep.startDate).getTime();
                         if (currentStepTime > childStepTime) {
-                            this.warningMessage = this.vari[0].VERIFY_ASSO_STEP_ORDER;
+                            this.warningMessage = this.lang().VERIFY_ASSO_STEP_ORDER;
                             // TFS-2093935-JMW-0013.07: Focus to Start Date after modal closes
                             $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
                                 this.setFocusToDateField(data, 'startDate');
@@ -523,7 +518,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 if (parentSubStep.startDate) {
                     const parentStepTime = new Date(parentSubStep.startDate).getTime();
                     if (parentStepTime > currentStepTime) {
-                        this.warningMessage = this.vari[0].VERIFY_ASSO_STEP_ORDER;
+                        this.warningMessage = this.lang().VERIFY_ASSO_STEP_ORDER;
                         // TFS-2093935-JMW-0013.07: Focus to Start Date after modal closes
                         $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
                             this.setFocusToDateField(data, 'startDate');
@@ -697,17 +692,17 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
         } else {
             // TFS-2093935-JMW-0007.05: Show specific prompt when deleting Host Step (fromHost='T')
             if (this.selectedStep && this.selectedStep.fromHost === 'T') {
-                this.warningMessage = this.vari[0].DELETE_HOST_STEP_CONFIRM;
+                this.warningMessage = this.lang().DELETE_HOST_STEP_CONFIRM;
                 $log.info('Showing Host Step deletion confirmation');
             } else {
-                this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+                this.warningMessage = this.lang().DELETE_RECORD_CONFIRM;
             }
             showModal("#yesNoDeleteWarningModal");
         }
     }
 
     applyRequest() {
-        this.warningMessage = this.vari[0].APPLY_SESSION_CHANGES;
+        this.warningMessage = this.lang().APPLY_SESSION_CHANGES;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.applyStepRelation();
@@ -733,7 +728,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
 
         if (!nonDeletedSteps || nonDeletedSteps.length === 0) {
             
-            this.warningMessage = this.vari[0].ROUTING_OPERATION_STEP_REQUIRED;
+            this.warningMessage = this.lang().ROUTING_OPERATION_STEP_REQUIRED;
             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             $log.info('Preventing save - no non-deleted operation steps exist (non-Host-Managed routing)');
             return; // TFS-2093935-JMW-0005.20: Cancel save, stay on OpStep tab
@@ -783,7 +778,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                         }
                     }, error => {
                         $log.error('Header save failed:', error);
-                        this.warningMessage = this.vari[0].SAVE_FAILED || 'Header save failed';
+                        this.warningMessage = this.lang().SAVE_FAILED || 'Header save failed';
                         showModal("#generalRoutingOpWarningModal");
                     });
             } else if (this.headerModified && !this.opStepsModified) {
@@ -808,7 +803,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                         }
                     }, error => {
                         $log.error('Save failed:', error);
-                        this.warningMessage = this.vari[0].SAVE_FAILED || 'Save failed';
+                        this.warningMessage = this.lang().SAVE_FAILED || 'Save failed';
                         showModal("#generalRoutingOpWarningModal");
                     });
             } else if (!this.headerModified && this.opStepsModified) {
@@ -833,7 +828,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                         }
                     }, error => {
                         $log.error('Save failed:', error);
-                        this.warningMessage = this.vari[0].SAVE_FAILED || 'Save failed';
+                        this.warningMessage = this.lang().SAVE_FAILED || 'Save failed';
                         showModal("#generalRoutingOpWarningModal");
                     });
             } else {
@@ -937,7 +932,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
                 }
             }, error => {
                 $log.error('Operation steps apply failed:', error);
-                this.warningMessage = this.vari[0].SAVE_FAILED || 'Operation steps apply failed';
+                this.warningMessage = this.lang().SAVE_FAILED || 'Operation steps apply failed';
                 showModal("#generalRoutingOpWarningModal");
             });
     }
@@ -947,7 +942,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
     }
 
     cancelRequest() {
-        this.warningMessage = this.vari[0].CANCEL_SESSION_CHANGES;
+        this.warningMessage = this.lang().CANCEL_SESSION_CHANGES;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.cancelStepRelation();
@@ -1016,7 +1011,7 @@ export class MdRoutingOpStepComponent extends MdRoutingCommonController implemen
     getListGridConfigs () {
         var self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.gridListContainer); //Load default config from Grid Component
-        gridConfig.columns = this.getListGridColumns( this.vari[0] );
+        gridConfig.columns = this.getListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

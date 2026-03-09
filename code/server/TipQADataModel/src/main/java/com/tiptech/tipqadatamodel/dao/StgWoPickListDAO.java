@@ -263,7 +263,7 @@ public class StgWoPickListDAO extends BaseDAO {
         return woPickList;
     }
 
-    public List<Object[]> getLotControlledHeatCode(String partNumber, String batchLotCode, String businessUnit) {
+    public List<String> getLotControlledHeatCode(String partNumber, String batchLotCode, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
 
         StringBuilder sql = new StringBuilder(1024);
@@ -279,7 +279,7 @@ public class StgWoPickListDAO extends BaseDAO {
         query.setParameter("partNumber", partNumber);
         query.setParameter("batchLotCode", batchLotCode);
 
-        List<Object[]> woPickList = (List<Object[]>) query.list();
+        List<String> woPickList = query.list();
         return woPickList;
     }
 

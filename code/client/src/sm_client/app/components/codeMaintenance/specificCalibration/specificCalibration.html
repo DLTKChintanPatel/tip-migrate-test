@@ -3,23 +3,23 @@
     <div class="white-bk">
         <div class="row margin-btn-rows">
             <div class="col-md-2 col-sm-2">
-                <h4>{{vari[0].SPECIFIC_CALIBRATION}}</h4>
+                <h4>{{lang().SPECIFIC_CALIBRATION}}</h4>
             </div>
             <div class="col-md-4 col-sm-4 has-feedback">
-                <label attr.title="{{vari[0].ASSET_NUMBER}}">{{vari[0].ASSET_NUMBER}}</label>
+                <label attr.title="{{lang().ASSET_NUMBER}}">{{lang().ASSET_NUMBER}}</label>
                 <input id='specificCalibration1' type="text" [disabled]="!domain.recordCreationInProcess" [(ngModel)]="domain.toolNum" class="form-control" capitalize="true"   name="none"
-                autocomplete="off" (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', 'a6b1f3d4a5b6653bd0876ec451f124a76844ad8b0371827a4a066be9c73bb9dd:0')"/>
+                autocomplete="off" (focus)="helpModalListener(lang().ASSET_NUMBER, 'Asset_Number', 'a6b1f3d4a5b6653bd0876ec451f124a76844ad8b0371827a4a066be9c73bb9dd:0')"/>
                 <span (click)="openAssetFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
             </div>
             <div class="col-md-3">
                 <div class="pull-right">
-                    <button class="btn btn-default" id="copyGtCriteriaHeader" title="{{vari[0].COPY_HEADER}}" (click)="copyHeader()" [disabled]="domain.createNewDisable || !domain.allowCopyHeader || domain.accessType != 'E' ">
-                        {{vari[0].COPY_HEADER}}
+                    <button class="btn btn-default" id="copyGtCriteriaHeader" title="{{lang().COPY_HEADER}}" (click)="copyHeader()" [disabled]="domain.createNewDisable || !domain.allowCopyHeader || domain.accessType != 'E' ">
+                        {{lang().COPY_HEADER}}
                     </button>
-                    <button class="btn btn-default" id="copyGtCriteriaHeader" title="{{vari[0].COPY_WIZARD}}" (click)="openCopyWizard()" [disabled]="!canOpenCopyWizard()">
-                        {{vari[0].COPY_WIZARD}}
+                    <button class="btn btn-default" id="copyGtCriteriaHeader" title="{{lang().COPY_WIZARD}}" (click)="openCopyWizard()" [disabled]="!canOpenCopyWizard()">
+                        {{lang().COPY_WIZARD}}
                     </button>
                 </div>
             </div>
@@ -50,7 +50,7 @@
                 </button>
                 <button id='reactivateRecordButton' class="btn btn-primary" title="Reactivate" [disabled]="isReactiveDisable()" 
                     *ngIf="!domain.queryActiveRecords" (click)="reactivateSelectedRecord()">
-                    {{ vari[0].REACTIVATE }}
+                    {{ lang().REACTIVATE }}
                 </button>
             </div>
         </div>
@@ -61,21 +61,21 @@
 <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li id="ipTypes" role="presentation" routerLinkActive="active" style="max-width:18em">
-                <a id="iptype" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/specificcalibration/specificcalibrationquery']"
+                <a id="iptype" attr.title="{{lang().QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/specificcalibration/specificcalibrationquery']"
                     aria-controls="tab_disposition" role="tab">
-                        {{vari[0].QUERY}}
+                        {{lang().QUERY}}
                     </a>
             </li>
             <li id="ipListing" role="presentation" routerLinkActive="active" style="max-width:18em">
-                <a id="iplist" attr.title="{{vari[0].LISTING}}" class="inner_tab wrap-lablel" [routerLink]="['/app/specificcalibration/specificcalibrationlist']"
+                <a id="iplist" attr.title="{{lang().LISTING}}" class="inner_tab wrap-lablel" [routerLink]="['/app/specificcalibration/specificcalibrationlist']"
                     aria-controls="tab_disposition" role="tab">
-                        {{vari[0].LIST}}
+                        {{lang().LIST}}
                     </a>
             </li>
             <li id="ipIdentification" role="presentation" routerLinkActive="active" style="max-width:18em">
-                <a id="ipIdent" attr.title="{{vari[0].SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" [routerLink]="['/app/specificcalibration/specificcalibrationdetail']"
+                <a id="ipIdent" attr.title="{{lang().SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" [routerLink]="['/app/specificcalibration/specificcalibrationdetail']"
                     aria-controls="tab_disposition" role="tab">
-                        {{vari[0].SPECIFIC_CRITERIA}}
+                        {{lang().SPECIFIC_CRITERIA}}
                     </a>
             </li>
         </ul>
@@ -90,9 +90,9 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='specificCalibrationButton5' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}" (click)="preventWarningMessageClickOk()">
+                <button id='specificCalibrationButton5' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK}}" (click)="preventWarningMessageClickOk()">
                     <div class="fixed-length" style="width: 30px;">
-                        {{vari[0].OK}}
+                        {{lang().OK}}
                     </div>
                 </button>
             </div>
@@ -108,14 +108,14 @@
                 {{warningYesNoMessage}}
             </div>
             <div class="modal-footer">
-                <button id='specificCalibrationButton6' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{vari[0].NO}}" (click)="softWarningMessageClickNo()">
+                <button id='specificCalibrationButton6' type="button" class="btn btn-default" data-dismiss="modal" attr.title="{{lang().NO}}" (click)="softWarningMessageClickNo()">
                     <div class="fixed-length" style="width: 30px;">
-                        {{vari[0].NO}}
+                        {{lang().NO}}
                     </div>
                 </button>
-                <button id='specificCalibrationButton7' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].YES}}" (click)="softWarningMessageClickYes()">
+                <button id='specificCalibrationButton7' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().YES}}" (click)="softWarningMessageClickYes()">
                     <div class="fixed-length" style="width: 30px;">
-                        {{vari[0].YES}}
+                        {{lang().YES}}
                     </div>
                 </button>
             </div>
@@ -123,6 +123,6 @@
     </div>
 </div>
 
-<tip-asset-number-find-form [lang]='vari[0]' *ngIf="domain.assetNumberFindFormComponent.componentLoaded" (onOkClicked)="domain.assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<tip-asset-number-find-form [lang]='lang()' *ngIf="domain.assetNumberFindFormComponent.componentLoaded" (onOkClicked)="domain.assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
 
 <!-- <specific-calibration-copy-wizard-modal></specific-calibration-copy-wizard-modal> -->

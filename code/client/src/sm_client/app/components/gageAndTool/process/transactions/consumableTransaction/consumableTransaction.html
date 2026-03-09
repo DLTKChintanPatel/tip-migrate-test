@@ -2,12 +2,12 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vari[0].CONSUMABLE_TRANSACTION}}</h4>
+            <h4>{{ lang().CONSUMABLE_TRANSACTION}}</h4>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-2 has-feedback"> 
-            <label>{{vari[0].REQUESTING_EMPLOYEE}}</label>
+            <label>{{lang().REQUESTING_EMPLOYEE}}</label>
             <span [hidden]="!(domain.gtSetup.employeeValidate == 'V')" class="required">*</span>
             <input id="requestingEmployee" tabindex=1 type="text" class="form-control" 
                 [ngClass]="{'required-field': (domain.gtSetup.employeeValidateTrans == 'T')}" 
@@ -18,30 +18,30 @@
             </span>
         </div>
         <div class="col-md-2">
-            <label>{{vari[0].FIRST_NAME}}</label>
+            <label>{{lang().FIRST_NAME}}</label>
             <input id='consumableTransaction1' type="text" class="form-control" [(ngModel)]="domain.header.firstName" readonly autocomplete="off">
         </div>
         <div class="col-md-2">
-            <label>{{vari[0].LAST_NAME}}</label>
+            <label>{{lang().LAST_NAME}}</label>
             <input id='consumableTransaction2' type="text" class="form-control" [(ngModel)]="domain.header.lastName" readonly autocomplete="off">
         </div>
         <div class="col-md-2">
-            <label>{{vari[0].DEPARTMENT_NUMBER}}</label>
+            <label>{{lang().DEPARTMENT_NUMBER}}</label>
             <input id='consumableTransaction3' type="text" class="form-control" [(ngModel)]="domain.header.deptNum" readonly autocomplete="off">
         </div>
         <div class="col-md-4">
-            <label>{{vari[0].WORK_SHIFT}}</label>
+            <label>{{lang().WORK_SHIFT}}</label>
             <input id='consumableTransaction4' type="text" class="form-control" [(ngModel)]="domain.header.workShift" readonly autocomplete="off">
         </div>
     </div>
     <div class="row margin-btn-rows" style="margin-top:5px">
         <div class="col-xs-6 has-feedback">
             <div class="equal-margin form-group">
-                <button id='consumableTransactionButton1' type="button" class="btn btn-primary" [disabled]="!getEditAccess() || domain.recordEdited" (click)="openConsumableInventoryFindForm(true)">{{vari[0].FIND_MULTIPLE}}</button>
+                <button id='consumableTransactionButton1' type="button" class="btn btn-primary" [disabled]="!getEditAccess() || domain.recordEdited" (click)="openConsumableInventoryFindForm(true)">{{lang().FIND_MULTIPLE}}</button>
             </div>
         </div>
         <div class="col-xs-6">
-            <label>{{vari[0].CONSUMABLE_ITEM}}</label>
+            <label>{{lang().CONSUMABLE_ITEM}}</label>
             <div>
                 <div class="row">
                     <div class="col-xs-11 col-md-11 col-sm-11 has-feedback ">
@@ -65,12 +65,12 @@
         <ul class="nav nav-tabs" role="tablist">
             <li role="presentation" routerLinkActive="active">
                 <a class="inner_tab wrap-lablel" [routerLink]="['/app/consumabletransaction/outtransaction']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].OUT_TRANSACTION}}
+                    {{lang().OUT_TRANSACTION}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a class="inner_tab wrap-lablel" [routerLink]="['/aap/consumabletransaction/intransaction']" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].IN_TRANSACTION}}
+                    {{lang().IN_TRANSACTION}}
                 </a>
             </li>
         </ul>
@@ -84,7 +84,7 @@
         <div class="modal-content" style="height:220px;width:500px;">
             <div class="modal-header">
                 <h5 class="modal-title ">
-                    <div class="fixed-length" style="width: 270px;">{{vari[0].CHANGE_APPROVAL}}</div>
+                    <div class="fixed-length" style="width: 270px;">{{lang().CHANGE_APPROVAL}}</div>
                 </h5>
             </div>
             <div class="modal-body">
@@ -92,16 +92,16 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-5" align="right">
-                                <label for="userId">{{vari[0].USER_ID}}</label>
+                                <label for="userId">{{lang().USER_ID}}</label>
                             </div>
                             <div class="col-sm-7">
                                 <input type="text" id="userId" [(ngModel)]="domain.requestingEmployee.loginId" readonly  name="userId" name="userId" autocomplete="off"
-                                (focus)="helpModalListener(vari[0].USER_ID, 'USER_ID', 'f40c76c4948607051eb3eb81667b954d8f80e577591543007480b792dcefd13a:2')" />
+                                (focus)="helpModalListener(lang().USER_ID, 'USER_ID', 'f40c76c4948607051eb3eb81667b954d8f80e577591543007480b792dcefd13a:2')" />
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-5" align="right">
-                                <label for="password">{{vari[0].PASSWORD}}</label>
+                                <label for="password">{{lang().PASSWORD}}</label>
                             </div>
                             <div class="col-sm-7">
                                 <input type="password" id="password" [(ngModel)]="domain.requestingEmployee.password" />
@@ -113,10 +113,10 @@
             <div class="modal-footer">
                 <div style="margin-top:10px" align="center">
                     <button id='consumableTransactionButton3' class="btn btn-primary" type="button" (click)="validatePassword()">
-                        <div class="fixed-length" style="width: 60px;">{{vari[0].OK}} </div>
+                        <div class="fixed-length" style="width: 60px;">{{lang().OK}} </div>
                     </button>
                     <button id='consumableTransactionButton4' class="btn btn-default" type="button" (click)="closePasswordValidationModal()">
-                        <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}} </div>
+                        <div class="fixed-length" style="width: 60px;">{{lang().CANCEL}} </div>
                     </button>
                 </div>
             </div>
@@ -124,5 +124,5 @@
     </div>
 </div>
 
-<tip-login-id-find-form [lang]="vari[0]" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
-<tip-consumable-inventory-find-form [lang]="vari[0]" [qtyOnHand]="true" (onOkClicked)="consumableInventoryFindFormGridClickOK($event)"></tip-consumable-inventory-find-form>
+<tip-login-id-find-form [lang]="lang()" (onOkClicked)="loginIdFindFormGridClickOK($event)"></tip-login-id-find-form>
+<tip-consumable-inventory-find-form [lang]="lang()" [qtyOnHand]="true" (onOkClicked)="consumableInventoryFindFormGridClickOK($event)"></tip-consumable-inventory-find-form>

@@ -122,9 +122,6 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         if (this.userData.gtData) {
             this.domain.gtPwAdmin = this.userData.gtData.gtPwadmin;
         }
-        if (!this.vari) {
-            this.initLanguage();
-        }
         this.getGtType();
 
         let checkInCustomerAccessType: string = lodash.get(this, "userData.gtData.gtAccessMap.GTfrmCheckInCustomer233.accessType", "");
@@ -153,9 +150,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
         }
         this.loadGtLocationList();
 
-        this.subscribeToEventQueueService(this.domain, 'UPDATE_LANG', () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
+        
 
         this.subscribeToEventQueueService(this.domain, "CLEAR_IN_FROM_SUPPLIER_ITEM_SPECIFIC_DATA", () => {
             this.domain.currentSelectedRecord = {};
@@ -183,7 +178,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
 
     getPreventDefaultGridConfig(): TipGridConfig<GtType> {
         let gridConfig: TipGridConfig<GtType> = GridComponent.getGridDefaultConfig(this.preventDefaultGridContainer);
-        gridConfig['columns'] = this.checkInTransactionService.getPreventDefaultColumns(this.vari[0]);
+        gridConfig['columns'] = this.checkInTransactionService.getPreventDefaultColumns(this.lang());
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['height'] = 200;
@@ -398,7 +393,7 @@ export class CheckInTransactionComponent extends CheckInTransactionCommonControl
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

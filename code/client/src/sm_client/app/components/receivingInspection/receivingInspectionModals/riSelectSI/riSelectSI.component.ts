@@ -1,11 +1,11 @@
 'use strict';
 import { ReceivingInspectionCommonController } from '../../receivingInspectionCommonController';
 import { Router } from '@angular/router';
-import { OnInit, OnDestroy, AfterViewInit, Input, Output, EventEmitter, ViewChild, ElementRef, Component } from '@angular/core';
+import { OnInit, OnDestroy, AfterViewInit, output, ElementRef, Component, ChangeDetectionStrategy, signal, viewChild } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ReceivingInspectionService } from '../../receivingInspection.service';
-import { ReceivingInspectionDomain } from '../../receivingInspection.domain';
+import { ReceivingInspectionProcessDomain } from '../../receivingInspectionProcess.domain';
 import { NotificationService } from 'src/sm_client/app/common/notification/notification.service';
 import { RiSelectSIService } from './riSelectSI.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -17,6 +17,7 @@ import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDire
     selector: 'ri-select-si-modal',
     templateUrl: './riSelectSI.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -26,19 +27,20 @@ import { TipTrimSpaceDirective } from 'src/sm_client/app/common/tipAttributeDire
 })
 
 export class RiSelectSI extends  ReceivingInspectionCommonController implements OnInit, OnDestroy, AfterViewInit{
-    @Input() lang: any;
-    @Output() okfunction= new EventEmitter<any>();
-    @Output() cancelfunction= new EventEmitter<any>();
+    okfunction = output<any>();
+    cancelfunction = output<void>();
     riSelectSIListGridContainer: string;
     riSelectSIListGenericName: string;
     riSelectSIListGridConfig: TipGridConfig<any>;
     selectedRow: any;
-    riSelectSIListGridData: any[];
+    riSelectSIListGridData = signal<any[]>([]);
     selectedRelationIndex: number;
     selectedReceiverNum: any;
-    @ViewChild(GridComponent) dataGrid: GridComponent;
-    @ViewChild('riselectsimodal', { static: false }) riselectsimodal: ElementRef;
-    constructor(public riSelectSIService: RiSelectSIService , public domain: ReceivingInspectionDomain, public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public router: Router ) {
+
+    dataGrid = viewChild.required<GridComponent>(GridComponent);
+    riselectsimodal = viewChild.required<ElementRef>('riselectsimodal');
+
+    constructor(public riSelectSIService: RiSelectSIService , public domain: ReceivingInspectionProcessDomain, public receivingInspectionService: ReceivingInspectionService, public notificationService: NotificationService, public tipSharedService: TipSharedService, public router: Router ) {
         super("riSelectSI", receivingInspectionService, domain, notificationService, tipSharedService, true, router);
      
     }
@@ -75,13 +77,13 @@ export class RiSelectSI extends  ReceivingInspectionCommonController implements 
             .subscribe(data => {
                 if (data.message || !data.siRecordList || data.siRecordList.length === 0) {
                     //self.parentscope.riSelectSIClickCancel();
-                    this.cancelfunction.emit();
+                    this.cancelfunction.emit(undefined);
                 } else {
                    // angular.element('#riselectsimodal').modal('show');
-                   ($(this.riselectsimodal.nativeElement) as any).modal('show');
-                    self.riSelectSIListGridData = data.siRecordList;
+                   ($(this.riselectsimodal().nativeElement) as any).modal('show');
+                    self.riSelectSIListGridData.set(data.siRecordList || []);
                     setTimeout(() => {
-                        this.dataGrid.getGridInstance().refresh();
+                        this.dataGrid().getGridInstance().refresh();
                     }, 0);
                 }
             });
@@ -90,7 +92,7 @@ export class RiSelectSI extends  ReceivingInspectionCommonController implements 
     getRiSelectSIListGridConfig() {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.riSelectSIListGridContainer);
-        gridConfig.columns = this.riSelectSIService.getRiSelectSIGridColumns(this.vari[0]);
+        gridConfig.columns = this.riSelectSIService.getRiSelectSIGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
@@ -129,10 +131,10 @@ export class RiSelectSI extends  ReceivingInspectionCommonController implements 
     }
 
     clickOK() {
-        let dataGrid = this.dataGrid.getGridInstance();
+        let dataGrid = this.dataGrid().getGridInstance();
         let row = dataGrid.getSelectedRowsData()[0];
         //angular.element('#riselectsimodal').modal('hide');
-        ($(this.riselectsimodal.nativeElement) as any).modal('hide');
+        ($(this.riselectsimodal().nativeElement) as any).modal('hide');
         if (row) {
             if (row.srcRmainQtyAcpt >= this.domain.currentSelectedRI.lotQty) {
                // this.parentscope[this.okfunction](row);
@@ -144,19 +146,19 @@ export class RiSelectSI extends  ReceivingInspectionCommonController implements 
                       this.okfunction.emit(row);
                     } else {
                         //this.parentscope[this.cancelfunction]();
-                        this.cancelfunction.emit();
+                        this.cancelfunction.emit(undefined);
                     }
                 });
             }
         } else {
             //this.parentscope[this.cancelfunction]();
-            this.cancelfunction.emit();
+            this.cancelfunction.emit(undefined);
         }
     }
 
     clickCancel() {
         //this.parentscope[this.cancelfunction]();
-        this.cancelfunction.emit();
+        this.cancelfunction.emit(undefined);
     }
 
     openRiSelectSIModal() {

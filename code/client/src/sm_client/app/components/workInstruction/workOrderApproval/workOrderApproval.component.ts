@@ -1,7 +1,5 @@
-
-'use strict';
 import { WorkInstructionCommonController } from '../workInstructionCommon.controller';
-import { Component} from "@angular/core";
+import { Component, signal } from "@angular/core";
 import { Router } from '@angular/router';
 import * as lodash from 'lodash';
 import { WorkInstructionDomain } from "../workInstruction.domain";
@@ -11,34 +9,32 @@ import { NotificationService } from "../../../common/notification/notification.s
 import { showModal } from '../../../utils/htmlComponentUtils';
 import { map } from 'rxjs/operators';
 import { GenericApprovalComponent } from 'src/sm_client/app/components/common/genericApproval/genericApproval.component';
-import { CommonModule } from '@angular/common';
 
 @Component({
     selector: 'work-order-approval',
     templateUrl: './workOrderApproval.html',
     standalone: true,
     imports: [
-        CommonModule,
         GenericApprovalComponent
     ]
 })
 export class WorkOrderApprovalComponent extends WorkInstructionCommonController  {
 
-    gridIsViewOnly: boolean;
-    thisContext: any;
-    
+
+    gridIsViewOnly = signal<boolean>(true);
+    thisContext = signal<any>(this);
     constructor(public workInstructionService: workInstructionService, public domain: WorkInstructionDomain, tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router) {
         super('workOrderApproval', domain, tipSharedService, workInstructionService, notificationService, router);
-        if (!this.vari) {
+        if (!this.lang()) {
             this.initLanguage();
         }
 
-        this.gridIsViewOnly = true;
+        this.gridIsViewOnly.set(true);
 
-        if (this.domain.accessType == 'E') {
-            this.gridIsViewOnly = false;
+        if (this.domain.accessType() == 'E') {
+            this.gridIsViewOnly.set(false);
         }
-        this.thisContext = this;
+        this.thisContext.set(this);
 
         this.subscribeToEventQueueService(this.domain, "WO_RECORD_CHANGED", () => {
             this.navigateWithReload(this.tipSharedService.navigationService.getCurrentState().url, {});
@@ -61,17 +57,21 @@ export class WorkOrderApprovalComponent extends WorkInstructionCommonController 
 
     refreshWorkOrder(updatedWorkOrder, updatedWorkOrderList) {
         if (updatedWorkOrder) {
-            lodash.merge(this.domain.workInstructions.selectedWo, updatedWorkOrder);
-            this.domain.workInstructions.selectedWo.woplanningApprovalType = updatedWorkOrder.planningApprovalType;
-            this.domain.auditTrailRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
-            this.domain.maxRouteRev = this.domain.workInstructions.selectedWo.auditTrailRevision;
-            this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
+            this.domain.workInstructions.update(wi => {
+                const newSelectedWo = lodash.merge({}, wi.selectedWo, updatedWorkOrder);
+                newSelectedWo.woplanningApprovalType = updatedWorkOrder.planningApprovalType;
+                this.domain.auditTrailRouteRev = newSelectedWo.auditTrailRevision;
+                this.domain.maxRouteRev = newSelectedWo.auditTrailRevision;
+                const newWorkOrderList = [...wi.workOrderList];
+                newWorkOrderList[wi.selectedWoIndex] = newSelectedWo;
+                return { ...wi, selectedWo: newSelectedWo, workOrderList: newWorkOrderList };
+            });
             this.setHeader();
             this.domain.dispatchEvent("APPROVAL_PARENT_RECORD_CHANGED");
         } else {
             var params = {
                 "businessUnit": this.userData.businessUnit,
-                "workOrder":    this.domain.workInstructions.selectedWo.workOrder
+                "workOrder":    this.domain.workInstructions().selectedWo.workOrder
             };
 
             this.angularDataService.getWOQueryResult( params ).pipe(map(response => response.body)).subscribe( data => {

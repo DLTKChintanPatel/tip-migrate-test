@@ -83,7 +83,6 @@ interface LooseObject {
 export class LogEventsViewEventComponent extends LogEventsCommonController implements OnInit, OnDestroy, AfterViewInit {
     logEventsViewEventService : LogEventsViewEventService;
     angularDataService : AngularDataService;
-    vari: any[];
     domain: LogEventsDomain;
     navigationService: NavigationService;
 
@@ -154,7 +153,6 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
         this.logEventsViewEventService = logEventsViewEventService;
         this.domain = logEventsDomain;
         this.angularDataService = tipSharedService.angularDataService;
-        this.vari = this.angularDataService.returnLanguage();
         // Removed UI-Router reference - replaced with NavigationService
         this.eventsDomain = eventsDomain;
 
@@ -537,7 +535,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
             if (element.isCustomElement) {
                 if (element.isRequired && (isNullOrEmpty(this.customElementData[element.elementId]))) {
                     this.validCustomaData = false;
-                    this.tipSharedService.messageDialogBoxService.show(this.vari[0].PLEASE_FILL_IN_ALL_REQUIRED_FIELDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.tipSharedService.messageDialogBoxService.show(this.lang().PLEASE_FILL_IN_ALL_REQUIRED_FIELDS, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         setTimeout(() => {
                             this.doFocus(element.elementId);
                             return false;
@@ -1325,9 +1323,19 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
     }
 
     updateDmWhereUsedList(): void {
-        this.commentsAttachmentBar.settings.prevAttachGrp = this.commentsAttachmentBar.settings.attachmentGrp;
-        this.commentsAttachmentBar.settings.attachmentGrp = this.record.attachmentGrp;
-        TipAttachmentBarComponent.updateDmWhereUsedList([this.commentsAttachmentBar]);
+        const settings = this.commentsAttachmentBar.settings();
+        this.commentsAttachSettings = {
+            ...settings,
+            prevAttachGrp: settings.attachmentGrp,
+            attachmentGrp: this.record.attachmentGrp
+        };
+
+        // Use new method with settings directly (avoids timing issues)
+        TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+            [this.commentsAttachSettings],
+            this.commentsAttachmentBar.attachmentService,
+            this.commentsAttachmentBar.lang()
+        );
     }
 
     cleanup(eventType, transitionInfo?): boolean {
@@ -1337,7 +1345,7 @@ export class LogEventsViewEventComponent extends LogEventsCommonController imple
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.isFromUIConfig && this.uiconfigdomain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

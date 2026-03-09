@@ -90,7 +90,7 @@ export class CheckInTransactionFromCustomerComponent extends CheckInTransactionC
     loadTreeList(): void {
         this.convertStringToDateForListData([ "statusCodeDate", "recalcCalStatusDate", "contractAuthDate", "contractPostDate", "calDueDate" ]);
         this.generateTree();
-        this.domain.treeListConfig = this.getTreeListConfig(this.checkInTransactionFromCustomerService.getTreeListColumns(this.vari[0]));
+        this.domain.treeListConfig = this.getTreeListConfig(this.checkInTransactionFromCustomerService.getTreeListColumns(this.lang()));
     }
 
     saveChanges(): void {

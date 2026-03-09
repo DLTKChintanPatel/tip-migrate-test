@@ -451,7 +451,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
             return firstValueFrom(this.riMaintenanceService.getAllCustomElements(params)).then(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.customDataDivArray = [];
@@ -505,7 +505,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
             return this.riMaintenanceService.getSavedCustomElementDataForRi(params).subscribe(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.customElementsData && data.customElementsData.length > 0) {
@@ -539,7 +539,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 this.riMaintenanceService.saveCustomElementDataForRi(params).subscribe(data => {
                     let message = data.message;
                     if (message) {
-                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                     this.initializeRiIdentificationFields(true, true);
@@ -955,7 +955,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
     }
 
     loadLayout(shouldLoadCustomElements: boolean) {
-        if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
+        if (shouldLoadCustomElements && this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord) {
             this.domain.modifiedRiIdentRec.riRecord.siteCodeList = this.getSiteCode(this.domain.modifiedRiIdentRec.riRecord.supplier);
         }
         let self = this;
@@ -997,6 +997,8 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                 }).catch(error => {
                     reject(error);
                 });
+            } else {
+                resolve('');
             }
         });
     }
@@ -3272,44 +3274,44 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
 
     whoModifiedDrillDownOpen() {
         this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.whoModified,
-            this.vari[0].REVISED_BY,this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            this.lang().REVISED_BY,this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
 
     partNumberDrillDownOpen() {
-        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.partNumber,this.vari[0].PART_NUMBER,this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER );
+        this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.partNumber,this.lang().PART_NUMBER,this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER );
    }
 
     supplierDrillDownOpen() {
         this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.supplier,
-            this.vari[0].SUPPLIER,this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER );
+            this.lang().SUPPLIER,this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER );
     }
 
     commRefNumDrillDownOpen() {
         this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.commRefNum,
-            this.vari[0].COMMODITY_CODE,this.enums.INFO_DRILLDOWN_TYPE.COMMODITY );
+            this.lang().COMMODITY_CODE,this.enums.INFO_DRILLDOWN_TYPE.COMMODITY );
 
     }
 
     startedByDrillDownOpen() {
         this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.startedBy,
-            this.vari[0].STARTED_BY,this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+            this.lang().STARTED_BY,this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
 
     partBuyerDrillDownOpen() {
         this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.partBuyer,
-            this.vari[0].BUYER,this.enums.INFO_DRILLDOWN_TYPE.BUYER );
+            this.lang().BUYER,this.enums.INFO_DRILLDOWN_TYPE.BUYER );
 
     }
 
     manufacturerDrillDownOpen() {
         this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.manufacturer,
-            this.vari[0].MANUFACTURER,this.enums.INFO_DRILLDOWN_TYPE.MANUFACTURER );
+            this.lang().MANUFACTURER,this.enums.INFO_DRILLDOWN_TYPE.MANUFACTURER );
 
     }
 
     customerNumberDrillDownOpen() {
         this.showInfoDrilldownFrom(this.domain.modifiedRiIdentRec.riRecord.customerNumber,
-            this.vari[0].CUSTOMER,this.enums.INFO_DRILLDOWN_TYPE.CUSTOMER );
+            this.lang().CUSTOMER,this.enums.INFO_DRILLDOWN_TYPE.CUSTOMER );
 
     }
 
@@ -3449,7 +3451,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                             this.poValidationFailure();
                         } else if(shouldDisplayValidation) {
                             if (this.domain.riSetup.poNumberValidate === 'L') {
-                                this.warningMessage = this.vari[0][message] + " " + this.vari[0].WOULD_YOU_LIKE_TO_CONTINUE;
+                                this.warningMessage = this.lang()[message] + " " + this.lang().WOULD_YOU_LIKE_TO_CONTINUE;
                                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                                     .then(response => {
                                         if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
@@ -3459,7 +3461,7 @@ export class RiMaintenanceIdentification extends RiMaintenanceCommonController i
                                         }
                                     });
                             } else {
-                                this.warningMessage = this.vari[0][message] + " " + this.vari[0].PLEASE_ENTER_CORRECT_INFO;
+                                this.warningMessage = this.lang()[message] + " " + this.lang().PLEASE_ENTER_CORRECT_INFO;
                                 this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 this.poValidationFailure();
                             }

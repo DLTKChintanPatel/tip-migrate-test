@@ -60,7 +60,7 @@ del /Q .\product\*
 del /Q .\dist\*
 
 echo %time%
-call npm run build
+call npm run build:production
 echo %time%
 
 REM Copy artifacts to product folder.

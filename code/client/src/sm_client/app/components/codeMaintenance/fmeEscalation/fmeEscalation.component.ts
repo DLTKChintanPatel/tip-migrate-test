@@ -28,7 +28,6 @@ import { GenericCodeMaintenanceTabsComponent } from 'src/sm_client/app/component
 export class FmeEscalation extends BaseComponentController implements OnInit, OnDestroy{
     fmeEscalationService: FmeEscalationService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: FmeEscalationDomain;
     messageDialogBoxService: MessageDialogBoxService;
 	@ViewChild(GenericCodeMaintenanceHeaderButtonRowComponent) headerButtonRowComponent: GenericCodeMaintenanceHeaderButtonRowComponent;
@@ -43,11 +42,7 @@ export class FmeEscalation extends BaseComponentController implements OnInit, On
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.fmeEscalationService = fmeEscalationService;
-        this.vari = this.angularDataService.returnLanguage();
-
-        this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+        
     }
 
     ngOnInit(): void {

@@ -7,7 +7,7 @@ import { OpCritRequiredTools } from 'src/sm_client/app/common/dataservice/domain
 import { GtCalCriteriaSpecificCalibrationRequestDTO } from 'src/sm_client/app/common/dataservice/dto/gtCalCriteriaSpecificCalibrationRequestDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { AssetNumberFindFormComponent, AssetNumberFindFormResponseType } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
-import { TipAttachmentBarComponent } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
+import { TipAttachmentBarComponent, TipAttachmentSettings } from 'src/sm_client/app/components/tipBasicComponents/tip-attachment-bar/tip-attachment-bar.component';
 import { DomainInterface } from "../../../interfaces/domain.interface";
 
 const CC = new WeakMap();
@@ -98,6 +98,8 @@ export class SpecificCalibrationDomain extends EventQueueService<SpecificCalibra
     assetNumberFindFormOpenedFrom: string;
     instructionsAttachmentComponent: TipAttachmentBarComponent;
     dmTemplateAttachmentComponent: TipAttachmentBarComponent;
+    instructionsAttachSettings: TipAttachmentSettings;
+    dmTemplateAttachSettings: TipAttachmentSettings;
     buIndependent: boolean;
     queryActiveRecords: boolean;
 

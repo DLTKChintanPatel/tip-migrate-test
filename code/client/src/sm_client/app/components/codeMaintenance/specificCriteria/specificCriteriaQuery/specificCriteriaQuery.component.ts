@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnInit, OnDestroy, ViewChild} from '@angular/core';
+import { Component, OnInit, OnDestroy, viewChild, signal, effect, ChangeDetectionStrategy } from '@angular/core';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -35,6 +35,7 @@ import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/
 	selector: 'specific-criteria-query',
 	templateUrl: './specificCriteriaQuery.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
     TipDateFieldComponent,
     FormsModule,
@@ -55,7 +56,6 @@ import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/
   })
 export class SpecificCriteriaQuery extends SpecificCriteriaCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
-    vari: any[];
     domain: SpecificCriteriaDomain;
     specificCriteriaQueryService: SpecificCriteriaQueryService;
     messageDialogBoxService: MessageDialogBoxService;
@@ -67,30 +67,22 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
     loginIdFindForm = new LazyLoadedChildHelper<LoginIdFindFormComponent>();
     defectLocationFindForm = new LazyLoadedChildHelper<DefectLocationFindFormComponent>();
     skillLevelFindForm = new LazyLoadedChildHelper<SkillLevelFindFormComponent>();
-	@ViewChild(OperationFindFormComponent) set operationFindFormInit(e: OperationFindFormComponent) {
-        this.operationFindForm.componentSetter(e);
-    }
-    @ViewChild(ProcessFindFormComponent) set processFindFormInit(e: ProcessFindFormComponent) {
-        this.processFindForm.componentSetter(e);
-    }
-    @ViewChild(CustomerFindFormComponent) set customerFindFormInit(e: CustomerFindFormComponent) {
-        this.customerFindForm.componentSetter(e);
-    }
-    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(e: PartNumberFindFormComponent) {
-        this.partNumberFindForm.componentSetter(e);
-    }
-    @ViewChild(LoginIdFindFormComponent) set loginIdFindFormInit(e: LoginIdFindFormComponent) {
-        this.loginIdFindForm.componentSetter(e);
-    }
-    @ViewChild(DefectLocationFindFormComponent) set defectLocationFindFormInit(e: DefectLocationFindFormComponent) {
-        this.defectLocationFindForm.componentSetter(e);
-    }
-    @ViewChild(SkillLevelFindFormComponent) set skillLevelFindFormInit(e: SkillLevelFindFormComponent) {
-        this.skillLevelFindForm.componentSetter(e);
-    }
-    @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
-    critStatusArray: string[];
-    accountabilityArray: string[];
+
+    // Signal-based ViewChild references
+    operationFindFormRef = viewChild(OperationFindFormComponent);
+    processFindFormRef = viewChild(ProcessFindFormComponent);
+    customerFindFormRef = viewChild(CustomerFindFormComponent);
+    partNumberFindFormRef = viewChild(PartNumberFindFormComponent);
+    loginIdFindFormRef = viewChild(LoginIdFindFormComponent);
+    defectLocationFindFormRef = viewChild(DefectLocationFindFormComponent);
+    skillLevelFindFormRef = viewChild(SkillLevelFindFormComponent);
+    queryComponent = viewChild<GenericCodeMaintenanceQueryComponent>(GenericCodeMaintenanceQueryComponent);
+
+    // Signal properties (reactive - used in templates)
+    critStatusArray = signal<string[]>([]);
+    accountabilityArray = signal<string[]>([]);
+
+    // Plain properties (internal state only)
     findFormTarget: string;
     selectedField: string;
 
@@ -101,11 +93,40 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
         this.angularDataService = tipSharedService.angularDataService;
         this.domain = specificCriteriaDomain;
         // Removed UI-Router reference - replaced with NavigationService
-        this.vari = this.angularDataService.languageObject;
-        this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
-        this.domain.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
-        this.critStatusArray = [ '', 'A', 'W', 'N' ];
-        this.accountabilityArray = [ "", "C", "P", "F", "A" ];
+        this.domain.partNumberMRUValues.set(this.angularDataService.getMRUList("partNumberMRU"));
+        this.domain.customerNumberMRUValues.set(this.angularDataService.getMRUList("customerNumberMRU"));
+        this.critStatusArray.set([ '', 'A', 'W', 'N' ]);
+        this.accountabilityArray.set([ "", "C", "P", "F", "A" ]);
+
+        // Effects to sync viewChild signals with LazyLoadedChildHelper
+        effect(() => {
+            const component = this.operationFindFormRef();
+            if (component) this.operationFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.processFindFormRef();
+            if (component) this.processFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.customerFindFormRef();
+            if (component) this.customerFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.partNumberFindFormRef();
+            if (component) this.partNumberFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.loginIdFindFormRef();
+            if (component) this.loginIdFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.defectLocationFindFormRef();
+            if (component) this.defectLocationFindForm.componentSetter(component);
+        });
+        effect(() => {
+            const component = this.skillLevelFindFormRef();
+            if (component) this.skillLevelFindForm.componentSetter(component);
+        });
     }
 
     ngOnInit(): void {
@@ -158,16 +179,16 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
             .subscribe( data => {
                 // TODO: Fix hlog usage - $log.info( 'specificCriteriaList: ', data );
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.originalGridData = data.ipCriteriaList;
+                    this.domain.setOriginalGridData(data.ipCriteriaList);
                     // TWJ-10582 Backend already converts UTC times. convertDataForUI method again converts dates to client's time zone. Removed this code to prevent double conversion.
                     // this.domain.originalGridData.forEach(item =>  this.convertDataForUI(item));
-                    this.domain.currentRecordIndex = 0;
-                    this.domain.currentSelectedRecord = {};
-                    this.domain.record = {};
-                    this.queryComponent.navToTab(CODE_MAINTENANCE_TABS.LIST);
+                    this.domain.currentRecordIndex.set(0);
+                    this.domain.currentSelectedRecord.set({});
+                    this.domain.record.set({});
+                    this.queryComponent().navToTab(CODE_MAINTENANCE_TABS.LIST);
                 }
             } );
     }
@@ -185,6 +206,7 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
         if (rows && rows.length > 0 && rows[0] && rows[0].operationCode) {
             if (this.findFormTarget == 'query') {
                 this.domain.userData.operationCode = rows[0].operationCode;
+                this.domain.queryData.update(q => ({...q, operationCode: rows[0].operationCode}));
             }
         }
     }
@@ -200,6 +222,7 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
         if (rows && rows.length > 0 && rows[0] && rows[0].processCode) {
             if (this.findFormTarget == 'query') {
                 this.domain.userData.processCode = rows[0].processCode;
+                this.domain.queryData.update(q => ({...q, processCode: rows[0].processCode}));
             }
         }
     }
@@ -215,6 +238,7 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
         if (rows && rows.length > 0 && rows[0] && rows[0].partNumber) {
             if (this.findFormTarget == 'query') {
                 this.domain.userData.partNumber = rows[0].partNumber;
+                this.domain.queryData.update(q => ({...q, partNumber: rows[0].partNumber}));
             }
         }
     }
@@ -227,6 +251,7 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
 
     customerFindFormGridClickOK (rows: CustomerFindFormEvent) {
         this.domain.userData.customer = rows[0].customer;
+        this.domain.queryData.update(q => ({...q, customer: rows[0].customer}));
     }
 
     openLoginIdFindForm (fromField: string) {
@@ -239,6 +264,7 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
     loginIdFindFormGridClickOK (rows: LoginIdFindFormEvent) {
         if (rows && rows[0].loginId) {
             this.domain.userData[this.selectedField] = rows[0].loginId;
+            this.domain.queryData.update(q => ({...q, [this.selectedField]: rows[0].loginId}));
         }
     }
 
@@ -251,6 +277,7 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
     defectLocationFindFormGridClickOK (rows: DefectLocationFindFormEvent) {
         if (rows && rows[0].defectLocation) {
             this.domain.userData.defectLocation = rows[0].defectLocation;
+            this.domain.queryData.update(q => ({...q, defectLocation: rows[0].defectLocation}));
         }
     }
 
@@ -263,10 +290,34 @@ export class SpecificCriteriaQuery extends SpecificCriteriaCommonController impl
     skillLevelFindFormGridClickOK (rows: SkillLevelFindFormEvent) {
         if (rows && rows[0].skillLevel) {
             this.domain.userData.skillLevel = rows[0].skillLevel;
+            this.domain.queryData.update(q => ({...q, skillLevel: rows[0].skillLevel}));
         }
     }
 
     checkBoxToggled(event: any): void {
         triStateCheckBoxToggled(event);
+    }
+
+    onQueryDataChange(property: string, event: any, isCheckbox: boolean = false): void {
+        if (isCheckbox) {
+            this.checkBoxToggled(event);
+            this.updateQueryDataProperty(property, event.value);
+        } else {
+            this.updateQueryDataProperty(property, event);
+        }
+    }
+
+    updateQueryDataProperty(property: string, value: any): void {
+        this.domain.queryData.update(q => ({
+            ...q,
+            [property]: value
+        }));
+    }
+
+    updateActiveStatus(value: boolean): void {
+        this.domain.queryData.update(q => ({
+            ...q,
+            active: value
+        }));
     }
 }

@@ -43,7 +43,6 @@ export class LogEvents extends LogEventsCommonController implements OnInit, OnDe
 
     logEventsService: LogEventsService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: LogEventsDomain;
     navigationService: NavigationService;
 
@@ -268,8 +267,8 @@ export class LogEvents extends LogEventsCommonController implements OnInit, OnDe
     }
 
     reactivateSegment() : void {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].LOG_EVENTS);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().LOG_EVENTS);
         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteSegment(true);
@@ -344,7 +343,7 @@ export class LogEvents extends LogEventsCommonController implements OnInit, OnDe
 
     getIntervalControlListGridConfig() : TipGridConfig<GItemMasterIntControl> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.intervalControlListGridContainer);
-        gridConfig.columns = this.logEventsService.getIntervalControlListGridColumns(this.vari[0]);
+        gridConfig.columns = this.logEventsService.getIntervalControlListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 200;
@@ -379,7 +378,7 @@ export class LogEvents extends LogEventsCommonController implements OnInit, OnDe
 
     getEventTypeListGridConfig() : TipGridConfig<SnEvent>{
         let gridConfig = GridComponent.getGridDefaultConfig(this.eventTypeListGridContainer);
-        gridConfig.columns = this.logEventsService.getEventTypeListGridColumns(this.vari[0]);
+        gridConfig.columns = this.logEventsService.getEventTypeListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;

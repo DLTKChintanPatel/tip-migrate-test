@@ -73,7 +73,7 @@ export class SessionVariables extends DocumentManagementController implements On
                     this.domain.setSessionVariables(this.sessionVar);
                 }
             } else {
-                let warningMessage = this.vari[0].DM_REVISION_NOT_FORMATTED_CORRECTLY;
+                let warningMessage = this.lang().DM_REVISION_NOT_FORMATTED_CORRECTLY;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         }
@@ -100,7 +100,7 @@ export class SessionVariables extends DocumentManagementController implements On
                     this.sessionVar.type = data.dmType;
                     this.domain.setSessionVariables(this.sessionVar);
                 } else {
-                    let warningMessage = this.vari[0].ENTER_VALID_DM_TYPE;
+                    let warningMessage = this.lang().ENTER_VALID_DM_TYPE;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             }

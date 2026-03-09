@@ -1,5 +1,5 @@
 'use strict';
-import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, viewChild, AfterViewInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { SpecificCriteriaListService } from './specificCriteriaList.service';
@@ -19,15 +19,15 @@ import * as lodash from 'lodash';
 	selector: 'specific-criteria-list',
 	templateUrl: './specificCriteriaList.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [GenericCodeMaintenanceListComponent]
   })
 export class SpecificCriteriaList extends SpecificCriteriaCommonController implements OnInit, OnDestroy, AfterViewInit {
     specificCriteriaListService: SpecificCriteriaListService;
     domain: SpecificCriteriaDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<IpCriteria> = {};
-    @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
+    codeMaintenanceListComponent = viewChild.required(GenericCodeMaintenanceListComponent);
 
     constructor(specificCriteriaListService: SpecificCriteriaListService, specificCriteriaDomain: SpecificCriteriaDomain, tipSharedService: TipSharedService, 
             private workInstructionDomain: WorkInstructionDomain, protected router: Router) {
@@ -38,8 +38,7 @@ export class SpecificCriteriaList extends SpecificCriteriaCommonController imple
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.SPECIFIC_CRITERIA_LIST_GENERIC_NAME;
         this.domain = specificCriteriaDomain;
         this.angularDataService = tipSharedService.angularDataService;
-        this.vari = this.angularDataService.languageObject;
-        if(this.domain.fromWorkInstruction){
+        if(this.domain.fromWorkInstruction()){
             this.domain.menuAccessKey = 'SFEfrmSfeWorkInstructions822';
         }else{
             this.domain.menuAccessKey = 'IPfrmIpCriteria121';
@@ -53,18 +52,19 @@ export class SpecificCriteriaList extends SpecificCriteriaCommonController imple
     
     ngAfterViewInit() {
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
+        const listComponent = this.codeMaintenanceListComponent();
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<IpCriteria, SpecificCriteriaDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
-            this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.specificCriteriaListService.getListGridColumns(this.vari[0]), 
-            this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
-        
-        if (this.domain.fromWorkInstruction) {
+            listComponent.changeSelectedRow.bind(listComponent),
+            this.specificCriteriaListService.getListGridColumns(this.lang()),
+            listComponent.navToTab.bind(listComponent));
+
+        if (this.domain.fromWorkInstruction()) {
             if (this.navigationService.getCurrentParams() && this.navigationService.getCurrentParams().accessType && this.navigationService.getCurrentParams().accessType != 'E') {
                 this.domain.setViewOnly(true);
             }
             if (!this.tipSharedService.stateInfoService.getPreviousState().includes("workinstructionspecificcriteria")) {
-                this.domain.currentSelectedRecord = {};
-                this.domain.record = {};
+                this.domain.currentSelectedRecord.set({});
+                this.domain.record.set({});
             }
             // $("#workInstructionIpSpecificCriteria").addClass("active");
             this.performQueryForWorkInsSpecCrit();
@@ -77,10 +77,10 @@ export class SpecificCriteriaList extends SpecificCriteriaCommonController imple
 
     // Below Code is related to IP Spec Crit in SFE Work Instruction
     performQueryForWorkInsSpecCrit(): Promise<boolean> {
-        if (this.workInstructionDomain.workInstructions.selectedOperationStep) {
-            let currentRecord = this.workInstructionDomain.workInstructions.queryType == "routing" ? this.workInstructionDomain.workInstructions.selectedRouting 
-                : this.workInstructionDomain.workInstructions.selectedWo;
-            let selectedOperationStep = this.workInstructionDomain.workInstructions.selectedOperationStep;
+        if (this.workInstructionDomain.workInstructions().selectedOperationStep) {
+            let currentRecord = this.workInstructionDomain.workInstructions().queryType == "routing" ? this.workInstructionDomain.workInstructions().selectedRouting
+                : this.workInstructionDomain.workInstructions().selectedWo;
+            let selectedOperationStep = this.workInstructionDomain.workInstructions().selectedOperationStep;
             let params: IpSpecificCriteriaRequestDTO = {
                 "operationCode": selectedOperationStep.operationCode,
                 "stepOrderSub":  selectedOperationStep.stepOrderSub,
@@ -90,7 +90,7 @@ export class SpecificCriteriaList extends SpecificCriteriaCommonController imple
             };
             return firstValueFrom(this.specificCriteriaListService.getSpecificCriteriaList(params)).then(data =>{
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 } else {

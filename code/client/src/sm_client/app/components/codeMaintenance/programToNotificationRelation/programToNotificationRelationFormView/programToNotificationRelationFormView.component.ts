@@ -223,7 +223,7 @@ export class ProgramToNotificationRelationFormViewComponent extends ProgramToNot
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.programToNotificationRelationGridContainer, true); //Load default config from Grid Component
-        gridConfig.columns = this.programToNotificationRelationFormViewService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.programToNotificationRelationFormViewService.getListGridColumns(this.lang());
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": true,

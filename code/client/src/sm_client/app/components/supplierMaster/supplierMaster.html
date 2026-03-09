@@ -2,11 +2,11 @@
 <div class="page-bar">
     <ul class="page-breadcrumb">
         <li>
-            <a [routerLink]="['/app/dashboard']">{{vari[0].HOME}}</a>
+            <a [routerLink]="['/app/dashboard']">{{lang().HOME}}</a>
             <i class="fa fa-circle"></i>
         </li>
         <li>
-            <a [routerLink]="['/app/suppliermaster/supplierquery']">{{vari[0].SUPPLIER_MASTER}}</a>
+            <a [routerLink]="['/app/suppliermaster/supplierquery']">{{lang().SUPPLIER_MASTER}}</a>
         </li>
     </ul>
 </div>
@@ -16,199 +16,293 @@
         <span class="left-menu-icon">
             <img src="images/icons/black_icons/supplier_management_black.png" title="Supplier Management">
         </span>
-        <label>{{vari[0].SUPPLIER}}: </label>
+        <label>{{lang().SUPPLIER}}: </label>
         <span class="blue-text"  style="display: inline-block;">{{domain.currentSupplier?.supplier}} - {{domain.currentSupplier?.supplierName }}</span>
         <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
         <div style="padding-left:.74em;" [hidden]="!activateBySiteCode">
-            {{vari[0].SITE_CODE}}: <span class="blue-text"  style="width: 400px; display: inline-block;">{{domain.currentSiteCode}}</span>
+            {{lang().SITE_CODE}}: <span class="blue-text"  style="width: 400px; display: inline-block;">{{domain.currentSiteCode}}</span>
         </div>
         <div style="padding-bottom: 10px">
             <span style="white-space:nowrap; display:inline-block" class="pull-right" style="padding-bottom: 10px">
-                <button id='supplierMasterButton5' class="btn btn-md btn-sm btn-primary" *ngIf="domain.doneReturn" [disabled]="domain.dataEdited" (click)="goDone()"> {{ vari[0].DONE }}</button>
-                <button id='supplierMasterButton6' class="btn btn-default" attr.title="{{vari[0].AUDIT_TRAIL}}"  (click)="openAuditTrail()" [disabled]="isAuditHistoryDisabled()"><i class="fa fa-history"></i></button>
-                <tip-nav-bar *ngIf="!areNavigationButtonsHidden()"
-                    [lang]="vari[0]"
-                    [currentGridState]="domain.gridStateInfo"
-                    [allowPrevious]="!domain.dataEdited"
-                    [allowNext]="!domain.dataEdited"
-                    (onNavigation)="setDataOnNavigation($event)">
-                </tip-nav-bar>
-                <button id='supplierMasterButton11' class="btn btn-primary" type="button" name="button" [hidden]="!viewReactivateButton()"  [disabled]="domain.accessMap.tsGeneralInfo7 != 'E' || domain.accessMap.qic == 'V'" (click)="reactivateSupplier()">{{vari[0].REACTIVATE}}</button>
-                <button id='supplierMasterButton12' class="btn btn-default" attr.title="{{vari[0].CREATE}}" [disabled]="domain.accessMap.tsGeneralInfo7 != 'E' || domain.dataEdited || domain.accessMap.qic == 'V'" (click)="createSupplier()"><span class="glyphicon glyphicon-plus"></span></button>
-                <button id='supplierMasterButton13' class="btn btn-default" attr.title="{{vari[0].DELETE}}" [disabled]="domain.accessMap.tsGeneralInfo7 != 'E'  || domain.dataEdited || domain.currentSupplier == null || domain.viewOnly || domain.currentSupplier?.businessUnit != userData.businessUnit || domain.accessMap.qic == 'V'" [hidden]="domain.currentSupplier?.rStatus == 'I'" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button id='supplierMasterButton14' class="btn btn-default" attr.title="{{vari[0].SAVE}}" [disabled]="domain.accessMap.tsGeneralInfo7 != 'E' || !domain.dataEdited || domain.accessMap.qic == 'V'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button id='supplierMasterButton15' class="btn btn-default" attr.title="{{vari[0].CANCEL}}" [disabled]="domain.accessMap.tsGeneralInfo7 != 'E' || !domain.dataEdited || domain.accessMap.qic == 'V'" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                @if (domain.doneReturn) {
+                    <button id='supplierMasterButton5' class="btn btn-md btn-sm btn-primary" [disabled]="domain.dataEdited" (click)="goDone()"> {{ lang().DONE }}</button>
+                }
+                <button id='supplierMasterButton6' class="btn btn-default" attr.title="{{lang().AUDIT_TRAIL}}"  (click)="openAuditTrail()" [disabled]="isAuditHistoryDisabled()"><i class="fa fa-history"></i></button>
+                @if (!areNavigationButtonsHidden()) {
+                    <tip-nav-bar
+                        [lang]="lang()"
+                        [currentGridState]="domain.gridStateInfo"
+                        [allowPrevious]="!domain.dataEdited"
+                        [allowNext]="!domain.dataEdited"
+                        (onNavigation)="setDataOnNavigation($event)">
+                    </tip-nav-bar>
+                }
+                <button id='supplierMasterButton11' class="btn btn-primary" type="button" name="button" [hidden]="!viewReactivateButton()"  [disabled]="domain.accessMap.tsGeneralInfo7 != 'E' || domain.accessMap.qic == 'V'" (click)="reactivateSupplier()">{{lang().REACTIVATE}}</button>
+                <button id='supplierMasterButton12' class="btn btn-default" attr.title="{{lang().CREATE}}" [disabled]="domain.accessMap.tsGeneralInfo7 != 'E' || domain.dataEdited || domain.accessMap.qic == 'V'" (click)="createSupplier()"><span class="glyphicon glyphicon-plus"></span></button>
+                <button id='supplierMasterButton13' class="btn btn-default" attr.title="{{lang().DELETE}}" [disabled]="domain.accessMap.tsGeneralInfo7 != 'E'  || domain.dataEdited || domain.currentSupplier == null || domain.viewOnly || domain.currentSupplier?.businessUnit != userData.businessUnit || domain.accessMap.qic == 'V'" [hidden]="domain.currentSupplier?.rStatus == 'I'" (click)="triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button id='supplierMasterButton14' class="btn btn-default" attr.title="{{lang().SAVE}}" [disabled]="domain.accessMap.tsGeneralInfo7 != 'E' || !domain.dataEdited || domain.accessMap.qic == 'V'" (click)="saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button id='supplierMasterButton15' class="btn btn-default" attr.title="{{lang().CANCEL}}" [disabled]="domain.accessMap.tsGeneralInfo7 != 'E' || !domain.dataEdited || domain.accessMap.qic == 'V'" (mousedown)="cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 <button id='supplierMasterButtonReport' class="btn" title="Report" [disabled]="!allowPrintReport()" (click)="openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </span>
         </div>
     </div>
     </span>
     <div class="header-menu detail-wrapper collapse">
-        <p>{{vari[0].SM_MRP_STATUS}}: <span id="headerMrpStatus" class="blue-text"></span></p>
-        <p>{{vari[0].SM_SUPPLIER_STATUS}}: <span id="headerSuppStatus" class="blueext"></span></p>
-        <p>{{vari[0].SM_LAST_RECEIPT}}: <span id="headerLastReceipt" class="blue-text"></span></p>
-        <p>{{vari[0].BUSINESS_UNIT}}: <span id="headerBusinessUnit" class="blue-text"></span></p>
+        <p>{{lang().SM_MRP_STATUS}}: <span id="headerMrpStatus" class="blue-text"></span></p>
+        <p>{{lang().SM_SUPPLIER_STATUS}}: <span id="headerSuppStatus" class="blueext"></span></p>
+        <p>{{lang().SM_LAST_RECEIPT}}: <span id="headerLastReceipt" class="blue-text"></span></p>
+        <p>{{lang().BUSINESS_UNIT}}: <span id="headerBusinessUnit" class="blue-text"></span></p>
     </div>
 </h4>
 <br>
 <div class="Header-drawable-wrapper">
     <ul class="nav nav-tabs" role="tablist">
         <li id="supplierquery" role="presentation" routerLinkActive="active" style="max-width:8em">
-            <a id="tab_1" attr.title="{{vari[0].SM_QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/supplierquery']"
+            <a id="tab_1" attr.title="{{lang().SM_QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/supplierquery']"
                 aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SM_QUERY}}
+                    {{lang().SM_QUERY}}
             </a>
         </li>
-        <li id="supplierGeneral" role="presentation" routerLinkActive="active" style="max-width:8em" *ngIf="domain.accessMap.tsGeneralInfo7">
-            <a id="tab_2" attr.title="{{vari[0].SM_GENERAL}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smgeneral']"
-                *ngIf="domain.supplierSelected || domain.isCreating" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SM_GENERAL}}
-            </a>
-            <a id="tab_2" attr.title="{{vari[0].SM_GENERAL}}" class="inner_tab wrap-lablel"
-                *ngIf="!domain.supplierSelected && !domain.isCreating" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SM_GENERAL}}
-            </a>
-        </li>
-        <li id="supplierStatusUpdate" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="domain.accessMap.tsStatusUpdates7">
-            <a id="tab_10" attr.title="{{vari[0].SM_STATUS_UPDATE}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smstatusupdate']"
-                *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SM_STATUS_UPDATE}}
-            </a>
-            <a id="tab_10" attr.title="{{vari[0].SM_STATUS_UPDATE}}" class="inner_tab wrap-lablel"
-                *ngIf="!domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SM_STATUS_UPDATE}}
-            </a>
-        </li>
-        <li id="supplierAddress" role="presentation" routerLinkActive="active" style="max-width:9em" *ngIf="domain.accessMap.tsAddress7">
-            <a id="tab_3" attr.title="{{vari[0].SM_ADDRESS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smaddress']"
-                *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SM_ADDRESS}}
-            </a>
-            <a id="tab_3" attr.title="{{vari[0].SM_ADDRESS}}" class="inner_tab wrap-lablel"
-                *ngIf="!domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SM_ADDRESS}}
-            </a>
-        </li>
-        <li id="supplierReportSetup" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="domain.accessMap.tsReportSetup7">
-            <a id="tab_11" attr.title="{{vari[0].SM_REPORT_SETUP}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smreportsetup']"
-                *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SM_REPORT_SETUP}}
-            </a>
-            <a id="tab_11" attr.title="{{vari[0].SM_REPORT_SETUP}}" class="inner_tab wrap-lablel"
-                *ngIf="!domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SM_REPORT_SETUP}}
-            </a>
-        </li>
-        <li id="supplierSurvey" role="presentation" routerLinkActive="active" style="max-width:13em" *ngIf="domain.accessMap.tsSurveyResults7">
-            <a id="tab_5" attr.title="{{vari[0].SM_SURVEY_RESULTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smsurveyresults']"
-                *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SM_SURVEY_RESULTS}}
-            </a>
-            <a id="tab_5" attr.title="{{vari[0].SM_SURVEY_RESULTS}}" class="inner_tab wrap-lablel"
-                *ngIf="!domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SM_SURVEY_RESULTS}}
-            </a>
-        </li>
-        <li id="supplierCurrentRating" role="presentation" routerLinkActive="active" style="max-width:13em" *ngIf="domain.accessMap.tsCurrentRatings7">
-            <a id="tab_9" attr.title="{{vari[0].CURRENT_RATING}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smcurrentrating']"
-                *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].CURRENT_RATING}}
-            </a>
-            <a id="tab_9" attr.title="{{vari[0].CURRENT_RATING}}" class="inner_tab wrap-lablel"
-                *ngIf="!domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].CURRENT_RATING}}
-            </a>
-        </li>
-        <li id="supplierHistory" role="presentation" routerLinkActive="active" style="max-width:13em" *ngIf="domain.accessMap.tsRatingHistory7">
-            <a id="tab_4" attr.title="{{vari[0].SM_RATINGHISTORY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smratinghistory']"
-                *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SM_RATINGHISTORY}}
-            </a>
-            <a id="tab_4" attr.title="{{vari[0].SM_RATINGHISTORY}}" class="inner_tab wrap-lablel"
-                *ngIf="!domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SM_RATINGHISTORY}}
-            </a>
-       </li>
-       <li id="supplierPartStatus" role="presentation" routerLinkActive="active" style="max-width:11em" *ngIf="domain.accessMap.tsPartStatus7">
-            <a id="tab_12" attr.title="{{vari[0].SM_PART_STATUS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smpartstatus']"
-                *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SM_PART_STATUS}}
-            </a>
-            <a id="tab_12" attr.title="{{vari[0].SM_PART_STATUS}}" class="inner_tab wrap-lablel"
-                *ngIf="!domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SM_PART_STATUS}}
-            </a>
-        </li>
-        <li id="supplierPartCertification" role="presentation" routerLinkActive="active" style="max-width:15em" *ngIf="domain.accessMap.tsPnCertifications7">
-            <a id="tab_14" attr.title="{{vari[0].PART_CERTIFICATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smpartcertification']"
-                *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].PART_CERTIFICATION}}
-            </a>
-            <a id="tab_14" attr.title="{{vari[0].PART_CERTIFICATION}}" class="inner_tab wrap-lablel"
-                *ngIf="!domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].PART_CERTIFICATION}}
-            </a>
-        </li>
-        <li id="supplierCommodity" role="presentation" routerLinkActive="active" style="max-width:11em" *ngIf="domain.accessMap.tsCommCodeStatus7">
-            <a id="tab_13" attr.title="{{vari[0].SM_COMMODITY_STATUS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smcommodity']"
-                *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SM_COMMODITY_STATUS}}
-            </a>
-            <a id="tab_13" attr.title="{{vari[0].SM_COMMODITY_STATUS}}" class="inner_tab wrap-lablel"
-                *ngIf="!domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SM_COMMODITY_STATUS}}
-            </a>
-        </li>
-        <li id="supplierProcess" role="presentation" routerLinkActive="active" style="max-width:13em" *ngIf="domain.accessMap.tsProcessCapability7">
-            <a id="tab_8" attr.title="{{vari[0].PROCESS_CAPABILITY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smprocesscapability']"
-                *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].PROCESS_CAPABILITY}}
-            </a>
-            <a id="tab_8" attr.title="{{vari[0].PROCESS_CAPABILITY}}" class="inner_tab wrap-lablel"
-                *ngIf="!domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].PROCESS_CAPABILITY}}
-            </a>
-        </li>
-        <li id="supplierRecovery" role="presentation" routerLinkActive="active" style="max-width:16em" *ngIf="domain.accessMap.tsSupplierRecovery7">
-            <a id="tab_7" attr.title="{{vari[0].SM_SUPPLIER_RECOVERY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smsupplierrecovery']"
-                *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SM_SUPPLIER_RECOVERY}}
-            </a>
-            <a id="tab_7" attr.title="{{vari[0].SM_SUPPLIER_RECOVERY}}" class="inner_tab wrap-lablel"
-                *ngIf="!domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SM_SUPPLIER_RECOVERY}}
-            </a>
-        </li>
-        <li id="qualitativeAnalysis" role="presentation" routerLinkActive="active" style="max-width:16em" *ngIf="domain.accessMap.tsQualitativeAnalysis7">
-            <a id="tab_6" attr.title="{{vari[0].SM_QUALITATIVE_ANALYSIS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smqualitativeanalysis']"
-                *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SM_QUALITATIVE_ANALYSIS}}
-            </a>
-            <a id="tab_6" attr.title="{{vari[0].SM_QUALITATIVE_ANALYSIS}}" class="inner_tab wrap-lablel"
-                *ngIf="!domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SM_QUALITATIVE_ANALYSIS}}
-            </a>
-        </li>
-        <li id="supplierDocuments" role="presentation" routerLinkActive="active" style="max-width:13em" *ngIf="domain.accessMap.tsAssocDox7">
-            <a id="tab_15" attr.title="{{vari[0].SM_DOCUMENTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smassociateddocuments']"
-                *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SM_ASSOCIATED_DOCUMENTS}}
-            </a>
-            <a id="tab_15" attr.title="{{vari[0].SM_ASSOCIATED_DOCUMENTS}}" class="inner_tab wrap-lablel"
-                *ngIf="!domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SM_ASSOCIATED_DOCUMENTS}}
-             </a>
+        @if (domain.accessMap.tsGeneralInfo7) {
+            <li id="supplierGeneral" role="presentation" routerLinkActive="active" style="max-width:8em">
+                @if (domain.supplierSelected || domain.isCreating) {
+                    <a id="tab_2" attr.title="{{lang().SM_GENERAL}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smgeneral']"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().SM_GENERAL}}
+                    </a>
+                }
+                @if (!domain.supplierSelected && !domain.isCreating) {
+                    <a id="tab_2" attr.title="{{lang().SM_GENERAL}}" class="inner_tab wrap-lablel"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().SM_GENERAL}}
+                    </a>
+                }
             </li>
-        <li id="supplierSubtiers" role="presentation" routerLinkActive="active" style="max-width:12em" *ngIf="domain.accessMap.tsSubtierlist7">
-            <a id="tab_16" attr.title="{{vari[0].SM_SUBTIERS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smassociatedsubtiers']"
-                *ngIf="domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SM_ASSOCIATED_SUBTIERS}}
-            </a>
-            <a id="tab_16" attr.title="{{vari[0].SM_ASSOCIATED_SUBTIERS}}" class="inner_tab wrap-lablel"
-                *ngIf="!domain.supplierSelected" aria-controls="tab_disposition" role="tab">
-                    {{vari[0].SM_ASSOCIATED_SUBTIERS}}
-            </a>
+        }
+        @if (domain.accessMap.tsStatusUpdates7) {
+            <li id="supplierStatusUpdate" role="presentation" routerLinkActive="active" style="max-width:12em">
+                @if (domain.supplierSelected) {
+                    <a id="tab_10" attr.title="{{lang().SM_STATUS_UPDATE}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smstatusupdate']"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().SM_STATUS_UPDATE}}
+                    </a>
+                }
+                @if (!domain.supplierSelected) {
+                    <a id="tab_10" attr.title="{{lang().SM_STATUS_UPDATE}}" class="inner_tab wrap-lablel"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().SM_STATUS_UPDATE}}
+                    </a>
+                }
             </li>
+        }
+        @if (domain.accessMap.tsAddress7) {
+            <li id="supplierAddress" role="presentation" routerLinkActive="active" style="max-width:9em">
+                @if (domain.supplierSelected) {
+                    <a id="tab_3" attr.title="{{lang().SM_ADDRESS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smaddress']"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().SM_ADDRESS}}
+                    </a>
+                }
+                @if (!domain.supplierSelected) {
+                    <a id="tab_3" attr.title="{{lang().SM_ADDRESS}}" class="inner_tab wrap-lablel"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().SM_ADDRESS}}
+                    </a>
+                }
+            </li>
+        }
+        @if (domain.accessMap.tsReportSetup7) {
+            <li id="supplierReportSetup" role="presentation" routerLinkActive="active" style="max-width:12em">
+                @if (domain.supplierSelected) {
+                    <a id="tab_11" attr.title="{{lang().SM_REPORT_SETUP}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smreportsetup']"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().SM_REPORT_SETUP}}
+                    </a>
+                }
+                @if (!domain.supplierSelected) {
+                    <a id="tab_11" attr.title="{{lang().SM_REPORT_SETUP}}" class="inner_tab wrap-lablel"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().SM_REPORT_SETUP}}
+                    </a>
+                }
+            </li>
+        }
+        @if (domain.accessMap.tsSurveyResults7) {
+            <li id="supplierSurvey" role="presentation" routerLinkActive="active" style="max-width:13em">
+                @if (domain.supplierSelected) {
+                    <a id="tab_5" attr.title="{{lang().SM_SURVEY_RESULTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smsurveyresults']"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().SM_SURVEY_RESULTS}}
+                    </a>
+                }
+                @if (!domain.supplierSelected) {
+                    <a id="tab_5" attr.title="{{lang().SM_SURVEY_RESULTS}}" class="inner_tab wrap-lablel"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().SM_SURVEY_RESULTS}}
+                    </a>
+                }
+            </li>
+        }
+        @if (domain.accessMap.tsCurrentRatings7) {
+            <li id="supplierCurrentRating" role="presentation" routerLinkActive="active" style="max-width:13em">
+                @if (domain.supplierSelected) {
+                    <a id="tab_9" attr.title="{{lang().CURRENT_RATING}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smcurrentrating']"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().CURRENT_RATING}}
+                    </a>
+                }
+                @if (!domain.supplierSelected) {
+                    <a id="tab_9" attr.title="{{lang().CURRENT_RATING}}" class="inner_tab wrap-lablel"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().CURRENT_RATING}}
+                    </a>
+                }
+            </li>
+        }
+        @if (domain.accessMap.tsRatingHistory7) {
+            <li id="supplierHistory" role="presentation" routerLinkActive="active" style="max-width:13em">
+                @if (domain.supplierSelected) {
+                    <a id="tab_4" attr.title="{{lang().SM_RATINGHISTORY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smratinghistory']"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().SM_RATINGHISTORY}}
+                    </a>
+                }
+                @if (!domain.supplierSelected) {
+                    <a id="tab_4" attr.title="{{lang().SM_RATINGHISTORY}}" class="inner_tab wrap-lablel"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().SM_RATINGHISTORY}}
+                    </a>
+                }
+           </li>
+        }
+       @if (domain.accessMap.tsPartStatus7) {
+            <li id="supplierPartStatus" role="presentation" routerLinkActive="active" style="max-width:11em">
+                @if (domain.supplierSelected) {
+                    <a id="tab_12" attr.title="{{lang().SM_PART_STATUS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smpartstatus']"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().SM_PART_STATUS}}
+                    </a>
+                }
+                @if (!domain.supplierSelected) {
+                    <a id="tab_12" attr.title="{{lang().SM_PART_STATUS}}" class="inner_tab wrap-lablel"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().SM_PART_STATUS}}
+                    </a>
+                }
+            </li>
+        }
+        @if (domain.accessMap.tsPnCertifications7) {
+            <li id="supplierPartCertification" role="presentation" routerLinkActive="active" style="max-width:15em">
+                @if (domain.supplierSelected) {
+                    <a id="tab_14" attr.title="{{lang().PART_CERTIFICATION}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smpartcertification']"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().PART_CERTIFICATION}}
+                    </a>
+                }
+                @if (!domain.supplierSelected) {
+                    <a id="tab_14" attr.title="{{lang().PART_CERTIFICATION}}" class="inner_tab wrap-lablel"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().PART_CERTIFICATION}}
+                    </a>
+                }
+            </li>
+        }
+        @if (domain.accessMap.tsCommCodeStatus7) {
+            <li id="supplierCommodity" role="presentation" routerLinkActive="active" style="max-width:11em">
+                @if (domain.supplierSelected) {
+                    <a id="tab_13" attr.title="{{lang().SM_COMMODITY_STATUS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smcommodity']"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().SM_COMMODITY_STATUS}}
+                    </a>
+                }
+                @if (!domain.supplierSelected) {
+                    <a id="tab_13" attr.title="{{lang().SM_COMMODITY_STATUS}}" class="inner_tab wrap-lablel"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().SM_COMMODITY_STATUS}}
+                    </a>
+                }
+            </li>
+        }
+        @if (domain.accessMap.tsProcessCapability7) {
+            <li id="supplierProcess" role="presentation" routerLinkActive="active" style="max-width:13em">
+                @if (domain.supplierSelected) {
+                    <a id="tab_8" attr.title="{{lang().PROCESS_CAPABILITY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smprocesscapability']"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().PROCESS_CAPABILITY}}
+                    </a>
+                }
+                @if (!domain.supplierSelected) {
+                    <a id="tab_8" attr.title="{{lang().PROCESS_CAPABILITY}}" class="inner_tab wrap-lablel"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().PROCESS_CAPABILITY}}
+                    </a>
+                }
+            </li>
+        }
+        @if (domain.accessMap.tsSupplierRecovery7) {
+            <li id="supplierRecovery" role="presentation" routerLinkActive="active" style="max-width:16em">
+                @if (domain.supplierSelected) {
+                    <a id="tab_7" attr.title="{{lang().SM_SUPPLIER_RECOVERY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smsupplierrecovery']"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().SM_SUPPLIER_RECOVERY}}
+                    </a>
+                }
+                @if (!domain.supplierSelected) {
+                    <a id="tab_7" attr.title="{{lang().SM_SUPPLIER_RECOVERY}}" class="inner_tab wrap-lablel"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().SM_SUPPLIER_RECOVERY}}
+                    </a>
+                }
+            </li>
+        }
+        @if (domain.accessMap.tsQualitativeAnalysis7) {
+            <li id="qualitativeAnalysis" role="presentation" routerLinkActive="active" style="max-width:16em">
+                @if (domain.supplierSelected) {
+                    <a id="tab_6" attr.title="{{lang().SM_QUALITATIVE_ANALYSIS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smqualitativeanalysis']"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().SM_QUALITATIVE_ANALYSIS}}
+                    </a>
+                }
+                @if (!domain.supplierSelected) {
+                    <a id="tab_6" attr.title="{{lang().SM_QUALITATIVE_ANALYSIS}}" class="inner_tab wrap-lablel"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().SM_QUALITATIVE_ANALYSIS}}
+                    </a>
+                }
+            </li>
+        }
+        @if (domain.accessMap.tsAssocDox7) {
+            <li id="supplierDocuments" role="presentation" routerLinkActive="active" style="max-width:13em">
+                @if (domain.supplierSelected) {
+                    <a id="tab_15" attr.title="{{lang().SM_DOCUMENTS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smassociateddocuments']"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().SM_ASSOCIATED_DOCUMENTS}}
+                    </a>
+                }
+                @if (!domain.supplierSelected) {
+                    <a id="tab_15" attr.title="{{lang().SM_ASSOCIATED_DOCUMENTS}}" class="inner_tab wrap-lablel"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().SM_ASSOCIATED_DOCUMENTS}}
+                     </a>
+                }
+                </li>
+        }
+        @if (domain.accessMap.tsSubtierlist7) {
+            <li id="supplierSubtiers" role="presentation" routerLinkActive="active" style="max-width:12em">
+                @if (domain.supplierSelected) {
+                    <a id="tab_16" attr.title="{{lang().SM_SUBTIERS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/suppliermaster/smassociatedsubtiers']"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().SM_ASSOCIATED_SUBTIERS}}
+                    </a>
+                }
+                @if (!domain.supplierSelected) {
+                    <a id="tab_16" attr.title="{{lang().SM_ASSOCIATED_SUBTIERS}}" class="inner_tab wrap-lablel"
+                        aria-controls="tab_disposition" role="tab">
+                            {{lang().SM_ASSOCIATED_SUBTIERS}}
+                    </a>
+                }
+                </li>
+        }
     </ul>
     <router-outlet></router-outlet>
 </div>
@@ -216,11 +310,11 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{vari[0].SUPPLIER_REACTIVATE_CONFIRM}}
+                {{lang().SUPPLIER_REACTIVATE_CONFIRM}}
             </div>
             <div class="modal-footer">
-                <button id='supplierMasterButton16' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].YES}}" (click)="reactivateSupplier(true)"><div class="fixed-length" style="width: 30px;">{{vari[0].YES}}</div></button>
-                <button id='supplierMasterButton17' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].NO}}"><div class="fixed-length" style="width: 30px;">{{vari[0].NO}}</div></button>
+                <button id='supplierMasterButton16' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().YES}}" (click)="reactivateSupplier(true)"><div class="fixed-length" style="width: 30px;">{{lang().YES}}</div></button>
+                <button id='supplierMasterButton17' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().NO}}"><div class="fixed-length" style="width: 30px;">{{lang().NO}}</div></button>
             </div>
         </div>
     </div>
@@ -234,8 +328,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='supplierMasterButton18' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
-                <button id='supplierMasterButton19' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteSegment()">{{vari[0].YES}}</button>
+                <button id='supplierMasterButton18' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().NO}}</button>
+                <button id='supplierMasterButton19' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteSegment()">{{lang().YES}}</button>
             </div>
         </div>
     </div>
@@ -246,34 +340,37 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
-                <div class="row">{{vari[0].ENTER_VALID_SR_CATEGORY}}</div>
+                <div class="row">{{lang().ENTER_VALID_SR_CATEGORY}}</div>
                 <br>
                 <div class="row">
-                    <label>{{vari[0].SR_CATEGORY}}</label>
+                    <label>{{lang().SR_CATEGORY}}</label>
                     <select id='supplierMasterDropdown1' [(ngModel)]="domain.selectedSrCategoryForNewSmRecord" class="form-control" style="border-color: red !important;">
-                        <option *ngFor="let item of srCategoryList" [value]="item.srCategory">
-                            {{ item.displayName }}
-                        </option>
+                        @for (item of srCategoryListSignal(); track item.srCategory) {
+                            <option [value]="item.srCategory">
+                                {{ item.displayName }}
+                            </option>
+                        }
                     </select>
                 </div>
             </div>
             <div class="modal-footer">
                 <button id='supplierMasterButton20' type="button" class="btn-sm btn-primary" [disabled]="isNullOrUndefined(domain.selectedSrCategoryForNewSmRecord)"
-                    (click)="okClickedFromSrCatergoryModal()">{{vari[0].OK}}</button>
-                <button id='supplierMasterButton21' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    (click)="okClickedFromSrCatergoryModal()">{{lang().OK}}</button>
+                <button id='supplierMasterButton21' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().CANCEL}}</button>
             </div>
         </div>
     </div>
 </div>
 
 <div class="modal" id="processReport" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" *ngIf="processReport" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
+    @if (processReport) {
+        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
         <div class="modal-content">
             <div class="modal-header">
                 <button id='supplierMasterReportCloseButton' type="button" class="close" data-dismiss="modal">&times;</button>
-                <h5 class="modal-title text-center">{{vari[0].SUPPLIER_MASTER}}</h5>
+                <h5 class="modal-title text-center">{{lang().SUPPLIER_MASTER}}</h5>
                 <div class="modal-title text-right">
-                    <button id='supplierMasterReportCancelButton' type="button" class="btn-sm" data-dismiss="modal">{{vari[0].CANCEL}}</button>
+                    <button id='supplierMasterReportCancelButton' type="button" class="btn-sm" data-dismiss="modal">{{lang().CANCEL}}</button>
                     <button id='supplierMasterReportDownloadButton' type="button" class="btn-sm btn-primary"
                     (click)="downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
                 </div>
@@ -282,13 +379,13 @@
                 <div class="row">
                     <div class="col-sm-6">
                         <fieldset class="scheduler-border">
-                            <legend class="scheduler-border">{{vari[0].REPORT_OPTION}}</legend>
+                            <legend class="scheduler-border">{{lang().REPORT_OPTION}}</legend>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>
                                         <input id='selectedCurSm' type="radio" value="selectedCurSm" name="reportOption"
                                             [(ngModel)]="processReport.reportOption" (ngModelChange)="reportOptionChanged()"/>
-                                        {{vari[0].PRINT_CURRENT_RECORD}}
+                                        {{lang().PRINT_CURRENT_RECORD}}
                                     </label>
                                 </div>
                             </div>
@@ -297,7 +394,7 @@
                                     <label>
                                         <input id='allSelectedSm' type="radio" value="allSelectedSm" name="reportOption"
                                             [(ngModel)]="processReport.reportOption" (ngModelChange)="reportOptionChanged()"/>
-                                        {{vari[0].PRINT_SELECTED_SM_RECORDS}}
+                                        {{lang().PRINT_SELECTED_SM_RECORDS}}
                                     </label>
                                 </div>
                             </div>
@@ -306,7 +403,7 @@
                                     <label>
                                         <input id='allSmInCq' type="radio" value="allSmInCq" name="reportOption"
                                             [(ngModel)]="processReport.reportOption" (ngModelChange)="reportOptionChanged()"/>
-                                        {{vari[0].PRINT_ALL_SM_RECORDS_IN_CURRENT_QUERY}}
+                                        {{lang().PRINT_ALL_SM_RECORDS_IN_CURRENT_QUERY}}
                                     </label>
                                 </div>
                             </div>
@@ -315,7 +412,7 @@
                                     <label>
                                         <input id='listOfAllSm' type="radio" value="listOfAllSm" name="reportOption"
                                             [(ngModel)]="processReport.reportOption" (ngModelChange)="reportOptionChanged()"/>
-                                        {{vari[0].PRINT_LIST_OF_ALL_SM_RECORDS_IN_CURRENT_QUERY}}
+                                        {{lang().PRINT_LIST_OF_ALL_SM_RECORDS_IN_CURRENT_QUERY}}
                                     </label>
                                 </div>
                             </div>
@@ -327,7 +424,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>
-                                            {{vari[0].INCLUDE_RATING_HISTORY}}
+                                            {{lang().INCLUDE_RATING_HISTORY}}
                                             <input id='includeRatingHistory' type="checkbox" [(ngModel)]="processReport.includeRatingHistory"
                                                 [disabled]="isIncludeRatingHistoryDisabled()"/>
                                         </label>
@@ -338,7 +435,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>
-                                            {{vari[0].INCLUDE_ALL_AS_ONE_REPORT}}
+                                            {{lang().INCLUDE_ALL_AS_ONE_REPORT}}
                                             <input id='includeAllInOneReport' type="checkbox" [(ngModel)]="processReport.includeAllInOneReport"
                                                 [disabled]="isIncludeAllInOneReportDisabled()"/>
                                         </label>
@@ -350,8 +447,11 @@
                 </div>
             </div>
         </div>
-    </div>
+        </div>
+    }
 </div>
 
-<tip-supplier-master-audit-trail [vari]="vari" *ngIf="auditTrailModal.componentLoaded"></tip-supplier-master-audit-trail>
-<tip-download-file [vari]="vari"></tip-download-file>
+@if (auditTrailModal.componentLoaded) {
+    <tip-supplier-master-audit-trail [lang]="lang()"></tip-supplier-master-audit-trail>
+}
+<tip-download-file [lang]="lang()"></tip-download-file>

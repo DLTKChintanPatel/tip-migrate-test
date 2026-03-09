@@ -40,10 +40,6 @@ export class IpTypeParamsComments extends IpTypeParamsCommonController implement
     ngOnInit(): void {
         super.onInit();
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
-        });
-
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED_OR_SAVED_OR_CANCELED", () => {
             this.loadIpSetupCommentsData();
             this.initAttachmentBars();
