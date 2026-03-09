@@ -641,6 +641,12 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             this.domain.setGtSelectRow({ ...rowData });
             $log.info('listGridSelect: Set gtSelectRow to:', this.domain.gtSelectRow());
 
+            // Check current lock state and subscribe to future lock notifications for valid records
+            if (rowData.gtsn > 0) {
+                this.checkRecordLockStatus(rowData.gtsn);
+                this.subscribeRecordLockUpdate(rowData);
+            }
+
             // Load detailed GT process data now that we have a selected row
             this.loadGtProcessData();
             this.changeSelectedRow();

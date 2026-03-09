@@ -246,6 +246,7 @@ export class RiskManagementCommonController extends BaseComponentController {
                 } else if ( data.rskRecord ) {
                     this.setRskDataInScreen(data);
                     this.getPotentialAreasOfImpactList();
+                    this.subscribeForRecordLockNotification();
                     this.domain.dispatchEvent( this.BROADCAST_MESSAGES.RSK_RECORD_CHANGED );
                 }
             } );
