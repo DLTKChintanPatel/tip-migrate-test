@@ -888,7 +888,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
     }
 
     deleteElementGridClick(elementId) {
-        if (this.screenIsViewOnly) {
+        if (this.screenIsViewOnly()) {
             return;
         }
         for (const element of this.customDataCaptureView()) {
@@ -1416,7 +1416,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         };
         gridConfig.editing = {
             "mode":          'cell',
-            'allowUpdating': !this.screenIsViewOnly,
+            'allowUpdating': !this.screenIsViewOnly(),
         };
         gridConfig.sorting = {
             "mode": "none"
@@ -1852,7 +1852,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
 
     getViewCellTemplateForAssetGrid() {
         let viewCellTemplate = '';
-        if (!this.screenIsViewOnly) {
+        if (!this.screenIsViewOnly()) {
             if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber') {
                 viewCellTemplate = 'assetNumberViewTemplate';
             } else if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetFamily') {
@@ -1865,7 +1865,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
 
     getEditCellTemplateForAssetGrid() {
         let editCellTemplate = '';
-        if (!this.screenIsViewOnly) {
+        if (!this.screenIsViewOnly()) {
             if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetNumber') {
                 editCellTemplate = 'assetNumberEditTemplate';
             } else if (this.segmentRecord && this.segmentRecord.assetInputType === 'assetFamily') {
@@ -1892,7 +1892,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
             {
                 "alignment":    'center',
                 "dataField":    'assetValue',
-                "allowEditing": !this.screenIsViewOnly,
+                "allowEditing": !this.screenIsViewOnly(),
                 "caption":      lang["ASSET_NUMBER_TO_CAPTURE"],
                 "cellTemplate": this.getViewCellTemplateForAssetGrid(),
                 "editCellTemplate": this.getEditCellTemplateForAssetGrid(),
@@ -1923,7 +1923,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": !this.screenIsViewOnly,
+            "allowUpdating": !this.screenIsViewOnly(),
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
