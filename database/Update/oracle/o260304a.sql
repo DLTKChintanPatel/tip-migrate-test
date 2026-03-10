@@ -41,12 +41,12 @@ BEGIN
         dbms_output.put_line('Creating SPRING_SESSION table');
         Execute Immediate '
           CREATE TABLE SPRING_SESSION (
-            PRIMARY_ID            CHAR(36)          NOT NULL,
-            SESSION_ID            CHAR(36)          NOT NULL,
-            CREATION_TIME         NUMBER(19,0)      NOT NULL,
-            LAST_ACCESS_TIME      NUMBER(19,0)      NOT NULL,
-            MAX_INACTIVE_INTERVAL NUMBER(10,0)      NOT NULL,
-            EXPIRY_TIME           NUMBER(19,0)      NOT NULL,
+            PRIMARY_ID            VARCHAR2(36 CHAR)  NOT NULL,
+            SESSION_ID            VARCHAR2(36 CHAR)  NOT NULL,
+            CREATION_TIME         NUMBER(19,0)       NOT NULL,
+            LAST_ACCESS_TIME      NUMBER(19,0)       NOT NULL,
+            MAX_INACTIVE_INTERVAL NUMBER(10,0)       NOT NULL,
+            EXPIRY_TIME           NUMBER(19,0)       NOT NULL,
             PRINCIPAL_NAME        VARCHAR2(100 CHAR),
             CONSTRAINT SPRING_SESSION_PK PRIMARY KEY (PRIMARY_ID)
           )';
@@ -67,9 +67,9 @@ BEGIN
         dbms_output.put_line('Creating SPRING_SESSION_ATTRIBUTES table');
         Execute Immediate '
           CREATE TABLE SPRING_SESSION_ATTRIBUTES (
-            SESSION_PRIMARY_ID CHAR(36)           NOT NULL,
+            SESSION_PRIMARY_ID VARCHAR2(36 CHAR)   NOT NULL,
             ATTRIBUTE_NAME     VARCHAR2(200 CHAR)  NOT NULL,
-            ATTRIBUTE_BYTES    BLOB               NOT NULL,
+            ATTRIBUTE_BYTES    BLOB                NOT NULL,
             CONSTRAINT SPRING_SESSION_ATTRIBUTES_PK PRIMARY KEY (SESSION_PRIMARY_ID, ATTRIBUTE_NAME),
             CONSTRAINT SPRING_SESSION_ATTRIBUTES_FK FOREIGN KEY (SESSION_PRIMARY_ID)
               REFERENCES SPRING_SESSION(PRIMARY_ID) ON DELETE CASCADE
