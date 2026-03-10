@@ -2819,14 +2819,14 @@ public class TraceableConfigurationListService {
             List<Long> tiList = itemDAO.getTiAllowingOpCodeMethodSOnly(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit(), req.getWorkOrder());
             ti.addAll(tiList);
 
-            response.setNcList(nc);
-            response.setIpList(ip);
-            response.setTiList(ti);
+            response.setNcList(nc.stream().distinct().collect(Collectors.toList()));
+            response.setIpList(ip.stream().distinct().collect(Collectors.toList()));
+            response.setTiList(ti.stream().distinct().collect(Collectors.toList()));
         }
         if(isTraceabiltyAvailable || StringUtils.isNotEmpty(req.getUlReceiverNumber())) {
             List<Long> riList = itemDAO.getRi(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit(), buObject, req.getWorkOrder(), req.getUlReceiverNumber());
             ri.addAll(riList);
-            response.setRiList(ri);
+            response.setRiList(ri.stream().distinct().collect(Collectors.toList()));
         }
 
         return response;
