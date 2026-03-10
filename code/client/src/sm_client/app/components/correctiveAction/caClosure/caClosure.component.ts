@@ -561,7 +561,7 @@ export class CaClosureComponent extends CorrectiveActionCommonController impleme
 			this.adminDrawerView()
 		];
 		allViews.forEach(view => {
-			if (view) {
+			if (Array.isArray(view)) {
 				view.forEach(element => {
 					if (element.isCustomElement) {
 						element.isReadOnly = this.isSegmentReadOnly(element, allowedStatuses);
