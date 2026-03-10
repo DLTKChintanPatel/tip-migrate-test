@@ -553,15 +553,57 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </validVersion>
             </validVersionList>
         </autodetectJava>
+        <setInstallerVariable>
+            <name>pythonCheckPassed</name>
+            <value>0</value>
+        </setInstallerVariable>
         <runProgram>
-            <explanation>Check if Python 3.8+ is installed (required for Dela feature). Installation continues either way.</explanation>
+            <explanation>Check Python 3.8+ via py launcher</explanation>
+            <abortOnError>0</abortOnError>
+            <program>py</program>
+            <programArguments>-c "import sys; sys.exit(0 if sys.version_info &gt;= (3, 8) else 1)"</programArguments>
+            <actionList>
+                <setInstallerVariable>
+                    <name>pythonCheckPassed</name>
+                    <value>1</value>
+                </setInstallerVariable>
+            </actionList>
+        </runProgram>
+        <runProgram>
+            <explanation>Check Python 3.8+ via python command</explanation>
             <abortOnError>0</abortOnError>
             <program>python</program>
-            <programArguments>-c "import sys; sys.exit(0 if sys.version_info >= (3, 8) else 1)"</programArguments>
-            <onErrorActionList>
-                <showWarning text="Dela feature requires Python 3.8+ (install from python.org if needed). Installation continues." title="Python Notice"/>
-            </onErrorActionList>
+            <programArguments>-c "import sys; sys.exit(0 if sys.version_info &gt;= (3, 8) else 1)"</programArguments>
+            <actionList>
+                <setInstallerVariable>
+                    <name>pythonCheckPassed</name>
+                    <value>1</value>
+                </setInstallerVariable>
+            </actionList>
         </runProgram>
+        <runProgram>
+            <explanation>Check Python 3.8+ via python3 command</explanation>
+            <abortOnError>0</abortOnError>
+            <program>python3</program>
+            <programArguments>-c "import sys; sys.exit(0 if sys.version_info &gt;= (3, 8) else 1)"</programArguments>
+            <actionList>
+                <setInstallerVariable>
+                    <name>pythonCheckPassed</name>
+                    <value>1</value>
+                </setInstallerVariable>
+            </actionList>
+        </runProgram>
+        <showWarning>
+            <text>Python 3.8 or higher is not detected. Please install Python 3.8+ from python.org and select "Install for all users" during setup. Installation will continue.</text>
+            <title>Python Required for Dela Feature</title>
+            <ruleList>
+                <compareValues>
+                    <value1>${pythonCheckPassed}</value1>
+                    <value2>0</value2>
+                    <condition>equals</condition>
+                </compareValues>
+            </ruleList>
+        </showWarning>
         <setInstallerVariable>
             <name>previousInstallDetected</name>
             <value>No</value>
