@@ -201,7 +201,7 @@ Begin
 	)
 	begin
 	  PRINT 'Correcting INDEX_START_DATE: DATETIME2 -> NVARCHAR(50) (type mismatch from old script)'
-	  UPDATE [dbo].[G_SETUP] SET [INDEX_START_DATE] = NULL;
+	  EXEC sp_executesql N'UPDATE [dbo].[G_SETUP] SET [INDEX_START_DATE] = NULL';
 	  ALTER TABLE [dbo].[G_SETUP] ALTER COLUMN [INDEX_START_DATE] NVARCHAR(50) NULL;
 	  PRINT 'INDEX_START_DATE type corrected'
 	end;
