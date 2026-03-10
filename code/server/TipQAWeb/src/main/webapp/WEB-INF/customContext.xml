@@ -25,7 +25,7 @@
     <import resource="classpath:tipQADataModelContext.xml"/>
     <import resource="dela-context.xml"/>
 
-    <context:component-scan base-package="com.tiptech.tipqaservices, com.tiptech.tipqaweb.security, org.springframework.security.saml2" />
+    <context:component-scan base-package="com.tiptech.tipqaservices, com.tiptech.tipqaweb.security, com.tiptech.tipqaweb.config, org.springframework.security.saml2" />
 <!--      <bean id="configProperties" class="org.springframework.beans.factory.config.PropertiesFactoryBean">-->
 <!--            <property name="location">-->
 <!--                <value>/WEB-INF/security.properties</value>-->
