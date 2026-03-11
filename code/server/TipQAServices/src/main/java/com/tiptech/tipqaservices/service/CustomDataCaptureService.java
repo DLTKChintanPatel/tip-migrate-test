@@ -589,29 +589,29 @@ public class CustomDataCaptureService {
         QField field = queryDAO.getCustomField ( session, fieldName );
         LOGGER.debug("The QField retrieved is : "+ field);
 
-        // Priority: segmentLabel (edited) -> defaultSegmentLabel -> label (segment name)
-        String labelToDisplay = null;
-        if(segmentLabel != null && !segmentLabel.trim().isEmpty()) {
-            labelToDisplay = segmentLabel;
-        } else if(elem.getDefaultSegmentLabel() != null && !elem.getDefaultSegmentLabel().trim().isEmpty()) {
-            labelToDisplay = elem.getDefaultSegmentLabel();
-        } else {
-            labelToDisplay = elem.getLabel();
-        }
-
-        // Safety check: ensure we have a valid label
-        if(labelToDisplay == null || labelToDisplay.trim().isEmpty()) {
-            LOGGER.warn("Element " + elem.getElementId() + " has no valid label, defaultSegmentLabel, or segmentLabel. Skipping Q_FIELD creation/update.");
-            return;
-        }
-
-        String displayKey = labelToDisplay + ("shopData".equals(screenName) ? "" : "-" + screenName);
-        if(displayKey.length() > 50) {
-            displayKey = displayKey.substring(0, 50);
-        }
 
         if(field == null) {
             // Create new Q_FIELD record
+            // Priority: segmentLabel (edited) -> defaultSegmentLabel -> label (segment name)
+            String labelToDisplay;
+            if(segmentLabel != null && !segmentLabel.trim().isEmpty()) {
+                labelToDisplay = segmentLabel;
+            } else if(elem.getDefaultSegmentLabel() != null &&
+                    !elem.getDefaultSegmentLabel().trim().isEmpty()) {
+                labelToDisplay = elem.getDefaultSegmentLabel();
+            } else {
+                labelToDisplay = elem.getLabel();
+            }
+
+            // Safety check: ensure we have a valid label
+            if(labelToDisplay == null || labelToDisplay.trim().isEmpty()) {
+                return;
+            }
+
+            String displayKey = labelToDisplay + ("shopData".equals(screenName) ? "" : "-" + screenName);
+            if(displayKey.length() > 50) {
+                displayKey = displayKey.substring(0, 50);
+            }
             long newId = zGlobalIdDAO.getNextId("CUSTOM_QUERY_FIELD");
             field = new QField();
             field.setId(newId);
@@ -619,27 +619,8 @@ public class CustomDataCaptureService {
             field.setDisplayKey(displayKey);
             LOGGER.debug("Creating new QField with DISPLAY_KEY: " + displayKey);
             queryDAO.saveField(session, field, true);
-        } else {
-            // Update existing Q_FIELD record if display key has changed
-            String currentDisplayKey = field.getDisplayKey();
-            if(currentDisplayKey == null || !currentDisplayKey.equals(displayKey)) {
-                // Update using native SQL (Q_FIELD is immutable in Hibernate)
-                String updateSql = "UPDATE Q_FIELD SET DISPLAY_KEY = :displayKey WHERE ID = :id";
-                int rowsUpdated = session.createNativeQuery(updateSql)
-                    .setParameter("displayKey", displayKey)
-                    .setParameter("id", field.getId())
-                    .executeUpdate();
-                LOGGER.info("Updated Q_FIELD DISPLAY_KEY from '" + currentDisplayKey + "' to '" + displayKey + "' for field ID: " + field.getId() + " (rows updated: " + rowsUpdated + ")");
-
-                // Clear QueryDAO caches only if update succeeded - ensures grid displays updated label
-                if(rowsUpdated > 0) {
-                    QueryDAO.clearQueryFieldCaches();
-                    LOGGER.debug("Cleared QueryDAO caches to refresh grid columns with updated label");
-                }
-            } else {
-                LOGGER.debug("Q_FIELD DISPLAY_KEY unchanged for field ID: " + field.getId() + " - no update needed");
-            }
         }
+
 
         QOpGroup opGroup = getQOpGroup(session, elem);
         session.flush();
@@ -1124,6 +1105,7 @@ public class CustomDataCaptureService {
                 customElement.setCanFlowOver(recordToElementRel.getCanFlowOver());
                 customElement.setScreenName(recordToElementRel.getScreenName());
                 customElement.setCanPrint(!isNull(recordToElementRel.getCanPrint()) && recordToElementRel.getCanPrint().equals("T"));
+                customElement.setSegmentLabel(recordToElementRel.getSegmentLabel());
                 customElementsDto.add(customElement);
             }
         }
@@ -1814,6 +1796,7 @@ public class CustomDataCaptureService {
         uiElement.setSegmentStyleFormData(request.getSegmentStyleFormData());
         uiElement.setSegmentStyleHours(request.getSegmentStyleHours());
         uiElement.setSegmentStyleUse(request.getSegmentStyleUse());
+        uiElement.setDefaultSegmentLabel(request.getDefaultSegmentLabel());
     }
 
     public void updateElement(Session session, CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException, IOException{
