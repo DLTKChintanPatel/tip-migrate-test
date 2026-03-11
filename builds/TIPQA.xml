@@ -553,15 +553,11 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </validVersion>
             </validVersionList>
         </autodetectJava>
-        <runProgram>
-            <explanation>Check if Python 3.8+ is installed (required for Dela feature). Installation continues either way.</explanation>
-            <abortOnError>0</abortOnError>
-            <program>python</program>
-            <programArguments>-c "import sys; sys.exit(0 if sys.version_info >= (3, 8) else 1)"</programArguments>
-            <onErrorActionList>
-                <showWarning text="Dela feature requires Python 3.8+ (install from python.org if needed). Installation continues." title="Python Notice"/>
-            </onErrorActionList>
-        </runProgram>
+        <showText>
+		    <height>100</height>
+            <text>Please install Python 3.8+ from python.org and select "Install for all users" during setup. Installation will continue.</text>
+            <title>Python Required for Dela Feature</title>
+        </showText>
         <setInstallerVariable>
             <name>previousInstallDetected</name>
             <value>No</value>
