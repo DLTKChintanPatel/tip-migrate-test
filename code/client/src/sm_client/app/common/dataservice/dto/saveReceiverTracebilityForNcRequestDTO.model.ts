@@ -10,4 +10,5 @@ export interface SaveReceiverTracebilityForNcRequestDTO {
     ncRecord?: Nonconform;
     ncMultipleReceiverList?: NcMultipleReceivers[];
     selectedNcLetterLines?: string[];
+    newAssociatedReceiverLotQty?: number;
 }
