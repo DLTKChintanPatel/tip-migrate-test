@@ -263,6 +263,20 @@ export class NcIdentificationService {
             },
             {
                 "alignment": 'center',
+                "dataField": 'lotQty',
+                "caption":   lang["LOT_QUANTITY"],
+                "dataType":  'number',
+                "width":     '100',
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'addedReceiverQty',
+                "caption":   lang["NONCONFORMING_QTY"],
+                "dataType":  'number',
+                "width":     '100',
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'partNumber',
                 "caption":   lang["PART_NUMBER"],
             },
@@ -312,11 +326,6 @@ export class NcIdentificationService {
                 "dataType":  "datetime",
                 "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang["DATE_COMPLETED"],
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'lotQty',
-                "caption":   lang["LOT_QUANTITY"],
             },
             {
                 "alignment": 'center',

@@ -472,7 +472,10 @@ public class RiRecordDAO extends BaseDAO{
         sql.append("RI_RECORD.UNIT_OF_MEASURE, ");   // Line 1270
         sql.append("RI_RECORD.WORK_ORDER, ");        // Work order selection
         sql.append("RI_RECORD.LOT_NUMBER, ");        // May be used as lotCode
-        sql.append("RI_RECORD.PART_REVISION ");      // May be needed for part details
+        sql.append("RI_RECORD.PART_REVISION, ");     // May be needed for part details
+        sql.append("RI_RECORD.IS_SERIALIZED, ");     // Required for associated receiver traceability check
+        sql.append("RI_RECORD.IS_LOT_CONTROLLED, "); // Required for associated receiver traceability check
+        sql.append("RI_RECORD.IS_LOT_SERIAL ");      // Required for associated receiver traceability check
         // Note: No trailing comma on last field
     }
 
@@ -1164,6 +1167,12 @@ public class RiRecordDAO extends BaseDAO{
             if (item.length > i) riRecord.setLotNumber((String) item[i]);
             i++;
             if (item.length > i) riRecord.setPartRevision((String) item[i]);
+            i++;
+            if (item.length > i) riRecord.setIsSerialized((String) item[i]);
+            i++;
+            if (item.length > i) riRecord.setIsLotControlled((String) item[i]);
+            i++;
+            if (item.length > i) riRecord.setIsLotSerial((String) item[i]);
             i++;
 
             // Total count from COUNT(*) OVER()
