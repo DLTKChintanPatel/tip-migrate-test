@@ -590,8 +590,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/SprIdentificationHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SprPwadmin.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SprType.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/SpringSession.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/SpringSessionAttributes.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SrCommodityStatus.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SrConfiguration.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SrConfigurationHist.hbm.xml"/>
