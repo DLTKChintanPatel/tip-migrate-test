@@ -5,6 +5,7 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 /**
@@ -12,6 +13,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
  * Hashed JS/CSS files (e.g. main.abc12345.js) are cached long-term since their
  * filename changes whenever content changes. HTML and un-hashed files always revalidate.
  */
+@Component
 public class CacheControlFilter extends OncePerRequestFilter {
 
     @Override
