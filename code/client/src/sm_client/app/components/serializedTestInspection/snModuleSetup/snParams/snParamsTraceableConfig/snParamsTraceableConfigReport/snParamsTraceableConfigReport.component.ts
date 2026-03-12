@@ -70,7 +70,7 @@ export class SnParamsTraceableConfigReport extends SnParamsCommonController impl
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.snTraceTemplateContainer); //Load default config from Grid Component
-        gridConfig.columns = this.snParamsTraceableConfigReportService.getIndentureGridColumns(this.vari[0]);
+        gridConfig.columns = this.snParamsTraceableConfigReportService.getIndentureGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.scrolling = {

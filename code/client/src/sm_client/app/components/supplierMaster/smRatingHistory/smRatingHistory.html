@@ -10,7 +10,7 @@
             [results]="smRatingHistoryGridData" 
             [stateGenericName]="smRatingHistGenericName" 
             [gridHelper]="smRatingHistoryGridHelper"
-            [lang]="vari[0]">
+            [lang]="lang()">
         </tip-grid>  
         <div style="clear: both;"></div>
     </div>
@@ -26,7 +26,7 @@
             <div *ngFor="let element of historyHeader"
                 class="tip-ui-sortable-item"
                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
             </div>
             <div style="clear: both;"></div>
         </tip-ui-sortable>
@@ -37,7 +37,7 @@
                     <div class="panel panel-default panel-border" id="panelReceiving">
                         <div class="panel-heading">
                             <h4 class="panel-title">
-                                <a data-toggle="collapse" data-target="#collapseReceiving" class="collapsed">{{vari[0].RECEIVING}}</a>
+                                <a data-toggle="collapse" data-target="#collapseReceiving" class="collapsed">{{lang().RECEIVING}}</a>
                             </h4>
                         </div>
                         <div id="collapseReceiving" class="panel-collapse collapse">
@@ -46,7 +46,7 @@
                                     
                                     <div class="tipitem col-md-2">
                                         <div>
-                                            <label>{{vari[0].DELIVERY}}</label>
+                                            <label>{{lang().DELIVERY}}</label>
                                         </div>
                                         <tip-ui-sortable
                                             connectWith="#SMRatingHistoryDetailParentId .tipitem" 
@@ -57,7 +57,7 @@
                                             <div *ngFor="let element of riDeliveryPieces"
                                                 class="tip-ui-sortable-item"
                                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                                             </div>
                                             <div style="clear: both;"></div>
                                         </tip-ui-sortable>
@@ -72,14 +72,14 @@
                                             <div *ngFor="let element of riDeliveryLots"
                                                 class="tip-ui-sortable-item"
                                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                                             </div>
                                             <div style="clear: both;"></div>
                                         </tip-ui-sortable>
                                     </div>
                                     <div class="tipitem col-md-2">
                                         <div>
-                                            <label>{{vari[0].QUALITY}}</label>
+                                            <label>{{lang().QUALITY}}</label>
                                         </div>
                                         <tip-ui-sortable
                                             connectWith="#SMRatingHistoryDetailParentId .tipitem" 
@@ -90,7 +90,7 @@
                                             <div *ngFor="let element of riQualityPieces"
                                                 class="tip-ui-sortable-item"
                                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                                             </div>
                                             <div style="clear: both;"></div>
                                         </tip-ui-sortable>
@@ -108,7 +108,7 @@
                                             <div *ngFor="let element of riQualityLots"
                                                 class="tip-ui-sortable-item"
                                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                                             </div>
                                             <div style="clear: both;"></div>
                                         </tip-ui-sortable>
@@ -126,7 +126,7 @@
                     <div class="panel panel-default panel-border" id="panelNCCA">
                         <div class="panel-heading">
                             <h4 class="panel-title">
-                                <a data-toggle="collapse" data-target="#collapseNCCA" class="collapsed">{{vari[0].NCCA}}</a>
+                                <a data-toggle="collapse" data-target="#collapseNCCA" class="collapsed">{{lang().NCCA}}</a>
                             </h4>
                         </div>
                         <div id="collapseNCCA" class="panel-collapse collapse">
@@ -134,7 +134,7 @@
                                 <div class="row">
                                     <div class="tipitem col-md-2">
                                         <div>
-                                            <label>{{vari[0].NONCONFORMANCE}}</label>
+                                            <label>{{lang().NONCONFORMANCE}}</label>
                                         </div>
                                         <tip-ui-sortable
                                             connectWith="#SMRatingHistoryDetailParentId .tipitem" 
@@ -145,14 +145,14 @@
                                             <div *ngFor="let element of ncRating"
                                                 class="tip-ui-sortable-item"
                                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                                             </div>
                                             <div style="clear: both;"></div>
                                         </tip-ui-sortable>
                                     </div>
                                     <div class="tipitem col-md-2">
                                         <div>
-                                            <label>{{vari[0].CORRECTIVE_ACTION}}
+                                            <label>{{lang().CORRECTIVE_ACTION}}
                                             </label>
                                         </div>
                                         <tip-ui-sortable
@@ -164,7 +164,7 @@
                                             <div *ngFor="let element of caRating"
                                                 class="tip-ui-sortable-item"
                                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                                             </div>
                                             <div style="clear: both;"></div>
                                         </tip-ui-sortable>
@@ -183,7 +183,7 @@
                     <div class="panel panel-default panel-border" id="panelPO">
                         <div class="panel-heading">
                             <h4 class="panel-title">
-                                <a data-toggle="collapse" data-target="#collapsePO" class="collapsed">{{vari[0].PO}}</a>
+                                <a data-toggle="collapse" data-target="#collapsePO" class="collapsed">{{lang().PO}}</a>
                             </h4>
                         </div>
                         <div id="collapsePO" class="panel-collapse collapse">
@@ -191,7 +191,7 @@
                                 <div class="row">
                                     <div class="tipitem col-md-4">
                                         <div>
-                                            <label>{{vari[0].PO_DELIVERY}}</label>
+                                            <label>{{lang().PO_DELIVERY}}</label>
                                         </div>
                                         <tip-ui-sortable
                                             connectWith="#SMRatingHistoryDetailParentId .tipitem" 
@@ -202,7 +202,7 @@
                                             <div *ngFor="let element of poRatingQty"
                                                 class="tip-ui-sortable-item"
                                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                                             </div>
                                             <div style="clear: both;"></div>
                                         </tip-ui-sortable>
@@ -217,7 +217,7 @@
                                             <div *ngFor="let element of poRatingPct"
                                                 class="tip-ui-sortable-item"
                                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                                             </div>
                                             <div style="clear: both;"></div>
                                         </tip-ui-sortable>
@@ -236,7 +236,7 @@
                     <div class="panel panel-default panel-border" id="panelBlended">
                         <div class="panel-heading">
                             <h4 class="panel-title">
-                                <a data-toggle="collapse" data-target="#collapseBlended" class="collapsed">{{vari[0].BLENDED_RATING}}</a>
+                                <a data-toggle="collapse" data-target="#collapseBlended" class="collapsed">{{lang().BLENDED_RATING}}</a>
                             </h4>
                         </div>
                         <div id="collapseBlended" class="panel-collapse collapse">
@@ -244,7 +244,7 @@
                                 <div class="row">
                                     <div class="tipitem col-md-12">
                                         <div>
-                                            <label>{{vari[0].RATING_LAST_CALCULATED}}</label>
+                                            <label>{{lang().RATING_LAST_CALCULATED}}</label>
                                         </div>
                                         <tip-ui-sortable
                                             connectWith="#SMRatingHistoryDetailParentId .tipitem" 
@@ -255,14 +255,14 @@
                                             <div *ngFor="let element of individualView"
                                                 class="tip-ui-sortable-item"
                                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                                             </div>
                                             <div style="clear: both;"></div>
                                         </tip-ui-sortable>
                                     </div>
                                     <div class="tipitem col-md-4">
                                         <div>
-                                            <label>{{vari[0].BLENDED_RATING}}</label>
+                                            <label>{{lang().BLENDED_RATING}}</label>
                                         </div>
                                         <tip-ui-sortable
                                             connectWith="#SMRatingHistoryDetailParentId .tipitem" 
@@ -273,7 +273,7 @@
                                             <div *ngFor="let element of ratingOverall"
                                                 class="tip-ui-sortable-item"
                                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                                             </div>
                                             <div style="clear: both;"></div>
                                         </tip-ui-sortable>
@@ -291,7 +291,7 @@
                                             <div *ngFor="let element of ratingDelivery"
                                                 class="tip-ui-sortable-item"
                                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                                             </div>
                                             <div style="clear: both;"></div>
                                         </tip-ui-sortable>
@@ -309,7 +309,7 @@
                                             <div *ngFor="let element of ratingQuality"
                                                 class="tip-ui-sortable-item"
                                                 [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                                                <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                                                <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                                             </div>
                                             <div style="clear: both;"></div>
                                         </tip-ui-sortable>
@@ -323,7 +323,7 @@
         </div>
         <div class="fixed-footer-button">
             <div class="div-display-inline">
-                <button id='smRatingHistoryButton1' class="btn btn-primary btn-md" type="button" name="button" (click)="switchDetailView()"  [disabled]="isSmRatingViewOnly"><!--{{vari[0].Apply}}-->Close</button>
+                <button id='smRatingHistoryButton1' class="btn btn-primary btn-md" type="button" name="button" (click)="switchDetailView()"  [disabled]="isSmRatingViewOnly"><!--{{lang().Apply}}-->Close</button>
             </div>
         </div>
     </div>
@@ -336,10 +336,10 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='smRatingHistoryButton2' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="clickedOk()"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+                <button id='smRatingHistoryButton2' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}" (click)="clickedOk()"><div class="fixed-length" style="width: 30px;">Ok</div></button>
             </div>
         </div>
     </div>
 </div>
 
-<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+<tip-data-segment-find-form [lang]="lang()" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>

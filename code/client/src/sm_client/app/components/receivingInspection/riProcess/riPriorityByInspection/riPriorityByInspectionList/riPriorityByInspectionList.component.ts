@@ -27,7 +27,6 @@ export class RiPriorityByInspectionList extends BaseComponentController implemen
     riPriorityByInspectionListService: RiPriorityByInspectionListService;
     domain: RiPriorityByInspectionDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<RiPriorityByInspDTO> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -44,8 +43,6 @@ export class RiPriorityByInspectionList extends BaseComponentController implemen
 
         this.domain = riPriorityByInspectionDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
     
     ngOnInit(): void {
@@ -56,7 +53,7 @@ export class RiPriorityByInspectionList extends BaseComponentController implemen
         // This prepares and return all necessary info needed for the code maintenance grid, check the method for parameters and return infos.
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<RiPriorityByInspDTO, RiPriorityByInspectionDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent), 
-            this.riPriorityByInspectionListService.getListGridColumns(this.vari[0]), 
+            this.riPriorityByInspectionListService.getListGridColumns(this.lang()), 
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

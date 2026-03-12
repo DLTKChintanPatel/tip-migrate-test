@@ -975,7 +975,10 @@ a {
 
 .page-header.navbar .top-menu .navbar-nav>li.dropdown .header-user-info {
     color: $userinfo-color;
-    margin-top: 15px;
+    margin-top: 10px; // Reduced from 15px to align properly with Dela icon
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
 }
 
 .page-header.navbar .top-menu .navbar-nav>li.dropdown {

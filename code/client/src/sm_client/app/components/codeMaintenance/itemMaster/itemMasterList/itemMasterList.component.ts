@@ -1,6 +1,6 @@
 'use strict';
 
-import {AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import {AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, OnDestroy, OnInit, viewChild, effect, signal} from "@angular/core";
 import { Router } from '@angular/router';
 import {CodeMaintenanceGridInfo} from "../../genericCodeMaintenance/genericCodeMaintenance.types";
 import {TipSharedService} from "../../../../sharedTools/tipSharedService.service";
@@ -48,7 +48,7 @@ import {listNullOrEmpty} from "../../../../utils/listUtils";
 import lodash from 'lodash';
 import { GetItemMasterQueryRequestDTO } from "../../../../common/dataservice/dto/getItemMasterQueryRequestDTO.model";
 import CustomStore from "devextreme/data/custom_store";
-import { isNullOrUndefined } from "../../../../utils/objectUtils";
+import { isNullOrUndefined, isObjectNullOrEmpty } from "../../../../utils/objectUtils";
 import { firstValueFrom } from '../../../../utils/observableUtils';
 import { GetItemMasterQueryResponseDTO } from "../../../../common/dataservice/dto/getItemMasterQueryResponseDTO.model";
 import dxDataGrid, { Grouping, Sorting } from "devextreme/ui/data_grid";
@@ -61,6 +61,7 @@ import { TipTrimSpaceModule } from "src/sm_client/app/common/tipAttributeDirecti
 import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttributeDirectives/tipAttributeDirectives.module";
 
 @Component({
+    changeDetection: ChangeDetectionStrategy.OnPush,
     selector: 'item-master-list',
     templateUrl: './itemMasterList.html',
     standalone: true,
@@ -79,10 +80,6 @@ import { TipAttributeDirectivesModule } from "src/sm_client/app/common/tipAttrib
     ]
 })
 export class ItemMasterList extends ItemMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
-    itemMasterListService: ItemMasterListService;
-    messageDialogBoxService: MessageDialogBoxService;
-    domain: ItemMasterDomain;
-
     countryCode: string;
     clearCountryCode: string;
     clearRouteCode: string;
@@ -102,66 +99,87 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     pivotContainer: string;
     pivotGenericName: string;
     gridHelper: GridHelper;
-    gridConfig: TipGridConfig<GetItemMasterQueryResponseObject>;
+    gridConfig = signal<TipGridConfig<GetItemMasterQueryResponseObject> | null>(null);
     gridDataSource: TipGridDataSource<GetItemMasterQueryResponseObject>;
 
-    pivotGridConfig: TipPivotGridConfig = {};
+    pivotGridConfig = signal<TipPivotGridConfig>({});
     pivotGridHelper: TipPivotGridHelper;
-    pivotDataSource: PivotGridDataSource;
-    @ViewChild('itemMasterGrid', { static: false }) dataGrid: GridComponent;
-    @ViewChild(TipPivotGridComponent) pivotGridComponent: TipPivotGridComponent;
+    pivotDataSource = signal<PivotGridDataSource | null>(null);
+
+    dataGrid = viewChild.required<GridComponent>('itemMasterGrid');
+    pivotGridComponent = viewChild.required<TipPivotGridComponent>(TipPivotGridComponent);
 
     clickTimer: any;
     lastRowCLickedId: number;
     cotsItemArray: string[] = ["", "T", "F"];
 
-    @ViewChild('massUpdateModal', {static: false}) massUpdateModal: ElementRef;
-    @ViewChild('routeNumberModal', {static: false}) routeNumberModal: ElementRef;
+    massUpdateModal = viewChild.required<ElementRef>('massUpdateModal');
+    routeNumberModal = viewChild.required<ElementRef>('routeNumberModal');
 
     partNumberFindForm = new LazyLoadedChildHelper<PartNumberFindFormComponent>();
-    vari: any;
+    partNumberFindFormRef = viewChild<PartNumberFindFormComponent>(PartNumberFindFormComponent);
     optionsApplied: boolean;
 
-    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(e: PartNumberFindFormComponent) {
-        this.partNumberFindForm.componentSetter(e);
-    }
-
     countryCodeFindForm = new LazyLoadedChildHelper<CountryCodeFindFormComponent>();
-
-    @ViewChild(CountryCodeFindFormComponent) set countryCodeFindFormInit(e: CountryCodeFindFormComponent) {
-        this.countryCodeFindForm.componentSetter(e);
-    }
+    countryCodeFindFormRef = viewChild<CountryCodeFindFormComponent>(CountryCodeFindFormComponent);
 
     partFamilyFindForm = new LazyLoadedChildHelper<PartFamilyFindFormComponent>();
-
-    @ViewChild(PartFamilyFindFormComponent) set partFamilyFindFormInit(e: PartFamilyFindFormComponent) {
-        this.partFamilyFindForm.componentSetter(e);
-    }
+    partFamilyFindFormRef = viewChild<PartFamilyFindFormComponent>(PartFamilyFindFormComponent);
 
     partGroupFindForm = new LazyLoadedChildHelper<PartGroupFindFormComponent>();
-
-    @ViewChild(PartGroupFindFormComponent) set partGroupFindFormInit(e: PartGroupFindFormComponent) {
-        this.partGroupFindForm.componentSetter(e);
-    }
+    partGroupFindFormRef = viewChild<PartGroupFindFormComponent>(PartGroupFindFormComponent);
 
     routeCodeFindForm = new LazyLoadedChildHelper<RouteCodeFindFormComponent>();
-
-    @ViewChild(RouteCodeFindFormComponent) set routeCodeFindFormInit(e: RouteCodeFindFormComponent) {
-        this.routeCodeFindForm.componentSetter(e);
-    }
+    routeCodeFindFormRef = viewChild<RouteCodeFindFormComponent>(RouteCodeFindFormComponent);
 
     itemMasterdata: GetItemMasterQueryResponseDTO;
     isExporting: boolean = false;
     customStore: CustomStore;
     isActive: boolean = true;
 
-    constructor(itemMasterListService: ItemMasterListService,
-                itemMasterDomain: ItemMasterDomain, public tipSharedService: TipSharedService, router: Router) {
-        super("itemMasterList", itemMasterDomain, tipSharedService, router);
+    constructor(
+        readonly itemMasterListService: ItemMasterListService,
+        readonly domain: ItemMasterDomain,
+        public tipSharedService: TipSharedService,
+        router: Router
+    ) {
+        super("itemMasterList", domain, tipSharedService, router);
 
-        this.itemMasterListService = itemMasterListService;
-        this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
-        this.domain = itemMasterDomain;
+        // Reactively initialize lazy loaded components when they appear in DOM
+        effect(() => {
+            this.initializeLazyLoadedComponents();
+        });
+    }
+
+    /**
+     * Initialize lazy loaded component references.
+     * Called reactively by effect() when components appear in DOM.
+     */
+    private initializeLazyLoadedComponents(): void {
+        const partNumberForm = this.partNumberFindFormRef();
+        if (partNumberForm) {
+            this.partNumberFindForm.componentSetter(partNumberForm);
+        }
+
+        const countryCodeForm = this.countryCodeFindFormRef();
+        if (countryCodeForm) {
+            this.countryCodeFindForm.componentSetter(countryCodeForm);
+        }
+
+        const partFamilyForm = this.partFamilyFindFormRef();
+        if (partFamilyForm) {
+            this.partFamilyFindForm.componentSetter(partFamilyForm);
+        }
+
+        const partGroupForm = this.partGroupFindFormRef();
+        if (partGroupForm) {
+            this.partGroupFindForm.componentSetter(partGroupForm);
+        }
+
+        const routeCodeForm = this.routeCodeFindFormRef();
+        if (routeCodeForm) {
+            this.routeCodeFindForm.componentSetter(routeCodeForm);
+        }
     }
 
     ngOnInit(): void {
@@ -195,25 +213,22 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     }
 
     ngAfterViewInit(): void {
-        this.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid.getGridInstance());
-        if(this.vari){
-           // this.activate();
-            this.gridConfig =  this.getItemListGridConfig();
-        }else{
+        this.gridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gridContainer, this.gridGenericName, this.dataGrid().getGridInstance());
+        if (isObjectNullOrEmpty(this.lang())) {
             this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-                this.vari = this.tipSharedService.angularDataService.returnLanguage();
-              //  this.activate();
-                this.gridConfig =  this.getItemListGridConfig();
+                this.gridConfig.set(this.getItemListGridConfig());
             });
+        }else{
+            this.gridConfig.set(this.getItemListGridConfig());
         }
         this.setupGrid();
-        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotContainer, this.pivotGenericName, this.pivotGridComponent.getPivotInstance());
+        this.pivotGridHelper = new TipPivotGridHelper(this.tipSharedService.angularDataService, this.pivotContainer, this.pivotGenericName, this.pivotGridComponent().getPivotInstance());
     }
 
     getItemListGridConfig(): TipGridConfig<GetItemMasterQueryResponseObject> {
-        let gridConfig = this.dataGrid.getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
+        let gridConfig = this.dataGrid().getDefaultGridConfigWithPagination(this.prepareGetGridConfigParams());
         this.firstLoad = true;
-        gridConfig.columns = this.itemMasterListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.itemMasterListService.getListGridColumns(this.lang());
         gridConfig.export = {
             "enabled": true,
             "allowExportSelectedData": false
@@ -252,8 +267,8 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
         };
 
         gridConfig.toolbar = this.gridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
-        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.vari[0], this.pivotGridComponent, (() => this.openPivotGrid())));
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshData.bind(this)));
+        gridConfig.toolbar.items.push(GridHelper.activatePivotGrid(this.lang(), this.pivotGridComponent(), (() => this.openPivotGrid())));
 
         return gridConfig;
     }
@@ -266,22 +281,23 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 	}
 
     setPivotGridConfig(): void {
-        this.pivotGridConfig = TipPivotGridComponent.defaultPivotGridConfig();
-        this.pivotGridConfig.stateStoring = this.pivotGridHelper.initGridStateStoring();
+        const config = TipPivotGridComponent.defaultPivotGridConfig();
+        config.stateStoring = this.pivotGridHelper.initGridStateStoring();
+        this.pivotGridConfig.set(config);
     }
 
     updatePivotDataSource() {
         const params = this.prepareParamsForQuery();
         params.requireTotalCount = true;
 		this.performItemMasterListQuery(params, true).then((data) => {
-			this.pivotDataSource = TipPivotGridComponent.makePivotGridDataSource(data.data, this.buildAdditionalGridColumns());
+			this.pivotDataSource.set(TipPivotGridComponent.makePivotGridDataSource(data.data, this.buildAdditionalGridColumns()));
 		});
     }
 
     refreshData() {
         if ( this.domain.queryData ) {
-            if (this.dataGrid?.getGridInstance()) {
-                this.dataGrid.getGridInstance().clearSelection();
+            if (this.dataGrid()?.getGridInstance()) {
+                this.dataGrid().getGridInstance().clearSelection();
             }
             this.loadGridData();
         }
@@ -294,7 +310,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     }
 
     setupGrid(): void {
-        this.domain.dataGrid = this.dataGrid;
+        this.domain.setDataGrid(this.dataGrid());
         this.loadGridData();
     }
 
@@ -303,16 +319,16 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
 		if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
 			params = { RStatus: 'A', rStatus: 'A', businessUnit: this.userData.businessUnit };
-			this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.dataGrid);
+			this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.dataGrid());
 		} else {
 			params = this.prepareParamsForQuery();
             params.loadOptions = {};
 			if(!this.domain.shouldPerformOpenQueryOnGridLoad() && this.domain.gridStateInfo.loadOptions && Object.keys(this.domain.gridStateInfo.loadOptions).length > 0) {
 				params.loadOptions = this.domain.gridStateInfo.loadOptions;
 			}
-            if (this.dataGrid?.getGridInstance() && !listNullOrEmpty(this.dataGrid.getGridInstance().getCombinedFilter())) {
-                let loadoption = {filter: this.dataGrid.getGridInstance().getCombinedFilter()};
-                params.loadOptions = this.dataGrid.extractValidLoadOptionsAsPlainObject(loadoption);
+            if (this.dataGrid()?.getGridInstance() && !listNullOrEmpty(this.dataGrid().getGridInstance().getCombinedFilter())) {
+                let loadoption = {filter: this.dataGrid().getGridInstance().getCombinedFilter()};
+                params.loadOptions = this.dataGrid().extractValidLoadOptionsAsPlainObject(loadoption);
             }
 		}
 
@@ -335,7 +351,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     }
 
 	setupCustomStoreForQuery(params: QueryBuilderQueryType) {
-		this.customStore = this.dataGrid.setupCustomStoreForQuery("partNumber", params, (params) => this.performItemMasterListQuery(params));
+		this.customStore = this.dataGrid().setupCustomStoreForQuery("partNumber", params, (params) => this.performItemMasterListQuery(params));
 	}
 
 	performItemMasterListQuery(params: GetItemMasterQueryRequestDTO, isPivotGridQuery = false): Promise<LoadResultObject> {
@@ -361,7 +377,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 						} else {
 							this.domain.activeRecordsGrid = this.domain.queryData.activeDeactive;
 							this.domain.originalGridData = data.itemMasterList;
-							this.domain.currentGridResults =  this.domain.originalGridData;
+							this.domain.setCurrentGridResults(this.domain.originalGridData);
 							for (let item of this.domain.originalGridData) {
 								item.dateModified = item.dateModified ? frmtDateToDate(item.dateModified) as unknown as string : "";
 							}
@@ -385,11 +401,11 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     loadListData() : void {
         if (this.domain.newQueryExecuted) {
             this.domain.newQueryExecuted = false;
-            this.domain.currentRecordIndex = 0;
+            this.domain.setCurrentRecordIndex(0);
             if (this.domain.accessType != 'E') {
                 this.domain.createNewDisable = true;
                 this.domain.deleteDisable = true;
-            } else if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
+            } else if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0) {
                 this.domain.createNewDisable = false;
                 this.domain.deleteDisable = false;
             }
@@ -397,7 +413,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
             if (this.domain.accessType != 'E') {
                 this.domain.createNewDisable = true;
                 this.domain.deleteDisable = true;
-            } else if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
+            } else if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0) {
                 this.domain.createNewDisable = false;
                 this.domain.deleteDisable = false;
             }
@@ -443,14 +459,15 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
     //Mass Update Code
     massUpdateButtonClicked(): void {
-        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.RStatus == 'A') {
-            let dataGrid = this.domain.dataGrid.getGridInstance();
+        const currentRecord = this.domain.getCurrentSelectedRecord();
+        if (currentRecord && currentRecord.RStatus == 'A') {
+            let dataGrid = this.domain.getDataGrid().getGridInstance();
             let keys = dataGrid.getSelectedRowKeys();
             if (keys && keys.length > 1) {
                 this.initializeMassUpdatePrompt();
-                showModal(this.massUpdateModal.nativeElement);
+                showModal(this.massUpdateModal().nativeElement);
             } else {
-                this.warningMessage = this.vari[0].SELECT_MORE_THAN_ONE_RECORDS;
+                this.warningMessage = this.lang().SELECT_MORE_THAN_ONE_RECORDS;
                 this.showWarningMessage(this.warningMessage);
             }
         }
@@ -472,7 +489,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
     massUpdateClickOk() {
         if (this.routeCode && (this.routeNumber == null || !(this.routeNumber > 0))) {
-            showModal(this.routeNumberModal.nativeElement);
+            showModal(this.routeNumberModal().nativeElement);
         } else {
             this.performMassUpdate();
         }
@@ -480,10 +497,10 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
     routeNumberClickOk() : void {
         if (this.routeNumber > 0) {
-            showModal(this.massUpdateModal.nativeElement);
+            showModal(this.massUpdateModal().nativeElement);
         } else {
-            this.messageDialogBoxService.show(this.vari[0].ROUTE_CODE_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                showModal(this.routeNumberModal.nativeElement);
+            this.showMessageBox(this.lang().ROUTE_CODE_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                showModal(this.routeNumberModal().nativeElement);
             });
         }
     }
@@ -496,7 +513,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     }
 
     performMassUpdate() : void {
-        let dataGrid = this.domain.dataGrid.getGridInstance();
+        let dataGrid = this.domain.getDataGrid().getGridInstance();
         let keys: ItemMasterDTO[] = dataGrid.getSelectedRowsData();
 
         if (keys && keys.length > 0) {
@@ -519,7 +536,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
             this.itemMasterListService.massUpdateItemMaster(params).subscribe(data => {
                 if (data.message) {
                     if (data.message.includes("_")) {
-                        this.warningMessage = this.vari[0][data.message];
+                        this.warningMessage = this.lang()[data.message];
                     } else {
                         this.warningMessage = data.message;
                     }
@@ -535,7 +552,7 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     }
 
     async refreshGridWithStateAndUpdates(updatedRecords: any[]) {
-        const grid = this.dataGrid.getGridInstance();
+        const grid = this.dataGrid().getGridInstance();
         const dataSource = grid.getDataSource();
         const store = dataSource.store() as CustomStore;
 
@@ -588,10 +605,10 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
     }
 
     buildAdditionalGridColumns() {
-        let dataGrid = this.dataGrid.getGridInstance();
-        let columns = this.itemMasterListService.getListGridColumns(this.vari[0]);
+        let dataGrid = this.dataGrid().getGridInstance();
+        let columns = this.itemMasterListService.getListGridColumns(this.lang());
 
-        let additionalColumns = GridHelper.getAdditionalGridColumns(this.vari[0], dataGrid, this.domain.getListGridCurrentPageResults(), columns, []);
+        let additionalColumns = GridHelper.getAdditionalGridColumns(this.lang(), dataGrid, this.domain.getListGridCurrentPageResults(), columns, []);
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
         return additionalColumns;
     }
@@ -693,15 +710,15 @@ export class ItemMasterList extends ItemMasterCommonController implements OnInit
 
     listGridSelect(rowData: GetItemMasterQueryResponseObject, navigateToPage: boolean): void {
 
-		this.domain.currentRecordIndex = this.domain.gridStateInfo.selectedHeaderRowIndex;
-        console.log("onSelectionChangedHandler Inside listGridSelect ", this.domain.currentSelectedRecord);
+		this.domain.setCurrentRecordIndex(this.domain.gridStateInfo.selectedHeaderRowIndex);
+        console.log("onSelectionChangedHandler Inside listGridSelect ", this.domain.getCurrentSelectedRecord());
 		this.domain.setCurrentSelectedRecord({ ...rowData });
-        console.log("onSelectionChangedHandler Inside listGridSelect ", this.domain.currentSelectedRecord);
+        console.log("onSelectionChangedHandler Inside listGridSelect ", this.domain.getCurrentSelectedRecord());
         this.changeSelectedRow(false, navigateToPage);
     }
 
     changeSelectedRow(shouldUpdateDatagrid: boolean = false, navigateToPage?): void {
-        let dataGrid = this.dataGrid.getGridInstance();
+        let dataGrid = this.dataGrid().getGridInstance();
 		const allSelectedListRows = this.domain.getAllSelectedListRows();
         if (dataGrid && shouldUpdateDatagrid) {
             if (allSelectedListRows && allSelectedListRows.length > 1) {

@@ -1,27 +1,27 @@
 <!-- --ignore-html-conversion -->
 <div class=" white-bk" style="padding:20px">
     <div class="row">
-        <fieldset class="scheduler-border"> 
+        <fieldset class="scheduler-border">
             <div class="col-md-4 col-sm-6">
-                <select id='gtProcessListDropdown1' [(ngModel)]="domain.processChoice" class="form-control" (change)="changeProcessChoice()">
+                <select id='gtProcessListDropdown1' [ngModel]="domain.processChoice" (ngModelChange)="updateProcessChoice($event); changeProcessChoice()" class="form-control">
                     <option *ngFor="let temp of domain.processChoices" [value]="temp.id">{{temp.name}}</option>
                 </select>
             </div>
             <div class="col-md-4 col-sm-6">
                 <span  *ngIf="domain.processChoice == 'C'">
-                    <select id='gtProcessListDropdown2' [(ngModel)]="domain.calStatus" class="form-control">
+                    <select id='gtProcessListDropdown2' [ngModel]="domain.calStatus" (ngModelChange)="updateCalStatus($event)" class="form-control">
                         <option *ngFor="let temp of domain.calStatusChoices" [value]="temp.id">{{temp.name}}</option>
                     </select>
                 </span>
                 <span *ngIf="domain.processChoice == 'P'">
-                    <select id='gtProcessListDropdown3' [(ngModel)]="domain.pmStatus" class="form-control">
+                    <select id='gtProcessListDropdown3' [ngModel]="domain.pmStatus" (ngModelChange)="updatePmStatus($event)" class="form-control">
                         <option *ngFor="let temp of domain.pmStatusChoices" [value]="temp.id">{{temp.name}}</option>
                     </select>
                 </span>
             </div>
             <div class="col-md-4 col-sm-6">
                 <span *ngIf="domain.processChoice == 'P'">
-                    <select id='gtProcessListDropdown4' [(ngModel)]="domain.pmTypes" class="form-control" multiple>
+                    <select id='gtProcessListDropdown4' [ngModel]="domain.pmTypes" (ngModelChange)="updatePmTypes($event)" class="form-control" multiple>
                         <option *ngFor="let temp of domain.pmTypeChoices" [value]="temp.id">{{temp.name}}</option>
                     </select>
                 </span>
@@ -31,7 +31,7 @@
     <div id="" class="white-bk">
         <div id="QueryParentId" class="white-bk">
             <tip-query-builder
-                [lang]='vari[0]'
+                [lang]='lang()'
                 [queryBuilderConfig]="queryArg"
                 [quickFindQuery]="domain.qfQuery"
                 (query)="queryData($event)"
@@ -44,14 +44,14 @@
     </div>
     <div class="row">
         <div class='col-xs-12'>
-            <tip-grid 
+            <tip-grid
                 [gridContainer]="gtProcessGridContainer"
-                [gridConfig]="gtProcessGridConfig"
-                [results]="gtProcessListGridCustomStore"
+                [gridConfig]="gtProcessGridConfig()"
+                [results]="gtProcessListGridCustomStore()"
                 [currentGridState]="domain.gridStateInfo"
                 [stateGenericName]="gtProcessGenericName"
-                [lang]="vari[0]"
-                [gridHelper]="gtProcessGridHelper">
+                [lang]="lang()"
+                [gridHelper]="gtProcessGridHelper()">
             </tip-grid>
         </div>
     </div>
@@ -62,12 +62,12 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
-                {{warningMessage}}
+                {{warningMessage()}}
             </div>
             <div class="modal-footer">
-                <button id='gtProcessListButton1' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK }}" (click)="warningClickOk()">
+                <button id='gtProcessListButton1' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK }}" (click)="warningClickOk()">
                     <div class="fixed-length" style="width: 30px;">
-                        {{ vari[0].OK }}
+                        {{ lang().OK }}
                     </div>
                 </button>
             </div>

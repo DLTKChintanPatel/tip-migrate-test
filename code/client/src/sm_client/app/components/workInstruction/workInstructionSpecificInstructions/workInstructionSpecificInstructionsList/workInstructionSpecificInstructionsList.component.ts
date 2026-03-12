@@ -1,13 +1,11 @@
 'use strict';
 import BaseComponentController from '../../../baseComponent.controller';
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnDestroy, OnInit, signal, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import { WorkInstructionSpecificInstructionsListService } from "./workInstructionSpecificInstructionsList.service"
 import { GridComponent, gridDoubleClick } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.component';
-import { GridModule } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.module';
 import { TipGridColumn } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { WorkInstructionDomain } from "../../workInstruction.domain";
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -16,13 +14,12 @@ import * as lodash from 'lodash';
 import { NotificationService } from '../../../../common/notification/notification.service';
 
 @Component({
-	selector: 'work-instruction-specific-instructions-list',
+    selector: 'work-instruction-specific-instructions-list',
     templateUrl: './workInstructionSpecificInstructionsList.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
-        CommonModule,
-        GridComponent,
-        GridModule
+        GridComponent
     ]
 })
 export class WorkInstructionSpecificInstructionsListComponent extends BaseComponentController {
@@ -30,35 +27,31 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
     domain: WorkInstructionDomain;
     specificListGridContainer: string;
     specificListGridGenericName: string;
-    specificListGridData: any[];
-    specificListGridConfig: any;
+    specificListGridData = signal<any[]>([]);
+    specificListGridConfig = signal<any>(null);
 
-    @ViewChild('specificListGridComponent') specificListGridComponent: GridComponent;
+    specificListGridComponent = viewChild.required<GridComponent>('specificListGridComponent');
 
     constructor (workInstructionSpecificInstructionsListService: WorkInstructionSpecificInstructionsListService, angularDataService : AngularDataService, workInstructionDomain : WorkInstructionDomain, navigationService: NavigationService, tipSharedService: TipSharedService, protected router: Router, public notificationService: NotificationService) {
         super( 'WorkInstructionSpecificInstructionsList', angularDataService, navigationService, workInstructionDomain, tipSharedService, router);
 
         this.domain = workInstructionDomain;
 
-        if ( !this.vari ) {
-            this.initLanguage( );
-        }
-
-        this.specificListGridData = [];
+        this.specificListGridData.set([]);
         this.specificListGridContainer = 'specificListGridContainer';
         this.specificListGridGenericName = 'specificListGridGenericName';
 
-        this.specificListGridConfig = this.getSpecificListGridConfig(this);
-        if (this.domain.workInstructions.specificInstructionList) {
-            this.specificListGridData = this.domain.workInstructions.specificInstructionList;
+        this.specificListGridConfig.set(this.getSpecificListGridConfig(this));
+        if (this.domain.workInstructions().specificInstructionList) {
+            this.specificListGridData.set(this.domain.workInstructions().specificInstructionList);
         }
 
         this.subscribeToEventQueueService(this.domain, 'WORK_INSTRUCTIONS_CLEARED', () => {
-            this.specificListGridData = [];
+            this.specificListGridData.set([]);
         });
-        
+
         this.subscribeToEventQueueService(this.domain, 'SPECIFIC_LIST_GRID_DATA_CLEARED', () => {
-            this.specificListGridData = [];
+            this.specificListGridData.set([]);
         });
 
         this.subscribeToEventQueueService(this.domain, 'SPECIFIC_INSTRUCTION_CHANGED', () => {
@@ -66,32 +59,18 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
         });
 
         this.subscribeToEventQueueService(this.domain, 'OP_STEP_CHANGED', () => {
-            if (this.domain.workInstructions.specificInstructionList) {
-                this.specificListGridData = this.domain.workInstructions.specificInstructionList;
+            if (this.domain.workInstructions().specificInstructionList) {
+                this.specificListGridData.set(this.domain.workInstructions().specificInstructionList);
                 this.changeSeletedRow();
             }
         });
 
         this.subscribeToEventQueueService(this.domain, 'SPECIFIC_INSTRUCTION_LIST_CHANGED', () => {
-            if (this.domain.workInstructions.specificInstructionList) {
-                this.specificListGridData = this.domain.workInstructions.specificInstructionList;
+            if (this.domain.workInstructions().specificInstructionList) {
+                this.specificListGridData.set(this.domain.workInstructions().specificInstructionList);
                 this.changeSeletedRow();
             }
         });
-
-        // $scope.$on( 'tip:logout', () => {
-        //     $log.info( " tip:logout" );
-        //     self.removeOrAddListeners( false );
-        //     var doLogout = self.cleanup( "tip:logout" );
-        //     if ( angular.isUndefined( doLogout ) ) {
-        //         doLogout = true;
-        //     }
-        //     if ( doLogout ) {
-        //         self.logout( true );
-        //     } else {
-        //         self.springlogout();
-        //     }
-        // } );
 
         $("#workInstructionSpecificInstructions").addClass("active");
 
@@ -99,7 +78,7 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
 
     getSpecificListGridConfig (self) {
         let gridConfig = GridComponent.getGridDefaultConfig(this.specificListGridContainer);
-        gridConfig.columns = this.getSpecificListGridColumns( this.vari[0] );
+        gridConfig.columns = this.getSpecificListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -112,7 +91,7 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             console.log( 'onContentReady', e );
-            if(self.specificListGridData.length === 0){
+            if(self.specificListGridData().length === 0){
                 this.domain.wiSpecInstLockState.lockedSn = 0;
                 this.domain.wiSpecInstLockState.lockedByOther = false;
                 this.domain.wiSpecInstLockState.recordLockStatusMessage = '';
@@ -122,25 +101,29 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( [0] );
             } else {
-                e.component.selectRowsByIndexes( self.domain.workInstructions.specificInstructionsIndex );
+                e.component.selectRowsByIndexes( self.domain.workInstructions().specificInstructionsIndex );
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             console.log( 'onSelectionChanged', e );
-            if (self.specificListGridData.length > 0) {
-                if (!self.domain.workInstructions.specificInstructionList || self.domain.workInstructions.specificInstructionList.length == 0) {
-                    self.domain.workInstructions.specificInstructionList = self.specificListGridData;
+            if (self.domain.recordEdited() != true && self.specificListGridData().length > 0) {
+                if (!self.domain.workInstructions().specificInstructionList || self.domain.workInstructions().specificInstructionList.length == 0) {
+                    self.domain.workInstructions.update(wi => {
+                        wi.specificInstructionList = self.specificListGridData();
+                        return wi;
+                    });
                 }
-                self.domain.workInstructions.specificInstructionsIndex = self.domain.workInstructions.specificInstructionList.indexOf(e.selectedRowsData[0]);
-                self.domain.workInstructions.specificInstructions = self.domain.workInstructions.specificInstructionList[self.domain.workInstructions.specificInstructionsIndex];
-                self.domain.workInstructions.specificInstructionsHeader = lodash.cloneDeep(self.domain.workInstructions.specificInstructions);
-                //self.checkAndSubscribeToLock(self.domain.workInstructions.specificInstructions?.specInstSn);
+                self.domain.workInstructions.update(wi => {
+                    wi.specificInstructionsIndex = self.domain.workInstructions().specificInstructionList.indexOf(e.selectedRowsData[0]);
+                    wi.specificInstructions = self.domain.workInstructions().specificInstructionList[self.domain.workInstructions().specificInstructionsIndex];
+                    wi.specificInstructionsHeader = lodash.cloneDeep(self.domain.workInstructions().specificInstructions);
+                    return wi;
+                });
                 self.getInstructionText();
             }
-            self.checkAndSubscribeToLock(self.domain.workInstructions.specificInstructions?.specInstSn);
+            self.checkAndSubscribeToLock(self.domain.workInstructions().specificInstructions?.specInstSn);
         };
         gridConfig.onRowClick = ( e ) => {
-            // TODO: Fix hlog usage - $log.info( 'onRowClick', e );
             if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
                 self.navToSpecificInstructions();
             }
@@ -227,14 +210,17 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
     }
 
     changeSeletedRow() {
-        if (this.domain.workInstructions.specificInstructionsHeader && this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0) {
-            let dataGrid =  this.specificListGridComponent.getGridInstance();
-            if (this.domain.workInstructions.specificInstructionList.length > 0 ) {
-                if (!this.domain.workInstructions || !this.domain.workInstructions.specificInstructionsHeader || this.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk != 0) {
-                    this.domain.workInstructions.recordEdited = false;
-                    this.domain.workInstructions.specificInstructions = this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex];
-                    this.domain.workInstructions.specificInstructionsHeader = lodash.cloneDeep(this.domain.workInstructions.specificInstructions);
-                    dataGrid.selectRows([this.domain.workInstructions.specificInstructions], false);
+        if (this.domain.workInstructions().specificInstructionsHeader && this.domain.workInstructions().specificInstructionsHeader.snSpecInstructionsPk != 0) {
+            let dataGrid =  this.specificListGridComponent().getGridInstance();
+            if (this.domain.workInstructions().specificInstructionList.length > 0 ) {
+                if (!this.domain.workInstructions() || !this.domain.workInstructions().specificInstructionsHeader || this.domain.workInstructions().specificInstructionsHeader.snSpecInstructionsPk != 0) {
+                    this.domain.workInstructions.update(wi => {
+                        wi.recordEdited = false;
+                        wi.specificInstructions = this.domain.workInstructions().specificInstructionList[this.domain.workInstructions().specificInstructionsIndex];
+                        wi.specificInstructionsHeader = lodash.cloneDeep(this.domain.workInstructions().specificInstructions);
+                        return wi;
+                    });
+                    dataGrid.selectRows([this.domain.workInstructions().specificInstructions], false);
                     this.getInstructionText();
                 }
             }
@@ -242,12 +228,12 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
     }
 
     getInstructionText() {
-        if (this.domain.workInstructions.specificInstructions && this.domain.workInstructions.specificInstructions.specInstMtsn) {
+        if (this.domain.workInstructions().specificInstructions && this.domain.workInstructions().specificInstructions.specInstMtsn) {
             let memoTextReqDto = {
                 "moduleType":   "SN",
                 "rStatus":      "A",
-                "mtsn":         this.domain.workInstructions.specificInstructions.specInstMtsn,
-                "businessUnit": this.domain.workInstructions.specificInstructions.businessUnit
+                "mtsn":         this.domain.workInstructions().specificInstructions.specInstMtsn,
+                "businessUnit": this.domain.workInstructions().specificInstructions.businessUnit
             };
 
             if (memoTextReqDto.mtsn && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
@@ -255,13 +241,21 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
                     .subscribe(data => {
                         if (data && !this.isNullOrEmpty(data.memoHtml)) {
                             data.memoHtml = this.removeDeleteButtonFromSpecInst(data.memoHtml);
-                            this.domain.workInstructions.specificInstructionsText = data.memoHtml;
-                            this.domain.workInstructions.specificInstructionsHeaderText = lodash.cloneDeep(this.domain.workInstructions.specificInstructionsText);
+                            this.domain.workInstructions.update(wi => {
+                                wi.recordEdited = false;
+                                wi.specificInstructionsText = data.memoHtml;
+                                wi.specificInstructionsHeaderText = lodash.cloneDeep(wi.specificInstructionsText);
+                                return wi;
+                            });
                         }
                     });
             } else {
-                this.domain.workInstructions.specificInstructionsText = "";
-                this.domain.workInstructions.specificInstructionsHeaderText = "";
+                this.domain.workInstructions.update(wi => {
+                    wi.recordEdited = false;
+                    wi.specificInstructionsText = "";
+                    wi.specificInstructionsHeaderText = "";
+                    return wi;
+                });
             }
         }
     }
@@ -365,7 +359,7 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
         if (topic && topic.startsWith(this.domain.wiSpecInstLockModuleCode)) {
             try {
                 if (data) {
-                    const specInstSn = this.domain.workInstructions.specificInstructions?.specInstSn;
+                    const specInstSn = this.domain.workInstructions().specificInstructions?.specInstSn;
 
                     let warningMessage = '';
                     if (data.isLocked && data.lockedBy != this.userData.loginId) {
@@ -392,5 +386,12 @@ export class WorkInstructionSpecificInstructionsListComponent extends BaseCompon
             // Call base class for work order notifications
             super.onNotificationArrived(data, topic, domain || this.domain);
         }
+    }
+
+    navToSpecificInstructions(): void {
+        const detailsState = this.domain.workInstructions().queryType === 'routing'
+            ? "/app/workinstruction/workinstructionsteprelation/workinstructionstepspecificinstructions/workinstructionstepspecificinstructionsdata"
+            : "/app/workinstruction/workordersteprelation/workorderstepspecificinstructions/workorderstepspecificinstructionsdata";
+        this.navigate([detailsState], {});
     }
 }

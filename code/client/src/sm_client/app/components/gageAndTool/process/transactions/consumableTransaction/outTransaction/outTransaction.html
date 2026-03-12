@@ -2,7 +2,7 @@
 <div class=" white-bk" style="padding:20px">
     <div class="row" style="margin-bottom: 5px">
         <fieldset class="scheduler-border">
-            <legend class="scheduler-border"> {{vari[0].ITEM_SPECIFIC}} </legend>
+            <legend class="scheduler-border"> {{lang().ITEM_SPECIFIC}} </legend>
             <div class="col-md-4">
                 <div>
                     <button id='outTransactionButton1' class="btn" title="Beginning" [disabled]="!allowPrev()" (click)="firstRecord(outTransactionDataGrid)"><i
@@ -23,7 +23,7 @@
             </div>
             <div class="col-md-8">
                 <div class="col-sm-6 has-feedback">
-                    <label>{{vari[0].QUANTITY}}</label>
+                    <label>{{lang().QUANTITY}}</label>
                     <input id="transQty" type="text" validate-number class="form-control" 
                     [ngClass]="{'required-field': true}" (ngModelChange)="valueChanged()" [disabled]="disableTransQty(outTransactionDataGrid)" [(ngModel)]="domain.currentSelectedRecord.transQty"/>
                 </div>
@@ -37,16 +37,16 @@
             [results]="domain.originalGridData"
             [stateGenericName]="outTransactionGridGenericName"
             [gridHelper]="outTransactionGridHelper"
-            [lang]="vari[0]">
+            [lang]="lang()">
         </tip-grid >
     </div>
     <div class="row margin-btn-rows">
         <fieldset class="scheduler-border">
-            <legend class="scheduler-border"> {{vari[0].ISSUED_TO}} </legend>
+            <legend class="scheduler-border"> {{lang().ISSUED_TO}} </legend>
             <div class="col-sm-6">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label>{{vari[0].LOCATION_CODE}}</label>
+                        <label>{{lang().LOCATION_CODE}}</label>
                         <span class="required" [hidden]="!(domain.gtSetup.issuedToValidate == 'V')">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
@@ -58,7 +58,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label>{{vari[0].PROJECT}}</label>
+                        <label>{{lang().PROJECT}}</label>
                     </div>
                     <div class="col-sm-8 has-feedback">
                         <input type="text" id="project" class="form-control" capitalize="true" ng-blur="setContractFromProject()"
@@ -70,7 +70,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label>{{vari[0].CONTRACT}}</label>
+                        <label>{{lang().CONTRACT}}</label>
                         <span class="required" [hidden]="!(domain.gtSetup.contractValidate == 'V')">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
@@ -85,7 +85,7 @@
             <div class="col-sm-6">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label>{{vari[0].WORK_ORDER}}</label>
+                        <label>{{lang().WORK_ORDER}}</label>
                         <span class="required" [hidden]="!(domain.gtSetup.woValidate == 'V')">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
@@ -98,7 +98,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label>{{vari[0].DATE_TAKEN}}</label>
+                        <label>{{lang().DATE_TAKEN}}</label>
                         <span class="required">*</span>
                     </div>
                     <div class="col-sm-6 has-feedback">
@@ -111,7 +111,7 @@
                         max="2999-12-31"
                         min="1753-01-01"
                         [ngClass]="{'required-field': true}"
-                        (onFocusIn)="helpModalListener(vari[0].DATE_TAKEN, 'Date_Taken', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:7')">
+                        (onFocusIn)="helpModalListener(lang().DATE_TAKEN, 'Date_Taken', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:7')">
                     </tip-date-field>
                     </div>
                 </div>
@@ -120,7 +120,7 @@
     </div>
     <div class="row margin-btn-rows">
         <fieldset class="scheduler-border">
-            <legend class="scheduler-border">{{vari[0].COMMENTS_CHECK_OUT}}</legend>
+            <legend class="scheduler-border">{{lang().COMMENTS_CHECK_OUT}}</legend>
             <dx-html-editor id='outTransactionHTMLEditor1' #outCommentsHtmlEditor
                 [(value)]="domain.info.comments"
                 [readOnly]="!getEditAccess()"
@@ -129,18 +129,18 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-4">
-            <label>{{vari[0].NOTE_ONLY_ITEMS_WHICH_ARE_HIGHLIGHTED_SELECTED_ON_THE_GRID_WILL_BE_PROCESSED_AT_CHECK_OUT_OR_CHECK_IN}}</label>
+            <label>{{lang().NOTE_ONLY_ITEMS_WHICH_ARE_HIGHLIGHTED_SELECTED_ON_THE_GRID_WILL_BE_PROCESSED_AT_CHECK_OUT_OR_CHECK_IN}}</label>
         </div>
         <div class="col-md-4">
             <button id='outTransactionButton8' type="button" class="btn btn-md btn-primary" (click)="checkOutTransactionData()" [disabled]="!allowCheck(outTransactionDataGrid)">
-                <i class="glyphicon glyphicon-ok noMargin"></i>{{vari[0].CHECK_OUT}}</button>
+                <i class="glyphicon glyphicon-ok noMargin"></i>{{lang().CHECK_OUT}}</button>
             <button id='outTransactionButton9' type="button" class="btn btn-md btn-primary" (click)="cancelTransaction()" [disabled]="!allowCheck(outTransactionDataGrid)">
-                <i class="glyphicon glyphicon-remove noMargin"></i>{{vari[0].CANCEL_CHECK_OUT}}</button>
+                <i class="glyphicon glyphicon-remove noMargin"></i>{{lang().CANCEL_CHECK_OUT}}</button>
         </div>
     </div>
 </div>
 
-<tip-work-order-find-form [lang]="vari[0]" (onOkClicked)="workOrderFindOkClicked($event)"></tip-work-order-find-form>
-<tip-location-find-form [lang]="vari[0]" [moduleType]="'GT'" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
-<tip-contract-find-form [lang]="vari[0]" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
-<tip-project-find-form [lang]="vari[0]" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>
+<tip-work-order-find-form [lang]="lang()" (onOkClicked)="workOrderFindOkClicked($event)"></tip-work-order-find-form>
+<tip-location-find-form [lang]="lang()" [moduleType]="'GT'" (onOkClicked)="locationFindFormGridClickOK($event)"></tip-location-find-form>
+<tip-contract-find-form [lang]="lang()" (onOkClicked)="contractFindFormGridClickOK($event)"></tip-contract-find-form>
+<tip-project-find-form [lang]="lang()" (onOkClicked)="projectFindFormGridClickOK($event)"></tip-project-find-form>

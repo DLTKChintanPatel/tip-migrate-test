@@ -2,12 +2,12 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4>{{ vari[0].ASSET_TRANSACTION}}</h4>
+            <h4>{{ lang().ASSET_TRANSACTION}}</h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
                 <tip-nav-bar *ngIf="!isNavigationButtonHidden()"
-                    [lang]="vari[0]"
+                    [lang]="lang()"
                     [currentGridState]="domain.gridStateInfo"
                     [allowPrevious]="allowPrev()"
                     [allowNext]="allowNext()"
@@ -19,7 +19,7 @@
                 <button id='assetTransactionButton7' class="btn" title="Save" [disabled]="isSaveCancelDisabled()" [hidden]="domain.currentSelectedRecord.status == 'I'" (click)="triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button id='assetTransactionButton8' class="btn" title="Cancel" [disabled]="isSaveCancelDisabled()" [hidden]="domain.currentSelectedRecord.status == 'I'" (mousedown)="cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 <button id='assetTransactionButton9' class="btn btn-primary" title="Reactivate" [disabled]="isReactivateDisabled()" [hidden]="domain.currentSelectedRecord.status != 'I'" (click)="reactivateSegment()">
-                    {{ vari[0].REACTIVATE }}
+                    {{ lang().REACTIVATE }}
                 </button>
             </div>
         </div>
@@ -29,15 +29,15 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_2" attr.title="{{vari[0].GRID_VIEW}}" class="inner_tab wrap-lablel" routerLink="/app/assettransaction/assettransactiongridview"
+                <a id="tab_2" attr.title="{{lang().GRID_VIEW}}" class="inner_tab wrap-lablel" routerLink="/app/assettransaction/assettransactiongridview"
                     aria-controls="tab_disposition" role="tab">
-                    {{vari[0].LIST}}
+                    {{lang().LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
-                <a id="tab_2" attr.title="{{vari[0].ASSET_TRANSACTION}}" class="inner_tab wrap-lablel" routerLink="/app/assettransaction/assettransactionformview"
+                <a id="tab_2" attr.title="{{lang().ASSET_TRANSACTION}}" class="inner_tab wrap-lablel" routerLink="/app/assettransaction/assettransactionformview"
                     aria-controls="tab_disposition" role="tab">
-                    {{vari[0].ASSET_TRANSACTION}}
+                    {{lang().ASSET_TRANSACTION}}
                 </a>
             </li>
 
@@ -53,8 +53,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='assetTransactionButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
-                <button id='assetTransactionButton11' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteSegment()">{{vari[0].YES}}</button>
+                <button id='assetTransactionButton10' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().NO}}</button>
+                <button id='assetTransactionButton11' type="button" class="btn-sm btn-primary" data-dismiss="modal" (click)="deleteSegment()">{{lang().YES}}</button>
             </div>
         </div>
     </div>
@@ -66,7 +66,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='assetTransactionButton12' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button id='assetTransactionButton12' type="button" class="btn-sm btn-primary" data-dismiss="modal">{{lang().OK}}</button>
             </div>
         </div>
     </div>

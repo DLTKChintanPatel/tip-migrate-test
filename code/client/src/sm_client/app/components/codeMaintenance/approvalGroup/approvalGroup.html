@@ -2,11 +2,11 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-3">
-            <h4>{{ vari[0].APPROVAL_GROUP}}</h4>
+            <h4>{{ lang().APPROVAL_GROUP}}</h4>
         </div>
         <div class="col-sm-3">
             <span *ngIf="!domain.viewOnly && domain.currentSelectedRecord?.rstatus == 'I'">
-                <button id='approvalGroupButton1' class="btn btn-primary btn-md" type="button" [disabled]="domain.currentSelectedRecord?.businessUnit != userData.businessUnit" (click)="reactivate()">{{vari[0].REACTIVATE}}</button>
+                <button id='approvalGroupButton1' class="btn btn-primary btn-md" type="button" [disabled]="domain.currentSelectedRecord?.businessUnit != userData.businessUnit" (click)="reactivate()">{{lang().REACTIVATE}}</button>
             </span>
         </div>
         <div class="col-md-5 col-sm-6">
@@ -25,18 +25,18 @@
         <div class="col-md-5 col-sm-5">
             <div class="row">
                 <div class="col-md-10">
-                    <label>{{ vari[0].APPROVAL_GROUP}}</label>
+                    <label>{{ lang().APPROVAL_GROUP}}</label>
                     <input id="headerApprovalGroup" type="text" [(ngModel)]="domain.currentSelectedRecord.approvalGroup" class="form-control" readonly name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].APPROVAL_GROUP, 'Approval_Group', '410c9a541eee71035ae983239f83bee7d399d21835f2f48d16b74588ad24fb9e:0')" >
+                    (focus)="helpModalListener(lang().APPROVAL_GROUP, 'Approval_Group', '410c9a541eee71035ae983239f83bee7d399d21835f2f48d16b74588ad24fb9e:0')" >
                 </div>
             </div>
         </div>
         <div class="col-md-5 col-sm-5">
             <div class="row">
                 <div class="col-md-3">
-                    <label>{{ vari[0].BUSINESS_UNIT}}</label>
+                    <label>{{ lang().BUSINESS_UNIT}}</label>
                     <input id="headerBusinessUnit" type="text" [(ngModel)]="domain.currentSelectedRecord.businessUnit" class="form-control" readonly name="none" autocomplete="off"
-                    (focus)="helpModalListener(vari[0].BUSINESS_UNIT, 'Business_Unit', '410c9a541eee71035ae983239f83bee7d399d21835f2f48d16b74588ad24fb9e:1')" >
+                    (focus)="helpModalListener(lang().BUSINESS_UNIT, 'Business_Unit', '410c9a541eee71035ae983239f83bee7d399d21835f2f48d16b74588ad24fb9e:1')" >
                 </div>    
                 <div class="col-md-7">
                 </div >
@@ -48,27 +48,27 @@
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
             <li id="caList" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:7em">
-                <a id="tab_7" attr.title="{{vari[0].QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/approvalgroup/approvalgroupquery']" aria-controls="tab_disposition"
+                <a id="tab_7" attr.title="{{lang().QUERY}}" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/approvalgroup/approvalgroupquery']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].QUERY}}
+                    {{lang().QUERY}}
                 </a>
             </li>
             <li id="caList" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:7em">
-                <a id="tab_7" attr.title="{{vari[0].LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/approvalgroup/approvalgrouplist']" aria-controls="tab_disposition"
+                <a id="tab_7" attr.title="{{lang().LIST}}" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/approvalgroup/approvalgrouplist']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].LIST}}
+                    {{lang().LIST}}
                 </a>
             </li>
             <li id="caList" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}">
-                <a id="tab_7" attr.title="{{vari[0].APPROVAL_GROUP}}" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/approvalgroup/approvalgroupformview']" aria-controls="tab_disposition"
+                <a id="tab_7" attr.title="{{lang().APPROVAL_GROUP}}" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/approvalgroup/approvalgroupformview']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].APPROVAL_GROUP}}
+                    {{lang().APPROVAL_GROUP}}
                 </a>
             </li>
             <li id="supplierAccessTab" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}">
-                <a id="tab_7" attr.title="{{vari[0].SUPPLIER_ACCESS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/approvalgroup/approvalgroupsupplieraccess']" aria-controls="tab_disposition"
+                <a id="tab_7" attr.title="{{lang().SUPPLIER_ACCESS}}" class="inner_tab wrap-lablel" [routerLink]="['/app/codemaintenance/approvalgroup/approvalgroupsupplieraccess']" aria-controls="tab_disposition"
                     role="tab">
-                    {{vari[0].SUPPLIER_ACCESS}}
+                    {{lang().SUPPLIER_ACCESS}}
                 </a>
             </li>
         </ul>
@@ -83,7 +83,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button id='approvalGroupButton10' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vari[0].OK}}</div></button>
+                <button id='approvalGroupButton10' type="button" class="btn btn-primary" data-dismiss="modal" attr.title="{{lang().OK}}"><div class="fixed-length" style="width: 30px;">{{lang().OK}}</div></button>
             </div>
         </div>
     </div>

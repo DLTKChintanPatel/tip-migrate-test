@@ -50,7 +50,6 @@ import { TipAttributeDirectivesModule } from 'src/sm_client/app/common/tipAttrib
 export class AssetRepairQuery extends BaseComponentController implements OnInit, OnDestroy {
     assetRepairQueryService: AssetRepairQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: AssetRepairDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -152,14 +151,14 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
             this.assetRepairQueryService.getGTMasterRecord(params).subscribe(data => {
                 if (data) {
                     if (this.userData.gtData.stockRoomList.findIndex(item => item.gtype == data.gtype && item.stockRoom == data.stockRoom) == -1) {
-                        let warningMessage = this.vari[0].CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION;
+                        let warningMessage = this.lang().CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             setTimeout(() => {
                                 $('#repairAssetNumber').focus();
                             }, 100);
                         });
                     } else if (this.userData.gtData.gtPwadmin.limitRepairToCurrGtype === 'T' && (data.gtype != this.userData.gtData.gtype || data.stockRoom != this.userData.gtData.stockRoom)) {
-                        let warningMessage = this.vari[0].CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION;
+                        let warningMessage = this.lang().CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             setTimeout(() => {
                                 $('#repairAssetNumber').focus();
@@ -167,7 +166,7 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
                         });
                     }
                 } else {
-                    let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_ASSET_NUMBER;
+                    let warningMessage = this.lang().PLEASE_ENTER_A_VALID_ASSET_NUMBER;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         setTimeout(() => {
                             $('#repairAssetNumber').focus();
@@ -210,7 +209,7 @@ export class AssetRepairQuery extends BaseComponentController implements OnInit,
             .subscribe( data => {
                 console.log( 'listAssetRepair: ', data );
                 if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data?.gtRepairList;

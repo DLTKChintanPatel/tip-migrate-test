@@ -1,6 +1,7 @@
 import lodash from 'lodash';
 import $log from 'hlog';
 import { Router } from '@angular/router';
+import { signal } from '@angular/core';
 import { TipSharedService } from "../../sharedTools/tipSharedService.service";
 import BaseComponentController from "../baseComponent.controller";
 import { AmRecordAndDescriptionDTOModified, AuditProcessDomain } from "./auditProcess.domain";
@@ -33,10 +34,10 @@ import { AmRecord } from 'src/sm_client/app/common/dataservice/domain/amRecord.m
 
 export class AuditProcessCommonController extends BaseComponentController {
     isAmSchedulingDisabled: boolean;
-    customElementData: any = {};
+    customElementData = signal<any>({});
     hasCustomElement: boolean;
     isCustomElementUpdated: boolean;
-    adminDrawerView: TipQaUiElement[] = [];
+    adminDrawerView = signal<TipQaUiElement[]>([]);
     isFromAmUIConfig: boolean;
     lookUpUIElementById: Map<TipQaUiElementId, TipQaUiElement>;
     dataSegmentFindForm = new LazyLoadedChildHelper<DataSegmentFindFormComponent>();
@@ -48,9 +49,9 @@ export class AuditProcessCommonController extends BaseComponentController {
     constructor(public name: string, public auditProcessService: AuditProcessService, public domain: AuditProcessDomain, public tipSharedService: TipSharedService, public notificationService: NotificationService, protected router: Router) {
         super(name, tipSharedService.angularDataService, tipSharedService.navigationService, domain, tipSharedService, router);
         if (this.userData.menuAccessMap.AMfrmAmType472 && this.userData.menuAccessMap.AMfrmAmType472.accessType) {
-            this.domain.userHasViewAccessAmType = this.userData.menuAccessMap.AMfrmAmType472.accessType == 'E' ? true : false;
+            this.domain.userHasViewAccessAmType.set(this.userData.menuAccessMap.AMfrmAmType472.accessType == 'E' ? true : false);
         } else {
-            this.domain.userHasViewAccessAmType = true;
+            this.domain.userHasViewAccessAmType.set(true);
         }
         this.recordLockIsProcessing = false;
     }
@@ -108,7 +109,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     lockAuditRecord(amsn: number): Promise<RecordLockStatusDTO> {
-        if (this.domain.lockedSn != this.domain.amRecord.amsn && !this.recordLockIsProcessing) {
+        if (this.domain.lockedSn() != this.domain.amRecord.amsn && !this.recordLockIsProcessing) {
             this.recordLockIsProcessing = true;
             return this.lockAudit(amsn).then((result)=>{
                 this.recordLockIsProcessing = false;
@@ -193,7 +194,7 @@ export class AuditProcessCommonController extends BaseComponentController {
             this.setScreenViewOnly(true);
             let message = this.generateRecordLockInfoMessage(data);
             this.domain.recordLockStatusMessage = lodash.cloneDeep(message);
-            this.domain.lockedByOther = true;
+            this.domain.lockedByOther.set(true);
             this.tipSharedService.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
             this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
@@ -207,12 +208,12 @@ export class AuditProcessCommonController extends BaseComponentController {
                 "onClickOkInPrompt": () => this.clearRecordChanged()
             });
         } else {
-            this.domain.lockedByOther = false;
+            this.domain.lockedByOther.set(false);
         }
     }
 
     clearRecordChanged() {
-        this.domain.recordChanged = false;
+        this.domain.recordChanged.set(false);
     }
 
     addDataSegment(): void {
@@ -236,7 +237,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                 } else {
                     let newElement = lodash.cloneDeep(selectedElements[i]);
                     let newElementToAdd = this.prepareElementToDisplay(newElement, true, true);
-                    this.adminDrawerView.push(newElementToAdd);
+                    this.adminDrawerView.update(view => [...view, newElementToAdd]);
                     this.lookUpUIElementById.set(newElementToAdd.id, newElementToAdd);
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
@@ -258,7 +259,7 @@ export class AuditProcessCommonController extends BaseComponentController {
             "moduleName":   "AM",
             "screenName":   this.name
         };
-        this.customElementData = {};
+        this.customElementData.set({});
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.auditProcessService.getAllCustomElements(params)).then(data => {
                 if (data.message) {
@@ -269,10 +270,10 @@ export class AuditProcessCommonController extends BaseComponentController {
                         this.isCustomElementUpdated = false;
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
-                            let index = this.adminDrawerView.findIndex(element => element.id === data.elements[i].elementId);
+                            let index = this.adminDrawerView().findIndex(element => element.id === data.elements[i].elementId);
                             if (index === -1) {
-                                this.adminDrawerView.push(data.elements[i]);
-                            }                           
+                                this.adminDrawerView.update(view => [...view, data.elements[i]]);
+                            }
                             this.prepareElementToDisplay(data.elements[i], this.tipSharedService.stateInfoService.getCurrentState().includes('amtypeuiconfig'), index === -1);
                         }
                     }
@@ -326,16 +327,16 @@ export class AuditProcessCommonController extends BaseComponentController {
                 }
             }
         }
-        elementToView.dataSource = this.customElementData;
+        elementToView.dataSource = this.customElementData();
         elementToView.ngChangeEvent = this.dataModified.bind(this);
         elementToView.zoomMemoEvent = this.openZoomMemoForm.bind(this);
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
         if (elementToView.defaultSelectedOption) {
-            this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+            this.customElementData.update(data => ({...data, [elementToView.bindValue]: elementToView.defaultSelectedOption}));
         } else {
-            this.customElementData[elementToView.bindValue] = null;
+            this.customElementData.update(data => ({...data, [elementToView.bindValue]: null}));
         }
         if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
@@ -412,33 +413,36 @@ export class AuditProcessCommonController extends BaseComponentController {
                             case 'checkbox':
                             case 'dropdown':
                             case 'radiogroup':
-                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                this.customElementData.update(data => ({...data, [dataFromDb[i].elementId]: dataFromDb[i].textValue}));
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
                                 if ( dataFromDb[i].textMtsn ) {
                                     this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
-                                        value.memoTextOriginal = lodash.cloneDeep(this.customElementData[ dataFromDb[i].elementId ]);
+                                        this.customElementData.update(customData => ({...customData, [dataFromDb[i].elementId]: data.text}));
+                                        value.memoTextOriginal = lodash.cloneDeep(this.customElementData()[dataFromDb[i].elementId]);
                                     });
                                 } else {
-                                    this.customElementData[ dataFromDb[i].elementId ] = "";
+                                    this.customElementData.update(data => ({...data, [dataFromDb[i].elementId]: ""}));
                                 }
                                 if ( dataFromDb[i].attachmentGrp ) {
                                     value.attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
                             case 'number':
-                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
+                                this.customElementData.update(data => ({...data, [dataFromDb[i].elementId]: dataFromDb[i].numberValue}));
                                 break;
                             case 'date':
                             case 'datetime':
-                                this.customElementData[ dataFromDb[i].elementId ] = frmtDateToDate( dataFromDb[i].dateValue );
+                                this.customElementData.update(data => ({...data, [dataFromDb[i].elementId]: frmtDateToDate( dataFromDb[i].dateValue )}));
                                 break;
                             case 'timeControlled':
-                                this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
-                                this.customElementData[ dataFromDb[i].elementId + 'ev2'] = frmtDateToDate( dataFromDb[i].startTime, true );
-                                this.customElementData[ dataFromDb[i].elementId + 'ev3'] = frmtDateToDate( dataFromDb[i].endTime, true );
+                                this.customElementData.update(data => ({
+                                    ...data,
+                                    [dataFromDb[i].elementId]: dataFromDb[i].elapsedTime,
+                                    [dataFromDb[i].elementId + 'ev2']: frmtDateToDate( dataFromDb[i].startTime, true ),
+                                    [dataFromDb[i].elementId + 'ev3']: frmtDateToDate( dataFromDb[i].endTime, true )
+                                }));
                                 break;
                             default:
                                 break;
@@ -522,19 +526,25 @@ export class AuditProcessCommonController extends BaseComponentController {
     /**Creat custom element data dto for save request*/
     createCustomElementDataDto() {
         let customElementDataDTO = [];
-        if (this.customElementData) {
+        const customData = this.customElementData();
+        if (customData) {
             //TODO: Time duration element for AM
-            for (let key in this.customElementData) {
-                if (key.includes('ev2') && !this.customElementData[key.replace('ev2', '')]) {
+            const updates: any = {};
+            for (let key in customData) {
+                if (key.includes('ev2') && !customData[key.replace('ev2', '')]) {
                     let newKey = key.replace('ev2', '');
-                    this.customElementData[newKey] = "";
+                    updates[newKey] = "";
                 }
-                if (key.includes('ev3') && !this.customElementData[key.replace('ev3', '')]) {
+                if (key.includes('ev3') && !customData[key.replace('ev3', '')]) {
                     let newKey = key.replace('ev3', '');
-                    this.customElementData[newKey] = "";
+                    updates[newKey] = "";
                 }
             }
-            for (let key in this.customElementData) {
+            if (Object.keys(updates).length > 0) {
+                this.customElementData.update(data => ({...data, ...updates}));
+            }
+            const currentData = this.customElementData();
+            for (let key in currentData) {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data: any = {};
                     data.elementId = parseInt(key);
@@ -544,11 +554,11 @@ export class AuditProcessCommonController extends BaseComponentController {
                         case 'checkbox':
                         case 'dropdown':
                         case 'radiogroup':
-                            data.textValue = this.customElementData[key];
+                            data.textValue = currentData[key];
                             break;
                         case 'textarea':
                         case 'attachmentbarWithTextarea':
-                            data.memoText = this.customElementData[key];
+                            data.memoText = currentData[key];
                             if (data.memoText != this.lookUpUIElementById.get(data.elementId).memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
@@ -557,16 +567,16 @@ export class AuditProcessCommonController extends BaseComponentController {
                             }
                             break;
                         case 'number':
-                            data.numberValue = Number(this.customElementData[key]);
+                            data.numberValue = Number(currentData[key]);
                             break;
                         case 'date':
                         case 'datetime':
-                            data.dateValue = this.customElementData[key] ? dateToFrmtDateDetailedWithoutAmPm(this.customElementData[key], true) : null;
+                            data.dateValue = currentData[key] ? dateToFrmtDateDetailedWithoutAmPm(currentData[key], true) : null;
                             break;
                         case 'timeControlled'://TODO
-                            // data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
-                            // data.endTime = this.customElementData[key + 'ev3']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev3'], true ) : null;
-                            // data.elapsedTime = this.customElementData[key]? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
+                            // data.startTime = currentData[key + 'ev2']? this.frmtDateDetailedToDate( currentData[key + 'ev2'], true ) : null;
+                            // data.endTime = currentData[key + 'ev3']? this.frmtDateDetailedToDate( currentData[key + 'ev3'], true ) : null;
+                            // data.elapsedTime = currentData[key]? this.frmtDateDetailedToDate( currentData[key], true ) : null;
                             break;
                         default:
                             break;
@@ -579,8 +589,8 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     checkRecordLockStatus(lockSn: number) {
-        let previouslock = lodash.cloneDeep(this.domain.lockedByOther);
-        this.domain.lockedByOther = false;
+        let previouslock = lodash.cloneDeep(this.domain.lockedByOther());
+        this.domain.lockedByOther.set(false);
         this.domain.recordLockStatusMessage = "";
         let params: RecordLockingRequestDTO = {
             "businessUnit": this.userData.businessUnit,
@@ -611,7 +621,7 @@ export class AuditProcessCommonController extends BaseComponentController {
                     }
                 } else {
                     if(previouslock) {
-                        this.domain.isRecordRefreshing = true;
+                        this.domain.isRecordRefreshing.set(true);
                         this.domain.dispatchEvent("RECORD_REFRESHED");
                     }
                     this.updateLockStatus(0, false)
@@ -642,16 +652,16 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     updateLockStatus(lockSn: number, lockByOther: boolean) {
-        this.domain.lockedSn = lockSn;
-        this.domain.lockedByOther = lockByOther;
+        this.domain.lockedSn.set(lockSn);
+        this.domain.lockedByOther.set(lockByOther);
     }
 
     markRecordChanged() {
-        this.domain.recordChanged = true;
+        this.domain.recordChanged.set(true);
     }
 
     generateRecordLockInfoMessage(recordLockInfoObj) {
-        let message = !isNullOrEmpty(recordLockInfoObj.recordLockMessage) ? this.getVariMessage(recordLockInfoObj.recordLockMessage) : this.vari[0].RECORD_LOCK_INFO_MESSAGE;
+        let message = !isNullOrEmpty(recordLockInfoObj.recordLockMessage) ? this.getVariMessage(recordLockInfoObj.recordLockMessage) : this.lang().RECORD_LOCK_INFO_MESSAGE;
         message = message.replace('%1%', recordLockInfoObj.lockedBy);
         message = message.replace('%2%', recordLockInfoObj.lockedByName);
         message = message.replace('%3%', dateToFrmtDateDetailed(frmtDateToDate(recordLockInfoObj.dateLocked)));
@@ -689,11 +699,11 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     setCaRequired(val) {
-        this.domain.caRequired = val;
+        this.domain.caRequired.set(val);
     }
 
     isReocredReadOnly(): boolean {
-        if ( this.domain.lockedByOther || this.domain.isAuditReadOnly
+        if ( this.domain.lockedByOther() || this.domain.isAuditReadOnly()
             || ( this.domain?.getSelectedListRow()?.RStatus == "I")
             || (this.domain?.getSelectedListRow()?.businessUnit != this.userData.businessUnit)
             || (this.domain?.getSelectedListRow()?.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T'
@@ -722,7 +732,7 @@ export class AuditProcessCommonController extends BaseComponentController {
     }
 
     unlockAudit(cleanup?: boolean): void {
-        if (!this.domain.lockedByOther && this.domain.amRecord?.amsn) {
+        if (!this.domain.lockedByOther() && this.domain.amRecord?.amsn) {
             let params: RecordLockingRequestDTO = {
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
@@ -731,15 +741,15 @@ export class AuditProcessCommonController extends BaseComponentController {
             };
             $log.info('Unlocking audit record - params:', params);
             this.auditProcessService.unlockAudit(params, cleanup || false).subscribe();
-            this.domain.lockedSn = 0;
+            this.domain.lockedSn.set(0);
         }
     }
 
     override hasUnsavedChanges(): boolean {
-        $log.info("Audit hasUnsavedChanges called - recordChanged:", this.domain.recordChanged);
+        $log.info("Audit hasUnsavedChanges called - recordChanged:", this.domain.recordChanged());
 
         // Check if record has been modified
-        if (this.domain.recordChanged) {
+        if (this.domain.recordChanged()) {
             $log.info("Audit has unsaved changes - recordChanged flag is true");
             return true;
         }
@@ -749,7 +759,7 @@ export class AuditProcessCommonController extends BaseComponentController {
 
     override unlockRecordsOnExit(): void {
         $log.info("Unlocking Audit records on confirmed exit");
-        if (this.domain.amRecord?.amsn && this.domain.lockedSn !== 0) {
+        if (this.domain.amRecord?.amsn && this.domain.lockedSn() !== 0) {
             this.unlockAudit(true);
         }
     }

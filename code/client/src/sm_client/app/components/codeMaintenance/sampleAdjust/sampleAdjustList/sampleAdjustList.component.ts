@@ -26,7 +26,6 @@ export class SampleAdjustList extends BaseComponentController implements OnInit,
     sampleAdjustListService: SampleAdjustListService;
     domain: SampleAdjustDomain;
     angularDataService: AngularDataService;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<TempEmptyModel> = {};
     @ViewChild(GenericCodeMaintenanceListComponent) codeMaintenanceListComponent: GenericCodeMaintenanceListComponent;
 
@@ -42,8 +41,6 @@ export class SampleAdjustList extends BaseComponentController implements OnInit,
 
         this.domain = sampleAdjustDomain;
         this.angularDataService = angularDataService;
-
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -53,7 +50,7 @@ export class SampleAdjustList extends BaseComponentController implements OnInit,
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GAutoLevelDTO, SampleAdjustDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
-            this.sampleAdjustListService.getListGridColumns(this.vari[0]),
+            this.sampleAdjustListService.getListGridColumns(this.lang()),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

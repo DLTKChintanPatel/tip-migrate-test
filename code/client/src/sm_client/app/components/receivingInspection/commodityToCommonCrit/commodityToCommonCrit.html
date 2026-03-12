@@ -1,6 +1,6 @@
-<tip-code-maintenance titleLabel="COMMODITY_TO_COMMON_RELATION" [lang]="vari[0]" [domain]="domain">
+<tip-code-maintenance titleLabel="COMMODITY_TO_COMMON_RELATION" [lang]="lang()" [domain]="domain">
     
-    <tip-code-maintenance-header-button-row headerButtonRow [lang]="vari[0]" [domain]="domain" 
+    <tip-code-maintenance-header-button-row headerButtonRow [lang]="lang()" [domain]="domain" 
     [showNewButton]="false" [showDeleteButton]="false" [showSaveCancelButton]="false" [showReactivateButton]="false">
     </tip-code-maintenance-header-button-row>
 
@@ -8,7 +8,7 @@
         <div class="col-md-6 col-sm-5">
             <div class="row">
                 <div class="col-md-4">
-                    <label>{{vari[0].COMMODITY_CODE}}</label>
+                    <label>{{lang().COMMODITY_CODE}}</label>
                 </div>
                 <div class="col-md-5">
                     <input type="text" id="commodityCode" class="form-control" [value]="domain.currentSelectedRecord?.commRefNum" readonly name="commodityCode" name="commodityCode"
@@ -19,7 +19,7 @@
         <div class="col-md-6 col-sm-5">
             <div class="row">
                 <div class="col-md-5">
-                    <label>{{vari[0].DESCRIPTION}}</label>
+                    <label>{{lang().DESCRIPTION}}</label>
                 </div>
                 <div class="col-md-7">
                     <input type="text" id="commCodeDesc" class="form-control" [value]="domain.currentSelectedRecord?.commDesc" readonly name="commCodeDesc" name="commCodeDesc"
@@ -28,7 +28,7 @@
              </div>
         </div>       
     </div>
-    <tip-code-maintenance-tabs tabs [lang]="vari[0]" [tabInfoList]="domain.getTabInfoList()">
+    <tip-code-maintenance-tabs tabs [lang]="lang()" [tabInfoList]="domain.getTabInfoList()">
     </tip-code-maintenance-tabs>
 
 </tip-code-maintenance>

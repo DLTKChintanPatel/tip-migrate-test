@@ -1,5 +1,5 @@
 'use strict';
-import { AfterViewInit, Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, ElementRef, EventEmitter, OnInit, Output, ViewChild, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AngularDataService } from "src/sm_client/app/common/dataservice/angularDataService.service";
@@ -19,14 +19,13 @@ import { GridComponent } from "src/sm_client/app/components/tipBasicComponents/g
     ]
 })
 export class MaterialExpirationWarningMessagesComponent implements OnInit, AfterViewInit {
-    @Input() lang: any;
+    lang = input<any>();
     @Output() onOverrideClicked = new EventEmitter<any>();
     @Output() onCancelClicked = new EventEmitter<any[]>();
     name: string;
     angularDataService: AngularDataService;
     materialExpirationWarningMessagesListGridContainer: string;
     userData: any;
-    vari: any;
     thisScope: MaterialExpirationWarningMessagesComponent;
     materialExpirationWarningMessagesListGridConfig: TipGridConfig<any>;
     materialExpirationWarningMessagesListGridData: any[];
@@ -42,7 +41,6 @@ export class MaterialExpirationWarningMessagesComponent implements OnInit, After
         this.angularDataService = this.tipSharedService.angularDataService;
         this.materialExpirationWarningMessagesListGridContainer = 'materialExpirationWarningMessagesListGridContainer';
         this.userData = this.angularDataService.getUser().getUserData();
-        this.vari = this.angularDataService.returnLanguage();
         this.materialExpirationWarningMessagesListGridData = [];
     }
 
@@ -57,7 +55,7 @@ export class MaterialExpirationWarningMessagesComponent implements OnInit, After
 
     getMaterialExpirationWarningMessagesListGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.materialExpirationWarningMessagesListGridContainer);   //Load default config from Grid Component
-        gridConfig['columns'] = this.getMaterialExpirationWarningMessagesListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.getMaterialExpirationWarningMessagesListGridColumns(this.lang());
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {

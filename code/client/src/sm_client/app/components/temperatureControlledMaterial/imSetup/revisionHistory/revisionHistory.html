@@ -4,9 +4,9 @@
         <div class='col-xs-12'>
             <tip-grid
                 [gridContainer]="gridContainer"
-                [gridConfig]="gridConfig"
-                [results]="domain.originalGridData"
-                [lang]="vari[0]"
+                [gridConfig]="gridConfig()"
+                [results]="gridResults()"
+                [lang]="lang()"
                 [stateGenericName]="gridGenericName"
                 [gridHelper]="gridHelper">
             </tip-grid>

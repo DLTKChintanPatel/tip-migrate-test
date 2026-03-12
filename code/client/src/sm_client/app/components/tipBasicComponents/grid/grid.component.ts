@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild, OnInit, TemplateRef, QueryList, OnChanges, inject } from '@angular/core';
+import { Component, Input, ViewChild, OnInit, TemplateRef, QueryList, OnChanges, inject, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import lodash from 'lodash';
@@ -44,11 +44,12 @@ export class GridComponent implements OnInit, OnChanges {
 	@Input() gridConfig: TipGridConfig<any>;
 	@Input() gridContainer: string;
 	@Input() stateGenericName: string;
-	@Input() lang: any;
+	lang = input<any>();
 	@Input() gridHelper?: GridHelper;
 	@Input() templates?: TipGridDxTemplates[]
 	@ViewChild(DxDataGridComponent) dataGrid: DxDataGridComponent;
 	LOADING_WHEEL_PAUSE_LATENCY: number = 3000;
+	private loadIndicatorTimer: ReturnType<typeof setTimeout>;
 
 	@Input() currentGridState: TipPaginatedGridStateInfo;
 	rowClickTracker?: TipGridRowCickTrackerType;
@@ -387,6 +388,8 @@ export class GridComponent implements OnInit, OnChanges {
 			return;
 		}
 
+		this.hideLoadIndicator();
+
 		superOnContentReady(e);
 
 		const dataGrid = e.component;
@@ -451,7 +454,7 @@ export class GridComponent implements OnInit, OnChanges {
 							rowData: pageData[0]
 						}
 						this.selectGridPageRows([row], false, false, true);
-					}
+						}
 					if (this.performTaskAfterQueryFunc) {
 						this.performTaskAfterQueryFunc();
 					}
@@ -746,7 +749,7 @@ export class GridComponent implements OnInit, OnChanges {
 	}
 
 	setLoadIndicatorAfterPause(): void {
-		setTimeout(() => {
+		this.loadIndicatorTimer = setTimeout(() => {
 			this.gridConfig.loadPanel = {
 				showIndicator: true,
 				showPane: true,
@@ -756,6 +759,7 @@ export class GridComponent implements OnInit, OnChanges {
 	}
 
 	hideLoadIndicator(): void {
+		clearTimeout(this.loadIndicatorTimer);
 		this.gridConfig.loadPanel = {
 			showIndicator: false,
 			showPane: false,
@@ -764,7 +768,7 @@ export class GridComponent implements OnInit, OnChanges {
 	}
 
 	getGridInstance() {
-		return this.dataGrid.instance;
+		return this.dataGrid?.instance;
 	}
 
 	closeModal(modal: string) {
@@ -826,24 +830,25 @@ export class GridComponent implements OnInit, OnChanges {
         const customStore = new CustomStore({
             "key": key,
             "load": (loadOptions) => {
-                if(this.isValidLoadOptions(loadOptions)) {
-
-                    const plainObject: { [key: string]: string } = this.extractValidLoadOptionsAsPlainObject(loadOptions);
-                    if (useParamsFilter) {
-                        plainObject.filter = params.loadOptions?.filter;
-                        useParamsFilter = false;
-                    }
-                    if (plainObject) {
-                        params.loadOptions = plainObject;
-                    }
-                    params.exportingData = !!this.isExporting;
-                    params.requireTotalCount = true;
-                    return queryFunc(params).then((response => {
-						const shouldUpdateGridState = !params.exportingData && !!params.loadOptions?.take && this.isListGrid;
-						this.doCommonTasksAfterQuery(response, shouldUpdateGridState);
-						return response;
-					}))
+                if(!this.isValidLoadOptions(loadOptions)) {
+                    return Promise.resolve([]);
                 }
+
+                const plainObject: { [key: string]: string } = this.extractValidLoadOptionsAsPlainObject(loadOptions);
+                if (useParamsFilter) {
+                    plainObject.filter = params.loadOptions?.filter;
+                    useParamsFilter = false;
+                }
+                if (plainObject) {
+                    params.loadOptions = plainObject;
+                }
+                params.exportingData = !!this.isExporting;
+                params.requireTotalCount = true;
+                return queryFunc(params).then((response => {
+					const shouldUpdateGridState = !params.exportingData && !!params.loadOptions?.take && this.isListGrid;
+					this.doCommonTasksAfterQuery(response, shouldUpdateGridState);
+					return response;
+				}))
             }
         });
 

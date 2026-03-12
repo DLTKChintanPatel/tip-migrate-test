@@ -7,7 +7,7 @@
                 [gridConfig]="gridSecurityGroupListConfig" 
                 [results]="securityGroupList" 
                 [stateGenericName]="gridSecurityGroupGenericName"
-                [lang]="vari[0]"
+                [lang]="lang()"
                 [templates]="[{templateName: 'downloadModuleTypeSettingsTemplate', template: downloadModuleTypeSettingsTemplate}]"
                 >
             </tip-grid>
@@ -24,4 +24,4 @@
     </div>
 </ng-template>
 
-<download-module-type-settings [lang]="vari[0]"></download-module-type-settings>
+<download-module-type-settings [lang]="lang()"></download-module-type-settings>

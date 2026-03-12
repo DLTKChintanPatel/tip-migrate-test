@@ -71,7 +71,7 @@ export class GlobalProductParametersActivationComponent extends GlobalProductPar
 
     transactionLogWarning() : void {
         if (this.domain.currentSelectedRecord.enableExternalTransLogging == 'T') {
-            this.showWarningMessage(this.vari[0].ENABLE_TRANSACTION_LOG_WARNING_MESSAGE);
+            this.showWarningMessage(this.lang().ENABLE_TRANSACTION_LOG_WARNING_MESSAGE);
         }
     }
 

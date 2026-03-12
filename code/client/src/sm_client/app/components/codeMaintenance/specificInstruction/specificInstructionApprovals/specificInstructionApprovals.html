@@ -4,16 +4,16 @@
          [style.opacity]="domain.lockedByOther ? '0.6' : '1'"
          [style.user-select]="domain.lockedByOther ? 'none' : 'auto'">
         <generic-approval [planItem]="'INSTRUCTIONS'"
-            [planNumber]="domain.currentSelectedSpecificInstructionRecord.planNumber"
-            [planRevision]="domain.currentSelectedSpecificInstructionRecord.planRevision"
-            [businessUnit]="domain.currentSelectedSpecificInstructionRecord.businessUnit"
-            [itemValue]="domain.currentSelectedSpecificInstructionRecord.operationCode"
-            [parentObject]="domain.currentSelectedSpecificInstructionRecord"
-            [revision]="domain.currentSelectedSpecificInstructionRecord.specInstRev"
-            [planApprovalStatus]="domain.currentSelectedSpecificInstructionRecord.planApprovalStatus"
-            [viewOnly]="screenIsViewOnly"
-            [planApprovalType]="domain.currentSelectedSpecificInstructionRecord.planApprovalType"
-            [specInstSn]="domain.currentSelectedSpecificInstructionRecord.specInstSn"
+            [planNumber]="domain.currentSelectedSpecificInstructionRecord().planNumber"
+            [planRevision]="domain.currentSelectedSpecificInstructionRecord().planRevision"
+            [businessUnit]="domain.currentSelectedSpecificInstructionRecord().businessUnit"
+            [itemValue]="domain.currentSelectedSpecificInstructionRecord().operationCode"
+            [parentObject]="domain.currentSelectedSpecificInstructionRecord()"
+            [revision]="domain.currentSelectedSpecificInstructionRecord().specInstRev"
+            [planApprovalStatus]="domain.currentSelectedSpecificInstructionRecord().planApprovalStatus"
+            [viewOnly]="screenIsViewOnly()"
+            [planApprovalType]="domain.currentSelectedSpecificInstructionRecord().planApprovalType"
+            [specInstSn]="domain.currentSelectedSpecificInstructionRecord().specInstSn"
             [parentVm]="this">
         </generic-approval>
     </div>

@@ -3641,10 +3641,10 @@ public class InterfaceToTipQaDataService {
                         countReceiverRecord = stgWoPickListDAO.referentialTraceabilityCount(
                                 stgWoPickList.getBusinessUnit(), stgWoPickList.getComponent(),
                                 stgWoPickList.getBatchLotCode());
-                        List<Object[]> lotControlledHeatCodes = stgWoPickListDAO.getLotControlledHeatCode(
+                        List<String> lotControlledHeatCodes = stgWoPickListDAO.getLotControlledHeatCode(
                                 stgWoPickList.getComponent(), stgWoPickList.getBatchLotCode(), businessUnit);
-                        for (Object[] heatCode : lotControlledHeatCodes) {
-                            heatCodes.add((String) heatCode[0]);
+                        for (String heatCode : lotControlledHeatCodes) {
+                            heatCodes.add(heatCode);
                         }
                     }
                 }
