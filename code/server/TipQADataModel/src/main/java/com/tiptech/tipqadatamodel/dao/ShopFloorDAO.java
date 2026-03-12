@@ -2184,7 +2184,11 @@ public class ShopFloorDAO extends BaseDAO {
         sqlBuilder.append("G_WORK_ORDERS.PLAN_NUMBER, \n");
         sqlBuilder.append("G_WORK_ORDERS.PLAN_REVISION, \n");
         sqlBuilder.append("G_WORK_ORDERS.ROUTE_NUMBER, \n");
-        sqlBuilder.append("SN_COUNT.WO_SERIAL_COUNT,  \n");
+        sqlBuilder.append("(SELECT COUNT(DISTINCT SERIALNUM) \n");
+        sqlBuilder.append(" FROM G_SERIAL_ASSIGN \n");
+        sqlBuilder.append(" WHERE G_SERIAL_ASSIGN.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER \n");
+        sqlBuilder.append(" AND G_SERIAL_ASSIGN.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT\n");
+        sqlBuilder.append(") WO_SERIAL_COUNT,  \n");
         sqlBuilder.append("G_ITEM_MASTER.TRACE_BY_SERIAL_NUMBER, \n");
         sqlBuilder.append("G_WORK_ORDERS.G_WORK_ORDERS_PK \n");
         
@@ -2207,10 +2211,7 @@ public class ShopFloorDAO extends BaseDAO {
         if (isSupplierRestricted) {
             sqlBuilder.append(utilDAO.joinWihPoLineOnPartNumber("G_WORK_ORDERS").toString());
         }
-
-        sqlBuilder.append("LEFT JOIN (SELECT WORK_ORDER, BUSINESS_UNIT, COUNT(DISTINCT SERIALNUM) AS WO_SERIAL_COUNT FROM G_SERIAL_ASSIGN " + lockString + " WHERE BUSINESS_UNIT = :businessUnit GROUP BY WORK_ORDER, BUSINESS_UNIT) SN_COUNT \n");
-        sqlBuilder.append("ON SN_COUNT.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SN_COUNT.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n");
-
+        
         // Where clause
         sqlBuilder.append("WHERE G_WORK_ORDERS.R_STATUS = 'A' \n");
         sqlBuilder.append("AND G_WORK_ORDERS.BUSINESS_UNIT = :businessUnit \n");
