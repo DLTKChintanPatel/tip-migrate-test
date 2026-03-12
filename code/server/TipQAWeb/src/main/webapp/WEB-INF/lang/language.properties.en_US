@@ -12175,6 +12175,7 @@ CUSTOM_FIELD_4=Custom Field 4
 NOT_ALL_FIELDS_REQUIRED_PLEASE_COMPLETE_REQUIRED_FIELDS=****Not all Fields Required. Please complete required fields per contract.
 WORK_ORDER_WITH_OPEN_NC=Work Order with open NC
 DM_VIEWER_LIST = DM Viewer List
+DELA=Dela
 THIS_GRID_LIST_CONFIGURATION_WILL_BE_USED_FOR_ANY_NON_AUTHENTICATED_DM_VIEWER_USER = This grid list configuration will be used for any non-authenticated DM Viewer user
 DEPARTMENT_BELIEVED_RESPONSIBLE=Department Believed Responsible
 MACHINE_NUMBER=Machine Number

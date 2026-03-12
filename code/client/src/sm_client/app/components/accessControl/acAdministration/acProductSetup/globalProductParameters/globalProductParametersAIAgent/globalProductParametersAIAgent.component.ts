@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit, Input, Output, EventEmitter} from '@angular/core';
+import {Component, OnDestroy, OnInit, Input, Output, EventEmitter, ChangeDetectorRef} from '@angular/core';
 import {TipSharedService} from 'src/sm_client/app/sharedTools/tipSharedService.service';
 import {GlobalProductParametersCommonController} from "../globalProductParametersCommon.controller";
 import {GlobalProductParametersDomain} from "../globalProductParameters.domain";
@@ -24,6 +24,7 @@ import {TipAttributeDirectivesModule} from '../../../../../../common/tipAttribut
 })
 export class GlobalProductParametersAIAgentComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy {
     domain: GlobalProductParametersDomain;
+    vari: any[];
 
     // Batch job control inputs (from parent DelaStatus component)
     @Input() indexingEnabled: boolean = false;
@@ -68,7 +69,8 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
         globalProductParametersDomain: GlobalProductParametersDomain,
         tipSharedService: TipSharedService,
         private globalProductParametersService: GlobalProductParametersService,
-        router: Router
+        router: Router,
+        private cdr: ChangeDetectorRef
     ) {
         super("globalProductParametersAIAgent", globalProductParametersDomain, tipSharedService, router);
         this.domain = globalProductParametersDomain;
@@ -76,6 +78,7 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
 
     ngOnInit(): void {
         super.onInit();
+        this.vari = this.angularDataService.returnLanguage();
 
         // Register this component's validation so the parent saveData() can call it before saving
         this.domain.validateDelaSetup = () => this.validateAllDelaFields();
@@ -370,12 +373,14 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
         clearTimeout(this.autoCloseTimer); // Risk 3: cancel timer if user closes manually
         this.showConnectionSuccess = false;
         this.connectionSuccessMessage = '';
+        this.cdr.detectChanges();
     }
 
     closeConnectionFailure(): void {
         clearTimeout(this.autoCloseTimer); // Risk 3: cancel timer if user closes manually
         this.showConnectionFailure = false;
         this.connectionFailureMessage = '';
+        this.cdr.detectChanges();
     }
 
     // Schedules auto-close for whichever connection dialog is currently open.
@@ -428,12 +433,14 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
                     this.scheduleAutoClose();
                 }
                 this.testEmbeddingConnectionInProgress = false;
+                this.cdr.detectChanges();
             },
             error: (error) => {
                 this.connectionFailureMessage = this.vari[0].AI_AGENT_EMBEDDING_CONNECTION_FAILED || 'Embedding Connection Failed';
                 this.showConnectionFailure = true;
                 this.scheduleAutoClose();
                 this.testEmbeddingConnectionInProgress = false;
+                this.cdr.detectChanges();
             }
         });
     }
@@ -478,12 +485,14 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
                     this.scheduleAutoClose();
                 }
                 this.testCompletionConnectionInProgress = false;
+                this.cdr.detectChanges();
             },
             error: (error) => {
                 this.connectionFailureMessage = this.vari[0].AI_AGENT_COMPLETION_CONNECTION_FAILED || 'Completion Connection Failed';
                 this.showConnectionFailure = true;
                 this.scheduleAutoClose();
                 this.testCompletionConnectionInProgress = false;
+                this.cdr.detectChanges();
             }
         });
     }
