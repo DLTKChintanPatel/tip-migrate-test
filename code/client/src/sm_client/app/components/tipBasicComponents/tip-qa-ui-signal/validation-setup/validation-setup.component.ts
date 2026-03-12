@@ -67,6 +67,12 @@ export class ValidationSetupComponent {
         this.iconChangeEvent();
     }
 
+    editWithoutReversingIconClicked(): void {
+        const el = this.element();
+        el.canEditWithoutReversing = el.isValidationIconDisabled ? el.canEditWithoutReversing : !el.canEditWithoutReversing;
+        this.iconChangeEvent();
+    }
+
     iconChangeEvent(): void {
         const el = this.element();
         if (!el.isValidationIconDisabled && el.typeCodeChangeEvent) {
