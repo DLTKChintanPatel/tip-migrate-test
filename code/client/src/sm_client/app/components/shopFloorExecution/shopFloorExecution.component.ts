@@ -7287,9 +7287,23 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.transactModalShelfLifeIsExpired = false;
 
             // REQ-1.3 / REQ-1.1: Handling Life — expired takes precedence over warning (REQ-1.3.1)
-            if (this.tempInventoryItemData?.handlingLifeExpirationDate) {
-                const hlExpDate = new Date(this.tempInventoryItemData.handlingLifeExpirationDate as string);
-                if (hlExpDate < now) {
+            // remainingHandlingLifeMinutes <= 0 is the definitive "expired" signal (avoids timezone-mismatch on handlingLifeExpirationDate)
+            const remainingHandlingMins = this.tempInventoryItemData?.remainingHandlingLifeMinutes != null
+                ? +(this.tempInventoryItemData.remainingHandlingLifeMinutes)
+                : null;
+            // Determine expiration date for display — prefer stored date, fall back to computing from minutes
+            const hlExpDate: Date = this.tempInventoryItemData?.handlingLifeExpirationDate
+                ? new Date(this.tempInventoryItemData.handlingLifeExpirationDate as string)
+                : (remainingHandlingMins != null
+                    ? new Date(now.getTime() + remainingHandlingMins * 60 * 1000)
+                    : null);
+            if (remainingHandlingMins != null && remainingHandlingMins <= 0) {
+                // Explicitly expired based on remaining minutes — use for decision; use hlExpDate for display
+                this.transactModalHandlingLifeIsExpired = true;
+                this.transactModalHandlingLifeWarning = this.getVariMessage('HANDLING_LIFE_EXPIRATION_DATE_HAS_EXPIRED')
+                    .replace('%1%', hlExpDate ? this.formatTransactWarningDate(hlExpDate) : '');
+            } else if (hlExpDate) {
+                if (hlExpDate <= now) {
                     this.transactModalHandlingLifeIsExpired = true;
                     this.transactModalHandlingLifeWarning = this.getVariMessage('HANDLING_LIFE_EXPIRATION_DATE_HAS_EXPIRED')
                         .replace('%1%', this.formatTransactWarningDate(hlExpDate));
@@ -7304,14 +7318,19 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             }
 
             // REQ-2.3 / REQ-2.1: Mechanical Life — expired takes precedence over warning (REQ-2.3.1)
-            if (!this.isNull(inventoryItem.remainingRoomMinutes)) {
-                const remainingMs = (+inventoryItem.remainingRoomMinutes) * 60 * 1000;
+            const remainingRoomMins = inventoryItem.remainingRoomMinutes != null
+                ? +(inventoryItem.remainingRoomMinutes)
+                : (this.tempInventoryItemData?.remainingRoomMinutes != null
+                    ? +(this.tempInventoryItemData.remainingRoomMinutes)
+                    : null);
+            if (remainingRoomMins !== null) {
+                const remainingMs = remainingRoomMins * 60 * 1000;
                 const mlExpDate = new Date(now.getTime() + remainingMs);
-                if (+inventoryItem.remainingRoomMinutes <= 0) {
+                if (remainingRoomMins <= 0) {
                     this.transactModalMechanicalLifeIsExpired = true;
                     this.transactModalMechanicalLifeWarning = this.getVariMessage('MECHANICAL_LIFE_EXPIRATION_DATE_HAS_EXPIRED')
                         .replace('%1%', this.formatTransactWarningDate(mlExpDate));
-                } else if (!this.isNull(itemMaster.roomLifeWarningMinutes) && itemMaster.roomLifeWarningMinutes > (+inventoryItem.remainingRoomMinutes)) {
+                } else if (!this.isNull(itemMaster.roomLifeWarningMinutes) && itemMaster.roomLifeWarningMinutes > remainingRoomMins) {
                     this.transactModalMechanicalLifeWarning = this.getVariMessage('MECHANICAL_LIFE_EXPIRATION_DATE_IS_LESS_THAN_MECHANICAL_LIFE_WARNING_MINUTES')
                         .replace('%1%', this.formatTransactWarningDate(mlExpDate))
                         .replace('%2%', itemMaster.roomLifeWarningMinutes.toString());
@@ -7451,8 +7470,21 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         this.shopFloorExecutionService.getItemMaster(params)
             .subscribe(result => {
                 this.lowerItemMaster = result.itemMaster;
-                this.suppressingMatAllocForInventory.set((result.itemMaster && result.itemMaster.suppressMatAllocToHost == 'T') ? true : false );
-                this.processInventoryItem(inventoryList[0]);
+                this.suppressingMatAllocForInventory.set((result.itemMaster && result.itemMaster.suppressMatAllocToHost == 'T') ? true : false);
+                // Populate tempInventoryItemData to get handlingLifeExpirationDate (not in find form DTO)
+                let invParams: TCMInventoryFindFormQueryRequestDTO = {
+                    "inventoryItemNumber": inventoryList[0].inventoryItemNumber,
+                    "partNumber":          this.currentLowerRecord().llPartNumber
+                };
+                this.shopFloorExecutionService.getInventoryList(invParams).subscribe(invData => {
+                    if (invData.inventoryList && invData.inventoryList.length > 0) {
+                        this.tempInventoryItemData = invData.inventoryList[0];
+                        if (invData.handlingLifeExpirationDate) {
+                            this.tempInventoryItemData.handlingLifeExpirationDate = invData.handlingLifeExpirationDate;
+                        }
+                    }
+                    this.processInventoryItem(inventoryList[0]);
+                });
             });
     }
 
