@@ -3267,6 +3267,7 @@ DM_TYPE_REQUIRED=Ein gültiger DM-Typ ist erforderlich.
 DM_TYPE_SELECT=DM-Typ auswählen
 DM_VIEWER_NO_RECORDS_FOUND=Warnung\: Es wurden keine Datensätze gefunden, oder Sie verfügen möglicherweise nicht über die erforderliche Berechtigung, ein bestimmtes Dokument anzuzeigen, ohne sich vorher beim System anzumelden.
 DM_VIWER_ONLY=Der Zugriff ist nur auf den Document Viewer beschränkt
+DELA=Dela
 DM_VOID_DOCUMENT=DM ungültiges Dokument
 DM_WARNING_PARENT_VOID_DOCUMENT=Warnung\! Ein übergeordnetes DM-Dokument kann nicht mit einem oder mehreren verknüpften untergeordneten Dokumenten ungültig gemacht werden. Bitte entfernen Sie vor der Stornierung alle Kinderdokumente dieses Elternteils.
 DOCK_DATE=Dockdatum

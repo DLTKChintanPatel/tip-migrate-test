@@ -3267,6 +3267,7 @@ DM_TYPE_REQUIRED=Se requiere un tipo de DM válido.
 DM_TYPE_SELECT=Seleccionar tipo de DM
 DM_VIEWER_NO_RECORDS_FOUND=Advertencia\: No se encontraron registros, o es posible que no tenga los permisos necesarios para ver un documento en particular, sin antes iniciar sesión en el sistema.
 DM_VIWER_ONLY=Acceso limitado solo al visor de documentos
+DELA=Dela
 DM_VOID_DOCUMENT=Documento anulado de DM
 DM_WARNING_PARENT_VOID_DOCUMENT=¡Advertencia\! Un documento DM principal no se puede anular con uno o más documentos secundarios asociados. Elimine todos los documentos secundarios de este padre antes de anular.
 DOCK_DATE=Fecha de muelle

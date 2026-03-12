@@ -3267,6 +3267,7 @@ DM_TYPE_REQUIRED=需要有效的 DM 类型。
 DM_TYPE_SELECT=DM 类型选择
 DM_VIEWER_NO_RECORDS_FOUND=警告：未找到任何记录，或者在未先登录系统的情况下，您可能没有查看特定文档的必要权限。
 DM_VIWER_ONLY=仅限文档查看器访问
+DELA=Dela
 DM_VOID_DOCUMENT=DM 无效文件
 DM_WARNING_PARENT_VOID_DOCUMENT=警告！父 DM 文档不能与一个或多个关联的子文档一起作废。在作废之前，请删除该家长的所有子女文件。
 DOCK_DATE=靠岸日期

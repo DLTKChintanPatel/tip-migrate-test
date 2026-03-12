@@ -22,6 +22,7 @@ import {interval, Subscription} from 'rxjs';
 })
 export class GlobalProductParametersDelaStatusComponent extends GlobalProductParametersCommonController implements OnInit, OnDestroy {
     domain: GlobalProductParametersDomain;
+    vari: any[];
     private _activeSubTab: string = 'setup'; // Default to Setup tab
 
     // Auto-refresh polling
@@ -88,6 +89,7 @@ export class GlobalProductParametersDelaStatusComponent extends GlobalProductPar
 
     ngOnInit(): void {
         super.onInit();
+        this.vari = this.angularDataService.returnLanguage();
 
         // Load initial scheduler status to set button state correctly
         this.loadSchedulerStatus();
