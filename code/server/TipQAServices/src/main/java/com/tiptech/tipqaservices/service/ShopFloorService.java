@@ -217,6 +217,7 @@ import java.util.Optional;
 import java.util.Scanner;
 import java.util.Set;
 import java.util.TimeZone;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -653,29 +654,24 @@ public class ShopFloorService {
      */
     List<WorkOrderOperationStepBatchDTO> buildWorkOrderBatchRecords(
             List<SFEWorkOrderDTO> operationList) {
-    Map<Pair<String, String>, WorkOrderOperationStepBatchDTO> woBatchMap = new HashMap<>();
+        ConcurrentHashMap<Pair<String, String>, WorkOrderOperationStepBatchDTO> woBatchMap = new ConcurrentHashMap<>();
 
-        // TODO: Perform a single batch query instead of multiple queries in the loop
-        for(SFEWorkOrderDTO operationData : operationList) {
+        operationList.parallelStream().forEach(operationData -> {
             Pair<String, String> key = new Pair<>(operationData.getWorkOrder(), operationData.getBusinessUnit());
-            WorkOrderOperationStepBatchDTO woBatchDto = woBatchMap.getOrDefault(key, new WorkOrderOperationStepBatchDTO());
-            woBatchDto.setWorkOrder(operationData.getWorkOrder());
-            woBatchDto.setBusinessUnit(operationData.getBusinessUnit());
-            List<OperationStepBatchDTO> operationBatches = Optional.ofNullable(woBatchDto.getBatchesUnderWo()).orElse(new ArrayList<>());
 
             List<SfeWorkOrderGroups> groupInfo = shopFloorDAO.getWorkOrderGroupBySnsnAndBu(operationData.getMinStepSn(), operationData.getBusinessUnit());
             operationData.setAssociatedToGroup(!groupInfo.isEmpty());
 
-            if(!groupInfo.isEmpty()) {
-                for(SfeWorkOrderGroups group : groupInfo) {
+            List<OperationStepBatchDTO> operationBatches = new ArrayList<>();
+            if (!groupInfo.isEmpty()) {
+                for (SfeWorkOrderGroups group : groupInfo) {
                     OperationStepBatchDTO groupDto = new OperationStepBatchDTO();
                     BeanUtils.copyProperties(group, groupDto);
                     BeanUtils.copyProperties(operationData, groupDto);
-                    BeanUtils.copyProperties(operationData, groupDto);
                     groupDto.setgOperationPk(operationData.getGOperationPk());
-                    if(group.getBatchNumber() != null) {
+                    if (group.getBatchNumber() != null) {
                         SfeBatchRecords opBatchRecord = shopFloorDAO.getBatchRecordBySnsnAndBatchNumber(group.getSnsn(), group.getBatchNumber(), group.getBusinessUnit());
-                        if(opBatchRecord != null)  {
+                        if (opBatchRecord != null) {
                             groupDto.setQuantity(opBatchRecord.getQuantity().longValue());
                             String[] propertiesToSkip = {"quantity"};
                             BeanUtils.copyProperties(opBatchRecord, groupDto, propertiesToSkip);
@@ -687,9 +683,19 @@ public class ShopFloorService {
                     operationBatches.add(groupDto);
                 }
             }
-            woBatchDto.setBatchesUnderWo(operationBatches);
-            woBatchMap.put(key, woBatchDto);
-        }
+
+            // Atomically merge this operation's batches into the WO-level entry
+            woBatchMap.compute(key, (k, existing) -> {
+                WorkOrderOperationStepBatchDTO dto = (existing != null) ? existing : new WorkOrderOperationStepBatchDTO();
+                dto.setWorkOrder(operationData.getWorkOrder());
+                dto.setBusinessUnit(operationData.getBusinessUnit());
+                if (dto.getBatchesUnderWo() == null) {
+                    dto.setBatchesUnderWo(new ArrayList<>());
+                }
+                dto.getBatchesUnderWo().addAll(operationBatches);
+                return dto;
+            });
+        });
 
         return new ArrayList<>(woBatchMap.values());
     }
@@ -6750,11 +6756,12 @@ public class ShopFloorService {
     public TCMAllocationStatusListResponseDTO getTransactionTypeList(BaseRequestDTO request) {
         TCMAllocationStatusListResponseDTO response = new TCMAllocationStatusListResponseDTO();
         List<TCMAllocationStatusDTO> tcmAllocationStatusDTOList = shopFloorDAO.getAllocRecordsByPreventMaterial(request.getBusinessUnit(), "F");
-        response.setAllocationStatusRecords(shopFloorDAO.getAllocRecordsByPreventMaterial(request.getBusinessUnit(), "F"));
+        List<TCMAllocationStatusReasonCode> allReasonCodes = TCMAllocationStatusDAO.getReasonCodeListByBusinessUnit(request.getBusinessUnit());
+        Map<String, List<TCMAllocationStatusReasonCode>> reasonCodesByStatus = allReasonCodes.stream()
+                .collect(Collectors.groupingBy(TCMAllocationStatusReasonCode::getAllocationStatus));
         for(var allocationDTORecord: tcmAllocationStatusDTOList) {
-            List<TCMAllocationStatusReasonCode> allocationStatusReasonCodeList = TCMAllocationStatusDAO.getReasonCodeList(
-                    allocationDTORecord.getTitle(), allocationDTORecord.getBusinessUnit());
-            allocationDTORecord.setReasonCodeList(allocationStatusReasonCodeList);
+            allocationDTORecord.setReasonCodeList(
+                    reasonCodesByStatus.getOrDefault(allocationDTORecord.getTitle(), Collections.emptyList()));
         }
         response.setAllocationStatusRecords(tcmAllocationStatusDTOList);
         return response;
