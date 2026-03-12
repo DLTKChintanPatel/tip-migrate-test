@@ -37,7 +37,6 @@ import { CommonModule } from '@angular/common';
 export class MassDocReassignmentQuery extends BaseComponentController implements OnInit, OnDestroy {
     massDocReassignmentQueryService: MassDocReassignmentQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: MassDocReassignmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -59,28 +58,26 @@ export class MassDocReassignmentQuery extends BaseComponentController implements
         this.domain = massDocReassignmentDomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
-
         this.moduleListForAssignedTo = [
-            { "value": 'AM', "text": this.vari[0].AM_MULTI_SELECT },
-            { "value": 'APQ', "text": this.vari[0].APQ_MULTI_SELECT },
-            { "value": 'CA', "text": this.vari[0].CA_MULTI_SELECT },
-            { "value": 'CH', "text": this.vari[0].CH_MULTI_SELECT },
-            { "value": 'CM', "text": this.vari[0].CM_MULTI_SELECT },
-            { "value": 'DM', "text": this.vari[0].DM_MULTI_SELECT },
-            { "value": 'FME', "text": this.vari[0].FME_MULTI_SELECT },
-            { "value": 'NC', "text": this.vari[0].NC_MULTI_SELECT },
-            { "value": 'RSK', "text": this.vari[0].RSK_MULTI_SELECT }
+            { "value": 'AM', "text": this.lang().AM_MULTI_SELECT },
+            { "value": 'APQ', "text": this.lang().APQ_MULTI_SELECT },
+            { "value": 'CA', "text": this.lang().CA_MULTI_SELECT },
+            { "value": 'CH', "text": this.lang().CH_MULTI_SELECT },
+            { "value": 'CM', "text": this.lang().CM_MULTI_SELECT },
+            { "value": 'DM', "text": this.lang().DM_MULTI_SELECT },
+            { "value": 'FME', "text": this.lang().FME_MULTI_SELECT },
+            { "value": 'NC', "text": this.lang().NC_MULTI_SELECT },
+            { "value": 'RSK', "text": this.lang().RSK_MULTI_SELECT }
         ];
         this.moduleListForAuthor = [
-            { "value": 'APQ', "text": this.vari[0].APQ_MULTI_SELECT },
-            { "value": 'CA', "text": this.vari[0].CA_MULTI_SELECT },
-            { "value": 'CH', "text": this.vari[0].CH_MULTI_SELECT },
-            { "value": 'CM', "text": this.vari[0].CM_MULTI_SELECT },
-            { "value": 'DM', "text": this.vari[0].DM_MULTI_SELECT },
-            { "value": 'FME', "text": this.vari[0].FME_MULTI_SELECT },
-            { "value": 'NC', "text": this.vari[0].NC_MULTI_SELECT },
-            { "value": 'RSK', "text": this.vari[0].RSK_MULTI_SELECT }
+            { "value": 'APQ', "text": this.lang().APQ_MULTI_SELECT },
+            { "value": 'CA', "text": this.lang().CA_MULTI_SELECT },
+            { "value": 'CH', "text": this.lang().CH_MULTI_SELECT },
+            { "value": 'CM', "text": this.lang().CM_MULTI_SELECT },
+            { "value": 'DM', "text": this.lang().DM_MULTI_SELECT },
+            { "value": 'FME', "text": this.lang().FME_MULTI_SELECT },
+            { "value": 'NC', "text": this.lang().NC_MULTI_SELECT },
+            { "value": 'RSK', "text": this.lang().RSK_MULTI_SELECT }
         ];
         this.moduleListForSupervisor = lodash.cloneDeep(this.moduleListForAssignedTo);
 
@@ -91,7 +88,7 @@ export class MassDocReassignmentQuery extends BaseComponentController implements
     }
 
     initializeVariables() {
-        this.domain.queryData.selectionLabel = this.vari[0].CLEAR;
+        this.domain.queryData.selectionLabel = this.lang().CLEAR;
         this.domain.queryData.queryBy = "ASSIGNED";
         this.domain.queryData.seqNumber = null;
         this.domain.queryData.assignedTo = "";
@@ -140,7 +137,7 @@ export class MassDocReassignmentQuery extends BaseComponentController implements
                 }
             });
         } else {
-            this.warningMessage = this.vari[0].SELECT_AT_LEASE_ONE_MODULE;
+            this.warningMessage = this.lang().SELECT_AT_LEASE_ONE_MODULE;
             this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.OK);
         }
     }
@@ -188,11 +185,11 @@ export class MassDocReassignmentQuery extends BaseComponentController implements
     }
 
     selectionButtonClick() {
-        if (this.domain.queryData.selectionLabel == this.vari[0].CLEAR) {
-            this.domain.queryData.selectionLabel = this.vari[0].ALL_OPEN;
+        if (this.domain.queryData.selectionLabel == this.lang().CLEAR) {
+            this.domain.queryData.selectionLabel = this.lang().ALL_OPEN;
             this.domain.queryData.moduleList = [];
         } else {
-            this.domain.queryData.selectionLabel = this.vari[0].CLEAR;
+            this.domain.queryData.selectionLabel = this.lang().CLEAR;
             this.domain.queryData.moduleList = lodash.clone(this.domain.queryData.moduleListLocal);
         }
     }

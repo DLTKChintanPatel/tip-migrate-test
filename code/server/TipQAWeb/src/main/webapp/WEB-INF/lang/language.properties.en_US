@@ -12504,3 +12504,4 @@ IP_INSP_QTY_EXCEEDS_WO_QTY=Inspection quantity ()exceeds the work order quantity
 PLEASE_SELECT_A_CUSTOMER_BEFORE_ENTERING_PART_NUMBER=Please select a customer before entering a part number.
 REMOVE_DATA=Remove Data
 CLEAR_DATA_FROM_EVALUATION_SCREEN=Clear data from Evaluation Screen
+EDIT_WITHOUT_REVERSING=Edit without Reversing

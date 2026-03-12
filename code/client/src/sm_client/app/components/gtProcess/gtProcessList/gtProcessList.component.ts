@@ -2,7 +2,7 @@
 'use strict';
 
 import $log from 'hlog';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, signal, computed, effect, viewChild } from "@angular/core";
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { Router } from '@angular/router';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
@@ -46,7 +46,8 @@ import { CommonModule } from '@angular/common';
     selector: 'gt-process-list',
     templateUrl: './gtProcessList.html',
     standalone: true,
-    imports: [CommonModule, FormsModule, QueryBuilderComponent, GridComponent]
+    imports: [CommonModule, FormsModule, QueryBuilderComponent, GridComponent],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 
 export class GtProcessListComponent extends GtProcessCommonController implements OnInit, OnDestroy, AfterViewInit {
@@ -58,24 +59,43 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     stockRoom: string;
     addCol: {[key: string]: QueryBuilderField;};
     queryArg: QueryBuilderConfig;
-    gtProcessGridConfig: TipGridConfig<GtProcessItemDTO>;
-    gtProcessGridHelper: GridHelper;
-    @ViewChild(GridComponent) gtProcessDataGrid: GridComponent;
     gtStockRoomListWithDups: AcGtAccess[];
     stockRoomMap: {[key: string]: number[]};
     gtStockRoomList: AcGtAccess[];
     pivotDataSource: PivotGridDataSource;
     clickTimer: any;
     lastRowCLickedId: number;
-    gtProcessListGridCustomStore: CustomStore;
     needRefreshForFormatting: boolean;
-    warningMessage: string;
     isGridContentReadyExecuted: boolean;
     isExporting?: boolean;
+
+    // Signal properties
+    warningMessage = signal<string>('');
+    gtProcessGridConfig = signal<TipGridConfig<GtProcessItemDTO>>(null);
+    gtProcessGridHelper = signal<GridHelper>(null);
+    gtProcessDataGrid = viewChild<GridComponent>(GridComponent);
+    gtProcessListGridCustomStore = signal<CustomStore>(null);
 
     constructor ( public gtProcessListService: GtProcessListService, public gtProcessService: GtProcessService,
         public domain: GtProcessDomain, angularDataService: AngularDataService, navigationService: NavigationService, public tipSharedService: TipSharedService, public notificationService: NotificationService, router: Router) {
         super("gtProcessList", angularDataService, navigationService, tipSharedService, gtProcessService, domain, notificationService, router);
+    }
+
+    // Helper functions for updating domain properties
+    updateProcessChoice(value: string): void {
+        this.domain.processChoice = value;
+    }
+
+    updateCalStatus(value: string): void {
+        this.domain.calStatus = value;
+    }
+
+    updatePmStatus(value: string): void {
+        this.domain.pmStatus = value;
+    }
+
+    updatePmTypes(value: string[]): void {
+        this.domain.pmTypes = value;
     }
 
     ngOnInit(): void {
@@ -93,8 +113,8 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         this.addCol = {};
         this.addCol.gtTypeStockroom = {
             "display":        true,
-            "gtType":         this.domain.gtData.gtype,
-            "stockroom":      this.domain.gtData.stockroom,
+            "gtType":         this.domain.gtData().gtype,
+            "stockroom":      this.domain.gtData().stockroom,
             "gtTypeList":     this.gtTypeList,
             "stockroomList":  this.stockroomList,
             "gtTypeLabel":    'GTYPE',
@@ -149,9 +169,9 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.domain.gtProcessDataGrid = this.gtProcessDataGrid;
-        this.gtProcessGridHelper = new GridHelper(this.tipSharedService.angularDataService, this.gtProcessGridContainer, this.gtProcessGenericName, this.gtProcessDataGrid.getGridInstance());
-        this.gtProcessGridConfig = this.getGridConfig();
+        this.domain.gtProcessDataGrid = this.gtProcessDataGrid();
+        this.gtProcessGridHelper.set(new GridHelper(this.tipSharedService.angularDataService, this.gtProcessGridContainer, this.gtProcessGenericName, this.gtProcessDataGrid().getGridInstance()));
+        this.gtProcessGridConfig.set(this.getGridConfig());
 
         // Setup grid based on previous navigation state
         this.setupGrid();
@@ -164,7 +184,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     setupGrid(): void {
         // Handle grid loading when coming back from different tabs
         if (this.domain.shouldPerformOpenQueryOnGridLoad()) {
-            this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.gtProcessDataGrid);
+            this.domain.resetGridStateAfterRecordCreationForOpenQuery(this.gtProcessDataGrid());
             this.loadGTProcessGrid({}, 'QF');
         } else if (this.domain.isRecordRefreshing) {
             this.refreshData();
@@ -178,7 +198,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     initialization(): void {
         super.initialize();
         this.updatePwAdminForGt().then(() =>{
-            if ( this.domain.gtData && this.domain.gtData.gtPwadmin) {
+            if ( this.domain.gtData() && this.domain.gtData().gtPwadmin) {
                 this.initialLoad();
             } else {
                 this.clearChoices();
@@ -189,12 +209,12 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     initialLoad(): void {
         $log.info("initialLoad");
         this.buildProcessChoices();
-        if (this.domain.gtData.gtPwadmin?.allowCalibrationInspection == 'T') {
+        if (this.domain.gtData().gtPwadmin?.allowCalibrationInspection == 'T') {
             this.buildCalStatusChoices();
         } else {
             this.domain.calStatusChoices = [];
         }
-        if (this.domain.gtData.gtPwadmin?.allowPreventMaint == 'T') {
+        if (this.domain.gtData().gtPwadmin?.allowPreventMaint == 'T') {
             this.buildPmStatusChoices();
             this.buildPmTypeChoices();
         } else {
@@ -246,9 +266,9 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     }
 
     buildAdditionalGridColumns(): TipGridColumn[] {
-        let dataGrid: dxDataGrid = this.gtProcessDataGrid.getGridInstance();
-        let columns: TipGridColumn[] = this.gtProcessListService.getGtProcessListColumns( this.vari[0] );
-        let additionalColumns: TipGridColumn[] = GridHelper.getAdditionalGridColumns(this.vari, dataGrid, this.domain.gtProcessListGridData, columns, []);
+        let dataGrid: dxDataGrid = this.gtProcessDataGrid().getGridInstance();
+        let columns: TipGridColumn[] = this.gtProcessListService.getGtProcessListColumns( this.lang() );
+        let additionalColumns: TipGridColumn[] = GridHelper.getAdditionalGridColumns(this.lang(), dataGrid, this.domain.gtProcessListGridData, columns, []);
         additionalColumns = !listNullOrEmpty(additionalColumns) ? additionalColumns : columns;
         return additionalColumns;
     }
@@ -259,10 +279,10 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     }
 
     buildProcessChoices(): void {
-        let lang: any = this.vari[0];
+        let lang: any = this.lang();
         this.domain.processChoices = [];
         for (let i = 0; i < gtProcessChoice.length; i++) {
-            if (gtProcessChoice[i].key == 'C' && this.domain.gtData.gtPwadmin?.allowCalibrationInspection == 'T') {
+            if (gtProcessChoice[i].key == 'C' && this.domain.gtData().gtPwadmin?.allowCalibrationInspection == 'T') {
                 let entry: any = {};
                 entry.id = gtProcessChoice[i].key;
                 entry.name = lang[gtProcessChoice[i].display];
@@ -271,7 +291,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
                     this.domain.processChoice = 'C';
                 }
             }
-            if (gtProcessChoice[i].key == 'P' && this.domain.gtData.gtPwadmin?.allowPreventMaint == 'T') {
+            if (gtProcessChoice[i].key == 'P' && this.domain.gtData().gtPwadmin?.allowPreventMaint == 'T') {
                 let entry: any = {};
                 entry.id = gtProcessChoice[i].key;
                 entry.name = lang[gtProcessChoice[i].display];
@@ -284,7 +304,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     }
 
     buildCalStatusChoices(): void {
-        let lang = this.vari[0];
+        let lang = this.lang();
         this.domain.calStatusChoices = [];
         for (let i = 0; i < gtCalibrationChoice.length; i++) {
             let entry: any = {};
@@ -298,7 +318,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     }
 
     buildPmStatusChoices(): void {
-        let lang: any = this.vari[0];
+        let lang: any = this.lang();
         this.domain.pmStatusChoices = [];
         for (let i = 0; i < gtPmChoice.length; i++) {
             let entry: any = {};
@@ -312,7 +332,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     }
 
     buildPmTypeChoices(): void {
-        let lang: any = this.vari[0];
+        let lang: any = this.lang();
         this.domain.pmTypeChoices = [];
         for (let i = 0; i < gtPmType.length; i++) {
             let entry: any = {};
@@ -361,9 +381,9 @@ export class GtProcessListComponent extends GtProcessCommonController implements
 
     getGridConfig(): TipGridConfig<GtProcessItemDTO> {
         $log.info("getGridConfig");
-        let gridConfig = this.gtProcessDataGrid.getDefaultGridConfigWithPagination<GtProcessItemDTO>(this.prepareGetGridConfigParams());
+        let gridConfig = this.gtProcessDataGrid().getDefaultGridConfigWithPagination<GtProcessItemDTO>(this.prepareGetGridConfigParams());
 
-        gridConfig.columns = this.gtProcessListService.getGtProcessListColumns(this.vari[0]);
+        gridConfig.columns = this.gtProcessListService.getGtProcessListColumns(this.lang());
 
         // Set dynamic keyExpr based on current query context
         gridConfig.keyExpr = this.domain.getKeyName();
@@ -387,8 +407,8 @@ export class GtProcessListComponent extends GtProcessCommonController implements
 
         };
 
-        gridConfig.toolbar = this.gtProcessGridHelper.getToolBarConfig(gridConfig.columns);
-        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.vari[0], this.refreshData.bind(this)));
+        gridConfig.toolbar = this.gtProcessGridHelper().getToolBarConfig(gridConfig.columns);
+        gridConfig.toolbar.items.push(GridHelper.getRefreshConfig(this.lang(), this.refreshData.bind(this)));
         return gridConfig;
     }
 
@@ -425,7 +445,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
 
             // Step 3: Fix error message handling following GT pattern
             if (data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
-                this.warningMessage = this.getVariMessage(data.message);
+                this.warningMessage.set(this.getVariMessage(data.message));
                 showModal('#warningMessGtList');
                 return Promise.resolve({ data: [], totalCount: 0 });
             } else {
@@ -499,9 +519,9 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     prepareGetGridConfigParams(): TipGridConfigPreparationParams {
         return {
             "isListGrid": true,
-            "dataSource": this.gtProcessListGridCustomStore,
+            "dataSource": this.gtProcessListGridCustomStore(),
             "gridContainer": this.gtProcessGridContainer,
-            "gridHelper": this.gtProcessGridHelper,
+            "gridHelper": this.gtProcessGridHelper(),
             "performTaskAfterQueryFunc": () => {
                 $log.info('performTaskAfterQueryFunc: Called after query completion');
                 return this.buildAdditionalGridColumns();
@@ -535,11 +555,11 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     }
 
     setupCustomStoreForQuery(params: QueryBuilderQueryType): void {
-        this.gtProcessListGridCustomStore = this.gtProcessDataGrid.setupCustomStoreForQuery(
+        this.gtProcessListGridCustomStore.set(this.gtProcessDataGrid().setupCustomStoreForQuery(
            this.domain.getKeyName(),
             params,
             (params) => this.performGtProcessListQuery(params)
-        );
+        ));
     }
 
     clearGtQuery(): void {
@@ -579,9 +599,9 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             params.strList = this.domain.pmTypes;
         }
         this.domain.lastQuery = params;
-        if (qsource == 'QB' && this.domain.gtData) {
-            params.stockRoom = this.domain.gtData.stockroom;
-            params.toolType = this.domain.gtData.gtype;
+        if (qsource == 'QB' && this.domain.gtData()) {
+            params.stockRoom = this.domain.gtData().stockroom;
+            params.toolType = this.domain.gtData().gtype;
         }
 
         params.scheduledAssetsOnly = lodash.get(this.addCol.scheduledAssetsOnly, 'val', true);
@@ -591,9 +611,9 @@ export class GtProcessListComponent extends GtProcessCommonController implements
         this.domain.previousQueryScheduleAssetOnly = params.scheduledAssetsOnly;
 
         // Extract grid filters and sorting
-        if (this.gtProcessDataGrid && this.gtProcessDataGrid.getGridInstance() && !listNullOrEmpty(this.gtProcessDataGrid.getGridInstance().getCombinedFilter())) {
-            let loadOption = {filter: this.gtProcessDataGrid.getGridInstance().getCombinedFilter()};
-            params.loadOptions = this.gtProcessDataGrid.extractValidLoadOptionsAsPlainObject(loadOption);
+        if (this.gtProcessDataGrid() && this.gtProcessDataGrid().getGridInstance() && !listNullOrEmpty(this.gtProcessDataGrid().getGridInstance().getCombinedFilter())) {
+            let loadOption = {filter: this.gtProcessDataGrid().getGridInstance().getCombinedFilter()};
+            params.loadOptions = this.gtProcessDataGrid().extractValidLoadOptionsAsPlainObject(loadOption);
         }
 
         // Set up CustomStore for pagination with dynamic key support
@@ -617,9 +637,15 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             $log.info('listGridSelect: Grid state info:', this.domain.gridStateInfo);
 
             // Store the selected row data directly from grid
-            this.domain.gtSelectRow = rowData;
+            this.domain.gtSelectRow.set(rowData);
             this.domain.setGtSelectRow({ ...rowData });
-            $log.info('listGridSelect: Set gtSelectRow to:', this.domain.gtSelectRow);
+            $log.info('listGridSelect: Set gtSelectRow to:', this.domain.gtSelectRow());
+
+            // Check current lock state and subscribe to future lock notifications for valid records
+            if (rowData.gtsn > 0) {
+                this.checkRecordLockStatus(rowData.gtsn);
+                this.subscribeRecordLockUpdate(rowData);
+            }
 
             // Load detailed GT process data now that we have a selected row
             this.loadGtProcessData();
@@ -647,7 +673,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             this.updateGtProcessRestrictions(selectedRow);
         }
 
-        let dataGrid: dxDataGrid = this.gtProcessDataGrid.getGridInstance();
+        let dataGrid: dxDataGrid = this.gtProcessDataGrid().getGridInstance();
 
         if (dataGrid && shouldUpdateDatagrid) {
             // Support multi-selection like NC - GT inherits getAllSelectedListRows from PaginatedGridDomain
@@ -729,8 +755,8 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     }
 
     changeGTAssetType(gtData) {
-        this.domain.gtData.gtype = gtData.gtype;
-        this.domain.gtData.stockroom = gtData.stockroom;
+        this.domain.gtData.update(data => ({ ...data, gtype: gtData.gtype }));
+        this.domain.gtData.update(data => ({ ...data, stockroom: gtData.stockroom }));
         this.domain.gtProcessListGridData = [];
 
         // Update the filtered stock room list based on selected asset type
@@ -960,7 +986,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     private updateGridSelectionAndFooter(selectedRecords: any[]): void {
         console.log('RECONCILIATION: Updating grid selection and footer for records:', selectedRecords.map(r => r.toolNum));
 
-        const dataGrid = this.gtProcessDataGrid?.getGridInstance();
+        const dataGrid = this.gtProcessDataGrid()?.getGridInstance();
         if (!dataGrid) {
             console.log('RECONCILIATION: No dataGrid instance available');
             return;
@@ -997,7 +1023,7 @@ export class GtProcessListComponent extends GtProcessCommonController implements
 
         // Update footer count - try different approaches
         try {
-            const footerText = this.gtProcessDataGrid.getGridFooterInfoText(selectedRecords.length);
+            const footerText = this.gtProcessDataGrid().getGridFooterInfoText(selectedRecords.length);
             console.log('RECONCILIATION: Setting footer text:', footerText);
             dataGrid.option('pager.infoText', footerText);
 
@@ -1060,9 +1086,9 @@ export class GtProcessListComponent extends GtProcessCommonController implements
             console.log('CLIENT-SIDE RECONCILIATION: Multi-selection filtered from', originalCount, 'to', newCount);
 
             // Update footer count
-            const dataGrid = this.gtProcessDataGrid?.getGridInstance();
+            const dataGrid = this.gtProcessDataGrid()?.getGridInstance();
             if (dataGrid) {
-                dataGrid.option('pager.infoText', this.gtProcessDataGrid.getGridFooterInfoText(newCount));
+                dataGrid.option('pager.infoText', this.gtProcessDataGrid().getGridFooterInfoText(newCount));
             }
 
             // Check if current header is still valid after filtering
@@ -1136,14 +1162,14 @@ export class GtProcessListComponent extends GtProcessCommonController implements
     private setHeaderRecord(rowMetaData: any): void {
         $log.info('RECONCILIATION: Setting new header record:', rowMetaData.rowKey);
         this.domain.gridStateInfo.selectedHeaderRow = rowMetaData;
-        this.domain.gtSelectRow = rowMetaData.rowData;
+        this.domain.gtSelectRow.set(rowMetaData.rowData);
         this.domain.currentGtRecordIndex = this.calculateGlobalIndex(rowMetaData);
     }
 
     private clearHeaderRecord(): void {
         $log.info('RECONCILIATION: Clearing header record');
         this.domain.gridStateInfo.selectedHeaderRow = null;
-        this.domain.gtSelectRow = null;
+        this.domain.gtSelectRow.set(null);
         this.domain.currentGtRecordIndex = -1;
     }
 

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Output, ViewChild, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { NcWorkflowHoldSerialsDTO } from 'src/sm_client/app/common/dataservice/dto/ncWorkflowHoldSerialsDTO.model';
@@ -19,7 +19,6 @@ import { TipGridColumn, TipGridConfig } from 'src/sm_client/app/components/tipBa
     ],    
 })
 export class NcWorkFlowHoldStatusPromptComponent extends BaseComponentController {
-	@Input() lang: Map<string, string>;
     @Output() promptOkClicked= new EventEmitter();
 	ncWorkflowHoldStatusGridContainer: string;
 	parentInfo: NcWorkflowHoldStatusRequestDTO;
@@ -101,64 +100,64 @@ export class NcWorkFlowHoldStatusPromptComponent extends BaseComponentController
             {
                 "alignment":    'center',
                 "dataField":    'serialNumber',
-                "caption":      this.lang["SERIAL_NUMBER"],
+                "caption":      this.lang()?.["SERIAL_NUMBER"],
                 "cellTemplate": "serialNumber"
             },
             {
                 "alignment":    'center',
                 "dataField":    'hold',
                 "dataType":     'boolean',
-                "caption":      this.lang["HOLD"],
+                "caption":      this.lang()?.["HOLD"],
                 "cellTemplate": "hold"
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncNumber',
-                "caption":   this.lang["NCNUMBER"]
+                "caption":   this.lang()?.["NCNUMBER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'ncStatus',
-                "caption":   this.lang["NC_STATUS"]
+                "caption":   this.lang()?.["NC_STATUS"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'foundStepOrder',
                 "dataType":  'number',
-                "caption":   this.lang["FOUND_STEP_ORDER"]
+                "caption":   this.lang()?.["FOUND_STEP_ORDER"]
             },
             {
                 "alignment": 'center',
                 "dataField": 'foundStepOrderSub',
                 "dataType":  'number',
-                "caption":   this.lang["FOUND_SUB_STEP_ORDER"]
+                "caption":   this.lang()?.["FOUND_SUB_STEP_ORDER"]
             },
             {
                 "alignment":    'center',
                 "dataField":    'holdStepOrder',
                 "dataType":     'number',
-                "caption":      this.lang["HOLD_STEP_ORDER"],
+                "caption":      this.lang()?.["HOLD_STEP_ORDER"],
                 "cellTemplate":"holdStepOrder"
             },
             {
                 "alignment":    'center',
                 "dataField":    'holdStepOrderSub',
                 "dataType":     'number',
-                "caption":      this.lang["HOLD_SUB_STEP_ORDER"],
+                "caption":      this.lang()?.["HOLD_SUB_STEP_ORDER"],
                 "cellTemplate": "holdStepOrderSub"
             },
             {
                 "alignment":    'center',
                 "dataField":    'reworkStepOrder',
                 "dataType":     'number',
-                "caption":      this.lang["REWORK_REPAIR_BEFORE_STEP_ORDER"],
+                "caption":      this.lang()?.["REWORK_REPAIR_BEFORE_STEP_ORDER"],
                 "cellTemplate": "reworkStepOrder"
             },
             {
                 "alignment":    'center',
                 "dataField":    'reworkStepOrderSub',
                 "dataType":     'number',
-                "caption":      this.lang["REWORK_REPAIR_BEFORE_SUB_STEP_ORDER"],
+                "caption":      this.lang()?.["REWORK_REPAIR_BEFORE_SUB_STEP_ORDER"],
                 "cellTemplate": "reworkStepOrderSub"
             }
         ];

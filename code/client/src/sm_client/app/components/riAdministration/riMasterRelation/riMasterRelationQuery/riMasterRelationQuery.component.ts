@@ -54,7 +54,6 @@ import { ValidateNumber } from 'src/sm_client/app/common/tipAttributeDirectives/
 export class RiMasterRelationQuery extends RiMasterRelationCommonController implements OnInit, OnDestroy {
     angularDataService: AngularDataService;
     messageDialogBoxService: MessageDialogBoxService;
-    vari: any[];
     domain: RiMasterRelationDomain;
     navigationService: NavigationService;
     @ViewChild(GenericCodeMaintenanceQueryComponent) queryComponent: GenericCodeMaintenanceQueryComponent;
@@ -77,7 +76,6 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
         this.domain = riMasterRelationDomain;
         // Removed UI-Router reference - replaced with NavigationService
-        this.vari = this.angularDataService.languageObject;        
         this.domain.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU");
         this.domain.supplierMRUValues = this.angularDataService.getMRUList("supplierMRU");
         this.directionArray = [ '', 'T', 'R' ];
@@ -136,7 +134,7 @@ export class RiMasterRelationQuery extends RiMasterRelationCommonController impl
         };
         this.riMasterRelationQueryService.getRiMasterRelationQueryResult(params).subscribe(data =>{
             if (data.message) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 for (let riMasterRelation of data.riMasterRelationList) {

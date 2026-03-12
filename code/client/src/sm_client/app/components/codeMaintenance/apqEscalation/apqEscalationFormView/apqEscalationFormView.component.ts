@@ -40,7 +40,6 @@ export class ApqEscalationFormView extends BaseComponentController implements On
     navigationService: NavigationService;
     newApqEscalationRecord: any;
     record: ApqRecord;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -127,7 +126,7 @@ export class ApqEscalationFormView extends BaseComponentController implements On
                 this.apqEscalationFormViewService.validateAssignToData( params ).subscribe( data =>{
                     if ( data.message ) {
                         if ( data.message.includes( "INVALID" ) ) {
-                            let warningMessage = this.vari[0].ENTER_VALID_LOGINID;
+                            let warningMessage = this.lang().ENTER_VALID_LOGINID;
                             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                             resolve(false);
                         }
@@ -142,7 +141,7 @@ export class ApqEscalationFormView extends BaseComponentController implements On
     }
 
     drilldownEscalationId () {
-        this.infoDrillDown.viewInfoDrilldown( this.record.lastEscLoginid, this.vari[0].LAST_ESC_ID, INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.infoDrillDown.viewInfoDrilldown( this.record.lastEscLoginid, this.lang().LAST_ESC_ID, INFO_DRILLDOWN_TYPE.ASSIGNTO );
     }
 
     cleanup(eventType, transitionInfo?) {
@@ -152,7 +151,7 @@ export class ApqEscalationFormView extends BaseComponentController implements On
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

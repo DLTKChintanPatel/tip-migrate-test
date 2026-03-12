@@ -1,4 +1,4 @@
-import { Component, Input, ViewChild } from '@angular/core';
+import { Component, ViewChild, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';import * as lodash from 'lodash';
@@ -43,7 +43,7 @@ export class ApqRiskStatusGanttChartComponent {
     currentDbDate: Date;
     parentIdxList: number[];
 
-    @Input() lang: any;
+    lang = input<any>();
 
     @ViewChild(TipGanttComponent) ganttComponent: TipGanttComponent;
     apqRecordWithDetails: ApqProcessHeaderInfo;
@@ -273,14 +273,14 @@ export class ApqRiskStatusGanttChartComponent {
 
     getHeaderFields(): LabelValuePairDTO[] {
         return [
-            {fieldLabel: this.lang.APQ_NUMBER, fieldValue: this.apqRecordWithDetails.apqnumber},
-            {fieldLabel: this.lang.PART_NUMBER, fieldValue: this.getPartNumberAndDescription()}
+            {fieldLabel: this.lang()?.APQ_NUMBER, fieldValue: this.apqRecordWithDetails.apqnumber},
+            {fieldLabel: this.lang()?.PART_NUMBER, fieldValue: this.getPartNumberAndDescription()}
     ];
     }
 
     getFooterFields(): LabelValuePairDTO[] {
         return [
-            {fieldLabel: this.lang.APQ_SCHEDULED_COMPLETION_DATE, fieldValue: this.getApqScheduledDate()}
+            {fieldLabel: this.lang()?.APQ_SCHEDULED_COMPLETION_DATE, fieldValue: this.getApqScheduledDate()}
     ];
     }
 
@@ -313,13 +313,13 @@ export class ApqRiskStatusGanttChartComponent {
         ganttChartConfig.columns = [
             {
                 "dataField": "title",
-                "caption":   this.lang.TASK,
+                "caption":   this.lang()?.TASK,
                 "width":     180,
                 "alignment": "center"
             },
             {
                 "dataField":    "schedule",
-                "caption":      this.lang.SCHEDULE,
+                "caption":      this.lang()?.SCHEDULE,
                 "width":        120,
                 "alignment":    "center",
                 "cellTemplate": (cellElement, options) => {
@@ -372,7 +372,7 @@ export class ApqRiskStatusGanttChartComponent {
 
     exportToPdfModalClickedOk() {
         if (this.validateDateRange(this.startDateOfRange, this.completionDateOfRange) < 0) {
-            this.tipSharedService.messageDialogBoxService.show(this.lang.STARTDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_COMPLETIONDATE, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.tipSharedService.messageDialogBoxService.show(this.lang()?.STARTDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_COMPLETIONDATE, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             let filteredTaskPlans = this.filterTaskPlanRowsBasedOnDateRange();
             TipGanttComponent.exportGanttToPdf(this.ganttComponent, {

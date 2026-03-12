@@ -4,46 +4,46 @@
         <!-- top row -->
         <div class="row margin-btn-rows" style="min-height: 35px;">
             <div class="col-sm-3 zeroLeftPadding">
-                <!-- <button class="btn btn-md btn-sm btn-primary" type="submit" [disabled]="hideSerialBtn() || inspectionViewOnly" data-toggle="modal" (click)="showSerials()" id="serialButton">{{vari[0].SERIAL_NUMBERS}}</button> -->
-                <button class="btn btn-md btn-sm btn-primary" type="submit" [disabled]="inspectionViewOnly" (click)="navToTCDetail()">{{vari[0].TRACEABLE_CONFIGURATION}}</button>
+                <!-- <button class="btn btn-md btn-sm btn-primary" type="submit" [disabled]="hideSerialBtn() || inspectionViewOnly" data-toggle="modal" (click)="showSerials()" id="serialButton">{{lang().SERIAL_NUMBERS}}</button> -->
+                <button class="btn btn-md btn-sm btn-primary" type="submit" [disabled]="inspectionViewOnly" (click)="navToTCDetail()">{{lang().TRACEABLE_CONFIGURATION}}</button>
             </div>
             <div class="col-sm-2">
                 <div id="resultFilter">
                     <label class="radio-inline">
                         <input type="radio" name="inlineRadioOptions" id="pass" [(ngModel)]="dataObject.isPass" [disabled]="inspectionViewOnly"
-                               [value]="true" (click)="resultToggle('Pass')" (focus)="helpModalListener(vari[0].PASS_FAIL_CB, 'Pass_Fail_CB')"> {{vari[0].PASS}}
+                               [value]="true" (click)="resultToggle('Pass')" (focus)="helpModalListener(lang().PASS_FAIL_CB, 'Pass_Fail_CB')"> {{lang().PASS}}
                     </label>
                     <label class="radio-inline">
                         <input type="radio" name="inlineRadioOptions" id="fail" [(ngModel)]="dataObject.isPass" [disabled]="inspectionViewOnly"
-                               [value]="false" (click)="resultToggle('Fail')" (focus)="helpModalListener(vari[0].PASS_FAIL_CB, 'Pass_Fail_CB')"> {{vari[0].FAIL}}
+                               [value]="false" (click)="resultToggle('Fail')" (focus)="helpModalListener(lang().PASS_FAIL_CB, 'Pass_Fail_CB')"> {{lang().FAIL}}
                     </label>
                 </div>
             </div>
             <div class="col-sm-4">
                 <label class="radio-inline" [hidden]="!showSingleMultiple">
                     <input type="radio" name="singleOrMultipleDefect" [disabled]="dataObject.isPass || inspectionViewOnly" id="single" [value]="false" [(ngModel)]="isMultiple"
-                        (click)="defectToggle('single')" (focus)="helpModalListener(vari[0].SINGLE_OR_MULTIPLE_DEFECT, 'Single_Defect')"> {{vari[0].SINGLE_DEFECT}}
+                        (click)="defectToggle('single')" (focus)="helpModalListener(lang().SINGLE_OR_MULTIPLE_DEFECT, 'Single_Defect')"> {{lang().SINGLE_DEFECT}}
                 </label>
                 <label class="radio-inline" [hidden]="!showSingleMultiple">
                     <input type="radio" name="singleOrMultipleDefect" [disabled]="dataObject.isPass || inspectionViewOnly" id="multiple" [value]="true" [(ngModel)]="isMultiple"
-                        (click)="defectToggle('multiple')" (focus)="helpModalListener(vari[0].SINGLE_OR_MULTIPLE_DEFECT, 'Multiple_Defects')"> {{vari[0].MULTIPLE_DEFECTS}}
+                        (click)="defectToggle('multiple')" (focus)="helpModalListener(lang().SINGLE_OR_MULTIPLE_DEFECT, 'Multiple_Defects')"> {{lang().MULTIPLE_DEFECTS}}
                 </label>
                 <label>&nbsp;</label>
                 <dx-check-box id="testInspectCreate1" [(value)]="dataObject.isRetest" (onValueChanged)="checkBoxToggled($event)" [disabled]="disableRetestCheckbox || inspectionViewOnly"></dx-check-box>
-                <label>{{vari[0].RETEST_REINSPECTION}}</label>
+                <label>{{lang().RETEST_REINSPECTION}}</label>
             </div>
             <div class="col-sm-2">
                 <div id="Serial-NonSerial">
                     <label class="radio-inline">
-                        <input type="radio" name="radioOptions" (click)="toggleSerialWorkOrder(true)" id="Serialized" [(ngModel)]="dataObject.isSerialOnly" [disabled]="inspectionViewOnly || serialWorkOrderSelectionLock" [value]="true"> {{vari[0].SERIAL_ONLY}}
+                        <input type="radio" name="radioOptions" (click)="toggleSerialWorkOrder(true)" id="Serialized" [(ngModel)]="dataObject.isSerialOnly" [disabled]="inspectionViewOnly || serialWorkOrderSelectionLock" [value]="true"> {{lang().SERIAL_ONLY}}
                     </label>
                     <label class="radio-inline remove-left-margin">
-                        <input type="radio" name="radioOptions" (click)="toggleSerialWorkOrder(false)" id="Non-Serialized" [(ngModel)]="dataObject.isSerialOnly" [disabled]="inspectionViewOnly || dataObject.isRetest || serialWorkOrderSelectionLock" [value]="false"> {{vari[0].WORK_ORDER_ONLY}}
+                        <input type="radio" name="radioOptions" (click)="toggleSerialWorkOrder(false)" id="Non-Serialized" [(ngModel)]="dataObject.isSerialOnly" [disabled]="inspectionViewOnly || dataObject.isRetest || serialWorkOrderSelectionLock" [value]="false"> {{lang().WORK_ORDER_ONLY}}
                     </label>
                 </div>
             </div>
             <div class="col-sm-1 zeroRightPadding zeroLeftPadding">
-                <button class="btn btn-md btn-md btn-primary" type="submit" [disabled]="inspectionViewOnly || okButtonDisable()" (click)="okButtonClick()">{{vari[0].OK}}</button>
+                <button class="btn btn-md btn-md btn-primary" type="submit" [disabled]="inspectionViewOnly || okButtonDisable()" (click)="okButtonClick()">{{lang().OK}}</button>
             </div>
         </div>
         <hr>
@@ -51,18 +51,18 @@
         <div class="row margin-btn-rows  form-horizontal panel panel-default" [hidden]="!dataObject.isFailChain">
             <div class="row margin-btn-rows">
                 <div class="col-sm-12" style="margin: 5px;">
-                    <span>{{vari[0].FAILURE_CHAIN_TEST_INSPECTION_TRANSACTION}}</span>
+                    <span>{{lang().FAILURE_CHAIN_TEST_INSPECTION_TRANSACTION}}</span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-6 form-group">
-                    <label class="control-label col-sm-6 text-right">{{vari[0].PARENT_SERIAL_NUMBER}}</label>
+                    <label class="control-label col-sm-6 text-right">{{lang().PARENT_SERIAL_NUMBER}}</label>
                     <div class="col-sm-6">
                         <input id="testInspectCreate2" class="form-control input-sm" readonly [disabled]="inspectionViewOnly" [(ngModel)]="dataObject.parentSerialNumber">
                     </div>
                 </div>
                 <div class="col-sm-6 form-group">
-                    <label class="control-label col-sm-6 text-right">{{vari[0].PART_NUMBER}}</label>
+                    <label class="control-label col-sm-6 text-right">{{lang().PART_NUMBER}}</label>
                     <div class="col-sm-6">
                         <input id="testInspectCreate3" class="form-control input-sm" readonly [disabled]="inspectionViewOnly" [(ngModel)]="dataObject.parentPartNumber">
                     </div>
@@ -83,16 +83,16 @@
                     <div class="row margin-btn-rows" style="margin-left: 0px; margin-right: 0px; margin-bottom: 5px">
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div>
-                                <label>{{vari[0].OPERATOR}}</label>
+                                <label>{{lang().OPERATOR}}</label>
                                 <div class="row">
                                     <div class="col-sm-12 col-md-12 col-lg-12">
                                         <input id="testInspectCreate4" type="text" class="form-control input-sm" (ngModelChange)="loginIdFieldChange()" [disabled]="inspectionViewOnly" [(ngModel)]="dataObject.loginId" name="none" autocomplete="off">
-                                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(dataObject.loginId, vari[0].OPERATOR, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(dataObject.loginId, lang().OPERATOR, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                                     </div>
                                 </div>    
                             </div>        
                             <div class="has-feedback">
-                                <label style="display: block">{{vari[0].OPERATION_CODE}}</label>
+                                <label style="display: block">{{lang().OPERATION_CODE}}</label>
                                 <input type="text" id="operationCode" class="form-control uppercase" [(ngModel)]="dataObject.operationCode" [disabled]="inspectionViewOnly || dataObject.snSetup.lockOpcodeOnFailChain == 'T'" (blur)="operationCodeBlurred()" (ngModelChange)="queryParamsChanged()" name="none" autocomplete="off" capitalize="true">
                                 <span (click)="!inspectionViewOnly && openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                       class="form-control-feedback">
@@ -100,11 +100,11 @@
                                 </span>
                             </div>
                             <div *ngIf="dataObject.isSerialOnly">
-                                <label>{{vari[0].STARTING_SERIAL_NUMBER}}</label><span class="required"> *</span>
+                                <label>{{lang().STARTING_SERIAL_NUMBER}}</label><span class="required"> *</span>
                                 <input id="testInspectCreate5" type="text" class="form-control"  (blur)="getSelectedSerials()" [(ngModel)]="dataObject.startingSerial" [disabled]="inspectionViewOnly" name="none" (blur)="getWorkOrder()" (ngModelChange)="updateSkipRetestValidation()" autocomplete="off">
                             </div>
                             <div *ngIf="!dataObject.isSerialOnly" class="has-feedback">
-                                <label>{{vari[0].WORK_ORDER }}</label> <span class="required"> *</span>
+                                <label>{{lang().WORK_ORDER }}</label> <span class="required"> *</span>
                                 <input id="testInspectCreate6" type="text" class="form-control uppercase" list="workOrderMRUList" [(ngModel)]="dataObject.workOrder" [disabled]="inspectionViewOnly" (blur)="validateWorkOrder()" (ngModelChange)="queryParamsChanged()" name="none" autocomplete="off" capitalize="true">
                                 <datalist id="workOrderMRUList" [disabled]="inspectionViewOnly">
                                     <option *ngFor="let workOrderMRUData of workOrderMRUValues" [value]="workOrderMRUData"></option>
@@ -117,30 +117,30 @@
                         </div>
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div>
-                                <label>{{vari[0].PASSWORD}}</label>
+                                <label>{{lang().PASSWORD}}</label>
                                 <input id="testInspectCreate7" type="password" class="form-control input-sm" [readOnly]="readOnlyPasswordField" [(ngModel)]="dataObject.password" [disabled]="inspectionViewOnly" (blur)="validateLoginPwd()">
                             </div>
                             <div>
-                                <label>{{vari[0].STEP_ORDER}}</label>
+                                <label>{{lang().STEP_ORDER}}</label>
                                 <input id="testInspectCreate8" type="text" validateNumber class="form-control" [(ngModel)]="dataObject.stepOrder" [disabled]="inspectionViewOnly" (ngModelChange)="queryParamsChanged()" name="none" autocomplete="off" min="-9999999999" max="9999999999" (blur)="getWoOpStep(true)">
                             </div>
                             <div *ngIf="dataObject.isSerialOnly">
-                                <label>{{vari[0].ENDING_SN}}</label>
+                                <label>{{lang().ENDING_SN}}</label>
                                 <input id="testInspectCreate9" type="text" class="form-control" [(ngModel)]="dataObject.endingSerial" (blur)="getSelectedSerials()" [disabled]="inspectionViewOnly"  name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div>
-                                <label>{{vari[0].WORK_CENTER}}</label>
+                                <label>{{lang().WORK_CENTER}}</label>
                                 <input id="testInspectCreate10" type="text" class="form-control input-sm uppercase" [(ngModel)]="dataObject.workCenter" [disabled]="inspectionViewOnly"  name="none" autocomplete="off" capitalize="true">
                                 <span (click)="!inspectionViewOnly && openWorkCenterFindFormModal()" style="pointer-events:auto; cursor:pointer; left:calc(100% - 46px); top:25px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                             <div>
-                                <label>{{vari[0].SUB_STEP_ORDER}}</label>
+                                <label>{{lang().SUB_STEP_ORDER}}</label>
                                 <input id="testInspectCreate11" type="text" validateNumber class="form-control" [(ngModel)]="dataObject.stepOrderSub" [disabled]="inspectionViewOnly" (ngModelChange)="queryParamsChanged()" name="none" autocomplete="off" min="-9999999999" max="9999999999" (blur)="getWoOpStep(true)">
                             </div>
                             <div class="has-feedback">
-                                <label>{{vari[0].PART_NUMBER}}</label> <span class="required"> *</span>
+                                <label>{{lang().PART_NUMBER}}</label> <span class="required"> *</span>
                                 <input id="testInspectCreate12" type="text" class="form-control uppercase" [(ngModel)]="dataObject.partNumber" list="partNumberMRUList" [disabled]="inspectionViewOnly || dataObject.snSetup.snUniqueOrSnPn == 'S'" (blur)="getPartNumber()" (ngModelChange)="queryParamsChanged()" name="none" autocomplete="off" capitalize="true">
                                 <datalist id="partNumberMRUList">
                                     <option *ngFor="let partNumberMRUData of partNumberMRUValues" [value]="partNumberMRUData"></option>
@@ -159,7 +159,7 @@
             <div class="row margin-btn-rows">
                 <div class="col-lg-4 col-md-4 col-sm-12">
                     <div class="col-sm-12" [ngClass]="{'invalid-label': validations.resultRemarks.invalid}">
-                        <label>{{vari[0].RESULT_COMMENTS}}</label>
+                        <label>{{lang().RESULT_COMMENTS}}</label>
                     </div>
                     <div class="col-sm-12" id="resultRemarksContainer">
                         <div>
@@ -170,7 +170,7 @@
                                 attr.title="{{validations.resultRemarks.tooltip}}">
                             </dx-html-editor>
                             <tip-attachment-bar #resultAttachmentComponent
-                                [vari]="vari"
+                                [lang]="lang()"
                                 [(settings)]="resultAttachSettings"
                                 (saveAttachmentGrp)="saveResultAttachments($event)">
                             </tip-attachment-bar>
@@ -179,22 +179,22 @@
                 </div>
                 <div class="col-lg-4 col-md-4 col-sm-12">
                     <div>
-                        <label for="" [hidden]="hidePartRevision">{{vari[0].PART_REVISION}}</label>
+                        <label for="" [hidden]="hidePartRevision">{{lang().PART_REVISION}}</label>
                         <input class="form-control input-sm uppercase" id="partRev" maxlength = "20" size = "20" [(ngModel)]="dataObject.itemMasterPartRev" readonly [hidden]="hidePartRevision" [disabled]="inspectionViewOnly" capitalize="true">
                     </div>
                     <div>
-                        <label for="">{{vari[0].INSPECTION_QTY}}</label>
+                        <label for="">{{lang().INSPECTION_QTY}}</label>
                         <input type="number" id="inspQty" class="form-control input-sm" min="0" [readOnly]="recordIsViewOnly || dataObject.isTraceBySerialNumber"
                                [(ngModel)]="dataObject.inspQty" (blur)="validateInspQty()" [disabled]="inspectionViewOnly">
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-4 col-sm-12">
                     <div *ngIf="!dataObject.isSerialOnly">
-                        <label for="" [hidden]="hideWorkOrderPartRev">{{vari[0].WORK_ORDER_PART_REV}}</label>
+                        <label for="" [hidden]="hideWorkOrderPartRev">{{lang().WORK_ORDER_PART_REV}}</label>
                         <input class="form-control input-sm" id="woPartRev" maxlength = "20" [(ngModel)]="dataObject.workOrderpartRevision" readonly [hidden]="hideWorkOrderPartRev" [disabled]="inspectionViewOnly">
                     </div>
                     <div>
-                        <label for="" [hidden]="dataObject.snSetup.showInspectionPartRev === 'F'">{{vari[0].INSPECTION_PART_REV}}</label><span [hidden]="!validations.inspPartRev.required" class="required">*</span>
+                        <label for="" [hidden]="dataObject.snSetup.showInspectionPartRev === 'F'">{{lang().INSPECTION_PART_REV}}</label><span [hidden]="!validations.inspPartRev.required" class="required">*</span>
                         <input maxlength = "20" class="form-control  input-sm" id="inspRev" [(ngModel)]="dataObject.inspPartRevision" [hidden]="dataObject.snSetup.showInspectionPartRev === 'F'" [disabled]="inspectionViewOnly" capitalize="true">
                     </div>
                 </div>
@@ -202,16 +202,16 @@
             <!-- Revision Section -->
             <div class="row margin-btn-rows form-inline panel panel-default text-center" style="height: 40px;padding-top:4px">
                 <div class="col-sm-12">
-                    <button class="btn btn-md btn-sm btn-primary" (click)="openUidForm()" [disabled]="inspectionViewOnly">{{vari[0].UID}}</button>
-                    <button class="btn btn-md btn-sm btn-primary" (click)="clearPartial()" [disabled]="inspectionViewOnly">{{vari[0].CLEAR_PARTIAL}}</button>
-                    <button class="btn btn-md btn-sm btn-primary" (click)="clearAll()" [disabled]="inspectionViewOnly">{{vari[0].CLEAR_ALL}}</button>
-                    <button class="btn btn-md btn-sm btn-primary" (click)="printLabel()" [disabled]="!allowPrintLabel || inspectionViewOnly" [hidden]="userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'">{{vari[0].PRINT_LABEL}}</button>
+                    <button class="btn btn-md btn-sm btn-primary" (click)="openUidForm()" [disabled]="inspectionViewOnly">{{lang().UID}}</button>
+                    <button class="btn btn-md btn-sm btn-primary" (click)="clearPartial()" [disabled]="inspectionViewOnly">{{lang().CLEAR_PARTIAL}}</button>
+                    <button class="btn btn-md btn-sm btn-primary" (click)="clearAll()" [disabled]="inspectionViewOnly">{{lang().CLEAR_ALL}}</button>
+                    <button class="btn btn-md btn-sm btn-primary" (click)="printLabel()" [disabled]="!allowPrintLabel || inspectionViewOnly" [hidden]="userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F'">{{lang().PRINT_LABEL}}</button>
                     <button class="btn btn-md btn-sm btn-primary" data-toggle="modal" data-target="#standardRemark" style="width:98px" (click)="showStandardText()"
-                            [disabled]="recordIsViewOnly || disableStandardRemarkButton || inspectionViewOnly">{{vari[0].STD_REMARK}}</button>
+                            [disabled]="recordIsViewOnly || disableStandardRemarkButton || inspectionViewOnly">{{lang().STD_REMARK}}</button>
                     <button class="btn btn-md btn-sm btn-primary" style="width:98px" (click)="createTimeStamp()" [disabled]="recordIsViewOnly || inspectionViewOnly">
-                        {{vari[0].TIMESTAMP}}</button>
-                    <button class="btn btn-md btn-sm btn-primary" [disabled]="shopDataDisabled || inspectionViewOnly || okButtonDisable()" (click)="shopData()">{{vari[0].RECORD_TOOLS}}</button>
-                    <button class="btn btn-md btn-sm btn-primary" data-toggle="modal" [hidden]="hideDateCodeEntry" [disabled]="!this.isDateCodeEntryVisible" data-target="#dateCodeEntry" (click)="openDateCodeEntry()">{{vari[0].DATE_LOT_HEAT_CODE_ENTRY}}</button>
+                        {{lang().TIMESTAMP}}</button>
+                    <button class="btn btn-md btn-sm btn-primary" [disabled]="shopDataDisabled || inspectionViewOnly || okButtonDisable()" (click)="shopData()">{{lang().RECORD_TOOLS}}</button>
+                    <button class="btn btn-md btn-sm btn-primary" data-toggle="modal" [hidden]="hideDateCodeEntry" [disabled]="!this.isDateCodeEntryVisible" data-target="#dateCodeEntry" (click)="openDateCodeEntry()">{{lang().DATE_LOT_HEAT_CODE_ENTRY}}</button>
                 </div>
             </div>
             <!-- Custom Popup -->
@@ -249,11 +249,11 @@
             <div class="row margin-btn-rows form-horizontal" style="height: 100%;">
                 <div class="row margin-btn-rows form-horizontal" style="height: 100%;padding:10px">
                     <div class="form-group">
-                        <label for="defQty" class="control-label col-sm-2 text-right">{{vari[0].DEFECTQTY}}</label>
+                        <label for="defQty" class="control-label col-sm-2 text-right">{{lang().DEFECTQTY}}</label>
                         <div class="col-sm-1 form-group">
                             <input type="number" [disabled]="dataObject.isPass || isMultiple || inspectionViewOnly" class="form-control input-sm" id="defQty" [(ngModel)]="dataObject.defectQty">
                         </div>
-                        <label for="defCode" class="control-label col-sm-2 text-right">{{vari[0].DEFECT_CODE}}</label>
+                        <label for="defCode" class="control-label col-sm-2 text-right">{{lang().DEFECT_CODE}}</label>
                         <div [hidden]="dataObject.snSetup.skipDefectNoPF === 'T' && isOperationFail" class="col-sm-2">
                             <select  class="form-control input-sm" id="defCode" (ngModelChange)="defectCodeChanged($event)" [(ngModel)]="defectCode"
                                     [disabled]="recordIsViewOnly || (dataObject.snSetup.skipDefectNoPF === 'T' && isOperationFail) || dataObject.isPass || isMultiple || inspectionViewOnly" [ngClass]="{'required-field': validations.defCode.required}">
@@ -271,7 +271,7 @@
                                 <label>&nbsp;</label>
                             </div>
                             <div class="col-sm-9">
-                                <button class="btn btn-md btn-sm btn-primary" type="submit" [disabled]="disabledNCCreate || inspectionViewOnly || okButtonDisable()" (click)="createNCButtonClick()">{{vari[0].CREATE_NC}}</button>
+                                <button class="btn btn-md btn-sm btn-primary" type="submit" [disabled]="disabledNCCreate || inspectionViewOnly || okButtonDisable()" (click)="createNCButtonClick()">{{lang().CREATE_NC}}</button>
                             </div>
                         </div>
                     </div>
@@ -283,75 +283,75 @@
                     <div class="form-group" [hidden]="hideComponentdetail">
                         <div class="row margin-btn-rows">
                             <div class="col-sm-12 col-md-4 col-lg-4">
-                                <label style="font-size:12pt;">{{vari[0].COMPONENT_DETAILS}}</label>
+                                <label style="font-size:12pt;">{{lang().COMPONENT_DETAILS}}</label>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-12 col-md-4 col-lg-4">
-                                <label for="partNumber" [hidden]="dataObject.snSetup.componentValidate === 'D'">{{vari[0].PART_NUMBER}}</label><span [hidden]="!validations.comPartNumber.required" class="required">*</span>
+                                <label for="partNumber" [hidden]="dataObject.snSetup.componentValidate === 'D'">{{lang().PART_NUMBER}}</label><span [hidden]="!validations.comPartNumber.required" class="required">*</span>
                                 <input class="form-control   input-sm" id="partNumber" list="partNumberMRUListComp" [(ngModel)]="componentDetails.partNumber"  [hidden]="dataObject.snSetup.componentValidate === 'D'" (blur)="partNumberExit()" [disabled]="inspectionViewOnly" capitalize="true">
                                 <datalist id="partNumberMRUListComp">
                                     <option *ngFor="let partNumberMRUData of partNumberMRUValues" [value]="partNumberMRUData"></option>
                                 </datalist>
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4">
-                                <label for="serialNumber" [hidden]="dataObject.snSetup.componentSnValidate === 'D'">{{vari[0].SERIAL_NUMBERS}}</label><span [hidden]="!validations.comSn.required" class="required">*</span>
+                                <label for="serialNumber" [hidden]="dataObject.snSetup.componentSnValidate === 'D'">{{lang().SERIAL_NUMBERS}}</label><span [hidden]="!validations.comSn.required" class="required">*</span>
                                 <input class="form-control  input-sm" id="serialNumber" [(ngModel)]="componentDetails.serialNumber"  [hidden]="dataObject.snSetup.componentSnValidate === 'D'" [disabled]="inspectionViewOnly" capitalize="true">
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4">
-                                <label for="operatorResp">{{vari[0].OPERATOR_RESPONSIBLE}}</label>
+                                <label for="operatorResp">{{lang().OPERATOR_RESPONSIBLE}}</label>
                                 <div class="row">
                                     <div class="col-sm-12 col-md-12 col-lg-12">
                                         <input class="form-control text-lowercase input-sm" id="operatorResp" [(ngModel)]="componentDetails.operatorResponsible" [disabled]="inspectionViewOnly">
-                                        <span class="form-control-feedback glyphicon glyphicon-info-sign" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(componentDetails.operatorResponsible, vari[0].OPERATOR_RESPONSIBLE, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
+                                        <span class="form-control-feedback glyphicon glyphicon-info-sign" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" (click)="viewInfoDrilldown(componentDetails.operatorResponsible, lang().OPERATOR_RESPONSIBLE, enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"></span>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-12 col-md-8 col-lg-8">
-                                <label for="refDes" [hidden]="dataObject.snSetup.componentRefDesigValidate === 'D'">{{vari[0].REF_DESIGNATOR}}</label><span [hidden]="!validations.comRefDes.required" class="required">*</span>
+                                <label for="refDes" [hidden]="dataObject.snSetup.componentRefDesigValidate === 'D'">{{lang().REF_DESIGNATOR}}</label><span [hidden]="!validations.comRefDes.required" class="required">*</span>
                                 <input id="refDes" class="form-control  input-sm" [(ngModel)]="componentDetails.refDesignator" [hidden]="dataObject.snSetup.componentRefDesigValidate === 'D'" (blur)="refDesignatorExit()" [disabled]="inspectionViewOnly" capitalize="true">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-12 col-md-4 col-lg-4">
-                                <label for="dateCode" [hidden]="dataObject.snSetup.componentDateValidate === 'D'">{{vari[0].DATE_CODE}}</label>
+                                <label for="dateCode" [hidden]="dataObject.snSetup.componentDateValidate === 'D'">{{lang().DATE_CODE}}</label>
                                 <input class="form-control  input-sm" id="dateCode" [(ngModel)]="componentDetails.dateCode" [hidden]="dataObject.snSetup.componentDateValidate === 'D'" [disabled]="inspectionViewOnly" capitalize="true">
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4">
-                                <label for="heatCode" [hidden]="dataObject.snSetup.componentHeatValidate === 'D'">{{vari[0].HEAT_CODE}}</label>
+                                <label for="heatCode" [hidden]="dataObject.snSetup.componentHeatValidate === 'D'">{{lang().HEAT_CODE}}</label>
                                 <input class="form-control  input-sm" id="heatCode" [(ngModel)]="componentDetails.heatCode" [hidden]="dataObject.snSetup.componentHeatValidate === 'D'" [disabled]="inspectionViewOnly" capitalize="true">
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4"></div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-12 col-md-4 col-lg-4">
-                                <label for="lotCode" [hidden]="dataObject.snSetup.componentLotValidate === 'D'">{{vari[0].LOT_CODE}}</label>
+                                <label for="lotCode" [hidden]="dataObject.snSetup.componentLotValidate === 'D'">{{lang().LOT_CODE}}</label>
                                 <input class="form-control  input-sm" id="lotCode" [(ngModel)]="componentDetails.lotCode" [hidden]="dataObject.snSetup.componentLotValidate === 'D'" [disabled]="inspectionViewOnly" capitalize="true">
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4">
-                                <label for="traceCode" [hidden]="dataObject.snSetup.componentTraceValidate === 'D'">{{vari[0].TRACE_CODE}}</label>
+                                <label for="traceCode" [hidden]="dataObject.snSetup.componentTraceValidate === 'D'">{{lang().TRACE_CODE}}</label>
                                 <input class="form-control  input-sm" id="traceCode" [(ngModel)]="componentDetails.traceCode" [hidden]="dataObject.snSetup.componentTraceValidate === 'D'" [disabled]="inspectionViewOnly" capitalize="true">
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4"></div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-12 col-md-4 col-lg-4">
-                                <label for="supplier" [hidden]="dataObject.snSetup.supplierValidate === 'D'">{{vari[0].SUPPLIER}}</label><span [hidden]="!validations.comSupplier.required" class="required">*</span>
+                                <label for="supplier" [hidden]="dataObject.snSetup.supplierValidate === 'D'">{{lang().SUPPLIER}}</label><span [hidden]="!validations.comSupplier.required" class="required">*</span>
                                 <input class="form-control  text-sm input-sm" id="supplier" list="supplierMRUList" [(ngModel)]="componentDetails.supplier" [hidden]="dataObject.snSetup.supplierValidate === 'D'" (blur)="clickSelectSite()" [disabled]="inspectionViewOnly" capitalize="true">
                                 <datalist id="supplierMRUList">
                                     <option *ngFor="let supplierMRUData of supplierMRUValues" [value]="supplierMRUData"></option>
                                 </datalist>
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4 dropup">
-                                <label for="siteCode" [hidden]="dataObject.snSetup.supplierValidate === 'D' || userData.businessUnitObj.activateSupplierBySiteCode === 'F' ">{{vari[0].SITE_CODE}}</label><span [hidden]="!validations.comSiteCode.required" class="required">*</span>
+                                <label for="siteCode" [hidden]="dataObject.snSetup.supplierValidate === 'D' || userData.businessUnitObj.activateSupplierBySiteCode === 'F' ">{{lang().SITE_CODE}}</label><span [hidden]="!validations.comSiteCode.required" class="required">*</span>
                                 <select class="form-control  input-sm " id="siteCode" [(ngModel)]="componentDetails.siteCode" [hidden]="dataObject.snSetup.supplierValidate === 'D' || userData.businessUnitObj.activateSupplierBySiteCode === 'F' " [disabled]="inspectionViewOnly" capitalize="true">
                                     <option *ngFor="let option of siteCodesList" [value]="option">{{option}}</option>
                                 </select>
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4">
-                                <button class="btn btn-md btn-sm btn-primary" [hidden]="hideGetSupplierBtn" type="submit" (click)="clickGetSupplierFromReceiver()" [disabled]="inspectionViewOnly">{{vari[0].GET_SUPP_FROM_REC}}</button>
+                                <button class="btn btn-md btn-sm btn-primary" [hidden]="hideGetSupplierBtn" type="submit" (click)="clickGetSupplierFromReceiver()" [disabled]="inspectionViewOnly">{{lang().GET_SUPP_FROM_REC}}</button>
                             </div>
                         </div>
                     </div>
@@ -360,11 +360,11 @@
                 <div class="row form-horizontal" id="multipleDefects" [hidden]="!isMultiple">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-4 text-right">
-                            <label>{{vari[0].MULTIPLE_DEFECT_ENTRY}}</label>
+                            <label>{{lang().MULTIPLE_DEFECT_ENTRY}}</label>
                         </div>
                         <div class="col-sm-5">
                             <div class="col-sm-8">
-                                <button class="btn btn-md btn-sm btn-primary" type="submit" (click)="copyDefectButtonClick()">{{vari[0].COPY_DEFECT}}</button>
+                                <button class="btn btn-md btn-sm btn-primary" type="submit" (click)="copyDefectButtonClick()">{{lang().COPY_DEFECT}}</button>
                             </div>
                             <div class="col-sm-4">
                                 <button type="button" class="btn btn-default btn-sm" (click)="confirmAddNewDefectCode()">
@@ -382,7 +382,7 @@
                                 [gridContainer]="multiDefectGridContainer" 
                                 [gridConfig]="multiDefectGridConfig"
                                 [results]="dataObject.component" 
-                                [lang]="vari[0]">
+                                [lang]="lang()">
                             </tip-grid>
                         </div>
                     </div>
@@ -398,21 +398,21 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-left">{{vari[0].TOOL_USAGE_ENTRY}}</h5>
+                <h5 class="modal-title text-left">{{lang().TOOL_USAGE_ENTRY}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-2">
-                        <label for="txtToolNumber">{{vari[0].ASSET_NUMBER }}:</label>
+                        <label for="txtToolNumber">{{lang().ASSET_NUMBER }}:</label>
                     </div>
                     <div class="col-sm-5">
                         <input type="text" class=" form-control" id="txtToolNumber" [(ngModel)]="toolNumEntry.toolNum" [readOnly]="toolNumEntry.toolBeingValidated || recordIsViewOnly" capitalize="true"
-                        name="txtToolNumber" autocomplete="off" (focus)="helpModalListener(vari[0].ASSET_NUMBER, 'Asset_Number', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:10')" >
+                        name="txtToolNumber" autocomplete="off" (focus)="helpModalListener(lang().ASSET_NUMBER, 'Asset_Number', '269d8c44ef89422445b21fb9a4851806bcdbb760e1b94290af186cb8ce565200:10')" >
                         <span (click)="openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         <!-- || recordIsViewOnly -->
                     </div>
                     <div class="col-sm-1">
-                        <button type="button" class="btn btn-sm btn-primary" (click)="addTool()" >{{vari[0].ADD }}</button> 
+                        <button type="button" class="btn btn-sm btn-primary" (click)="addTool()" >{{lang().ADD }}</button> 
                         <!-- [disabled]="recordIsViewOnly" -->
                     </div>
                 </div>    
@@ -422,14 +422,14 @@
                             [gridContainer]="shopToolsGridContainer" 
                             [gridConfig]="shopToolsGridConfig"
                             [results]="shopToolsGridData" 
-                            [lang]="vari[0]">
+                            [lang]="lang()">
                         </tip-grid>
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" (click)="deleteTool()" [disabled]="recordIsViewOnly || domain.sfeViewOnly">{{vari[0].DELETE_SELECTED_TOOLS}}</button>
-                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button type="button" class="btn btn-sm btn-primary" (click)="deleteTool()" [disabled]="recordIsViewOnly || domain.sfeViewOnly">{{lang().DELETE_SELECTED_TOOLS}}</button>
+                <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -443,7 +443,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warningMessOkClick()">{{vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warningMessOkClick()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -455,8 +455,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warningMessOkClick()">{{vari[0].YES}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warningMessNoClick()" >{{vari[0].NO}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warningMessOkClick()">{{lang().YES}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warningMessNoClick()" >{{lang().NO}}</button>
             </div>
         </div>
     </div>
@@ -470,7 +470,7 @@
                 {{validationWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warningResponse()">{{vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warningResponse()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -482,8 +482,8 @@
                 {{validationWarningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="modalResponseYes()">{{vari[0].YES}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warningResponse(gridInstanceTemp)">{{vari[0].NO}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="modalResponseYes()">{{lang().YES}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="warningResponse(gridInstanceTemp)">{{lang().NO}}</button>
             </div>
         </div>
     </div>
@@ -494,7 +494,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].STANDARD_REMARK}}</h5>
+                <h5 class="modal-title text-center">{{lang().STANDARD_REMARK}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -505,7 +505,7 @@
                                     [gridContainer]="standardTextGridContainer" 
                                     [gridConfig]="standardTextGridConfig"
                                     [results]="standardTextGridData" 
-                                    [lang]="vari[0]">
+                                    [lang]="lang()">
                                 </tip-grid>
                             </div>
                         </div>
@@ -520,7 +520,7 @@
                                 [readOnly]="true">
                             </dx-html-editor>
                             <tip-attachment-bar #standardRemarkAttachmentComponent
-                                [vari]="vari"
+                                [lang]="lang()"
                                 [(settings)]="standardRemarkAttachSettings">
                             </tip-attachment-bar>
                         </div>
@@ -528,8 +528,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="clearStandardRemarkModalValue()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="appendStandardRemarkModalValue()">{{vari[0].OK}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="clearStandardRemarkModalValue()">{{lang().CANCEL}}</button>
+                <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" (click)="appendStandardRemarkModalValue()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -540,22 +540,22 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">{{vari[0].ALLOCATED_SN_FROM_WO}}</h5>
+                <h5 class="modal-title">{{lang().ALLOCATED_SN_FROM_WO}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-6">
-                        <label for="serialPartNumber">{{vari[0].PART_NUMBER}}</label>
+                        <label for="serialPartNumber">{{lang().PART_NUMBER}}</label>
                         <input type="text" class="form-control " style="width: 250px" id="serialPartNumber" [(ngModel)]="dataObject.partNumber" [readOnly]="true" capitalize="true" name="serialPartNumber" autocomplete="off">
                     </div>
                     <div class="col-xs-6">
-                        <label for="serialWorkOrder">{{vari[0].WORK_ORDER}}</label>
+                        <label for="serialWorkOrder">{{lang().WORK_ORDER}}</label>
                         <input type="text" class="form-control " style="width: 250px" id="serialWorkOrder" [(ngModel)]="dataObject.workOrder" [readOnly]="true" capitalize="true" name="serialWorkOrder" autocomplete="off">
                     </div>
                 </div>
                 <div class="row" style="padding-top:10px">
                     <div class="col-sm-5">
-                        <label>{{vari[0].UNASSIGNED}}</label>
+                        <label>{{lang().UNASSIGNED}}</label>
                         <select style="width:100%" id="unassignedSerial" size="15" multiple >
                             <option *ngFor="let options of serialNumbers" [value]="options" [ngClass]="{ 'red-bg' : scrapStatusBySerial[options] }" [disabled]="scrapStatusBySerial[options]">{{options}}</option>
                         </select>
@@ -575,7 +575,7 @@
                         </div>
                     </div>
                     <div class="col-sm-5">
-                        <label >{{vari[0].ASSIGNED}}</label>
+                        <label >{{lang().ASSIGNED}}</label>
                         <select style="width:100%" id="assignedSerial" size="15" multiple>
                             <option *ngFor="let options of assignedSerialNumbers" [value]="options">{{options}}</option>
                         </select>
@@ -588,12 +588,12 @@
                     </div>
                 </div>
                 <div class="red-color" *ngIf="hasDestroyedSerial">
-                    <label>{{vari[0].RED_DENOTES_SCRAP_DESTROYED_SERIAL}}</label>
+                    <label>{{lang().RED_DENOTES_SCRAP_DESTROYED_SERIAL}}</label>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{vari[0].CANCEL}}</button>
-                <button type="button" [disabled]="assignedSerialNumbers && assignedSerialNumbers.length < 1" class="btn btn-sm btn-primary" (click)="clickSubmitSNBeforeValidation()">{{vari[0].OK}}</button>
+                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{lang().CANCEL}}</button>
+                <button type="button" [disabled]="assignedSerialNumbers && assignedSerialNumbers.length < 1" class="btn btn-sm btn-primary" (click)="clickSubmitSNBeforeValidation()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -606,27 +606,27 @@
             <div class="modal-header">
                 <div class="row">
                     <div class="col-sm-12">
-                        <h5 class="modal-title text-left">{{vari[0].SELECT_BOM_REFERENCE_DESIGNATOR}}</h5>
+                        <h5 class="modal-title text-left">{{lang().SELECT_BOM_REFERENCE_DESIGNATOR}}</h5>
                     </div>
                 </div>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-7">
-                        <label for="txtPartNumber">{{vari[0].COMPONENT_PART_NUMBER}}:</label>
+                        <label for="txtPartNumber">{{lang().COMPONENT_PART_NUMBER}}:</label>
                         <input type="text" class="" id="txtPartNumber" [(ngModel)]="BOMPartNumber" readonly capitalize="true" name="txtPartNumber" name="txtPartNumber" autocomplete="off">
                     </div>
                     <div class="col-sm-5">
                         <button type="button" class="btn input-sm" id="cancel" [ngClass]="{true: 'btn-primary', false: 'btn-default'}" (click)="clickCancelBOMRef()">
-                            <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div>
+                            <div class="fixed-length" style="width: 60px;">{{lang().CANCEL}}</div>
                         </button>
                         <button type="button" class="btn input-sm" [ngClass]="{true: 'btn-primary', false: 'btn-default'}" (click)="componentRefDesModalSubmit()"
                                 [hidden]="fromGridRefDes == 'true'" [disabled]="tiRefDesRowSelected == 'false'">
-                            <div class="fixed-length" style="width: 70px;">{{vari[0].SUBMIT}}</div>
+                            <div class="fixed-length" style="width: 70px;">{{lang().SUBMIT}}</div>
                         </button>
                         <button type="button" class="btn input-sm" [ngClass]="{true: 'btn-primary', false: 'btn-default'}" (click)="gridRefDesModalSubmit()"
                                 [hidden]="fromGridRefDes == 'false'" [disabled]="tiRefDesRowSelected == 'false'">
-                            <div class="fixed-length" style="width: 70px;">{{vari[0].SUBMIT}}</div>
+                            <div class="fixed-length" style="width: 70px;">{{lang().SUBMIT}}</div>
                         </button>
                     </div>
                 </div>
@@ -636,8 +636,8 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <div id="lblBOMRefDes">{{vari[0].THE_COMPONENT_HAS_MULTIPLE_BOM_REFERENCE}}
-                                    <br>{{vari[0].PLEASE_SELECT_CURRENT_BOM_PART_REVISION}}</div>
+                                <div id="lblBOMRefDes">{{lang().THE_COMPONENT_HAS_MULTIPLE_BOM_REFERENCE}}
+                                    <br>{{lang().PLEASE_SELECT_CURRENT_BOM_PART_REVISION}}</div>
                             </div>
                         </div>
                     </div>
@@ -650,7 +650,7 @@
                                     [gridContainer]="tiBOMGridContainer" 
                                     [gridConfig]="tiBOMRefDesGridConfiguration"
                                     [results]="BOMRefDesList" 
-                                    [lang]="vari[0]">
+                                    [lang]="lang()">
                                 </tip-grid>
                             </div>
                         </div>
@@ -668,27 +668,27 @@
             <div class="modal-header">
                 <div class="row">
                     <div class="col-sm-12">
-                        <h5 class="modal-title text-left">{{vari[0].SELECT_BOM_PART_REVISION}}</h5>
+                        <h5 class="modal-title text-left">{{lang().SELECT_BOM_PART_REVISION}}</h5>
                     </div>
                 </div>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-7">
-                        <label for="”txtulPartRev">{{vari[0].UPPER_LEVEL_PART_REVISION}}:</label>
+                        <label for="”txtulPartRev">{{lang().UPPER_LEVEL_PART_REVISION}}:</label>
                         <input type="text" class="" maxlength = "20" id="”txtulPartRev" [(ngModel)]="BOMulPartRev" [readOnly]="true" capitalize="true" name="”txtulPartRev" autocomplete="off">
                     </div>
                     <div class="col-sm-5">
                         <button type="button" class="btn input-sm" id="cancel" [ngClass]="{true: 'btn-primary', false: 'btn-default'}" (click)="clickCancelBOMRevision()">
-                            <div class="fixed-length" style="width: 60px;">{{vari[0].CANCEL}}</div>
+                            <div class="fixed-length" style="width: 60px;">{{lang().CANCEL}}</div>
                         </button>
                         <button type="button" class="btn input-sm" [hidden]="fromGridPartRev == 'true'" [ngClass]="{true: 'btn-primary', false: 'btn-default'}"
                                 (click)="componentPartRevModalSubmit()" [disabled]="tiPartRevSelected == 'false'">
-                            <div class="fixed-length" style="width: 70px;">{{vari[0].SUBMIT}}</div>
+                            <div class="fixed-length" style="width: 70px;">{{lang().SUBMIT}}</div>
                         </button>
                         <button type="button" class="btn input-sm" [hidden]="fromGridPartRev == 'false'" [ngClass]="{true: 'btn-primary', false: 'btn-default'}"
                                 (click)="gridPartRevModalSubmit()" [disabled]="tiPartRevSelected == 'false'">
-                            <div class="fixed-length" style="width: 70px;">{{vari[0].SUBMIT}}</div>
+                            <div class="fixed-length" style="width: 70px;">{{lang().SUBMIT}}</div>
                         </button>
                     </div>
                 </div>
@@ -698,8 +698,8 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <div id="lblBOMPartRev">{{vari[0].COMPONENT_PART_SELECTED_HAS_MULTIPLE_OR_DOES_NOT_MATCH_UPPER}}
-                                    <br>{{vari[0].PLEASE_SELECT_CURRENT_BOM_PART_REVISION}}</div>
+                                <div id="lblBOMPartRev">{{lang().COMPONENT_PART_SELECTED_HAS_MULTIPLE_OR_DOES_NOT_MATCH_UPPER}}
+                                    <br>{{lang().PLEASE_SELECT_CURRENT_BOM_PART_REVISION}}</div>
                             </div>
                         </div>
                     </div>
@@ -712,7 +712,7 @@
                                     [gridContainer]="tiBOMPartRevGridContainer" 
                                     [gridConfig]="tiBOMPartRevGridConfiguration"
                                     [results]="BOMPartRevList" 
-                                    [lang]="vari[0]">
+                                    [lang]="lang()">
                                 </tip-grid>
                             </div>
                         </div>
@@ -727,49 +727,49 @@
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].DATE_CODE_ENTRY}}</h5>
+                <h5 class="modal-title text-center">{{lang().DATE_CODE_ENTRY}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row">
-                    <label style="padding-left:20px; padding-bottom:30px;">{{vari[0].SINGLE_SERIAL_NUMBER_TRACEABILITY_ENTRY}}</label>
+                    <label style="padding-left:20px; padding-bottom:30px;">{{lang().SINGLE_SERIAL_NUMBER_TRACEABILITY_ENTRY}}</label>
                 </div>
                 <div class="row tipitem margin-betn-divs">
-                    <label class="col-xs-12 col-sm-4 ng-binding" style="padding-bottom:40px;">{{vari[0].SERIAL_NUMBER}}</label>
+                    <label class="col-xs-12 col-sm-4 ng-binding" style="padding-bottom:40px;">{{lang().SERIAL_NUMBER}}</label>
                     <div class="col-xs-12 col-sm-8" style="padding-bottom:40px;">
                         <input type="text" class="form-control form-group  ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="currentDateCodeEntry.serialNumber" id="traceSerialNumber" capitalize="true" name="traceSerialNumber" autocomplete="off">
                     </div>
-                    <label class="col-xs-12 col-sm-4 form-group">{{vari[0].PART_NUMBER}}</label>
+                    <label class="col-xs-12 col-sm-4 form-group">{{lang().PART_NUMBER}}</label>
                     <div class="col-xs-12 col-sm-8">
                         <input type="text" list="partNumberMRUList" class="col-xs-12 col-sm-8 form-control form-group  ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="currentDateCodeEntry.partNumber" id="datePartNumber" capitalize="true" name="datePartNumber" autocomplete="off">
                         <datalist id="partNumberMRUList">
                             <option *ngFor="let partNumberMRUData of partNumberMRUValues" [value]="partNumberMRUData"></option>
                         </datalist>
                     </div>
-                    <label class="col-xs-12 col-sm-4 form-group">{{vari[0].DATE_CODE}}</label>
+                    <label class="col-xs-12 col-sm-4 form-group">{{lang().DATE_CODE}}</label>
                     <div class="col-xs-12 col-sm-8">
                         <input class="form-control form-group  ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="currentDateCodeEntry.dateCode"id="dateEntryDateCode" capitalize="true">
                     </div>
-                    <label class="col-xs-12 col-sm-4 form-group">{{vari[0].LOT_CODE}}</label>
+                    <label class="col-xs-12 col-sm-4 form-group">{{lang().LOT_CODE}}</label>
                     <div class="col-xs-12 col-sm-8">
                         <input class="form-control form-group  ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="currentDateCodeEntry.lotCode"id="dateEntryLotCode" capitalize="true">
                     </div>
-                    <label class="col-xs-12 col-sm-4 form-group">{{vari[0].HEAT_CODE}}</label>
+                    <label class="col-xs-12 col-sm-4 form-group">{{lang().HEAT_CODE}}</label>
                     <div class="col-xs-12 col-sm-8">
                         <input class="form-control form-group  ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="currentDateCodeEntry.heatCode" id="dateEntryHeatCode" capitalize="true">
                     </div>
-                    <label class="col-xs-12 col-sm-4 form-group">{{vari[0].QUANTITY}}</label>
+                    <label class="col-xs-12 col-sm-4 form-group">{{lang().QUANTITY}}</label>
                     <div class="col-xs-12 col-sm-8">
                         <input class="form-control form-group  ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="currentDateCodeEntry.quantityCode" id="dateEntryQuantityCode" capitalize="true">
                     </div>
-                    <label class="col-xs-12 col-sm-5 form-group">{{vari[0].INSPECTED}}</label>
+                    <label class="col-xs-12 col-sm-5 form-group">{{lang().INSPECTED}}</label>
                     <div class="col-xs-12 col-sm-7">
                         <input id="testInspectCreate16" type="checkbox" value="" class=" ng-pristine ng-untouched ng-valid ng-empty" [(ngModel)]="currentDateCodeEntry.Inspected" style="padding-left:20px">
                     </div>
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary ng-binding" data-dismiss="modal" (click)="resetDateCodeEntry()">{{vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary ng-binding" data-dismiss="modal" (click)="saveDateCodeEntry()">{{vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary ng-binding" data-dismiss="modal" (click)="resetDateCodeEntry()">{{lang().CANCEL}}</button>
+                <button type="button" class="btn btn-primary ng-binding" data-dismiss="modal" (click)="saveDateCodeEntry()">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -782,8 +782,8 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].NO}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="clickSubmitSN(true)">{{vari[0].YES}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal">{{lang().NO}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" (click)="clickSubmitSN(true)">{{lang().YES}}</button>
             </div>
         </div>
     </div>
@@ -796,7 +796,7 @@
                 {{warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal">{{vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal">{{lang().OK}}</button>
             </div>
         </div>
     </div>
@@ -823,15 +823,15 @@
     </div>
 </div>
 
-<tip-work-order-find-form [lang]="vari[0]" style="z-index: 1070;" *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
-<tip-asset-number-find-form [lang]="vari[0]" *ngIf="assetNumberFindFormComponent.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
-<tip-operation-find-form [lang]="vari[0]" [lookupParams]="operationFindFormParams" *ngIf="operationFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
-<tip-work-order-operation-steps-find-form [lang]="vari[0]" [lookupParams]="lookUpParams" *ngIf="workOrderOperationStepFind.componentLoaded" style="z-index: 1090;" (onOkClicked)="workOrderOperationStepsGridClickOK($event)"></tip-work-order-operation-steps-find-form>
-<tip-part-number-find-form *ngIf="partNumberFindFormComponent.componentLoaded" [lang]="vari[0]" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
-<tip-work-center-find-form [lang]="vari[0]" *ngIf="workCenterFindFormComponent.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
-<nc-work-flow-hold-status-prompt [lang]="vari" *ngIf="ncWorkFlowStatus.componentLoaded"></nc-work-flow-hold-status-prompt>
-<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDownComponent.componentLoaded"></tip-info-drill-down>
-<tip-download-file [vari]="vari"></tip-download-file>
+<tip-work-order-find-form [lang]="lang()" style="z-index: 1070;" *ngIf="workOrderFindFormComponent.componentLoaded" (onOkClicked)="selectWorkOrderFind($event)"></tip-work-order-find-form>
+<tip-asset-number-find-form [lang]="lang()" *ngIf="assetNumberFindFormComponent.componentLoaded" (onOkClicked)="assetNumberFindFormGridClickOK($event)"></tip-asset-number-find-form>
+<tip-operation-find-form [lang]="lang()" [lookupParams]="operationFindFormParams" *ngIf="operationFindForm.componentLoaded" style="z-index: 1090;" (onOkClicked)="selectOperationFind($event)"></tip-operation-find-form>
+<tip-work-order-operation-steps-find-form [lang]="lang()" [lookupParams]="lookUpParams" *ngIf="workOrderOperationStepFind.componentLoaded" style="z-index: 1090;" (onOkClicked)="workOrderOperationStepsGridClickOK($event)"></tip-work-order-operation-steps-find-form>
+<tip-part-number-find-form *ngIf="partNumberFindFormComponent.componentLoaded" [lang]="lang()" (onOkClicked)="partNumberFindFormGridClickOK($event)"></tip-part-number-find-form>
+<tip-work-center-find-form [lang]="lang()" *ngIf="workCenterFindFormComponent.componentLoaded" (onOkClicked)="workCenterFindFormGridClickOK($event)"></tip-work-center-find-form>
+<nc-work-flow-hold-status-prompt *ngIf="ncWorkFlowStatus.componentLoaded"></nc-work-flow-hold-status-prompt>
+<tip-info-drill-down [lang]="lang()" *ngIf="infoDrillDownComponent.componentLoaded"></tip-info-drill-down>
+<tip-download-file [lang]="lang()"></tip-download-file>
 
 
 
@@ -840,17 +840,17 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vari[0].DEFECT_CONFIRMATION}}</h5>
+                <h5 class="modal-title text-center">{{lang().DEFECT_CONFIRMATION}}</h5>
             </div>
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                  <div class="col-sm-12">
-                    <h5>{{vari[0].PLEASE_CONFIRM_THE_FOLLOWING_DEFECT_CODE_IS_CORRECT}}</h5>
+                    <h5>{{lang().PLEASE_CONFIRM_THE_FOLLOWING_DEFECT_CODE_IS_CORRECT}}</h5>
                  </div>   
                </div>  
                 <div class="row margin-btn-rows">
                     <div class="col-sm-2">
-                        <label for="txtToolNumber">{{vari[0].DEFECT_CODE }}:</label>
+                        <label for="txtToolNumber">{{lang().DEFECT_CODE }}:</label>
                     </div>
                     <div  class="col-sm-4">
                         <select class="form-control input-sm" id="defCode" [(ngModel)]="selectedDefectOnModal">
@@ -864,8 +864,8 @@
              </div>  
         </div>
         <div class="modal-footer">
-            <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="defectConfirmNo()">{{vari[0].NO}}</button>
-            <button type="button" class="btn btn-sm btn-primary" (click)="defectConfirmYes()" >{{vari[0].YES}}</button>
+            <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" (click)="defectConfirmNo()">{{lang().NO}}</button>
+            <button type="button" class="btn btn-sm btn-primary" (click)="defectConfirmYes()" >{{lang().YES}}</button>
         </div>
     </div>
     </div>
@@ -876,7 +876,7 @@
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">
-                <span style="font-size:170%">{{vari[0].TRACE_CONFIG_CREATE}}</span>
+                <span style="font-size:170%">{{lang().TRACE_CONFIG_CREATE}}</span>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -884,17 +884,17 @@
                     <div class="tipitem margin-betn-divs">
                         <div *ngFor="let element of tccTopView"
                             [ngClass]="{'form-group col-xs-12 col-sm-6': element.isVisible}" >
-                            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
                     </div>
                 </div>
-                <div class="col-sm-12">{{vari[0].NONSER_TRACE_MSG1}}</div>
+                <div class="col-sm-12">{{lang().NONSER_TRACE_MSG1}}</div>
                 <div class="col-sm-12">
                     <div class="tipitem margin-betn-divs">
                         <div *ngFor="let element of tccMiddleView"
                             [ngClass]="{'form-group col-xs-12 col-sm-6': element.isVisible}" >
-                            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
                     </div>
@@ -903,7 +903,7 @@
                     <div class="tipitem margin-betn-divs">
                         <div *ngFor="let element of tccBottomView"
                             [ngClass]="{'form-group col-xs-12': element.isVisible}" >
-                            <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
+                            <tip-qa-ui [lang]="lang()" [element]="element"></tip-qa-ui>
                         </div>
                         <div style="clear: both;"></div>
                     </div>
@@ -911,8 +911,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="vari[0].CANCEL">{{ vari[0].CANCEL }}</button>
-                <button type="button" class="btn btn-primary" (click)="createTCConfig()" [attr.title]="vari[0].APPLY">{{ vari[0].APPLY }}</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal" [attr.title]="lang().CANCEL">{{ lang().CANCEL }}</button>
+                <button type="button" class="btn btn-primary" (click)="createTCConfig()" [attr.title]="lang().APPLY">{{ lang().APPLY }}</button>
             </div>
         </div>
     </div>

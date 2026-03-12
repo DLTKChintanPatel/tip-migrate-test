@@ -6,7 +6,7 @@
                 [gridContainer]="gtTypeHistoryListGridContainer" 
                 [gridConfig]="gtTypeHistoryListGridConfig" 
                 [results]="gtTypeHistoryList"
-                [lang]= "vari[0]"
+                [lang]= "lang()"
                 [stateGenericName]="gtTypeHistoryListGenericName"
                 [gridHelper]="gridHelper">
             </tip-grid>  
@@ -15,7 +15,7 @@
     <div class="row margin-btn-rows">
         <div class="col-md-12 col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" [title]="vari[0].CERTIFICATION_REPORT_MEMO">{{vari[0].CERTIFICATION_REPORT_MEMO}}</legend>
+                <legend class="scheduler-border" [title]="lang().CERTIFICATION_REPORT_MEMO">{{lang().CERTIFICATION_REPORT_MEMO}}</legend>
                     <dx-html-editor id='gtTypeHistoryHTMLEditor1' #certificationReportTextContainer
                         [(value)]="certificationReportForType"
                         [readOnly]="true"
@@ -28,7 +28,7 @@
     <div class="row margin-btn-rows">
         <div class="col-md-12 col-sm-12">
             <fieldset class="scheduler-border">
-                <legend class="scheduler-border" title="{{vari[0].COMMENTS}}">{{vari[0].COMMENTS}}</legend>
+                <legend class="scheduler-border" title="{{lang().COMMENTS}}">{{lang().COMMENTS}}</legend>
                     <dx-html-editor id='gtTypeHistoryHTMLEditor2' #commentsTextContainer
                         [(value)]="commentsForType"
                         [readOnly]="true"
@@ -38,7 +38,7 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <tip-attachment-bar #gtTypeHistoryAttachment
-                                [vari]="vari"
+                                [lang]="lang()"
                                 [(settings)]="commentAttachmentSetting">
                             </tip-attachment-bar>
                         </div>

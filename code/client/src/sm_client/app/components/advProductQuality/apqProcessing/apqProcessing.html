@@ -4,55 +4,70 @@
         <div class="row">
             <div class="col-sm-12">
                 <div class="pull-right">
-                    <button id='apqProcessingButton1' class="btn btn-primary btn-md" type="button" name="apqTaskPlanButton" 
-                        (click)="openTaskPlanning()" [disabled]="isTaskPlanningDisable()" [hidden]="isFromUIConfig">{{vari[0].TASK_PLANNING}}</button>
-                    <button id='apqProcessingButton2' class="btn btn-sm btn-primary" type="button" name="button" 
+                    <button id='apqProcessingButton1' class="btn btn-primary btn-md" type="button" name="apqTaskPlanButton"
+                        (click)="openTaskPlanning()" [disabled]="isTaskPlanningDisable()" [hidden]="isFromUIConfig">{{lang().TASK_PLANNING}}</button>
+                    <button id='apqProcessingButton2' class="btn btn-sm btn-primary" type="button" name="button"
                         [hidden]="!isFromUIConfig || !userData.isWebAdmin || !apqTypeDomain || apqTypeDomain.isScreenReadOnly"
-                        (click)="addDataSegment()">{{vari[0].ADD_DATA_SEGMENT}}</button>
+                        (click)="addDataSegment()">{{lang().ADD_DATA_SEGMENT}}</button>
                 </div>
             </div>
         </div>
 
-        <tip-admin-ui-drawer 
-            connectWith="#APQProcessingParentId .tipitem"
-            [elementsArray]="adminDrawerView"
-            [isVisible]="true"
-            [lang]="vari[0]"
-            *ngIf="isFromUIConfig && userData.isWebAdmin"
-            [sortableOptions]="sortableOptionsAdminDrawer"></tip-admin-ui-drawer>
+        @if (isFromUIConfig && userData.isWebAdmin) {
+            <tip-admin-ui-drawer
+                connectWith="#APQProcessingParentId .tipitem"
+                [elementsArray]="adminDrawerView()"
+                [isVisible]="true"
+                [lang]="lang()"
+                [sortableOptions]="sortableOptionsAdminDrawer"></tip-admin-ui-drawer>
+        }
         <div>
-            <tip-ui-sortable
-                connectWith="#APQProcessingParentId .tipitem" 
-                className="row tipitem margin-betn-divs"
-                [(list)]="standardView"
-                [options]="sortableOptionsStandardView"
-                *ngIf="isFromUIConfig || (standardView && standardView.length > 0)">
-                <div *ngFor="let element of standardView"
-                    class="tip-ui-sortable-item"
-                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
-                </div>
-                <div style="clear: both;"></div>
-            </tip-ui-sortable>
-            <tip-ui-sortable
-                connectWith="#APQProcessingParentId .tipitem" 
-                className="row tipitem margin-betn-divs"
-                [(list)]="riskAssessmentView"
-                [options]="sortableOptionsRiskAssessmentView"
-                *ngIf="isFromUIConfig || (riskAssessmentView && riskAssessmentView.length > 0)">
-                <div *ngFor="let element of riskAssessmentView"
-                    class="tip-ui-sortable-item"
-                    [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
-                    <tip-qa-ui [lang]="vari[0]" [element]="element"></tip-qa-ui>
-                </div>
-                <div style="clear: both;"></div>
-            </tip-ui-sortable>
+            @if (isFromUIConfig || (standardView() && standardView().length > 0)) {
+                <tip-ui-sortable
+                    connectWith="#APQProcessingParentId .tipitem"
+                    className="row tipitem margin-betn-divs"
+                    [list]="standardView()"
+                    (listChange)="standardView.set($event)"
+                    [options]="sortableOptionsStandardView">
+                    @for (element of standardView(); track element.id) {
+                        <div class="tip-ui-sortable-item"
+                            [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                            <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
+                        </div>
+                    }
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            }
+            @if (isFromUIConfig || (riskAssessmentView() && riskAssessmentView().length > 0)) {
+                <tip-ui-sortable
+                    connectWith="#APQProcessingParentId .tipitem"
+                    className="row tipitem margin-betn-divs"
+                    [list]="riskAssessmentView()"
+                    (listChange)="riskAssessmentView.set($event)"
+                    [options]="sortableOptionsRiskAssessmentView">
+                    @for (element of riskAssessmentView(); track element.id) {
+                        <div class="tip-ui-sortable-item"
+                            [ngClass]="{'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" >
+                            <tip-qa-ui [lang]="lang()" [element]="element" [refreshDataSource]="refreshDataSource()"></tip-qa-ui>
+                        </div>
+                    }
+                    <div style="clear: both;"></div>
+                </tip-ui-sortable>
+            }
         </div>
-        <tip-validation-type-info [vari]="vari" *ngIf="isFromUIConfig && userData.isWebAdmin"></tip-validation-type-info>
+        @if (isFromUIConfig && userData.isWebAdmin) {
+            <tip-validation-type-info [vari]="vari"></tip-validation-type-info>
+        }
     </div>
 </div>
 
-<tip-zoom-memo-form [lang]="vari[0]"></tip-zoom-memo-form>
-<tip-data-segment-find-form [lang]="vari[0]" *ngIf="dataSegmentFindForm.componentLoaded" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
-<tip-info-drill-down [lang]="vari[0]" *ngIf="infoDrillDownComponent.componentLoaded"></tip-info-drill-down>
-<tip-reassignee-find-form [lang]="vari[0]" *ngIf="reassignFindForm.componentLoaded" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="thisContext" ></tip-reassignee-find-form>
+<tip-zoom-memo-form [lang]="lang()"></tip-zoom-memo-form>
+@if (dataSegmentFindForm.componentLoaded) {
+    <tip-data-segment-find-form [lang]="lang()" (onOkClicked)="dataSegmentFindFormGridClickOK($event)"></tip-data-segment-find-form>
+}
+@if (infoDrillDownComponent.componentLoaded) {
+    <tip-info-drill-down [lang]="lang()"></tip-info-drill-down>
+}
+@if (reassignFindForm.componentLoaded) {
+    <tip-reassignee-find-form [lang]="lang()" fromModuleScreen="LOGIN_OR_APPROVAL_GROUP" [parentScope]="thisContext" ></tip-reassignee-find-form>
+}

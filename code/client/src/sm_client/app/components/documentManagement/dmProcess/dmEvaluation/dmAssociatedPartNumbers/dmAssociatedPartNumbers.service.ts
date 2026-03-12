@@ -1,6 +1,4 @@
-'use strict';
 import { Injectable } from '@angular/core';
-import * as lodash from 'lodash';
 import { map } from 'rxjs/operators';
 import { AngularDataService } from 'src/sm_client/app/common/dataservice/angularDataService.service';
 import { GDmItemMasterRel } from 'src/sm_client/app/common/dataservice/domain/gDmItemMasterRel.model';
@@ -13,16 +11,16 @@ import { ItemMasterRequestDTO } from 'src/sm_client/app/common/dataservice/dto/i
 import { Observable } from 'rxjs';
 import { SupplierPartNumberRelResponseDTO } from 'src/sm_client/app/common/dataservice/dto/supplierPartNumberRelResponseDTO.model';
 import { ResultDTO } from 'src/sm_client/app/common/dataservice/dto/resultDTO.model';
+import { DmItemDTO } from 'src/sm_client/app/common/dataservice/dto/dmItemDTO.model';
 
 @Injectable({
     providedIn: 'root',
 })
 export class DmAssociatedPartNumbersService implements RelationTabServiceInterface {
-    constructor(private angularDataService: AngularDataService, private domain: DmProcessDomain) {
-    }
+    constructor(private angularDataService: AngularDataService, private domain: DmProcessDomain) {}
 
-    getRelationRecordList() {
-        return lodash.get(this.domain, "dmData.items", []) ;
+    getRelationRecordList(): DmItemDTO[] {
+        return this.domain.dmData().items || [];
     }
 
     updateSaveRelationRecord(params: GDmItemMasterRequestDTO): Observable<ResultDTO> {

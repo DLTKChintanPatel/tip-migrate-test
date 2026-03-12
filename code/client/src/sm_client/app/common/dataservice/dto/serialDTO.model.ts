@@ -1,4 +1,4 @@
-import {BaseDTO} from "./baseDTO.model";
+import { BaseDTO } from "./baseDTO.model";
 
 export interface SerialDTO extends BaseDTO{
     serialNum ?: string;

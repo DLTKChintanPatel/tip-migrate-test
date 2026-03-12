@@ -1,0 +1,175 @@
+<!-- --ignore-html-conversion -->
+<div id="delaStatus" class="white-bk">
+    <!-- Sub-tabs for Dela -->
+    <ul class="nav nav-tabs dela-subtabs" role="tablist">
+        <li role="presentation" [class.active]="activeSubTab === 'setup'">
+            <a (click)="activeSubTab = 'setup'" role="tab" style="cursor: pointer;">
+                {{lang().DELA_SETUP || 'Setup'}}
+            </a>
+        </li>
+        <li role="presentation" [class.active]="activeSubTab === 'status'">
+            <a (click)="activeSubTab = 'status'" role="tab" style="cursor: pointer;">
+                {{lang().DELA_STATUS_MONITORING_USAGE || 'Status & Monitoring'}}
+            </a>
+        </li>
+    </ul>
+
+    <!-- Sub-tab Content -->
+    <div class="dela-subtab-content">
+        <!-- Setup Tab (AI Agent Configuration) -->
+        <div *ngIf="activeSubTab === 'setup'">
+            <GPP-aiagent
+                [indexingEnabled]="indexingEnabled"
+                [isRunOnce]="isRunOnce"
+                [screenIsViewOnly]="screenIsViewOnly"
+                (onToggleBatchStatus)="toggleBatchStatus()"
+                (onTriggerRunOnce)="triggerRunOnce()">
+            </GPP-aiagent>
+        </div>
+
+        <!-- Status Tab -->
+        <div *ngIf="activeSubTab === 'status'" class="row" style="padding: 20px;">
+            <div class="col-sm-12 col-md-12 col-lg-10">
+
+                <!-- Indexing Status and Monitoring -->
+                <div class="panel panel-default">
+                    <div class="panel-heading">
+                        <h4 class="panel-title" style="display:flex; align-items:center; justify-content:space-between;">
+                            <span>{{lang().DELA_INDEXING_STATUS || 'Indexing Status and Monitoring'}}</span>
+                            <span *ngIf="isPolling" class="live-badge">
+                                <span class="live-dot"></span> Live
+                            </span>
+                        </h4>
+                    </div>
+                    <div class="panel-body">
+                        <div class="row margin-btn-rows">
+                            <!-- Status -->
+                            <div class="col-sm-6">
+                                <div class="status-item">
+                                    <label class="status-label">{{lang().DELA_STATUS_LABEL || 'Status'}}</label>
+                                    <div class="status-value">
+                                        <span class="status-indicator" [ngClass]="getStatusClass()">●</span>
+                                        <span>{{statusData.indexingStatus}}</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Indexing Progress -->
+                            <div class="col-sm-6">
+                                <div class="status-item">
+                                    <label class="status-label">{{lang().DELA_INDEXING_PROGRESS || 'Indexing Progress'}}</label>
+                                    <div class="progress-container">
+                                        <div class="progress">
+                                            <div class="progress-bar progress-bar-info"
+                                                 role="progressbar"
+                                                 [style.width.%]="getProgressPercentage()">
+                                                <span *ngIf="getProgressPercentage() > 8">
+                                                    {{getProgressPercentage() | number:'1.0-0'}}%
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div class="progress-text">
+                                            {{statusData.indexingProgress.current | number}} of
+                                            {{statusData.indexingProgress.total | number}} documents indexed
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row margin-btn-rows">
+                            <!-- Failed Documents -->
+                            <div class="col-sm-6">
+                                <div class="status-item">
+                                    <label class="status-label">{{lang().DELA_FAILED_DOCUMENTS || 'Failed Documents'}}</label>
+                                    <div class="status-value">
+                                        <span>{{statusData.failedDocuments.count}} documents failed to index</span>
+                                        <span *ngIf="statusData.failedDocuments.hasErrors && statusData.failedDocuments.count > 0"> | </span>
+                                        <a *ngIf="statusData.failedDocuments.hasErrors && statusData.failedDocuments.count > 0"
+                                           class="error-link"
+                                           (click)="showErrorDetails()"
+                                           style="cursor: pointer;">
+                                            {{lang().DELA_ERRORS || 'Errors'}}
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Last Indexed Document -->
+                            <div class="col-sm-6">
+                                <div class="status-item">
+                                    <label class="status-label">{{lang().DELA_LAST_INDEXED_DOCUMENT || 'Last Indexed Document'}}</label>
+                                    <div class="status-value">
+                                        <span *ngIf="statusData.lastIndexedDocument.name">
+                                            {{statusData.lastIndexedDocument.name}}
+                                            <span *ngIf="statusData.lastIndexedDocument.timestamp">
+                                                : {{statusData.lastIndexedDocument.timestamp}}
+                                            </span>
+                                        </span>
+                                        <span *ngIf="!statusData.lastIndexedDocument.name">none</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Error Details Modal -->
+<div class="modal-backdrop" *ngIf="showErrorDialog" (click)="closeErrorDialog()"></div>
+<div class="error-modal" *ngIf="showErrorDialog">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="error-icon-title">
+                    <span class="error-icon">⚠</span>
+                    <h4 class="modal-title">Failed Documents</h4>
+                </div>
+                <button type="button" class="close-button" (click)="closeErrorDialog()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Loading Spinner -->
+                <div *ngIf="isLoadingErrorDocuments" class="loading-container">
+                    <div class="spinner"></div>
+                    <p class="loading-message">Loading failed documents...</p>
+                </div>
+
+                <!-- Error Documents Content -->
+                <div *ngIf="!isLoadingErrorDocuments">
+                    <p class="error-message" *ngIf="errorDocuments.length > 0">
+                        {{errorDocuments.length}} document{{errorDocuments.length === 1 ? '' : 's'}} failed during indexing. Review the errors below.
+                    </p>
+                    <p class="error-message" *ngIf="errorDocuments.length === 0">
+                        No failed documents found.
+                    </p>
+
+                    <table class="error-table" *ngIf="errorDocuments.length > 0">
+                        <thead>
+                            <tr>
+                                <th>Document Name</th>
+                                <th>Timestamp</th>
+                                <th>Error</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let doc of errorDocuments">
+                                <td>{{doc.documentName}}</td>
+                                <td>{{doc.timestamp}}</td>
+                                <td>{{doc.error}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" (click)="retryFailedDocuments()">Retry</button>
+                <button type="button" class="btn btn-default" (click)="closeErrorDialog()">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+

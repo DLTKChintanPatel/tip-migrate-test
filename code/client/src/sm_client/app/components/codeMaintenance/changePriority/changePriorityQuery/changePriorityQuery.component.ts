@@ -29,7 +29,6 @@ import { CommonModule } from '@angular/common';
 export class ChangePriorityQuery extends BaseComponentController {
     changePriorityQueryService: ChangePriorityQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: ChangePriorityDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -42,7 +41,6 @@ export class ChangePriorityQuery extends BaseComponentController {
         this.angularDataService = angularDataService;
         this.domain = changePriorityDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     queryData() {

@@ -1,6 +1,6 @@
 'use strict';
 import lodash from 'lodash';
-import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, effect, ElementRef, OnDestroy, OnInit, signal, viewChild } from '@angular/core';
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
 import { DocumentViewerQueryService } from './tcList.service';
 import { TipSharedService } from 'src/sm_client/app/sharedTools/tipSharedService.service';
@@ -9,7 +9,7 @@ import { TraceableConfigurationDomain } from '../traceableConfiguration.domain';
 import { TipGridConfig } from 'src/sm_client/app/components/tipBasicComponents/grid/grid.types';
 import { TraceableConfigurationCommonController } from '../traceableConfigurationCommon';
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
-import { isNullOrUndefined, isNullOrUndefinedOrOnlySpaces, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrUndefined, isNullOrUndefinedOrOnlySpaces, isObjectNullOrEmpty, objectIsEmpty } from 'src/sm_client/app/utils/objectUtils';
 import { AssetNumberFindFormComponent } from 'src/sm_client/app/components/common/findFormAngular/assetNumberFindForm/assetNumberFindForm.component';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipGridDataSource } from 'src/sm_client/app/components/tipBasicComponents/grid/gridDataSource.util';
@@ -41,7 +41,8 @@ import { Router } from '@angular/router';
     GridComponent,
     PartNumberFindFormComponent,
     AssetNumberFindFormComponent
-  ]
+  ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TcList extends TraceableConfigurationCommonController  implements OnInit, OnDestroy, AfterViewInit{
     tcListGridContainer: string;
@@ -50,45 +51,55 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     tcCompletionApprovalGridContainer: string;
     tcCompletionApprovalGridGenericName: string;
     messageDialogBoxService: MessageDialogBoxService;
-    isScreenViewOnly: boolean;
+    isScreenViewOnly = signal<boolean>(false);
     needListRefresh: boolean;
-    tcListGridConfig: TipGridConfig<any>;
+    tcListGridConfig = signal<TipGridConfig<any> | null>(null);
     traceableConfigList: any[];
     addCol: any;
     queryArg: any;
-    firstLoad: boolean;
+    firstLoad: boolean = true;  // Regular property - not used in template
     filter: any;
     sortOptions: any;
     customElementIds: any;
-    tcCompletionApprovalGridConfig: TipGridConfig<any>;
+    tcCompletionApprovalGridConfig = signal<TipGridConfig<any> | null>(null);
     goingToStateParam: any;
     goingToStateWithoutSaving: string;
     alreadyWarnedForClockOn: any;
     tipSfeClockComponent: TipSfeClockComponent;
 
-    @ViewChild('tcCompletionApprovalModal', { static: false }) tcCompletionApprovalModal: ElementRef;
-    @ViewChild('shelfLifeUpdateModal', { static: false }) shelfLifeUpdateModal: ElementRef;
-    @ViewChild('processReport', { static: false }) processReport: ElementRef;
-    @ViewChild(PartNumberFindFormComponent) set partNumberFindFormInit(element: PartNumberFindFormComponent) {
-        this.domain.partNumberFindForm.componentSetter(element);
-    }
+    tcCompletionApprovalModal = viewChild<ElementRef>('tcCompletionApprovalModal');
+    shelfLifeUpdateModal = viewChild<ElementRef>('shelfLifeUpdateModal');
+    processReportModal = viewChild<ElementRef>('processReportModalEl');
+    partNumberFindFormComponent = viewChild<PartNumberFindFormComponent>(PartNumberFindFormComponent);
     tcListGridDataSource: TipGridDataSource<SnUpperLevelDTO>;
-    tcListGridHelper: GridHelper;
+    tcListGridHelper = signal<GridHelper | null>(null);
     approvalGridHelper: GridHelper;
 
-    @ViewChild('tcListGrid') dataGrid: GridComponent;
-    @ViewChild('tcCompletionApprovalGrid') approvalDataGrid: GridComponent;
+    dataGrid = viewChild.required<GridComponent>('tcListGrid');
+    approvalDataGrid = viewChild.required<GridComponent>('tcCompletionApprovalGrid');
 
     assetNumberFindForm = new LazyLoadedChildHelper<AssetNumberFindFormComponent>();
-    @ViewChild(AssetNumberFindFormComponent) set AssetNumberFindFormInit(e: AssetNumberFindFormComponent) {
-        this.assetNumberFindForm.componentSetter(e);
-    }
+    assetNumberFindFormComponent = viewChild<AssetNumberFindFormComponent>(AssetNumberFindFormComponent);
 
     constructor ( public tcListService: DocumentViewerQueryService, public sfeDomain: ShopFloorExecutionDomain,
         public traceableConfigurationService: TraceableConfigurationService, public domain: TraceableConfigurationDomain,
         tipSharedService: TipSharedService, protected router: Router ) {
         super( "tcList", domain, traceableConfigurationService, tipSharedService, router )
-        this.shelfLifeUpdateModalData = {};
+        this.shelfLifeUpdateModalData.set({});
+
+        effect(() => {
+            const component = this.partNumberFindFormComponent();
+            if (component) {
+                this.domain.partNumberFindForm.componentSetter(component);
+            }
+        });
+
+        effect(() => {
+            const component = this.assetNumberFindFormComponent();
+            if (component) {
+                this.assetNumberFindForm.componentSetter(component);
+            }
+        });
     }
 
 
@@ -112,16 +123,16 @@ export class TcList extends TraceableConfigurationCommonController  implements O
            this.domain.stateToReturn = stateParams.stateToReturn;
        }
 
-       this.isScreenViewOnly = this.domain.accessType != "E" || this.isDisabledFromSFE();
+       this.isScreenViewOnly.set(this.domain.accessType != "E" || this.isDisabledFromSFE());
 
        this.needListRefresh = false;
 
-       if (this.domain.tcListLoadedFromSFE != this.domain.isShopFloorTc) {
-           this.domain.tcList = [];
+       if (this.domain.tcListLoadedFromSFE != this.domain.isShopFloorTc()) {
+           this.domain.tcList.set([]);
            this.domain.tcSelectedRow = {};
            this.domain.allSelectedListRows = [];
            this.domain.currentRecordIndex = -1;
-           this.domain.tcListLoadedFromSFE = this.domain.isShopFloorTc;
+           this.domain.tcListLoadedFromSFE = this.domain.isShopFloorTc();
        }
 
        var self = this;
@@ -129,7 +140,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
        if (!objectIsEmpty(this.domain.snUpperLevelFromModal)) {
            this.openTcCompletionApprovalModal();
        } else {
-           this.domain.tcCompletionApprovalGridData = [];
+           this.domain.tcCompletionApprovalGridData.set([]);
        }
 
 
@@ -139,17 +150,13 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
        this.traceableConfigList = [];
 
-       if ( this.vari ) {
-
-       } else {
+       if (isObjectNullOrEmpty(this.lang())) {
            this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", (event) => {
-               self.vari = self.angularDataService.returnLanguage();
-               self.tcListGridConfig = self.getListGridConfig();
+               self.tcListGridConfig.set(self.getListGridConfig());
            });
-
        }
 
-       if ( this.domain.isShopFloorTc ) {
+       if ( this.domain.isShopFloorTc() ) {
         this.domain.externalDomain = this.sfeDomain;
         if ( this.domain.externalDomain ) {
             this.domain.externalDomain.tab = 'TC';
@@ -177,9 +184,9 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
        if (this.domain.externalDomain) {
            this.getTcList();
-       } else if (this.domain.tcList.length && !this.domain.listRefreshForDetail) {
+       } else if (this.domain.tcList().length && !this.domain.listRefreshForDetail) {
            this.queryArg.autoLoad = false;
-           this.traceableConfigList = this.domain.tcList;
+           this.traceableConfigList = this.domain.tcList();
        } else if (this.domain.lastQuery) {
            this.queryArg.autoLoad = false;
            this.domain.listRefreshForDetail = false;
@@ -207,8 +214,10 @@ export class TcList extends TraceableConfigurationCommonController  implements O
        super.onDestroy();
     }
     ngAfterViewInit(): void {
-        this.tcListGridHelper = new GridHelper(this.angularDataService, this.tcListGridContainer, this.tcListConfigGenericName, this.dataGrid.getGridInstance());
-        this.approvalGridHelper = new GridHelper(this.angularDataService, this.tcCompletionApprovalGridContainer, this.tcCompletionApprovalGridGenericName, this.approvalDataGrid.getGridInstance());
+        const dataGrid = this.dataGrid();
+        const approvalGrid = this.approvalDataGrid();
+        this.tcListGridHelper.set(new GridHelper(this.angularDataService, this.tcListGridContainer, this.tcListConfigGenericName, dataGrid.getGridInstance()));
+        this.approvalGridHelper = new GridHelper(this.angularDataService, this.tcCompletionApprovalGridContainer, this.tcCompletionApprovalGridGenericName, approvalGrid.getGridInstance());
         this.tcListGridDataSource = new TipGridDataSource(
             this.domain.getOriginalTcListGridResults.bind(this.domain),
             this.domain.getCurrentTcListGridResults.bind(this.domain),
@@ -219,18 +228,35 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             this.domain.setSelectedRowIndex.bind(this.domain),
         );
         this.loadMapSource();
-        this.tcListGridConfig = this.getListGridConfig();
+        this.tcListGridConfig.set(this.getListGridConfig());
         if(this.domain.currentGridResults.length > 0) {
             this.checkRecordLockStatus(this.domain.currentGridResults[this.domain.currentRecordIndex].ulsn);
         }
     }
 
     loadMapSource() {
-        if (!this.domain.tcList) {
-            this.domain.tcList = [];
+        if (!this.tcListGridDataSource) return;
+        if (! this.domain.tcList()) {
+            this.domain.tcList.set([]);
         }
         this.tcListGridDataSource.refreshMapSource();
         this.domain.currentGridResults = this.tcListGridDataSource.getStoredArrayInMapSource();
+    }
+
+    // Helper method for updating processReport signal
+    updateProcessReport(updates: Partial<any>) {
+        this.processReport.update(current => ({...current, ...updates}));
+    }
+
+    // Helper method for updating processReport signal with callback
+    updateProcessReportAndCallback(updates: Partial<any>, callback: () => void) {
+        this.processReport.update(current => ({...current, ...updates}));
+        callback();
+    }
+
+    // Helper method for updating shelfLifeUpdateModalData signal
+    updateShelfLifeUpdateModalData(updates: Partial<any>) {
+        this.shelfLifeUpdateModalData.update(current => ({...current, ...updates}));
     }
 
     // Navigation
@@ -275,19 +301,19 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     loadChangedTcRecord() {
         this.domain.tcSelectedRow = this.domain.currentGridResults[this.domain.currentRecordIndex];
         this.domain.partNumberList = [];
-        this.domain.partList = [];
+        this.domain.partList.set([]);
         this.domain.partNumberList.push(this.domain.tcSelectedRow.ulPartNumber);
-        this.domain.partList.push({
+        this.domain.partList.update(arr => [...arr, {
             "partNo":   this.domain.tcSelectedRow.ulPartNumber,
             "ulsn":     this.domain.tcSelectedRow.ulsn,
             "ulRev":    this.domain.tcSelectedRow.ulRev,
             "partDesc": this.domain.tcSelectedRow.partDescription
-        });
+        }]);
         this.changeSelectedRow();
     }
 
     changeSelectedRow () {
-        let dataGrid = this.dataGrid.getGridInstance();
+        let dataGrid = this.dataGrid().getGridInstance();
         setTimeout(() => {
             dataGrid.selectRows([this.domain.tcSelectedRow], false).then(() => {
                 GridHelper.scrollToSelectedListRowAndPage(dataGrid, this.domain.currentRecordIndex, this.domain.tcSelectedRow);
@@ -298,7 +324,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     getListGridConfig () {
         let self = this;
         let gridConfig = GridComponent.getGridDefaultConfig(this.tcListGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.tcListService.getTcListGridColumns( this.vari[0] );
+        gridConfig.columns = this.tcListService.getTcListGridColumns( this.lang() );
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'
@@ -319,7 +345,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             e.component.beginUpdate();
             superOnContentReady( e );
 
-            if (self.domain.tcList && self.domain.tcList.length > 0 && self.firstLoad) {
+            if (self.domain.tcList() && self.domain.tcList().length > 0 && self.firstLoad) {
                 self.firstLoad = false;
                 if (!lodash.isEqual(self.domain.listGridSettings, {})) {
                     self.domain.listGridSettings.selectedRowKeys = [];
@@ -332,15 +358,15 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                     }
                     this.domain.tcSelectedRow = this.domain.currentGridResults[this.domain.currentRecordIndex];
                     this.domain.partNumberList = [];
-                    this.domain.partList = [];
+                    this.domain.partList.set([]);
                     if (this.domain.tcSelectedRow) {
                         this.domain.partNumberList.push(this.domain.tcSelectedRow.ulPartNumber);
-                        this.domain.partList.push({
+                        this.domain.partList.update(arr => [...arr, {
                             "partNo":   this.domain.tcSelectedRow.ulPartNumber,
                             "ulsn":     this.domain.tcSelectedRow.ulsn,
                             "ulRev":    this.domain.tcSelectedRow.ulRev,
                             "partDesc": this.domain.tcSelectedRow.partDescription
-                        });
+                        }]);
                     }
                     this.changeSelectedRow();
                 } else {
@@ -363,16 +389,16 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                     this.navigateDetailsPage();
                 } else {
                     this.domain.partNumberList = [];
-                    this.domain.partList = [];
+                    this.domain.partList.set([]);
                     self.domain.tcSelectedRow = e.key;
                     this.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.tcSelectedRow);
                     this.domain.partNumberList.push( e.key.ulPartNumber );
-                    this.domain.partList.push({
+                    this.domain.partList.update(arr => [...arr, {
                         "partNo":   e.key.ulPartNumber,
                         "ulsn":     e.key.ulsn,
                         "ulRev":    e.key.ulRev,
                         "partDesc": e.key.partDescription
-                    });
+                    }]);
                     e.component.selectRows([e.key], false);
                 }
             }
@@ -389,8 +415,11 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             }
         };
 
-        gridConfig.stateStoring = this.tcListGridHelper.initGridStateStoring(this.domain.getListGridSetting());
-        gridConfig.toolbar = this.tcListGridHelper.getToolBarConfig(gridConfig.columns);
+        const gridHelper = this.tcListGridHelper();
+        if (gridHelper) {
+            gridConfig.stateStoring = gridHelper.initGridStateStoring(this.domain.getListGridSetting());
+            gridConfig.toolbar = gridHelper.getToolBarConfig(gridConfig.columns);
+        }
         return gridConfig;
     }
 
@@ -401,22 +430,22 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                     }
                     this.domain.tcSelectedRow = this.domain.currentGridResults[this.domain.currentRecordIndex];
                     this.domain.partNumberList = [];
-                    this.domain.partList = [];
+                    this.domain.partList.set([]);
                     if (!objectIsEmpty(this.domain.tcSelectedRow)) {
                         this.domain.partNumberList.push(this.domain.tcSelectedRow.ulPartNumber);
-                        this.domain.partList.push({
+                        this.domain.partList.update(arr => [...arr, {
                             "partNo":   this.domain.tcSelectedRow.ulPartNumber,
                             "ulsn":     this.domain.tcSelectedRow.ulsn,
                             "ulRev":    this.domain.tcSelectedRow.ulRev,
                             "partDesc": this.domain.tcSelectedRow.partDescription
-                        });
+                        }]);
                     }
                     this.changeSelectedRow();
                 } else {
-               this.dataGrid.getGridInstance().selectRows(this.domain.allSelectedListRows, false);
+               this.dataGrid().getGridInstance().selectRows(this.domain.allSelectedListRows, false);
                 }
 
-            this.domain.allSelectedListRows = this.dataGrid.getGridInstance().getSelectedRowsData();
+            this.domain.allSelectedListRows = this.dataGrid().getGridInstance().getSelectedRowsData();
 
     }
 
@@ -456,10 +485,10 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                     if (!isNullOrUndefinedOrOnlySpaces(data.message)) {
                         this.warningMessage = this.getVariMessage(data.message);
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
-                        this.domain.tcList = [];
+                        this.domain.tcList.set([]);
                         this.loadMapSource();
                     } else {
-                        this.domain.tcList = data.tcList;
+                        this.domain.tcList.set(data.tcList);
                         this.domain.tcSelectedRow = {};
                         this.domain.allSelectedListRows = [];
                         this.domain.currentRecordIndex = -1;
@@ -477,7 +506,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                         this.warningMessage = this.getVariMessage(data.message);
                         this.tipSharedService.messageDialogBoxService.show(this.warningMessage,this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.domain.tcList = data.tcList;
+                        this.domain.tcList.set(data.tcList);
                         this.domain.tcSelectedRow = {};
                         this.domain.allSelectedListRows = [];
                         this.domain.currentRecordIndex = -1;
@@ -490,7 +519,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     }
 
     navigateDetailsPage() {
-        if (this.domain.isShopFloorTc ) {
+        if (this.domain.isShopFloorTc() ) {
             this.navigate(['/app/shopfloorexecution/sfetraceableconfiguration/sfetcdetail']);
         } else {
             this.navigate(['/app/traceableconfiguration/tcdetail']);
@@ -507,18 +536,24 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     }
 
     openTcCompletionApprovalModal() {
-        this.tcCompletionApprovalGridConfig = this.getTcCompletionApprovalGridConfig();
+        this.tcCompletionApprovalGridConfig.set(this.getTcCompletionApprovalGridConfig());
 
         if (!this.objectIsEmpty(this.domain.snUpperLevelFromModal)) {
-            if (this.domain.tcCompletionApprovalGridData && this.domain.tcCompletionApprovalGridData.length > 0) {
-                let index = this.domain.tcCompletionApprovalGridData.findIndex(row =>
+            if (this.domain.tcCompletionApprovalGridData && this.domain.tcCompletionApprovalGridData().length > 0) {
+                let index = this.domain.tcCompletionApprovalGridData().findIndex(row =>
                     row.ulsn == this.domain.snUpperLevelFromModal.ulsn );
                 if (index > -1) {
-                    if (this.domain.tcCompletionApprovalGridData[index].passFail == "FAIL") {
-                        this.domain.tcCompletionApprovalGridData[index].passFail = null;
-                    }
-                    this.domain.tcCompletionApprovalGridData[index].deviceApproved = this.domain.snUpperLevelFromModal.deviceApproved;
-                    this.domain.tcCompletionApprovalGridData[index].isConfigComplete = this.domain.snUpperLevelFromModal.isConfigComplete;
+                    this.domain.tcCompletionApprovalGridData.update(arr => {
+                        const newArr = [...arr];
+                        const updated = { ...newArr[index] };
+                        if (updated.passFail == "FAIL") {
+                            updated.passFail = null;
+                        }
+                        updated.deviceApproved = this.domain.snUpperLevelFromModal.deviceApproved;
+                        updated.isConfigComplete = this.domain.snUpperLevelFromModal.isConfigComplete;
+                        newArr[index] = updated;
+                        return newArr;
+                    });
                 }
                 this.domain.snUpperLevelFromModal = {};
             }
@@ -526,12 +561,15 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             this.getTcCompletionApprovalGridData();
         }
 
-        ($(this.tcCompletionApprovalModal.nativeElement) as any).modal('show');
+        const modal = this.tcCompletionApprovalModal();
+        if (modal) {
+            ($(modal.nativeElement) as any).modal('show');
+        }
     }
 
     getTcCompletionApprovalGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.tcCompletionApprovalGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.tcListService.getTcCompletionApprovalGridColumns(this.vari[0], this);
+        gridConfig.columns = this.tcListService.getTcCompletionApprovalGridColumns(this.lang(), this);
         gridConfig.columnAutoWidth = true;
         gridConfig.scrolling.rowRenderingMode = 'virtual';
         let superOnContentReady = gridConfig.onContentReady;
@@ -562,17 +600,17 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.domain.tcCompletionApprovalGridData = data.snUpperLevelHistList ?  data.snUpperLevelHistList : [];
+                this.domain.tcCompletionApprovalGridData.set(data.snUpperLevelHistList ?  data.snUpperLevelHistList : []);
             }
         });
     }
 
     massCompleteEnabled() {
-        return this.domain.tcCompletionApprovalGridData.filter(row => row.isConfigComplete == 'F').length > 0;
+        return this.domain.tcCompletionApprovalGridData().filter(row => row.isConfigComplete == 'F').length > 0;
     }
 
     massApproveEnabled() {
-        return this.domain.tcCompletionApprovalGridData.filter(row => row.deviceApproved == 'F').length > 0;
+        return this.domain.tcCompletionApprovalGridData().filter(row => row.deviceApproved == 'F').length > 0;
     }
 
     massApproveClicked() {
@@ -586,9 +624,9 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     }
 
     massApprove() {
-        if (this.domain.tcCompletionApprovalGridData && this.domain.tcCompletionApprovalGridData.length > 0) {
+        if (this.domain.tcCompletionApprovalGridData && this.domain.tcCompletionApprovalGridData().length > 0) {
             let tcToApproveList = [];
-            this.domain.tcCompletionApprovalGridData.forEach(record => {
+            this.domain.tcCompletionApprovalGridData().forEach(record => {
                 if (record.deviceApproved != 'T') {
                     tcToApproveList.push({
                         "loginId":             this.userData.loginId,
@@ -621,14 +659,17 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                         let message = this.getVariMessage("APPROVAL_FUNCTION_COMPLETE_PLEASE_REVIEW_ANY_TC_NOT_APPROVED_INDIVIDUALLY");
                         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         data.tcApproveList.forEach(record => {
-                            let index = this.domain.tcCompletionApprovalGridData.findIndex(row => row.ulsn == record.ulsn);
+                            let index = this.domain.tcCompletionApprovalGridData().findIndex(row => row.ulsn == record.ulsn);
                             if (index > -1) {
-                                if (record.passed) {
-                                    this.domain.tcCompletionApprovalGridData[index].passFail = "PASS";
-                                    this.domain.tcCompletionApprovalGridData[index].deviceApproved = "T";
-                                } else {
-                                    this.domain.tcCompletionApprovalGridData[index].passFail = "FAIL";
-                                }
+                                this.domain.tcCompletionApprovalGridData.update(arr => {
+                                    const newArr = [...arr];
+                                    if (record.passed) {
+                                        newArr[index] = { ...newArr[index], passFail: "PASS", deviceApproved: "T" };
+                                    } else {
+                                        newArr[index] = { ...newArr[index], passFail: "FAIL" };
+                                    }
+                                    return newArr;
+                                });
                             }
                         });
                     }
@@ -648,10 +689,10 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     }
 
     massComplete() {
-        if (this.domain.tcCompletionApprovalGridData && this.domain.tcCompletionApprovalGridData.length > 0) {
+        if (this.domain.tcCompletionApprovalGridData && this.domain.tcCompletionApprovalGridData().length > 0) {
             let tcToCompleteList = [];
             let validationPromises = [];
-            let listToComplete = this.domain.tcCompletionApprovalGridData.filter(row => row.isConfigComplete != 'T');
+            let listToComplete = this.domain.tcCompletionApprovalGridData().filter(row => row.isConfigComplete != 'T');
 
             this.getLowerLevelListForMassCompleteTc(listToComplete).then(() => {
                 listToComplete.forEach(record => {
@@ -679,14 +720,17 @@ export class TcList extends TraceableConfigurationCommonController  implements O
                                 let message = this.getVariMessage("COMPLETION_FUNCTION_COMPLETE_PLEASE_REVIEW_ANY_TC_NOT_COMPLETE_INDIVIDUALLY");
                                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                                 data.tcApproveList.forEach(record => {
-                                    let index = this.domain.tcCompletionApprovalGridData.findIndex(row => row.ulsn == record.ulsn);
+                                    let index = this.domain.tcCompletionApprovalGridData().findIndex(row => row.ulsn == record.ulsn);
                                     if (index > -1) {
-                                        if (record.passed) {
-                                            this.domain.tcCompletionApprovalGridData[index].passFail = "PASS";
-                                            this.domain.tcCompletionApprovalGridData[index].isConfigComplete = "T";
-                                        } else {
-                                            this.domain.tcCompletionApprovalGridData[index].passFail = "FAIL";
-                                        }
+                                        this.domain.tcCompletionApprovalGridData.update(arr => {
+                                            const newArr = [...arr];
+                                            if (record.passed) {
+                                                newArr[index] = { ...newArr[index], passFail: "PASS", isConfigComplete: "T" };
+                                            } else {
+                                                newArr[index] = { ...newArr[index], passFail: "FAIL" };
+                                            }
+                                            return newArr;
+                                        });
                                     }
                                 });
                                 let passedTcToCompleteList = tcToCompleteList.filter(item => (item.passFail == "PASS" && item.isConfigComplete == "T"));
@@ -716,7 +760,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     }
 
     clearPassFailColumn() {
-        this.domain.tcCompletionApprovalGridData.forEach(record => {
+        this.domain.tcCompletionApprovalGridData().forEach(record => {
             record.passFail = null;
         });
     }
@@ -729,7 +773,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
     }
 
     disableMassCompletion() {
-        return (this.isScreenViewOnly || this.isNullOrUndefined(this.domain.allSelectedListRows) || this.domain.allSelectedListRows.length == 0
+        return (this.isScreenViewOnly() || this.isNullOrUndefined(this.domain.allSelectedListRows) || this.domain.allSelectedListRows.length == 0
             || !this.enableMassCompletionBasedOnPartNumAndTraceByInventory()
             || (objectIsEmpty(this.domain.tcSelectedRow) || this.domain.tcSelectedRow.rstatus == 'D'));
     }
@@ -788,7 +832,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
 
     assetNumberFindFormGridClickOK(selectedRows) {
         if (selectedRows && selectedRows[0].toolNum) {
-            this.shelfLifeUpdateModalData.toolNum = selectedRows[0].toolNum;
+            this.shelfLifeUpdateModalData().toolNum = selectedRows[0].toolNum;
         }
 
     }
@@ -797,7 +841,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
         this.domain.tcSelectedRow = {};
         this.domain.currentRecordIndex = -1;
         this.domain.allSelectedListRows = [];
-        let dataGrid = this.dataGrid.getGridInstance();
+        let dataGrid = this.dataGrid().getGridInstance();
         let keys = dataGrid.getSelectedRowKeys();
         dataGrid.deselectRows(keys);
     }
@@ -808,7 +852,7 @@ export class TcList extends TraceableConfigurationCommonController  implements O
             case "stateChange":
                 this.goingToStateWithoutSaving = transitionInfo.goingToState;
                 this.goingToStateParam = transitionInfo.goingToStateParams;
-                if (transitionInfo && this.domain.isShopFloorTc &&
+                if (transitionInfo && this.domain.isShopFloorTc() &&
                 !this.alreadyWarnedForClockOn &&
                 (this.goingToStateWithoutSaving.includes("/app/shopfloorexecution/sfetraceableconfiguration"))) {
                     if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && !this.isDisabledFromSFE()) {

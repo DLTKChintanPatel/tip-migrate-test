@@ -70,7 +70,7 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
                 if (data.message) {
                     //DUPLICATE_RECORD_IN_OTHER_BU
                     this.warningMessage = this.getVariMessage(data.message);
-                    this.warningMessage = this.warningMessage.replace("%1%", this.vari[0].RISK_ASSESSMENT_LEVEL);
+                    this.warningMessage = this.warningMessage.replace("%1%", this.lang().RISK_ASSESSMENT_LEVEL);
                     this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.removeFromGrid();
@@ -116,7 +116,7 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
     }
 
     deleteRecord() {
-        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        let warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -126,8 +126,8 @@ export class RiskAssessmentLevel extends RiskAssessmentLevelCommonController imp
     }
 
     reactivate() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].RISK_ASSESSMENT_LEVEL);
+        let warningMessage = this.lang().REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.lang().RISK_ASSESSMENT_LEVEL);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

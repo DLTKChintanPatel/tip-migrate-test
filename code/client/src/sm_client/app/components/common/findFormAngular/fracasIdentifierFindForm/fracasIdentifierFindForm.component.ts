@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild} from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, input } from "@angular/core";
 import { FindFormButtonRowComponent } from 'src/sm_client/app/components/common/findFormAngular/genericFindForm/findFormButtonRow/findFormButtonRow.component';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -27,7 +27,7 @@ import {GFracasIdentifier} from "src/sm_client/app/common/dataservice/domain/gFr
 })
 
 export class FracasIdentifierFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<fracasIdentifierFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -65,12 +65,12 @@ export class FracasIdentifierFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'fracasIdentifier',
-                "caption":   this.lang.FRACAS_IDENTIFIER,
+                "caption":   this.lang()?.FRACAS_IDENTIFIER,
             },
             {
                 "alignment": 'center',
                 "dataField": 'description',
-                "caption":   this.lang.DESCRIPTION,
+                "caption":   this.lang()?.DESCRIPTION,
             }
     ];
 
@@ -90,7 +90,7 @@ export class FracasIdentifierFindFormComponent implements OnInit {
 
         this.angularDataService.getgFracasIdentifierFindFormList(params).subscribe(data => {
             if (data.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data.gFracasIdentifierList;

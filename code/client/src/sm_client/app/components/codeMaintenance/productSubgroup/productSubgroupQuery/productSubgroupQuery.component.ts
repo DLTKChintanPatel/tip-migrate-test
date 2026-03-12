@@ -33,8 +33,6 @@ export class ProductSubgroupQuery extends ProductSubgroupCommonController implem
     domain: ProductSubgroupDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
-
     constructor(productSubgroupQueryService: ProductSubgroupQueryService, angularDataService: AngularDataService, navigationService : NavigationService,
                 tipSharedService: TipSharedService, productSubgroupDomain: ProductSubgroupDomain, messageDialogBoxService: MessageDialogBoxService, router: Router) {
 
@@ -44,8 +42,6 @@ export class ProductSubgroupQuery extends ProductSubgroupCommonController implem
         this.productSubgroupQueryService = productSubgroupQueryService;
         this.angularDataService = angularDataService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject
-
     }
 
     ngOnInit(): void {

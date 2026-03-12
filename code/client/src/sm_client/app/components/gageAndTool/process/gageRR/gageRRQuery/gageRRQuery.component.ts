@@ -43,7 +43,6 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
     domain: GageRRDomain;
     dialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     customerNumberMRUValues: any[];
     partNumberMRUValues: any[];
 
@@ -78,14 +77,12 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
         this.domain = gageRRDomain;
         this.dialogBoxService = messageDialogBoxService;
         this.navigationService = navigationService;
-        this.vari = this.angularDataService.languageObject;
         this.customerNumberMRUValues = this.angularDataService.getMRUList("customerNumberMRU");
         this.partNumberMRUValues = this.angularDataService.getMRUList("partNumberMRU"); 
         this.userData = this.angularDataService.getUser().getUserData();
         this.domain.setCurrentGridResults(this.domain.originalGridData);
 
         this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', (event) => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
         })
 
         if (!this.tipSharedService.stateInfoService.getPreviousState().includes("/app/gagerr")) {
@@ -139,7 +136,7 @@ export class GageRRQuery extends GageRRCommonController implements OnInit, OnDes
         this.gageRRQueryService.getGageRrQueryResult(params).subscribe(data =>{
             // TODO: Fix hlog usage - $log.info("getGageRrQueryResult: ", data);
             if ( data.message && !this.isMessageTypeInfo(data.message, data.messageType)) {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.dialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.clear();

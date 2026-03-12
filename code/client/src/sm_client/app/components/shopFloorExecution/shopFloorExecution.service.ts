@@ -1161,7 +1161,7 @@ export class ShopFloorExecutionService {
 
     // merge problem?
     getLowerLevelGridColumns(self: ShopFloorExecutionComponent, userCanEdit: boolean, isSerialized: boolean, sendWoMaterialTransactToOracle: boolean): TipGridColumn[] {
-        let lang: Map<string, string> = self.vari[0];
+        let lang: Map<string, string> = self.lang();
         let businessUnitObj = this.angularDataService.getUser().getUserData().businessUnitObj;
         let serialNumberLookup = {
             "dataSource":    null,
@@ -1318,7 +1318,7 @@ export class ShopFloorExecutionService {
                     var newValue = ( value == true ? 'T' : 'F' ) ;
                     this.defaultSetCellValue( rowData, newValue, currentRowData );
                     if (newValue !== old) {
-                        self.isTcLowerUpdated = true;
+                        self.isTcLowerUpdated.set(true);
                         if (newValue === 'F') {
                             rowData.softwareType = 'N';
                         }
@@ -2738,7 +2738,7 @@ export class ShopFloorExecutionService {
                 "alignment": 'center',
                 "dataField": 'serialNum',
                 "caption":   lang["SERIAL_NUMBER"],
-                "visible":   domain.serializedGroup
+                "visible":   domain.serializedGroup()
             },
             {
                 "alignment": 'center',
@@ -2819,7 +2819,7 @@ export class ShopFloorExecutionService {
                 "alignment":    'center',
                 "dataField":    'serialNum',
                 "caption":      lang["SERIAL_NUMBER"],
-                "visible":      domain.serializedGroup,
+                "visible":      domain.serializedGroup(),
                 "allowEditing": true
             },
             {
