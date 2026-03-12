@@ -182,6 +182,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
@@ -1048,13 +1049,13 @@ public class AccessControlService {
         TmPersonnel tmPersonnel = tmPersonnelDAO.getTmPersonnelRecordByPk(personnelListWithLoginId.getPersonnelIdList().get(0).getTmPersonnelPk());
         tmPersonnel.setLoginid(personnelListWithLoginId.getPersonnelIdList().get(0).getLoginId());
         if (acIdsDTO != null) {
-            if (!isNullorEmpty(acIdsDTO.getFirstname()))      { tmPersonnel.setFirstname(acIdsDTO.getFirstname()); }
-            if (!isNullorEmpty(acIdsDTO.getLastname()))       { tmPersonnel.setLastname(acIdsDTO.getLastname()); }
-            if (!isNullorEmpty(acIdsDTO.getFirstInitial()))   { tmPersonnel.setFirstInitial(acIdsDTO.getFirstInitial()); }
-            if (!isNullorEmpty(acIdsDTO.getPhone()))          { tmPersonnel.setPhone(acIdsDTO.getPhone()); }
-            if (!isNullorEmpty(acIdsDTO.getPhoneExtension())) { tmPersonnel.setPhoneExtension(acIdsDTO.getPhoneExtension()); }
-            if (!isNullorEmpty(acIdsDTO.getInspStampId()))    { tmPersonnel.setInspStampId(acIdsDTO.getInspStampId()); }
-            if (!isNullorEmpty(acIdsDTO.getEmail()))          { tmPersonnel.setEmail(acIdsDTO.getEmail()); }
+            if (acIdsDTO.getFirstname() != null && !Objects.equals(acIdsDTO.getFirstname(), tmPersonnel.getFirstname()))           { tmPersonnel.setFirstname(acIdsDTO.getFirstname()); }
+            if (acIdsDTO.getLastname() != null && !Objects.equals(acIdsDTO.getLastname(), tmPersonnel.getLastname()))               { tmPersonnel.setLastname(acIdsDTO.getLastname()); }
+            if (acIdsDTO.getFirstInitial() != null && !Objects.equals(acIdsDTO.getFirstInitial(), tmPersonnel.getFirstInitial()))   { tmPersonnel.setFirstInitial(acIdsDTO.getFirstInitial()); }
+            if (acIdsDTO.getPhone() != null && !Objects.equals(acIdsDTO.getPhone(), tmPersonnel.getPhone()))                       { tmPersonnel.setPhone(acIdsDTO.getPhone()); }
+            if (acIdsDTO.getPhoneExtension() != null && !Objects.equals(acIdsDTO.getPhoneExtension(), tmPersonnel.getPhoneExtension())) { tmPersonnel.setPhoneExtension(acIdsDTO.getPhoneExtension()); }
+            if (acIdsDTO.getInspStampId() != null && !Objects.equals(acIdsDTO.getInspStampId(), tmPersonnel.getInspStampId()))     { tmPersonnel.setInspStampId(acIdsDTO.getInspStampId()); }
+            if (acIdsDTO.getEmail() != null && !Objects.equals(acIdsDTO.getEmail(), tmPersonnel.getEmail()))                       { tmPersonnel.setEmail(acIdsDTO.getEmail()); }
         }
         tmPersonnel.setRevision(tmPersonnel.getRevision() + 1);
         tmPersonnel.setWhoModified(userInfo.getLoginId());
