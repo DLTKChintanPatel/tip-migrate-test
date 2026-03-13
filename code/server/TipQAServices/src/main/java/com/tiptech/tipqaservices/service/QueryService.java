@@ -1666,19 +1666,22 @@ public class QueryService {
                                       Map<String, Date> dates, String key, Date today, SelectDTO newSelect, QueryOptionsDTO dto ) throws Exception {
         String opGroup = op.getqOpGroupName();
 
+        // When "contains" is used with no value, all records should be returned regardless
+        // of the field value (NULL, empty, or populated). This applies to both Oracle and
+        // SQL Server — returning 1=1 skips the filter entirely.
+        if (values != null && !values.isEmpty()
+                && "T".equals(op.getValueAllowed())
+                && op.getValueType() != null && op.getValueType().contains("text")
+                && template.contains("like '%snip%'")
+                && values.stream().allMatch(v -> v.toString().isEmpty())) {
+            crit.append("1=1");
+            return varCnt;
+        }
+
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE) && values != null
                 && values.size() > 0 && "T".equals(op.getValueAllowed()) && op.getValueType().contains("text")) {
-            boolean  allValuesEmpty = true;
             for (int index = 0; index < values.size(); index++) {
                 values.set(index, values.get(index).toString().toUpperCase());
-                if (!values.get(index).toString().isEmpty()) {
-                    allValuesEmpty = false;
-                }
-            }
-            /// When using "Which Contains" operation with blank/empty string values,
-            /// ensure all results are returned by including NULL values in the query
-            if (template.equals("col like '%snip%'") &&  allValuesEmpty) {
-                template += " or col is null";
             }
             template = template.replaceAll("col", "UPPER(col)");
             template = "(" + template + ")";
