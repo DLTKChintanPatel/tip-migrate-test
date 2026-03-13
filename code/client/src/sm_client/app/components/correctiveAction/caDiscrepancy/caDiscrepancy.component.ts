@@ -3245,7 +3245,7 @@ export class CaDiscrepancyComponent extends CorrectiveActionCommonController imp
 				super.cleanup();
 				// TODO: Fix hlog usage - $log.info("goingtostate=", event.goingToState);
 				// this.saveData();
-				if ((!event.goingToState.includes("/app/correctiveaction") || event.goingToState.includes("/app/correctiveaction/calist")) && this.caRecord && this.caRecord().casn) {
+				if ((!event.goingToState.includes("/app/correctiveaction") || event.goingToState.includes("/app/correctiveaction/calist")) && this.caRecord()?.casn) {
 					super.unlockCa(this.caRecord().casn);
 				} else {
 					this.updateMemosTextForLetter();

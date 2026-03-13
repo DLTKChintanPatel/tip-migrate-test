@@ -2224,16 +2224,12 @@ export class CaCauseCorrectiveActionComponent extends CorrectiveActionCommonCont
 	updateCaType(): void {
 		if (this.caTypeDomain && !this.caTypeDomain.isScreenReadOnly) {
 			this.updateCustomElementsValidations();
-			this.caType.update(type => ({
-				...type,
-				lockHumanFactorCategory: this.lookUpUIElementById().get("humanFactorCategory").isLocked ? "T" : "F",
-				validateHumanFactorCategory: this.lookUpUIElementById().get("humanFactorCategory").validationType,
-				forceCostOfQuality: this.lookUpUIElementById().get("costOfQuality").forceRequired ? "T" : "F",
-				caTypeExt: {
-					...type.caTypeExt,
-					forceActionDueDate: this.lookUpUIElementById().get("actionDueDate").forceRequired ? "T" : "F"
-				}
-			}));
+			this.caType.lockHumanFactorCategory = this.lookUpUIElementById().get("humanFactorCategory").isLocked ? "T" : "F";
+			this.caType.validateHumanFactorCategory = this.lookUpUIElementById().get("humanFactorCategory").validationType;
+			this.caType.forceCostOfQuality = this.lookUpUIElementById().get("costOfQuality").forceRequired ? "T" : "F";
+			if (this.caType.caTypeExt) {
+				this.caType.caTypeExt.forceActionDueDate = this.lookUpUIElementById().get("actionDueDate").forceRequired ? "T" : "F";
+			}
 			this.caTypeDomain.recordEdited = true;
 			this.caTypeDomain.saveDataDisable = false;
 		}
