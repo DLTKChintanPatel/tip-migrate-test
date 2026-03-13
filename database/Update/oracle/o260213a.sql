@@ -8,6 +8,8 @@
        desc: Add Default Segment Label field to Data Segments
 */
 
+set serveroutput on;
+
 DECLARE
     filename varchar(10);
     res NUMBER;
@@ -45,3 +47,5 @@ BEGIN
     END IF;
 END;
 /
+
+Exit;
