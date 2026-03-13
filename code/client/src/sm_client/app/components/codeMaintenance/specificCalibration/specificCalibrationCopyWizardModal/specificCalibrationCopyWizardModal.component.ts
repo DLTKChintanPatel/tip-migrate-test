@@ -331,7 +331,8 @@ export class SpecificCalibrationCopyWizardModalComponent extends SpecificCalibra
         let params: GtCalCriteriaSpecificCalibrationRequestDTO = {
             "toolNum":      this.queryToolNumber || '',
             "critCode":     this.queryCriteriaCode || '',
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "active":       true
         };
         this.specificCalibrationCopyWizardModalService.getSpecificCalibrationList(params).subscribe(data => {
             if (!lodash.isEmpty(data.message)) {
