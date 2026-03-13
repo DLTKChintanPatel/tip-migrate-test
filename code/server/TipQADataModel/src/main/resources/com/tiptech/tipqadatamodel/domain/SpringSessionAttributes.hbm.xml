@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.SpringSessionAttributes" table="SPRING_SESSION_ATTRIBUTES">
+    <comment>Spring Session JDBC attributes table. Stores serialized session attributes for HTTP sessions
+             maintained in SPRING_SESSION (PBI 2407204).</comment>
+    <composite-id name="springSessionAttributesId" class="com.tiptech.tipqadatamodel.domain.SpringSessionAttributesId">
+      <key-property name="sessionPrimaryId" type="string">
+        <column name="SESSION_PRIMARY_ID" length="36" not-null="true"/>
+      </key-property>
+      <key-property name="attributeName" type="string">
+        <column name="ATTRIBUTE_NAME" length="200" not-null="true"/>
+      </key-property>
+    </composite-id>
+    <property name="attributeBytes" type="blob">
+      <column name="ATTRIBUTE_BYTES" not-null="true"/>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      ALTER TABLE "SPRING_SESSION_ATTRIBUTES" ADD CONSTRAINT "SPRING_SESSION_ATTRIBUTES_FK"
+      FOREIGN KEY ("SESSION_PRIMARY_ID") REFERENCES "SPRING_SESSION" ("PRIMARY_ID") ON DELETE CASCADE
+    </create>
+    <drop></drop>
+  </database-object>
+
+</hibernate-mapping>
