@@ -155,7 +155,7 @@ public class DMSVectorSyncBatchJob {
      */
     @Bean
     public Step obsoleteCleanupStep(JobRepository jobRepository,
-                                    PlatformTransactionManager transactionManager) {
+                                    @Qualifier("transactionManager") PlatformTransactionManager transactionManager) {
         return new StepBuilder("obsoleteCleanupStep", jobRepository)
             .tasklet(obsoleteCleanupTasklet, transactionManager)
             .build();
@@ -191,7 +191,7 @@ public class DMSVectorSyncBatchJob {
      */
     @Bean
     public Step dmsVectorSyncStep(JobRepository jobRepository,
-                                   PlatformTransactionManager transactionManager,
+                                   @Qualifier("transactionManager") PlatformTransactionManager transactionManager,
                                    @Qualifier("dmsVectorSyncTaskExecutor") TaskExecutor dmsVectorSyncTaskExecutor) {
         return new StepBuilder("dmsVectorSyncStep", jobRepository)
             .<DmsDocument, ProcessedDocument>chunk(chunkSize, transactionManager)

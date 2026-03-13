@@ -44,4 +44,8 @@
         <i class="glyphicon glyphicon-print" [attr.title]="lang().PRINT_LABEL" (click)="printIconCLicked()" style="margin: 0px 5px;"
             [ngClass]="{'active':element().canPrint == true, 'inactive':element().canPrint == false}"></i>
     }
+    @if (element().isEditWithoutReversingIconVisible) {
+        <i class="fa fa-edit" [attr.title]="lang().EDIT_WITHOUT_REVERSING" (click)="editWithoutReversingIconClicked()" style="margin: 0px 5px;"
+            [ngClass]="{'active':element().canEditWithoutReversing == true, 'inactive':element().canEditWithoutReversing == false}"></i>
+    }
 </ng-template>
