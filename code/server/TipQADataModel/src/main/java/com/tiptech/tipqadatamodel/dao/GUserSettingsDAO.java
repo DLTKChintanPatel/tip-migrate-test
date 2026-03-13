@@ -443,7 +443,7 @@ public class GUserSettingsDAO extends BaseDAO{
         List<String> loginIdList = new ArrayList<>();
         try {
             StringBuilder sb = new StringBuilder(1024);
-            sb.append("SELECT GA.LOGINID FROM G_AUDIT GA WHERE GA.BUSINESS_UNIT = BUSINESS_UNIT \n");
+            sb.append("SELECT GA.LOGINID FROM G_AUDIT GA WHERE GA.IS_LOGGED_IN = 'T' \n");
             Session session = sessionFactory.getCurrentSession();
             NativeQuery query = session.createNativeQuery(sb.toString());
             loginIdList = query.list();
