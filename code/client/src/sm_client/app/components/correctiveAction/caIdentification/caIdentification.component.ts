@@ -1452,7 +1452,7 @@ export class CaIdentificationComponent extends CorrectiveActionCommonController 
 									if (coRecordParams.isCaCreating || this.tipSharedService.stateInfoService.getPreviousState() == "/app/auditprocess/auditresult" || this.domain.isCAFromAM || this.goingToStateWithoutSaving == "/app/correctiveaction/cadiscrepancy") {
 										this.domain.isCAFromAM = false;
 										if (this.stateParams.isCreateFromOtherMod) {
-											this.handleCreatedCaRecordFromNC(this.caRecord);
+											this.handleCreatedCaRecordFromNC(this.caRecord());
 										} else {
 											if (this.getMenuAccessMatch('CAtsDiscrepancy336') == 'N') {
 												this.navigateWithReload('/app/correctiveaction/caidentification', {});
