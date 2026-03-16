@@ -118,6 +118,10 @@ export class OptionsComponent extends ConfigurationInterfaceCommonController imp
         let stateParams = this.tipSharedService.navigationService.getCurrentParams();
         if (stateParams) { 
             this.queryData = lodash.get(stateParams, "agentData", {});
+            // Bug 2446457: tab [routerLink] navigations don't pass state — fall back to domain
+            if (objectIsEmpty(this.queryData) && !objectIsEmpty(this.domain.currentSelectedAgent)) {
+                this.queryData = lodash.cloneDeep(this.domain.currentSelectedAgent);
+            }
             this.mutateCurrentBuRecord = lodash.get(stateParams, "currentBuRecord", {});
             this.currentBuRecord = lodash.cloneDeep(this.mutateCurrentBuRecord);
             this.inboundOptionsDataKey = 'TOracleToQAOptions.Data';
