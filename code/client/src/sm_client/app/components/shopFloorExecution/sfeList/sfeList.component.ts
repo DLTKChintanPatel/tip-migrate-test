@@ -364,7 +364,6 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         const queryBuilder = this.sfeQueryBuilderComponet();
         if (queryBuilder && !data.value) {
             queryBuilder.showRouteOperations.set('F');
-            queryBuilder.showGroupOp.set('F');
         }
         if (data.value) {
             this.domain.setQueryType("SFE_WO_ROUTE");
