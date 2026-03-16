@@ -3267,7 +3267,6 @@ DM_TYPE_REQUIRED=有効な DM タイプが必要です。
 DM_TYPE_SELECT=DMタイプ選択
 DM_VIEWER_NO_RECORDS_FOUND=警告\: レコードが見つからなかったか、最初にシステムにログインせずに特定のドキュメントを表示するために必要な権限がない可能性があります。
 DM_VIWER_ONLY=アクセスはドキュメント ビューアのみに制限されます
-DELA=Dela
 DM_VOID_DOCUMENT=DM無効文書
 DM_WARNING_PARENT_VOID_DOCUMENT=警告！ 1 つ以上の子ドキュメントが関連付けられている親 DM ドキュメントを無効にすることはできません。無効にする前に、この親からすべての子ドキュメントを削除してください。
 DOCK_DATE=ドックの日付
