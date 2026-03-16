@@ -1789,7 +1789,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 return Promise.reject("nclines validation failed");
             }
 
-            if ((this.ncType.allowZeroSplit == 'F' && isNullOrEmpty(this.ncData.nclinesD[index].lineQty))) {
+            if ((this.ncType.allowZeroSplit == 'F' && isNullOrEmpty(this.ncData.nclinesD[index].lineQty) && isNullOrEmpty(this.ncData.nclinesD[index].splitToNcnumber))) {
                 this.lookUpUIElementById.get("lineQty").drawRedBorder = true;
                 this.warningMessage = this.vari[0].LINE_QTY_MUSTBE_GREATER_THAN_ZERO + ": " + this.ncData.nclinesD[index].letterAndLine;
                 this.displayErrorMessage(this.warningMessage);
@@ -1904,6 +1904,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
 
     validateQty(): boolean {
         for (let i = 0; i < this.ncData.nclines.length; i++) {
+            const hasSplitLine = this.ncData.nclinesD.some(d =>
+                d.ncLetter == this.ncData.nclines[i].ncLetter && !isNullOrEmpty(d.splitToNcnumber));
+            if (hasSplitLine) {
+                continue;
+            }
             let nclinesDQtyTotal = 0;
             for (let j = 0; j < this.ncData.nclinesD.length; j++) {
                 if (this.ncData.nclinesD[j].ncLetter == this.ncData.nclines[i].ncLetter) {
