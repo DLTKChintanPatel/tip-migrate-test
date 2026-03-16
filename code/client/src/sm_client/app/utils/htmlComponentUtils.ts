@@ -78,7 +78,7 @@ export function removeNegativeTabIndexFromExistingModals() {
     // then no input element in uibModal can be focused
     // To resolve this, we are removing the tabIndex attributes from them
     // and will restore them later when the modal get closed
-    const tabIndexedElements = $('.modal:visible[tabIndex=-1]');
+    const tabIndexedElements = $('.modal:visible[tabIndex=-1], .modal2:visible[tabIndex=-1], .modal3:visible[tabIndex=-1]');
     tabIndexedElements.removeAttr('tabindex');
     return () => {
         tabIndexedElements.attr('tabindex', -1);
