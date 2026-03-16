@@ -520,6 +520,10 @@
             <name>default_tomcat_directory</name>
             <value>apache-tomcat</value>
         </setInstallerVariable>
+        <setInstallerVariable>
+            <name>delaEnabled</name>
+            <value>true</value>
+        </setInstallerVariable>
     </initializationActionList>
     <preInstallationActionList>
         <autodetectJava>
@@ -553,11 +557,6 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </validVersion>
             </validVersionList>
         </autodetectJava>
-        <showText>
-		    <height>100</height>
-            <text>Please install Python 3.8+ from python.org and select "Install for all users" during setup. Installation will continue.</text>
-            <title>Python Required for Dela Feature</title>
-        </showText>
         <setInstallerVariable>
             <name>previousInstallDetected</name>
             <value>No</value>
@@ -579,6 +578,51 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </fileExists>
             </ruleList>
         </setInstallerVariable>
+        <propertiesFileGet>
+            <file>${pre_installdir}\TipQAWeb\WEB-INF\classes\dela.properties</file>
+            <key>dela.enabled</key>
+            <variable>previousDelaEnabled</variable>
+            <ruleList>
+                <isTrue>
+                    <value>${previousInstallDetected}</value>
+                </isTrue>
+            </ruleList>
+        </propertiesFileGet>
+        <showQuestion>
+            <default>yes</default>
+            <text>Do you want to install the DELA AI Assistant feature?
+
+DELA enables AI-powered document search and chat. It requires Python 3.8+ on this server.
+
+Select Yes to include DELA, or No to skip it.</text>
+            <title>DELA AI Chat Assistant</title>
+            <variable>delaEnabled</variable>
+            <ruleList>
+                <isFalse>
+                    <value>${previousDelaEnabled}</value>
+                </isFalse>
+            </ruleList>
+        </showQuestion>
+        <showText>
+            <height>500</height>
+            <text>DELA AI Assistant requires Python 3.8 or higher.
+
+If Python is already installed: required the below packages to install for Dela.
+
+If Python is not yet installed on this server:
+  1. Download Python 3.8+ from python.org
+  2. Select "Add Python to PATH" and "Install for all users"
+  3. After installing Python, run: pip install numpy vectorlite-py</text>
+            <title>Python Required for DELA</title>
+            <ruleList>
+                <isTrue>
+                    <value>${delaEnabled}</value>
+                </isTrue>
+                <isFalse>
+                    <value>${previousDelaEnabled}</value>
+                </isFalse>
+            </ruleList>
+        </showText>
         <setInstallerVariable>
             <name>domainName</name>
             <value>${env(USERDNSDOMAIN)}</value>
@@ -974,6 +1018,26 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                 </isFalse>
             </ruleList>
         </unzip>
+        <propertiesFileSet>
+            <file>${installdir}\TipQAWeb\WEB-INF\classes\dela.properties</file>
+            <key>dela.enabled</key>
+            <value>true</value>
+            <ruleList>
+                <isTrue>
+                    <value>${delaEnabled}</value>
+                </isTrue>
+            </ruleList>
+        </propertiesFileSet>
+        <propertiesFileSet>
+            <file>${installdir}\TipQAWeb\WEB-INF\classes\dela.properties</file>
+            <key>dela.enabled</key>
+            <value>false</value>
+            <ruleList>
+                <isFalse>
+                    <value>${delaEnabled}</value>
+                </isFalse>
+            </ruleList>
+        </propertiesFileSet>
         <unzip>
             <addToUninstaller>0</addToUninstaller>
             <destinationDirectory>${installdir}\apache-tomcat\webapps</destinationDirectory>
@@ -4626,4 +4690,3 @@ No will abort this installation process.</text>
         </booleanParameter>
     </parameterList>
 </project>
-
