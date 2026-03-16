@@ -2929,13 +2929,41 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 this.currentNumber.set(this.currentNumber() - 1);
             }
             this.chProductComplaint = this.getChProductComplaint( this.currentNumber() );
-            this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
-            this.letterHighest = (this.getHighestChProductComplaint().product && this.getHighestChProductComplaint().product.chLetter) ? this.getHighestChProductComplaint().product.chLetter : '';
-            // this.checkModifyChProductComplaint();    //TODO - Need to implement
-            this.updateViews();
-            this.saveData();
-            this.getAllocatedBasedOnLetterForProduct();
-            this.enableDisableFields();
+
+            // Check if there are no more letters after deletion
+            if ( !lodash.isEmpty( this.chProductComplaint ) ) {
+                this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
+                this.letterHighest = (this.getHighestChProductComplaint().product && this.getHighestChProductComplaint().product.chLetter) ? this.getHighestChProductComplaint().product.chLetter : '';
+                // this.checkModifyChProductComplaint();    //TODO - Need to implement
+                this.updateViews();
+                this.saveData();
+                this.getAllocatedBasedOnLetterForProduct();
+                this.enableDisableFields();
+            } else {
+                // Save empty array to backend to clean up orphaned serial products
+                let params: ChProductComplaintListDTO = {
+                    "chProductComplaint": [],
+                    "chsn":               this.chRecord.chsn,
+                    "businessUnit":       this.userData.businessUnit,
+                    "loginId":            this.userData.loginId
+                };
+
+                firstValueFrom(this.chProductComplaintService.saveChProductComplaint(params))
+                    .then(data => {
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            showModal("#warningMessChDiscrep");
+                        } else {
+                            // Update local data with backend response
+                            this.chData.chProductComplaint = data.chProductComplaint;
+                            this.domain.chData.chProductComplaint = data.chProductComplaint;
+                            // Now create a fresh new letter without old serial products
+                            this.currentNumber.set(-1);
+                            this.creatingCH = true;
+                            this.clickAdd();
+                        }
+                    });
+            }
         }
     }
 
@@ -3903,10 +3931,10 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
     }
 
     updateQuantityBasedOnGrid (): void {
-        if (this.chRecord.chQtyCh > 0 && (!this.serialAssignGridData() || this.serialAssignGridData().length === 0)) {
-            this.chProductComplaint.product.lineQty = this.chRecord.chQtyCh;
-        } else if (this.serialAssignGridData() && this.serialAssignGridData().length > 0) {
+        if (this.serialAssignGridData() && this.serialAssignGridData().length > 0) {
             this.chProductComplaint.product.lineQty = this.serialAssignGridData().length;
+        } else {
+            this.chProductComplaint.product.lineQty = 0;
         }
         // this.updateViews();
     }
