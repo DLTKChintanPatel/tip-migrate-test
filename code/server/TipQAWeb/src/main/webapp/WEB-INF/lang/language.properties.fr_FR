@@ -3267,7 +3267,6 @@ DM_TYPE_REQUIRED=Un type de DM valide est requis.
 DM_TYPE_SELECT=Sélection du type de DM
 DM_VIEWER_NO_RECORDS_FOUND=Avertissement \: Aucun enregistrement n'a été trouvé ou vous n'avez peut-être pas l'autorisation nécessaire pour afficher un document particulier sans vous connecter au système au préalable.
 DM_VIWER_ONLY=Accès limité à la visionneuse de documents uniquement
-DELA=Dela
 DM_VOID_DOCUMENT=Document annulé DM
 DM_WARNING_PARENT_VOID_DOCUMENT=Avertissement\! Un document DM parent ne peut pas être annulé avec un ou plusieurs documents enfants associés. Veuillez retirer tous les documents de l'enfant de ce parent avant d'annuler.
 DOCK_DATE=Date de quai
