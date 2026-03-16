@@ -457,7 +457,7 @@ export class SfeListComponent extends ShopFloorExecutionCommonController impleme
         if (fromDashboard) {
             this.domain.setQueryType("SFE_WO_ROUTE");
         } else {
-            params.showRouteOperations = params.showRouteOperations ?? this.domain.current.showRouteOperations;
+            params.showRouteOperations = params.showRouteOperations || this.domain.current.showRouteOperations;
 
             // Sync queryType with showRouteOperations state
             const currentQueryType = this.domain.getQueryType();
