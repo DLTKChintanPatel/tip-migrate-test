@@ -558,6 +558,10 @@ public class OperationCodeService {
      */
     public GOperation cloneOperationCode(CloneOperationCodeRequestDTO req) throws Exception {
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        return cloneOperationCode(req, businessUnitList);
+    }
+
+    public GOperation cloneOperationCode(CloneOperationCodeRequestDTO req, List<String> businessUnitList) throws Exception {
 
         GOperation newOperationRecord = null;
         GOperation existingOpCodeRecord = operationDAO.getOperation(req.getOldOperationCode(), req.getNewPlanNumber(), req.getNewPlanRevision(), businessUnitList);

@@ -1387,6 +1387,12 @@ public class ManufacturingPlanService {
         GRouteCode routeCode = gRouteCodeDAO.getRouteCodeDetail(rc.getRouteCode(), rc.getAuditTrailRevision(), rc.getRoutingSequenceId(), businessUnitList, "A",
                 rc.getPlanNumber(), rc.getPlanRevision(), rc.getRoutingRevision(), rc.getAlternate());
 
+        if (routeCode == null) {
+            response.setMessage("Route code not found for the given parameters.");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+
         List<GRouteOperationSteps> steps = gRouteCodeDAO.getRouteOperationDetail(routeCode.getRouteCode(), routeCode.getAuditTrailRevision(), routeCode.getRoutingSequenceId(), businessUnitList,
                 routeCode.getRouteNumber(), routeCode.getPlanNumber(), routeCode.getPlanRevision(), routeCode.getRoutingRevision(), routeCode.getAlternate());
 
@@ -1434,6 +1440,13 @@ public class ManufacturingPlanService {
         // Optimization 7: Fetch operations for quick lookup
         Map<String, GOperation> operationCodeMap = getOperationCodeMap(addsteps, req, businessUnitList);
 
+        // Pre-fetch snSetup once for all steps (Fix 3a: avoid per-step DB call)
+        SnSetupDTO snSetup = snSetUpDAO.getSnSetup(plan.getBusinessUnit());
+
+        // Pre-fetch dest instruction existence keys and source instructions (Fix 2: avoid N+1 GROUP BY scans)
+        Set<String> preloadedDestInstKeys = buildDestInstKeys(plan, snSetup.getSubstWorkOrder(), businessUnitList);
+        Map<Long, List<SnSpecInstructions>> preloadedSrcInstructionsByPlanNumber = buildSrcInstructionsMap(addsteps, businessUnitList);
+
         List<GRouteOperationSteps> newStepsList = new ArrayList<>();
 
         //copy new step/substep
@@ -1458,7 +1471,7 @@ public class ManufacturingPlanService {
             }
 
             List<SnSpecInstructions> instructionList = new ArrayList<>();
-            boolean shouldClonePlanZeroSpecificInst = cloneSpecInstForCurrentOpStep(addstep, plan, origOperation, instructionList, newInstructionSnToOldInstructionMap, businessUnitList, routeCode.getRouteCode(), routeCode.getRouteNumber(), stepOrder, stepOrderSub);
+            boolean shouldClonePlanZeroSpecificInst = cloneSpecInstForCurrentOpStep(addstep, plan, origOperation, instructionList, newInstructionSnToOldInstructionMap, businessUnitList, routeCode.getRouteCode(), routeCode.getRouteNumber(), stepOrder, stepOrderSub, snSetup, preloadedDestInstKeys, preloadedSrcInstructionsByPlanNumber);
 
             if (shouldClonePlanZeroSpecificInst && canClonePlanZeroSpecificInstAssociatedWithOpCode(origOperation)) {
                 //TODO: Time Lapse clone: Parameter passing
@@ -1648,14 +1661,18 @@ public class ManufacturingPlanService {
                 .collect(Collectors.toSet());
 
         // copy existing steps that we're not deleting to new routeRev
+        List<GRouteOperationSteps> stepsToSave = new ArrayList<>();
         for (GRouteOperationSteps step : steps) {
-            if (!toDeleteStepsPkSet.contains(step.getGRouteOperationStepsPk())) {  // O(1) lookup instead of O(n)
+            if (!toDeleteStepsPkSet.contains(step.getGRouteOperationStepsPk())) {
                 GRouteOperationSteps newstep = new GRouteOperationSteps();
                 copyProperties(step, newstep);
                 newstep.setGRouteOperationStepsPk(0);
                 newstep.setAuditTrailRevision(newRouteRev);
-                gRouteOperationStepsDAO.saveOrUpdateGRouteOperationStepsInCurrentTransaction(newstep, true);
+                stepsToSave.add(newstep);
             }
+        }
+        if (!stepsToSave.isEmpty()) {
+            gRouteOperationStepsDAO.saveOrUpdateGRouteOperationStepsList(stepsToSave, true);
         }
     }
 
@@ -1688,6 +1705,59 @@ public class ManufacturingPlanService {
             }
         }
         return initStepsMap;
+    }
+
+    private Set<String> buildDestInstKeys(GManufacturingPlan plan, String workOrder, List<String> businessUnitList) {
+        List<SnSpecInstructions> instructions = manufacturingPlanDAO.getAllSpecInstForPlanBatch(
+                plan.getPlanNumber(), plan.getPlanRevision(), businessUnitList, workOrder);
+        Set<String> keys = new HashSet<>();
+        for (SnSpecInstructions inst : instructions) {
+            if (inst.getOperationCode() != null && inst.getStepOrder() != null && inst.getStepOrderSub() != null) {
+                keys.add(inst.getOperationCode() + "_" + inst.getStepOrder() + "_" + inst.getStepOrderSub());
+            }
+        }
+        return keys;
+    }
+
+    private Map<Long, List<SnSpecInstructions>> buildSrcInstructionsMap(List<GRouteOperationSteps> addsteps, List<String> businessUnitList) {
+        Map<Long, Long> planNumberToRevision = new LinkedHashMap<>();
+        for (GRouteOperationSteps step : addsteps) {
+            if (step.getPlanNumber() != null && step.getPlanNumber() > 0) {
+                planNumberToRevision.put(step.getPlanNumber(), step.getPlanRevision());
+            }
+        }
+        Map<Long, List<SnSpecInstructions>> result = new HashMap<>();
+        for (Map.Entry<Long, Long> entry : planNumberToRevision.entrySet()) {
+            result.put(entry.getKey(),
+                    manufacturingPlanDAO.getAllSpecInstForPlanBatch(entry.getKey(), entry.getValue(), businessUnitList, "N/A"));
+        }
+        return result;
+    }
+
+    private List<SnSpecInstructions> filterSourceInstructions(List<SnSpecInstructions> allInstructions,
+                                                               String operationCode,
+                                                               boolean withNoRouteCode,
+                                                               long stepOrder,
+                                                               long stepOrderSub,
+                                                               boolean includeInstructionsWithNoSteps) {
+        List<SnSpecInstructions> result = new ArrayList<>();
+        for (SnSpecInstructions inst : allInstructions) {
+            if (!operationCode.equals(inst.getOperationCode())) {
+                continue;
+            }
+            boolean normalMatch = inst.getStepOrder() != null && inst.getStepOrderSub() != null
+                    && inst.getStepOrder() == stepOrder && inst.getStepOrderSub() == stepOrderSub;
+            boolean noStepMatch = includeInstructionsWithNoSteps
+                    && inst.getStepOrder() == null && inst.getStepOrderSub() == null;
+            if (!normalMatch && !noStepMatch) {
+                continue;
+            }
+            if (withNoRouteCode && inst.getRouteCode() != null && !inst.getRouteCode().isEmpty()) {
+                continue;
+            }
+            result.add(inst);
+        }
+        return result;
     }
 
     private CloneOperationCodeRequestDTO getCloneOperationCodeRequestDTO(GRouteOperationSteps addstep, GManufacturingPlan addPlan, GManufacturingPlan mfgPlan, GRouteCode routeCode) {
@@ -5548,22 +5618,47 @@ public class ManufacturingPlanService {
                                                                 Long routeNumber,
                                                                 long stepOrder,
                                                                 long stepOrderSub) throws Exception {
+        return cloneSpecificInstructionsToPlanForOperationStep(step, toPlan, origOperation, instructionsList, instructionRelList, businessUnitList, routeCode, routeNumber, stepOrder, stepOrderSub, null, null, null);
+    }
+
+    private boolean cloneSpecificInstructionsToPlanForOperationStep(GRouteOperationSteps step,
+                                                                GManufacturingPlan toPlan,
+                                                                GOperation origOperation,
+                                                                List<SnSpecInstructions> instructionsList,
+                                                                Map<Long,SnSpecInstructions> instructionRelList,
+                                                                List<String> businessUnitList,
+                                                                String routeCode,
+                                                                Long routeNumber,
+                                                                long stepOrder,
+                                                                long stepOrderSub,
+                                                                SnSetupDTO preloadedSnSetup,
+                                                                Set<String> preloadedDestInstKeys,
+                                                                Map<Long, List<SnSpecInstructions>> preloadedSrcInstructionsByPlanNumber) throws Exception {
         Date currentDBDate = dateUtils.getCurrentUTCDate();
-        SnSetupDTO snSetup = snSetUpDAO.getSnSetup(toPlan.getBusinessUnit());
-        List<SnSpecInstructions> existingSpecInstForCurrentPlan = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(
-                step.getOperationCode(),
-                step.getStepOrder(),
-                step.getStepOrderSub(),
-                toPlan.getPlanNumber(),
-                toPlan.getPlanRevision(),
-                toPlan.getPartNumber(),
-                toPlan.getPartRevision(),
-                null, // is not consistent to UI and also not part of the header, plan details would be enough in this case
-                null, // is not consistent to UI and also not part of the header, plan details would be enough in this case
-                businessUnitList,
-                snSetup.getSubstWorkOrder() // might not occur, cause after a plan approved there is no way to edit the plan and wihout approve, a plan will not be applied to wo
-        );
-        if(existingSpecInstForCurrentPlan != null && !existingSpecInstForCurrentPlan.isEmpty()) {
+        SnSetupDTO snSetup = preloadedSnSetup != null ? preloadedSnSetup : snSetUpDAO.getSnSetup(toPlan.getBusinessUnit());
+
+        // Check if instructions already exist in destination plan for this step
+        boolean hasExistingInstructions;
+        if (preloadedDestInstKeys != null) {
+            String destKey = step.getOperationCode() + "_" + step.getStepOrder() + "_" + step.getStepOrderSub();
+            hasExistingInstructions = preloadedDestInstKeys.contains(destKey);
+        } else {
+            List<SnSpecInstructions> existingSpecInstForCurrentPlan = manufacturingPlanDAO.getSpecificInstructionsForMfgPlan(
+                    step.getOperationCode(),
+                    step.getStepOrder(),
+                    step.getStepOrderSub(),
+                    toPlan.getPlanNumber(),
+                    toPlan.getPlanRevision(),
+                    toPlan.getPartNumber(),
+                    toPlan.getPartRevision(),
+                    null, // is not consistent to UI and also not part of the header, plan details would be enough in this case
+                    null, // is not consistent to UI and also not part of the header, plan details would be enough in this case
+                    businessUnitList,
+                    snSetup.getSubstWorkOrder() // might not occur, cause after a plan approved there is no way to edit the plan and wihout approve, a plan will not be applied to wo
+            );
+            hasExistingInstructions = existingSpecInstForCurrentPlan != null && !existingSpecInstForCurrentPlan.isEmpty();
+        }
+        if (hasExistingInstructions) {
             // Specific Instruction for current plan already exists. No need to clone generic instructions later
             return false;
         }
@@ -5573,8 +5668,8 @@ public class ManufacturingPlanService {
         // 1. Step is being cloned from another plan to the toPlan, in that case we should clone instruction specific to that step
         // 2. Step is part of the toPlan and being added/edited by apply routes, in this case for common operation we should clone instruction associated to that operation's plan
         // Edge case: In copy steps if user selects the same route code having same plan details as of the toPlan, (copying self to self), in that case the existingSpecInstForCurrentPlan check is resolving the issue of duplicating/inserting incorrect instructions
-        boolean stepIsAlreadyRelatedToTheToPlan = step.getPlanNumber().equals(toPlan.getPlanNumber()) && step.getPlanRevision().equals(toPlan.getPlanRevision());
-        boolean usePlanNumberOfOperation = isCommonOperation && (step.getPlanNumber().equals(0L) || stepIsAlreadyRelatedToTheToPlan);
+        boolean stepIsAlreadyRelatedToTheToPlan = Objects.equals(step.getPlanNumber(), toPlan.getPlanNumber()) && Objects.equals(step.getPlanRevision(), toPlan.getPlanRevision());
+        boolean usePlanNumberOfOperation = isCommonOperation && (Objects.equals(step.getPlanNumber(), 0L) || stepIsAlreadyRelatedToTheToPlan);
 
         if(stepOrder == 0 && stepOrderSub == 0){
             stepOrder = step.getStepOrder();
@@ -5586,16 +5681,18 @@ public class ManufacturingPlanService {
             // The added step is from a routing with planNumber = 0. So generic instructions should be cloned later
             return true;
         }
-        List <SnSpecInstructions> instructions = manufacturingPlanDAO.getSpecificInstructionsWithNoWorkOrderForPlan(
-                planNumber,
-                planRevision,
-                businessUnitList,
-                step.getOperationCode(),
-                null,
-                step.getPlanNumber().equals(0L) || usePlanNumberOfOperation,
-                stepOrder,
-                stepOrderSub,
-                step.getPlanNumber().equals(0L) || usePlanNumberOfOperation);
+
+        boolean withNoRouteCode = Objects.equals(step.getPlanNumber(), 0L) || usePlanNumberOfOperation;
+        boolean includeInstructionsWithNoSteps = Objects.equals(step.getPlanNumber(), 0L) || usePlanNumberOfOperation;
+        List<SnSpecInstructions> instructions;
+        if (preloadedSrcInstructionsByPlanNumber != null && preloadedSrcInstructionsByPlanNumber.containsKey(planNumber)) {
+            instructions = filterSourceInstructions(preloadedSrcInstructionsByPlanNumber.get(planNumber),
+                    step.getOperationCode(), withNoRouteCode, stepOrder, stepOrderSub, includeInstructionsWithNoSteps);
+        } else {
+            instructions = manufacturingPlanDAO.getSpecificInstructionsWithNoWorkOrderForPlan(
+                    planNumber, planRevision, businessUnitList, step.getOperationCode(), null,
+                    withNoRouteCode, stepOrder, stepOrderSub, includeInstructionsWithNoSteps);
+        }
         if ((instructions == null || instructions.isEmpty()) && stepIsAlreadyRelatedToTheToPlan) {
             // The added step is from a routing with a non Zero Plan. No need to clone generic instructions later
             return false;
@@ -5721,12 +5818,29 @@ public class ManufacturingPlanService {
             Long routeNumber,
             long stepOrder,
             long stepOrderSub) throws Exception {
+        return cloneSpecInstForCurrentOpStep(step, plan, origOperation, instructionsList, instructionRelList, businessUnitList, routeCode, routeNumber, stepOrder, stepOrderSub, null, null, null);
+    }
+
+    private boolean cloneSpecInstForCurrentOpStep(
+            GRouteOperationSteps step,
+            GManufacturingPlan plan,
+            GOperation origOperation,
+            List<SnSpecInstructions> instructionsList,
+            Map<Long, SnSpecInstructions> instructionRelList,
+            List<String> businessUnitList,
+            String routeCode,
+            Long routeNumber,
+            long stepOrder,
+            long stepOrderSub,
+            SnSetupDTO preloadedSnSetup,
+            Set<String> preloadedDestInstKeys,
+            Map<Long, List<SnSpecInstructions>> preloadedSrcInstructionsByPlanNumber) throws Exception {
         // Cases:
         // If cloning from another plan, then clone all instructions related to the source plan despite of the common operation check
         // If not and the operation is common, then cloning only if the operation allows
         boolean sourceNonZeroPlanIsDifferentFromToPlan = step.getPlanNumber() != 0 && (step.getPlanNumber() != plan.getPlanNumber() || step.getPlanRevision() != plan.getPlanRevision());
         if (sourceNonZeroPlanIsDifferentFromToPlan || !ignoreCloningSpecInstForThisOperation(origOperation)) {
-            return cloneSpecificInstructionsToPlanForOperationStep(step, plan, origOperation, instructionsList, instructionRelList, businessUnitList, routeCode, routeNumber, stepOrder, stepOrderSub);
+            return cloneSpecificInstructionsToPlanForOperationStep(step, plan, origOperation, instructionsList, instructionRelList, businessUnitList, routeCode, routeNumber, stepOrder, stepOrderSub, preloadedSnSetup, preloadedDestInstKeys, preloadedSrcInstructionsByPlanNumber);
         }
         return false;
     }

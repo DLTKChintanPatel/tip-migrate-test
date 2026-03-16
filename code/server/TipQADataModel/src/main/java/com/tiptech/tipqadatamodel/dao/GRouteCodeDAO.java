@@ -1746,11 +1746,6 @@ public class GRouteCodeDAO extends BaseDAO{
         sb.append("     ON SPEC_A.SPEC_INST_SN = SPEC_EXT.SPEC_INST_SN");
         sb.append("     AND SPEC_A.BUSINESS_UNIT = SPEC_EXT.BUSINESS_UNIT");
         sb.append("     AND SPEC_A.SPEC_INST_REV = SPEC_EXT.SPEC_INST_REV");
-        sb.append("     INNER JOIN (SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV) SPEC_INST_REV");
-        sb.append("     FROM SN_SPEC_INSTRUCTIONS GROUP BY SPEC_INST_SN, BUSINESS_UNIT) SPEC_B");
-        sb.append("     ON SPEC_A.SPEC_INST_SN = SPEC_B.SPEC_INST_SN");
-        sb.append("     AND SPEC_A.SPEC_INST_REV = SPEC_B.SPEC_INST_REV");
-        sb.append("     AND SPEC_A.BUSINESS_UNIT = SPEC_B.BUSINESS_UNIT");
         sb.append("     WHERE SPEC_A.OPERATION_CODE = :operationCode");
         sb.append("     AND SPEC_A.WORK_ORDER = 'N/A'");
         sb.append("     AND SPEC_A.R_STATUS = 'A'");
@@ -1775,7 +1770,13 @@ public class GRouteCodeDAO extends BaseDAO{
         sb.append("     AND SPEC_EXT.PLAN_NUMBER = :planNumber");
         sb.append("     AND SPEC_EXT.PLAN_REVISION = :planRevision");
         sb.append("     AND SPEC_A.BUSINESS_UNIT IN (:businessUnitList)");
-        
+        sb.append("     AND NOT EXISTS (");
+        sb.append("         SELECT 1 FROM SN_SPEC_INSTRUCTIONS SPEC_B");
+        sb.append("         WHERE SPEC_B.SPEC_INST_SN = SPEC_A.SPEC_INST_SN");
+        sb.append("         AND SPEC_B.BUSINESS_UNIT = SPEC_A.BUSINESS_UNIT");
+        sb.append("         AND SPEC_B.SPEC_INST_REV > SPEC_A.SPEC_INST_REV");
+        sb.append("     )");
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString(), SnSpecInstructions.class);
         query.setParameter("operationCode", operationCode);

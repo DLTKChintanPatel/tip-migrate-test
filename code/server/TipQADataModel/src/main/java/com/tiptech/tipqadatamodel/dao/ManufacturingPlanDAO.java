@@ -43,6 +43,7 @@ import jakarta.persistence.criteria.Predicate;
 import jakarta.persistence.criteria.Root;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -1977,11 +1978,6 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        ON A.SPEC_INST_SN = EXT.SPEC_INST_SN");
         sql.append("        AND A.BUSINESS_UNIT = EXT.BUSINESS_UNIT");
         sql.append("        AND A.SPEC_INST_REV = EXT.SPEC_INST_REV");
-        sql.append("        INNER JOIN (SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV)SPEC_INST_REV");
-        sql.append("        FROM SN_SPEC_INSTRUCTIONS GROUP BY SPEC_INST_SN, BUSINESS_UNIT) B ");
-        sql.append("        ON A.SPEC_INST_SN = B.SPEC_INST_SN");
-        sql.append("        AND A.SPEC_INST_REV = B.SPEC_INST_REV");
-        sql.append("        AND A.BUSINESS_UNIT = B.BUSINESS_UNIT");
         sql.append("        WHERE A.BUSINESS_UNIT IN ( :businessUnitList )");
         sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
         sql.append("        AND EXT.PLAN_REVISION = :planRevision");
@@ -2024,6 +2020,13 @@ public class ManufacturingPlanDAO extends BaseDAO{
                     .append(String.join("OR", conditionForStep))
                     .append(" ) ");
         }
+
+        sql.append("        AND NOT EXISTS (");
+        sql.append("            SELECT 1 FROM SN_SPEC_INSTRUCTIONS B");
+        sql.append("            WHERE B.SPEC_INST_SN = A.SPEC_INST_SN");
+        sql.append("            AND B.BUSINESS_UNIT = A.BUSINESS_UNIT");
+        sql.append("            AND B.SPEC_INST_REV > A.SPEC_INST_REV");
+        sql.append("        )");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
@@ -2133,11 +2136,6 @@ public class ManufacturingPlanDAO extends BaseDAO{
                                                                       boolean shouldIncludeNullStep) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT A.* FROM SN_SPEC_INSTRUCTIONS A");
-        sql.append("        INNER JOIN ( SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV) AS SPEC_INST_REV");
-        sql.append("        FROM SN_SPEC_INSTRUCTIONS GROUP BY SPEC_INST_SN, BUSINESS_UNIT) B");
-        sql.append("        ON A.SPEC_INST_SN = B.SPEC_INST_SN");
-        sql.append("        AND A.SPEC_INST_REV = B.SPEC_INST_REV");
-        sql.append("        AND A.BUSINESS_UNIT = B.BUSINESS_UNIT");
         sql.append("        LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT EXT");
         sql.append("        ON A.SPEC_INST_SN = EXT.SPEC_INST_SN");
         sql.append("        AND A.SPEC_INST_REV = EXT.SPEC_INST_REV");
@@ -2184,7 +2182,12 @@ public class ManufacturingPlanDAO extends BaseDAO{
 
         sql.append("        AND A.R_STATUS = 'A'");
         sql.append(" AND A.WORK_ORDER = :substituteWorkOrder ");
-
+        sql.append("        AND NOT EXISTS (");
+        sql.append("            SELECT 1 FROM SN_SPEC_INSTRUCTIONS B");
+        sql.append("            WHERE B.SPEC_INST_SN = A.SPEC_INST_SN");
+        sql.append("            AND B.BUSINESS_UNIT = A.BUSINESS_UNIT");
+        sql.append("            AND B.SPEC_INST_REV > A.SPEC_INST_REV");
+        sql.append("        )");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
@@ -2226,6 +2229,50 @@ public class ManufacturingPlanDAO extends BaseDAO{
         List<SnSpecInstructions> specificInstructions = query.list();
 
         return specificInstructions;
+    }
+
+    /**
+     * Batch pre-fetches all active spec instructions for a plan in a single query.
+     * Uses NOT EXISTS for max-revision selection to avoid full table scan.
+     * Called once before a per-step loop to avoid N+1 queries.
+     */
+    public List<SnSpecInstructions> getAllSpecInstForPlanBatch(long planNumber, long planRevision, List<String> businessUnitList, String workOrder) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT A.* FROM SN_SPEC_INSTRUCTIONS A");
+        sql.append("        LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT EXT");
+        sql.append("        ON A.SPEC_INST_SN = EXT.SPEC_INST_SN");
+        sql.append("        AND A.BUSINESS_UNIT = EXT.BUSINESS_UNIT");
+        sql.append("        AND A.SPEC_INST_REV = EXT.SPEC_INST_REV");
+        sql.append("        WHERE A.BUSINESS_UNIT IN (:businessUnitList)");
+        sql.append("        AND EXT.PLAN_NUMBER = :planNumber");
+        sql.append("        AND EXT.PLAN_REVISION = :planRevision");
+        sql.append("        AND A.R_STATUS = 'A'");
+        sql.append("        AND A.WORK_ORDER = :workOrder");
+        sql.append("        AND NOT EXISTS (");
+        sql.append("            SELECT 1 FROM SN_SPEC_INSTRUCTIONS B");
+        sql.append("            WHERE B.SPEC_INST_SN = A.SPEC_INST_SN");
+        sql.append("            AND B.BUSINESS_UNIT = A.BUSINESS_UNIT");
+        sql.append("            AND B.SPEC_INST_REV > A.SPEC_INST_REV");
+        sql.append("        )");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
+        query.setParameter("businessUnitList", businessUnitList);
+        query.setParameter("planNumber", planNumber);
+        query.setParameter("planRevision", planRevision);
+        query.setParameter("workOrder", workOrder != null ? workOrder : "N/A");
+
+        List<SnSpecInstructions> instructions = query.list();
+        if (instructions != null) {
+            for (SnSpecInstructions row : instructions) {
+                SnSpecInstructions enriched = snSpecInstDAO.getSpecificInstructionDetails(
+                        row.getSpecInstSn(), row.getBusinessUnit(), null);
+                if (enriched != null) {
+                    BeanUtils.copyProperties(enriched, row);
+                }
+            }
+        }
+        return instructions != null ? instructions : Collections.emptyList();
     }
 
     public void updateChildWorkOrdersApprovalStatus(Session session, String workOrder, String approvalStatus, String planApprovalType, String businessUnit, String loginId) {
