@@ -429,22 +429,31 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
         this.restrictCriteriaOpForNotWaitingInsp = this.domain.inspectDetails.ipRec.inspStatus != 'W' && this.domain.inspectDetails.ipPwadmin.insertCriteria == 'F';
 
         this.ipInspectInspectiongridCanEdit = this.canEditIP() && this.domain.inspectDetails && (this.domain.inspectDetails.ipRec.inspStatus != 'C' || this.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F');
+
+        // CACHE MECHANISM REMOVED: Always use fresh data from parent component
+        // Previous cache logic was causing stale data after reverse operations
+        // Parent component already loads fresh data from server, so no additional server calls are made
+        // This ensures grid always shows current server state and prevents stale cache bugs
+        // Trade-off: User loses unsaved edits when navigating between tabs (standard UX pattern)
+        this.domain.ipInspectInspectionGridData = lodash.cloneDeep(this.inspectionData.specificCriteriaDTOList);
+
+        /* COMMENTED OUT: Cache validation logic removed
         const gridIsEmpty = !this.domain.ipInspectInspectionGridData || this.domain.ipInspectInspectionGridData.length === 0;
         const currentRecordPk = this.inspectionData.ipRec ? this.inspectionData.ipRec.ipRecordPk : null;
         const gridIsForDifferentRecord = !gridIsEmpty && this.domain.currentGridRecordPk !== currentRecordPk;
         const gridNeedsRefresh = gridIsEmpty || gridIsForDifferentRecord;
 
-
         if (gridNeedsRefresh) {
-            // DEBUGGER #10: Grid refresh happening - watch merge            
+            // DEBUGGER #10: Grid refresh happening - watch merge
 
             // Use smart merge to preserve any modified rows
             const freshData = lodash.cloneDeep(this.inspectionData.specificCriteriaDTOList);
             const existingData = this.domain.ipInspectInspectionGridData;
             this.domain.ipInspectInspectionGridData = this.mergePreserveModified(freshData, existingData);
             this.domain.currentGridRecordPk = currentRecordPk;
-
         }
+        */
+
         this.ipInspectInspectionGridDataCopy = lodash.cloneDeep(this.domain.ipInspectInspectionGridData);
         // $('#resultRemarks').attr('contenteditable', this.canEditIP() && !(this.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F'));
         this.ipFaiDetailGridData = [];
@@ -2214,9 +2223,9 @@ export class IpInspectInspect extends IpInspectCommonController implements OnIni
                                 this.inspectionData.specificCriteriaDTOList = lodash.cloneDeep(this.domain.ipInspectInspectionGridData);
                                 this.domain.inspectDetails.specificCriteriaDTOList = lodash.cloneDeep(this.domain.ipInspectInspectionGridData);
 
-
-                                // Update tracking in DOMAIN to ensure grid isn't overwritten on next activate()
-                                this.domain.currentGridRecordPk = this.inspectionData.ipRec ? this.inspectionData.ipRec.ipRecordPk : null;
+                                // COMMENTED OUT: Cache tracking removed - no longer needed
+                                // Grid now always uses fresh data from parent on activate()
+                                // this.domain.currentGridRecordPk = this.inspectionData.ipRec ? this.inspectionData.ipRec.ipRecordPk : null;
                             }
                             let milStd1916Message = "";
                             if (result.criterionFailedCritList && result.criterionFailedCritList.length > 0) {
