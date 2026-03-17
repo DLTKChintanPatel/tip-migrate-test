@@ -212,6 +212,16 @@ export class SupplierMasterCommonController extends BaseComponentController {
         }
     }
 
+    isSegmentLabelEditAllowed(): boolean {
+        return this.isFromSupplierCategoryUIConfig;
+    }
+
+    resetSegmentLabelEditEnabled(): void {
+        this.lookUpUIElementById.forEach((element) => {
+            element.segmentLabelEditEnabled = this.isSegmentLabelEditAllowed();
+        });
+    }
+
         /**Call this function for each custom element */
     prepareElementToDisplay(customElement: CustomElementDTO, isReadOnly: boolean): TipQaUiElement {
         const elementToView: TipQaUiElement = customElement as unknown as TipQaUiElement;
@@ -222,6 +232,14 @@ export class SupplierMasterCommonController extends BaseComponentController {
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
+        elementToView.segmentLabelEditEnabled = this.isSegmentLabelEditAllowed();
+        if (this.isSegmentLabelEditAllowed()) {
+            elementToView.onSegmentLabelEdit = (newLabel: string) => {
+                elementToView.segmentLabel = newLabel;
+                this.isCustomElementUpdated = true;
+                elementToView.typeCodeChangeEvent();
+            };
+        }
         if (this.isFromSupplierCategoryUIConfig) {
             elementToView.isRequiredIconVisible = true;
             elementToView.forceRequired = elementToView.isRequired;
@@ -478,6 +496,7 @@ export class SupplierMasterCommonController extends BaseComponentController {
                 let spec: ElementSpecificDataDTO = {};
                 spec.elementId = Number.parseInt(this.lookUpUIElementById.get(element).elementId + "");
                 spec.isRequired = this.lookUpUIElementById.get(element).isRequired ? "T" : "F";
+                spec.segmentLabel = this.lookUpUIElementById.get(element).segmentLabel;
                 elementSpecData.push(spec);
             }
         }

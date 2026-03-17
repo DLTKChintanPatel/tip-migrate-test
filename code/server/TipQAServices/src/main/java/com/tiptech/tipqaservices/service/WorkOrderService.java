@@ -3353,7 +3353,7 @@ public class WorkOrderService {
                             for (int i = 0; i < pieceLevelSerialDTOList.size(); ++i) {
                                 if (pieceLevelSerialDTOList.get(i).getSerialNumber().equals(customData.getSerialNum()) && customData.getPieceSequence() == pieceLevelSerialDTOList.get(i).getPieceSequence()) {
                                     pieceLevelSerialDTOList.get(i).getPieceLevelSerialDataSegmentDTOList().add(
-                                            new PieceLevelSerialDataSegmentDTO(reportService.getValueForSingleValueCustomElement(customData, customElement.getElementType()), customElement.getLabel())
+                                            new PieceLevelSerialDataSegmentDTO(reportService.getValueForSingleValueCustomElement(customData, customElement.getElementType()), customElement.getEffectiveSegmentLabel())
                                     );
                                     found = true;
                                     break;

@@ -644,6 +644,11 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
                 this.timeLapseEventListGridComponent.getGridInstance().refresh();
             });
         }
+
+        // WR-2329766-JMW-0001.02: Auto-populate Default Segment Label on new record
+        if (this.newRecord && this.segmentRecord.label && !this.segmentRecord.defaultSegmentLabel) {
+            this.segmentRecord.defaultSegmentLabel = this.segmentRecord.label;
+        }
     }
 
     defaultSegmentStyle () {
@@ -1044,6 +1049,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         newElement.loginId = this.userData.loginId;
         newElement.elementType = this.selectedElementType.id == 'datetimewithstamp' ? 'datetime' : this.selectedElementType.id; // reset elementType to datetime
         newElement.label = this.segmentRecord.label;
+        newElement.defaultSegmentLabel = this.segmentRecord.defaultSegmentLabel;
         newElement.isVisible = true;
         newElement['canDelete'] = true; //! property does not exist on DTO
         newElement.mruCapable = this.segmentRecord.mruCapable;
@@ -1277,6 +1283,7 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         newElement.loginId = this.userData.loginId;
         newElement.elementType = this.selectedElementType.id;
         newElement.label = this.segmentRecord.label;
+        newElement.defaultSegmentLabel = this.segmentRecord.defaultSegmentLabel;
         newElement.isVisible = true;
         newElement['canDelete'] = true; //! property does not exist in DTO
         newElement.mruCapable = this.segmentRecord.mruCapable;
@@ -1477,6 +1484,15 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
             showModal('#warningModal');
             return false;
         }
+        // WR-2329766-JMW-0004.06: Validate Default Segment Label for new segments
+        if (this.newRecord && (!this.segmentRecord.defaultSegmentLabel || this.segmentRecord.defaultSegmentLabel.trim() === '')) {
+            this.warningMessage = this.lang().PLEASE_ENTER_A_DEFAULT_SEGMENT_LABEL_BEFORE_CONTINUING;
+            showModal('#warningModal');
+            $('#warningModal').one('hidden.bs.modal', () => {
+                this.setFocus('defaultSegmentLabel');
+            });
+            return false;
+        }
         let isValid = ((this.segmentRecord.appliesToOperation == true)
         || (this.segmentRecord.appliesToAM == true)
         || (this.segmentRecord.appliesToDM == true)
@@ -1495,6 +1511,11 @@ export class DataSegmentDetail extends DataSegmentCommonController implements On
         || (this.segmentRecord.appliesToCH == true));
         if (!isValid) {
             this.warningMessage = this.lang().APPLIES_TO_SELECTION_IS_REQUIRED;
+            showModal('#warningModal');
+            return false;
+        }
+        if (!this.selectedElementType || !this.selectedElementType.id) {
+            this.warningMessage = this.lang().PLEASE_SELECT_A_SEGMENT_TYPE_BEFORE_CONTINUING;
             showModal('#warningModal');
             return false;
         }

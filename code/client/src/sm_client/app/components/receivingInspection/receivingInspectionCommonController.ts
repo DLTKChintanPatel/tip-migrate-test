@@ -216,6 +216,16 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
         }
     }
 
+    isSegmentLabelEditAllowed(): boolean {
+        return this.isFromRiUIConfig;
+    }
+
+    resetSegmentLabelEditEnabled(): void {
+        this.domain.lookUpUIElementById.forEach((element) => {
+            element.segmentLabelEditEnabled = this.isSegmentLabelEditAllowed();
+        });
+    }
+
     /**Call this function for each custom element */
     prepareElementToDisplay(elementToView, isFieldReadOnly = false) {
         elementToView.id = elementToView.elementId;
@@ -226,6 +236,14 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
+        elementToView.segmentLabelEditEnabled = this.isSegmentLabelEditAllowed();
+        if (this.isSegmentLabelEditAllowed()) {
+            elementToView.onSegmentLabelEdit = (newLabel: string) => {
+                elementToView.segmentLabel = newLabel;
+                this.isCustomElementUpdated = true;
+                this.domain.updateRiSetup();
+            };
+        }
 
         if (this.name == "receivingInspectionIdentification") {
             elementToView.canFlowOver = elementToView.canFlowOver === "T" ? true : false;
@@ -627,6 +645,7 @@ import { RIIdentificationRequestDTO } from '../../common/dataservice/dto/rIIdent
                 spec.isRequired = this.domain.lookUpUIElementById.get(element).isRequired ? "T" : "F";
                 spec.canFlowOver = this.domain.lookUpUIElementById.get(element).canFlowOver ? "T" : "F";
                 spec.isLocked = this.domain.lookUpUIElementById.get(element).isLocked ? "T" : "F";
+                spec.segmentLabel = this.domain.lookUpUIElementById.get(element).segmentLabel;
                 elementSpecData.push(spec);
             }
         }

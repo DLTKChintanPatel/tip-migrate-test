@@ -18,6 +18,13 @@
                     (focus)="helpModalListener(lang().SEGMENT_NAME, 'Segment_Name')" />
                 </div>
                 <div class="equal-margin">
+                    <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().DEFAULT_SEGMENT_LABEL}}">{{lang().DEFAULT_SEGMENT_LABEL}}</label>
+                    <input type="text" id="defaultSegmentLabel" class="form-control" [maxlength]="40" name="defaultSegmentLabel" autocomplete="off"
+                    [(ngModel)]="segmentRecord.defaultSegmentLabel" (ngModelChange)="dataModified();"
+                    [readonly]="screenIsViewOnly || domain.viewOnly"
+                    (focus)="helpModalListener(lang().DEFAULT_SEGMENT_LABEL, 'Default_Segment_Label')" />
+                </div>
+                <div class="equal-margin">
                     <label>{{lang().SEGMENT_TYPE}}</label>
                     <select id='dataSegmentDetailDropdown1' class="form-control"
                     [disabled]="screenIsViewOnly || segmentRecord?.guiElementsPk || !isAppliesToSelected() || domain.viewOnly"
@@ -89,7 +96,7 @@
                         <div class="col-sm-3 col-md-3">
                             <dx-check-box id="appliesToAM"
                                 [(ngModel)]="segmentRecord.appliesToAM"
-                                (ngModelChange)="dataModified()" 
+                                (ngModelChange)="dataModified()"
                                 [disabled]="screenIsViewOnly || isCustomDataCalculation || segmentRecord?.appliesToOperation || segmentRecord?.appliesToFleetManagement || domain.viewOnly"
                                 (focus)="helpModalListener('AM', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:2')"
                             ></dx-check-box>
@@ -98,7 +105,7 @@
                         <div class="col-sm-3 col-md-3">
                             <dx-check-box id="appliesToCA"
                                 [(ngModel)]="segmentRecord.appliesToCA"
-                                (ngModelChange)="dataModified()" 
+                                (ngModelChange)="dataModified()"
                                 [disabled]="screenIsViewOnly || isCustomDataCalculation || segmentRecord?.appliesToOperation || segmentRecord?.appliesToFleetManagement || domain.viewOnly"
                                 (focus)="helpModalListener('CA', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:3')"
                             ></dx-check-box>
@@ -107,7 +114,7 @@
                         <div class="col-sm-3 col-md-3">
                             <dx-check-box id="appliesToCH"
                                 [(ngModel)]="segmentRecord.appliesToCH"
-                                (ngModelChange)="dataModified()" 
+                                (ngModelChange)="dataModified()"
                                 [disabled]="screenIsViewOnly || isCustomDataCalculation || segmentRecord?.appliesToOperation || segmentRecord?.appliesToFleetManagement || domain.viewOnly"
                                 (focus)="helpModalListener('CH', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:4')"
                             ></dx-check-box>
@@ -116,7 +123,7 @@
                         <div class="col-sm-3 col-md-3">
                             <dx-check-box id="appliesToDM"
                                 [(ngModel)]="segmentRecord.appliesToDM"
-                                (ngModelChange)="dataModified()" 
+                                (ngModelChange)="dataModified()"
                                 [disabled]="screenIsViewOnly || isCustomDataCalculation || segmentRecord?.appliesToOperation || segmentRecord?.appliesToFleetManagement || domain.viewOnly"
                                 (focus)="helpModalListener('DM', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:5')"
                             ></dx-check-box>
@@ -125,7 +132,7 @@
                         <div class="col-sm-3 col-md-3">
                             <dx-check-box id="appliesToGT"
                                 [(ngModel)]="segmentRecord.appliesToGT"
-                                (ngModelChange)="dataModified()" 
+                                (ngModelChange)="dataModified()"
                                 [disabled]="screenIsViewOnly || isCustomDataCalculation || segmentRecord?.appliesToOperation || segmentRecord?.appliesToFleetManagement || domain.viewOnly"
                                 (focus)="helpModalListener('GT', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:6')"
                             ></dx-check-box>
@@ -134,7 +141,7 @@
                         <div class="col-sm-3 col-md-3">
                             <dx-check-box id="appliesToIP"
                                 [(ngModel)]="segmentRecord.appliesToIP"
-                                (ngModelChange)="dataModified()" 
+                                (ngModelChange)="dataModified()"
                                 [disabled]="screenIsViewOnly || isCustomDataCalculation || segmentRecord?.appliesToOperation || segmentRecord?.appliesToFleetManagement || domain.viewOnly"
                                 (focus)="helpModalListener('IP', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:7')"
                             ></dx-check-box>
@@ -143,7 +150,7 @@
                         <div class="col-sm-3 col-md-3">
                             <dx-check-box id="appliesToNC"
                                 [(ngModel)]="segmentRecord.appliesToNC"
-                                (ngModelChange)="dataModified()" 
+                                (ngModelChange)="dataModified()"
                                 [disabled]="screenIsViewOnly || isCustomDataCalculation || segmentRecord?.appliesToOperation || segmentRecord?.appliesToFleetManagement || domain.viewOnly"
                                 (focus)="helpModalListener('NC', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:8')"
                             ></dx-check-box>
@@ -152,7 +159,7 @@
                         <div class="col-sm-3 col-md-3">
                             <dx-check-box id="appliesToRI"
                                 [(ngModel)]="segmentRecord.appliesToRI"
-                                (ngModelChange)="dataModified(); onRICheckBoxSelect()" 
+                                (ngModelChange)="dataModified(); onRICheckBoxSelect()"
                                 [disabled]="screenIsViewOnly || isCustomDataCalculation || segmentRecord?.appliesToOperation || segmentRecord?.appliesToFleetManagement || domain.viewOnly"
                                 (focus)="helpModalListener('RI', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:9')"
                             ></dx-check-box>
@@ -161,7 +168,7 @@
                         <div class="col-sm-3 col-md-3">
                             <dx-check-box id="appliesToSR"
                                 [(ngModel)]="segmentRecord.appliesToSR"
-                                (ngModelChange)="dataModified()" 
+                                (ngModelChange)="dataModified()"
                                 [disabled]="screenIsViewOnly || isCustomDataCalculation || segmentRecord?.appliesToOperation || segmentRecord?.appliesToFleetManagement || domain.viewOnly"
                                 (focus)="helpModalListener('SR', 'Applies_to')"
                             ></dx-check-box>
@@ -170,7 +177,7 @@
                         <div class="col-sm-3 col-md-3">
                             <dx-check-box id="appliesToAPQ"
                                 [(ngModel)]="segmentRecord.appliesToAPQ"
-                                (ngModelChange)="dataModified()" 
+                                (ngModelChange)="dataModified()"
                                 [disabled]="screenIsViewOnly || isCustomDataCalculation || segmentRecord?.appliesToOperation || segmentRecord?.appliesToFleetManagement || domain.viewOnly"
                                 (focus)="helpModalListener('APQ', 'Applies_to')"
                             ></dx-check-box>
@@ -179,7 +186,7 @@
                         <div class="col-sm-3 col-md-3">
                             <dx-check-box id="appliesToRSK"
                                 [(ngModel)]="segmentRecord.appliesToRSK"
-                                (ngModelChange)="dataModified()" 
+                                (ngModelChange)="dataModified()"
                                 [disabled]="screenIsViewOnly || isCustomDataCalculation || segmentRecord?.appliesToOperation || segmentRecord?.appliesToFleetManagement || domain.viewOnly"
                                 (focus)="helpModalListener('RSK', 'Applies_to')"
                             ></dx-check-box>
@@ -188,7 +195,7 @@
                         <div class="col-sm-3 col-md-3">
                             <dx-check-box id="appliesToFME"
                                 [(ngModel)]="segmentRecord.appliesToFME"
-                                (ngModelChange)="dataModified()" 
+                                (ngModelChange)="dataModified()"
                                 [disabled]="screenIsViewOnly || isCustomDataCalculation || segmentRecord?.appliesToOperation || segmentRecord?.appliesToFleetManagement || domain.viewOnly"
                                 (focus)="helpModalListener('FME', 'Applies_to')"
                             ></dx-check-box>
@@ -197,7 +204,7 @@
                         <div class="col-sm-3 col-md-3">
                             <dx-check-box id="appliesToCM"
                                 [(ngModel)]="segmentRecord.appliesToCM"
-                                (ngModelChange)="dataModified()" 
+                                (ngModelChange)="dataModified()"
                                 [disabled]="screenIsViewOnly || isCustomDataCalculation || segmentRecord?.appliesToOperation || segmentRecord?.appliesToFleetManagement || domain.viewOnly"
                             ></dx-check-box>
                             <label (mouseenter)="openHelpInfo('Applies_to')" (mouseleave)="cleanHelpTimer()" attr.title="{{lang().CHANGE_MANAGEMENT}}">{{lang().CM_MODULE}}</label>
@@ -205,7 +212,7 @@
                         <div class="col-sm-3 col-md-3">
                             <dx-check-box id="appliesToSN"
                                 [(ngModel)]="segmentRecord.appliesToSN"
-                                (ngModelChange)="dataModified()" 
+                                (ngModelChange)="dataModified()"
                                 [disabled]="screenIsViewOnly || isCustomDataCalculation || segmentRecord?.appliesToOperation || segmentRecord?.appliesToFleetManagement || domain.viewOnly"
                                 (focus)="helpModalListener('SN', 'Applies_to')"
                             ></dx-check-box>
@@ -217,7 +224,7 @@
                         <div class="col-sm-12 col-md-12">
                             <dx-check-box id="appliesToFleetManagement"
                                 [(ngModel)]="segmentRecord.appliesToFleetManagement"
-                                (ngModelChange)="dataModified(); defaultSegmentStyle();" 
+                                (ngModelChange)="dataModified(); defaultSegmentStyle();"
                                 [disabled]="screenIsViewOnly || isCustomDataCalculation || isNotFleetManagement() || domain.viewOnly"
                             ></dx-check-box>
                             <label (mouseenter)="openHelpInfo('Applies_to')" (mouseleave)="cleanHelpTimer()" attr.title="{{lang().FLEET_MANAGEMENT}}">{{lang().FLEET_MANAGEMENT}}</label>
@@ -228,7 +235,7 @@
                         <div class="col-sm-4 col-md-4">
                             <dx-check-box id="appliesToOperation"
                                 [(ngModel)]="segmentRecord.appliesToOperation"
-                                (ngModelChange)="dataModified()" 
+                                (ngModelChange)="dataModified()"
                                 [disabled]="isNotAppliesToOperation() || (segmentRecord && segmentRecord?.guiElementsPk) || domain.viewOnly || screenIsViewOnly"
                                 (focus)="helpModalListener('Operation', 'Applies_to', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:10')"
                             ></dx-check-box>
@@ -377,14 +384,14 @@
                     <div class="col-sm-6" >
                         <label class="fixed-length">
                             <input id='dataSegmentDetail27' type="radio" value="S" name="machineDataRetrievalMethod"
-                            [disabled]="segmentRecord?.machineCapable != 'T' || domain.viewOnly || screenIsViewOnly" 
+                            [disabled]="segmentRecord?.machineCapable != 'T' || domain.viewOnly || screenIsViewOnly"
                             [(ngModel)]="segmentRecord.machineDataRetrievalMethod" (ngModelChange)="dataModified()"> {{ lang().STATIC }}
                         </label>
                     </div>
                     <div class="col-sm-6" >
                         <label class="fixed-length">
                             <input id='dataSegmentDetail28' type="radio" value="P" name="machineDataRetrievalMethod"
-                            [disabled]="segmentRecord?.machineCapable != 'T' || domain.viewOnly || screenIsViewOnly" 
+                            [disabled]="segmentRecord?.machineCapable != 'T' || domain.viewOnly || screenIsViewOnly"
                             [(ngModel)]="segmentRecord.machineDataRetrievalMethod" (ngModelChange)="dataModified()"> {{ lang().POLLING }}
                         </label>
                     </div>
@@ -491,7 +498,7 @@
                 <div class="row equal-margin" *ngIf="selectedElementType?.id != 'spcDataEntry' && selectedElementType?.id != 'customDataCalculation' && segmentRecord?.dataCaptureLevel == 'O'">
                     <!-- !ngIf and ngFor was in same tag, but Angular does not allow that -->
                     <ng-container *ngIf="customDataCaptureView.length > 0">
-                        <div *ngFor="let element of customDataCaptureView; let i=index;" 
+                        <div *ngFor="let element of customDataCaptureView; let i=index;"
                         class="form-group {{element.width}}" [ngClass]="{'col-xs-12 col-sm-6 col-md-6': element.width == null}">
                             <div>
                                 <div class="col-sm-12 tipqaui-dotted-border">
@@ -658,7 +665,7 @@
                      </div>
                     <div class="equal-margin" *ngIf="selectedElementType?.id == 'spcDataEntry'">
                         <label class="wrap-lable1" style="width:170px;" attr.title="{{lang().SAMPLE_SIZE}}">{{lang().SAMPLE_SIZE}}<span class="required" [hidden]="screenIsViewOnly">*</span></label>
-                        <input type="text" validate-number step="1" min="0" maxlength="10" max="9999999999" makeValidFloatingPointData [integerLen]="10" [floatLen]="0" class="form-control" id="spcSampleSize" 
+                        <input type="text" validate-number step="1" min="0" maxlength="10" max="9999999999" makeValidFloatingPointData [integerLen]="10" [floatLen]="0" class="form-control" id="spcSampleSize"
                         [(ngModel)]="segmentRecord.sampleSize" (ngModelChange)="dataModified()" [disabled]="screenIsViewOnly || domain.viewOnly"
                         (focus)="helpModalListener(lang().SAMPLE_SIZE, 'Sample_Size', 'ebd176013c38adf7d7cc1734dcf74e467d3c5a0d198074a6aa3e17edff5ede43:20')">
                     </div>

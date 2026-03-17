@@ -5451,6 +5451,16 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         }
     }
 
+    isSegmentLabelEditAllowed(): boolean {
+        return this.isFromUIConfig;
+    }
+
+    resetSegmentLabelEditEnabled(): void {
+        this.lookUpUIElementById.forEach((element) => {
+            element.segmentLabelEditEnabled = this.isSegmentLabelEditAllowed();
+        });
+    }
+
     /** Call this function for each custom element **/
     prepareElementToDisplay(customElement: CustomElementDTO, isReadOnly) {
         const elementToView: TipQaUiElement = customElement as unknown as TipQaUiElement;
@@ -5461,6 +5471,14 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
+        elementToView.segmentLabelEditEnabled = this.isSegmentLabelEditAllowed();
+        if (this.isSegmentLabelEditAllowed()) {
+            elementToView.onSegmentLabelEdit = (newLabel: string) => {
+                elementToView.segmentLabel = newLabel;
+                this.isCustomElementUpdated = true;
+                this.updateSnParams();
+            };
+        }
         elementToView.width = "col-xs-8 col-sm-4 col-md-4";
         if (this.isFromUIConfig) {
             elementToView.isRequiredIconVisible = true;
@@ -5906,6 +5924,7 @@ export class TcDetail extends TraceableConfigurationCommonController implements 
                 let spec: ElementSpecificDataDTO = {};
                 spec.elementId = Number.parseInt(this.lookUpUIElementById.get(element).elementId + "");
                 spec.isRequired = this.lookUpUIElementById.get(element).isRequired ? "T" : "F";
+                spec.segmentLabel = this.lookUpUIElementById.get(element).segmentLabel;
                 elementSpecData.push(spec);
             }
         }

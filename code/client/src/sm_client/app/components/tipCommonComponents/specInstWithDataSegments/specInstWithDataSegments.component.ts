@@ -71,6 +71,25 @@ export class SpecInstWithDataSegmentsComponent extends BaseComponentController i
         if(this.screenName == "specificInstructions" || this.screenName == "workInstructions") {
             this.parentScope = !lodash.isEmpty(this.angularDataService.getSpecificInstructionScopeForRenderingDs()) 
                 ? this.angularDataService.getSpecificInstructionScopeForRenderingDs() : {};
+            const notViewOnly = !this.isViewOnlyForSpecInstructions();
+            if (Array.isArray(this.customElementList)) {
+                (this.customElementList as any[]).forEach(element => {
+                    element.segmentLabelEditEnabled = notViewOnly;
+                    if (notViewOnly) {
+                        element.onSegmentLabelStartEdit = (currentLabel: string) => {
+                            if (this.parentScope && this.parentScope.showSegmentLabelEditModal) {
+                                this.parentScope.showSegmentLabelEditModal(element.elementId, currentLabel);
+                            }
+                        };
+                        element.onSegmentLabelEdit = (newLabel: string) => {
+                            element.segmentLabel = newLabel;
+                            if (this.parentScope && this.parentScope.updateSegmentLabel) {
+                                this.parentScope.updateSegmentLabel(element.elementId, newLabel);
+                            }
+                        };
+                    }
+                });
+            }
         }
     }
 
@@ -82,10 +101,8 @@ export class SpecInstWithDataSegmentsComponent extends BaseComponentController i
 
     isViewOnlyForSpecInstructions() {
         if(this.screenName) {
-            if(this.screenName == "specificInstructions") {
-                return !this.parentScope.canEditOrDeleteSpecificInstruction();
-            } else if(this.screenName == "workInstructions") {
-                return !this.parentScope.canEditOrDeleteSpecificInstruction()
+            if(this.screenName == "specificInstructions" || this.screenName == "workInstructions") {
+                return !(this.parentScope?.canEditOrDeleteSpecificInstruction?.() ?? true);
             }
         }
         return true;

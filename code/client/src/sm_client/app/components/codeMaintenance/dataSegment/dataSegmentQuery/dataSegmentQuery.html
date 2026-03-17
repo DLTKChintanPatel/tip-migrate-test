@@ -15,6 +15,10 @@
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().SEGMENT_NAME}}">{{lang().SEGMENT_NAME}}</label>
                 <input id='dataSegmentQuery1' type="text" class="form-control" [(ngModel)]="segmentName" maxlength="40" name="none" autocomplete="off" (focus)="helpModalListener(lang().SEGMENT_NAME, 'Segment_Name')" />
             </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().DEFAULT_SEGMENT_LABEL}}">{{lang().DEFAULT_SEGMENT_LABEL}}</label>
+                <input id='dataSegmentQuery_defaultLabel' type="text" class="form-control" [(ngModel)]="defaultSegmentLabel" maxlength="40" name="none" autocomplete="off" (focus)="helpModalListener(lang().DEFAULT_SEGMENT_LABEL, 'Default_Segment_Label')" />
+            </div>
             <!---->
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" attr.title="{{lang().APPLIES_TO}}">{{lang().APPLIES_TO}}</legend>

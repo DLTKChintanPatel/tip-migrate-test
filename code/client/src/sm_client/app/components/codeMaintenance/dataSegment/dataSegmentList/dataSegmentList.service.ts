@@ -37,6 +37,11 @@ export class DataSegmentListService {
                 "caption":   lang['SEGMENT_NAME']
             },
             {
+                "alignment": 'center',
+                "dataField": 'defaultSegmentLabel',
+                "caption":   lang['DEFAULT_SEGMENT_LABEL']
+            },
+            {
                 "alignment":    'center',
                 "dataField":    'elementType',
                 "caption":      lang['SEGMENT_TYPE'],

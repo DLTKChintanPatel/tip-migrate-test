@@ -351,6 +351,7 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
                     elementSpec.elementId = element.elementId;
                     elementSpec.isRequired = element.isRequired ? "T" : "F";
                     elementSpec.canPrint = element.canPrint ? "T" : "F";
+                    elementSpec.segmentLabel = element.segmentLabel;
                     if (element.elementType == "recordAsset" && this.segmentRecord && this.segmentRecord.assetInputType != "undefined") {
                         elementSpec.recordAssetGroupsGrid = element.recordAssetGroupsGrid;
                         elementSpec.recordAssetGroupsGrid?.forEach(item => {
@@ -710,6 +711,13 @@ export class OperationCustomDataCaptureComponent extends OperationCodeCommonCont
         elementToView.isReadOnly = this.screenIsViewOnly;
         elementToView.isVisible = elementToView.dataCaptureLevel == "O" ? true : false; //Hide piece level elements from screen. we need to display it in grid instead
         elementToView.canDelete = false;
+        elementToView.segmentLabelEditEnabled = !this.screenIsViewOnly;
+        if (!this.screenIsViewOnly) {
+            elementToView.onSegmentLabelEdit = (newLabel: string) => {
+                elementToView.segmentLabel = newLabel;
+                this.dataModified();
+            };
+        }
         elementToView.isDataModified = false;
         elementToView.drawRedBorder = false;
         if (!elementToView.dataSource) {

@@ -107,6 +107,8 @@ export class WorkInstructionSpecificInstructionsDataComponent extends BaseCompon
     tinymceFirstLoad = signal<boolean>(true);
     isAuditTrailGridContentReady = signal<boolean>(false);
     isAuditTrailScreen = signal<boolean>(false);
+    segmentLabelEditValue: string;
+    private _segmentLabelEditElementId: number;
 
     specificInstructionAuditListComponent = viewChild.required<GridComponent>('specificInstructionAuditListComponent');
     customDataCalcGridComponent = viewChild.required<GridComponent>('customDataCalcGridComponent');

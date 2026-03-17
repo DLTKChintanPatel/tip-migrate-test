@@ -18,6 +18,10 @@
                     <label class="wrap-lablel" style="width:170px;">{{lang()?.SEGMENT_NAME}}</label>
                     <input id='dataSegmentFindForm1' type="text" class="form-control" [(ngModel)]="findFormData.segmentName" maxlength="40" name="none" autocomplete="off">
                 </div>
+                <div class="equal-margin">
+                    <label class="wrap-lablel" style="width:170px;">{{lang()?.DEFAULT_SEGMENT_LABEL}}</label>
+                    <input id='dataSegmentFindFormDefaultLabel' type="text" class="form-control" [(ngModel)]="findFormData.defaultSegmentLabel" maxlength="40" name="none" autocomplete="off">
+                </div>
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border">{{lang()?.APPLIES_TO}}</legend>
                     <div class="row">

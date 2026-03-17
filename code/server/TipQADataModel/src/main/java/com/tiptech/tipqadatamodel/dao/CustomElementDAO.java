@@ -1182,21 +1182,21 @@ public class CustomElementDAO extends BaseDAO {
     }
 
     public List<GUiElements> findCustomElements(
-            Session session, String label, String elementType, String businessUnit, String appliesToOperation,
+              Session session, String label, String defaultSegmentLabel, String elementType, String businessUnit, String appliesToOperation,
             String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa,
             String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq,String appliesToRsk, String appliesToFme, String appliesToCm, String appliesToSn, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String forEventType, String forEventBusinessUnit) {
-        return findCustomElements(session, label, elementType, businessUnit, appliesToOperation, appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, appliesToSr, appliesToApq,appliesToRsk, appliesToFme, appliesToCm, appliesToSn, appliesToFleetManagement, dataCaptureLevel, isFromDataSegmentQuery, machineCapable, forEventType, forEventBusinessUnit, "A");
+        return findCustomElements(session, label, defaultSegmentLabel, elementType, businessUnit, appliesToOperation, appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, appliesToSr, appliesToApq,appliesToRsk, appliesToFme, appliesToCm, appliesToSn, appliesToFleetManagement, dataCaptureLevel, isFromDataSegmentQuery, machineCapable, forEventType, forEventBusinessUnit, "A");
     }
 
     public List<GUiElements> findCustomElements(
-            Session session, String label, String elementType, String businessUnit, String appliesToOperation,
+            Session session, String label, String defaultSegmentLabel, String elementType, String businessUnit, String appliesToOperation,
             String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq, String appliesToRsk, String appliesToFme, String appliesToCm, String appliesToSn, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String forEventType, String forEventBusinessUnit, String RStatus) {
-        return findCustomElements(session, label, elementType, Arrays.asList(businessUnit), appliesToOperation,
+        return findCustomElements(session, label, defaultSegmentLabel, elementType, Arrays.asList(businessUnit), appliesToOperation,
                 appliesToNc, appliesToRi, appliesToIp, appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, appliesToSr, appliesToApq, appliesToRsk, appliesToFme, appliesToCm, appliesToSn, appliesToFleetManagement, dataCaptureLevel, isFromDataSegmentQuery, machineCapable, forEventType, forEventBusinessUnit, RStatus);
     }
 
     public List<GUiElements> findCustomElements(
-            Session session, String label, String elementType, List<String> businessUnits, String appliesToOperation,
+            Session session, String label, String defaultSegmentLabel, String elementType, List<String> businessUnits, String appliesToOperation,
             String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq, String appliesToRsk, String appliesToFme, String appliesToCm, String appliesToSn, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String forEventType, String forEventBusinessUnit, String RStatus) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
@@ -1295,6 +1295,14 @@ public class CustomElementDAO extends BaseDAO {
                 sql.append(" AND UPPER(X.LABEL) = :label \n");
             }
         }
+        if(!isNullorEmpty(defaultSegmentLabel)){
+            if(defaultSegmentLabel.contains("%") || defaultSegmentLabel.contains("_")){
+                sql.append(" AND UPPER(X.DEFAULT_SEGMENT_LABEL) like :defaultSegmentLabel \n");
+            }
+            else{
+                sql.append(" AND UPPER(X.DEFAULT_SEGMENT_LABEL) = :defaultSegmentLabel \n");
+            }
+        }
         if(!isNullorEmpty(elementType)){
             sql.append(" AND X.ELEMENT_TYPE = :elementType \n");
         }
@@ -1332,6 +1340,9 @@ public class CustomElementDAO extends BaseDAO {
 
         if(!isNullorEmpty(label)){
             query.setParameter("label", label.toUpperCase().trim());
+        }
+        if(!isNullorEmpty(defaultSegmentLabel)){
+            query.setParameter("defaultSegmentLabel", defaultSegmentLabel.toUpperCase().trim());
         }
         if(!isNullorEmpty(elementType)){
             query.setParameter("elementType", elementType);
@@ -1395,13 +1406,13 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
 
-    public CteQueryResponseDTO getBaseCustomElementQuery(String cteName, String lockString, 
-            String label, String elementType, List<String> businessUnits, String appliesToOperation,
-            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, 
-            String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq, 
-            String appliesToRsk, String appliesToFme, String appliesToCm, String appliesToSn, 
-            String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, 
-            String machineCapable, String forEventType, String forEventBusinessUnit, String RStatus, 
+    public CteQueryResponseDTO getBaseCustomElementQuery(String cteName, String lockString,
+            String label, String defaultSegmentLabel, String elementType, List<String> businessUnits, String appliesToOperation,
+            String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa,
+            String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq,
+            String appliesToRsk, String appliesToFme, String appliesToCm, String appliesToSn,
+            String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery,
+            String machineCapable, String forEventType, String forEventBusinessUnit, String RStatus,
             String filterString) {
         
         StringBuilder sql = new StringBuilder(512);
@@ -1501,6 +1512,14 @@ public class CustomElementDAO extends BaseDAO {
                 sql.append(" AND UPPER(X.LABEL) = :label \n");
             }
         }
+        if(!isNullorEmpty(defaultSegmentLabel)){
+            if(defaultSegmentLabel.contains("%") || defaultSegmentLabel.contains("_")){
+                sql.append(" AND UPPER(X.DEFAULT_SEGMENT_LABEL) like :defaultSegmentLabel \n");
+            }
+            else{
+                sql.append(" AND UPPER(X.DEFAULT_SEGMENT_LABEL) = :defaultSegmentLabel \n");
+            }
+        }
         if(!isNullorEmpty(elementType)){
             sql.append(" AND X.ELEMENT_TYPE = :elementType \n");
         }
@@ -1535,7 +1554,7 @@ public class CustomElementDAO extends BaseDAO {
     }
 
     public Map<Long, List<GUiElements>> findCustomElementsPagination(
-            Session session, String label, String elementType, List<String> businessUnits, String appliesToOperation,
+            Session session, String label, String defaultSegmentLabel, String elementType, List<String> businessUnits, String appliesToOperation,
             String appliesToNc, String appliesToRi, String appliesToIp, String appliesToCh, String appliesToCa, String appliesToAm, String appliesToDm, String appliesToGt, String appliesToSr, String appliesToApq, String appliesToRsk, String appliesToFme, String appliesToCm, String appliesToSn, String appliesToFleetManagement, String dataCaptureLevel, boolean isFromDataSegmentQuery, String machineCapable, String forEventType, String forEventBusinessUnit, String RStatus, Map<String, String> loadOptions, Boolean exportingData) {
         
         Map<Long, List<GUiElements>> resultMap = new HashMap<>();
@@ -1571,10 +1590,10 @@ public class CustomElementDAO extends BaseDAO {
         }
         
         // Create the initial CTE using the base method
-        CteQueryResponseDTO initialCustomElementCte = getBaseCustomElementQuery("InitialCustomElementCte", lockString, 
-                label, elementType, businessUnits, appliesToOperation, appliesToNc, appliesToRi, appliesToIp, 
-                appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, appliesToSr, appliesToApq, 
-                appliesToRsk, appliesToFme, appliesToCm, appliesToSn, appliesToFleetManagement, dataCaptureLevel, 
+        CteQueryResponseDTO initialCustomElementCte = getBaseCustomElementQuery("InitialCustomElementCte", lockString,
+                label, defaultSegmentLabel, elementType, businessUnits, appliesToOperation, appliesToNc, appliesToRi, appliesToIp,
+                appliesToCh, appliesToCa, appliesToAm, appliesToDm, appliesToGt, appliesToSr, appliesToApq,
+                appliesToRsk, appliesToFme, appliesToCm, appliesToSn, appliesToFleetManagement, dataCaptureLevel,
                 isFromDataSegmentQuery, machineCapable, forEventType, forEventBusinessUnit, RStatus, filterString);
 
         StringBuilder sql = new StringBuilder(2048);
@@ -1631,6 +1650,9 @@ public class CustomElementDAO extends BaseDAO {
 
         if(!isNullorEmpty(label)){
             query.setParameter("label", label.toUpperCase().trim());
+        }
+        if(!isNullorEmpty(defaultSegmentLabel)){
+            query.setParameter("defaultSegmentLabel", defaultSegmentLabel.toUpperCase().trim());
         }
         if(!isNullorEmpty(elementType)){
             query.setParameter("elementType", elementType);

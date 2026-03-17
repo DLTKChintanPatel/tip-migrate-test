@@ -10,6 +10,7 @@ public enum DataSegmentColumns {
     guiElementsPk(Map.of("dbName", "G_UI_ELEMENTS", "columnName1", "G_UI_ELEMENTS_PK", "dataType", "number")),
     elementId(Map.of("dbName", "G_UI_ELEMENTS", "columnName1", "ELEMENT_ID", "dataType", "number")),
     label(Map.of("dbName", "G_UI_ELEMENTS", "columnName1", "LABEL", "dataType", "string")),
+    defaultSegmentLabel(Map.of("dbName", "G_UI_ELEMENTS", "columnName1", "DEFAULT_SEGMENT_LABEL", "dataType", "string")),
     elementType(Map.of("dbName", "G_UI_ELEMENTS", "columnName1", "ELEMENT_TYPE", "dataType", "string")),
     attributes(Map.of("dbName", "G_UI_ELEMENTS", "columnName1", "ATTRIBUTES", "dataType", "string")),
     revision(Map.of("dbName", "G_UI_ELEMENTS", "columnName1", "REVISION", "dataType", "number")),
