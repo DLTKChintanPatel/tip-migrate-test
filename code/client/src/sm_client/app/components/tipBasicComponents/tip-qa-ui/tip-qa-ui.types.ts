@@ -55,6 +55,10 @@ export type TipQaUiElement = {
     isRequired?: boolean | string;
     displayLabelID?: string;
     label?: string;
+    defaultSegmentLabel?: string;
+    segmentLabel?: string;
+    segmentLabelEditEnabled?: boolean;
+    onSegmentLabelEdit?: (newLabel: string) => void;
     drawRedBorder?: boolean;
     drawRedBackGround?: boolean;
     isReadOnly?: boolean;

@@ -1,11 +1,22 @@
 <!-- --ignore-html-conversion -->
-<label (mouseover)="element.labelMouseEnterEvent && element.labelMouseEnterEvent($event, element)" (mouseout)="element.labelMouseLeaveEvent && element.labelMouseLeaveEvent($event, element)" 
-    *ngIf="!element.labelEditEnabled" class="{{fontClass ? fontClass: ''}}">{{lang()[displayLabelId] || element.label}}
+<label (mouseover)="element.labelMouseEnterEvent && element.labelMouseEnterEvent($event, element)" (mouseout)="element.labelMouseLeaveEvent && element.labelMouseLeaveEvent($event, element)"
+    *ngIf="!element.labelEditEnabled && !segmentLabelEditing" class="{{fontClass ? fontClass: ''}}" [style.cursor]="element.segmentLabelEditEnabled ? 'pointer' : ''"
+    style="pointer-events: auto;"
+    (click)="startSegmentLabelEdit()">{{element.segmentLabel || element.defaultSegmentLabel || lang[displayLabelId] || element.label}}
+    <span *ngIf="element.segmentLabel || element.defaultSegmentLabel" class="glyphicon glyphicon-info-sign" title="{{element.label}}" style="cursor:default;margin-left:4px;font-size:smaller;pointer-events:auto;"></span>
 </label>
+<input *ngIf="segmentLabelEditing"
+    type="text"
+    class="{{fontClass ? fontClass: ''}}"
+    style="display:inline;width:auto;min-width:60px;pointer-events:auto;"
+    [(ngModel)]="element.segmentLabel"
+    (blur)="finishSegmentLabelEdit()"
+    (keyup.enter)="finishSegmentLabelEdit()"
+    autofocus />
 <label #editableLabelElement (dblclick)="startLabelEdit($event)" *ngIf="!editable && element.labelEditEnabled" class="{{fontClass ? fontClass: ''}}">
     {{element.localizationService.modifiedLang[displayLabelId]}}
 </label>
-    
+
     <tip-auto-growable-text-box
         *ngIf="editable"
         [textValue]="element.localizationService.modifiedLang[displayLabelId]"

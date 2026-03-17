@@ -46,6 +46,7 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
     dataCaptureLevel        : string;
     dataSegmentQueryService : DataSegmentQueryService;
     dataSegmentService      : DataSegmentService;
+    defaultSegmentLabel     : string;
     domain                  : DataSegmentDomain;
     pieceSegmentTypeList    : { id: string; name: string; }[];
     screenIsViewOnly        : boolean;
@@ -110,6 +111,7 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
         this.pieceSegmentTypeList = this.dataSegmentService.getPieceSegmentTypeList(this.lang());
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.lang());
         this.segmentName = "";
+        this.defaultSegmentLabel = "";
         this.segmentTypeId = null;
         this.appliesToOperation = undefined;
         this.appliesToAM = undefined;
@@ -175,6 +177,7 @@ export class DataSegmentQuery extends DataSegmentCommonController implements OnI
     performQuery() {
         const params = [
             this.segmentName,
+            this.defaultSegmentLabel,
             this.segmentTypeId,
             this.appliesToOperation,
             this.appliesToAM,

@@ -552,7 +552,7 @@ public class CustomDataCaptureService {
         return typeField;
     }
 
-    private void updateQueryBuilder(Session session, long elementID, String module, String screenName, Long maxRev, String businessUnit) throws Throwable {
+    private void updateQueryBuilder(Session session, long elementID, String module, String screenName, Long maxRev, String businessUnit,String segmentLabel) throws Throwable {
         GUiElements elem;
         if(maxRev != null) {
             // Pass session to use the correct transaction context and see uncommitted changes
@@ -588,8 +588,27 @@ public class CustomDataCaptureService {
         }
         QField field = queryDAO.getCustomField ( session, fieldName );
         LOGGER.debug("The QField retrieved is : "+ field);
+
+
         if(field == null) {
-            String displayKey = elem.getLabel() + ("shopData".equals(screenName) ? "" : "-" + screenName);
+            // Create new Q_FIELD record
+            // Priority: segmentLabel (edited) -> defaultSegmentLabel -> label (segment name)
+            String labelToDisplay;
+            if(segmentLabel != null && !segmentLabel.trim().isEmpty()) {
+                labelToDisplay = segmentLabel;
+            } else if(elem.getDefaultSegmentLabel() != null &&
+                    !elem.getDefaultSegmentLabel().trim().isEmpty()) {
+                labelToDisplay = elem.getDefaultSegmentLabel();
+            } else {
+                labelToDisplay = elem.getLabel();
+            }
+
+            // Safety check: ensure we have a valid label
+            if(labelToDisplay == null || labelToDisplay.trim().isEmpty()) {
+                return;
+            }
+
+            String displayKey = labelToDisplay + ("shopData".equals(screenName) ? "" : "-" + screenName);
             if(displayKey.length() > 50) {
                 displayKey = displayKey.substring(0, 50);
             }
@@ -598,9 +617,10 @@ public class CustomDataCaptureService {
             field.setId(newId);
             field.setDbField(fieldName);
             field.setDisplayKey(displayKey);
-            LOGGER.debug("The QField to be saved is : "+ field);
+            LOGGER.debug("Creating new QField with DISPLAY_KEY: " + displayKey);
             queryDAO.saveField(session, field, true);
         }
+
 
         QOpGroup opGroup = getQOpGroup(session, elem);
         session.flush();
@@ -735,7 +755,8 @@ public class CustomDataCaptureService {
     public void registerElementWithQueryBuilder(long elementID, String moduleName,
                                                  String screenName, Long maxRev, String businessUnit) throws Throwable {
         Session session = sessionFactory.getCurrentSession();
-        this.updateQueryBuilder(session, elementID, moduleName, screenName, maxRev, businessUnit);
+        this
+                .updateQueryBuilder(session, elementID, moduleName, screenName, maxRev, businessUnit, null);
     }
 
     public CustomElementActivationResponseDTO updateRecordsToElementsRelation(EnableCustomDataCaptureRequestDTO request) throws Throwable {
@@ -822,16 +843,23 @@ public class CustomDataCaptureService {
                 GUiRecordsToElements operationToCustomRecordRelation = null;
                 for(ElementSpecificDataDTO specData : request.getElementSpecData()) {
                     long elmentId = specData.getElementId();
-                    Long maxRev = Arrays.stream(modulesToSaveRevision).anyMatch(request.getModuleName()::equals) ? customElementDao.getUiElementByElementId(elmentId).getRevision() : null;
+                    GUiElements gUiElement = customElementDao.getUiElementByElementId(elmentId);
+                    Long maxRev = Arrays.stream(modulesToSaveRevision).anyMatch(request.getModuleName()::equals) ? gUiElement.getRevision() : null;
                     operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), elmentId, specData.getIsRequired(), specData.getIsLocked(), specData.getCanFlowOver(), request.getScreenName(), maxRev);
                     operationToCustomRecordRelation.setCanPrint(specData.getCanPrint());
+                    // Set segmentLabel: use provided value or auto-init from defaultSegmentLabel
+                    String segmentLabel = specData.getSegmentLabel();
+                    if (segmentLabel == null || segmentLabel.trim().isEmpty()) {
+                        segmentLabel = gUiElement.getDefaultSegmentLabel();
+                    }
+                    operationToCustomRecordRelation.setSegmentLabel(segmentLabel);
                     customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
 
                     LOGGER.debug("The operation to custom record relation is : "+ operationToCustomRecordRelation);
 
                     if ("T".equals(customRecordToSave.getEnableCustomDataCapture())) {
                         // This call adds the pieces to the query builder tables to make the item searchable
-                        this.updateQueryBuilder(session, elmentId, request.getModuleName(), request.getScreenName(), maxRev, request.getBusinessUnit());
+                        this.updateQueryBuilder(session, elmentId, request.getModuleName(), request.getScreenName(), maxRev, request.getBusinessUnit(), segmentLabel);
                     }
 
                     if (specData.getRecordAssetGroupsGrid() != null && !specData.getRecordAssetGroupsGrid().isEmpty()) {
@@ -1077,6 +1105,7 @@ public class CustomDataCaptureService {
                 customElement.setCanFlowOver(recordToElementRel.getCanFlowOver());
                 customElement.setScreenName(recordToElementRel.getScreenName());
                 customElement.setCanPrint(!isNull(recordToElementRel.getCanPrint()) && recordToElementRel.getCanPrint().equals("T"));
+                customElement.setSegmentLabel(recordToElementRel.getSegmentLabel());
                 customElementsDto.add(customElement);
             }
         }
@@ -1127,7 +1156,8 @@ public class CustomDataCaptureService {
             List<GUiElements> customElements = customElementDao.findCustomElements(
                     session,
                     request.getLabel(),
-                    null,
+                    null, // defaultSegmentLabel
+                    null, // elementType
                     businessUnits,
                     null,
                     null,
@@ -1200,7 +1230,7 @@ public class CustomDataCaptureService {
         customElementCreateReq.setNonUpdateRevision(true);
         if(customElementCreateReq.getGUiElementsPk() == 0) {
             List<GUiElements> customElements = customElementDao.findCustomElements(
-                    session, customElementCreateReq.getLabel(), customElementCreateReq.getElementType(),
+                    session, customElementCreateReq.getLabel(), null, customElementCreateReq.getElementType(),
                     customElementCreateReq.getBusinessUnit(), customElementCreateReq.getAppliesToOperation(),
                     customElementCreateReq.getAppliesToNC(), customElementCreateReq.getAppliesToRI(),
                     customElementCreateReq.getAppliesToIP(), customElementCreateReq.getAppliesToCH(),
@@ -1766,6 +1796,7 @@ public class CustomDataCaptureService {
         uiElement.setSegmentStyleFormData(request.getSegmentStyleFormData());
         uiElement.setSegmentStyleHours(request.getSegmentStyleHours());
         uiElement.setSegmentStyleUse(request.getSegmentStyleUse());
+        uiElement.setDefaultSegmentLabel(request.getDefaultSegmentLabel());
     }
 
     public void updateElement(Session session, CustomElementCreateRequestDTO request, CustomElementCreateResponseDTO response) throws SQLException, IOException{
@@ -2712,7 +2743,7 @@ public class CustomDataCaptureService {
             businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         }
         List<GUiElements> customElements = customElementDao.findCustomElements(
-                session, request.getLabel(), request.getElementType(), businessUnits,
+                session, request.getLabel(), null, request.getElementType(), businessUnits,
                 request.getAppliesToOperation(), request.getAppliesToNC(), request.getAppliesToRI(), request.getAppliesToIP(),
                 request.getAppliesToCH(), request.getAppliesToCA(), request.getAppliesToAM(), request.getAppliesToDM(), request.getAppliesToGT(),
                 request.getAppliesToSR(), request.getAppliesToAPQ(),request.getAppliesToRSK(), request.getAppliesToFME(), request.getAppliesToCM(), request.getAppliesToSN(),
@@ -3875,7 +3906,7 @@ public class CustomDataCaptureService {
         
         // Call the paginated DAO method
         Map<Long, List<GUiElements>> resultMap = customElementDao.findCustomElementsPagination(
-                session, request.getLabel(), request.getElementType(), businessUnits,
+                session, request.getLabel(), null, request.getElementType(), businessUnits,
                 request.getAppliesToOperation(), request.getAppliesToNC(), request.getAppliesToRI(), request.getAppliesToIP(),
                 request.getAppliesToCH(), request.getAppliesToCA(), request.getAppliesToAM(), request.getAppliesToDM(), request.getAppliesToGT(),
                 request.getAppliesToSR(), request.getAppliesToAPQ(),request.getAppliesToRSK(), request.getAppliesToFME(), request.getAppliesToCM(), request.getAppliesToSN(),

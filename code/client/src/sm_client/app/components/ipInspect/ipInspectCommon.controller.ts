@@ -710,6 +710,7 @@ export class IpInspectCommonController extends BaseComponentController {
                 spec.elementId = (value.elementId) as number;
                 spec.isRequired = value.isRequired ? "T" : "F";
                 spec.canFlowOver = value.canFlowOver ? "T" : "F";
+                spec.segmentLabel = value.segmentLabel;
                 elementSpecData.push(spec);
             }
         }
@@ -2274,6 +2275,7 @@ export class IpInspectCommonController extends BaseComponentController {
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
+        elementToView.segmentLabelEditEnabled = false;
         if (elementToView.elementType === 'timeControlled') {
             elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
         } else if (elementToView.elementType == 'datetime') {

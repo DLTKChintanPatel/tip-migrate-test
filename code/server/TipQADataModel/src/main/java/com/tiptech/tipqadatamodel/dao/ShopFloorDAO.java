@@ -4623,7 +4623,8 @@ public class ShopFloorDAO extends BaseDAO {
         sql.append(" G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION, \n");
         sql.append(" SN_CUSTOM_DATA.START_TIME, \n");
         sql.append(" SN_CUSTOM_DATA.END_TIME, \n");
-        sql.append(" SN_CUSTOM_DATA.ELAPSED_TIME \n"); //36
+        sql.append(" SN_CUSTOM_DATA.ELAPSED_TIME, \n"); //36
+        sql.append(" G_UI_ELEMENTS.DEFAULT_SEGMENT_LABEL \n"); //37
 
     }
 

@@ -31,6 +31,7 @@ export class TipQaUiLabelComponent{
     editableLabelElement = viewChild<ElementRef>('editableLabelElement');
 
     editable = signal<boolean>(false);
+    segmentLabelEditing = signal<boolean>(false);
     sortableParent: any;
     displayLabelId = computed(() => {
         const alternateLabelIdVal = this.alternateLabelId();
@@ -57,6 +58,40 @@ export class TipQaUiLabelComponent{
     constructor(private cdr: ChangeDetectorRef) {
         this.editable.set(false);
         this.sortableParent = null;
+    }
+
+    startSegmentLabelEdit(): void {
+        const el = this.element() as any;
+        if (el.segmentLabelEditEnabled && !this.editable()) {
+            if (el.onSegmentLabelStartEdit) {
+                const currentLabel = el.segmentLabel || el.defaultSegmentLabel ||
+                    (this.lang() && this.lang()[this.displayLabelId()]) ||
+                    this.element().label;
+                el.onSegmentLabelStartEdit(currentLabel);
+                return;
+            }
+            if (!el.segmentLabel) {
+                el.segmentLabel = el.defaultSegmentLabel ||
+                    (this.lang() && this.lang()[this.displayLabelId()]) ||
+                    this.element().label;
+            }
+            this.segmentLabelEditing.set(true);
+        }
+    }
+
+    onSegmentLabelInputChange(newLabel: string): void {
+        const el = this.element() as any;
+        el.segmentLabel = newLabel;
+    }
+
+    finishSegmentLabelEdit(): void {
+        if (this.segmentLabelEditing()) {
+            this.segmentLabelEditing.set(false);
+            const el = this.element() as any;
+            if (el.onSegmentLabelEdit) {
+                el.onSegmentLabelEdit(el.segmentLabel);
+            }
+        }
     }
 
     startLabelEdit($event: Event) {

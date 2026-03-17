@@ -32,7 +32,7 @@
         </div>
         <div class="col-md-8">
             <div class="pull-right" style="padding-top:10px">
-                <button id='workInstructionSpecificInstructionsDataButton1' class="btn btn-md btn-primary"  (click)="openAuditTrailModal()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{lang().AUDIT_TRAIL}}</button> 
+                <button id='workInstructionSpecificInstructionsDataButton1' class="btn btn-md btn-primary"  (click)="openAuditTrailModal()" [hidden]="userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{lang().AUDIT_TRAIL}}</button>
             </div>
         </div>
     </div>
@@ -122,7 +122,7 @@
                             [stateGenericName]="specificInstructionAuditTrailListGenericName"
                             [lang]="lang()"
                             >
-                        </tip-grid> 
+                        </tip-grid>
                     </div>
                 </div>
                 <div class="row">
@@ -169,7 +169,7 @@
 
 <ng-template #assetNumberEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.assetValue" [maxLength]="8" 
+        <dx-text-box [value]="options.data.assetValue" [maxLength]="8"
             (onValueChanged)="onAssetValueChange($event)">
         </dx-text-box>
         <i class="fa fa-ellipsis-v pull-right cell-findform"
@@ -187,7 +187,7 @@
 
 <ng-template #assetFamilyEditTemplate let-options="options" class="cell-findform-editbox">
     <div class="cell-findform-editbox">
-        <dx-text-box [value]="options.data.assetValue" [maxLength]="8" 
+        <dx-text-box [value]="options.data.assetValue" [maxLength]="8"
             (onValueChanged)="onAssetValueChange($event)">
         </dx-text-box>
         <i class="fa fa-ellipsis-v pull-right cell-findform"

@@ -15,6 +15,7 @@ import java.util.Map;
 public class FindCustomElementsRequestDTO {
     
     private String label;
+    private String defaultSegmentLabel;
     private String elementType;
     private String businessUnit;
     private String appliesToOperation;
@@ -66,6 +67,14 @@ public class FindCustomElementsRequestDTO {
 
     public void setLabel(String label) {
         this.label = label;
+    }
+
+    public String getDefaultSegmentLabel() {
+        return defaultSegmentLabel;
+    }
+
+    public void setDefaultSegmentLabel(String defaultSegmentLabel) {
+        this.defaultSegmentLabel = defaultSegmentLabel;
     }
 
     public String getElementType() {

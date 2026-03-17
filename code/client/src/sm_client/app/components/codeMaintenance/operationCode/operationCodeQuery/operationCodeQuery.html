@@ -1,6 +1,6 @@
-<!-- --ignore-html-conversion --> 
+<!-- --ignore-html-conversion -->
 <div id="reporting" class=" white-bk" style="padding:20px">
-    <div class="row" (keyup)="$event.keyCode == 13 && performQuery()">   
+    <div class="row" (keyup)="$event.keyCode == 13 && performQuery()">
         <div class="col-md-4 col-sm-4">
             <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px;" attr.title="{{lang().GENERAL}}">{{lang().GENERAL}}</label>
             <hr class="sqm-hr">
@@ -115,7 +115,7 @@
                     </div>
             </fieldset>
         </div>
-        <div class="col-md-4 col-sm-4">  
+        <div class="col-md-4 col-sm-4">
             <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" attr.title="{{lang().OPERATION_CONTROL}}">{{lang().OPERATION_CONTROL}}</label>
             <hr class="sqm-hr">
             <div >
@@ -173,9 +173,13 @@
                 <input id='operationCodeQuery6' type="text" maxlength="40" class="form-control" [ngModel]="segmentName()" (ngModelChange)="segmentName.set($event)" name="none" autocomplete="off" (focus)="helpModalListener(lang().SEGMENT_NAME, 'Segment_Name', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:21')">
             </div>
             <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().DEFAULT_SEGMENT_LABEL}}">{{lang().DEFAULT_SEGMENT_LABEL}}</label>
+                <input id='operationCodeQuery8' type="text" maxlength="40" class="form-control" [ngModel]="defaultSegmentLabel()" (ngModelChange)="defaultSegmentLabel.set($event)" name="none" autocomplete="off" (focus)="helpModalListener(lang().DEFAULT_SEGMENT_LABEL, 'Default_Segment_Label', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:22')">
+            </div>
+            <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" attr.title="{{lang().PLAN_NUMBER}}">{{lang().PLAN_NUMBER}}</label>
                 <input id='operationCodeQuery7' type="text" validate-number class="form-control" [ngModel]="planNumber()" (ngModelChange)="planNumber.set($event)" (focus)="helpModalListener(lang().PLAN_NUMBER, 'Plan_Number', '987a7e25286c83e498e2d7a0c80d633007295a4b2c4687d8a1b3139c74f85b68:22')" name="none">
-           </div>    
+           </div>
             <div>
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" attr.title="{{lang().MANUFACTURING_PLAN}}">

@@ -963,6 +963,27 @@ public class QueryDAO extends BaseDAO {
         return true;
     }
 
+    /**
+     * Clear query field caches to force reload from database.
+     * Safe to call - caches will be automatically repopulated on next access.
+     * Call this after updating Q_FIELD records via native SQL to ensure grid displays updated values.
+     */
+    public static void clearQueryFieldCaches() {
+        logger.info("Clearing query field caches to force reload from database");
+        if (fieldMap != null) {
+            fieldMap.clear();
+        }
+        if (quickMap != null) {
+            quickMap.clear();
+        }
+        if (allField != null) {
+            allField.clear();
+        }
+        if (fieldList != null) {
+            fieldList.clear();
+        }
+    }
+
     // API to add items to query
     public boolean saveField(QField qField, boolean isNew) throws Throwable {
         Transaction tx = null;

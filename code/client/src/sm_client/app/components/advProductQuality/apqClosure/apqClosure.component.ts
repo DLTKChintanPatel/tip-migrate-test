@@ -349,6 +349,7 @@ export class ApqClosureComponent extends AdvProductQualityCommonController imple
         viewList.forEach(item => {
             this.mergeUiLayout(item, uiLayoutObj, allSavedElements, allDefaultElements);
         });
+        this.resetSegmentLabelEditEnabled([ this.adminDrawerView(), this.generalView() ]);
     }
 
     mergeUiLayout(viewName: string, uiLayoutObj, allSavedElements: Map<string|number, TipQaUiElement>, allDefaultElements: Map<string|number, TipQaUiElement>) {

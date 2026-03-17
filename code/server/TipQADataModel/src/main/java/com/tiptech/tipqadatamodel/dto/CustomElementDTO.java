@@ -20,6 +20,8 @@ public class CustomElementDTO extends BaseDTO{
     private long elementId;
     private long GUiElementsPk;
     private String label;
+    private String defaultSegmentLabel;
+    private String segmentLabel;
     private String elementType;
     private String attributes;
     private String mruCapable;
@@ -86,6 +88,28 @@ public class CustomElementDTO extends BaseDTO{
 
     public void setLabel(String label) {
         this.label = label;
+    }
+
+    public String getDefaultSegmentLabel() {
+        return defaultSegmentLabel;
+    }
+
+    public void setDefaultSegmentLabel(String defaultSegmentLabel) {
+        this.defaultSegmentLabel = defaultSegmentLabel;
+    }
+
+    public String getSegmentLabel() {
+        return segmentLabel;
+    }
+
+    public void setSegmentLabel(String segmentLabel) {
+        this.segmentLabel = segmentLabel;
+    }
+
+    public String getEffectiveSegmentLabel() {
+        if (segmentLabel != null && !segmentLabel.trim().isEmpty()) return segmentLabel;
+        if (defaultSegmentLabel != null && !defaultSegmentLabel.trim().isEmpty()) return defaultSegmentLabel;
+        return label;
     }
 
     public String getElementType() {

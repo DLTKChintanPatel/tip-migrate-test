@@ -68,6 +68,7 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
     useForFaiProcessing = signal<boolean | null>(null);
     segmentType = signal<string>("");
     segmentName = signal<string>("");
+    defaultSegmentLabel = signal<string>("");
     allowProcessPreReleaseTcm = signal<boolean | null>(null);
     allowGroupOpCompletion = signal<boolean | null>(null);
     reqSfeWitness = signal<string>("");
@@ -93,7 +94,7 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
     // @ViewChild(OperationFindFormComponent) set operationFindFormInit(element: OperationFindFormComponent) {
     //     this.operationFindFormComponent.componentSetter(element);
     // }
-    lookupParams: any = { 
+    lookupParams: any = {
         "appliesTo": [],
         "disableAllAppliesToFields" : "T"
      };
@@ -110,7 +111,7 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
        // this.domain.accessType = "";
         this.angularDataService = angularDataService;
         this.tipSharedService = tipSharedService;
-        
+
         if (!tipSharedService.stateInfoService.getPreviousState().includes("/app/operationcode")) {
             this.domain.clearDomain();
         }
@@ -147,13 +148,13 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
     initializeVariables() {
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.lang());
         this.segmentTypeList = this.segmentTypeList.sort((a, b) => (a.name > b.name) ? 1 : -1);
-      
+
         this.operationMethodList = [
             { "value": '', "name": this.lang().BLANK },
             { "value": 'I', "name": this.lang().OPERATION_METHOD_IN_PROCESS_INSPECTION },
             { "value": 'N', "name": this.lang().OPERATION_METHOD_NORMAL_MANUFACTURING },
             { "value": 'P', "name": this.lang().OPERATION_METHOD_PARENT_OPERATION },
-            { "value": 'S', "name": this.lang().OPERATION_METHOD_SIMPLE_TEST_INSPECTION }            
+            { "value": 'S', "name": this.lang().OPERATION_METHOD_SIMPLE_TEST_INSPECTION }
         ]
         this.reqSfeWitnessList = [
             { "value": '', "name": '' },
@@ -182,6 +183,7 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
         this.useForFaiProcessing.set(null);
         this.segmentType.set("");
         this.segmentName.set("");
+        this.defaultSegmentLabel.set("");
         this.domain.deleteDisable.set(true);
         this.domain.createNewDisable.set(false);
         this.allowProcessPreReleaseTcm.set(null);
@@ -206,6 +208,7 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
             "customDataCaptureEnabled":  this.customDataCaptureEnabled() == true ? 'T' : (this.customDataCaptureEnabled() == false ? 'F' : null),
             "segmentType":               this.segmentType(),
             "segmentName":               this.segmentName(),
+            "defaultSegmentLabel":       this.defaultSegmentLabel(),
             "appliesToNc":               this.appliesToNc() == true ? 'T' : (this.appliesToNc() == false ? 'F' : null),
             "appliesToTc":               this.appliesToTc() == true ? 'T' : (this.appliesToTc() == false ? 'F' : null),
             "appliesToMfg":              this.appliesToMfg() == true ? 'T' : (this.appliesToMfg() == false ? 'F' : null),
@@ -326,6 +329,6 @@ export class OperationCodeQueryComponent extends BaseComponentController impleme
     trackTabBy(obj: any) {
         return obj.value;
     }
-    
+
 }
 
