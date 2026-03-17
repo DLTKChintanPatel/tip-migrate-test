@@ -10,8 +10,8 @@
                     </div>
                     <div class="col-xs-8 col-md-8">
                     <select id='ncTypeSetupValidationDropdown1' class="form-control pull-right" [(ngModel)]="domain.ncType.rNmbrValidate"
-                    (ngModelChange)="domain.setEditedNcType('rNmbrValidate', domain.ncType.rNmbrValidate);" [disabled]="true" style="min-width:53px; max-width:160px;"
-                    (focus)="helpModalListener(lang().RECEIVER_NUMBER, 'Receiver_Number', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:0')" >
+                    (ngModelChange)="domain.setEditedNcType('rNmbrValidate', domain.ncType.rNmbrValidate);" [disabled]="screenIsViewOnly" style="min-width:53px; max-width:160px;"
+                    (focus)="helpModalListener(vari[0].RECEIVER_NUMBER, 'Receiver_Number', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:0')" >
                         <option *ngFor="let x of validationTypes" [value]="x.id">{{x.name}}</option>
                     </select>
                     </div>
@@ -22,8 +22,8 @@
                     </div>
                     <div class="col-xs-8 col-md-8">
                         <select id='ncTypeSetupValidationDropdown2' class="form-control pull-right" [(ngModel)]="domain.ncType.woValidate" (ngModelChange)="domain.setEditedNcType('woValidate', domain.ncType.woValidate);"
-                        [disabled]="true" style="min-width:53px; max-width:160px;"
-                        (focus)="helpModalListener(lang().WORK_ORDER, 'Work_Order', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:1')" >
+                        [disabled]="screenIsViewOnly" style="min-width:53px; max-width:160px;"
+                        (focus)="helpModalListener(vari[0].WORK_ORDER, 'Work_Order', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:1')" >
                             <option *ngFor="let x of validationTypes" [value]="x.id">{{x.name}}</option>
                         </select>
                     </div>
@@ -162,57 +162,115 @@
                         </select>
                     </div>
                 </div>
+                <div class="equal-margin">
+                    <input type="checkbox" id="requireRefDesigId"
+                        class="ng-pristine ng-untouched ng-valid ng-empty"
+                        [disabled]="screenIsViewOnly"
+                        tipTrueFalseValue trueValue="T" falseValue="F"
+                        [(ngModel)]="domain.ncType.requireRefDesig"
+                        (ngModelChange)="domain.setEditedNcType('requireRefDesig', domain.ncType.requireRefDesig);"
+                        (focus)="helpModalListener(vari[0].REQUIRE_REFERENCE_DESIGNATOR, 'Required_Fields_GB', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:17')" />
+                    <label class="ng-binding">{{vari[0].REQUIRE_REFERENCE_DESIGNATOR}}</label>
+                </div>
             </fieldset>
         </div>
     </div>
     <div class="col-sm-7 col-md-7">
         <div class="row form-group form-group-sm">
-            <fieldset class="scheduler-border">	
-                <legend class="scheduler-border" attr.title="{{lang().SUBASSEMBLY_COMPONENT_FIELDS}}">{{lang().SUBASSEMBLY_COMPONENT_FIELDS}}</legend>            
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" attr.title="{{vari[0].SUBASSEMBLY_COMPONENT_FIELDS}}">{{vari[0].SUBASSEMBLY_COMPONENT_FIELDS}}</legend>
+
+                <!-- Column header row -->
                 <div class="row equal-margin">
-                    <div class="col-xs-12">
-                        <label attr.title="{{lang().APPLIES_TO}}">{{lang().APPLIES_TO}}</label>
-                        <select id='ncTypeSetupValidationDropdown8' class="form-control pull-right" [(ngModel)]="domain.ncType.validateOnSubassyAppliesTo"
-                        (ngModelChange)="domain.setEditedNcType('validateOnSubassyAppliesTo', domain.ncType.validateOnSubassyAppliesTo);" [disabled]="screenIsViewOnly"
-                        style="min-width:53px; max-width:160px;"
-                        (focus)="helpModalListener(lang().APPLIES_TO, 'Applies_to_Create_Disposition_or_Both', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:11')" >
-                            nmpOptions<option *ngFor="let x of cdbOptions" [value]="x.id">{{x.name}}</option>
-                        </select>
-                        <label attr.title="{{lang().CREATE_DISPOSITION_BOTH}}">{{lang().CREATE_DISPOSITION_BOTH}}</label>
+                    <div class="col-xs-5 col-md-5"></div>
+                    <div class="col-xs-5 col-md-5"></div>
+                    <div class="col-xs-2 col-md-2 text-center" style="padding-left: 0px; padding-right: 80px;">
+                        <label><strong>Lock</strong></label>
                     </div>
                 </div>
+
+                <!-- Applies To row -->
                 <div class="row equal-margin">
-                    <div class="col-xs-7 col-md-7">
-                        <label attr.title="{{lang().PART_NUMBER}}">{{lang().PART_NUMBER}}</label>
+                    <div class="col-xs-5 col-md-5">
+                        <label style="white-space: nowrap;" attr.title="{{vari[0].APPLIES_TO}} {{vari[0].CREATE_DISPOSITION_BOTH}}">{{vari[0].APPLIES_TO}} {{vari[0].CREATE_DISPOSITION_BOTH}}</label>
                     </div>
                     <div class="col-xs-5 col-md-5">
-                        <select id='ncTypeSetupValidationDropdown9' class="form-control pull-right" [(ngModel)]="domain.ncType.dispPnValidate" [disabled]="true" style="min-width:53px; max-width:160px;"
-                        (focus)="helpModalListener(lang().PART_NUMBER, 'Validation', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:12')" >
+                        <select id='ncTypeSetupValidationDropdown10' class="form-control pull-right"
+                            [(ngModel)]="domain.ncType.validateOnSubassyAppliesTo"
+                            (ngModelChange)="domain.setEditedNcType('validateOnSubassyAppliesTo', domain.ncType.validateOnSubassyAppliesTo);"
+                            [disabled]="screenIsViewOnly" style="min-width:53px; max-width:160px;"
+                            (focus)="helpModalListener(vari[0].APPLIES_TO, 'Applies_to_Create_Disposition_or_Both', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:11')">
+                            <option *ngFor="let x of cdbOptions" [value]="x.id">{{x.name}}</option>
+                        </select>
+                    </div>
+                    <div class="col-xs-2 col-md-2" style="padding-left: 5px; padding-right: 5px;"></div>
+                </div>
+
+                <!-- Part Number row -->
+                <div class="row equal-margin">
+                    <div class="col-xs-5 col-md-5">
+                        <label attr.title="{{vari[0].PART_NUMBER}}">{{vari[0].PART_NUMBER}}</label>
+                    </div>
+                    <div class="col-xs-5 col-md-5">
+                        <select id='ncTypeSetupValidationDropdown11' class="form-control pull-right"
+                            [(ngModel)]="domain.ncType.dispPnValidate"
+                            (ngModelChange)="domain.setEditedNcType('dispPnValidate', domain.ncType.dispPnValidate);"
+                            [disabled]="screenIsViewOnly" style="min-width:53px; max-width:160px;"
+                            (focus)="helpModalListener(vari[0].PART_NUMBER, 'Validation', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:12')">
                             <option *ngFor="let x of validationTypes" [value]="x.id">{{x.name}}</option>
                         </select>
                     </div>
-                </div>
-                <div class="row equal-margin">
-                    <div class="col-xs-7 col-md-7">
-                        <label attr.title="{{lang().SERIAL_NUMBER}}">{{lang().SERIAL_NUMBER}}</label>
-                    </div>
-                    <div class="col-xs-5 col-md-5">
-                        <select id='ncTypeSetupValidationDropdown10' class="form-control pull-right" [(ngModel)]="domain.ncType.dispSnValidate" [disabled]="true" style="min-width:53px; max-width:160px;"
-                        (focus)="helpModalListener(lang().SERIAL_NUMBER, 'Validation', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:13')" >
-                            <option *ngFor="let x of validationTypes" [value]="x.id">{{x.name}}</option>
-                        </select>
+                    <div class="col-xs-2 col-md-2 text-center" style="padding-left: 0px; padding-right: 80px; padding-top: 4px;">
+                        <i class="fa fa-lg"
+                           [class.fa-lock]="domain.ncType.lockDispPnFld === 'T'"
+                           [class.fa-unlock]="domain.ncType.lockDispPnFld !== 'T'"
+                           [style.cursor]="screenIsViewOnly ? 'default' : 'pointer'"
+                           (click)="!screenIsViewOnly && toggleLock('lockDispPnFld')"
+                           attr.title="{{vari[0].LOCK_PART_NUMBER_FIELD}}">
+                        </i>
                     </div>
                 </div>
+
+                <!-- Serial Number row -->
                 <div class="row equal-margin">
-                    <div class="col-xs-7 col-md-7">
-                        <label attr.title="{{lang().REFERENCE_DESIGNATOR}}">{{lang().REFERENCE_DESIGNATOR}}</label>
+                    <div class="col-xs-5 col-md-5">
+                        <label attr.title="{{vari[0].SERIAL_NUMBER}}">{{vari[0].SERIAL_NUMBER}}</label>
                     </div>
                     <div class="col-xs-5 col-md-5">
-                        <select id='ncTypeSetupValidationDropdown11' class="form-control pull-right" [(ngModel)]="domain.ncType.dispRefDesigValidate" [disabled]="true" style="min-width:53px; max-width:160px;"
-                        (focus)="helpModalListener(lang().REFERENCE_DESIGNATOR, 'Validation', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:14')" >
-                            <option *ngFor="let x of validationTypes" [value]="x.id">{{x.name}}</option>
+                        <select id='ncTypeSetupValidationDropdown12' class="form-control pull-right"
+                            [(ngModel)]="domain.ncType.dispSnValidate"
+                            (ngModelChange)="domain.setEditedNcType('dispSnValidate', domain.ncType.dispSnValidate);"
+                            [disabled]="screenIsViewOnly" style="min-width:53px; max-width:160px;"
+                            (focus)="helpModalListener(vari[0].SERIAL_NUMBER, 'Validation', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:13')">
+                            <option *ngFor="let x of snRefDesigValidationTypes" [value]="x.id">{{x.name}}</option>
                         </select>
                     </div>
+                    <div class="col-xs-2 col-md-2 text-center" style="padding-left: 0px; padding-right: 80px; padding-top: 4px;">
+                        <i class="fa fa-lg"
+                           [class.fa-lock]="domain.ncType.lockDispSnFld === 'T'"
+                           [class.fa-unlock]="domain.ncType.lockDispSnFld !== 'T'"
+                           [style.cursor]="screenIsViewOnly ? 'default' : 'pointer'"
+                           (click)="!screenIsViewOnly && toggleLock('lockDispSnFld')"
+                           attr.title="{{vari[0].LOCK_SERIAL_NUMBER_FIELD}}">
+                        </i>
+                    </div>
+                </div>
+
+                <!-- Reference Designator row -->
+                <div class="row equal-margin">
+                    <div class="col-xs-5 col-md-5">
+                        <label attr.title="{{vari[0].REFERENCE_DESIGNATOR}}">{{vari[0].REFERENCE_DESIGNATOR}}</label>
+                    </div>
+                    <div class="col-xs-5 col-md-5">
+                        <select id='ncTypeSetupValidationDropdown13' class="form-control pull-right"
+                            [(ngModel)]="domain.ncType.dispRefDesigValidate"
+                            (ngModelChange)="domain.setEditedNcType('dispRefDesigValidate', domain.ncType.dispRefDesigValidate);"
+                            [disabled]="screenIsViewOnly" style="min-width:53px; max-width:160px;"
+                            (focus)="helpModalListener(vari[0].REFERENCE_DESIGNATOR, 'Validation', '1d8ac47445e7d863c3e2b462bd3ee3fe4d4c4e9125d68aedf2fcff7de333137c:14')">
+                            <option *ngFor="let x of snRefDesigValidationTypes" [value]="x.id">{{x.name}}</option>
+                        </select>
+                    </div>
+                    <div class="col-xs-2 col-md-2" style="padding-left: 0px; padding-right: 80px;"></div>
                 </div>
             </fieldset>
         </div>
