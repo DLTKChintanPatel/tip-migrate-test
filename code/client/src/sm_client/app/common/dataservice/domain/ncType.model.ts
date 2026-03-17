@@ -321,6 +321,7 @@ export interface NcType extends DomainBase {
     gageValidate?: string;
     lockGageCode?: string;
     forceReferenceDesig?: string;
+    requireRefDesig?: string;
     editProgramCodeWoReverse?: string;
     restrictTaskComplete?: string;
     reqAssignBeforeComplete?: string;

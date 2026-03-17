@@ -12506,3 +12506,6 @@ REMOVE_DATA=Remove Data
 CLEAR_DATA_FROM_EVALUATION_SCREEN=Clear data from Evaluation Screen
 EDIT_WITHOUT_REVERSING=Edit without Reversing
 DELA=Dela
+LOCK_PART_NUMBER_FIELD=Lock Part Number Field
+LOCK_SERIAL_NUMBER_FIELD=Lock Serial Number Field
+REQUIRE_REFERENCE_DESIGNATOR=Require Reference Designator

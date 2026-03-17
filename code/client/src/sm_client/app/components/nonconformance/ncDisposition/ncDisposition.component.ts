@@ -1239,11 +1239,11 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "ngClickEvent":            this.insertPartNumber.bind(this),
                 "ngChangeEvent":           this.dataModified.bind(this),
                 "ngEnterEvent":            this.handleNcLineItemPartNumberBarcode.bind(this),
-                "isLockIconVisible":       true,
+                "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
-                "isValidationIconVisible": true,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
                 "helpdoc_key":             "PART_NUMBER"
             },
             {
@@ -1257,7 +1257,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "bindValue":         "dispPnSn",
                 "ngChangeEvent":     this.dataModified.bind(this),
                 "ngEnterEvent":      this.handleNcLineItemSerialNumberBarcode.bind(this),
-                "isLockIconVisible": true,
+                "isLockIconVisible": false,
                 "helpdoc_key":       "SERIAL_NUMBERS_NC"
             },
             {
@@ -1271,7 +1271,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                 "cssClass":              'uppercase',
                 "bindValue":             "referenceDesignator",
                 "ngChangeEvent":         this.dataModified.bind(this),
-                "isRequiredIconVisible": this.ncType.activateDispositionManager === 'F',
+                "isRequiredIconVisible": false,
                 "helpdoc_key":           "REFERENCE_DESIGNATOR"
             }
     ]);
@@ -1541,9 +1541,10 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
             this.setElementState("causeCode", "F", "O", this.ncType.fillCcWd, this.ncType.editCauseOnDispTab);
             this.setElementState("subtierSupplier", "F", this.ncType.subtierSupplierValidate, "F");
             this.setElementState("dispDescription", "F", "O", "F", this.ncType.editDispInstOnDispTab);
-            this.setElementState("dispPn", this.ncType.lockDispPnFld, this.ncType.dispPnValidate, "F");
-            this.setElementState("dispPnSn", this.ncType.lockDispSnFld, this.ncType.dispSnValidate, "F");
-            this.setElementState("referenceDesignator", "F", this.ncType.dispRefDesigValidate, this.ncType.forceReferenceDesig);
+            const subAssyAppliesOnDis = this.ncType.validateOnSubassyAppliesTo !== 'C';
+            this.setElementState("dispPn", this.ncType.lockDispPnFld, subAssyAppliesOnDis ? this.ncType.dispPnValidate : 'D', "F");
+            this.setElementState("dispPnSn", this.ncType.lockDispSnFld, subAssyAppliesOnDis ? this.ncType.dispSnValidate : 'D', "F");
+            this.setElementState("referenceDesignator", "F", subAssyAppliesOnDis ? this.ncType.dispRefDesigValidate : 'D', this.ncType.requireRefDesig);
             this.setElementState("customerReportable", "F", "O", "F", this.ncType.editReportableOnDispTab);
             if (this.ncRecord) {
                 this.isNcNonTraceable.set(this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F');
