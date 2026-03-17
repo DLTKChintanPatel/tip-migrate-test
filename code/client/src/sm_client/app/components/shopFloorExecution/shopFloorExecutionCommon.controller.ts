@@ -2924,7 +2924,7 @@ export class ShopFloorExecutionCommonController extends BaseComponentController 
             }
         }
         if ( this.pieceLevelDataCaptureView()) {
-            for (let key in this.pieceLevelDataCaptureView) {
+            for (let key in this.pieceLevelDataCaptureView()) {
                 if (this.pieceLevelDataCaptureView()[key] && this.pieceLevelDataCaptureView()[key].elementId) {
                     elementIdList.push(this.pieceLevelDataCaptureView()[key].elementId);
                 }

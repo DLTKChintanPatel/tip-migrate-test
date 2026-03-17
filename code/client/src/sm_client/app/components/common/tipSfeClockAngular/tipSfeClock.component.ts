@@ -391,7 +391,7 @@ export class TipSfeClockComponent implements OnInit, AfterViewInit {
 
     validateClockMultiOn(newRecord) {
         const existingRecord = this.sfeClockGridData()
-            ().find(timeEntry => timeEntry.loginid == this.loginid() && (timeEntry.transactType == 'I' || timeEntry.modified)
+            .find(timeEntry => timeEntry.loginid == this.loginid() && (timeEntry.transactType == 'I' || timeEntry.modified)
                 && newRecord.workOrder == timeEntry.workOrder && newRecord.stepOrder == timeEntry.stepOrder && newRecord.stepOrderSub == timeEntry.stepOrderSub);
         if (existingRecord) {
             if (!this.fromGroupManagement) {
