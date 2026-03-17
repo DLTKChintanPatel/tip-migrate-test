@@ -966,6 +966,18 @@ export class ReceivingInspection extends ReceivingInspectionCommonController imp
                                 this.domain.modifiedRiIdentRec.riRecord.startedBy = data.riRecord.startedBy;
                             }
                         }
+                        // Also update riIdentRec so cached data stays consistent with initiation values.
+                        // Without this, RIResultController.loadData() overwrites modifiedRiIdentRec from the
+                        // stale riIdentRec cache (where dateInsp is still null), erasing the value just set above.
+                        if (this.domain.riIdentRec && this.domain.riIdentRec.riRecord) {
+                            this.domain.riIdentRec.riRecord.inspStatus = data.riRecord.inspStatus;
+                            if (data.riRecord.dateInsp) {
+                                this.domain.riIdentRec.riRecord.dateInsp = data.riRecord.dateInsp;
+                            }
+                            if (data.riRecord.startedBy) {
+                                this.domain.riIdentRec.riRecord.startedBy = data.riRecord.startedBy;
+                            }
+                        }
                         if (this.domain.currentSelectedRI) {
                             this.domain.currentSelectedRI.inspStatus = data.riRecord.inspStatus;
                             if (data.riRecord.dateInsp) {
