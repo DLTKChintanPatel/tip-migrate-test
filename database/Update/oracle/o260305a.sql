@@ -28,7 +28,7 @@ BEGIN
 	  --		Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
-      -- G_SETUP: AI Agent Endpoint & Authentication --
+      -- G_SETUP: AI Agent Endpoint and Authentication --
       BEGIN
         EXECUTE IMMEDIATE 'ALTER TABLE G_SETUP ADD AI_AGENT_ENDPOINT VARCHAR2(1000)';
         dbms_output.put_line('Column AI_AGENT_ENDPOINT added to G_SETUP');
