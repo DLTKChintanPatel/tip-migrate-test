@@ -784,14 +784,11 @@ public class NonconformSplitService {
                             nonconformanceDAO.moveNclineDHist(session, busUnit, ncOrig.getNcsn(), rec.ncRec.getNcsn(), dlet, newLetter, dlineNum, didx);
 //                            nonconformanceDAO.deleteNclineD(session, curLineD);
                         } else {
-                            //need new ncSerialDisp.setQuantity
                             List<Long> dkeyList = curDispLetters.get(key);
-                            List<BigDecimal> letDecList = new ArrayList<>();
-                            for(Long transId : dkeyList) {
-                                NcSerialDisp res = getSerialDisp(curDisps, let, dlineNum, transId);
-                                letDecList.add(res.getQuantity());
-                            }
-                            BigDecimal updQty = getTotal(letDecList);
+                            BigDecimal updQty = getTotal(origSmList.stream()
+                                .filter(c -> dkeyList.contains(c.getNcTransactSn()))
+                                .map(c -> c.getQuantity())
+                                .collect(Collectors.toList()));
                             curLineD.setLineQty(updQty);
                         }
                         
