@@ -105,6 +105,9 @@ export class TcManageIndentureComponent extends TcManageIndentureCommmonControll
         this.tcManageIndentureGenericName = GRID_CONTAINERS_GENERIC_NAMES.TC_MANAGE_INDENTURE_GENERIC_NAME;
         this.chartWidth = "col-md-12";
         this.pageWidth.set("hide");
+        if (this.router.url.includes('/tcmanageindenture/')) {
+            this.openPage();
+        }
         this.showChartView.set("true");
         this.showNc.set("show");
         this.printEvaluateFields = {
