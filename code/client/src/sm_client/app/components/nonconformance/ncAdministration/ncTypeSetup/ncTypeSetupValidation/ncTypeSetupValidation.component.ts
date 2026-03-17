@@ -85,7 +85,7 @@ export class NcTypeSetupValidation extends NcTypeSetupCommonController implement
         } ];
         this.snRefDesigValidationTypes = [ {
             "id":   'O',
-            "name": this.vari[0].O_TO_TURN_VALIDATIONS_OFF
+            "name": this.lang().O_TO_TURN_VALIDATIONS_OFF
         }, {
             "id":   'D',
             "name": "D to (D)isable use of the field"
