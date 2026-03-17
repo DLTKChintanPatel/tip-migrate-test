@@ -123,6 +123,12 @@ public class TCMAllocationStatusDAO extends BaseDAO {
         return queryList(TCMAllocationStatusReasonCode.class, conditions);
     }
 
+    public List<TCMAllocationStatusReasonCode> getReasonCodeListByBusinessUnit(String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(TCMAllocationStatusReasonCode.class, conditions);
+    }
+
     public void deleteReasonCodeByPk(long tcmAllocStatReasonCodePk) throws Exception{
         Transaction tx = null;
         Session session = sessionFactory.openSession();

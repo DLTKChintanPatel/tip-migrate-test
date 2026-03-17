@@ -26,6 +26,7 @@ export class NcTypeSetupValidation extends NcTypeSetupCommonController implement
     screenIsViewOnly: boolean;
     messageDialogBoxService: MessageDialogBoxService;
     validationTypes: NcTypeSetupValidationDropDownType[];
+    snRefDesigValidationTypes: NcTypeSetupValidationDropDownType[];
     nmpOptions: NcTypeSetupValidationDropDownType[];
     cdbOptions: NcTypeSetupValidationDropDownType[];
 
@@ -82,6 +83,13 @@ export class NcTypeSetupValidation extends NcTypeSetupCommonController implement
             "id":   'D',
             "name": "D to (D)isable use of the field"
         } ];
+        this.snRefDesigValidationTypes = [ {
+            "id":   'O',
+            "name": this.lang().O_TO_TURN_VALIDATIONS_OFF
+        }, {
+            "id":   'D',
+            "name": "D to (D)isable use of the field"
+        } ];
         this.nmpOptions = [ {
             "id":   'N',
             "name": this.lang().NMP_NO_MESSAGE
@@ -97,11 +105,17 @@ export class NcTypeSetupValidation extends NcTypeSetupCommonController implement
             "name": "Create"
         }, {
             "id":   'D',
-            "name": "Dispostion"
+            "name": "Disposition"
         }, {
             "id":   'B',
             "name": "Both"
         } ];
+    }
+
+    toggleLock(field: 'lockDispPnFld' | 'lockDispSnFld') {
+        const newValue = this.domain.ncType[field] === 'T' ? 'F' : 'T';
+        this.domain.ncType[field] = newValue;
+        this.domain.setEditedNcType(field, newValue);
     }
 
     cleanup ( eventType, transitionInfo ) {

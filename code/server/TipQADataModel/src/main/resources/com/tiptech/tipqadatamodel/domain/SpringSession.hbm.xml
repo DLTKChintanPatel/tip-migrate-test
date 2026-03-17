@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.SpringSession" table="SPRING_SESSION">
+    <comment>Spring Session JDBC table. Stores HTTP sessions in the shared database to support
+             correct record locking behaviour across load-balanced Tomcat nodes (PBI 2407204).</comment>
+    <id name="primaryId" type="string">
+      <column name="PRIMARY_ID" length="36" not-null="true"/>
+      <generator class="assigned"/>
+    </id>
+    <property name="sessionId" type="string">
+      <column name="SESSION_ID" length="36" not-null="true"/>
+    </property>
+    <property name="creationTime" type="long">
+      <column name="CREATION_TIME" precision="19" scale="0" not-null="true"/>
+    </property>
+    <property name="lastAccessTime" type="long">
+      <column name="LAST_ACCESS_TIME" precision="19" scale="0" not-null="true"/>
+    </property>
+    <property name="maxInactiveInterval" type="int">
+      <column name="MAX_INACTIVE_INTERVAL" precision="10" scale="0" not-null="true"/>
+    </property>
+    <property name="expiryTime" type="long">
+      <column name="EXPIRY_TIME" precision="19" scale="0" not-null="true"/>
+    </property>
+    <property name="principalName" type="string">
+      <column name="PRINCIPAL_NAME" length="100"/>
+    </property>
+  </class>
+
+  <database-object>
+    <create>CREATE UNIQUE INDEX "SPRING_SESSION_IX1" ON "SPRING_SESSION" ("SESSION_ID")</create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>CREATE INDEX "SPRING_SESSION_IX2" ON "SPRING_SESSION" ("EXPIRY_TIME")</create>
+    <drop></drop>
+  </database-object>
+
+  <database-object>
+    <create>CREATE INDEX "SPRING_SESSION_IX3" ON "SPRING_SESSION" ("PRINCIPAL_NAME")</create>
+    <drop></drop>
+  </database-object>
+
+</hibernate-mapping>

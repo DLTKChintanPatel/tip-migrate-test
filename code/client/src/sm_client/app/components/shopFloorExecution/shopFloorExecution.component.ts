@@ -2248,10 +2248,10 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.domain.shopDataInfo.operationCode = groupManagementInfo.operationCode;
             this.domain.shopDataInfo.groupNumber = groupManagementInfo.groupNumber;
         } else {
-            this.domain.shopDataInfo.stepOrder = this.domain.currentOperationInfo.woOperationStepRecord.stepOrder;
-            this.domain.shopDataInfo.stepOrderDesc = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderDesc;
-            this.domain.shopDataInfo.stepOrderSub = this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub;
-            this.domain.shopDataInfo.operationCode = this.domain.currentOperationInfo.woOperationStepRecord.operationCode;
+            this.domain.shopDataInfo.stepOrder = this.domain.currentOperationInfo.woOperationStepRecord?.stepOrder;
+            this.domain.shopDataInfo.stepOrderDesc = this.domain.currentOperationInfo.woOperationStepRecord?.stepOrderDesc;
+            this.domain.shopDataInfo.stepOrderSub = this.domain.currentOperationInfo.woOperationStepRecord?.stepOrderSub;
+            this.domain.shopDataInfo.operationCode = this.domain.currentOperationInfo.woOperationStepRecord?.operationCode;
         }
         setTimeout(() => {
             this.focusSpecificTabOfShopDataModal(this.domain.shopDataOpenedFromGroupManagement());
@@ -4226,7 +4226,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
         let customElementDataDTO: SfeSnCustomElementDataDTO[] = [];
         let customElementSource = fromGroupManagement ? this.customDataCaptureInstView() : this.customDataCaptureView();
         if ( this.customElementData()) {
-            for (let  key1 in this.customElementData) {
+            for (let  key1 in this.customElementData()) {
                 if (key1.includes('ev2') && (!this.customElementData()[key1.replace('ev2', '')] && this.customElementData()[key1.replace('ev2', '')] != 0)) {
                     let newKey = key1.replace('ev2', '');
                     this.customElementData()[newKey] = "";
@@ -4240,7 +4240,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                     this.customElementData()[newKey] = "";
                 }
             }
-            for (let key in this.customElementData) {
+            for (let key in this.customElementData()) {
                 if (!key.includes('ev2') && !key.includes('ev3') && !key.includes('oven')) {
                     let data: SfeSnCustomElementDataDTO = {};
                     let fullKey = null;
@@ -5966,7 +5966,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                 }
             } else {
                 for (let responseRows in data.assignedSerialNumberList) {
-                    for (let rows in this.serialNumbersGridData) {
+                    for (let rows in this.serialNumbersGridData()) {
                         if (this.serialNumbersGridData()[rows].serialNum === data.assignedSerialNumberList[responseRows].serialNum) {
                             this.serialNumbersGridData()[rows].configCreated = data.assignedSerialNumberList[responseRows].configCreated;
                         }

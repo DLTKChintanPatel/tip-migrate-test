@@ -992,11 +992,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "ngClickEvent":            this.insertPartNumber.bind(this),
                 "ngChangeEvent":           this.partNumberChanged.bind(this),
                 "ngEnterEvent":            this.handleNcLineItemPartNumberBarcode.bind(this),
-                "isLockIconVisible":       true,
+                "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
-                "isValidationIconVisible": true,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
                 "helpdoc_key":             "PART_NUMBER"
             },
             {
@@ -1010,7 +1010,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "bindValue":         "dispPnSn",
                 "ngChangeEvent":     this.dataModified.bind(this),
                 "ngEnterEvent":      this.handleNcLineItemSerialNumberBarcode.bind(this),
-                "isLockIconVisible": true,
+                "isLockIconVisible": false,
                 "helpdoc_key":       "SERIAL_NUMBERS_NC"
             },
             {
@@ -1024,7 +1024,7 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
                 "cssClass":              'uppercase',
                 "bindValue":             "referenceDesignator",
                 "ngChangeEvent":         this.dataModified.bind(this),
-                "isRequiredIconVisible": this.ncType.activateDispositionManager === 'F',
+                "isRequiredIconVisible": false,
                 "helpdoc_key":           "REFERENCE_DESIGNATOR"
             }
     ]);
@@ -1523,10 +1523,11 @@ export class NcDiscrepancyComponent extends NonconformanceCommonController imple
         if (this.lookUpUIElementById) {
             this.setElementState("defectQty", "F", "O", this.ncType.forceDefectQty);
             this.setElementState("defectLocation", this.ncType.lockDefLocFld, this.ncType.defLocValidate, this.ncType.forceDefectLoc);
-            this.setElementState("dispPn", this.ncType.lockDispPnFld, this.ncType.dispPnValidate, "F");
-            this.setElementState("dispPnSn", this.ncType.lockDispSnFld, this.ncType.dispSnValidate, "F");
-            this.setElementState("referenceDesignator", "F", this.ncType.dispRefDesigValidate, this.ncType.forceReferenceDesig);
-            this.setElementState("responsibleUser", this.isFromNcUIConfig() ? "T" : "F", this.ncType.validateResponsibleUser, this.ncType.validateResponsibleUser == "V" ? "T" : "F", "F");
+            const subAssyAppliesOnDis = this.ncType.validateOnSubassyAppliesTo !== 'D';
+            this.setElementState("dispPn", this.ncType.lockDispPnFld, subAssyAppliesOnDis ? this.ncType.dispPnValidate : 'D', "F");
+            this.setElementState("dispPnSn", this.ncType.lockDispSnFld, subAssyAppliesOnDis ? this.ncType.dispSnValidate : 'D', "F");
+            this.setElementState("referenceDesignator", "F", subAssyAppliesOnDis ? this.ncType.dispRefDesigValidate : 'D', this.ncType.requireRefDesig);
+            this.setElementState("responsibleUser", this.isFromNcUIConfig ? "T" : "F", this.ncType.validateResponsibleUser, this.ncType.validateResponsibleUser == "V" ? "T" : "F", "F");
             this.setElementState("ncDesc", "F", "O", (this.ncType.mustEnterNonconformDesc == "P") ? "T" : "F", this.ncType.editNcDescOnCreateTab);
 
             // user can't edit Qty if it's traceable, they need to use allocate/deallocate screen

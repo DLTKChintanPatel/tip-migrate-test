@@ -144,8 +144,7 @@ export class TipAgGridComponent implements OnInit, OnChanges {
 
     ngOnChanges(changes: SimpleChanges): void {
 
-        // Setup configuration whenever gridConfig or rowData changes
-        if (changes["gridConfig"] || changes["rowData"]) {
+        if (changes["gridConfig"]) {
             this.setupGridConfiguration();
         }
     }
