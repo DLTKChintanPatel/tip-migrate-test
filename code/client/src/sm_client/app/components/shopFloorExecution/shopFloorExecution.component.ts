@@ -3026,9 +3026,8 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             if (!this.domain.customElementsUpdated()) {
                 this.createDefferForSingleQuantity().then((customDataCaptureInstView) =>  {
                     this.triggerAutomaticBatchCreationForSingleQtyWO(customDataCaptureInstView, true);
-                }).then(() => {this.focusElementById("barCodeInput");});
+                });
             }
-            this.focusElementById("barCodeInput");
         };
 
         gridConfig.onRowClick = (e) => {
