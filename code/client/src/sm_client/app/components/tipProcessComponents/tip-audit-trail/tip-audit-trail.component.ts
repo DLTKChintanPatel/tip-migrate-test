@@ -241,6 +241,21 @@ export class TipAuditTrailComponent implements OnInit, OnDestroy, AfterViewInit,
         document.body.appendChild(modalElement);
       }
 
+      // Bootstrap 3's enforceFocus traps keyboard focus inside the modal, which prevents
+      // DevExtreme overlays (e.g. column chooser search bar) rendered outside the modal DOM
+      // from receiving keyboard input. Override to allow focus on DevExtreme overlay elements.
+      ($ as any).fn.modal.Constructor.prototype.enforceFocus = function () {
+        $(document).off('focusin.bs.modal').on('focusin.bs.modal', $.proxy(function (e: any) {
+          if (
+            document !== e.target &&
+            this.$element[0] !== e.target &&
+            !this.$element.has(e.target).length &&
+            !$(e.target).closest('.dx-overlay-wrapper').length
+          ) {
+            this.$element.trigger('focus');
+          }
+        }, this));
+      };
       showModal(modalElement);
 
       this.allAuditTrails = response.auditTrailRecords;

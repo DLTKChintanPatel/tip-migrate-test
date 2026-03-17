@@ -3118,7 +3118,10 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     approvalGroupFindFormGridClickOK(rows: AssigneeRecordDataDTO[]) {
         if (rows && rows[0] && this.loginIdFindFormClickIndex >= 0) {
             const newValue = rows[0].apprGrp || rows[0].description || rows[0].loginId;
-            this.fmeTaskPlanGridData[this.loginIdFindFormClickIndex].assignTo = newValue;
+            this.fmeTaskPlanGridData[this.loginIdFindFormClickIndex] = {
+                ...this.fmeTaskPlanGridData[this.loginIdFindFormClickIndex],
+                assignTo: newValue
+            };
 
             // Clear the selection state after use
             this.selectedRowIndicesBeforeEdit = new Set();
@@ -3127,7 +3130,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             this.fmeTaskPlanGridData = [...this.fmeTaskPlanGridData];
 
             this.isModified = true;
-            this.lockFmeRecord(this.fmeRecord.fmesn);
+            this.dataModified();
         }
     }
 

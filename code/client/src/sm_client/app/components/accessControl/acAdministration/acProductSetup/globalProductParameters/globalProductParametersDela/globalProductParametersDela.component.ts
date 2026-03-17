@@ -18,6 +18,7 @@ import {CommonModule} from "@angular/common";
 })
 export class GlobalProductParametersDelaComponent extends GlobalProductParametersCommonController implements OnInit {
     domain: GlobalProductParametersDomain;
+    vari: any[];
 
     constructor(
         globalProductParametersDomain: GlobalProductParametersDomain,
@@ -30,6 +31,7 @@ export class GlobalProductParametersDelaComponent extends GlobalProductParameter
 
     ngOnInit(): void {
         super.onInit();
+        this.vari = this.angularDataService.returnLanguage();
     }
 
     getDelaTabInfoList(): TabInfo[] {
