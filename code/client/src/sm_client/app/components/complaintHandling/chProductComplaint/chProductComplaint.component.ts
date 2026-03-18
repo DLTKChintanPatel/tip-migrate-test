@@ -3516,12 +3516,13 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                     "Please select a customer before entering a part number.",
                     MESSAGE_DIALOG_BOX.OK
                 ).then(() => {
-                    const dispPnElement = this.lookUpUIElementById.get("dispPn");
-                    if (dispPnElement) {
-                        dispPnElement.drawRedBorder = false;
+                    const partNumberElement = this.lookUpUIElementById.get("partNumber");
+                    if (partNumberElement) {
+                        partNumberElement.drawRedBorder = false;
                     }
                     this.isCustomerPartDialogOpen = false;
                     this.isSaving = false;
+                    setTimeout(() => this.doFocus('partNumber'), 0);
                     resolve(false);
                 });
                 return;
@@ -3534,36 +3535,40 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 "businessUnit": this.userData.businessUnit
             };
 
+            // Set flag before HTTP call to prevent race condition where two concurrent
+            // calls both pass the guard at the top before either response arrives
+            this.isCustomerPartDialogOpen = true;
             this.chProductComplaintService.validateCustomerPartRelation(params)
                 .subscribe({
                     next: (data: ValidateCustomerPartRelationResponseDTO) => {
                         if (!data.isValid) {
                             // Show warning message and wait for user to click OK
-                            this.isCustomerPartDialogOpen = true;
                             this.messageDialogBoxService.show(
                                 "The Part Number entered does not exist in the Customer Master Part Number Relationship. Please review.",
                                 MESSAGE_DIALOG_BOX.OK
                             ).then(() => {
-                                const dispPnElement = this.lookUpUIElementById.get("dispPn");
-                                if (dispPnElement) {
-                                    dispPnElement.drawRedBorder = false;
+                                const partNumberElement = this.lookUpUIElementById.get("partNumber");
+                                if (partNumberElement) {
+                                    partNumberElement.drawRedBorder = false;
                                 }
                                 this.isCustomerPartDialogOpen = false;
                                 this.isSaving = false;
+                                setTimeout(() => this.doFocus('partNumber'), 0);
                                 resolve(false);
                             });
                         } else {
                             // Clear any red border if validation passes
-                            const dispPnElement = this.lookUpUIElementById.get("dispPn");
-                            if (dispPnElement) {
-                                dispPnElement.drawRedBorder = false;
+                            const partNumberElement = this.lookUpUIElementById.get("partNumber");
+                            if (partNumberElement) {
+                                partNumberElement.drawRedBorder = false;
                             }
-
+                            this.isCustomerPartDialogOpen = false;
                             resolve(true);
                         }
                     },
                     error: (error) => {
                         $log.error("Error validating customer-part relation:", error);
+                        this.isCustomerPartDialogOpen = false;
                         this.messageDialogBoxService.show(
                             "An error occurred while validating the part number. Please try again.",
                             MESSAGE_DIALOG_BOX.OK
@@ -4261,25 +4266,18 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
             "fetchFlowableCustomElements": true
         };
         if (this.chProductComplaint.product.partNumber != null && this.chProductComplaint.product.partNumber != undefined && this.chProductComplaint.product.partNumber != "") {
-            // First validate customer-part relationship if parameter is enabled
-            this.validateCustomerPartRelation().then(isValid => {
-                if (isValid) {
-                    // Proceed with loading part number details only if validation passes
-                    this.chProductComplaintService.getItemMaster(params1).subscribe(data1 => {
-                        if (data1.message) {
-                            this.messageDialogBoxService.show(this.getVariMessage(data1.message), MESSAGE_DIALOG_BOX.OK);
-                        } else {
-                            if (data1.itemMaster) {
-                                let itemMaster = data1.itemMaster;
-                                this.chProductComplaint.product.partDescription = itemMaster.partDesc;
-                                if (data1.flowableCustomElements && data1.flowableCustomElements.length > 0) {
-                                    this.flowItemMasterCustomDataToChRecord(data1.flowableCustomElements);
-                                }
-                            }
+            this.chProductComplaintService.getItemMaster(params1).subscribe(data1 => {
+                if (data1.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data1.message), MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data1.itemMaster) {
+                        let itemMaster = data1.itemMaster;
+                        this.chProductComplaint.product.partDescription = itemMaster.partDesc;
+                        if (data1.flowableCustomElements && data1.flowableCustomElements.length > 0) {
+                            this.flowItemMasterCustomDataToChRecord(data1.flowableCustomElements);
                         }
-                    });
+                    }
                 }
-                // If validation fails, the validateCustomerPartRelation method already showed the warning
             });
         } else {
             this.chProductComplaint.product.partDescription = "";
