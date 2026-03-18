@@ -209,7 +209,7 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
             "reworkStep":             'F',
             "businessUnit":           this.userData.businessUnit,
             // TFS-2093935-JMW-0014.04: Date effectiveness fields
-            "startDate":              new Date(),   // Default to current date on new insert
+            "startDate":              null,         // Start Date is optional (not required)
             "endDate":                null,        // Default to NULL
             "addedAt":                new Date().getTime(), // this is a unique id for the step without pk,
             "auditTrailRevision":     self.domain.routingData.gRouteCode?.auditTrailRevision
@@ -283,16 +283,6 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
      */
 
     validateOperationStepDates(data): boolean {
-        // // PREVENT-UM-0002: Start Date is required
-        if( !data.startDate || data.startDate === null || data.startDate === '' ) {
-            this.warningMessage = this.lang().STARTING_DATE_REQUIRED;
-            // TFS-2093935-JMW-0014.05: Focus to Start Date after modal closes
-            $('#generalRoutingOpWarningModal').one('hidden.bs.modal', () => {
-                this.setFocusToDateField(data, 'startDate');
-            });
-            showModal("#generalRoutingOpWarningModal");
-            return false;
-        }
         // PREVENT-UM-0004: End Date >= Start Date
         if( data.endDate && data.startDate ){
             let startTime = new Date(data.startDate).getTime();
@@ -866,15 +856,6 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
             });
         };
 
-        gridConfig.onCellPrepared = (e) => {
-            if (e.rowType == "data") {
-                // TFS-2093935-JMW-0014.03: Add red border to Start Date cell
-                if (e.column.dataField === 'startDate') {
-                    $(e.cellElement).addClass('required-field2');
-                }
-            }
-        };
-
         gridConfig.onEditorPreparing = ( e ) => {
             // TODO: Fix hlog usage - $log.info( 'onEditorPreparing', e );
 
@@ -1053,8 +1034,6 @@ export class MdManufacturingPlanRoutingOpStepComponent extends MdManufacturingPl
                     };
                     e.editorOptions.readOnly = e.row.data.altOperation !== 'Y' || !canOpEditSpecInst;
                 } else if (e.dataField == 'startDate') {
-                    // TFS-2093935-JMW-0014.01, 0014.03: Add red border and control editability
-                    e.editorElement.classList.add('required-field2');
                     // Only allow editing if not from host and can edit step
                     e.editorOptions.readOnly = !canOpEditSpecInst || e.row.data.fromHost === 'T';
                     e.editorOptions.onValueChanged = (args) => {
