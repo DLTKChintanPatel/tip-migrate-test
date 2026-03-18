@@ -166,7 +166,8 @@ export class GlobalProductParametersAIAgentComponent extends GlobalProductParame
         // Skip Dela validation entirely when no fields have been configured yet
         const hasAnyDelaData = record.embeddingApiUrl || record.embeddingApiKey ||
                                record.aiAgentEmbeddingModel || record.completionApiUrl ||
-                               record.completionApiKey || record.aiAgentCompletionModel;
+                               record.completionApiKey || record.aiAgentCompletionModel ||
+                               record.aiAgentEmbeddingRateLimit || record.aiAgentMaxTokens;
 
         if (!hasAnyDelaData) {
             return true;
