@@ -17,6 +17,7 @@ export class ValidationSetupComponent {
     // ✨ Signal inputs
     element = input.required<TipQaUiElement>();
     lang = input<Map<string, string>>();
+    refreshDataSource = input<number>();
 
   
     lockIconClicked(): void {
