@@ -18,7 +18,7 @@ import { TipQaUiLabelComponent } from './tip-qa-ui-label/tip-qa-ui-label.compone
 import { ValidationSetupComponent } from './validation-setup/validation-setup.component';
 import { TipQaUiDropDownComponent } from './tip-qa-ui-drop-down/tip-qa-ui-drop-down.component';
 import { TipQaUiCheckBoxComponent } from './tip-qa-ui-check-box/tip-qa-ui-check-box.component';
-import { setupEmptyTableCleanup } from '../../../utils/dxUtils/dxHtmlUtils';
+import { removeFontOnPasteFromHtml } from '../../../utils/dxUtils/dxHtmlUtils';
 import { setupEditorLinkHandlers } from '../../../utils/dxUtils/dxHtmlUtils';
 
 /**
@@ -216,8 +216,9 @@ export class TipQaUiComponent implements AfterViewInit, OnChanges, OnInit, OnDes
                 }
             });
 
-            // Bug #2599197: Remove empty table shells left after user deletes content
-            setupEmptyTableCleanup(quillInstane);
+            // Bug #2599197: Store DevExtreme instance so setupEmptyTableCleanup can clear via option() API
+            quillInstane._dxInstance = instance;
+            removeFontOnPasteFromHtml(quillInstane);
         }
     }
 
