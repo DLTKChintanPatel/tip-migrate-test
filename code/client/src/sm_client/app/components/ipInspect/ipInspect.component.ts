@@ -1,6 +1,6 @@
 import { Router, RouterModule } from '@angular/router';
 import * as lodash from 'lodash';
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef, ViewChildren, QueryList, computed, effect, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, ViewChild, AfterViewInit, ElementRef, ViewChildren, QueryList, computed, effect, signal, untracked, viewChild } from '@angular/core';
 import { DxHtmlEditorModule } from 'devextreme-angular/ui/html-editor';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -242,6 +242,7 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
     constructor(readonly domain: IpInspectDomain, ipInspectService: IpInspectService, ipTypeParamsDomain: IpTypeParamsDomain, tipSharedService: TipSharedService, notificationService: NotificationService, router: Router) {
 		super('ipInspect', domain, ipInspectService, ipTypeParamsDomain, tipSharedService, notificationService, router);
         this.setupLazyLoadedHelpers();
+        this.setupCreateViewDataSourceTracking();
 
         this.angularDataService = tipSharedService.angularDataService;
         this.messageDialogBoxService = tipSharedService.messageDialogBoxService;
@@ -354,6 +355,13 @@ export class IpInspectComponent extends IpInspectCommonController  implements On
         effect(() => {
             const component = this.ipTypeFindFormRef();
             if (component) this.domain.ipTypeFindForm.componentSetter(component);
+        });
+    }
+
+     private setupCreateViewDataSourceTracking() {
+        effect(() => {
+            const rec = this.newRec();
+            untracked(() => this.createView().forEach(el => el.dataSource = rec));
         });
     }
 
