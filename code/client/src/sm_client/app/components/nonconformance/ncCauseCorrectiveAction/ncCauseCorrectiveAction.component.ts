@@ -1325,6 +1325,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                 this.applyDataSegmentEditLogic();
                 if (this.isFromNcUIConfig()) {
                     this.uiConfigSetup(); //Only for NcType maintenance
+                    this.refreshDataSource.update(v => v + 1);
                 } else {
                     if (this.stateParams.autoDisplayPopup84 && !isNullOrEmpty(this.ncLineItem.ncLetter)) {
                         this.openPopup84(this.isScreenViewOnly(), this.ncRecord, (this.ncType.frcCmpltCaPop === 'T') ? true : false, this.ncLineItem.ncLetter);

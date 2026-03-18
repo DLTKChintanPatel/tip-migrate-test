@@ -3368,6 +3368,7 @@ export class ChProductComplaintComponent extends ComplaintHandlingCommonControll
                 }
                 if ( this.domain.isFromChUIConfig ) {
                     this.uiConfigSetup(); //Only for ChType maintenance
+                    this.refreshDataSource.update(v => v + 1);
                 } else {
                     this.loadCustomElementsData(this.chProductComplaint.product.chLetter);
                 }
