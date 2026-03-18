@@ -2061,10 +2061,10 @@ export class ChEvaluationComponent extends ComplaintHandlingCommonController imp
     }
 
     updateQuantityBasedOnGrid (): void {
-        if (this.chRecord.chQtyCh > 0 && (!this.serialAssignGridData() || this.serialAssignGridData().length === 0)) {
-            this.chEvaluation.lineQty = this.chRecord.chQtyCh;
-        } else if (this.serialAssignGridData() && this.serialAssignGridData().length > 0) {
+        if (this.serialAssignGridData() && this.serialAssignGridData().length > 0) {
             this.chEvaluation.lineQty = this.serialAssignGridData().length;
+        } else {
+            this.chEvaluation.lineQty = 0;
         }
         // this.updateViews();
     }
