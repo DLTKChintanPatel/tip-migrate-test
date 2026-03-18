@@ -453,8 +453,8 @@ public class BedrockProvider implements AIProviderService {
      * Bedrock model IDs include a provider prefix (e.g. "anthropic.claude-3-5-sonnet-20240620-v1:0"),
      * so matching is done on the full ID which contains the model family name.
      */
-    private static int safeMaxTokens(String modelId, int requested) {
-        if (modelId == null) return Math.min(requested, 4096);
+    private static int safeMaxTokens(String modelId, long requested) {
+        if (modelId == null) return (int) Math.min(requested, 4096);
         String m = modelId.toLowerCase().trim();
         int modelLimit;
         if (m.contains("claude-3-7")) {
@@ -474,6 +474,6 @@ public class BedrockProvider implements AIProviderService {
             logger.warn("BedrockProvider: Requested max_tokens={} exceeds model '{}' limit={}. Clamping to {}.",
                 requested, modelId, modelLimit, modelLimit);
         }
-        return Math.min(requested, modelLimit);
+        return (int) Math.min(requested, modelLimit);
     }
 }

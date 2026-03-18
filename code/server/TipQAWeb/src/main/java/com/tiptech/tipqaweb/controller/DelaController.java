@@ -817,7 +817,7 @@ public class DelaController {
                     }
                 } else if (isCompletionTest) {
                     logger.info("Testing completion endpoint: {} with model: {}", endpoint, completionModel);
-                    Integer maxTokens = maxTokensObj != null ? ((Number) maxTokensObj).intValue() : 100;
+                    Long maxTokens = maxTokensObj != null ? ((Number) maxTokensObj).longValue() : 100L;
                     try {
                         testResult = testCompletionEndpointWithActualCall(endpoint, apiKey, completionModel, maxTokens);
                     } catch (Exception e) {
@@ -1068,7 +1068,7 @@ public class DelaController {
      * Supports multiple AI providers: OpenAI, Azure OpenAI, Anthropic
      */
     private AIResponseValidator.ValidationResult testCompletionEndpointWithActualCall(String endpoint, String apiKey, String completionModel,
-                                                                                      Integer maxTokens) {
+                                                                                      Long maxTokens) {
         // Detect provider type from endpoint URL
         boolean isAzure     = endpoint.contains("azure.com") || endpoint.contains("/openai/deployments/");
         boolean isOpenAI    = endpoint.contains("api.openai.com");

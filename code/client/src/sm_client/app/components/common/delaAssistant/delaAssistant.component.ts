@@ -40,8 +40,7 @@ export class DelaAssistantComponent implements OnInit, AfterViewInit, OnDestroy 
     // Dela configuration
     // TIP Integration: Use TIP's backend proxy endpoint
     // This endpoint should proxy requests to the actual Dela API service
-    // Following TIP's pattern: http://localhost:8080/TipQAWeb/sm/dela
-    delaEndpoint: string = 'http://localhost:8080/TipQAWeb/sm/dela'; // TIP backend proxy endpoint
+    delaEndpoint: string = window.location.origin+"/TipQAWeb/sm/dela";
     delaEnabled: boolean = true; // Feature flag - can be controlled via settings
 
     @ViewChild('delaContainer', { static: false }) delaContainer: ElementRef;
