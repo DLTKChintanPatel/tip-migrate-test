@@ -2703,10 +2703,6 @@ public class NonconformanceService {
             long ncPkTemp = 0;
             BigDecimal previousNcQtyNc = BigDecimal.ZERO;
             String wasNcNonserial = null;
-            // Store original hold operation codes for preserving during updates
-            String originalHoldOperationCode = null;
-            Long originalHoldStepOrder = null;
-            Long originalHoldStepOrderSub = null;
 
             if(req.isIsNcCreating()){
                 ncRecord = new Nonconform();
@@ -2721,12 +2717,6 @@ public class NonconformanceService {
                     previousResp = ncRecord.getNcWhoResp();
                     previousStatus = ncRecord.getNcStatus();
                     ncPkTemp = ncRecord.getNonconformPk();
-
-                    // Store original hold operation codes before BeanUtils.copyProperties overwrites them
-                    // This preserves the original step where NC was created for red shading
-                    originalHoldOperationCode = ncRecord.getHoldOperationCode();
-                    originalHoldStepOrder = ncRecord.getHoldStepOrder();
-                    originalHoldStepOrderSub = ncRecord.getHoldStepOrderSub();
                     previousNcQtyNc = ncRecord.getNcQtyNc();
                     request.setRevision(ncRecord.getRevision()+1);
                 }
@@ -2776,13 +2766,6 @@ public class NonconformanceService {
                 }
 
                 this.initializeOrUpdateNc(req, ncRecord, ncType);
-
-                // Restore original hold operation codes during NC updates to preserve original step for red shading
-                if(req.isIsNcUpdating() && !isNullorEmpty(originalHoldOperationCode)) {
-                    ncRecord.setHoldOperationCode(originalHoldOperationCode);
-                    ncRecord.setHoldStepOrder(originalHoldStepOrder);
-                    ncRecord.setHoldStepOrderSub(originalHoldStepOrderSub);
-                }
 
                 if(ncPkTemp != 0){
                     ncRecord.setNonconformPk(ncPkTemp);
