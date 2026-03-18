@@ -253,10 +253,6 @@ export class MdManufacturingPlanRoutingOpStepService {
                 "type": 'date',
                 "displayFormat": 'MM/dd/yyyy'
             },
-            "headerCellTemplate": (columnHeader, headerInfo) => {
-                columnHeader.append(`${lang["START_DATE"]} *`);
-                $(columnHeader).addClass("red-color");
-            }
         },
         // TFS-2093935-JMW-0014.02, 0014.09: End Date column
         {
