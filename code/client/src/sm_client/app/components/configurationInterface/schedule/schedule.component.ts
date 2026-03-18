@@ -8,7 +8,7 @@ import { FindFormLoginIdRequestDTO } from "src/sm_client/app/common/dataservice/
 import { UpdateAgentStatusViewRequestDTO } from "src/sm_client/app/common/dataservice/dto/updateAgentStatusViewRequestDTO.model";
 import { LazyLoadedChildHelper } from "src/sm_client/app/sharedTools/LazyLoadedChildHelper";
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
-import { isNullOrEmptyString } from "src/sm_client/app/utils/objectUtils";
+import { isNullOrEmptyString, objectIsEmpty } from "src/sm_client/app/utils/objectUtils";
 import { firstValueFrom } from "src/sm_client/app/utils/observableUtils";
 import { LoginIdFindFormComponent, LoginIdFindFormEvent } from "src/sm_client/app/components/common/findFormAngular/loginIdFindForm/loginIdFindForm.component";
 import { ConfigurationInterfaceDomain } from "../configurationInterface.domain";
@@ -93,8 +93,10 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
         this.clonedInterfaceAgentOptionsData = {};
         this.getActiveRecords();
         let stateParams = this.tipSharedService.navigationService.getCurrentParams();
-        if (stateParams.agentData) {
-            this.queryData = stateParams.agentData;
+        // Bug 2446457: tab [routerLink] navigations don't pass state — fall back to domain
+        const agentData = stateParams.agentData || (!objectIsEmpty(this.domain.currentSelectedAgent) ? lodash.cloneDeep(this.domain.currentSelectedAgent) : null);
+        if (agentData) {
+            this.queryData = agentData;
             if (this.queryData != null) {
                 this.agentServer = this.queryData.agentServer;
                 let agentName = this.queryData.agentType == "Contract" ? "Project" : this.queryData.agentType;
@@ -109,7 +111,7 @@ export class ScheduleComponent extends ConfigurationInterfaceCommonController im
                 }
                 this.setScheduleTime();
             }
-        } 
+        }
        
     }
 
