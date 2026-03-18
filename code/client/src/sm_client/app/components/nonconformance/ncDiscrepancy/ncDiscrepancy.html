@@ -53,7 +53,7 @@
         @if (isFromNcUIConfig() && userData.isWebAdmin) {
             <tip-admin-ui-drawer
                 connectWith="#NCDiscrepancyParentId .tipitem"
-                [elementsArray]="NCDrawerView"
+                [elementsArray]="NCDrawerView()"
                 [isVisible]="true"
                 [lang]="lang()"
                 [sortableOptions]="sortableOptionsNCDrawer">
