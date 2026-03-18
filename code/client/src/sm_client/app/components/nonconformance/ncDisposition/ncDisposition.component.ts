@@ -2803,6 +2803,7 @@ export class NcDispositionComponent extends NonconformanceCommonController imple
                                     if (this.userData.restrictSupplier) {
                                         this.getDefaultContacts();
                                     }
+                                    this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
                                     this.changeState();
                                 }
                             });

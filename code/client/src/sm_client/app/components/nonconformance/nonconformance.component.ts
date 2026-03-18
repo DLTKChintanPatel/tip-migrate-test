@@ -1172,7 +1172,7 @@ export class NonconformanceComponent extends NonconformanceCommonController  imp
                                 this.domain.isNcUpdating = false;
                                 this.uiRouter.stateService.go(this.tipSharedService.stateInfoService.getCurrentState(), {}, {"reload": this.tipSharedService.stateInfoService.getCurrentState()})
                                 this.domain.setProcessEnabled(true);
-                                if (this.isWorkflowManaged && this.domain.isShopFloorNc && documentReversalNcStatus == 'NEW') {
+                                if (this.isWorkflowManaged && this.domain.isShopFloorNc) {
                                     this.loadWoOperationsListIfWorkFlowUpdatedFromSFE();
                                 }
                             }

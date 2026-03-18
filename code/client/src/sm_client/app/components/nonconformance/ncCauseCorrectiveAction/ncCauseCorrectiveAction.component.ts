@@ -1166,7 +1166,7 @@ export class NcCauseCorrectiveActionComponent extends NonconformanceCommonContro
                                     this.domain.setNcData(ncData);
                                     this.ncRecord = ncData.ncRecord;
                                     this.updateWithNcRecord(this.ncRecord);
-                                    // this.eraseRedBorders();
+                                    this.tipSharedService.appDomain.dispatchEvent("UPDATE_STEP_NC_STATUS");
                                     // Based on NC status change the state
                                     this.changeState();
                                 }
