@@ -640,8 +640,8 @@ public class WorkOrderService {
                 }
             } // end of loop over non-conformances
 
-            item.setNcFlagCount(Long.valueOf(holdCnt + operationCnt));
-            item.setNcClosedFlagCount(Long.valueOf(holdCloseCnt + closeCnt));
+            item.setNcFlagCount(Long.valueOf(holdCnt + operationCnt + reworkCnt));
+            item.setNcClosedFlagCount(Long.valueOf(holdCloseCnt + closeCnt + reworkCloseCnt));
 
             // Would like to move logic into main query but some records do not have G_OPERATION_HIST_PK
             if (!isNullorEmpty(item.getOperationCode())) {
