@@ -45,15 +45,15 @@ export class RiMasterRelationCommonController extends BaseComponentController {
 
     validateData() {
         if ( !this.validateHeaderData())  {
-            let warningMessage = this.getVariMessage(this.vari[0].ENTER_HEADER_DATA);
+            let warningMessage = this.getVariMessage(this.lang().ENTER_HEADER_DATA);
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         } else if (this.domain.record.isSkipLotModified && !this.domain.record.skipFrequency) {
-            let warningMessage = this.getVariMessage(this.vari[0].SKIP_LOTS_MUST_BE_GREATER_THAN_ZERO);
+            let warningMessage = this.getVariMessage(this.lang().SKIP_LOTS_MUST_BE_GREATER_THAN_ZERO);
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         } else if (this.domain.record.isSkipLotModified && !this.domain.record.skipChngReason) {
-            let warningMessage = this.getVariMessage(this.vari[0].MUST_ENTER_REASON_CHANGED_BEFORE_UPDATING);
+            let warningMessage = this.getVariMessage(this.lang().MUST_ENTER_REASON_CHANGED_BEFORE_UPDATING);
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }

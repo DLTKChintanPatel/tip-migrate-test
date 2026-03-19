@@ -1,8 +1,7 @@
-'use strict';
 import * as lodash from 'lodash';
 import { Router } from '@angular/router';
 import {IpInspectCommonController} from "../ipInspectCommon.controller";
-import {Component, OnDestroy, OnInit, ViewChild} from "@angular/core";
+import {ChangeDetectionStrategy, Component, effect, OnDestroy, OnInit, signal, viewChild} from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {NotificationService} from "src/sm_client/app/common/notification/notification.service";
@@ -12,64 +11,88 @@ import {IpInspectDomain} from "../ipInspect.domain";
 import {IpTypeParamsDomain} from "../../ipInspectAdministration/ipTypeParams/ipTypeParams.domain";
 import {IpInspectService} from "../ipInspect.service";
 import {uiLayoutUtils} from "../../../utils/uiLayoutUtils";
-import {TipUiSortableOptions} from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
+import {TipUiSortableOptions, TipUiSortableComponent} from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
 import {TipQaUiElement} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.types";
 import {TipZoomMemoFormComponent} from "src/sm_client/app/components/common/tipZoomMemoForm/tipZoomMemoForm.component";
 import {TipAdminUiDrawerComponent} from "src/sm_client/app/components/tipBasicComponents/tip-admin-ui-drawer/tip-admin-ui-drawer.component";
-import {TipUiSortableComponent} from "src/sm_client/app/components/tipBasicComponents/tip-ui-sortable/tip-ui-sortable.component";
-import {TipQaUiComponent} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui/tip-qa-ui.component";
+import {TipQaUiSignalComponent} from "src/sm_client/app/components/tipBasicComponents/tip-qa-ui-signal/tip-qa-ui.component";
 import {TipValidationTypeInfoComponent} from "src/sm_client/app/components/tipBasicComponents/tip-validation-type-info/tip-validation-type-info.component";
 import { firstValueFrom } from 'src/sm_client/app/utils/observableUtils';
 import { CustomElementGetRequestDTO } from 'src/sm_client/app/common/dataservice/dto/customElementGetRequestDTO.model';
-import { populateCustomerName } from 'src/sm_client/app/utils/customerUtils';
 @Component({
     selector: 'ip-inspect-create-ui',
     templateUrl: './ipInspectCreateUi.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
-        TipQaUiComponent,
+        TipQaUiSignalComponent,
         TipAdminUiDrawerComponent,
         TipUiSortableComponent,
         TipValidationTypeInfoComponent,
         TipZoomMemoFormComponent
-    ],})
+    ]})
 export class IpInspectCreateUi extends IpInspectCommonController implements OnInit, OnDestroy {
-    ipIdentService: ipInspectCreateUiService;
-    iptypeparamsdomain: IpTypeParamsDomain;
-    domain: IpInspectDomain;
     historyRecord:boolean;
     canEditIpUiConfig: boolean;
-    isFromIpUiConfig: boolean;
-    customElementData:any;
-    sortableOptionsAdminDrawer: TipUiSortableOptions;
-    sortableOptionsCriticalView: TipUiSortableOptions;
-    criticalView: TipQaUiElement[] = [];
+    readonly sortableOptionsAdminDrawer = signal<TipUiSortableOptions>(null);
+    readonly sortableOptionsCriticalView = signal<TipUiSortableOptions>(null);
+    criticalView = signal<TipQaUiElement[]>([]);
     receiving: boolean;
     zoomElement:any;
-    @ViewChild(TipZoomMemoFormComponent) zoomMemoForm: TipZoomMemoFormComponent;
-    @ViewChild(TipAdminUiDrawerComponent) set adminUiDrawerInit(element: TipAdminUiDrawerComponent) {
-        if(element) {
-            element.handleAdminUIPaneOpenClose('ipInspectCreateUiId', false);
-        }
-    }
-    constructor ( ipInspectCreateUiService: ipInspectCreateUiService,  ipinspectdomain:IpInspectDomain,
-                  iptypeparamsdomain: IpTypeParamsDomain, notificationService:NotificationService, public tipSharedService:TipSharedService,  public ipInspectService: IpInspectService, protected router: Router ) {
-        super( 'ipInspectCreateUi', ipinspectdomain, ipInspectService, iptypeparamsdomain, tipSharedService, notificationService, router);
+    readonly zoomMemoForm = viewChild<TipZoomMemoFormComponent>(TipZoomMemoFormComponent);
+    readonly adminUiDrawerComponent = viewChild<TipAdminUiDrawerComponent>(TipAdminUiDrawerComponent);
+
+    constructor ( readonly ipIdentService: ipInspectCreateUiService,  readonly domain: IpInspectDomain,
+                  readonly iptypeparamsdomain: IpTypeParamsDomain, notificationService:NotificationService, public tipSharedService:TipSharedService,  public ipInspectService: IpInspectService, protected router: Router ) {
+        super( 'ipInspectCreateUi', domain, ipInspectService, iptypeparamsdomain, tipSharedService, notificationService, router);
         this.name = "ipInspectCreateUi";
-        this.domain = ipinspectdomain;
-        this.ipIdentService = ipInspectCreateUiService;
 
-        this.iptypeparamsdomain = iptypeparamsdomain;
+        this.setupViewChildHelpers();
+        this.setupDataSourceTracking();
+    }
 
+    // Wire up viewChild signals for initialization
+    private setupViewChildHelpers() {
+        effect(() => {
+            const adminDrawer = this.adminUiDrawerComponent();
+            if (adminDrawer) {
+                adminDrawer.handleAdminUIPaneOpenClose('ipInspectCreateUiId', false);
             }
+        });
+    }
+
+    // Track domain.inspectDetails and customElementData changes and update element dataSources reactively
+    private setupDataSourceTracking() {
+        effect(() => {
+            const ipRec = this.domain.inspectDetails()?.ipRec; // Track signal with optional chaining
+            const customData = this.customElementData(); // Track customElementData signal
+
+            if (!ipRec) return;
+
+            // Update dataSource immutably when signals change
+            this.criticalView.update(elements =>
+                elements.map(el => ({
+                    ...el,
+                    dataSource: el.isCustomElement ? customData : ipRec
+                }))
+            );
+
+            this.adminDrawerView.update(elements =>
+                elements.map(el => ({
+                    ...el,
+                    dataSource: el.isCustomElement ? customData : ipRec
+                }))
+            );
+        });
+    }
 
     ngOnInit(): void {
         super.onInit();
         this.historyRecord = (this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory) ? true : false;
         this.domain.setIsStateFromIpUIConfig( true );
-        this.isFromIpUiConfig = true;
+        this.isFromIpUiConfig.set(true);
         this.setLanguageFromUiConfiguration();
         this.canEditIpUiConfig = this.userData.menuAccessMap.IPfrmIpType478.accessType === "E";
 
@@ -96,12 +119,12 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
     setLanguageFromUiConfiguration() {
         const lang = lodash.get(this, "iptypeparamsdomain.localizationService.modifiedLang", null);
         if (lang) {
-            this.vari = [ lang ];
+            this.lang.set(lang);
         }
     }
 
     initUISortingOptions () {
-        this.sortableOptionsAdminDrawer = {
+        this.sortableOptionsAdminDrawer.set({
             "stop": () => {
                 this.updateIpType(this);
             },
@@ -111,14 +134,14 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                     this.receiving = false;
                 }
             }
-        };
-        this.sortableOptionsCriticalView = {
+        });
+        this.sortableOptionsCriticalView.set({
             "stop": () => {
                 this.updateIpType(this);
             },
-            "update": function ( ui ) {
+            "update": ( ui ) => {
                 if (this.receiving) {
-                    this.criticalView.map(function (i) {
+                    this.criticalView().map((i) => {
                         if (i.validationType == 'D') {
                             i.validationType = 'O';
                             this.updateIpType(this);
@@ -128,16 +151,16 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                     this.receiving = false;
                 }
             }
-        };
+        });
 
         //Disable drag and drop when accessType is 'N' or 'V'
-        if ( !this.userData.isWebAdmin || !this.canEditIpUiConfig || !this.isFromIpUiConfig || this.historyRecord) {
-            this.sortableOptionsAdminDrawer = {
+        if ( !this.userData.isWebAdmin || !this.canEditIpUiConfig || !this.isFromIpUiConfig() || this.historyRecord) {
+            this.sortableOptionsAdminDrawer.set({
                 "disabled": true
-            };
-            this.sortableOptionsCriticalView = {
+            });
+            this.sortableOptionsCriticalView.set({
                 "disabled": true
-            };
+            });
         }
     }
 
@@ -163,23 +186,23 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                         let uiLayoutObj = JSON.parse( result.layoutObject );
                         if ( uiLayoutObj ) {
                             let allSavedElements = uiLayoutUtils.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.adminDrawerView ]);
-                            let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView, this.adminDrawerView ]);
+                            let allDefaultElements = uiLayoutUtils.createAndLoadLookUpMap([ this.criticalView(), this.adminDrawerView() ]);
                             if (uiLayoutObj.criticalView) {
-                                this.criticalView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+                                this.criticalView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView(), allSavedElements, allDefaultElements));
                             }
                             if (uiLayoutObj.adminDrawerView) {
-                                this.adminDrawerView = uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
+                                this.adminDrawerView.set(uiLayoutUtils.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView(), allSavedElements, allDefaultElements));
                             }
                         }
                     }
 
                     this.initUISortingOptions();
-                    let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
+                    let combinedArrayOfAllSection = [ this.criticalView(), this.adminDrawerView() ];
                     this.lookUpUIElementById = uiLayoutUtils.createAndLoadLookUpMap( combinedArrayOfAllSection );
-                    if (this.isFromIpUiConfig) {
+                    if (this.isFromIpUiConfig()) {
                         this.setScreenViewOnly();
                     }
-                    this.assignViewDataSources( this.criticalView, this.adminDrawerView );
+                    this.assignViewDataSources( this.criticalView(), this.adminDrawerView() );
 
                 } );
             });
@@ -188,632 +211,32 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
 
     openZoomMemoForm ( element ) {
         this.zoomElement = element;
-        this.zoomMemoForm.openZoomMemoForm(element);
+        this.zoomMemoForm()?.openZoomMemoForm(element);
     }
 
     assignViewDataSources ( criticalView, adminDrawerView ) {
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( criticalView );
         uiLayoutUtils.setEmptyDataSourceIfNullAndDefaultValues( adminDrawerView );
+        this.criticalView.set([...this.criticalView()]);
+        this.adminDrawerView.set([...this.adminDrawerView()]);
     }
 
     setScreenViewOnly () {
-        let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
-        super.setScreenViewOnly( combinedArrayOfAllSection );
+        let combinedArrayOfAllSection = [ this.criticalView(), this.adminDrawerView() ];
+        uiLayoutUtils.setScreenViewOnly( combinedArrayOfAllSection );
+        // Update signals after mutation - create new array references for change detection
+        this.criticalView.set([...this.criticalView()]);
+        this.adminDrawerView.set([...this.adminDrawerView()]);
     }
 
     defaultUiFields () {
-        this.criticalView = [
-            {
-                "id":                "typeCode",
-                "elementType":       this.isInitiating ? "input" : "dropdownOper",
-                "displayLabelID":    "IP_TYPE",
-                "isVisible":         true,
-                "isReadOnly":        this.isInitiating ? true : false,
-                "isRequired":        true,
-                "drawRedBorder":     false,
-                "dataSource":        this.newRec,
-                "bindValue":         "typeCode",
-                "dropdownselection": "ipTypes",
-                "ngChangeEvent":     this.typeCodeShift.bind(this),
-                "helpdoc_key":       "IP_TYPE_USED_FOR_IP_INSP"
-            },
-            {
-                "id":             "lotQty",
-                "elementType":    "number",
-                "displayLabelID": "INSPQTY",
-                "isVisible":      true,
-                "isReadOnly":     this.domain.locus == "SFE" ? this.isSerialized() : false,
-                "isRequired":     true,
-                "drawRedBorder":  false,
-                "dataSource":     this.newRec,
-                "bindValue":      "lotQty",
-                "min":            "1",
-                "max":            "9999999999",
-                "helpdoc_key":    "INSPECTION_QUANTITY"
-            },
-            {
-                "id":                "iptype",
-                "elementType":       "dropdown",
-                "displayLabelID":    "INSPECTION_TYPE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        true,
-                "drawRedBorder":     false,
-                "dataSource":        this.newRec,
-                "bindValue":         "iptype",
-                "dropdownselection": "enumTypes",
-                "ngChangeEvent":     this.iptypeChange.bind(this),
-                "helpdoc_key":       "INSPECTION_TYPE"
-            },
-            {
-                "id":             "hostOrderNumber",
-                "elementType":    "input",
-                "displayLabelID": "HOST_ORDER_NUMBER",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.newRec,
-                "bindValue":      "hostOrderNumber",
-                "maxlength":      130,
-                "helpdoc_key":    "HOST_ORDER_NUMBER"
-            },
-            {
-                "id":                "workOrder",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "WORK_ORDER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.newRec,
-                "bindValue":         "workOrder",
-                "ngClickEvent":      this.openWorkOrderFind.bind(this),
-                "maxlength":         50,
-                "ngChangeEvent":     this.workOrderChanged.bind(this),
-                "ngBlurEvent":       this.getWorkOrderData.bind(this),
-                "helpdoc_key":       "WORK_ORDER"
-            },
-            {
-                "id":               "partNumber",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "PART_NUMBER",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":       this.newRec,
-                "bindValue":        "partNumber",
-                "ngClickEvent":     this.openPartFind.bind(this),
-                "ngChangeEvent":    this.partNumberChanged.bind(this),
-                "ngBlurEvent":      this.partSubLoad.bind(this),
-                "maxlength":        50,
-                "helpdoc_key":      "PART_NUMBER"
-            },
-            {
-                "id":             "partDesc",
-                "elementType":    "input",
-                "displayLabelID": "PART_DESCRIPTION",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.newRec,
-                "bindValue":      "partDesc",
-                "helpdoc_key":    "PART_DESCRIPTION"
-            },
-            {
-                "id":             "partRevision",
-                "elementType":    "input",
-                "displayLabelID": "PART_REVISION",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.newRec,
-                "bindValue":      "partRevision",
-                "maxlength":      20,
-                "helpdoc_key":    "PART_REVISION"
-            },
-            {
-                "id":                "operationCode",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "OPERATION_CODE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.newRec,
-                "bindValue":         "operationCode",
-                "ngBlurEvent":       this.getOperationCodeData.bind(this),
-                "ngClickEvent":      this.openOperationCodeFindForm.bind(this),
-                "ngChangeEvent":     this.operationCodeChanged.bind(this), 
-                "maxlength":         15,
-                "helpdoc_key":       "OPERATION_CODE"
-            },
-            {
-                "id":               "stepOrder",
-                "elementType":      "searchablenumber",
-                "displayLabelID":   "STEP_ORDER",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":       this.newRec,
-                "bindValue":        "stepOrder",
-                "ngClickEvent":     this.openStepSubStepFindForm.bind(this),
-                "maxlength":        10,
-                "helpdoc_key":          "STEP_ORDER_SUB_STEP_ORDER"
-            },
-            {
-                "id":               "stepOrderSub",
-                "elementType":      "searchablenumber",
-                "displayLabelID":   "SUB_STEP_ORDER",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":       this.newRec,
-                "bindValue":        "stepOrderSub",
-                "ngClickEvent":     this.openStepSubStepFindForm.bind(this),
-                "maxlength":        10,
-                "helpdoc_key":      "STEP_ORDER_SUB_STEP_ORDER"
-            },
-            {
-                "id":               "project",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "PROJECT",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":       this.newRec,
-                "bindValue":        "project",
-                "ngClickEvent":     this.openProjectFind.bind(this),
-                "maxlength":        50,
-                "helpdoc_key":      "PROJECT"
-            },
-            {
-                "id":               "contract",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "CONTRACT",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":       this.newRec,
-                "bindValue":        "contract",
-                "ngClickEvent":     this.openContractFind.bind(this),
-                "maxlength":        130,
-                "helpdoc_key":      "CONTRACT"
-            },
-            {
-                "id":               "workCenter",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "WORK_CENTER",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":       this.newRec,
-                "bindValue":        "workCenter",
-                "ngClickEvent":     this.openWorkCenterFind.bind(this),
-                "maxlength":        30,
-                "helpdoc_key":      "WORK_CENTER"
-            },
-            {
-                "id":               "location",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "LOCATION_CODE",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":       this.newRec,
-                "bindValue":        "location",
-                "ngClickEvent":     this.openLocationFind.bind(this),
-                "maxlength":        60,
-                "helpdoc_key":      "LOCATION_CODE"
-            },
-            {
-                "id":             "drawingRev",
-                "elementType":    "input",
-                "displayLabelID": "DRAWING_REVISION",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.newRec,
-                "bindValue":      "drawingRev",
-                "maxlength":      10,
-                "helpdoc_key":    "DRAWING_REVISION"
-            },
-            {
-                "id":               "factoryCode",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "FACTORY_CODE",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":       this.newRec,
-                "bindValue":        "factoryCode",
-                "ngClickEvent":     this.openFactoryFind.bind(this),
-                "maxlength":        10,
-                "helpdoc_key":      "FACTORY_CODE"
-            },
-            {
-                "id":               "programCode",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "PROGRAM_CODE",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":       this.newRec,
-                "bindValue":        "programCode",
-                "ngClickEvent":     this.openProgramFind.bind(this),
-                "maxlength":        20,
-                "helpdoc_key":      "PROGRAM_CODE"
-            },
-            {
-                "id":               "warehouse",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "WAREHOUSE",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSource":       this.newRec,
-                "bindValue":        "warehouse",
-                "ngClickEvent":     this.openWarehouseFind.bind(this),
-                "maxlength":        8,
-                "helpdoc_key":      "WAREHOUSE"
-            },
-            {
-                "id":                "reinspect",
-                "elementType":       "checkbox",
-                "displayLabelID":    "REINSPECTION",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.newRec,
-                "bindValue":         "reinspect",
-                "ngChangeEvent":     this.reinspectChanged.bind(this),
-                "helpdoc_key":       "REINSPECTION_CB"
-            },
-            {
-                "id":             "salesOrderNumber",
-                "elementType":    "input",
-                "displayLabelID": "SALES_ORDER_NUM",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.newRec,
-                "bindValue":      "salesOrderNumber",
-                "maxlength":      20,
-                "helpdoc_key":    "SALES_ORDER_NUMBER"
-            },
-            {
-                "id":             "salesOrderLineNumber",
-                "elementType":    "input",
-                "displayLabelID": "SALES_ORDER_LINE",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.newRec,
-                "bindValue":      "salesOrderLineNumber",
-                "maxlength":      10,
-                "helpdoc_key":    "SALES_ORDER_LINE_ITEM"
-            },
-            {
-                "id":                "partGroup",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "PART_GROUP",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.domain.inspectDetails.ipRec,
-                "bindValue":         "partGroup",
-                "ngClickEvent":      this.openPartGroupFind.bind(this),
-                "ngChangeEvent":     this.valChanged.bind(this) 
-            }
-    ];
+        const fields = this.ipInspectService.getCreateUiFields(this);
+        this.criticalView.set(fields.createView);
+        this.adminDrawerView.set(fields.adminDrawerView);
 
-        this.adminDrawerView = [
-            {
-                "id":             "ipsn",
-                "elementType":    "input",
-                "displayLabelID": "INSPECTION_SEQUENCE_NUMBER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSource":     this.domain.inspectDetails.ipRec,
-                "bindValue":      "ipsn",
-            },
-            {
-                "id":                "inspStatus",
-                "elementType":       "input",
-                "displayLabelID":    "INSPECTION_STATUS",
-                "isVisible":         true,
-                "isReadOnly":        true,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.domain.inspectDetails.ipRec,
-                "bindValue":         "inspStatus",
-                "ngChangeEventName": "valChanged"
-            },
-            {
-                "id":                "partCriticalityCode",
-                "maxlength":         15,
-                "elementType":       "searchableinput",
-                "displayLabelID":    "PART_CRITICALITY",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.domain.inspectDetails.ipRec,
-                "bindValue":         "partCriticalityCode",
-                "ngChangeEventName": "valChanged",
-                "ngClickEventName":  "openPartCriticalityFindForm"
-            },
-            {
-                "id":                "commRefNum",
-                "maxlength":         81,
-                "elementType":       "searchableinput",
-                "displayLabelID":    "COMMODITY_CODE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.domain.inspectDetails.ipRec,
-                "bindValue":         "commRefNum",
-                "ngClickEventName":  "openCommodityFind",
-                "ngChangeEventName": "valChanged",
-            },
-            {
-                "id":                "productGroup",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "PRODUCT_GROUP",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.domain.inspectDetails.ipRec,
-                "bindValue":         "productGroup",
-                "ngClickEventName":  "openProdGroupFind",
-                "ngChangeEventName": "valChanged",
-                "maxlength":         16
-            },
-            {
-                "id":                "productSubgroup",
-                "maxlength":         10,
-                "elementType":       "searchableinput",
-                "displayLabelID":    "PRODUCT_SUB_GROUP",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.domain.inspectDetails.ipRec,
-                "bindValue":         "productSubgroup",
-                "ngClickEventName":  "openProdSubGroupFind",
-                "ngChangeEventName": "valChanged",
-            },
-            {
-                "id":                "currentOperation",
-                "elementType":       "input",
-                "displayLabelID":    "CURRENT_OPERATION",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.domain.inspectDetails.ipRec,
-                "bindValue":         "currentOperation",
-                "ngChangeEventName": "valChanged"
-            },
-            {
-                "id":                "currentOperDesc",
-                "elementType":       "input",
-                "displayLabelID":    "CURRENT_OPERATION_DESCRIPTION",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.domain.inspectDetails.ipRec,
-                "bindValue":         "currentOperDesc",
-                "ngChangeEventName": "valChanged"
-            },
-            {
-                "id":                "drawingNumber",
-                "elementType":       "input",
-                "displayLabelID":    "DRAWING_NUMBER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.domain.inspectDetails.ipRec,
-                "bindValue":         "drawingNumber",
-                "ngChangeEventName": "valChanged"
-            },
-            {
-                "id":                "customerNumber",
-                "maxlength":         30,
-                "elementType":       "searchableinput",
-                "displayLabelID":    "CUSTOMER_NUM",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.domain.inspectDetails.ipRec,
-                "bindValue":         "customerNumber",
-                "ngClickEventName":  "openCustomerFind",
-                "ngChangeEventName": "valChanged",
-                "ngBlurEvent":       () => populateCustomerName(this.domain.inspectDetails.ipRec, this.angularDataService)
-            },
-            {
-                "id":                "customerName",
-                "maxlength":         80,
-                "elementType":       "mixedcasesearchableinputnouserentry",
-                "displayLabelID":    "CUSTOMER_NAME",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.domain.inspectDetails.ipRec,
-                "bindValue":         "customerName",
-                "ngClickEventName":  "openCustomerFind",
-                "ngChangeEventName": "valChanged"
-            },
-            {
-                "id":                "fracasIdentifier",
-                "maxlength":         15,
-                "elementType":       "searchableinput",
-                "displayLabelID":    "FRACAS_IDENTIFIER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.domain.inspectDetails.ipRec,
-                "bindValue":         "fracasIdentifier",
-                "ngChangeEventName": "valChanged",
-                "ngClickEventName":  "openFracasIdentifierFindForm"
-            },
-            {
-                "id":                "partPlanner",
-                "maxlength":         12,
-                "elementType":       "searchableinput",
-                "displayLabelID":    "PLANNER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.domain.inspectDetails.ipRec,
-                "bindValue":         "partPlanner",
-                "ngClickEventName":  "findPlanner",
-                "ngChangeEventName": "valChanged"
-
-            },
-            {
-                "id":                "orderDate",
-                "elementType":       "date",
-                "displayLabelID":    "DATE_RELEASED",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.domain.inspectDetails.ipRec,
-                "bindValue":         "orderDate",
-                "ngChangeEventName": "valChanged"
-            },
-            {
-                "id":                "dueDate",
-                "elementType":       "date",
-                "displayLabelID":    "DATE_COMPLETE_SCHED",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.domain.inspectDetails.ipRec,
-                "bindValue":         "dueDate",
-                "ngChangeEventName": "valChanged"
-            },
-            {
-                "id":                      "dateInsp",
-                "elementType":             "input",
-                "displayLabelID":          "DATE_INSPECTION_STARTED",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.domain.inspectDetails.ipRec,
-                "bindValue":               "dateInsp",
-                "ngChangeEventName":       "valChanged",
-                "isLockIconVisible":       !(this.iptypeparamsdomain && this.iptypeparamsdomain.showIpTypeHistory),
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false
-            },
-            {
-                "id":                      "startedBy",
-                "elementType":             "input",
-                "displayLabelID":          "STARTED_BY",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.domain.inspectDetails.ipRec,
-                "bindValue":               "startedBy",
-                "ngChangeEventName":       "valChanged",
-                "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownStartedBy"
-            },
-            {
-                "id":                      "workSupervisor",
-                "maxlength":               8,
-                "elementType":             "searchableinput",
-                "displayLabelID":          "WORK_SUPERVISOR",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "isRequired":              false,
-                "drawRedBorder":           false,
-                "dataSource":              this.domain.inspectDetails.ipRec,
-                "bindValue":               "workSupervisor",
-                "ngClickEventName":        "findSuper",
-                "ngChangeEventName":       "valChanged",
-                "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownWorkSupervisor",
-            },
-            {
-                "id":                "mfgProcessRef",
-                "elementType":       "input",
-                "displayLabelID":    "MFG_PROCESS_REF",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.domain.inspectDetails.ipRec,
-                "bindValue":         "mfgProcessRef",
-                "ngChangeEventName": "valChanged"
-            },
-            {
-                "id":                "mfgPartNumber",
-                "maxlength":         50,
-                "elementType":       "searchableinput",
-                "displayLabelID":    "MFG_PART_NUMBER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.domain.inspectDetails.ipRec,
-                "bindValue":         "mfgPartNumber",
-                "ngChangeEventName": "valChanged",
-                "ngClickEventName":  "openMfgPartFindForm"
-            },
-            {
-                "id":                "supplierPartNumber",
-                "maxlength":         50,
-                "elementType":       "searchableinput",
-                "displayLabelID":    "SUPPLIER_PART_NUMBER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSource":        this.domain.inspectDetails.ipRec,
-                "bindValue":         "supplierPartNumber",
-                "ngChangeEventName": "valChanged",
-                "ngClickEventName":  "openSupPartFindForm"
-            }
-    ];
-
-        if (this.isFromIpUiConfig && this.iptypeparamsdomain) {
-            [ ...this.criticalView,
-                ...this.adminDrawerView
+        if (this.isFromIpUiConfig() && this.iptypeparamsdomain) {
+            [ ...this.criticalView(),
+                ...this.adminDrawerView()
             ]
                 .forEach(element => {
                     if (element) {
@@ -821,6 +244,9 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                         element.labelEditEnabled = this.userData.isWebAdmin;
                     }
                 });
+            // Update signals after mutation - create new array references for change detection
+            this.criticalView.set([...this.criticalView()]);
+            this.adminDrawerView.set([...this.adminDrawerView()]);
         }
     }
 
@@ -835,18 +261,18 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
         let params: CustomElementGetRequestDTO = {
             "moduleFk":     this.myType.ipTypeKey,
             "moduleRev":    this.myType.typeRev,
-            "moduleSn":     this.domain.inspectDetails.ipRec ? this.domain.inspectDetails.ipRec.ipsn : null,
+            "moduleSn":     this.domain.inspectDetails().ipRec ? this.domain.inspectDetails().ipRec.ipsn : null,
             "businessUnit": this.myType ? this.myType.businessUnit : "",
             "moduleName":   "IP",
             "screenName":   'ipInspectIdent'
         };
         // this.customDataCaptureView = [];
-        this.customElementData = {};
+        this.customElementData.set({});
         if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
             return firstValueFrom(this.ipIdentService.getAllCustomElements(params)).then(data => {
                 let message = data.message;
                 if (message) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.warningMessage = this.lang()[message] ? this.lang()[message] : message;
                     this.showMessageBox( this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.elements && data.elements.length > 0) {
@@ -855,7 +281,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
                             this.prepareElementToDisplay(data.elements[i]);
-                            this.adminDrawerView.push(data.elements[i]);
+                            this.adminDrawerView.update(arr => [...arr, data.elements[i]]);
                         }
                     }
                 }
@@ -892,12 +318,12 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
             }
         }
         elementToView.dataSourceName = 'customElementData';
-        elementToView.ngChangeEventName = "dataModified";
+        elementToView.ngChangeEvent = this.valChanged.bind(this);
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
         if ( elementToView.defaultSelectedOption ) {
-            this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+            this.customElementData.update(data => ({...data, [elementToView.bindValue]: elementToView.defaultSelectedOption}));
         }
         if ( elementToView.maxLimitTc ) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
@@ -905,7 +331,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings();
             elementToView.attachmentSaveEvent = ( ) => {
-                this[elementToView.ngChangeEventName]( );
+                this.valChanged();
             };
         }
     }
@@ -934,8 +360,8 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
         //this.updateRecordsToElementsRelation();
         let ipType = this.iptypeparamsdomain.selectedListRow.typeCode;
         let typeRev = this.iptypeparamsdomain.selectedListRow.typeRev;
-        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView, true);
-        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView, true);
+        let criticalView = uiLayoutUtils.getViewWithoutDataSources(this.criticalView(), true);
+        let adminDrawerView = uiLayoutUtils.getViewWithoutDataSources(this.adminDrawerView(), true);
 
         let uiLayout = { "criticalView": criticalView, "adminDrawerView": adminDrawerView };
         let uiLayoutString = JSON.stringify(uiLayout); //Angular toJson strips out any $$ properties.
@@ -950,7 +376,7 @@ export class IpInspectCreateUi extends IpInspectCommonController implements OnIn
         };
         super.saveUILayout(params).then(result => {
             if (result.message) {
-                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                this.warningMessage = this.lang().ERROR_SAVING_UI_LAYOUT + result.message;
                 this.showMessageBox( this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });

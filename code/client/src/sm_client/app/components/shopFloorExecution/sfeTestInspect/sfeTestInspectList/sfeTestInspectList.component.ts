@@ -1,6 +1,6 @@
 'use strict';
 import * as lodash from 'lodash';
-import { OnInit, OnDestroy, AfterViewInit, ViewChild, Component } from '@angular/core';
+import { OnInit, OnDestroy, AfterViewInit, Component, signal, effect, viewChild, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -18,7 +18,7 @@ import { TestInspectDTO } from 'src/sm_client/app/common/dataservice/dto/testIns
 import { InfoDrillDownType } from 'src/sm_client/app/common/dataservice/dto/infoDrilldownRequestDTO.model';
 import { LazyLoadedChildHelper } from 'src/sm_client/app/sharedTools/LazyLoadedChildHelper';
 import { TipInfoDrilldownComponent } from 'src/sm_client/app/components/common/tipInfoDrilldown/tipInfoDrilldown.component';
-import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
+import { isNullOrEmpty, isObjectNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
 
 @Component({
     selector: 'sfe-test-inspect-list',
@@ -29,7 +29,8 @@ import { isNullOrEmpty } from 'src/sm_client/app/utils/objectUtils';
         GridComponent,
         FormsModule,
         TipInfoDrilldownComponent
-    ]
+    ],
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SfeTestInspectListComponent extends ShopFloorExecutionCommonController implements OnInit, OnDestroy, AfterViewInit {
 	sfeTestInspectionGridContainer: string;
@@ -37,13 +38,13 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
 	partOnHold: boolean;
 	selectedPartNumber: any;
 	selectedDescription: any;
-	userHasSkillLevel: boolean;
-	selectedPartOnHold: boolean;
+	userHasSkillLevel = signal<boolean>(false);
+	selectedPartOnHold = signal<boolean>(false);
 	results: any;
 	disabledMessage: any;
-	sfeTestInspectionGridConfig: TipGridConfig<any>;
-	disableCreatetest: boolean;
-	sfeTestInspectionGridData: TestInspectDTO[];
+	sfeTestInspectionGridConfig = signal<TipGridConfig<any> | null>(null);
+	disableCreatetest = signal<boolean>(true);
+	sfeTestInspectionGridData = signal<TestInspectDTO[]>([]);
 	selectedOperationCode: string;
 	selectedStepOrder: number;
 	selectedStepOrderSub: number;
@@ -53,14 +54,19 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
     laborTypeDisable: boolean;
     ncNumber: any;
     infoDrillDown: LazyLoadedChildHelper<TipInfoDrilldownComponent> = new LazyLoadedChildHelper();
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(element);
-    }
+    infoDrillDownComponent = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
 
     constructor(shopFloorExecutiondomain: ShopFloorExecutionDomain, shopFloorExecutionService: ShopFloorExecutionService, tipSharedService: TipSharedService, private sfeTestInspectListService: SfeTestInspectListService, router: Router) {
 
 	super("sfeTestInspectList", shopFloorExecutiondomain, tipSharedService, shopFloorExecutionService, tipSharedService.navigationService, router);
         this.domain = shopFloorExecutiondomain;
+
+        effect(() => {
+            const component = this.infoDrillDownComponent();
+            if (component) {
+                this.infoDrillDown.componentSetter(component);
+            }
+        });
     }
 	ngOnInit(): void {
 		super.onInit();
@@ -69,19 +75,18 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
         this.partOnHold = false;
         this.selectedPartNumber = null;
         this.selectedDescription = null;
-        this.userHasSkillLevel = false;
-        this.selectedPartOnHold = false;
+        this.userHasSkillLevel.set(false);
+        this.selectedPartOnHold.set(false);
         this.results = null;
         this.disabledMessage = null;
         this.operationSetup();
 
-		if (!this.vari) {
+		if (isObjectNullOrEmpty(this.lang())) {
 			this.subscribeToEventQueueService(this.domain, 'LANGUAGE_READY', () => {
-				this.vari = this.angularDataService.returnLanguage();
-				this.sfeTestInspectionGridConfig = this.getListGridConfig();
+				this.sfeTestInspectionGridConfig.set(this.getListGridConfig());
 			});
 		}
-        
+
         this.activate();
         this.subscribeToEventQueueService(this.domain,'OPERATION_CHANGED',  ()  =>{
             this.operationSetup();
@@ -92,8 +97,8 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
 		super.onDestroy();
 	}
 	ngAfterViewInit(): void {
-		if (this.vari) {
-            this.sfeTestInspectionGridConfig = this.getListGridConfig();
+		if (!isObjectNullOrEmpty(this.lang())) {
+            this.sfeTestInspectionGridConfig.set(this.getListGridConfig());
         }
 	}
 
@@ -102,16 +107,16 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
         this.domain.sfeOperation = this.domain.currentOperationInfo;
         if (this.domain.step && this.domain.step.operationStatus !== 'C') {
             if (this.domain.sfePwAdmin.shopFloorInspection == 'F') {
-                this.disableCreatetest = true;
+                this.disableCreatetest.set(true);
             } else {
-                this.disableCreatetest = false;
+                this.disableCreatetest.set(false);
             }
         } else {
-            this.disableCreatetest = true;
+            this.disableCreatetest.set(true);
         }
 
-        if (this.domain.sfeViewOnly) {
-            this.disableCreatetest = true;
+        if (this.domain.sfeViewOnly()) {
+            this.disableCreatetest.set(true);
         }
     }
 
@@ -122,7 +127,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
 
     getListGridConfig(): TipGridConfig<any> {
         let gridConfig = GridComponent.getGridDefaultConfig(this.sfeTestInspectionGridContainer);   //Load default config from Grid Component
-        gridConfig['columns'] = this.sfeTestInspectListService.getTestInspectListColumns(this.vari[0]);
+        gridConfig['columns'] = this.sfeTestInspectListService.getTestInspectListColumns(this.lang());
         gridConfig['columnAutoWidth'] = true;
         gridConfig['editing'] =  {
             "mode": 'row',
@@ -155,22 +160,22 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
             return firstValueFrom(this.sfeTestInspectListService.getTestInspectionListing(parms))
                 .then(data => {
                     this.results = data;
-                    this.sfeTestInspectionGridData = data.testInspectList;
+                    this.sfeTestInspectionGridData.set(data.testInspectList);
                     this.selectedPartNumber = data.partNumber;
                     this.selectedDescription = data.partDescription;
-                    this.selectedPartOnHold = data.partIsOnHold;
-                    this.userHasSkillLevel = data.userHasSkillLevel;
+                    this.selectedPartOnHold.set(data.partIsOnHold);
+                    this.userHasSkillLevel.set(data.userHasSkillLevel);
                     this.selectedOperationCode = this.domain.step.operationCode;
                     this.selectedStepOrder = this.domain.step.stepOrder;
                     this.selectedStepOrderSub = this.domain.step.stepOrderSub;
 
-                    if (!this.userHasSkillLevel
+                    if (!this.userHasSkillLevel()
                         && !this.domain.currentOperationInfo.hasBeenOverridden
                         && this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != "C") {
-                        this.warningMessage = this.vari[0].SKILL_REQ_1 + this.selectedOperationCode + this.vari[0].SKILL_REQ_2 + this.selectedStepOrder + this.vari[0].SKILL_REQ_3 + this.selectedStepOrderSub + this.vari[0].SKILL_REQ_4;
+                        this.warningMessage = this.lang().SKILL_REQ_1 + this.selectedOperationCode + this.lang().SKILL_REQ_2 + this.selectedStepOrder + this.lang().SKILL_REQ_3 + this.selectedStepOrderSub + this.lang().SKILL_REQ_4;
 						this.showWarningMessageOk(this.warningMessage);
-                    } else if (this.selectedPartOnHold) {
-                        this.warningMessage = this.vari[0].PART_ON_HOLD_ITEM_MASTER;
+                    } else if (this.selectedPartOnHold()) {
+                        this.warningMessage = this.lang().PART_ON_HOLD_ITEM_MASTER;
 						this.messageDialogBoxService.show(this.warningMessage, MESSAGE_DIALOG_BOX.YESNO).then(res => {
 							if(res == MESSAGE_DIALOG_BOX.YES) {
                                 // Allow user to click & view current Part Hold details
@@ -181,7 +186,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
 						})
                     }
 
-                    if ((data.testInspectList && data.testInspectList.length === 0) && (!this.selectedPartOnHold) && !this.domain.sfeViewOnly) {
+                    if ((data.testInspectList && data.testInspectList.length === 0) && (!this.selectedPartOnHold()) && !this.domain.sfeViewOnly()) {
                         this.navToTestInspectDetail();
                     }
 
@@ -194,7 +199,7 @@ export class SfeTestInspectListComponent extends ShopFloorExecutionCommonControl
     }
 
     navToTestInspectDetail(): void {
-        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.userHasSkillLevel && !this.preventNonHostStepLaborCharging()) {
+        if (this.userData.businessUnitObj.gBusinessUnitExt.sfeClockOnAutoPrompt === "T" && this.userHasSkillLevel() && !this.preventNonHostStepLaborCharging()) {
             if (this.domain.clockState) {
                 this.performClockOn();
             } else {

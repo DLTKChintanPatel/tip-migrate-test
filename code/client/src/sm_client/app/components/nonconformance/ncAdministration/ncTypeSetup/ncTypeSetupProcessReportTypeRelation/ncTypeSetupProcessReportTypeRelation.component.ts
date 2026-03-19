@@ -68,8 +68,7 @@ export class NcTypeSetupProcessReportTypeRelation extends NcTypeSetupCommonContr
         this.domain.relationDataEdited = false;
         this.setEditingAccess();
 
-        this.subscribeToEventQueueService(this.domain, "LANGUAGE_READY", () => {
-            this.vari = this.tipSharedService.angularDataService.returnLanguage();
+        this.subscribeToEventQueueService(this.domain, "UPDATE_LANG", () => {
             this.gridConfig = this.getGridConfig();
         });
 
@@ -245,9 +244,9 @@ export class NcTypeSetupProcessReportTypeRelation extends NcTypeSetupCommonContr
                 if (data.message) {
                     let warningMessage = "";
                     if ( data.message == "RELATION_EXIST" ) {
-                        warningMessage = this.vari[0].DUPLICATE_NC_TYPE_TO_PROCESS_TYPE_EXIST;
+                        warningMessage = this.lang().DUPLICATE_NC_TYPE_TO_PROCESS_TYPE_EXIST;
                     } else if ( data.message == "INVALID_PROCESS_REPORT_TYPE" ) {
-                        warningMessage = this.vari[0].INVALID_PROCESS_REPORT_TYPE;
+                        warningMessage = this.lang().INVALID_PROCESS_REPORT_TYPE;
                     } else {
                         warningMessage = data.message;
                     }
@@ -275,7 +274,7 @@ export class NcTypeSetupProcessReportTypeRelation extends NcTypeSetupCommonContr
             for (let i = 0;i < this.gridData.length && !error;i++) {
                 for (let j = 0; i!= j && j < this.gridData.length && this.gridData[i].isEdited == "T" && !error;j++) {
                     if ( this.gridData[j].ncRptType == this.gridData[i].ncRptType) {
-                        this.warningMessage = this.vari[0].DUPLICATE_NC_TYPE_TO_PROCESS_TYPE_EXIST;
+                        this.warningMessage = this.lang().DUPLICATE_NC_TYPE_TO_PROCESS_TYPE_EXIST;
                         let warningMessage = this.getVariMessage("PLEASE_ENTER_REPORT_SETUP_TYPE");
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         error = true;
@@ -289,7 +288,7 @@ export class NcTypeSetupProcessReportTypeRelation extends NcTypeSetupCommonContr
     }
 
     openDeleteRelationConfirmation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }

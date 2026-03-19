@@ -24,7 +24,6 @@ import { ProgramToPlanApprovalRelationListService } from './programToPlanApprova
 export class ProgramToPlanApprovalRelationList extends BaseComponentController implements OnInit, OnDestroy, AfterViewInit {
     programToPlanApprovalRelationListService: ProgramToPlanApprovalRelationListService;
     domain: ProgramToPlanApprovalRelationDomain;
-    vari: any[];
     gridInfo: CodeMaintenanceGridInfo<GProgramCode> = {};
     messageDialogBoxService: MessageDialogBoxService;
 
@@ -41,7 +40,6 @@ export class ProgramToPlanApprovalRelationList extends BaseComponentController i
         this.gridInfo.gridGenericName = GRID_CONTAINERS_GENERIC_NAMES.PROGRAM_TO_PLAN_APPROVAL_GRID_GENERIC_NAME;
         this.domain = programToPlanApprovalRelationDomain;
         this.angularDataService = tipSharedService.angularDataService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnInit(): void {
@@ -51,7 +49,7 @@ export class ProgramToPlanApprovalRelationList extends BaseComponentController i
     ngAfterViewInit() {
         this.gridInfo = GenericCodeMaintenanceUtils.prepareDefaultCodeMaintenanceGrid<GProgramCode, ProgramToPlanApprovalRelationDomainEventTypes>(this.gridInfo, this.angularDataService, this.domain,
             this.codeMaintenanceListComponent.changeSelectedRow.bind(this.codeMaintenanceListComponent),
-            this.programToPlanApprovalRelationListService.getListGridColumns(this.vari[0]),
+            this.programToPlanApprovalRelationListService.getListGridColumns(this.lang()),
             this.codeMaintenanceListComponent.navToTab.bind(this.codeMaintenanceListComponent));
     }
 

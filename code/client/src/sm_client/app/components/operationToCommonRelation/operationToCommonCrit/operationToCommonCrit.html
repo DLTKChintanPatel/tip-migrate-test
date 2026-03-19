@@ -3,23 +3,23 @@
     <div id="" class="white-bk">
         <div class="row ">
             <div class="col-md-8 col-xs-12">
-                <button id='operationToCommonCritButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="(!domain.currentSelectedOperationRecord || relationDataEdited || screenIsViewOnly) || (userData.businessUnit != domain.currentSelectedOperationRecord.businessUnit && userData.masterBusinessUnit != domain.currentSelectedOperationRecord.businessUnit)" (click)="openCommonCritQueryModal()">{{vari[0].INSERT_MULTIPLE}}</button>
+                <button id='operationToCommonCritButton1' class="btn btn-md btn-sm btn-primary ng-binding" [disabled]="(!domain.currentSelectedOperationRecord || relationDataEdited || screenIsViewOnly) || (userData.businessUnit != domain.currentSelectedOperationRecord.businessUnit && userData.masterBusinessUnit != domain.currentSelectedOperationRecord.businessUnit)" (click)="openCommonCritQueryModal()">{{lang().INSERT_MULTIPLE}}</button>
             </div>
             <div class="col-md-4">
                 <div class="pull-right">
-                    <button id='operationToCommonCritButton2' class="btn" attr.title="{{vari[0].NEW}}" [disabled]="(!domain.currentSelectedOperationRecord || relationDataEdited || screenIsViewOnly) || (userData.businessUnit != domain.currentSelectedOperationRecord.businessUnit && userData.masterBusinessUnit != domain.currentSelectedOperationRecord.businessUnit)"
+                    <button id='operationToCommonCritButton2' class="btn" attr.title="{{lang().NEW}}" [disabled]="(!domain.currentSelectedOperationRecord || relationDataEdited || screenIsViewOnly) || (userData.businessUnit != domain.currentSelectedOperationRecord.businessUnit && userData.masterBusinessUnit != domain.currentSelectedOperationRecord.businessUnit)"
                         (click)="addOperationCommonCrit()">
                         <i class="glyphicon glyphicon-plus noMargin"></i>
                     </button>
-                    <button id='operationToCommonCritButton3' class="btn" attr.title="{{vari[0].DELETE}}" [disabled]="(!domain.currentSelectedOperationRecord || relationDataEdited  || screenIsViewOnly || (!domain.operationToCommonCritListGridData || !domain.operationToCommonCritListGridData.length)) || (domain.operationToCriteriaCurrentRecord.businessUnit != userData.businessUnit)"
+                    <button id='operationToCommonCritButton3' class="btn" attr.title="{{lang().DELETE}}" [disabled]="(!domain.currentSelectedOperationRecord || relationDataEdited  || screenIsViewOnly || (!domain.operationToCommonCritListGridData || !domain.operationToCommonCritListGridData.length)) || (domain.operationToCriteriaCurrentRecord.businessUnit != userData.businessUnit)"
                         (click)="openDeleteConfirmationModal()">
                         <i class="glyphicon glyphicon-minus noMargin"></i>
                     </button>
-                    <button id='operationToCommonCritButton4' class="btn" attr.title="{{vari[0].SAVE}}" [disabled]="!relationDataEdited || screenIsViewOnly"
+                    <button id='operationToCommonCritButton4' class="btn" attr.title="{{lang().SAVE}}" [disabled]="!relationDataEdited || screenIsViewOnly"
                         (click)="saveOperationToCommonCritData()">
                         <i class="glyphicon glyphicon-ok noMargin"></i>
                     </button>
-                    <button id='operationToCommonCritButton5' class="btn" attr.title="{{vari[0].CANCEL}}" [disabled]="!relationDataEdited || screenIsViewOnly"
+                    <button id='operationToCommonCritButton5' class="btn" attr.title="{{lang().CANCEL}}" [disabled]="!relationDataEdited || screenIsViewOnly"
                         (click)="rowCancelChanges()">
                         <i class="glyphicon glyphicon-remove noMargin"></i>
                     </button>
@@ -105,10 +105,10 @@
 
 
 <tip-common-criteria-find-form
-    [lang]="vari[0]" *ngIf="commonCriteriaFindForm.componentLoaded" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)">
+    [lang]="lang()" *ngIf="commonCriteriaFindForm.componentLoaded" (onOkClicked)="commonCriteriaFindFormGridClickOK($event)">
 
 </tip-common-criteria-find-form>
 <tip-warehouse-find-form
-    [lang]="vari[0]" *ngIf="warehouseFindForm.componentLoaded" (onOkClicked)="warehouseFindFormGridClickOK($event)">
+    [lang]="lang()" *ngIf="warehouseFindForm.componentLoaded" (onOkClicked)="warehouseFindFormGridClickOK($event)">
 </tip-warehouse-find-form>
 

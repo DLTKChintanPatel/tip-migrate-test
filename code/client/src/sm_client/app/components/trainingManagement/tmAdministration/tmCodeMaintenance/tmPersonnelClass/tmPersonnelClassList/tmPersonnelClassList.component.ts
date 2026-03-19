@@ -39,7 +39,6 @@ import * as lodash from 'lodash';
     tmPersonnelClassListGridConfig: TipGridConfig<any>;
     tmPersonnelClassGridHelper: GridHelper;
     navigationService: NavigationService;
-    vari: any[];
     @ViewChild(GridComponent) dataGrid: GridComponent;
     constructor(tmPersonnelClassListService: TmPersonnelClassListService,
         tmPersonnelClassDomain: TmPersonnelClassDomain, messageDialogBoxService: MessageDialogBoxService,
@@ -52,7 +51,6 @@ import * as lodash from 'lodash';
         this.domain = tmPersonnelClassDomain;
         this.navigationService = navigationService;
         this.angularDataService = tipSharedService.angularDataService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     ngOnDestroy(): void {
@@ -62,7 +60,6 @@ import * as lodash from 'lodash';
     ngOnInit(): void {
         super.onInit();
         this.subscribeToEventQueueService(this.tipSharedService.appDomain, 'LANGUAGE_READY', () => {
-            this.vari = this.angularDataService.returnLanguage();
             this.tmPersonnelClassListGridConfig = this.listGetGridConfig();
         });
         this.subscribeToEventQueueService(this.domain, "RECORD_CHANGED", () => {
@@ -101,7 +98,7 @@ import * as lodash from 'lodash';
 
     listGetGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.tmPersonnelClassListGridContainer,true); //Load default config from Grid Component
-        gridConfig.columns = this.tmPersonnelClassListService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.tmPersonnelClassListService.getListGridColumns(this.lang());
         gridConfig.editing = {
             "mode": 'row'
         };

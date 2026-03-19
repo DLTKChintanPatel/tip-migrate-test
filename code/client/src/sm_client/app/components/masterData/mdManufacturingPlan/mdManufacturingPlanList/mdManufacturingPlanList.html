@@ -2,8 +2,8 @@
 <div class=" white-bk" style="padding:20px">
   <div class="row">
       <div class="col-xs-12">
-          <tip-query-builder 
-                [queryBuilderConfig]="queryArg" [lang]='vari[0]' 
+          <tip-query-builder
+                [queryBuilderConfig]="queryArg()" [lang]='lang()'
                 (query)="queryData($event)">
         </tip-query-builder>
       </div>
@@ -13,12 +13,12 @@
   <div class="row">
       <div class="col-xs-12">
           <tip-grid #mfgPlanListGrid
-          [gridContainer]="gridListContainer"
-          [gridConfig]="gridListConfig"
+          [gridContainer]="gridListContainer()"
+          [gridConfig]="gridListConfig()"
           [results]="domain.manufacturingPlanListGridData"
-          [stateGenericName]="gridListGenericName"
-          [gridHelper]="mfgPlanGridListHelper"
-          [lang]= "vari[0]"
+          [stateGenericName]="gridListGenericName()"
+          [gridHelper]="mfgPlanGridListHelper()"
+          [lang]= "lang()"
           ></tip-grid>
       </div>
   </div>

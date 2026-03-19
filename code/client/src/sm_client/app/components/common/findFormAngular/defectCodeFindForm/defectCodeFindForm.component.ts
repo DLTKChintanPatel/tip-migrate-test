@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild, AfterViewInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ViewChild, AfterViewInit, input } from "@angular/core";
 import { DxCheckBoxModule } from 'devextreme-angular/ui/check-box';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -29,7 +29,7 @@ import { GDefectCodes } from 'src/sm_client/app/common/dataservice/domain/gDefec
 })
 
 export class DefectCodeFindFormComponent implements OnInit {
-	@Input() lang: any;
+	lang = input<any>();
     @Output() onOkClicked= new EventEmitter<DefectCodeFindFormEvent>();
     multiSelect: boolean = false;
     findFormData: FindFormDataType;
@@ -76,22 +76,22 @@ export class DefectCodeFindFormComponent implements OnInit {
             {
                 "alignment": 'center',
                 "dataField": 'defectCode',
-                "caption":   this.lang.DEFECT_CODE
+                "caption":   this.lang()?.DEFECT_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'defLongDesc',
-                "caption":   this.lang.DESCRIPTION
+                "caption":   this.lang()?.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   this.lang.BUSINESS_UNIT
+                "caption":   this.lang()?.BUSINESS_UNIT
             },
             {
                 "alignment":          'center',
                 "dataField":          'appliesToSn',
-                "caption":            this.lang.APPLIES_TO_SN,
+                "caption":            this.lang()?.APPLIES_TO_SN,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToSn == 'T' || data.appliesToSn == true) ? true : false;
@@ -101,7 +101,7 @@ export class DefectCodeFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToCh',
-                "caption":            this.lang.APPLIES_TO_CH,
+                "caption":            this.lang()?.APPLIES_TO_CH,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToCh == 'T' || data.appliesToCh == true) ? true : false;
@@ -111,7 +111,7 @@ export class DefectCodeFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToNc',
-                "caption":            this.lang.APPLIES_TO_NC,
+                "caption":            this.lang()?.APPLIES_TO_NC,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToNc == 'T' || data.appliesToNc == true) ? true : false;
@@ -121,7 +121,7 @@ export class DefectCodeFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToFracas',
-                "caption":            this.lang.APPLIES_TO_CA,
+                "caption":            this.lang()?.APPLIES_TO_CA,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToFracas == 'T' || data.appliesToFracas == true) ? true : false;
@@ -131,7 +131,7 @@ export class DefectCodeFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToIp',
-                "caption":            this.lang.APPLIES_TO_IP,
+                "caption":            this.lang()?.APPLIES_TO_IP,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true) ? true : false;
@@ -141,7 +141,7 @@ export class DefectCodeFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'appliesToMtbfReporting',
-                "caption":            this.lang.APPLIES_TO_MTBF_REPORTING,
+                "caption":            this.lang()?.APPLIES_TO_MTBF_REPORTING,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToMtbfReporting == 'T' || data.appliesToMtbfReporting == true) ? true : false;
@@ -151,7 +151,7 @@ export class DefectCodeFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'excludeFromDpm',
-                "caption":            this.lang.EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS,
+                "caption":            this.lang()?.EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.excludeFromDpm == 'T' || data.excludeFromDpm == true) ? true : false;
@@ -161,7 +161,7 @@ export class DefectCodeFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'forceFailChain',
-                "caption":            this.lang.FORCE_CREATION_OF_FAILURE_CHAIN_TRANSACTION,
+                "caption":            this.lang()?.FORCE_CREATION_OF_FAILURE_CHAIN_TRANSACTION,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.forceFailChain == 'T' || data.forceFailChain == true) ? true : false;
@@ -171,7 +171,7 @@ export class DefectCodeFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'forceNcCreation',
-                "caption":            this.lang.FORCE_NC_CREATION,
+                "caption":            this.lang()?.FORCE_NC_CREATION,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.forceNcCreation == 'T' || data.forceNcCreation == true) ? true : false;
@@ -181,7 +181,7 @@ export class DefectCodeFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'useForExcessiveDelidding',
-                "caption":            this.lang.DEFECT_TOWARDS_EXCESSIVE_DELIDDING,
+                "caption":            this.lang()?.DEFECT_TOWARDS_EXCESSIVE_DELIDDING,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.useForExcessiveDelidding == 'T' || data.useForExcessiveDelidding == true) ? true : false;
@@ -191,7 +191,7 @@ export class DefectCodeFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'useForEscessiveRework',
-                "caption":            this.lang.DEFECT_TOWARDS_EXCESSIVE_REWORK,
+                "caption":            this.lang()?.DEFECT_TOWARDS_EXCESSIVE_REWORK,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.useForEscessiveRework == 'T' || data.useForEscessiveRework == true) ? true : false;
@@ -201,7 +201,7 @@ export class DefectCodeFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'forceCompDetails',
-                "caption":            this.lang.FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS,
+                "caption":            this.lang()?.FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.forceCompDetails == 'T' || data.forceCompDetails == true) ? true : false;
@@ -211,7 +211,7 @@ export class DefectCodeFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'componentDefect',
-                "caption":            this.lang.COMPONENT,
+                "caption":            this.lang()?.COMPONENT,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.componentDefect == 'T' || data.componentDefect == true) ? true : false;
@@ -221,7 +221,7 @@ export class DefectCodeFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'assembly',
-                "caption":            this.lang.ASSEMBLY,
+                "caption":            this.lang()?.ASSEMBLY,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.assembly == 'T' || data.assembly == true) ? true : false;
@@ -231,7 +231,7 @@ export class DefectCodeFindFormComponent implements OnInit {
             {
                 "alignment":          'center',
                 "dataField":          'operErrorDefect',
-                "caption":            this.lang.OPERATOR,
+                "caption":            this.lang()?.OPERATOR,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.operErrorDefect == 'T' || data.operErrorDefect == true) ? true : false;
@@ -271,7 +271,7 @@ export class DefectCodeFindFormComponent implements OnInit {
 
         this.angularDataService.getDefectCodesList(params).pipe(map(response=>response.body)).subscribe(data => {
             if (data?.message) {
-                let warningMessage = this.lang[data.message] ? this.lang[data.message] : data.message;
+                let warningMessage = this.lang()?.[data.message] ? this.lang()?.[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, new Enums().MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.gridInfo.gridData = data?.gDefectCodes;

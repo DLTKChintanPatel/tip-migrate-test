@@ -5,27 +5,27 @@
         <div class="Header-drawable-wrapper">
             <ul class="nav nav-tabs" role="tablist">
                 <li id="query" role="presentation" routerLinkActive="active" style="max-width:20em">
-                    <a id="nav_sub_tab_approval_group" attr.title="{{vari[0].EVENT_VIEWER}}"
+                    <a id="nav_sub_tab_approval_group" attr.title="{{lang().EVENT_VIEWER}}"
                         class="inner_tab wrap-lablel"
                         [routerLink]="['/app/accesscontrol/businessunitsetup/businessunitcronscheduler/businessunitemailintegration/emailintegrationeventviewer']"
                         aria-controls="tab_disposition" role="tab">
-                        {{vari[0].EVENT_VIEWER}}
+                        {{lang().EVENT_VIEWER}}
                     </a>
                 </li>
                 <li id="query" role="presentation" routerLinkActive="active" style="max-width:20em">
-                    <a id="nav_sub_tab_approval_group" attr.title="{{vari[0].SMTP_CONFIG}}"
+                    <a id="nav_sub_tab_approval_group" attr.title="{{lang().SMTP_CONFIG}}"
                         class="inner_tab wrap-lablel"
                         [routerLink]="['/app/accesscontrol/businessunitsetup/businessunitcronscheduler/businessunitemailintegration/emailintegrationsmtpconfig']"
                         aria-controls="tab_disposition" role="tab">
-                        {{vari[0].SMTP_CONFIG}}
+                        {{lang().SMTP_CONFIG}}
                     </a>
                 </li>
                 <li id="query" role="presentation" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}" style="max-width:20em">
-                    <a id="nav_sub_tab_outbound_interface" attr.title="{{vari[0].ESCALATION}}"
+                    <a id="nav_sub_tab_outbound_interface" attr.title="{{lang().ESCALATION}}"
                         class="inner_tab wrap-lablel"
                         [routerLink]="['/app/accesscontrol/businessunitsetup/businessunitcronscheduler/businessunitemailintegration/emailintegrationescalation']"
                         aria-controls="tab_disposition" role="tab">
-                        {{vari[0].ESCALATION}}
+                        {{lang().ESCALATION}}
                     </a>
                 </li>
             </ul>

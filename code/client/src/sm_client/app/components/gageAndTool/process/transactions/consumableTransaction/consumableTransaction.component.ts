@@ -1,4 +1,4 @@
-import { RouterModule, Router } from '@angular/router';
+﻿import { RouterModule, Router } from '@angular/router';
 'use strict';
 import * as lodash from 'lodash';
 import { Component, OnDestroy, OnInit, ViewChild, AfterViewInit } from '@angular/core';
@@ -48,7 +48,6 @@ export class ConsumableTransaction extends ConsumableTransactionCommonController
         super("consumableTransaction", consumableTransactionDomain, tipSharedService, consumableTransactionService, router);
         this.angularDataService = angularDataService;
         this.domain = consumableTransactionDomain;
-        this.vari = this.angularDataService.returnLanguage();
         this.userData = this.angularDataService.getUser().getUserData();
         this.consumableTransactionService = consumableTransactionService;
         this.domain.stateChanging = false;

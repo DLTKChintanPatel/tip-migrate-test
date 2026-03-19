@@ -1,4 +1,4 @@
-import { AfterViewInit, ChangeDetectorRef, Component, DoCheck, EventEmitter, Input, OnChanges, OnInit, Output, QueryList, ViewChild, ViewChildren } from "@angular/core";
+import { AfterViewInit, ChangeDetectorRef, Component, DoCheck, EventEmitter, Input, OnChanges, OnInit, Output, QueryList, ViewChild, ViewChildren, input } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TipSharedService } from "src/sm_client/app/sharedTools/tipSharedService.service";
@@ -26,7 +26,6 @@ export class SpecInstWithDataSegmentsComponent extends BaseComponentController i
     @Input() customElementList: SfeTipQaUiElement[] | string;
     @Input() screenName: string;
     @Input() parentScope: any;
-    @Input() lang: any;
 
     @Output() deleteSegmentClicked = new EventEmitter<any>();
 
@@ -72,9 +71,6 @@ export class SpecInstWithDataSegmentsComponent extends BaseComponentController i
         if(this.screenName == "specificInstructions" || this.screenName == "workInstructions") {
             this.parentScope = !lodash.isEmpty(this.angularDataService.getSpecificInstructionScopeForRenderingDs()) 
                 ? this.angularDataService.getSpecificInstructionScopeForRenderingDs() : {};
-        }
-        if(!lodash.isEmpty(this.lang) && (typeof this.lang) == "string") {
-            this.lang = JSON.parse(this.lang);
         }
     }
 

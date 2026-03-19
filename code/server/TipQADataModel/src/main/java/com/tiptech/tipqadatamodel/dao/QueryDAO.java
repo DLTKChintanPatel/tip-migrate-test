@@ -242,21 +242,32 @@ public class QueryDAO extends BaseDAO {
         sb.append( "WHERE Q_TYPE_FIELDS.Q_TYPE = :qtype \n" );
         
         if (needsCustomDataFilter) {
-            // Include records that are either not CUSTOM_GROUP or have matching custom data using EXISTS
+            // Include records that are either not CUSTOM_GROUP or have matching data segment configuration in G_UI_ELEMENTS
+            // Bug Fix: Changed from checking CUSTOM_DATA table existence to checking G_UI_ELEMENTS applicability
+            // This allows imported Data Segments to appear immediately in Query Builder
             sb.append( "  AND (COALESCE(Q_TYPE_FIELDS.GROUPING_KEY, Q_FIELD.GROUPING_KEY) != 'CUSTOM_GROUP' \n" );
-            sb.append( "       OR EXISTS (SELECT 1 FROM " + customDataTable + " CD WHERE \n" );
-            
+            sb.append( "       OR EXISTS (SELECT 1 FROM G_UI_ELEMENTS GE WHERE \n" );
+
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
                 // Oracle: extract the 3rd part of DB_FIELD and validate it's numeric
                 String elementIdExtraction = "REGEXP_SUBSTR(Q_FIELD.DB_FIELD, '[^.]+', 1, 3)";
                 sb.append( "           REGEXP_LIKE(" + elementIdExtraction + ", '^[0-9]+$') \n" );
-                sb.append( "           AND CD.ELEMENT_ID = CAST(" + elementIdExtraction + " AS NUMBER) \n" );
+                sb.append( "           AND GE.ELEMENT_ID = CAST(" + elementIdExtraction + " AS NUMBER) \n" );
             } else {
                 // SQL Server: extract the 3rd part of DB_FIELD using PARSENAME (2nd part from right in 4-part string)
-                sb.append( "           CD.ELEMENT_ID = TRY_CAST(PARSENAME(Q_FIELD.DB_FIELD, 2) AS INT) \n" );
+                sb.append( "           GE.ELEMENT_ID = TRY_CAST(PARSENAME(Q_FIELD.DB_FIELD, 2) AS INT) \n" );
             }
-            
-            sb.append( "           AND CD.BUSINESS_UNIT = :businessUnit)) \n" );
+
+            sb.append( "           AND GE.BUSINESS_UNIT = :businessUnit \n" );
+            sb.append( "           AND GE.R_STATUS = 'A' \n" );
+
+            // Check module applicability based on queryType
+            String moduleApplicabilityColumn = getModuleApplicabilityColumn(queryType);
+            if (moduleApplicabilityColumn != null) {
+                sb.append( "           AND GE." + moduleApplicabilityColumn + " = 'T')) \n" );
+            } else {
+                sb.append( "           )) \n" );
+            }
         }
         
         sb.append( "ORDER BY Q_TYPE_FIELDS.Q_ORDER" );
@@ -309,6 +320,55 @@ public class QueryDAO extends BaseDAO {
             return true;
         }
         return false;
+    }
+
+    /**
+     * Maps query type to the corresponding G_UI_ELEMENTS column that indicates module applicability
+     * Bug Fix: Used to determine which Data Segments apply to a specific module
+     * @param queryType The query type (e.g., "NC", "SM", "RI")
+     * @return The column name in G_UI_ELEMENTS table, or null if no specific check needed
+     */
+    String getModuleApplicabilityColumn(String queryType) {
+        switch(queryType) {
+            case "NC":
+                return "APPLIES_TO_NC";
+            case "RI":
+            case "RI_M":
+                return "APPLIES_TO_RI";
+            case "IP":
+                return "APPLIES_TO_IP";
+            case "CA":
+                return "APPLIES_TO_CA";
+            case "CH":
+                return "APPLIES_TO_CH";
+            case "AM":
+                return "APPLIES_TO_AM";
+            case "DM":
+                return "APPLIES_TO_DM";
+            case "GT_PR":
+            case "GT_MS":
+            case "GT_AT":
+                return "APPLIES_TO_GT";
+            case "SR":
+                return "APPLIES_TO_SR";
+            case "APQ":
+                return "APPLIES_TO_APQ";
+            case "RSK":
+                return "APPLIES_TO_RSK";
+            case "FME":
+                return "APPLIES_TO_FME";
+            case "CM":
+                return "APPLIES_TO_CM";
+            case "SN_TC":
+                return "APPLIES_TO_SN";
+            case "TCM":
+            case "TCM_VIEW_TRANS":
+            case "TCM_HOST_INV":
+                return "APPLIES_TO_OPERATION"; // TCM uses operation applicability
+            default:
+                // For other query types, no specific module check
+                return null;
+        }
     }
 
     public List<QOperation> getQueryOps(Set<String> needed) throws Exception {

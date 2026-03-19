@@ -26,7 +26,6 @@ import { GenericCodeMaintenanceQueryButtonRowComponent } from 'src/sm_client/app
 export class EnvironmentQuery extends BaseComponentController {
     environmentQueryService: EnvironmentQueryService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: EnvironmentDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -39,7 +38,6 @@ export class EnvironmentQuery extends BaseComponentController {
         this.angularDataService = angularDataService;
         this.domain = environmentDomain;
         this.messageDialogBoxService = messageDialogBoxService;
-        this.vari = this.angularDataService.languageObject;
     }
 
     queryData() {

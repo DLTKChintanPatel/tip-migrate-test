@@ -1,5 +1,5 @@
 import * as lodash from 'lodash';
-import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, OnDestroy, OnInit, ChangeDetectionStrategy, signal, viewChild, effect } from "@angular/core";
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -40,6 +40,7 @@ export interface smDocumentDTO extends DmDocumentSaveRequestDTO {
     selector: 'sm-associated-documents',
     templateUrl: './smAssociatedDocuments.html',
     standalone: true,
+    changeDetection: ChangeDetectionStrategy.OnPush,
     imports: [
         CommonModule,
         FormsModule,
@@ -53,14 +54,14 @@ export interface smDocumentDTO extends DmDocumentSaveRequestDTO {
 export class SmAssociatedDocumentsComponent extends SupplierMasterCommonController implements OnInit, OnDestroy, AfterViewInit {
     smAssociatedDocumentsGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     smAssociatedDocumentsGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    smAssociatedDocumentsGridConfig: TipGridConfig<DmDocumentResultDTO>;
+    smAssociatedDocumentsGridConfig = signal<TipGridConfig<DmDocumentResultDTO>>(null);
     smAssociatedDocumentsGridHelper: GridHelper;
-    smAssociatedDocumentsGridData: DmDocumentResultDTO[];
+    smAssociatedDocumentsGridData = signal<DmDocumentResultDTO[]>([]);
     smDocumentsSubmittalGridContainer: GRID_CONTAINERS_GENERIC_NAMES;
     smDocumentsSubmittalGenericName: GRID_CONTAINERS_GENERIC_NAMES;
-    smDocumentsSubmittalGridConfig: TipGridConfig<smDocumentDTO>;
+    smDocumentsSubmittalGridConfig = signal<TipGridConfig<smDocumentDTO>>(null);
     smDocumentsSubmittalGridHelper: GridHelper;
-    smDocumentsSubmittalGridData: smDocumentDTO[];
+    smDocumentsSubmittalGridData = signal<smDocumentDTO[]>([]);
     smRowData: DmDocumentResultDTO;
     attachedDocuments: smDocumentDTO[];
     smDocumentsSubmittal: any;
@@ -70,7 +71,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
     internalUser: boolean;
     restrictCustomer: boolean;
     userCanEdit: boolean;
-    isSmAssocViewOnly: boolean;
+    isSmAssocViewOnly = signal<boolean>(false);
     performClickOk: any;
     disableSubmitBtn: boolean;
     initViewOnlyDocSubmittal: boolean;
@@ -79,28 +80,49 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
     typeCodeNotR: boolean;
     typeCodeNotP: boolean;
     receiverFindForm = new LazyLoadedChildHelper<ReceiverFindFormComponent>();
+    receiverFindFormViewChild = viewChild<ReceiverFindFormComponent>(ReceiverFindFormComponent);
     poNumberFindForm = new LazyLoadedChildHelper<PoNumberFindFormComponent>();
+    poNumberFindFormViewChild = viewChild<PoNumberFindFormComponent>(PoNumberFindFormComponent);
     dmDocumentFindForm = new LazyLoadedChildHelper<DmDocumentFindFormComponent>();
+    dmDocumentFindFormViewChild = viewChild<DmDocumentFindFormComponent>(DmDocumentFindFormComponent);
     infoDrillDown = new LazyLoadedChildHelper<TipInfoDrilldownComponent>();
-    
-    @ViewChild(ReceiverFindFormComponent) set reassignFindFormInit(element: ReceiverFindFormComponent) {
-        this.receiverFindForm.componentSetter(element);
-    }
-    @ViewChild(PoNumberFindFormComponent) set poNumberFindFormInit(element: PoNumberFindFormComponent) {
-        this.poNumberFindForm.componentSetter(element);
-    }
-    @ViewChild(DmDocumentFindFormComponent) set dmDocumentFindFormInit(element: DmDocumentFindFormComponent) {
-        this.dmDocumentFindForm.componentSetter(element);
-    }
-    @ViewChild(TipInfoDrilldownComponent) set infoDrillDownInit(element: TipInfoDrilldownComponent) {
-        this.infoDrillDown.componentSetter(element);
-    }
-    @ViewChild(TipDownloadFileComponent) tipDownloadFileComponent: TipDownloadFileComponent;
-    @ViewChild('smAssociatedDocumentsGrid') smAssociatedDocumentsGrid: GridComponent;
-    @ViewChild('smDocumentsSubmittalGrid') smDocumentsSubmittalGrid: GridComponent;
+    infoDrillDownViewChild = viewChild<TipInfoDrilldownComponent>(TipInfoDrilldownComponent);
+
+    tipDownloadFileComponent = viewChild.required<TipDownloadFileComponent>(TipDownloadFileComponent);
+    smAssociatedDocumentsGrid = viewChild.required<GridComponent>('smAssociatedDocumentsGrid');
+    smDocumentsSubmittalGrid = viewChild.required<GridComponent>('smDocumentsSubmittalGrid');
     
     constructor(public smAssociatedDocumentsService: SmAssociatedDocumentsService, domain: SupplierMasterDomainNew, tipSharedService: TipSharedService, notificationService: NotificationService, supplierMasterService: SupplierMasterService, router: Router) {
         super("smAssociatedDocuments", domain, tipSharedService, notificationService, supplierMasterService, router);
+
+        // Effects for LazyLoadedChildHelper initialization
+        effect(() => {
+            const element = this.receiverFindFormViewChild();
+            if (element) {
+                this.receiverFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.poNumberFindFormViewChild();
+            if (element) {
+                this.poNumberFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.dmDocumentFindFormViewChild();
+            if (element) {
+                this.dmDocumentFindForm.componentSetter(element);
+            }
+        });
+
+        effect(() => {
+            const element = this.infoDrillDownViewChild();
+            if (element) {
+                this.infoDrillDown.componentSetter(element);
+            }
+        });
     }
 
     ngOnInit(): void {
@@ -127,7 +149,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
         } else {
             this.userCanEdit = false;
         }
-        this.isSmAssocViewOnly = this.domain.getSupplierReadOnly();
+        this.isSmAssocViewOnly.set(this.domain.getSupplierReadOnly());
         this.applyMenuItemAccess();
         this.loadSMAssociatedDocumentsGrid();
 
@@ -140,7 +162,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
-                this.isSmAssocViewOnly = !this.userCanEdit;
+                this.isSmAssocViewOnly.set(!this.userCanEdit);
                 if (this.domain.rwChange) {
                     this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState());
                 }
@@ -157,7 +179,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
                 }
             } else {
                 this.domain.setSupplierReadOnly(false);
-                this.isSmAssocViewOnly = !this.userCanEdit;
+                this.isSmAssocViewOnly.set(!this.userCanEdit);
                 if (this.domain.rwChange) {
                     this.navigateWithReload(this.tipSharedService.stateInfoService.getCurrentState());
                 }
@@ -171,10 +193,10 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
     }
 
     ngAfterViewInit(): void {
-        this.smAssociatedDocumentsGridHelper = new GridHelper(this.angularDataService, this.smAssociatedDocumentsGridContainer, this.smAssociatedDocumentsGenericName, this.smAssociatedDocumentsGrid.getGridInstance());
-        this.smDocumentsSubmittalGridHelper = new GridHelper(this.angularDataService, this.smDocumentsSubmittalGridContainer, this.smDocumentsSubmittalGenericName, this.smDocumentsSubmittalGrid.getGridInstance());
-        this.smAssociatedDocumentsGridConfig = this.getListGridConfig();
-        this.smDocumentsSubmittalGridConfig = this.getDocumentsSubmittalListGridConfig();
+        this.smAssociatedDocumentsGridHelper = new GridHelper(this.angularDataService, this.smAssociatedDocumentsGridContainer, this.smAssociatedDocumentsGenericName, this.smAssociatedDocumentsGrid().getGridInstance());
+        this.smDocumentsSubmittalGridHelper = new GridHelper(this.angularDataService, this.smDocumentsSubmittalGridContainer, this.smDocumentsSubmittalGenericName, this.smDocumentsSubmittalGrid().getGridInstance());
+        this.smAssociatedDocumentsGridConfig.set(this.getListGridConfig());
+        this.smDocumentsSubmittalGridConfig.set(this.getDocumentsSubmittalListGridConfig());
     }
 
     applyMenuItemAccess(): void {
@@ -188,7 +210,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
     }
 
     setScreenViewOnly(): void {
-        this.isSmAssocViewOnly = true;
+        this.isSmAssocViewOnly.set(true);
     }
 
     loadSMAssociatedDocumentsGrid(): void {
@@ -200,7 +222,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
         this.smAssociatedDocumentsService.getDmDocumentList(associatedDocumentsRequestDTO).subscribe(data => {
             if (data.message) {
                 if (data.message == "PLEASE_ENTER_SITE_CODE_BEFORE_CONTINUTING") {
-                    this.warningMessage =this.vari[0][data.message];
+                    this.warningMessage =this.lang()[data.message];
                     this.performClickOk = this.navToAddressTab;
                     this.tipSharedService.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.clickedOk();
@@ -209,17 +231,18 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
                     this.navigate(['/error'], { "data": data.message });
                 }
             } else {
-                this.smAssociatedDocumentsGridData = [];
+                const gridData: DmDocumentResultDTO[] = [];
                 data.resultList.forEach(element => {
-                    let index: number = this.smAssociatedDocumentsGridData.findIndex(obj => obj.dmsn === element.dmsn);
+                    let index: number = gridData.findIndex(obj => obj.dmsn === element.dmsn);
                     if (index === -1) {
-                        this.smAssociatedDocumentsGridData.push(element);
+                        gridData.push(element);
                     } else {
                         if (element.associatedSupplier === this.domain.currentSupplierNumber) {
-                            this.smAssociatedDocumentsGridData[index] = element;
+                            gridData[index] = element;
                         }
                     }
                 });
+                this.smAssociatedDocumentsGridData.set(gridData);
             }
         });
     }
@@ -232,7 +255,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
 
     getListGridConfig(): TipGridConfig<DmDocumentResultDTO> {
         let gridConfig: TipGridConfig<DmDocumentResultDTO> = GridComponent.getGridDefaultConfig(this.smAssociatedDocumentsGridContainer);
-        gridConfig.columns = this.smAssociatedDocumentsService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.smAssociatedDocumentsService.getListGridColumns(this.lang());
         gridConfig.selection = { "mode": 'single' };
         gridConfig.editing = { 
             "mode": 'row',
@@ -320,7 +343,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
         downloadFileParams.loginId = this.userData.loginId;
         downloadFileParams.checkForCustomerRelation = true;
         // downloadFileParams._csrf = this.xsrf;
-        this.tipDownloadFileComponent.downloadFileFromServer({method: "POST", name: 'downloadDMDocument', fields: downloadFileParams});
+        this.tipDownloadFileComponent().downloadFileFromServer({method: "POST", name: 'downloadDMDocument', fields: downloadFileParams});
     }
 
     validateDmsn(dmsn: number): void {
@@ -383,7 +406,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
     clickDelete(): void {
         this.showMessageBox('DELETE_RECORD_CONFIRM', MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == MESSAGE_DIALOG_BOX.YES) {
-                let dataGrid: dxDataGrid = this.smAssociatedDocumentsGrid.getGridInstance();
+                let dataGrid: dxDataGrid = this.smAssociatedDocumentsGrid().getGridInstance();
                 let rowKeys: DmDocumentResultDTO[] = dataGrid.getSelectedRowKeys();
                 rowKeys.forEach(key => {
                     let index: number = dataGrid.getRowIndexByKey(key);
@@ -407,7 +430,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
     }
 
     showDocumentByRowIndex(rowIndex: number): void {
-        let dataGrid: dxDataGrid = this.smAssociatedDocumentsGrid.getGridInstance();
+        let dataGrid: dxDataGrid = this.smAssociatedDocumentsGrid().getGridInstance();
         let rows: Row<DmDocumentResultDTO, DmDocumentResultDTO>[] = dataGrid.getVisibleRows();
         let clickedRowData: Row<DmDocumentResultDTO, DmDocumentResultDTO> = rows[rowIndex];
         if (clickedRowData && clickedRowData.data) {
@@ -433,7 +456,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
 
     getDocumentsSubmittalListGridConfig(): TipGridConfig<smDocumentDTO> {
         let gridConfig: TipGridConfig<smDocumentDTO> = GridComponent.getGridDefaultConfig(this.smDocumentsSubmittalGridContainer);
-        gridConfig.columns = this.smAssociatedDocumentsService.getDocumentsSubmittalListGridColumns(this.vari[0]);
+        gridConfig.columns = this.smAssociatedDocumentsService.getDocumentsSubmittalListGridColumns(this.lang());
         gridConfig.editing = {
             "mode": 'cell',
         };
@@ -520,7 +543,7 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
         this.smDocumentsSubmittal.poReleaseNum = "";
         this.smDocumentsSubmittal.dmTypeDesc = "";
         this.attachedDocuments = [];
-        this.smDocumentsSubmittalGridData = [];
+        this.smDocumentsSubmittalGridData.set([]);
         this.disableSubmitBtn = true;
     }
 
@@ -564,14 +587,14 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
     }
 
     fileCheckDone(): void {
-        this.smDocumentsSubmittalGridData = this.attachedDocuments;
+        this.smDocumentsSubmittalGridData.set(this.attachedDocuments);
         setTimeout(() => {
-            this.smDocumentsSubmittalGrid.getGridInstance().clearSorting();
+            this.smDocumentsSubmittalGrid().getGridInstance().clearSorting();
         }, 0);
     }
 
     submitAttachedDocs(): void {
-        this.saveAttachedDocs(this.smDocumentsSubmittalGridData[0]);
+        this.saveAttachedDocs(this.smDocumentsSubmittalGridData()[0]);
     }
 
     saveAttachedDocs(params: smDocumentDTO): void {
@@ -606,15 +629,15 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
                             this.clearReceiverData();
                         }
                     } else {
-                        this.smDocumentsSubmittalGridData.shift();
-                        if (this.smDocumentsSubmittalGridData.length == 0 || !this.smDocumentsSubmittalGridData[0].supplier) {
+                        this.smDocumentsSubmittalGridData.update(data => data.slice(1));
+                        if (this.smDocumentsSubmittalGridData().length == 0 || !this.smDocumentsSubmittalGridData()[0]?.supplier) {
                             //clear all field, close model and update Associated Doc grid
                             this.clearDocumentSubmitData();
                             hideModal('#submitDocument');
                             this.loadSMAssociatedDocumentsGrid();
                         } else {
                             //pass next obj from array
-                            this.saveAttachedDocs(this.smDocumentsSubmittalGridData[0]);
+                            this.saveAttachedDocs(this.smDocumentsSubmittalGridData()[0]);
                         }
                     }
                 });
@@ -641,6 +664,6 @@ export class SmAssociatedDocumentsComponent extends SupplierMasterCommonControll
     }
 
     disableDeleteButton(): boolean {
-        return !(this.smAssociatedDocumentsGridData && this.smAssociatedDocumentsGridData.length > 0) || (this.smRowData && this.domain.currentSupplierNumber != this.smRowData.associatedSupplier && this.smRowData.allowViewFromPortal === 'T');
+        return !(this.smAssociatedDocumentsGridData() && this.smAssociatedDocumentsGridData().length > 0) || (this.smRowData && this.domain.currentSupplierNumber != this.smRowData.associatedSupplier && this.smRowData.allowViewFromPortal === 'T');
     }
 }// Missing CommonModule export

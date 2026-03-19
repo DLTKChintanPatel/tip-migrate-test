@@ -1463,7 +1463,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
     getFmeTaskPlanGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.fmeTaskPlanGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.fmeTaskPlanService.getFmeTaskPlanGridColumns( this.vari[0], this );
+        gridConfig.columns = this.fmeTaskPlanService.getFmeTaskPlanGridColumns( this.lang(), this );
         this.editableColumns = GridHelper.getEditableColumns(gridConfig.columns);
         gridConfig.editing = {
             "mode": 'cell',
@@ -1658,7 +1658,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
 
     getFmeTaskPlanRecordsForCaGridConfig() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.fmeTaskPlanRecordsForCaGridContainer); //Load default config from Grid Component
-        gridConfig.columns = this.fmeTaskPlanService.getTaskPlanRecordsForCaColumns(this.vari[0]);
+        gridConfig.columns = this.fmeTaskPlanService.getTaskPlanRecordsForCaColumns(this.lang());
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": false,
@@ -1933,7 +1933,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
         );
 
         if (incompleteRows.length > 0) {
-            this.showMessageBox(this.vari[0].RECORD_CANNOT_BE_PROCESSED_AS_ONE_OR_MORE_RECORDS_HAVE_NOT_BEEN_COMPLETED, this.enums.MESSAGE_DIALOG_BOX.OK)
+            this.showMessageBox(this.lang().RECORD_CANNOT_BE_PROCESSED_AS_ONE_OR_MORE_RECORDS_HAVE_NOT_BEEN_COMPLETED, this.enums.MESSAGE_DIALOG_BOX.OK)
             return;
         }
         this.tipSharedService.angularDataService.getCurrentDBTime().subscribe(result => {
@@ -2256,7 +2256,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             if (fmeType && fmeType.fmeStyle === 'PFMEA') {
                 // For PFMEA, Operation must be populated
                 if (!taskPlan.operation || taskPlan.operation.trim() === '') {
-                    this.showMessageBox(this.vari[0].OPERATION_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.showMessageBox(this.lang().OPERATION_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         setTimeout(() => {
                             this.focusCellByTaskPlan("operation", taskPlan);
                             resolve(false);
@@ -2276,7 +2276,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             let fmeType = this.domain.getFmeType();
             if (fmeType && fmeType.fmeStyle === 'PFMEA') {
                 if (!taskPlan.step || taskPlan.step.trim() === '') {
-                    this.showMessageBox(this.vari[0].STEP_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.showMessageBox(this.lang().STEP_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         setTimeout(() => {
                             this.focusCellByTaskPlan("step", taskPlan);
                             resolve(false);
@@ -2497,7 +2497,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             );
 
             if (taskPlanMissingOperation) {
-                this.showMessageBox(this.vari[0].OPERATION_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.showMessageBox(this.lang().OPERATION_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     setTimeout(() => {
                         this.focusCellByTaskPlan("operation", taskPlanMissingOperation);
                     }, 100);
@@ -2511,7 +2511,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
             );
 
             if (taskPlanMissingStep) {
-                this.showMessageBox(this.vari[0].STEP_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.showMessageBox(this.lang().STEP_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     setTimeout(() => {
                         this.focusCellByTaskPlan("step", taskPlanMissingStep);
                     }, 100);
@@ -3346,7 +3346,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
     }
 
     taskPlanDrilldownAssignedTo(drilldownValue: string): void {
-        this.viewInfoDrilldown(drilldownValue, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.viewInfoDrilldown(drilldownValue, this.lang().ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     onKeyPressValueChanged(options, event): void {
@@ -3460,7 +3460,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 // Check if Operation is missing
                 if (!currentRowData.operation || currentRowData.operation.trim() === '') {
                     this.isShowingValidationMessage = true;
-                    this.showMessageBox(this.vari[0].OPERATION_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.showMessageBox(this.lang().OPERATION_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         setTimeout(() => {
                             this.focusCellByTaskPlan("operation", currentRowData);
                             setTimeout(() => {
@@ -3475,7 +3475,7 @@ export class FmeTaskPlanComponent extends FailureModeEffectsCommonController imp
                 // Check if Step is missing
                 if (!currentRowData.step || currentRowData.step.trim() === '') {
                     this.isShowingValidationMessage = true;
-                    this.showMessageBox(this.vari[0].STEP_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.showMessageBox(this.lang().STEP_REQUIRED, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         setTimeout(() => {
                             this.focusCellByTaskPlan("step", currentRowData);
                             setTimeout(() => {

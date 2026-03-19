@@ -26,7 +26,6 @@ import {SnProcReportTypeSaveUpdateDeleteRequestDTO} from "src/sm_client/app/comm
 export class SnProcessReportType extends SnProcessReportTypeCommonController implements OnInit, OnDestroy{
     snProcessReportTypeService: SnProcessReportTypeService;
     angularDataService: AngularDataService;
-    vari: any[];
     domain: SnProcessReportTypeDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
@@ -41,7 +40,6 @@ export class SnProcessReportType extends SnProcessReportTypeCommonController imp
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.angularDataService.getUser().getUserData();
         this.snProcessReportTypeService = snProcessReportTypeService;
-        this.vari = this.angularDataService.returnLanguage();
         this.navigationService = navigationService;
     }
 
@@ -131,7 +129,7 @@ export class SnProcessReportType extends SnProcessReportTypeCommonController imp
     }
 
     triggerDelete() {
-        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.warningMessage = this.lang().DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

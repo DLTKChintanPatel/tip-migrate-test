@@ -1,0 +1,47 @@
+<!-- --ignore-html-conversion -->
+@if (element().typeCodeSetup && !element().embeddedHtml) {
+    <div style="float: right;" [ngClass]="{'div-not-active': element().isViewOnlyUser }">
+        <ng-template [ngTemplateOutlet]="validationSetupTemplate"></ng-template>
+    </div>
+}
+
+@if (element().typeCodeSetup && element().embeddedHtml) {
+    <span style="float: right;" [ngClass]="{'div-not-active': element().isViewOnlyUser }">
+        <ng-template [ngTemplateOutlet]="validationSetupTemplate"></ng-template>
+    </span>
+}
+
+<ng-template #validationSetupTemplate >
+    @if (element().isLockIconVisible) {
+        <i class="fa fa-lock" [attr.title]="lang().V_TYPE_LOCKED" (click)="lockIconClicked()" style="margin: 0px 5px;"
+            [ngClass]="{'active':element().isLocked == true, 'inactive':element().isLocked == false}"></i>
+    }
+    @if (element().isLookupIconVisible) {
+        <i class="fa fa-eye" [attr.title]="lang().V_TYPE_LOOKUP" (click)="lookUpIconClicked()" style="margin: 0px 5px;"
+            [ngClass]="{'active':element().validationType == 'L', 'inactive':element().validationType != 'L'}"></i>
+    }
+    @if (element().isNullIconVisible) {
+        <i class="fa fa-check-circle-o" [attr.title]="lang().V_TYPE_ALLOW_NULL" (click)="allowNullIconCLicked()" style="margin: 0px 5px;"
+            [ngClass]="{'active':element().validationType == 'N', 'inactive':element().validationType != 'N'}"></i>
+    }
+    @if (element().isRequiredIconVisible) {
+        <i class="fa fa-registered" [attr.title]="lang().V_TYPE_REQUIRED" (click)="requiredIconCLicked()" style="margin: 0px 5px;"
+            [ngClass]="{'active':element().forceRequired == true, 'inactive':element().forceRequired == false}"></i>
+    }
+    @if (element().isFlowOverIconVisible) {
+        <i class="fa fa-share" [attr.title]="lang().V_TYPE_FLOW_OVER" (click)="flowOverIconCLicked()" style="margin: 0px 5px;"
+            [ngClass]="{'active':element().canFlowOver == true, 'inactive':element().canFlowOver == false}"></i>
+    }
+    @if (element().isValidationIconVisible) {
+        <i class="fa fa-shield" [attr.title]="lang().V_TYPE_VALIDATE" (click)="validateIconCLicked()" style="margin: 0px 5px;"
+            [ngClass]="{'active':element().validationType == 'V', 'inactive':element().validationType != 'V'}"></i>
+    }
+    @if (element().isAppliesToSiIconVisible) {
+        <i class="fa fa-truck" [attr.title]="lang().V_TYPE_APPLIES_TO_SI" (click)="appliesToSiIconCLicked()" style="margin: 0px 5px;"
+            [ngClass]="{'active':element().appliesToSi == true, 'inactive':element().appliesToSi == false}"></i>
+    }
+    @if (element().isPrintIconVisible) {
+        <i class="glyphicon glyphicon-print" [attr.title]="lang().PRINT_LABEL" (click)="printIconCLicked()" style="margin: 0px 5px;"
+            [ngClass]="{'active':element().canPrint == true, 'inactive':element().canPrint == false}"></i>
+    }
+</ng-template>

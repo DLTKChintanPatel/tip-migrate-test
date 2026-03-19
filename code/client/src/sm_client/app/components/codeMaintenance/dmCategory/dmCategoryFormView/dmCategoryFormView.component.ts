@@ -48,7 +48,6 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     domain: DmCategoryDomain;
     messageDialogBoxService: MessageDialogBoxService;
     navigationService: NavigationService;
-    vari: any[];
     dmCategoryApprovalGridConfig: TipGridConfig<DmCatToAprovals>;
     dmCategoryApprovalGridHelper: GridHelper;
     selectedRelation: DmCatToAprovals;
@@ -158,7 +157,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
 
     getListGridConfigs() {
         let gridConfig = GridComponent.getGridDefaultConfig(this.dmCategoryApprovalGridContainer);
-        gridConfig.columns = this.dmCategoryFormViewService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.dmCategoryFormViewService.getListGridColumns(this.lang());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -263,7 +262,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
     }
 
     deleteRelationConfirm() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.lang().DELETE_RECORD_CONFIRM, MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
                 if (res == MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();
@@ -277,7 +276,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
         };
         this.dmCategoryFormViewService.deleteDMCatToApprovalRecord(params).subscribe(data => {
             if (data.message && data.messageType != 'INFO') {
-                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();
@@ -335,7 +334,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
             if (!exists) {
                 params.dmCatToAprovals = recordToSave;
             } else {
-                let warningMessage = this.getVariMessage(this.vari[0].DUPLICATE_RECORD_EXIST);
+                let warningMessage = this.getVariMessage(this.lang().DUPLICATE_RECORD_EXIST);
                 this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 if (this.relationNewRecord) {
                     this.setParamOnError();
@@ -343,7 +342,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
             }
         } else {
             exists = true;
-            let warningMessage = this.getVariMessage(this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP);
+            let warningMessage = this.getVariMessage(this.lang().PLEASE_ENTER_VALID_APPROVAL_GROUP);
             this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
             this.setParamOnError();
         }
@@ -362,7 +361,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
             params.queryLbu = this.domain.queryData.usingChildren;
             this.dmCategoryFormViewService.updateDMCatToApproval(params).subscribe(data => {
                 if (data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);                    
                     this.setParamOnError();
                 } else {
@@ -532,7 +531,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
 
     validationCheck() {
         if (!this.record.dmCategory || !this.record.dmCategory.trim()) {
-            this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_DM_CATEGORY_CODE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            this.messageDialogBoxService.show(this.lang().PLEASE_ENTER_A_DM_CATEGORY_CODE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.doFocus('dmCategory');
             });
             return true;
@@ -552,8 +551,8 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
                 .subscribe(data => {
                     // TODO: Fix hlog usage - $log.info('saveUpdateDmCategory: ', data);
                     if (data.message) {
-                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        warningMessage = warningMessage.replace("%1%", this.vari[0].DM_CATEGORY);
+                        let warningMessage = this.lang()[data.message] ? this.lang()[data.message] : data.message;
+                        warningMessage = warningMessage.replace("%1%", this.lang().DM_CATEGORY);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.codeMaintenanceFormViewComponent.updateRecordInGrid(data.dmCategory, this.filterBy.bind(this));
@@ -575,7 +574,7 @@ export class DmCategoryFormView extends BaseComponentController implements OnIni
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if ((this.domain.relationDataEdited || this.domain.isRecordEdited()) && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }

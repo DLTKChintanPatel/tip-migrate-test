@@ -1,4 +1,5 @@
 import { Router } from '@angular/router';
+import { signal } from '@angular/core';
 import BaseComponentController from "../../baseComponent.controller";
 // MIGRATION: UI-Router removed
 import { NavigationService } from 'src/sm_client/app/services/navigation.service';
@@ -23,7 +24,11 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
 
     ipCommonCriteriaDomain: IpCommonCriteriaDomain;
     ipCommonCriteriaService: IpCommonCriteriaService;
-    displayToleranceWarning: boolean;
+
+    // Reactive property (used in template)
+    readonly displayToleranceWarning = signal<boolean>(false);
+
+    // Non-reactive controller properties
     focusId: string;
     saveFunc: any;
     validData: boolean;
@@ -37,16 +42,14 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
         this.ipCommonCriteriaDomain = ipCommonCriteriaDomain;
         this.ipCommonCriteriaService = ipCommonCriteriaService;
 
-        this.ipCommonCriteriaDomain.requiredToolsList = [];
-        this.ipCommonCriteriaDomain.requiredToolChanged = false;
-        this.ipCommonCriteriaDomain.allAttachmentBarComponents = [];
+        this.ipCommonCriteriaDomain.setRequiredToolsList([]);
+        this.ipCommonCriteriaDomain.setRequiredToolChanged(false);
+        this.ipCommonCriteriaDomain.setAllAttachmentBarComponents([]);
 
         this.getIpSetup();
         this.validateUnAuthorizedAccess("IPfrmIpCommCrit121");
 
-        this.subscribeToEventQueueService(tipSharedService.appDomain, 'UPDATE_LANG', () => {
-            this.vari = this.angularDataService.returnLanguage();
-        });
+
 
    }
 
@@ -68,10 +71,10 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     }
 
     setRecord ( record) {
-        this.ipCommonCriteriaDomain.modifiedCritRecord = {};
-        this.ipCommonCriteriaDomain.selectedListRow = record;
-        this.ipCommonCriteriaDomain.recordCreationInProcess = false;
-        this.ipCommonCriteriaDomain.isReactivating = false;
+        this.ipCommonCriteriaDomain.setModifiedCritRecord({});
+        this.ipCommonCriteriaDomain.setSelectedListRow(record);
+        this.ipCommonCriteriaDomain.setRecordCreationInProcess(false);
+        this.ipCommonCriteriaDomain.setIsReactivating(false);
         this.setScreenDisables();
         this.updateButtons();
         this.updateHeaderInfo( record );
@@ -81,21 +84,23 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     }
 
     setScreenDisables () {
-        this.ipCommonCriteriaDomain.deleteDisable = this.userData.menuAccessMap.IPfrmIpCommCrit121.accessType != 'E' || this.ipCommonCriteriaDomain.selectedListRow.businessUnit != this.userData.businessUnit;
-        this.ipCommonCriteriaDomain.createNewDisable = this.userData.menuAccessMap.IPfrmIpCommCrit121.accessType != 'E';
+        this.ipCommonCriteriaDomain.setDeleteDisable(this.userData.menuAccessMap.IPfrmIpCommCrit121.accessType != 'E' || this.ipCommonCriteriaDomain.getSelectedListRow().businessUnit != this.userData.businessUnit);
+        this.ipCommonCriteriaDomain.setCreateNewDisable(this.userData.menuAccessMap.IPfrmIpCommCrit121.accessType != 'E');
     }
 
     updateTextRevision () {
-        if ( this.ipCommonCriteriaDomain.selectedListRow ) {
-            this.ipCommonCriteriaDomain.selectedListRow.isReviewTextRevised = 'F';
-            this.ipCommonCriteriaDomain.selectedListRow.isInstTextRevised = 'F';
+        const selectedRow = this.ipCommonCriteriaDomain.getSelectedListRow();
+        if ( selectedRow && Object.keys(selectedRow).length > 0 ) {
+            selectedRow.isReviewTextRevised = 'F';
+            selectedRow.isInstTextRevised = 'F';
+            this.ipCommonCriteriaDomain.setSelectedListRow(selectedRow);
         }
     }
 
     dataChangedParentClass () {
-        this.ipCommonCriteriaDomain.saveDataDisable = false;
-        this.ipCommonCriteriaDomain.createNewDisable = true;
-        this.ipCommonCriteriaDomain.deleteDisable = true;
+        this.ipCommonCriteriaDomain.setSaveDataDisable(false);
+        this.ipCommonCriteriaDomain.setCreateNewDisable(true);
+        this.ipCommonCriteriaDomain.setDeleteDisable(true);
         this.updateButtons();
     }
 
@@ -111,19 +116,22 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     }
 
     updateHeaderInfo ( critRecord?: any ) {
-        this.ipCommonCriteriaDomain.headerData.critCode = critRecord ? critRecord.critCode : "";
-        this.ipCommonCriteriaDomain.headerData.critStatus = critRecord ? critRecord.critStatus : "";
-        this.ipCommonCriteriaDomain.headerData.businessUnit = critRecord ? critRecord.businessUnit : "";
+        this.ipCommonCriteriaDomain.setHeaderData({
+            critCode: critRecord ? critRecord.critCode : "",
+            critStatus: critRecord ? critRecord.critStatus : "",
+            businessUnit: critRecord ? critRecord.businessUnit : ""
+        });
     }
 
     isSaveDisabled () {
-        return this.ipCommonCriteriaDomain.saveDataDisable || this.ipCommonCriteriaDomain.requiredToolChanged;
+        return this.ipCommonCriteriaDomain.getSaveDataDisable() || this.ipCommonCriteriaDomain.getRequiredToolChanged();
     }
 
     checkIfUnsavedDataAvailable () {
         this.ipCommonCriteriaDomain.dispatchEvent( 'UPDATE_DOMAIN_OBJ' );
-        if ( this.ipCommonCriteriaDomain.modifiedCritRecord && Object.keys( this.ipCommonCriteriaDomain.modifiedCritRecord ).length > 0 ) {
-            let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+        const modifiedRecord = this.ipCommonCriteriaDomain.getModifiedCritRecord();
+        if ( modifiedRecord && Object.keys( modifiedRecord ).length > 0 ) {
+            let warningMessage = this.lang().SAVE_DATA_WARNING;
             this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then((response) => {
                 this.preventWarningMessageClickOk(warningMessage);
             })
@@ -136,9 +144,11 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     prevRecord () {
         // TODO: Fix hlog usage - $log.info( 'prevRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.ipCommonCriteriaDomain.currentGridResults && this.ipCommonCriteriaDomain.currentGridResults.length > 1 && this.ipCommonCriteriaDomain.currentCritRecordIndex > 0 ) {
-                this.ipCommonCriteriaDomain.currentCritRecordIndex--;
-                this.setRecord( this.ipCommonCriteriaDomain.currentGridResults[this.ipCommonCriteriaDomain.currentCritRecordIndex] );
+            const currentGridResults = this.ipCommonCriteriaDomain.getCurrentGridResults();
+            const currentIndex = this.ipCommonCriteriaDomain.getCurrentCritRecordIndex();
+            if ( currentGridResults && currentGridResults.length > 1 && currentIndex > 0 ) {
+                this.ipCommonCriteriaDomain.setCurrentCritRecordIndex(currentIndex - 1);
+                this.setRecord( currentGridResults[currentIndex - 1] );
             }
         }
     }
@@ -146,9 +156,11 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     nextRecord () {
         // TODO: Fix hlog usage - $log.info( 'nextRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.ipCommonCriteriaDomain.currentGridResults && this.ipCommonCriteriaDomain.currentGridResults.length > 1 && this.ipCommonCriteriaDomain.currentCritRecordIndex < this.ipCommonCriteriaDomain.currentGridResults.length - 1 ) {
-                this.ipCommonCriteriaDomain.currentCritRecordIndex++;
-                this.setRecord( this.ipCommonCriteriaDomain.currentGridResults[this.ipCommonCriteriaDomain.currentCritRecordIndex] );
+            const currentGridResults = this.ipCommonCriteriaDomain.getCurrentGridResults();
+            const currentIndex = this.ipCommonCriteriaDomain.getCurrentCritRecordIndex();
+            if ( currentGridResults && currentGridResults.length > 1 && currentIndex < currentGridResults.length - 1 ) {
+                this.ipCommonCriteriaDomain.setCurrentCritRecordIndex(currentIndex + 1);
+                this.setRecord( currentGridResults[currentIndex + 1] );
             }
         }
     }
@@ -156,9 +168,10 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     firstRecord () {
         // TODO: Fix hlog usage - $log.info( 'firstRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.ipCommonCriteriaDomain.currentGridResults && this.ipCommonCriteriaDomain.currentGridResults.length > 1 ) {
-                this.ipCommonCriteriaDomain.currentCritRecordIndex = 0;
-                this.setRecord( this.ipCommonCriteriaDomain.currentGridResults[this.ipCommonCriteriaDomain.currentCritRecordIndex] );
+            const currentGridResults = this.ipCommonCriteriaDomain.getCurrentGridResults();
+            if ( currentGridResults && currentGridResults.length > 1 ) {
+                this.ipCommonCriteriaDomain.setCurrentCritRecordIndex(0);
+                this.setRecord( currentGridResults[0] );
             }
         }
     }
@@ -166,56 +179,67 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     lastRecord () {
         // TODO: Fix hlog usage - $log.info( 'lastRecord' );
         if ( !this.checkIfUnsavedDataAvailable() ) {
-            if ( this.ipCommonCriteriaDomain.currentGridResults && this.ipCommonCriteriaDomain.currentGridResults.length > 1 ) {
-                this.ipCommonCriteriaDomain.currentCritRecordIndex = this.ipCommonCriteriaDomain.currentGridResults.length - 1;
-                this.setRecord( this.ipCommonCriteriaDomain.currentGridResults[this.ipCommonCriteriaDomain.currentCritRecordIndex]);
+            const currentGridResults = this.ipCommonCriteriaDomain.getCurrentGridResults();
+            if ( currentGridResults && currentGridResults.length > 1 ) {
+                const lastIndex = currentGridResults.length - 1;
+                this.ipCommonCriteriaDomain.setCurrentCritRecordIndex(lastIndex);
+                this.setRecord( currentGridResults[lastIndex]);
             }
         }
     }
 
     createNewCrit () {
-        this.ipCommonCriteriaDomain.doCreateNew = true;
-        this.displayToleranceWarning = false;
-        this.ipCommonCriteriaDomain.isReactivating = false;
+        this.ipCommonCriteriaDomain.setDoCreateNew(true);
+        this.displayToleranceWarning.set(false);
+        this.ipCommonCriteriaDomain.setIsReactivating(false);
         this.ipCommonCriteriaDomain.dispatchEvent( 'CREATE_NEW_CRIT' );
         this.navigate(['/app/ipcommoncriteria/ipcommoncriteriadetail'], {});
     }
 
     deleteRecord () {
-        if ( !this.ipCommonCriteriaDomain.deleteDisable && !this.ipCommonCriteriaDomain.recordCreationInProcess && this.ipCommonCriteriaDomain.selectedListRow ) {
-             this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        const selectedRow = this.ipCommonCriteriaDomain.getSelectedListRow();
+        if ( !this.ipCommonCriteriaDomain.getDeleteDisable() && !this.ipCommonCriteriaDomain.getRecordCreationInProcess() && selectedRow && Object.keys(selectedRow).length > 0 ) {
+             this.warningYesNoMessage = this.lang().DELETE_RECORD_CONFIRM;
             this.processingSpecificOrCommonCriteriaDelete(this, 'IP', this.ipCommonCriteriaDomain.ipSetup.reqCritApproval, this.ipCommonCriteriaDomain.ipSetup.approvalGroup,
                 this.softWarningMessageClickYes, this.softWarningMessageClickNo);
         }
     }
 
     deleteDataFromDb (self = this) {
-        if ( !self.ipCommonCriteriaDomain.deleteDisable && !self.ipCommonCriteriaDomain.recordCreationInProcess && self.ipCommonCriteriaDomain.selectedListRow ) {
+        const selectedRow = self.ipCommonCriteriaDomain.getSelectedListRow();
+        if ( !self.ipCommonCriteriaDomain.getDeleteDisable() && !self.ipCommonCriteriaDomain.getRecordCreationInProcess() && selectedRow && Object.keys(selectedRow).length > 0 ) {
             let params = {
-                "critCode":     self.ipCommonCriteriaDomain.selectedListRow.critCode,
-                "businessUnit": self.ipCommonCriteriaDomain.selectedListRow.businessUnit
+                "critCode":     selectedRow.critCode,
+                "businessUnit": selectedRow.businessUnit
             };
             self.ipCommonCriteriaService.deleteIpCommonCriteria( params ).subscribe( data => {
                 if ( data.message ) {
-                    let warningMessage = self.vari[0][data.message] || data.message;
+                    let warningMessage = self.lang()[data.message] || data.message;
                     this.focusId = "";
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
                 } else {
-                    if ( self.ipCommonCriteriaDomain.criteriaGridData && self.ipCommonCriteriaDomain.criteriaGridData.length > 0 ) {
-                        let rowIndex = self.ipCommonCriteriaDomain.criteriaGridData.indexOf( self.ipCommonCriteriaDomain.selectedListRow );
+                    const criteriaGridData = self.ipCommonCriteriaDomain.getCriteriaGridData();
+                    if ( criteriaGridData && criteriaGridData.length > 0 ) {
+                        let rowIndex = criteriaGridData.indexOf( selectedRow );
                         if ( rowIndex > -1 ) {
-                            self.ipCommonCriteriaDomain.criteriaGridData.splice( rowIndex, 1 );
+                            const newGridData = [...criteriaGridData];
+                            newGridData.splice( rowIndex, 1 );
+                            self.ipCommonCriteriaDomain.setCriteriaGridData(newGridData);
                         }
                     }
-                    if ( self.ipCommonCriteriaDomain.currentGridResults && self.ipCommonCriteriaDomain.currentGridResults.length > 0 ) {
-                        let rowIndex = self.ipCommonCriteriaDomain.currentGridResults.indexOf( self.ipCommonCriteriaDomain.selectedListRow );
+                    const currentGridResults = self.ipCommonCriteriaDomain.getCurrentGridResults();
+                    if ( currentGridResults && currentGridResults.length > 0 ) {
+                        let rowIndex = currentGridResults.indexOf( selectedRow );
                         if ( rowIndex > -1 ) {
-                            self.ipCommonCriteriaDomain.currentGridResults.splice( rowIndex, 1 );
+                            const newCurrentResults = [...currentGridResults];
+                            newCurrentResults.splice( rowIndex, 1 );
+                            self.ipCommonCriteriaDomain.setCurrentGridResults(newCurrentResults);
                         }
                     }
-                    self.ipCommonCriteriaDomain.selectedListRow = {};
-                    self.ipCommonCriteriaDomain.modifiedCritRecord = {};
+                    self.ipCommonCriteriaDomain.setSelectedListRow({});
+                    self.ipCommonCriteriaDomain.setModifiedCritRecord({});
                     self.updateHeaderInfo();
+                    self.ipCommonCriteriaDomain.dispatchEvent( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
                     console.log( "GOING TO LIST!" );
                     this.navigate(['/app/ipcommoncriteria/ipcommoncriterialist'], {});
                 }
@@ -224,13 +248,13 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     }
 
     cancelRecordChanges () {
-       TipAttachmentBarComponent.cancelAttachmentBars(this.ipCommonCriteriaDomain.allAttachmentBarComponents).then(() => {
-            this.ipCommonCriteriaDomain.modifiedCritRecord = {};
-            this.ipCommonCriteriaDomain.saveDataDisable = true;
-            this.ipCommonCriteriaDomain.createNewDisable = false;
-            this.ipCommonCriteriaDomain.deleteDisable = false;
-            this.ipCommonCriteriaDomain.recordCreationInProcess = false;
-            this.ipCommonCriteriaDomain.isReactivating = false;
+       TipAttachmentBarComponent.cancelAttachmentBars(this.ipCommonCriteriaDomain.getAllAttachmentBarComponents()).then(() => {
+            this.ipCommonCriteriaDomain.setModifiedCritRecord({});
+            this.ipCommonCriteriaDomain.setSaveDataDisable(true);
+            this.ipCommonCriteriaDomain.setCreateNewDisable(false);
+            this.ipCommonCriteriaDomain.setDeleteDisable(false);
+            this.ipCommonCriteriaDomain.setRecordCreationInProcess(false);
+            this.ipCommonCriteriaDomain.setIsReactivating(false);
             this.updateButtons();
             this.updateTextRevision();
             this.ipCommonCriteriaDomain.dispatchEvent( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
@@ -265,15 +289,18 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     }
 
     saveRecord () {
-        TipAttachmentBarComponent.saveAttachmentBars(this.ipCommonCriteriaDomain.allAttachmentBarComponents).then(() => {
+        TipAttachmentBarComponent.saveAttachmentBars(this.ipCommonCriteriaDomain.getAllAttachmentBarComponents()).then(() => {
             this.ipCommonCriteriaDomain.dispatchEvent( 'UPDATE_DOMAIN_OBJ' );
-            if ( this.ipCommonCriteriaDomain.modifiedCritRecord ) {
-                this.ipCommonCriteriaDomain.modifiedCritRecord.instText = this.removeHeadAndBodyTagsFromHTML( this.ipCommonCriteriaDomain.modifiedCritRecord.instText );
-                this.ipCommonCriteriaDomain.modifiedCritRecord.reviewText = this.removeHeadAndBodyTagsFromHTML( this.ipCommonCriteriaDomain.modifiedCritRecord.reviewText );
-                if ( this.ipCommonCriteriaDomain.recordCreationInProcess ) {
-                    this.mergeHeaderInfoToDataToBeSaved( this.ipCommonCriteriaDomain.headerData, this.ipCommonCriteriaDomain.modifiedCritRecord );
-                    if ( !this.ipCommonCriteriaDomain.modifiedCritRecord.critCode || this.ipCommonCriteriaDomain.modifiedCritRecord.critCode.trim() == '' ) {
-                        let warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
+            const modifiedRecord = this.ipCommonCriteriaDomain.getModifiedCritRecord();
+            if ( modifiedRecord && Object.keys(modifiedRecord).length > 0 ) {
+                modifiedRecord.instText = this.removeHeadAndBodyTagsFromHTML( modifiedRecord.instText );
+                modifiedRecord.reviewText = this.removeHeadAndBodyTagsFromHTML( modifiedRecord.reviewText );
+                this.ipCommonCriteriaDomain.setModifiedCritRecord(modifiedRecord);
+
+                if ( this.ipCommonCriteriaDomain.getRecordCreationInProcess() ) {
+                    this.mergeHeaderInfoToDataToBeSaved( this.ipCommonCriteriaDomain.getHeaderData(), modifiedRecord );
+                    if ( !modifiedRecord.critCode || modifiedRecord.critCode.trim() == '' ) {
+                        let warningMessage = this.lang().ENTER_CRIT_CODE_BEFORE_CONTINUING;
                         this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             this.preventWarningMessageClickOk(warningMessage);
                         })
@@ -281,14 +308,14 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
                     }
                 }
                 if (this.checkIfNoApplies()) {
-                    let warningMessage = this.vari[0].SPECIFY_APPLIES_TO_INSPECTION_TYPE;
+                    let warningMessage = this.lang().SPECIFY_APPLIES_TO_INSPECTION_TYPE;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.preventWarningMessageClickOk(warningMessage);
                     })
                     return;
                 }
                 if (this.checkIfNoMethodSpecified()) {
-                    let warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
+                    let warningMessage = this.lang().PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.preventWarningMessageClickOk(warningMessage);
                     })
@@ -296,24 +323,24 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
                 }
                 if (this.checkIfNoQuantityOrPercentageSpecified()) {
                     let warningMessage = "";
-                    if (this.ipCommonCriteriaDomain.modifiedCritRecord.planCode == 'F') {
-                        warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_QUANTITY;
+                    if (modifiedRecord.planCode == 'F') {
+                        warningMessage = this.lang().SPECIFY_A_VALID_SAMPLING_QUANTITY;
                     } else {
-                        warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
+                        warningMessage = this.lang().SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
                     }
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.preventWarningMessageClickOk(warningMessage);
                     });
                     return;
                 }
-                if (this.ipCommonCriteriaDomain.modifiedCritRecord.preloadQtyType == 'S' && (!this.ipCommonCriteriaDomain.modifiedCritRecord.numberRowsPerPiece || this.ipCommonCriteriaDomain.modifiedCritRecord.numberRowsPerPiece < 1)) {
+                if (modifiedRecord.preloadQtyType == 'S' && (!modifiedRecord.numberRowsPerPiece || modifiedRecord.numberRowsPerPiece < 1)) {
                     let warningMessage = this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE');
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.preventWarningMessageClickOk(warningMessage);
                     })
                     return;
                 }
-                this.ipCommonCriteriaDomain.userAcceptedWarnings = [];
+                this.ipCommonCriteriaDomain.setUserAcceptedWarnings([]);
                 this.checkCustomTolerance(true);
             }
         });
@@ -321,16 +348,17 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
 
     checkCustomTolerance(saveToDb?: boolean) {
         let record: any = {};
-        if (saveToDb == true || (this.ipCommonCriteriaDomain.modifiedCritRecord && this.ipCommonCriteriaDomain.modifiedCritRecord.toleranceType)) {
-            record = this.ipCommonCriteriaDomain.modifiedCritRecord;
+        const modifiedRecord = this.ipCommonCriteriaDomain.getModifiedCritRecord();
+        if (saveToDb == true || (modifiedRecord && modifiedRecord.toleranceType)) {
+            record = modifiedRecord;
         } else {
-            record = this.ipCommonCriteriaDomain.selectedListRow;
+            record = this.ipCommonCriteriaDomain.getSelectedListRow();
         }
-        if (!record) {
+        if (!record || Object.keys(record).length === 0) {
             return;
         }
         if (record.toleranceType == "C") {
-            if (!this.ipCommonCriteriaDomain.customDataEdited) {
+            if (!this.ipCommonCriteriaDomain.getCustomDataEdited()) {
                 let params = {
                     "moduleFk":   record.ipCommCritPk,
                     "moduleRev":  record.critRev,
@@ -365,14 +393,14 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
             if (saveToDb) {
                 this.saveDataToDb();
             }
-            this.displayToleranceWarning = false;
+            this.displayToleranceWarning.set(false);
         } else {
-            this.displayToleranceWarning = true;
+            this.displayToleranceWarning.set(true);
             if (saveToDb && record.isApprovedByModified && record.isApprovedByModified == 'T') {
-                let warningMessage = this.vari[0].NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA_APPROVAL;
+                let warningMessage = this.lang().NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA_APPROVAL;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (saveToDb) {
-                let warningMessage = this.vari[0].NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA;
+                let warningMessage = this.lang().NO_REQUIRED_DATA_COLLECTION_EXISTS_FOR_THIS_CRITERIA;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                     .then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -384,15 +412,18 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     }
 
     checkIfNoApplies () {
-        return (this.ipCommonCriteriaDomain.modifiedCritRecord.firstarticle != 'T' && this.ipCommonCriteriaDomain.modifiedCritRecord.lotByLot != 'T' && this.ipCommonCriteriaDomain.modifiedCritRecord.rework != 'T' && this.ipCommonCriteriaDomain.modifiedCritRecord.engineering != 'T');
+        const modifiedRecord = this.ipCommonCriteriaDomain.getModifiedCritRecord();
+        return (modifiedRecord.firstarticle != 'T' && modifiedRecord.lotByLot != 'T' && modifiedRecord.rework != 'T' && modifiedRecord.engineering != 'T');
     }
 
     checkIfNoMethodSpecified () {
-        return !this.ipCommonCriteriaDomain.modifiedCritRecord.planCode ? true : false;
+        const modifiedRecord = this.ipCommonCriteriaDomain.getModifiedCritRecord();
+        return !modifiedRecord.planCode ? true : false;
     }
 
     checkIfNoQuantityOrPercentageSpecified () {
-        return (this.ipCommonCriteriaDomain.modifiedCritRecord.planCode == 'F' || this.ipCommonCriteriaDomain.modifiedCritRecord.planCode == '%') && (!this.ipCommonCriteriaDomain.modifiedCritRecord.percentQty || this.ipCommonCriteriaDomain.modifiedCritRecord.percentQty < 1 || Math.ceil(this.ipCommonCriteriaDomain.modifiedCritRecord.percentQty) != this.ipCommonCriteriaDomain.modifiedCritRecord.percentQty);
+        const modifiedRecord = this.ipCommonCriteriaDomain.getModifiedCritRecord();
+        return (modifiedRecord.planCode == 'F' || modifiedRecord.planCode == '%') && (!modifiedRecord.percentQty || modifiedRecord.percentQty < 1 || Math.ceil(modifiedRecord.percentQty) != modifiedRecord.percentQty);
     }
 
     mergeHeaderInfoToDataToBeSaved ( objToBeMerged, objToBeMergedWith ) {
@@ -416,34 +447,68 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
             if (res.message) {
                 this.tipSharedService.messageDialogBoxService.show(res.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.ipCommonCriteriaDomain.requiredToolsList = res.ipCritRequiredToolsList ? res.ipCritRequiredToolsList : [];
+                this.ipCommonCriteriaDomain.setRequiredToolsList(res.ipCritRequiredToolsList ? res.ipCritRequiredToolsList : []);
             }
         });
     }
 
     saveDataToDb () {
         // TODO: Fix hlog usage - $log.info( "saveDataToDb" );
+        const modifiedRecord = this.ipCommonCriteriaDomain.getModifiedCritRecord();
+
+        // FIX: Convert any boolean T/F fields to "T"/"F" strings
+        // Database expects 1-character strings, but tipTrueFalseValue directive sometimes leaves them as booleans
+        const booleanFields = [
+            'toolNumbersRequired',
+            'measurementReq',
+            'firstarticle',
+            'lotByLot',
+            'engineering',
+            'rework',
+            'allowAttributeSpecs',
+            'requireRevision',
+            'isReviewTextRevised',
+            'prvntIfPriorCritIncmp',
+            'machineCapable',
+            'isInstTextRevised'
+        ];
+
+        booleanFields.forEach(fieldName => {
+            if (modifiedRecord[fieldName] !== undefined && modifiedRecord[fieldName] !== null) {
+                if (typeof modifiedRecord[fieldName] === 'boolean') {
+                    modifiedRecord[fieldName] = modifiedRecord[fieldName] ? "T" : "F";
+                }
+            }
+        });
+
+        // FIX: accountability field cannot be empty string - must be a valid 1-char value
+        // Default to 'P' (Product) if empty
+        if (modifiedRecord.accountability === '' || modifiedRecord.accountability === null || modifiedRecord.accountability === undefined) {
+            modifiedRecord.accountability = 'P';
+        }
+
         let params : SaveIpCommonCriteriaRequestDTO = {
-            "critRecord":           this.ipCommonCriteriaDomain.modifiedCritRecord,
+            "critRecord":           modifiedRecord,
             "businessUnit":         this.userData.businessUnit,
-            "isCreating":           ( this.ipCommonCriteriaDomain.modifiedCritRecord.ipCommCritPk != 0 && this.ipCommonCriteriaDomain.modifiedCritRecord.ipCommCritPk > 0 ) ? false : true,
-            "isUpdating":           this.ipCommonCriteriaDomain.modifiedCritRecord.ipCommCritPk > 0 ? true : false,
-            "userAcceptedWarnings": this.ipCommonCriteriaDomain.userAcceptedWarnings,
-            "requiredToolsList":    this.ipCommonCriteriaDomain.requiredToolsList,
-            "customElement":        this.ipCommonCriteriaDomain.customDataEdited ? this.ipCommonCriteriaDomain.segmentRecord : null,
-            "isReactivating":       this.ipCommonCriteriaDomain.isReactivating
+            "isCreating":           ( modifiedRecord.ipCommCritPk != 0 && modifiedRecord.ipCommCritPk > 0 ) ? false : true,
+            "isUpdating":           modifiedRecord.ipCommCritPk > 0 ? true : false,
+            "userAcceptedWarnings": this.ipCommonCriteriaDomain.getUserAcceptedWarnings(),
+            "requiredToolsList":    this.ipCommonCriteriaDomain.getRequiredToolsList(),
+            "customElement":        this.ipCommonCriteriaDomain.getCustomDataEdited() ? this.ipCommonCriteriaDomain.getSegmentRecord() : null,
+            "isReactivating":       this.ipCommonCriteriaDomain.getIsReactivating()
         };
+
         return this.ipCommonCriteriaService.saveIpCommonCriteria( params ).subscribe( data =>{
             // TODO: Fix hlog usage - $log.info( "saveDataToDb result: ", data );
             let isSuccess = false;
-            if ( data.message ) {
+                if ( data.message ) {
                 if ( data.message == "DUPLICATE_CRITERIA_RECORD" ) {
-                    let warningMessage = this.vari[0][data.message];
+                    let warningMessage = this.lang()[data.message];
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.preventWarningMessageClickOk(warningMessage);
                     })
                 } else if ( data.message == "IP_CRIT_NOT_FOUND" ) {
-                    let warningMessage = this.vari[0][data.message];
+                    let warningMessage = this.lang()[data.message];
                     this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         this.preventWarningMessageClickOk(warningMessage);
                     })
@@ -455,27 +520,41 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
                 this.updateDmWhereUsedList();
                 isSuccess = true;
                 if ( params.isUpdating ) {
-                    let index = this.ipCommonCriteriaDomain.criteriaGridData.indexOf( this.ipCommonCriteriaDomain.selectedListRow );
+                    const criteriaGridData = this.ipCommonCriteriaDomain.getCriteriaGridData();
+                    const selectedRow = this.ipCommonCriteriaDomain.getSelectedListRow();
+                    let index = criteriaGridData.indexOf( selectedRow );
                     if ( index != -1 ) {
-                        this.ipCommonCriteriaDomain.criteriaGridData[index] = data.critRecord;
+                        const newGridData = [...criteriaGridData];
+                        newGridData[index] = data.critRecord;
+                        this.ipCommonCriteriaDomain.setCriteriaGridData(newGridData);
                     }
-                    this.ipCommonCriteriaDomain.currentGridResults[this.ipCommonCriteriaDomain.currentCritRecordIndex] = data.critRecord;
+                    const currentGridResults = this.ipCommonCriteriaDomain.getCurrentGridResults();
+                    const currentIndex = this.ipCommonCriteriaDomain.getCurrentCritRecordIndex();
+                    const newCurrentResults = [...currentGridResults];
+                    newCurrentResults[currentIndex] = data.critRecord;
+                    this.ipCommonCriteriaDomain.setCurrentGridResults(newCurrentResults);
                 } else {
-                    this.ipCommonCriteriaDomain.currentGridResults.push( data.critRecord );
-                    this.ipCommonCriteriaDomain.currentCritRecordIndex = this.ipCommonCriteriaDomain.currentGridResults.length - 1;
+                    const currentGridResults = this.ipCommonCriteriaDomain.getCurrentGridResults();
+                    const newCurrentResults = [...currentGridResults, data.critRecord];
+                    this.ipCommonCriteriaDomain.setCurrentGridResults(newCurrentResults);
+                    this.ipCommonCriteriaDomain.setCurrentCritRecordIndex(newCurrentResults.length - 1);
                 }
                 this.setRecord( data.critRecord);
 
-                this.ipCommonCriteriaDomain.isReactivating = false;
-                this.ipCommonCriteriaDomain.customDataEdited = false;
+                this.ipCommonCriteriaDomain.setIsReactivating(false);
+                this.ipCommonCriteriaDomain.setCustomDataEdited(false);
             }
             return isSuccess;
+        }, error => {
+            // Show error to user
+            const errorMessage = error.error?.message || error.message || 'An error occurred while saving.';
+            this.tipSharedService.messageDialogBoxService.show(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } );
     }
 
     preventWarningMessageClickOk (warningMessage: string) {
         switch ( warningMessage ) {
-            case this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING:
+            case this.lang().ENTER_CRIT_CODE_BEFORE_CONTINUING:
                 setTimeout(() => this.doFocus("#critCode"), 10 );
                 break;
             case this.getVariMessage('PLEASE_SPECIFY_THE_NUMBER_OF_ROWS_PER_PIECE'):
@@ -488,7 +567,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
    
     softWarningMessageClickNo (self = this) {
         switch ( self.warningMessage ) {
-            case self.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+            case self.lang().NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
                 break;
             default:
                 this.doFocus(this.focusId);
@@ -497,7 +576,8 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     }
 
     checkIfHeaderValuesEmpty () {
-        if ( !this.ipCommonCriteriaDomain.headerData || ( this.isEmptyOrNull( this.ipCommonCriteriaDomain.headerData.critCode ) ) ) {
+        const headerData = this.ipCommonCriteriaDomain.getHeaderData();
+        if ( !headerData || Object.keys(headerData).length === 0 || ( this.isEmptyOrNull( headerData.critCode ) ) ) {
             return true;
         }
         return false;
@@ -521,13 +601,14 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
             this.warningMessage = '' ;
             // this.ipCommonCriteriaDomain.focusId = "";
             this.validData = true;
-            this.ipCommonCriteriaDomain.savedDataWarningMsgs = [];
-            this.ipCommonCriteriaDomain.userAcceptedWarnings = [];
+            this.ipCommonCriteriaDomain.setSavedDataWarningMsgs([]);
+            this.ipCommonCriteriaDomain.setUserAcceptedWarnings([]);
 
             let str = "";
             let errorMsg = "";
             let ekey = "";
             let dkey = "";
+            const tempWarningMsgs = [];
 
             Object.keys( errors ).forEach( key => {
                 let valType = errors[key][0];
@@ -535,29 +616,31 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
                     self.validData = false;
                     //
                     ekey = errors[key][1];
-                    str = self.vari[0][ekey];
+                    str = self.lang()[ekey];
                     dkey = self.lookupObj[key];
-                    errorMsg += ( str.replace( "%1%", self.vari[0][dkey] ) + '\n' );
+                    errorMsg += ( str.replace( "%1%", self.lang()[dkey] ) + '\n' );
                     // if ( self.ipCommonCriteriaDomain.focusId == "" ) {
                     //     self.ipCommonCriteriaDomain.focusId = key;
                     // }
                 } else {
                     ekey = errors[key][1];
                     let pair = [ key, ekey ];
-                    self.ipCommonCriteriaDomain.savedDataWarningMsgs.push( pair );
+                    tempWarningMsgs.push( pair );
                 }
             } );
 
+            self.ipCommonCriteriaDomain.setSavedDataWarningMsgs(tempWarningMsgs);
+
             if ( !this.validData ) {
                 // If there are Errors, user cannot continue.
-                this.ipCommonCriteriaDomain.savedDataWarningMsgs = [];
+                this.ipCommonCriteriaDomain.setSavedDataWarningMsgs([]);
                 let warningMessage = errorMsg;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.preventWarningMessageClickOk(warningMessage);
                 })
               } else {
                 // If there are Warnings, user must accept them to continue
-                // if ( this.ipCommonCriteriaDomain.savedDataWarningMsgs != [] ) {
+                // if ( this.ipCommonCriteriaDomain.getSavedDataWarningMsgs().length > 0 ) {
                 //     this.showNextWarningMessage();
                 //     // will check later
                 // }
@@ -566,14 +649,15 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     }
 
     showNextWarningMessage () {
-        if ( this.ipCommonCriteriaDomain.savedDataWarningMsgs.length ) {
-            let key = this.ipCommonCriteriaDomain.savedDataWarningMsgs[0][0];
-            let ekey = this.ipCommonCriteriaDomain.savedDataWarningMsgs[0][1];
+        const savedWarnings = this.ipCommonCriteriaDomain.getSavedDataWarningMsgs();
+        if ( savedWarnings.length ) {
+            let key = savedWarnings[0][0];
+            let ekey = savedWarnings[0][1];
             let dkey = this.lookupObj[key];
 
             this.ipCommonCriteriaDomain.focusId = key;
-            let createWarningMessage = this.vari[0][ekey];
-            let warningYesNoMessage = createWarningMessage.replace( "%1%", this.vari[0][dkey] );
+            let createWarningMessage = this.lang()[ekey];
+            let warningYesNoMessage = createWarningMessage.replace( "%1%", this.lang()[dkey] );
             // angular.element( '#ipCommonCriteriaYesNoParentWarningModal' ).modal( 'show' );
             this.tipSharedService.messageDialogBoxService.show(warningYesNoMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((res) => {
                 if(res === this.enums.MESSAGE_DIALOG_BOX.NO) {
@@ -593,20 +677,25 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
 
     softWarningMessageClickYes (self = this) {
         switch ( self.warningYesNoMessage ) {
-            case self.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+            case self.lang().NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
                 self.saveDataToDb();
                 break;
-            case self.vari[0].DELETE_RECORD_CONFIRM:
+            case self.lang().DELETE_RECORD_CONFIRM:
                 self.deleteDataFromDb(self);
                 break;
             default:
                 let scope = self;
-                let index = self.ipCommonCriteriaDomain.savedDataWarningMsgs.findIndex( function ( element ) {
+                const savedWarnings = self.ipCommonCriteriaDomain.getSavedDataWarningMsgs();
+                let index = savedWarnings.findIndex( function ( element ) {
                     return element[0] == scope.ipCommonCriteriaDomain.focusId;
                 } );
                 if ( index > -1 ) {
-                    self.ipCommonCriteriaDomain.savedDataWarningMsgs.splice( index, 1 );
-                    self.ipCommonCriteriaDomain.userAcceptedWarnings.push( self.ipCommonCriteriaDomain.focusId );
+                    const newWarnings = [...savedWarnings];
+                    newWarnings.splice( index, 1 );
+                    self.ipCommonCriteriaDomain.setSavedDataWarningMsgs(newWarnings);
+
+                    const acceptedWarnings = self.ipCommonCriteriaDomain.getUserAcceptedWarnings();
+                    self.ipCommonCriteriaDomain.setUserAcceptedWarnings([...acceptedWarnings, self.ipCommonCriteriaDomain.focusId]);
                 }
                 self.showNextWarningMessage();
                 break;
@@ -621,10 +710,10 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     }
 
     updateButtons () {
-        $( '#createNewCritButton' ).prop( 'disabled', this.ipCommonCriteriaDomain.createNewDisable );
-        $( '#deleteRecordButton' ).prop( 'disabled', this.ipCommonCriteriaDomain.deleteDisable );
-        $( '#saveRecordButton' ).prop( 'disabled', this.ipCommonCriteriaDomain.saveDataDisable );
-        $( '#cancelRecordChangesButton' ).prop( 'disabled', this.ipCommonCriteriaDomain.saveDataDisable );
+        $( '#createNewCritButton' ).prop( 'disabled', this.ipCommonCriteriaDomain.getCreateNewDisable() );
+        $( '#deleteRecordButton' ).prop( 'disabled', this.ipCommonCriteriaDomain.getDeleteDisable() );
+        $( '#saveRecordButton' ).prop( 'disabled', this.ipCommonCriteriaDomain.getSaveDataDisable() );
+        $( '#cancelRecordChangesButton' ).prop( 'disabled', this.ipCommonCriteriaDomain.getSaveDataDisable() );
     }
 
     processingSpecificOrCommonCriteriaDelete(parentScope, moduleName, reqCritApproval,
@@ -642,7 +731,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
                 self.tipSharedService.messageDialogBoxService
                     .show(self.getVariMessage(warningMessage), self.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (reqCritApproval != 'T' || data.isValid === true) {
-                let warningMessage = self.vari[0].DELETE_RECORD_CONFIRM;
+                let warningMessage = self.lang().DELETE_RECORD_CONFIRM;
                 self.tipSharedService.messageDialogBoxService.show(self.getVariMessage(warningMessage), self.enums.MESSAGE_DIALOG_BOX.YESNO)
                     .then(response => {
                         if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -652,7 +741,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
                         }
                     });
             } else {
-                let warningMessage = self.vari[0].USER_NOT_ALLOWED_TO_DELETE_CRITERIA;
+                let warningMessage = self.lang().USER_NOT_ALLOWED_TO_DELETE_CRITERIA;
                 self.tipSharedService.messageDialogBoxService
                     .show(self.getVariMessage(warningMessage).replace("%1%", validApprovalGroup), self.enums.MESSAGE_DIALOG_BOX.OK);
             }
@@ -660,15 +749,50 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     }
 
     updateDmWhereUsedList(): void {
-        if (lodash.size(this.ipCommonCriteriaDomain.allAttachmentBarComponents)) {
-            this.ipCommonCriteriaDomain.allAttachmentBarComponents.forEach(att => {
-                att.settings.prevAttachGrp = att.settings.attachmentGrp;
+        const allAttachmentBarComponents = this.ipCommonCriteriaDomain.getAllAttachmentBarComponents();
+        if (lodash.size(allAttachmentBarComponents)) {
+            // First update all attachment bars with prevAttachGrp
+            const allAttachmentBarSettings = this.ipCommonCriteriaDomain.getAllAttachmentBarSettings();
+            const newSettings = [...allAttachmentBarSettings];
+
+            allAttachmentBarComponents.forEach((att, index) => {
+                const currentSettings = att.settings();
+                newSettings[index] = {
+                    ...currentSettings,
+                    prevAttachGrp: currentSettings.attachmentGrp
+                };
             });
-            this.ipCommonCriteriaDomain.instructionAttachmentBar.settings.attachmentGrp = this.ipCommonCriteriaDomain.modifiedCritRecord.attachmentGrp;
-            this.ipCommonCriteriaDomain.instructionAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, this.ipCommonCriteriaDomain.modifiedCritRecord.critCode, "Criteria Instructions", null);
-            this.ipCommonCriteriaDomain.dmTemplateAttachmentBar.settings.attachmentGrp = this.ipCommonCriteriaDomain.modifiedCritRecord.attachmentGrpTemplate;
-            this.ipCommonCriteriaDomain.dmTemplateAttachmentBar.settings.additionalDmWhereUsedData = getAdditionalDmWhereUsedData(null, null, this.ipCommonCriteriaDomain.modifiedCritRecord.critCode, "DM Template Toolbar", null);
-            TipAttachmentBarComponent.updateDmWhereUsedList(this.ipCommonCriteriaDomain.allAttachmentBarComponents);
+
+            // Update specific bars
+            const instructionBar = this.ipCommonCriteriaDomain.getInstructionAttachmentBar();
+            const instructionIdx = allAttachmentBarComponents.indexOf(instructionBar);
+            const modifiedRecord = this.ipCommonCriteriaDomain.getModifiedCritRecord();
+            if (instructionIdx !== -1) {
+                newSettings[instructionIdx] = {
+                    ...newSettings[instructionIdx],
+                    attachmentGrp: modifiedRecord.attachmentGrp,
+                    additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null, modifiedRecord.critCode, "Criteria Instructions", null)
+                };
+            }
+
+            const dmTemplateBar = this.ipCommonCriteriaDomain.getDmTemplateAttachmentBar();
+            const dmTemplateIdx = allAttachmentBarComponents.indexOf(dmTemplateBar);
+            if (dmTemplateIdx !== -1) {
+                newSettings[dmTemplateIdx] = {
+                    ...newSettings[dmTemplateIdx],
+                    attachmentGrp: modifiedRecord.attachmentGrpTemplate,
+                    additionalDmWhereUsedData: getAdditionalDmWhereUsedData(null, null, modifiedRecord.critCode, "DM Template Toolbar", null)
+                };
+            }
+
+            this.ipCommonCriteriaDomain.setAllAttachmentBarSettings(newSettings);
+
+            // Use new method with settings directly (avoids timing issues)
+            TipAttachmentBarComponent.updateDmWhereUsedListFromSettings(
+                newSettings,
+                allAttachmentBarComponents[0].attachmentService,
+                allAttachmentBarComponents[0].lang()
+            );
         }
     }
 
@@ -685,7 +809,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     queryRecords(params: QueryIpCommonCriteriaRequestDTO): Promise<FindFormIpCommonCriteriaResponseDTO> {
         return firstValueFrom(this.ipCommonCriteriaService.queryIpCommonCriteria( params )).then( data => {
             if ( data.message ) {
-                let warningMessage = this.vari[0][data.message] || data.message;
+                let warningMessage = this.lang()[data.message] || data.message;
                 this.tipSharedService.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {})
                 return null;
             } else {
@@ -695,28 +819,29 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
     }
 
     getQueryParams(): QueryIpCommonCriteriaRequestDTO {
+        const query = this.ipCommonCriteriaDomain.getQuery();
         return {
             "businessUnit":          this.userData.businessUnit,
-            "critCode":              this.ipCommonCriteriaDomain.query.critCode,
-            "skillLevel":            this.ipCommonCriteriaDomain.query.skillLevel,
-            "accountabilityType":    this.ipCommonCriteriaDomain.query.accountabilityType,
-            "defectLocation":        this.ipCommonCriteriaDomain.query.defectLocation,
-            "referenceLocation":     this.ipCommonCriteriaDomain.query.referenceLocation,
-            "critDate":              this.ipCommonCriteriaDomain.query.critDate ? dateToFrmtDate( this.ipCommonCriteriaDomain.query.critDate ) : null,
-            "whoModified":           this.ipCommonCriteriaDomain.query.whoModified,
-            "critStatus":            this.ipCommonCriteriaDomain.query.critStatus,
-            "requireRevision":       this.ipCommonCriteriaDomain.query.revisionRequired,
-            "approvedBy":            this.ipCommonCriteriaDomain.query.approvedBy,
-            "completedBy":           this.ipCommonCriteriaDomain.query.completedBy,
-            "critDesc":              this.ipCommonCriteriaDomain.query.critDesc,
-            "classification":        this.ipCommonCriteriaDomain.query.classification,
-            "prvntIfPriorCritIncmp": this.ipCommonCriteriaDomain.query.prvntIfPriorCritIncmp == true ? "T" : (this.ipCommonCriteriaDomain.query.prvntIfPriorCritIncmp == false ? 'F' : this.ipCommonCriteriaDomain.query.prvntIfPriorCritIncmp),
-            "approved":              this.ipCommonCriteriaDomain.query.approved == true ? "T" : (this.ipCommonCriteriaDomain.query.approved == false ? 'F' : this.ipCommonCriteriaDomain.query.approved),
-            "completed":             this.ipCommonCriteriaDomain.query.completed == true ? "T" : (this.ipCommonCriteriaDomain.query.completed == false ? 'F' : this.ipCommonCriteriaDomain.query.completed),
-            "dateApproved":          this.ipCommonCriteriaDomain.query.dateApproved ? dateToFrmtDate( this.ipCommonCriteriaDomain.query.dateApproved ) : this.ipCommonCriteriaDomain.query.dateApproved,
-            "dateCompleted":         this.ipCommonCriteriaDomain.query.dateCompleted ? dateToFrmtDate( this.ipCommonCriteriaDomain.query.dateCompleted ) : this.ipCommonCriteriaDomain.query.dateCompleted,
-            "machineDataDeviceId":   this.ipCommonCriteriaDomain.query.deviceId,
-            "queryLbu":              this.ipCommonCriteriaDomain.usingChildren
+            "critCode":              query.critCode,
+            "skillLevel":            query.skillLevel,
+            "accountabilityType":    query.accountabilityType,
+            "defectLocation":        query.defectLocation,
+            "referenceLocation":     query.referenceLocation,
+            "critDate":              query.critDate ? dateToFrmtDate( query.critDate ) : null,
+            "whoModified":           query.whoModified,
+            "critStatus":            query.critStatus,
+            "requireRevision":       query.revisionRequired,
+            "approvedBy":            query.approvedBy,
+            "completedBy":           query.completedBy,
+            "critDesc":              query.critDesc,
+            "classification":        query.classification,
+            "prvntIfPriorCritIncmp": query.prvntIfPriorCritIncmp == true ? "T" : (query.prvntIfPriorCritIncmp == false ? 'F' : query.prvntIfPriorCritIncmp),
+            "approved":              query.approved == true ? "T" : (query.approved == false ? 'F' : query.approved),
+            "completed":             query.completed == true ? "T" : (query.completed == false ? 'F' : query.completed),
+            "dateApproved":          query.dateApproved ? dateToFrmtDate( query.dateApproved ) : query.dateApproved,
+            "dateCompleted":         query.dateCompleted ? dateToFrmtDate( query.dateCompleted ) : query.dateCompleted,
+            "machineDataDeviceId":   query.deviceId,
+            "queryLbu":              this.ipCommonCriteriaDomain.getUsingChildren()
         };
     }
 
@@ -725,7 +850,7 @@ export class IpCommonCriteriaController extends BaseCommonCriteriaController {
             "businessUnit":         this.userData.businessUnit,
             "critCode":             critCode,
             "getInactiveRecord":    "T",
-            "queryLbu":             this.ipCommonCriteriaDomain.usingChildren
+            "queryLbu":             this.ipCommonCriteriaDomain.getUsingChildren()
 
         }
     }

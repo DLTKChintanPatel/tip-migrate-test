@@ -1,24 +1,24 @@
 <!-- --ignore-html-conversion -->
 <div class="btn-group">
-    <button id='tip-attachment-bar-list.componentButton1_{{uniqueId}}' #searchButton type="button" class="glyphicon glyphicon-search noMargin" title="List Attachments"
-        [disabled]="!attachments || attachments.length == 0"
+    <button id='tip-attachment-bar-list.componentButton1_{{uniqueId()}}' #searchButton type="button" class="glyphicon glyphicon-search noMargin" title="List Attachments"
+        [disabled]="!attachments() || attachments()?.length == 0"
         (click)="toggleListVisible()"
-        [ngClass]="{'disabled': !attachments || attachments.length == 0, 'enabled': attachments && attachments.length > 0}">
+        [ngClass]="{'disabled': !attachments() || attachments()?.length == 0, 'enabled': attachments() && attachments()?.length > 0}">
     </button>
 </div>
-<dx-popover [target]="searchButton" [closeOnOutsideClick]="true" [position]="popOverPosition" [(visible)]="listVisible"
+<dx-popover [target]="searchButton" [closeOnOutsideClick]="true" [position]="popOverPosition" [visible]="listVisible()" (visibleChange)="listVisible.set($event)"
     style="display:none">
     <table>
         <tr>
-            <th class="smallText smallPadding">{{ vari?.[0]?.FILE_NAME}}
+            <th class="smallText smallPadding">{{ lang()?.FILE_NAME}}
             </th>
-            <th class="smallText smallPadding">{{ vari?.[0]?.PROPRIETARY}}
+            <th class="smallText smallPadding">{{ lang()?.PROPRIETARY}}
             </th>
         </tr>
-        <tr *ngFor="let attachment of attachments">
+        <tr *ngFor="let attachment of attachments(); trackBy: trackByIndex">
             <td class="mediumText smallPadding">
                 <a (click)="downloadFile(attachment)"
-                    [ngClass]="{attachment_selected: selectedAttachment == attachment}">{{attachment.filenameShort}}</a>
+                    [ngClass]="{attachment_selected: selectedAttachment() == attachment}">{{attachment.filenameShort}}</a>
                 <div style="display: inline-block;" *ngIf="isVisibleDmInfoIcon(attachment)">
                     <a (click)="showDmInfoInModal(attachment)"><i class="glyphicon glyphicon-info-sign"></i></a>
                 </div>
@@ -32,11 +32,11 @@
     <div class="modal-body">
         <div class="row">
             <div class="col-sm-12">
-                <button id='tip-attachment-bar-list.componentButton2_{{uniqueId}}' type="button" class="btn btn-primary btn-md" style="float: right;"
-                    (click)="modalRef.hide()">{{vari[0].OK}}</button>
+                <button id='tip-attachment-bar-list.componentButton2_{{uniqueId()}}' type="button" class="btn btn-primary btn-md" style="float: right;"
+                    (click)="modalRef.hide()">{{lang()?.OK}}</button>
             </div>
         </div>
-        <div class="row" *ngFor="let item of dmModalData">
+        <div class="row" *ngFor="let item of dmModalData(); trackBy: trackByIndex">
             <div class="col-sm-4">
                 <label>{{item.name}}</label>
             </div>

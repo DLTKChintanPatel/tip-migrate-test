@@ -2,11 +2,11 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-sm-2 text-right">
-            <label>{{vari[0].REPORT_SETUP_TYPE}}</label>
+            <label>{{lang().REPORT_SETUP_TYPE}}</label>
         </div>
         <div class="col-sm-2">
             <input id='snProcessReportType1' type="text" class="form-control" [value]="domain?.record?.snRptType" readonly name="none" autocomplete="off"
-            (focus)="helpModalListener(vari[0].REPORT_SETUP_TYPE, 'Report_Setup_Type', 'a58e611f1098ffba20d838f25064c471e13548711334b32192fd3bc914e31e8e:0')">
+            (focus)="helpModalListener(lang().REPORT_SETUP_TYPE, 'Report_Setup_Type', 'a58e611f1098ffba20d838f25064c471e13548711334b32192fd3bc914e31e8e:0')">
         </div>
         <div class="col-sm-5">
             <div class="pull-right">
@@ -30,19 +30,19 @@
             <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_list" class="inner_tab wrap-label" [routerLink]="['/app/snprocreporttype/snprocreporttypelist']" aria-controls="tab_disposition"
                    role="tab">
-                    {{vari[0].LIST}}
+                    {{lang().LIST}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_general" class="inner_tab wrap-label" [routerLink]="['/app/snprocreporttype/snprocreporttypegeneral']" aria-controls="tab_disposition"
                    role="tab">
-                    {{vari[0].GENERAL}}
+                    {{lang().GENERAL}}
                 </a>
             </li>
             <li role="presentation" routerLinkActive="active">
                 <a id="nav_tab_body_and_closing" class="inner_tab wrap-label" [routerLink]="['/app/snprocreporttype/snprocreporttypebody']" aria-controls="tab_disposition"
                    role="tab">
-                    {{vari[0].BODY_AND_CLOSING}}
+                    {{lang().BODY_AND_CLOSING}}
                 </a>
             </li>
         </ul>

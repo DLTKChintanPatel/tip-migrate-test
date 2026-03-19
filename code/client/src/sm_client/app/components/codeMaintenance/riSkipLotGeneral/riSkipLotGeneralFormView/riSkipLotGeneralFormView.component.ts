@@ -38,7 +38,6 @@ export class RiSkipLotGeneralFormView extends BaseComponentController implements
     navigationService: NavigationService;
     newRiSkipLotGeneralRecord: any;
     record: RiSkipLotTmpl;
-    vari: any[];
     readOnly: boolean;
 
     @ViewChild(GenericCodeMaintenanceFormViewComponent) codeMaintenanceFormViewComponent: GenericCodeMaintenanceFormViewComponent;
@@ -81,7 +80,7 @@ export class RiSkipLotGeneralFormView extends BaseComponentController implements
                         $('#partGroup').focus();
                     });
                 } else {
-                    warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.vari[0].PART_GROUP));
+                    warningMessage = warningMessage.replace("%1%", this.getVariMessage(this.lang().PART_GROUP));
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                 }
             } else if (data.riSkipLotTmplRecord){
@@ -114,7 +113,7 @@ export class RiSkipLotGeneralFormView extends BaseComponentController implements
                 super.cleanup()
                 // TODO: Fix hlog usage - $log.info("goingtostate=", transitionInfo.goingToState);
                 if (this.domain.recordEdited && transitionInfo.goingToState != transitionInfo.leavingState) {
-                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    let warningMessage = this.lang().SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, MESSAGE_DIALOG_BOX.OK);
                     return false;
                 }
