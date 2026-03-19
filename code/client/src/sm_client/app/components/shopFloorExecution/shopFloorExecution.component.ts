@@ -6493,13 +6493,13 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
             this.domain.submitData.invItemNumber = data[0].inventoryItemNumber;
         }
         setTimeout(() => {
-            $('#' + this.selectedTab).trigger('click');
+            $('#' + this.selectedTab()).trigger('click');
         }, 0);
     }
 
     inventoryItemNumberFindFormClickCancel(): void {
         setTimeout(() => {
-            $('#' + this.selectedTab).trigger('click');
+            $('#' + this.selectedTab()).trigger('click');
         }, 0);
     }
 
@@ -7999,7 +7999,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
 
     disableSaveDataCollection(groupManagementInfo?: OperationStepBatchDTO): boolean {
         let sfeViewOnly = this.isSfeViewOnlyConsideringGroupManagement(groupManagementInfo);
-        return sfeViewOnly || objectIsEmpty(this.domain.currentSelectedBatch()) || (!this.isCustomElementEdited
+        return sfeViewOnly || objectIsEmpty(this.domain.currentSelectedBatch()) || (!this.isCustomElementEdited()
                 && !this.domain.isBatchRecordEdited()) || this.domain.currentSelectedBatch().status == 'C' || this.domain.batchLockedByOther()
             || this.priorStepIncomplete() || !this.doesUserHaveSkill();
     }
@@ -11659,7 +11659,7 @@ export class ShopFloorExecutionComponent extends ShopFloorExecutionCommonControl
                             "dataType":           'boolean',
                             "dataField":          this.lowerLevelIdToElementMap.get(key).elementId.toString(),
                             "caption":            this.lowerLevelIdToElementMap.get(key).label,
-                            "allowEditing":       !this.recordIsViewOnly,
+                            "allowEditing":       !this.recordIsViewOnly(),
                             "visible":            true,
                             "calculateCellValue": (data) => {
                                 let cellvalue = (data[key] == 'T' || data[key] == true) ? true : false;
