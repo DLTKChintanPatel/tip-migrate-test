@@ -184,51 +184,42 @@ export class Assistant extends HTMLElement {
     infoDialogContent.setAttribute("class", "info-dialog-content");
     infoDialogContent.innerHTML = `
       <h3>How to get the best results from Ask Dela</h3>
+      <p>Ask Dela is an AI-powered assistant that answers natural language questions by searching documents managed in TIP's Document Management module, so you can quickly find procedures, policies, and instructions without manually searching through files.</p>
 
       <div class="info-section">
-        <p><strong>Be specific with questions.</strong> Ask Dela performs best when asked specific, well‑defined questions related to published content. Open‑ended or vague questions may result in less accurate or incomplete answers.</p>
+        <p><strong>Be specific with your questions.</strong> Ask Dela performs best when asked specific, well-defined questions related to your organization's documents. Open-ended or vague questions may result in less accurate or incomplete answers.</p>
       </div>
 
       <div class="info-section">
-        <p><strong>Provide relevant context.</strong> Sharing a problem scenario, your role in the team, or other relevant context can give Ask Dela the proper context. This will help it retrieve the most relevant information. Ask Dela does not have access to unpublished content; the chat history or conversation history does not improve accuracy unless you provide the context again in the current session.</p>
+        <p><strong>Provide relevant context.</strong> Sharing a problem scenario, your role, or other relevant context helps Dela retrieve the most relevant information.</p>
       </div>
 
       <div class="info-section">
-        <p><strong>Use the proper terminology.</strong> Ask Dela is trained on Deltek‑specific terminology and structures. When asking for help, familiarize yourself with the terminology used in Deltek Vantagepoint and use the appropriate naming conventions.</p>
+        <p><strong>Use familiar document terminology.</strong> Ask Dela searches your organization's uploaded documents—SOPs, work instructions, quality manuals, policies, and other files managed in TIP's Document Management module. Using the terminology found in those documents will improve results.</p>
       </div>
 
       <div class="info-section">
-        <p><strong>Confirm results for critical decisions.</strong> You may occasionally misinterpret the output, or Ask Dela may misunderstand your request. Always validate answers for critical decisions.</p>
+        <p><strong>Confirm results for critical decisions.</strong> Dela's responses are generated from your documents and may occasionally misinterpret your question or the source material. Always validate answers before acting on critical decisions.</p>
       </div>
 
       <div class="info-section">
-        <p><strong>Technical limitations.</strong> Ask Dela may not be able to handle complex calculations, aggregations, or queries involving large amounts of data.</p>
+        <p><strong>Review source citations.</strong> Dela provides references to the source documents used in each response. Click the citation links to verify the full context of the original document.</p>
       </div>
 
       <div class="info-section">
-        <p><strong>Check data access and security.</strong> Confirm your security settings. If you are not getting your expected results, first understand what data your role or security settings allow you to access.</p>
+        <p><strong>Document scope.</strong> Dela only searches documents that have been indexed through TIP's Document Management module. It does not have access to TIP application data such as inspection records, non-conformances, or other transactional information. If a document has not been uploaded or linked in Document Management, or if the DM Type has not been enabled for Dela search, it will not appear in results.</p>
       </div>
 
       <div class="info-section">
-        <p>General knowledge questions that fall outside the scope—such as "how‑to inquiries" or general knowledge—may result in less helpful answers.</p>
+        <p><strong>Supported file types.</strong> Dela can search Word documents, spreadsheets, PDFs, presentations, web documents, and images. CAD files, video/audio, archives, and executables are not supported.</p>
       </div>
 
       <div class="info-section">
-        <p><strong>Report issues.</strong> If you encounter persistent issues or inaccuracies, report them to Deltek Support Services so Ask Dela can be improved or reconfigured as needed.</p>
-      </div>
-
-      <h3 style="margin-top: 20px;">Ask Dela has the ability to do the following:</h3>
-
-      <div class="info-section">
-        <p><strong>Projects</strong> – All standard fields and grids (firms, Team Members, Activities, Competition, Description, Awards, Project Code, Phases, Milestones)</p>
+        <p><strong>Security and access controls apply.</strong> Dela enforces your TIP security permissions. You will only receive results from documents your role and security group are authorized to access. If you are not getting expected results, confirm your security settings with your administrator.</p>
       </div>
 
       <div class="info-section">
-        <p><strong>Project Management</strong> – Including grids (Constraints, Project Plan, Proposal Plan, WBS, etc.)</p>
-      </div>
-
-      <div class="info-section">
-        <p><strong>Employees</strong> – All standard fields and grids</p>
+        <p><strong>Report issues.</strong> If you encounter persistent issues or inaccuracies, report them to your TIP administrator so the system can be improved or reconfigured as needed.</p>
       </div>
     `;
     infoDialogBox.append(infoDialogContent);
